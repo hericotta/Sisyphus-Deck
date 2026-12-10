@@ -50,8 +50,43 @@ Branch: `localization/intelligence-20261210` (= `origin/main` @ `22f6d2d`) · Ba
 | ENG-010 | P2 | CSP hardening | DEFERRED | needs a dedicated reviewed batch + full QA |
 | ENG-011 | P3 | Commit hygiene with concurrent writers | IN PROGRESS | stage explicit paths only |
 | ENG-018 | P3 | Unit test for the bounded login limiter | **DONE** | `tests/admin-auth.test.mjs` (6/6 pass) |
+| ENG-019 | P2 | Deduplicate search-haystack normalization | **DONE** | shared `src/lib/search-text.ts`; 10 route loaders migrated; check 0/0, 150 tests, build, smoke 39/39 |
+
+## Rust toolchain verification (2026-12-10)
+
+`cargo test --manifest-path tools/zeroera/Cargo.toml` → **25 passed, 1 failed** (bin unit tests);
+`--test contract_conformance` → **14 passed, 2 failed**. Cargo 1.100.1 / rustc 1.100.1.
+
+Failing tests and their causes (pre-existing drift, not caused by this mission):
+
+| Test | Cause |
+|---|---|
+| `localization::tests::reproduces_the_typescript_localization_counts` | The Rust localization audit still computes the old precedence/counts (Crowdin 1,164, legacy 8,201, reuse 203, EN 858 with 22 hero-name/836 secondary) while the TS pipeline now yields Crowdin 1,172 / legacy 8,187 / reuse 209 and EN 10,102 (mostly Crowdin XLIFF). |
+| `repository_localization_audit_envelope_conforms_to_the_published_contract` | Asserts the same stale counts (legacy 8,201, enKeys 858). |
+| `repository_assets_inventory_envelope_conforms_to_the_published_contract` | Expects a committed 36-entry splash-only `docs/asset-manifest.json`; that artifact has never been committed in this repository (a regenerated 46-entry static-wide manifest makes the mismatch explicit). |
+
+Policy context: the project states TypeScript is authoritative and Rust is a parallel,
+read-only toolchain not in the runtime path. Fixing these requires reimplementing the EN
+Crowdin ingestion and updating the Rust oracle, which is a separate approved task; the tests
+were **not** weakened or ignored. No Rust source was modified.
 
 ## Change log
+
+### Batch 3 (2026-12-10)
+
+Changes:
+- **ENG-019** added `src/lib/search-text.ts` (`searchText(parts)`) and migrated the 10 list
+  loaders that duplicated `.filter(Boolean).join(' ').toLowerCase()` (characters, drops, enemies,
+  equipment, recipes, skills, story, tide-scars, items ×2 helpers, buffs inline). Field lists are
+  unchanged; only the normalization tail is shared. Applied by an exact-match codemod, then reviewed
+  with `git diff`.
+- **Rust verification** recorded above; no Rust source changed.
+
+Tests run:
+- `npm run check` → 0 errors, 0 warnings
+- `npm test` → 150 tests · 149 pass · 0 fail · 1 skipped
+- `npm run build` → passed
+- `npm run test:e2e` → 39/39 smoke checks
 
 ### Batch 2 (2026-12-10)
 
@@ -107,7 +142,6 @@ Concurrency note: another session committed `90abf0c` on this branch during the 
 `origin/main` advanced to `77f3b03`. None of this session's files were included in that commit.
 
 ## Final acceptance (Phase 10)
-
 | Area | Completion | Evidence |
 |---|---:|---|
 | Source inspection | 100% | 609 tracked files classified; every `src/**` file enumerated; key modules read in full (`SOURCE_CODE_INVENTORY.md`) |
