@@ -44,13 +44,32 @@ Branch: `localization/intelligence-20261210` (= `origin/main` @ `22f6d2d`) · Ba
 | ENG-004 | P3 | Bound login-limiter map | **DONE** | `maxEntries` cap (10,000) + expiry prune + oldest eviction; admin-auth tests green |
 | ENG-005 | P3 | HSTS over HTTP only | **REJECTED** | Sending HSTS unconditionally is honored through HTTPS tunnels; gating on `event.url.protocol` would drop it in the real deployment (origin is HTTP behind the tunnel). Browsers ignore HSTS over HTTP. Keeping current behavior is safer. |
 | ENG-006 | P2 | Type-check server `.js` modules | **DONE** | `checkJs: true` + 13 real type errors fixed; `svelte-check` 0 errors / 0 warnings |
-| ENG-007 | P3 | Split `i18n.ts` | TODO | 1,916 lines |
+| ENG-007 | P3 | Split `i18n.ts` | **DONE** | `src/lib/i18n/{vi,en,zh,index}.ts`; content identical (shell-sliced); 0/0 check, 150 tests, build, smoke 39/39, LOC-001..005 5/5 |
 | ENG-008 | P2 | Type normalized data boundary | TODO | 33 `any` in `data.ts` |
 | ENG-009 | P2 | Shared list-loader helper | TODO | 11 duplicated loaders |
 | ENG-010 | P2 | CSP hardening | DEFERRED | needs a dedicated reviewed batch + full QA |
 | ENG-011 | P3 | Commit hygiene with concurrent writers | IN PROGRESS | stage explicit paths only |
+| ENG-018 | P3 | Unit test for the bounded login limiter | **DONE** | `tests/admin-auth.test.mjs` (6/6 pass) |
 
 ## Change log
+
+### Batch 2 (2026-12-10)
+
+Changes:
+- **ENG-018** `tests/admin-auth.test.mjs`: added coverage for the bounded limiter
+  (oldest-window eviction at `maxEntries`, expired-window pruning before eviction).
+- **ENG-007** split `src/lib/i18n.ts` (1,916 lines) into `src/lib/i18n/{vi,en,zh,index}.ts`.
+  The dictionaries were shell-sliced from the original file (content identical, no retyping);
+  `index.ts` re-exports `Locale`, `TranslationKey`, `MESSAGE_LOCALES`, `messages`, `t`, `tf`,
+  `isLocale`. Internal relative imports now use `./i18n/index` because Node's ESM loader (used
+  by `node:test`) does not resolve directory imports, while Vite does.
+
+Tests run:
+- `npm run check` → 0 errors, 0 warnings
+- `npm test` → 150 tests · 149 pass · 0 fail · 1 skipped
+- `npm run build` → passed
+- `npm run test:e2e` → 39/39 smoke checks
+- targeted browser QA `LOC-001..LOC-005` → 5/5 passed
 
 ### Batch 1 (2026-12-10)
 
