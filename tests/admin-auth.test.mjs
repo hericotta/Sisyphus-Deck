@@ -69,3 +69,26 @@ test('login limiter blocks after the configured number of failures and resets', 
   limiter.reset('ip');
   assert.equal(limiter.isBlocked('ip'), false);
 });
+
+test('login limiter stays bounded and evicts the oldest windows', () => {
+  let now = 0;
+  const limiter = createLoginLimiter({ maxAttempts: 1, windowMs: 1000, maxEntries: 2, now: () => now });
+
+  limiter.fail('a');
+  limiter.fail('b');
+  assert.equal(limiter.isBlocked('a'), true);
+  assert.equal(limiter.isBlocked('b'), true);
+
+  // A third distinct key evicts the oldest entry instead of growing the map.
+  limiter.fail('c');
+  assert.equal(limiter.isBlocked('a'), false);
+  assert.equal(limiter.isBlocked('b'), true);
+  assert.equal(limiter.isBlocked('c'), true);
+
+  // Expired windows are pruned before any live entry is evicted.
+  now = 1001;
+  limiter.fail('d');
+  limiter.fail('e');
+  assert.equal(limiter.isBlocked('d'), true);
+  assert.equal(limiter.isBlocked('e'), true);
+});
