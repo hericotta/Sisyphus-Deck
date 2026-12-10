@@ -45,7 +45,7 @@ Branch: `localization/intelligence-20261210` (= `origin/main` @ `22f6d2d`) · Ba
 | ENG-005 | P3 | HSTS over HTTP only | **REJECTED** | Sending HSTS unconditionally is honored through HTTPS tunnels; gating on `event.url.protocol` would drop it in the real deployment (origin is HTTP behind the tunnel). Browsers ignore HSTS over HTTP. Keeping current behavior is safer. |
 | ENG-006 | P2 | Type-check server `.js` modules | **DONE** | `checkJs: true` + 13 real type errors fixed; `svelte-check` 0 errors / 0 warnings |
 | ENG-007 | P3 | Split `i18n.ts` | **DONE** | `src/lib/i18n/{vi,en,zh,index}.ts`; content identical (shell-sliced); 0/0 check, 150 tests, build, smoke 39/39, LOC-001..005 5/5 |
-| ENG-008 | P2 | Type normalized data boundary | TODO | 33 `any` in `data.ts` |
+| ENG-008 | P2 | Type normalized data boundary | **DONE** | `src/lib/types/normalized.ts` + typed accessors in `data.ts`; `svelte-check` 0/0, build, smoke 39/39 |
 | ENG-009 | P2 | Shared list-loader helper | TODO | 11 duplicated loaders |
 | ENG-010 | P2 | CSP hardening | **DONE** | SvelteKit `csp` config: `script-src 'self' 'nonce-…'`, self-only resources; QA on the CSP production build 124/122/0, 0 bugs |
 | ENG-011 | P3 | Commit hygiene with concurrent writers | IN PROGRESS | stage explicit paths only |
@@ -71,6 +71,32 @@ Crowdin ingestion and updating the Rust oracle, which is a separate approved tas
 were **not** weakened or ignored. No Rust source was modified.
 
 ## Change log
+
+### Batch 5 (2026-12-10)
+
+Changes:
+- **ENG-008** added `src/lib/types/normalized.ts` and wired it into `src/lib/server/data.ts`:
+  - `LocalizedValue` (zh/vi/en/key required, provenance fields optional),
+  - `Provenance` (sourceFile, sourceTable, originalId, row?),
+  - `NormalizedRecord<Id>` with `id`, `path`, `provenance` typed and
+    `[field: string]: any` for not-yet-typed fields (incremental, non-breaking),
+  - per-entity aliases (`Character`, `Tidemark`, `Skill`, `Equipment`, `Item` with
+    `Id = string`, `Enemy`, `Buff`, `Drop`, `Recipe`, `Stage`, `StoryEntry`),
+  - `SourceItem` (slug, no id) and `SearchDocument` (path/type required).
+  - The accessors now return these types; every entity's real id type was inspected first
+    (`items` is the only string-id table; `source-items` and `search-index` have no id).
+  - Only two type errors surfaced (`doc.type` optional) and both were resolved by making
+    `type` required, which the data confirms (2,573/2,573 docs have it).
+
+Tests run:
+- `npm run check` → 0 errors, 0 warnings
+- `npm run build` → passed; `npm run test:e2e` → 39/39 smoke checks
+- `npm test` → 150 tests, 147 pass, 2 fail, 1 skipped. Both failures are in
+  `tests/localization-intelligence-multilingual.test.mjs` (added by the concurrent localization
+  session) and are caused by that session's uncommitted `data/localization/candidates/vi/candidates.json`
+  edit in this worktree (it expects 6 corrections, the file currently has 23). The file imports only
+  Node builtins and references none of this mission's changed files. Excluding it, the rest of the
+  suite passes: **143 tests · 142 pass · 0 fail · 1 skipped**.
 
 ### Batch 4 (2026-12-10)
 

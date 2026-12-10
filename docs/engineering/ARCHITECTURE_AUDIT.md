@@ -12,8 +12,8 @@ Baseline at audit time: `svelte-check` **0 errors / 0 warnings**, `npm test` **1
 
 | # | Severity | Finding |
 |---|---|---|
-| A-1 | **P2** | Normalized data boundary is fully untyped: `src/lib/server/data.ts` returns `any` for all 16 entities (33 `: any` in one file). The generated read model has no TypeScript interfaces, so route loaders/components compile with zero shape safety. |
-| A-2 | **P2** | List-loader logic (haystack → filter → sort → paginate) is duplicated across **11** `+page.server.ts` files with per-route copies of `haystack()`. |
+| A-1 | **FIXED** | Normalized data boundary was fully untyped: `src/lib/server/data.ts` returned `any` for all 16 entities. Now `src/lib/types/normalized.ts` defines `LocalizedValue`, `Provenance`, `NormalizedRecord<Id>` and per-entity types wired into every accessor (unknown fields stay permissive for incremental typing). `svelte-check` 0/0, build and 39/39 smoke pass. |
+| A-2 | P2 | List-loader logic (haystack → filter → sort → paginate) is duplicated across **11** `+page.server.ts` files. The haystack normalization is now shared (`src/lib/search-text.ts`, ENG-019); the remaining filter/sort/paginate skeleton differs per route and a full abstraction was judged unjustified without repeated defects (deferred, see `REFACTORING_PLAN.md` ENG-009). |
 | A-3 | **P2** | Three security-sensitive server modules are `.js` with `checkJs: false`, so they are **not type-checked**: `admin-auth.js`, `import-analysis.js`, `rust-operations.js`. |
 | A-4 | **P3** | `src/lib/i18n.ts` is a 1,916-line / 88 KB monolith holding three full dictionaries. |
 | A-5 | **P3** | `languageOptions()` rebuilds its array on every call; `hooks.server.ts` calls `isAvailableLocale()` per request. Negligible today, trivially memoizable. |
