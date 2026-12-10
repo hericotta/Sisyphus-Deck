@@ -1,4 +1,4 @@
-import type { TranslationKey } from './i18n';
+import type { TranslationKey } from './i18n/index';
 
 export type NavItem = {
   key: TranslationKey;

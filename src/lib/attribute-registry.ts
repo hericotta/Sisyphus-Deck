@@ -1,4 +1,4 @@
-import { t, type Locale, type TranslationKey } from './i18n';
+import { t, type Locale, type TranslationKey } from './i18n/index';
 import { formatTypedValue, type ValueUnit } from './format';
 
 /**

@@ -1,4 +1,4 @@
-import { t, type Locale, type TranslationKey } from './i18n';
+import { t, type Locale, type TranslationKey } from './i18n/index';
 
 /**
  * Verified presentation mapping for coded values shown in the UI. Raw ids

@@ -1,4 +1,4 @@
-import { t, type Locale } from './i18n';
+import { t, type Locale } from './i18n/index';
 
 export type Localized = {
   key?: string | null;
