@@ -72,6 +72,20 @@ were **not** weakened or ignored. No Rust source was modified.
 
 ## Change log
 
+### Batch 6 (2026-12-10)
+
+Changes:
+- Added QA case **PERF-002** (`qa/src/functional/performance.mjs`): the home document's
+  `decodedBodySize` must stay under 250 KB. Production is ~48 KB and dev ~135 KB; the pre-fix
+  home was ~917 KB, so the budget discriminates. Regenerated `qa/TEST_CASES.md`
+  (105 cases, 12 suites) and removed the stale hardcoded case count from `qa/README.md`.
+- Added `tests/search-text.test.mjs` covering the shared haystack helper (joins, lowercases,
+  drops falsy values).
+
+Tests run:
+- `node --test tests/search-text.test.mjs` → 1/1 pass
+- `node run-qa.mjs --ids=PERF-002` (dev server) → 1/1 pass
+
 ### Batch 5 (2026-12-10)
 
 Changes:
