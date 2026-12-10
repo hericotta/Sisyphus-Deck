@@ -62,7 +62,12 @@ function shortFor(code: string, explicit?: string): string {
   return code.split('-')[0].toUpperCase();
 }
 
+// The registry is static for a given build, so derive the option list once.
+// Callers must treat the returned array as read-only.
+let cachedOptions: LanguageOption[] | null = null;
+
 export function languageOptions(): LanguageOption[] {
+  if (cachedOptions) return cachedOptions;
   const source = data.project.sourceLanguage;
   const options: LanguageOption[] = data.project.targetLanguages.map((entry) => ({
     code: entry.websiteLocale,
@@ -92,6 +97,7 @@ export function languageOptions(): LanguageOption[] {
     ready: true,
     selectable: true
   });
+  cachedOptions = options;
   return options;
 }
 

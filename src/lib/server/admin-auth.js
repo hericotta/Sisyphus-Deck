@@ -157,12 +157,14 @@ export function isAuthConfigured({ passwordHash, secret }) {
  * between server instances; a persistent store is required for multi-instance
  * deployments.
  *
- * @param {{ maxAttempts?: number; windowMs?: number; now?: () => number }} [options]
+ * @param {{ maxAttempts?: number; windowMs?: number; maxEntries?: number; now?: () => number }} [options]
  */
 export function createLoginLimiter(options = {}) {
   const maxAttempts = options.maxAttempts ?? 5;
   const windowMs = options.windowMs ?? 15 * 60 * 1000;
   const now = options.now ?? Date.now;
+  /** Hard cap so a spray of distinct client addresses cannot grow the map without bound. */
+  const maxEntries = options.maxEntries ?? 10_000;
   /** @type {Map<string, { count: number; resetAt: number }>} */
   const attempts = new Map();
 
@@ -200,8 +202,23 @@ export function createLoginLimiter(options = {}) {
      */
     fail(key) {
       const entry = current(key);
-      if (entry) entry.count += 1;
-      else attempts.set(key, { count: 1, resetAt: now() + windowMs });
+      if (entry) {
+        entry.count += 1;
+        return;
+      }
+      if (attempts.size >= maxEntries) {
+        const nowMs = now();
+        for (const [existing, value] of attempts) {
+          if (value.resetAt <= nowMs) attempts.delete(existing);
+        }
+        // Map preserves insertion order: evict the oldest windows first.
+        while (attempts.size >= maxEntries) {
+          const oldest = attempts.keys().next().value;
+          if (oldest === undefined) break;
+          attempts.delete(oldest);
+        }
+      }
+      attempts.set(key, { count: 1, resetAt: now() + windowMs });
     },
     /**
      * @param {string} key

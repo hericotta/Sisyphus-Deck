@@ -175,8 +175,11 @@ export function analyzeZip(buffer) {
   /** @type {Array<{ name: string; compressedSize: number; originalSize: number; status: string }>} */
   const entryList = [];
   const seenNames = new Set();
+  /** @type {string[]} */
   const unsafePaths = [];
+  /** @type {string[]} */
   const duplicateEntries = [];
+  /** @type {Array<{ name: string; bytes: number }>} */
   const oversizedEntries = [];
   let totalUncompressed = 0;
   let jsonEntries = 0;

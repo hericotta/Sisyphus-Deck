@@ -102,7 +102,8 @@ export async function runRustOperation(operation, options = {}) {
  * }} options
  */
 async function invokeRust(operation, options) {
-  const operationArgs = RUST_OPERATIONS[operation];
+  const operationArgs =
+    /** @type {Record<string, string[]>} */ (RUST_OPERATIONS)[operation];
   if (!operationArgs) {
     throw new RustOperationError(
       'RUST_UNKNOWN_OPERATION',
@@ -168,7 +169,7 @@ async function invokeRust(operation, options) {
   } catch (error) {
     throw new RustOperationError(
       'RUST_INVALID_JSON',
-      `Rust operation did not emit valid JSON: ${error.message}`,
+      `Rust operation did not emit valid JSON: ${error instanceof Error ? error.message : String(error)}`,
       { operation, stderr: result.stderr.slice(0, 4000) }
     );
   }
@@ -234,7 +235,12 @@ export function validateEnvelope(envelope, operation) {
   if (typeof value.status !== 'string' || !STATUSES.has(value.status)) {
     return `Invalid status: ${String(value.status)}`;
   }
-  if (!Number.isInteger(value.exitCode) || value.exitCode < 0 || value.exitCode > 255) {
+  if (
+    typeof value.exitCode !== 'number' ||
+    !Number.isInteger(value.exitCode) ||
+    value.exitCode < 0 ||
+    value.exitCode > 255
+  ) {
     return 'exitCode must be an integer from 0 to 255';
   }
   for (const field of ['startedAt', 'finishedAt']) {
@@ -250,7 +256,9 @@ export function validateEnvelope(envelope, operation) {
   if (!value.summary || typeof value.summary !== 'object' || Array.isArray(value.summary)) {
     return 'summary must be an object';
   }
-  for (const [index, issue] of value.errors.entries()) {
+  const errors = Array.isArray(value.errors) ? value.errors : [];
+  const warnings = Array.isArray(value.warnings) ? value.warnings : [];
+  for (const [index, issue] of errors.entries()) {
     if (
       !issue ||
       typeof issue !== 'object' ||
@@ -260,7 +268,7 @@ export function validateEnvelope(envelope, operation) {
       return `errors[${index}] must have string code and message`;
     }
   }
-  for (const [index, issue] of value.warnings.entries()) {
+  for (const [index, issue] of warnings.entries()) {
     if (
       !issue ||
       typeof issue !== 'object' ||
