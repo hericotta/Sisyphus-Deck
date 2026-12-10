@@ -47,6 +47,18 @@ The 2 skipped QA cases are `ADM-002`/`ADM-003` because admin auth is not configu
 | Visual QA (after intentional colour-token change, baselines regenerated + reviewed) | **20/20** | PASS |
 | Full local QA (final run) | **124 tests · 122 pass · 0 fail · 2 skipped · 0 blocked · 0 bugs** | PASS |
 
+Run scope by batch (all against the Vite dev server unless noted):
+- **Batch 1** (home payload, contrast, tokens, checkJs, limiter, memoization): full QA 124 tests
+  (40 pages discovered, 0 anomalies) + visual 20/20 after the intentional baseline refresh.
+- **Batch 2** (`i18n.ts` split, limiter test): targeted locale QA `LOC-001..005` → 5/5, plus
+  `svelte-check` 0/0, 150 unit tests, build and 39/39 production smoke.
+- **Batch 3** (shared haystack helper): `svelte-check` 0/0, 150 unit tests, build and 39/39
+  production smoke (the smoke test renders every list route through the changed loaders).
+
+The Rust toolchain (not in the runtime path) was also compiled and tested:
+**25/26 unit and 14/16 contract tests pass**; the three failures are pre-existing drift documented
+in `ENGINEERING_PROGRESS.md` (stale localization counts, never-committed asset manifest).
+
 Notes:
 - The test count grew from 142 to 149 because another session committed localization work
   (`90abf0c`) in this worktree during the mission; both runs were green.
