@@ -8,7 +8,7 @@ Evidence-based, mostly read-only QA harness for the Sisyphus-Deck / Scarlet Tide
 
 - [QA_RULES.md](QA_RULES.md) — safety contract, forbidden actions, severity, status semantics.
 - [TEST_PLAN.md](TEST_PLAN.md) — scope, strategy, coverage matrix, risks.
-- [TEST_CASES.md](TEST_CASES.md) — generated catalog of all 59 static cases.
+- [TEST_CASES.md](TEST_CASES.md) — generated catalog of all static cases.
 - [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) — triage, fix and regression handoff for coding agents.
 
 ## What is included
