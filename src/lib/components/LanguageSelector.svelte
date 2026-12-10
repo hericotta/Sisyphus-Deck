@@ -125,7 +125,7 @@
             role="option"
             aria-selected={isCurrent}
             class="flex items-center gap-2 px-3 py-2 text-[12px] transition {isCurrent
-              ? 'bg-ember-500/10 text-ember-200'
+              ? 'bg-ember-500/10 text-ember-300'
               : 'text-ink-300 hover:bg-ink-800 hover:text-ink-100'}"
             onclick={() => (open = false)}
           >

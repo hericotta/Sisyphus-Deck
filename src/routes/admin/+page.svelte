@@ -66,7 +66,7 @@
   {/if}
 </PageHeader>
 
-<div class="mb-4 rounded-lg border border-ember-500/35 bg-ember-500/5 p-3 text-[12px] leading-5 text-ember-200">
+<div class="mb-4 rounded-lg border border-ember-500/35 bg-ember-500/5 p-3 text-[12px] leading-5 text-ember-300">
   <div class="flex items-start gap-2">
     <Icon name="lock" size={15} />
     <div>
@@ -279,7 +279,7 @@
             {:else if form.zipError === 'auth-required'}{t(locale, 'admin.authRequired')}
             {:else}{form.zipError}{/if}
           </p>
-          {#if form.zipMessage}<p class="mt-1 break-all font-mono text-[10px] text-ember-200/80">{form.zipMessage}</p>{/if}
+          {#if form.zipMessage}<p class="mt-1 break-all font-mono text-[10px] text-ember-300/80">{form.zipMessage}</p>{/if}
         </div>
       {:else if form?.zip}
         <div class="mt-3 space-y-2 rounded border border-jade-500/30 bg-jade-500/5 p-2.5 text-[11px] text-ink-300">
@@ -301,7 +301,7 @@
             <p class="text-[10px] text-ember-300">{t(locale, 'admin.zipOversized')}: {form.zip.oversizedEntries.map((entry: any) => `${entry.name} (${formatBytes(entry.bytes)})`).join(', ')}</p>
           {/if}
           {#if form.zip.errors.length}
-            <div class="rounded border border-ember-500/30 bg-ember-500/5 p-2 text-[10px] text-ember-200">
+            <div class="rounded border border-ember-500/30 bg-ember-500/5 p-2 text-[10px] text-ember-300">
               <p class="font-medium">{t(locale, 'admin.zipParseErrors')}</p>
               <ul class="mt-1 space-y-0.5">
                 {#each form.zip.errors as error}

@@ -18,7 +18,7 @@
 <div class="mx-auto max-w-md">
   {#if !data.configured}
     <section class="panel p-4">
-      <div class="flex items-start gap-2 rounded border border-gold-500/30 bg-gold-500/5 p-2.5 text-[12px] leading-5 text-gold-200">
+      <div class="flex items-start gap-2 rounded border border-gold-500/30 bg-gold-500/5 p-2.5 text-[12px] leading-5 text-gold-300">
         <Icon name="alert" size={15} className="mt-0.5 shrink-0" />
         <span>{t(locale, 'admin.loginNotConfigured')}</span>
       </div>

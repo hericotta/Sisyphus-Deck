@@ -36,7 +36,7 @@ Derived from the official ZeroERA HTML snapshot and cross-checked against `src/a
 | Group | Tokens |
 | --- | --- |
 | Ink surfaces | `ink-950 #0D0F14`, `ink-900 #1B1B1D`, `ink-850 #202126`, `ink-800 #26262A`, `ink-700 #34343A`, `ink-600 #4A4A50` |
-| Ink text | `ink-500 #6C6965`, `ink-400 #8C8985`, `ink-300 #A9A6A2`, `ink-200 #D4D4D4`, `ink-100 #F6ECE3` |
+| Ink text | `ink-500 #86837F`, `ink-400 #8C8985`, `ink-300 #A9A6A2`, `ink-200 #D4D4D4`, `ink-100 #F6ECE3` |
 | Ember | `ember-500 #C41D3B`, `ember-400 #E2334F`, `ember-300 #FF5A74`, `ember-600 #8F142B` |
 | Supporting | `gold-500 #D4D4D4`, `gold-400 #F6ECE3`, `gold-300 #FFFFFF`, `jade-500 #6F8F83`, `jade-400 #8FB3A5`, `sky-500 #6F8496`, `violet-500 #8B819A` |
 | ZeroERA aliases | `zr-bg-dark`, `zr-bg-primary`, `zr-bg-light`, `zr-accent`, `zr-accent-bright`, `zr-accent-deep`, `zr-text-light`, `zr-text-white`, `zr-text-dark`, `zr-text-muted`, `zr-border-light` |
@@ -271,3 +271,5 @@ Rules:
 | 2026-12-09 | Added semantic presentation contract (attribute/enum registries, permille→percent, locale birthdays) | UX-020 global presentation audit |
 | 2026-12-09 | Localization resolver never renders internal keys; ordinary copy must not name source tables/fields; raw browser explicitly labelled advanced inspection | UX-021 human-centered presentation pipeline |
 | 2026-12-10 | Sidebar footer shows localized data-updated timestamp from `meta.generatedAt` (hidden when invalid) | UX-013 data freshness |
+| 2026-12-10 | `ink-500` lightened `#6C6965 → #86837F` (3.15:1 → 4.56:1 on `ink-900`, AA); `.kicker` moved to `ember-300` (4.40:1 → 6.36:1) | WCAG AA contrast audit |
+| 2026-12-10 | Removed undefined tokens `gold-200`/`ember-200` (no CSS was emitted for them); mobile drawer close target is now 44×44 | Token audit + touch-target rule |

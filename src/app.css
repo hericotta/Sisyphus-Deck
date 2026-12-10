@@ -14,7 +14,7 @@
   --color-ink-800: #26262a;
   --color-ink-700: #34343a;
   --color-ink-600: #4a4a50;
-  --color-ink-500: #6c6965;
+  --color-ink-500: #86837f;
   --color-ink-400: #8c8985;
   --color-ink-300: #a9a6a2;
   --color-ink-200: #d4d4d4;
@@ -170,7 +170,7 @@
   }
 
   .kicker {
-    @apply text-[10px] font-semibold uppercase tracking-[0.22em] text-ember-400;
+    @apply text-[10px] font-semibold uppercase tracking-[0.22em] text-ember-300;
   }
 
   .muted {

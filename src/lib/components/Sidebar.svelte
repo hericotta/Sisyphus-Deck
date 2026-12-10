@@ -66,7 +66,7 @@
         </span>
       {/if}
     </a>
-    <button class="ml-auto rounded p-1.5 text-ink-400 hover:bg-ink-800 hover:text-ink-100 lg:hidden" onclick={onclose} aria-label={t(locale, 'nav.close')}>
+    <button class="ml-auto inline-grid h-11 w-11 place-items-center rounded text-ink-400 hover:bg-ink-800 hover:text-ink-100 lg:hidden" onclick={onclose} aria-label={t(locale, 'nav.close')}>
       <Icon name="x" size={18} />
     </button>
   </div>
@@ -111,7 +111,7 @@
             title={collapsed ? t(locale, item.key) : undefined}
             aria-current={active(item.href) ? 'page' : undefined}
             class="group flex items-center gap-3 rounded-md px-2.5 py-2 text-[13px] font-medium transition {active(item.href)
-              ? 'bg-gold-500/10 text-gold-200'
+              ? 'bg-gold-500/10 text-gold-300'
               : 'text-ink-300 hover:bg-ink-800/80 hover:text-white'} {collapsed ? 'justify-center' : ''}"
           >
             <Icon name={item.icon} size={17} />
@@ -142,7 +142,7 @@
       </div>
     {/if}
     <button
-      class="hidden w-full items-center gap-2 rounded-md px-2.5 py-2 text-[12px] text-ink-400 hover:bg-ink-800 hover:text-ink-100 lg:flex {collapsed ? 'justify-center' : ''}"
+      class="hidden min-h-11 w-full items-center gap-2 rounded-md px-2.5 py-2 text-[12px] text-ink-400 hover:bg-ink-800 hover:text-ink-100 lg:flex {collapsed ? 'justify-center' : ''}"
       onclick={ontoggle}
       title={collapsed ? t(locale, 'nav.expand') : t(locale, 'nav.collapse')}
     >
