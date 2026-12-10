@@ -90,6 +90,20 @@
     broken = { ...broken, [src]: true };
   }
 
+  let imageEl = $state<HTMLImageElement | undefined>();
+
+  // Client-side error listener instead of an inline `onerror` attribute
+  // (blocked by the Content-Security-Policy). A pre-hydration failure is
+  // detected from the element state.
+  $effect(() => {
+    const el = imageEl;
+    if (!el) return;
+    const onError = () => handleImageError();
+    el.addEventListener('error', onError);
+    if (el.complete && el.naturalWidth === 0) handleImageError();
+    return () => el.removeEventListener('error', onError);
+  });
+
   function handleImageError() {
     if (!liveSrc) return;
     if (resolution?.source === 'r2' && !remoteFailed[liveSrc]) {
@@ -103,6 +117,7 @@
 <figure class="relative overflow-hidden rounded-xl border border-ink-700/70 bg-ink-950/60 shadow-inner {className}">
   {#if liveSrc}
     <img
+      bind:this={imageEl}
       src={imageSrc}
       alt={title}
       {loading}
@@ -110,7 +125,6 @@
       decoding="async"
       draggable="false"
       class="h-full w-full {fit === 'contain' ? 'object-contain object-center' : 'object-cover object-top'}"
-      onerror={handleImageError}
     />
   {:else}
     <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-ember-500/15 via-ink-900 to-ink-950 p-3">

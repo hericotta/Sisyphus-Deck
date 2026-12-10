@@ -25,10 +25,8 @@ export const handle: Handle = async ({ event, resolve }) => {
   response.headers.set('x-frame-options', 'DENY');
   response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
   response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
-  response.headers.set(
-    'content-security-policy',
-    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
-  );
+  // Content-Security-Policy is emitted by SvelteKit from the `csp` option in
+  // vite.config.ts (it owns the inline-script hashes/nonces).
   response.headers.set('strict-transport-security', 'max-age=31536000');
 
   const contentType = response.headers.get('content-type') ?? '';

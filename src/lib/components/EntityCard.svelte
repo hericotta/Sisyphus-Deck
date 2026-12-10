@@ -46,6 +46,19 @@
   );
 
   let broken = $state(false);
+  let imageEl = $state<HTMLImageElement | undefined>();
+
+  // Attach the error listener on the client instead of an inline `onerror`
+  // attribute, which a Content-Security-Policy blocks. An image that failed
+  // before hydration never fires again, so check its state once too.
+  $effect(() => {
+    const el = imageEl;
+    if (!el) return;
+    const onError = () => (broken = true);
+    el.addEventListener('error', onError);
+    if (el.complete && el.naturalWidth === 0) broken = true;
+    return () => el.removeEventListener('error', onError);
+  });
   let resolvedImage = $derived(
     imageSrc && !broken
       ? resolveAssetUrl({
@@ -73,6 +86,7 @@
   <div class="zr-card-media relative {aspectClass} overflow-hidden border-b border-ink-800/80 bg-ink-950/75">
     {#if showImage}
       <img
+        bind:this={imageEl}
         src={resolvedImage ?? ''}
         alt={imageAlt || title}
         loading="lazy"
@@ -82,7 +96,6 @@
           : imagePosition === 'bottom'
             ? 'object-bottom'
             : 'object-center'}"
-        onerror={() => (broken = true)}
       />
     {:else}
       <EntityPlaceholder {category} label={title} className="h-full w-full rounded-none border-0" />
