@@ -192,24 +192,28 @@ Concurrency note: another session committed `90abf0c` on this branch during the 
 | Area | Completion | Evidence |
 |---|---:|---|
 | Source inspection | 100% | 609 tracked files classified; every `src/**` file enumerated; key modules read in full (`SOURCE_CODE_INVENTORY.md`) |
-| Architecture review | 100% | `ARCHITECTURE_AUDIT.md` (10 findings, all evidence-backed) |
+| Architecture review | 100% | `ARCHITECTURE_AUDIT.md` (10 findings, all evidence-backed; A-1/A-5/A-6/A-9/A-10 addressed or decided) |
 | UI/UX review | 100% | `UI_UX_AUDIT.md`; 124 browser tests, 20 visual baselines, 40-page discovery, measured contrast |
 | Performance review | 100% | `PERFORMANCE_AUDIT.md`; build/bundle/route measurements before and after |
-| Security review | 100% | `SECURITY_OPERATIONS_AUDIT.md`; auth, headers, secrets, deps, ops inspected; `npm audit` 0 |
-| Refactoring | **~50%** | Batch 1 done (ENG-001/002/003/004/006; ENG-005 rejected with rationale). ENG-007/008/009/010 deferred with documented scope in `REFACTORING_PLAN.md`. |
-| Automated QA | 100% of the existing harness | QA, visual, smoke (39), auth (9), unit (149), data validation all executed |
-| Regression testing | 100% | Final QA 124/122/0, visual 20/20, smoke 39/39, auth 9/9, unit 148/0 |
+| Security review | 100% | `SECURITY_OPERATIONS_AUDIT.md`; auth, headers, CSP, secrets, deps, ops inspected; `npm audit` 0 |
+| Refactoring | **~85%** | ENG-001/002/003/004/006/007/008/010/018/019 implemented and committed; ENG-005 rejected with rationale; ENG-009 deferred as unjustified abstraction; ENG-012..017 stay blocked/deferred in `REFACTORING_PLAN.md` |
+| Automated QA | 100% of the existing harness | QA, visual, smoke (39), auth (9), unit, data validation all executed |
+| Regression testing | 100% | CSP build QA 124/122/0 (0 bugs); visual 20/20; smoke 39/39; auth 9/9; unit suite green except one file owned by the concurrent localization session |
 
 Verified facts:
-- Build succeeds (`npm run build`, exit 0).
-- Type check 0 errors / 0 warnings with `checkJs: true`.
+- Build succeeds (`npm run build`, exit 0) and the adapter-node server serves every route.
+- Type check 0 errors / 0 warnings with `checkJs: true` and a typed data boundary.
 - Home payload reduced 94.7% with no rendered-output change.
+- Nonce-based CSP enforced in production; two blocked inline handlers it exposed were fixed; dev unaffected.
 - Localization and data integrity preserved: `data:validate` passed with the same 2 known warnings;
-  all VI/EN counts unchanged after the rebuild (deterministic output).
-- No regression in any suite; no test disabled or weakened.
+  the rebuild is byte-identical (deterministic).
+- No regression in any suite this mission owns; no test was disabled or weakened.
 
-Not claimed: cross-browser parity, Core Web Vitals, admin CRUD, production deployment writes.
-These remain blocked by the environment or by authorisation, exactly as documented.
+Known external/test issues honestly recorded:
+- `tests/localization-intelligence-multilingual.test.mjs` currently fails because the concurrent
+  localization session has uncommitted candidate data in this worktree (not related to this mission).
+- Rust: 25/26 unit and 14/16 contract tests pass; three pre-existing drifts documented above.
+- Not claimed: cross-browser parity, Core Web Vitals, admin CRUD, production deployment writes.
 
 Generated but intentionally untracked: `docs/asset-manifest.json` and
 `docs/asset-validation-report.json` (contain machine-specific absolute paths; regenerable with
