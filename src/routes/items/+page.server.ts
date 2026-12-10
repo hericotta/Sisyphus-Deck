@@ -1,15 +1,21 @@
 import type { PageServerLoad } from './$types';
 import { getItems, getSourceItems } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
+import { searchText } from '#lib/search-text';
 
 function itemHaystack(item: any): string {
-  return [item.id, item.type, item.name?.zh, item.name?.vi, item.description?.zh].filter(Boolean).join(' ').toLowerCase();
+  return searchText([item.id, item.type, item.name?.zh, item.name?.vi, item.description?.zh]);
 }
 function sourceHaystack(item: any): string {
-  return [item.sourceId, item.sourceTable, item.name, item.names?.zh, item.names?.vi, item.description?.zh, item.comment]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase();
+  return searchText([
+    item.sourceId,
+    item.sourceTable,
+    item.name,
+    item.names?.zh,
+    item.names?.vi,
+    item.description?.zh,
+    item.comment
+  ]);
 }
 
 export const load: PageServerLoad = ({ url }) => {
