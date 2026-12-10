@@ -47,7 +47,7 @@ Branch: `localization/intelligence-20261210` (= `origin/main` @ `22f6d2d`) · Ba
 | ENG-007 | P3 | Split `i18n.ts` | **DONE** | `src/lib/i18n/{vi,en,zh,index}.ts`; content identical (shell-sliced); 0/0 check, 150 tests, build, smoke 39/39, LOC-001..005 5/5 |
 | ENG-008 | P2 | Type normalized data boundary | TODO | 33 `any` in `data.ts` |
 | ENG-009 | P2 | Shared list-loader helper | TODO | 11 duplicated loaders |
-| ENG-010 | P2 | CSP hardening | DEFERRED | needs a dedicated reviewed batch + full QA |
+| ENG-010 | P2 | CSP hardening | **DONE** | SvelteKit `csp` config: `script-src 'self' 'nonce-…'`, self-only resources; QA on the CSP production build 124/122/0, 0 bugs |
 | ENG-011 | P3 | Commit hygiene with concurrent writers | IN PROGRESS | stage explicit paths only |
 | ENG-018 | P3 | Unit test for the bounded login limiter | **DONE** | `tests/admin-auth.test.mjs` (6/6 pass) |
 | ENG-019 | P2 | Deduplicate search-haystack normalization | **DONE** | shared `src/lib/search-text.ts`; 10 route loaders migrated; check 0/0, 150 tests, build, smoke 39/39 |
@@ -71,6 +71,27 @@ Crowdin ingestion and updating the Rust oracle, which is a separate approved tas
 were **not** weakened or ignored. No Rust source was modified.
 
 ## Change log
+
+### Batch 4 (2026-12-10)
+
+Changes:
+- **ENG-010 CSP hardening**: added `csp` to the SvelteKit plugin options in `vite.config.ts`
+  (`mode: 'auto'`): `default-src 'self'`, `script-src` managed by SvelteKit with a per-request
+  nonce, `style-src 'self' 'unsafe-inline'` (three dynamic inline style attributes remain),
+  `img-src/font-src/connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`,
+  `form-action 'self'`, `frame-ancestors 'none'`. Removed the duplicate hand-written CSP from
+  `hooks.server.ts`.
+- CSP exposed two real defects: Svelte SSR emits inline `onerror="this.__e=event"` for image
+  error handlers, which CSP blocks. `SplashArt.svelte` and `EntityCard.svelte` now attach the
+  listener client-side in `$effect` and detect pre-hydration failures via
+  `complete && naturalWidth === 0`.
+
+Tests run (against the production adapter-node build with CSP, port 3011):
+- `npm run check` → 0 errors, 0 warnings
+- `npm run build` → passed
+- Full browser QA → **124 tests · 122 pass · 0 fail · 2 skipped · 0 bugs** (PASS).
+  The pre-fix run had 1 potential P3 console-error bug on `/tide-scars/300101`, now resolved.
+- Dev server verified free of the CSP header (HMR unaffected).
 
 ### Batch 3 (2026-12-10)
 

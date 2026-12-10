@@ -54,6 +54,10 @@ Run scope by batch (all against the Vite dev server unless noted):
   `svelte-check` 0/0, 150 unit tests, build and 39/39 production smoke.
 - **Batch 3** (shared haystack helper): `svelte-check` 0/0, 150 unit tests, build and 39/39
   production smoke (the smoke test renders every list route through the changed loaders).
+- **Batch 4** (CSP hardening): full browser QA against the **CSP-enabled production build** →
+  124 tests · 122 pass · 0 fail · 2 skipped · **0 bugs**. The first CSP run surfaced 1 potential
+  P3 console error (blocked inline `onerror`); after moving the two image error handlers
+  client-side, the rerun reported 0 potential bugs.
 
 The Rust toolchain (not in the runtime path) was also compiled and tested:
 **25/26 unit and 14/16 contract tests pass**; the three failures are pre-existing drift documented

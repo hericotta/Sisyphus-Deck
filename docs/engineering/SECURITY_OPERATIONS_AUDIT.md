@@ -8,7 +8,7 @@ Generated: 2026-12-10 · Read-only inspection. No secret value is reproduced her
 
 | # | Severity | Finding |
 |---|---|---|
-| S-1 | **P2** | CSP is minimal: only `frame-ancestors 'none'; base-uri 'self'; object-src 'none'`. No `default-src`/`script-src`/`img-src`. Mitigated by the absence of `{@html}` and any user-generated HTML rendering. |
+| S-1 | **FIXED** | CSP was minimal (only `frame-ancestors`, `base-uri`, `object-src`). Now emitted by SvelteKit from `csp` in `vite.config.ts`: `default-src 'self'`, `script-src 'self' 'nonce-…'` (per-request nonce), `style-src 'self' 'unsafe-inline'` (3 dynamic inline style attributes remain), `img-src/font-src/connect-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`. Enabling it exposed two Svelte SSR inline `onerror` handlers (`SplashArt`, `EntityCard`) that CSP blocked; both now attach their error listener client-side. |
 | S-2 | **P2** | Admin sessions are stateless HMAC tokens: no server-side revocation, no roles, single identity. Logout only clears the cookie; a copied cookie stays valid for its 8 h TTL. (Documented project limitation.) |
 | S-3 | **P3** | Login throttle is in-process memory: resets on restart, not shared across instances, and its map is not pruned. |
 | S-4 | **P3** | `strict-transport-security` is sent on plain-HTTP responses too (browsers ignore it over HTTP). |
@@ -95,12 +95,15 @@ Vite 8.4, TypeScript 6.0, Tailwind 4.3).
 
 ## 7. Prioritized recommendations
 
-1. **S-1**: move CSP into SvelteKit's `csp` configuration (hashes/nonces for inline scripts), then
-   verify with the QA suite. High care required.
+1. ~~**S-1**: move CSP into SvelteKit's `csp` configuration~~ — **done**: strict nonce-based
+   `script-src`, self-only resource directives, verified with a full browser QA run on the
+   production build.
 2. **S-2**: if the admin panel is ever exposed beyond localhost, add a server-side session store
    with revocation (also fixes S-3) and role support.
-3. **S-3**: bound/prune the limiter map (small, safe).
-4. **S-4**: emit HSTS only over HTTPS (tiny).
+3. **S-3**: bound/prune the limiter map (done in the refactor batch: capped at 10,000 entries with
+   expiry pruning and oldest-window eviction).
+4. **S-4**: emit HSTS only over HTTPS (rejected: behind the HTTPS tunnel the origin sees HTTP, so
+   gating would drop HSTS in the real deployment; browsers ignore HSTS over plain HTTP anyway).
 5. **S-5**: review/remove the Jekyll Pages workflow if it is not part of the intended hosting model.
 
 ---
