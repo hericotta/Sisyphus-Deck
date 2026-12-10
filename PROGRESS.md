@@ -795,3 +795,21 @@ Recommended next phase:
 4. Expand Vietnamese coverage only from human-reviewed sources, never by silent machine translation.
 5. Add browser-level end-to-end tests for locale switching, filters, pagination, and search.
 6. Complete manual browser QA (animation playback, reduced motion, navigation/refresh, console errors, mobile performance) and, after deployment approval, verify production headers, MIME types, ETag behavior, and splash caching.
+
+## Status reconciliation (2026-12-10)
+
+This log stops at Rust Phase 11, but the project continued. The following is current as of
+2026-12-10 on `origin/main` (checked in the `zeroera-ux021` worktree):
+
+- Test suite is now **149 `node:test` tests** (148 pass, 0 fail, 1 skipped by default), not 34–41.
+  `svelte-check` is 0 errors / 0 warnings.
+- Localization: **10,237 / 10,396** TextMap keys have Vietnamese (Crowdin 1,172 · secondary 669 ·
+  exact reuse 209 · legacy TextMap 8,187). The legacy layer supplies most of the corpus.
+- UX-013 (data freshness), UX-020 (semantic presentation), UX-021 (human-centered presentation),
+  global shell search (UX-012), character section tabs, shared detail headers and domain
+  portability were delivered after this log's last entry. See
+  `docs/ui-ux/improvement-backlog.md`, `docs/localization/` and `docs/DOMAIN_PORTABILITY.md`.
+- The autonomous Playwright QA harness lives in `qa/` (`qa/README.md`); a full local run in this
+  checkout executed 124 tests with 0 failures and 40 discovered pages with 0 anomalies.
+- The `origin` remote is configured and `main` tracks it.
+- Full engineering audit and recovery notes: `docs/engineering/`.

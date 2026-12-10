@@ -1,0 +1,117 @@
+# ZeroERA — Engineering Progress (persistent checkpoint)
+
+Mission: full source audit, recovery and system-wide optimization.
+Started: 2026-12-10 · Workspace: `~/worktrees/zeroera-ux021` ·
+Branch: `localization/intelligence-20261210` (= `origin/main` @ `22f6d2d`) · Base commit `22f6d2d`.
+
+> Resume rule: if the session is interrupted, continue from the last `DONE` item; do not repeat
+> completed work. `IN PROGRESS` items must be re-verified before resuming.
+
+## Baseline (verified 2026-12-10, before any change)
+
+| Check | Result |
+|---|---|
+| `npm test` | 142 tests · 141 pass · 0 fail · 1 skipped |
+| `npm run check` | 0 errors · 0 warnings |
+| `npm run data:validate` | passed · 2 known warnings |
+| `npm run build` | passed · 40 s wall (Vite 7.07 s) |
+| Full local QA (`qa` suite=all, no production) | 124 tests · 122 pass · 0 fail · 2 skipped · 0 bugs |
+| Visual QA | 20/20 baselines matched |
+| `npm audit` | 0 vulnerabilities |
+
+## Audit deliverables
+
+| Document | Status |
+|---|---|
+| `PROJECT_RECOVERY_REPORT.md` | DONE |
+| `SOURCE_CODE_INVENTORY.md` | DONE |
+| `ARCHITECTURE_AUDIT.md` | DONE |
+| `DATA_ARCHITECTURE_AUDIT.md` | DONE |
+| `UI_UX_AUDIT.md` | DONE |
+| `PERFORMANCE_AUDIT.md` | DONE |
+| `SECURITY_OPERATIONS_AUDIT.md` | DONE |
+| `REFACTORING_PLAN.md` | DONE |
+| `QA_REGRESSION_REPORT.md` | pending final run |
+| `ENGINEERING_PROGRESS.md` | this file |
+
+## Task board
+
+| ID | Pri | Task | Status | Evidence |
+|---|---|---|---|---|
+| ENG-001 | P1 | Trim unused home-route payload | **DONE** (QA re-run pending) | home HTML 917,199 → 48,330 B (−94.7%), TTFB 1.14 s → 0.30 s cold |
+| ENG-002 | P3 | Fix undefined Tailwind tokens (gold-200/ember-200) | **DONE** (visual re-check pending) | 0 occurrences remain; mapped to gold-300/ember-300 |
+| ENG-003 | P3 | Memoize `languageOptions()` | **DONE** | no caller mutates the result; `npm test` green |
+| ENG-004 | P3 | Bound login-limiter map | **DONE** | `maxEntries` cap (10,000) + expiry prune + oldest eviction; admin-auth tests green |
+| ENG-005 | P3 | HSTS over HTTP only | **REJECTED** | Sending HSTS unconditionally is honored through HTTPS tunnels; gating on `event.url.protocol` would drop it in the real deployment (origin is HTTP behind the tunnel). Browsers ignore HSTS over HTTP. Keeping current behavior is safer. |
+| ENG-006 | P2 | Type-check server `.js` modules | **DONE** | `checkJs: true` + 13 real type errors fixed; `svelte-check` 0 errors / 0 warnings |
+| ENG-007 | P3 | Split `i18n.ts` | TODO | 1,916 lines |
+| ENG-008 | P2 | Type normalized data boundary | TODO | 33 `any` in `data.ts` |
+| ENG-009 | P2 | Shared list-loader helper | TODO | 11 duplicated loaders |
+| ENG-010 | P2 | CSP hardening | DEFERRED | needs a dedicated reviewed batch + full QA |
+| ENG-011 | P3 | Commit hygiene with concurrent writers | IN PROGRESS | stage explicit paths only |
+
+## Change log
+
+### Batch 1 (2026-12-10)
+
+Changes:
+- **ENG-001** `src/routes/+page.server.ts`: home loader now returns only `meta`; removed unused
+  full character/story loads (917,199 B → 48,330 B HTML).
+- **ENG-002** replaced undefined tokens `text-gold-200` → `text-gold-300` (Sidebar, admin login)
+  and `text-ember-200` → `text-ember-300` (LanguageSelector, admin).
+- **ENG-003** `src/lib/languages.ts`: memoized `languageOptions()`.
+- **ENG-004** `src/lib/server/admin-auth.js`: bounded limiter map (cap, expiry prune, oldest eviction).
+- **ENG-006** `tsconfig.json`: `checkJs: true`; fixed 13 surfaced type issues across
+  `import-analysis.js`, `rust-operations.js`, `admin-auth.js` (JSDoc/type narrowing; no behavior change).
+- Contrast: `--color-ink-500` `#6C6965 → #86837F` (AA on both dark surfaces); `.kicker` → `ember-300`;
+  mobile drawer close button 44×44. Design system updated.
+
+Tests run:
+- `npm run check` → 0 errors, 0 warnings (with `checkJs: true`)
+- `npm test` → 149 tests · 148 pass · 0 fail · 1 skipped (suite grew due to concurrent
+  localization work committed by another session; see recovery report §4.1)
+- `npm run build` → passed (30 s wall, Vite 5.47 s)
+- `npm run test:e2e` → 39/39 smoke checks passed (routes, raw API ETag/304, animations, admin dry-runs)
+- `npm run test:auth` → 9/9 auth checks passed (redirect, login, wrong password, session cookie,
+  dry-run access, denial, logout)
+- `npm run assets:validate` → 46 assets (45 images, 16 animated), 35 referenced/mapped,
+  0 errors, 0 warnings (writes the untracked generated reports `docs/asset-manifest.json`,
+  `docs/asset-validation-report.json`; intentionally not committed — machine-specific paths)
+- Built-CSS verification → `text-gold-200`/`text-ember-200` absent, `text-gold-300`/`text-ember-300`
+  present, `ink-500` emitted as `#86837f`
+- Visual QA (baselines regenerated after the intentional colour change, then compared) → 20/20
+- Full local QA → **124 tests · 122 pass · 0 fail · 2 skipped · 0 blocked · 0 bugs**, 40 pages
+  discovered with 0 anomalies; verdict PASS (SCOPED). The 2 skips are the admin auth-gate cases
+  (`ADM-002/003`) because auth is not configured in the QA environment.
+
+Concurrency note: another session committed `90abf0c` on this branch during the mission and
+`origin/main` advanced to `77f3b03`. None of this session's files were included in that commit.
+
+## Final acceptance (Phase 10)
+
+| Area | Completion | Evidence |
+|---|---:|---|
+| Source inspection | 100% | 609 tracked files classified; every `src/**` file enumerated; key modules read in full (`SOURCE_CODE_INVENTORY.md`) |
+| Architecture review | 100% | `ARCHITECTURE_AUDIT.md` (10 findings, all evidence-backed) |
+| UI/UX review | 100% | `UI_UX_AUDIT.md`; 124 browser tests, 20 visual baselines, 40-page discovery, measured contrast |
+| Performance review | 100% | `PERFORMANCE_AUDIT.md`; build/bundle/route measurements before and after |
+| Security review | 100% | `SECURITY_OPERATIONS_AUDIT.md`; auth, headers, secrets, deps, ops inspected; `npm audit` 0 |
+| Refactoring | **~50%** | Batch 1 done (ENG-001/002/003/004/006; ENG-005 rejected with rationale). ENG-007/008/009/010 deferred with documented scope in `REFACTORING_PLAN.md`. |
+| Automated QA | 100% of the existing harness | QA, visual, smoke (39), auth (9), unit (149), data validation all executed |
+| Regression testing | 100% | Final QA 124/122/0, visual 20/20, smoke 39/39, auth 9/9, unit 148/0 |
+
+Verified facts:
+- Build succeeds (`npm run build`, exit 0).
+- Type check 0 errors / 0 warnings with `checkJs: true`.
+- Home payload reduced 94.7% with no rendered-output change.
+- Localization and data integrity preserved: `data:validate` passed with the same 2 known warnings;
+  all VI/EN counts unchanged after the rebuild (deterministic output).
+- No regression in any suite; no test disabled or weakened.
+
+Not claimed: cross-browser parity, Core Web Vitals, admin CRUD, production deployment writes.
+These remain blocked by the environment or by authorisation, exactly as documented.
+
+Generated but intentionally untracked: `docs/asset-manifest.json` and
+`docs/asset-validation-report.json` (contain machine-specific absolute paths; regenerable with
+`npm run assets:validate`).
+

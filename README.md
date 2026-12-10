@@ -149,16 +149,18 @@ The translation pipeline is deterministic and does not invent machine translatio
 1. **Crowdin XLIFF is the primary source.** Only non-empty, non-conflicting targets whose state is `translated` or `final` and whose source text matches the Chinese TextMap are imported directly.
 2. **Secondary sources are used only where Crowdin is missing.** The hash-verified files `game_items_vi.json` and `game_items.json` provide item names, descriptions, and exact source-text matches. Vietnamese is used for VI; the existing English fields are marked as secondary.
 3. **Existing translations are reused by exact source text.** If a key has no direct translation but its Chinese text has exactly one translation under another key, that translation is reused and labelled `reuse-crowdin`.
-4. **Original Chinese is kept when context is insufficient.** Records without a safe translation show the Chinese text with a `ZH` fallback badge. No translation is fabricated.
-5. **Conflicts are not guessed.** Four conflicting TextMap keys are excluded from direct VI import:
+4. **The legacy Vietnamese TextMap is the last translation layer.** `data/secondary/legacy-dist-v30/StringVi_Master.json` (hash-verified) fills keys still missing, by key and then by exact source text, labelled `legacy-dist-v30` / `reuse-legacy`. It supplies the majority of the current VI corpus and is always lower priority than Crowdin.
+5. **Original Chinese is kept when context is insufficient.** Records without a safe translation show the Chinese text with a `ZH` fallback badge. No translation is fabricated.
+6. **Conflicts are not guessed.** Four conflicting TextMap keys are excluded from direct VI import:
    `DesIgna_Attack_1`, `DesServal_Ultimate_1`, `NameIgna_Attack_1`, `NameServal_Ultimate_1`.
 
 Latest coverage:
 
 - 10,237 of 10,396 TextMap keys have a Vietnamese value
-- 1,164 direct Crowdin keys
+- 1,172 direct Crowdin keys
 - 669 secondary-source keys
-- 203 exact-text reuse keys
+- 209 exact-text reuse keys
+- 8,187 legacy TextMap keys
 - 382 item names and 356 item descriptions have secondary VI translations
 - 60 VI name occurrences corrected (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) without modifying source files
 - 528 story records still have no Vietnamese text in any supplied source and remain Chinese with a fallback marker
@@ -203,7 +205,7 @@ The UI states these limitations explicitly. Do not deploy the admin route public
 - No official English game localization exists. English is limited to `Hero.NameEng` plus clearly-labelled secondary item fields.
 - No complete canonical Vietnamese master exists. Crowdin alone covers a small fraction of TextMap keys.
 - Hero and Tidemark pages show splash art from `static/assets/splash/` by naming convention (`{Base}_idle.webp`, `{Base}_FullArt-T.png`, `{Base}Sub1_idle.webp`, `{Base}Sub1_FullArt-T.png`, where `{Base}` is the linked hero DataName without `_Data`). Missing files automatically fall back to a placeholder panel.
-- Splash art is verified and mapped for 10 playable characters; 12 playable characters have no supplied art and remain placeholder-only. See `docs/ASSET_AUDIT_AND_REPAIR.md` and `docs/asset-manifest.json`.
+- Splash art is verified and mapped for 10 playable characters; 12 playable characters have no supplied art and remain placeholder-only. The asset audit report and manifests are maintained under `docs/` when the asset pipeline is run (`npm run assets:validate`); this checkout ships the delivered art but not the generated reports.
 - Five reserve-character renders in `Zeroera Asset` (Chonglan, LuWuyuan, Cangqi, Trophy, Tyr) have no playable `Hero` row and are intentionally not integrated. Two Severin idle files are byte-identical duplicates.
 - No verified skill/equipment/item/enemy/UI/story/video asset manifest exists because those source assets were not supplied.
 - Five source tables are empty: `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`.
@@ -212,7 +214,7 @@ The UI states these limitations explicitly. Do not deploy the admin route public
 - No formal JSON Schemas exist for all 156 tables; the validator checks the normalized read model and inventory, not every source field.
 - Admin sessions are stateless: a copied cookie stays valid until expiry, and logout cannot revoke it server-side.
 - Admin login throttling is in-memory, resets on restart, and is not shared between server processes.
-- A local Git repository has an `origin` remote configured, but nothing has been pushed.
+- The `origin` remote is configured and `main` tracks it; this checkout does not imply that every local branch has been pushed.
 
 ## Verification
 
@@ -233,4 +235,4 @@ Latest local checks:
 | production smoke test | all major routes returned 200; unknown route returned 404 |
 | admin dry-run smoke test | JSON inspect and ZIP inspect returned 200; ZIP traversal path flagged, no writes |
 
-See `PROGRESS.md` for the phase log, `docs/ASSET_AUDIT_AND_REPAIR.md` for the asset inventory and repair report, and `docs/` for the source audit.
+See `PROGRESS.md` for the phase log, the asset validation scripts under `scripts/assets/` for the asset inventory and repair workflow, and `docs/` for the source audit.
