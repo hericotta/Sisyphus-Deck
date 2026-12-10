@@ -1,5 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import type {
+  Buff,
+  Character,
+  Drop,
+  Enemy,
+  Equipment,
+  Item,
+  Recipe,
+  SearchDocument,
+  Skill,
+  SourceItem,
+  Stage,
+  StoryEntry,
+  Tidemark
+} from '#lib/types/normalized';
 
 const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
@@ -38,103 +53,103 @@ export function getTablesIndex(): any[] {
   return normalized('tables-index.json');
 }
 
-export function getCharacters(): any[] {
+export function getCharacters(): Character[] {
   return normalized('characters.json');
 }
 
-export function getTidemarks(): any[] {
+export function getTidemarks(): Tidemark[] {
   return normalized('tidemarks.json');
 }
 
-export function getTidemark(id: string | number): any | null {
+export function getTidemark(id: string | number): Tidemark | null {
   return getTidemarks().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getCharacter(id: string | number): any | null {
+export function getCharacter(id: string | number): Character | null {
   return getCharacters().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getSkills(): any[] {
+export function getSkills(): Skill[] {
   return normalized('skills.json');
 }
 
-export function getSkill(id: string | number): any | null {
+export function getSkill(id: string | number): Skill | null {
   return getSkills().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getEquipment(): any[] {
+export function getEquipment(): Equipment[] {
   return normalized('equipment.json');
 }
 
-export function getEquipmentItem(id: string | number): any | null {
+export function getEquipmentItem(id: string | number): Equipment | null {
   return getEquipment().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getItems(): any[] {
+export function getItems(): Item[] {
   return normalized('items.json');
 }
 
-export function getItem(slug: string): any | null {
+export function getItem(slug: string): Item | null {
   return getItems().find((item) => item.slug === slug) ?? null;
 }
 
-export function getSourceItems(): any[] {
+export function getSourceItems(): SourceItem[] {
   return normalized('source-items.json');
 }
 
-export function getSourceItem(slug: string): any | null {
+export function getSourceItem(slug: string): SourceItem | null {
   return getSourceItems().find((item) => item.slug === slug) ?? null;
 }
 
-export function getEnemies(): any[] {
+export function getEnemies(): Enemy[] {
   return normalized('enemies.json');
 }
 
-export function getEnemy(id: string | number): any | null {
+export function getEnemy(id: string | number): Enemy | null {
   return getEnemies().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getBuffs(): any[] {
+export function getBuffs(): Buff[] {
   return normalized('buffs.json');
 }
 
-export function getBuff(id: string | number): any | null {
+export function getBuff(id: string | number): Buff | null {
   return getBuffs().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getDrops(): any[] {
+export function getDrops(): Drop[] {
   return normalized('drops.json');
 }
 
-export function getDrop(id: string | number): any | null {
+export function getDrop(id: string | number): Drop | null {
   return getDrops().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getRecipes(): any[] {
+export function getRecipes(): Recipe[] {
   return normalized('recipes.json');
 }
 
-export function getRecipe(slug: string): any | null {
+export function getRecipe(slug: string): Recipe | null {
   return getRecipes().find((item) => item.slug === slug) ?? null;
 }
 
-export function getStages(): any[] {
+export function getStages(): Stage[] {
   return normalized('stages.json');
 }
 
-export function getStage(id: string | number): any | null {
+export function getStage(id: string | number): Stage | null {
   return getStages().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getStory(): any[] {
+export function getStory(): StoryEntry[] {
   return normalized('story.json');
 }
 
-export function getStoryEntry(slug: string): any | null {
+export function getStoryEntry(slug: string): StoryEntry | null {
   return getStory().find((item) => item.slug === slug) ?? null;
 }
 
-export function getSearchIndex(): any[] {
+export function getSearchIndex(): SearchDocument[] {
   return normalized('search-index.json');
 }
 
