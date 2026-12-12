@@ -82,6 +82,12 @@ exports (both `data/crowdin/vi-VN/` and the legacy `data/crowdin/vi/`):
 `SdUnit.json` (`0.Comment`). `node scripts/build-data.mjs` rebuilt the normalized
 data and `node scripts/validate-data.mjs` passed (2 pre-existing warnings).
 
+Deployed to the public system on 2026-12-13: the export changes were committed to
+`origin/main` (Sisyphus-Deck) and deployed by the production auto-deploy pipeline
+(`ec43e3f`, candidate health check passed). The zrok public share
+(https://sisyphus.share.zrok.io) was restarted after the process died during the
+deploy churn and now serves the new build (HTTP 200).
+
 ## Open items
 
 - The ~273 number-alignment artifacts and ~86 formatting differences are cosmetic;
