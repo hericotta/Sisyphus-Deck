@@ -3,16 +3,16 @@ import { getItems, getSourceItems } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 
 function itemHaystack(item: any): string {
-  return [item.id, item.type, item.name?.zh, item.name?.vi, item.description?.zh].filter(Boolean).join(' ').toLowerCase();
+  return [item.id, item.type, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.en].filter(Boolean).join(' ').toLowerCase();
 }
 function sourceHaystack(item: any): string {
-  return [item.sourceId, item.sourceTable, item.name, item.names?.zh, item.names?.vi, item.description?.zh, item.comment]
+  return [item.sourceId, item.sourceTable, item.name, item.names?.zh, item.names?.vi, item.names?.en, item.description?.zh, item.description?.en, item.comment]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
 }
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = ({ url, locals }) => {
   const tab = url.searchParams.get('tab') === 'source' ? 'source' : 'itemdb';
   const q = (url.searchParams.get('q') ?? '').trim();
   const type = url.searchParams.get('type') ?? '';
@@ -28,7 +28,7 @@ export const load: PageServerLoad = ({ url }) => {
       return true;
     });
     filtered = filtered.slice().sort((a, b) => {
-      if (sort === 'name') return String(a.name).localeCompare(String(b.name), 'zh-Hans');
+      if (sort === 'name') return String(a.name).localeCompare(String(b.name), locals.locale);
       if (sort === 'table') return a.sourceTable.localeCompare(b.sourceTable) || Number(a.sourceId) - Number(b.sourceId);
       return Number(a.sourceId) - Number(b.sourceId) || a.sourceTable.localeCompare(b.sourceTable);
     });
@@ -52,7 +52,7 @@ export const load: PageServerLoad = ({ url }) => {
     return true;
   });
   filtered = filtered.slice().sort((a, b) => {
-    if (sort === 'name') return String(a.name?.zh ?? '').localeCompare(String(b.name?.zh ?? ''), 'zh-Hans');
+    if (sort === 'name') return String(a.name?.[locals.locale] ?? a.name?.en ?? a.name?.zh ?? '').localeCompare(String(b.name?.[locals.locale] ?? b.name?.en ?? b.name?.zh ?? ''), locals.locale);
     if (sort === 'type') return String(a.type).localeCompare(String(b.type)) || Number(a.id) - Number(b.id);
     return Number(a.id) - Number(b.id) || String(a.type).localeCompare(String(b.type));
   });

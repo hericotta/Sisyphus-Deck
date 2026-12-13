@@ -7,7 +7,7 @@ function haystack(item: any): string {
   return searchText([item.id, item.dataName, item.type, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.vi]);
 }
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = ({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const type = url.searchParams.get('type') ?? '';
   const ultimate = url.searchParams.get('ultimate') ?? '';
@@ -24,7 +24,7 @@ export const load: PageServerLoad = ({ url }) => {
   });
 
   filtered = filtered.slice().sort((a, b) => {
-    if (sort === 'name') return String(a.name?.zh ?? '').localeCompare(String(b.name?.zh ?? ''), 'zh-Hans');
+    if (sort === 'name') return String(a.name?.[locals.locale] ?? a.name?.en ?? a.name?.zh ?? '').localeCompare(String(b.name?.[locals.locale] ?? b.name?.en ?? b.name?.zh ?? ''), locals.locale);
     if (sort === 'cd') return (Number(a.cd) || 0) - (Number(b.cd) || 0) || a.id - b.id;
     return a.id - b.id;
   });

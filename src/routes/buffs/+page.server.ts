@@ -6,7 +6,7 @@ export const load: PageServerLoad = ({ url }) => {
   const all = getBuffs();
   const items = all.filter((item) => {
     if (!q) return true;
-    return [item.id, item.dataName, item.name?.zh, item.name?.vi, item.description?.zh, item.description?.vi, item.cond?.zh, item.effect?.zh]
+    return [item.id, item.dataName, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.vi, item.description?.en, item.cond?.zh, item.effect?.zh]
       .filter(Boolean)
       .join(' ')
       .toLowerCase()

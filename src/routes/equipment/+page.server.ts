@@ -19,7 +19,7 @@ function haystack(item: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = ({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const position = url.searchParams.get('position') ?? '';
   const rare = url.searchParams.get('rare') ?? '';

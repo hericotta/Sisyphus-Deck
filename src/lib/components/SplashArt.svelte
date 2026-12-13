@@ -14,7 +14,10 @@
     fit = 'cover',
     showBadge = true,
     loading = 'lazy',
-    allowModeToggle = false
+    allowModeToggle = false,
+    width = 1280,
+    height = 720,
+    rarity = null
   }: {
     assets?: {
       animatedSrc?: string | null;
@@ -30,6 +33,9 @@
     showBadge?: boolean;
     loading?: 'lazy' | 'eager';
     allowModeToggle?: boolean;
+    width?: number;
+    height?: number;
+    rarity?: number | null;
   } = $props();
 
   let animatedSrc = $derived(kind === 'tidemark' ? assets?.subAnimatedSrc : assets?.animatedSrc);
@@ -73,7 +79,7 @@
       ? animatedSrc
       : stillSrc && !broken[stillSrc]
         ? stillSrc
-        : animatedSrc && !broken[animatedSrc]
+        : !reduceMotion && animatedSrc && !broken[animatedSrc]
           ? animatedSrc
           : null
   );
@@ -128,13 +134,15 @@
 </script>
 
 <figure
-  class="relative overflow-hidden rounded-xl border border-ink-700/70 bg-ink-950/60 shadow-inner {className}"
+  class="relative overflow-hidden rounded-xl border border-hull-600/70 bg-hull-950/60 shadow-inner {className}"
   data-splash-mode={liveSrc ? (isAnimated ? 'animated' : 'still') : 'missing'}
 >
   {#if liveSrc}
     <img
       src={imageSrc}
       alt={title}
+      {width}
+      {height}
       {loading}
       fetchpriority={loading === 'eager' ? 'high' : undefined}
       decoding="async"
@@ -143,7 +151,7 @@
       onerror={handleImageError}
     />
   {:else}
-    <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-ember-500/15 via-ink-900 to-ink-950 p-3">
+    <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-crimson-500/15 via-hull-900 to-hull-950 p-3">
       <EntityPlaceholder
         category={kind === 'tidemark' ? 'tidemark' : 'character'}
         label={title}
@@ -158,7 +166,7 @@
       aria-pressed={isAnimated}
       aria-label={isAnimated ? t(locale, 'assets.still') : t(locale, 'assets.animated')}
       title={isAnimated ? t(locale, 'assets.still') : t(locale, 'assets.animated')}
-      class="absolute right-1.5 top-1.5 z-10 inline-flex min-h-8 items-center gap-1 rounded border border-ink-600/80 bg-ink-950/85 px-2 py-1 text-[9px] text-ink-200 backdrop-blur transition hover:border-ember-400 hover:text-white"
+      class="absolute right-1.5 top-1.5 z-10 inline-flex min-h-8 items-center gap-1 rounded border border-hull-600/80 bg-hull-950/85 px-2 py-1 text-[9px] text-foam-200 backdrop-blur transition hover:border-crimson-400 hover:text-white"
       onclick={toggleMode}
     >
       <Icon name={isAnimated ? 'image' : 'sparkles'} size={10} />
@@ -169,12 +177,19 @@
     <span
       class="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] leading-3 {liveSrc
         ? isAnimated
-          ? 'border-ember-500/50 bg-ink-950/80 text-ember-300'
-          : 'border-jade-500/40 bg-ink-950/80 text-jade-400'
-        : 'border-dashed border-ink-500 bg-ink-950/80 text-ink-400'}"
+          ? 'border-crimson-500/50 bg-hull-950/80 text-crimson-300'
+          : 'border-tide-500/40 bg-hull-950/80 text-tide-400'
+        : 'border-dashed border-hull-500 bg-hull-950/80 text-foam-400'}"
     >
       <Icon name={liveSrc ? (isAnimated ? 'sparkles' : 'image') : 'image'} size={10} />
       {modeLabel}
     </span>
+  {/if}
+  {#if rarity !== null && rarity !== undefined}
+    {@const level = Math.min(Math.max(Number(rarity) || 1, 1), 6)}
+    <span
+      class="absolute bottom-1.5 right-1.5 rounded-sm border bg-hull-950/85 px-1.5 py-0.5 font-mono text-[9px] leading-3"
+      style={`border-color: color-mix(in oklab, var(--color-rarity-${level}) 55%, transparent); color: var(--color-rarity-${level})`}
+    >{level}★</span>
   {/if}
 </figure>

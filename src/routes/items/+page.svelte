@@ -1,11 +1,13 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { displayName } from '#lib/format';
+  import { display, displayName, secondaryDisplay } from '#lib/format';
   import { itemTypeLabel } from '#lib/enum-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import EntityCard from '#lib/components/EntityCard.svelte';
+  import EntityGrid from '#lib/components/EntityGrid.svelte';
+  import FilterBar from '#lib/components/FilterBar.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -14,22 +16,35 @@
 
 <svelte:head><title>{t(locale, 'items.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader eyebrow={t(locale, 'module.items')} title={t(locale, 'items.title')} description={t(locale, 'items.desc')} count={data.itemCount} countLabel="item DB" />
+{#snippet tabs()}
+  <a href="/items" class="tab-link" aria-current={!sourceTab ? 'page' : undefined}>{t(locale, 'items.tab.itemdb')}</a>
+  <a href="/items?tab=source" class="tab-link" aria-current={sourceTab ? 'page' : undefined}>{t(locale, 'items.tab.source')}</a>
+{/snippet}
 
-<div class="mb-3 flex flex-wrap gap-1 border-b border-ink-800/80 pb-2">
-  <a href="/items" class="rounded-t border-b-2 px-3 py-1.5 text-[12px] {!sourceTab ? 'border-ember-500 text-ember-300' : 'border-transparent text-ink-400 hover:text-ink-200'}">{t(locale, 'items.tab.itemdb')}</a>
-  <a href="/items?tab=source" class="rounded-t border-b-2 px-3 py-1.5 text-[12px] {sourceTab ? 'border-gold-500 text-gold-300' : 'border-transparent text-ink-400 hover:text-ink-200'}">{t(locale, 'items.tab.source')}</a>
-</div>
+<PageHeader
+  domain="cargo"
+  microLabel={t(locale, 'domain.cargo.micro')}
+  title={t(locale, 'items.title')}
+  description={t(locale, 'items.desc')}
+  count={data.totalAll}
+  countLabel={sourceTab ? t(locale, 'items.tab.source') : t(locale, 'items.tab.itemdb')}
+  {tabs}
+/>
 
-<form method="GET" class="mb-4 flex flex-wrap items-end gap-2 rounded-lg border border-ink-700/70 bg-ink-900/50 p-2.5">
+<FilterBar
+  {locale}
+  submitLabel={t(locale, 'common.apply')}
+  resetLabel={t(locale, 'common.reset')}
+  resetHref={sourceTab ? '/items?tab=source' : '/items'}
+>
   <input type="hidden" name="tab" value={data.tab} />
   <label class="min-w-[200px] flex-1">
-    <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'items.search')} />
   </label>
   {#if sourceTab}
     <label>
-      <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'items.sourceTable')}</span>
+      <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'items.sourceTable')}</span>
       <select class="select" name="table">
         <option value="">{t(locale, 'common.all')}</option>
         {#each data.facets.tables as table}
@@ -38,7 +53,7 @@
       </select>
     </label>
     <label>
-      <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'common.sort')}</span>
+      <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
       <select class="select" name="sort">
         <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'items.sort.id')}</option>
         <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'items.sort.name')}</option>
@@ -47,7 +62,7 @@
     </label>
   {:else}
     <label>
-      <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'items.itemType')}</span>
+      <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'items.itemType')}</span>
       <select class="select" name="type">
         <option value="">{t(locale, 'common.all')}</option>
         {#each data.facets.types as type}
@@ -56,7 +71,7 @@
       </select>
     </label>
     <label>
-      <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'common.sort')}</span>
+      <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
       <select class="select" name="sort">
         <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'items.sort.id')}</option>
         <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'items.sort.name')}</option>
@@ -64,33 +79,44 @@
       </select>
     </label>
   {/if}
-  <button class="btn btn-primary h-9" type="submit">{t(locale, 'common.apply')}</button>
-  <a class="btn btn-ghost h-9" href={sourceTab ? '/items?tab=source' : '/items'}>{t(locale, 'common.reset')}</a>
-</form>
+</FilterBar>
 
 {#if data.items.length}
-  <div class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-7 2xl:grid-cols-9">
-    {#each data.items as item}
+  <EntityGrid density="compact">
+    {#each data.items as item (item.path)}
       {#if sourceTab}
         <EntityCard
           href={item.path}
           title={item.name}
           subtitle={itemTypeLabel(locale, item.itemType ? String(item.itemType) : null)}
           category="item"
-          compact
+          variant="compact"
+          badge={item.rareLevel ? `${item.rareLevel}★` : ''}
+          meta={[
+            { label: t(locale, 'items.tab.source'), tone: 'gold' },
+            ...(item.hasLocalizedName ? [{ label: t(locale, 'common.name'), tone: 'jade' as const }] : [])
+          ]}
         />
       {:else}
         {@const name = displayName(item, locale)}
+        {@const description = display(item.description, locale)}
+        {@const secondary = secondaryDisplay(item.name, locale, name.text)}
         <EntityCard
           href={item.path}
           title={name.text ?? t(locale, 'items.title')}
           subtitle={itemTypeLabel(locale, item.type)}
           category="item"
-          compact
+          variant="compact"
+          secondaryLabel={secondary?.text ?? ''}
+          lang={secondary?.lang}
+          meta={[
+            { label: item.type ?? t(locale, 'items.title') },
+            { label: `${item.sourceMatches.length} ${t(locale, 'items.sourceMatches')}`, tone: 'jade' }
+          ]}
         />
       {/if}
     {/each}
-  </div>
+  </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="package" title={t(locale, 'common.noMatch')} />

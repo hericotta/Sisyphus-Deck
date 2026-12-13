@@ -4,10 +4,10 @@ import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
 
 function haystack(item: any): string {
-  return searchText([item.id, item.dataName, item.name?.zh, item.name?.vi, item.description?.zh, item.description?.vi, item.rating, item.career]);
+  return searchText([item.id, item.dataName, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.vi, item.description?.en, item.rating, item.career]);
 }
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = ({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const rating = url.searchParams.get('rating') ?? '';
   const career = url.searchParams.get('career') ?? '';
@@ -23,7 +23,7 @@ export const load: PageServerLoad = ({ url }) => {
     return true;
   });
   filtered = filtered.slice().sort((a, b) => {
-    if (sort === 'name') return String(a.name?.zh ?? '').localeCompare(String(b.name?.zh ?? ''), 'zh-Hans');
+    if (sort === 'name') return String(a.name?.[locals.locale] ?? a.name?.en ?? a.name?.zh ?? '').localeCompare(String(b.name?.[locals.locale] ?? b.name?.en ?? b.name?.zh ?? ''), locals.locale);
     if (sort === 'rating') return (b.rating ?? 0) - (a.rating ?? 0) || a.id - b.id;
     return a.id - b.id;
   });

@@ -15,7 +15,7 @@ function haystack(item: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = ({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const rarity = url.searchParams.get('rarity') ?? '';
   const sort = url.searchParams.get('sort') ?? 'id';
@@ -32,7 +32,7 @@ export const load: PageServerLoad = ({ url }) => {
 
   filtered = filtered.slice().sort((a, b) => {
     if (sort === 'name') {
-      return String(a.name?.zh ?? '').localeCompare(String(b.name?.zh ?? ''), 'zh-Hans');
+      return String(a.name?.[locals.locale] ?? a.name?.en ?? a.name?.zh ?? '').localeCompare(String(b.name?.[locals.locale] ?? b.name?.en ?? b.name?.zh ?? ''), locals.locale);
     }
     if (sort === 'rarity') return (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || a.id - b.id;
     return a.id - b.id;

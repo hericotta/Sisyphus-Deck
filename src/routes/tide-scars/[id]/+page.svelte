@@ -2,12 +2,14 @@
   import { t, type Locale } from '#lib/i18n';
   import { display, formatNumber, formatPermilleAsPercent, rarityLabel } from '#lib/format';
   import { attributeForField } from '#lib/attribute-registry';
+  import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import Icon from '#lib/components/Icon.svelte';
+  import Provenance from '#lib/components/Provenance.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
   import StatList from '#lib/components/StatList.svelte';
+  import StatChips from '#lib/components/StatChips.svelte';
+  import TidemarkTalent from '#lib/components/TidemarkTalent.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -21,6 +23,11 @@
   let maxLevel = $derived(Math.max(1, card.levels.length));
   let level = $state(1);
   let selectedLevel = $derived(card.levels.find((row: any) => row.Level === level) ?? card.levels[0] ?? null);
+
+  let maxBreak = $derived(Math.max(0, card.breaks.length - 1));
+  let breakLevel = $state(0);
+  let selectedBreak = $derived(card.breaks.find((row: any) => row.BreakLevel === breakLevel) ?? card.breaks[0] ?? null);
+  let breakDes = $derived(display(selectedBreak?.starDesValue, locale));
 
   // Base stats at the selected level.
   let baseStats = $derived([
@@ -54,125 +61,161 @@
   let tier = $state(0);
   let selectedTier = $derived(card.equipDesc.find((row: any) => row.tier === tier) ?? card.equipDesc[0] ?? null);
   let tierValue = $derived(display(selectedTier?.value, locale));
+
+  let tabs = $derived([
+    { id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') },
+    { id: 'levels', label: t(locale, 'tidemarks.levels'), count: card.levels.length },
+    { id: 'breaks', label: t(locale, 'tidemarks.breaks'), count: card.breaks.length },
+    { id: 'talents', label: t(locale, 'tidemarks.talents'), count: card.talents.length }
+  ]);
 </script>
 
 <svelte:head><title>{name.text ?? t(locale, 'tidemarks.title')} · {t(locale, 'tidemarks.title')}</title></svelte:head>
 
-<Breadcrumbs
+<EntityDetailLayout
+  archetype="collectible"
+  domain="crew"
+  eyebrow={t(locale, 'tidemarks.title')}
+  title={name.text ?? t(locale, 'tidemarks.title')}
+  subtitle={`ID ${card.id}`}
   {locale}
-  items={[
-    { label: t(locale, 'tidemarks.title'), href: '/tide-scars' },
-    { label: name.text ?? t(locale, 'tidemarks.title') }
-  ]}
-/>
-
-<section class="panel overflow-hidden">
-  <div class="border-b border-ink-700/60 bg-gradient-to-br from-gold-500/10 via-ink-900 to-ink-900 p-3 sm:p-5">
+  {tabs}
+>
+  {#snippet media()}
     <SplashArt
       assets={card.assets}
       kind="tidemark"
       title={name.text ?? ''}
       {locale}
+      rarity={card.rareLevel}
       className="aspect-[4/3] w-full sm:aspect-[16/10]"
       fit="contain"
       showBadge={false}
       loading="eager"
       allowModeToggle
     />
+  {/snippet}
 
-    <div class="mt-4 min-w-0">
-      <div class="flex flex-wrap items-center gap-2">
-        <h1 class="min-w-0 text-2xl font-semibold text-ink-100 sm:text-3xl">{name.text ?? t(locale, 'tidemarks.title')}</h1>
-        {#if name.fallback}<span class="chip chip-missing">ZH</span>{/if}
-        <span class="chip chip-gold">{rarityLabel(card.rareLevel)}</span>
-      </div>
-      <p class="mt-2 max-w-3xl text-[13px] leading-5 text-ink-300">
-        {#if description.text}{description.text}{#if description.fallback}<span class="ml-1 text-[9px] text-ink-500">ZH</span>{/if}{:else}<span class="text-ink-500">{t(locale, 'common.noData')}</span>{/if}
-      </p>
-      <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-        <span class="text-ink-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
-        {#if card.hero}
-          <a href={card.hero.path} data-tide-hero class="chip chip-ember hover:border-ember-400">{heroName.text ?? t(locale, 'characters.title')}</a>
-        {:else}
-          <span class="chip chip-missing">{t(locale, 'tidemarks.noHero')}</span>
-        {/if}
-      </div>
-    </div>
-  </div>
+  {#snippet chips()}
+    {#if name.fallback}<span class="chip chip-missing">{t(locale, 'common.original')}</span>{/if}
+    <span class="chip chip-gold">{rarityLabel(card.rareLevel)}</span>
+    <span class="text-xs text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
+    {#if card.hero}
+      <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400">{heroName.text ?? t(locale, 'characters.title')}</a>
+    {:else}
+      <span class="chip chip-missing">{t(locale, 'tidemarks.noHero')}</span>
+    {/if}
+    <span class="chip">{formatNumber(card.counts.levels)} {t(locale, 'common.levels')}</span>
+    <span class="chip">{card.counts.talents} {t(locale, 'tidemarks.talents')}</span>
+  {/snippet}
 
-  {#if story.text}
-    <div class="border-b border-ink-700/60 p-3 sm:p-4">
-      <details class="group panel-flat p-3" data-tide-story>
-        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-wider text-ink-300 [&::-webkit-details-marker]:hidden">
-          <span>{t(locale, 'tidemarks.story')}</span>
-          <Icon name="chevron-down" size={14} className="shrink-0 transition group-open:rotate-180" />
-        </summary>
-        <div class="prose-data mt-2 max-h-[30rem] overflow-y-auto overscroll-contain whitespace-pre-wrap break-words text-[12px] leading-5 text-ink-300">{story.text}</div>
+  <section class="panel p-4 sm:p-5">
+    <p class="max-w-3xl text-sm leading-5 text-foam-300">
+      {#if description.text}
+        {description.text}
+        {#if description.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}
+      {:else}
+        <span class="text-foam-500">{t(locale, 'common.noData')}</span>
+      {/if}
+    </p>
+  </section>
+
+  <section id="equip-effect" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
+    <p class="mb-2 text-xs text-foam-500">{t(locale, 'tidemarks.equipEffectDesc')}</p>
+    {#if card.equipDesc.length}
+      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+        <RangeControl id="equip-tier" label={t(locale, 'tidemarks.equipEffect')} min={0} max={maxTier} bind:value={tier} />
+        <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3 text-sm leading-6 text-foam-200">
+          {#if tierValue.text}
+            {tierValue.text}
+            {#if tierValue.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}
+          {:else}
+            <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
+          {/if}
+        </div>
+      </div>
+    {:else}
+      <EmptyState icon="layers" title={t(locale, 'tidemarks.noDesc')} />
+    {/if}
+  </section>
+
+  <section id="levels" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'tidemarks.levels')}</h2>
+    {#if card.levels.length}
+      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+        <RangeControl id="tide-level" label={t(locale, 'common.level')} min={1} max={maxLevel} bind:value={level} />
+        <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
+          <StatList items={[...baseStats, ...levelPercentStats]} />
+        </div>
+      </div>
+      <details class="mt-2 rounded-md border border-hull-600/60 bg-hull-950/40">
+        <summary class="px-3 py-2 text-xs text-foam-300">{t(locale, 'characters.levelTableToggle')} · {card.levels.length}</summary>
+        <div class="max-h-[24rem] overflow-auto border-t border-hull-600/50">
+          <table class="data-table">
+            <caption class="sr-only">{t(locale, 'tidemarks.levels')}</caption>
+            <thead><tr><th>Lv</th><th>HP</th><th>ATK</th><th>DEF</th><th>HP‰</th></tr></thead>
+            <tbody>
+              {#each card.levels as row}
+                <tr>
+                  <td>{row.Level}</td>
+                  <td>{formatNumber(row.AttrTypeHp)}</td>
+                  <td>{formatNumber(row.AttrTypeAtt)}</td>
+                  <td>{formatNumber(row.AttrTypeDef)}</td>
+                  <td>{formatNumber(row.AttrTypeHpPerMil)}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
       </details>
-    </div>
-  {/if}
+    {:else}
+      <EmptyState icon="activity" title={t(locale, 'characters.noLevels')} />
+    {/if}
+  </section>
 
-  <div class="space-y-5 p-4">
-    <section>
-      <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
-      <p class="mb-2 text-[11px] text-ink-500">{t(locale, 'tidemarks.equipEffectDesc')}</p>
-      {#if card.equipDesc.length}
-        <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
-          <RangeControl id="equip-tier" label={t(locale, 'tidemarks.equipEffect')} min={0} max={maxTier} bind:value={tier} />
-          <div class="rounded-lg border border-ink-700/70 bg-ink-900/50 p-3 text-[12px] leading-6 text-ink-200">
-            {#if tierValue.text}{tierValue.text}{#if tierValue.fallback}<span class="ml-1 text-[9px] text-ink-500">ZH</span>{/if}{:else}<span class="text-ink-500">{t(locale, 'tidemarks.noDesc')}</span>{/if}
-          </div>
+  <section id="breaks" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'tidemarks.breaks')}</h2>
+    {#if card.breaks.length}
+      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+        <RangeControl id="tide-break" label={t(locale, 'tidemarks.breakLevel')} min={0} max={maxBreak} bind:value={breakLevel} />
+        <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
+          <p class="mb-1 text-xs text-foam-400">{t(locale, 'tidemarks.heroLevelLimit')}: <b class="text-foam-100">{selectedBreak?.HeroLevelUpLimit ?? '—'}</b></p>
+          {#if breakDes.text}<p class="mb-2 text-xs leading-5 text-foam-300">{breakDes.text}{#if breakDes.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}</p>{/if}
+          <StatChips value={selectedBreak} {locale} columns={3} skip={["HeroLevelUpLimit", "DeductList", "StarDes"]} />
         </div>
-      {:else}
-        <EmptyState icon="layers" title={t(locale, 'tidemarks.noDesc')} />
-      {/if}
-    </section>
+      </div>
+    {:else}
+      <EmptyState icon="activity" />
+    {/if}
+  </section>
 
-    <section>
-      <h2 class="section-title mb-2">{t(locale, 'tidemarks.levels')}</h2>
-      {#if card.levels.length}
-        <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
-          <RangeControl id="tide-level" label={t(locale, 'common.level')} min={1} max={maxLevel} bind:value={level} />
-          <div class="rounded-lg border border-ink-700/70 bg-ink-900/50 p-2.5" data-tide-stats>
-            <p class="text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'common.level')} {level}</p>
-            <StatList items={baseStats} />
-            {#if levelPercentStats.length}
-              <div class="mt-2 border-t border-ink-800/80 pt-2">
-                <p class="mb-1 text-[9px] uppercase tracking-wide text-ink-500">{t(locale, 'tidemarks.percentStats')}</p>
-                <StatList items={levelPercentStats} />
-              </div>
-            {/if}
-          </div>
-        </div>
-        <details class="mt-2 rounded-lg border border-ink-700/70 bg-ink-950/40">
-          <summary class="px-3 py-2 text-[11px] text-ink-300">{t(locale, 'characters.levelTableToggle')} · {card.levels.length}</summary>
-          <div class="max-h-[24rem] overflow-auto border-t border-ink-800/80">
-            <table class="data-table">
-              <thead><tr><th>{t(locale, 'common.level')}</th><th>{t(locale, 'attr.hp')}</th><th>{t(locale, 'attr.atk')}</th><th>{t(locale, 'attr.def')}</th>{#each percentFields as field}<th>{percentLabel(field)}</th>{/each}</tr></thead>
-              <tbody>
-                {#each card.levels as row}
-                  <tr>
-                    <td>{row.Level}</td>
-                    <td>{formatNumber(row.AttrTypeHp)}</td>
-                    <td>{formatNumber(row.AttrTypeAtt)}</td>
-                    <td>{formatNumber(row.AttrTypeDef)}</td>
-                    {#each percentFields as field}<td>{formatPermilleAsPercent(row[field], locale)}</td>{/each}
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      {:else}
-        <EmptyState icon="activity" title={t(locale, 'characters.noLevels')} />
-      {/if}
-    </section>
+  <section id="talents" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'tidemarks.talents')}</h2>
+    {#if card.talents.length}
+      <div class="space-y-2">
+        {#each card.talents as talent}
+          <TidemarkTalent {talent} {locale} />
+        {/each}
+      </div>
+    {:else}
+      <EmptyState icon="sparkles" title={t(locale, 'tidemarks.noTalents')} />
+    {/if}
+  </section>
 
+  {#snippet aside()}
+    <Provenance entity={card} {locale} />
+    {#if story.text}
+      <details class="panel-flat p-3" open>
+        <summary class="text-xs font-medium text-foam-300">{t(locale, 'tidemarks.story')}</summary>
+        <div class="prose-data mt-2 max-h-[30rem] overflow-auto whitespace-pre-wrap text-xs leading-5 text-foam-300">{story.text}</div>
+      </details>
+    {/if}
     {#if baseinfo.text}
-      <section class="panel-flat p-3" data-tide-profile>
-        <h3 class="mb-1 text-[11px] font-medium uppercase tracking-wider text-ink-400">{t(locale, 'tidemarks.baseinfo')}</h3>
-        <div class="max-h-[24rem] overflow-y-auto overscroll-contain whitespace-pre-wrap break-words text-[11px] leading-5 text-ink-400">{baseinfo.text}</div>
+      <section class="panel-flat p-3">
+        <h3 class="mb-1 font-mono text-2xs font-medium uppercase tracking-wider text-foam-400">{t(locale, 'tidemarks.baseinfo')}</h3>
+        <p class="whitespace-pre-wrap text-xs leading-5 text-foam-400">{baseinfo.text}</p>
       </section>
     {/if}
-  </div>
-</section>
+  {/snippet}
+</EntityDetailLayout>

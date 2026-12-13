@@ -3,10 +3,12 @@
   import { onMount } from 'svelte';
   import type { Snippet } from 'svelte';
   import type { LayoutData } from './$types';
+  import { page } from '$app/state';
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import { t } from '#lib/i18n';
+  import { activeDomain } from '#lib/domain';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
   let collapsed = $state(false);
@@ -23,9 +25,15 @@
     const onKeydown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') mobileOpen = false;
     };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onDesktop = () => {
+      if (desktop.matches) mobileOpen = false;
+    };
+    desktop.addEventListener('change', onDesktop);
     window.addEventListener('keydown', onKeydown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener('change', onDesktop);
       window.removeEventListener('keydown', onKeydown);
     };
   });
@@ -42,12 +50,17 @@
 
 <a
   href="#main-content"
-  class="sr-only z-50 rounded-md bg-gold-500 px-3 py-2 text-sm font-medium text-ink-950 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+  class="sr-only z-[var(--z-skip)] rounded-md bg-brass-500 px-3 py-2 text-sm font-medium text-hull-950 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
 >
   {t(data.locale, 'nav.skipToContent')}
 </a>
 
-<div class="min-h-dvh lg:grid {collapsed ? 'lg:grid-cols-[74px_minmax(0,1fr)]' : 'lg:grid-cols-[260px_minmax(0,1fr)]'}">
+<div
+  class="min-h-dvh lg:grid {collapsed
+    ? 'lg:grid-cols-[var(--rail-collapsed)_minmax(0,1fr)]'
+    : 'lg:grid-cols-[var(--rail-width)_minmax(0,1fr)]'}"
+  data-domain={activeDomain(page.url.pathname)}
+>
   <Sidebar
     locale={data.locale}
     {collapsed}
@@ -61,15 +74,28 @@
 
   <div class="flex min-w-0 flex-col">
     <Topbar locale={data.locale} languages={data.languages} {mobileOpen} onmenu={() => (mobileOpen = true)} />
-    <main id="main-content" tabindex="-1" class="mx-auto w-full min-w-0 max-w-[1600px] flex-1 px-4 py-5 outline-none sm:px-6 lg:px-8">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="mx-auto w-full min-w-0 max-w-[var(--content-max)] flex-1 px-[var(--page-x)] py-5 outline-none"
+    >
       {@render children()}
     </main>
-    <footer class="mt-8 border-t border-ink-800/80 px-4 py-6 text-[11px] text-ink-500 sm:px-6 lg:px-8">
-      <div class="mx-auto flex max-w-[1600px] flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p>{t(data.locale, 'footer.note')}</p>
-        <div class="flex items-center gap-2">
-          <Icon name="database" size={12} />
-          <span>{t(data.locale, 'footer.built')}</span>
+    <footer class="mt-8 border-t border-hull-600/40 px-[var(--page-x)] py-3 text-2xs text-foam-500">
+      <div
+        class="mx-auto flex max-w-[var(--content-max)] flex-col gap-1.5 font-mono uppercase tracking-wider sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p class="normal-case tracking-normal">{t(data.locale, 'footer.note')}</p>
+        <div class="flex shrink-0 flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1 w-1 rounded-full bg-tide-400"></span>
+            {t(data.locale, 'site.title')}
+          </span>
+          <span class="text-hull-500" aria-hidden="true">/</span>
+          <span class="inline-flex items-center gap-1.5">
+            <Icon name="database" size={11} />
+            {t(data.locale, 'footer.built')}
+          </span>
         </div>
       </div>
     </footer>

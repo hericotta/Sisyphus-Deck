@@ -28,7 +28,7 @@
   }
 </script>
 
-<div class="rounded-lg border border-ink-700/70 bg-ink-900/40 p-3">
+<div class="rounded-lg border border-hull-600/70 bg-hull-900/40 p-3">
   <div class="flex flex-wrap items-center gap-2">
     <span class="chip {tone}">{nodeLabel}</span>
     <p class="text-[12px] font-medium text-ink-100">{name.text ?? t(locale, 'characters.talents')}</p>
@@ -37,7 +37,7 @@
   </div>
 
   {#if description.text}
-    <p class="mt-1.5 whitespace-pre-wrap text-[11px] leading-5 text-ink-400">{description.text}{#if description.fallback}<span class="ml-1 text-[9px] text-ink-500">ZH</span>{/if}</p>
+    <p class="mt-1.5 whitespace-pre-wrap text-[11px] leading-5 text-foam-400">{description.text}{#if description.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}</p>
   {/if}
 
   {#if talent.AttrList?.length}

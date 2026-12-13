@@ -9,6 +9,7 @@
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RarityStars from '#lib/components/RarityStars.svelte';
+  import FilterBar from '#lib/components/FilterBar.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -16,20 +17,33 @@
 
 <svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader eyebrow={t(locale, 'module.equipment')} title={t(locale, 'equipment.title')} description={t(locale, 'equipment.desc')} count={data.totalSets} countLabel={t(locale, 'equipment.sets')}>
+<PageHeader
+  domain="crew"
+  microLabel={t(locale, 'domain.crew.micro')}
+  title={t(locale, 'equipment.title')}
+  description={t(locale, 'equipment.desc')}
+  count={data.totalSets}
+  countLabel={t(locale, 'equipment.sets')}
+>
   <span class="chip">{formatNumber(data.totalAll)} {t(locale, 'equipment.pieces')}</span>
   {#if data.filters.q || data.filters.position || data.filters.rare}
     <span class="chip chip-gold">{formatNumber(data.matchedPieces)} {t(locale, 'common.records')}</span>
   {/if}
 </PageHeader>
 
-<form method="GET" class="mb-4 flex flex-wrap items-end gap-2 rounded-lg border border-ink-700/70 bg-ink-900/50 p-2.5">
+<FilterBar
+  {locale}
+  collapsible
+  submitLabel={t(locale, 'common.apply')}
+  resetLabel={t(locale, 'common.reset')}
+  resetHref="/equipment"
+>
   <label class="min-w-[200px] flex-1">
-    <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'equipment.search')} />
   </label>
   <label>
-    <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'equipment.position')}</span>
+    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'equipment.position')}</span>
     <select class="select" name="position">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.positions as position}
@@ -38,7 +52,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'equipment.rare')}</span>
+    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'equipment.rare')}</span>
     <select class="select" name="rare">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.rares as rare}
@@ -47,16 +61,14 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'common.sort')}</span>
+    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
     <select class="select" name="sort">
       <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'equipment.sort.id')}</option>
       <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'equipment.sort.name')}</option>
       <option value="rare" selected={data.filters.sort === 'rare'}>{t(locale, 'equipment.sort.rare')}</option>
     </select>
   </label>
-  <button class="btn btn-primary h-9" type="submit">{t(locale, 'common.apply')}</button>
-  <a class="btn btn-ghost h-9" href="/equipment">{t(locale, 'common.reset')}</a>
-</form>
+</FilterBar>
 
 {#if data.items.length}
   <div class="space-y-3">

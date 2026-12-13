@@ -9,7 +9,7 @@ function haystack(drop: any): string {
     drop.comment,
     drop.provenance?.sourceTable,
     ...drop.pools.flatMap((pool: any) => [pool.id, pool.comment, pool.dropRate]),
-    ...drop.stages.flatMap((stage: any) => [stage.id, stage.stageIndex, stage.name?.zh, stage.name?.vi])
+    ...drop.stages.flatMap((stage: any) => [stage.id, stage.stageIndex, stage.name?.zh, stage.name?.vi, stage.name?.en])
   ]);
 }
 

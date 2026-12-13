@@ -7,6 +7,8 @@
   import DetailBreadcrumb from '#lib/components/DetailBreadcrumb.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
   import RarityStars from '#lib/components/RarityStars.svelte';
+  import JsonBlock from '#lib/components/JsonBlock.svelte';
+  import Provenance from '#lib/components/Provenance.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -110,4 +112,9 @@
       <a class="link mt-2 inline-block text-[11px]" href={selected.path}>{t(locale, 'common.details')}</a>
     </div>
   </section>
+</section>
+
+<section class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+  <JsonBlock value={selected.raw} {locale} label={`Equip #${selected.id} · raw JSON`} />
+  <Provenance entity={selected} {locale} />
 </section>

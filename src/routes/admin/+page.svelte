@@ -3,6 +3,7 @@
   import { formatBytes, formatNumber } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import JsonBlock from '#lib/components/JsonBlock.svelte';
+  import StatCard from '#lib/components/StatCard.svelte';
   import Icon from '#lib/components/Icon.svelte';
 
   let { data, form }: { data: any; form: any } = $props();
@@ -46,7 +47,8 @@
 <svelte:head><title>{t(locale, 'admin.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
 <PageHeader
-  eyebrow={t(locale, 'nav.admin')}
+  domain="dock"
+  microLabel={t(locale, 'domain.dock.micro')}
   title={t(locale, 'admin.title')}
   description={t(locale, 'admin.desc')}
   count={data.meta.counts.tables}
@@ -66,32 +68,66 @@
   {/if}
 </PageHeader>
 
-<div class="mb-4 rounded-lg border border-ember-500/35 bg-ember-500/5 p-3 text-[12px] leading-5 text-ember-200">
-  <div class="flex items-start gap-2">
-    <Icon name="lock" size={15} />
-    <div>
-      {#if data.adminConfigured}
-        <p class="font-medium">{data.admin ? t(locale, 'admin.signedIn') : t(locale, 'admin.signedOut')}</p>
-        <p class="mt-0.5 text-[11px] text-ink-300">{t(locale, 'admin.sessionNote')}</p>
-      {:else}
-        <p class="font-medium">{t(locale, 'admin.noAuth')}</p>
-        <p class="mt-0.5 text-[11px] text-ink-300">{t(locale, 'admin.authSetupDesc')}</p>
-      {/if}
-      <p class="mt-0.5 text-[11px] text-ink-300">{t(locale, 'admin.readOnlyNotice')}</p>
-    </div>
+<div class="mb-4 flex items-start gap-2 rounded-md border border-brass-500/30 bg-brass-500/5 p-3 text-xs leading-5 text-brass-200">
+  <Icon name="lock" size={15} className="mt-0.5 shrink-0" />
+  <div class="min-w-0">
+    <p class="font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-brass-300">{t(locale, 'admin.readOnly')} · {t(locale, 'admin.dryRun')}</p>
+    {#if data.adminConfigured}
+      <p class="mt-1 font-medium text-foam-100">{data.admin ? t(locale, 'admin.signedIn') : t(locale, 'admin.signedOut')}</p>
+      <p class="mt-0.5 text-foam-400">{t(locale, 'admin.sessionNote')}</p>
+    {:else}
+      <p class="mt-1 font-medium text-foam-100">{t(locale, 'admin.noAuth')}</p>
+      <p class="mt-0.5 text-foam-400">{t(locale, 'admin.authSetupDesc')}</p>
+    {/if}
+    <p class="mt-0.5 text-foam-400">{t(locale, 'admin.readOnlyNotice')}</p>
   </div>
 </div>
 
+<nav
+  class="mb-4 flex gap-1 overflow-x-auto border-b border-hull-600/40 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  aria-label={t(locale, 'detail.sections')}
+>
+  <a href="#admin-source" class="tab-link">{t(locale, 'admin.source')}</a>
+  <a href="#admin-localization" class="tab-link">{t(locale, 'admin.translation')}</a>
+  <a href="#admin-coverage" class="tab-link">{t(locale, 'admin.coverage')}</a>
+  <a href="#admin-warnings" class="tab-link">{t(locale, 'admin.warnings')}</a>
+  <a href="#admin-import" class="tab-link">{t(locale, 'admin.import')}</a>
+  <a href="#admin-security" class="tab-link">{t(locale, 'admin.security')}</a>
+</nav>
+
 <div class="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-  <div class="stat"><p class="stat-label">{t(locale, 'admin.sourceCounts')}</p><p class="stat-value">{formatNumber(data.meta.counts.tableRecords)}</p><p class="mt-1 text-[10px] text-ink-500">{data.meta.counts.tables} {t(locale, 'database.tables')}</p></div>
-  <div class="stat"><p class="stat-label">{t(locale, 'admin.viUsable')}</p><p class="stat-value">{formatNumber(vi.usableKeys)}</p><p class="mt-1 text-[10px] text-ink-500">/ {formatNumber(vi.usableKeys + vi.missingKeys)}</p></div>
-  <div class="stat"><p class="stat-label">{t(locale, 'admin.viMissing')}</p><p class="stat-value">{formatNumber(vi.missingKeys)}</p><p class="mt-1 text-[10px] text-ink-500">{vi.conflicts} {t(locale, 'admin.viConflicts')}</p></div>
-  <div class="stat"><p class="stat-label">{t(locale, 'home.verifiedMedia')}</p><p class="stat-value">0</p><p class="mt-1 text-[10px] text-ink-500">{t(locale, 'admin.mediaPlaceholder')}</p></div>
+  <StatCard
+    label={t(locale, 'admin.sourceCounts')}
+    value={formatNumber(data.meta.counts.tableRecords)}
+    hint={`${data.meta.counts.tables} ${t(locale, 'database.tables')}`}
+    icon="database"
+    tone="jade"
+  />
+  <StatCard
+    label={t(locale, 'admin.viUsable')}
+    value={formatNumber(vi.usableKeys)}
+    hint={`/ ${formatNumber(vi.usableKeys + vi.missingKeys)}`}
+    icon="translate"
+  />
+  <StatCard
+    label={t(locale, 'admin.viMissing')}
+    value={formatNumber(vi.missingKeys)}
+    hint={`${vi.conflicts} ${t(locale, 'admin.viConflicts')}`}
+    icon="alert"
+    tone="ember"
+  />
+  <StatCard
+    label={t(locale, 'home.verifiedMedia')}
+    value="0"
+    hint={t(locale, 'admin.mediaPlaceholder')}
+    icon="image"
+    tone="gold"
+  />
 </div>
 
 <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
   <div class="space-y-4">
-    <section class="panel p-4">
+    <section id="admin-source" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.source')}</h2>
       <div class="table-wrap">
         <table class="data-table">
@@ -111,7 +147,7 @@
       <p class="mt-2 text-[10px] text-ink-500">{t(locale, 'admin.generatedAt')}: <span class="font-mono">{data.meta.generatedAt}</span></p>
     </section>
 
-    <section class="panel p-4">
+    <section id="admin-localization" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.translation')}</h2>
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div class="stat"><p class="stat-label">{t(locale, 'admin.rawKeys')}</p><p class="stat-value">{formatNumber(data.meta.localization.zhRawKeys)}</p></div>
@@ -135,7 +171,7 @@
       <p class="mt-2 rounded border border-ink-700 bg-ink-850/60 p-2 text-[10px] leading-5 text-ink-400">{t(locale, 'admin.translationPriorityText')}</p>
     </section>
 
-    <section class="panel p-4">
+    <section id="admin-coverage" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.coverage')}</h2>
       <div class="table-wrap">
         <table class="data-table">
@@ -143,7 +179,7 @@
           <tbody>
             {#each data.meta.modules as module}
               <tr>
-                <td>{module.label}</td>
+                <td>{t(locale, `module.${module.key}` as any)}</td>
                 <td class="tabular-nums">{formatNumber(module.count)}</td>
                 <td><a href={module.href} class="link text-[11px]">{t(locale, 'common.viewAll')} →</a></td>
               </tr>
@@ -153,7 +189,7 @@
       </div>
     </section>
 
-    <section class="panel p-4">
+    <section id="admin-warnings" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.warnings')}</h2>
       <ul class="space-y-2">
         {#each data.meta.warnings as warning}
@@ -172,7 +208,7 @@
   </div>
 
   <aside class="space-y-4">
-    <section class="panel p-4">
+    <section id="admin-architecture" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.architecture')}</h2>
       <ul class="space-y-1.5">
         {#each roadmap as [labelKey, statusKey]}
@@ -186,7 +222,7 @@
       <p class="mt-2 text-[10px] leading-5 text-ink-500">{t(locale, 'admin.zipPending')}</p>
     </section>
 
-    <section class="panel p-4">
+    <section id="admin-import" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.jsonDryRun')}</h2>
       <p class="mb-2 text-[10px] leading-5 text-ink-500">{t(locale, 'admin.dryRunOnly')}</p>
       <form method="POST" action="?/inspect" enctype="multipart/form-data" class="space-y-2">
@@ -255,7 +291,7 @@
       {/if}
     </section>
 
-    <section class="panel p-4">
+    <section id="admin-zip" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.zipAnalysis')}</h2>
       <p class="mb-2 text-[10px] leading-5 text-ink-500">{t(locale, 'admin.zipReadOnlyNotice')}</p>
       <form method="POST" action="?/inspectZip" enctype="multipart/form-data" class="space-y-2">
@@ -360,7 +396,7 @@
     </section>
 
 
-    <section class="panel p-4">
+    <section id="admin-security" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.security')}</h2>
       <ul class="space-y-2 text-[11px] leading-5 text-ink-400">
         {#if data.adminConfigured}

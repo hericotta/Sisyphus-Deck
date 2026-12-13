@@ -184,13 +184,28 @@ export function rarityLevelsLabel(levels: Array<number | string | null | undefin
 }
 
 export function prettyJson(value: unknown): string {
-  return JSON.stringify(value, null, 2);
+  return JSON.stringify(value, null, 2) ?? String(value);
 }
 
 export function shortJson(value: unknown, length = 160): string {
   const text = typeof value === 'string' ? value : JSON.stringify(value);
   if (!text) return '—';
   return text.length > length ? `${text.slice(0, length)}…` : text;
+}
+
+/** The other-language name line for a Localized label, e.g. EN next to a VI title. */
+export function secondaryDisplay(
+  value: Localized | null | undefined,
+  locale: Locale,
+  primary?: string | null
+): { text: string; lang: string } | null {
+  if (!value) return null;
+  const order: Array<'zh' | 'vi' | 'en'> = locale === 'en' ? ['zh', 'vi'] : ['en', 'zh'];
+  for (const key of order) {
+    const text = value[key];
+    if (text && text.trim() && text !== primary) return { text, lang: key === 'zh' ? 'zh-Hans' : key };
+  }
+  return null;
 }
 
 const storyKindKeys = {

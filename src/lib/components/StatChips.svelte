@@ -42,5 +42,5 @@
     {/each}
   </div>
 {:else}
-  <p class="text-[11px] text-ink-600">—</p>
+  <p class="text-[11px] text-foam-500">—</p>
 {/if}
