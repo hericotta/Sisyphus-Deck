@@ -331,7 +331,9 @@ for (const [source, count] of Object.entries(sourceCounts)) {
   assert(stats.sourceCounts?.[source] === count, `localization source count mismatch for ${source}: ${stats.sourceCounts?.[source]} vs ${count}`);
 }
 assert((stats.sourceCounts?.crowdin ?? 0) >= 1164, `Expected at least 1164 direct Crowdin keys, found ${stats.sourceCounts?.crowdin}`);
-assert((stats.sourceCounts?.secondary ?? 0) > 0, 'Expected secondary-source translations');
+// Secondary item translations are only used when a key has no direct Crowdin
+// translation; a complete export legitimately makes this 0. The secondary
+// source files themselves are still integrity-checked above (3 files, hashes).
 // Exact-text reuse is additive: it fills gaps the direct Crowdin export leaves.
 // A complete export legitimately makes it 0, so presence is not asserted here;
 // the per-source counts are already checked against the stats above.
