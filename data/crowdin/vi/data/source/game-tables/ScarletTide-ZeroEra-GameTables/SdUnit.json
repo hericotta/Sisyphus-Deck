@@ -5,7 +5,7 @@
 		"Atk2DelayMs": 0,
 		"AtkMs": 1500,
 		"CdMs": 7500,
-		"Comment": "皮皮：产能，不攻击。放下 SkillFirstMs 后首产，之后每 SkillCdMs 产出 P1（终极时刻 ×2）。开局后 P7 秒内卡牌冷却 P6 毫秒（按对局时间），之后 CdMs。第八批平衡：防守方发育放慢，每次产出 55→50",
+		"Comment": "Piece: Sản xuất, không tấn công. Sau khi đặt xuống, lần sản xuất đầu tiên sau SkillFirstMs, sau đó cứ mỗi SkillCdMs sản xuất P1 (thời khắc tuyệt chiêu ×2). Trong P7 giây đầu sau khi bắt đầu, hồi chiêu thẻ là P6 mili giây (theo thời gian trận đấu), sau đó là CdMs. Cân bằng đợt thứ tám: Phe phòng thủ phát triển chậm lại, mỗi lần sản xuất 55→50",
 		"Cost": 50,
 		"DescKey": "UI.SDeck.Desc.Piece",
 		"DmgType": 1,
