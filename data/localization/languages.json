@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T20:01:03.282Z",
+  "generatedAt": "2026-12-13T07:57:11.566Z",
   "generator": "scripts/crowdin/sync-languages.mjs",
   "source": "crowdin-api",
-  "apiVerifiedAt": "2026-12-12T20:01:03.282Z",
+  "apiVerifiedAt": "2026-12-13T07:57:11.566Z",
   "project": {
     "id": 950551,
     "slug": "sca-tid-zeroera",
@@ -159,7 +159,7 @@
             "status": "present",
             "directory": "en-US",
             "file": "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json",
-            "bytes": 1101431,
+            "bytes": 1110493,
             "usableStrings": 10222
           },
           {
@@ -1011,7 +1011,7 @@
         "filesExpected": 6,
         "filesPresent": 6,
         "filesMissing": [],
-        "usableStrings": 10361,
+        "usableStrings": 10359,
         "translationReady": true,
         "translationComplete": true,
         "uiMessages": true,
@@ -1023,8 +1023,8 @@
             "status": "present",
             "directory": "vi-VN",
             "file": "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json",
-            "bytes": 1464731,
-            "usableStrings": 10220
+            "bytes": 1443453,
+            "usableStrings": 10218
           },
           {
             "crowdinPath": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
