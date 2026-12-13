@@ -1581,6 +1581,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Nova Empire",
+      "occurrencesInEn": 24,
+      "examples": [
+        {
+          "sourceKey": "AvgSummary.1007bb",
+          "source": "后勤部的米可洛洛带领航者和奥普雷参观西西弗斯号，认真地讲起这艘船的意义——是它让诺瓦帝国不再是一座孤岛。西西弗斯号驶入巨",
+          "target": "Mikololo of the Logistics Department led the Navigator and Opray on a tour of th"
+        },
+        {
+          "sourceKey": "AvgSummary.3002bb",
+          "source": "靠港前，奥普雷和医疗5号向大家介绍维多利亚：这是诺瓦帝国的盟友，也是历任领航者上任后的第一站。防卫3号刚讲完四个城区和宫",
+          "target": "Before docking, Opray and Med-5 introduced Victoria to everyone: it is the Nova "
+        },
+        {
+          "sourceKey": "FoodDes.700001",
+          "source": "香甜酥脆的口感广受孩子们的喜爱，又因方便携带，成了诺瓦帝国随处可见的特色零食之一。",
+          "target": "The sweetness of the nervousness of the children is widely felt, and the porous "
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Default Outfit",
       "occurrencesInEn": 24,
       "examples": [
@@ -1628,7 +1651,7 @@
     },
     {
       "term": "The Navigator",
-      "occurrencesInEn": 21,
+      "occurrencesInEn": 22,
       "examples": [
         {
           "sourceKey": "AvgSummary.1001ps",
@@ -1644,6 +1667,29 @@
           "sourceKey": "AvgSummary.2001ps",
           "source": "少年失去了记忆，检测结果显示他是失序者；领航者第一次用失序能力触碰他，却什么也没看到。最终少年留在船上，用齐零科技的商标",
           "target": "The youth had lost his memory; test results showed he was a Disordered. The Navi"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
+      "term": "Electric Blue Hero",
+      "occurrencesInEn": 21,
+      "examples": [
+        {
+          "sourceKey": "HeroStory.5006",
+          "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未",
+          "target": "Q: Congratulations on winning the Most Popular Actor award again. What do you th"
+        },
+        {
+          "sourceKey": "HeroStory.5006",
+          "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未",
+          "target": "Q: Congratulations on winning the Most Popular Actor award again. What do you th"
+        },
+        {
+          "sourceKey": "HeroStory.5006",
+          "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未",
+          "target": "Q: Congratulations on winning the Most Popular Actor award again. What do you th"
         }
       ],
       "origin": "frequency-observation-en",
@@ -1834,29 +1880,6 @@
       "approvalStatus": "unapproved-observation"
     },
     {
-      "term": "Nova Empire",
-      "occurrencesInEn": 20,
-      "examples": [
-        {
-          "sourceKey": "AvgSummary.1007bb",
-          "source": "后勤部的米可洛洛带领航者和奥普雷参观西西弗斯号，认真地讲起这艘船的意义——是它让诺瓦帝国不再是一座孤岛。西西弗斯号驶入巨",
-          "target": "Mikololo of the Logistics Department led the Navigator and Opray on a tour of th"
-        },
-        {
-          "sourceKey": "AvgSummary.3002bb",
-          "source": "靠港前，奥普雷和医疗5号向大家介绍维多利亚：这是诺瓦帝国的盟友，也是历任领航者上任后的第一站。防卫3号刚讲完四个城区和宫",
-          "target": "Before docking, Opray and Med-5 introduced Victoria to everyone: it is the Nova "
-        },
-        {
-          "sourceKey": "FoodDes.700001",
-          "source": "香甜酥脆的口感广受孩子们的喜爱，又因方便携带，成了诺瓦帝国随处可见的特色零食之一。",
-          "target": "The sweetness of the nervousness of the children is widely felt, and the porous "
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
       "term": "Recreation Room",
       "occurrencesInEn": 19,
       "examples": [
@@ -1874,6 +1897,29 @@
           "sourceKey": "HeroState.Place.1021",
           "source": "娱乐室",
           "target": "Recreation Room"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
+      "term": "Alignment Tech",
+      "occurrencesInEn": 18,
+      "examples": [
+        {
+          "sourceKey": "HeroStory.5001",
+          "source": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n ",
+          "target": "In the beginning, the star lived alone in the dark world.\n \nThe earth was His fe"
+        },
+        {
+          "sourceKey": "HeroStory.5001",
+          "source": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n ",
+          "target": "In the beginning, the star lived alone in the dark world.\n \nThe earth was His fe"
+        },
+        {
+          "sourceKey": "HeroStory.5001",
+          "source": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n ",
+          "target": "In the beginning, the star lived alone in the dark world.\n \nThe earth was His fe"
         }
       ],
       "origin": "frequency-observation-en",
@@ -1966,6 +2012,29 @@
           "sourceKey": "HeroState.Place.1013",
           "source": "医务室",
           "target": "Medical Clinic"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
+      "term": "Professor Paracel",
+      "occurrencesInEn": 16,
+      "examples": [
+        {
+          "sourceKey": "HeroStory.5001",
+          "source": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n ",
+          "target": "In the beginning, the star lived alone in the dark world.\n \nThe earth was His fe"
+        },
+        {
+          "sourceKey": "HeroStory.5001",
+          "source": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n ",
+          "target": "In the beginning, the star lived alone in the dark world.\n \nThe earth was His fe"
+        },
+        {
+          "sourceKey": "HeroStory.5001",
+          "source": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n ",
+          "target": "In the beginning, the star lived alone in the dark world.\n \nThe earth was His fe"
         }
       ],
       "origin": "frequency-observation-en",
@@ -2087,6 +2156,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Severe Blue Addict",
+      "occurrencesInEn": 12,
+      "examples": [
+        {
+          "sourceKey": "HeroStory.5006",
+          "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未",
+          "target": "Q: Congratulations on winning the Most Popular Actor award again. What do you th"
+        },
+        {
+          "sourceKey": "HeroStory.5006",
+          "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未",
+          "target": "Q: Congratulations on winning the Most Popular Actor award again. What do you th"
+        },
+        {
+          "sourceKey": "HeroStory.5006",
+          "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未",
+          "target": "Q: Congratulations on winning the Most Popular Actor award again. What do you th"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Equipper ATK",
       "occurrencesInEn": 12,
       "examples": [
@@ -2156,29 +2248,6 @@
       "approvalStatus": "unapproved-observation"
     },
     {
-      "term": "Electric Blue Hero",
-      "occurrencesInEn": 11,
-      "examples": [
-        {
-          "sourceKey": "HeroStory.5006_4",
-          "source": "「反正这个世界已经到处都是污垢了，与其让白色去做无意义的牺牲，不如干脆，让整个世界彻底陷入灰暗之中吧！」\n \n「电蓝英雄",
-          "target": "\"Anyway, this world is already full of filth everywhere. Rather than let white m"
-        },
-        {
-          "sourceKey": "HeroStory.5006_4",
-          "source": "「反正这个世界已经到处都是污垢了，与其让白色去做无意义的牺牲，不如干脆，让整个世界彻底陷入灰暗之中吧！」\n \n「电蓝英雄",
-          "target": "\"Anyway, this world is already full of filth everywhere. Rather than let white m"
-        },
-        {
-          "sourceKey": "HeroStory.5006_4",
-          "source": "「反正这个世界已经到处都是污垢了，与其让白色去做无意义的牺牲，不如干脆，让整个世界彻底陷入灰暗之中吧！」\n \n「电蓝英雄",
-          "target": "\"Anyway, this world is already full of filth everywhere. Rather than let white m"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
       "term": "Reversing Sands",
       "occurrencesInEn": 10,
       "examples": [
@@ -2196,6 +2265,29 @@
           "sourceKey": "DesSeverin_Ultimate_2",
           "source": "倒流之沙发动，全场敌人定格2.5秒，定格期间敌人受到西维林的伤害提高20%；然后对每个敌人各炸一次血爆，造成攻击力125",
           "target": "Reversing Sands activated: all enemies Freeze for 2.5s; during Freeze, enemies t"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
+      "term": "High Priest",
+      "occurrencesInEn": 10,
+      "examples": [
+        {
+          "sourceKey": "HeroDes.3001",
+          "source": "阿特拉斯神殿大祭司门下学徒，被称作天才少年，努力且善良，但正因内向腼腆的性格而苦恼中。",
+          "target": "An apprentice under the High Priest of the Temple of Atlas, known as a teenage g"
+        },
+        {
+          "sourceKey": "HeroDes.3002",
+          "source": "阿特拉斯神殿大祭司门下学徒，外人看来是个调皮捣蛋的问题儿童，其实私下非常刻苦努力，只是出于某些原因，不愿让人看到自己认真",
+          "target": "An apprentice under the High Priest of the Temple of Atlas. To outsiders he look"
+        },
+        {
+          "sourceKey": "HeroDes.5003",
+          "source": "身为阿特拉斯神殿大祭司，却另辟蹊径以科学方法开展一系列医学研究，以一己之力给予阿特拉斯人民抵御赤潮因子的武器。不过因常年",
+          "target": "High Priest of the Temple of Atlas, yet taking a different path: using scientifi"
         }
       ],
       "origin": "frequency-observation-en",
@@ -2242,98 +2334,6 @@
           "sourceKey": "HeroStory.4003",
           "source": "古书记载，海洋约占我们所居住的星球表面积七成，「第一天灾」爆发后，科学家预估或占八成以上。\n \n四大上古文明皆起源于水，",
           "target": "\n\n\n\n\"I've been watching you for a while, so…\"\n\"Where exactly is your 'ill omen'?"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Abyssal Shallows",
-      "occurrencesInEn": 10,
-      "examples": [
-        {
-          "sourceKey": "StageDes.100101",
-          "source": "深渊浅层的第一道关口。（占位）",
-          "target": "The first checkpoint of the Abyssal Shallows. (Placeholder)"
-        },
-        {
-          "sourceKey": "StageDes.100102",
-          "source": "深渊浅层的第二道关口。（占位）",
-          "target": "The second checkpoint of the Abyssal Shallows. (Placeholder)"
-        },
-        {
-          "sourceKey": "StageDes.100103",
-          "source": "深渊浅层的第三道关口。（占位）",
-          "target": "The third checkpoint of the Abyssal Shallows. (Placeholder)"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Rift Depths",
-      "occurrencesInEn": 10,
-      "examples": [
-        {
-          "sourceKey": "StageDes.100201",
-          "source": "裂脉深处的第一道关口。（占位）",
-          "target": "The first checkpoint of the Rift Depths. (Placeholder)"
-        },
-        {
-          "sourceKey": "StageDes.100202",
-          "source": "裂脉深处的第二道关口。（占位）",
-          "target": "The second checkpoint of the Rift Depths. (Placeholder)"
-        },
-        {
-          "sourceKey": "StageDes.100203",
-          "source": "裂脉深处的第三道关口。（占位）",
-          "target": "The third checkpoint of the Rift Depths. (Placeholder)"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Outdated Level Name",
-      "occurrencesInEn": 10,
-      "examples": [
-        {
-          "sourceKey": "StageName.21",
-          "source": "已过时关卡名称",
-          "target": "Outdated Level Name"
-        },
-        {
-          "sourceKey": "StageName.22",
-          "source": "已过时关卡名称",
-          "target": "Outdated Level Name"
-        },
-        {
-          "sourceKey": "StageName.23",
-          "source": "已过时关卡名称",
-          "target": "Outdated Level Name"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Continue Adventure",
-      "occurrencesInEn": 9,
-      "examples": [
-        {
-          "sourceKey": "TaskTitle_1001",
-          "source": "继续冒险",
-          "target": "Continue Adventure"
-        },
-        {
-          "sourceKey": "TaskTitle_1003",
-          "source": "继续冒险",
-          "target": "Continue Adventure"
-        },
-        {
-          "sourceKey": "TaskTitle_1007",
-          "source": "继续冒险",
-          "target": "Continue Adventure"
         }
       ],
       "origin": "frequency-observation-en",

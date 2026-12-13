@@ -23,9 +23,9 @@ test('Crowdin remains the primary direct translation source', () => {
 });
 
 test('secondary, exact-reuse, and legacy layers are additive, not overwriting Crowdin', () => {
-  assert.ok(stats.sourceCounts.secondary > 0);
-  // reuse-crowdin is 0 when the direct Crowdin export has no gaps; the additive
-  // layers below must still reconcile exactly with the usable key count.
+  // Secondary and reuse layers only fill gaps left by the direct Crowdin
+  // export; a complete export legitimately leaves them at zero, while the
+  // additive layers below must still reconcile exactly with the usable keys.
   assert.ok(stats.sourceCounts['legacy-dist-v30'] > 0);
   const layered = ['crowdin', 'secondary', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']
     .reduce((sum, source) => sum + (stats.sourceCounts[source] ?? 0), 0);

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T11:33:15.287Z",
+  "generatedAt": "2026-12-13T18:43:41.222Z",
   "description": "Coverage evidence from the API registry, the committed XLIFF export and the pruned repository locale exports. Exports are not a live API read.",
   "inputs": {
     "languages": "data/localization/languages.json",
-    "languagesSha256": "3e59db2e6e29c114bfff5e7415f68e1bef3003b5dcf30ed580702f59e9a8e6a8",
+    "languagesSha256": "fdbfb95d92be8452bd52d0350b16bddaffbda97e45887869b16da981b2bf4e03",
     "xliff": "data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff",
     "xliffSha256": "0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef",
     "textmap": "data/source/StringCn_zh-Hans.textmap.json",
@@ -13,28 +13,28 @@
   "api": {
     "projectId": 950551,
     "slug": "sca-tid-zeroera",
-    "apiVerifiedAt": "2026-12-12T11:32:12.295Z",
+    "apiVerifiedAt": "2026-12-13T07:57:11.566Z",
     "targetLanguages": [
       {
         "id": "de",
         "englishName": "German",
         "nativeName": "Deutsch",
-        "translationProgress": 23,
-        "approvalProgress": 23,
+        "translationProgress": 26,
+        "approvalProgress": 26,
         "words": {
           "total": 214407,
-          "translated": 51337,
+          "translated": 56160,
           "preTranslateAppliedTo": 0,
-          "approved": 51324
+          "approved": 56121
         },
         "phrases": {
           "total": 13228,
-          "translated": 1023,
+          "translated": 1901,
           "preTranslateAppliedTo": 0,
-          "approved": 1021
+          "approved": 1893
         },
         "translationReady": true,
-        "translationComplete": false
+        "translationComplete": true
       },
       {
         "id": "en",
@@ -321,7 +321,7 @@
       "textmap": {
         "keys": 10396,
         "nonEmpty": 10396,
-        "sha256": "3759a9155bc131e10616b93e92bc792ea7eb889540f7fbfa67c753480298ad38"
+        "sha256": "dddb293d4e3362e1e13ddbf902228c6ef8be235d6dcb6d2d2fd3b0cf1abadbb9"
       },
       "gameTables": {
         "files": [
@@ -354,14 +354,14 @@
         "strings": 474,
         "nonEmpty": 474
       },
-      "duplicateOf": "en-US"
+      "duplicateOf": null
     },
     {
       "directory": "en-US",
       "textmap": {
         "keys": 10396,
         "nonEmpty": 10396,
-        "sha256": "3759a9155bc131e10616b93e92bc792ea7eb889540f7fbfa67c753480298ad38"
+        "sha256": "521cd9ceaaa4447a200f82a200c093980f2f8cf42471f0702d40e9a2c24b482b"
       },
       "gameTables": {
         "files": [
@@ -394,14 +394,14 @@
         "strings": 474,
         "nonEmpty": 474
       },
-      "duplicateOf": "en"
+      "duplicateOf": null
     },
     {
       "directory": "vi",
       "textmap": {
-        "keys": 10396,
-        "nonEmpty": 10396,
-        "sha256": "cd54df8e07d43b983d89e3fc6c3e19bc9f5bf0c17150a6f7b8940d18a1e5e96b"
+        "keys": 10395,
+        "nonEmpty": 10395,
+        "sha256": "ff9f85b8342e026965d7ad46a2a426e51b7e13fa928a76a4763bc206cf6956d6"
       },
       "gameTables": {
         "files": [
@@ -434,14 +434,14 @@
         "strings": 474,
         "nonEmpty": 474
       },
-      "duplicateOf": "vi-VN"
+      "duplicateOf": null
     },
     {
       "directory": "vi-VN",
       "textmap": {
         "keys": 10396,
         "nonEmpty": 10396,
-        "sha256": "cd54df8e07d43b983d89e3fc6c3e19bc9f5bf0c17150a6f7b8940d18a1e5e96b"
+        "sha256": "8a13984c08166c2c88f560600ac03bda413116fee33e91a5c8ef34581e9622ea"
       },
       "gameTables": {
         "files": [
@@ -474,7 +474,7 @@
         "strings": 474,
         "nonEmpty": 474
       },
-      "duplicateOf": "vi"
+      "duplicateOf": null
     }
   ],
   "crossChecks": [
