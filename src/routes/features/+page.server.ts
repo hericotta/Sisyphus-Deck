@@ -10,6 +10,7 @@ export const load: PageServerLoad = () => {
       life: (systems.life?.plants?.length ?? 0) + (systems.life?.insects?.length ?? 0) + (systems.life?.crops?.length ?? 0),
       tasks: Object.values(systems.tasks ?? {}).reduce((sum: number, list: any) => sum + (list?.length ?? 0), 0),
       achievements: (systems.achievements ?? []).reduce((sum: number, type: any) => sum + type.entries.length, 0),
+      deck: (systems.sdeck?.units ?? []).length,
       gacha: (systems.gacha ?? []).length
     }
   };

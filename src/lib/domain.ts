@@ -81,6 +81,7 @@ export const domains: Domain[] = [
       { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' },
       { href: '/features', labelKey: 'nav.features', icon: 'layers' },
       { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
+      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
       { href: '/life', labelKey: 'nav.life', icon: 'home' }
     ]
   },

@@ -2183,7 +2183,111 @@ function main() {
       }))
   };
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life };
+  // ---- SDeck: "Sisyphus Deck Defense" 1v1 card battle mode
+  function fillParams(loc, row) {
+    if (!loc) return null;
+    const values = { Dur: row.DurMs ? String(row.DurMs / 1000) : '0' };
+    for (let i = 1; i <= 8; i++) values[`P${i}`] = String(row[`P${i}`] ?? 0);
+    const sub = (text) => (typeof text === 'string' ? text.replace(/\{(Dur|P[1-8])\}/g, (m, key) => values[key] ?? m) : text);
+    return {
+      ...loc,
+      zh: sub(loc.zh),
+      vi: sub(loc.vi),
+      en: sub(loc.en),
+      translations: Object.fromEntries(Object.entries(loc.translations || {}).map(([lang, text]) => [lang, sub(text)]))
+    };
+  }
+  const sdEnemyIds = new Set(monsterRows.map((row) => row.ID));
+  const stormOverrides = new Map();
+  for (const row of tableData.SdModeUnit || []) {
+    if (row.Mode !== 2) continue;
+    if (!stormOverrides.has(row.UnitId)) stormOverrides.set(row.UnitId, {});
+    stormOverrides.get(row.UnitId)[row.Field] = row.Value;
+  }
+  const sdUnitName = (row) => {
+    if (row.HeroId) return heroName.get(row.HeroId) || textOrNull(`Heroname.${row.HeroId}`);
+    if (row.MonsterId) return textOrNull(`Monstername.${row.MonsterId}`);
+    return textOrNull(`UI.SDeck.Name.${row.Kind}`);
+  };
+  const sdUnits = (tableData.SdUnit || [])
+    .filter((row) => row.InPool === 1)
+    .map((row) => {
+      const storm = stormOverrides.get(row.ID) || {};
+      return {
+        id: row.ID,
+        kind: row.Kind,
+        side: row.Side === 1 ? 'def' : 'atk',
+        order: row.Order ?? row.ID,
+        name: sdUnitName(row),
+        path: row.HeroId
+          ? entityPath('characters', row.HeroId)
+          : row.MonsterId && sdEnemyIds.has(row.MonsterId)
+            ? entityPath('enemies', row.MonsterId)
+            : null,
+        role: textOrNull(`UI.SDeck.Role.${row.Kind}`),
+        brief: textOrNull(`UI.SDeck.Brief.${row.Kind}`),
+        cost: row.Cost,
+        cdSec: row.CdMs ? row.CdMs / 1000 : 0,
+        hp: row.Hp,
+        stormCost: storm.Cost !== undefined && storm.Cost !== row.Cost ? storm.Cost : null
+      };
+    })
+    .filter((unit) => unit.name)
+    .sort((a, b) => a.cost - b.cost || a.id - b.id);
+  const sdUnitById = new Map(sdUnits.map((unit) => [unit.id, unit]));
+  const sdCommanders = (tableData.SdCommander || [])
+    .map((row) => ({
+      id: row.ID,
+      side: row.Side === 1 ? 'def' : 'atk',
+      tier: row.Tier,
+      name: textOrNull(row.NameKey),
+      description: fillParams(textOrNull(row.DescKey), row)
+    }))
+    .filter((cmd) => cmd.name && cmd.description)
+    .sort((a, b) => a.tier - b.tier || a.id - b.id);
+  const sdEvents = (tableData.SdEvent || [])
+    .map((row) => ({
+      id: row.ID,
+      type: row.Type,
+      name: textOrNull(row.NameKey),
+      description: fillParams(textOrNull(row.DescKey), row)
+    }))
+    .filter((event) => event.name);
+  const seenRewardKeys = new Set();
+  const sdRewards = (tableData.SdReward || [])
+    .filter((row) => row.Level === 1 && !seenRewardKeys.has(row.DescKey) && seenRewardKeys.add(row.DescKey))
+    .map((row) => ({ id: row.ID, text: textOrNull(row.DescKey) }))
+    .filter((reward) => reward.text);
+  const sdPresets = (tableData.SdPreset || [])
+    .map((row) => ({
+      id: row.ID,
+      side: row.Side === 1 ? 'def' : 'atk',
+      name: textOrNull(row.NameKey),
+      units: String(row.Units || '')
+        .split(',')
+        .map((id) => sdUnitById.get(Number(id)))
+        .filter(Boolean)
+        .map((unit) => ({ id: unit.id, name: unit.name, path: unit.path }))
+    }))
+    .filter((preset) => preset.name && preset.units.length);
+  const sdeck = {
+    title: textOrNull('UI.SDeck.TitleTwoLine'),
+    modes: [
+      { id: 'normal', name: textOrNull('UI.SDeck.ModeNormal'), sub: textOrNull('UI.SDeck.ModeNormalSub'), rules: textOrNull('UI.SDeck.Rules') },
+      { id: 'storm', name: textOrNull('UI.SDeck.ModeStorm'), sub: textOrNull('UI.SDeck.ModeStormSub'), rules: textOrNull('UI.SDeck.StormRules') }
+    ],
+    sides: {
+      def: { name: textOrNull('UI.SDeck.SideDef'), role: textOrNull('UI.SDeck.SideDefRole'), goal: textOrNull('UI.SDeck.GoalDef'), commandTitle: textOrNull('UI.SDeck.CmdSideDef') },
+      atk: { name: textOrNull('UI.SDeck.SideAtk'), role: textOrNull('UI.SDeck.SideAtkRole'), goal: textOrNull('UI.SDeck.GoalAtk'), commandTitle: textOrNull('UI.SDeck.CmdSideAtk') }
+    },
+    tiers: [1, 2, 3].map((tier) => ({ tier, name: textOrNull(`UI.SDeck.CmdTier${tier}`), sub: textOrNull(`UI.SDeck.CmdTier${tier}Sub`) })),
+    units: sdUnits,
+    commanders: sdCommanders,
+    events: sdEvents,
+    rewards: sdRewards,
+    presets: sdPresets
+  };
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {
