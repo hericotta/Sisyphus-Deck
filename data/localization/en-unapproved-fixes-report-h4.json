@@ -1,0 +1,335 @@
+[
+  {
+    "stringId": "979",
+    "resname": "CabinLine.Text.5002011",
+    "status": "ok",
+    "source": "和你一起晒太阳，好像……没那么讨厌了。",
+    "translationId": 2323,
+    "from": "The sun with you is less disgusting with…….",
+    "approvalId": 3711
+  },
+  {
+    "stringId": "981",
+    "resname": "CabinLine.Text.5004001",
+    "status": "ok",
+    "source": "这张黑胶是兰卡斯特家的珍藏，你……可以坐下听。",
+    "translationId": 2325,
+    "from": "This Black is a collection of the Lancaster family, you can sit down at…….",
+    "approvalId": 3713
+  },
+  {
+    "stringId": "983",
+    "resname": "CabinLine.Text.5004002",
+    "status": "ok",
+    "source": "窗帘别拉开！本少爷只是……不喜欢日晒而已。",
+    "translationId": 2327,
+    "from": "The curtain is pull! Only……does not like sunburn",
+    "approvalId": 3715
+  },
+  {
+    "stringId": "985",
+    "resname": "CabinLine.Text.5004003",
+    "status": "ok",
+    "source": "区区街机，本少爷看一眼就会了……再、再来一局。",
+    "translationId": 2329,
+    "from": "……will come back again at first glance.",
+    "approvalId": 3717
+  },
+  {
+    "stringId": "987",
+    "resname": "CabinLine.Text.5004004",
+    "status": "ok",
+    "source": "深夜喝杯热牛奶才睡得好。……咳，要分你一杯吗？",
+    "translationId": 2331,
+    "from": "It is good to sleep at night with hot milk.……cough, do you share a glass?",
+    "approvalId": 3719
+  },
+  {
+    "stringId": "989",
+    "resname": "CabinLine.Text.5004005",
+    "status": "ok",
+    "source": "夜晚的海，比白天顺眼多了。你也睡不着？",
+    "translationId": 2333,
+    "from": "The sea of the night is more thick than the day of the day. You also cannot sleep?",
+    "approvalId": 3721
+  },
+  {
+    "stringId": "991",
+    "resname": "CabinLine.Text.5004006",
+    "status": "ok",
+    "source": "夜里正是本少爷精神最好的时候，交给我。",
+    "translationId": 2335,
+    "from": "This is the best time for my grandfather’s spirit.",
+    "approvalId": 3723
+  },
+  {
+    "stringId": "993",
+    "resname": "CabinLine.Text.5004007",
+    "status": "ok",
+    "source": "迟到的人要受兰卡斯特家的……算了，这次放过你。",
+    "translationId": 2337,
+    "from": "The late people have to count on the……of the Lancaster family, this time you were freed.",
+    "approvalId": 3725
+  },
+  {
+    "stringId": "995",
+    "resname": "CabinLine.Text.5004008",
+    "status": "ok",
+    "source": "别盯着本少爷的身高看！……我是说，有事就说。",
+    "translationId": 2339,
+    "from": "Don't look at your grandfather's heights!……I am saying, say something.",
+    "approvalId": 3727
+  },
+  {
+    "stringId": "997",
+    "resname": "CabinLine.Text.5004009",
+    "status": "ok",
+    "source": "派·本·少·爷来干这个？……哼，做就做。",
+    "translationId": 2341,
+    "from": "Make this happen?……Humph, do it.",
+    "approvalId": 3729
+  },
+  {
+    "stringId": "999",
+    "resname": "CabinLine.Text.5004010",
+    "status": "ok",
+    "source": "以前的夜晚很长……现在船上有你们，倒也不坏。",
+    "translationId": 2343,
+    "from": "The previous night was very long……now has you on the ship, and not worse.",
+    "approvalId": 3731
+  },
+  {
+    "stringId": "1001",
+    "resname": "CabinLine.Text.5004011",
+    "status": "ok",
+    "source": "今天的事……咳，本少爷记下了。不是道谢，别多想。",
+    "translationId": 2345,
+    "from": "Today’s case……Cough. It's not thanks and don't think much.",
+    "approvalId": 3733
+  },
+  {
+    "stringId": "1003",
+    "resname": "CabinLine.Text.5007001",
+    "status": "ok",
+    "source": "看好了，本大爷这一棒能把球打到对面岛上去！",
+    "translationId": 2347,
+    "from": "Okay, this bounty is able to beat the ball to the opposite island!",
+    "approvalId": 3735
+  },
+  {
+    "stringId": "1005",
+    "resname": "CabinLine.Text.5007002",
+    "status": "ok",
+    "source": "又攒了一笔……喂，偷看别人数钱很没礼貌！",
+    "translationId": 2349,
+    "from": "The amount of……was spawned. It is not polite to steal other money!",
+    "approvalId": 3737
+  },
+  {
+    "stringId": "1007",
+    "resname": "CabinLine.Text.5007003",
+    "status": "ok",
+    "source": "最后一块水果派是本大爷的，谁也别想抢。",
+    "translationId": 2351,
+    "from": "The last Fruit Party is a grandfather, and no one wants to loot.",
+    "approvalId": 3739
+  },
+  {
+    "stringId": "1009",
+    "resname": "CabinLine.Text.5007004",
+    "status": "ok",
+    "source": "这根球棒跟了我好久，得好好擦擦。",
+    "translationId": 2353,
+    "from": "This baseball has been with me for a long time. It is good to frict.",
+    "approvalId": 3741
+  },
+  {
+    "stringId": "1011",
+    "resname": "CabinLine.Text.5007005",
+    "status": "ok",
+    "source": "来一局？输了的请水果派，敢不敢？",
+    "translationId": 2355,
+    "from": "Come to a pattern? Please, dare the fruit face?",
+    "approvalId": 3743
+  },
+  {
+    "stringId": "1013",
+    "resname": "CabinLine.Text.5007006",
+    "status": "ok",
+    "source": "嗷呜——……干嘛？唱歌不行吗！这叫狼嚎，帅吧！",
+    "translationId": 2357,
+    "from": "Whou –……Dry Lama? No sing! This is a wolf poke and go!",
+    "approvalId": 3745
+  },
+  {
+    "stringId": "1015",
+    "resname": "CabinLine.Text.5007007",
+    "status": "ok",
+    "source": "哈？谁摇尾巴了？那是风吹的！",
+    "translationId": 2359,
+    "from": "Ha? Who is the tail? That is blown out!",
+    "approvalId": 3747
+  },
+  {
+    "stringId": "1017",
+    "resname": "CabinLine.Text.5007008",
+    "status": "ok",
+    "source": "啧，值夜好无聊……喂，来得正好，陪本大爷聊两句。",
+    "translationId": 2361,
+    "from": "I ask you to eat……on the night, and get the right time to talk to your grandfather.",
+    "approvalId": 3749
+  },
+  {
+    "stringId": "1019",
+    "resname": "CabinLine.Text.5007009",
+    "status": "ok",
+    "source": "喂，这边！……本大爷特意早到的，才不是怕你找不到。",
+    "translationId": 2363,
+    "from": "Feed, that!……was too early for you to find it.",
+    "approvalId": 3751
+  },
+  {
+    "stringId": "1021",
+    "resname": "CabinLine.Text.5007010",
+    "status": "ok",
+    "source": "上次欠你的人情，本大爷记着呢，迟早还你。",
+    "translationId": 2365,
+    "from": "The last time you owe you a lot to remember and get back to you sooner or later.",
+    "approvalId": 3753
+  },
+  {
+    "stringId": "1023",
+    "resname": "CabinLine.Text.5007011",
+    "status": "ok",
+    "source": "一个人吃饭没意思。坐下，这顿本大爷请。",
+    "translationId": 2367,
+    "from": "One person eats without meaning. Satisfaction, please sit down.",
+    "approvalId": 3755
+  },
+  {
+    "stringId": "1025",
+    "resname": "CabinLine.Text.51",
+    "status": "ok",
+    "source": "今晚风平浪静，没什么情况。",
+    "translationId": 2369,
+    "from": "The wind has been quiet tonight and nothing has happened.",
+    "approvalId": 3757
+  },
+  {
+    "stringId": "1027",
+    "resname": "CabinLine.Text.52",
+    "status": "ok",
+    "source": "值夜的时候有人来说说话，挺好的。",
+    "translationId": 2371,
+    "from": "It is good that someone speaks at night.",
+    "approvalId": 3759
+  },
+  {
+    "stringId": "1029",
+    "resname": "CabinLine.Text.53",
+    "status": "ok",
+    "source": "这里有我盯着，你快去睡吧。",
+    "translationId": 2373,
+    "from": "Here is where I am going. You are going to sleep.",
+    "approvalId": 3761
+  },
+  {
+    "stringId": "1031",
+    "resname": "CabinLine.Text.54",
+    "status": "ok",
+    "source": "雷达上只有几只海鸟，一切正常。",
+    "translationId": 2375,
+    "from": "There are only a few seabirds on radar and everything is normal.",
+    "approvalId": 3763
+  },
+  {
+    "stringId": "1033",
+    "resname": "CabinLine.Text.55",
+    "status": "ok",
+    "source": "你来啦！我还以为你忘了呢。",
+    "translationId": 2377,
+    "from": "You're here! I think you've forgotten.",
+    "approvalId": 3765
+  },
+  {
+    "stringId": "1035",
+    "resname": "CabinLine.Text.56",
+    "status": "ok",
+    "source": "约好的时间快到了，我先来占个好位置。",
+    "translationId": 2379,
+    "from": "The time is fast approaching and I will take a good place first.",
+    "approvalId": 3767
+  },
+  {
+    "stringId": "1037",
+    "resname": "CabinLine.Text.57",
+    "status": "ok",
+    "source": "等你的时候，这里的风景我都看了好几遍了。",
+    "translationId": 2381,
+    "from": "As you wait, I have seen it several times.",
+    "approvalId": 3769
+  },
+  {
+    "stringId": "1039",
+    "resname": "CabinLine.Text.58",
+    "status": "ok",
+    "source": "这么晚还记得来，说话算话嘛。",
+    "translationId": 2383,
+    "from": "This evening will be remembered and talked to talk.",
+    "approvalId": 3771
+  },
+  {
+    "stringId": "1041",
+    "resname": "CabinLine.Text.59",
+    "status": "ok",
+    "source": "我就知道你会来。走吧？",
+    "translationId": 2385,
+    "from": "I know you will come. Let's go?",
+    "approvalId": 3773
+  },
+  {
+    "stringId": "1043",
+    "resname": "CabinLine.Text.6",
+    "status": "ok",
+    "source": "夜里的船好安静，连浪声都听得清。",
+    "translationId": 2387,
+    "from": "The boat was quiet during the night, and the waves were silent.",
+    "approvalId": 3775
+  },
+  {
+    "stringId": "1045",
+    "resname": "CabinLine.Text.60",
+    "status": "ok",
+    "source": "夜里的风有点凉，我们快开始吧。",
+    "translationId": 2389,
+    "from": "The wind of the night is a bit cool. Let's get started.",
+    "approvalId": 3777
+  },
+  {
+    "stringId": "1047",
+    "resname": "CabinLine.Text.7",
+    "status": "ok",
+    "source": "我还不想睡。你也是？那就再待一会儿。",
+    "translationId": 2391,
+    "from": "I don't want to sleep yet. Are you also ? That will be a little longer.",
+    "approvalId": 3779
+  },
+  {
+    "stringId": "1049",
+    "resname": "CabinLine.Text.8",
+    "status": "ok",
+    "source": "海风好舒服，在甲板上待多久都不腻。",
+    "translationId": 2393,
+    "from": "The sea is comfortable and the length of time spent on the deck.",
+    "approvalId": 3781
+  },
+  {
+    "stringId": "1051",
+    "resname": "CabinLine.Text.9",
+    "status": "ok",
+    "source": "从这扇窗看出去，今晚的星星特别多。",
+    "translationId": 2395,
+    "from": "Seen from this window, stars are particularly high this evening.",
+    "approvalId": 3783
+  }
+]

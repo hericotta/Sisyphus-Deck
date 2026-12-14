@@ -1,0 +1,182 @@
+[
+  {
+    "stringId": 4703,
+    "translationId": 5859,
+    "key": "Heroname.3001",
+    "from": "Ridon",
+    "to": "Rydon",
+    "status": "ok",
+    "approvalId": 7247
+  },
+  {
+    "stringId": 4707,
+    "translationId": 5863,
+    "key": "Heroname.3003",
+    "from": "Pie",
+    "to": "Piece",
+    "status": "ok",
+    "approvalId": 7251
+  },
+  {
+    "stringId": 4709,
+    "translationId": 5865,
+    "key": "Heroname.3004",
+    "from": "Medical 5",
+    "to": "RTW-5",
+    "status": "ok",
+    "approvalId": 7253
+  },
+  {
+    "stringId": 4711,
+    "translationId": 5867,
+    "key": "Heroname.3005",
+    "from": "Defence 3",
+    "to": "RPW-3",
+    "status": "ok",
+    "approvalId": 7255
+  },
+  {
+    "stringId": 4713,
+    "translationId": 5869,
+    "key": "Heroname.3006",
+    "from": "Andoni",
+    "to": "Anthony",
+    "status": "ok",
+    "approvalId": 7257
+  },
+  {
+    "stringId": 4715,
+    "translationId": 5871,
+    "key": "Heroname.3007",
+    "from": "odd day",
+    "to": "Oday",
+    "status": "ok",
+    "approvalId": 7259
+  },
+  {
+    "stringId": 4717,
+    "translationId": 5873,
+    "key": "Heroname.4001",
+    "from": "Sovar",
+    "to": "Serval",
+    "status": "ok",
+    "approvalId": 7261
+  },
+  {
+    "stringId": 4719,
+    "translationId": 5875,
+    "key": "Heroname.4002",
+    "from": "Opule",
+    "to": "Opray",
+    "status": "ok",
+    "approvalId": 7263
+  },
+  {
+    "stringId": 4721,
+    "translationId": 5877,
+    "key": "Heroname.4003",
+    "from": "Miniter",
+    "to": "Heming",
+    "status": "ok",
+    "approvalId": 7265
+  },
+  {
+    "stringId": 4723,
+    "translationId": 5879,
+    "key": "Heroname.4004",
+    "from": "Streaming",
+    "to": "Liufeng",
+    "status": "ok",
+    "approvalId": 7267
+  },
+  {
+    "stringId": 4725,
+    "translationId": 5881,
+    "key": "Heroname.4005",
+    "from": "Lemmon",
+    "to": "Laimont",
+    "status": "ok",
+    "approvalId": 7269
+  },
+  {
+    "stringId": 4727,
+    "translationId": 5883,
+    "key": "Heroname.4006",
+    "from": "Boya",
+    "to": "Joshua",
+    "status": "ok",
+    "approvalId": 7271
+  },
+  {
+    "stringId": 4733,
+    "translationId": 5889,
+    "key": "Heroname.5001",
+    "from": "zero",
+    "to": "Zero",
+    "status": "ok",
+    "approvalId": 7277
+  },
+  {
+    "stringId": 4735,
+    "translationId": 5891,
+    "key": "Heroname.5002",
+    "from": "Liquidation",
+    "to": "Fang",
+    "status": "ok",
+    "approvalId": 7279
+  },
+  {
+    "stringId": 4737,
+    "translationId": 5893,
+    "key": "Heroname.5003",
+    "from": "Sachig",
+    "to": "Sacador",
+    "status": "ok",
+    "approvalId": 7281
+  },
+  {
+    "stringId": 4739,
+    "translationId": 5895,
+    "key": "Heroname.5004",
+    "from": "West Willin",
+    "to": "Severin",
+    "status": "ok",
+    "approvalId": 7283
+  },
+  {
+    "stringId": 4741,
+    "translationId": 5897,
+    "key": "Heroname.5005",
+    "from": "Scorpion",
+    "to": "Paracel",
+    "status": "ok",
+    "approvalId": 7285
+  },
+  {
+    "stringId": 4745,
+    "translationId": 5901,
+    "key": "Heroname.5007",
+    "from": "Scratch",
+    "to": "Ricochet",
+    "status": "ok",
+    "approvalId": 7289
+  },
+  {
+    "stringId": 4751,
+    "translationId": 5907,
+    "key": "Heroname.5010",
+    "from": "Cowielo",
+    "to": "Coviello",
+    "status": "ok",
+    "approvalId": 7295
+  },
+  {
+    "stringId": 4753,
+    "translationId": 5909,
+    "key": "Heroname.5011",
+    "from": "Micollo",
+    "to": "Mikololo",
+    "status": "ok",
+    "approvalId": 7297
+  }
+]

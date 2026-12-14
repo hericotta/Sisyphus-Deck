@@ -1,0 +1,335 @@
+[
+  {
+    "stringId": "6469",
+    "resname": "PlayEventLine.300516",
+    "status": "ok",
+    "source": "检测到旧记录被读取。……那段数据，本机也一直保存着。",
+    "translationId": 7611,
+    "from": "An old record has been detected. The data in……has been saved on the device along.",
+    "approvalId": 8999
+  },
+  {
+    "stringId": "6471",
+    "resname": "PlayEventLine.300611",
+    "status": "ok",
+    "source": "{0} 搞定~这一单干得漂亮吧？出场费嘛，就给你打个八折好啦。",
+    "translationId": 7613,
+    "from": "{0} is making a beautiful game! It's a good time to go out and give you an eight-minute discount.",
+    "approvalId": 9001
+  },
+  {
+    "stringId": "6473",
+    "resname": "PlayEventLine.300612",
+    "status": "ok",
+    "source": "俗话说「能者多劳」，那多劳的人，是不是也该多拿点报酬呀~",
+    "translationId": 7615,
+    "from": "The saying goes, the worker, the worker, is not and should be paid for it!",
+    "approvalId": 9003
+  },
+  {
+    "stringId": "6475",
+    "resname": "PlayEventLine.300613",
+    "status": "ok",
+    "source": "{0} 级啦~身价又涨了，下次雇我可得加钱哦。……对你嘛，好说。",
+    "translationId": 7617,
+    "from": "Level {0} is up again and my next time I can pay for it.……gives you a good say.",
+    "approvalId": 9005
+  },
+  {
+    "stringId": "6477",
+    "resname": "PlayEventLine.300614",
+    "status": "ok",
+    "source": "又变强了。早知道变强这么划算，我早该来找你做买卖了~",
+    "translationId": 7619,
+    "from": "It is strong. It's long time to know how to do it, and I should be looking for you to buy and sell!",
+    "approvalId": 9007
+  },
+  {
+    "stringId": "6479",
+    "resname": "PlayEventLine.300615",
+    "status": "ok",
+    "source": "新行头？人靠衣装嘛~这身穿出去谈生意，价码都能翻一番！",
+    "translationId": 7621,
+    "from": "New header?People dressed in dress! This was a way out to talk about business, and the price code could double!",
+    "approvalId": 9009
+  },
+  {
+    "stringId": "6483",
+    "resname": "PlayEventLine.300617",
+    "status": "ok",
+    "source": "这就是突破的感觉？……不错不错，这笔投资，回本了。",
+    "translationId": 7623,
+    "from": "This is the feeling of a breakout?……is a good investment and a bad one.",
+    "approvalId": 9011
+  },
+  {
+    "stringId": "6485",
+    "resname": "PlayEventLine.300618",
+    "status": "ok",
+    "source": "又往上走了一步~照这势头，以后我的价码可就不便宜啦。",
+    "translationId": 7625,
+    "from": "Take a step again! With this momentum, my price code will not be cheap.",
+    "approvalId": 9013
+  },
+  {
+    "stringId": "6487",
+    "resname": "PlayEventLine.300711",
+    "status": "ok",
+    "source": "铛铛——{0} 速战速决！比预计快了三分钟，实验数据很漂亮！",
+    "translationId": 7627,
+    "from": "Feeling -{0} speed finished! Three minutes faster than anticipated, experimental data are beautiful!",
+    "approvalId": 9015
+  },
+  {
+    "stringId": "6489",
+    "resname": "PlayEventLine.300712",
+    "status": "ok",
+    "source": "我是MVP？那说明新魔法的实验成功了！要不要再来一次验证？",
+    "translationId": 7629,
+    "from": "I am MVP?, which indicates that the new magic experiment has succeeded. Do you not come to verify it again?",
+    "approvalId": 9017
+  },
+  {
+    "stringId": "6491",
+    "resname": "PlayEventLine.300713",
+    "status": "ok",
+    "source": "{0} 级！魔力上限又提高了……这样每天能多做几个实验了吧？",
+    "translationId": 7631,
+    "from": "Level {0} ! Booked……so many more experiments per day?",
+    "approvalId": 9019
+  },
+  {
+    "stringId": "6493",
+    "resname": "PlayEventLine.300714",
+    "status": "ok",
+    "source": "升到 {0} 级了哦！变强要是能再快一点就好了，时间可不等人。",
+    "translationId": 7633,
+    "from": "Go to level {0} ! It's good to be fast and time to wait and go.",
+    "approvalId": 9021
+  },
+  {
+    "stringId": "6495",
+    "resname": "PlayEventLine.300715",
+    "status": "ok",
+    "source": "新衣服？铛铛——魔法师就该这样换着穿！你觉得哪里最好看？",
+    "translationId": 7635,
+    "from": "New clothes? Gear - the magic walker should change his way to dressing! Where do you think is best to see?",
+    "approvalId": 9023
+  },
+  {
+    "stringId": "6497",
+    "resname": "PlayEventLine.300716",
+    "status": "ok",
+    "source": "那段记忆也被你找到了？……唔，我可不记得允许过你研究我哦。",
+    "translationId": 7637,
+    "from": "That memory was also found by you?……, I don't remember to allow you to study me.",
+    "approvalId": 9025
+  },
+  {
+    "stringId": "6499",
+    "resname": "PlayEventLine.300717",
+    "status": "ok",
+    "source": "突破成功！这种感觉……得赶紧记下来，以后写进研究笔记里！",
+    "translationId": 7639,
+    "from": "Breakthrough success! This feeling of……has to go down and write it to the study note!",
+    "approvalId": 9027
+  },
+  {
+    "stringId": "6501",
+    "resname": "PlayEventLine.300718",
+    "status": "ok",
+    "source": "又突破了！再这样下去，离「不用睡觉的魔法」又近一步喽！",
+    "translationId": 7641,
+    "from": "Break it again! Try again, and get away from 'No sleeping magicity' next step again!",
+    "approvalId": 9029
+  },
+  {
+    "stringId": "6503",
+    "resname": "PlayEventLine.400111",
+    "status": "ok",
+    "source": "{0} 的猎物全拿下啦！嘿嘿，领航者，我厉害吧？",
+    "translationId": 7643,
+    "from": "All of {0} 's prey took it up! Hey hey, pilot, I'm awesome?",
+    "approvalId": 9031
+  },
+  {
+    "stringId": "6505",
+    "resname": "PlayEventLine.400112",
+    "status": "ok",
+    "source": "MVP是我！哼哼，在林子里，可没有比我更快的猎手！",
+    "translationId": 7645,
+    "from": "MVP is me! Humph. There are no hunters faster than I do in the forest!",
+    "approvalId": 9033
+  },
+  {
+    "stringId": "6507",
+    "resname": "PlayEventLine.400113",
+    "status": "ok",
+    "source": "{0} 级！耳朵和爪子都更灵了，下次狩猎，带上我准没错！",
+    "translationId": 7647,
+    "from": "Lv. {0} ! Ears and claws are better off and hunt next time with me correctly!",
+    "approvalId": 9035
+  },
+  {
+    "stringId": "6509",
+    "resname": "PlayEventLine.400114",
+    "status": "ok",
+    "source": "嘿嘿，又变强啦！这样就能保护更多人了……你也算在里面哦。",
+    "translationId": 7649,
+    "from": "Hey there! This will protect more people with……you count as inside.",
+    "approvalId": 9037
+  },
+  {
+    "stringId": "6511",
+    "resname": "PlayEventLine.400115",
+    "status": "ok",
+    "source": "新衣服？好、好看吗？……尾巴那里没有勒着，嘿嘿，我很喜欢！",
+    "translationId": 7651,
+    "from": "New clothes?Okay, good?……tail is not ransacked, hey hey I like!",
+    "approvalId": 9039
+  },
+  {
+    "stringId": "6513",
+    "resname": "PlayEventLine.400116",
+    "status": "ok",
+    "source": "那时候的我被你看到了啊……不许笑哦！那可是很重要的回忆。",
+    "translationId": 7653,
+    "from": "I was then seen by you at……and I can't smile! That was an important recollection.",
+    "approvalId": 9041
+  },
+  {
+    "stringId": "6515",
+    "resname": "PlayEventLine.400211",
+    "status": "ok",
+    "source": "哼，{0}？有我这个天才帮你盯着，想输都难吧，Captain。",
+    "translationId": 7655,
+    "from": "Humph,{0}? I have this day to help you peek, try to lose it, Captain.",
+    "approvalId": 9043
+  },
+  {
+    "stringId": "6517",
+    "resname": "PlayEventLine.400212",
+    "status": "ok",
+    "source": "喂，MVP是我对吧？……别、别摸头！夸人用嘴就行了！",
+    "translationId": 7657,
+    "from": "Feed, MVP is me?……farewell to the head! Player!",
+    "approvalId": 9045
+  },
+  {
+    "stringId": "6519",
+    "resname": "PlayEventLine.400213",
+    "status": "ok",
+    "source": "{0} 级。哼，别小看我，个子不高可不代表实力不行。",
+    "translationId": 7659,
+    "from": "{0} level. Humph, don't look at me, don't have a small child to be a force that doesn't work.",
+    "approvalId": 9047
+  },
+  {
+    "stringId": "6521",
+    "resname": "PlayEventLine.400214",
+    "status": "ok",
+    "source": "升到 {0} 级了……啧，干嘛那么高兴，又不是你升级。……谢了。",
+    "translationId": 7661,
+    "from": "Get up to {0} at……stubborns, so please, not you've upgraded.……Thank you.",
+    "approvalId": 9049
+  },
+  {
+    "stringId": "6523",
+    "resname": "PlayEventLine.400215",
+    "status": "ok",
+    "source": "哈？这衣服……谁说可爱了！我、我是看它方便行动才穿的！",
+    "translationId": 7663,
+    "from": "Ha?This clothes……is love! I see it as easy to operate!",
+    "approvalId": 9051
+  },
+  {
+    "stringId": "6525",
+    "resname": "PlayEventLine.400216",
+    "status": "ok",
+    "source": "喂！那种陈年旧事你翻出来干嘛……算了，看就看吧，笨蛋。",
+    "translationId": 7665,
+    "from": "Feed there! The old old thing of the old age you got out of the jungle to get to the thin……. Check it out, stupids.",
+    "approvalId": 9053
+  },
+  {
+    "stringId": "6527",
+    "resname": "PlayEventLine.400311",
+    "status": "ok",
+    "source": "领航者，{0}，结束了。……我没受伤。你也是吧？",
+    "translationId": 7667,
+    "from": "The pilot,{0}, has ended.……I'm not injured. Are you sure?",
+    "approvalId": 9055
+  },
+  {
+    "stringId": "6529",
+    "resname": "PlayEventLine.400312",
+    "status": "ok",
+    "source": "MVP……我？嗯。你的指挥，很准确。",
+    "translationId": 7669,
+    "from": "MVP……I?Hmm. Your command is correct.",
+    "approvalId": 9057
+  },
+  {
+    "stringId": "6531",
+    "resname": "PlayEventLine.400313",
+    "status": "ok",
+    "source": "升到 {0} 级了。……治疗的精度会更高。下次，交给我。",
+    "translationId": 7671,
+    "from": "Get up to level {0} .……healing will be more accurate. Next time, give me.",
+    "approvalId": 9059
+  },
+  {
+    "stringId": "6533",
+    "resname": "PlayEventLine.400314",
+    "status": "ok",
+    "source": "{0} 级。……身体检查没问题。你也别忘了，按时休息。",
+    "translationId": 7673,
+    "from": "{0} level.……has no problem. You don't forget and rest on time.",
+    "approvalId": 9061
+  },
+  {
+    "stringId": "6535",
+    "resname": "PlayEventLine.400315",
+    "status": "ok",
+    "source": "新衣服……不太习惯。……你看起来很开心，那就，穿着吧。",
+    "translationId": 7675,
+    "from": "New clothes……is not accustomed.……you look fun, so wear.",
+    "approvalId": 9063
+  },
+  {
+    "stringId": "6537",
+    "resname": "PlayEventLine.400316",
+    "status": "ok",
+    "source": "那段过去……被你看到了。……没关系。你不会走，对吧。",
+    "translationId": 7677,
+    "from": "That segment was seen by you, the last…….……isn't right. You won't walk, right.",
+    "approvalId": 9065
+  },
+  {
+    "stringId": "6539",
+    "resname": "PlayEventLine.400411",
+    "status": "ok",
+    "source": "哈哈，{0} 拿下！防卫部的招牌可不是白挂的！领航者，干得漂亮！",
+    "translationId": 7679,
+    "from": "Haha,{0} picked up! Defensor's license is not a white pilot, nice done!",
+    "approvalId": 9067
+  },
+  {
+    "stringId": "6541",
+    "resname": "PlayEventLine.400412",
+    "status": "ok",
+    "source": "MVP？哈哈，那今晚加餐！领航者也一起来，我请客！",
+    "translationId": 7681,
+    "from": "MVP?Haha, this evening increases the meal! The pilot, I ask your guest!",
+    "approvalId": 9069
+  },
+  {
+    "stringId": "6543",
+    "resname": "PlayEventLine.400413",
+    "status": "ok",
+    "source": "{0} 级！功夫不负有心人，明天的特训，领航者也一起来吧！",
+    "translationId": 7683,
+    "from": "Level {0} is not responsible for hearts and minds tomorrow, the pilot is coming together!",
+    "approvalId": 9071
+  }
+]

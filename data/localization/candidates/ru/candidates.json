@@ -389,6 +389,4521 @@
         }
       ],
       "existing": null
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.DetailTitle",
+      "sourceText": "深渊秘境说明",
+      "candidate": "Информация о Бездна-руинах",
+      "locale": "ru",
+      "crowdinStringId": 9401,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:13.055Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Env",
+      "sourceText": "当前环境：{0}",
+      "candidate": "Текущая среда：{0}",
+      "locale": "ru",
+      "crowdinStringId": 9405,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:25.137Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Go",
+      "sourceText": "前往",
+      "candidate": "Перейти к",
+      "locale": "ru",
+      "crowdinStringId": 9407,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:28.796Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Name",
+      "sourceText": "深渊秘境",
+      "candidate": "Бездна-руины",
+      "locale": "ru",
+      "crowdinStringId": 9409,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:32.810Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.New",
+      "sourceText": "新",
+      "candidate": "Новое",
+      "locale": "ru",
+      "crowdinStringId": 9411,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:37.900Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.None",
+      "sourceText": "暂无开放的限时深渊",
+      "candidate": "Сейчас нет открытой ограниченной Бездны",
+      "locale": "ru",
+      "crowdinStringId": 9413,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:42.008Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Progress",
+      "sourceText": "进度：{0}/{1}",
+      "candidate": "Прогресс：{0}/{1}",
+      "locale": "ru",
+      "crowdinStringId": 9415,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:45.484Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Reward",
+      "sourceText": "奖励",
+      "candidate": "Награда",
+      "locale": "ru",
+      "crowdinStringId": 9417,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:49.222Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Equipped",
+      "sourceText": "可选择支援计数：{0}/{1}",
+      "candidate": "可选择支援计数: {0}/{1}",
+      "locale": "ru",
+      "crowdinStringId": 9421,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:55:54.333Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Full",
+      "sourceText": "选择已满",
+      "candidate": "Выбор заполнен",
+      "locale": "ru",
+      "crowdinStringId": 9423,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:00.532Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.FullTip",
+      "sourceText": "可选择的支援已满，请先取消一个",
+      "candidate": "Выбор поддержки заполнен. Сначала отмените один.",
+      "locale": "ru",
+      "crowdinStringId": 9425,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:04.583Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Title",
+      "sourceText": "支援效果",
+      "candidate": "Эффект поддержки",
+      "locale": "ru",
+      "crowdinStringId": 9427,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:08.016Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Unequip",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 9431,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:10.974Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Use",
+      "sourceText": "选择",
+      "candidate": "Выбрать",
+      "locale": "ru",
+      "crowdinStringId": 9433,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:13.982Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.BuffEntry",
+      "sourceText": "支援效果",
+      "candidate": "Эффект поддержки",
+      "locale": "ru",
+      "crowdinStringId": 9435,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:17.415Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 9437,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:20.175Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Confirm",
+      "sourceText": "确认",
+      "candidate": "Подтвердить",
+      "locale": "ru",
+      "crowdinStringId": 9439,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:22.969Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Ended",
+      "sourceText": "本期已结束",
+      "candidate": "Этот период завершён",
+      "locale": "ru",
+      "crowdinStringId": 9441,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:26.110Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Level",
+      "sourceText": "Lv.{0}",
+      "candidate": "Ур. {0}",
+      "locale": "ru",
+      "crowdinStringId": 9443,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:29.033Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Locked.Feature",
+      "sourceText": "完成新手引导后解锁",
+      "candidate": "Открывается после обучения новичка",
+      "locale": "ru",
+      "crowdinStringId": 9445,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:31.929Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Locked.NeedTower",
+      "sourceText": "完成{0}以解锁",
+      "candidate": "Выполните {0} для разблокировки",
+      "locale": "ru",
+      "crowdinStringId": 9447,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:34.939Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.NotStarted",
+      "sourceText": "尚未开放",
+      "candidate": "Ещё не открыто",
+      "locale": "ru",
+      "crowdinStringId": 9449,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:37.774Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Enemies",
+      "sourceText": "敌人一览",
+      "candidate": "Список врагов",
+      "locale": "ru",
+      "crowdinStringId": 9455,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:40.780Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Enter",
+      "sourceText": "前往作战",
+      "candidate": "В бой",
+      "locale": "ru",
+      "crowdinStringId": 9457,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:44.604Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Goals",
+      "sourceText": "挑战目标",
+      "candidate": "Цель испытания",
+      "locale": "ru",
+      "crowdinStringId": 9459,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:47.547Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.NoEnemy",
+      "sourceText": "暂无敌人信息",
+      "candidate": "Сейчас нет информации о врагах",
+      "locale": "ru",
+      "crowdinStringId": 9463,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:50.527Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Quick",
+      "sourceText": "快速编队",
+      "candidate": "Быстрая формация",
+      "locale": "ru",
+      "crowdinStringId": 9467,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:53.594Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Recommend",
+      "sourceText": "推荐等级：{0}",
+      "candidate": "Рекомендуемый уровень：{0}",
+      "locale": "ru",
+      "crowdinStringId": 9469,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:56:56.698Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Team",
+      "sourceText": "队伍配置",
+      "candidate": "Состав отряда",
+      "locale": "ru",
+      "crowdinStringId": 9471,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:00.067Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Title",
+      "sourceText": "战前准备",
+      "candidate": "Подготовка к бою",
+      "locale": "ru",
+      "crowdinStringId": 9473,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:02.979Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.RemainDayHour",
+      "sourceText": "{0}天{1}时",
+      "candidate": "{0} д {1} ч",
+      "locale": "ru",
+      "crowdinStringId": 9477,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:06.086Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.RemainHourMinute",
+      "sourceText": "{0}时{1}分",
+      "candidate": "{0} ч {1} мин",
+      "locale": "ru",
+      "crowdinStringId": 9479,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:09.164Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.RemainMinuteSecond",
+      "sourceText": "{0}分{1}秒",
+      "candidate": "{0} мин {1} с",
+      "locale": "ru",
+      "crowdinStringId": 9481,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:12.561Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.EquipUnavailable",
+      "sourceText": "装备所尚未开放",
+      "candidate": "Склад снаряжения ещё не открыт",
+      "locale": "ru",
+      "crowdinStringId": 9483,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:15.205Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Exit",
+      "sourceText": "退出",
+      "candidate": "Выход",
+      "locale": "ru",
+      "crowdinStringId": 9485,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:18.065Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Go",
+      "sourceText": "前往",
+      "candidate": "Перейти к",
+      "locale": "ru",
+      "crowdinStringId": 9487,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:20.731Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.HowToStrong",
+      "sourceText": "如何变强？",
+      "candidate": "Как стать сильнее?",
+      "locale": "ru",
+      "crowdinStringId": 9489,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:23.525Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Lose",
+      "sourceText": "失败",
+      "candidate": "Провал",
+      "locale": "ru",
+      "crowdinStringId": 9491,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:26.550Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Next",
+      "sourceText": "下一关",
+      "candidate": "Следующий уровень",
+      "locale": "ru",
+      "crowdinStringId": 9495,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:31.186Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Retry",
+      "sourceText": "重试",
+      "candidate": "Повторить",
+      "locale": "ru",
+      "crowdinStringId": 9497,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:44.000Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Tip.Equip",
+      "sourceText": "装备强化",
+      "candidate": "Усилить снаряжение",
+      "locale": "ru",
+      "crowdinStringId": 9499,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:48.757Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Tab.Abyss",
+      "sourceText": "深渊秘境",
+      "candidate": "Бездна-руины",
+      "locale": "ru",
+      "crowdinStringId": 9527,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:01:57.306Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Title",
+      "sourceText": "深渊秘境",
+      "candidate": "Бездна-руины",
+      "locale": "ru",
+      "crowdinStringId": 9539,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:02:08.862Z"
+    },
+    {
+      "sourceKey": "UI.Account.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 9555,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:02:13.328Z"
+    },
+    {
+      "sourceKey": "UI.Account.ExitLogin",
+      "sourceText": "退出",
+      "candidate": "Выход",
+      "locale": "ru",
+      "crowdinStringId": 9597,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:02:17.011Z"
+    },
+    {
+      "sourceKey": "UI.Account.ResendIn",
+      "sourceText": "剩余{0}s",
+      "candidate": "осталось {0} с",
+      "locale": "ru",
+      "crowdinStringId": 9643,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:15.879Z"
+    },
+    {
+      "sourceKey": "UI.Achievement.Goto",
+      "sourceText": "前往",
+      "candidate": "Перейти к",
+      "locale": "ru",
+      "crowdinStringId": 9763,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:25.152Z"
+    },
+    {
+      "sourceKey": "UI.Achievement.Reward",
+      "sourceText": "奖励",
+      "candidate": "Награда",
+      "locale": "ru",
+      "crowdinStringId": 9773,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:33.583Z"
+    },
+    {
+      "sourceKey": "UI.AvgReplay",
+      "sourceText": "剧情",
+      "candidate": "Сюжет",
+      "locale": "ru",
+      "crowdinStringId": 9919,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:40.678Z"
+    },
+    {
+      "sourceKey": "UI.Battle.Boss.Level",
+      "sourceText": "Lv.{0}",
+      "candidate": "Ур. {0}",
+      "locale": "ru",
+      "crowdinStringId": 9921,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:59.608Z"
+    },
+    {
+      "sourceKey": "UI.Battle.Commander.Charge",
+      "sourceText": "当前充能进度：{0}",
+      "candidate": "当前充能进度: {0}",
+      "locale": "ru",
+      "crowdinStringId": 9927,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:16.016Z"
+    },
+    {
+      "sourceKey": "UI.Battle.Commander.Count",
+      "sourceText": "当前可释放次数：{0}",
+      "candidate": "当前可释放次数: {0}",
+      "locale": "ru",
+      "crowdinStringId": 9929,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:19.768Z"
+    },
+    {
+      "sourceKey": "UI.BoardBg.UnlockLabel",
+      "sourceText": "解锁条件：",
+      "candidate": "解锁条件: ",
+      "locale": "ru",
+      "crowdinStringId": 9997,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:23.994Z"
+    },
+    {
+      "sourceKey": "UI.BoardViewer.Back",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 9999,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:26.921Z"
+    },
+    {
+      "sourceKey": "UI.CS.ContactBeforeLogin",
+      "sourceText": "登录遇到问题或有其他疑问，请发邮件联系客服：",
+      "candidate": "登录遇到问题或有其他疑问，请发邮件联系客服: ",
+      "locale": "ru",
+      "crowdinStringId": 10045,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:30.675Z"
+    },
+    {
+      "sourceKey": "UI.CS.ContactNoPage",
+      "sourceText": "游戏内客服暂时无法使用，请发邮件联系客服：",
+      "candidate": "游戏内客服暂时无法使用，请发邮件联系客服: ",
+      "locale": "ru",
+      "crowdinStringId": 10049,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:37.696Z"
+    },
+    {
+      "sourceKey": "UI.CS.EmailLabel",
+      "sourceText": "客服邮箱：",
+      "candidate": "客服邮箱: ",
+      "locale": "ru",
+      "crowdinStringId": 10057,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:40.835Z"
+    },
+    {
+      "sourceKey": "UI.CS.FailedHint",
+      "sourceText": "可以稍后重试，或发邮件联系客服：",
+      "candidate": "可以稍后重试，或发邮件联系客服: ",
+      "locale": "ru",
+      "crowdinStringId": 10061,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:44.391Z"
+    },
+    {
+      "sourceKey": "UI.CS.Retry",
+      "sourceText": "重试",
+      "candidate": "Повторить",
+      "locale": "ru",
+      "crowdinStringId": 10067,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:49.329Z"
+    },
+    {
+      "sourceKey": "UI.Common.AgoDays",
+      "sourceText": "{0}天前",
+      "candidate": "{0} дн. назад",
+      "locale": "ru",
+      "crowdinStringId": 10111,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:53.628Z"
+    },
+    {
+      "sourceKey": "UI.Common.CountdownDH",
+      "sourceText": "{0}天{1}时",
+      "candidate": "{0} д {1} ч",
+      "locale": "ru",
+      "crowdinStringId": 10129,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:01.955Z"
+    },
+    {
+      "sourceKey": "UI.Common.CountdownHM",
+      "sourceText": "{0}时{1}分",
+      "candidate": "{0} ч {1} мин",
+      "locale": "ru",
+      "crowdinStringId": 10133,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:04.715Z"
+    },
+    {
+      "sourceKey": "UI.Common.CountdownMS",
+      "sourceText": "{0}分{1}秒",
+      "candidate": "{0} мин {1} с",
+      "locale": "ru",
+      "crowdinStringId": 10137,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:08.167Z"
+    },
+    {
+      "sourceKey": "UI.Common.Retry",
+      "sourceText": "重试",
+      "candidate": "Повторить",
+      "locale": "ru",
+      "crowdinStringId": 10149,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:11.826Z"
+    },
+    {
+      "sourceKey": "UI.Common.Return",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 10151,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:15.436Z"
+    },
+    {
+      "sourceKey": "UI.Common.Reward",
+      "sourceText": "奖励",
+      "candidate": "Награда",
+      "locale": "ru",
+      "crowdinStringId": 10153,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:38.754Z"
+    },
+    {
+      "sourceKey": "UI.Confirm",
+      "sourceText": "确定",
+      "candidate": "ОК",
+      "locale": "ru",
+      "crowdinStringId": 10157,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:54.221Z"
+    },
+    {
+      "sourceKey": "UI.Delete",
+      "sourceText": "删除",
+      "candidate": "Удалить",
+      "locale": "ru",
+      "crowdinStringId": 10167,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:57.379Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Back",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 10173,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:04.264Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 10175,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:07.193Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.ConfigError",
+      "sourceText": "读取宿舍配置失败：{0}",
+      "candidate": "读取宿舍配置失败: {0}",
+      "locale": "ru",
+      "crowdinStringId": 10201,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:11.047Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Confirm",
+      "sourceText": "确认",
+      "candidate": "Подтвердить",
+      "locale": "ru",
+      "crowdinStringId": 10205,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:20.477Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Done",
+      "sourceText": "完成",
+      "candidate": "Завершено",
+      "locale": "ru",
+      "crowdinStringId": 10209,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:23.619Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.FilterLabel",
+      "sourceText": "筛选：{0}",
+      "candidate": "Фильтр: {0}",
+      "locale": "ru",
+      "crowdinStringId": 10221,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:26.265Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.LoadError",
+      "sourceText": "宿舍加载出错：{0}",
+      "candidate": "宿舍加载出错: {0}",
+      "locale": "ru",
+      "crowdinStringId": 10359,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:30.269Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.LoadFailed",
+      "sourceText": "读取宿舍失败：{0}",
+      "candidate": "读取宿舍失败: {0}",
+      "locale": "ru",
+      "crowdinStringId": 10361,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:35.832Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Net.Failed",
+      "sourceText": "请求失败：{0}",
+      "candidate": "请求失败: {0}",
+      "locale": "ru",
+      "crowdinStringId": 10393,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:38.461Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Ok",
+      "sourceText": "确定",
+      "candidate": "ОК",
+      "locale": "ru",
+      "crowdinStringId": 10431,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:42.054Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.PreviewThemeDesc",
+      "sourceText": "风格预览：可以摆放查看，暂不保存",
+      "candidate": "风格预览: 可以摆放查看，暂不保存",
+      "locale": "ru",
+      "crowdinStringId": 10563,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:49.882Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Save",
+      "sourceText": "保存",
+      "candidate": "Сохранить",
+      "locale": "ru",
+      "crowdinStringId": 10601,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:56.205Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.ShopNotOpen",
+      "sourceText": "家具商店尚未开放：商城暂无家具切页（待配置家具商品后接入）",
+      "candidate": "家具商店尚未开放: 商城暂无家具切页（待配置家具商品后接入）",
+      "locale": "ru",
+      "crowdinStringId": 10611,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:02.451Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.SortLevel",
+      "sourceText": "等级",
+      "candidate": "Уровень",
+      "locale": "ru",
+      "crowdinStringId": 10617,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:05.439Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.StowAll",
+      "sourceText": "删除",
+      "candidate": "Удалить",
+      "locale": "ru",
+      "crowdinStringId": 10623,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:08.477Z"
+    },
+    {
+      "sourceKey": "UI.Energy.FullRecoverLabel",
+      "sourceText": "恢复全部精神：",
+      "candidate": "恢复全部精神: ",
+      "locale": "ru",
+      "crowdinStringId": 10683,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:12.752Z"
+    },
+    {
+      "sourceKey": "UI.Energy.NextRecoverLabel",
+      "sourceText": "恢复1点精神：",
+      "candidate": "恢复1点精神: ",
+      "locale": "ru",
+      "crowdinStringId": 10685,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:15.878Z"
+    },
+    {
+      "sourceKey": "UI.EnterStage",
+      "sourceText": "前往作战",
+      "candidate": "В бой",
+      "locale": "ru",
+      "crowdinStringId": 10701,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:20.404Z"
+    },
+    {
+      "sourceKey": "UI.Equip.ConfirmTitle",
+      "sourceText": "提示",
+      "candidate": "Уведомление",
+      "locale": "ru",
+      "crowdinStringId": 10739,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:32.412Z"
+    },
+    {
+      "sourceKey": "UI.Equip.EnhanceRule2",
+      "sourceText": "1. 消耗通用耗材或装备获得强化经验，强化消耗金币。\n2. 主属性每升 1 级必定提升。\n3. 每 3 级（+3/+6/+9…）副属性变化一次：有未解锁的副属性时优先解锁一条（类型随机，不与主属性和已有副属性重复）；否则随机提升一条已有副属性。\n4. 装备作为耗材时提供：基础经验 + 已投入强化经验的 {0}%。\n5. 达到等级上限后，溢出的经验不会浪费，会折算成通用强化材料返还。",
+      "candidate": "1. 消耗通用耗材或装备获得强化经验，强化消耗金币。\n2. 主属性每升 1 级必定提升。\n3. 每 3 级（+3/+6/+9…）副属性变化一次: 有未解锁的副属性时优先解锁一条（类型随机，不与主属性和已有副属性重复）；否则随机提升一条已有副属性。\n4. 装备作为耗材时提供: 基础经验 + 已投入强化经验的 {0}%。\n5. 达到等级上限后，溢出的经验不会浪费，会折算成通用强化材料返还。",
+      "locale": "ru",
+      "crowdinStringId": 10767,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:35.390Z"
+    },
+    {
+      "sourceKey": "UI.Equip.EnhanceUp",
+      "sourceText": "强化成功：+{0} → +{1}",
+      "candidate": "强化成功: +{0} → +{1}",
+      "locale": "ru",
+      "crowdinStringId": 10769,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:39.343Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Filter",
+      "sourceText": "筛选",
+      "candidate": "Фильтр",
+      "locale": "ru",
+      "crowdinStringId": 10775,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:42.913Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterSub",
+      "sourceText": "副属性",
+      "candidate": "Второстепенный стат",
+      "locale": "ru",
+      "crowdinStringId": 10793,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:47.210Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterSuit",
+      "sourceText": "套装",
+      "candidate": "Комплект",
+      "locale": "ru",
+      "crowdinStringId": 10795,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:50.416Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterTitle",
+      "sourceText": "筛选",
+      "candidate": "Фильтр",
+      "locale": "ru",
+      "crowdinStringId": 10797,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:53.560Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterWear",
+      "sourceText": "穿戴状态",
+      "candidate": "Надето",
+      "locale": "ru",
+      "crowdinStringId": 10799,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:56.528Z"
+    },
+    {
+      "sourceKey": "UI.Equip.QuickCount",
+      "sourceText": "符合条件的装备数量：&lt;color=#E0402E&gt;{0}&lt;/color&gt;",
+      "candidate": "符合条件的装备数量: &lt;color=#E0402E&gt;{0}&lt;/color&gt;",
+      "locale": "ru",
+      "crowdinStringId": 10853,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:59.987Z"
+    },
+    {
+      "sourceKey": "UI.Equip.QuickOther",
+      "sourceText": "其他条件：",
+      "candidate": "其他条件: ",
+      "locale": "ru",
+      "crowdinStringId": 10857,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:10.498Z"
+    },
+    {
+      "sourceKey": "UI.Equip.QuickQuality",
+      "sourceText": "选择装备品质：",
+      "candidate": "选择装备品质: ",
+      "locale": "ru",
+      "crowdinStringId": 10859,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:13.350Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Recommend",
+      "sourceText": "推荐",
+      "candidate": "Рекомендуется",
+      "locale": "ru",
+      "crowdinStringId": 10887,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:16.008Z"
+    },
+    {
+      "sourceKey": "UI.Equip.SelectedCount",
+      "sourceText": "已选数量：&lt;color=#EF8941&gt;{0}&lt;/color&gt;/{1}",
+      "candidate": "已选数量: &lt;color=#EF8941&gt;{0}&lt;/color&gt;/{1}",
+      "locale": "ru",
+      "crowdinStringId": 10895,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:19.506Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Sort.Recommend",
+      "sourceText": "推荐",
+      "candidate": "Рекомендуется",
+      "locale": "ru",
+      "crowdinStringId": 10915,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:22.671Z"
+    },
+    {
+      "sourceKey": "UI.Equip.SuitEffect",
+      "sourceText": "装备（{0}）：{1}",
+      "candidate": "装备（{0}）: {1}",
+      "locale": "ru",
+      "crowdinStringId": 10925,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:28.387Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Tab",
+      "sourceText": "装备",
+      "candidate": "Снаряжение",
+      "locale": "ru",
+      "crowdinStringId": 10935,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:31.384Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Unwear",
+      "sourceText": "卸下",
+      "candidate": "Снять",
+      "locale": "ru",
+      "crowdinStringId": 10945,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:34.459Z"
+    },
+    {
+      "sourceKey": "UI.Equip.View",
+      "sourceText": "查看",
+      "candidate": "Просмотр",
+      "locale": "ru",
+      "crowdinStringId": 10949,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:37.303Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Wear",
+      "sourceText": "装备",
+      "candidate": "Снаряжение",
+      "locale": "ru",
+      "crowdinStringId": 10955,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:40.123Z"
+    },
+    {
+      "sourceKey": "UI.Farm.Fertility",
+      "sourceText": "肥力：{0}/{1}",
+      "candidate": "肥力: {0}/{1}",
+      "locale": "ru",
+      "crowdinStringId": 10961,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:43.453Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.BuildingDetails.numTitle",
+      "sourceText": "当前建筑数量/最大可建造数量：",
+      "candidate": "当前建筑数量/最大可建造数量: ",
+      "locale": "ru",
+      "crowdinStringId": 10987,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:46.374Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.MainTaskPanel.rewardTitle",
+      "sourceText": "任务奖励",
+      "candidate": "Награда за задание",
+      "locale": "ru",
+      "crowdinStringId": 11005,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:49.928Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.NewFormationEditWindow.BattleTxt",
+      "sourceText": "前往作战",
+      "candidate": "В бой",
+      "locale": "ru",
+      "crowdinStringId": 11007,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:56.950Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.Panel_Drop.LabelDropTitle",
+      "sourceText": "掉落预览",
+      "candidate": "Предпросмотр добычи",
+      "locale": "ru",
+      "crowdinStringId": 11011,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:59.774Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SettlementWindow.LabelProgress",
+      "sourceText": "当前进度",
+      "candidate": "Текущий прогресс",
+      "locale": "ru",
+      "crowdinStringId": 11013,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:02.645Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SettlementWindow.TilteFail",
+      "sourceText": "战斗失败",
+      "candidate": "Бой проигран",
+      "locale": "ru",
+      "crowdinStringId": 11015,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:05.659Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SettlementWindow.TitleSuccess",
+      "sourceText": "战斗胜利",
+      "candidate": "Бой выигран",
+      "locale": "ru",
+      "crowdinStringId": 11017,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:08.546Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.StageDetailPanel.TitleText",
+      "sourceText": "敌人预览",
+      "candidate": "Предпросмотр врагов",
+      "locale": "ru",
+      "crowdinStringId": 11019,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:11.645Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SubCardBreakPanel.TitleTextTMP5",
+      "sourceText": "等级上限",
+      "candidate": "Макс. уровень",
+      "locale": "ru",
+      "crowdinStringId": 11023,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:14.946Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SubCardTalentList.TalentSkilTitleTextTMP5",
+      "sourceText": "天赋技能",
+      "candidate": "Талант-навык",
+      "locale": "ru",
+      "crowdinStringId": 11027,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:18.254Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.UnionApplicationPanel.LevelTitleTxt",
+      "sourceText": "等级",
+      "candidate": "Уровень",
+      "locale": "ru",
+      "crowdinStringId": 11031,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:21.167Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.UnionApplicationPanel.NameTitleTxt",
+      "sourceText": "名称",
+      "candidate": "Название",
+      "locale": "ru",
+      "crowdinStringId": 11033,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:24.246Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.UnionMessagePanel.TitmeTitleTxt",
+      "sourceText": "时间",
+      "candidate": "Время",
+      "locale": "ru",
+      "crowdinStringId": 11051,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:27.189Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.WildPlacePortal.reasonableTitle",
+      "sourceText": "船头：推荐等级",
+      "candidate": "船头: 推荐等级",
+      "locale": "ru",
+      "crowdinStringId": 11053,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:30.044Z"
+    },
+    {
+      "sourceKey": "UI.Formation.DamageType",
+      "sourceText": "伤害类型",
+      "candidate": "Тип урона",
+      "locale": "ru",
+      "crowdinStringId": 11067,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:33.005Z"
+    },
+    {
+      "sourceKey": "UI.Formation.DamageType.Magic",
+      "sourceText": "法术",
+      "candidate": "Магия",
+      "locale": "ru",
+      "crowdinStringId": 11069,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:35.985Z"
+    },
+    {
+      "sourceKey": "UI.Formation.DamageType.Physical",
+      "sourceText": "物理",
+      "candidate": "Физический",
+      "locale": "ru",
+      "crowdinStringId": 11071,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:38.913Z"
+    },
+    {
+      "sourceKey": "UI.Formation.NameSave.Discard",
+      "sourceText": "不保存",
+      "candidate": "Не сохранять",
+      "locale": "ru",
+      "crowdinStringId": 11079,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:41.997Z"
+    },
+    {
+      "sourceKey": "UI.Formation.NameSave.Save",
+      "sourceText": "保存",
+      "candidate": "Сохранить",
+      "locale": "ru",
+      "crowdinStringId": 11081,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:45.025Z"
+    },
+    {
+      "sourceKey": "UI.Formation.NameSave.Title",
+      "sourceText": "提示",
+      "candidate": "Уведомление",
+      "locale": "ru",
+      "crowdinStringId": 11083,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:48.067Z"
+    },
+    {
+      "sourceKey": "UI.Formation.StoryTag",
+      "sourceText": "剧情",
+      "candidate": "Сюжет",
+      "locale": "ru",
+      "crowdinStringId": 11087,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:51.203Z"
+    },
+    {
+      "sourceKey": "UI.Formation.TeamFull",
+      "sourceText": "队伍已满",
+      "candidate": "Отряд полон",
+      "locale": "ru",
+      "crowdinStringId": 11089,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:54.571Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Agree",
+      "sourceText": "同意",
+      "candidate": "Принять",
+      "locale": "ru",
+      "crowdinStringId": 11093,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:57.555Z"
+    },
+    {
+      "sourceKey": "UI.Friend.ApplyCountLabel",
+      "sourceText": "申请",
+      "candidate": "Подать заявку",
+      "locale": "ru",
+      "crowdinStringId": 11103,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:01.818Z"
+    },
+    {
+      "sourceKey": "UI.Friend.ApplyShort",
+      "sourceText": "申请",
+      "candidate": "Подать заявку",
+      "locale": "ru",
+      "crowdinStringId": 11109,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:30.812Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 11113,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:33.919Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Confirm",
+      "sourceText": "确认",
+      "candidate": "Подтвердить",
+      "locale": "ru",
+      "crowdinStringId": 11123,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:37.146Z"
+    },
+    {
+      "sourceKey": "UI.Friend.DaysAgo",
+      "sourceText": "{0}天前",
+      "candidate": "{0} дн. назад",
+      "locale": "ru",
+      "crowdinStringId": 11127,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:46.423Z"
+    },
+    {
+      "sourceKey": "UI.Friend.LastOnline",
+      "sourceText": "{0}在线",
+      "candidate": "{0} в сети",
+      "locale": "ru",
+      "crowdinStringId": 11149,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:07.015Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Level",
+      "sourceText": "Lv.{0}",
+      "candidate": "Ур. {0}",
+      "locale": "ru",
+      "crowdinStringId": 11153,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:13.253Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Offline",
+      "sourceText": "离线",
+      "candidate": "Оффлайн",
+      "locale": "ru",
+      "crowdinStringId": 11169,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:19.476Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Online",
+      "sourceText": "在线",
+      "candidate": "Онлайн",
+      "locale": "ru",
+      "crowdinStringId": 11171,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:23.210Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Reject",
+      "sourceText": "拒绝",
+      "candidate": "Отклонить",
+      "locale": "ru",
+      "crowdinStringId": 11173,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:28.008Z"
+    },
+    {
+      "sourceKey": "UI.Friend.RejectAll",
+      "sourceText": "全部拒绝",
+      "candidate": "Отклонить все",
+      "locale": "ru",
+      "crowdinStringId": 11175,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:37.296Z"
+    },
+    {
+      "sourceKey": "UI.Friend.RejectAllTitle",
+      "sourceText": "全部拒绝",
+      "candidate": "Отклонить все",
+      "locale": "ru",
+      "crowdinStringId": 11179,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:44.220Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Search",
+      "sourceText": "搜索",
+      "candidate": "Поиск",
+      "locale": "ru",
+      "crowdinStringId": 11201,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:50.167Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Showcase.Save",
+      "sourceText": "保存",
+      "candidate": "Сохранить",
+      "locale": "ru",
+      "crowdinStringId": 11221,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:06.424Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Sort.Level",
+      "sourceText": "等级",
+      "candidate": "Уровень",
+      "locale": "ru",
+      "crowdinStringId": 11231,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:09.999Z"
+    },
+    {
+      "sourceKey": "UI.Function.Achievement",
+      "sourceText": "成就",
+      "candidate": "Достижение",
+      "locale": "ru",
+      "crowdinStringId": 11265,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:12.931Z"
+    },
+    {
+      "sourceKey": "UI.Function.Activity",
+      "sourceText": "活动",
+      "candidate": "Событие",
+      "locale": "ru",
+      "crowdinStringId": 11267,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:16.572Z"
+    },
+    {
+      "sourceKey": "UI.Function.Backpack",
+      "sourceText": "背包",
+      "candidate": "Рюкзак",
+      "locale": "ru",
+      "crowdinStringId": 11269,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:19.236Z"
+    },
+    {
+      "sourceKey": "UI.Function.Friend",
+      "sourceText": "好友",
+      "candidate": "Друзья",
+      "locale": "ru",
+      "crowdinStringId": 11281,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:22.167Z"
+    },
+    {
+      "sourceKey": "UI.Function.Mail",
+      "sourceText": "邮件",
+      "candidate": "Почта",
+      "locale": "ru",
+      "crowdinStringId": 11293,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:25.228Z"
+    },
+    {
+      "sourceKey": "UI.Function.Setting",
+      "sourceText": "设置",
+      "candidate": "Настройки",
+      "locale": "ru",
+      "crowdinStringId": 11303,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:28.948Z"
+    },
+    {
+      "sourceKey": "UI.Function.Task",
+      "sourceText": "任务",
+      "candidate": "Задание",
+      "locale": "ru",
+      "crowdinStringId": 11307,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:35.505Z"
+    },
+    {
+      "sourceKey": "UI.Gacha.MultiUp.Current",
+      "sourceText": "目前UP选择：&lt;color=#FBE673&gt;{0}&lt;/color&gt;",
+      "candidate": "目前UP选择: &lt;color=#FBE673&gt;{0}&lt;/color&gt;",
+      "locale": "ru",
+      "crowdinStringId": 11327,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:38.399Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.ActGo",
+      "sourceText": "前往",
+      "candidate": "Перейти к",
+      "locale": "ru",
+      "crowdinStringId": 11359,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:41.373Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.ActTime",
+      "sourceText": "活动时间：常驻",
+      "candidate": "活动时间: 常驻",
+      "locale": "ru",
+      "crowdinStringId": 11371,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:44.426Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Back",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 11375,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:47.363Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 11387,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:50.643Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.CollectGot",
+      "sourceText": "已收集：通关小游戏获得",
+      "candidate": "已收集: 通关小游戏获得",
+      "locale": "ru",
+      "crowdinStringId": 11393,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:54.888Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Confirm",
+      "sourceText": "确定",
+      "candidate": "ОК",
+      "locale": "ru",
+      "crowdinStringId": 11401,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:00.762Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Quit",
+      "sourceText": "退出",
+      "candidate": "Выход",
+      "locale": "ru",
+      "crowdinStringId": 11447,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:08.339Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Unlocked",
+      "sourceText": "解锁 QQ人：{0}（已放入图鉴）",
+      "candidate": "解锁 QQ人: {0}（已放入图鉴）",
+      "locale": "ru",
+      "crowdinStringId": 11521,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:13.081Z"
+    },
+    {
+      "sourceKey": "UI.HeroTalent.Attr.16",
+      "sourceText": "攻击",
+      "candidate": "Атака",
+      "locale": "ru",
+      "crowdinStringId": 11537,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:19.799Z"
+    },
+    {
+      "sourceKey": "UI.HeroTalent.Attr.17",
+      "sourceText": "防御",
+      "candidate": "Защита",
+      "locale": "ru",
+      "crowdinStringId": 11539,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:22.956Z"
+    },
+    {
+      "sourceKey": "UI.HeroTalent.Level",
+      "sourceText": "等级",
+      "candidate": "Уровень",
+      "locale": "ru",
+      "crowdinStringId": 11577,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:26.164Z"
+    },
+    {
+      "sourceKey": "UI.HeroWarehouse.Equip.Confirm",
+      "sourceText": "确认",
+      "candidate": "Подтвердить",
+      "locale": "ru",
+      "crowdinStringId": 11693,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:30.198Z"
+    },
+    {
+      "sourceKey": "UI.HeroWarehouse.Synergy.Next",
+      "sourceText": "下一阶：{0} 阶",
+      "candidate": "下一阶: {0} 阶",
+      "locale": "ru",
+      "crowdinStringId": 11803,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:38.240Z"
+    },
+    {
+      "sourceKey": "UI.Herolist_Filter",
+      "sourceText": "筛选",
+      "candidate": "Фильтр",
+      "locale": "ru",
+      "crowdinStringId": 11811,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:44.490Z"
+    },
+    {
+      "sourceKey": "UI.Integrity.ErrorCode",
+      "sourceText": "错误码：{0}",
+      "candidate": "错误码: {0}",
+      "locale": "ru",
+      "crowdinStringId": 11817,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:48.246Z"
+    },
+    {
+      "sourceKey": "UI.ItemCompose.ConvertTo",
+      "sourceText": "获得",
+      "candidate": "Получить",
+      "locale": "ru",
+      "crowdinStringId": 11849,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:51.423Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.ActProgress",
+      "sourceText": "下一天：第 {0} 天 · 美味币 {1} · 完美出餐 {2} 份",
+      "candidate": "下一天: 第 {0} 天 · 美味币 {1} · 完美出餐 {2} 份",
+      "locale": "ru",
+      "crowdinStringId": 11889,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:54.170Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.ActTime",
+      "sourceText": "活动时间：常驻",
+      "candidate": "活动时间: 常驻",
+      "locale": "ru",
+      "crowdinStringId": 11893,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:56.910Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Bought",
+      "sourceText": "买到了：{0}",
+      "candidate": "买到了: {0}",
+      "locale": "ru",
+      "crowdinStringId": 11933,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:00.321Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.BuildTip",
+      "sourceText": "照票从下往上叠：出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；蛋糕再拖装饰、挤酱，点「完成装盒」；三明治要切的记得对角切",
+      "candidate": "照票从下往上叠: 出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；蛋糕再拖装饰、挤酱，点「完成装盒」；三明治要切的记得对角切",
+      "locale": "ru",
+      "crowdinStringId": 11937,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:06.570Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.BuildTip2",
+      "sourceText": "照票从下往上叠：出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；装饰盒按住托到蛋糕上方，会一颗颗掉下去；酱瓶拖到哪松手就在哪挤一下；点「完成装盒」；三明治要切的记得对角切",
+      "candidate": "照票从下往上叠: 出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；装饰盒按住托到蛋糕上方，会一颗颗掉下去；酱瓶拖到哪松手就在哪挤一下；点「完成装盒」；三明治要切的记得对角切",
+      "locale": "ru",
+      "crowdinStringId": 11939,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:09.502Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 11949,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:12.425Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Enemy.Guiyi.Great",
+      "sourceText": "诊断结果：心情变好了。",
+      "candidate": "诊断结果: 心情变好了。",
+      "locale": "ru",
+      "crowdinStringId": 12025,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:16.911Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.EnemyGreet",
+      "sourceText": "莱蒙：放心，在我的店里，大家都只是客人哦。",
+      "candidate": "莱蒙: 放心，在我的店里，大家都只是客人哦。",
+      "locale": "ru",
+      "crowdinStringId": 12079,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:23.877Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.EnemyNew",
+      "sourceText": "新的客人会来了：{0}",
+      "candidate": "新的客人会来了: {0}",
+      "locale": "ru",
+      "crowdinStringId": 12081,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:27.349Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.FriendNew",
+      "sourceText": "{0}带来了新朋友：{1}！",
+      "candidate": "{0}带来了新朋友: {1}！",
+      "locale": "ru",
+      "crowdinStringId": 12109,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:32.488Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.FryBox",
+      "sourceText": "料箱：选一样装进篮子",
+      "candidate": "料箱: 选一样装进篮子",
+      "locale": "ru",
+      "crowdinStringId": 12115,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:41.081Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.GiftToast",
+      "sourceText": "开业礼：美味币 +{0}！",
+      "candidate": "开业礼: 美味币 +{0}！",
+      "locale": "ru",
+      "crowdinStringId": 12127,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:44.104Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Goods.CocoaTart.Desc",
+      "sourceText": "爸爸的味道：加一点可可粉的蛋挞（用烤箱烤）。",
+      "candidate": "爸爸的味道: 加一点可可粉的蛋挞（用烤箱烤）。",
+      "locale": "ru",
+      "crowdinStringId": 12155,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:47.608Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Goods.Poster.Desc",
+      "sourceText": "大家都认识莱蒙的小店啦：小费 +10%。",
+      "candidate": "大家都认识莱蒙的小店啦: 小费 +10%。",
+      "locale": "ru",
+      "crowdinStringId": 12195,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:50.580Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Goods.Showcase.Desc",
+      "sourceText": "客人看着甜点更有耐心：等待宽限 +15%。",
+      "candidate": "客人看着甜点更有耐心: 等待宽限 +15%。",
+      "locale": "ru",
+      "crowdinStringId": 12203,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:54.934Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.HintCake3",
+      "sourceText": "照票从下往上叠：胚在出炉口，夹层在层架，再加装饰和酱",
+      "candidate": "照票从下往上叠: 胚在出炉口，夹层在层架，再加装饰和酱",
+      "locale": "ru",
+      "crowdinStringId": 12233,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:02.837Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.HintSand3",
+      "sourceText": "照票从下往上叠：吐司和肉在出炉口，夹馅在层架",
+      "candidate": "照票从下往上叠: 吐司和肉在出炉口，夹馅在层架",
+      "locale": "ru",
+      "crowdinStringId": 12251,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:05.923Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Leave",
+      "sourceText": "退出",
+      "candidate": "Выход",
+      "locale": "ru",
+      "crowdinStringId": 12271,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:09.179Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Likes",
+      "sourceText": "喜欢：",
+      "candidate": "喜欢: ",
+      "locale": "ru",
+      "crowdinStringId": 12277,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:12.090Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Tomorrow",
+      "sourceText": "明天解锁：",
+      "candidate": "明天解锁: ",
+      "locale": "ru",
+      "crowdinStringId": 12601,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:18.262Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Up.PosterDesc",
+      "sourceText": "大家都认识莱蒙的小店啦：小费 +10%",
+      "candidate": "大家都认识莱蒙的小店啦: 小费 +10%",
+      "locale": "ru",
+      "crowdinStringId": 12625,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:31.018Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Up.ShowcaseDesc",
+      "sourceText": "顾客看着甜点更有耐心：等待宽限 +15%",
+      "candidate": "顾客看着甜点更有耐心: 等待宽限 +15%",
+      "locale": "ru",
+      "crowdinStringId": 12629,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:34.225Z"
+    },
+    {
+      "sourceKey": "UI.Loading.Tip.Atlas",
+      "sourceText": "阿特拉斯习俗：过生日要被大家捶一顿，以纪念母亲的伟大。",
+      "candidate": "阿特拉斯习俗: 过生日要被大家捶一顿，以纪念母亲的伟大。",
+      "locale": "ru",
+      "crowdinStringId": 12639,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:37.980Z"
+    },
+    {
+      "sourceKey": "UI.Loading.Tip.Sisyphus",
+      "sourceText": "西西弗斯号出海招募中：包吃包住，归期不定。",
+      "candidate": "西西弗斯号出海招募中: 包吃包住，归期不定。",
+      "locale": "ru",
+      "crowdinStringId": 12645,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:41.468Z"
+    },
+    {
+      "sourceKey": "UI.Login.BannedDetail",
+      "sourceText": "封禁原因：{0}，解封时间：{1}",
+      "candidate": "封禁原因: {0}，解封时间: {1}",
+      "locale": "ru",
+      "crowdinStringId": 12657,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:46.573Z"
+    },
+    {
+      "sourceKey": "UI.Login.Finish",
+      "sourceText": "完成",
+      "candidate": "Завершено",
+      "locale": "ru",
+      "crowdinStringId": 12695,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:54.410Z"
+    },
+    {
+      "sourceKey": "UI.Login.LegalOpenFailed",
+      "sourceText": "暂时无法打开{0}，请访问官网 {1} 查看，或复制网址到浏览器打开：{2}",
+      "candidate": "暂时无法打开{0}，请访问官网 {1} 查看，或复制网址到浏览器打开: {2}",
+      "locale": "ru",
+      "crowdinStringId": 12715,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:59.334Z"
+    },
+    {
+      "sourceKey": "UI.Login.LegalOpenFailedTitle",
+      "sourceText": "提示",
+      "candidate": "Уведомление",
+      "locale": "ru",
+      "crowdinStringId": 12717,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:05.800Z"
+    },
+    {
+      "sourceKey": "UI.Login.MockOneKeyDesc",
+      "sourceText": "测试环境模拟一键登录：不会真的取号，输入测试手机号即可",
+      "candidate": "测试环境模拟一键登录: 不会真的取号，输入测试手机号即可",
+      "locale": "ru",
+      "crowdinStringId": 12731,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:08.933Z"
+    },
+    {
+      "sourceKey": "UI.Login.RealNameAccount",
+      "sourceText": "当前认证账号：{0}",
+      "candidate": "当前认证账号: {0}",
+      "locale": "ru",
+      "crowdinStringId": 12799,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:11.887Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.DaysAgo",
+      "sourceText": "{0}天前",
+      "candidate": "{0} дн. назад",
+      "locale": "ru",
+      "crowdinStringId": 12869,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:16.504Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.LegalPlaceholder",
+      "sourceText": "（编辑器 / 模拟器占位）手机上会在游戏内打开{0}：\n{1}",
+      "candidate": "（编辑器 / 模拟器占位）手机上会在游戏内打开{0}: \n{1}",
+      "locale": "ru",
+      "crowdinStringId": 12883,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:23.006Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.LegalRetry",
+      "sourceText": "重试",
+      "candidate": "Повторить",
+      "locale": "ru",
+      "crowdinStringId": 12885,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:26.241Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.OnlineTime",
+      "sourceText": "上线时间：{0}",
+      "candidate": "上线时间: {0}",
+      "locale": "ru",
+      "crowdinStringId": 12893,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:29.874Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.SetPwdAccount",
+      "sourceText": "账号：",
+      "candidate": "账号: ",
+      "locale": "ru",
+      "crowdinStringId": 12909,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:35.281Z"
+    },
+    {
+      "sourceKey": "UI.Mail.From",
+      "sourceText": "发件人：{0}",
+      "candidate": "发件人: {0}",
+      "locale": "ru",
+      "crowdinStringId": 12949,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:41.131Z"
+    },
+    {
+      "sourceKey": "UI.Main.Event",
+      "sourceText": "活动",
+      "candidate": "Событие",
+      "locale": "ru",
+      "crowdinStringId": 13005,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:44.426Z"
+    },
+    {
+      "sourceKey": "UI.Main.Mission",
+      "sourceText": "任务",
+      "candidate": "Задание",
+      "locale": "ru",
+      "crowdinStringId": 13017,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:50.395Z"
+    },
+    {
+      "sourceKey": "UI.Main.Sail.Progress",
+      "sourceText": "当前进度",
+      "candidate": "Текущий прогресс",
+      "locale": "ru",
+      "crowdinStringId": 13039,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:53.629Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Back",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 13121,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:00.356Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BirthdayPickBack",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 13143,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:08.132Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BirthdaySaved",
+      "sourceText": "生日记下了：{0}月{1}日",
+      "candidate": "生日记下了: {0}月{1}日",
+      "locale": "ru",
+      "crowdinStringId": 13151,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:11.467Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BoardTime",
+      "sourceText": "上舰时间：{0}",
+      "candidate": "上舰时间: {0}",
+      "locale": "ru",
+      "crowdinStringId": 13165,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:14.551Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondMax",
+      "sourceText": "羁绊：已满级",
+      "candidate": "羁绊: 已满级",
+      "locale": "ru",
+      "crowdinStringId": 13171,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:17.754Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondProgress",
+      "sourceText": "羁绊：&lt;b&gt;&lt;color=#ee8c4b&gt;{0}&lt;/color&gt;&lt;/b&gt;/{1}",
+      "candidate": "羁绊: &lt;b&gt;&lt;color=#ee8c4b&gt;{0}&lt;/color&gt;&lt;/b&gt;/{1}",
+      "locale": "ru",
+      "crowdinStringId": 13173,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:22.762Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipAttend",
+      "sourceText": "赴约：+{0}",
+      "candidate": "赴约: +{0}",
+      "locale": "ru",
+      "crowdinStringId": 13175,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:26.201Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipChat",
+      "sourceText": "聊天：他每回一条 +{0}（每天最多 +{1}）",
+      "candidate": "聊天: 他每回一条 +{0}（每天最多 +{1}）",
+      "locale": "ru",
+      "crowdinStringId": 13177,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:29.169Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipGift",
+      "sourceText": "送礼：每天 {0} 次，他喜欢的礼物 ×2",
+      "candidate": "送礼: 每天 {0} 次，他喜欢的礼物 ×2",
+      "locale": "ru",
+      "crowdinStringId": 13179,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:33.263Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipLetter",
+      "sourceText": "读他的来信：+{0}",
+      "candidate": "读他的来信: +{0}",
+      "locale": "ru",
+      "crowdinStringId": 13181,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:36.103Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipTheater",
+      "sourceText": "小剧场落幕：+{0}",
+      "candidate": "小剧场落幕: +{0}",
+      "locale": "ru",
+      "crowdinStringId": 13183,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:39.317Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipTouch",
+      "sourceText": "摸摸他：每天第一次 +{0}",
+      "candidate": "摸摸他: 每天第一次 +{0}",
+      "locale": "ru",
+      "crowdinStringId": 13185,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:43.250Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 13203,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:47.854Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.CommentTarget",
+      "sourceText": "评论 {0}：",
+      "candidate": "评论 {0}: ",
+      "locale": "ru",
+      "crowdinStringId": 13261,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:54.983Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FactsOpen",
+      "sourceText": "查看",
+      "candidate": "Просмотр",
+      "locale": "ru",
+      "crowdinStringId": 13417,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:00.101Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FeedbackFailed",
+      "sourceText": "没提交上：{0}。可以再点一次「重试」。",
+      "candidate": "没提交上: {0}。可以再点一次「重试」。",
+      "locale": "ru",
+      "crowdinStringId": 13435,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:07.489Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FeedbackPlaceholder",
+      "sourceText": "比如：他平时不会这么说话",
+      "candidate": "比如: 他平时不会这么说话",
+      "locale": "ru",
+      "crowdinStringId": 13445,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:11.584Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FeedbackRetry",
+      "sourceText": "重试",
+      "candidate": "Повторить",
+      "locale": "ru",
+      "crowdinStringId": 13455,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:14.772Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.ForgetMsg",
+      "sourceText": "删掉以后，{0}不会再提起：",
+      "candidate": "删掉以后，{0}不会再提起: ",
+      "locale": "ru",
+      "crowdinStringId": 13469,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:20.347Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.GiftSelected",
+      "sourceText": "已选择：{0}",
+      "candidate": "已选择: {0}",
+      "locale": "ru",
+      "crowdinStringId": 13545,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:24.495Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.HowToGetFrom",
+      "sourceText": "{0}可以从这里获得：{1}",
+      "candidate": "{0}可以从这里获得: {1}",
+      "locale": "ru",
+      "crowdinStringId": 13645,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:35.160Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.InvitationPlaceholder",
+      "sourceText": "例如：雨天的档案室，{0}想把偷吃布丁的事坦白~",
+      "candidate": "例如: 雨天的档案室，{0}想把偷吃布丁的事坦白~",
+      "locale": "ru",
+      "crowdinStringId": 13683,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:43.607Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.ItemMore2",
+      "sourceText": "用完了点「去获取」：商店有卖的直接买，买不到的会写明从哪儿来。",
+      "candidate": "用完了点「去获取」: 商店有卖的直接买，买不到的会写明从哪儿来。",
+      "locale": "ru",
+      "crowdinStringId": 13789,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:50.359Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.LetterReadLatest",
+      "sourceText": "最近一封：{0}",
+      "candidate": "最近一封: {0}",
+      "locale": "ru",
+      "crowdinStringId": 13869,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:14.051Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MemoEmpty",
+      "sourceText": "还没有备忘：点「记一条」和 TA 约个时间",
+      "candidate": "还没有备忘: 点「记一条」和 TA 约个时间",
+      "locale": "ru",
+      "crowdinStringId": 13915,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:29.015Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MemoryNoticeOne",
+      "sourceText": "{0}记住了：{1}",
+      "candidate": "{0}记住了: {1}",
+      "locale": "ru",
+      "crowdinStringId": 13959,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:39.393Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MilestoneCall",
+      "sourceText": "{0}现在叫你：",
+      "candidate": "{0}现在叫你: ",
+      "locale": "ru",
+      "crowdinStringId": 14001,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:44.025Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MilestoneCallOld",
+      "sourceText": "（原来：{0}）",
+      "candidate": "（原来: {0}）",
+      "locale": "ru",
+      "crowdinStringId": 14003,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:50.687Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MyBirthday",
+      "sourceText": "我的生日：{0}月{1}日",
+      "candidate": "我的生日: {0}月{1}日",
+      "locale": "ru",
+      "crowdinStringId": 14039,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:53.457Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MyBirthdayEmpty",
+      "sourceText": "我的生日：还没填",
+      "candidate": "我的生日: 还没填",
+      "locale": "ru",
+      "crowdinStringId": 14041,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:56.278Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Outing.BondTip",
+      "sourceText": "约会结束：+{0}",
+      "candidate": "约会结束: +{0}",
+      "locale": "ru",
+      "crowdinStringId": 14113,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:00.332Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Outing.Empty",
+      "sourceText": "还没有一起出去过：点「约他出来」约 TA 见一面",
+      "candidate": "还没有一起出去过: 点「约他出来」约 TA 见一面",
+      "locale": "ru",
+      "crowdinStringId": 14121,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:15.828Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Outing.Placeholder",
+      "sourceText": "例如：想听{0}讲讲小时候的事",
+      "candidate": "例如: 想听{0}讲讲小时候的事",
+      "locale": "ru",
+      "crowdinStringId": 14171,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:18.660Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.PanelTip",
+      "sourceText": "按住顶栏拖动：换到另一边，或往下缩小\n点眼睛按钮只看画面",
+      "candidate": "按住顶栏拖动: 换到另一边，或往下缩小\n点眼睛按钮只看画面",
+      "locale": "ru",
+      "crowdinStringId": 14201,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:22.182Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.PersonaSign",
+      "sourceText": "签名：{0}",
+      "candidate": "签名: {0}",
+      "locale": "ru",
+      "crowdinStringId": 14203,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:28.427Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.PromiseSaved",
+      "sourceText": "记进日历了：{0} {1}",
+      "candidate": "记进日历了: {0} {1}",
+      "locale": "ru",
+      "crowdinStringId": 14293,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:31.234Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Retry",
+      "sourceText": "重试",
+      "candidate": "Повторить",
+      "locale": "ru",
+      "crowdinStringId": 14381,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:34.610Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Save",
+      "sourceText": "保存",
+      "candidate": "Сохранить",
+      "locale": "ru",
+      "crowdinStringId": 14387,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:39.937Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Signature",
+      "sourceText": "个性签名：{0}",
+      "candidate": "个性签名: {0}",
+      "locale": "ru",
+      "crowdinStringId": 14485,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:43.325Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.SubCardOpen.300401",
+      "sourceText": "您好，领航者。医疗5号刚完成一次治疗服务：患者一名，手部——更正，爪部轻微划伤，已处理完成。",
+      "candidate": "您好，领航者。医疗5号刚完成一次治疗服务: 患者一名，手部——更正，爪部轻微划伤，已处理完成。",
+      "locale": "ru",
+      "crowdinStringId": 14561,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:49.990Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.SubCardOpen.300501",
+      "sourceText": "报告领航者：防卫3号时刻戒备中。刚才拦截飞行物一件，无人受伤。",
+      "candidate": "报告领航者: 防卫3号时刻戒备中。刚才拦截飞行物一件，无人受伤。",
+      "locale": "ru",
+      "crowdinStringId": 14563,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:04.795Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterBack",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 14761,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:09.570Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterEmpty",
+      "sourceText": "还没有一起演过小剧场：点「约他出来」约 TA 演一段",
+      "candidate": "还没有一起演过小剧场: 点「约他出来」约 TA 演一段",
+      "locale": "ru",
+      "crowdinStringId": 14777,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:15.672Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterExit",
+      "sourceText": "退出",
+      "candidate": "Выход",
+      "locale": "ru",
+      "crowdinStringId": 14781,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:20.165Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterSayQuote",
+      "sourceText": "{0}刚才说：「{1}」",
+      "candidate": "{0}刚才说: 「{1}」",
+      "locale": "ru",
+      "crowdinStringId": 14837,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:29.527Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Achievement",
+      "sourceText": "成就",
+      "candidate": "Достижение",
+      "locale": "ru",
+      "crowdinStringId": 15015,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:38.292Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Activity",
+      "sourceText": "活动",
+      "candidate": "Событие",
+      "locale": "ru",
+      "crowdinStringId": 15017,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:44.358Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Friend",
+      "sourceText": "好友",
+      "candidate": "Друзья",
+      "locale": "ru",
+      "crowdinStringId": 15021,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:49.223Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Mail",
+      "sourceText": "邮件",
+      "candidate": "Почта",
+      "locale": "ru",
+      "crowdinStringId": 15025,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:51.880Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.ActIntroShort",
+      "sourceText": "1V1 塔防对战：守住扶梯，或者让怪物冲上舰桥！",
+      "candidate": "1V1 塔防对战: 守住扶梯，或者让怪物冲上舰桥！",
+      "locale": "ru",
+      "crowdinStringId": 15081,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:54.607Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.AiLevel",
+      "sourceText": "AI 难度：{0}（点击切换）",
+      "candidate": "AI 难度: {0}（点击切换）",
+      "locale": "ru",
+      "crowdinStringId": 15091,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:57.375Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.AutoOnTip",
+      "sourceText": "已开启托管：AI 替你出牌，再点一次退出",
+      "candidate": "已开启托管: AI 替你出牌，再点一次退出",
+      "locale": "ru",
+      "crowdinStringId": 15113,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:02.496Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Back",
+      "sourceText": "返回",
+      "candidate": "Назад",
+      "locale": "ru",
+      "crowdinStringId": 15119,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:08.824Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Beats",
+      "sourceText": "克制：",
+      "candidate": "克制: ",
+      "locale": "ru",
+      "crowdinStringId": 15121,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:11.794Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Beats.Ricochet7",
+      "sourceText": "骇影喵（反弹）：3 倍伤害，贴身前就砍倒",
+      "candidate": "骇影喵（反弹）: 3 倍伤害，贴身前就砍倒",
+      "locale": "ru",
+      "crowdinStringId": 15163,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:14.809Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Brief.Opray",
+      "sourceText": "近身音波：震伤面前一片的敌人并让它们减速",
+      "candidate": "近身音波: 震伤面前一片的敌人并让它们减速",
+      "locale": "ru",
+      "crowdinStringId": 15213,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:20.603Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Cancel",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 15241,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:27.259Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdConfirm",
+      "sourceText": "确定",
+      "candidate": "ОК",
+      "locale": "ru",
+      "crowdinStringId": 15327,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:30.515Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdNo",
+      "sourceText": "取消",
+      "candidate": "Отмена",
+      "locale": "ru",
+      "crowdinStringId": 15419,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:39.664Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdOppToast",
+      "sourceText": "对方技能「{0}」：{1}",
+      "candidate": "对方技能「{0}」: {1}",
+      "locale": "ru",
+      "crowdinStringId": 15427,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:46.605Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier1",
+      "sourceText": "本局：大招局",
+      "candidate": "本局: 大招局",
+      "locale": "ru",
+      "crowdinStringId": 15447,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:49.480Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier1Sub",
+      "sourceText": "双方都是大招：一局 1 次，开战 60 秒后可用",
+      "candidate": "双方都是大招: 一局 1 次，开战 60 秒后可用",
+      "locale": "ru",
+      "crowdinStringId": 15449,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:55.404Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier2",
+      "sourceText": "本局：常规局",
+      "candidate": "本局: 常规局",
+      "locale": "ru",
+      "crowdinStringId": 15451,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:58.969Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier2Sub",
+      "sourceText": "双方都是常规技能：一局 2 次，开战 30 秒后可用、间隔 45 秒",
+      "candidate": "双方都是常规技能: 一局 2 次，开战 30 秒后可用、间隔 45 秒",
+      "locale": "ru",
+      "crowdinStringId": 15453,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:01.916Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier3",
+      "sourceText": "本局：小技局",
+      "candidate": "本局: 小技局",
+      "locale": "ru",
+      "crowdinStringId": 15455,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:04.831Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier3Sub",
+      "sourceText": "双方都是小技：一局 3 次，开战 30 秒后可用、间隔 25 秒",
+      "candidate": "双方都是小技: 一局 3 次，开战 30 秒后可用、间隔 25 秒",
+      "locale": "ru",
+      "crowdinStringId": 15457,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:07.910Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DailyRewards",
+      "sourceText": "每日奖励：",
+      "candidate": "每日奖励: ",
+      "locale": "ru",
+      "crowdinStringId": 15479,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:11.111Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DeckFull",
+      "sourceText": "阵容满了：先点上面一张要换掉的卡，再点「加入阵容」",
+      "candidate": "阵容满了: 先点上面一张要换掉的卡，再点「加入阵容」",
+      "locale": "ru",
+      "crowdinStringId": 15489,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:14.113Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DeckFull2",
+      "sourceText": "阵容满了：把卡拖到要替换的卡槽上，或先点一张卡槽里的卡再点「加入阵容」",
+      "candidate": "阵容满了: 把卡拖到要替换的卡槽上，或先点一张卡槽里的卡再点「加入阵容」",
+      "locale": "ru",
+      "crowdinStringId": 15491,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:17.029Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DeckTip2",
+      "sourceText": "拖动换卡：卡池拖到卡槽 = 加入 / 替换；卡槽之间拖 = 换位；拖回卡池 = 移出。点一张卡看详情",
+      "candidate": "拖动换卡: 卡池拖到卡槽 = 加入 / 替换；卡槽之间拖 = 换位；拖回卡池 = 移出。点一张卡看详情",
+      "locale": "ru",
+      "crowdinStringId": 15515,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:20.620Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Armorman",
+      "sourceText": "举盾的小兵：生命 500，走得慢但最抗打。",
+      "candidate": "举盾的小兵: 生命 500，走得慢但最抗打。",
+      "locale": "ru",
+      "crowdinStringId": 15519,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:28.492Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Axe",
+      "sourceText": "每 8 秒蓄好一记重拍：下一刀 150，骇影喵冲上来就一刀倒下；平时每 1.5 秒砍 20（前方 2 格）。",
+      "candidate": "每 8 秒蓄好一记重拍: 下一刀 150，骇影喵冲上来就一刀倒下；平时每 1.5 秒砍 20（前方 2 格）。",
+      "locale": "ru",
+      "crowdinStringId": 15521,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:31.426Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Cutterfish",
+      "sourceText": "快速接近、骚扰：生命 150，离船员 2 格就停下远程攻击；全程匀速（1.5 秒 1 格）。",
+      "candidate": "快速接近、骚扰: 生命 150，离船员 2 格就停下远程攻击；全程匀速（1.5 秒 1 格）。",
+      "locale": "ru",
+      "crowdinStringId": 15527,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:34.500Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Fang",
+      "sourceText": "前方 1 格有敌人就咬：生命 300 以下的整只吞掉，然后咀嚼 15 秒（照样挡路）；更大的每 1.5 秒咬一口 100，咬到 300 以下再吞。",
+      "candidate": "前方 1 格有敌人就咬: 生命 300 以下的整只吞掉，然后咀嚼 15 秒（照样挡路）；更大的每 1.5 秒咬一口 100，咬到 300 以下再吞。",
+      "locale": "ru",
+      "crowdinStringId": 15531,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:37.530Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Flamethrower",
+      "sourceText": "戴头盔的喷火兵：生命 200。离船员 3 格就停下，每 0.3 秒喷火烧前方 3 格内的全部船员（每次 10）。",
+      "candidate": "戴头盔的喷火兵: 生命 200。离船员 3 格就停下，每 0.3 秒喷火烧前方 3 格内的全部船员（每次 10）。",
+      "locale": "ru",
+      "crowdinStringId": 15535,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:40.393Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Gangster",
+      "sourceText": "进到防守区才开火：本行有船员就停下，每 3 秒单发抛射越过前排，砸本行最靠扶梯的船员 20（打萨卡多屏障 40，场上 3 个以上黑帮老大时 30）；本行没人就慢慢往前走。",
+      "candidate": "进到防守区才开火: 本行有船员就停下，每 3 秒单发抛射越过前排，砸本行最靠扶梯的船员 20（打萨卡多屏障 40，场上 3 个以上黑帮老大时 30）；本行没人就慢慢往前走。",
+      "locale": "ru",
+      "crowdinStringId": 15537,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:43.798Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Liufeng",
+      "sourceText": "船上最硬的高墙（生命 600）。跳跃、突刺类的怪越不过他：暗男爵突刺被挡下，狗鱼飞扑落在他面前、不再跳。小被动「火拳」：每 2 秒给贴脸的敌人一拳 20。",
+      "candidate": "船上最硬的高墙（生命 600）。跳跃、突刺类的怪越不过他: 暗男爵突刺被挡下，狗鱼飞扑落在他面前、不再跳。小被动「火拳」: 每 2 秒给贴脸的敌人一拳 20。",
+      "locale": "ru",
+      "crowdinStringId": 15547,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:47.984Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Octopus",
+      "sourceText": "2 格远程，每 10 秒喷一团墨汁：50 法术伤害，被喷中的船员 4 秒内什么都做不了。",
+      "candidate": "2 格远程，每 10 秒喷一团墨汁: 50 法术伤害，被喷中的船员 4 秒内什么都做不了。",
+      "locale": "ru",
+      "crowdinStringId": 15551,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:52.722Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Opray",
+      "sourceText": "每 3 秒以 3 格内最近的敌人为中心打 3×3：10 伤害并「感电」7 秒（减速 30%，每次挨打多受 2 点伤害）。",
+      "candidate": "每 3 秒以 3 格内最近的敌人为中心打 3×3: 10 伤害并「感电」7 秒（减速 30%，每次挨打多受 2 点伤害）。",
+      "locale": "ru",
+      "crowdinStringId": 15553,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:56.749Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Rabbit",
+      "sourceText": "舞王：生命 200，从天而降落在第 9 列；落地引导 2 秒，在上下左右各召 1 只小兔子。每 10 秒充能一次，有小兔子阵亡就再引导 2 秒补上。走 1 格就跳 3 秒舞，小兔子跟着一起跳。",
+      "candidate": "舞王: 生命 200，从天而降落在第 9 列；落地引导 2 秒，在上下左右各召 1 只小兔子。每 10 秒充能一次，有小兔子阵亡就再引导 2 秒补上。走 1 格就跳 3 秒舞，小兔子跟着一起跳。",
+      "locale": "ru",
+      "crowdinStringId": 15559,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:00.811Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Ricochet7",
+      "sourceText": "每 {0} 秒砍前方 2 格内的一名敌人 {1} 伤害。破反弹：对骇影喵造成 {2} 倍伤害。",
+      "candidate": "每 {0} 秒砍前方 2 格内的一名敌人 {1} 伤害。破反弹: 对骇影喵造成 {2} 倍伤害。",
+      "locale": "ru",
+      "crowdinStringId": 15565,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:04.241Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Sacador",
+      "sourceText": "防御屏障：以自己为中心 3×3 内的船员免疫敌人的弹道 / 远程伤害（反弹的子弹、炮弹、喷火、远程攻击）；屏障能挡 1000 伤害，挡够就破。不挡近战，敌人可以照常走过。",
+      "candidate": "防御屏障: 以自己为中心 3×3 内的船员免疫敌人的弹道 / 远程伤害（反弹的子弹、炮弹、喷火、远程攻击）；屏障能挡 1000 伤害，挡够就破。不挡近战，敌人可以照常走过。",
+      "locale": "ru",
+      "crowdinStringId": 15567,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:18.131Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Scientist",
+      "sourceText": "治疗光环：每秒给自己周围 3×3 受伤的怪各回 5 血；普攻有小概率让船员中毒。",
+      "candidate": "治疗光环: 每秒给自己周围 3×3 受伤的怪各回 5 血；普攻有小概率让船员中毒。",
+      "locale": "ru",
+      "crowdinStringId": 15569,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:21.120Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Scorpion",
+      "sourceText": "每 2.5 秒朝最近的敌人扔一瓶毒药：目标 100 伤害，周围 1 格内其他敌人各 40。",
+      "candidate": "每 2.5 秒朝最近的敌人扔一瓶毒药: 目标 100 伤害，周围 1 格内其他敌人各 40。",
+      "locale": "ru",
+      "crowdinStringId": 15571,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:24.022Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Serval",
+      "sourceText": "放下 8 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 1.5 格内所有敌人各 600，然后现身变成普通近战。",
+      "candidate": "放下 8 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺: 周围 1.5 格内所有敌人各 600，然后现身变成普通近战。",
+      "locale": "ru",
+      "crowdinStringId": 15573,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:27.910Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Serval7",
+      "sourceText": "放下 {0} 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 {1} 格内所有敌人各 {2}，然后现身变成普通近战。",
+      "candidate": "放下 {0} 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺: 周围 {1} 格内所有敌人各 {2}，然后现身变成普通近战。",
+      "locale": "ru",
+      "crowdinStringId": 15575,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:31.421Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Severin",
+      "sourceText": "樱桃炸弹：放下后吟唱 3 秒（无敌、敌人不会打她），然后以自己为中心 3×3 血爆 500 伤害，随后消失。",
+      "candidate": "樱桃炸弹: 放下后吟唱 3 秒（无敌、敌人不会打她），然后以自己为中心 3×3 血爆 500 伤害，随后消失。",
+      "locale": "ru",
+      "crowdinStringId": 15579,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:35.264Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Trashcan",
+      "sourceText": "火焰人扔出来的小怪：走到船员面前 2 秒后爆炸，3×3 船员各 60；被打死也会原地爆炸。",
+      "candidate": "火焰人扔出来的小怪: 走到船员面前 2 秒后爆炸，3×3 船员各 60；被打死也会原地爆炸。",
+      "locale": "ru",
+      "crowdinStringId": 15581,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:38.262Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.WraithKit",
+      "sourceText": "近战爪击。不吃飞行道具：零的子弹、蝎的毒瓶打到它会按一半伤害原路弹回，打本行第一个船员。",
+      "candidate": "近战爪击。不吃飞行道具: 零的子弹、蝎的毒瓶打到它会按一半伤害原路弹回，打本行第一个船员。",
+      "locale": "ru",
+      "crowdinStringId": 15583,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:41.105Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Zero",
+      "sourceText": "每 1 秒射一发子弹（飞行速度 3 格/秒，打中才算），每发 12 伤害。点场上的零可以单独升级：150 升 2 级（每次 2 发）、300 升 3 级（每次 4 发）。",
+      "candidate": "每 1 秒射一发子弹（飞行速度 3 格/秒，打中才算），每发 12 伤害。点场上的零可以单独升级: 150 升 2 级（每次 2 发）、300 升 3 级（每次 4 发）。",
+      "locale": "ru",
+      "crowdinStringId": 15585,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:43.973Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.EvtDesc.Wave",
+      "sourceText": "随机一行：怪往回推 2 格（重型 1 格），船员各受 {P3} 伤害",
+      "candidate": "随机一行: 怪往回推 2 格（重型 1 格），船员各受 {P3} 伤害",
+      "locale": "ru",
+      "crowdinStringId": 15641,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:48.042Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.EvtUi.Warn",
+      "sourceText": "{0} 秒后：{1}",
+      "candidate": "{0} 秒后: {1}",
+      "locale": "ru",
+      "crowdinStringId": 15651,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:54.107Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Fears",
+      "sourceText": "怕：",
+      "candidate": "怕: ",
+      "locale": "ru",
+      "crowdinStringId": 15653,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:56.981Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Go",
+      "sourceText": "前往",
+      "candidate": "Перейти к",
+      "locale": "ru",
+      "crowdinStringId": 15797,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:27:02.516Z"
     }
   ]
 }

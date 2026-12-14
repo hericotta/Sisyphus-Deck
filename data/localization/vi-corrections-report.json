@@ -1,0 +1,441 @@
+{
+  "generatedAt": "2026-12-10T09:53:24.476Z",
+  "projectId": "950551",
+  "results": [
+    {
+      "stringId": 1775,
+      "sourceKey": "DesRTW-5_Attack_1",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 1151,
+        "stringId": 1775,
+        "languageId": "vi",
+        "sourceText": "射出一枚扫描针，攻击11码内最近的敌人，造成攻击力50%的物理伤害，冷却2秒",
+        "translationText": "Bắn ra một mũi kim quét, tấn công kẻ địch gần nhất trong phạm vi 11m, gây Sát Thương Vật Lý bằng 50% Tấn Công. CD: 2s.",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 1151,
+        "stringId": 1775,
+        "languageId": "vi",
+        "finalText": "Bắn ra một mũi kim quét, tấn công kẻ địch gần nhất trong phạm vi 11m, gây Sát Thương Vật Lý bằng 50% Tấn Công. CD: 2s.",
+        "translation": {
+          "id": 1151,
+          "stringId": null,
+          "languageId": null,
+          "text": "Bắn ra một mũi kim quét, tấn công kẻ địch gần nhất trong phạm vi 11m, gây Sát Thương Vật Lý bằng 50% Tấn Công. CD: 2s.",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:51:38+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 1915,
+          "translationId": 1151,
+          "stringId": 1775,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-12-07T16:12:54+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 1915,
+        "startedAt": "2026-12-10T09:51:44.608Z",
+        "finishedAt": "2026-12-10T09:51:47.945Z",
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "stringId": 1123,
+      "sourceKey": "CookLevelUpgrade_Des",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 27969,
+        "stringId": 1123,
+        "languageId": "vi",
+        "sourceText": "解锁{0}级<sprite name=icon_personalskills_3_2>烹饪配方",
+        "translationText": "Mở khóa công thức nấu ăn cấp {0} <sprite name=icon_personalskills_3_2>",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 27969,
+        "stringId": 1123,
+        "languageId": "vi",
+        "finalText": "Mở khóa công thức nấu ăn cấp {0} <sprite name=icon_personalskills_3_2>",
+        "translation": {
+          "id": 27969,
+          "stringId": null,
+          "languageId": null,
+          "text": "Mở khóa công thức nấu ăn cấp {0} <sprite name=icon_personalskills_3_2>",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:51:49+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 149,
+          "translationId": 27969,
+          "stringId": 1123,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-12-07T15:31:23+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 149,
+        "startedAt": "2026-12-10T09:51:55.596Z",
+        "finishedAt": "2026-12-10T09:51:59.692Z",
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "stringId": 25381,
+      "sourceKey": "Buff.json#0.Comment",
+      "translationId": null,
+      "edited": false,
+      "lqa": null,
+      "finalRead": null,
+      "error": "no translation ID"
+    },
+    {
+      "stringId": 145,
+      "sourceKey": "AvgSummary.3002bb",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 47,
+        "stringId": 145,
+        "languageId": "vi",
+        "sourceText": "靠港前，奥普雷和医疗5号向大家介绍维多利亚：这是诺瓦帝国的盟友，也是历任领航者上任后的第一站。防卫3号刚讲完四个城区和宫宴的安排，雷达就发出了灾祸预警。",
+        "translationText": "Trước khi cập cảng, Opray và RTW-5 giới thiệu Victoria với mọi người: đây là đồng minh của Đế Quốc Nova, đồng thời là điểm dừng đầu tiên của mỗi Người Dẫn Lối sau khi nhậm chức. RPW-3 vừa trình bày xong kế hoạch cho bốn khu vực và yến tiệc cung đình thì radar phát ra cảnh báo tai họa.",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 47,
+        "stringId": 145,
+        "languageId": "vi",
+        "finalText": "Trước khi cập cảng, Opray và RTW-5 giới thiệu Victoria với mọi người: đây là đồng minh của Đế Quốc Nova, đồng thời là điểm dừng đầu tiên của mỗi Người Dẫn Lối sau khi nhậm chức. RPW-3 vừa trình bày xong kế hoạch cho bốn khu vực và yến tiệc cung đình thì radar phát ra cảnh báo tai họa.",
+        "translation": {
+          "id": 47,
+          "stringId": null,
+          "languageId": null,
+          "text": "Trước khi cập cảng, Opray và RTW-5 giới thiệu Victoria với mọi người: đây là đồng minh của Đế Quốc Nova, đồng thời là điểm dừng đầu tiên của mỗi Người Dẫn Lối sau khi nhậm chức. RPW-3 vừa trình bày xong kế hoạch cho bốn khu vực và yến tiệc cung đình thì radar phát ra cảnh báo tai họa.",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:52:00+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 5,
+          "translationId": 47,
+          "stringId": 145,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-11-30T09:51:01+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 5,
+        "startedAt": "2026-12-10T09:52:09.915Z",
+        "finishedAt": "2026-12-10T09:52:16.750Z",
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "stringId": 833,
+      "sourceKey": "CabinLine.Text.3004007",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 837,
+        "stringId": 833,
+        "languageId": "vi",
+        "sourceText": "充电中……电量百分之六十三……领航者，晚安。",
+        "translationText": "Đang sạc... Dung lượng pin còn 63%...",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 837,
+        "stringId": 833,
+        "languageId": "vi",
+        "finalText": "Đang sạc... Dung lượng pin còn 63%...",
+        "translation": {
+          "id": 837,
+          "stringId": null,
+          "languageId": null,
+          "text": "Đang sạc... Dung lượng pin còn 63%...",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:52:18+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 1751,
+          "translationId": 837,
+          "stringId": 833,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-12-07T16:12:50+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 1751,
+        "startedAt": "2026-12-10T09:52:25.473Z",
+        "finishedAt": "2026-12-10T09:52:28.961Z",
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "stringId": 15575,
+      "sourceKey": "UI.SDeck.Desc.Serval7",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 1177,
+        "stringId": 15575,
+        "languageId": "vi",
+        "sourceText": "放下 {0} 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 {1} 格内所有敌人各 {2}，然后现身变成普通近战。",
+        "translationText": "triển khai {0} giây, phạm vi {1} ô, gây {2} sát thương cho mỗi kẻ địch.",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 1177,
+        "stringId": 15575,
+        "languageId": "vi",
+        "finalText": "triển khai {0} giây, phạm vi {1} ô, gây {2} sát thương cho mỗi kẻ địch.",
+        "translation": {
+          "id": 1177,
+          "stringId": null,
+          "languageId": null,
+          "text": "triển khai {0} giây, phạm vi {1} ô, gây {2} sát thương cho mỗi kẻ địch.",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:52:30+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 2151,
+          "translationId": 1177,
+          "stringId": 15575,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-12-07T16:13:00+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 2151,
+        "startedAt": "2026-12-10T09:52:36.177Z",
+        "finishedAt": "2026-12-10T09:52:40.999Z",
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "stringId": 1345,
+      "sourceKey": "CraftLevelUpgrade_Des",
+      "translationId": null,
+      "edited": true,
+      "lqa": null,
+      "finalRead": null,
+      "error": "Command failed: node scripts/crowdin/autonomous-pipeline.mjs\ncrowdin agent: LQA failed: MISSING_HTML_TAG: translation is missing <sprite>\n"
+    },
+    {
+      "stringId": 1535,
+      "sourceKey": "CropLevelUpgrade_Des",
+      "translationId": null,
+      "edited": true,
+      "lqa": null,
+      "finalRead": null,
+      "error": "Command failed: node scripts/crowdin/autonomous-pipeline.mjs\ncrowdin agent: LQA failed: MISSING_HTML_TAG: translation is missing <sprite>\n"
+    },
+    {
+      "stringId": 1815,
+      "sourceKey": "DesRydon_Ultimate_2",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 967,
+        "stringId": 1815,
+        "languageId": "vi",
+        "sourceText": "回想全体友方过去5秒受到的伤害，每人立即恢复其中的25%（至少恢复攻击力110%），之后5秒内每秒再恢复攻击力25%的生命",
+        "translationText": "trong 5 giây vừa qua",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 967,
+        "stringId": 1815,
+        "languageId": "vi",
+        "finalText": "trong 5 giây vừa qua",
+        "translation": {
+          "id": 967,
+          "stringId": null,
+          "languageId": null,
+          "text": "trong 5 giây vừa qua",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:52:53+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 2057,
+          "translationId": 967,
+          "stringId": 1815,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-12-07T16:12:57+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 2057,
+        "startedAt": "2026-12-10T09:53:00.521Z",
+        "finishedAt": "2026-12-10T09:53:04.170Z",
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "stringId": 1817,
+      "sourceKey": "DesRydon_Ultimate_3",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 969,
+        "stringId": 1817,
+        "languageId": "vi",
+        "sourceText": "回想全体友方过去5秒受到的伤害，每人立即恢复其中的30%（至少恢复攻击力120%），之后5秒内每秒再恢复攻击力30%的生命",
+        "translationText": "trong 5 giây vừa qua",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 969,
+        "stringId": 1817,
+        "languageId": "vi",
+        "finalText": "trong 5 giây vừa qua",
+        "translation": {
+          "id": 969,
+          "stringId": null,
+          "languageId": null,
+          "text": "trong 5 giây vừa qua",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:53:05+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 2059,
+          "translationId": 969,
+          "stringId": 1817,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-12-07T16:12:57+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 2059,
+        "startedAt": "2026-12-10T09:53:10.420Z",
+        "finishedAt": "2026-12-10T09:53:14.202Z",
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "stringId": 1889,
+      "sourceKey": "DesSeverin_Ultimate_4",
+      "translationId": null,
+      "edited": true,
+      "lqa": {
+        "operation": "lqa",
+        "projectId": 950551,
+        "translationId": 27881,
+        "stringId": 1889,
+        "languageId": "vi",
+        "sourceText": "倒流之沙发动，全场敌人定格2.5秒，定格期间敌人受到西维林的伤害提高20%；然后对每个敌人各炸一次血爆，造成攻击力150%的法术伤害；花掉全部血焰，每层再造成攻击力20%的法术伤害；血爆后点燃每个敌人，每秒造成攻击力20%的法术伤害，持续4秒",
+        "translationText": "Sát Thương Phép bằng 150% Tấn Công",
+        "valid": true,
+        "issues": [],
+        "blocking": []
+      },
+      "finalRead": {
+        "operation": "final-read",
+        "projectId": 950551,
+        "translationId": 27881,
+        "stringId": 1889,
+        "languageId": "vi",
+        "finalText": "Sát Thương Phép bằng 150% Tấn Công",
+        "translation": {
+          "id": 27881,
+          "stringId": null,
+          "languageId": null,
+          "text": "Sát Thương Phép bằng 150% Tấn Công",
+          "pluralCategoryName": null,
+          "createdAt": "2026-12-10T09:53:15+00:00",
+          "approvalStatus": null
+        },
+        "approval": {
+          "id": 2683,
+          "translationId": 27881,
+          "stringId": 1889,
+          "languageId": "vi",
+          "approvalStatus": null,
+          "approved": true,
+          "createdAt": "2026-12-07T16:13:13+00:00"
+        },
+        "approvalStatus": "approved",
+        "approvalStatusSource": "approval-resource",
+        "approvalId": 2683,
+        "startedAt": "2026-12-10T09:53:20.708Z",
+        "finishedAt": "2026-12-10T09:53:24.399Z",
+        "success": true
+      },
+      "error": null
+    }
+  ]
+}

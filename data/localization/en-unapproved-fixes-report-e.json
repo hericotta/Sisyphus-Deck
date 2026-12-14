@@ -1,0 +1,227 @@
+[
+  {
+    "stringId": "8133",
+    "resname": "SubCardName.300101",
+    "status": "ok",
+    "source": "出街邀请",
+    "translationId": 9225,
+    "from": "Street Invitation",
+    "approvalId": 10613
+  },
+  {
+    "stringId": "8135",
+    "resname": "SubCardName.300201",
+    "status": "ok",
+    "source": "玩闹逃逸",
+    "translationId": 9227,
+    "from": "Funus",
+    "approvalId": 10615
+  },
+  {
+    "stringId": "8137",
+    "resname": "SubCardName.300301",
+    "status": "ok",
+    "source": "有求必应",
+    "translationId": 9229,
+    "from": "There is a requirement to ask",
+    "approvalId": 10617
+  },
+  {
+    "stringId": "8139",
+    "resname": "SubCardName.300401",
+    "status": "ok",
+    "source": "及时支援",
+    "translationId": 9231,
+    "from": "Timely Support",
+    "approvalId": 10619
+  },
+  {
+    "stringId": "8141",
+    "resname": "SubCardName.300501",
+    "status": "ok",
+    "source": "时刻戒备",
+    "translationId": 9233,
+    "from": "Current Poll",
+    "approvalId": 10621
+  },
+  {
+    "stringId": "8143",
+    "resname": "SubCardName.300601",
+    "status": "ok",
+    "source": "深度思考",
+    "translationId": 9235,
+    "from": "Deep Thinking",
+    "approvalId": 10623
+  },
+  {
+    "stringId": "8145",
+    "resname": "SubCardName.300701",
+    "status": "ok",
+    "source": "皮皮汐痕",
+    "translationId": 9237,
+    "from": "Pixidal notte",
+    "approvalId": 10625
+  },
+  {
+    "stringId": "8147",
+    "resname": "SubCardName.400101",
+    "status": "ok",
+    "source": "悠扬午后",
+    "translationId": 9239,
+    "from": "Lingering",
+    "approvalId": 10627
+  },
+  {
+    "stringId": "8149",
+    "resname": "SubCardName.400201",
+    "status": "ok",
+    "source": "猩色夜境",
+    "translationId": 9241,
+    "from": "Ape Night",
+    "approvalId": 10629
+  },
+  {
+    "stringId": "8151",
+    "resname": "SubCardName.400301",
+    "status": "ok",
+    "source": "未停者",
+    "translationId": 9243,
+    "from": "Unpaired",
+    "approvalId": 10631
+  },
+  {
+    "stringId": "8153",
+    "resname": "SubCardName.400401",
+    "status": "ok",
+    "source": "天际会",
+    "translationId": 9245,
+    "from": "Skymill",
+    "approvalId": 10633
+  },
+  {
+    "stringId": "8155",
+    "resname": "SubCardName.400501",
+    "status": "ok",
+    "source": "松软周日",
+    "translationId": 9247,
+    "from": "Soft Sunday",
+    "approvalId": 10635
+  },
+  {
+    "stringId": "8157",
+    "resname": "SubCardName.400601",
+    "status": "ok",
+    "source": "健身时刻",
+    "translationId": 9249,
+    "from": "Hours of fitness",
+    "approvalId": 10637
+  },
+  {
+    "stringId": "8159",
+    "resname": "SubCardName.400701",
+    "status": "ok",
+    "source": "苍白曲",
+    "translationId": 9251,
+    "from": "Canvas",
+    "approvalId": 10639
+  },
+  {
+    "stringId": "8161",
+    "resname": "SubCardName.400801",
+    "status": "ok",
+    "source": "小猫服务",
+    "translationId": 9253,
+    "from": "Cat Service",
+    "approvalId": 10641
+  },
+  {
+    "stringId": "8163",
+    "resname": "SubCardName.500101",
+    "status": "ok",
+    "source": "公仔意外",
+    "translationId": 9255,
+    "from": "Accidents of public jeans",
+    "approvalId": 10643
+  },
+  {
+    "stringId": "8165",
+    "resname": "SubCardName.500201",
+    "status": "ok",
+    "source": "孤鸣时",
+    "translationId": 9257,
+    "from": "Bomb Time",
+    "approvalId": 10645
+  },
+  {
+    "stringId": "8167",
+    "resname": "SubCardName.500301",
+    "status": "ok",
+    "source": "白鸽翩飞夜",
+    "translationId": 9259,
+    "from": "White Pigeon Night",
+    "approvalId": 10647
+  },
+  {
+    "stringId": "8169",
+    "resname": "SubCardName.500401",
+    "status": "ok",
+    "source": "迷夜危缚",
+    "translationId": 9261,
+    "from": "Smithful Siege",
+    "approvalId": 10649
+  },
+  {
+    "stringId": "8171",
+    "resname": "SubCardName.500501",
+    "status": "ok",
+    "source": "童心夜",
+    "translationId": 9263,
+    "from": "Child Night",
+    "approvalId": 10651
+  },
+  {
+    "stringId": "8173",
+    "resname": "SubCardName.500601",
+    "status": "ok",
+    "source": "黏糊糊作战",
+    "translationId": 9265,
+    "from": "Adobe fighting",
+    "approvalId": 10653
+  },
+  {
+    "stringId": "8175",
+    "resname": "SubCardName.500701",
+    "status": "ok",
+    "source": "科维耶洛汐痕",
+    "translationId": 9267,
+    "from": "Covielo Tile Stch",
+    "approvalId": 10655
+  },
+  {
+    "stringId": "8177",
+    "resname": "SubCardName.500801",
+    "status": "ok",
+    "source": "影中藏色",
+    "translationId": 9269,
+    "from": "Shadow Color",
+    "approvalId": 10657
+  },
+  {
+    "stringId": "8179",
+    "resname": "SubCardName.500901",
+    "status": "ok",
+    "source": "分你一半",
+    "translationId": 9271,
+    "from": "Split you half",
+    "approvalId": 10659
+  },
+  {
+    "stringId": "8181",
+    "resname": "SubCardName.501001",
+    "status": "ok",
+    "source": "大团圆草稿",
+    "translationId": 9273,
+    "from": "Big Circle",
+    "approvalId": 10661
+  }
+]

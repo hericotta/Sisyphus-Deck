@@ -1,0 +1,335 @@
+[
+  {
+    "stringId": "6545",
+    "resname": "PlayEventLine.400414",
+    "status": "ok",
+    "source": "升到 {0} 级啦！这下守护大伙儿，底气又足了几分！",
+    "translationId": 7685,
+    "from": "Go to level {0} ! This is the guarding of the buddy, and the bottom is a few moors!",
+    "approvalId": 9073
+  },
+  {
+    "stringId": "6547",
+    "resname": "PlayEventLine.400415",
+    "status": "ok",
+    "source": "新行头！哈哈，真精神！领航者眼光不错，穿着正好活动筋骨！",
+    "translationId": 7687,
+    "from": "New header! Haha, True Spirit! The pilot's vision is good and dressed in the bones of activity!",
+    "approvalId": 9075
+  },
+  {
+    "stringId": "6549",
+    "resname": "PlayEventLine.400416",
+    "status": "ok",
+    "source": "那段旧事你也看到了？哈哈，小时候的糗事可不许外传啊！",
+    "translationId": 7689,
+    "from": "That old thing you have seen? Haha, it's an hour before you can tell you more!",
+    "approvalId": 9077
+  },
+  {
+    "stringId": "6551",
+    "resname": "PlayEventLine.400511",
+    "status": "ok",
+    "source": "{0} 赢啦！要好好记进笔记里……对了，庆功宴吃三明治好不好？",
+    "translationId": 7691,
+    "from": "{0} win! Let's remember……in the Note's Note?",
+    "approvalId": 9079
+  },
+  {
+    "stringId": "6553",
+    "resname": "PlayEventLine.400512",
+    "status": "ok",
+    "source": "诶？MVP是我？嘿嘿，一定是早上那份三明治的功劳~",
+    "translationId": 7693,
+    "from": "Huh?MVP is me?Hey Hey and must be a credit for the trivial cure of the morning!",
+    "approvalId": 9081
+  },
+  {
+    "stringId": "6555",
+    "resname": "PlayEventLine.400513",
+    "status": "ok",
+    "source": "{0} 级啦！变强之后，好像连饭量都变大了一点点……嘿嘿。",
+    "translationId": 7695,
+    "from": "After the {0} level! Looks like it is a little bit larger than……hey.",
+    "approvalId": 9083
+  },
+  {
+    "stringId": "6557",
+    "resname": "PlayEventLine.400514",
+    "status": "ok",
+    "source": "升到 {0} 级了哦！以后能陪领航者去更远的地方，尝更多好吃的了~",
+    "translationId": 7697,
+    "from": "Go to level {0} ! You will be able to escort the pilot to further places and get more eating for more!",
+    "approvalId": 9085
+  },
+  {
+    "stringId": "6559",
+    "resname": "PlayEventLine.400515",
+    "status": "ok",
+    "source": "哇，新衣服！这个口袋正好能放笔记本……领航者真会挑呢~",
+    "translationId": 7699,
+    "from": "Wow, new clothes! This pocket will give notebook……the pilot will really pick up!",
+    "approvalId": 9087
+  },
+  {
+    "stringId": "6561",
+    "resname": "PlayEventLine.400516",
+    "status": "ok",
+    "source": "唔，那段回忆被你看到了啊……下次我做那时候的点心给你尝尝吧。",
+    "translationId": 7701,
+    "from": "Well, that recollection was seen by you at……the next time I did it.",
+    "approvalId": 9089
+  },
+  {
+    "stringId": "6563",
+    "resname": "PlayEventLine.400611",
+    "status": "ok",
+    "source": "嗯……{0}，结束了。MVP是我？……好麻烦，能拿这个换一天假吗？",
+    "translationId": 7703,
+    "from": "Hh……{0}, ended. MVP is me?……is troubleshooting, can you take this one day vacation?",
+    "approvalId": 9091
+  },
+  {
+    "stringId": "6565",
+    "resname": "PlayEventLine.400612",
+    "status": "ok",
+    "source": "被评为MVP了。……记在袖口上了。骗你的，记在心里了。",
+    "translationId": 7705,
+    "from": "Rated as MVP.……is recorded on the dock. Deceive you, remember in the heart.",
+    "approvalId": 9093
+  },
+  {
+    "stringId": "6569",
+    "resname": "PlayEventLine.400614",
+    "status": "ok",
+    "source": "升级了……这件事，要记下来。……领航者，借我支笔。",
+    "translationId": 7707,
+    "from": "Upgrade……to record this.……Leader, borrowed my pen.",
+    "approvalId": 9095
+  },
+  {
+    "stringId": "6571",
+    "resname": "PlayEventLine.400615",
+    "status": "ok",
+    "source": "新衣服……袖口变短了，备忘写不下了。……算了，你喜欢就行。",
+    "translationId": 7709,
+    "from": "New clothes……sleep is short.……comes and you'd like to go on.",
+    "approvalId": 9097
+  },
+  {
+    "stringId": "6573",
+    "resname": "PlayEventLine.400616",
+    "status": "ok",
+    "source": "那段记忆……被你看到了啊。嗯……那就当你是共犯吧。",
+    "translationId": 7711,
+    "from": "That memory……was seen by you. Hh……When you are an accomplice.",
+    "approvalId": 9099
+  },
+  {
+    "stringId": "6575",
+    "resname": "PlayEventLine.500101",
+    "status": "ok",
+    "source": "打赢啦！……嘿嘿，其实我更喜欢不用打架的日子。不过领航者刚才的指挥，真的好厉害！",
+    "translationId": 7713,
+    "from": "Win!……Hey, I really prefer not to shell days. But the pilot has just commanded it, really awesome!",
+    "approvalId": 9101
+  },
+  {
+    "stringId": "6577",
+    "resname": "PlayEventLine.500102",
+    "status": "ok",
+    "source": "领航者领航者！我又变强一点点了哦，{0} 级！这样就能更好地保护大家了~",
+    "translationId": 7715,
+    "from": "The pilot pilots! I got a bit stronger,{0} , so that you can better protect everyone!",
+    "approvalId": 9103
+  },
+  {
+    "stringId": "6579",
+    "resname": "PlayEventLine.500103",
+    "status": "ok",
+    "source": "新衣服！领航者快看，我转一圈给你看~好看的话要夸我哦！",
+    "translationId": 7717,
+    "from": "New clothes! The pilot looks fast, I turn to you in a circle! I would like to exaggerate my words!",
+    "approvalId": 9105
+  },
+  {
+    "stringId": "6581",
+    "resname": "PlayEventLine.500104",
+    "status": "ok",
+    "source": "「{0}」！那是零和领航者一起留下的回忆吧？我会一直记着的！",
+    "translationId": 7719,
+    "from": "\"{0}\"! It's a memory left with the pilot? I will always remember it!",
+    "approvalId": 9107
+  },
+  {
+    "stringId": "6583",
+    "resname": "PlayEventLine.500111",
+    "status": "ok",
+    "source": "领航者领航者！{0} 赢啦~大家都没受伤，零好开心！",
+    "translationId": 7721,
+    "from": "Leader!{0} win! Everybody has been injured and happy!",
+    "approvalId": 9109
+  },
+  {
+    "stringId": "6585",
+    "resname": "PlayEventLine.500112",
+    "status": "ok",
+    "source": "我是MVP？嘿嘿……其实是领航者指挥得好啦，零只是跟着努力~",
+    "translationId": 7723,
+    "from": "I am MVP?Hey Hey Hey Hey……is a pilot with good command and zero just working up!",
+    "approvalId": 9111
+  },
+  {
+    "stringId": "6587",
+    "resname": "PlayEventLine.500113",
+    "status": "ok",
+    "source": "升到 {0} 级啦！胸口暖洋洋的，好像什么都能做到~",
+    "translationId": 7725,
+    "from": "Go to level {0} ! The chest is warming, and it looks like!",
+    "approvalId": 9113
+  },
+  {
+    "stringId": "6589",
+    "resname": "PlayEventLine.500114",
+    "status": "ok",
+    "source": "{0} 级了哦！零又变强一点点啦，下次换零来保护领航者！",
+    "translationId": 7727,
+    "from": "{0} is level! Zero is strong. Next time to protect pilots!",
+    "approvalId": 9115
+  },
+  {
+    "stringId": "6591",
+    "resname": "PlayEventLine.500115",
+    "status": "ok",
+    "source": "新衣服！领航者快看快看~转一圈……嘿嘿，好看吗？",
+    "translationId": 7729,
+    "from": "New clothes! The pilot looks fast~turn……hey hey, do you see?",
+    "approvalId": 9117
+  },
+  {
+    "stringId": "6593",
+    "resname": "PlayEventLine.500116",
+    "status": "ok",
+    "source": "那是零和领航者的回忆吗？……我会好好记住的，拉钩！",
+    "translationId": 7731,
+    "from": "Is that zero and pilot's memory?……I will remember it, hoo!",
+    "approvalId": 9119
+  },
+  {
+    "stringId": "6595",
+    "resname": "PlayEventLine.500211",
+    "status": "ok",
+    "source": "{0}，清扫完毕。……我，有帮上忙吗。",
+    "translationId": 7733,
+    "from": "{0}cleared.……I've helped.",
+    "approvalId": 9121
+  },
+  {
+    "stringId": "6597",
+    "resname": "PlayEventLine.500212",
+    "status": "ok",
+    "source": "MVP……是说我？……谢谢。下次，也交给我。",
+    "translationId": 7735,
+    "from": "MVP……says me?……Thank you. Next time, give me too.",
+    "approvalId": 9123
+  },
+  {
+    "stringId": "6599",
+    "resname": "PlayEventLine.500213",
+    "status": "ok",
+    "source": "{0} 级。……力量，又多了一点。我会用它，守住该守的人。",
+    "translationId": 7737,
+    "from": "A level of {0} .……forces, a little more. I'll use it to hold the guard's guest.",
+    "approvalId": 9125
+  },
+  {
+    "stringId": "6601",
+    "resname": "PlayEventLine.500214",
+    "status": "ok",
+    "source": "升级了。……这种时候，该说什么。抱歉，我还没学会。",
+    "translationId": 7739,
+    "from": "Upgraded. What to say when……. Sorry, I haven't learned yet.",
+    "approvalId": 9127
+  },
+  {
+    "stringId": "6603",
+    "resname": "PlayEventLine.500215",
+    "status": "ok",
+    "source": "衣服……换了。……不习惯。但，你觉得好，就好。",
+    "translationId": 7741,
+    "from": "Clothing……has changed.……is not accustomed. But you think it is good and right.",
+    "approvalId": 9129
+  },
+  {
+    "stringId": "6605",
+    "resname": "PlayEventLine.500216",
+    "status": "ok",
+    "source": "那段过去……你看到了。……不用在意。我，没事。",
+    "translationId": 7743,
+    "from": "That segment of the last……you saw it.……don't care about it. I, nothing.",
+    "approvalId": 9131
+  },
+  {
+    "stringId": "6607",
+    "resname": "PlayEventLine.500311",
+    "status": "ok",
+    "source": "{0}，用时比预估少了14%……嗯，你的指挥，很有参考价值。",
+    "translationId": 7745,
+    "from": "{0}is less time than estimated at 14%……Hmm, your command is valuable for reference.",
+    "approvalId": 9133
+  },
+  {
+    "stringId": "6609",
+    "resname": "PlayEventLine.500312",
+    "status": "ok",
+    "source": "MVP么……这是第一次被这样称呼。感觉，不坏。",
+    "translationId": 7747,
+    "from": "This is the first time that MVPP is called……. Feeling, not bad.",
+    "approvalId": 9135
+  },
+  {
+    "stringId": "6611",
+    "resname": "PlayEventLine.500313",
+    "status": "ok",
+    "source": "{0} 级。……新的数据，又多了一些。你要一起，看看么？",
+    "translationId": 7749,
+    "from": "{0} level.……is new and more. Do you want to read it together?",
+    "approvalId": 9137
+  },
+  {
+    "stringId": "6613",
+    "resname": "PlayEventLine.500314",
+    "status": "ok",
+    "source": "升级了。体内的变化……很有趣。下次，你也帮我记录，好么？",
+    "translationId": 7751,
+    "from": "Upgraded. Changes in body……are fun. Next time, you also help me, right?",
+    "approvalId": 9139
+  },
+  {
+    "stringId": "6615",
+    "resname": "PlayEventLine.500315",
+    "status": "ok",
+    "source": "新的衣服……布料是，混纺的。嗯，你选的，我很喜欢。",
+    "translationId": 7753,
+    "from": "The new clothes for……are thumbnails. Well, you selected, I like.",
+    "approvalId": 9141
+  },
+  {
+    "stringId": "6617",
+    "resname": "PlayEventLine.500316",
+    "status": "ok",
+    "source": "那段记忆，你也找到了么……没关系。给你看，也可以。",
+    "translationId": 7755,
+    "from": "That memory, you also found something wrong with……. For you, too.",
+    "approvalId": 9143
+  },
+  {
+    "stringId": "6619",
+    "resname": "PlayEventLine.500411",
+    "status": "ok",
+    "source": "哼，{0} 而已。本少爷出手，自然要拿第一。",
+    "translationId": 7757,
+    "from": "Humph,{0} is the first thing to do.",
+    "approvalId": 9145
+  }
+]

@@ -1,0 +1,335 @@
+[
+  {
+    "stringId": "827",
+    "resname": "CabinLine.Text.3004004",
+    "status": "ok",
+    "source": "扫描中……生命体征平稳。大家玩得很开心呢。",
+    "translationId": 2171,
+    "from": "Scan……Life Smooth",
+    "approvalId": 3559
+  },
+  {
+    "stringId": "829",
+    "resname": "CabinLine.Text.3004005",
+    "status": "ok",
+    "source": "这是古典音乐，放松效果很好。不是因为我老派哦。",
+    "translationId": 2173,
+    "from": "This is classical music, and relaxation works well. Not because of my old faction.",
+    "approvalId": 3561
+  },
+  {
+    "stringId": "831",
+    "resname": "CabinLine.Text.3004006",
+    "status": "ok",
+    "source": "蔬菜也要吃完哦。我的视觉模块看得一清二楚。",
+    "translationId": 2175,
+    "from": "The vegetables are also going to eat. My visual module looks fine.",
+    "approvalId": 3563
+  },
+  {
+    "stringId": "835",
+    "resname": "CabinLine.Text.3004008",
+    "status": "ok",
+    "source": "夜间监测模式已开启。领航者，该睡觉了哦。",
+    "translationId": 2179,
+    "from": "Night monitoring mode turned on. The pilot is sleeping.",
+    "approvalId": 3567
+  },
+  {
+    "stringId": "837",
+    "resname": "CabinLine.Text.3004009",
+    "status": "ok",
+    "source": "哎呀，准时到达！领航者果然长大了……你不记得也没关系哦。",
+    "translationId": 2181,
+    "from": "Oops, punctually, the pilot has been growing up with……you don't remember it and nothing.",
+    "approvalId": 3569
+  },
+  {
+    "stringId": "839",
+    "resname": "CabinLine.Text.3004010",
+    "status": "ok",
+    "source": "给关节上点油就不吱吱响了。可不是因为年纪大！",
+    "translationId": 2183,
+    "from": "Squeaked oil to the hook. But it is not because of age!",
+    "approvalId": 3571
+  },
+  {
+    "stringId": "841",
+    "resname": "CabinLine.Text.3004011",
+    "status": "ok",
+    "source": "你不记得也没关系。看着你一天天长大，是我最骄傲的工作记录。",
+    "translationId": 2185,
+    "from": "You don't remember and don't have any relevance. Watch you grow up day and are my most proud record of work.",
+    "approvalId": 3573
+  },
+  {
+    "stringId": "843",
+    "resname": "CabinLine.Text.31",
+    "status": "ok",
+    "source": "这个时间最适合发呆了。",
+    "translationId": 2187,
+    "from": "This time is best suited to stay.",
+    "approvalId": 3575
+  },
+  {
+    "stringId": "845",
+    "resname": "CabinLine.Text.32",
+    "status": "ok",
+    "source": "领航者也睡不着？那陪我听一会儿吧。",
+    "translationId": 2189,
+    "from": "The pilot is also not sleeping? That will accompany me for a minute.",
+    "approvalId": 3577
+  },
+  {
+    "stringId": "847",
+    "resname": "CabinLine.Text.33",
+    "status": "ok",
+    "source": "今天累坏了，坐一会儿就回去睡。",
+    "translationId": 2191,
+    "from": "It is bad today. Sleep back in a few moments.",
+    "approvalId": 3579
+  },
+  {
+    "stringId": "849",
+    "resname": "CabinLine.Text.34",
+    "status": "ok",
+    "source": "躺在沙滩上晒太阳，什么都不用想。",
+    "translationId": 2193,
+    "from": "Solving the sun on the beaches, no one thinks anything.",
+    "approvalId": 3581
+  },
+  {
+    "stringId": "851",
+    "resname": "CabinLine.Text.35",
+    "status": "ok",
+    "source": "领航者要一起玩吗？正好缺一个人。",
+    "translationId": 2195,
+    "from": "Was the pilot playing together? Just missing a person.",
+    "approvalId": 3583
+  },
+  {
+    "stringId": "853",
+    "resname": "CabinLine.Text.36",
+    "status": "ok",
+    "source": "看我这一下——怎么样，厉害吧！",
+    "translationId": 2197,
+    "from": "Look at me here – how much!",
+    "approvalId": 3585
+  },
+  {
+    "stringId": "855",
+    "resname": "CabinLine.Text.37",
+    "status": "ok",
+    "source": "玩起来时间过得好快，一转眼就下午了。",
+    "translationId": 2199,
+    "from": "Time is too fast to play and is now running out in the afternoon.",
+    "approvalId": 3587
+  },
+  {
+    "stringId": "857",
+    "resname": "CabinLine.Text.38",
+    "status": "ok",
+    "source": "要不要比一场？三局两胜。",
+    "translationId": 2201,
+    "from": "Don't wins two or more games than one ?.",
+    "approvalId": 3589
+  },
+  {
+    "stringId": "859",
+    "resname": "CabinLine.Text.39",
+    "status": "ok",
+    "source": "再来一局，就一局！真的是最后一局！",
+    "translationId": 2203,
+    "from": "Come once, one more game! It's the last!",
+    "approvalId": 3591
+  },
+  {
+    "stringId": "861",
+    "resname": "CabinLine.Text.4",
+    "status": "ok",
+    "source": "闲下来反而不知道该干什么了……你呢？",
+    "translationId": 2205,
+    "from": "Don't know what……you?",
+    "approvalId": 3593
+  },
+  {
+    "stringId": "863",
+    "resname": "CabinLine.Text.40",
+    "status": "ok",
+    "source": "这么晚了还玩？……你不也来了。",
+    "translationId": 2207,
+    "from": "This evening you played again?……you are not here.",
+    "approvalId": 3595
+  },
+  {
+    "stringId": "865",
+    "resname": "CabinLine.Text.4002001",
+    "status": "ok",
+    "source": "通讯频道全部畅通。哼，有我在，你就放心吧。",
+    "translationId": 2209,
+    "from": "All communication channels are open. Humph, have me and you are sure.",
+    "approvalId": 3597
+  },
+  {
+    "stringId": "867",
+    "resname": "CabinLine.Text.4002002",
+    "status": "ok",
+    "source": "喂，别乱碰那个按钮！……那是我刚调好的频率。",
+    "translationId": 2211,
+    "from": "Feed, don't touch that button!……is the frequency I just tuned.",
+    "approvalId": 3599
+  },
+  {
+    "stringId": "869",
+    "resname": "CabinLine.Text.4002003",
+    "status": "ok",
+    "source": "刚跟家里通完话，妹妹又长高了……哈？我才没羡慕。",
+    "translationId": 2213,
+    "from": "Having finished at home, my sister has been raised to……Ha? I don't envy.",
+    "approvalId": 3601
+  },
+  {
+    "stringId": "871",
+    "resname": "CabinLine.Text.4002004",
+    "status": "ok",
+    "source": "这艘船模就差几个零件了……别碰！胶水还没干呢。",
+    "translationId": 2215,
+    "from": "This ship mocked several parts with……not touching! The glue has not been done.",
+    "approvalId": 3603
+  },
+  {
+    "stringId": "873",
+    "resname": "CabinLine.Text.4002005",
+    "status": "ok",
+    "source": "让你见识一下谁才是游戏之王！……刚才那局不算。",
+    "translationId": 2217,
+    "from": "Let you see who is the king of the game!……is not just the game.",
+    "approvalId": 3605
+  },
+  {
+    "stringId": "875",
+    "resname": "CabinLine.Text.4002006",
+    "status": "ok",
+    "source": "又熬夜？……算了，这部老电影一个人看也没意思。",
+    "translationId": 2219,
+    "from": "Again night?……calculates it, and this old movie does not mean.",
+    "approvalId": 3607
+  },
+  {
+    "stringId": "877",
+    "resname": "CabinLine.Text.4002007",
+    "status": "ok",
+    "source": "夜间频道我盯着呢。你，赶紧去睡觉。",
+    "translationId": 2221,
+    "from": "Night Channels I've seen. You, go to sleep.",
+    "approvalId": 3609
+  },
+  {
+    "stringId": "879",
+    "resname": "CabinLine.Text.4002008",
+    "status": "ok",
+    "source": "看什么看，喝牛奶是为了补钙，跟身高没关系！",
+    "translationId": 2223,
+    "from": "Look at something, drink milk in order to make calcium up and have nothing to do with height!",
+    "approvalId": 3611
+  },
+  {
+    "stringId": "881",
+    "resname": "CabinLine.Text.4002009",
+    "status": "ok",
+    "source": "皮皮刚才往这边跑了？……我、我只是随便问问。",
+    "translationId": 2225,
+    "from": "Pixel just ran on this side?……I., I just asked.",
+    "approvalId": 3613
+  },
+  {
+    "stringId": "883",
+    "resname": "CabinLine.Text.4002010",
+    "status": "ok",
+    "source": "你迟到了……哼，我也没等多久，别得意。",
+    "translationId": 2227,
+    "from": "You are late to……Humph, and I am not waiting for a long time.",
+    "approvalId": 3615
+  },
+  {
+    "stringId": "885",
+    "resname": "CabinLine.Text.4002011",
+    "status": "ok",
+    "source": "有你在船上，这份工作才算值了……刚才那句忘掉！",
+    "translationId": 2229,
+    "from": "With you on the ship, this job is worth……just forget!",
+    "approvalId": 3617
+  },
+  {
+    "stringId": "887",
+    "resname": "CabinLine.Text.4002012",
+    "status": "ok",
+    "source": "就知道你还没睡。行吧，今晚我奉陪，老朋友。",
+    "translationId": 2231,
+    "from": "Just know you are not sleeping yet. Let's walk and be accompanied this evening by my old friend.",
+    "approvalId": 3619
+  },
+  {
+    "stringId": "889",
+    "resname": "CabinLine.Text.4003001",
+    "status": "ok",
+    "source": "领航者，来得正好。体检……顺便做一下吧。",
+    "translationId": 2233,
+    "from": "The pilot, got right. Pick……to do a snapshot.",
+    "approvalId": 3621
+  },
+  {
+    "stringId": "891",
+    "resname": "CabinLine.Text.4003002",
+    "status": "ok",
+    "source": "这是新配的安眠药，天然药草。……不是水，别喝。",
+    "translationId": 2235,
+    "from": "This is the new sleeping pill, natural herbs.……is not water, not drink.",
+    "approvalId": 3623
+  },
+  {
+    "stringId": "893",
+    "resname": "CabinLine.Text.4003003",
+    "status": "ok",
+    "source": "这里有霉菌的味道……稍等，我去拿消毒剂。",
+    "translationId": 2237,
+    "from": "Here is a fungi's taste path……waiting a little while I take a disinfector.",
+    "approvalId": 3625
+  },
+  {
+    "stringId": "895",
+    "resname": "CabinLine.Text.4003004",
+    "status": "ok",
+    "source": "凯瑟琳也需要晒太阳。……仙人掌的名字，我起的。",
+    "translationId": 2239,
+    "from": "Catherine also needs a sun.……Cactus name, I start.",
+    "approvalId": 3627
+  },
+  {
+    "stringId": "897",
+    "resname": "CabinLine.Text.4003005",
+    "status": "ok",
+    "source": "吵醒你了？……那，我吹小声一点。",
+    "translationId": 2241,
+    "from": "Wake you?……, I blow a little noise.",
+    "approvalId": 3629
+  },
+  {
+    "stringId": "899",
+    "resname": "CabinLine.Text.4003006",
+    "status": "ok",
+    "source": "值夜也能整理病历，效率不错。你该睡了。",
+    "translationId": 2243,
+    "from": "Your medical history can be collated at night. You should sleep.",
+    "approvalId": 3631
+  },
+  {
+    "stringId": "901",
+    "resname": "CabinLine.Text.4003007",
+    "status": "ok",
+    "source": "……我在休息。看起来像发呆，但不是。",
+    "translationId": 2245,
+    "from": "……I is resting on. It looks like stay, but not.",
+    "approvalId": 3633
+  }
+]

@@ -1,0 +1,335 @@
+[
+  {
+    "stringId": "6387",
+    "resname": "PlayEventLine.1001",
+    "status": "ok",
+    "source": "{0} 打下来了！刚才那一仗，领航者的指挥我都记着呢。",
+    "translationId": 7537,
+    "from": "{0} has crushed up! I remember the pilot commanding me.",
+    "approvalId": 8925
+  },
+  {
+    "stringId": "6389",
+    "resname": "PlayEventLine.1002",
+    "status": "ok",
+    "source": "我升到 {0} 级了！下次出航，应该能帮上领航者更多忙了吧？",
+    "translationId": 7539,
+    "from": "I went to level {0} ! My next voyage should be able to help the pilot more busy?",
+    "approvalId": 8927
+  },
+  {
+    "stringId": "6391",
+    "resname": "PlayEventLine.1003",
+    "status": "ok",
+    "source": "突破之后，身体好像轻了很多……下次出战，交给我吧。",
+    "translationId": 7541,
+    "from": "After the breakthrough, it looks like a lot of……next battle, give me a light.",
+    "approvalId": 8929
+  },
+  {
+    "stringId": "6393",
+    "resname": "PlayEventLine.1004",
+    "status": "ok",
+    "source": "又突破了一次。感觉自己离想成为的样子，又近了一点。",
+    "translationId": 7543,
+    "from": "Get out of the way again. Feel free to feel like you want to be.",
+    "approvalId": 8931
+  },
+  {
+    "stringId": "6395",
+    "resname": "PlayEventLine.1005",
+    "status": "ok",
+    "source": "换了身衣服……领航者觉得怎么样？",
+    "translationId": 7545,
+    "from": "Change clothes to……pilot to feel like?",
+    "approvalId": 8933
+  },
+  {
+    "stringId": "6397",
+    "resname": "PlayEventLine.1006",
+    "status": "ok",
+    "source": "「{0}」……那段时光，你也看到了吗？",
+    "translationId": 7547,
+    "from": "The '{0}'……period of time, do you see it?",
+    "approvalId": 8935
+  },
+  {
+    "stringId": "6399",
+    "resname": "PlayEventLine.1011",
+    "status": "ok",
+    "source": "{0} 顺利拿下了。刚才那一仗，配合得不错。",
+    "translationId": 7549,
+    "from": "The {0} took off successfully. That battle was a good one.",
+    "approvalId": 8937
+  },
+  {
+    "stringId": "6401",
+    "resname": "PlayEventLine.1012",
+    "status": "ok",
+    "source": "升到 {0} 级了。之后出航，能多分担一些了。",
+    "translationId": 7551,
+    "from": "Get up to level {0} . After the voyage, you will be able to share some more.",
+    "approvalId": 8939
+  },
+  {
+    "stringId": "6403",
+    "resname": "PlayEventLine.1013",
+    "status": "ok",
+    "source": "突破完成了。身体的感觉，和之前不太一样。",
+    "translationId": 7553,
+    "from": "Breakthrough. Feelings of the body are not the same as before.",
+    "approvalId": 8941
+  },
+  {
+    "stringId": "6405",
+    "resname": "PlayEventLine.1014",
+    "status": "ok",
+    "source": "又突破了一次。下次出战，可以多交给我一些。",
+    "translationId": 7555,
+    "from": "Time has passed. Next battle can be delivered to me more than that.",
+    "approvalId": 8943
+  },
+  {
+    "stringId": "6407",
+    "resname": "PlayEventLine.1015",
+    "status": "ok",
+    "source": "换了身衣服。领航者觉得怎么样？",
+    "translationId": 7557,
+    "from": "Change clothing. What does the pilot feel like?",
+    "approvalId": 8945
+  },
+  {
+    "stringId": "6409",
+    "resname": "PlayEventLine.1016",
+    "status": "ok",
+    "source": "那段回忆，被你看到了啊。",
+    "translationId": 7559,
+    "from": "That memory, you see.",
+    "approvalId": 8947
+  },
+  {
+    "stringId": "6411",
+    "resname": "PlayEventLine.300111",
+    "status": "ok",
+    "source": "诶？MVP是、是我吗？……都是领航者指挥得好，我只是跟着您而已。",
+    "translationId": 7561,
+    "from": "Huh?MVP isn't me?……is a pilot with good command and I just follow you.",
+    "approvalId": 8949
+  },
+  {
+    "stringId": "6413",
+    "resname": "PlayEventLine.300112",
+    "status": "ok",
+    "source": "{0} 顺利通过了呢……我没有拖大家后腿吧？那、那就太好了。",
+    "translationId": 7563,
+    "from": "{0} successfully passed……I'm not dragging your leg? That's very good.",
+    "approvalId": 8951
+  },
+  {
+    "stringId": "6417",
+    "resname": "PlayEventLine.300114",
+    "status": "ok",
+    "source": "唔……升到 {0} 级了。这样，下次能多替您分担一点伤痛了吗？",
+    "translationId": 7565,
+    "from": "Spectrum……has risen to level {0} . Then, will you be able to share a little more pain next time?",
+    "approvalId": 8953
+  },
+  {
+    "stringId": "6419",
+    "resname": "PlayEventLine.300115",
+    "status": "ok",
+    "source": "这身衣服……真的适合我吗？您、您一直这样看着，我会害羞的……",
+    "translationId": 7567,
+    "from": "Does this clothes……really fit for me? You, you have always watched this way and I'll be shameful……",
+    "approvalId": 8955
+  },
+  {
+    "stringId": "6421",
+    "resname": "PlayEventLine.300116",
+    "status": "ok",
+    "source": "那段回忆被您看到了啊……有点难为情，但，我很高兴是您。",
+    "translationId": 7569,
+    "from": "That recollection was a bit difficult for you to see……, but I am happy to see you.",
+    "approvalId": 8957
+  },
+  {
+    "stringId": "6425",
+    "resname": "PlayEventLine.300212",
+    "status": "ok",
+    "source": "MVP？那当然是我！……喂，你也稍微、稍微夸一下嘛。",
+    "translationId": 7571,
+    "from": "MVP?That's me, of course!……feed, you also exaggerate a little bit.",
+    "approvalId": 8959
+  },
+  {
+    "stringId": "6427",
+    "resname": "PlayEventLine.300213",
+    "status": "ok",
+    "source": "{0} 级！天才如我又进步了~下次带我去打更厉害的家伙吧！",
+    "translationId": 7573,
+    "from": "Lv. {0} ! Just as I have progressed again! Take me next time to get me to get a better guest!",
+    "approvalId": 8961
+  },
+  {
+    "stringId": "6429",
+    "resname": "PlayEventLine.300214",
+    "status": "ok",
+    "source": "嘿嘿，{0} 级了哦。可别以为是你练得好，是我天赋太高啦！",
+    "translationId": 7575,
+    "from": "Hey hey, level{0} . Don't think you are doing it well, I have a great talent!",
+    "approvalId": 8963
+  },
+  {
+    "stringId": "6433",
+    "resname": "PlayEventLine.300216",
+    "status": "ok",
+    "source": "喂！谁准你偷看我以前的事了？……算了，就当是我们俩的秘密。",
+    "translationId": 7577,
+    "from": "Whoops! Who allowed you to steal my previous events?……counts, both of us secret.",
+    "approvalId": 8965
+  },
+  {
+    "stringId": "6435",
+    "resname": "PlayEventLine.300311",
+    "status": "ok",
+    "source": "喵！喵喵喵！",
+    "translationId": 7579,
+    "from": "Momo! Momo Momo!",
+    "approvalId": 8967
+  },
+  {
+    "stringId": "6437",
+    "resname": "PlayEventLine.300312",
+    "status": "ok",
+    "source": "喵~嗷！喵！",
+    "translationId": 7581,
+    "from": "Momo ~Cow!",
+    "approvalId": 8969
+  },
+  {
+    "stringId": "6439",
+    "resname": "PlayEventLine.300313",
+    "status": "ok",
+    "source": "喵喵！喵——嗷！",
+    "translationId": 7583,
+    "from": "Momo! Momo — Ouch!",
+    "approvalId": 8971
+  },
+  {
+    "stringId": "6441",
+    "resname": "PlayEventLine.300314",
+    "status": "ok",
+    "source": "喵？……喵！",
+    "translationId": 7585,
+    "from": "Momo?……Momo!",
+    "approvalId": 8973
+  },
+  {
+    "stringId": "6443",
+    "resname": "PlayEventLine.300315",
+    "status": "ok",
+    "source": "喵？喵喵……喵！",
+    "translationId": 7587,
+    "from": "Momo, Momo……Momo!",
+    "approvalId": 8975
+  },
+  {
+    "stringId": "6445",
+    "resname": "PlayEventLine.300316",
+    "status": "ok",
+    "source": "喵呜……喵。",
+    "translationId": 7589,
+    "from": "Momo……Momo.",
+    "approvalId": 8977
+  },
+  {
+    "stringId": "6447",
+    "resname": "PlayEventLine.300411",
+    "status": "ok",
+    "source": "哎呀，{0} 打得真漂亮！机体数据正常，关节有点发热，不碍事。",
+    "translationId": 7591,
+    "from": "Oops,{0} is really pretty beautiful! Machine data is normal, the section is hot, without hindrance.",
+    "approvalId": 8979
+  },
+  {
+    "stringId": "6449",
+    "resname": "PlayEventLine.300412",
+    "status": "ok",
+    "source": "战斗记录已存档：MVP，RTW-5。哎呀，被夸了还真有点不好意思呢。",
+    "translationId": 7593,
+    "from": "Battle records have been archived with：MVP,RTW-5. Oops, exaggerated, and really bad meaning.",
+    "approvalId": 8981
+  },
+  {
+    "stringId": "6451",
+    "resname": "PlayEventLine.300413",
+    "status": "ok",
+    "source": "升级完成，当前 {0} 级。可别说我老当益壮——我还年轻得很！",
+    "translationId": 7595,
+    "from": "Upgrade finished, current level {0} . Don't say I am a good old - I am still young!",
+    "approvalId": 8983
+  },
+  {
+    "stringId": "6455",
+    "resname": "PlayEventLine.300415",
+    "status": "ok",
+    "source": "新外装？哎呀，好久没人给我打扮了。头顶的绿植也很配吧？",
+    "translationId": 7597,
+    "from": "Oops, nobody has put me up for a long time. Do you want to have a green top plant?",
+    "approvalId": 8985
+  },
+  {
+    "stringId": "6457",
+    "resname": "PlayEventLine.300416",
+    "status": "ok",
+    "source": "这段记录也被你翻到了？哎呀，那时的我，零件还没生锈呢。",
+    "translationId": 7599,
+    "from": "This record was also turned to you? Oops, my spare parts were not rust yet.",
+    "approvalId": 8987
+  },
+  {
+    "stringId": "6459",
+    "resname": "PlayEventLine.300511",
+    "status": "ok",
+    "source": "报告：{0} 已清理完毕。本机受损轻微。领航者，请下达下一条指令。",
+    "translationId": 7601,
+    "from": "The report：{0} has been cleared. The machine has been slightly damaged. The pilot will give the next instruction.",
+    "approvalId": 8989
+  },
+  {
+    "stringId": "6461",
+    "resname": "PlayEventLine.300512",
+    "status": "ok",
+    "source": "疑问。被评为「最佳」时，应该表现出「骄傲」吗？……正在学习。",
+    "translationId": 7603,
+    "from": "Doubt. Should be proud when rated best?……is learning.",
+    "approvalId": 8991
+  },
+  {
+    "stringId": "6463",
+    "resname": "PlayEventLine.300513",
+    "status": "ok",
+    "source": "机体等级更新：{0}。防御参数提升，守护范围扩大。",
+    "translationId": 7605,
+    "from": "Machine Level Update：{0}. Defense Parameters are up and scope extended.",
+    "approvalId": 8993
+  },
+  {
+    "stringId": "6465",
+    "resname": "PlayEventLine.300514",
+    "status": "ok",
+    "source": "升级完成，{0} 级。本机会把这次提升，全部用于保护您。",
+    "translationId": 7607,
+    "from": "Upgrade finished, level{0} . This opportunity is used to protect you.",
+    "approvalId": 8995
+  },
+  {
+    "stringId": "6467",
+    "resname": "PlayEventLine.300515",
+    "status": "ok",
+    "source": "外观已变更。疑问。这套装备……可以理解为您的「心意」吗？",
+    "translationId": 7609,
+    "from": "The appearance has changed. Doubts about this equipping……can be understood as your mind ?",
+    "approvalId": 8997
+  }
+]

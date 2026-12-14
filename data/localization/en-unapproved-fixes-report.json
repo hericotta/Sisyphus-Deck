@@ -1,0 +1,592 @@
+[
+  {
+    "stringId": "13483",
+    "resname": "UI.PhoneChat.GiftDailyLimit2",
+    "status": "ok",
+    "source": "今天已经送了 {0} 次，05:00 后再来",
+    "translationId": 14475,
+    "from": "Today {0} since {0}",
+    "approvalId": 15863
+  },
+  {
+    "stringId": "16981",
+    "resname": "UI.TDGame.DossierNo",
+    "status": "ok",
+    "source": "远征档案 · No.{0:00}",
+    "translationId": 17807,
+    "from": "Distinction Archives No.",
+    "approvalId": 19195
+  },
+  {
+    "stringId": "17025",
+    "resname": "UI.TDGame.EndLineupInfo",
+    "status": "ok",
+    "source": "第 {0} 名 · 坚持到第 {1} 波 · 用时 {2:00}:{3:00} · {4:MM-dd HH:mm}",
+    "translationId": 17845,
+    "from": "{0} · insist on {1} wap in {2:00}:{3:00} {4:MM-dd H:mm}",
+    "approvalId": 19233
+  },
+  {
+    "stringId": "17089",
+    "resname": "UI.TDGame.EndResetIn",
+    "status": "ok",
+    "source": "今日次数已用完 · {0:00}:{1:00}:{2:00} 后刷新",
+    "translationId": 17907,
+    "from": "Number of times you have used for today to refresh",
+    "approvalId": 19295
+  },
+  {
+    "stringId": "23463",
+    "resname": "38.Comment",
+    "status": "ok",
+    "source": "小毛球（v9 分裂系，形象 = 迁移怪 Fluffybead）：近战小怪。被打倒时裂成 P2 只 P1（中毛球）；第 1 只留在本行，P3 = 1 时第 2 只跳到隔壁行（上下按自己的编号单双交替；在最上 / 最下一行要往外跳就留在本行、往后错开半格；P3 = 2 时贴边也往里跳；P3 = 0 都留本行）；第 3 只（P2 ≥ 3）去另一边的隔壁行。子体落地停顿 P4 毫秒才行动；落到隔壁行时不会落在那一行船员的身后（落在那一行最靠传送门的船员面前）。不分裂：被利齿整只吞、被医疗小车撞、魅惑以后死、被撤走。子体不算卡、不花钱、不进冷却。v9 平衡（困难 AI 对打，分裂进攻 vs 纯弹道防守目标 55–60%，按方案第四节顺序调）：起步 2 层 1→2→4、160/80/40、花费 150 只有 30%；子体血量 ×1.5–2 只到 40–45%；子体数 2→3（1→3→9）+ 中 / 微毛球 100 / 60 + 花费 150→125 后 57.5%（偏群伤 37%），单局单位峰值 122（< 130）；巨毛球改成冰火球后峰值 132，中毛球子体数退回 2（1→3→6）、中 / 微毛球 110 / 70 后 57.1%、峰值 118。v9 汇总平衡（sdeck-v9，困难 AI 两模式矩阵 + 对位）：子体数 3→2（回到方案的 1→2→4，单局单位峰值 118→111）、生命 160→240（群伤近战打分裂原来进攻方只赢 7–25%，加血后约 35–40%；纯弹道 vs 分裂 58%）",
+    "note": "expectedCurrent not matched exactly; using latest translation 24205",
+    "translationId": 24205,
+    "from": "Mautoball (v9 splitters, image = migration giant Fluffybead)：melee bizze. Fluffybead. Breaks up to P2 P1 when knocked down; leave 1 only on this line, P3 = 1 jumped only to next line (alternating by their own numbers; Top / Next Line leaves the row in the middle of the row and jumps in the half;P3 = 2 on the side of the side;P3 = 0 on both sides); 3 only (P2 ) goes to the next row on the other side. Body stalled to move only in 4 mm; The next row does not fall behind the crews of that line (behind the crew of the most reliant portal on that line). Not split：is squeezed, hit by a medical car, charismatic and left behind. Subbodies are not card, not expended, not cool. v9 Balances (difficulty AI hit, split attack vs purely ballistic defense target 55–60%, adjust in the fourth section of the programme)：Fit 2 Tier 1 > 24, 160/80/40, and cost 150 only 30%; body blood x 1. –2 to 40–45%;number of children 2-> 3(1=N 3| 9)+ Middle / microball 100/60 + spent 150=125 after 57. % (37%), single-stall peaks 122 (< 130); movers changed to a fireball post-fire peak 132, and the number of wool balls returned to 2 (1:3:6), mid/ micronons 110 / 70 after 57. % and peak 118. v9 Aggregation balance (sdeck-v9, difficulty AI matrix + pair)：subgroups 3-> 2 (return to program 1+2+4, unit peak 118-> 111), life 160: 240 (wound up in melee war dividing the original attackers won only 7–25% after bleeding some 35–40%; pure canvs split 58%)",
+    "approvalId": 25593
+  },
+  {
+    "stringId": "8453",
+    "resname": "SummoningDeviceTitle",
+    "status": "ok",
+    "source": "<size=94>召<size=80>唤装置</size>",
+    "translationId": 9535,
+    "from": "<size=94>Super<size=80>Walker</size>",
+    "approvalId": 10923
+  },
+  {
+    "stringId": "14049",
+    "resname": "UI.PhoneChat.NameSep",
+    "status": "ok",
+    "source": "、",
+    "translationId": 15015,
+    "from": "、",
+    "approvalId": 16403
+  },
+  {
+    "stringId": "24211",
+    "resname": "2.Baseinfo",
+    "status": "ok",
+    "source": "SubCardinfo.300301",
+    "translationId": 24947,
+    "from": "SubCardinfo.3001",
+    "approvalId": 26335
+  },
+  {
+    "stringId": "24401",
+    "resname": "5.Baseinfo",
+    "status": "ok",
+    "source": "SubCardinfo.300601",
+    "translationId": 25137,
+    "from": "SubCardinfo.30060",
+    "approvalId": 26525
+  },
+  {
+    "stringId": "25253",
+    "resname": "18.Baseinfo",
+    "status": "ok",
+    "source": "SubCardinfo.500501",
+    "translationId": 25989,
+    "from": "SubCardinfo.5501",
+    "approvalId": 27377
+  },
+  {
+    "stringId": "25387",
+    "resname": "0.Des",
+    "status": "ok",
+    "source": "AbyssBuffDes.90001",
+    "translationId": 26121,
+    "from": "AbyssBuffDes.9001",
+    "approvalId": 27509
+  },
+  {
+    "stringId": "25393",
+    "resname": "0.Icon",
+    "status": "ok",
+    "source": "AbyssBuff_90001",
+    "translationId": 26127,
+    "from": "AbyssBuff_9001",
+    "approvalId": 27515
+  },
+  {
+    "stringId": "25395",
+    "resname": "0.Name",
+    "status": "ok",
+    "source": "AbyssBuffName.90001",
+    "translationId": 26129,
+    "from": "AbyssBuffName.9001",
+    "approvalId": 27517
+  },
+  {
+    "stringId": "25423",
+    "resname": "2.Des",
+    "status": "ok",
+    "source": "AbyssBuffDes.90003",
+    "translationId": 26157,
+    "from": "AbyssBuffDes.9003",
+    "approvalId": 27545
+  },
+  {
+    "stringId": "25429",
+    "resname": "2.Icon",
+    "status": "ok",
+    "source": "AbyssBuff_90003",
+    "translationId": 26163,
+    "from": "AbyssBuff_9003",
+    "approvalId": 27551
+  },
+  {
+    "stringId": "25431",
+    "resname": "2.Name",
+    "status": "ok",
+    "source": "AbyssBuffName.90003",
+    "translationId": 26165,
+    "from": "AbyssBuffName.9003",
+    "approvalId": 27553
+  },
+  {
+    "stringId": "25459",
+    "resname": "4.Des",
+    "status": "ok",
+    "source": "AbyssBuffDes.90005",
+    "translationId": 26191,
+    "from": "AbyssBuffDes.9005",
+    "approvalId": 27579
+  },
+  {
+    "stringId": "25465",
+    "resname": "4.Icon",
+    "status": "ok",
+    "source": "AbyssBuff_90005",
+    "translationId": 26197,
+    "from": "AbyssBuff_9005",
+    "approvalId": 27585
+  },
+  {
+    "stringId": "25467",
+    "resname": "4.Name",
+    "status": "ok",
+    "source": "AbyssBuffName.90005",
+    "translationId": 26199,
+    "from": "AbyssBuffName.9005",
+    "approvalId": 27587
+  },
+  {
+    "stringId": "25491",
+    "resname": "6.DataName",
+    "status": "ok",
+    "source": "3001_Zero_Buff_atk3_1",
+    "translationId": 26221,
+    "from": "361_Zero_Buff_atk3_1",
+    "approvalId": 27609
+  },
+  {
+    "stringId": "25493",
+    "resname": "6.Des",
+    "status": "ok",
+    "source": "BuffDes.3001",
+    "translationId": 26223,
+    "from": "BuffDes.301",
+    "approvalId": 27611
+  },
+  {
+    "stringId": "25497",
+    "resname": "6.Name",
+    "status": "ok",
+    "source": "BuffName.3001",
+    "translationId": 26227,
+    "from": "BuffName.301",
+    "approvalId": 27615
+  },
+  {
+    "stringId": "26311",
+    "resname": "0.TextKey",
+    "status": "ok",
+    "source": "LetterTemplate.1007",
+    "translationId": 27041,
+    "from": "LetterTemplate.",
+    "approvalId": 28429
+  },
+  {
+    "stringId": "26391",
+    "resname": "5.TextKey",
+    "status": "ok",
+    "source": "LetterTemplate.50011007",
+    "translationId": 27119,
+    "from": "LetterTemplate.1001",
+    "approvalId": 28507
+  },
+  {
+    "stringId": "8573",
+    "resname": "TaskDes_110003",
+    "status": "ok",
+    "source": "任意花费10000金币",
+    "translationId": 9655,
+    "from": "Ignore 10,000 gold in any way",
+    "approvalId": 11043
+  },
+  {
+    "stringId": "8965",
+    "resname": "TaskTitle_110003",
+    "status": "ok",
+    "source": "任意花费10000金币",
+    "translationId": 10047,
+    "from": "Ignore 10,000 gold in any way",
+    "approvalId": 11435
+  },
+  {
+    "stringId": "8787",
+    "resname": "TaskDes_300003",
+    "status": "ok",
+    "source": "花费100000金币",
+    "translationId": 9869,
+    "from": "Spend 1000 gold",
+    "approvalId": 11257
+  },
+  {
+    "stringId": "8791",
+    "resname": "TaskDes_310001",
+    "status": "validation-failed:DIGIT_MISSING src=1 tgt=",
+    "source": "和任意1个伙伴约会"
+  },
+  {
+    "stringId": "9183",
+    "resname": "TaskTitle_310001",
+    "status": "validation-failed:DIGIT_MISSING src=1 tgt=",
+    "source": "和任意1个伙伴约会"
+  },
+  {
+    "stringId": "8795",
+    "resname": "TaskDes_310003",
+    "status": "ok",
+    "source": "任意花费50000金币",
+    "translationId": 9877,
+    "from": "Ignore 5000 coins",
+    "approvalId": 11265
+  },
+  {
+    "stringId": "9187",
+    "resname": "TaskTitle_310003",
+    "status": "ok",
+    "source": "任意花费50000金币",
+    "translationId": 10269,
+    "from": "Ignore 5000 coins",
+    "approvalId": 11657
+  },
+  {
+    "stringId": "8637",
+    "resname": "TaskDes_200108",
+    "status": "validation-failed:DIGIT_MISSING src=1,1 tgt=1",
+    "source": "将1个伙伴突破1次"
+  },
+  {
+    "stringId": "9701",
+    "resname": "UI.Achievement.Des.3022",
+    "status": "ok",
+    "source": "和任意5名伙伴好感达到3级",
+    "translationId": 10769,
+    "from": "With any five partners reaching level 3",
+    "approvalId": 12157
+  },
+  {
+    "stringId": "9711",
+    "resname": "UI.Achievement.Des.3027",
+    "status": "validation-failed:DIGIT_MISSING src=1 tgt=",
+    "source": "和任意1名伙伴约会"
+  },
+  {
+    "stringId": "9713",
+    "resname": "UI.Achievement.Des.3028",
+    "status": "ok",
+    "source": "和任意5名伙伴约会",
+    "translationId": 10781,
+    "from": "and any five partner appointments",
+    "approvalId": 12169
+  },
+  {
+    "stringId": "9717",
+    "resname": "UI.Achievement.Des.3030",
+    "status": "validation-failed:DIGIT_MISSING src=1,5 tgt=5",
+    "source": "和任意1名伙伴约会5次"
+  },
+  {
+    "stringId": "9719",
+    "resname": "UI.Achievement.Des.3031",
+    "status": "validation-failed:DIGIT_MISSING src=1,10 tgt=10",
+    "source": "和任意1名伙伴约会10次"
+  },
+  {
+    "stringId": "9727",
+    "resname": "UI.Achievement.Des.4035",
+    "status": "validation-failed:DIGIT_MISSING src=1,1 tgt=",
+    "source": "任意1名伙伴完成1次合作"
+  },
+  {
+    "stringId": "9735",
+    "resname": "UI.Achievement.Des.4039",
+    "status": "validation-failed:DIGIT_MISSING src=1 tgt=",
+    "source": "任意1名伙伴完成所有能力强化"
+  },
+  {
+    "stringId": "9737",
+    "resname": "UI.Achievement.Des.4040",
+    "status": "ok",
+    "source": "任意5名伙伴完成所有能力强化",
+    "translationId": 10805,
+    "from": "Any five partners will complete all capacity enhancements",
+    "approvalId": 12193
+  },
+  {
+    "stringId": "2777",
+    "resname": "Gacha.Gacha3StarHeroDes11",
+    "status": "ok",
+    "source": "伙伴：防卫3号/医疗5号/皮皮\n汐痕：玩闹逃逸/有求必应/深度思考",
+    "translationId": 4089,
+    "from": "Partner：Defend 3/Medicine/Piece\nTidal notte：Fugitive from Fugest/Deep Thinking",
+    "approvalId": 5477
+  },
+  {
+    "stringId": "2779",
+    "resname": "Gacha.Gacha3StarHeroDes12",
+    "status": "ok",
+    "source": "伙伴：防卫3号/医疗5号/皮皮\n汐痕：玩闹逃逸/有求必应/深度思考",
+    "translationId": 4091,
+    "from": "Partner：Defend 3/Medicine/Piece\nTidal notte：Fugitive from Fugest/Deep Thinking",
+    "approvalId": 5479
+  },
+  {
+    "stringId": "2781",
+    "resname": "Gacha.Gacha3StarHeroDes2",
+    "status": "ok",
+    "source": "防卫3号/医疗5号/皮皮",
+    "translationId": 4093,
+    "from": "Defence No. 3/Medicine/Piece",
+    "approvalId": 5481
+  },
+  {
+    "stringId": "2843",
+    "resname": "Gacha.button2",
+    "status": "ok",
+    "source": "联络十次",
+    "translationId": 4149,
+    "from": "Contact 10 times",
+    "approvalId": 5537
+  },
+  {
+    "stringId": "11349",
+    "resname": "UI.Gacha.TenTimes",
+    "status": "ok",
+    "source": "联络十次",
+    "translationId": 12383,
+    "from": "Contact 10 times",
+    "approvalId": 13771
+  },
+  {
+    "stringId": "2855",
+    "resname": "Gacha.note3",
+    "status": "ok",
+    "source": "占5星伙伴的50%",
+    "translationId": 4159,
+    "from": "50 per cent of five star partners",
+    "approvalId": 5547
+  },
+  {
+    "stringId": "11633",
+    "resname": "UI.HeroTalent.Trait.1",
+    "status": "ok",
+    "source": "核心能力一",
+    "translationId": 12665,
+    "from": "Core Capacity 1",
+    "approvalId": 14053
+  },
+  {
+    "stringId": "11635",
+    "resname": "UI.HeroTalent.Trait.2",
+    "status": "ok",
+    "source": "核心能力二",
+    "translationId": 12667,
+    "from": "Core capacity 2",
+    "approvalId": 14055
+  },
+  {
+    "stringId": "11763",
+    "resname": "UI.HeroWarehouse.SubCard.EmptyHint",
+    "status": "ok",
+    "source": "装配后提升角色属性，五星汐痕解锁专属剧情",
+    "translationId": 12793,
+    "from": "Raise role properties when assembled, 5 star scans unlock exclusive episodes",
+    "approvalId": 14181
+  },
+  {
+    "stringId": "12171",
+    "resname": "UI.LemonKitchen.Goods.DoubleBeef.Desc",
+    "status": "ok",
+    "source": "招牌三明治的豪华版，两片牛肉！",
+    "translationId": 13195,
+    "from": "Bring a luxury version of the Triangular Meat 2 beef!",
+    "approvalId": 14583
+  },
+  {
+    "stringId": "12181",
+    "resname": "UI.LemonKitchen.Goods.Feldspar",
+    "status": "ok",
+    "source": "绛长石 ×20",
+    "translationId": 13205,
+    "from": "Myrik Stone X",
+    "approvalId": 14593
+  },
+  {
+    "stringId": "12755",
+    "resname": "UI.Login.OneKey",
+    "status": "ok",
+    "source": "本机号码一键登录",
+    "translationId": 13767,
+    "from": "Local number 1 button login",
+    "approvalId": 15155
+  },
+  {
+    "stringId": "12757",
+    "resname": "UI.Login.OneKeyBind",
+    "status": "ok",
+    "source": "本机号码一键绑定",
+    "translationId": 13769,
+    "from": "Local number 1 key bindings",
+    "approvalId": 15157
+  },
+  {
+    "stringId": "13749",
+    "resname": "UI.PhoneChat.ItemDiceCost",
+    "status": "ok",
+    "source": "每次用 1 个（再摇也是 1 个）· 话题发出去照常扣 1 点通讯点数",
+    "translationId": 14731,
+    "from": "Send 1 point of contact for 1 point each time using 1 (then 1 more wake)",
+    "approvalId": 16119
+  },
+  {
+    "stringId": "13751",
+    "resname": "UI.PhoneChat.ItemDiceDesc",
+    "status": "ok",
+    "source": "不知道聊什么？摇一下，{0}会抛出3个话题给你选。其中总有一个，是{0}还记得的事。",
+    "translationId": 14733,
+    "from": "Don't know what to chat? Share,{0}will throw three topics to you. One of these will always be a remembrance of{0}.",
+    "approvalId": 16121
+  },
+  {
+    "stringId": "13773",
+    "resname": "UI.PhoneChat.ItemInvitationCost2",
+    "status": "ok",
+    "source": "每次开演用 1 个 · 共 {0} 幕",
+    "translationId": 14755,
+    "from": "1 of unnamed@@0 of {0}",
+    "approvalId": 16143
+  },
+  {
+    "stringId": "13781",
+    "resname": "UI.PhoneChat.ItemMirrorCost",
+    "status": "ok",
+    "source": "每次用 1 个 · 不扣通讯点数",
+    "translationId": 14763,
+    "from": "No number of traffic points per time",
+    "approvalId": 16151
+  },
+  {
+    "stringId": "13809",
+    "resname": "UI.PhoneChat.ItemScheduleCost",
+    "status": "ok",
+    "source": "每次用 1 个 · 同时最多约 {0} 件",
+    "translationId": 14791,
+    "from": "Up to about {0} at one time",
+    "approvalId": 16179
+  },
+  {
+    "stringId": "13811",
+    "resname": "UI.PhoneChat.ItemScheduleDesc",
+    "status": "ok",
+    "source": "让{0}提几件想和你一起做的事，选一件记进日历。约定时间前后 30 分钟内，在对话或日程里点「去赴约」。",
+    "translationId": 14793,
+    "from": "Let{0}mention a few things you want to do with you and choose a calendar to take them in. Make a couple of minutes in a conversation or calendar.",
+    "approvalId": 16181
+  },
+  {
+    "stringId": "13833",
+    "resname": "UI.PhoneChat.ItemWhisperCost",
+    "status": "ok",
+    "source": "每次用 1 个 · 不扣通讯点数",
+    "translationId": 14815,
+    "from": "No number of traffic points per time",
+    "approvalId": 16203
+  },
+  {
+    "stringId": "14673",
+    "resname": "UI.PhoneChat.SubCardTopic.400601.2",
+    "status": "ok",
+    "source": "就练三分钟",
+    "translationId": 15617,
+    "from": "Snap 3 Clock",
+    "approvalId": 17005
+  },
+  {
+    "stringId": "14805",
+    "resname": "UI.PhoneChat.TheaterNote",
+    "status": "ok",
+    "source": "共 4 幕，每幕演完选接下来怎么做",
+    "translationId": 15749,
+    "from": "4 out of 4, each play is checked to do",
+    "approvalId": 17137
+  },
+  {
+    "stringId": "14811",
+    "resname": "UI.PhoneChat.TheaterNoteFree",
+    "status": "ok",
+    "source": "共 4 幕，每幕演完选接下来怎么做 · 这次是 TA 约你，不花邀约函",
+    "translationId": 15753,
+    "from": "In 4 of the 4 screens how each of them is done next, · It's a TA to make you, not to ask for a message",
+    "approvalId": 17141
+  },
+  {
+    "stringId": "11331",
+    "resname": "UI.Gacha.MultiUp.Guarantee",
+    "status": "ok",
+    "source": "每<color=#FBE673>10次</color>联络必出<color=#FBE673>4星</color>或以上失序者",
+    "translationId": 12365,
+    "from": "Every<color=#FBE673>10 times</color>contacts<color=#FBE673>Stars</color>or more disorders",
+    "approvalId": 13753
+  },
+  {
+    "stringId": "7289",
+    "resname": "SourceText.SevenDaySignIn",
+    "status": "ok",
+    "source": "七日签到",
+    "translationId": 8419,
+    "from": "7 days to sign",
+    "approvalId": 9807
+  },
+  {
+    "stringId": "16941",
+    "resname": "UI.TDGame.CrewTitleAndoni",
+    "status": "ok",
+    "source": "百宝成真",
+    "translationId": 17769,
+    "from": "100 True",
+    "approvalId": 19157
+  },
+  {
+    "stringId": "5455",
+    "resname": "MaterialDes.250007",
+    "status": "ok",
+    "source": "纪念「西西弗斯号」启航的限定纪念币，可在商城「启航兑换」中兑换物资。11月28日5:00到期，到期后自动清除。",
+    "note": "expectedCurrent not matched exactly; using latest translation 6607",
+    "translationId": 6607,
+    "from": "Limited memorial coins to mark the start of the voyage “Cysifs,” which can be exchanged for materials in the Merchant Shipping Exchange at 5:00 due on November 28, when it expires.",
+    "approvalId": 7995
+  },
+  {
+    "stringId": "5583",
+    "resname": "MomentPost.500107",
+    "status": "ok",
+    "source": "把墙上的画数了一遍，一共二十三张。画得最多的，果然还是领航者~",
+    "translationId": 6733,
+    "from": "A total of 23 drawings on the wall. Most painted, but still pilots!",
+    "approvalId": 8121
+  }
+]

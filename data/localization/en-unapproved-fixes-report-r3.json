@@ -1,0 +1,18 @@
+[
+  {
+    "stringId": "7251",
+    "resname": "SkinPurchaseConfirm",
+    "status": "ok",
+    "translationId": 8381,
+    "from": "Cost{0}to purchase{1}the following：",
+    "approvalId": 9769
+  },
+  {
+    "stringId": "7253",
+    "resname": "SkinSeries.PajamaParty",
+    "status": "ok",
+    "translationId": 8383,
+    "from": "Sleep Pair",
+    "approvalId": 9771
+  }
+]

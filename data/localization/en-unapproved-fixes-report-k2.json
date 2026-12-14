@@ -1,0 +1,227 @@
+[
+  {
+    "stringId": "9343",
+    "resname": "TouchLine.50020130",
+    "status": "ok",
+    "source": "你露出了……心疼的表情，大可不必，这一点痛，还不算什么。",
+    "translationId": 10423,
+    "from": "You have shown the pain of……you don't need it, this pain and nothing more.",
+    "approvalId": 11811
+  },
+  {
+    "stringId": "9345",
+    "resname": "TouchLine.50020131",
+    "status": "ok",
+    "source": "嗬——我不是狗，这样扯，也没用。",
+    "translationId": 10425,
+    "from": "Hauh – I am not a dog, and I do not.",
+    "approvalId": 11813
+  },
+  {
+    "stringId": "9347",
+    "resname": "TouchLine.50020132",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10427,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11815
+  },
+  {
+    "stringId": "9349",
+    "resname": "TouchLine.50020133",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10429,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11817
+  },
+  {
+    "stringId": "9351",
+    "resname": "TouchLine.50020134",
+    "status": "ok",
+    "source": "你露出了……心疼的表情，大可不必，这一点痛，还不算什么。",
+    "translationId": 10431,
+    "from": "You have shown the pain of……you don't need it, this pain and nothing more.",
+    "approvalId": 11819
+  },
+  {
+    "stringId": "9353",
+    "resname": "TouchLine.50020135",
+    "status": "ok",
+    "source": "嗬——我不是狗，这样扯，也没用。",
+    "translationId": 10433,
+    "from": "Hauh – I am not a dog, and I do not.",
+    "approvalId": 11821
+  },
+  {
+    "stringId": "9355",
+    "resname": "TouchLine.50020136",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10435,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11823
+  },
+  {
+    "stringId": "9357",
+    "resname": "TouchLine.50020137",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10437,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11825
+  },
+  {
+    "stringId": "9359",
+    "resname": "TouchLine.50020140",
+    "status": "ok",
+    "source": "这些忍耐，都是为了……",
+    "translationId": 10439,
+    "from": "These patience is for……",
+    "approvalId": 11827
+  },
+  {
+    "stringId": "9361",
+    "resname": "TouchLine.50020141",
+    "status": "ok",
+    "source": "你……想看到什么？",
+    "translationId": 10441,
+    "from": "What do you want to see in……?",
+    "approvalId": 11829
+  },
+  {
+    "stringId": "9363",
+    "resname": "TouchLine.500220",
+    "status": "ok",
+    "source": "这本书，很好看，想分享给领航者……可是这样，会不会有点强人所难……不想被讨厌。还是等有机会的时候，尽量简短地讲给领航者听吧",
+    "translationId": 10443,
+    "from": "This book, it looks good to share with the pilot,……, so that there will not be a bit more powerful in……who do not want to be tired of. Or will you wait for an opportunity and try to tell your pilot to listen.",
+    "approvalId": 11831
+  },
+  {
+    "stringId": "9365",
+    "resname": "TouchLine.50030141",
+    "status": "ok",
+    "source": "和你一起，很开心……",
+    "translationId": 10445,
+    "from": "With you, very funny……",
+    "approvalId": 11833
+  },
+  {
+    "stringId": "9369",
+    "resname": "TouchLine.50040128",
+    "status": "ok",
+    "source": "从刚才开始，你好像就对这些丝带特别感兴趣。要不换你伸出手？本少爷来给你打上最漂亮的蝴蝶结。",
+    "translationId": 10447,
+    "from": "From a moment on, you seem to be particularly interested in these films. Do you do not extend your hand? Your grandfather is on the best butterfly.",
+    "approvalId": 11835
+  },
+  {
+    "stringId": "9371",
+    "resname": "TouchLine.50040140",
+    "status": "ok",
+    "source": "家里那一整面墙的茶杯？大多是父亲的收藏。他总说人得劳逸结合，才能更高效地工作。为了避免你在日后的合作里拖后腿，你的专属茶杯也早就准备好了。",
+    "translationId": 10449,
+    "from": "The tea cup of the entire wall in the home? Most of it is the father's collection. He says that people have to work together to work more efficiently. Your exclusive tea cup has long been ready to prevent you from dragging down your legs in future cooperation.",
+    "approvalId": 11837
+  },
+  {
+    "stringId": "9373",
+    "resname": "TouchLine.50040141",
+    "status": "ok",
+    "source": "不许看我现在的样子……",
+    "translationId": 10451,
+    "from": "Don't see my current……",
+    "approvalId": 11839
+  },
+  {
+    "stringId": "9375",
+    "resname": "TouchLine.50040142",
+    "status": "ok",
+    "source": "茶当然就得加糖加奶才能入口啊。少跟我说只有小孩才这样喝，在本少爷看来，不敢坦承自己喜好的人，才是真正的不成熟。",
+    "translationId": 10453,
+    "from": "Tea certainly has to take sugar to get to the entry. Just say to me that it is only a child who is drink. In my grandfather's view, it is really immature.",
+    "approvalId": 11841
+  },
+  {
+    "stringId": "9377",
+    "resname": "TouchLine.50050141",
+    "status": "ok",
+    "source": "今晚，也要睡得安心哦。",
+    "translationId": 10455,
+    "from": "This evening, you have to sleep.",
+    "approvalId": 11843
+  },
+  {
+    "stringId": "9379",
+    "resname": "TouchLine.50060141",
+    "status": "ok",
+    "source": "哇——好像——使不上力了？！",
+    "translationId": 10457,
+    "from": "Wow – as if it were not strong ?!",
+    "approvalId": 11845
+  },
+  {
+    "stringId": "9381",
+    "resname": "TouchLine.Pending_Mikololo_21",
+    "status": "ok",
+    "source": "头上……也特意做了造型，怎、怎么样，应该没有很奇怪吧……",
+    "translationId": 10459,
+    "from": "Spectrum……is also specially shaped by, how and how you should not be strange about……",
+    "approvalId": 11847
+  },
+  {
+    "stringId": "9385",
+    "resname": "TouchLine.Pending_Mikololo_25",
+    "status": "ok",
+    "source": "尾巴怎么……领航者，别、别戳它了，好像……有点痒……",
+    "translationId": 10461,
+    "from": "Trawler……Leader, not stamping it, elegment……has a little lip……",
+    "approvalId": 11849
+  },
+  {
+    "stringId": "9387",
+    "resname": "TouchLine.Pending_Mikololo_26",
+    "status": "ok",
+    "source": "我、我不要紧的，只是磕了一下……不算很疼……没有关系的。",
+    "translationId": 10463,
+    "from": "I've got nothing to do with me, I don't worry about bumping……and nobody……",
+    "approvalId": 11851
+  },
+  {
+    "stringId": "9391",
+    "resname": "TouchLine.Pending_Mikololo_28",
+    "status": "ok",
+    "source": "领航者是……是喜欢这件衣服吗？那样的话，就、就太好了……",
+    "translationId": 10465,
+    "from": "The pilot is……likes this cloth? So it's better to……",
+    "approvalId": 11853
+  },
+  {
+    "stringId": "9393",
+    "resname": "TouchLine.Pending_Mikololo_40",
+    "status": "ok",
+    "source": "这样的打扮，还是第一次……不过，只要你喜欢就好了。",
+    "translationId": 10467,
+    "from": "This is the first……but it's good for you to like.",
+    "approvalId": 11855
+  },
+  {
+    "stringId": "9395",
+    "resname": "TouchLine.Pending_Mikololo_41",
+    "status": "ok",
+    "source": "是……派对装扮，你喜欢吗？",
+    "translationId": 10469,
+    "from": "Is……facial dressing, do you like?",
+    "approvalId": 11857
+  },
+  {
+    "stringId": "9397",
+    "resname": "TouchLine.Pending_Mikololo_42",
+    "status": "ok",
+    "source": "忍住，这么重要的一天，可不能掉眼泪……",
+    "translationId": 10471,
+    "from": "For, so important a day, no tear can be left with……",
+    "approvalId": 11859
+  }
+]

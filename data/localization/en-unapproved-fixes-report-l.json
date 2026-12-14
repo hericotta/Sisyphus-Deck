@@ -1,0 +1,1541 @@
+[
+  {
+    "stringId": "19609",
+    "resname": "VoiceName.300101",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20365,
+    "from": "Initial Access",
+    "approvalId": 21753
+  },
+  {
+    "stringId": "19611",
+    "resname": "VoiceName.300102",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20367,
+    "from": "call - day",
+    "approvalId": 21755
+  },
+  {
+    "stringId": "19613",
+    "resname": "VoiceName.300103",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20369,
+    "from": "Call - Evening",
+    "approvalId": 21757
+  },
+  {
+    "stringId": "19615",
+    "resname": "VoiceName.300104",
+    "status": "ok",
+    "source": "打招呼-深夜",
+    "translationId": 20371,
+    "from": "Call - Dark Night",
+    "approvalId": 21759
+  },
+  {
+    "stringId": "19617",
+    "resname": "VoiceName.300105",
+    "status": "ok",
+    "source": "角色详情互动",
+    "translationId": 20373,
+    "from": "Role Details Interaction",
+    "approvalId": 21761
+  },
+  {
+    "stringId": "19619",
+    "resname": "VoiceName.300106",
+    "status": "ok",
+    "source": "聊天界面互动",
+    "translationId": 20375,
+    "from": "Chat Interaction",
+    "approvalId": 21763
+  },
+  {
+    "stringId": "19621",
+    "resname": "VoiceName.300107",
+    "status": "ok",
+    "source": "送礼界面互动",
+    "translationId": 20377,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 21765
+  },
+  {
+    "stringId": "19623",
+    "resname": "VoiceName.300108",
+    "status": "ok",
+    "source": "送礼感谢1",
+    "translationId": 20379,
+    "from": "Thanks1",
+    "approvalId": 21767
+  },
+  {
+    "stringId": "19625",
+    "resname": "VoiceName.300109",
+    "status": "ok",
+    "source": "送礼感谢2",
+    "translationId": 20381,
+    "from": "Gift Thanks 2",
+    "approvalId": 21769
+  },
+  {
+    "stringId": "19627",
+    "resname": "VoiceName.300110",
+    "status": "ok",
+    "source": "送礼感谢3",
+    "translationId": 20383,
+    "from": "Gift Thanks 3",
+    "approvalId": 21771
+  },
+  {
+    "stringId": "19629",
+    "resname": "VoiceName.300111",
+    "status": "ok",
+    "source": "好感度升级1",
+    "translationId": 20385,
+    "from": "Premium Upgrade 1",
+    "approvalId": 21773
+  },
+  {
+    "stringId": "19631",
+    "resname": "VoiceName.300112",
+    "status": "ok",
+    "source": "好感度升级2",
+    "translationId": 20387,
+    "from": "Premium Upgrade 2",
+    "approvalId": 21775
+  },
+  {
+    "stringId": "19633",
+    "resname": "VoiceName.300113",
+    "status": "ok",
+    "source": "好感度升级3",
+    "translationId": 20389,
+    "from": "Good Look 3",
+    "approvalId": 21777
+  },
+  {
+    "stringId": "19635",
+    "resname": "VoiceName.300114",
+    "status": "ok",
+    "source": "好感度升级4",
+    "translationId": 20391,
+    "from": "Premium Upgrade 4",
+    "approvalId": 21779
+  },
+  {
+    "stringId": "19637",
+    "resname": "VoiceName.300115",
+    "status": "ok",
+    "source": "好感度升级5",
+    "translationId": 20393,
+    "from": "Premium Upgrade 5",
+    "approvalId": 21781
+  },
+  {
+    "stringId": "19639",
+    "resname": "VoiceName.300116",
+    "status": "ok",
+    "source": "好感度升级6",
+    "translationId": 20395,
+    "from": "Premium Upgrade 6",
+    "approvalId": 21783
+  },
+  {
+    "stringId": "19641",
+    "resname": "VoiceName.300117",
+    "status": "ok",
+    "source": "突破1",
+    "translationId": 20397,
+    "from": "Breakthrough 1",
+    "approvalId": 21785
+  },
+  {
+    "stringId": "19643",
+    "resname": "VoiceName.300118",
+    "status": "ok",
+    "source": "突破2",
+    "translationId": 20399,
+    "from": "Breakthrough 2",
+    "approvalId": 21787
+  },
+  {
+    "stringId": "19645",
+    "resname": "VoiceName.300119",
+    "status": "ok",
+    "source": "派遣工作",
+    "translationId": 20401,
+    "from": "Dispatch",
+    "approvalId": 21789
+  },
+  {
+    "stringId": "19647",
+    "resname": "VoiceName.300120",
+    "status": "ok",
+    "source": "派遣战斗",
+    "translationId": 20403,
+    "from": "Send Battle",
+    "approvalId": 21791
+  },
+  {
+    "stringId": "19649",
+    "resname": "VoiceName.300121",
+    "status": "ok",
+    "source": "释放大招",
+    "translationId": 20405,
+    "from": "Release to take mask",
+    "approvalId": 21793
+  },
+  {
+    "stringId": "19651",
+    "resname": "VoiceName.300122",
+    "status": "ok",
+    "source": "战斗濒死",
+    "translationId": 20407,
+    "from": "The battle is dying",
+    "approvalId": 21795
+  },
+  {
+    "stringId": "19653",
+    "resname": "VoiceName.300123",
+    "status": "ok",
+    "source": "战斗胜利",
+    "translationId": 20409,
+    "from": "Combat Victory",
+    "approvalId": 21797
+  },
+  {
+    "stringId": "19655",
+    "resname": "VoiceName.300124",
+    "status": "ok",
+    "source": "生日",
+    "translationId": 20411,
+    "from": "Birthday",
+    "approvalId": 21799
+  },
+  {
+    "stringId": "19657",
+    "resname": "VoiceName.300201",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20413,
+    "from": "Initial Access",
+    "approvalId": 21801
+  },
+  {
+    "stringId": "19659",
+    "resname": "VoiceName.300202",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20415,
+    "from": "call - day",
+    "approvalId": 21803
+  },
+  {
+    "stringId": "19661",
+    "resname": "VoiceName.300203",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20417,
+    "from": "Call - Evening",
+    "approvalId": 21805
+  },
+  {
+    "stringId": "19663",
+    "resname": "VoiceName.300204",
+    "status": "ok",
+    "source": "打招呼-深夜",
+    "translationId": 20419,
+    "from": "Call - Dark Night",
+    "approvalId": 21807
+  },
+  {
+    "stringId": "19665",
+    "resname": "VoiceName.300205",
+    "status": "ok",
+    "source": "角色详情互动",
+    "translationId": 20421,
+    "from": "Role Details Interaction",
+    "approvalId": 21809
+  },
+  {
+    "stringId": "19667",
+    "resname": "VoiceName.300206",
+    "status": "ok",
+    "source": "聊天界面互动",
+    "translationId": 20423,
+    "from": "Chat Interaction",
+    "approvalId": 21811
+  },
+  {
+    "stringId": "19669",
+    "resname": "VoiceName.300207",
+    "status": "ok",
+    "source": "送礼界面互动",
+    "translationId": 20425,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 21813
+  },
+  {
+    "stringId": "19671",
+    "resname": "VoiceName.300208",
+    "status": "ok",
+    "source": "送礼感谢1",
+    "translationId": 20427,
+    "from": "Thanks1",
+    "approvalId": 21815
+  },
+  {
+    "stringId": "19673",
+    "resname": "VoiceName.300209",
+    "status": "ok",
+    "source": "送礼感谢2",
+    "translationId": 20429,
+    "from": "Gift Thanks 2",
+    "approvalId": 21817
+  },
+  {
+    "stringId": "19675",
+    "resname": "VoiceName.300210",
+    "status": "ok",
+    "source": "送礼感谢3",
+    "translationId": 20431,
+    "from": "Gift Thanks 3",
+    "approvalId": 21819
+  },
+  {
+    "stringId": "19677",
+    "resname": "VoiceName.300211",
+    "status": "ok",
+    "source": "好感度升级1",
+    "translationId": 20433,
+    "from": "Premium Upgrade 1",
+    "approvalId": 21821
+  },
+  {
+    "stringId": "19679",
+    "resname": "VoiceName.300212",
+    "status": "ok",
+    "source": "好感度升级2",
+    "translationId": 20435,
+    "from": "Premium Upgrade 2",
+    "approvalId": 21823
+  },
+  {
+    "stringId": "19681",
+    "resname": "VoiceName.300213",
+    "status": "ok",
+    "source": "好感度升级3",
+    "translationId": 20437,
+    "from": "Good Look 3",
+    "approvalId": 21825
+  },
+  {
+    "stringId": "19683",
+    "resname": "VoiceName.300214",
+    "status": "ok",
+    "source": "好感度升级4",
+    "translationId": 20439,
+    "from": "Premium Upgrade 4",
+    "approvalId": 21827
+  },
+  {
+    "stringId": "19685",
+    "resname": "VoiceName.300215",
+    "status": "ok",
+    "source": "好感度升级5",
+    "translationId": 20441,
+    "from": "Premium Upgrade 5",
+    "approvalId": 21829
+  },
+  {
+    "stringId": "19687",
+    "resname": "VoiceName.300216",
+    "status": "ok",
+    "source": "好感度升级6",
+    "translationId": 20443,
+    "from": "Premium Upgrade 6",
+    "approvalId": 21831
+  },
+  {
+    "stringId": "19689",
+    "resname": "VoiceName.300217",
+    "status": "ok",
+    "source": "突破1",
+    "translationId": 20445,
+    "from": "Breakthrough 1",
+    "approvalId": 21833
+  },
+  {
+    "stringId": "19691",
+    "resname": "VoiceName.300218",
+    "status": "ok",
+    "source": "突破2",
+    "translationId": 20447,
+    "from": "Breakthrough 2",
+    "approvalId": 21835
+  },
+  {
+    "stringId": "19693",
+    "resname": "VoiceName.300219",
+    "status": "ok",
+    "source": "派遣工作",
+    "translationId": 20449,
+    "from": "Dispatch",
+    "approvalId": 21837
+  },
+  {
+    "stringId": "19695",
+    "resname": "VoiceName.300220",
+    "status": "ok",
+    "source": "派遣战斗",
+    "translationId": 20451,
+    "from": "Send Battle",
+    "approvalId": 21839
+  },
+  {
+    "stringId": "19697",
+    "resname": "VoiceName.300221",
+    "status": "ok",
+    "source": "释放大招",
+    "translationId": 20453,
+    "from": "Release to take mask",
+    "approvalId": 21841
+  },
+  {
+    "stringId": "19699",
+    "resname": "VoiceName.300222",
+    "status": "ok",
+    "source": "战斗濒死",
+    "translationId": 20455,
+    "from": "The battle is dying",
+    "approvalId": 21843
+  },
+  {
+    "stringId": "19701",
+    "resname": "VoiceName.300223",
+    "status": "ok",
+    "source": "战斗胜利",
+    "translationId": 20457,
+    "from": "Combat Victory",
+    "approvalId": 21845
+  },
+  {
+    "stringId": "19703",
+    "resname": "VoiceName.300224",
+    "status": "ok",
+    "source": "生日",
+    "translationId": 20459,
+    "from": "Birthday",
+    "approvalId": 21847
+  },
+  {
+    "stringId": "19705",
+    "resname": "VoiceName.300301",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20461,
+    "from": "Initial Access",
+    "approvalId": 21849
+  },
+  {
+    "stringId": "19707",
+    "resname": "VoiceName.300302",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20463,
+    "from": "call - day",
+    "approvalId": 21851
+  },
+  {
+    "stringId": "19709",
+    "resname": "VoiceName.300303",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20465,
+    "from": "Call - Evening",
+    "approvalId": 21853
+  },
+  {
+    "stringId": "19711",
+    "resname": "VoiceName.300304",
+    "status": "ok",
+    "source": "打招呼-深夜",
+    "translationId": 20467,
+    "from": "Call - Dark Night",
+    "approvalId": 21855
+  },
+  {
+    "stringId": "19713",
+    "resname": "VoiceName.300305",
+    "status": "ok",
+    "source": "角色详情互动",
+    "translationId": 20469,
+    "from": "Role Details Interaction",
+    "approvalId": 21857
+  },
+  {
+    "stringId": "19715",
+    "resname": "VoiceName.300306",
+    "status": "ok",
+    "source": "聊天界面互动",
+    "translationId": 20471,
+    "from": "Chat Interaction",
+    "approvalId": 21859
+  },
+  {
+    "stringId": "19717",
+    "resname": "VoiceName.300307",
+    "status": "ok",
+    "source": "送礼界面互动",
+    "translationId": 20473,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 21861
+  },
+  {
+    "stringId": "19719",
+    "resname": "VoiceName.300308",
+    "status": "ok",
+    "source": "送礼感谢1",
+    "translationId": 20475,
+    "from": "Thanks1",
+    "approvalId": 21863
+  },
+  {
+    "stringId": "19721",
+    "resname": "VoiceName.300309",
+    "status": "ok",
+    "source": "送礼感谢2",
+    "translationId": 20477,
+    "from": "Gift Thanks 2",
+    "approvalId": 21865
+  },
+  {
+    "stringId": "19723",
+    "resname": "VoiceName.300310",
+    "status": "ok",
+    "source": "送礼感谢3",
+    "translationId": 20479,
+    "from": "Gift Thanks 3",
+    "approvalId": 21867
+  },
+  {
+    "stringId": "19725",
+    "resname": "VoiceName.300311",
+    "status": "ok",
+    "source": "好感度升级1",
+    "translationId": 20481,
+    "from": "Premium Upgrade 1",
+    "approvalId": 21869
+  },
+  {
+    "stringId": "19727",
+    "resname": "VoiceName.300312",
+    "status": "ok",
+    "source": "好感度升级2",
+    "translationId": 20483,
+    "from": "Premium Upgrade 2",
+    "approvalId": 21871
+  },
+  {
+    "stringId": "19729",
+    "resname": "VoiceName.300313",
+    "status": "ok",
+    "source": "好感度升级3",
+    "translationId": 20485,
+    "from": "Good Look 3",
+    "approvalId": 21873
+  },
+  {
+    "stringId": "19731",
+    "resname": "VoiceName.300314",
+    "status": "ok",
+    "source": "好感度升级4",
+    "translationId": 20487,
+    "from": "Premium Upgrade 4",
+    "approvalId": 21875
+  },
+  {
+    "stringId": "19733",
+    "resname": "VoiceName.300315",
+    "status": "ok",
+    "source": "好感度升级5",
+    "translationId": 20489,
+    "from": "Premium Upgrade 5",
+    "approvalId": 21877
+  },
+  {
+    "stringId": "19735",
+    "resname": "VoiceName.300316",
+    "status": "ok",
+    "source": "好感度升级6",
+    "translationId": 20491,
+    "from": "Premium Upgrade 6",
+    "approvalId": 21879
+  },
+  {
+    "stringId": "19737",
+    "resname": "VoiceName.300317",
+    "status": "ok",
+    "source": "突破1",
+    "translationId": 20493,
+    "from": "Breakthrough 1",
+    "approvalId": 21881
+  },
+  {
+    "stringId": "19739",
+    "resname": "VoiceName.300318",
+    "status": "ok",
+    "source": "突破2",
+    "translationId": 20495,
+    "from": "Breakthrough 2",
+    "approvalId": 21883
+  },
+  {
+    "stringId": "19741",
+    "resname": "VoiceName.300319",
+    "status": "ok",
+    "source": "派遣工作",
+    "translationId": 20497,
+    "from": "Dispatch",
+    "approvalId": 21885
+  },
+  {
+    "stringId": "19743",
+    "resname": "VoiceName.300320",
+    "status": "ok",
+    "source": "派遣战斗",
+    "translationId": 20499,
+    "from": "Send Battle",
+    "approvalId": 21887
+  },
+  {
+    "stringId": "19745",
+    "resname": "VoiceName.300321",
+    "status": "ok",
+    "source": "释放大招",
+    "translationId": 20501,
+    "from": "Release to take mask",
+    "approvalId": 21889
+  },
+  {
+    "stringId": "19747",
+    "resname": "VoiceName.300322",
+    "status": "ok",
+    "source": "战斗濒死",
+    "translationId": 20503,
+    "from": "The battle is dying",
+    "approvalId": 21891
+  },
+  {
+    "stringId": "19749",
+    "resname": "VoiceName.300323",
+    "status": "ok",
+    "source": "战斗胜利",
+    "translationId": 20505,
+    "from": "Combat Victory",
+    "approvalId": 21893
+  },
+  {
+    "stringId": "19751",
+    "resname": "VoiceName.300324",
+    "status": "ok",
+    "source": "生日",
+    "translationId": 20507,
+    "from": "Birthday",
+    "approvalId": 21895
+  },
+  {
+    "stringId": "19753",
+    "resname": "VoiceName.300401",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20509,
+    "from": "Initial Access",
+    "approvalId": 21897
+  },
+  {
+    "stringId": "19755",
+    "resname": "VoiceName.300402",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20511,
+    "from": "call - day",
+    "approvalId": 21899
+  },
+  {
+    "stringId": "19757",
+    "resname": "VoiceName.300403",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20513,
+    "from": "Call - Evening",
+    "approvalId": 21901
+  },
+  {
+    "stringId": "19759",
+    "resname": "VoiceName.300404",
+    "status": "ok",
+    "source": "打招呼-深夜",
+    "translationId": 20515,
+    "from": "Call - Dark Night",
+    "approvalId": 21903
+  },
+  {
+    "stringId": "19761",
+    "resname": "VoiceName.300405",
+    "status": "ok",
+    "source": "角色详情互动",
+    "translationId": 20517,
+    "from": "Role Details Interaction",
+    "approvalId": 21905
+  },
+  {
+    "stringId": "19763",
+    "resname": "VoiceName.300406",
+    "status": "ok",
+    "source": "聊天界面互动",
+    "translationId": 20519,
+    "from": "Chat Interaction",
+    "approvalId": 21907
+  },
+  {
+    "stringId": "19765",
+    "resname": "VoiceName.300407",
+    "status": "ok",
+    "source": "送礼界面互动",
+    "translationId": 20521,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 21909
+  },
+  {
+    "stringId": "19767",
+    "resname": "VoiceName.300408",
+    "status": "ok",
+    "source": "送礼感谢1",
+    "translationId": 20523,
+    "from": "Thanks1",
+    "approvalId": 21911
+  },
+  {
+    "stringId": "19769",
+    "resname": "VoiceName.300409",
+    "status": "ok",
+    "source": "送礼感谢2",
+    "translationId": 20525,
+    "from": "Gift Thanks 2",
+    "approvalId": 21913
+  },
+  {
+    "stringId": "19771",
+    "resname": "VoiceName.300410",
+    "status": "ok",
+    "source": "送礼感谢3",
+    "translationId": 20527,
+    "from": "Gift Thanks 3",
+    "approvalId": 21915
+  },
+  {
+    "stringId": "19773",
+    "resname": "VoiceName.300411",
+    "status": "ok",
+    "source": "好感度升级1",
+    "translationId": 20529,
+    "from": "Premium Upgrade 1",
+    "approvalId": 21917
+  },
+  {
+    "stringId": "19775",
+    "resname": "VoiceName.300412",
+    "status": "ok",
+    "source": "好感度升级2",
+    "translationId": 20531,
+    "from": "Premium Upgrade 2",
+    "approvalId": 21919
+  },
+  {
+    "stringId": "19777",
+    "resname": "VoiceName.300413",
+    "status": "ok",
+    "source": "好感度升级3",
+    "translationId": 20533,
+    "from": "Good Look 3",
+    "approvalId": 21921
+  },
+  {
+    "stringId": "19779",
+    "resname": "VoiceName.300414",
+    "status": "ok",
+    "source": "好感度升级4",
+    "translationId": 20535,
+    "from": "Premium Upgrade 4",
+    "approvalId": 21923
+  },
+  {
+    "stringId": "19781",
+    "resname": "VoiceName.300415",
+    "status": "ok",
+    "source": "好感度升级5",
+    "translationId": 20537,
+    "from": "Premium Upgrade 5",
+    "approvalId": 21925
+  },
+  {
+    "stringId": "19783",
+    "resname": "VoiceName.300416",
+    "status": "ok",
+    "source": "好感度升级6",
+    "translationId": 20539,
+    "from": "Premium Upgrade 6",
+    "approvalId": 21927
+  },
+  {
+    "stringId": "19785",
+    "resname": "VoiceName.300417",
+    "status": "ok",
+    "source": "突破1",
+    "translationId": 20541,
+    "from": "Breakthrough 1",
+    "approvalId": 21929
+  },
+  {
+    "stringId": "19787",
+    "resname": "VoiceName.300418",
+    "status": "ok",
+    "source": "突破2",
+    "translationId": 20543,
+    "from": "Breakthrough 2",
+    "approvalId": 21931
+  },
+  {
+    "stringId": "19789",
+    "resname": "VoiceName.300419",
+    "status": "ok",
+    "source": "派遣工作",
+    "translationId": 20545,
+    "from": "Dispatch",
+    "approvalId": 21933
+  },
+  {
+    "stringId": "19791",
+    "resname": "VoiceName.300420",
+    "status": "ok",
+    "source": "派遣战斗",
+    "translationId": 20547,
+    "from": "Send Battle",
+    "approvalId": 21935
+  },
+  {
+    "stringId": "19793",
+    "resname": "VoiceName.300421",
+    "status": "ok",
+    "source": "释放大招",
+    "translationId": 20549,
+    "from": "Release to take mask",
+    "approvalId": 21937
+  },
+  {
+    "stringId": "19795",
+    "resname": "VoiceName.300422",
+    "status": "ok",
+    "source": "战斗濒死",
+    "translationId": 20551,
+    "from": "The battle is dying",
+    "approvalId": 21939
+  },
+  {
+    "stringId": "19797",
+    "resname": "VoiceName.300423",
+    "status": "ok",
+    "source": "战斗胜利",
+    "translationId": 20553,
+    "from": "Combat Victory",
+    "approvalId": 21941
+  },
+  {
+    "stringId": "19799",
+    "resname": "VoiceName.300424",
+    "status": "ok",
+    "source": "生日",
+    "translationId": 20555,
+    "from": "Birthday",
+    "approvalId": 21943
+  },
+  {
+    "stringId": "19801",
+    "resname": "VoiceName.300501",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20557,
+    "from": "Initial Access",
+    "approvalId": 21945
+  },
+  {
+    "stringId": "19803",
+    "resname": "VoiceName.300502",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20559,
+    "from": "call - day",
+    "approvalId": 21947
+  },
+  {
+    "stringId": "19805",
+    "resname": "VoiceName.300503",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20561,
+    "from": "Call - Evening",
+    "approvalId": 21949
+  },
+  {
+    "stringId": "19807",
+    "resname": "VoiceName.300504",
+    "status": "ok",
+    "source": "打招呼-深夜",
+    "translationId": 20563,
+    "from": "Call - Dark Night",
+    "approvalId": 21951
+  },
+  {
+    "stringId": "19809",
+    "resname": "VoiceName.300505",
+    "status": "ok",
+    "source": "角色详情互动",
+    "translationId": 20565,
+    "from": "Role Details Interaction",
+    "approvalId": 21953
+  },
+  {
+    "stringId": "19811",
+    "resname": "VoiceName.300506",
+    "status": "ok",
+    "source": "聊天界面互动",
+    "translationId": 20567,
+    "from": "Chat Interaction",
+    "approvalId": 21955
+  },
+  {
+    "stringId": "19813",
+    "resname": "VoiceName.300507",
+    "status": "ok",
+    "source": "送礼界面互动",
+    "translationId": 20569,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 21957
+  },
+  {
+    "stringId": "19815",
+    "resname": "VoiceName.300508",
+    "status": "ok",
+    "source": "送礼感谢1",
+    "translationId": 20571,
+    "from": "Thanks1",
+    "approvalId": 21959
+  },
+  {
+    "stringId": "19817",
+    "resname": "VoiceName.300509",
+    "status": "ok",
+    "source": "送礼感谢2",
+    "translationId": 20573,
+    "from": "Gift Thanks 2",
+    "approvalId": 21961
+  },
+  {
+    "stringId": "19819",
+    "resname": "VoiceName.300510",
+    "status": "ok",
+    "source": "送礼感谢3",
+    "translationId": 20575,
+    "from": "Gift Thanks 3",
+    "approvalId": 21963
+  },
+  {
+    "stringId": "19821",
+    "resname": "VoiceName.300511",
+    "status": "ok",
+    "source": "好感度升级1",
+    "translationId": 20577,
+    "from": "Premium Upgrade 1",
+    "approvalId": 21965
+  },
+  {
+    "stringId": "19823",
+    "resname": "VoiceName.300512",
+    "status": "ok",
+    "source": "好感度升级2",
+    "translationId": 20579,
+    "from": "Premium Upgrade 2",
+    "approvalId": 21967
+  },
+  {
+    "stringId": "19825",
+    "resname": "VoiceName.300513",
+    "status": "ok",
+    "source": "好感度升级3",
+    "translationId": 20581,
+    "from": "Good Look 3",
+    "approvalId": 21969
+  },
+  {
+    "stringId": "19827",
+    "resname": "VoiceName.300514",
+    "status": "ok",
+    "source": "好感度升级4",
+    "translationId": 20583,
+    "from": "Premium Upgrade 4",
+    "approvalId": 21971
+  },
+  {
+    "stringId": "19829",
+    "resname": "VoiceName.300515",
+    "status": "ok",
+    "source": "好感度升级5",
+    "translationId": 20585,
+    "from": "Premium Upgrade 5",
+    "approvalId": 21973
+  },
+  {
+    "stringId": "19831",
+    "resname": "VoiceName.300516",
+    "status": "ok",
+    "source": "好感度升级6",
+    "translationId": 20587,
+    "from": "Premium Upgrade 6",
+    "approvalId": 21975
+  },
+  {
+    "stringId": "19833",
+    "resname": "VoiceName.300517",
+    "status": "ok",
+    "source": "突破1",
+    "translationId": 20589,
+    "from": "Breakthrough 1",
+    "approvalId": 21977
+  },
+  {
+    "stringId": "19835",
+    "resname": "VoiceName.300518",
+    "status": "ok",
+    "source": "突破2",
+    "translationId": 20591,
+    "from": "Breakthrough 2",
+    "approvalId": 21979
+  },
+  {
+    "stringId": "19837",
+    "resname": "VoiceName.300519",
+    "status": "ok",
+    "source": "派遣工作",
+    "translationId": 20593,
+    "from": "Dispatch",
+    "approvalId": 21981
+  },
+  {
+    "stringId": "19839",
+    "resname": "VoiceName.300520",
+    "status": "ok",
+    "source": "派遣战斗",
+    "translationId": 20595,
+    "from": "Send Battle",
+    "approvalId": 21983
+  },
+  {
+    "stringId": "19841",
+    "resname": "VoiceName.300521",
+    "status": "ok",
+    "source": "释放大招",
+    "translationId": 20597,
+    "from": "Release to take mask",
+    "approvalId": 21985
+  },
+  {
+    "stringId": "19843",
+    "resname": "VoiceName.300522",
+    "status": "ok",
+    "source": "战斗濒死",
+    "translationId": 20599,
+    "from": "The battle is dying",
+    "approvalId": 21987
+  },
+  {
+    "stringId": "19845",
+    "resname": "VoiceName.300523",
+    "status": "ok",
+    "source": "战斗胜利",
+    "translationId": 20601,
+    "from": "Combat Victory",
+    "approvalId": 21989
+  },
+  {
+    "stringId": "19847",
+    "resname": "VoiceName.300524",
+    "status": "ok",
+    "source": "生日",
+    "translationId": 20603,
+    "from": "Birthday",
+    "approvalId": 21991
+  },
+  {
+    "stringId": "19849",
+    "resname": "VoiceName.300601",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20605,
+    "from": "Initial Access",
+    "approvalId": 21993
+  },
+  {
+    "stringId": "19851",
+    "resname": "VoiceName.300602",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20607,
+    "from": "call - day",
+    "approvalId": 21995
+  },
+  {
+    "stringId": "19853",
+    "resname": "VoiceName.300603",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20609,
+    "from": "Call - Evening",
+    "approvalId": 21997
+  },
+  {
+    "stringId": "19855",
+    "resname": "VoiceName.300604",
+    "status": "ok",
+    "source": "打招呼-深夜",
+    "translationId": 20611,
+    "from": "Call - Dark Night",
+    "approvalId": 21999
+  },
+  {
+    "stringId": "19857",
+    "resname": "VoiceName.300605",
+    "status": "ok",
+    "source": "角色详情互动",
+    "translationId": 20613,
+    "from": "Role Details Interaction",
+    "approvalId": 22001
+  },
+  {
+    "stringId": "19859",
+    "resname": "VoiceName.300606",
+    "status": "ok",
+    "source": "聊天界面互动",
+    "translationId": 20615,
+    "from": "Chat Interaction",
+    "approvalId": 22003
+  },
+  {
+    "stringId": "19861",
+    "resname": "VoiceName.300607",
+    "status": "ok",
+    "source": "送礼界面互动",
+    "translationId": 20617,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22005
+  },
+  {
+    "stringId": "19863",
+    "resname": "VoiceName.300608",
+    "status": "ok",
+    "source": "送礼感谢1",
+    "translationId": 20619,
+    "from": "Thanks1",
+    "approvalId": 22007
+  },
+  {
+    "stringId": "19865",
+    "resname": "VoiceName.300609",
+    "status": "ok",
+    "source": "送礼感谢2",
+    "translationId": 20621,
+    "from": "Gift Thanks 2",
+    "approvalId": 22009
+  },
+  {
+    "stringId": "19867",
+    "resname": "VoiceName.300610",
+    "status": "ok",
+    "source": "送礼感谢3",
+    "translationId": 20623,
+    "from": "Gift Thanks 3",
+    "approvalId": 22011
+  },
+  {
+    "stringId": "19869",
+    "resname": "VoiceName.300611",
+    "status": "ok",
+    "source": "好感度升级1",
+    "translationId": 20625,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22013
+  },
+  {
+    "stringId": "19871",
+    "resname": "VoiceName.300612",
+    "status": "ok",
+    "source": "好感度升级2",
+    "translationId": 20627,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22015
+  },
+  {
+    "stringId": "19873",
+    "resname": "VoiceName.300613",
+    "status": "ok",
+    "source": "好感度升级3",
+    "translationId": 20629,
+    "from": "Good Look 3",
+    "approvalId": 22017
+  },
+  {
+    "stringId": "19875",
+    "resname": "VoiceName.300614",
+    "status": "ok",
+    "source": "好感度升级4",
+    "translationId": 20631,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22019
+  },
+  {
+    "stringId": "19877",
+    "resname": "VoiceName.300615",
+    "status": "ok",
+    "source": "好感度升级5",
+    "translationId": 20633,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22021
+  },
+  {
+    "stringId": "19879",
+    "resname": "VoiceName.300616",
+    "status": "ok",
+    "source": "好感度升级6",
+    "translationId": 20635,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22023
+  },
+  {
+    "stringId": "19881",
+    "resname": "VoiceName.300617",
+    "status": "ok",
+    "source": "突破1",
+    "translationId": 20637,
+    "from": "Breakthrough 1",
+    "approvalId": 22025
+  },
+  {
+    "stringId": "19883",
+    "resname": "VoiceName.300618",
+    "status": "ok",
+    "source": "突破2",
+    "translationId": 20639,
+    "from": "Breakthrough 2",
+    "approvalId": 22027
+  },
+  {
+    "stringId": "19885",
+    "resname": "VoiceName.300619",
+    "status": "ok",
+    "source": "派遣工作",
+    "translationId": 20641,
+    "from": "Dispatch",
+    "approvalId": 22029
+  },
+  {
+    "stringId": "19887",
+    "resname": "VoiceName.300620",
+    "status": "ok",
+    "source": "派遣战斗",
+    "translationId": 20643,
+    "from": "Send Battle",
+    "approvalId": 22031
+  },
+  {
+    "stringId": "19889",
+    "resname": "VoiceName.300621",
+    "status": "ok",
+    "source": "释放大招",
+    "translationId": 20645,
+    "from": "Release to take mask",
+    "approvalId": 22033
+  },
+  {
+    "stringId": "19891",
+    "resname": "VoiceName.300622",
+    "status": "ok",
+    "source": "战斗濒死",
+    "translationId": 20647,
+    "from": "The battle is dying",
+    "approvalId": 22035
+  },
+  {
+    "stringId": "19893",
+    "resname": "VoiceName.300623",
+    "status": "ok",
+    "source": "战斗胜利",
+    "translationId": 20649,
+    "from": "Combat Victory",
+    "approvalId": 22037
+  },
+  {
+    "stringId": "19895",
+    "resname": "VoiceName.300624",
+    "status": "ok",
+    "source": "生日",
+    "translationId": 20651,
+    "from": "Birthday",
+    "approvalId": 22039
+  },
+  {
+    "stringId": "19897",
+    "resname": "VoiceName.300701",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20653,
+    "from": "Initial Access",
+    "approvalId": 22041
+  },
+  {
+    "stringId": "19899",
+    "resname": "VoiceName.300702",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20655,
+    "from": "call - day",
+    "approvalId": 22043
+  },
+  {
+    "stringId": "19901",
+    "resname": "VoiceName.300703",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20657,
+    "from": "Call - Evening",
+    "approvalId": 22045
+  },
+  {
+    "stringId": "19903",
+    "resname": "VoiceName.300704",
+    "status": "ok",
+    "source": "打招呼-深夜",
+    "translationId": 20659,
+    "from": "Call - Dark Night",
+    "approvalId": 22047
+  },
+  {
+    "stringId": "19905",
+    "resname": "VoiceName.300705",
+    "status": "ok",
+    "source": "角色详情互动",
+    "translationId": 20661,
+    "from": "Role Details Interaction",
+    "approvalId": 22049
+  },
+  {
+    "stringId": "19907",
+    "resname": "VoiceName.300706",
+    "status": "ok",
+    "source": "聊天界面互动",
+    "translationId": 20663,
+    "from": "Chat Interaction",
+    "approvalId": 22051
+  },
+  {
+    "stringId": "19909",
+    "resname": "VoiceName.300707",
+    "status": "ok",
+    "source": "送礼界面互动",
+    "translationId": 20665,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22053
+  },
+  {
+    "stringId": "19911",
+    "resname": "VoiceName.300708",
+    "status": "ok",
+    "source": "送礼感谢1",
+    "translationId": 20667,
+    "from": "Thanks1",
+    "approvalId": 22055
+  },
+  {
+    "stringId": "19913",
+    "resname": "VoiceName.300709",
+    "status": "ok",
+    "source": "送礼感谢2",
+    "translationId": 20669,
+    "from": "Gift Thanks 2",
+    "approvalId": 22057
+  },
+  {
+    "stringId": "19915",
+    "resname": "VoiceName.300710",
+    "status": "ok",
+    "source": "送礼感谢3",
+    "translationId": 20671,
+    "from": "Gift Thanks 3",
+    "approvalId": 22059
+  },
+  {
+    "stringId": "19917",
+    "resname": "VoiceName.300711",
+    "status": "ok",
+    "source": "好感度升级1",
+    "translationId": 20673,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22061
+  },
+  {
+    "stringId": "19919",
+    "resname": "VoiceName.300712",
+    "status": "ok",
+    "source": "好感度升级2",
+    "translationId": 20675,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22063
+  },
+  {
+    "stringId": "19921",
+    "resname": "VoiceName.300713",
+    "status": "ok",
+    "source": "好感度升级3",
+    "translationId": 20677,
+    "from": "Good Look 3",
+    "approvalId": 22065
+  },
+  {
+    "stringId": "19923",
+    "resname": "VoiceName.300714",
+    "status": "ok",
+    "source": "好感度升级4",
+    "translationId": 20679,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22067
+  },
+  {
+    "stringId": "19925",
+    "resname": "VoiceName.300715",
+    "status": "ok",
+    "source": "好感度升级5",
+    "translationId": 20681,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22069
+  },
+  {
+    "stringId": "19927",
+    "resname": "VoiceName.300716",
+    "status": "ok",
+    "source": "好感度升级6",
+    "translationId": 20683,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22071
+  },
+  {
+    "stringId": "19929",
+    "resname": "VoiceName.300717",
+    "status": "ok",
+    "source": "突破1",
+    "translationId": 20685,
+    "from": "Breakthrough 1",
+    "approvalId": 22073
+  },
+  {
+    "stringId": "19931",
+    "resname": "VoiceName.300718",
+    "status": "ok",
+    "source": "突破2",
+    "translationId": 20687,
+    "from": "Breakthrough 2",
+    "approvalId": 22075
+  },
+  {
+    "stringId": "19933",
+    "resname": "VoiceName.300719",
+    "status": "ok",
+    "source": "派遣工作",
+    "translationId": 20689,
+    "from": "Dispatch",
+    "approvalId": 22077
+  },
+  {
+    "stringId": "19935",
+    "resname": "VoiceName.300720",
+    "status": "ok",
+    "source": "派遣战斗",
+    "translationId": 20691,
+    "from": "Send Battle",
+    "approvalId": 22079
+  },
+  {
+    "stringId": "19937",
+    "resname": "VoiceName.300721",
+    "status": "ok",
+    "source": "释放大招",
+    "translationId": 20693,
+    "from": "Release to take mask",
+    "approvalId": 22081
+  },
+  {
+    "stringId": "19939",
+    "resname": "VoiceName.300722",
+    "status": "ok",
+    "source": "战斗濒死",
+    "translationId": 20695,
+    "from": "The battle is dying",
+    "approvalId": 22083
+  },
+  {
+    "stringId": "19941",
+    "resname": "VoiceName.300723",
+    "status": "ok",
+    "source": "战斗胜利",
+    "translationId": 20697,
+    "from": "Combat Victory",
+    "approvalId": 22085
+  },
+  {
+    "stringId": "19943",
+    "resname": "VoiceName.300724",
+    "status": "ok",
+    "source": "生日",
+    "translationId": 20699,
+    "from": "Birthday",
+    "approvalId": 22087
+  },
+  {
+    "stringId": "19945",
+    "resname": "VoiceName.400101",
+    "status": "ok",
+    "source": "初次获得",
+    "translationId": 20701,
+    "from": "Initial Access",
+    "approvalId": 22089
+  },
+  {
+    "stringId": "19947",
+    "resname": "VoiceName.400102",
+    "status": "ok",
+    "source": "打招呼-白天",
+    "translationId": 20703,
+    "from": "call - day",
+    "approvalId": 22091
+  },
+  {
+    "stringId": "19949",
+    "resname": "VoiceName.400103",
+    "status": "ok",
+    "source": "打招呼-晚上",
+    "translationId": 20705,
+    "from": "Call - Evening",
+    "approvalId": 22093
+  }
+]

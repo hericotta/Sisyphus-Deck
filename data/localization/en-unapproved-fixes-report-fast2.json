@@ -1,0 +1,5086 @@
+[
+  {
+    "stringId": "5765",
+    "resname": "MonsterSkillName.100101",
+    "status": "ok",
+    "translationId": 6915,
+    "from": "Battalion",
+    "approvalId": 8303
+  },
+  {
+    "stringId": "5767",
+    "resname": "MonsterSkillName.100201",
+    "status": "ok",
+    "translationId": 6917,
+    "from": "Splash",
+    "note": "text already equal; approve only",
+    "approvalId": 8305
+  },
+  {
+    "stringId": "5769",
+    "resname": "MonsterSkillName.100301",
+    "status": "ok",
+    "translationId": 6919,
+    "from": "Sleak",
+    "approvalId": 8307
+  },
+  {
+    "stringId": "5771",
+    "resname": "MonsterSkillName.100401",
+    "status": "ok",
+    "translationId": 6921,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8309
+  },
+  {
+    "stringId": "5773",
+    "resname": "MonsterSkillName.100402",
+    "status": "ok",
+    "translationId": 6923,
+    "from": "Restore Potion",
+    "approvalId": 8311
+  },
+  {
+    "stringId": "5775",
+    "resname": "MonsterSkillName.100501",
+    "status": "ok",
+    "translationId": 6925,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8313
+  },
+  {
+    "stringId": "5777",
+    "resname": "MonsterSkillName.100502",
+    "status": "ok",
+    "translationId": 6927,
+    "from": "Shell hidity",
+    "approvalId": 8315
+  },
+  {
+    "stringId": "5779",
+    "resname": "MonsterSkillName.100601",
+    "status": "ok",
+    "translationId": 6929,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8317
+  },
+  {
+    "stringId": "5781",
+    "resname": "MonsterSkillName.100602",
+    "status": "ok",
+    "translationId": 6931,
+    "from": "Fish Bone Rain",
+    "approvalId": 8319
+  },
+  {
+    "stringId": "5783",
+    "resname": "MonsterSkillName.100701",
+    "status": "ok",
+    "translationId": 6933,
+    "from": "Shoot",
+    "approvalId": 8321
+  },
+  {
+    "stringId": "5785",
+    "resname": "MonsterSkillName.100801",
+    "status": "ok",
+    "translationId": 6935,
+    "from": "chopping",
+    "approvalId": 8323
+  },
+  {
+    "stringId": "5787",
+    "resname": "MonsterSkillName.100901",
+    "status": "ok",
+    "translationId": 6937,
+    "from": "Dagger Direct Sprint",
+    "approvalId": 8325
+  },
+  {
+    "stringId": "5789",
+    "resname": "MonsterSkillName.101001",
+    "status": "ok",
+    "translationId": 6939,
+    "from": "Revolve",
+    "approvalId": 8327
+  },
+  {
+    "stringId": "5791",
+    "resname": "MonsterSkillName.101101",
+    "status": "ok",
+    "translationId": 6941,
+    "from": "Bomb",
+    "approvalId": 8329
+  },
+  {
+    "stringId": "5793",
+    "resname": "MonsterSkillName.101102",
+    "status": "ok",
+    "translationId": 6943,
+    "from": "Paradigram",
+    "approvalId": 8331
+  },
+  {
+    "stringId": "5795",
+    "resname": "MonsterSkillName.101201",
+    "status": "ok",
+    "translationId": 6945,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8333
+  },
+  {
+    "stringId": "5797",
+    "resname": "MonsterSkillName.101301",
+    "status": "ok",
+    "translationId": 6947,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8335
+  },
+  {
+    "stringId": "5799",
+    "resname": "MonsterSkillName.101302",
+    "status": "ok",
+    "translationId": 6949,
+    "from": "Sprint",
+    "approvalId": 8337
+  },
+  {
+    "stringId": "5801",
+    "resname": "MonsterSkillName.200101",
+    "status": "ok",
+    "translationId": 6951,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8339
+  },
+  {
+    "stringId": "5803",
+    "resname": "MonsterSkillName.200102",
+    "status": "ok",
+    "translationId": 6953,
+    "from": "Sulphur Fire",
+    "approvalId": 8341
+  },
+  {
+    "stringId": "5805",
+    "resname": "MonsterSkillName.200201",
+    "status": "ok",
+    "translationId": 6955,
+    "from": "Spectrum",
+    "approvalId": 8343
+  },
+  {
+    "stringId": "5807",
+    "resname": "MonsterSkillName.200301",
+    "status": "ok",
+    "translationId": 6957,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8345
+  },
+  {
+    "stringId": "5809",
+    "resname": "MonsterSkillName.200302",
+    "status": "ok",
+    "translationId": 6959,
+    "from": "Fly VBL.",
+    "approvalId": 8347
+  },
+  {
+    "stringId": "5811",
+    "resname": "MonsterSkillName.200401",
+    "status": "ok",
+    "translationId": 6961,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8349
+  },
+  {
+    "stringId": "5813",
+    "resname": "MonsterSkillName.200402",
+    "status": "ok",
+    "translationId": 6963,
+    "from": "Special Bomb",
+    "note": "text already equal; approve only",
+    "approvalId": 8351
+  },
+  {
+    "stringId": "5815",
+    "resname": "MonsterSkillName.200501",
+    "status": "ok",
+    "translationId": 6965,
+    "from": "Heavy Hammer",
+    "note": "text already equal; approve only",
+    "approvalId": 8353
+  },
+  {
+    "stringId": "5817",
+    "resname": "MonsterSkillName.200601",
+    "status": "ok",
+    "translationId": 6967,
+    "from": "Light-Snard",
+    "approvalId": 8355
+  },
+  {
+    "stringId": "5819",
+    "resname": "MonsterSkillName.200701",
+    "status": "ok",
+    "translationId": 6969,
+    "from": "Shot",
+    "approvalId": 8357
+  },
+  {
+    "stringId": "5821",
+    "resname": "MonsterSkillName.200702",
+    "status": "ok",
+    "translationId": 6971,
+    "from": "Triple shoot in the air",
+    "approvalId": 8359
+  },
+  {
+    "stringId": "5823",
+    "resname": "MonsterSkillName.200801",
+    "status": "ok",
+    "translationId": 6973,
+    "from": "Strike with Staff Sword",
+    "approvalId": 8361
+  },
+  {
+    "stringId": "5825",
+    "resname": "MonsterSkillName.200802",
+    "status": "ok",
+    "translationId": 6975,
+    "from": "Sprint",
+    "approvalId": 8363
+  },
+  {
+    "stringId": "5827",
+    "resname": "MonsterSkillName.200901",
+    "status": "ok",
+    "translationId": 6977,
+    "from": "Ghost Bound",
+    "approvalId": 8365
+  },
+  {
+    "stringId": "5829",
+    "resname": "MonsterSkillName.200902",
+    "status": "ok",
+    "translationId": 6979,
+    "from": "Deadly Sprint",
+    "approvalId": 8367
+  },
+  {
+    "stringId": "5831",
+    "resname": "MonsterSkillName.201001",
+    "status": "ok",
+    "translationId": 6981,
+    "from": "Bomb",
+    "approvalId": 8369
+  },
+  {
+    "stringId": "5833",
+    "resname": "MonsterSkillName.201002",
+    "status": "ok",
+    "translationId": 6983,
+    "from": "Strike",
+    "approvalId": 8371
+  },
+  {
+    "stringId": "5835",
+    "resname": "MonsterSkillName.201003",
+    "status": "ok",
+    "translationId": 6985,
+    "from": "Paradigram",
+    "approvalId": 8373
+  },
+  {
+    "stringId": "5837",
+    "resname": "MonsterSkillName.201101",
+    "status": "ok",
+    "translationId": 6987,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8375
+  },
+  {
+    "stringId": "5839",
+    "resname": "MonsterSkillName.201401",
+    "status": "ok",
+    "translationId": 6989,
+    "from": "Staff Rounds",
+    "approvalId": 8377
+  },
+  {
+    "stringId": "5841",
+    "resname": "MonsterSkillName.201402",
+    "status": "ok",
+    "translationId": 6991,
+    "from": "Farmer Shield",
+    "approvalId": 8379
+  },
+  {
+    "stringId": "5843",
+    "resname": "MonsterSkillName.300101",
+    "status": "ok",
+    "translationId": 6993,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8381
+  },
+  {
+    "stringId": "5845",
+    "resname": "MonsterSkillName.300102",
+    "status": "ok",
+    "translationId": 6995,
+    "from": "Small Skills",
+    "approvalId": 8383
+  },
+  {
+    "stringId": "5847",
+    "resname": "MonsterSkillName.300103",
+    "status": "ok",
+    "translationId": 6997,
+    "from": "Big Skills",
+    "approvalId": 8385
+  },
+  {
+    "stringId": "5849",
+    "resname": "MonsterSkillName.300201",
+    "status": "ok",
+    "translationId": 6999,
+    "from": "Normal Attack",
+    "note": "text already equal; approve only",
+    "approvalId": 8387
+  },
+  {
+    "stringId": "5851",
+    "resname": "MonsterSkillName.300202",
+    "status": "ok",
+    "translationId": 7001,
+    "from": "Small Skills",
+    "approvalId": 8389
+  },
+  {
+    "stringId": "5853",
+    "resname": "MonsterSkillName.300203",
+    "status": "ok",
+    "translationId": 7003,
+    "from": "Big Skills",
+    "approvalId": 8391
+  },
+  {
+    "stringId": "7565",
+    "resname": "StageName.1",
+    "status": "ok",
+    "translationId": 8693,
+    "from": "National Police",
+    "approvalId": 10081
+  },
+  {
+    "stringId": "7567",
+    "resname": "StageName.10",
+    "status": "ok",
+    "translationId": 8695,
+    "from": "Unexpected guests",
+    "approvalId": 10083
+  },
+  {
+    "stringId": "7569",
+    "resname": "StageName.1001",
+    "status": "ok",
+    "translationId": 8697,
+    "from": "Pilots",
+    "approvalId": 10085
+  },
+  {
+    "stringId": "7571",
+    "resname": "StageName.100101",
+    "status": "ok",
+    "translationId": 8699,
+    "from": "Level 01",
+    "note": "text already equal; approve only",
+    "approvalId": 10087
+  },
+  {
+    "stringId": "7573",
+    "resname": "StageName.100102",
+    "status": "ok",
+    "translationId": 8701,
+    "from": "Level 02",
+    "note": "text already equal; approve only",
+    "approvalId": 10089
+  },
+  {
+    "stringId": "7575",
+    "resname": "StageName.100103",
+    "status": "ok",
+    "translationId": 8703,
+    "from": "Level 03",
+    "note": "text already equal; approve only",
+    "approvalId": 10091
+  },
+  {
+    "stringId": "7577",
+    "resname": "StageName.100104",
+    "status": "ok",
+    "translationId": 8705,
+    "from": "Level 04",
+    "note": "text already equal; approve only",
+    "approvalId": 10093
+  },
+  {
+    "stringId": "7579",
+    "resname": "StageName.100105",
+    "status": "ok",
+    "translationId": 8707,
+    "from": "Level 05",
+    "note": "text already equal; approve only",
+    "approvalId": 10095
+  },
+  {
+    "stringId": "7581",
+    "resname": "StageName.100106",
+    "status": "ok",
+    "translationId": 8709,
+    "from": "Level 06",
+    "note": "text already equal; approve only",
+    "approvalId": 10097
+  },
+  {
+    "stringId": "7583",
+    "resname": "StageName.100107",
+    "status": "ok",
+    "translationId": 8711,
+    "from": "Level 07",
+    "note": "text already equal; approve only",
+    "approvalId": 10099
+  },
+  {
+    "stringId": "7585",
+    "resname": "StageName.100108",
+    "status": "ok",
+    "translationId": 8713,
+    "from": "Level 08",
+    "note": "text already equal; approve only",
+    "approvalId": 10101
+  },
+  {
+    "stringId": "7587",
+    "resname": "StageName.100109",
+    "status": "ok",
+    "translationId": 8715,
+    "from": "Level 09",
+    "note": "text already equal; approve only",
+    "approvalId": 10103
+  },
+  {
+    "stringId": "7589",
+    "resname": "StageName.100110",
+    "status": "ok",
+    "translationId": 8717,
+    "from": "Level 10",
+    "note": "text already equal; approve only",
+    "approvalId": 10105
+  },
+  {
+    "stringId": "7591",
+    "resname": "StageName.1002",
+    "status": "ok",
+    "translationId": 8719,
+    "from": "National Police",
+    "approvalId": 10107
+  },
+  {
+    "stringId": "7593",
+    "resname": "StageName.100201",
+    "status": "ok",
+    "translationId": 8721,
+    "from": "Level 01",
+    "note": "text already equal; approve only",
+    "approvalId": 10109
+  },
+  {
+    "stringId": "7595",
+    "resname": "StageName.100202",
+    "status": "ok",
+    "translationId": 8723,
+    "from": "Level 02",
+    "note": "text already equal; approve only",
+    "approvalId": 10111
+  },
+  {
+    "stringId": "7597",
+    "resname": "StageName.100203",
+    "status": "ok",
+    "translationId": 8725,
+    "from": "Level 03",
+    "note": "text already equal; approve only",
+    "approvalId": 10113
+  },
+  {
+    "stringId": "7599",
+    "resname": "StageName.100204",
+    "status": "ok",
+    "translationId": 8727,
+    "from": "Level 04",
+    "note": "text already equal; approve only",
+    "approvalId": 10115
+  },
+  {
+    "stringId": "7601",
+    "resname": "StageName.100205",
+    "status": "ok",
+    "translationId": 8729,
+    "from": "Level 05",
+    "note": "text already equal; approve only",
+    "approvalId": 10117
+  },
+  {
+    "stringId": "7603",
+    "resname": "StageName.100206",
+    "status": "ok",
+    "translationId": 8731,
+    "from": "Level 06",
+    "note": "text already equal; approve only",
+    "approvalId": 10119
+  },
+  {
+    "stringId": "7605",
+    "resname": "StageName.100207",
+    "status": "ok",
+    "translationId": 8733,
+    "from": "Level 07",
+    "note": "text already equal; approve only",
+    "approvalId": 10121
+  },
+  {
+    "stringId": "7607",
+    "resname": "StageName.100208",
+    "status": "ok",
+    "translationId": 8735,
+    "from": "Level 08",
+    "note": "text already equal; approve only",
+    "approvalId": 10123
+  },
+  {
+    "stringId": "7609",
+    "resname": "StageName.100209",
+    "status": "ok",
+    "translationId": 8737,
+    "from": "Level 09",
+    "note": "text already equal; approve only",
+    "approvalId": 10125
+  },
+  {
+    "stringId": "7611",
+    "resname": "StageName.100210",
+    "status": "ok",
+    "translationId": 8739,
+    "from": "Level 10",
+    "note": "text already equal; approve only",
+    "approvalId": 10127
+  },
+  {
+    "stringId": "7613",
+    "resname": "StageName.1003",
+    "status": "ok",
+    "translationId": 8741,
+    "from": "Special operations",
+    "approvalId": 10129
+  },
+  {
+    "stringId": "7615",
+    "resname": "StageName.1004",
+    "status": "ok",
+    "translationId": 8743,
+    "from": "First fighting",
+    "approvalId": 10131
+  },
+  {
+    "stringId": "7617",
+    "resname": "StageName.1005",
+    "status": "ok",
+    "translationId": 8745,
+    "from": "Crews",
+    "approvalId": 10133
+  },
+  {
+    "stringId": "7619",
+    "resname": "StageName.1006",
+    "status": "ok",
+    "translationId": 8747,
+    "from": "Combat Squad",
+    "note": "text already equal; approve only",
+    "approvalId": 10135
+  },
+  {
+    "stringId": "7621",
+    "resname": "StageName.1007",
+    "status": "ok",
+    "translationId": 8749,
+    "from": "Importance",
+    "approvalId": 10137
+  },
+  {
+    "stringId": "7623",
+    "resname": "StageName.1008",
+    "status": "ok",
+    "translationId": 8751,
+    "from": "Blade",
+    "approvalId": 10139
+  },
+  {
+    "stringId": "7625",
+    "resname": "StageName.1009",
+    "status": "ok",
+    "translationId": 8753,
+    "from": "Drift Teen",
+    "approvalId": 10141
+  },
+  {
+    "stringId": "7627",
+    "resname": "StageName.11",
+    "status": "ok",
+    "translationId": 8755,
+    "from": "Emergency I",
+    "note": "text already equal; approve only",
+    "approvalId": 10143
+  },
+  {
+    "stringId": "7629",
+    "resname": "StageName.12",
+    "status": "ok",
+    "translationId": 8757,
+    "from": "Emergency II",
+    "note": "text already equal; approve only",
+    "approvalId": 10145
+  },
+  {
+    "stringId": "7631",
+    "resname": "StageName.13",
+    "status": "ok",
+    "translationId": 8759,
+    "from": "Emergency III",
+    "note": "text already equal; approve only",
+    "approvalId": 10147
+  },
+  {
+    "stringId": "7633",
+    "resname": "StageName.14",
+    "status": "ok",
+    "translationId": 8761,
+    "from": "Birth",
+    "approvalId": 10149
+  },
+  {
+    "stringId": "7635",
+    "resname": "StageName.15",
+    "status": "ok",
+    "translationId": 8763,
+    "from": "Dead Battle I",
+    "approvalId": 10151
+  },
+  {
+    "stringId": "7637",
+    "resname": "StageName.16",
+    "status": "ok",
+    "translationId": 8765,
+    "from": "Death Battle II",
+    "approvalId": 10153
+  },
+  {
+    "stringId": "7639",
+    "resname": "StageName.17",
+    "status": "ok",
+    "translationId": 8767,
+    "from": "Dead III",
+    "approvalId": 10155
+  },
+  {
+    "stringId": "7641",
+    "resname": "StageName.18",
+    "status": "ok",
+    "translationId": 8769,
+    "from": "Brother",
+    "approvalId": 10157
+  },
+  {
+    "stringId": "7643",
+    "resname": "StageName.19",
+    "status": "ok",
+    "translationId": 8771,
+    "from": "Post-War Summary",
+    "approvalId": 10159
+  },
+  {
+    "stringId": "7645",
+    "resname": "StageName.2",
+    "status": "ok",
+    "translationId": 8773,
+    "from": "Leadership's direction",
+    "approvalId": 10161
+  },
+  {
+    "stringId": "7647",
+    "resname": "StageName.20",
+    "status": "ok",
+    "translationId": 8775,
+    "from": "and the future",
+    "approvalId": 10163
+  },
+  {
+    "stringId": "7649",
+    "resname": "StageName.2001",
+    "status": "ok",
+    "translationId": 8777,
+    "from": "New Members",
+    "approvalId": 10165
+  },
+  {
+    "stringId": "7651",
+    "resname": "StageName.2002",
+    "status": "ok",
+    "translationId": 8779,
+    "from": "Training",
+    "note": "text already equal; approve only",
+    "approvalId": 10167
+  },
+  {
+    "stringId": "7653",
+    "resname": "StageName.2003",
+    "status": "ok",
+    "translationId": 8781,
+    "from": "More training",
+    "approvalId": 10169
+  },
+  {
+    "stringId": "7655",
+    "resname": "StageName.2004",
+    "status": "ok",
+    "translationId": 8783,
+    "from": "Surprised Gift",
+    "approvalId": 10171
+  },
+  {
+    "stringId": "7657",
+    "resname": "StageName.2005",
+    "status": "ok",
+    "translationId": 8785,
+    "from": "Operational Training",
+    "approvalId": 10173
+  },
+  {
+    "stringId": "7659",
+    "resname": "StageName.2006",
+    "status": "ok",
+    "translationId": 8787,
+    "from": "Update Events",
+    "approvalId": 10175
+  },
+  {
+    "stringId": "7661",
+    "resname": "StageName.2007",
+    "status": "ok",
+    "translationId": 8789,
+    "from": "Deathmatch",
+    "note": "text already equal; approve only",
+    "approvalId": 10177
+  },
+  {
+    "stringId": "7663",
+    "resname": "StageName.2008",
+    "status": "ok",
+    "translationId": 8791,
+    "from": "Unexpected discovery",
+    "approvalId": 10179
+  },
+  {
+    "stringId": "7665",
+    "resname": "StageName.2009",
+    "status": "ok",
+    "translationId": 8793,
+    "from": "Successful opening",
+    "approvalId": 10181
+  },
+  {
+    "stringId": "7667",
+    "resname": "StageName.2010",
+    "status": "ok",
+    "translationId": 8795,
+    "from": "Snapshot",
+    "approvalId": 10183
+  },
+  {
+    "stringId": "7669",
+    "resname": "StageName.2011",
+    "status": "ok",
+    "translationId": 8797,
+    "from": "Sweep",
+    "approvalId": 10185
+  },
+  {
+    "stringId": "7671",
+    "resname": "StageName.2012",
+    "status": "ok",
+    "translationId": 8799,
+    "from": "Aggressor",
+    "approvalId": 10187
+  },
+  {
+    "stringId": "7673",
+    "resname": "StageName.2013",
+    "status": "ok",
+    "translationId": 8801,
+    "from": "Fraudster",
+    "note": "text already equal; approve only",
+    "approvalId": 10189
+  },
+  {
+    "stringId": "7675",
+    "resname": "StageName.2014",
+    "status": "ok",
+    "translationId": 8803,
+    "from": "True Test",
+    "approvalId": 10191
+  },
+  {
+    "stringId": "7677",
+    "resname": "StageName.21",
+    "status": "ok",
+    "translationId": 8805,
+    "from": "Outdated level name",
+    "approvalId": 10193
+  },
+  {
+    "stringId": "7679",
+    "resname": "StageName.22",
+    "status": "ok",
+    "translationId": 8807,
+    "from": "Outdated level name",
+    "approvalId": 10195
+  },
+  {
+    "stringId": "7681",
+    "resname": "StageName.23",
+    "status": "ok",
+    "translationId": 8809,
+    "from": "Outdated level name",
+    "approvalId": 10197
+  },
+  {
+    "stringId": "7683",
+    "resname": "StageName.24",
+    "status": "ok",
+    "translationId": 8811,
+    "from": "Outdated level name",
+    "approvalId": 10199
+  },
+  {
+    "stringId": "7685",
+    "resname": "StageName.25",
+    "status": "ok",
+    "translationId": 8813,
+    "from": "Outdated level name",
+    "approvalId": 10201
+  },
+  {
+    "stringId": "7687",
+    "resname": "StageName.26",
+    "status": "ok",
+    "translationId": 8815,
+    "from": "Outdated level name",
+    "approvalId": 10203
+  },
+  {
+    "stringId": "7689",
+    "resname": "StageName.27",
+    "status": "ok",
+    "translationId": 8817,
+    "from": "Outdated level name",
+    "approvalId": 10205
+  },
+  {
+    "stringId": "7691",
+    "resname": "StageName.28",
+    "status": "ok",
+    "translationId": 8819,
+    "from": "Outdated level name",
+    "approvalId": 10207
+  },
+  {
+    "stringId": "7693",
+    "resname": "StageName.29",
+    "status": "ok",
+    "translationId": 8821,
+    "from": "Outdated level name",
+    "approvalId": 10209
+  },
+  {
+    "stringId": "7695",
+    "resname": "StageName.3",
+    "status": "ok",
+    "translationId": 8823,
+    "from": "Assassins",
+    "approvalId": 10211
+  },
+  {
+    "stringId": "7697",
+    "resname": "StageName.30",
+    "status": "ok",
+    "translationId": 8825,
+    "from": "Outdated level name",
+    "approvalId": 10213
+  },
+  {
+    "stringId": "7699",
+    "resname": "StageName.3001",
+    "status": "ok",
+    "translationId": 8827,
+    "from": "Dark Surge",
+    "approvalId": 10215
+  },
+  {
+    "stringId": "7701",
+    "resname": "StageName.3002",
+    "status": "ok",
+    "translationId": 8829,
+    "from": "Station",
+    "approvalId": 10217
+  },
+  {
+    "stringId": "7703",
+    "resname": "StageName.3003",
+    "status": "ok",
+    "translationId": 8831,
+    "from": "Shrimp Crab",
+    "approvalId": 10219
+  },
+  {
+    "stringId": "7705",
+    "resname": "StageName.3004",
+    "status": "ok",
+    "translationId": 8833,
+    "from": "Sweep",
+    "approvalId": 10221
+  },
+  {
+    "stringId": "7707",
+    "resname": "StageName.3005",
+    "status": "ok",
+    "translationId": 8835,
+    "from": "Incoming",
+    "approvalId": 10223
+  },
+  {
+    "stringId": "7709",
+    "resname": "StageName.3006",
+    "status": "ok",
+    "translationId": 8837,
+    "from": "Street Funk",
+    "approvalId": 10225
+  },
+  {
+    "stringId": "7711",
+    "resname": "StageName.3007",
+    "status": "ok",
+    "translationId": 8839,
+    "from": "Widowhood",
+    "approvalId": 10227
+  },
+  {
+    "stringId": "7713",
+    "resname": "StageName.3008",
+    "status": "ok",
+    "translationId": 8841,
+    "from": "Evil Stopping",
+    "approvalId": 10229
+  },
+  {
+    "stringId": "7715",
+    "resname": "StageName.3009",
+    "status": "ok",
+    "translationId": 8843,
+    "from": "The Royal Palace",
+    "approvalId": 10231
+  },
+  {
+    "stringId": "7717",
+    "resname": "StageName.3010",
+    "status": "ok",
+    "translationId": 8845,
+    "from": "Paradigm",
+    "approvalId": 10233
+  },
+  {
+    "stringId": "7719",
+    "resname": "StageName.3011",
+    "status": "ok",
+    "translationId": 8847,
+    "from": "Matrix",
+    "approvalId": 10235
+  },
+  {
+    "stringId": "7721",
+    "resname": "StageName.3012",
+    "status": "ok",
+    "translationId": 8849,
+    "from": "Blood night Dark",
+    "approvalId": 10237
+  },
+  {
+    "stringId": "7723",
+    "resname": "StageName.3013",
+    "status": "ok",
+    "translationId": 8851,
+    "from": "Abductions",
+    "approvalId": 10239
+  },
+  {
+    "stringId": "7725",
+    "resname": "StageName.3014",
+    "status": "ok",
+    "translationId": 8853,
+    "from": "Hate",
+    "approvalId": 10241
+  },
+  {
+    "stringId": "7727",
+    "resname": "StageName.3015",
+    "status": "ok",
+    "translationId": 8855,
+    "from": "“Crime”",
+    "approvalId": 10243
+  },
+  {
+    "stringId": "7729",
+    "resname": "StageName.3016",
+    "status": "ok",
+    "translationId": 8857,
+    "from": "Cases",
+    "approvalId": 10245
+  },
+  {
+    "stringId": "7731",
+    "resname": "StageName.3017",
+    "status": "ok",
+    "translationId": 8859,
+    "from": "Tracks",
+    "approvalId": 10247
+  },
+  {
+    "stringId": "7733",
+    "resname": "StageName.4",
+    "status": "ok",
+    "translationId": 8861,
+    "from": "Discrepancies",
+    "approvalId": 10249
+  },
+  {
+    "stringId": "7735",
+    "resname": "StageName.4001",
+    "status": "ok",
+    "translationId": 8863,
+    "from": "Goss",
+    "approvalId": 10251
+  },
+  {
+    "stringId": "7737",
+    "resname": "StageName.4002",
+    "status": "ok",
+    "translationId": 8865,
+    "from": "Leadership's direction",
+    "approvalId": 10253
+  },
+  {
+    "stringId": "7739",
+    "resname": "StageName.4003",
+    "status": "ok",
+    "translationId": 8867,
+    "from": "Assassins",
+    "approvalId": 10255
+  },
+  {
+    "stringId": "7741",
+    "resname": "StageName.4004",
+    "status": "ok",
+    "translationId": 8869,
+    "from": "Discrepancies",
+    "approvalId": 10257
+  },
+  {
+    "stringId": "7743",
+    "resname": "StageName.4005",
+    "status": "ok",
+    "translationId": 8871,
+    "from": "Crews",
+    "approvalId": 10259
+  },
+  {
+    "stringId": "7745",
+    "resname": "StageName.4006",
+    "status": "ok",
+    "translationId": 8873,
+    "from": "Teen",
+    "approvalId": 10261
+  },
+  {
+    "stringId": "7747",
+    "resname": "StageName.4007",
+    "status": "ok",
+    "translationId": 8875,
+    "from": "Training I",
+    "note": "text already equal; approve only",
+    "approvalId": 10263
+  },
+  {
+    "stringId": "7749",
+    "resname": "StageName.4008",
+    "status": "ok",
+    "translationId": 8877,
+    "from": "Training II",
+    "note": "text already equal; approve only",
+    "approvalId": 10265
+  },
+  {
+    "stringId": "7751",
+    "resname": "StageName.4009",
+    "status": "ok",
+    "translationId": 8879,
+    "from": "Training III",
+    "note": "text already equal; approve only",
+    "approvalId": 10267
+  },
+  {
+    "stringId": "7753",
+    "resname": "StageName.4010",
+    "status": "ok",
+    "translationId": 8881,
+    "from": "Unexpected guests",
+    "approvalId": 10269
+  },
+  {
+    "stringId": "7755",
+    "resname": "StageName.4011",
+    "status": "ok",
+    "translationId": 8883,
+    "from": "Emergency I",
+    "note": "text already equal; approve only",
+    "approvalId": 10271
+  },
+  {
+    "stringId": "7757",
+    "resname": "StageName.4012",
+    "status": "ok",
+    "translationId": 8885,
+    "from": "Emergency II",
+    "note": "text already equal; approve only",
+    "approvalId": 10273
+  },
+  {
+    "stringId": "7759",
+    "resname": "StageName.4013",
+    "status": "ok",
+    "translationId": 8887,
+    "from": "Emergency III",
+    "note": "text already equal; approve only",
+    "approvalId": 10275
+  },
+  {
+    "stringId": "7761",
+    "resname": "StageName.4014",
+    "status": "ok",
+    "translationId": 8889,
+    "from": "Birth",
+    "approvalId": 10277
+  },
+  {
+    "stringId": "7763",
+    "resname": "StageName.4015",
+    "status": "ok",
+    "translationId": 8891,
+    "from": "Dead Battle I",
+    "approvalId": 10279
+  },
+  {
+    "stringId": "7765",
+    "resname": "StageName.4016",
+    "status": "ok",
+    "translationId": 8893,
+    "from": "Death Battle II",
+    "approvalId": 10281
+  },
+  {
+    "stringId": "7767",
+    "resname": "StageName.4017",
+    "status": "ok",
+    "translationId": 8895,
+    "from": "Dead III",
+    "approvalId": 10283
+  },
+  {
+    "stringId": "7769",
+    "resname": "StageName.4018",
+    "status": "ok",
+    "translationId": 8897,
+    "from": "Brother",
+    "approvalId": 10285
+  },
+  {
+    "stringId": "7771",
+    "resname": "StageName.4019",
+    "status": "ok",
+    "translationId": 8899,
+    "from": "Post-War Summary",
+    "approvalId": 10287
+  },
+  {
+    "stringId": "7773",
+    "resname": "StageName.4020",
+    "status": "ok",
+    "translationId": 8901,
+    "from": "and the future",
+    "approvalId": 10289
+  },
+  {
+    "stringId": "7775",
+    "resname": "StageName.4021",
+    "status": "ok",
+    "translationId": 8903,
+    "from": "and the future",
+    "approvalId": 10291
+  },
+  {
+    "stringId": "7777",
+    "resname": "StageName.5",
+    "status": "ok",
+    "translationId": 8905,
+    "from": "Crews",
+    "approvalId": 10293
+  },
+  {
+    "stringId": "7779",
+    "resname": "StageName.6",
+    "status": "ok",
+    "translationId": 8907,
+    "from": "Teen",
+    "approvalId": 10295
+  },
+  {
+    "stringId": "7781",
+    "resname": "StageName.7",
+    "status": "ok",
+    "translationId": 8909,
+    "from": "Training I",
+    "note": "text already equal; approve only",
+    "approvalId": 10297
+  },
+  {
+    "stringId": "7783",
+    "resname": "StageName.8",
+    "status": "ok",
+    "translationId": 8911,
+    "from": "Training II",
+    "note": "text already equal; approve only",
+    "approvalId": 10299
+  },
+  {
+    "stringId": "7785",
+    "resname": "StageName.9",
+    "status": "ok",
+    "translationId": 8913,
+    "from": "Training III",
+    "note": "text already equal; approve only",
+    "approvalId": 10301
+  },
+  {
+    "stringId": "7787",
+    "resname": "StageName.99001",
+    "status": "ok",
+    "translationId": 8915,
+    "from": "Emergency I",
+    "note": "text already equal; approve only",
+    "approvalId": 10303
+  },
+  {
+    "stringId": "7343",
+    "resname": "StageDes.1",
+    "status": "ok",
+    "translationId": 8473,
+    "from": "The sea waves are flooded and the journey starts at the beginning.",
+    "approvalId": 9861
+  },
+  {
+    "stringId": "7345",
+    "resname": "StageDes.10",
+    "status": "ok",
+    "translationId": 8475,
+    "from": "familiar faces, stranger positions, the purpose of the originator is……",
+    "approvalId": 9863
+  },
+  {
+    "stringId": "7347",
+    "resname": "StageDes.1001",
+    "status": "ok",
+    "translationId": 8477,
+    "from": "The future of the world leader……is me?",
+    "approvalId": 9865
+  },
+  {
+    "stringId": "7349",
+    "resname": "StageDes.100101",
+    "status": "ok",
+    "translationId": 8479,
+    "from": "First point of the abyss shallow layer. (position)",
+    "approvalId": 9867
+  },
+  {
+    "stringId": "7351",
+    "resname": "StageDes.100102",
+    "status": "ok",
+    "translationId": 8481,
+    "from": "The second point of the abyssal shallow layer. (position)",
+    "approvalId": 9869
+  },
+  {
+    "stringId": "7353",
+    "resname": "StageDes.100103",
+    "status": "ok",
+    "translationId": 8483,
+    "from": "The third edge of the abyss. (Place)",
+    "approvalId": 9871
+  },
+  {
+    "stringId": "7355",
+    "resname": "StageDes.100104",
+    "status": "ok",
+    "translationId": 8485,
+    "from": "The fourth edge of the abyss shallow layer. (position)",
+    "approvalId": 9873
+  },
+  {
+    "stringId": "7357",
+    "resname": "StageDes.100105",
+    "status": "ok",
+    "translationId": 8487,
+    "from": "The fifth edge of the abyssal shallow layer. (position)",
+    "approvalId": 9875
+  },
+  {
+    "stringId": "7359",
+    "resname": "StageDes.100106",
+    "status": "ok",
+    "translationId": 8489,
+    "from": "The sixth point in the abyssal layer. (position)",
+    "approvalId": 9877
+  },
+  {
+    "stringId": "7361",
+    "resname": "StageDes.100107",
+    "status": "ok",
+    "translationId": 8491,
+    "from": "The seventh point in the abyss. (place)",
+    "approvalId": 9879
+  },
+  {
+    "stringId": "7363",
+    "resname": "StageDes.100108",
+    "status": "ok",
+    "translationId": 8493,
+    "from": "The eighth gate in the abyssal layer. (position)",
+    "approvalId": 9881
+  },
+  {
+    "stringId": "7365",
+    "resname": "StageDes.100109",
+    "status": "ok",
+    "translationId": 8495,
+    "from": "The ninth point in the abyss. (position)",
+    "approvalId": 9883
+  },
+  {
+    "stringId": "7367",
+    "resname": "StageDes.100110",
+    "status": "ok",
+    "translationId": 8497,
+    "from": "The last edge of the abyss shallow layer. (position)",
+    "approvalId": 9885
+  },
+  {
+    "stringId": "7369",
+    "resname": "StageDes.1002",
+    "status": "ok",
+    "translationId": 8499,
+    "from": "The monster that strikes humanity without distinction has been the first ever since the reconstruction of the disaster to break the line of defence of humanity.",
+    "approvalId": 9887
+  },
+  {
+    "stringId": "7371",
+    "resname": "StageDes.100201",
+    "status": "ok",
+    "translationId": 8501,
+    "from": "First point at the depth of the pulse deep. (place)",
+    "approvalId": 9889
+  },
+  {
+    "stringId": "7373",
+    "resname": "StageDes.100202",
+    "status": "ok",
+    "translationId": 8503,
+    "from": "Second point at the depth of the pulse. (position)",
+    "approvalId": 9891
+  },
+  {
+    "stringId": "7375",
+    "resname": "StageDes.100203",
+    "status": "ok",
+    "translationId": 8505,
+    "from": "The third point at the depth of the pulse. (Place)",
+    "approvalId": 9893
+  },
+  {
+    "stringId": "7377",
+    "resname": "StageDes.100204",
+    "status": "ok",
+    "translationId": 8507,
+    "from": "(position)",
+    "approvalId": 9895
+  },
+  {
+    "stringId": "7379",
+    "resname": "StageDes.100205",
+    "status": "ok",
+    "translationId": 8509,
+    "from": "Fifth point at the depth of the pulse. (position)",
+    "approvalId": 9897
+  },
+  {
+    "stringId": "7381",
+    "resname": "StageDes.100206",
+    "status": "ok",
+    "translationId": 8511,
+    "from": "(position) at the sixth point at the depth of the pulse.",
+    "approvalId": 9899
+  },
+  {
+    "stringId": "7383",
+    "resname": "StageDes.100207",
+    "status": "ok",
+    "translationId": 8513,
+    "from": "The seventh point at the depth of the pulse. (Place)",
+    "approvalId": 9901
+  },
+  {
+    "stringId": "7385",
+    "resname": "StageDes.100208",
+    "status": "ok",
+    "translationId": 8515,
+    "from": "(position)",
+    "approvalId": 9903
+  },
+  {
+    "stringId": "7387",
+    "resname": "StageDes.100209",
+    "status": "ok",
+    "translationId": 8517,
+    "from": "The ninth point at the depth of the pulse. (position)",
+    "approvalId": 9905
+  },
+  {
+    "stringId": "7389",
+    "resname": "StageDes.100210",
+    "status": "ok",
+    "translationId": 8519,
+    "from": "The last point at the depth of the pulse. (Place)",
+    "approvalId": 9907
+  },
+  {
+    "stringId": "7391",
+    "resname": "StageDes.1003",
+    "status": "ok",
+    "translationId": 8521,
+    "from": "A new crisis emerged, the new task is “Special temporary operations”.",
+    "approvalId": 9909
+  },
+  {
+    "stringId": "7393",
+    "resname": "StageDes.1004",
+    "status": "ok",
+    "translationId": 8523,
+    "from": "The first battle that took place after the Western Sievers is bound to win.",
+    "approvalId": 9911
+  },
+  {
+    "stringId": "7395",
+    "resname": "StageDes.1005",
+    "status": "ok",
+    "translationId": 8525,
+    "from": "First meeting with crews, everybody, special……",
+    "approvalId": 9913
+  },
+  {
+    "stringId": "7397",
+    "resname": "StageDes.1006",
+    "status": "ok",
+    "translationId": 8527,
+    "from": "New encounters, new partners, new stories.",
+    "note": "text already equal; approve only",
+    "approvalId": 9915
+  },
+  {
+    "stringId": "7399",
+    "resname": "StageDes.1007",
+    "status": "ok",
+    "translationId": 8529,
+    "from": "The work of the Sisyphus is of great importance.",
+    "approvalId": 9917
+  },
+  {
+    "stringId": "7401",
+    "resname": "StageDes.1008",
+    "status": "ok",
+    "translationId": 8531,
+    "from": "There is a great war with humanity, with calamity.",
+    "approvalId": 9919
+  },
+  {
+    "stringId": "7403",
+    "resname": "StageDes.1009",
+    "status": "ok",
+    "translationId": 8533,
+    "from": "Young people who are stranger and familiar with them are……",
+    "approvalId": 9921
+  },
+  {
+    "stringId": "7405",
+    "resname": "StageDes.11",
+    "status": "ok",
+    "translationId": 8535,
+    "from": "Emergency, all-out warfare, target no casualty!",
+    "approvalId": 9923
+  },
+  {
+    "stringId": "7407",
+    "resname": "StageDes.12",
+    "status": "ok",
+    "translationId": 8537,
+    "from": "The emergency plan has been launched, with full personnel in place and orderly operations.",
+    "approvalId": 9925
+  },
+  {
+    "stringId": "7409",
+    "resname": "StageDes.13",
+    "status": "ok",
+    "translationId": 8539,
+    "from": "Be careful and remain vigilant.",
+    "approvalId": 9927
+  },
+  {
+    "stringId": "7411",
+    "resname": "StageDes.14",
+    "status": "ok",
+    "translationId": 8541,
+    "from": "Another invader,……",
+    "approvalId": 9929
+  },
+  {
+    "stringId": "7413",
+    "resname": "StageDes.15",
+    "status": "ok",
+    "translationId": 8543,
+    "from": "Troubleshooter should not be light.",
+    "approvalId": 9931
+  },
+  {
+    "stringId": "7415",
+    "resname": "StageDes.16",
+    "status": "ok",
+    "translationId": 8545,
+    "from": "Make every effort to fight and ensure one's own security.",
+    "approvalId": 9933
+  },
+  {
+    "stringId": "7417",
+    "resname": "StageDes.17",
+    "status": "ok",
+    "translationId": 8547,
+    "from": "The victory belongs to the Sivers.",
+    "approvalId": 9935
+  },
+  {
+    "stringId": "7419",
+    "resname": "StageDes.18",
+    "status": "ok",
+    "translationId": 8549,
+    "from": "A warm memory.",
+    "note": "text already equal; approve only",
+    "approvalId": 9937
+  },
+  {
+    "stringId": "7421",
+    "resname": "StageDes.19",
+    "status": "ok",
+    "translationId": 8551,
+    "from": "Without victory or defeat, look to the future.",
+    "approvalId": 9939
+  },
+  {
+    "stringId": "7423",
+    "resname": "StageDes.2",
+    "status": "ok",
+    "translationId": 8553,
+    "from": "You have to find a direction that belongs to yourself, and you have no way forward.",
+    "approvalId": 9941
+  },
+  {
+    "stringId": "7425",
+    "resname": "StageDes.20",
+    "status": "ok",
+    "translationId": 8555,
+    "from": "This joy picture is unbearable and looks forward to the future……",
+    "approvalId": 9943
+  },
+  {
+    "stringId": "7427",
+    "resname": "StageDes.2001",
+    "status": "ok",
+    "translationId": 8557,
+    "from": "The addition of new members has injected a more active blood into the Sivers.",
+    "approvalId": 9945
+  },
+  {
+    "stringId": "7429",
+    "resname": "StageDes.2002",
+    "status": "ok",
+    "translationId": 8559,
+    "from": "For training, every drop of sweat makes sense.",
+    "approvalId": 9947
+  },
+  {
+    "stringId": "7431",
+    "resname": "StageDes.2003",
+    "status": "ok",
+    "translationId": 8561,
+    "from": "The last point of final devil’s training is victory.",
+    "approvalId": 9949
+  },
+  {
+    "stringId": "7433",
+    "resname": "StageDes.2004",
+    "status": "ok",
+    "translationId": 8563,
+    "from": "Gift of gifts is a way of expressing gratitude and love.",
+    "approvalId": 9951
+  },
+  {
+    "stringId": "7435",
+    "resname": "StageDes.2005",
+    "status": "ok",
+    "translationId": 8565,
+    "from": "Combat every day for the Siphus to enjoy tranquillity.",
+    "approvalId": 9953
+  },
+  {
+    "stringId": "7437",
+    "resname": "StageDes.2006",
+    "status": "ok",
+    "translationId": 8567,
+    "from": "Emergency, all-out warfare, target no casualty!",
+    "approvalId": 9955
+  },
+  {
+    "stringId": "7439",
+    "resname": "StageDes.2007",
+    "status": "ok",
+    "translationId": 8569,
+    "from": "The emergency plan has been launched, with full personnel in place and orderly operations.",
+    "approvalId": 9957
+  },
+  {
+    "stringId": "7443",
+    "resname": "StageDes.2009",
+    "status": "ok",
+    "translationId": 8571,
+    "from": "The scourge of a natural disaster has not been eradicated.",
+    "approvalId": 9959
+  },
+  {
+    "stringId": "7445",
+    "resname": "StageDes.2010",
+    "status": "ok",
+    "translationId": 8573,
+    "from": "Be careful and remain vigilant.",
+    "approvalId": 9961
+  },
+  {
+    "stringId": "7447",
+    "resname": "StageDes.2011",
+    "status": "ok",
+    "translationId": 8575,
+    "from": "Do not entangle the enemy, speed up!",
+    "approvalId": 9963
+  },
+  {
+    "stringId": "7449",
+    "resname": "StageDes.2012",
+    "status": "ok",
+    "translationId": 8577,
+    "from": "A somewhat obfuscated invaders……their purpose is?",
+    "approvalId": 9965
+  },
+  {
+    "stringId": "7451",
+    "resname": "StageDes.2013",
+    "status": "ok",
+    "translationId": 8579,
+    "from": "Too good to cheat……",
+    "approvalId": 9967
+  },
+  {
+    "stringId": "7453",
+    "resname": "StageDes.2014",
+    "status": "ok",
+    "translationId": 8581,
+    "from": "The real test of the pilot has just begun.",
+    "approvalId": 9969
+  },
+  {
+    "stringId": "7455",
+    "resname": "StageDes.21",
+    "status": "ok",
+    "translationId": 8583,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9971
+  },
+  {
+    "stringId": "7457",
+    "resname": "StageDes.22",
+    "status": "ok",
+    "translationId": 8585,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9973
+  },
+  {
+    "stringId": "7459",
+    "resname": "StageDes.23",
+    "status": "ok",
+    "translationId": 8587,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9975
+  },
+  {
+    "stringId": "7461",
+    "resname": "StageDes.24",
+    "status": "ok",
+    "translationId": 8589,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9977
+  },
+  {
+    "stringId": "7463",
+    "resname": "StageDes.25",
+    "status": "ok",
+    "translationId": 8591,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9979
+  },
+  {
+    "stringId": "7465",
+    "resname": "StageDes.26",
+    "status": "ok",
+    "translationId": 8593,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9981
+  },
+  {
+    "stringId": "7467",
+    "resname": "StageDes.27",
+    "status": "ok",
+    "translationId": 8595,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9983
+  },
+  {
+    "stringId": "7469",
+    "resname": "StageDes.28",
+    "status": "ok",
+    "translationId": 8597,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9985
+  },
+  {
+    "stringId": "7471",
+    "resname": "StageDes.29",
+    "status": "ok",
+    "translationId": 8599,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9987
+  },
+  {
+    "stringId": "7473",
+    "resname": "StageDes.3",
+    "status": "ok",
+    "translationId": 8601,
+    "from": "As the pilot of the Sisyphus, the most important is the power of will, except for intellectual and physical energy.",
+    "approvalId": 9989
+  },
+  {
+    "stringId": "7475",
+    "resname": "StageDes.30",
+    "status": "ok",
+    "translationId": 8603,
+    "from": "Outdated level description",
+    "note": "text already equal; approve only",
+    "approvalId": 9991
+  },
+  {
+    "stringId": "7477",
+    "resname": "StageDes.3001",
+    "status": "ok",
+    "translationId": 8605,
+    "from": "The trip to Victoria has not yet begun, and the tides have started to float.",
+    "approvalId": 9993
+  },
+  {
+    "stringId": "7479",
+    "resname": "StageDes.3002",
+    "status": "ok",
+    "translationId": 8607,
+    "from": "Preparations are required before arriving at the destination.",
+    "approvalId": 9995
+  },
+  {
+    "stringId": "7481",
+    "resname": "StageDes.3003",
+    "status": "ok",
+    "translationId": 8609,
+    "from": "For the current pilot, the scourge at sea is just the shrimp crab that is going to be?",
+    "approvalId": 9997
+  },
+  {
+    "stringId": "7483",
+    "resname": "StageDes.3004",
+    "status": "ok",
+    "translationId": 8611,
+    "from": "Finished and the itinerary officially started.",
+    "approvalId": 9999
+  },
+  {
+    "stringId": "7485",
+    "resname": "StageDes.3005",
+    "status": "ok",
+    "translationId": 8613,
+    "from": "From first to Victoria, the difference between here and the Nova Empire seems to be more than imagined.",
+    "approvalId": 10001
+  },
+  {
+    "stringId": "7487",
+    "resname": "StageDes.3006",
+    "status": "ok",
+    "translationId": 8615,
+    "from": "The road is unparalleled and helps with it.",
+    "approvalId": 10003
+  },
+  {
+    "stringId": "7489",
+    "resname": "StageDes.3007",
+    "status": "ok",
+    "translationId": 8617,
+    "from": "Even the murderous mafia is not in a position to triumph.",
+    "approvalId": 10005
+  },
+  {
+    "stringId": "7491",
+    "resname": "StageDes.3008",
+    "status": "ok",
+    "translationId": 8619,
+    "from": "The victory will be decided immediately.",
+    "approvalId": 10007
+  },
+  {
+    "stringId": "7493",
+    "resname": "StageDes.3009",
+    "status": "ok",
+    "translationId": 8621,
+    "from": "Strictly arrived at the Palace but the development of things was a little more than a man……",
+    "approvalId": 10009
+  },
+  {
+    "stringId": "7495",
+    "resname": "StageDes.3010",
+    "status": "ok",
+    "translationId": 8623,
+    "from": "Not only is it difficult to eat in the palace, but people have a little guy with……",
+    "approvalId": 10011
+  },
+  {
+    "stringId": "7497",
+    "resname": "StageDes.3011",
+    "status": "ok",
+    "translationId": 8625,
+    "from": "This maxi……is not strong.",
+    "approvalId": 10013
+  },
+  {
+    "stringId": "7499",
+    "resname": "StageDes.3012",
+    "status": "ok",
+    "translationId": 8627,
+    "from": "Confronting the real power of magic.",
+    "approvalId": 10015
+  },
+  {
+    "stringId": "7501",
+    "resname": "StageDes.3013",
+    "status": "ok",
+    "translationId": 8629,
+    "from": "Kidnapping, usually the beginning of a story.",
+    "approvalId": 10017
+  },
+  {
+    "stringId": "7503",
+    "resname": "StageDes.3014",
+    "status": "ok",
+    "translationId": 8631,
+    "from": "The battle is not easy in the face of unexplained hatred.",
+    "approvalId": 10019
+  },
+  {
+    "stringId": "7505",
+    "resname": "StageDes.3015",
+    "status": "ok",
+    "translationId": 8633,
+    "from": "The “crime” of the Lancaster family, if true, is a staggering gravity.",
+    "approvalId": 10021
+  },
+  {
+    "stringId": "7507",
+    "resname": "StageDes.3016",
+    "status": "ok",
+    "translationId": 8635,
+    "from": "The truth about the killings has begun.",
+    "approvalId": 10023
+  },
+  {
+    "stringId": "7509",
+    "resname": "StageDes.3017",
+    "status": "ok",
+    "translationId": 8637,
+    "from": "Tracing the prisoner from the deceased.",
+    "approvalId": 10025
+  },
+  {
+    "stringId": "7511",
+    "resname": "StageDes.4",
+    "status": "ok",
+    "translationId": 8639,
+    "from": "The more important it is, the easier it is to get out.",
+    "approvalId": 10027
+  },
+  {
+    "stringId": "7513",
+    "resname": "StageDes.4001",
+    "status": "ok",
+    "translationId": 8641,
+    "from": "As the pilot of the Sisyphus, the most important is the power of will, except for intellectual and physical energy.",
+    "approvalId": 10029
+  },
+  {
+    "stringId": "7515",
+    "resname": "StageDes.4002",
+    "status": "ok",
+    "translationId": 8643,
+    "from": "The more important it is, the easier it is to get out.",
+    "approvalId": 10031
+  },
+  {
+    "stringId": "7517",
+    "resname": "StageDes.4003",
+    "status": "ok",
+    "translationId": 8645,
+    "from": "The crewmen of the Sisyphus are stripped of their skills.",
+    "approvalId": 10033
+  },
+  {
+    "stringId": "7519",
+    "resname": "StageDes.4004",
+    "status": "ok",
+    "translationId": 8647,
+    "from": "New encounters, new partners, new stories.",
+    "note": "text already equal; approve only",
+    "approvalId": 10035
+  },
+  {
+    "stringId": "7521",
+    "resname": "StageDes.4005",
+    "status": "ok",
+    "translationId": 8649,
+    "from": "For training, every drop of sweat makes sense.",
+    "approvalId": 10037
+  },
+  {
+    "stringId": "7523",
+    "resname": "StageDes.4006",
+    "status": "ok",
+    "translationId": 8651,
+    "from": "Combat every day for the Siphus to enjoy tranquillity.",
+    "approvalId": 10039
+  },
+  {
+    "stringId": "7525",
+    "resname": "StageDes.4007",
+    "status": "ok",
+    "translationId": 8653,
+    "from": "The last point of final devil’s training is victory.",
+    "approvalId": 10041
+  },
+  {
+    "stringId": "7527",
+    "resname": "StageDes.4008",
+    "status": "ok",
+    "translationId": 8655,
+    "from": "Emergency, all-out warfare, target no casualty!",
+    "approvalId": 10043
+  },
+  {
+    "stringId": "7529",
+    "resname": "StageDes.4009",
+    "status": "ok",
+    "translationId": 8657,
+    "from": "The emergency plan has been launched, with full personnel in place and orderly operations.",
+    "approvalId": 10045
+  },
+  {
+    "stringId": "7531",
+    "resname": "StageDes.4010",
+    "status": "ok",
+    "translationId": 8659,
+    "from": "Be careful and remain vigilant.",
+    "approvalId": 10047
+  },
+  {
+    "stringId": "7533",
+    "resname": "StageDes.4011",
+    "status": "ok",
+    "translationId": 8661,
+    "from": "Another invader,……",
+    "approvalId": 10049
+  },
+  {
+    "stringId": "7535",
+    "resname": "StageDes.4012",
+    "status": "ok",
+    "translationId": 8663,
+    "from": "Troubleshooter should not be light.",
+    "approvalId": 10051
+  },
+  {
+    "stringId": "7537",
+    "resname": "StageDes.4013",
+    "status": "ok",
+    "translationId": 8665,
+    "from": "Make every effort to fight and ensure one's own security.",
+    "approvalId": 10053
+  },
+  {
+    "stringId": "7539",
+    "resname": "StageDes.4014",
+    "status": "ok",
+    "translationId": 8667,
+    "from": "The victory belongs to the Sivers.",
+    "approvalId": 10055
+  },
+  {
+    "stringId": "7541",
+    "resname": "StageDes.4015",
+    "status": "ok",
+    "translationId": 8669,
+    "from": "A warm memory.",
+    "note": "text already equal; approve only",
+    "approvalId": 10057
+  },
+  {
+    "stringId": "7543",
+    "resname": "StageDes.4016",
+    "status": "ok",
+    "translationId": 8671,
+    "from": "Without victory or defeat, look to the future.",
+    "approvalId": 10059
+  },
+  {
+    "stringId": "7545",
+    "resname": "StageDes.4017",
+    "status": "ok",
+    "translationId": 8673,
+    "from": "This joy picture is unbearable and looks forward to the future……",
+    "approvalId": 10061
+  },
+  {
+    "stringId": "7547",
+    "resname": "StageDes.4018",
+    "status": "ok",
+    "translationId": 8675,
+    "from": "A warm memory.",
+    "note": "text already equal; approve only",
+    "approvalId": 10063
+  },
+  {
+    "stringId": "7549",
+    "resname": "StageDes.4019",
+    "status": "ok",
+    "translationId": 8677,
+    "from": "Without victory or defeat, look to the future.",
+    "approvalId": 10065
+  },
+  {
+    "stringId": "7551",
+    "resname": "StageDes.4020",
+    "status": "ok",
+    "translationId": 8679,
+    "from": "This joy picture is unbearable and looks forward to the future……",
+    "approvalId": 10067
+  },
+  {
+    "stringId": "7553",
+    "resname": "StageDes.4021",
+    "status": "ok",
+    "translationId": 8681,
+    "from": "This joy picture is unbearable and looks forward to the future……",
+    "approvalId": 10069
+  },
+  {
+    "stringId": "7555",
+    "resname": "StageDes.5",
+    "status": "ok",
+    "translationId": 8683,
+    "from": "The crewmen of the Sisyphus are stripped of their skills.",
+    "approvalId": 10071
+  },
+  {
+    "stringId": "7557",
+    "resname": "StageDes.6",
+    "status": "ok",
+    "translationId": 8685,
+    "from": "New encounters, new partners, new stories.",
+    "note": "text already equal; approve only",
+    "approvalId": 10073
+  },
+  {
+    "stringId": "7559",
+    "resname": "StageDes.7",
+    "status": "ok",
+    "translationId": 8687,
+    "from": "For training, every drop of sweat makes sense.",
+    "approvalId": 10075
+  },
+  {
+    "stringId": "7561",
+    "resname": "StageDes.8",
+    "status": "ok",
+    "translationId": 8689,
+    "from": "Combat every day for the Siphus to enjoy tranquillity.",
+    "approvalId": 10077
+  },
+  {
+    "stringId": "7563",
+    "resname": "StageDes.9",
+    "status": "ok",
+    "translationId": 8691,
+    "from": "The last point of final devil’s training is victory.",
+    "approvalId": 10079
+  },
+  {
+    "stringId": "5083",
+    "resname": "Material.220002",
+    "status": "ok",
+    "translationId": 6235,
+    "from": "Armor polliner",
+    "approvalId": 7623
+  },
+  {
+    "stringId": "5085",
+    "resname": "Material.220003",
+    "status": "ok",
+    "translationId": 6237,
+    "from": "Refining Stalt Iron",
+    "approvalId": 7625
+  },
+  {
+    "stringId": "5087",
+    "resname": "Material.220004",
+    "status": "ok",
+    "translationId": 6239,
+    "from": "Advanced Steady Stamp",
+    "approvalId": 7627
+  },
+  {
+    "stringId": "5089",
+    "resname": "Material.220005",
+    "status": "ok",
+    "translationId": 6241,
+    "from": "Rare Bronze Leak",
+    "approvalId": 7629
+  },
+  {
+    "stringId": "5091",
+    "resname": "Material.220006",
+    "status": "ok",
+    "translationId": 6243,
+    "from": "Residues of permanent barriers",
+    "approvalId": 7631
+  },
+  {
+    "stringId": "5093",
+    "resname": "Material.220007",
+    "status": "ok",
+    "translationId": 6245,
+    "from": "Primary edged stamp",
+    "approvalId": 7633
+  },
+  {
+    "stringId": "5095",
+    "resname": "Material.220008",
+    "status": "ok",
+    "translationId": 6247,
+    "from": "Razor Fragment",
+    "approvalId": 7635
+  },
+  {
+    "stringId": "5097",
+    "resname": "Material.220009",
+    "status": "ok",
+    "translationId": 6249,
+    "from": "Pure element leftovers",
+    "approvalId": 7637
+  },
+  {
+    "stringId": "5099",
+    "resname": "Material.220010",
+    "status": "ok",
+    "translationId": 6251,
+    "from": "Advanced edged stamps",
+    "approvalId": 7639
+  },
+  {
+    "stringId": "5101",
+    "resname": "Material.220011",
+    "status": "ok",
+    "translationId": 6253,
+    "from": "Reload Supplies",
+    "approvalId": 7641
+  },
+  {
+    "stringId": "5103",
+    "resname": "Material.220012",
+    "status": "ok",
+    "translationId": 6255,
+    "from": "The Shadow of Unorchestrated Shadow",
+    "approvalId": 7643
+  },
+  {
+    "stringId": "5105",
+    "resname": "Material.220013",
+    "status": "ok",
+    "translationId": 6257,
+    "from": "Primary assistance chapter",
+    "approvalId": 7645
+  },
+  {
+    "stringId": "5107",
+    "resname": "Material.220014",
+    "status": "ok",
+    "translationId": 6259,
+    "from": "Ryodus Skill",
+    "approvalId": 7647
+  },
+  {
+    "stringId": "5109",
+    "resname": "Material.220015",
+    "status": "ok",
+    "translationId": 6261,
+    "from": "Redemptor Tear",
+    "approvalId": 7649
+  },
+  {
+    "stringId": "5111",
+    "resname": "Material.220016",
+    "status": "ok",
+    "translationId": 6263,
+    "from": "Advanced Assistance Chapter",
+    "approvalId": 7651
+  },
+  {
+    "stringId": "5113",
+    "resname": "Material.220017",
+    "status": "ok",
+    "translationId": 6265,
+    "from": "Eye of the Watcher",
+    "note": "text already equal; approve only",
+    "approvalId": 7653
+  },
+  {
+    "stringId": "5115",
+    "resname": "Material.220018",
+    "status": "ok",
+    "translationId": 6267,
+    "from": "Lost magic trail",
+    "approvalId": 7655
+  },
+  {
+    "stringId": "5117",
+    "resname": "Material.220019",
+    "status": "ok",
+    "translationId": 6269,
+    "from": "Primary Healing Chapter",
+    "approvalId": 7657
+  },
+  {
+    "stringId": "5119",
+    "resname": "Material.220020",
+    "status": "ok",
+    "translationId": 6271,
+    "from": "World Tree Branch",
+    "note": "text already equal; approve only",
+    "approvalId": 7659
+  },
+  {
+    "stringId": "5121",
+    "resname": "Material.220021",
+    "status": "ok",
+    "translationId": 6273,
+    "from": "Homeless Crystal",
+    "approvalId": 7661
+  },
+  {
+    "stringId": "5123",
+    "resname": "Material.220022",
+    "status": "ok",
+    "translationId": 6275,
+    "from": "Advanced Healing Chapter",
+    "approvalId": 7663
+  },
+  {
+    "stringId": "5125",
+    "resname": "Material.220023",
+    "status": "ok",
+    "translationId": 6277,
+    "from": "Tidal Shell",
+    "approvalId": 7665
+  },
+  {
+    "stringId": "5127",
+    "resname": "Material.220024",
+    "status": "ok",
+    "translationId": 6279,
+    "from": "The Traps of Jeunesse",
+    "approvalId": 7667
+  },
+  {
+    "stringId": "5129",
+    "resname": "Material.220025",
+    "status": "ok",
+    "translationId": 6281,
+    "from": "Medium Steady Stamp",
+    "approvalId": 7669
+  },
+  {
+    "stringId": "5131",
+    "resname": "Material.220026",
+    "status": "ok",
+    "translationId": 6283,
+    "from": "Plating Gadget",
+    "approvalId": 7671
+  },
+  {
+    "stringId": "5133",
+    "resname": "Material.220027",
+    "status": "ok",
+    "translationId": 6285,
+    "from": "Rock Crystal",
+    "approvalId": 7673
+  },
+  {
+    "stringId": "5135",
+    "resname": "Material.220028",
+    "status": "ok",
+    "translationId": 6287,
+    "from": "Middle edged stamps",
+    "approvalId": 7675
+  },
+  {
+    "stringId": "5137",
+    "resname": "Material.220029",
+    "status": "ok",
+    "translationId": 6289,
+    "from": "quench SLAB",
+    "approvalId": 7677
+  },
+  {
+    "stringId": "5139",
+    "resname": "Material.220030",
+    "status": "ok",
+    "translationId": 6291,
+    "from": "Hot element crystal",
+    "approvalId": 7679
+  },
+  {
+    "stringId": "5141",
+    "resname": "Material.220031",
+    "status": "ok",
+    "translationId": 6293,
+    "from": "Intermediate Assistance Chapter",
+    "approvalId": 7681
+  },
+  {
+    "stringId": "5143",
+    "resname": "Material.220032",
+    "status": "ok",
+    "translationId": 6295,
+    "from": "choke fork",
+    "approvalId": 7683
+  },
+  {
+    "stringId": "5145",
+    "resname": "Material.220033",
+    "status": "ok",
+    "translationId": 6297,
+    "from": "Feather note for wishers",
+    "approvalId": 7685
+  },
+  {
+    "stringId": "5147",
+    "resname": "Material.230025",
+    "status": "ok",
+    "translationId": 6299,
+    "from": "honey",
+    "approvalId": 7687
+  },
+  {
+    "stringId": "5149",
+    "resname": "Material.230026",
+    "status": "ok",
+    "translationId": 6301,
+    "from": "sauce",
+    "approvalId": 7689
+  },
+  {
+    "stringId": "5151",
+    "resname": "Material.230027",
+    "status": "ok",
+    "translationId": 6303,
+    "from": "pork Meat",
+    "approvalId": 7691
+  },
+  {
+    "stringId": "5153",
+    "resname": "Material.230028",
+    "status": "ok",
+    "translationId": 6305,
+    "from": "Raw Fish",
+    "approvalId": 7693
+  },
+  {
+    "stringId": "5155",
+    "resname": "Material.230029",
+    "status": "ok",
+    "translationId": 6307,
+    "from": "Beef",
+    "note": "text already equal; approve only",
+    "approvalId": 7695
+  },
+  {
+    "stringId": "5157",
+    "resname": "Material.230030",
+    "status": "ok",
+    "translationId": 6309,
+    "from": "Cannabis Fiber",
+    "approvalId": 7697
+  },
+  {
+    "stringId": "5159",
+    "resname": "Material.230031",
+    "status": "ok",
+    "translationId": 6311,
+    "from": "Coarse pharmaceutical water",
+    "approvalId": 7699
+  },
+  {
+    "stringId": "5161",
+    "resname": "Material.230032",
+    "status": "ok",
+    "translationId": 6313,
+    "from": "Refining Potion",
+    "approvalId": 7701
+  },
+  {
+    "stringId": "5163",
+    "resname": "Material.230033",
+    "status": "ok",
+    "translationId": 6315,
+    "from": "Broken Cloth",
+    "approvalId": 7703
+  },
+  {
+    "stringId": "5165",
+    "resname": "Material.230034",
+    "status": "ok",
+    "translationId": 6317,
+    "from": "Eastern Herbs",
+    "approvalId": 7705
+  },
+  {
+    "stringId": "5167",
+    "resname": "Material.250001",
+    "status": "ok",
+    "translationId": 6319,
+    "from": "Thermal Keys",
+    "approvalId": 7707
+  },
+  {
+    "stringId": "5169",
+    "resname": "Material.250002",
+    "status": "ok",
+    "translationId": 6321,
+    "from": "Backtrace key",
+    "approvalId": 7709
+  },
+  {
+    "stringId": "5171",
+    "resname": "Material.250003",
+    "status": "ok",
+    "translationId": 6323,
+    "from": "Ryotongle Tree",
+    "approvalId": 7711
+  },
+  {
+    "stringId": "5173",
+    "resname": "Material.250004",
+    "status": "ok",
+    "translationId": 6325,
+    "from": "Mirage Crystal",
+    "approvalId": 7713
+  },
+  {
+    "stringId": "5175",
+    "resname": "Material.250005",
+    "status": "ok",
+    "translationId": 6327,
+    "from": "Tidal Normal Recruitment Tool",
+    "approvalId": 7715
+  },
+  {
+    "stringId": "5177",
+    "resname": "Material.250006",
+    "status": "ok",
+    "translationId": 6329,
+    "from": "Tidal Entries Time Limit",
+    "approvalId": 7717
+  },
+  {
+    "stringId": "5179",
+    "resname": "Material.250007",
+    "status": "ok",
+    "translationId": 6331,
+    "from": "Enable coins",
+    "approvalId": 7719
+  },
+  {
+    "stringId": "5181",
+    "resname": "Material.250008",
+    "status": "ok",
+    "translationId": 6333,
+    "from": "Contact points",
+    "approvalId": 7721
+  },
+  {
+    "stringId": "5183",
+    "resname": "Material.250009",
+    "status": "ok",
+    "translationId": 6335,
+    "from": "Contact collection points",
+    "approvalId": 7723
+  },
+  {
+    "stringId": "5185",
+    "resname": "Material.263001",
+    "status": "ok",
+    "translationId": 6337,
+    "from": "The back concept of the traces of the bullet",
+    "approvalId": 7725
+  },
+  {
+    "stringId": "5187",
+    "resname": "Material.263002",
+    "status": "ok",
+    "translationId": 6339,
+    "from": "Play the escape back concept",
+    "approvalId": 7727
+  },
+  {
+    "stringId": "5189",
+    "resname": "Material.263003",
+    "status": "ok",
+    "translationId": 6341,
+    "from": "There is a responsive concept",
+    "approvalId": 7729
+  },
+  {
+    "stringId": "5191",
+    "resname": "Material.263004",
+    "status": "ok",
+    "translationId": 6343,
+    "from": "Medically 5 Tidal Replay Concept",
+    "approvalId": 7731
+  },
+  {
+    "stringId": "5193",
+    "resname": "Material.263005",
+    "status": "ok",
+    "translationId": 6345,
+    "from": "Defense 3 Tidal Ref Concept",
+    "approvalId": 7733
+  },
+  {
+    "stringId": "5195",
+    "resname": "Material.263006",
+    "status": "ok",
+    "translationId": 6347,
+    "from": "The Concept of Deep Thinking",
+    "approvalId": 7735
+  },
+  {
+    "stringId": "5197",
+    "resname": "Material.263007",
+    "status": "ok",
+    "translationId": 6349,
+    "from": "Replay of the tidal traces",
+    "approvalId": 7737
+  },
+  {
+    "stringId": "5199",
+    "resname": "Material.264001",
+    "status": "ok",
+    "translationId": 6351,
+    "from": "Beautiful Beauty",
+    "approvalId": 7739
+  },
+  {
+    "stringId": "5201",
+    "resname": "Material.264002",
+    "status": "ok",
+    "translationId": 6353,
+    "from": "Concept of Ape Night",
+    "approvalId": 7741
+  },
+  {
+    "stringId": "5203",
+    "resname": "Material.264003",
+    "status": "ok",
+    "translationId": 6355,
+    "from": "Unpaused Ref",
+    "approvalId": 7743
+  },
+  {
+    "stringId": "5205",
+    "resname": "Material.264004",
+    "status": "ok",
+    "translationId": 6357,
+    "from": "The Concept of Skytime",
+    "approvalId": 7745
+  },
+  {
+    "stringId": "5207",
+    "resname": "Material.264005",
+    "status": "ok",
+    "translationId": 6359,
+    "from": "Soft Sunday’s Back Thread",
+    "approvalId": 7747
+  },
+  {
+    "stringId": "5209",
+    "resname": "Material.264006",
+    "status": "ok",
+    "translationId": 6361,
+    "from": "The Fitness Motion Concept",
+    "approvalId": 7749
+  },
+  {
+    "stringId": "5211",
+    "resname": "Material.264007",
+    "status": "ok",
+    "translationId": 6363,
+    "from": "The Replay of Pale",
+    "approvalId": 7751
+  },
+  {
+    "stringId": "5213",
+    "resname": "Material.264008",
+    "status": "ok",
+    "translationId": 6365,
+    "from": "The back concept of the tides with the card prototype",
+    "approvalId": 7753
+  },
+  {
+    "stringId": "5215",
+    "resname": "Material.265001",
+    "status": "ok",
+    "translationId": 6367,
+    "from": "The Ref of Zero Tidal",
+    "approvalId": 7755
+  },
+  {
+    "stringId": "5217",
+    "resname": "Material.265002",
+    "status": "ok",
+    "translationId": 6369,
+    "from": "Innocenti",
+    "approvalId": 7757
+  },
+  {
+    "stringId": "5219",
+    "resname": "Material.265003",
+    "status": "ok",
+    "translationId": 6371,
+    "from": "White Pigeon Night Replay",
+    "approvalId": 7759
+  },
+  {
+    "stringId": "5221",
+    "resname": "Material.265004",
+    "status": "ok",
+    "translationId": 6373,
+    "from": "The back concept of Western idal traces",
+    "approvalId": 7761
+  },
+  {
+    "stringId": "5223",
+    "resname": "Material.265005",
+    "status": "ok",
+    "translationId": 6375,
+    "from": "Beautiful Tidal Replay of Op",
+    "approvalId": 7763
+  },
+  {
+    "stringId": "5225",
+    "resname": "Material.265006",
+    "status": "ok",
+    "translationId": 6377,
+    "from": "AXE's Replay Concept",
+    "approvalId": 7765
+  },
+  {
+    "stringId": "5227",
+    "resname": "Material.265007",
+    "status": "ok",
+    "translationId": 6379,
+    "from": "The Covijelo backlash concept",
+    "approvalId": 7767
+  },
+  {
+    "stringId": "5229",
+    "resname": "Material.265008",
+    "status": "ok",
+    "translationId": 6381,
+    "from": "The back concept of the tides with the card prototype",
+    "approvalId": 7769
+  },
+  {
+    "stringId": "5231",
+    "resname": "Material.265009",
+    "status": "ok",
+    "translationId": 6383,
+    "from": "The back concept of the tides with the card prototype",
+    "approvalId": 7771
+  },
+  {
+    "stringId": "5233",
+    "resname": "Material.265010",
+    "status": "ok",
+    "translationId": 6385,
+    "from": "The back concept of the tides with the card prototype",
+    "approvalId": 7773
+  },
+  {
+    "stringId": "5235",
+    "resname": "Material.310011",
+    "status": "ok",
+    "translationId": 6387,
+    "from": "Steady Trail Beginner",
+    "approvalId": 7775
+  },
+  {
+    "stringId": "5237",
+    "resname": "Material.310012",
+    "status": "ok",
+    "translationId": 6389,
+    "from": "Steady Gadget Medium",
+    "approvalId": 7777
+  },
+  {
+    "stringId": "5239",
+    "resname": "Material.310013",
+    "status": "ok",
+    "translationId": 6391,
+    "from": "Steady Gadget Advanced",
+    "approvalId": 7779
+  },
+  {
+    "stringId": "5241",
+    "resname": "Material.310021",
+    "status": "ok",
+    "translationId": 6393,
+    "from": "Edge Bottom",
+    "approvalId": 7781
+  },
+  {
+    "stringId": "5243",
+    "resname": "Material.310022",
+    "status": "ok",
+    "translationId": 6395,
+    "from": "Blade Handbook, medium",
+    "approvalId": 7783
+  },
+  {
+    "stringId": "5245",
+    "resname": "Material.310023",
+    "status": "ok",
+    "translationId": 6397,
+    "from": "Blitz Advanced",
+    "approvalId": 7785
+  },
+  {
+    "stringId": "5247",
+    "resname": "Material.310031",
+    "status": "ok",
+    "translationId": 6399,
+    "from": "Help Guide Beginning",
+    "approvalId": 7787
+  },
+  {
+    "stringId": "5249",
+    "resname": "Material.310032",
+    "status": "ok",
+    "translationId": 6401,
+    "from": "Help note medium",
+    "approvalId": 7789
+  },
+  {
+    "stringId": "5251",
+    "resname": "Material.310033",
+    "status": "ok",
+    "translationId": 6403,
+    "from": "Helpmann Advanced",
+    "approvalId": 7791
+  },
+  {
+    "stringId": "5253",
+    "resname": "Material.310041",
+    "status": "ok",
+    "translationId": 6405,
+    "from": "Healing Grade",
+    "approvalId": 7793
+  },
+  {
+    "stringId": "5255",
+    "resname": "Material.310042",
+    "status": "ok",
+    "translationId": 6407,
+    "from": "Heal Bow II",
+    "approvalId": 7795
+  },
+  {
+    "stringId": "5257",
+    "resname": "Material.310043",
+    "status": "ok",
+    "translationId": 6409,
+    "from": "Heal one level",
+    "approvalId": 7797
+  },
+  {
+    "stringId": "5259",
+    "resname": "Material.310101",
+    "status": "ok",
+    "translationId": 6411,
+    "from": "Ability Rarity Materials",
+    "approvalId": 7799
+  },
+  {
+    "stringId": "5261",
+    "resname": "Material.390001",
+    "status": "ok",
+    "translationId": 6413,
+    "from": "Discover Motion Scorpse Unlock Voucher",
+    "approvalId": 7801
+  },
+  {
+    "stringId": "5263",
+    "resname": "MaterialDeficiency",
+    "status": "ok",
+    "translationId": 6415,
+    "from": "Not enough materials",
+    "approvalId": 7803
+  },
+  {
+    "stringId": "5265",
+    "resname": "MaterialDes.200001",
+    "status": "ok",
+    "translationId": 6417,
+    "from": "Silent efforts have been made and, indeed, in many corners of the picture.",
+    "approvalId": 7805
+  },
+  {
+    "stringId": "5267",
+    "resname": "MaterialDes.200002",
+    "status": "ok",
+    "translationId": 6419,
+    "from": "There have been 1,000 moves, 10,000 times, scarred and not stopped.",
+    "approvalId": 7807
+  },
+  {
+    "stringId": "5269",
+    "resname": "MaterialDes.200003",
+    "status": "ok",
+    "translationId": 6421,
+    "from": "What is more worth exploring, with cold incandescent and tough with attractive?",
+    "approvalId": 7809
+  },
+  {
+    "stringId": "5271",
+    "resname": "MaterialDes.200004",
+    "status": "ok",
+    "translationId": 6423,
+    "from": "The dangers are beautiful and come from the most unknown cover.",
+    "approvalId": 7811
+  },
+  {
+    "stringId": "5273",
+    "resname": "MaterialDes.200005",
+    "status": "ok",
+    "translationId": 6425,
+    "from": "There can be no doubt that it is enough to bear what it wants.",
+    "approvalId": 7813
+  },
+  {
+    "stringId": "5275",
+    "resname": "MaterialDes.200006",
+    "status": "ok",
+    "translationId": 6427,
+    "from": "Weak and fierce fire, not only warm but also serve as a tenacious shirt.",
+    "approvalId": 7815
+  },
+  {
+    "stringId": "5277",
+    "resname": "MaterialDes.200007",
+    "status": "ok",
+    "translationId": 6429,
+    "from": "Honours, status, and symbols of power are not easy to obtain such an honour.",
+    "approvalId": 7817
+  },
+  {
+    "stringId": "5279",
+    "resname": "MaterialDes.200008",
+    "status": "ok",
+    "translationId": 6431,
+    "from": "Sleep boiling, condensate into the stratosphere, close to the clock.",
+    "approvalId": 7819
+  },
+  {
+    "stringId": "5281",
+    "resname": "MaterialDes.200009",
+    "status": "ok",
+    "translationId": 6433,
+    "from": "Spread the feathers, which are gruesome and brilliant with light, but qualitative.",
+    "approvalId": 7821
+  },
+  {
+    "stringId": "5283",
+    "resname": "MaterialDes.200010",
+    "status": "ok",
+    "translationId": 6435,
+    "from": "The month was filled and the month was repeated.",
+    "approvalId": 7823
+  },
+  {
+    "stringId": "5285",
+    "resname": "MaterialDes.200011",
+    "status": "ok",
+    "translationId": 6437,
+    "from": "The old appearance does not affect classic and powerful performance, which is its pride.",
+    "approvalId": 7825
+  },
+  {
+    "stringId": "5287",
+    "resname": "MaterialDes.200012",
+    "status": "ok",
+    "translationId": 6439,
+    "from": "Aside from the low elephant and elegant appetite, its inner hearts also seem acute.",
+    "approvalId": 7827
+  },
+  {
+    "stringId": "5289",
+    "resname": "MaterialDes.200013",
+    "status": "ok",
+    "translationId": 6441,
+    "from": "Either natural growth or artificial creatures? It does not need to be compared, it already has the best utility.",
+    "approvalId": 7829
+  },
+  {
+    "stringId": "5291",
+    "resname": "MaterialDes.200014",
+    "status": "ok",
+    "translationId": 6443,
+    "from": "Aligning teeth have left traces of the fighting.",
+    "approvalId": 7831
+  },
+  {
+    "stringId": "5293",
+    "resname": "MaterialDes.200015",
+    "status": "ok",
+    "translationId": 6445,
+    "from": "The mantra ring is in its heart, in which the repellent, in sadness and in the old past.",
+    "approvalId": 7833
+  },
+  {
+    "stringId": "5295",
+    "resname": "MaterialDes.200016",
+    "status": "ok",
+    "translationId": 6447,
+    "from": "Even if it is not sunlight, it is also the Golan.",
+    "approvalId": 7835
+  },
+  {
+    "stringId": "5297",
+    "resname": "MaterialDes.200017",
+    "status": "ok",
+    "translationId": 6449,
+    "from": "Birth day and day by day.",
+    "approvalId": 7837
+  },
+  {
+    "stringId": "5299",
+    "resname": "MaterialDes.200018",
+    "status": "ok",
+    "translationId": 6451,
+    "from": "Dangerous is not only the color of the red blood but also the temperature.",
+    "approvalId": 7839
+  },
+  {
+    "stringId": "5301",
+    "resname": "MaterialDes.200019",
+    "status": "ok",
+    "translationId": 6453,
+    "from": "Legendary pretexts that symbolize ominous war and distribute mysterious energy that cannot be ignored.",
+    "approvalId": 7841
+  },
+  {
+    "stringId": "5303",
+    "resname": "MaterialDes.200020",
+    "status": "ok",
+    "translationId": 6455,
+    "from": "Where is born, where is attributed? Knows, but only mini-masks.",
+    "approvalId": 7843
+  },
+  {
+    "stringId": "5305",
+    "resname": "MaterialDes.200021",
+    "status": "ok",
+    "translationId": 6457,
+    "from": "The dig bypasses black fog and holds volatile energy flows.",
+    "approvalId": 7845
+  },
+  {
+    "stringId": "5307",
+    "resname": "MaterialDes.201001",
+    "status": "ok",
+    "translationId": 6459,
+    "from": "A solid substance with good transparency and intensity, having both organic matter and rock characteristics.",
+    "approvalId": 7847
+  },
+  {
+    "stringId": "5309",
+    "resname": "MaterialDes.201002",
+    "status": "ok",
+    "translationId": 6461,
+    "from": "A solid substance with a very high performance function has both organic and metal properties.",
+    "approvalId": 7849
+  },
+  {
+    "stringId": "5311",
+    "resname": "MaterialDes.201003",
+    "status": "ok",
+    "translationId": 6463,
+    "from": "The red beauty extracted from the scourge has a hidden energy flow.",
+    "approvalId": 7851
+  },
+  {
+    "stringId": "5313",
+    "resname": "MaterialDes.213001",
+    "status": "ok",
+    "translationId": 6465,
+    "from": "The resonance level used to upgrade the winter.",
+    "approvalId": 7853
+  },
+  {
+    "stringId": "5315",
+    "resname": "MaterialDes.213002",
+    "status": "ok",
+    "translationId": 6467,
+    "from": "The resonance level used to boost Igna.",
+    "approvalId": 7855
+  },
+  {
+    "stringId": "5317",
+    "resname": "MaterialDes.213003",
+    "status": "ok",
+    "translationId": 6469,
+    "from": "The resonance level used to improve the picture.",
+    "approvalId": 7857
+  },
+  {
+    "stringId": "5319",
+    "resname": "MaterialDes.213004",
+    "status": "ok",
+    "translationId": 6471,
+    "from": "The resonance level used to upgrade Medicine 5.",
+    "approvalId": 7859
+  },
+  {
+    "stringId": "5321",
+    "resname": "MaterialDes.213005",
+    "status": "ok",
+    "translationId": 6473,
+    "from": "Use to boost Defense 3 resonance level.",
+    "approvalId": 7861
+  },
+  {
+    "stringId": "5323",
+    "resname": "MaterialDes.213006",
+    "status": "ok",
+    "translationId": 6475,
+    "from": "The resonance level used to boost Andony.",
+    "approvalId": 7863
+  },
+  {
+    "stringId": "5325",
+    "resname": "MaterialDes.213007",
+    "status": "ok",
+    "translationId": 6477,
+    "from": "The resonance level used to boost the singing day",
+    "approvalId": 7865
+  },
+  {
+    "stringId": "5327",
+    "resname": "MaterialDes.214001",
+    "status": "ok",
+    "translationId": 6479,
+    "from": "The resonance level used to upgrade Cowar.",
+    "approvalId": 7867
+  },
+  {
+    "stringId": "5329",
+    "resname": "MaterialDes.214002",
+    "status": "ok",
+    "translationId": 6481,
+    "from": "The resonance level used to boost Opule.",
+    "approvalId": 7869
+  },
+  {
+    "stringId": "5331",
+    "resname": "MaterialDes.214003",
+    "status": "ok",
+    "translationId": 6483,
+    "from": "The resonance level used to promote sea-meditation",
+    "approvalId": 7871
+  },
+  {
+    "stringId": "5333",
+    "resname": "MaterialDes.214004",
+    "status": "ok",
+    "translationId": 6485,
+    "from": "The resonance level used to boost fluids.",
+    "approvalId": 7873
+  },
+  {
+    "stringId": "5335",
+    "resname": "MaterialDes.214005",
+    "status": "ok",
+    "translationId": 6487,
+    "from": "The resonance level used to boost Lemon.",
+    "approvalId": 7875
+  },
+  {
+    "stringId": "5337",
+    "resname": "MaterialDes.214006",
+    "status": "ok",
+    "translationId": 6489,
+    "from": "The resonance level used to upgrade the book.",
+    "approvalId": 7877
+  },
+  {
+    "stringId": "5339",
+    "resname": "MaterialDes.214007",
+    "status": "ok",
+    "translationId": 6491,
+    "from": "The resonance level used to boost empty sum.",
+    "approvalId": 7879
+  },
+  {
+    "stringId": "5341",
+    "resname": "MaterialDes.214008",
+    "status": "ok",
+    "translationId": 6493,
+    "from": "The resonance level used to upgrade Irmite.",
+    "approvalId": 7881
+  },
+  {
+    "stringId": "5343",
+    "resname": "MaterialDes.215001",
+    "status": "ok",
+    "translationId": 6495,
+    "from": "The resonance level used to boost zero.",
+    "approvalId": 7883
+  },
+  {
+    "stringId": "5345",
+    "resname": "MaterialDes.215002",
+    "status": "ok",
+    "translationId": 6497,
+    "from": "The resonance level used for elevating the lion.",
+    "approvalId": 7885
+  },
+  {
+    "stringId": "5347",
+    "resname": "MaterialDes.215003",
+    "status": "ok",
+    "translationId": 6499,
+    "from": "The resonance level used to boost Sarado.",
+    "approvalId": 7887
+  },
+  {
+    "stringId": "5349",
+    "resname": "MaterialDes.215004",
+    "status": "ok",
+    "translationId": 6501,
+    "from": "The resonance level used to upgrade Sicvelin.",
+    "approvalId": 7889
+  },
+  {
+    "stringId": "5351",
+    "resname": "MaterialDes.215005",
+    "status": "ok",
+    "translationId": 6503,
+    "from": "The resonance level used to boost the scorn.",
+    "approvalId": 7891
+  },
+  {
+    "stringId": "5353",
+    "resname": "MaterialDes.215006",
+    "status": "ok",
+    "translationId": 6505,
+    "from": "Use to boost AXE resonance level.",
+    "approvalId": 7893
+  },
+  {
+    "stringId": "5355",
+    "resname": "MaterialDes.215007",
+    "status": "ok",
+    "translationId": 6507,
+    "from": "The resonance level used to increase the trace.",
+    "approvalId": 7895
+  },
+  {
+    "stringId": "5357",
+    "resname": "MaterialDes.215008",
+    "status": "ok",
+    "translationId": 6509,
+    "from": "The resonance level used to upgrade the Mosase.",
+    "approvalId": 7897
+  },
+  {
+    "stringId": "5359",
+    "resname": "MaterialDes.215009",
+    "status": "ok",
+    "translationId": 6511,
+    "from": "The resonance level used to boost the unwillingness of land.",
+    "approvalId": 7899
+  },
+  {
+    "stringId": "5361",
+    "resname": "MaterialDes.215010",
+    "status": "ok",
+    "translationId": 6513,
+    "from": "The resonance level used to upgrade Coveilo.",
+    "approvalId": 7901
+  },
+  {
+    "stringId": "5363",
+    "resname": "MaterialDes.215011",
+    "status": "ok",
+    "translationId": 6515,
+    "from": "Used to boost the resonance level in Micolo.",
+    "approvalId": 7903
+  },
+  {
+    "stringId": "5365",
+    "resname": "MaterialDes.220001",
+    "status": "ok",
+    "translationId": 6517,
+    "from": "The barriers that are difficult to destroy are proof of perseverance.",
+    "approvalId": 7905
+  },
+  {
+    "stringId": "5367",
+    "resname": "MaterialDes.220002",
+    "status": "ok",
+    "translationId": 6519,
+    "from": "The ability to make all metals a new and clean look is useful in shaping a sound mentality and is one of the essential tools in the fighting.",
+    "approvalId": 7907
+  },
+  {
+    "stringId": "5369",
+    "resname": "MaterialDes.220003",
+    "status": "ok",
+    "translationId": 6521,
+    "from": "Iron ingots, weighing thousands of kilograms, are emblems of inviolability.",
+    "approvalId": 7909
+  },
+  {
+    "stringId": "5371",
+    "resname": "MaterialDes.220004",
+    "status": "ok",
+    "translationId": 6523,
+    "from": "Cannot grab millimetre and unassailable stamps.",
+    "approvalId": 7911
+  },
+  {
+    "stringId": "5373",
+    "resname": "MaterialDes.220005",
+    "status": "ok",
+    "translationId": 6525,
+    "from": "The throttle of history is still a hard one.",
+    "approvalId": 7913
+  },
+  {
+    "stringId": "5375",
+    "resname": "MaterialDes.220006",
+    "status": "ok",
+    "translationId": 6527,
+    "from": "Remaining is the nice soul and the perseverance of the dogma.",
+    "approvalId": 7915
+  },
+  {
+    "stringId": "5377",
+    "resname": "MaterialDes.220007",
+    "status": "ok",
+    "translationId": 6529,
+    "from": "The blessing of mankind, proof of the strength of the struggle.",
+    "approvalId": 7917
+  },
+  {
+    "stringId": "5379",
+    "resname": "MaterialDes.220008",
+    "status": "ok",
+    "translationId": 6531,
+    "from": "The sharpest edges can still be slaughtered by millions of enemies.",
+    "approvalId": 7919
+  },
+  {
+    "stringId": "5381",
+    "resname": "MaterialDes.220009",
+    "status": "ok",
+    "translationId": 6533,
+    "from": "As pure flames, residues do not detract from heat, they remain dead and can be left unhashed.",
+    "approvalId": 7921
+  },
+  {
+    "stringId": "5383",
+    "resname": "MaterialDes.220010",
+    "status": "ok",
+    "translationId": 6535,
+    "from": "The irresistible edges and stabbed the glory of all defensiblings.",
+    "approvalId": 7923
+  },
+  {
+    "stringId": "5385",
+    "resname": "MaterialDes.220011",
+    "status": "ok",
+    "translationId": 6537,
+    "from": "The cores of force munitions and small flares can ignit a fracture and are one of the most dangerous weapons components.",
+    "approvalId": 7925
+  },
+  {
+    "stringId": "5387",
+    "resname": "MaterialDes.220012",
+    "status": "ok",
+    "translationId": 6539,
+    "from": "Unpredictable, untrapable and intractable, but tremors and shatters all enemies.",
+    "approvalId": 7927
+  },
+  {
+    "stringId": "5389",
+    "resname": "MaterialDes.220013",
+    "status": "ok",
+    "translationId": 6541,
+    "from": "Every force is negligible, and the people assisted are particularly hard, as proof of their cooperation in the fight against the enemy.",
+    "approvalId": 7929
+  },
+  {
+    "stringId": "5391",
+    "resname": "MaterialDes.220014",
+    "status": "ok",
+    "translationId": 6543,
+    "from": "Although a skeleton, it is a rhythmic fluid that explores the wheel and is a sharp.",
+    "approvalId": 7931
+  },
+  {
+    "stringId": "5393",
+    "resname": "MaterialDes.220015",
+    "status": "ok",
+    "translationId": 6545,
+    "from": "What crime is redeemed, what has been regretted? The grief under which it has been transformed into a new force.",
+    "approvalId": 7933
+  },
+  {
+    "stringId": "5395",
+    "resname": "MaterialDes.220016",
+    "status": "ok",
+    "translationId": 6547,
+    "from": "Do not take the vanguard, leave the clock, and help the most powerful harmonious.",
+    "approvalId": 7935
+  },
+  {
+    "stringId": "5397",
+    "resname": "MaterialDes.220017",
+    "status": "ok",
+    "translationId": 6549,
+    "from": "Attaching unimaginable perseverance and insensitivity is an excellent augmentation.",
+    "approvalId": 7937
+  },
+  {
+    "stringId": "5399",
+    "resname": "MaterialDes.220018",
+    "status": "ok",
+    "translationId": 6551,
+    "from": "It is difficult to glimpse into the original form, although it is still possible to identify the characters.",
+    "approvalId": 7939
+  },
+  {
+    "stringId": "5401",
+    "resname": "MaterialDes.220019",
+    "status": "ok",
+    "translationId": 6553,
+    "from": "Proof of healing is distributed of low temperatures, and of healing.",
+    "approvalId": 7941
+  },
+  {
+    "stringId": "5403",
+    "resname": "MaterialDes.220020",
+    "status": "ok",
+    "translationId": 6555,
+    "from": "Even as they are dissipated, the green leaf remains vibrant.",
+    "approvalId": 7943
+  },
+  {
+    "stringId": "5405",
+    "resname": "MaterialDes.220021",
+    "status": "ok",
+    "translationId": 6557,
+    "from": "There is a collection of red crystals that is purified and free of defects.",
+    "approvalId": 7945
+  },
+  {
+    "stringId": "5407",
+    "resname": "MaterialDes.220022",
+    "status": "ok",
+    "translationId": 6559,
+    "from": "Touch hot to heat, nice to heal the jacket.",
+    "approvalId": 7947
+  },
+  {
+    "stringId": "5409",
+    "resname": "MaterialDes.220023",
+    "status": "ok",
+    "translationId": 6561,
+    "from": "Seawater is purified by the sea and is distributed with a bright hair song.",
+    "approvalId": 7949
+  },
+  {
+    "stringId": "5411",
+    "resname": "MaterialDes.220024",
+    "status": "ok",
+    "translationId": 6563,
+    "from": "The sheer force of clean, though it is only a trick, is enough to deceive the deceased.",
+    "approvalId": 7951
+  },
+  {
+    "stringId": "5413",
+    "resname": "MaterialDes.220025",
+    "status": "ok",
+    "translationId": 6565,
+    "from": "The decals issued after numerous escorts are proof that the holder is uniquely positioned to do so.",
+    "approvalId": 7953
+  },
+  {
+    "stringId": "5415",
+    "resname": "MaterialDes.220026",
+    "status": "ok",
+    "translationId": 6567,
+    "from": "Armour plate with corrosion resistant coatings on the surface can withstand more severe shocks.",
+    "approvalId": 7955
+  },
+  {
+    "stringId": "5417",
+    "resname": "MaterialDes.220027",
+    "status": "ok",
+    "translationId": 6569,
+    "from": "The crystallization of unbreakable materials can feel stable in the hands.",
+    "approvalId": 7957
+  },
+  {
+    "stringId": "5419",
+    "resname": "MaterialDes.220028",
+    "status": "ok",
+    "translationId": 6571,
+    "from": "Seats issued to those who have been killed during repeated raids on the ground have been revealed.",
+    "approvalId": 7959
+  },
+  {
+    "stringId": "5421",
+    "resname": "MaterialDes.220029",
+    "status": "ok",
+    "translationId": 6573,
+    "from": "After repeated quenchings, the trap of the trap was only final.",
+    "approvalId": 7961
+  },
+  {
+    "stringId": "5423",
+    "resname": "MaterialDes.220030",
+    "status": "ok",
+    "translationId": 6575,
+    "from": "The condensed crystallization of the rest of the element continues to flow from within.",
+    "approvalId": 7963
+  },
+  {
+    "stringId": "5425",
+    "resname": "MaterialDes.220031",
+    "status": "ok",
+    "translationId": 6577,
+    "from": "Recognition of medal support for peers in the rear.",
+    "approvalId": 7965
+  },
+  {
+    "stringId": "5427",
+    "resname": "MaterialDes.220032",
+    "status": "ok",
+    "translationId": 6579,
+    "from": "When knocked on, a reassuring sounds can be made and are often used to calibrate medical instruments.",
+    "approvalId": 7967
+  },
+  {
+    "stringId": "5429",
+    "resname": "MaterialDes.220033",
+    "status": "ok",
+    "translationId": 6581,
+    "from": "Coming full badges of blessing, it is said to convey hearts to distant peers.",
+    "approvalId": 7969
+  },
+  {
+    "stringId": "5431",
+    "resname": "MaterialDes.230025",
+    "status": "ok",
+    "translationId": 6583,
+    "from": "Bee brewed honey, taste sweet and hear that the cloud dreams can also be used as pharmacies.",
+    "approvalId": 7971
+  },
+  {
+    "stringId": "5433",
+    "resname": "MaterialDes.230028",
+    "status": "ok",
+    "translationId": 6585,
+    "from": "Fresh deep-sea fish meat, hearing it can eat, but still cooked and eat.",
+    "approvalId": 7973
+  },
+  {
+    "stringId": "5435",
+    "resname": "MaterialDes.230029",
+    "status": "ok",
+    "translationId": 6587,
+    "from": "High protein red meat, the most common type of meat used in Victoria, is one of the essential elements of force training.",
+    "approvalId": 7975
+  },
+  {
+    "stringId": "5437",
+    "resname": "MaterialDes.230030",
+    "status": "ok",
+    "translationId": 6589,
+    "from": "Rare natural fibres, gas penetration antibacteria, are the best materials for creating posters.",
+    "approvalId": 7977
+  },
+  {
+    "stringId": "5439",
+    "resname": "MaterialDes.230031",
+    "status": "ok",
+    "translationId": 6591,
+    "from": "It is not rough but small discounts in order to increase efficiency, magical effectiveness.",
+    "approvalId": 7979
+  },
+  {
+    "stringId": "5441",
+    "resname": "MaterialDes.230032",
+    "status": "ok",
+    "translationId": 6593,
+    "from": "Pharmaceuticals of high purity magic have been coalested and too little.",
+    "approvalId": 7981
+  },
+  {
+    "stringId": "5443",
+    "resname": "MaterialDes.250001",
+    "status": "ok",
+    "translationId": 6595,
+    "from": "The equipment used for communication can be searched for nearby peers once it is scattered on the instrument.",
+    "approvalId": 7983
+  },
+  {
+    "stringId": "5445",
+    "resname": "MaterialDes.250002",
+    "status": "ok",
+    "translationId": 6597,
+    "from": "The equipment used for communication has the opportunity to find stronger peers once it is scattered on the instrument.",
+    "approvalId": 7985
+  },
+  {
+    "stringId": "5447",
+    "resname": "MaterialDes.250003",
+    "status": "ok",
+    "translationId": 6599,
+    "from": "Colorful corals like flammable flames. Collect them for some other use.",
+    "approvalId": 7987
+  },
+  {
+    "stringId": "5449",
+    "resname": "MaterialDes.250004",
+    "status": "ok",
+    "translationId": 6601,
+    "from": "Crystal crystals that are scattered with lonely light are collected for perhaps other purposes.",
+    "approvalId": 7989
+  },
+  {
+    "stringId": "5451",
+    "resname": "MaterialDes.250005",
+    "status": "ok",
+    "translationId": 6603,
+    "from": "Tidal Normal Recruitment Tool",
+    "approvalId": 7991
+  },
+  {
+    "stringId": "5453",
+    "resname": "MaterialDes.250006",
+    "status": "ok",
+    "translationId": 6605,
+    "from": "Tides limit recruitment",
+    "approvalId": 7993
+  },
+  {
+    "stringId": "5457",
+    "resname": "MaterialDes.250008",
+    "status": "ok",
+    "translationId": 6609,
+    "from": "Points that will be obtained for each contact, which can be used for exchange (exchange function to be open).",
+    "approvalId": 7997
+  },
+  {
+    "stringId": "5459",
+    "resname": "MaterialDes.250009",
+    "status": "ok",
+    "translationId": 6611,
+    "from": "Extra points (redemption is open for open) when connecting to a high star role or tidal trace.",
+    "approvalId": 7999
+  },
+  {
+    "stringId": "5461",
+    "resname": "MaterialDes.263001",
+    "status": "ok",
+    "translationId": 6613,
+    "from": "Breaker level used to raise bullet traces.",
+    "approvalId": 8001
+  },
+  {
+    "stringId": "5463",
+    "resname": "MaterialDes.263002",
+    "status": "ok",
+    "translationId": 6615,
+    "from": "Used to increase the breakout level for spawning.",
+    "approvalId": 8003
+  },
+  {
+    "stringId": "5465",
+    "resname": "MaterialDes.263003",
+    "status": "ok",
+    "translationId": 6617,
+    "from": "Use to upgrade breakout levels that need to be met.",
+    "approvalId": 8005
+  },
+  {
+    "stringId": "5467",
+    "resname": "MaterialDes.263004",
+    "status": "ok",
+    "translationId": 6619,
+    "from": "Breaker level used to upgrade the Medal Face 5.",
+    "approvalId": 8007
+  },
+  {
+    "stringId": "5469",
+    "resname": "MaterialDes.263005",
+    "status": "ok",
+    "translationId": 6621,
+    "from": "The breakthrough level used to raise the defence scar 3 of the tide.",
+    "approvalId": 8009
+  },
+  {
+    "stringId": "5471",
+    "resname": "MaterialDes.263006",
+    "status": "ok",
+    "translationId": 6623,
+    "from": "Breakthrough level to enhance deep reflection.",
+    "approvalId": 8011
+  },
+  {
+    "stringId": "5473",
+    "resname": "MaterialDes.263007",
+    "status": "ok",
+    "translationId": 6625,
+    "from": "Breaker level used to raise the skins of the picture.",
+    "approvalId": 8013
+  },
+  {
+    "stringId": "5475",
+    "resname": "MaterialDes.264001",
+    "status": "ok",
+    "translationId": 6627,
+    "from": "The breakthroughs will be used to upgrade the breakthroughs after a long hour.",
+    "approvalId": 8015
+  },
+  {
+    "stringId": "5477",
+    "resname": "MaterialDes.264002",
+    "status": "ok",
+    "translationId": 6629,
+    "from": "Breaker level used to upgrade ape nights.",
+    "approvalId": 8017
+  },
+  {
+    "stringId": "5479",
+    "resname": "MaterialDes.264003",
+    "status": "ok",
+    "translationId": 6631,
+    "from": "Breaker level used to upgrade the unstopped.",
+    "approvalId": 8019
+  },
+  {
+    "stringId": "5481",
+    "resname": "MaterialDes.264004",
+    "status": "ok",
+    "translationId": 6633,
+    "from": "Breakthrough level used to upgrade Skytime meetings.",
+    "approvalId": 8021
+  },
+  {
+    "stringId": "5483",
+    "resname": "MaterialDes.264005",
+    "status": "ok",
+    "translationId": 6635,
+    "from": "The breakthroughs used to boost the Easter Sunday.",
+    "approvalId": 8023
+  },
+  {
+    "stringId": "5485",
+    "resname": "MaterialDes.264006",
+    "status": "ok",
+    "translationId": 6637,
+    "from": "Breaker level used to upgrade fitness moments.",
+    "approvalId": 8025
+  },
+  {
+    "stringId": "5487",
+    "resname": "MaterialDes.264007",
+    "status": "ok",
+    "translationId": 6639,
+    "from": "Breaker level to upgrade the palette curve.",
+    "approvalId": 8027
+  },
+  {
+    "stringId": "5489",
+    "resname": "MaterialDes.264008",
+    "status": "ok",
+    "translationId": 6641,
+    "from": "Breaker level used to upgrade the Tidal vs. the card.",
+    "approvalId": 8029
+  },
+  {
+    "stringId": "5491",
+    "resname": "MaterialDes.265001",
+    "status": "ok",
+    "translationId": 6643,
+    "from": "Breaker level used to boost zero tides.",
+    "approvalId": 8031
+  },
+  {
+    "stringId": "5493",
+    "resname": "MaterialDes.265002",
+    "status": "ok",
+    "translationId": 6645,
+    "from": "Breaker level used to increase loneliness.",
+    "approvalId": 8033
+  },
+  {
+    "stringId": "5495",
+    "resname": "MaterialDes.265003",
+    "status": "ok",
+    "translationId": 6647,
+    "from": "The breaker level used to increase the white dove skynight",
+    "approvalId": 8035
+  },
+  {
+    "stringId": "5497",
+    "resname": "MaterialDes.265004",
+    "status": "ok",
+    "translationId": 6649,
+    "from": "Breaker level used to raise the Western Velin trash.",
+    "approvalId": 8037
+  },
+  {
+    "stringId": "5499",
+    "resname": "MaterialDes.265005",
+    "status": "ok",
+    "translationId": 6651,
+    "from": "Breaker level for elevating top tidal traces from Oppene.",
+    "approvalId": 8039
+  },
+  {
+    "stringId": "5501",
+    "resname": "MaterialDes.265006",
+    "status": "ok",
+    "translationId": 6653,
+    "from": "Breaker level used to increase the AXE trap.",
+    "approvalId": 8041
+  },
+  {
+    "stringId": "5503",
+    "resname": "MaterialDes.265007",
+    "status": "ok",
+    "translationId": 6655,
+    "from": "Breaker level used to upgrade the Cobielo trace.",
+    "approvalId": 8043
+  },
+  {
+    "stringId": "5505",
+    "resname": "MaterialDes.265008",
+    "status": "ok",
+    "translationId": 6657,
+    "from": "Breaker level used to upgrade the Tidal vs. the card.",
+    "approvalId": 8045
+  },
+  {
+    "stringId": "5507",
+    "resname": "MaterialDes.265009",
+    "status": "ok",
+    "translationId": 6659,
+    "from": "Breaker level used to upgrade the Tidal vs. the card.",
+    "approvalId": 8047
+  },
+  {
+    "stringId": "5509",
+    "resname": "MaterialDes.265010",
+    "status": "ok",
+    "translationId": 6661,
+    "from": "Breaker level used to upgrade the Tidal vs. the card.",
+    "approvalId": 8049
+  },
+  {
+    "stringId": "5511",
+    "resname": "MaterialDes.310011",
+    "status": "ok",
+    "translationId": 6663,
+    "from": "Keep track of professional career-friendly handbook, which is used for professional role upgrading.",
+    "approvalId": 8051
+  },
+  {
+    "stringId": "5513",
+    "resname": "MaterialDes.310012",
+    "status": "ok",
+    "translationId": 6665,
+    "from": "Keep track of professional career-friendly handbook, which is used for professional role upgrading.",
+    "approvalId": 8053
+  },
+  {
+    "stringId": "5515",
+    "resname": "MaterialDes.310013",
+    "status": "ok",
+    "translationId": 6667,
+    "from": "Keep track of professional career-friendly handbook, which is used for professional role upgrading.",
+    "approvalId": 8055
+  },
+  {
+    "stringId": "5517",
+    "resname": "MaterialDes.310021",
+    "status": "ok",
+    "translationId": 6669,
+    "from": "Log out professional battle styles, used to export occupational role upgrades.",
+    "approvalId": 8057
+  },
+  {
+    "stringId": "5519",
+    "resname": "MaterialDes.310022",
+    "status": "ok",
+    "translationId": 6671,
+    "from": "Log out professional battle styles, used to export occupational role upgrades.",
+    "approvalId": 8059
+  },
+  {
+    "stringId": "5521",
+    "resname": "MaterialDes.310023",
+    "status": "ok",
+    "translationId": 6673,
+    "from": "Log out professional battle styles, used to export occupational role upgrades.",
+    "approvalId": 8061
+  },
+  {
+    "stringId": "5523",
+    "resname": "MaterialDes.310031",
+    "status": "ok",
+    "translationId": 6675,
+    "from": "Recording ancillary professional handbooks used to support professional role upgrading.",
+    "approvalId": 8063
+  },
+  {
+    "stringId": "5525",
+    "resname": "MaterialDes.310032",
+    "status": "ok",
+    "translationId": 6677,
+    "from": "Recording ancillary professional handbooks used to support professional role upgrading.",
+    "approvalId": 8065
+  },
+  {
+    "stringId": "5527",
+    "resname": "MaterialDes.310033",
+    "status": "ok",
+    "translationId": 6679,
+    "from": "Recording ancillary professional handbooks used to support professional role upgrading.",
+    "approvalId": 8067
+  },
+  {
+    "stringId": "5529",
+    "resname": "MaterialDes.310041",
+    "status": "ok",
+    "translationId": 6681,
+    "from": "Competency upgrade materials (placeholder gear, name, icon, output to be planned).",
+    "approvalId": 8069
+  },
+  {
+    "stringId": "5531",
+    "resname": "MaterialDes.310042",
+    "status": "ok",
+    "translationId": 6683,
+    "from": "Competency upgrade materials (placeholder gear, name, icon, output to be planned).",
+    "approvalId": 8071
+  },
+  {
+    "stringId": "5533",
+    "resname": "MaterialDes.310043",
+    "status": "ok",
+    "translationId": 6685,
+    "from": "Competency upgrade materials (placeholder gear, name, icon, output to be planned).",
+    "approvalId": 8073
+  },
+  {
+    "stringId": "5535",
+    "resname": "MaterialDes.310101",
+    "status": "ok",
+    "translationId": 6687,
+    "from": "Competency upgrade materials (placeholder gear, name, icon, output to be planned).",
+    "approvalId": 8075
+  },
+  {
+    "stringId": "5537",
+    "resname": "MaterialDes.390001",
+    "status": "ok",
+    "translationId": 6689,
+    "from": "Unlocks the credentials of the powerful helper in Discovery of the Earth apocalypse.",
+    "approvalId": 8077
+  },
+  {
+    "stringId": "20873",
+    "resname": "1.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 21629",
+    "translationId": 21629,
+    "from": "Defence #3：is a pure blocker, no attack, live 1000",
+    "approvalId": 23017
+  },
+  {
+    "stringId": "21153",
+    "resname": "5.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 21909",
+    "translationId": 21909,
+    "from": "Silviin：cherry bomb. Rap P1 ms after landfall (enemy and not selected target) with a 3 x 3 dealing P2 damage",
+    "approvalId": 23297
+  },
+  {
+    "stringId": "21223",
+    "resname": "6.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 21979",
+    "translationId": 21979,
+    "from": "Lemong：healing. Every SkillCdMs give back P1 to around 3 x 3 injured crews each",
+    "approvalId": 23367
+  },
+  {
+    "stringId": "21363",
+    "resname": "8.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22119",
+    "translationId": 22119,
+    "from": "Armor：Normal Soldier",
+    "approvalId": 23507
+  },
+  {
+    "stringId": "21503",
+    "resname": "10.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22259",
+    "translationId": 22259,
+    "from": "Shield (reprimand)：Shield, HP 500",
+    "approvalId": 23647
+  },
+  {
+    "stringId": "21993",
+    "resname": "17.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22745",
+    "translationId": 22745,
+    "from": "：is not a card and is only summoned by a big rabbbit. Walk with the rabbit by 1 Grid Dance P3 ms",
+    "approvalId": 24133
+  },
+  {
+    "stringId": "24087",
+    "resname": "0.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24823",
+    "translationId": 24823,
+    "from": "Scratch",
+    "approvalId": 26211
+  },
+  {
+    "stringId": "24149",
+    "resname": "1.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24885; text already equal; approve only",
+    "translationId": 24885,
+    "from": "Igna",
+    "approvalId": 26273
+  },
+  {
+    "stringId": "24215",
+    "resname": "2.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24951",
+    "translationId": 24951,
+    "from": "Andini (11-10 hero heres)",
+    "approvalId": 26339
+  },
+  {
+    "stringId": "24281",
+    "resname": "3.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25017",
+    "translationId": 25017,
+    "from": "First Aid 5",
+    "approvalId": 26405
+  },
+  {
+    "stringId": "24343",
+    "resname": "4.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25079",
+    "translationId": 25079,
+    "from": "Main War 3",
+    "approvalId": 26467
+  },
+  {
+    "stringId": "24405",
+    "resname": "5.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25141",
+    "translationId": 25141,
+    "from": "Boya",
+    "approvalId": 26529
+  },
+  {
+    "stringId": "24471",
+    "resname": "6.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25207",
+    "translationId": 25207,
+    "from": "Sovar",
+    "approvalId": 26595
+  },
+  {
+    "stringId": "24537",
+    "resname": "7.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25273",
+    "translationId": 25273,
+    "from": "Scorpion",
+    "approvalId": 26661
+  },
+  {
+    "stringId": "24603",
+    "resname": "8.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25339",
+    "translationId": 25339,
+    "from": "singing day (11-10 hero heres)",
+    "approvalId": 26727
+  },
+  {
+    "stringId": "24669",
+    "resname": "9.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25405",
+    "translationId": 25405,
+    "from": "Ridon",
+    "approvalId": 26793
+  },
+  {
+    "stringId": "24735",
+    "resname": "10.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25471",
+    "translationId": 25471,
+    "from": "Lemmon",
+    "approvalId": 26859
+  },
+  {
+    "stringId": "24801",
+    "resname": "11.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25537",
+    "translationId": 25537,
+    "from": "Streaming",
+    "approvalId": 26925
+  },
+  {
+    "stringId": "24867",
+    "resname": "12.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25603",
+    "translationId": 25603,
+    "from": "Miniter",
+    "approvalId": 26991
+  },
+  {
+    "stringId": "24933",
+    "resname": "13.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25669",
+    "translationId": 25669,
+    "from": "Pie",
+    "approvalId": 27057
+  },
+  {
+    "stringId": "24997",
+    "resname": "14.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25733",
+    "translationId": 25733,
+    "from": "zero",
+    "approvalId": 27121
+  },
+  {
+    "stringId": "25061",
+    "resname": "15.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25797",
+    "translationId": 25797,
+    "from": "Liquidation",
+    "approvalId": 27185
+  },
+  {
+    "stringId": "25127",
+    "resname": "16.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25863",
+    "translationId": 25863,
+    "from": "Sachig",
+    "approvalId": 27251
+  },
+  {
+    "stringId": "25193",
+    "resname": "17.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25929",
+    "translationId": 25929,
+    "from": "West Willin",
+    "approvalId": 27317
+  },
+  {
+    "stringId": "25257",
+    "resname": "18.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 25993",
+    "translationId": 25993,
+    "from": "Opule",
+    "approvalId": 27381
+  },
+  {
+    "stringId": "25321",
+    "resname": "19.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26057; text already equal; approve only",
+    "translationId": 26057,
+    "from": "AXE",
+    "approvalId": 27445
+  },
+  {
+    "stringId": "25399",
+    "resname": "1.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26133",
+    "translationId": 26133,
+    "from": "Creeper Shield: Start your own with 10% of your maximum life, disappear",
+    "approvalId": 27521
+  },
+  {
+    "stringId": "25417",
+    "resname": "2.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26151",
+    "translationId": 26151,
+    "from": "Creeper Reply: 100 HP per second in 10 seconds after battle starts",
+    "approvalId": 27539
+  },
+  {
+    "stringId": "25435",
+    "resname": "3.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26169",
+    "translationId": 26169,
+    "from": "Creeper Shift: enemy defenses -5% (whole scene, monsters are active)",
+    "approvalId": 27557
+  },
+  {
+    "stringId": "25489",
+    "resname": "6.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26219",
+    "translationId": 26219,
+    "from": "Example (UI2.0 boss buff pop)：Zero Abandon",
+    "approvalId": 27607
+  },
+  {
+    "stringId": "25499",
+    "resname": "7.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26229",
+    "translationId": 26229,
+    "from": "Example (UI2.0 boss buff pop)：black sheeting",
+    "approvalId": 27617
+  },
+  {
+    "stringId": "25511",
+    "resname": "0.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26241",
+    "translationId": 26241,
+    "from": "Position of the center in front of the center, at the helm",
+    "approvalId": 27629
+  },
+  {
+    "stringId": "25527",
+    "resname": "1.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26257",
+    "translationId": 26257,
+    "from": "Middle control first left",
+    "approvalId": 27645
+  },
+  {
+    "stringId": "25543",
+    "resname": "2.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26273",
+    "translationId": 26273,
+    "from": "Middle control first right",
+    "approvalId": 27661
+  },
+  {
+    "stringId": "25559",
+    "resname": "3.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26289",
+    "translationId": 26289,
+    "from": "Left-drive chair before",
+    "approvalId": 27677
+  },
+  {
+    "stringId": "25575",
+    "resname": "4.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26305",
+    "translationId": 26305,
+    "from": "Right drive chair before",
+    "approvalId": 27693
+  },
+  {
+    "stringId": "25593",
+    "resname": "5.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26323",
+    "translationId": 26323,
+    "from": "Left edge of the cursor (width's only to see)",
+    "approvalId": 27711
+  },
+  {
+    "stringId": "25611",
+    "resname": "6.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26341",
+    "translationId": 26341,
+    "from": "On the right side of the cursor window (it is seen in the widget)",
+    "approvalId": 27729
+  },
+  {
+    "stringId": "25627",
+    "resname": "7.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26357",
+    "translationId": 26357,
+    "from": "Foreground beaches, behind the sea",
+    "approvalId": 27745
+  },
+  {
+    "stringId": "25643",
+    "resname": "8.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26373",
+    "translationId": 26373,
+    "from": "Foreground beach Left",
+    "approvalId": 27761
+  },
+  {
+    "stringId": "25659",
+    "resname": "9.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26389",
+    "translationId": 26389,
+    "from": "Made the right of the umbrella",
+    "approvalId": 27777
+  },
+  {
+    "stringId": "25677",
+    "resname": "10.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26407",
+    "translationId": 26407,
+    "from": "Shade under the umbrella, long chair radically",
+    "approvalId": 27795
+  },
+  {
+    "stringId": "25693",
+    "resname": "11.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26423",
+    "translationId": 26423,
+    "from": "Swash Edge, Lighthouse",
+    "approvalId": 27811
+  },
+  {
+    "stringId": "25711",
+    "resname": "12.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26441",
+    "translationId": 26441,
+    "from": "Light beaches, see sea/sunset / fish.",
+    "approvalId": 27829
+  },
+  {
+    "stringId": "25729",
+    "resname": "13.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26459",
+    "translationId": 26459,
+    "from": "Right Forecast Reef",
+    "approvalId": 27847
+  },
+  {
+    "stringId": "25745",
+    "resname": "14.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26475",
+    "translationId": 26475,
+    "from": "Bottom left coconut (16:9 on edge, full widget)",
+    "approvalId": 27863
+  },
+  {
+    "stringId": "25761",
+    "resname": "15.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26491",
+    "translationId": 26491,
+    "from": "Wooden floor outlook, before left sand",
+    "approvalId": 27879
+  },
+  {
+    "stringId": "25777",
+    "resname": "16.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26507",
+    "translationId": 26507,
+    "from": "Left sand before",
+    "approvalId": 27895
+  },
+  {
+    "stringId": "25793",
+    "resname": "17.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26523",
+    "translationId": 26523,
+    "from": "Foot, Tea several ago",
+    "approvalId": 27911
+  },
+  {
+    "stringId": "25811",
+    "resname": "18.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26541",
+    "translationId": 26541,
+    "from": "Ta a a few seconds down",
+    "approvalId": 27929
+  },
+  {
+    "stringId": "25827",
+    "resname": "19.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26557",
+    "translationId": 26557,
+    "from": "Right sand before",
+    "approvalId": 27945
+  },
+  {
+    "stringId": "25845",
+    "resname": "20.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26575",
+    "translationId": 26575,
+    "from": "Right Edge",
+    "approvalId": 27963
+  },
+  {
+    "stringId": "25863",
+    "resname": "21.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26593",
+    "translationId": 26593,
+    "from": "Left large window (16:9 on edge, full widget)",
+    "approvalId": 27981
+  },
+  {
+    "stringId": "25879",
+    "resname": "22.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26609",
+    "translationId": 26609,
+    "from": "Right Foreground (widget)",
+    "approvalId": 27997
+  },
+  {
+    "stringId": "25895",
+    "resname": "23.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26625",
+    "translationId": 26625,
+    "from": "Foreground left, left table radically",
+    "approvalId": 28013
+  },
+  {
+    "stringId": "25911",
+    "resname": "24.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26641",
+    "translationId": 26641,
+    "from": "Foreground",
+    "approvalId": 28029
+  },
+  {
+    "stringId": "25927",
+    "resname": "25.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26657",
+    "translationId": 26657,
+    "from": "Foreground right, right table before chair",
+    "approvalId": 28045
+  },
+  {
+    "stringId": "25943",
+    "resname": "26.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26673",
+    "translationId": 26673,
+    "from": "Grid floor center",
+    "approvalId": 28061
+  },
+  {
+    "stringId": "25961",
+    "resname": "27.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26691",
+    "translationId": 26691,
+    "from": "Right dining chair radically",
+    "approvalId": 28079
+  },
+  {
+    "stringId": "25979",
+    "resname": "28.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26709",
+    "translationId": 26709,
+    "from": "Always deep and far table radicals",
+    "approvalId": 28097
+  },
+  {
+    "stringId": "25997",
+    "resname": "29.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26727",
+    "translationId": 26727,
+    "from": "Behind the chef",
+    "approvalId": 28115
+  },
+  {
+    "stringId": "26013",
+    "resname": "30.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26743",
+    "translationId": 26743,
+    "from": "Top Right of Desktop",
+    "approvalId": 28131
+  },
+  {
+    "stringId": "26031",
+    "resname": "31.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26761",
+    "translationId": 26761,
+    "from": "Football Before Desktop",
+    "approvalId": 28149
+  },
+  {
+    "stringId": "26049",
+    "resname": "32.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26779",
+    "translationId": 26779,
+    "from": "On the right side of the desktop (staggering)",
+    "approvalId": 28167
+  },
+  {
+    "stringId": "26067",
+    "resname": "33.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26797",
+    "translationId": 26797,
+    "from": "Front Street",
+    "approvalId": 28185
+  },
+  {
+    "stringId": "26083",
+    "resname": "34.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26813",
+    "translationId": 26813,
+    "from": "Left outlook, helper chair",
+    "approvalId": 28201
+  },
+  {
+    "stringId": "26099",
+    "resname": "35.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26829",
+    "translationId": 26829,
+    "from": "Right outlook, bottom of the basin",
+    "approvalId": 28217
+  },
+  {
+    "stringId": "26117",
+    "resname": "36.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26847",
+    "translationId": 26847,
+    "from": "Right side of the street (read by the wide screen)",
+    "approvalId": 28235
+  },
+  {
+    "stringId": "26133",
+    "resname": "37.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26863",
+    "translationId": 26863,
+    "from": "Left-left of the surgical stand",
+    "approvalId": 28251
+  },
+  {
+    "stringId": "26151",
+    "resname": "38.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26881",
+    "translationId": 26881,
+    "from": "Arcane Left",
+    "approvalId": 28269
+  },
+  {
+    "stringId": "26169",
+    "resname": "39.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26899",
+    "translationId": 26899,
+    "from": "Left-side instrument radical",
+    "approvalId": 28287
+  },
+  {
+    "stringId": "26185",
+    "resname": "40.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26915",
+    "translationId": 26915,
+    "from": "Right of the Station",
+    "approvalId": 28303
+  },
+  {
+    "stringId": "26203",
+    "resname": "41.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26933",
+    "translationId": 26933,
+    "from": "Right of surgical stand",
+    "approvalId": 28321
+  },
+  {
+    "stringId": "26221",
+    "resname": "42.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26951",
+    "translationId": 26951,
+    "from": "Bench, before the computer desk on the right",
+    "approvalId": 28339
+  },
+  {
+    "stringId": "26237",
+    "resname": "43.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26967",
+    "translationId": 26967,
+    "from": "Before the two-deck bed (the home does not use the：dormitory area directly in 3D dormitory)",
+    "approvalId": 28355
+  },
+  {
+    "stringId": "26253",
+    "resname": "44.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26983",
+    "translationId": 26983,
+    "from": "Previous tea (no more direct 3D dormitory using：dormitory area for a period of time)",
+    "approvalId": 28371
+  },
+  {
+    "stringId": "26269",
+    "resname": "45.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 26999",
+    "translationId": 26999,
+    "from": "Pillars (no longer direct 3D dormitory using：dormitory area from home onward)",
+    "approvalId": 28387
+  },
+  {
+    "stringId": "26285",
+    "resname": "46.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27015",
+    "translationId": 27015,
+    "from": "Desktop carpet (house is no longer using：dormitories directly in 3D dormitory)",
+    "approvalId": 28403
+  },
+  {
+    "stringId": "26299",
+    "resname": "0.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27029",
+    "translationId": 27029,
+    "from": "Generic knowledge of day 7 (main line 261028 redrafted, AI prepared, text plan confirmation)",
+    "approvalId": 28417
+  },
+  {
+    "stringId": "26315",
+    "resname": "1.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27045",
+    "translationId": 27045,
+    "from": "General • Awareness Day 30 (to be written)",
+    "approvalId": 28433
+  },
+  {
+    "stringId": "26331",
+    "resname": "2.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27061",
+    "translationId": 27061,
+    "from": "General • Awareness Day 100 (to be written)",
+    "approvalId": 28449
+  },
+  {
+    "stringId": "26347",
+    "resname": "3.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27075",
+    "translationId": 27075,
+    "from": "General knowledge of day 365 (to be written)",
+    "approvalId": 28463
+  },
+  {
+    "stringId": "26363",
+    "resname": "4.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27091; text already equal; approve only",
+    "translationId": 27091,
+    "from": "General · His birthday (to be written)",
+    "approvalId": 28479
+  },
+  {
+    "stringId": "26379",
+    "resname": "5.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27107",
+    "translationId": 27107,
+    "from": "Zero Awareness Day 7 (to be writed)",
+    "approvalId": 28495
+  },
+  {
+    "stringId": "26395",
+    "resname": "6.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27123",
+    "translationId": 27123,
+    "from": "Zero Awareness Day 30 (to be writed)",
+    "approvalId": 28511
+  },
+  {
+    "stringId": "26411",
+    "resname": "7.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27139",
+    "translationId": 27139,
+    "from": "Zero Awareness Day 100 (to be written)",
+    "approvalId": 28527
+  },
+  {
+    "stringId": "26427",
+    "resname": "8.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27153",
+    "translationId": 27153,
+    "from": "Zero awareness day 365 (main line 261028 redrafted, AI prepared, text plan confirmation)",
+    "approvalId": 28541
+  },
+  {
+    "stringId": "26443",
+    "resname": "9.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 27169",
+    "translationId": 27169,
+    "from": "Zero birthday (pending)",
+    "approvalId": 28557
+  },
+  {
+    "stringId": "23953",
+    "resname": "45.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24691",
+    "translationId": 24691,
+    "from": "Straight Rice (11-24 users), image = QQQSine/Docaoren, Monster 2011)：body is just a carrier and attacks are low (near Atk/AtkMs). Walk a jump of：per p6 per squad (half), free empty P5 mills (= 0.17–0.57 seconds;Behavior layer from 0. 7 seconds of broadcast backward), where the place is stuck, where the place is stuck (no sliding down); where the average MoveMs (medium slow). HP 1 always hunts (4 = P4 = Opium ID) to death：per second of the row P2 (appear from the side), where the next two lines of the top and down (appear from the neighboring cell in its column), where the body is stuck immediately; all live opium is suspended to P7 (upper limit of the same screen).：group injuries and explosions are stabed; Make：monolithic damage system, monolithic melee system. User：HP 180, 70 Blood less than 10 / 2 seconds, this row only 7 /seconds, two adjacent lines 3 / seconds, moving slowly and jumping in half. Balance (difficult AI counterparty-SDECROW_DUEL, see hongshu-td1v1/New unit - Draft Rice Shephers/Balance-1124. d)：Cost 200 with 40 Same screens and 0. Second / gigabytes and grabbbbed rawls/monomer miniat/assault / classical defence of +25-+30 (half of the game was won by the hunting and the wound could not be stopped); change to cost 275, the same screen 15 and the hunting pot. Second per cent (still the fastest strange), single bullet line +15 after an elevator walk, single-body melee +15, batch retreat-1, classic +4. 11-25 sdeck-crownerf users ask to weaken (\"Opium is too powerful to weaken quantity and speed\", Authorize to change the original opium speed of：line 7 -> 6 per second (user original value), the next two lines only 3 per second unchanged, the same screen limit 15 -> 14 (balancing); Rice strata per monobody bullet / mono miniat/group injury / classical +11. / +11.0 / +4.0 / +6.5 +5.0 / +8.4 / +2.6 / +2.3 (see hongshu-td1v1/Rice Weak -1125. d).11-26 sdeck-crownerf users set that \"Now each sdeck-crowner will pick up only 30 bugs of paddy on each snippet and will not be released\"：P8 = a total of a few (this line + two rows;0 = not limited), leaving only the body to go forward; A first version of this row is used for 6 -> 5 seconds (only 3 are the same). Only 30 only after balance costs 275 -> 125 (275 with the strangers on the monolithic project/monomer wars-13/-12; +5 / +9, Group Damage +1 / +3)",
+    "approvalId": 26079
+  },
+  {
+    "stringId": "23183",
+    "resname": "34.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23929",
+    "translationId": 23929,
+    "from": "Carrot Crash (v9 Anti-ballistic image = main monster Runppini;11-23 Users changing demand for：fully-interest-bearing barrier 3 platforms, ballistic injury -80%, life 400, movement speed, attack low and melee damage normal)：Pack of full interest barriers (per row and each P2 row x to the center of the left and right 3 km, follow it), only per cent of ballast damage to the barrier (zero bullets, Igna track, Scorpion Bottom) Wars, explosions, Oppene Wave Bills; a few carrots do not overlap, and the Magical Shield Knight. You have Range long-range tactics, attack low and go to the 4th column to fire (big P4). Balances (non-user)：spend 150FN 200 and barrier 1 at all * 1.25 Gg (difficulty in AI\"Pure ballistic defence vs anti-ballistic attacks\" 150/1.5 g %,target 55–60%).v9 Summary：Debris Wave with additional overlay costs (test normal mode 210：classic Debris / ambush hunting ground shots to 61–62%, back 200). 11-25 Users：Three strap water walls - P3 instead of \"How far the wall is in front of the carrot\" (1250 = 1. 5), ballast water wall damage - P1%, the curse of both the present and the lower and lower lines of the wall behind the wall is protected and unprotected ahead of the wall. The wall balance (non-user)：costs 200 constant and the wall in the front of the wall. 5 GROUP - Recommended matrix (defence victory rate) 53.0 / 53.1 (former 53.2 / 52.8), Anti-Ballistic Missile Set 4 pg 62,59,50,46,57,55,51,60 (modified first 62,56,51,56,56,56,56,51,51,51,49,60); Attacks on “pure ballistic defence vs anti-ballistics” 68% (pre-revision 68%).",
+    "approvalId": 25317
+  },
+  {
+    "stringId": "23813",
+    "resname": "43.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24551",
+    "translationId": 24551,
+    "from": "Red reagents (attack proxies card, not unit：has no life, no squares, no squares and no beats)：is thrown into any single grid (line 1–10 columns), a red reagent falls from day to day, a p5 milliseconds break down, a circle of P1 milliseconds for a period of P1 milliseconds (user 10 seconds). FF hearts = one km, radius P2 ppm (block 3 x 3, determined by actual circle); The collision circle (radius P6) and the French array intersection are in the French arcle. Fallergies move speed, attack speed, skill speed +P3% (user 30%：walks 1 spacing time and 1. , attack interval 1.3, skill cooldown 1. ), last 4 milliseconds after leaving FF (2 seconds); P7 = 1：When FF ends, its speed and end (users 'Farm ends automatically lost'). Several FF positions do not overlay (longest extracted). Underground / strangers in the pipe (black knives, black drills) are not eat; charismatic nematose. User 11-24 position：secondary potion water, cabin, new Pharmaceutical type (Tag 16), medium cooling longer and medium cost. Balancing：cost 100, cooling 30 seconds, opening down 20 seconds, and FF radius 1. Gp (P2), strange collision radius 0. 5 g (P6), falling 0. Seconds (P5). Balanced (Difficult AI, Free Card 300)：Cost 150/125 / 100 with normal -4 / -3 / -1, deficit -6 / -4 / -1, attendance rate 35–41%; I Throw only at the end of the moment (or at which a large crowd of frontline monsters are hacking) and hurt energy for the first 3 minutes (see hongshu-td1v1/new unit - red reagent/balance-1124. d).11-24 sdeck-mech11 Users：All Acceleration 30%|40%",
+    "approvalId": 25939
+  },
+  {
+    "stringId": "21083",
+    "resname": "4.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 21839",
+    "translationId": 21839,
+    "from": "Aupré：close to sound wavelength (11-19 fourth class of users). The 3 x 3 in front of her (this row and 1 row below and down of each row by which she is in the direction of the enemy 1–3 g = Range 1kg; Enemy hands in the body and posters, every SkillCd once every time an：field has all enemy P2 damage + deceleration P4% (lasting P3 ms;no longer sensationally +2). Heating the main line to attack：start with HitMs(0). P2=35 customization;main session fixed at 3 seconds at 3 seconds at 175 / 12 seconds / decelerate 30% for 3 seconds, interval 3 seconds to 3 seconds, interval to 3 seconds and interval to 3 seconds. , 150–200, decelerate 25–35% / 2–4 seconds after balance interval 3.5, 200, decelerating 25% / 2 seconds. 11-24 sdeck-mech11 (user phone test feeding) \"Shield\"：P7 = 1 while the sound waves ignore the defensive barriers/cutter (elite shield, magical knifee, full-interest barrier for rock shell, resistance, shield value is not intended and direct into; see SdSim. prayy.cs);Hit to first feel rigid in P6 milliseconds (user 0.5 seconds) before slowing;Balancing：Shield Spent 200-> 275 (both modes)",
+    "approvalId": 23227
+  },
+  {
+    "stringId": "23323",
+    "resname": "36.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24067",
+    "translationId": 24067,
+    "from": "Cobielo Broken Bomb (v9 throws wounds)：11-23 users changed the scope to be larger, less damage per round and still threw 3 times per round; more people dropped to different enemies, with 3 times less enemies smashed with the same range. Every AtkMs round, pulled down P2 p3 mills, each passing platoon, HitMs background; alternative = frontline Range and inside top P6 lines inside the defender see by one of the counters of this round (P5=1; = recently), all covered and smashed the first piece of it. Explosion：44 Line, horizontal center p1 per Atk; Explosion (blown up in / buffer zone, horror Momo bounced, Magic Shield cavity only 20% eat). You cannot upgrade. User：each wheel 3 with size, low individual damage, more sliced and less smashed. v9 balance (difficulty AI hacking)：with 20 (3 rocks = 60, Shift 60 blood microwool ball, range top 1 row x landscape ± 1. Q, only for this row (P6=0), every 9 seconds, every 275, every 30 seconds, every 30 seconds, every 6 seconds/ 225/20 seconds/aiming at 1 row for crowd defence-recommended offensive elements",
+    "approvalId": 25455
+  },
+  {
+    "stringId": "23883",
+    "resname": "44.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24621",
+    "translationId": 24621,
+    "from": "Skillsday \"Magical Ball\" (11-24 users, like PvZ maize cannons; heavy artillery platoons;：Unequal SkillFirstMs mills in milliseconds (0 = full drop), full body light; player spotting into the sight, launching a purple magic ball at any point in the battlefield, high parabolic lines in HitMs milliseconds before detonating at a point of time and without shutting the grid (it can be on the middle of the cell, spline or interpoint), stuck into the explosion circle (radius P2) and eat P1 (taking into account：flip / Buffer Bomo Bomb Bomb Blass, Momo Shower Knights, Magic Shield Boms, Magic Bomb and heavy Bom), then regenerate to Time and again for a day to cancel (energy not deducted). Charging is purely timed (stun / ink / acceleration / pilot skills do not affect, server checks by time). User：consumes 400, HP 100, Damage 450, charge 20 seconds, flight 2. 11-24 evening users：slot is reduced to a diameter of 1.5 radius (radius 0.75 grams); balance of：bounds of collision radius 0.3 like red reagents press 'round to', drop down and start the charge (first in 20 seconds), card cool / open cooldown see balance table",
+    "approvalId": 26009
+  },
+  {
+    "stringId": "23113",
+    "resname": "33.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23859",
+    "translationId": 23859,
+    "from": "Michoollo Charismroom (v9, user Q163)：The charismatic curse in front of the front of Range containing the face (11-23 users can glamorize apart from the red crab and the flammable others)：Only the absolute crabs, the fireman writes an immunization,P1 reforms 0 = maximum life without the maximum life, P1 > 0 for the life of the craz; the charismatic shield shields reserved; The Middle / Underground / Portal / Smog is invisible in the fog, every AtkMs see every time and raise the small dust purified from her nearest：HitMs mills, and then it is charmed - the defender fit, the head walks away to the portal, the heavens, the heavens, the state is clearer, the skill is completely invalid, the melee stops the melee with the first tangent on the right of the line (Atk X P4%, the remote monsters are closed; Walk the trash / trash bucket to burst, disappearing into the gate (P6 = 0) and killed attackers will not be returned. She has lost her own use (P7 = 1 a time, not a dead letter). P5 = charisma and movement speed (milliseconds / g,0 = original speed). Special units：are expensive, cooled, initCdMs open before they can be released (225 / 40 seconds to 60 seconds at the start of the programme)",
+    "approvalId": 25247
+  },
+  {
+    "stringId": "22763",
+    "resname": "28.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23515",
+    "translationId": 23515,
+    "from": "Bad：shooting. Walking to open fire lines (P4 = Grid Center in column 1, 11-21 Gun can be opened in the buffer zone10 = first block to be stepped on from the outside;0 = old rules to enter the defensive zone);Row crew, hit Atks per AtkMs snaw across the front platoon, smashing the crews of the lifts of the liftard; Sacado Barrier P1 (while P3 and more are old on the side); Lines are moving slowly without crew. Remote hit in the buffer zone is less than it, only near wars/explosions. Eighth：user needs to step up a little more, attack 20>30 (shelling in the buffer zone, missing remote). 11-23 users set (Q162A)：Barrier = 3 times less than 90 times (original 40), cancelling 3 and more hours on the site.11-24 sdeck-mech11 users：Cost 350 | 250 and 400HP F: 200; Balanced (sdeck-mech11, with too strong an array after reduced price)：shots interval 3-> 4. seconds, 12cooldown > 15 seconds, start down 30=40 seconds (same pattern)",
+    "approvalId": 24903
+  },
+  {
+    "stringId": "21783",
+    "resname": "14.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22537",
+    "translationId": 22537,
+    "from": "Duke：Swift through the first creator (first batch of 11-21 users：apart from fluids, who can jump over the road; point of landing somebody else goes over and touches run-off in front of him). P1 = Sprint damage (cooling down of skills); 1 squad P2 mills, recovery of MoveMs (eighth batch of users to “move faster”：P2 P2 02200, MoveMs 300=3000, recommend, #22 balanced confirmation). The eighth balance：overs over all crews except runners (90% of the intrusions are it), HP 280=180, cost 175FN 250, cooldown 11=22 seconds; movement is still faster than the original (three strokings). Do you want to make a melee up to 3.2seconds/grid, or 2.5> 2.2 seconds/grid. Users \"Go far to the decision area of the pick-up car\"：get the longest way to the car's decision line when a full platoon has a human being; Version 2 sprints are flying for a short time (P4 + per P3 mills, no flight or a car crashes, only the frame in which the car is crashed);P3 = instantly landed at 0",
+    "approvalId": 23925
+  },
+  {
+    "stringId": "22343",
+    "resname": "22.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23095",
+    "translationId": 23095,
+    "from": "Igna：Cat tail. Hit Ms after every AtkMs have an enemy. Hit Ms after HitMs (11-19 Swipe from：2.117 seconds to Zix's main line general offensive accelerates at attack intervals, 1.067 seconds hand -> 0. 33-second) a P1 magic bullet (every Atk spell) that automatically locks her nearest enemy, hitting another line; P2 kg/s speed, the target kills the nearest enemy of the mock round. The horse Momo will rebound by half of the damage (P3=1 k01 kgu will not bounce：Q46 pp B backup switch, user 11-17 will change mind and keep 0).11-19 Fourth balance：Attk 10>11 compensation after the injury caused by the general attack. 8th instalment：user spent 300;cooldown 1016 s> (user needed to cool longer, value balancing)",
+    "approvalId": 24483
+  },
+  {
+    "stringId": "22133",
+    "resname": "19.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22885",
+    "translationId": 22885,
+    "from": "Sovar：ambush. SdModeRule, drops P1 ms down (no stop, no selection, no size; SdModeRule. ervalCloak=1 time scourge is totally invisible); An enemy on the ground that walks into his grid triggers a sprint：with him as the central radius of P3 P2 for all enemies. After normal melee (Atk / AtkMs / front Range). 11-19 Fourth batches of users：snipvolts 8slot 8snipt 8slot 150-> 75(both modes). 11-24 sdeck-mech11 users:：lump-sum (automine) — P8 = 1 did. Fee / latency is set to be balanced;Balanced：Cost 75| 50 (lump-time weakening, storm wave overwrites 75)",
+    "approvalId": 24273
+  },
+  {
+    "stringId": "21013",
+    "resname": "3.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 21769",
+    "translationId": 21769,
+    "from": "Scratch：Melee Warfare. Attack every AtkMs deals Atks to an enemy in the front Range of Range. v0.7 append the passive \"Brackete\"：hit Momo (the monster that repulses the flash) deals P1% damage (restrained Momo).11-26 user：attacks 0.45 on 0.45| 0. BAU 250+300 (2 gigawat). Balanced (sdeck-ricochet, difficulty in the AI Matrix 400. See hongshu-td1v1/bullet raw-1126.md)：single injury 12-> 4(0.3 seconds, DPS 13,about half; normal classical 44.7/4 exit;644–71 for damage 7/5 for surprise attacks",
+    "approvalId": 23157
+  },
+  {
+    "stringId": "21293",
+    "resname": "7.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22049",
+    "translationId": 22049,
+    "from": "Scorpion：Points. Every SkillCdMs dropped to the nearest enemy in Range (Flight HitMs), Heading P1 Damage, around 1 other enemy P2. 11-24 sdeck-scorpinion \"Power\" (user：Scorpion does not show a sense of strong hand)：Splash into one block of top 1 row x landscape 33 thousand (0 = old rule 1000); Poisonous P4 milliseconds (0 = not left), P5 spell damage per P6 milliseconds per P6 mills, overlaps not overlapped), toxic aerosol range up to P8 lines xlandscape P7 (see SdSim. corpion.cs)",
+    "approvalId": 23437
+  },
+  {
+    "stringId": "22623",
+    "resname": "26.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23375",
+    "translationId": 23375,
+    "from": "The fireman：giant. Restores every AtkMs smelting Atk; throws the trash (P1=unit ID) at the top of P2 ppm (up to P4+1 columns) and knocks that crew P3. Can only walk the portal. 11-23 v9 user's：hammer damage > 20000(inactive); balance：attack interval 3=5 seconds. (Reloading the column 47. # 45.7, squares over 40 or more. Half blood throws the trunk that stunned (P3=30, trash 60), 500 only on the hammer",
+    "approvalId": 24763
+  },
+  {
+    "stringId": "22273",
+    "resname": "21.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23025",
+    "translationId": 23025,
+    "from": "Saver：Defensive Barrier. Shields in 3 x 3 are immunized against the enemy's track/long-range damage (horrendous Momo bullets, hack-old artillery shells, helmet-soldiers fire, long-range attacks); Barrier Life P1 is broken; P2 ms are broken and reopened (HP 3,0 = P1; Sarado is alive and forever. 11-23 users：Black Shields are 3 times old, Sarado is resisting old and resisters are able to restrain them); near war is not stopped, and enemies are able to reshape them to fit into the usual clouds",
+    "approvalId": 24413
+  },
+  {
+    "stringId": "22413",
+    "resname": "23.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23165",
+    "translationId": 23165,
+    "from": "AXE：Introductory Rebeats (v0.7 append：to the second quette of Momo, and bullet 2 selected). Melee wars, every AtkMs hit an enemy in the front Range and repack every SkillCdMs once (good when dropped), and next blow dealing with P1 (horror of 150 Blood down). Eight-batch：Momo 150:200,Beat 150-200",
+    "approvalId": 24553
+  },
+  {
+    "stringId": "23533",
+    "resname": "39.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24275",
+    "translationId": 24275,
+    "from": "The middle wool (v9)：is not a card and the small wool crack. Fracted into P2 only P1 (microwool), rules with the small wool. v9 Balance：HP 000 , number of molecules 2 (> 130), this layer returns to a single unit peak after the fireball to 132 (> 130), and heals to 110. v9 Summary balance：| 2-> HP 110-160",
+    "approvalId": 25663
+  },
+  {
+    "stringId": "22483",
+    "resname": "24.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23235",
+    "translationId": 23235,
+    "from": "Blackblade (v0.7 user's：first not do,InPool=0 offline; logical reservation)：pipe sneak. Drill P1 second after dropping out in P1 milliseconds to P3 +1 (P4 mills, can be hit), turn to the back of the first crew, first knife x P5/100; back to the elevator without crew on the right",
+    "approvalId": 24623
+  },
+  {
+    "stringId": "20943",
+    "resname": "2.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 21699",
+    "translationId": 21699,
+    "from": "Zero：Shooter. Every AtkMs shoot a bullet (P1=1cpm/s flight speed), knocking on the first strings of this row dealing with Atk. Upgrade：P2=2 litter, P3=litter, 2 level-P5 rounds, 3 pumps. 8th balance：Flow per 1211 (free Kari zero too must)",
+    "approvalId": 23087
+  },
+  {
+    "stringId": "22063",
+    "resname": "18.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22815",
+    "translationId": 22815,
+    "from": "Stream：High Wall. Healthy Hp;jump / abrupt spilled over him (Baroness spilled down and dog landed in front of him and no longer jump); lightly passive fire Punch：every AtkMs hit the front Range of Range. The eighth balance of：Dark Baroness only stops with flattering, inflating 175| 150, H600_700",
+    "approvalId": 24203
+  },
+  {
+    "stringId": "21573",
+    "resname": "11.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22329",
+    "translationId": 22329,
+    "from": "Cavalry：is fast approaching and harassed. 2 Grid Range;Absorption speed and move to 1 G MoveMs (v0.6 remove 'No crew speed in front of this line',P1 no). When the eighth balance：buffer does not hit remotely, the water parent stands on its 9 column 2 range to Column 7, cost 125x25",
+    "approvalId": 23717
+  },
+  {
+    "stringId": "20803",
+    "resname": "0.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 21559",
+    "translationId": 21559,
+    "from": "Pick：capacity, don't attack. Drop SillFirsts, then every SkillCdMs output P1 (ultimate timex2). After P7 seconds of inner card colliding P6 milliseconds (pairing time), after CdM. The eighth balance：Defender's development slows down, 55 per output",
+    "approvalId": 22947
+  },
+  {
+    "stringId": "22203",
+    "resname": "20.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22955",
+    "translationId": 22955,
+    "from": "Liquidation：devs. Range has an enemy in front and is not chewing, each AtkMs bite (HitMs after its)：HP No P1 is swallowed only (regardless of shield), then cheats P2 ms; larger P4 damage, not swallow, continue buck",
+    "approvalId": 24343
+  },
+  {
+    "stringId": "21643",
+    "resname": "12.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22399",
+    "translationId": 22399,
+    "from": "The horror of Melee：(main claw). Don't eat flight items (zero bullets, scorpion bottles) and press P1% to hit the first crewman of the Bank (toxic bottles slash like P1%). Eighth：User Hold 1500> 200 (melee 60 unchanged).",
+    "approvalId": 23787
+  },
+  {
+    "stringId": "22693",
+    "resname": "27.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23445",
+    "translationId": 23445,
+    "from": "Capture：ink. Range remote, every AtkMs can do nothing (no attack, no skill, no production) for the nearest crew member with ATT + ink：P1 milliseconds",
+    "approvalId": 24833
+  },
+  {
+    "stringId": "22553",
+    "resname": "25.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23305",
+    "translationId": 23305,
+    "from": "The dog：jump. The crew of the previous fly over (airy P1 ms, hard straight P2 ms), falling behind him, and the place of landing jumped afterwards; the run-up is stuck up; the flow is stuck (left in front of him, no more than jump)",
+    "approvalId": 24693
+  },
+  {
+    "stringId": "21853",
+    "resname": "15.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22607",
+    "translationId": 22607,
+    "from": "Flame crab：terminator. Plug Assists Atk/AtkMs;Sulphur P1=3x3 Damage P2=Torn % P3=Stunms. Eighth balance：Cost 300-> 250 (Reload the less bold)",
+    "approvalId": 23995
+  },
+  {
+    "stringId": "21433",
+    "resname": "9.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 22189",
+    "translationId": 22189,
+    "from": "：stops away from the crew, Range and every AtkMs sprints the fire to all crewmen in the front Range (piercing and spreading fire to the main line)",
+    "approvalId": 23577
+  },
+  {
+    "stringId": "23603",
+    "resname": "40.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 24345",
+    "translationId": 24345,
+    "from": "Microwool (v9)：is not a card, mourball fractured and no longer fragmented. v9 Balance：Life 40|60+70. v9 Summary Balance：HP 70+100",
+    "approvalId": 25733
+  },
+  {
+    "stringId": "22833",
+    "resname": "29.Comment",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 23585",
+    "translationId": 23585,
+    "from": "The junk cartridge：is not a card and is only thrown out by a fireman. No attack; exploding after the first crew member was shot in P1 mills, 3 x 3 crews each P2",
+    "approvalId": 24973
+  }
+]

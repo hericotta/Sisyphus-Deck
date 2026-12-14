@@ -1,0 +1,202 @@
+[
+  {
+    "stringId": "6349",
+    "resname": "NonageHint.ModalText",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 7499",
+    "translationId": 7499,
+    "from": "In accordance with the requirements of the National Press and Press Agency for the Prevention of Sniper Network Games for Minors and for the Further Strict Regulation of the Prevention of Sleeping Network Games, underage players can only sign in to games on Fridays, Saturdays and Sundays and official holidays. You have been identified as underage players, please note that the duration of the game is properly scheduled.",
+    "approvalId": 8887
+  },
+  {
+    "stringId": "6351",
+    "resname": "NonageLogin",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 7501",
+    "translationId": 7501,
+    "from": "In accordance with the requirements of the National Press and Press Agency for the Prevention of Sniper Network Games for Minors and for the Further Strict Regulation of the Prevention of Sniffing Network Games, underage players can only sign in to games on Fridays, Saturdays, Sundays and official holidays. You have been identified as under-age players, and the current period is not allowed to enter the game.",
+    "approvalId": 8889
+  },
+  {
+    "stringId": "7789",
+    "resname": "StageNoHero",
+    "status": "ok",
+    "translationId": 8917,
+    "from": "At least one partner is required to fight",
+    "approvalId": 10305
+  },
+  {
+    "stringId": "8485",
+    "resname": "TaskDes_100003",
+    "status": "ok",
+    "translationId": 9567,
+    "from": "Spend 10,000 gold",
+    "approvalId": 10955
+  },
+  {
+    "stringId": "8571",
+    "resname": "TaskDes_110002",
+    "status": "ok",
+    "translationId": 9653,
+    "from": "Chat with any partner",
+    "approvalId": 11041
+  },
+  {
+    "stringId": "8593",
+    "resname": "TaskDes_200007",
+    "status": "ok",
+    "translationId": 9675,
+    "from": "Earn 3,000 coins by any way",
+    "approvalId": 11063
+  },
+  {
+    "stringId": "8605",
+    "resname": "TaskDes_200013",
+    "status": "ok",
+    "translationId": 9687,
+    "from": "Earn 5,000 coins by any way",
+    "approvalId": 11075
+  },
+  {
+    "stringId": "8611",
+    "resname": "TaskDes_200016",
+    "status": "ok",
+    "translationId": 9693,
+    "from": "Earn 6,000 coins by any way",
+    "approvalId": 11081
+  },
+  {
+    "stringId": "8617",
+    "resname": "TaskDes_200019",
+    "status": "ok",
+    "translationId": 9699,
+    "from": "Earn 7,000 coins by any way",
+    "approvalId": 11087
+  },
+  {
+    "stringId": "8669",
+    "resname": "TaskDes_210103",
+    "status": "ok",
+    "translationId": 9751,
+    "from": "Chat with any partner",
+    "approvalId": 11139
+  },
+  {
+    "stringId": "8963",
+    "resname": "TaskTitle_110002",
+    "status": "ok",
+    "translationId": 10045,
+    "from": "Chat with any partner",
+    "approvalId": 11433
+  },
+  {
+    "stringId": "9061",
+    "resname": "TaskTitle_210103",
+    "status": "ok",
+    "translationId": 10143,
+    "from": "Chat with any partner",
+    "approvalId": 11531
+  },
+  {
+    "stringId": "9699",
+    "resname": "UI.Achievement.Des.3021",
+    "status": "ok",
+    "translationId": 10767,
+    "from": "Get to level 3 with any partner",
+    "approvalId": 12155
+  },
+  {
+    "stringId": "9705",
+    "resname": "UI.Achievement.Des.3024",
+    "status": "ok",
+    "translationId": 10773,
+    "from": "Have reached the full level with any partner",
+    "approvalId": 12161
+  },
+  {
+    "stringId": "9707",
+    "resname": "UI.Achievement.Des.3025",
+    "status": "ok",
+    "translationId": 10775,
+    "from": "Get full with any five partners",
+    "approvalId": 12163
+  },
+  {
+    "stringId": "9729",
+    "resname": "UI.Achievement.Des.4036",
+    "status": "ok",
+    "translationId": 10797,
+    "from": "Any partner has reached its full level",
+    "approvalId": 12185
+  },
+  {
+    "stringId": "9731",
+    "resname": "UI.Achievement.Des.4037",
+    "status": "ok",
+    "translationId": 10799,
+    "from": "Any five partners have reached their full rank",
+    "approvalId": 12187
+  },
+  {
+    "stringId": "9741",
+    "resname": "UI.Achievement.Des.4042",
+    "status": "ok",
+    "translationId": 10809,
+    "from": "Any five-star partner who collaborates to reach full level",
+    "approvalId": 12197
+  },
+  {
+    "stringId": "9443",
+    "resname": "UI.Abyss.Level",
+    "status": "ok",
+    "translationId": 10517,
+    "from": "Lv.{0}",
+    "note": "text already equal; approve only",
+    "approvalId": 11905
+  },
+  {
+    "stringId": "9921",
+    "resname": "UI.Battle.Boss.Level",
+    "status": "ok",
+    "translationId": 10989,
+    "from": "Lv.{0}",
+    "note": "text already equal; approve only",
+    "approvalId": 12377
+  },
+  {
+    "stringId": "10021",
+    "resname": "UI.BoardViewer.Title",
+    "status": "ok",
+    "translationId": 11085,
+    "from": "{0} · {1}",
+    "note": "text already equal; approve only",
+    "approvalId": 12473
+  },
+  {
+    "stringId": "10055",
+    "resname": "UI.CS.Email",
+    "status": "ok",
+    "translationId": 11119,
+    "from": "qa@yomio.cn",
+    "note": "text already equal; approve only",
+    "approvalId": 12507
+  },
+  {
+    "stringId": "10125",
+    "resname": "UI.Common.CompactK",
+    "status": "ok",
+    "translationId": 11183,
+    "from": "{0}K",
+    "note": "text already equal; approve only",
+    "approvalId": 12571
+  },
+  {
+    "stringId": "10127",
+    "resname": "UI.Common.CompactM",
+    "status": "ok",
+    "translationId": 11185,
+    "from": "{0}M",
+    "note": "text already equal; approve only",
+    "approvalId": 12573
+  }
+]

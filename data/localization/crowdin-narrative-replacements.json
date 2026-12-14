@@ -1,0 +1,312 @@
+{
+  "projectId": 950551,
+  "project": "Thủy Triều Đỏ: ZeroERA",
+  "appliedAt": "2026-12-14",
+  "method": "Crowdin replace-text-in-translations, limited to reviewed translation ids",
+  "revert": "Call revert_translation_replacement({ projectId: 950551, replacementId }) for any entry below.",
+  "totalTranslationsUpdated": 246,
+  "operations": [
+    {
+      "locale": "vi",
+      "text": "Sisyphos",
+      "replaceWith": "Sisyphus",
+      "translationsUpdated": 16,
+      "replacementId": "fedd2678-a1a9-4a4f-9e2a-982d0ddd7250"
+    },
+    {
+      "locale": "vi",
+      "text": "Viren",
+      "replaceWith": "Velen",
+      "translationsUpdated": 7,
+      "replacementId": "7bb0a1dc-9e72-4b68-9243-e384acc86c95"
+    },
+    {
+      "locale": "vi",
+      "text": "Qiling",
+      "replaceWith": "Zero-Alignment",
+      "translationsUpdated": 15,
+      "replacementId": "066c062a-04fc-465e-89d4-2863d21f4cdb",
+      "note": "3 era strings (Qiling nguyên niên / Năm đầu Qiling) intentionally excluded"
+    },
+    {
+      "locale": "vi",
+      "text": "Hài Ảnh Miêu",
+      "replaceWith": "Shadow of Terror",
+      "translationsUpdated": 14,
+      "replacementId": "60ea6488-151b-475b-b3ac-7a655e1893aa"
+    },
+    {
+      "locale": "vi",
+      "text": "Miêu Cua",
+      "replaceWith": "Shadow of Terror",
+      "translationsUpdated": 3,
+      "replacementId": "b9ad6059-a883-47ed-a084-b3049637de44"
+    },
+    {
+      "locale": "vi",
+      "text": "Mikolo",
+      "replaceWith": "Mikololo",
+      "translationsUpdated": 1,
+      "replacementId": "80a16155-e8a9-49ce-a6e4-6e99bf2a91bc",
+      "note": "only where not followed by a letter; Mikololo/Mikololuo excluded"
+    },
+    {
+      "locale": "vi",
+      "text": "triều đỏ",
+      "replaceWith": "Thủy Triều Đỏ",
+      "translationsUpdated": 3,
+      "replacementId": "8f27a452-fb7b-465c-a6c8-48d10ea0ecba"
+    },
+    {
+      "locale": "vi",
+      "text": "Kẻ Mất Thứ Tự",
+      "replaceWith": "Kẻ Dị Biệt",
+      "translationsUpdated": 1,
+      "replacementId": "12feda6a-d415-47fd-8d87-179041f559b3"
+    },
+    {
+      "locale": "en",
+      "text": "Momo",
+      "replaceWith": "Meow",
+      "translationsUpdated": 29,
+      "replacementId": "5dc5e790-7352-429e-a433-8b4f09156e04",
+      "note": "Momo sauce excluded"
+    },
+    {
+      "locale": "en",
+      "text": "Grugged Mod",
+      "replaceWith": "Shadow of Terror",
+      "translationsUpdated": 1,
+      "replacementId": "762ba175-c9cd-4cf3-9af9-a9d1e83e82bd"
+    },
+    {
+      "locale": "en",
+      "text": "Siphus",
+      "replaceWith": "Sisyphus",
+      "translationsUpdated": 3,
+      "replacementId": "39ddf8b1-5c6e-45cc-88e4-cabd1083be3d"
+    },
+    {
+      "locale": "en",
+      "text": "Sivers",
+      "replaceWith": "Sisyphus",
+      "translationsUpdated": 1,
+      "replacementId": "b9ee6d08-baef-4f66-8eeb-5648b22e478b"
+    },
+    {
+      "locale": "en",
+      "text": "Sievers",
+      "replaceWith": "Sisyphus",
+      "translationsUpdated": 4,
+      "replacementId": "bd61a3a3-02ab-4d8b-903c-52444ce11f56"
+    },
+    {
+      "locale": "en",
+      "text": "Sevilin",
+      "replaceWith": "Severin",
+      "translationsUpdated": 2,
+      "replacementId": "d53cb438-5ed4-46b1-aaba-85eb4996cd92"
+    },
+    {
+      "locale": "en",
+      "text": "Sicvelin",
+      "replaceWith": "Severin",
+      "translationsUpdated": 5,
+      "replacementId": "2cfef852-4234-4caf-942e-64f8c21c6f1b"
+    },
+    {
+      "locale": "en",
+      "text": "Sivelin",
+      "replaceWith": "Severin",
+      "translationsUpdated": 2,
+      "replacementId": "a12ce227-6e24-4a57-ada9-ada87d3bb46f"
+    },
+    {
+      "locale": "en",
+      "text": "Siverin",
+      "replaceWith": "Severin",
+      "translationsUpdated": 1,
+      "replacementId": "d2cca13c-dc3a-47dd-b30d-e148c232dcf1"
+    },
+    {
+      "locale": "en",
+      "text": "Svilin",
+      "replaceWith": "Severin",
+      "translationsUpdated": 3,
+      "replacementId": "27a6e0c5-4e31-4ba1-9b8c-98f896935222"
+    },
+    {
+      "locale": "en",
+      "text": "Velin",
+      "replaceWith": "Severin",
+      "translationsUpdated": 10,
+      "replacementId": "48192fda-bc0c-4e98-a960-6ff16d623776",
+      "note": "no White Tower context found"
+    },
+    {
+      "locale": "en",
+      "text": "Opule",
+      "replaceWith": "Opray",
+      "translationsUpdated": 11,
+      "replacementId": "60128de9-6ae0-4e04-8a1c-493335f0820c"
+    },
+    {
+      "locale": "en",
+      "text": "Andoni",
+      "replaceWith": "Anthony",
+      "translationsUpdated": 6,
+      "replacementId": "19f6f614-7fac-49d5-977e-ac0aa01c6c57",
+      "note": "Andonie/AndoniSub excluded by boundary"
+    },
+    {
+      "locale": "en",
+      "text": "Esailun",
+      "replaceWith": "Erselun",
+      "translationsUpdated": 2,
+      "replacementId": "70f66cec-8535-4d2c-ae01-a934e2102ea8"
+    },
+    {
+      "locale": "en",
+      "text": "pilot",
+      "replaceWith": "Navigator",
+      "translationsUpdated": 100,
+      "replacementId": "3c032c63-7fdb-49ac-b665-dd21188db4ae"
+    },
+    {
+      "locale": "en",
+      "text": "Pilot",
+      "replaceWith": "Navigator",
+      "translationsUpdated": 4,
+      "replacementId": "54dcab1d-4303-4d52-bd3a-4d941633add8"
+    },
+    {
+      "locale": "en",
+      "text": "Andonie",
+      "replaceWith": "Anthony",
+      "translationsUpdated": 2,
+      "replacementId": "427ea528-6c9c-4a96-8e3c-dd77e23b53b8"
+    }
+  ],
+  "batchEdits": {
+    "appliedAt": "2026-12-14",
+    "method": "translation_batch_operations replace by translation id; revert by reversing each pair",
+    "operations": [
+      {
+        "translationId": 4587,
+        "key": "HeroDes.4007",
+        "pairs": [
+          [
+            "A special Disordered",
+            "A special Outlier"
+          ]
+        ]
+      },
+      {
+        "translationId": 4603,
+        "key": "HeroDes.5007",
+        "pairs": [
+          [
+            "A special Disordered",
+            "A special Outlier"
+          ]
+        ]
+      },
+      {
+        "translationId": 29695,
+        "key": "HeroStory.5006",
+        "pairs": [
+          [
+            "a Distorted's ability",
+            "an Outlier's ability"
+          ],
+          [
+            "restricts Distorteds",
+            "restricts Outliers"
+          ],
+          [
+            "a Distorted? No matter",
+            "an Outlier? No matter"
+          ]
+        ]
+      },
+      {
+        "translationId": 29705,
+        "key": "HeroStory.5006_3",
+        "pairs": [
+          [
+            "a Distorted's ability",
+            "an Outlier's ability"
+          ],
+          [
+            "restricts Distorteds",
+            "restricts Outliers"
+          ],
+          [
+            "a Distorted? No matter",
+            "an Outlier? No matter"
+          ]
+        ]
+      },
+      {
+        "translationId": 10741,
+        "key": "UI.Achievement.Des.2008",
+        "pairs": [
+          [
+            "disordered partners",
+            "Outlier partners"
+          ]
+        ]
+      },
+      {
+        "translationId": 10743,
+        "key": "UI.Achievement.Des.2009",
+        "pairs": [
+          [
+            "disordered partners",
+            "Outlier partners"
+          ]
+        ]
+      },
+      {
+        "translationId": 10745,
+        "key": "UI.Achievement.Des.2010",
+        "pairs": [
+          [
+            "disordered partners",
+            "Outlier partners"
+          ]
+        ]
+      },
+      {
+        "translationId": 12121,
+        "key": "UI.Formation.SelectHeroTip",
+        "pairs": [
+          [
+            "the disordered person",
+            "the Outlier"
+          ]
+        ]
+      },
+      {
+        "translationId": 12365,
+        "key": "UI.Gacha.MultiUp.Guarantee",
+        "pairs": [
+          [
+            "or higher Disordered",
+            "or higher Outlier"
+          ]
+        ]
+      },
+      {
+        "translationId": 14027,
+        "key": "UI.Main.Outlier",
+        "pairs": [
+          [
+            "Disordered by",
+            "Outlier"
+          ]
+        ]
+      }
+    ]
+  }
+}

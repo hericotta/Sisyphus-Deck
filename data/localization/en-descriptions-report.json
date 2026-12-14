@@ -1,0 +1,849 @@
+[
+  {
+    "key": "SubCardEquipDesc.300101_0",
+    "stringId": 7891,
+    "status": "ok",
+    "approvalId": 10407,
+    "translationId": 9019
+  },
+  {
+    "key": "SubCardEquipDesc.300101_1",
+    "stringId": 7893,
+    "status": "ok",
+    "approvalId": 10409,
+    "translationId": 9021
+  },
+  {
+    "key": "SubCardEquipDesc.300101_2",
+    "stringId": 7895,
+    "status": "ok",
+    "approvalId": 10411,
+    "translationId": 9023
+  },
+  {
+    "key": "SubCardEquipDesc.300101_3",
+    "stringId": 7897,
+    "status": "ok",
+    "approvalId": 10413,
+    "translationId": 9025
+  },
+  {
+    "key": "SubCardEquipDesc.300101_4",
+    "stringId": 7899,
+    "status": "ok",
+    "approvalId": 10415,
+    "translationId": 9027
+  },
+  {
+    "key": "SubCardEquipDesc.300101_5",
+    "stringId": 7901,
+    "status": "ok",
+    "approvalId": 10417,
+    "translationId": 9029
+  },
+  {
+    "key": "SubCardEquipDesc.300201_0",
+    "stringId": 7903,
+    "status": "ok",
+    "approvalId": 10419,
+    "translationId": 9031
+  },
+  {
+    "key": "SubCardEquipDesc.300201_1",
+    "stringId": 7905,
+    "status": "ok",
+    "approvalId": 10421,
+    "translationId": 9033
+  },
+  {
+    "key": "SubCardEquipDesc.300201_2",
+    "stringId": 7907,
+    "status": "ok",
+    "approvalId": 10423,
+    "translationId": 9035
+  },
+  {
+    "key": "SubCardEquipDesc.300201_3",
+    "stringId": 7909,
+    "status": "ok",
+    "approvalId": 10425,
+    "translationId": 9037
+  },
+  {
+    "key": "SubCardEquipDesc.300201_4",
+    "stringId": 7911,
+    "status": "ok",
+    "approvalId": 10427,
+    "translationId": 9039
+  },
+  {
+    "key": "SubCardEquipDesc.300201_5",
+    "stringId": 7913,
+    "status": "ok",
+    "approvalId": 10429,
+    "translationId": 9041
+  },
+  {
+    "key": "SubCardEquipDesc.300301_0",
+    "stringId": 7915,
+    "status": "ok",
+    "approvalId": 10431,
+    "translationId": 9043
+  },
+  {
+    "key": "SubCardEquipDesc.300301_1",
+    "stringId": 7917,
+    "status": "ok",
+    "approvalId": 10433,
+    "translationId": 9045
+  },
+  {
+    "key": "SubCardEquipDesc.300301_2",
+    "stringId": 7919,
+    "status": "ok",
+    "approvalId": 10435,
+    "translationId": 9047
+  },
+  {
+    "key": "SubCardEquipDesc.300301_3",
+    "stringId": 7921,
+    "status": "ok",
+    "approvalId": 10437,
+    "translationId": 9049
+  },
+  {
+    "key": "SubCardEquipDesc.300301_4",
+    "stringId": 7923,
+    "status": "ok",
+    "approvalId": 10439,
+    "translationId": 9051
+  },
+  {
+    "key": "SubCardEquipDesc.300301_5",
+    "stringId": 7925,
+    "status": "ok",
+    "approvalId": 10441,
+    "translationId": 9053
+  },
+  {
+    "key": "SubCardEquipDesc.300401_0",
+    "stringId": 7927,
+    "status": "ok",
+    "approvalId": 10443,
+    "translationId": 9055
+  },
+  {
+    "key": "SubCardEquipDesc.300401_1",
+    "stringId": 7929,
+    "status": "ok",
+    "approvalId": 10445,
+    "translationId": 9057
+  },
+  {
+    "key": "SubCardEquipDesc.300401_2",
+    "stringId": 7931,
+    "status": "ok",
+    "approvalId": 10447,
+    "translationId": 9059
+  },
+  {
+    "key": "SubCardEquipDesc.300401_3",
+    "stringId": 7933,
+    "status": "ok",
+    "approvalId": 10449,
+    "translationId": 9061
+  },
+  {
+    "key": "SubCardEquipDesc.300401_4",
+    "stringId": 7935,
+    "status": "ok",
+    "approvalId": 10451,
+    "translationId": 9063
+  },
+  {
+    "key": "SubCardEquipDesc.300401_5",
+    "stringId": 7937,
+    "status": "ok",
+    "approvalId": 10453,
+    "translationId": 9065
+  },
+  {
+    "key": "SubCardEquipDesc.300501_0",
+    "stringId": 7939,
+    "status": "ok",
+    "approvalId": 10455,
+    "translationId": 9067
+  },
+  {
+    "key": "SubCardEquipDesc.300501_1",
+    "stringId": 7941,
+    "status": "ok",
+    "approvalId": 10457,
+    "translationId": 9069
+  },
+  {
+    "key": "SubCardEquipDesc.300501_2",
+    "stringId": 7943,
+    "status": "ok",
+    "approvalId": 10459,
+    "translationId": 9071
+  },
+  {
+    "key": "SubCardEquipDesc.300501_3",
+    "stringId": 7945,
+    "status": "ok",
+    "approvalId": 10461,
+    "translationId": 9073
+  },
+  {
+    "key": "SubCardEquipDesc.300501_4",
+    "stringId": 7947,
+    "status": "ok",
+    "approvalId": 10463,
+    "translationId": 9075
+  },
+  {
+    "key": "SubCardEquipDesc.300501_5",
+    "stringId": 7949,
+    "status": "ok",
+    "approvalId": 10465,
+    "translationId": 9077
+  },
+  {
+    "key": "SubCardEquipDesc.300601_0",
+    "stringId": 7951,
+    "status": "ok",
+    "approvalId": 10467,
+    "translationId": 9079
+  },
+  {
+    "key": "SubCardEquipDesc.300601_1",
+    "stringId": 7953,
+    "status": "ok",
+    "approvalId": 10469,
+    "translationId": 9081
+  },
+  {
+    "key": "SubCardEquipDesc.300601_2",
+    "stringId": 7955,
+    "status": "ok",
+    "approvalId": 10471,
+    "translationId": 9083
+  },
+  {
+    "key": "SubCardEquipDesc.300601_3",
+    "stringId": 7957,
+    "status": "ok",
+    "approvalId": 10473,
+    "translationId": 9085
+  },
+  {
+    "key": "SubCardEquipDesc.300601_4",
+    "stringId": 7959,
+    "status": "ok",
+    "approvalId": 10475,
+    "translationId": 9087
+  },
+  {
+    "key": "SubCardEquipDesc.300601_5",
+    "stringId": 7961,
+    "status": "ok",
+    "approvalId": 10477,
+    "translationId": 9089
+  },
+  {
+    "key": "SubCardEquipDesc.400101_0",
+    "stringId": 7963,
+    "status": "ok",
+    "approvalId": 10479,
+    "translationId": 9091
+  },
+  {
+    "key": "SubCardEquipDesc.400101_1",
+    "stringId": 7965,
+    "status": "ok",
+    "approvalId": 10481,
+    "translationId": 9093
+  },
+  {
+    "key": "SubCardEquipDesc.400101_2",
+    "stringId": 7967,
+    "status": "ok",
+    "approvalId": 10483,
+    "translationId": 9095
+  },
+  {
+    "key": "SubCardEquipDesc.400101_3",
+    "stringId": 7969,
+    "status": "ok",
+    "approvalId": 10485,
+    "translationId": 9097
+  },
+  {
+    "key": "SubCardEquipDesc.400101_4",
+    "stringId": 7971,
+    "status": "ok",
+    "approvalId": 10487,
+    "translationId": 9099
+  },
+  {
+    "key": "SubCardEquipDesc.400101_5",
+    "stringId": 7973,
+    "status": "ok",
+    "approvalId": 10489,
+    "translationId": 9101
+  },
+  {
+    "key": "SubCardEquipDesc.400201_0",
+    "stringId": 7975,
+    "status": "ok",
+    "approvalId": 33041,
+    "translationId": 33065
+  },
+  {
+    "key": "SubCardEquipDesc.400201_1",
+    "stringId": 7977,
+    "status": "ok",
+    "approvalId": 33043,
+    "translationId": 33067
+  },
+  {
+    "key": "SubCardEquipDesc.400201_2",
+    "stringId": 7979,
+    "status": "ok",
+    "approvalId": 33045,
+    "translationId": 33069
+  },
+  {
+    "key": "SubCardEquipDesc.400201_3",
+    "stringId": 7981,
+    "status": "ok",
+    "approvalId": 33047,
+    "translationId": 33071
+  },
+  {
+    "key": "SubCardEquipDesc.400201_4",
+    "stringId": 7983,
+    "status": "ok",
+    "approvalId": 33049,
+    "translationId": 33073
+  },
+  {
+    "key": "SubCardEquipDesc.400201_5",
+    "stringId": 7985,
+    "status": "ok",
+    "approvalId": 33051,
+    "translationId": 33075
+  },
+  {
+    "key": "SubCardEquipDesc.400301_0",
+    "stringId": 7987,
+    "status": "ok",
+    "approvalId": 10491,
+    "translationId": 9103
+  },
+  {
+    "key": "SubCardEquipDesc.400301_1",
+    "stringId": 7989,
+    "status": "ok",
+    "approvalId": 10493,
+    "translationId": 9105
+  },
+  {
+    "key": "SubCardEquipDesc.400301_2",
+    "stringId": 7991,
+    "status": "ok",
+    "approvalId": 10495,
+    "translationId": 9107
+  },
+  {
+    "key": "SubCardEquipDesc.400301_3",
+    "stringId": 7993,
+    "status": "ok",
+    "approvalId": 10497,
+    "translationId": 9109
+  },
+  {
+    "key": "SubCardEquipDesc.400301_4",
+    "stringId": 7995,
+    "status": "ok",
+    "approvalId": 10499,
+    "translationId": 9111
+  },
+  {
+    "key": "SubCardEquipDesc.400301_5",
+    "stringId": 7997,
+    "status": "ok",
+    "approvalId": 10501,
+    "translationId": 9113
+  },
+  {
+    "key": "SubCardEquipDesc.400401_0",
+    "stringId": 7999,
+    "status": "ok",
+    "approvalId": 33053,
+    "translationId": 33077
+  },
+  {
+    "key": "SubCardEquipDesc.400401_1",
+    "stringId": 8001,
+    "status": "ok",
+    "approvalId": 33055,
+    "translationId": 33079
+  },
+  {
+    "key": "SubCardEquipDesc.400401_2",
+    "stringId": 8003,
+    "status": "ok",
+    "approvalId": 33057,
+    "translationId": 33081
+  },
+  {
+    "key": "SubCardEquipDesc.400401_3",
+    "stringId": 8005,
+    "status": "ok",
+    "approvalId": 33059,
+    "translationId": 33083
+  },
+  {
+    "key": "SubCardEquipDesc.400401_4",
+    "stringId": 8007,
+    "status": "ok",
+    "approvalId": 33061,
+    "translationId": 33085
+  },
+  {
+    "key": "SubCardEquipDesc.400401_5",
+    "stringId": 8009,
+    "status": "ok",
+    "approvalId": 33063,
+    "translationId": 33087
+  },
+  {
+    "key": "SubCardEquipDesc.400501_0",
+    "stringId": 8011,
+    "status": "ok",
+    "approvalId": 10503,
+    "translationId": 9115
+  },
+  {
+    "key": "SubCardEquipDesc.400501_1",
+    "stringId": 8013,
+    "status": "ok",
+    "approvalId": 10505,
+    "translationId": 9117
+  },
+  {
+    "key": "SubCardEquipDesc.400501_2",
+    "stringId": 8015,
+    "status": "ok",
+    "approvalId": 10507,
+    "translationId": 9119
+  },
+  {
+    "key": "SubCardEquipDesc.400501_3",
+    "stringId": 8017,
+    "status": "ok",
+    "approvalId": 10509,
+    "translationId": 9121
+  },
+  {
+    "key": "SubCardEquipDesc.400501_4",
+    "stringId": 8019,
+    "status": "ok",
+    "approvalId": 10511,
+    "translationId": 9123
+  },
+  {
+    "key": "SubCardEquipDesc.400501_5",
+    "stringId": 8021,
+    "status": "ok",
+    "approvalId": 10513,
+    "translationId": 9125
+  },
+  {
+    "key": "SubCardEquipDesc.400601_0",
+    "stringId": 8023,
+    "status": "ok",
+    "approvalId": 33065,
+    "translationId": 33089
+  },
+  {
+    "key": "SubCardEquipDesc.400601_1",
+    "stringId": 8025,
+    "status": "ok",
+    "approvalId": 33067,
+    "translationId": 33091
+  },
+  {
+    "key": "SubCardEquipDesc.400601_2",
+    "stringId": 8027,
+    "status": "ok",
+    "approvalId": 33069,
+    "translationId": 33093
+  },
+  {
+    "key": "SubCardEquipDesc.400601_3",
+    "stringId": 8029,
+    "status": "ok",
+    "approvalId": 33071,
+    "translationId": 33095
+  },
+  {
+    "key": "SubCardEquipDesc.400601_4",
+    "stringId": 8031,
+    "status": "ok",
+    "approvalId": 33073,
+    "translationId": 33097
+  },
+  {
+    "key": "SubCardEquipDesc.400601_5",
+    "stringId": 8033,
+    "status": "ok",
+    "approvalId": 33075,
+    "translationId": 33099
+  },
+  {
+    "key": "SubCardEquipDesc.400701_0",
+    "stringId": 8035,
+    "status": "ok",
+    "approvalId": 10515,
+    "translationId": 9127
+  },
+  {
+    "key": "SubCardEquipDesc.400701_1",
+    "stringId": 8037,
+    "status": "ok",
+    "approvalId": 10517,
+    "translationId": 9129
+  },
+  {
+    "key": "SubCardEquipDesc.400701_2",
+    "stringId": 8039,
+    "status": "ok",
+    "approvalId": 10519,
+    "translationId": 9131
+  },
+  {
+    "key": "SubCardEquipDesc.400701_3",
+    "stringId": 8041,
+    "status": "ok",
+    "approvalId": 10521,
+    "translationId": 9133
+  },
+  {
+    "key": "SubCardEquipDesc.400701_4",
+    "stringId": 8043,
+    "status": "ok",
+    "approvalId": 10523,
+    "translationId": 9135
+  },
+  {
+    "key": "SubCardEquipDesc.400701_5",
+    "stringId": 8045,
+    "status": "ok",
+    "approvalId": 10525,
+    "translationId": 9137
+  },
+  {
+    "key": "SubCardEquipDesc.400801_0",
+    "stringId": 8047,
+    "status": "ok",
+    "approvalId": 10527,
+    "translationId": 9139
+  },
+  {
+    "key": "SubCardEquipDesc.400801_1",
+    "stringId": 8049,
+    "status": "ok",
+    "approvalId": 10529,
+    "translationId": 9141
+  },
+  {
+    "key": "SubCardEquipDesc.400801_2",
+    "stringId": 8051,
+    "status": "ok",
+    "approvalId": 10531,
+    "translationId": 9143
+  },
+  {
+    "key": "SubCardEquipDesc.400801_3",
+    "stringId": 8053,
+    "status": "ok",
+    "approvalId": 10533,
+    "translationId": 9145
+  },
+  {
+    "key": "SubCardEquipDesc.400801_4",
+    "stringId": 8055,
+    "status": "ok",
+    "approvalId": 10535,
+    "translationId": 9147
+  },
+  {
+    "key": "SubCardEquipDesc.400801_5",
+    "stringId": 8057,
+    "status": "ok",
+    "approvalId": 10537,
+    "translationId": 9149
+  },
+  {
+    "key": "SubCardEquipDesc.500101_0",
+    "stringId": 8059,
+    "status": "ok",
+    "approvalId": 10539,
+    "translationId": 9151
+  },
+  {
+    "key": "SubCardEquipDesc.500101_1",
+    "stringId": 8061,
+    "status": "ok",
+    "approvalId": 10541,
+    "translationId": 9153
+  },
+  {
+    "key": "SubCardEquipDesc.500101_2",
+    "stringId": 8063,
+    "status": "ok",
+    "approvalId": 10543,
+    "translationId": 9155
+  },
+  {
+    "key": "SubCardEquipDesc.500101_3",
+    "stringId": 8065,
+    "status": "ok",
+    "approvalId": 10545,
+    "translationId": 9157
+  },
+  {
+    "key": "SubCardEquipDesc.500101_4",
+    "stringId": 8067,
+    "status": "ok",
+    "approvalId": 10547,
+    "translationId": 9159
+  },
+  {
+    "key": "SubCardEquipDesc.500101_5",
+    "stringId": 8069,
+    "status": "ok",
+    "approvalId": 10549,
+    "translationId": 9161
+  },
+  {
+    "key": "SubCardEquipDesc.500201_0",
+    "stringId": 8071,
+    "status": "ok",
+    "approvalId": 10551,
+    "translationId": 9163
+  },
+  {
+    "key": "SubCardEquipDesc.500201_1",
+    "stringId": 8073,
+    "status": "ok",
+    "approvalId": 10553,
+    "translationId": 9165
+  },
+  {
+    "key": "SubCardEquipDesc.500201_2",
+    "stringId": 8075,
+    "status": "ok",
+    "approvalId": 10555,
+    "translationId": 9167
+  },
+  {
+    "key": "SubCardEquipDesc.500201_3",
+    "stringId": 8077,
+    "status": "ok",
+    "approvalId": 10557,
+    "translationId": 9169
+  },
+  {
+    "key": "SubCardEquipDesc.500201_4",
+    "stringId": 8079,
+    "status": "ok",
+    "approvalId": 10559,
+    "translationId": 9171
+  },
+  {
+    "key": "SubCardEquipDesc.500201_5",
+    "stringId": 8081,
+    "status": "ok",
+    "approvalId": 10561,
+    "translationId": 9173
+  },
+  {
+    "key": "SubCardEquipDesc.500301_0",
+    "stringId": 8083,
+    "status": "ok",
+    "approvalId": 10563,
+    "translationId": 9175
+  },
+  {
+    "key": "SubCardEquipDesc.500301_1",
+    "stringId": 8085,
+    "status": "ok",
+    "approvalId": 10565,
+    "translationId": 9177
+  },
+  {
+    "key": "SubCardEquipDesc.500301_2",
+    "stringId": 8087,
+    "status": "ok",
+    "approvalId": 10567,
+    "translationId": 9179
+  },
+  {
+    "key": "SubCardEquipDesc.500301_3",
+    "stringId": 8089,
+    "status": "ok",
+    "approvalId": 10569,
+    "translationId": 9181
+  },
+  {
+    "key": "SubCardEquipDesc.500301_4",
+    "stringId": 8091,
+    "status": "ok",
+    "approvalId": 10571,
+    "translationId": 9183
+  },
+  {
+    "key": "SubCardEquipDesc.500301_5",
+    "stringId": 8093,
+    "status": "ok",
+    "approvalId": 10573,
+    "translationId": 9185
+  },
+  {
+    "key": "SubCardEquipDesc.500401_0",
+    "stringId": 8095,
+    "status": "ok",
+    "approvalId": 10575,
+    "translationId": 9187
+  },
+  {
+    "key": "SubCardEquipDesc.500401_1",
+    "stringId": 8097,
+    "status": "ok",
+    "approvalId": 10577,
+    "translationId": 9189
+  },
+  {
+    "key": "SubCardEquipDesc.500401_2",
+    "stringId": 8099,
+    "status": "ok",
+    "approvalId": 10579,
+    "translationId": 9191
+  },
+  {
+    "key": "SubCardEquipDesc.500401_3",
+    "stringId": 8101,
+    "status": "ok",
+    "approvalId": 10581,
+    "translationId": 9193
+  },
+  {
+    "key": "SubCardEquipDesc.500401_4",
+    "stringId": 8103,
+    "status": "ok",
+    "approvalId": 10583,
+    "translationId": 9195
+  },
+  {
+    "key": "SubCardEquipDesc.500401_5",
+    "stringId": 8105,
+    "status": "ok",
+    "approvalId": 10585,
+    "translationId": 9197
+  },
+  {
+    "key": "SubCardEquipDesc.500501_0",
+    "stringId": 8107,
+    "status": "ok",
+    "approvalId": 10587,
+    "translationId": 9199
+  },
+  {
+    "key": "SubCardEquipDesc.500501_1",
+    "stringId": 8109,
+    "status": "ok",
+    "approvalId": 10589,
+    "translationId": 9201
+  },
+  {
+    "key": "SubCardEquipDesc.500501_2",
+    "stringId": 8111,
+    "status": "ok",
+    "approvalId": 10591,
+    "translationId": 9203
+  },
+  {
+    "key": "SubCardEquipDesc.500501_3",
+    "stringId": 8113,
+    "status": "ok",
+    "approvalId": 10593,
+    "translationId": 9205
+  },
+  {
+    "key": "SubCardEquipDesc.500501_4",
+    "stringId": 8115,
+    "status": "ok",
+    "approvalId": 10595,
+    "translationId": 9207
+  },
+  {
+    "key": "SubCardEquipDesc.500501_5",
+    "stringId": 8117,
+    "status": "ok",
+    "approvalId": 10597,
+    "translationId": 9209
+  },
+  {
+    "key": "SubCardEquipDesc.500601_0",
+    "stringId": 8119,
+    "status": "ok",
+    "approvalId": 10599,
+    "translationId": 9211
+  },
+  {
+    "key": "SubCardEquipDesc.500601_1",
+    "stringId": 8121,
+    "status": "ok",
+    "approvalId": 10601,
+    "translationId": 9213
+  },
+  {
+    "key": "SubCardEquipDesc.500601_2",
+    "stringId": 8123,
+    "status": "ok",
+    "approvalId": 10603,
+    "translationId": 9215
+  },
+  {
+    "key": "SubCardEquipDesc.500601_3",
+    "stringId": 8125,
+    "status": "ok",
+    "approvalId": 10605,
+    "translationId": 9217
+  },
+  {
+    "key": "SubCardEquipDesc.500601_4",
+    "stringId": 8127,
+    "status": "ok",
+    "approvalId": 10607,
+    "translationId": 9219
+  },
+  {
+    "key": "SubCardEquipDesc.500601_5",
+    "stringId": 8129,
+    "status": "ok",
+    "approvalId": 10609,
+    "translationId": 9221
+  },
+  {
+    "key": "SkillDescription",
+    "stringId": 7097,
+    "status": "ok",
+    "approvalId": 9615,
+    "translationId": 8227
+  }
+]

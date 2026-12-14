@@ -1,0 +1,335 @@
+[
+  {
+    "stringId": "753",
+    "resname": "CabinLine.Text.1",
+    "status": "ok",
+    "source": "领航者？我就随便待会儿，你也歇一下吧。",
+    "translationId": 2097,
+    "from": "Leader? I'll be free to meet. You will also be hit.",
+    "approvalId": 3485
+  },
+  {
+    "stringId": "755",
+    "resname": "CabinLine.Text.10",
+    "status": "ok",
+    "source": "等我一下，这点活马上就做完了。",
+    "translationId": 2099,
+    "from": "I will wait for that to happen.",
+    "approvalId": 3487
+  },
+  {
+    "stringId": "757",
+    "resname": "CabinLine.Text.11",
+    "status": "ok",
+    "source": "你是来监工的吗？放心，我可认真了。",
+    "translationId": 2101,
+    "from": "Are you here to monitor workers? Be sure I can take it seriously.",
+    "approvalId": 3489
+  },
+  {
+    "stringId": "759",
+    "resname": "CabinLine.Text.12",
+    "status": "ok",
+    "source": "帮我扶一下这边……好了，谢谢领航者！",
+    "translationId": 2103,
+    "from": "Help me raise this……, thanks to the pilot!",
+    "approvalId": 3491
+  },
+  {
+    "stringId": "761",
+    "resname": "CabinLine.Text.13",
+    "status": "ok",
+    "source": "船上的活总是做不完，不过也挺充实的。",
+    "translationId": 2105,
+    "from": "The life on board is always imperfect, but it is also strong.",
+    "approvalId": 3493
+  },
+  {
+    "stringId": "763",
+    "resname": "CabinLine.Text.14",
+    "status": "ok",
+    "source": "这么晚还没收工？……我也是，彼此彼此。",
+    "translationId": 2107,
+    "from": "This night is confiscated?……I've got to each other.",
+    "approvalId": 3495
+  },
+  {
+    "stringId": "765",
+    "resname": "CabinLine.Text.15",
+    "status": "ok",
+    "source": "趁大家睡了把这些弄完，明天就轻松了。",
+    "translationId": 2109,
+    "from": "Let us sleep and relax them tomorrow.",
+    "approvalId": 3497
+  },
+  {
+    "stringId": "767",
+    "resname": "CabinLine.Text.16",
+    "status": "ok",
+    "source": "领航者也还在忙吗？做完这点我陪你。",
+    "translationId": 2111,
+    "from": "The pilot is still busy? Do you want to do this.",
+    "approvalId": 3499
+  },
+  {
+    "stringId": "769",
+    "resname": "CabinLine.Text.17",
+    "status": "ok",
+    "source": "航线没有偏，今天也一切顺利。",
+    "translationId": 2113,
+    "from": "The route is not biased, and it is good today.",
+    "approvalId": 3501
+  },
+  {
+    "stringId": "771",
+    "resname": "CabinLine.Text.18",
+    "status": "ok",
+    "source": "药品都清点好了。你最近有没有哪里不舒服？",
+    "translationId": 2115,
+    "from": "Medicines have been cleaned up. Have you been uncomfortable recently?",
+    "approvalId": 3503
+  },
+  {
+    "stringId": "773",
+    "resname": "CabinLine.Text.19",
+    "status": "ok",
+    "source": "领航者吃过了吗？今天这道很好吃哦。",
+    "translationId": 2117,
+    "from": "Was the pilot eating? This is a good eat today.",
+    "approvalId": 3505
+  },
+  {
+    "stringId": "775",
+    "resname": "CabinLine.Text.2",
+    "status": "ok",
+    "source": "今天的海特别蓝，看着看着就发起呆来了。",
+    "translationId": 2119,
+    "from": "The sea today is a special blue, looking at and starting to stay.",
+    "approvalId": 3507
+  },
+  {
+    "stringId": "777",
+    "resname": "CabinLine.Text.20",
+    "status": "ok",
+    "source": "要不要坐下一起吃？我给你留了位置。",
+    "translationId": 2121,
+    "from": "Don't sit next to eat? I left you a place.",
+    "approvalId": 3509
+  },
+  {
+    "stringId": "779",
+    "resname": "CabinLine.Text.21",
+    "status": "ok",
+    "source": "吃饭的时候最开心了，你说是不是？",
+    "translationId": 2123,
+    "from": "The time to eat is happy. Do you say it?",
+    "approvalId": 3511
+  },
+  {
+    "stringId": "781",
+    "resname": "CabinLine.Text.22",
+    "status": "ok",
+    "source": "嘘——我在认真吃饭，有事等我咽下去再说。",
+    "translationId": 2125,
+    "from": "boast – I am eating hard and waiting for me to rejoin.",
+    "approvalId": 3513
+  },
+  {
+    "stringId": "783",
+    "resname": "CabinLine.Text.23",
+    "status": "ok",
+    "source": "被你抓到了……夜宵分你一半，别告诉别人。",
+    "translationId": 2127,
+    "from": "You got……night curfew half of you and don't tell someone else.",
+    "approvalId": 3515
+  },
+  {
+    "stringId": "785",
+    "resname": "CabinLine.Text.24",
+    "status": "ok",
+    "source": "肚子突然饿了嘛。领航者要不要也来点？",
+    "translationId": 2129,
+    "from": "The stomach suddenly hungry. Do the pilot not come to?",
+    "approvalId": 3517
+  },
+  {
+    "stringId": "787",
+    "resname": "CabinLine.Text.25",
+    "status": "ok",
+    "source": "晚饭吃得早，这会儿又饿了。",
+    "translationId": 2131,
+    "from": "It is too early to eat, and it will be hungry.",
+    "approvalId": 3519
+  },
+  {
+    "stringId": "789",
+    "resname": "CabinLine.Text.26",
+    "status": "ok",
+    "source": "今天的菜单我都背下来了，推荐你吃这个。",
+    "translationId": 2133,
+    "from": "Today's menu is back and I recommend you to eat.",
+    "approvalId": 3521
+  },
+  {
+    "stringId": "791",
+    "resname": "CabinLine.Text.27",
+    "status": "ok",
+    "source": "难得能偷个懒……你也坐下歇会儿？",
+    "translationId": 2135,
+    "from": "Can you steal sloth……you also sit down down?",
+    "approvalId": 3523
+  },
+  {
+    "stringId": "793",
+    "resname": "CabinLine.Text.28",
+    "status": "ok",
+    "source": "嗯……我没睡着，只是闭目养神。",
+    "translationId": 2137,
+    "from": "Hh……I didn't sleep, just closed to God.",
+    "approvalId": 3525
+  },
+  {
+    "stringId": "795",
+    "resname": "CabinLine.Text.29",
+    "status": "ok",
+    "source": "阳光暖洋洋的，人都变懒了。",
+    "translationId": 2139,
+    "from": "The sunshine is lazy.",
+    "approvalId": 3527
+  },
+  {
+    "stringId": "797",
+    "resname": "CabinLine.Text.3",
+    "status": "ok",
+    "source": "找我有事吗？没事的话，一起坐会儿也行。",
+    "translationId": 2141,
+    "from": "Got me? I'll be sitting together if I do nothing.",
+    "approvalId": 3529
+  },
+  {
+    "stringId": "799",
+    "resname": "CabinLine.Text.30",
+    "status": "ok",
+    "source": "休息好了才有力气干活，这可是常识。",
+    "translationId": 2143,
+    "from": "It is common sense that the time off is good to work dynamically.",
+    "approvalId": 3531
+  },
+  {
+    "stringId": "801",
+    "resname": "CabinLine.Text.3003001",
+    "status": "ok",
+    "source": "喵？（皮皮歪头看了我一眼，又接着巡视去了。）",
+    "translationId": 2145,
+    "from": "Momo?(Piece misrepresented my eyes and went on.)",
+    "approvalId": 3533
+  },
+  {
+    "stringId": "803",
+    "resname": "CabinLine.Text.3003002",
+    "status": "ok",
+    "source": "喵！（皮皮坐在扫地机上，威风凛凛地经过。）",
+    "translationId": 2147,
+    "from": "Momo!(Piece sitting on the sweep plane, wizardly passing through it.)",
+    "approvalId": 3535
+  },
+  {
+    "stringId": "805",
+    "resname": "CabinLine.Text.3003003",
+    "status": "ok",
+    "source": "喵~（皮皮蹲在桌边，盯着我手里的小鱼干。）",
+    "translationId": 2149,
+    "from": "Momo~(skins on the table, pegging my small drins.)",
+    "approvalId": 3537
+  },
+  {
+    "stringId": "807",
+    "resname": "CabinLine.Text.3003004",
+    "status": "ok",
+    "source": "呼噜……（皮皮在纸箱里团成一团，只露出耳朵。）",
+    "translationId": 2151,
+    "from": "Ok……(skins are packed in a pit in a chest and show only ears).",
+    "approvalId": 3539
+  },
+  {
+    "stringId": "809",
+    "resname": "CabinLine.Text.3003005",
+    "status": "ok",
+    "source": "喵……（中控台下的窝里，皮皮眯着眼打了个哈欠。）",
+    "translationId": 2153,
+    "from": "Going……(pig trawls hit Haw in the square.)",
+    "approvalId": 3541
+  },
+  {
+    "stringId": "811",
+    "resname": "CabinLine.Text.3003006",
+    "status": "ok",
+    "source": "喵喵！（皮皮把彩色小球拍到我脚边，等我扔出去。）",
+    "translationId": 2155,
+    "from": "Momo!(Leather the color ball to the side of my feet, wait for me to throw it.)",
+    "approvalId": 3543
+  },
+  {
+    "stringId": "813",
+    "resname": "CabinLine.Text.3003007",
+    "status": "ok",
+    "source": "（皮皮睡得四仰八叉，肚子一起一伏。）",
+    "translationId": 2157,
+    "from": "(Leather sleeping on eight forks, stomach and sleep in one stomach).",
+    "approvalId": 3545
+  },
+  {
+    "stringId": "815",
+    "resname": "CabinLine.Text.3003008",
+    "status": "ok",
+    "source": "喵~（皮皮在大家脚边挨个绕了一圈。）",
+    "translationId": 2159,
+    "from": "Momo~(pie bypassed one circle on your feet.",
+    "approvalId": 3547
+  },
+  {
+    "stringId": "817",
+    "resname": "CabinLine.Text.3003009",
+    "status": "ok",
+    "source": "喵！（皮皮蹲在约好的地方，尾巴一甩一甩的。）",
+    "translationId": 2161,
+    "from": "Momo!(squat in a contractual place, tails and leave.)",
+    "approvalId": 3549
+  },
+  {
+    "stringId": "819",
+    "resname": "CabinLine.Text.3003010",
+    "status": "ok",
+    "source": "喵——（皮皮跳上我的膝盖，找了个舒服的姿势。）",
+    "translationId": 2163,
+    "from": "Momo – (Leather jumps on my knee, finding a comfortable position.)",
+    "approvalId": 3551
+  },
+  {
+    "stringId": "821",
+    "resname": "CabinLine.Text.3004001",
+    "status": "ok",
+    "source": "西西弗斯气象中心播报：今天天气晴，宜航行。",
+    "translationId": 2165,
+    "from": "The Western Sievers Meteorological Centre broadcast：today weather barometer. It is good to navigate.",
+    "approvalId": 3553
+  },
+  {
+    "stringId": "823",
+    "resname": "CabinLine.Text.3004002",
+    "status": "ok",
+    "source": "哎呀，领航者，早饭可不能省！我盯着你吃完。",
+    "translationId": 2167,
+    "from": "Oops, pilots, breakfast can't be saved! I peg you to eat.",
+    "approvalId": 3555
+  },
+  {
+    "stringId": "825",
+    "resname": "CabinLine.Text.3004003",
+    "status": "ok",
+    "source": "健康报告整理好了，领航者最近睡得有点少哦。",
+    "translationId": 2169,
+    "from": "The health report has been collated and the pilot has recently had to sleep very few.",
+    "approvalId": 3557
+  }
+]

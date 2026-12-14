@@ -1,0 +1,2666 @@
+[
+  {
+    "stringId": "5855",
+    "resname": "Monstername.1001",
+    "status": "ok",
+    "translationId": 7005,
+    "from": "Abort Aggregation",
+    "approvalId": 8393
+  },
+  {
+    "stringId": "5857",
+    "resname": "Monstername.1002",
+    "status": "ok",
+    "translationId": 7007,
+    "from": "Saphtha",
+    "approvalId": 8395
+  },
+  {
+    "stringId": "5859",
+    "resname": "Monstername.1003",
+    "status": "ok",
+    "translationId": 7009,
+    "from": "Crawling Mother",
+    "approvalId": 8397
+  },
+  {
+    "stringId": "5861",
+    "resname": "Monstername.1004",
+    "status": "ok",
+    "translationId": 7011,
+    "from": "Medical Soldiers",
+    "approvalId": 8399
+  },
+  {
+    "stringId": "5863",
+    "resname": "Monstername.1005",
+    "status": "ok",
+    "translationId": 7013,
+    "from": "Landscape Mat",
+    "approvalId": 8401
+  },
+  {
+    "stringId": "5865",
+    "resname": "Monstername.1006",
+    "status": "ok",
+    "translationId": 7015,
+    "from": "Grugged Mod",
+    "approvalId": 8403
+  },
+  {
+    "stringId": "5867",
+    "resname": "Monstername.1007",
+    "status": "ok",
+    "translationId": 7017,
+    "from": "Special Gunner",
+    "approvalId": 8405
+  },
+  {
+    "stringId": "5869",
+    "resname": "Monstername.1008",
+    "status": "ok",
+    "translationId": 7019,
+    "from": "Mercenaries",
+    "approvalId": 8407
+  },
+  {
+    "stringId": "5871",
+    "resname": "Monstername.1009",
+    "status": "ok",
+    "translationId": 7021,
+    "from": "Black Knife",
+    "approvalId": 8409
+  },
+  {
+    "stringId": "5873",
+    "resname": "Monstername.1010",
+    "status": "ok",
+    "translationId": 7023,
+    "from": "Black Gun",
+    "note": "text already equal; approve only",
+    "approvalId": 8411
+  },
+  {
+    "stringId": "5875",
+    "resname": "Monstername.1011",
+    "status": "ok",
+    "translationId": 7025,
+    "from": "Bluerabbit puppet",
+    "approvalId": 8413
+  },
+  {
+    "stringId": "5877",
+    "resname": "Monstername.1012",
+    "status": "ok",
+    "translationId": 7027,
+    "from": "Coffin Bloop",
+    "approvalId": 8415
+  },
+  {
+    "stringId": "5879",
+    "resname": "Monstername.1013",
+    "status": "ok",
+    "translationId": 7029,
+    "from": "Duck",
+    "approvalId": 8417
+  },
+  {
+    "stringId": "5881",
+    "resname": "Monstername.2001",
+    "status": "ok",
+    "translationId": 7031,
+    "from": "Flame crab",
+    "approvalId": 8419
+  },
+  {
+    "stringId": "5883",
+    "resname": "Monstername.2002",
+    "status": "ok",
+    "translationId": 7033,
+    "from": "Reload Fire Gun",
+    "approvalId": 8421
+  },
+  {
+    "stringId": "5885",
+    "resname": "Monstername.2003",
+    "status": "ok",
+    "translationId": 7035,
+    "from": "Beast",
+    "approvalId": 8423
+  },
+  {
+    "stringId": "5887",
+    "resname": "Monstername.2004",
+    "status": "ok",
+    "translationId": 7037,
+    "from": "Scorpion",
+    "note": "text already equal; approve only",
+    "approvalId": 8425
+  },
+  {
+    "stringId": "5889",
+    "resname": "Monstername.2005",
+    "status": "ok",
+    "translationId": 7039,
+    "from": "Flame",
+    "approvalId": 8427
+  },
+  {
+    "stringId": "5891",
+    "resname": "Monstername.2006",
+    "status": "ok",
+    "translationId": 7041,
+    "from": "Reload Bomb",
+    "approvalId": 8429
+  },
+  {
+    "stringId": "5893",
+    "resname": "Monstername.2007",
+    "status": "ok",
+    "translationId": 7043,
+    "from": "Mafia",
+    "approvalId": 8431
+  },
+  {
+    "stringId": "5895",
+    "resname": "Monstername.2008",
+    "status": "ok",
+    "translationId": 7045,
+    "from": "Duke",
+    "approvalId": 8433
+  },
+  {
+    "stringId": "5897",
+    "resname": "Monstername.2009",
+    "status": "ok",
+    "translationId": 7047,
+    "from": "Ghost Knight",
+    "note": "text already equal; approve only",
+    "approvalId": 8435
+  },
+  {
+    "stringId": "5899",
+    "resname": "Monstername.2010",
+    "status": "ok",
+    "translationId": 7049,
+    "from": "Red Rabbit puppets",
+    "approvalId": 8437
+  },
+  {
+    "stringId": "5901",
+    "resname": "Monstername.2011",
+    "status": "ok",
+    "translationId": 7051,
+    "from": "Grassman",
+    "approvalId": 8439
+  },
+  {
+    "stringId": "5903",
+    "resname": "Monstername.2014",
+    "status": "ok",
+    "translationId": 7053,
+    "from": "Simple Tactics",
+    "approvalId": 8441
+  },
+  {
+    "stringId": "5905",
+    "resname": "Monstername.3001",
+    "status": "ok",
+    "translationId": 7055,
+    "from": "Thermal Bone",
+    "approvalId": 8443
+  },
+  {
+    "stringId": "5907",
+    "resname": "Monstername.3002",
+    "status": "ok",
+    "translationId": 7057,
+    "from": "Blackmail",
+    "approvalId": 8445
+  },
+  {
+    "stringId": "5909",
+    "resname": "Monstername.6011",
+    "status": "ok",
+    "translationId": 7059,
+    "from": "Flame crab",
+    "approvalId": 8447
+  },
+  {
+    "stringId": "5911",
+    "resname": "Monstername.6012",
+    "status": "ok",
+    "translationId": 7061,
+    "from": "Flame",
+    "approvalId": 8449
+  },
+  {
+    "stringId": "7107",
+    "resname": "SkinDes.300101",
+    "status": "ok",
+    "translationId": 8237,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9625
+  },
+  {
+    "stringId": "7109",
+    "resname": "SkinDes.300102",
+    "status": "ok",
+    "translationId": 8239,
+    "from": "My blessings go in the sky.",
+    "approvalId": 9627
+  },
+  {
+    "stringId": "7111",
+    "resname": "SkinDes.300201",
+    "status": "ok",
+    "translationId": 8241,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9629
+  },
+  {
+    "stringId": "7113",
+    "resname": "SkinDes.300301",
+    "status": "ok",
+    "translationId": 8243,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9631
+  },
+  {
+    "stringId": "7115",
+    "resname": "SkinDes.300302",
+    "status": "ok",
+    "translationId": 8245,
+    "from": "Momo ?Momo!",
+    "approvalId": 9633
+  },
+  {
+    "stringId": "7117",
+    "resname": "SkinDes.300401",
+    "status": "ok",
+    "translationId": 8247,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9635
+  },
+  {
+    "stringId": "7119",
+    "resname": "SkinDes.300501",
+    "status": "ok",
+    "translationId": 8249,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9637
+  },
+  {
+    "stringId": "7121",
+    "resname": "SkinDes.300702",
+    "status": "ok",
+    "translationId": 8251,
+    "from": "Never stop and follow the footsteps.",
+    "approvalId": 9639
+  },
+  {
+    "stringId": "7123",
+    "resname": "SkinDes.400101",
+    "status": "ok",
+    "translationId": 8253,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9641
+  },
+  {
+    "stringId": "7125",
+    "resname": "SkinDes.400102",
+    "status": "ok",
+    "translationId": 8255,
+    "from": "The happiest moment is to enjoy the sun!",
+    "approvalId": 9643
+  },
+  {
+    "stringId": "7127",
+    "resname": "SkinDes.400201",
+    "status": "ok",
+    "translationId": 8257,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9645
+  },
+  {
+    "stringId": "7129",
+    "resname": "SkinDes.400301",
+    "status": "ok",
+    "translationId": 8259,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9647
+  },
+  {
+    "stringId": "7131",
+    "resname": "SkinDes.400302",
+    "status": "ok",
+    "translationId": 8261,
+    "from": "Snap…… in listening.",
+    "approvalId": 9649
+  },
+  {
+    "stringId": "7133",
+    "resname": "SkinDes.400401",
+    "status": "ok",
+    "translationId": 8263,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9651
+  },
+  {
+    "stringId": "7135",
+    "resname": "SkinDes.400402",
+    "status": "ok",
+    "translationId": 8265,
+    "from": "It's you, join me!",
+    "approvalId": 9653
+  },
+  {
+    "stringId": "7137",
+    "resname": "SkinDes.400501",
+    "status": "ok",
+    "translationId": 8267,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9655
+  },
+  {
+    "stringId": "7139",
+    "resname": "SkinDes.400502",
+    "status": "ok",
+    "translationId": 8269,
+    "from": "Good day starts with a taste breakfast!",
+    "approvalId": 9657
+  },
+  {
+    "stringId": "7141",
+    "resname": "SkinDes.400601",
+    "status": "ok",
+    "translationId": 8271,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9659
+  },
+  {
+    "stringId": "7143",
+    "resname": "SkinDes.400701",
+    "status": "ok",
+    "translationId": 8273,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9661
+  },
+  {
+    "stringId": "7145",
+    "resname": "SkinDes.400801",
+    "status": "ok",
+    "translationId": 8275,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9663
+  },
+  {
+    "stringId": "7147",
+    "resname": "SkinDes.500101",
+    "status": "ok",
+    "translationId": 8277,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9665
+  },
+  {
+    "stringId": "7149",
+    "resname": "SkinDes.500201",
+    "status": "ok",
+    "translationId": 8279,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9667
+  },
+  {
+    "stringId": "7151",
+    "resname": "SkinDes.500202",
+    "status": "ok",
+    "translationId": 8281,
+    "from": "What do you want to see in……?",
+    "approvalId": 9669
+  },
+  {
+    "stringId": "7153",
+    "resname": "SkinDes.500301",
+    "status": "ok",
+    "translationId": 8283,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9671
+  },
+  {
+    "stringId": "7155",
+    "resname": "SkinDes.500302",
+    "status": "ok",
+    "translationId": 8285,
+    "from": "With you, very funny……",
+    "approvalId": 9673
+  },
+  {
+    "stringId": "7157",
+    "resname": "SkinDes.500401",
+    "status": "ok",
+    "translationId": 8287,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9675
+  },
+  {
+    "stringId": "7159",
+    "resname": "SkinDes.500402",
+    "status": "ok",
+    "translationId": 8289,
+    "from": "Don't see my current……",
+    "approvalId": 9677
+  },
+  {
+    "stringId": "7161",
+    "resname": "SkinDes.500501",
+    "status": "ok",
+    "translationId": 8291,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9679
+  },
+  {
+    "stringId": "7163",
+    "resname": "SkinDes.500502",
+    "status": "ok",
+    "translationId": 8293,
+    "from": "In order to glimpse secrets, there is a price.",
+    "approvalId": 9681
+  },
+  {
+    "stringId": "7165",
+    "resname": "SkinDes.500601",
+    "status": "ok",
+    "translationId": 8295,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9683
+  },
+  {
+    "stringId": "7167",
+    "resname": "SkinDes.500602",
+    "status": "ok",
+    "translationId": 8297,
+    "from": "Wow – as if it were not strong ?!",
+    "approvalId": 9685
+  },
+  {
+    "stringId": "7169",
+    "resname": "SkinDes.500701",
+    "status": "ok",
+    "translationId": 8299,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9687
+  },
+  {
+    "stringId": "7171",
+    "resname": "SkinDes.500801",
+    "status": "ok",
+    "translationId": 8301,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9689
+  },
+  {
+    "stringId": "7173",
+    "resname": "SkinDes.500901",
+    "status": "ok",
+    "translationId": 8303,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9691
+  },
+  {
+    "stringId": "7175",
+    "resname": "SkinDes.501001",
+    "status": "ok",
+    "translationId": 8305,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9693
+  },
+  {
+    "stringId": "7177",
+    "resname": "SkinDes.501101",
+    "status": "ok",
+    "translationId": 8307,
+    "from": "The crews' daily dress, which are largely styled by their own selection, represent some degree of personal preference.",
+    "approvalId": 9695
+  },
+  {
+    "stringId": "7179",
+    "resname": "SkinName.300101",
+    "status": "ok",
+    "translationId": 8309,
+    "from": "Normal",
+    "approvalId": 9697
+  },
+  {
+    "stringId": "7181",
+    "resname": "SkinName.300102",
+    "status": "ok",
+    "translationId": 8311,
+    "from": "Skymill",
+    "approvalId": 9699
+  },
+  {
+    "stringId": "7183",
+    "resname": "SkinName.300201",
+    "status": "ok",
+    "translationId": 8313,
+    "from": "Normal",
+    "approvalId": 9701
+  },
+  {
+    "stringId": "7185",
+    "resname": "SkinName.300301",
+    "status": "ok",
+    "translationId": 8315,
+    "from": "Normal",
+    "approvalId": 9703
+  },
+  {
+    "stringId": "7187",
+    "resname": "SkinName.300302",
+    "status": "ok",
+    "translationId": 8317,
+    "from": "Cat Service",
+    "approvalId": 9705
+  },
+  {
+    "stringId": "7189",
+    "resname": "SkinName.300401",
+    "status": "ok",
+    "translationId": 8319,
+    "from": "Normal",
+    "approvalId": 9707
+  },
+  {
+    "stringId": "7191",
+    "resname": "SkinName.300501",
+    "status": "ok",
+    "translationId": 8321,
+    "from": "Normal",
+    "approvalId": 9709
+  },
+  {
+    "stringId": "7193",
+    "resname": "SkinName.300702",
+    "status": "ok",
+    "translationId": 8323,
+    "from": "Unpaired",
+    "approvalId": 9711
+  },
+  {
+    "stringId": "7195",
+    "resname": "SkinName.400101",
+    "status": "ok",
+    "translationId": 8325,
+    "from": "Normal",
+    "approvalId": 9713
+  },
+  {
+    "stringId": "7197",
+    "resname": "SkinName.400102",
+    "status": "ok",
+    "translationId": 8327,
+    "from": "Lingering",
+    "approvalId": 9715
+  },
+  {
+    "stringId": "7199",
+    "resname": "SkinName.400201",
+    "status": "ok",
+    "translationId": 8329,
+    "from": "Normal",
+    "approvalId": 9717
+  },
+  {
+    "stringId": "7201",
+    "resname": "SkinName.400301",
+    "status": "ok",
+    "translationId": 8331,
+    "from": "Normal",
+    "approvalId": 9719
+  },
+  {
+    "stringId": "7203",
+    "resname": "SkinName.400302",
+    "status": "ok",
+    "translationId": 8333,
+    "from": "Canvas",
+    "approvalId": 9721
+  },
+  {
+    "stringId": "7205",
+    "resname": "SkinName.400401",
+    "status": "ok",
+    "translationId": 8335,
+    "from": "Normal",
+    "approvalId": 9723
+  },
+  {
+    "stringId": "7207",
+    "resname": "SkinName.400402",
+    "status": "ok",
+    "translationId": 8337,
+    "from": "Hours of fitness",
+    "approvalId": 9725
+  },
+  {
+    "stringId": "7209",
+    "resname": "SkinName.400501",
+    "status": "ok",
+    "translationId": 8339,
+    "from": "Normal",
+    "approvalId": 9727
+  },
+  {
+    "stringId": "7211",
+    "resname": "SkinName.400502",
+    "status": "ok",
+    "translationId": 8341,
+    "from": "Soft Sunday",
+    "note": "text already equal; approve only",
+    "approvalId": 9729
+  },
+  {
+    "stringId": "7213",
+    "resname": "SkinName.400601",
+    "status": "ok",
+    "translationId": 8343,
+    "from": "Normal",
+    "approvalId": 9731
+  },
+  {
+    "stringId": "7215",
+    "resname": "SkinName.400701",
+    "status": "ok",
+    "translationId": 8345,
+    "from": "Normal",
+    "approvalId": 9733
+  },
+  {
+    "stringId": "7217",
+    "resname": "SkinName.400801",
+    "status": "ok",
+    "translationId": 8347,
+    "from": "Normal",
+    "approvalId": 9735
+  },
+  {
+    "stringId": "7219",
+    "resname": "SkinName.500101",
+    "status": "ok",
+    "translationId": 8349,
+    "from": "Normal",
+    "approvalId": 9737
+  },
+  {
+    "stringId": "7221",
+    "resname": "SkinName.500201",
+    "status": "ok",
+    "translationId": 8351,
+    "from": "Normal",
+    "approvalId": 9739
+  },
+  {
+    "stringId": "7223",
+    "resname": "SkinName.500202",
+    "status": "ok",
+    "translationId": 8353,
+    "from": "Bomb Time",
+    "approvalId": 9741
+  },
+  {
+    "stringId": "7225",
+    "resname": "SkinName.500301",
+    "status": "ok",
+    "translationId": 8355,
+    "from": "Normal",
+    "approvalId": 9743
+  },
+  {
+    "stringId": "7227",
+    "resname": "SkinName.500302",
+    "status": "ok",
+    "translationId": 8357,
+    "from": "White Pigeon Night",
+    "approvalId": 9745
+  },
+  {
+    "stringId": "7229",
+    "resname": "SkinName.500401",
+    "status": "ok",
+    "translationId": 8359,
+    "from": "Normal",
+    "approvalId": 9747
+  },
+  {
+    "stringId": "7231",
+    "resname": "SkinName.500402",
+    "status": "ok",
+    "translationId": 8361,
+    "from": "Smithful Siege",
+    "approvalId": 9749
+  },
+  {
+    "stringId": "7233",
+    "resname": "SkinName.500501",
+    "status": "ok",
+    "translationId": 8363,
+    "from": "Normal",
+    "approvalId": 9751
+  },
+  {
+    "stringId": "7235",
+    "resname": "SkinName.500502",
+    "status": "ok",
+    "translationId": 8365,
+    "from": "Ape Night",
+    "approvalId": 9753
+  },
+  {
+    "stringId": "7237",
+    "resname": "SkinName.500601",
+    "status": "ok",
+    "translationId": 8367,
+    "from": "Normal",
+    "approvalId": 9755
+  },
+  {
+    "stringId": "7239",
+    "resname": "SkinName.500602",
+    "status": "ok",
+    "translationId": 8369,
+    "from": "Adobe fighting",
+    "approvalId": 9757
+  },
+  {
+    "stringId": "7241",
+    "resname": "SkinName.500701",
+    "status": "ok",
+    "translationId": 8371,
+    "from": "Normal",
+    "approvalId": 9759
+  },
+  {
+    "stringId": "7243",
+    "resname": "SkinName.500801",
+    "status": "ok",
+    "translationId": 8373,
+    "from": "Normal",
+    "approvalId": 9761
+  },
+  {
+    "stringId": "7245",
+    "resname": "SkinName.500901",
+    "status": "ok",
+    "translationId": 8375,
+    "from": "Normal",
+    "approvalId": 9763
+  },
+  {
+    "stringId": "7247",
+    "resname": "SkinName.501001",
+    "status": "ok",
+    "translationId": 8377,
+    "from": "Normal",
+    "approvalId": 9765
+  },
+  {
+    "stringId": "7249",
+    "resname": "SkinName.501101",
+    "status": "ok",
+    "translationId": 8379,
+    "from": "Normal",
+    "approvalId": 9767
+  },
+  {
+    "stringId": "5585",
+    "resname": "MonsterCription.1001",
+    "status": "ok",
+    "translationId": 6735,
+    "from": "“Humanity, why do you drop me?”",
+    "approvalId": 8123
+  },
+  {
+    "stringId": "5587",
+    "resname": "MonsterCription.1002",
+    "status": "ok",
+    "translationId": 6737,
+    "from": "Destroy one and bring in hundreds of things.",
+    "approvalId": 8125
+  },
+  {
+    "stringId": "5589",
+    "resname": "MonsterCription.1003",
+    "status": "ok",
+    "translationId": 6739,
+    "from": "Who would like to be separated from：under Lipawn?",
+    "approvalId": 8127
+  },
+  {
+    "stringId": "5591",
+    "resname": "MonsterCription.1004",
+    "status": "ok",
+    "translationId": 6741,
+    "from": "Healing success rate is a positive number. Congratulations!",
+    "approvalId": 8129
+  },
+  {
+    "stringId": "5593",
+    "resname": "MonsterCription.1005",
+    "status": "ok",
+    "translationId": 6743,
+    "from": "“Ah! How do this stone bite!”",
+    "approvalId": 8131
+  },
+  {
+    "stringId": "5595",
+    "resname": "MonsterCription.1006",
+    "status": "ok",
+    "translationId": 6745,
+    "from": "Take care of the night.",
+    "approvalId": 8133
+  },
+  {
+    "stringId": "5597",
+    "resname": "MonsterCription.1007",
+    "status": "ok",
+    "translationId": 6747,
+    "from": "“Remember that even a skilled supercrowd sword may die under a black gun”",
+    "approvalId": 8135
+  },
+  {
+    "stringId": "5599",
+    "resname": "MonsterCription.1008",
+    "status": "ok",
+    "translationId": 6749,
+    "from": "Outsourcing death – unparalleled inventions.",
+    "approvalId": 8137
+  },
+  {
+    "stringId": "5601",
+    "resname": "MonsterCription.1009",
+    "status": "ok",
+    "translationId": 6751,
+    "from": "Black Knife",
+    "approvalId": 8139
+  },
+  {
+    "stringId": "5603",
+    "resname": "MonsterCription.1010",
+    "status": "ok",
+    "translationId": 6753,
+    "from": "Black Gun",
+    "note": "text already equal; approve only",
+    "approvalId": 8141
+  },
+  {
+    "stringId": "5605",
+    "resname": "MonsterCription.1011",
+    "status": "ok",
+    "translationId": 6755,
+    "from": "circus-rabbit",
+    "approvalId": 8143
+  },
+  {
+    "stringId": "5607",
+    "resname": "MonsterCription.1012",
+    "status": "ok",
+    "translationId": 6757,
+    "from": "Coffin Bloop",
+    "approvalId": 8145
+  },
+  {
+    "stringId": "5609",
+    "resname": "MonsterCription.1013",
+    "status": "ok",
+    "translationId": 6759,
+    "from": "Duck",
+    "approvalId": 8147
+  },
+  {
+    "stringId": "5611",
+    "resname": "MonsterCription.2001",
+    "status": "ok",
+    "translationId": 6761,
+    "from": "A vibrant, violent and dangerous volcano.",
+    "approvalId": 8149
+  },
+  {
+    "stringId": "5613",
+    "resname": "MonsterCription.2002",
+    "status": "ok",
+    "translationId": 6763,
+    "from": "The root causes must be eradicated.",
+    "approvalId": 8151
+  },
+  {
+    "stringId": "5615",
+    "resname": "MonsterCription.2003",
+    "status": "ok",
+    "translationId": 6765,
+    "from": "Might not be the first……",
+    "approvalId": 8153
+  },
+  {
+    "stringId": "5617",
+    "resname": "MonsterCription.2004",
+    "status": "ok",
+    "translationId": 6767,
+    "from": "“Hmm? I will control just the best of my strength.”",
+    "approvalId": 8155
+  },
+  {
+    "stringId": "5619",
+    "resname": "MonsterCription.2005",
+    "status": "ok",
+    "translationId": 6769,
+    "from": "Driven by the flames of hatred and carried out missions in the midst of destruction.",
+    "approvalId": 8157
+  },
+  {
+    "stringId": "5621",
+    "resname": "MonsterCription.2006",
+    "status": "ok",
+    "translationId": 6771,
+    "from": "A firm shield of towns, cornerstones of empire.",
+    "approvalId": 8159
+  },
+  {
+    "stringId": "5623",
+    "resname": "MonsterCription.2007",
+    "status": "ok",
+    "translationId": 6773,
+    "from": "Mafia",
+    "approvalId": 8161
+  },
+  {
+    "stringId": "5625",
+    "resname": "MonsterCription.2008",
+    "status": "ok",
+    "translationId": 6775,
+    "from": "Duke",
+    "approvalId": 8163
+  },
+  {
+    "stringId": "5627",
+    "resname": "MonsterCription.2009",
+    "status": "ok",
+    "translationId": 6777,
+    "from": "Ghost Knight",
+    "note": "text already equal; approve only",
+    "approvalId": 8165
+  },
+  {
+    "stringId": "5629",
+    "resname": "MonsterCription.2010",
+    "status": "ok",
+    "translationId": 6779,
+    "from": "Red rabbit",
+    "approvalId": 8167
+  },
+  {
+    "stringId": "5631",
+    "resname": "MonsterCription.2011",
+    "status": "ok",
+    "translationId": 6781,
+    "from": "Grassman",
+    "approvalId": 8169
+  },
+  {
+    "stringId": "5633",
+    "resname": "MonsterCription.2014",
+    "status": "ok",
+    "translationId": 6783,
+    "from": "Simple Tactics",
+    "approvalId": 8171
+  },
+  {
+    "stringId": "5635",
+    "resname": "MonsterCription.3001",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 6785; text already equal; approve only",
+    "translationId": 6785,
+    "from": "“……”",
+    "approvalId": 8173
+  },
+  {
+    "stringId": "5637",
+    "resname": "MonsterCription.3002",
+    "status": "ok",
+    "translationId": 6787,
+    "from": "“Understanding”.",
+    "approvalId": 8175
+  },
+  {
+    "stringId": "5639",
+    "resname": "MonsterCription.6011",
+    "status": "ok",
+    "translationId": 6789,
+    "from": "A vibrant, violent and dangerous volcano.",
+    "approvalId": 8177
+  },
+  {
+    "stringId": "5641",
+    "resname": "MonsterCription.6012",
+    "status": "ok",
+    "translationId": 6791,
+    "from": "Driven by the flames of hatred and carried out missions in the midst of destruction.",
+    "approvalId": 8179
+  },
+  {
+    "stringId": "5643",
+    "resname": "MonsterDes.1001",
+    "status": "ok",
+    "translationId": 6793,
+    "from": "“Humanity, why do you drop me?”",
+    "approvalId": 8181
+  },
+  {
+    "stringId": "5645",
+    "resname": "MonsterDes.1002",
+    "status": "ok",
+    "translationId": 6795,
+    "from": "Destroy one and bring in hundreds of things.",
+    "approvalId": 8183
+  },
+  {
+    "stringId": "5647",
+    "resname": "MonsterDes.1003",
+    "status": "ok",
+    "translationId": 6797,
+    "from": "Who would like to be separated from：under Lipawn?",
+    "approvalId": 8185
+  },
+  {
+    "stringId": "5649",
+    "resname": "MonsterDes.1004",
+    "status": "ok",
+    "translationId": 6799,
+    "from": "Healing success rate is a positive number. Congratulations!",
+    "approvalId": 8187
+  },
+  {
+    "stringId": "5651",
+    "resname": "MonsterDes.1005",
+    "status": "ok",
+    "translationId": 6801,
+    "from": "“Ah! How do this stone bite!”",
+    "approvalId": 8189
+  },
+  {
+    "stringId": "5653",
+    "resname": "MonsterDes.1006",
+    "status": "ok",
+    "translationId": 6803,
+    "from": "Take care of the night.",
+    "approvalId": 8191
+  },
+  {
+    "stringId": "5655",
+    "resname": "MonsterDes.1007",
+    "status": "ok",
+    "translationId": 6805,
+    "from": "“Remember that even a skilled supercrowd sword may die under a black gun”",
+    "approvalId": 8193
+  },
+  {
+    "stringId": "5657",
+    "resname": "MonsterDes.1008",
+    "status": "ok",
+    "translationId": 6807,
+    "from": "Outsourcing death – unparalleled inventions.",
+    "approvalId": 8195
+  },
+  {
+    "stringId": "5659",
+    "resname": "MonsterDes.2001",
+    "status": "ok",
+    "translationId": 6809,
+    "from": "A vibrant, violent and dangerous volcano.",
+    "approvalId": 8197
+  },
+  {
+    "stringId": "5661",
+    "resname": "MonsterDes.2002",
+    "status": "ok",
+    "translationId": 6811,
+    "from": "The root causes must be eradicated.",
+    "approvalId": 8199
+  },
+  {
+    "stringId": "5663",
+    "resname": "MonsterDes.2003",
+    "status": "ok",
+    "translationId": 6813,
+    "from": "Might not be the first……",
+    "approvalId": 8201
+  },
+  {
+    "stringId": "5665",
+    "resname": "MonsterDes.2004",
+    "status": "ok",
+    "translationId": 6815,
+    "from": "“Hmm? I will control just the best of my strength.”",
+    "approvalId": 8203
+  },
+  {
+    "stringId": "5667",
+    "resname": "MonsterDes.2005",
+    "status": "ok",
+    "translationId": 6817,
+    "from": "Driven by the flames of hatred and carried out missions in the midst of destruction.",
+    "approvalId": 8205
+  },
+  {
+    "stringId": "5669",
+    "resname": "MonsterDes.2006",
+    "status": "ok",
+    "translationId": 6819,
+    "from": "A firm shield of towns, cornerstones of empire.",
+    "approvalId": 8207
+  },
+  {
+    "stringId": "5671",
+    "resname": "MonsterDes.3001",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 6821; text already equal; approve only",
+    "translationId": 6821,
+    "from": "“……”",
+    "approvalId": 8209
+  },
+  {
+    "stringId": "5673",
+    "resname": "MonsterDes.3002",
+    "status": "ok",
+    "translationId": 6823,
+    "from": "“Understanding”.",
+    "approvalId": 8211
+  },
+  {
+    "stringId": "6827",
+    "resname": "Resource.1001",
+    "status": "ok",
+    "translationId": 7959,
+    "from": "Corrosion Wood",
+    "approvalId": 9347
+  },
+  {
+    "stringId": "6829",
+    "resname": "Resource.1002",
+    "status": "ok",
+    "translationId": 7961,
+    "from": "None",
+    "note": "text already equal; approve only",
+    "approvalId": 9349
+  },
+  {
+    "stringId": "6831",
+    "resname": "Resource.1003",
+    "status": "ok",
+    "translationId": 7963,
+    "from": "None",
+    "note": "text already equal; approve only",
+    "approvalId": 9351
+  },
+  {
+    "stringId": "6833",
+    "resname": "Resource.1004",
+    "status": "ok",
+    "translationId": 7965,
+    "from": "None",
+    "note": "text already equal; approve only",
+    "approvalId": 9353
+  },
+  {
+    "stringId": "6835",
+    "resname": "Resource.1005",
+    "status": "ok",
+    "translationId": 7967,
+    "from": "country_bb",
+    "approvalId": 9355
+  },
+  {
+    "stringId": "6837",
+    "resname": "Resource.1006",
+    "status": "ok",
+    "translationId": 7969,
+    "from": "Canned Crystal",
+    "approvalId": 9357
+  },
+  {
+    "stringId": "6839",
+    "resname": "Resource.1007",
+    "status": "ok",
+    "translationId": 7971,
+    "from": "RA Crystal",
+    "approvalId": 9359
+  },
+  {
+    "stringId": "6841",
+    "resname": "Resource.1008",
+    "status": "ok",
+    "translationId": 7973,
+    "from": "Meta",
+    "approvalId": 9361
+  },
+  {
+    "stringId": "6843",
+    "resname": "Resource.1009",
+    "status": "ok",
+    "translationId": 7975,
+    "from": "Experience",
+    "approvalId": 9363
+  },
+  {
+    "stringId": "6845",
+    "resname": "Resource.1010",
+    "status": "ok",
+    "translationId": 7977,
+    "from": "Home Coins",
+    "note": "text already equal; approve only",
+    "approvalId": 9365
+  },
+  {
+    "stringId": "6847",
+    "resname": "Resource.1011",
+    "status": "ok",
+    "translationId": 7979,
+    "from": "Skin Vouchers",
+    "approvalId": 9367
+  },
+  {
+    "stringId": "6849",
+    "resname": "Resource.800024",
+    "status": "ok",
+    "translationId": 7981,
+    "from": "Meat",
+    "note": "text already equal; approve only",
+    "approvalId": 9369
+  },
+  {
+    "stringId": "6851",
+    "resname": "Resource.800025",
+    "status": "ok",
+    "translationId": 7983,
+    "from": "Egg",
+    "note": "text already equal; approve only",
+    "approvalId": 9371
+  },
+  {
+    "stringId": "6853",
+    "resname": "Resource.800026",
+    "status": "ok",
+    "translationId": 7985,
+    "from": "Milk",
+    "note": "text already equal; approve only",
+    "approvalId": 9373
+  },
+  {
+    "stringId": "6855",
+    "resname": "Resource.801001",
+    "status": "ok",
+    "translationId": 7987,
+    "from": "Blueberries",
+    "approvalId": 9375
+  },
+  {
+    "stringId": "6857",
+    "resname": "Resource.801002",
+    "status": "ok",
+    "translationId": 7989,
+    "from": "Strawberry",
+    "note": "text already equal; approve only",
+    "approvalId": 9377
+  },
+  {
+    "stringId": "6859",
+    "resname": "Resource.801003",
+    "status": "ok",
+    "translationId": 7991,
+    "from": "Mushroom",
+    "note": "text already equal; approve only",
+    "approvalId": 9379
+  },
+  {
+    "stringId": "6861",
+    "resname": "Resource.801004",
+    "status": "ok",
+    "translationId": 7993,
+    "from": "Spread Berry",
+    "approvalId": 9381
+  },
+  {
+    "stringId": "6863",
+    "resname": "Resource.801005",
+    "status": "ok",
+    "translationId": 7995,
+    "from": "Strict Results",
+    "approvalId": 9383
+  },
+  {
+    "stringId": "6865",
+    "resname": "Resource.801006",
+    "status": "ok",
+    "translationId": 7997,
+    "from": "Ancient Fruit",
+    "note": "text already equal; approve only",
+    "approvalId": 9385
+  },
+  {
+    "stringId": "6867",
+    "resname": "Resource.803001",
+    "status": "ok",
+    "translationId": 7999,
+    "from": "Snail",
+    "note": "text already equal; approve only",
+    "approvalId": 9387
+  },
+  {
+    "stringId": "6869",
+    "resname": "Resource.803002",
+    "status": "ok",
+    "translationId": 8001,
+    "from": "Creeper Creeper",
+    "approvalId": 9389
+  },
+  {
+    "stringId": "6871",
+    "resname": "Resource.803003",
+    "status": "ok",
+    "translationId": 8003,
+    "from": "Dragonfly",
+    "note": "text already equal; approve only",
+    "approvalId": 9391
+  },
+  {
+    "stringId": "6873",
+    "resname": "Resource.803004",
+    "status": "ok",
+    "translationId": 8005,
+    "from": "Glowbiter",
+    "approvalId": 9393
+  },
+  {
+    "stringId": "6875",
+    "resname": "Resource.803005",
+    "status": "ok",
+    "translationId": 8007,
+    "from": "Crab",
+    "note": "text already equal; approve only",
+    "approvalId": 9395
+  },
+  {
+    "stringId": "6877",
+    "resname": "Resource.803006",
+    "status": "ok",
+    "translationId": 8009,
+    "from": "butterfly",
+    "approvalId": 9397
+  },
+  {
+    "stringId": "6879",
+    "resname": "Resource.804001",
+    "status": "ok",
+    "translationId": 8011,
+    "from": "Potato",
+    "note": "text already equal; approve only",
+    "approvalId": 9399
+  },
+  {
+    "stringId": "6881",
+    "resname": "Resource.804002",
+    "status": "ok",
+    "translationId": 8013,
+    "from": "corn",
+    "approvalId": 9401
+  },
+  {
+    "stringId": "6883",
+    "resname": "Resource.804003",
+    "status": "ok",
+    "translationId": 8015,
+    "from": "Cereals",
+    "approvalId": 9403
+  },
+  {
+    "stringId": "6885",
+    "resname": "Resource.804004",
+    "status": "ok",
+    "translationId": 8017,
+    "from": "Pomo",
+    "approvalId": 9405
+  },
+  {
+    "stringId": "6887",
+    "resname": "Resource.804005",
+    "status": "ok",
+    "translationId": 8019,
+    "from": "Cabbage",
+    "approvalId": 9407
+  },
+  {
+    "stringId": "6889",
+    "resname": "Resource.804006",
+    "status": "ok",
+    "translationId": 8021,
+    "from": "Carrot",
+    "note": "text already equal; approve only",
+    "approvalId": 9409
+  },
+  {
+    "stringId": "6891",
+    "resname": "Resource.804007",
+    "status": "ok",
+    "translationId": 8023,
+    "from": "coffee beans",
+    "approvalId": 9411
+  },
+  {
+    "stringId": "6893",
+    "resname": "Resource.804008",
+    "status": "ok",
+    "translationId": 8025,
+    "from": "Tea Leaves",
+    "note": "text already equal; approve only",
+    "approvalId": 9413
+  },
+  {
+    "stringId": "6895",
+    "resname": "Resource.804009",
+    "status": "ok",
+    "translationId": 8027,
+    "from": "Vasin Leaves",
+    "approvalId": 9415
+  },
+  {
+    "stringId": "6897",
+    "resname": "Resource.805111",
+    "status": "ok",
+    "translationId": 8029,
+    "from": "Big Beetle",
+    "approvalId": 9417
+  },
+  {
+    "stringId": "6899",
+    "resname": "ResourceDes.1001",
+    "status": "ok",
+    "translationId": 8031,
+    "from": "Building Timber",
+    "approvalId": 9419
+  },
+  {
+    "stringId": "6901",
+    "resname": "ResourceDes.1002",
+    "status": "ok",
+    "translationId": 8033,
+    "from": "Advanced Wood Description",
+    "approvalId": 9421
+  },
+  {
+    "stringId": "6903",
+    "resname": "ResourceDes.1003",
+    "status": "ok",
+    "translationId": 8035,
+    "from": "Stone Description",
+    "approvalId": 9423
+  },
+  {
+    "stringId": "6905",
+    "resname": "ResourceDes.1004",
+    "status": "ok",
+    "translationId": 8037,
+    "from": "Description of advanced stone",
+    "approvalId": 9425
+  },
+  {
+    "stringId": "6907",
+    "resname": "ResourceDes.1005",
+    "status": "ok",
+    "translationId": 8039,
+    "from": "Gold base currency is common worldwide.",
+    "approvalId": 9427
+  },
+  {
+    "stringId": "6909",
+    "resname": "ResourceDes.1006",
+    "status": "ok",
+    "translationId": 8041,
+    "from": "Rare core of high purity crystals with no value on the market.",
+    "approvalId": 9429
+  },
+  {
+    "stringId": "6911",
+    "resname": "ResourceDes.1007",
+    "status": "ok",
+    "translationId": 8043,
+    "from": "A rare crystal blink with red light. Can be used to exchange some valuable items.",
+    "approvalId": 9431
+  },
+  {
+    "stringId": "6913",
+    "resname": "ResourceDes.1008",
+    "status": "ok",
+    "translationId": 8045,
+    "from": "Get……to start up with the spirit……",
+    "approvalId": 9433
+  },
+  {
+    "stringId": "6915",
+    "resname": "ResourceDes.1009",
+    "status": "ok",
+    "translationId": 8047,
+    "from": "Description of experience",
+    "approvalId": 9435
+  },
+  {
+    "stringId": "6917",
+    "resname": "ResourceDes.1010",
+    "status": "ok",
+    "translationId": 8049,
+    "from": "The currency in circulation in the home can be purchased in the furniture store.",
+    "approvalId": 9437
+  },
+  {
+    "stringId": "6919",
+    "resname": "ResourceDes.1011",
+    "status": "ok",
+    "translationId": 8051,
+    "from": "Can be installed on time store exchange.",
+    "approvalId": 9439
+  },
+  {
+    "stringId": "6921",
+    "resname": "ResourceDes.800024",
+    "status": "ok",
+    "translationId": 8053,
+    "from": "Fresh meat class. Not many cooked items when sailing off the sea.\n",
+    "approvalId": 9441
+  },
+  {
+    "stringId": "6923",
+    "resname": "ResourceDes.800025",
+    "status": "ok",
+    "translationId": 8055,
+    "from": "Newly produced egg class, tap light.\n",
+    "approvalId": 9443
+  },
+  {
+    "stringId": "6925",
+    "resname": "ResourceDes.800026",
+    "status": "ok",
+    "translationId": 8057,
+    "from": "Fresh milk class with stricter requirements for saving conditions.\n",
+    "approvalId": 9445
+  },
+  {
+    "stringId": "6927",
+    "resname": "ResourceDes.801001",
+    "status": "ok",
+    "translationId": 8059,
+    "from": "Minor berries, rich in nutrition.\n",
+    "approvalId": 9447
+  },
+  {
+    "stringId": "6929",
+    "resname": "ResourceDes.801002",
+    "status": "ok",
+    "translationId": 8061,
+    "from": "Sweets of acid, unfortunately impatient storage.\n",
+    "approvalId": 9449
+  },
+  {
+    "stringId": "6931",
+    "resname": "ResourceDes.801003",
+    "status": "ok",
+    "translationId": 8063,
+    "from": "Eco-crew must learn：mushrooms not a plant before embarkation.\n",
+    "approvalId": 9451
+  },
+  {
+    "stringId": "6933",
+    "resname": "ResourceDes.801004",
+    "status": "ok",
+    "translationId": 8065,
+    "from": "Acite, must be processed before eating.\n",
+    "approvalId": 9453
+  },
+  {
+    "stringId": "6935",
+    "resname": "ResourceDes.801005",
+    "status": "ok",
+    "translationId": 8067,
+    "from": "Fruit sensitive to extreme environments is valuable because it is difficult to cultivate.\n",
+    "approvalId": 9455
+  },
+  {
+    "stringId": "6937",
+    "resname": "ResourceDes.801006",
+    "status": "ok",
+    "translationId": 8069,
+    "from": "Vegetation from various archives hundreds of years ago was rescued.\n",
+    "approvalId": 9457
+  },
+  {
+    "stringId": "6939",
+    "resname": "ResourceDes.803001",
+    "status": "ok",
+    "translationId": 8071,
+    "from": "Start using……as a barometer of ecological monitoring, but the kitchen quickly discovered other uses.\n",
+    "approvalId": 9459
+  },
+  {
+    "stringId": "6941",
+    "resname": "ResourceDes.803002",
+    "status": "ok",
+    "translationId": 8073,
+    "from": "It digs hole faster than most people react.\n",
+    "approvalId": 9461
+  },
+  {
+    "stringId": "6943",
+    "resname": "ResourceDes.803003",
+    "status": "ok",
+    "translationId": 8075,
+    "from": "Cleaner water is needed to grow relative to primitive insects.\n",
+    "approvalId": 9463
+  },
+  {
+    "stringId": "6945",
+    "resname": "ResourceDes.803004",
+    "status": "ok",
+    "translationId": 8077,
+    "from": "Smaller of the summer night. Unfortunately most are in the file only.\n",
+    "approvalId": 9465
+  },
+  {
+    "stringId": "6947",
+    "resname": "ResourceDes.803005",
+    "status": "ok",
+    "translationId": 8079,
+    "from": "Red shell evolved over time in natural selection. Not already familiar.\n",
+    "approvalId": 9467
+  },
+  {
+    "stringId": "6949",
+    "resname": "ResourceDes.803006",
+    "status": "ok",
+    "translationId": 8081,
+    "from": "The beautiful dancer under the sun, the glance of the rainbow to add countless colours to the world in a short lifetime.\n",
+    "approvalId": 9469
+  },
+  {
+    "stringId": "6951",
+    "resname": "ResourceDes.804001",
+    "status": "ok",
+    "translationId": 8083,
+    "from": "Critical crop rebuilt after the disaster is easy to survive and nourishment.\n",
+    "approvalId": 9471
+  },
+  {
+    "stringId": "6953",
+    "resname": "ResourceDes.804002",
+    "status": "ok",
+    "translationId": 8085,
+    "from": "Good……\n if it does not lack some kind of amino acid.",
+    "approvalId": 9473
+  },
+  {
+    "stringId": "6955",
+    "resname": "ResourceDes.804003",
+    "status": "ok",
+    "translationId": 8087,
+    "from": "It has a longer history than the Sivers plan.\n",
+    "approvalId": 9475
+  },
+  {
+    "stringId": "6957",
+    "resname": "ResourceDes.804004",
+    "status": "ok",
+    "translationId": 8089,
+    "from": "Fruits in vegetables, vegetables in fruit.\n",
+    "approvalId": 9477
+  },
+  {
+    "stringId": "6959",
+    "resname": "ResourceDes.804005",
+    "status": "ok",
+    "translationId": 8091,
+    "from": "Many crews hate it, but in order to supplement nutrition they have to eat……\n",
+    "approvalId": 9479
+  },
+  {
+    "stringId": "6961",
+    "resname": "ResourceDes.804006",
+    "status": "ok",
+    "translationId": 8093,
+    "from": "Root crop that smells a fresh sweet. In fact, its seedlings can also be consumed.\n",
+    "approvalId": 9481
+  },
+  {
+    "stringId": "6965",
+    "resname": "ResourceDes.804008",
+    "status": "ok",
+    "translationId": 8095,
+    "from": "A drink plant that is popular everywhere.\n",
+    "approvalId": 9483
+  },
+  {
+    "stringId": "6967",
+    "resname": "ResourceDes.804009",
+    "status": "ok",
+    "translationId": 8097,
+    "from": "A modified spice crop allows food to increase significantly by just one point.\n",
+    "approvalId": 9485
+  },
+  {
+    "stringId": "6969",
+    "resname": "ResourceDes.805111",
+    "status": "ok",
+    "translationId": 8099,
+    "from": "No one knows how it can swallow much larger food than itself. Maybe the power of genetic engineering.\n",
+    "approvalId": 9487
+  },
+  {
+    "stringId": "6971",
+    "resname": "ResourceLocked",
+    "status": "ok",
+    "translationId": 8101,
+    "from": "Resource collection is not unlocked",
+    "approvalId": 9489
+  },
+  {
+    "stringId": "7841",
+    "resname": "SubCardDes.300101",
+    "status": "ok",
+    "translationId": 8969,
+    "from": "SUM – What is going on?",
+    "approvalId": 10357
+  },
+  {
+    "stringId": "7843",
+    "resname": "SubCardDes.300201",
+    "status": "ok",
+    "translationId": 8971,
+    "from": "Huh! What calls it to do not have me pimp?",
+    "approvalId": 10359
+  },
+  {
+    "stringId": "7845",
+    "resname": "SubCardDes.300301",
+    "status": "ok",
+    "translationId": 8973,
+    "from": "The money vanishes, we need it, and welcome it next time!",
+    "approvalId": 10361
+  },
+  {
+    "stringId": "7847",
+    "resname": "SubCardDes.300401",
+    "status": "ok",
+    "translationId": 8975,
+    "from": "Hello, you are about to open the Therapy Service.",
+    "approvalId": 10363
+  },
+  {
+    "stringId": "7849",
+    "resname": "SubCardDes.300501",
+    "status": "ok",
+    "translationId": 8977,
+    "from": "It is my duty to keep on alert.",
+    "approvalId": 10365
+  },
+  {
+    "stringId": "7851",
+    "resname": "SubCardDes.300601",
+    "status": "ok",
+    "translationId": 8979,
+    "from": "Good ……alive, inactive, activating……",
+    "approvalId": 10367
+  },
+  {
+    "stringId": "7853",
+    "resname": "SubCardDes.300701",
+    "status": "ok",
+    "translationId": 8981,
+    "from": "Leather scar description",
+    "approvalId": 10369
+  },
+  {
+    "stringId": "7855",
+    "resname": "SubCardDes.400101",
+    "status": "ok",
+    "translationId": 8983,
+    "from": "The happiest moment is to enjoy the sun!",
+    "approvalId": 10371
+  },
+  {
+    "stringId": "7857",
+    "resname": "SubCardDes.400201",
+    "status": "ok",
+    "translationId": 8985,
+    "from": "In order to glimpse secrets, there is a price.",
+    "approvalId": 10373
+  },
+  {
+    "stringId": "7859",
+    "resname": "SubCardDes.400301",
+    "status": "ok",
+    "translationId": 8987,
+    "from": "Never stop and follow the footsteps.",
+    "approvalId": 10375
+  },
+  {
+    "stringId": "7861",
+    "resname": "SubCardDes.400401",
+    "status": "ok",
+    "translationId": 8989,
+    "from": "My blessings go in the sky.",
+    "approvalId": 10377
+  },
+  {
+    "stringId": "7863",
+    "resname": "SubCardDes.400501",
+    "status": "ok",
+    "translationId": 8991,
+    "from": "Good day starts with a taste breakfast!",
+    "approvalId": 10379
+  },
+  {
+    "stringId": "7865",
+    "resname": "SubCardDes.400601",
+    "status": "ok",
+    "translationId": 8993,
+    "from": "It's you, join me!",
+    "approvalId": 10381
+  },
+  {
+    "stringId": "7867",
+    "resname": "SubCardDes.400701",
+    "status": "ok",
+    "translationId": 8995,
+    "from": "Snap…… in listening.",
+    "approvalId": 10383
+  },
+  {
+    "stringId": "7869",
+    "resname": "SubCardDes.400801",
+    "status": "ok",
+    "translationId": 8997,
+    "from": "Momo ?Momo!",
+    "approvalId": 10385
+  },
+  {
+    "stringId": "7871",
+    "resname": "SubCardDes.500101",
+    "status": "ok",
+    "translationId": 8999,
+    "from": "Huh?! Leader, please help me with……!",
+    "approvalId": 10387
+  },
+  {
+    "stringId": "7873",
+    "resname": "SubCardDes.500201",
+    "status": "ok",
+    "translationId": 9001,
+    "from": "What do you want to see in……?",
+    "approvalId": 10389
+  },
+  {
+    "stringId": "7875",
+    "resname": "SubCardDes.500301",
+    "status": "ok",
+    "translationId": 9003,
+    "from": "With you, very funny……",
+    "approvalId": 10391
+  },
+  {
+    "stringId": "7877",
+    "resname": "SubCardDes.500401",
+    "status": "ok",
+    "translationId": 9005,
+    "from": "Don't see my current……",
+    "approvalId": 10393
+  },
+  {
+    "stringId": "7879",
+    "resname": "SubCardDes.500501",
+    "status": "ok",
+    "translationId": 9007,
+    "from": "This evening, you have to sleep.",
+    "approvalId": 10395
+  },
+  {
+    "stringId": "7881",
+    "resname": "SubCardDes.500601",
+    "status": "ok",
+    "translationId": 9009,
+    "from": "Wow – as if it were not strong ?!",
+    "approvalId": 10397
+  },
+  {
+    "stringId": "7883",
+    "resname": "SubCardDes.500701",
+    "status": "ok",
+    "translationId": 9011,
+    "from": "Cobielo Traps Description",
+    "approvalId": 10399
+  },
+  {
+    "stringId": "7885",
+    "resname": "SubCardDes.500801",
+    "status": "ok",
+    "translationId": 9013,
+    "from": "The best color, hidden in the shadow.",
+    "approvalId": 10401
+  },
+  {
+    "stringId": "7887",
+    "resname": "SubCardDes.500901",
+    "status": "ok",
+    "translationId": 9015,
+    "from": "Weaken spotlight for a long time in exchange for one of the most sweet.",
+    "approvalId": 10403
+  },
+  {
+    "stringId": "7889",
+    "resname": "SubCardDes.501001",
+    "status": "ok",
+    "translationId": 9017,
+    "from": "Only one end of the new play requires：everyone to laughe.",
+    "approvalId": 10405
+  },
+  {
+    "stringId": "8231",
+    "resname": "SubCardinfo.300101",
+    "status": "ok",
+    "translationId": 9315,
+    "from": "Street Invitation",
+    "approvalId": 10703
+  },
+  {
+    "stringId": "8233",
+    "resname": "SubCardinfo.300201",
+    "status": "ok",
+    "translationId": 9317,
+    "from": "Funus",
+    "approvalId": 10705
+  },
+  {
+    "stringId": "8235",
+    "resname": "SubCardinfo.300301",
+    "status": "ok",
+    "translationId": 9319,
+    "from": "There is a requirement to ask",
+    "approvalId": 10707
+  },
+  {
+    "stringId": "8237",
+    "resname": "SubCardinfo.300401",
+    "status": "ok",
+    "translationId": 9321,
+    "from": "Timely Support",
+    "note": "text already equal; approve only",
+    "approvalId": 10709
+  },
+  {
+    "stringId": "8239",
+    "resname": "SubCardinfo.300501",
+    "status": "ok",
+    "translationId": 9323,
+    "from": "Current Poll",
+    "approvalId": 10711
+  },
+  {
+    "stringId": "8241",
+    "resname": "SubCardinfo.300601",
+    "status": "ok",
+    "translationId": 9325,
+    "from": "Deep Thinking",
+    "note": "text already equal; approve only",
+    "approvalId": 10713
+  },
+  {
+    "stringId": "8243",
+    "resname": "SubCardinfo.300701",
+    "status": "ok",
+    "translationId": 9327,
+    "from": "Pixidal notte",
+    "approvalId": 10715
+  },
+  {
+    "stringId": "8245",
+    "resname": "SubCardinfo.400101",
+    "status": "ok",
+    "translationId": 9329,
+    "from": "Lingering",
+    "approvalId": 10717
+  },
+  {
+    "stringId": "8247",
+    "resname": "SubCardinfo.400201",
+    "status": "ok",
+    "translationId": 9331,
+    "from": "Ape Night",
+    "approvalId": 10719
+  },
+  {
+    "stringId": "8249",
+    "resname": "SubCardinfo.400301",
+    "status": "ok",
+    "translationId": 9333,
+    "from": "Unpaired",
+    "approvalId": 10721
+  },
+  {
+    "stringId": "8251",
+    "resname": "SubCardinfo.400401",
+    "status": "ok",
+    "translationId": 9335,
+    "from": "Skymill",
+    "approvalId": 10723
+  },
+  {
+    "stringId": "8253",
+    "resname": "SubCardinfo.400501",
+    "status": "ok",
+    "translationId": 9337,
+    "from": "Soft Sunday",
+    "note": "text already equal; approve only",
+    "approvalId": 10725
+  },
+  {
+    "stringId": "8255",
+    "resname": "SubCardinfo.400601",
+    "status": "ok",
+    "translationId": 9339,
+    "from": "Hours of fitness",
+    "approvalId": 10727
+  },
+  {
+    "stringId": "8257",
+    "resname": "SubCardinfo.400701",
+    "status": "ok",
+    "translationId": 9341,
+    "from": "Canvas",
+    "approvalId": 10729
+  },
+  {
+    "stringId": "8259",
+    "resname": "SubCardinfo.400801",
+    "status": "ok",
+    "translationId": 9343,
+    "from": "Cat Service",
+    "approvalId": 10731
+  },
+  {
+    "stringId": "8261",
+    "resname": "SubCardinfo.500101",
+    "status": "ok",
+    "translationId": 9345,
+    "from": "Accidents of public jeans",
+    "approvalId": 10733
+  },
+  {
+    "stringId": "8263",
+    "resname": "SubCardinfo.500201",
+    "status": "ok",
+    "translationId": 9347,
+    "from": "Bomb Time",
+    "approvalId": 10735
+  },
+  {
+    "stringId": "8265",
+    "resname": "SubCardinfo.500301",
+    "status": "ok",
+    "translationId": 9349,
+    "from": "White Pigeon Night",
+    "approvalId": 10737
+  },
+  {
+    "stringId": "8267",
+    "resname": "SubCardinfo.500401",
+    "status": "ok",
+    "translationId": 9351,
+    "from": "Smithful Siege",
+    "approvalId": 10739
+  },
+  {
+    "stringId": "8269",
+    "resname": "SubCardinfo.500501",
+    "status": "ok",
+    "translationId": 9353,
+    "from": "Child Night",
+    "approvalId": 10741
+  },
+  {
+    "stringId": "8271",
+    "resname": "SubCardinfo.500601",
+    "status": "ok",
+    "translationId": 9355,
+    "from": "Adobe fighting",
+    "approvalId": 10743
+  },
+  {
+    "stringId": "8273",
+    "resname": "SubCardinfo.500701",
+    "status": "ok",
+    "translationId": 9357,
+    "from": "Covielo Tile Stch",
+    "approvalId": 10745
+  },
+  {
+    "stringId": "8275",
+    "resname": "SubCardinfo.500801",
+    "status": "ok",
+    "translationId": 9359,
+    "from": "Shadow Color",
+    "approvalId": 10747
+  },
+  {
+    "stringId": "8277",
+    "resname": "SubCardinfo.500901",
+    "status": "ok",
+    "translationId": 9361,
+    "from": "Split you half",
+    "approvalId": 10749
+  },
+  {
+    "stringId": "8279",
+    "resname": "SubCardinfo.501001",
+    "status": "ok",
+    "translationId": 9363,
+    "from": "Big Circle",
+    "approvalId": 10751
+  },
+  {
+    "stringId": "6777",
+    "resname": "RelationTier.Call.500101",
+    "status": "ok",
+    "translationId": 7909,
+    "from": "Pilots",
+    "approvalId": 9297
+  },
+  {
+    "stringId": "6779",
+    "resname": "RelationTier.Call.500103",
+    "status": "ok",
+    "translationId": 7911,
+    "from": "Pilots",
+    "approvalId": 9299
+  },
+  {
+    "stringId": "6781",
+    "resname": "RelationTier.Call.500104",
+    "status": "ok",
+    "translationId": 7913,
+    "from": "Pilots",
+    "approvalId": 9301
+  },
+  {
+    "stringId": "6783",
+    "resname": "RelationTier.Call.500105",
+    "status": "ok",
+    "translationId": 7915,
+    "from": "Pilots",
+    "approvalId": 9303
+  },
+  {
+    "stringId": "6785",
+    "resname": "RelationTier.Call.500107",
+    "status": "ok",
+    "translationId": 7917,
+    "from": "Pilots",
+    "approvalId": 9305
+  },
+  {
+    "stringId": "6787",
+    "resname": "RelationTier.Heart.3",
+    "status": "ok",
+    "translationId": 7919,
+    "from": "It seems that when it comes to the pilots, it is becoming more and more spontaneous.",
+    "approvalId": 9307
+  },
+  {
+    "stringId": "6789",
+    "resname": "RelationTier.Heart.4",
+    "status": "ok",
+    "translationId": 7921,
+    "from": "When there is something, I am thinking first of the pilots.",
+    "approvalId": 9309
+  },
+  {
+    "stringId": "6791",
+    "resname": "RelationTier.Heart.5",
+    "status": "ok",
+    "translationId": 7923,
+    "from": "It is also intended to travel with the pilot ever since.",
+    "approvalId": 9311
+  },
+  {
+    "stringId": "6793",
+    "resname": "RelationTier.Heart.7",
+    "status": "ok",
+    "translationId": 7925,
+    "from": "Can meet pilots, good luck.",
+    "approvalId": 9313
+  },
+  {
+    "stringId": "6795",
+    "resname": "RelationTier.Name.1",
+    "status": "ok",
+    "translationId": 7927,
+    "from": "Primary literacy",
+    "approvalId": 9315
+  },
+  {
+    "stringId": "6797",
+    "resname": "RelationTier.Name.3",
+    "status": "ok",
+    "translationId": 7929,
+    "from": "Familiarity",
+    "approvalId": 9317
+  },
+  {
+    "stringId": "6799",
+    "resname": "RelationTier.Name.4",
+    "status": "ok",
+    "translationId": 7931,
+    "from": "Truck",
+    "approvalId": 9319
+  },
+  {
+    "stringId": "6801",
+    "resname": "RelationTier.Name.5",
+    "status": "ok",
+    "translationId": 7933,
+    "from": "Close",
+    "approvalId": 9321
+  },
+  {
+    "stringId": "6803",
+    "resname": "RelationTier.Name.500101",
+    "status": "ok",
+    "translationId": 7935,
+    "from": "Primary literacy",
+    "approvalId": 9323
+  },
+  {
+    "stringId": "6805",
+    "resname": "RelationTier.Name.500103",
+    "status": "ok",
+    "translationId": 7937,
+    "from": "Familiarity",
+    "approvalId": 9325
+  },
+  {
+    "stringId": "6807",
+    "resname": "RelationTier.Name.500104",
+    "status": "ok",
+    "translationId": 7939,
+    "from": "Truck",
+    "approvalId": 9327
+  },
+  {
+    "stringId": "6809",
+    "resname": "RelationTier.Name.500105",
+    "status": "ok",
+    "translationId": 7941,
+    "from": "Close",
+    "approvalId": 9329
+  },
+  {
+    "stringId": "6811",
+    "resname": "RelationTier.Name.500107",
+    "status": "ok",
+    "translationId": 7943,
+    "from": "Detained by military personnel",
+    "approvalId": 9331
+  },
+  {
+    "stringId": "6813",
+    "resname": "RelationTier.Name.7",
+    "status": "ok",
+    "translationId": 7945,
+    "from": "Detained by military personnel",
+    "approvalId": 9333
+  },
+  {
+    "stringId": "7259",
+    "resname": "SourceText.Armor",
+    "status": "ok",
+    "translationId": 8389,
+    "from": "assembly shop production",
+    "approvalId": 9777
+  },
+  {
+    "stringId": "7261",
+    "resname": "SourceText.Boss",
+    "status": "ok",
+    "translationId": 8391,
+    "from": "Defeat Boss Drop",
+    "approvalId": 9779
+  },
+  {
+    "stringId": "7263",
+    "resname": "SourceText.ChapterBox",
+    "status": "ok",
+    "translationId": 8393,
+    "from": "Section Progress Reward",
+    "approvalId": 9781
+  },
+  {
+    "stringId": "7265",
+    "resname": "SourceText.Compose",
+    "status": "ok",
+    "translationId": 8395,
+    "from": "Composite",
+    "approvalId": 9783
+  },
+  {
+    "stringId": "7267",
+    "resname": "SourceText.Cook",
+    "status": "ok",
+    "translationId": 8397,
+    "from": "Grain Station Production",
+    "approvalId": 9785
+  },
+  {
+    "stringId": "7269",
+    "resname": "SourceText.Craft",
+    "status": "ok",
+    "translationId": 8399,
+    "from": "Production of production stations",
+    "approvalId": 9787
+  },
+  {
+    "stringId": "7271",
+    "resname": "SourceText.DailyTask",
+    "status": "ok",
+    "translationId": 8401,
+    "from": "Production tasks",
+    "approvalId": 9789
+  },
+  {
+    "stringId": "7273",
+    "resname": "SourceText.DailyTaskChest",
+    "status": "ok",
+    "translationId": 8403,
+    "from": "Production Task Progress Chest",
+    "note": "text already equal; approve only",
+    "approvalId": 9791
+  },
+  {
+    "stringId": "7275",
+    "resname": "SourceText.Farm",
+    "status": "ok",
+    "translationId": 8405,
+    "from": "Farm cultivation",
+    "approvalId": 9793
+  },
+  {
+    "stringId": "7277",
+    "resname": "SourceText.Gacha",
+    "status": "ok",
+    "translationId": 8407,
+    "from": "Duplicate Pickup Capture",
+    "approvalId": 9795
+  },
+  {
+    "stringId": "7279",
+    "resname": "SourceText.Hall",
+    "status": "ok",
+    "translationId": 8409,
+    "from": "Lobby collection",
+    "approvalId": 9797
+  },
+  {
+    "stringId": "7281",
+    "resname": "SourceText.Hospital",
+    "status": "ok",
+    "translationId": 8411,
+    "from": "Medical station production",
+    "approvalId": 9799
+  },
+  {
+    "stringId": "7283",
+    "resname": "SourceText.Hunt",
+    "status": "ok",
+    "translationId": 8413,
+    "from": "Field Battle Drop",
+    "approvalId": 9801
+  },
+  {
+    "stringId": "7285",
+    "resname": "SourceText.Ornament",
+    "status": "ok",
+    "translationId": 8415,
+    "from": "Decoration Store Production",
+    "approvalId": 9803
+  },
+  {
+    "stringId": "7287",
+    "resname": "SourceText.Sawmill",
+    "status": "ok",
+    "translationId": 8417,
+    "from": "Collection of logging fields",
+    "approvalId": 9805
+  },
+  {
+    "stringId": "7291",
+    "resname": "SourceText.ShopCrimstal",
+    "status": "ok",
+    "translationId": 8421,
+    "from": "Crystal Store",
+    "approvalId": 9809
+  },
+  {
+    "stringId": "7293",
+    "resname": "SourceText.ShopGoods",
+    "status": "ok",
+    "translationId": 8423,
+    "from": "Ocean Current Shop",
+    "note": "text already equal; approve only",
+    "approvalId": 9811
+  },
+  {
+    "stringId": "7295",
+    "resname": "SourceText.ShopOrder",
+    "status": "ok",
+    "translationId": 8425,
+    "from": "Daily orders",
+    "approvalId": 9813
+  },
+  {
+    "stringId": "7297",
+    "resname": "SourceText.ShopSell",
+    "status": "ok",
+    "translationId": 8427,
+    "from": "Sale of raw materials",
+    "approvalId": 9815
+  },
+  {
+    "stringId": "7299",
+    "resname": "SourceText.ShopSpecial",
+    "status": "ok",
+    "translationId": 8429,
+    "from": "Deep Sea Secrets",
+    "approvalId": 9817
+  },
+  {
+    "stringId": "7301",
+    "resname": "SourceText.SignIn",
+    "status": "ok",
+    "translationId": 8431,
+    "from": "Sign in per day",
+    "approvalId": 9819
+  },
+  {
+    "stringId": "7303",
+    "resname": "SourceText.TaskDaily",
+    "status": "ok",
+    "translationId": 8433,
+    "from": "Daily tasks",
+    "approvalId": 9821
+  },
+  {
+    "stringId": "7305",
+    "resname": "SourceText.TaskMain",
+    "status": "ok",
+    "translationId": 8435,
+    "from": "Main Task",
+    "approvalId": 9823
+  },
+  {
+    "stringId": "7307",
+    "resname": "SourceText.TaskNovice",
+    "status": "ok",
+    "translationId": 8437,
+    "from": "Seventh-day mission",
+    "approvalId": 9825
+  },
+  {
+    "stringId": "7309",
+    "resname": "SourceText.TaskWeekly",
+    "status": "ok",
+    "translationId": 8439,
+    "from": "Weekly Tasks",
+    "approvalId": 9827
+  },
+  {
+    "stringId": "7311",
+    "resname": "SourceText.TestReward",
+    "status": "ok",
+    "translationId": 8441,
+    "from": "Test Reward",
+    "note": "text already equal; approve only",
+    "approvalId": 9829
+  },
+  {
+    "stringId": "9215",
+    "resname": "TheaterScene.Desc.9001",
+    "status": "ok",
+    "translationId": 10297,
+    "from": "The cafeteria, red card, black and white floor floor is always very hot.",
+    "approvalId": 11685
+  },
+  {
+    "stringId": "9217",
+    "resname": "TheaterScene.Desc.9002",
+    "status": "ok",
+    "translationId": 10299,
+    "from": "The Middle Control Room of the Sisyphus, outside of the large window, is a hopeless sea.",
+    "approvalId": 11687
+  },
+  {
+    "stringId": "9219",
+    "resname": "TheaterScene.Desc.9003",
+    "status": "ok",
+    "translationId": 10301,
+    "from": "The sandwich lounge on board the vessel's sandwich lounge to see the skyscrapers of the sea.",
+    "approvalId": 11689
+  },
+  {
+    "stringId": "9221",
+    "resname": "TheaterScene.Desc.9004",
+    "status": "ok",
+    "translationId": 10303,
+    "from": "The recreation room on board the boat, with desks and bodyguard targets, is often relaxed at night.",
+    "approvalId": 11691
+  },
+  {
+    "stringId": "9223",
+    "resname": "TheaterScene.Desc.9005",
+    "status": "ok",
+    "translationId": 10305,
+    "from": "People come from the central street, the high building and the neon sign in Hong Kong.",
+    "approvalId": 11693
+  },
+  {
+    "stringId": "9225",
+    "resname": "TheaterScene.Desc.9006",
+    "status": "ok",
+    "translationId": 10307,
+    "from": "Beaches on deck beaches, Pearsand and coconut trees, see lighthouses at great distances.",
+    "approvalId": 11695
+  },
+  {
+    "stringId": "9227",
+    "resname": "TheaterScene.Desc.9007",
+    "status": "ok",
+    "translationId": 10309,
+    "from": "A greenhouse at the top of the glass dome is full of grass and good sunlight.",
+    "approvalId": 11697
+  },
+  {
+    "stringId": "9229",
+    "resname": "TheaterScene.Desc.9008",
+    "status": "ok",
+    "translationId": 10311,
+    "from": "A grocery shop with warm yellow light in the corner of the street. The shelves are filled with little toasts.",
+    "approvalId": 11699
+  },
+  {
+    "stringId": "9231",
+    "resname": "TheaterScene.Name.9001",
+    "status": "ok",
+    "translationId": 10313,
+    "from": "Restaurant",
+    "note": "text already equal; approve only",
+    "approvalId": 11701
+  },
+  {
+    "stringId": "9233",
+    "resname": "TheaterScene.Name.9002",
+    "status": "ok",
+    "translationId": 10315,
+    "from": "Middle control room",
+    "approvalId": 11703
+  },
+  {
+    "stringId": "9235",
+    "resname": "TheaterScene.Name.9003",
+    "status": "ok",
+    "translationId": 10317,
+    "from": "Landing lounges",
+    "approvalId": 11705
+  },
+  {
+    "stringId": "9237",
+    "resname": "TheaterScene.Name.9004",
+    "status": "ok",
+    "translationId": 10319,
+    "from": "Recreation Room",
+    "note": "text already equal; approve only",
+    "approvalId": 11707
+  },
+  {
+    "stringId": "9239",
+    "resname": "TheaterScene.Name.9005",
+    "status": "ok",
+    "translationId": 10321,
+    "from": "Central Streets",
+    "approvalId": 11709
+  },
+  {
+    "stringId": "9241",
+    "resname": "TheaterScene.Name.9006",
+    "status": "ok",
+    "translationId": 10323,
+    "from": "deck",
+    "approvalId": 11711
+  },
+  {
+    "stringId": "9243",
+    "resname": "TheaterScene.Name.9007",
+    "status": "ok",
+    "translationId": 10325,
+    "from": "Greenhouse House",
+    "approvalId": 11713
+  },
+  {
+    "stringId": "9245",
+    "resname": "TheaterScene.Name.9008",
+    "status": "ok",
+    "translationId": 10327,
+    "from": "Street Shop",
+    "approvalId": 11715
+  }
+]

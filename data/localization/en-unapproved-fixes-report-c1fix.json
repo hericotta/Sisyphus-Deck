@@ -1,0 +1,11 @@
+[
+  {
+    "stringId": "15557",
+    "resname": "UI.SDeck.Desc.Piece",
+    "status": "ok",
+    "source": "不攻击。放下 10 秒后开始，每 9 秒产出 55 舰能（终极时刻每次 110）。开局第 1 分钟里卡牌冷却只要 5 秒。",
+    "translationId": 16439,
+    "from": "Don't attack. Start after 10 seconds, every 9 seconds at 55 ships (110 for every last minute). Cooling cards in the first minute of the start is only 5 seconds.",
+    "approvalId": 17827
+  }
+]

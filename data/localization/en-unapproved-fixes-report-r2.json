@@ -1,0 +1,298 @@
+[
+  {
+    "stringId": "11369",
+    "resname": "UI.GooseGame.ActRules",
+    "status": "ok",
+    "note": "expectedCurrent not matched exactly; using latest translation 12403",
+    "translationId": 12403,
+    "from": "The QQ people in the tray will be removed from the base slot, and 3 identical crays will be eliminated; the slot will be full or 8 minutes running out.\nwill be cleared and the phone shake and shake off items!",
+    "approvalId": 13791
+  },
+  {
+    "stringId": "12167",
+    "resname": "UI.LemonKitchen.Goods.DonutClock.Desc",
+    "status": "ok",
+    "translationId": 13191,
+    "from": "The pointer remains stuck at 3 p.m. Guest patience +5%.",
+    "approvalId": 14579
+  },
+  {
+    "stringId": "15801",
+    "resname": "UI.SDeck.GoalAtk",
+    "status": "ok",
+    "translationId": 16659,
+    "from": "Let any monsters go to the ladder",
+    "approvalId": 18047
+  },
+  {
+    "stringId": "15997",
+    "resname": "UI.SDeck.Phase2Toast",
+    "status": "ok",
+    "translationId": 16853,
+    "from": "Every second minute - Power from Disasters +50/times",
+    "approvalId": 18241
+  },
+  {
+    "stringId": "16055",
+    "resname": "UI.SDeck.Reward.FirstWin",
+    "status": "ok",
+    "translationId": 16909,
+    "from": "Daily first wins：brest x 100, Berry x 20000, Archives level 1 x 3",
+    "approvalId": 18297
+  },
+  {
+    "stringId": "17145",
+    "resname": "UI.TDGame.FactoryPhase2",
+    "status": "ok",
+    "translationId": 17959,
+    "from": "Stage 2 bodyguard shield",
+    "approvalId": 19347
+  },
+  {
+    "stringId": "17219",
+    "resname": "UI.TDGame.Guide10",
+    "status": "ok",
+    "translationId": 18033,
+    "from": "It’s too slow to get two times the speed, and the right is paused.",
+    "approvalId": 19421
+  },
+  {
+    "stringId": "17355",
+    "resname": "UI.TDGame.Hex.Crossfire.Desc",
+    "status": "ok",
+    "translationId": 18169,
+    "from": "+8% (max +32%) for each nearby crew member",
+    "approvalId": 19557
+  },
+  {
+    "stringId": "17357",
+    "resname": "UI.TDGame.Hex.Crossfire.Desc2",
+    "status": "ok",
+    "translationId": 18171,
+    "from": "+10% (max +40%) for each nearby crew member",
+    "approvalId": 19559
+  },
+  {
+    "stringId": "18049",
+    "resname": "UI.TDGame.ModeLocked",
+    "status": "ok",
+    "translationId": 18857,
+    "from": "Unlock this mode after turning off 5",
+    "approvalId": 20245
+  },
+  {
+    "stringId": "18141",
+    "resname": "UI.TDGame.ResetContent",
+    "status": "ok",
+    "translationId": 18947,
+    "from": "Clear all levels' star records (relock from the second puzzle), are you sure?",
+    "approvalId": 20335
+  },
+  {
+    "stringId": "18229",
+    "resname": "UI.TDGame.Stage1",
+    "status": "ok",
+    "translationId": 19031,
+    "from": "Stage 1",
+    "note": "text already equal; approve only",
+    "approvalId": 20419
+  },
+  {
+    "stringId": "18231",
+    "resname": "UI.TDGame.Stage2",
+    "status": "ok",
+    "translationId": 19033,
+    "from": "Stage 2",
+    "note": "text already equal; approve only",
+    "approvalId": 20421
+  },
+  {
+    "stringId": "10875",
+    "resname": "UI.Equip.RateFmt",
+    "status": "ok",
+    "translationId": 11917,
+    "from": "{0}%",
+    "note": "text already equal; approve only",
+    "approvalId": 13305
+  },
+  {
+    "stringId": "10971",
+    "resname": "UI.FavorabilityLevelNumber",
+    "status": "ok",
+    "translationId": 12009,
+    "from": "<size=11>LEVEL</size>{0}",
+    "note": "text already equal; approve only",
+    "approvalId": 13397
+  },
+  {
+    "stringId": "11143",
+    "resname": "UI.Friend.HeroCountValue",
+    "status": "ok",
+    "translationId": 12177,
+    "from": "{0}",
+    "note": "text already equal; approve only",
+    "approvalId": 13565
+  },
+  {
+    "stringId": "11153",
+    "resname": "UI.Friend.Level",
+    "status": "ok",
+    "translationId": 12187,
+    "from": "Lv.{0}",
+    "note": "text already equal; approve only",
+    "approvalId": 13575
+  },
+  {
+    "stringId": "11251",
+    "resname": "UI.Friend.Uid",
+    "status": "ok",
+    "translationId": 12285,
+    "from": "UID {0}",
+    "note": "text already equal; approve only",
+    "approvalId": 13673
+  },
+  {
+    "stringId": "11397",
+    "resname": "UI.GooseGame.CollectShort",
+    "status": "ok",
+    "translationId": 12429,
+    "from": "{0}/{1}",
+    "note": "text already equal; approve only",
+    "approvalId": 13817
+  },
+  {
+    "stringId": "11543",
+    "resname": "UI.HeroTalent.AttrDes",
+    "status": "ok",
+    "translationId": 12575,
+    "from": "{0} +{1}",
+    "note": "text already equal; approve only",
+    "approvalId": 13963
+  },
+  {
+    "stringId": "12655",
+    "resname": "UI.Login.AreaCode",
+    "status": "ok",
+    "translationId": 13671,
+    "from": "+86",
+    "note": "text already equal; approve only",
+    "approvalId": 15059
+  },
+  {
+    "stringId": "12937",
+    "resname": "UI.Mail.CapacityValue",
+    "status": "ok",
+    "translationId": 13943,
+    "from": "{0}/{1}",
+    "note": "text already equal; approve only",
+    "approvalId": 15331
+  },
+  {
+    "stringId": "12967",
+    "resname": "UI.Mail.TimeToday",
+    "status": "ok",
+    "translationId": 13971,
+    "from": "HH:mm",
+    "note": "text already equal; approve only",
+    "approvalId": 15359
+  },
+  {
+    "stringId": "13249",
+    "resname": "UI.PhoneChat.CommPointRecover",
+    "status": "ok",
+    "translationId": 14247,
+    "from": "+1 · {0}",
+    "note": "text already equal; approve only",
+    "approvalId": 15635
+  },
+  {
+    "stringId": "14513",
+    "resname": "UI.PhoneChat.StateLabel",
+    "status": "ok",
+    "translationId": 15461,
+    "from": "{0} · {1}",
+    "note": "text already equal; approve only",
+    "approvalId": 16849
+  },
+  {
+    "stringId": "15093",
+    "resname": "UI.SDeck.AiName",
+    "status": "ok",
+    "translationId": 16031,
+    "from": "AI · {0}",
+    "note": "text already equal; approve only",
+    "approvalId": 17419
+  },
+  {
+    "stringId": "16073",
+    "resname": "UI.SDeck.RewardMore",
+    "status": "ok",
+    "translationId": 16927,
+    "from": "+{0}",
+    "note": "text already equal; approve only",
+    "approvalId": 18315
+  },
+  {
+    "stringId": "16405",
+    "resname": "UI.ShipCabin.Crew.GroupCount",
+    "status": "ok",
+    "translationId": 17253,
+    "from": "{0} · {1}",
+    "note": "text already equal; approve only",
+    "approvalId": 18641
+  },
+  {
+    "stringId": "16413",
+    "resname": "UI.ShipCabin.Crew.Status",
+    "status": "ok",
+    "translationId": 17261,
+    "from": "{0} · {1}",
+    "note": "text already equal; approve only",
+    "approvalId": 18649
+  },
+  {
+    "stringId": "16515",
+    "resname": "UI.ShipCabin.StateLabel",
+    "status": "ok",
+    "translationId": 17359,
+    "from": "{0} · {1}",
+    "note": "text already equal; approve only",
+    "approvalId": 18747
+  },
+  {
+    "stringId": "16531",
+    "resname": "UI.ShipCabin.Zz",
+    "status": "ok",
+    "translationId": 17375,
+    "from": "Zz {0}",
+    "note": "text already equal; approve only",
+    "approvalId": 18763
+  },
+  {
+    "stringId": "16653",
+    "resname": "UI.SubCardGrowth.BreakTierTitle",
+    "status": "ok",
+    "translationId": 17489,
+    "from": "{0} · {1}",
+    "note": "text already equal; approve only",
+    "approvalId": 18877
+  },
+  {
+    "stringId": "18151",
+    "resname": "UI.TDGame.ResultLevel2",
+    "status": "ok",
+    "translationId": 18957,
+    "from": "{0} · {1}",
+    "note": "text already equal; approve only",
+    "approvalId": 20345
+  },
+  {
+    "stringId": "18317",
+    "resname": "UI.TDGame.TowerInfo",
+    "status": "ok",
+    "translationId": 19117,
+    "from": "{0} Lv{1}",
+    "note": "text already equal; approve only",
+    "approvalId": 20505
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "stringId": "4009",
+    "resname": "HeroStory.3001_2",
+    "status": "validation-failed:DIGIT_MISSING src=6,30,7,15,7,40,12,00,12,40,13,30,14,00,18,00,18,40,19,00,22,00,22,30,23,00 tgt=6,30,7,15,7,40,12,00,12,40",
+    "source": "瑞冬一日计划表\n6：30        起床洗漱，早读\n7：15        吃早餐，额外打包一份带给老师（一定要提醒他吃！）\n7：40        阅读每月文献、书籍，并总结成笔记\n12：00        吃午餐，还要提醒老师吃午餐！\n12：40        收拾老师上午用过的实验器具与书籍，并将实验结果整理汇总\n13：30        寄信，午休时间\n14：00        辅助老师进行研究\n18：00        晚餐时间，提醒老师吃晚餐！\n18：40        收拾老师下午使用的实验器具与书籍，并将实验结果整理汇总\n19：00        自习，中途被伊格那拽去看「朗皮里斯」了，虽然很漂亮，但明天要加倍学习赶回进度！\n22：00        整理今日实验报告，交给老师，记得提醒老师休息！\n22：30        给妈妈写信\n23：00        洗漱，上床睡觉"
+  },
+  {
+    "stringId": "4053",
+    "resname": "HeroStory.4001_6",
+    "status": "ok",
+    "source": "「莱娜，这是你最爱吃的柠檬鱼，喝汤的时候要小心刺哦！」\n \n「汉克，这是我做的羊奶酪，之前说好了要让你最先尝的……给！」\n \n「佐伊，这是刚炸的肉丸子，味道可能一般，但是用量很足，你别……别客气……」\n \n瑟瓦尔吸吸鼻子，用手套在脸上狠狠蹭了蹭。\n \n三个小小的土包躲在树荫下，堆在一座低矮的山崖上，是瑟瓦尔忙活了一个上午的成果。\n \n他在填埋土坑的时候，一次又一次地想起过去和大家一起在海边堆沙堡的画面，以往只感到凉爽的海风，此刻却莫名觉得冷冰冰的不舒服。\n \n三个各自有着或大或小的豁口的盘子端正地摆在地上，瑟瓦尔也盘腿坐下，先喝汤，再用肉丸蘸着奶酪大口吞进肚子里。\n \n「真咸……怎么这么咸……好、好咸啊……」\n \n瑟瓦尔嘴里塞得鼓鼓囊囊的，眼里也被盈满了，吃得好不痛苦。\n \n但他还是一点一点，吃得一干二净。\n \n「你们放心，我一定不会，让你们白白死掉。」\n \n「森林的那边到底有什么……以后，我会一个不落，全部讲给你们听的。」\n \n「或许以后，我还会带你们一起过去，让你们也亲眼看看那边的风景……」\n \n「我瑟瓦尔一定，一定说到做到。」\n \n之后，瑟瓦尔又和他们说了很久很久的话，像是不舍离开，也是故意拖沓，直到夕阳西斜，才借着晦暗的光走下山崖。\n \n这样就没人能看清他哭肿了的眼睛了。\n \n临近营地时，不远处的树林里传来一阵窸窸窣窣的声响，瑟瓦尔以为是某种小型野兽，下意识摸上了腰间的短刺。\n \n「呼——人！终于看到人了！」\n \n出乎意料，来的并非野兽，而是人类。\n \n人类？\n \n黯淡月光下，来人逐步向瑟瓦尔走近，轮廓逐渐清晰，直到他能彻底看清——\n \n蓝衣蓝发，肉眼所见没有兽耳，也无兽爪……\n \n「你、你是安全区的人！站住！你想干什么？！！」\n \n瑟瓦尔如临大敌，安全区视放逐区为禁区，此前从未有过安全区的人过来的情况，结合前夜发生的事……\n \n瑟瓦尔心中有了不好的猜想。\n \n「你们还想怎么样？要杀掉我们多少同伴才满意！」\n \n「不不不，小朋友，你误会了！」\n \n「我才不是小朋友！」\n \n来人终于站定，略显狼狈地整了整衣衫，擦擦汗，旋即抬头向瑟瓦尔露出一个明媚友好的笑。\n \n「我叫伊法洛斯，和你一样讨厌安全区，不过也不太一样……」\n \n「我讨厌的是『安全区』与『放逐区』这样的区分，明明同属阿特拉斯大陆，明明生活的都是同样的人……」\n \n「所以我想改变现状！让『界限』消失，让阿特拉斯『归一』！」\n \n「你可愿助我一臂之力！小朋友？」",
+    "note": "expectedCurrent not matched exactly; using latest translation 5317",
+    "translationId": 5317,
+    "from": "Lenna, this is your favorite citonfish, and when you drink Ton! Oh!\n \n\"Khank,This is my sheep cheesee, and it was good to make your first……to give!\n \n\"Zoy, a newly blown meat that may be common but very useful and you'd……other guest……'\n \n\n Seval inhalers,\n \nThree small pieces of earth bags hid beneath a mall on a low sludge cliff were the fruit of a morning of cerval.\n \nAs he landed the pit, he recalled again and again the scenes of the sandborg on the side of the sea, The cooled sea winds are too cool to feel a cold ice discomfort.\n \nEach of the three drives with either a large or a small shield are on the surface, and Soval also sits and drink it first, Deprived of the cheese in the stomach with the meat.\n \n'Genuin……Happy……Happy Aral……\n \nChevalise' is packed with pitch and is filled in the eye, Good or not painful.\n \nBut he was a little bit weed.\n \n\"Are you sure I don't want to let you die.\"\n \nWhat is the forest on the bottom of……later, Will be one thing and all of you will listen.'\n \n\"Maybe I will bring you together in the past, so you can also see for yourself the landscape……\n \n\"I’Sevar,\" To do something.'\n \nAfter a long time, Soval and them said a long time, like not to leave and deliberately dragged down until the sunshine slashed, to get down to the cliff.\n \nNo one can see the eyes of his crying.\n \nWhen it comes to the camp, the trees in the near location of the camp came to pass on to the sound of a prime man who was a man who thought that was a small beastardy and made an eye to his consciousness.\n \n\n \n \"Hall! And see people!\n \nUnexpectedly comes not wild beasts, but humans.\n \nHumanity?\n \nBelow the gloomy moon, the coming moves towards Syvar, the outline is progressively clear until he can see it completely—\n \nBlue Clothes, the eyes see no beast and the orb……\n \n\"You are the people of the safe area! Stay in! What do you want to do?!'\n \nIf you face an enemy, the security zone treats the banishment zone as a restricted area and never before has people in the security zone, in the context of……\n \n\n \nWhat do you want to do? How many of our colleagues are to be killed!\n \n\"No,Small friends,you've misunderstood!\"\n \n\"I am not a small friend!\n \nThe person finally stuck and shirt in a slightly coalested shirt, wiped sweat, and pulled the head to Cheval a sunny and friendly joke.\n \n“I call Ifaros, like you hate the safe zone, It is not the same as……)\n \n“I hate the distinction between the safety zone and the detachment of the zone, clearly belonging to the same Atlass continent and living with the same man……\n \n'So I want to change the status quo! ONE disappears and makes Atlas an ONLY!'\n \n\"You can help me a little friend!",
+    "approvalId": 6705
+  },
+  {
+    "stringId": "4057",
+    "resname": "HeroStory.4002_2",
+    "status": "validation-failed:DIGIT_MISSING src=9,12 tgt=12",
+    "source": "9月12日 星期三 晴\n\n昨天春游，和那个家伙达成了一起吃完整包青芥末牙膏味脆脆虾片的成就！\n\n虽然有点辣，不过配着橘子嘭嘭汽水就变得刚刚好。哈哈！全仰仗我天才般的搭配（˘ω˘）✧。\n\n医生还说我的身体情况不适合在这个季节出门玩，我才不信！每天两小时的锻炼可不是吃素的。\n\n我的牛奶、鸡腿、水煮蛋，晨跑、深蹲、波比跳，从来都没落下过。\n\n总有一天，我要让他们知道，只要我想，就没有做不到的事，我会变得强大，不再受这副身体的影响。\n\n独当一面、顶天立地，让爸爸妈妈妹妹，都能过得幸福快乐。\n\n还有……等我成功了，也会罩着那个家伙。\n\n到时候，我们就不会因为不同年级而经常不能见面了。\n\n可以每天都吃不同口味的脆脆虾片，收集全系列公仔，走遍诺瓦帝国每个角落，而且再也不用天天写作业！\n\n这些事，我一定会做到！\n\n                                                                                                                          ——发黄信件，来自奥普雷的小学作业「给未来自己的一封信」"
+  },
+  {
+    "stringId": "4075",
+    "resname": "HeroStory.4003_5",
+    "status": "ok",
+    "source": "「海上弃婴，本就是噩兆，更何况……」\n \n「之前负责照顾他的渔民，没几天就遭遇了暴风雨，一船的人全都……」\n \n「偏偏只有他活了下来，这哪里是个婴儿，根本就是魔鬼……」\n \n「说不定，是有『人鱼』的血脉……」\n \n「别说那些没用的了，现在，该拿这小鬼怎么办？」\n \n闻此，围坐成一圈又一圈的众人皆噤了声，各自望着睡在圆桌中心的襁褓婴儿，束手无策。\n \n「要我说，哪来的回哪去。」\n \n「你的意思，是要把这么小的娃娃丢到海里去？」\n \n「不然？你敢养他？」\n \n「……」\n \n「把他给我。」\n \n最外圈儿响起道清亮的声音，众人先是一愣，随即或庆幸或鄙夷地望过去。\n \n「你这是，要养他的意思？」\n \n「你们没胆子，我有。不行？」\n \n那道声音的主人站起身来，向人群中央走去——是位身形修长的女性，五官轮廓冷硬得像雪峰上的岩块，窄窄的面颊堆叠着海风刻下的浅色纹路，衬得眼神尤为狠厉。\n \n「哼，女人在船上就是厄运的代名词，两个不祥之兆，也是凑到一块儿去了。」\n \n「总比一屋子胆小鬼，被个小婴儿吓得半死要好。」\n \n女人说完便抱着婴孩离开。\n \n后来，她故作叛逆似的给孩子起名为「海冥」，独自抚养他长大，直至如今。\n \n这便是「不祥」传闻的起源，真要概述起来，简单到无需百字便可阐明。\n \n可对于海冥来说，这一天又一天、一年又一年积攒起来的并不寻常的「日常」，却是全无「简单」可言。\n \n「『他人』就是『无关紧要的人』，他们的想法更是无足轻重。」\n 「就像打渔时，一网兜捞起来的不只有值价的鱼，也有牙缝都塞不满的虾米鱼苗，毫无用处，丢回海里便是。」\n \n海冥低头听着，两只连书包带子都尚且攥不全的小手，局促又固执地揪着脏兮兮的上衣。\n \n「不就是故意把午饭洒在你身上吗，他们弄脏一千件，我就给你洗干净一千件，但你不能永远这样，任他们把脏东西泼给你。」\n 「如果他们笑你笨，那你就考到全班第一；笑你软弱，你就锻炼得强壮；如果他们不论如何都要欺负你，那你就走到，他们无论如何都到达不了的位置上去。」\n \n女人一边说一边侍弄着窗前的花草，头也不回，直到身后传来啪嗒啪嗒的声音——那是水珠砸在木地板上的声音。\n \n「你不要觉得我冷漠，孩子，因为我就是这样过来的，这是前车之鉴。」\n \n她来到海冥面前，用那只还萦散着泥土花香的大手胡乱揉了揉他的头。\n \n「我的确可以现在就冲去学校，把那群臭小鬼一个个扇飞，但我不能永远这样做，我很快就会老，老到被臭小鬼戏弄也只能原地跳脚的年纪……」\n 「你得自己保护自己。你得自己去走一条，或许没那么安全，但终归无怨无悔的路。」\n \n海冥吸了吸鼻子，虽然这些话并没那么温馨动人，但积年累月的相处已足以让他感受到「爱」，也确实有一股力量，从脚底开始渐渐发芽、向上生长。\n \n「哭够了？那过来帮我浇花。」\n \n「嗯……你买了新的花？叫什么名字？」\n \n「不知道。反正就算知道了，也没法让这花长得更好。」\n \n「……不太配。」\n \n「什么？」\n \n「你和这花，不太配。」\n \n「臭小鬼……我喜欢！你管我配不配！」\n \n这便是养母给海冥上的第二堂课——管他配不配，只要喜欢，就可以去做。\n \n于是，被质疑会带来「不祥」、甚至能致人死亡的海冥，偏偏选择了「医学」作为自己的路。\n \n被怀疑与惹人厌恶的、靠歌声引得水手溺亡的「人鱼」同源，就偏偏爱好音乐，甚至专研起「音乐疗愈法」来。\n \n他就这样完美继承了养母的「不祥」、「不讨喜」，也不屈从、不服输、不认怂。",
+    "note": "expectedCurrent not matched exactly; using latest translation 5321",
+    "translationId": 5321,
+    "from": "\"Abandonment at sea is a nightmare, more sophisticated……\n \n\"Former fisherman who cared for him and suffered storm storms in a few days, the boat's……\n \n\"Bias only he survived, Where is a baby, it's the muzzle……\n \n\"Uncertain, with the blood array,……\"\n \n\"Don't say what is useless, what should you do now?\n \nFound this, people around one circle and another are silenced, each looking for their babies sleeping in the round table center and unable to do so.\n \n“What go back.”\n \n“You mean to drop this little baby into the sea?”\n \n“No? You dare you to nurture?\n \n\"……\"\n \n\"Bring him to me.\"\n \nA loud and loud sounds in the most outside circles, people are first a prime figure, or happily or despised to look forward to the past.\n \n\"You're that?\n \n\"You don't brave, I have. Don't do?\n \nThe owner of that sound stand and walk to the centre of the crowd — a long female with a five-member profile tough like rocks on a snow peak, a narrow cheek with light stripes and a particularly intense look of the thick.\n \n'Humph', a woman is a meta-name of the ship and two ominous symptoms of the boat, and it is a piece of coming.'\n \nA small baby is frightened to die half well.'\n \nA woman leaves her baby with her last word.\n \nLater, she defended the child by treason and raised him alone until today.\n \nThis is the source of the ominous rumour, which is summed up,\n \nFor sea-meditation, the unusual “daily” accumulated on this day, one year after year, is nothing simple.\n \n\"Exit of others is the employment of insignificant people and their idea is even less important.\"\n As it is like fish, a net is not only valuable fish that is fanned and stitched in toothfish. Here's there.'\n \nSea-Meditation hears that both books and bags carry small and incomplete hands, dressed and stubbornly dressed on a dirty bare cloth.\n \n“Not just deliberately spraying meals on you, are they dimming a thousand pieces of meals, I washing you a thousand pieces of cleaning, but you cannot allow them to throw the dirty to you.”\n “If they laugh, you will take to the first place of the entire class; You are weak, you'll be strong; Got them to deceive you in any event, you go and in any event they cannot reach the place.'\n \nThe woman says that she is masking up the grass in front of the window, and that she does not return until she is heard — that is the voice of the water junk on the wooden floor —\n \n\"You don't feel I am indifferent, the child, because I am it, and that is the previous car's profile.\"\n \nShe came to meditation and blown his head with a hand that is still haunted with the dirt flowers.\n \nI can indeed hit the school now, I cannot do this forever, I will soon be old to the boomer……\n You can protect yourself. You have to walk one yourself, maybe not so safe, but finally no grievous path.'\n \nThe sea has plummeted the breath, although these words are not so crowded as well, but the cumulative months are enough to make him feel love, and there is a real power to grow up and grow up from the bottom of the feet. Aformat@@1\n \nCry enough? Come to help me make flowers.'\n \nHull……You bought a new flower? What is your name?\n \n'Don't know. If you know it, it's not enough to make this work longer.'\n \n`……is not matched by that.'\n \n'What?\n \n\"You and this flower, don't match.\"\n \n\"Bug……I like it! I don't fit me!'\n \nThis is the second class to be given by the adoptive mother to sea-meditation - he does not fit and likes to do anything.\n \nSo that being called into question will lead to “ominous” and even dead, preferring “medicine” as his own path.\n \nis skeptical of the antagonistic “human fish” that drowned by the songs and drowned by the songster, and even to develop “music healing.”\n \nhe is so perfect to inherit the “ominous” of the adopter, “disliking”, and he does not succinct, lose, and does not fool.",
+    "approvalId": 6709
+  },
+  {
+    "stringId": "4083",
+    "resname": "HeroStory.4005_2",
+    "status": "validation-failed:DIGIT_MISSING src=6,24 tgt=24",
+    "source": "6月24日  晴\n\n今天的毕业典礼上，成功完成了优秀学生演讲！\n\n虽然上台之前确实很紧张，不过一站在那个地方，想要说的话其实很自然就那么出口了。\n\n看着台下坐着的同学们，感觉时间过得好快，又过得好慢，仿佛经历了很多事，又好像一眨眼，就到了告别的时候。\n\n还有……爸爸也曾经在这演讲过，同样的身份、同样的时刻、同样的场景，我相信，他是在某个角落看着我的。\n\n我成为了和爸爸一样优秀的人，他一定知道。\n\n另外，明天就要开始收拾东西去维伦白塔了。\n\n维伦白塔……希望这个决定不会错。\n\n最后最后！今天尝试了用蜂蜜腌制牛肉！效果果然很好，牛肉变得焦香松软，还有淡淡的甜味，口感十分！\n\n这个方法也记录下来，以后常用吧！"
+  },
+  {
+    "stringId": "4101",
+    "resname": "HeroStory.5001_4",
+    "status": "ok",
+    "source": "「启，你这家伙，又去跟那群虫子混在一块儿了？」\n \n「不是虫子，是『人』。」\n \n「有区别吗。」\n \n被唤作「启」的少年闻言只摇头轻叹，再轻轻将同伴踩在自己座位上的脚拨开，顺便无视了对方不满的眼神。\n \n「你才是应该多管管『兽』，它们最近给人类添了不少麻烦呢。」\n \n「呵，活该。」\n \n启见状还想说些什么，一件庞然大物却突然砸在空地上，咚地一声截住了二人的交谈。\n \n「什么鬼东西？」\n \n「看起来……像是人类制造的机械的一部分。」\n \n「是人造卫星的残骸。」\n \n不属于二人的声音从地底深处传来，又仿佛源自无人知晓的旷古，听不出性别年岁，更无情绪，只是空灵地仿佛无意义地回响着。\n \n「人造卫星？那是什么？」\n \n「是人类由我汲取灵感，并用来探究我的造物。」\n \n启垂眼望着那具金属的尸体不语，他能预感到接下去会发什么。\n \n「那群虫子……寄生在你身上，却还想试图凌驾于你？真是愚蠢的傲慢。」\n \n果然，身旁的少年眸色暗沉，语气中除去厌恶不屑，还有难抑的兴奋。\n \n「说的没错，灾。」\n \n那道声音肯定了少年的情绪，启感到自己所立的大地正在暗暗颤抖。\n \n「灾，驱虫的事就交给你了。」\n \n「遵命。」\n \n天色也随之黯下，朱红在脚下漫涌，风雨雷动，仿佛一席暗示毁灭的帷幕正在缓缓拉开。",
+    "note": "expectedCurrent not matched exactly; using latest translation 5329",
+    "translationId": 5329,
+    "from": "Let's get to get mixed with that crowd of insects?\n \n\"Not a pest and an 'OTHER.\"\n \n\"Make a difference.\"\n \nThe youngsters who are called 'Enlightly dressed to 'Enlight' and snap their peers on their seats, then ignores the anguish of the antagonist.\n \n\"You should be a multi-tube OK They have recently added a lot of trouble to humanity.'\n \n\"Hot,living it.\"\n \n\n What else to say about the flesh, a giant that suddenly smashed on empty ground and dashed off the conversations between the two people.\n \n\n What ghost stuff?\n \n“look……like part of the machinery made by humankind.”\n \n“is the wreckage of the artificial satellite.”\n \nVoices that do not belong to the two are passed from the ground bottom, as if they originated from unknown truthful truthfulness that they were not gender old, more ruthless and just like senseless calls.\n \n“Sputnik? What's it?\n \n\"It is human beings who draw inspiration from me and use them to explore my creatures.\"\n \nEnlightened to watch the metal dead body and he can see what will happen next.\n \n'The pest……is parasitic on you, but try to be above you? It is foolish arrogant.'\n \nIt is a cool arrogant that the next teenager is silent, dispelling disdain and excitement.\n \n\"Say yes,disaster say.\"\n \nThat voice affirms the mood of the young, There is a sense that your land is dimming in the darkness.\n \n'Disasters, deworming is handed over to you. '\n \n' 'Decoration.'\n \nThe skyrocketing and the torrential rains on the feet, as if the curtain of an implicit destruction is slowing.",
+    "approvalId": 6717
+  },
+  {
+    "stringId": "4125",
+    "resname": "HeroStory.5004_4",
+    "status": "ok",
+    "source": "潮湿的空气缠卷在哀愁中央，借着风雨飘摇，把那种酸软的无力感渗进人的骨髓里。\n \n洛伦佐·兰卡斯特凝望着陷在红丝绒毯里的幼小孩童，黑而浓密的眉毛拧作一团，与那张不安的小小睡脸，痛苦地呼应着。\n \n「老爷，前来悼唁的客人都已被安全送离，您……」\n \n「我未曾料想，安德莉亚的离世会对西维的打击，如此之大。」\n \n「少爷和夫人的感情，一向很好。」\n \n「他与我又何尝不是。我们太过溺爱他了，这份感情，并非是兰卡斯特家所需要的。」\n \n「老爷的意思是……」\n \n洛伦佐将手伸向床榻，看那藤紫星辰般的发丝流过他苍白的指尖，一如流沙穿过狭窄管径跌进时间的墓。\n \n「我无法想象，他在履行家主之责，进行那项传统的仪式时……又会悲伤至何种境地。」\n \n「少爷还小，在那之前，他一定能成长得更加坚强。您此时需要的是休息，需要时间来疗愈伤痛，夫人的事，对您的打击也不小……」\n \n「利亚姆，我有件事要拜托你。」\n \n老管家愣了一下，旋即受宠若惊地俯下身去——主人突然用上了「拜托」二字，这让他有了不好的预感。\n \n「你要保守兰卡斯特家的秘密，直到不得不向西维坦白的那天，或者……到他成长得足以承担这一切的那天。」\n \n「老爷……！」\n \n「西维就……拜托你了。」\n \n寒鸦掠过阴云，在乌霾处涂留下浅淡墨痕，绘成道道相交又渐远，最终不见踪影的轨迹。\n \n洛伦佐带着若有似无得笑，最后一次轻拂过稚子的脸颊，然后攥住存留于指尖，却也很快就会消失殆尽的温度，迈上了那条没有终点的轨道。\n \n「爸爸！」\n \n西维林睁开眼，正对上从窗帘缝隙探入的晨曦，霎时脑内和眼前都一片空白。\n \n卧室内一片静然，仿佛时间停滞，仿佛这里压根空无一物。\n \n半晌，他终于回过神来，抬手去揉揉眼，顺带抹掉了那点落在目睫间的温热潮湿。",
+    "note": "expectedCurrent not matched exactly; using latest translation 5331",
+    "translationId": 5331,
+    "from": "\n \nLorenzo Lancaster condenses young children trapped in red velvet carpets and crushed with pain and anguish.\n \nAformat@@4……\n \n“I did not think that Ander's demise would strike on the wick, This is great.\n \n\"Your grandfather and lady feelings are always very good.'\n \n\"He's not what he and I did. We're too loving him, this feeling, not what the Lancaster needs it.\"\n \n\"Your grandfather means……\n \nLorenzo extends his hand to his house and looks at the vagaries of the fun at his pale, If the sand runs through a cemetery of a narrow tube falls into a time grave.\n \n“I cannot imagine that he will be sorry for……when he performs the traditional rituals of his family.”\n \n\n The baby is younger, he will grow stronger. You will need a break, take time to heal the wounds, ladies and blow you will be charged with……\n \n'Liam, There is something to worry.\n \nThe old manager stuck down astonishingly with the word \"Bayto\" suddenly in the master, giving him a bad prediction.\n \n\"You want to keep the Lancaster secret, until you have to come to the day of West Waitangi, or……until he grows up to take charge of all this.'\n \n\"Gifa……!\n \n“Siewi is playing out for……Byto you.”\n \nThe typhoon is looted by clouds, leaves light ink in the haze, painted a trail that is no longer tracked trajectory.”\n \nLorenzo, with a smile of the smile, lastly lightly before the cheek of the naive and then stowing at the finger, will soon vanish off the trajectory and get off the trajectory.\n \n“Dada!\n \nSevilin, who is opening his eyes to the dawn of the curtain, in his mind and in the face of the eye.\n \nA sleep inder, as if time stalled and as if there were no empty things.\n \nSemicon, he finally returned to the god, crushed his hand and wiped out the humid of heat that had fallen on that point.",
+    "approvalId": 6719
+  },
+  {
+    "stringId": "4163",
+    "resname": "HeroStory.5007_5",
+    "status": "validation-failed:DIGIT_MISSING src=2,3 tgt=",
+    "source": "搭档突然抽搐休克时，正值行动的关键点，千钧一发之际，弹痕冲出去，用自己的后背替对方抗下一击，将人拖到安全的地方。\n采集信息样本的机会转瞬即逝，弹痕不想错过这次机会。\n今天可是好不容易盼来的，可以去探望利齿的日子。\n弹痕咬牙，手里的棒球棍甩了三圈，燃起熊熊烈火，他朝那只棘手的灾祸冲了过去。\n「本大爷这辈子，就没败过！」\n……\n「没关系，他只是累了，睡一觉就好。」\n将搭档带回齐零科技，弹痕从弥先生口中听到这个结果。\n似乎有哪里不对劲……只是此刻大脑一片混沌，弹痕捉不到那思绪。\n「你今天要去探望利齿吧？他已经等你很久了。」\n利齿……弹痕被这个名字成功转移注意，他擦去碍眼的血污，慢慢挪到实验室。\n伴随黏腻的触感，弹痕的背上持续作痛，约莫是不断冒出的血渍染湿衣物，但弹痕顾不上去处理。\n能见到利齿的时间不多，根据弥的说法，利齿虽然成功接受改造，但因为先天体质虚弱，必须继续留在实验室中接受观察，弹痕每月只有2-3次见他的机会。\n晚去一分，就少呆一瞬，那看似眨眼般短暂的时间，也足够他们多说一句话。\n「利齿，我来了！」\n弹痕扯开嘴角笑。\n利齿依旧在那个老位置等他，在最靠近的距离里，贴在隔离的厚玻璃上，听到弹痕的声音，立马直起身来。\n「弹痕……有血腥味……」\n「不要紧，这都是灾祸的血。」\n弹痕在利齿面前坐下，玻璃顺着他的动作滑下一道红痕。\n两对小小的狼耳，努力相靠，聆听彼此的声音。\n利齿有些担忧地开口问。\n「今天的任务，难？」\n「出了一点小岔子而已！现在可没有本大爷解决不了的任务。」\n「身上，痛吗？」\n「一点事都没有，说了不是我的血啦！」\n往日都是弹痕主动谈天说地，可今天，倒让不善言辞的利齿主导了话风。他们有一搭没一搭地聊着，直到弹痕的音量越来越低，回复越来越慢，一颗小脑袋也逐渐低下去。\n「弹痕。」\n「在呢。」\n「弹痕。」\n「……嗯。」\n「弹痕。」\n「……」\n迷糊之中，弹痕依旧能听到利齿低低的声音，持续地轻声安抚着。\n似乎还有什么人将他托起、放平，背部灼烧处传来清凉的舒缓感。\n知道利齿还在自己身边，弹痕呼吸越来越平缓，逐渐陷入深沉的睡梦中。"
+  },
+  {
+    "stringId": "8187",
+    "resname": "SubCardStory.300101",
+    "status": "ok",
+    "source": "「嘿！发什么呆呢？」\n装扮新潮的少年张牙舞爪，作了个毫无威胁性的鬼脸。\n「在这碰见我很奇怪吗？今天可是假期，当然要出街兜风！」\n「没什么特别想玩的？啧，那你跟着本大爷好了。」\n城市中林立的高楼、多彩的巨屏，化成空气中有力而凉爽的风，从脸颊耳边刮过。\n变化闪烁的霓虹灯，仅在视网膜上留下一个靓丽的信号，就转瞬即逝。\n「怎么样！还没有体验过这种逛街方式吧！」\n风带来摩托车前座模糊但开怀的声音。\n「好好体验吧！这样的机会可不多得！」",
+    "note": "expectedCurrent not matched exactly; using latest translation 9279",
+    "translationId": 9279,
+    "from": "Hey what did you stay.\n, dance of young people who dance up a new tide, made a ghost face that is unthreatened.\nIn this hit, are I odd to see me? Today it is a holiday to go to the streets!'\n\"Nothing to play? Tell the street.\"\nYou are good to follow the wind.' \n In the city, the colorful large screen, the strong and cool winds in the air, slash from the cheek.\nChange the light on the glimpse and leave a beautiful signal on the retins of the webinar as soon as it passes.\n“What's the style! No experience of this kind of walking on the street!'\nWind brings a vague but pious voice before the motorcycl.\n“Have a chance",
+    "approvalId": 10667
+  },
+  {
+    "stringId": "8195",
+    "resname": "SubCardStory.300501",
+    "status": "ok",
+    "source": "「防卫3号时刻戒备中。」\n繁忙街道上，车辆与人群川流不息，在易拉罐飞来之际，它及时抬起盾牌，阻止了一起事故。\n「易拉罐里的饮料溅出来了，需要帮忙吗？」\n「不用担心，这也在防卫3号时刻戒备的范畴中。」\n它有些自豪地伸出小型探测手，那上面抓着一卷干净的毛巾。\n很快，它又重新变回了干净精致的防卫3号。",
+    "note": "expectedCurrent not matched exactly; using latest translation 9287",
+    "translationId": 9287,
+    "from": "\nOn a busy street, vehicles and crowds are in constant circulation, and when the tanks fit, it is installing shields in time to prevent an accident.\nThe drink splash inside the canister is out and needs help?'\n'Don't worry, this is also in the context of defensive 3 alerts.\nIt has a small probe with some pride and has a clean towel.\nSoon, it reverses the clean defense 3.",
+    "approvalId": 10675
+  },
+  {
+    "stringId": "8211",
+    "resname": "SubCardStory.400601",
+    "status": "ok",
+    "source": "「嘿！别站在一边了，来运动啊！」\n身为防卫部部长，锻炼自我，保持状态是非常必要的。\n不过，流烽还热衷于拉上其他人一起健身。\n「最好的防卫工作，就是在保护大家的同时，也提升身体素质，面对灾祸更加从容。」\n流烽完美执行着工作理念，上到领航者，下到皮皮，都被流烽「强制」训练过。\n「再坚持最后三秒钟，加油！」\n「三——二——二——」\n「诶诶诶，多的每一秒都是胜利嘛，别放弃啊！」\n显然，流烽教练有一些……小妙招。",
+    "note": "expectedCurrent not matched exactly; using latest translation 9299",
+    "translationId": 9299,
+    "from": "Hey!\nas Defence Minister, exercise selfish, and maintain a state is necessary.\nBut there is a tendency to pull others to fit.\n'best defense' is to protect you while also improving physical fitness and greater tolerance in the face of the scourge.'\n\n It is perfect to perform the work idea, go to the pilot and go to the skin.\n\"insist on the last three seconds,refuel!\"\n\"Three - Two - Two - two\n\"Huhuru,more every second is the winner and not give up A!\"\nit is clear that there are some……beautiful training for the current coaching.",
+    "approvalId": 10687
+  },
+  {
+    "stringId": "8217",
+    "resname": "SubCardStory.500101",
+    "status": "ok",
+    "source": "「怎么回事？！」\n一声惊呼从那座巨大的抓娃娃机中传来。\n明亮的光线将其中误入的少年照得一览无余，他被可爱的公仔围绕，一时间动弹不得。\n「笑够了的话，就快来帮帮我啦！」\n「里面的公仔很像我？好像是有一点……」\n「这一只！很像领航者嘛！真可爱，一会把他也带出去吧。」\n「娃娃机要抓出来的才算数吗？」\n「可是，我现在在娃娃机里面，等于我也是公仔。我这只公仔怀里本来就该有一只领航者公仔的。」\n「现在，只需要领航者把我抓出去，就好了！」",
+    "note": "expectedCurrent not matched exactly; using latest translation 9303",
+    "translationId": 9303,
+    "from": "“What's it?!”\nto make a stunning call from this huge jacket.\nLighted light to care for a mistaken young of it, he was surrounded by a loving jean, and he was not allowed to shoot for a while.\n\"Smile enough, just like me?\"\n\"The public jeans inside me? It looks like a little……\n\"That's just like the pilots! Love and will take him out.format@@7\n\"\n\"But I am in the jeans of the jeans and I am also a pawn.\"\n\"Now I need a pilot to catch me!\"",
+    "approvalId": 10691
+  },
+  {
+    "stringId": "8219",
+    "resname": "SubCardStory.500201",
+    "status": "ok",
+    "source": "没有月光，没有怜悯，别再心怀期待\n用囚笼，用禁锢，垂下的刀刃频频割开希望\n冰冷的眼睛沉默凝视着他——\n可怜的猛兽啊，固执的尖牙却从未松懈",
+    "note": "expectedCurrent not matched exactly; using latest translation 9305",
+    "translationId": 9305,
+    "from": "No mooning, no mercy and no longer want\nto hold on to\nin a cell with a confined, vertically blade to cut out the hopes of \n with a cold eye punctuation —\nwith a pitiful beast and a draconian tough tooth",
+    "approvalId": 10693
+  },
+  {
+    "stringId": "19101",
+    "resname": "VoiceDes.400411",
+    "status": "ok",
+    "source": "冬练三九，夏练三伏，师父说过，习武之人就是要能吃苦……小时候我还以为是指要能吃苦的东西，硬吃了一整盘苦瓜，把眼泪都吃出来了，还以为自己不是练武的料，结果哭得更狠了哈哈。",
+    "note": "expectedCurrent not matched exactly; using latest translation 19871",
+    "translationId": 19871,
+    "from": "Winter 3 and 9 summers, as the master said by his father, the use of martial law is to eat the whims of……an hour I thought to mean what to eat, eating a hard pumps, eating tears, and thinking that he was not a matter of force and crying more harsh.",
+    "approvalId": 21259
+  },
+  {
+    "stringId": "19199",
+    "resname": "VoiceDes.400612",
+    "status": "ok",
+    "source": "好像只要我一倒霉，身边的人就会遇到好事……比如我摔了一跤，你就能捡到五维币，那如果……我一跤摔进地狱里呢？真让人好奇。",
+    "note": "expectedCurrent not matched exactly; using latest translation 19963",
+    "translationId": 19963,
+    "from": "It looks like just as if I died, people around me will meet good good good luck……like I fell wrestling, and you'll be able to collect 5 VCs, if……I wrestle into the hell? It is curious.",
+    "approvalId": 21351
+  },
+  {
+    "stringId": "19231",
+    "resname": "VoiceDes.500104",
+    "status": "ok",
+    "source": "睡不着吗？那就靠在我身上，我们一起数星星吧，要是中途睡着了，我会负责背你回房间的。来，一颗，两颗，呼……三、三颗……",
+    "translationId": 19995,
+    "from": "Sleep? That's my way to sleep? We're on a few stars. If I sleep in the middle way, I will go back to your room. Come, one, two, ping……three, 3pan……",
+    "approvalId": 21383
+  }
+]

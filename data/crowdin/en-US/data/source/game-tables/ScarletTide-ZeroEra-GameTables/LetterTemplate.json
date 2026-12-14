@@ -25,7 +25,7 @@
 		"HeroId": 0,
 		"ID": 1100,
 		"Review": 0,
-		"Text": "",
+		"Text": "Navigator:\n\nA hundred days. I counted them, and I didn't miscount.\n\nOver these hundred days, we've set sail together, watched the sea together, and gotten through plenty of frantic moments together. Every little thing is precious to me now.\n\nThank you for always being there. In the days to come, please let me stay by your side.",
 		"TextKey": "LetterTemplate.1100",
 		"Type": 1
 	},
@@ -75,7 +75,7 @@
 		"HeroId": 5001,
 		"ID": 50011100,
 		"Review": 0,
-		"Text": "",
+		"Text": "Navigator:\n\nA hundred days! I counted them one by one, and I definitely didn't miscount!\n\nDo you remember, Navigator? The sea we watched together, the meals we shared, and all the troubles we ran into together... I remember every bit of it clearly.\n\nI used to worry a little about the things I forgot, but not anymore. Because every day I spend with you is Zero's most precious memory.\n\n— Zero",
 		"TextKey": "LetterTemplate.50011100",
 		"Type": 1
 	},

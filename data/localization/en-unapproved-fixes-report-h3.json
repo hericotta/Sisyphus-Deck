@@ -1,0 +1,335 @@
+[
+  {
+    "stringId": "903",
+    "resname": "CabinLine.Text.4003008",
+    "status": "ok",
+    "source": "约定的时间还差两分钟。……我习惯提前到。",
+    "translationId": 2247,
+    "from": "The scheduled time is less than two minutes.……I used to get ahead of time.",
+    "approvalId": 3635
+  },
+  {
+    "stringId": "905",
+    "resname": "CabinLine.Text.4003009",
+    "status": "ok",
+    "source": "……不知道说什么。但你在这里，就好。",
+    "translationId": 2249,
+    "from": "……does not know what you say. But you are here, right.",
+    "approvalId": 3637
+  },
+  {
+    "stringId": "907",
+    "resname": "CabinLine.Text.4003010",
+    "status": "ok",
+    "source": "饭要按时吃。……这句，是医嘱。",
+    "translationId": 2251,
+    "from": "The meals are to be fed on time. The sentence is……healing.",
+    "approvalId": 3639
+  },
+  {
+    "stringId": "909",
+    "resname": "CabinLine.Text.4003011",
+    "status": "ok",
+    "source": "最近脸颊总是发酸……检查过了，是笑多了。船上，很热闹。",
+    "translationId": 2253,
+    "from": "Recently cheek always examined……and smile. It is very hot on the ship.",
+    "approvalId": 3641
+  },
+  {
+    "stringId": "911",
+    "resname": "CabinLine.Text.4003012",
+    "status": "ok",
+    "source": "睡不着的话，我可以哼歌给你听。……只哼一首。",
+    "translationId": 2255,
+    "from": "If I cannot sleep, I can listen to you.……has just one head.",
+    "approvalId": 3643
+  },
+  {
+    "stringId": "913",
+    "resname": "CabinLine.Text.41",
+    "status": "ok",
+    "source": "声音小一点，别吵到睡觉的人。",
+    "translationId": 2257,
+    "from": "A little less sound than a man sleep.",
+    "approvalId": 3645
+  },
+  {
+    "stringId": "915",
+    "resname": "CabinLine.Text.42",
+    "status": "ok",
+    "source": "钓了半天，一条鱼都没上钩……",
+    "translationId": 2259,
+    "from": "Half a day, none of the fish was hook……",
+    "approvalId": 3647
+  },
+  {
+    "stringId": "917",
+    "resname": "CabinLine.Text.43",
+    "status": "ok",
+    "source": "今晚的台球桌被我们承包了。",
+    "translationId": 2261,
+    "from": "This evening the tableau was contracted by us.",
+    "approvalId": 3649
+  },
+  {
+    "stringId": "919",
+    "resname": "CabinLine.Text.44",
+    "status": "ok",
+    "source": "……唔，再睡五分钟……",
+    "translationId": 2263,
+    "from": "……meet, sleep five minutes……",
+    "approvalId": 3651
+  },
+  {
+    "stringId": "921",
+    "resname": "CabinLine.Text.45",
+    "status": "ok",
+    "source": "……别抢……那是我的点心……",
+    "translationId": 2265,
+    "from": "……Solid……is my heart……",
+    "approvalId": 3653
+  },
+  {
+    "stringId": "923",
+    "resname": "CabinLine.Text.46",
+    "status": "ok",
+    "source": "……下午茶……再来一块……",
+    "translationId": 2267,
+    "from": "……afternoon tea……comes from……",
+    "approvalId": 3655
+  },
+  {
+    "stringId": "925",
+    "resname": "CabinLine.Text.47",
+    "status": "ok",
+    "source": "……明天……也要早起……",
+    "translationId": 2269,
+    "from": "……Tomorrow……Also before……",
+    "approvalId": 3657
+  },
+  {
+    "stringId": "927",
+    "resname": "CabinLine.Text.48",
+    "status": "ok",
+    "source": "唔……谁？……啊，是领航者……晚安……",
+    "translationId": 2271,
+    "from": "Super……?……, is a pilot……nighttime……",
+    "approvalId": 3659
+  },
+  {
+    "stringId": "929",
+    "resname": "CabinLine.Text.49",
+    "status": "ok",
+    "source": "……海……好蓝……",
+    "translationId": 2273,
+    "from": "……Sea……Good Blue……",
+    "approvalId": 3661
+  },
+  {
+    "stringId": "931",
+    "resname": "CabinLine.Text.5",
+    "status": "ok",
+    "source": "这么晚了还在到处转？别太累了。",
+    "translationId": 2275,
+    "from": "This is how late you turn everywhere? Don't worse.",
+    "approvalId": 3663
+  },
+  {
+    "stringId": "933",
+    "resname": "CabinLine.Text.50",
+    "status": "ok",
+    "source": "嘘——小声点，大家都睡了。",
+    "translationId": 2277,
+    "from": "Stick – all sleep.",
+    "approvalId": 3665
+  },
+  {
+    "stringId": "935",
+    "resname": "CabinLine.Text.5001001",
+    "status": "ok",
+    "source": "领航者你看，那朵云像不像一只辣椒？",
+    "translationId": 2279,
+    "from": "Looker, the cloud does not look like a pepper?",
+    "approvalId": 3667
+  },
+  {
+    "stringId": "937",
+    "resname": "CabinLine.Text.5001002",
+    "status": "ok",
+    "source": "新菜还差一点辣！领航者要不要先尝一口~",
+    "translationId": 2281,
+    "from": "The new menus is a bit less thic! Pilots don't have to try one first now!",
+    "approvalId": 3669
+  },
+  {
+    "stringId": "939",
+    "resname": "CabinLine.Text.5001003",
+    "status": "ok",
+    "source": "看我从这里跳过去——嘿！落地满分！",
+    "translationId": 2283,
+    "from": "Look at me here to skip the past - Hey o!",
+    "approvalId": 3671
+  },
+  {
+    "stringId": "941",
+    "resname": "CabinLine.Text.5001004",
+    "status": "ok",
+    "source": "5号头上的草好像渴了，我帮它浇点水~",
+    "translationId": 2285,
+    "from": "It looks like a grass on the header No. 5, and I pack it up!",
+    "approvalId": 3673
+  },
+  {
+    "stringId": "943",
+    "resname": "CabinLine.Text.5001005",
+    "status": "ok",
+    "source": "我在画大家！这个是你……诶，不像吗？",
+    "translationId": 2287,
+    "from": "I am drawing everyone! It's your……Huh, not like it?",
+    "approvalId": 3675
+  },
+  {
+    "stringId": "945",
+    "resname": "CabinLine.Text.5001006",
+    "status": "ok",
+    "source": "奥普雷又输给我啦！他说下一局一定赢回来。",
+    "translationId": 2289,
+    "from": "Opule loses me again! He says the next game must be won.",
+    "approvalId": 3677
+  },
+  {
+    "stringId": "947",
+    "resname": "CabinLine.Text.5001007",
+    "status": "ok",
+    "source": "接下来是最吓人的那段了，领航者别躲哦！",
+    "translationId": 2291,
+    "from": "The next thing is the most frightening, the pilot won't hide out!",
+    "approvalId": 3679
+  },
+  {
+    "stringId": "951",
+    "resname": "CabinLine.Text.5001009",
+    "status": "ok",
+    "source": "明天会是晴天哦，海风是这么告诉我的。",
+    "translationId": 2295,
+    "from": "Tomorrow will be a barometer, as the sea winds have told me.",
+    "approvalId": 3683
+  },
+  {
+    "stringId": "953",
+    "resname": "CabinLine.Text.5001010",
+    "status": "ok",
+    "source": "约好了就要准时！拉钩的事，我都记着呢~",
+    "translationId": 2297,
+    "from": "It's about to be punctual! Hook, and I remember it!",
+    "approvalId": 3685
+  },
+  {
+    "stringId": "955",
+    "resname": "CabinLine.Text.5001011",
+    "status": "ok",
+    "source": "今天也多了新的回忆呢。领航者，明天也一起吧！",
+    "translationId": 2299,
+    "from": "There are more recollections today. The pilot, too, will be together tomorrow!",
+    "approvalId": 3687
+  },
+  {
+    "stringId": "957",
+    "resname": "CabinLine.Text.5001012",
+    "status": "ok",
+    "source": "领航者又忙了一整天吧？这次换我来照顾你！",
+    "translationId": 2301,
+    "from": "The pilot was busy a full day? Change me to take care of you!",
+    "approvalId": 3689
+  },
+  {
+    "stringId": "959",
+    "resname": "CabinLine.Text.5002001",
+    "status": "ok",
+    "source": "……在读书。风与土之歌，又读了一遍。",
+    "translationId": 2303,
+    "from": "……is read. The wind and the song of the earth read again.",
+    "approvalId": 3691
+  },
+  {
+    "stringId": "961",
+    "resname": "CabinLine.Text.5002002",
+    "status": "ok",
+    "source": "阳光，还是有点刺眼。不过……会习惯的。",
+    "translationId": 2305,
+    "from": "The sun, it is a bit bleak.……will be accustomed.",
+    "approvalId": 3693
+  },
+  {
+    "stringId": "963",
+    "resname": "CabinLine.Text.5002003",
+    "status": "ok",
+    "source": "这里背光，看书正好。你……要一起吗？",
+    "translationId": 2307,
+    "from": "Here's the backlight. Do you want to come together with……?",
+    "approvalId": 3695
+  },
+  {
+    "stringId": "965",
+    "resname": "CabinLine.Text.5002004",
+    "status": "ok",
+    "source": "弹痕，打得很好。……我是说，比上次好。",
+    "translationId": 2309,
+    "from": "Well hit the bullet by.……I says, better than last time.",
+    "approvalId": 3697
+  },
+  {
+    "stringId": "967",
+    "resname": "CabinLine.Text.5002005",
+    "status": "ok",
+    "source": "还不困。你先去睡吧，这里，我看着。",
+    "translationId": 2311,
+    "from": "Don't worry. You go to sleep first, here, I see.",
+    "approvalId": 3699
+  },
+  {
+    "stringId": "969",
+    "resname": "CabinLine.Text.5002006",
+    "status": "ok",
+    "source": "夜里，很安静。有动静的话，我会第一个知道。",
+    "translationId": 2313,
+    "from": "In the night, quiet and quiet. If there is a move, I will know for the first time.",
+    "approvalId": 3701
+  },
+  {
+    "stringId": "971",
+    "resname": "CabinLine.Text.5002007",
+    "status": "ok",
+    "source": "橘子味的糖……要吗？分你一颗。",
+    "translationId": 2315,
+    "from": "Want the sugar of the orange taste of……? Score you.",
+    "approvalId": 3703
+  },
+  {
+    "stringId": "973",
+    "resname": "CabinLine.Text.5002008",
+    "status": "ok",
+    "source": "……我来早了。没关系，等人，我很擅长。",
+    "translationId": 2317,
+    "from": "……I've come early. No, etc and I am good at that.",
+    "approvalId": 3705
+  },
+  {
+    "stringId": "975",
+    "resname": "CabinLine.Text.5002009",
+    "status": "ok",
+    "source": "聊天的话，我还在学。你说，我听着。",
+    "translationId": 2319,
+    "from": "I am still learning about chat. You said, I listen.",
+    "approvalId": 3707
+  },
+  {
+    "stringId": "977",
+    "resname": "CabinLine.Text.5002010",
+    "status": "ok",
+    "source": "以前觉得，牢笼外面什么都没有。现在，有你们。",
+    "translationId": 2321,
+    "from": "Previously, there was nothing outside the cage. Now there are you.",
+    "approvalId": 3709
+  }
+]

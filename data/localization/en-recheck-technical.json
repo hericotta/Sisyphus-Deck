@@ -1,0 +1,3577 @@
+{
+  "checkedAt": "2026-12-11T00:01:28.583Z",
+  "project": "950551",
+  "locale": "en",
+  "inventoryUnits": 13229,
+  "approvedStringsWithResource": 1013,
+  "liveApprovedTextsFetched": 1013,
+  "agg": {
+    "approved": {
+      "total": 1013,
+      "checked": 1013,
+      "pass": 908,
+      "fail": 105,
+      "byIssue": {
+        "DIGIT_MISMATCH": 40,
+        "HAN_IN_TARGET": 43,
+        "NEWLINE_MISMATCH": 17,
+        "TAG_IMBALANCE": 8
+      },
+      "examples": {}
+    },
+    "unapproved": {
+      "total": 12216,
+      "checked": 11843,
+      "pass": 11596,
+      "fail": 247,
+      "byIssue": {
+        "DIGIT_MISMATCH": 204,
+        "TAG_IMBALANCE": 3,
+        "NEWLINE_MISMATCH": 9,
+        "SOURCE_ECHO": 33,
+        "PLACEHOLDER_MISMATCH": 5
+      },
+      "examples": {}
+    },
+    "noLocalEn": {
+      "approved": 0,
+      "unapproved": 373
+    }
+  },
+  "failExamples": {
+    "approved": [
+      {
+        "stringId": "1567",
+        "resname": "DesAndoni_Attack_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "按顺序判断场上情况，掏出一样东西：①有友方生命低于40%→「急救绷带」，给他恢复攻击力150%的生命；②否则，4码内有3个以上敌人扎堆→「烟雾弹」，对半径4码内敌人造成50%伤害，并降低命中10%，持续4秒；③都不满足→「冰锥」，对当前目标造成150%伤害，并使目标的技能冷却变慢30%，持续4秒。冷却9秒",
+        "target": "Judges the field situation in sequence and takes out one item: 1) If an ally has HP below 40% → \"First-aid Bandage,\" restoring HP equal to 150% of ATK; 2) Other"
+      },
+      {
+        "stringId": "1591",
+        "resname": "DesCoviello_Ultimate_4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "跳起扔出一把银色杂耍球，砸向当前目标，对半径3码内敌人造成攻击力275%的伤害；接着「谢幕」，引爆场上所有召唤物，每个对周围2码造成135%，爆弹人偶的引爆伤害翻倍；谢幕后，每引爆2名团员，就重新召出1名杂技团员；每引爆1个召唤物，就弹出1颗红球砸向最近的敌人，每颗造成攻击力60%的伤害，最多6颗",
+        "target": "Leaps up throwing a handful of silver juggling balls smashing toward the current target, dealing DMG equal to 275% of ATK to enemies within a 3m radius; then \"C"
+      },
+      {
+        "stringId": "1593",
+        "resname": "DesCoviello_Ultimate_5",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "跳起扔出一把银色杂耍球，砸向当前目标，对半径3码内敌人造成攻击力300%的伤害；接着「谢幕」，引爆场上所有召唤物，每个对周围2码造成150%，爆弹人偶的引爆伤害翻倍；谢幕后，每引爆2名团员，就重新召出1名杂技团员；每引爆1个召唤物，就弹出1颗红球砸向最近的敌人，每颗造成攻击力60%的伤害，最多6颗",
+        "target": "Leaps up throwing a handful of silver juggling balls smashing toward the current target, dealing DMG equal to 300% of ATK to enemies within a 3m radius; then \"C"
+      },
+      {
+        "stringId": "1595",
+        "resname": "DesCoviello_Ultimate_6",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "跳起扔出一把银色杂耍球，砸向当前目标，对半径3码内敌人造成攻击力300%的伤害；接着「谢幕」，引爆场上所有召唤物，每个对周围2码造成150%，爆弹人偶的引爆伤害翻倍；谢幕后，每引爆2名团员，就重新召出1名杂技团员；每引爆1个召唤物，就弹出1颗红球砸向最近的敌人，每颗造成攻击力60%的伤害，最多6颗；大招结束时，全体团员",
+        "target": "Leaps up throwing a handful of silver juggling balls smashing toward the current target, dealing DMG equal to 300% of ATK to enemies within a 3m radius; then \"C"
+      },
+      {
+        "stringId": "1687",
+        "resname": "DesLaimont_Ultimate_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "手动指定一个区域：半径7码内每个敌人被驱散最多2个增益，每驱散1个，对该敌人造成攻击力80%的法术伤害；每个敌人被驱散的第1个增益不丢弃，转给我方生命百分比最低的单位，持续时间减半",
+        "target": "Manually designates an area: each enemy within a 7m radius has up to 2 buffs dispelled; for each buff dispelled, deals Magic DMG equal to 80% of ATK to that ene"
+      },
+      {
+        "stringId": "1689",
+        "resname": "DesLaimont_Ultimate_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "手动指定一个区域：半径7码内每个敌人被驱散最多2个增益，每驱散1个，对该敌人造成攻击力100%的法术伤害；每个敌人被驱散的第1个增益不丢弃，转给我方生命百分比最低的单位，持续时间减半",
+        "target": "Manually designates an area: each enemy within a 7m radius has up to 2 buffs dispelled; for each buff dispelled, deals Magic DMG equal to 100% of ATK to that en"
+      },
+      {
+        "stringId": "1691",
+        "resname": "DesLaimont_Ultimate_4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "手动指定一个区域：半径7码内每个敌人被驱散最多2个增益，每驱散1个，对该敌人造成攻击力100%的法术伤害；每个敌人被驱散的第1个增益不丢弃，转给我方生命百分比最低的单位，持续时间减半；范围内的友方各随机驱散1个负面效果",
+        "target": "Manually designates an area: each enemy within a 7m radius has up to 2 buffs dispelled; for each buff dispelled, deals Magic DMG equal to 100% of ATK to that en"
+      },
+      {
+        "stringId": "1693",
+        "resname": "DesLaimont_Ultimate_5",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "手动指定一个区域：半径7码内每个敌人被驱散最多2个增益，每驱散1个，对该敌人造成攻击力120%的法术伤害；每个敌人被驱散的第1个增益不丢弃，转给我方生命百分比最低的单位，持续时间减半；范围内的友方各随机驱散1个负面效果",
+        "target": "Manually designates an area: each enemy within a 7m radius has up to 2 buffs dispelled; for each buff dispelled, deals Magic DMG equal to 120% of ATK to that en"
+      },
+      {
+        "stringId": "1829",
+        "resname": "DesSacador_Ultimate_1",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "人物飘起，和平鸽绕身飞起，读条1秒，为全体友方恢复攻击力100%的生命，同时复活最先倒下的一名友方，恢复其30%最大生命，并让其无敌2秒（每场1次）",
+        "target": "He floats up, peace doves circling around him; channels for 1s, restoring HP equal to 100% of ATK to all allies, at the same time reviving the first fallen ally"
+      },
+      {
+        "stringId": "1831",
+        "resname": "DesSacador_Ultimate_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "人物飘起，和平鸽绕身飞起，读条1秒，为全体友方恢复攻击力125%的生命，同时复活最先倒下的一名友方，恢复其30%最大生命，并让其无敌2秒（每场1次）",
+        "target": "He floats up, peace doves circling around him; channels for 1s, restoring HP equal to 125% of ATK to all allies, at the same time reviving the first fallen ally"
+      },
+      {
+        "stringId": "1833",
+        "resname": "DesSacador_Ultimate_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "人物飘起，和平鸽绕身飞起，读条1秒，为全体友方恢复攻击力125%的生命，同时复活最先倒下的一名友方，恢复其30%最大生命，并让其无敌2秒（每场1次）；并为全体友方附加持续治疗：8秒内每秒恢复攻击力20%的生命",
+        "target": "He floats up, peace doves circling around him; channels for 1s, restoring HP equal to 125% of ATK to all allies, at the same time reviving the first fallen ally"
+      },
+      {
+        "stringId": "1835",
+        "resname": "DesSacador_Ultimate_4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "人物飘起，和平鸽绕身飞起，读条1秒，为全体友方恢复攻击力150%的生命，同时复活最先倒下的一名友方，恢复其30%最大生命，并让其无敌2秒（每场1次）；并为全体友方附加持续治疗：8秒内每秒恢复攻击力20%的生命",
+        "target": "He floats up, peace doves circling around him; channels for 1s, restoring HP equal to 150% of ATK to all allies, at the same time reviving the first fallen ally"
+      },
+      {
+        "stringId": "1837",
+        "resname": "DesSacador_Ultimate_5",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "人物飘起，和平鸽绕身飞起，读条1秒，为全体友方恢复攻击力150%的生命，同时按倒下顺序依次复活3名友方，恢复其50%最大生命，并让其无敌2秒（每场1次）；并为全体友方附加持续治疗：8秒内每秒恢复攻击力20%的生命",
+        "target": "He floats up, peace doves circling around him; channels for 1s, restoring HP equal to 150% of ATK to all allies, at the same time reviving 3 allies sequentially"
+      },
+      {
+        "stringId": "2849",
+        "resname": "Gacha.main3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "结束时间：{0}时{1}分{2}秒",
+        "target": "结束时间: {0}时{1}分{2}秒"
+      },
+      {
+        "stringId": "4007",
+        "resname": "HeroStory.3001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "瑞冬一日计划表\n6：30        起床洗漱，早读\n7：15        吃早餐，额外打包一份带给老师（一定要提醒他吃！）\n7：40        阅读每月文献、书籍，并总结成笔记\n12：00        吃午餐，还要提醒老师吃午餐！\n12：40        收拾老师上午用过的实验器具与书籍，并将实验结果整理",
+        "target": "瑞冬一日计划表\n6: 30        起床洗漱，早读\n7: 15        吃早餐，额外打包一份带给老师（一定要提醒他吃！）\n7: 40        阅读每月文献、书籍，并总结成笔记\n12: 00        吃午餐，还要提醒老师吃午餐！\n12: 40        收拾老师上午用过的实验器具与书籍，并将实"
+      },
+      {
+        "stringId": "4017",
+        "resname": "HeroStory.3002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "给瑞冬：\n呃……那个……你出门找老师问题目的时候，我不小心把你的烤通心粉碰翻在地上了……卫生已经打理好了！只是笔记上有一点油印子好像擦不干净……你等我重新抄好一份！下午一定拿给你。\n桌上的西葫芦派是我的，你吃吧！里头的奶油蘸料可是我的独家秘方，还没有第二个人尝到过呢，就当是赔罪啦。\n——伊格那\n \n给伊格那：\n谢谢你伊",
+        "target": "给瑞冬: \n呃……那个……你出门找老师问题目的时候，我不小心把你的烤通心粉碰翻在地上了……卫生已经打理好了！只是笔记上有一点油印子好像擦不干净……你等我重新抄好一份！下午一定拿给你。\n桌上的西葫芦派是我的，你吃吧！里头的奶油蘸料可是我的独家秘方，还没有第二个人尝到过呢，就当是赔罪啦。\n——伊格那\n \n给伊格那: \n谢谢"
+      },
+      {
+        "stringId": "4019",
+        "resname": "HeroStory.3002_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "给瑞冬：\n呃……那个……你出门找老师问题目的时候，我不小心把你的烤通心粉碰翻在地上了……卫生已经打理好了！只是笔记上有一点油印子好像擦不干净……你等我重新抄好一份！下午一定拿给你。\n桌上的西葫芦派是我的，你吃吧！里头的奶油蘸料可是我的独家秘方，还没有第二个人尝到过呢，就当是赔罪啦。\n——伊格那\n \n给伊格那：\n谢谢你伊",
+        "target": "给瑞冬: \n呃……那个……你出门找老师问题目的时候，我不小心把你的烤通心粉碰翻在地上了……卫生已经打理好了！只是笔记上有一点油印子好像擦不干净……你等我重新抄好一份！下午一定拿给你。\n桌上的西葫芦派是我的，你吃吧！里头的奶油蘸料可是我的独家秘方，还没有第二个人尝到过呢，就当是赔罪啦。\n——伊格那\n \n给伊格那: \n谢谢"
+      },
+      {
+        "stringId": "4031",
+        "resname": "HeroStory.3004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "医疗5号每天的工作内容其实并不复杂，只是根据固定的线路，从医疗室出发，对路过的船员做简单身体扫描，顺便一路检测各处卫生情况，尔后回到医疗室，开始进行以上内容的数据分析与总结。\n\n从很久以前直到现在，医疗5号的工作都未曾出过错，更加温柔有耐心地对待所有人，相比于一个机器人，在西西弗斯号船员们的心中，他已经成为了老管家的身",
+        "target": "Med-5's daily work was actually not complicated: following a fixed route, starting from the medical bay, giving passing crew simple body scans, checking hygiene"
+      },
+      {
+        "stringId": "4033",
+        "resname": "HeroStory.3004_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "医疗5号每天的工作内容其实并不复杂，只是根据固定的线路，从医疗室出发，对路过的船员做简单身体扫描，顺便一路检测各处卫生情况，尔后回到医疗室，开始进行以上内容的数据分析与总结。\n\n从很久以前直到现在，医疗5号的工作都未曾出过错，更加温柔有耐心地对待所有人，相比于一个机器人，在西西弗斯号船员们的心中，他已经成为了老管家的身",
+        "target": "Med-5's daily work was actually not complicated: following a fixed route, starting from the medical bay, giving passing crew simple body scans, checking hygiene"
+      },
+      {
+        "stringId": "4055",
+        "resname": "HeroStory.4002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH",
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "9月12日 星期三 晴\n\n昨天春游，和那个家伙达成了一起吃完整包青芥末牙膏味脆脆虾片的成就！\n\n虽然有点辣，不过配着橘子嘭嘭汽水就变得刚刚好。哈哈！全仰仗我天才般的搭配（˘ω˘）✧。\n\n医生还说我的身体情况不适合在这个季节出门玩，我才不信！每天两小时的锻炼可不是吃素的。\n\n我的牛奶、鸡腿、水煮蛋，晨跑、深蹲、波比跳，从",
+        "target": "September 12, Wednesday, sunny\n\nYesterday on the spring outing, with that guy I achieved eating a whole pack of green-mustard-toothpaste-flavor crispy shrimp ch"
+      },
+      {
+        "stringId": "4067",
+        "resname": "HeroStory.4003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "古书记载，海洋约占我们所居住的星球表面积七成，「第一天灾」爆发后，科学家预估或占八成以上。\n \n四大上古文明皆起源于水，再奔腾入海，时至今日依旧如此。\n \n海洋蕴含着无穷的资源，涌动着神秘惑人的未知，鼓舞着人们前赴后继扬帆远航。\n \n而危险同样潜伏其中，海难普遍寻常，各种海妖、海怪的传说亦层出不穷。\n \n其中自古便有的",
+        "target": "\n\n\n\n\"I've been watching you for a while, so…\"\n\"Where exactly is your 'ill omen'?\"\n\nHaiming was stunned by the question, like a little figure on an old music box"
+      },
+      {
+        "stringId": "4081",
+        "resname": "HeroStory.4005",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "6月24日  晴\n\n今天的毕业典礼上，成功完成了优秀学生演讲！\n\n虽然上台之前确实很紧张，不过一站在那个地方，想要说的话其实很自然就那么出口了。\n\n看着台下坐着的同学们，感觉时间过得好快，又过得好慢，仿佛经历了很多事，又好像一眨眼，就到了告别的时候。\n\n还有……爸爸也曾经在这演讲过，同样的身份、同样的时刻、同样的场景，",
+        "target": "June 24, sunny\n\nAt today's graduation ceremony, I successfully completed an outstanding-student speech!\n\nAlthough before going on stage I was indeed nervous, bu"
+      },
+      {
+        "stringId": "4095",
+        "resname": "HeroStory.5001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n \n祂幻想苍绿与艳红，便有草木花果生长。\n \n祂便爱上创造。\n \n于是有日司昼，月掌夜，代祂行世间事。\n \n于是鱼鸟走兽纵生，名为「人类」的物种也来到世间。\n \n人类有双足可漫步，有双手可持掌，双目可瞭",
+        "target": "起初，星球独居于暗世。\n \n地是祂足，天为祂发。\n \n光是祂目光，暗为祂的眠。\n \n祂长叹落泪，便有空气与海水诞临。\n \n祂幻想苍绿与艳红，便有草木花果生长。\n \n祂便爱上创造。\n \n于是有日司昼，月掌夜，代祂行世间事。\n \n于是鱼鸟走兽纵生，名为「人类」的物种也来到世间。\n \n人类有双足可漫步，有双手可持掌，双目可瞭"
+      },
+      {
+        "stringId": "4099",
+        "resname": "HeroStory.5001_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "【No.37xx档案】\n \n旧历2030年7月24日12：00：00（CST），各国卫星遥感系统同时检测到异常数据波动。\n \n60秒后，全球所有卫星遥感系统失灵，检测数据皆为「0」。\n \n180秒后，全球范围天灾爆发，火山爆发、地震、雷暴、海啸等自然灾害接踵而至。\n \n其中，海水呈红色且释放有害辐射为最显著异常，故史称",
+        "target": "【No.37xx档案】\n \n旧历2030年7月24日12: 00: 00（CST），各国卫星遥感系统同时检测到异常数据波动。\n \n60秒后，全球所有卫星遥感系统失灵，检测数据皆为「0」。\n \n180秒后，全球范围天灾爆发，火山爆发、地震、雷暴、海啸等自然灾害接踵而至。\n \n其中，海水呈红色且释放有害辐射为最显著异常，故"
+      },
+      {
+        "stringId": "4107",
+        "resname": "HeroStory.5002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "初时，一片黑暗，神说：这里太过虚无。\n于是祂派下使者，并授给他伟大的使命，让他帮助自己重塑这一切。\n使者说，这里太过空旷，需要更多生灵。\n于是神化出万物，鸟兽虫鱼，熙熙攘攘。\n使者说，这样太过拥挤，抢夺争斗无时不休。\n于是神两指一拨，将世界分为三层，天、地、海，从此各类自分领地。\n使者说，我们浑浑噩噩，黑白难知。\n于是",
+        "target": "初时，一片黑暗，神说: 这里太过虚无。\n于是祂派下使者，并授给他伟大的使命，让他帮助自己重塑这一切。\n使者说，这里太过空旷，需要更多生灵。\n于是神化出万物，鸟兽虫鱼，熙熙攘攘。\n使者说，这样太过拥挤，抢夺争斗无时不休。\n于是神两指一拨，将世界分为三层，天、地、海，从此各类自分领地。\n使者说，我们浑浑噩噩，黑白难知。\n于"
+      },
+      {
+        "stringId": "4109",
+        "resname": "HeroStory.5002_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "初时，一片黑暗，神说：这里太过虚无。\n于是祂派下使者，并授给他伟大的使命，让他帮助自己重塑这一切。\n使者说，这里太过空旷，需要更多生灵。\n于是神化出万物，鸟兽虫鱼，熙熙攘攘。\n使者说，这样太过拥挤，抢夺争斗无时不休。\n于是神两指一拨，将世界分为三层，天、地、海，从此各类自分领地。\n使者说，我们浑浑噩噩，黑白难知。\n于是",
+        "target": "初时，一片黑暗，神说: 这里太过虚无。\n于是祂派下使者，并授给他伟大的使命，让他帮助自己重塑这一切。\n使者说，这里太过空旷，需要更多生灵。\n于是神化出万物，鸟兽虫鱼，熙熙攘攘。\n使者说，这样太过拥挤，抢夺争斗无时不休。\n于是神两指一拨，将世界分为三层，天、地、海，从此各类自分领地。\n使者说，我们浑浑噩噩，黑白难知。\n于"
+      },
+      {
+        "stringId": "4111",
+        "resname": "HeroStory.5002_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH",
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "「十时三十分，意识清醒、各项生命指标正常，仪器运转正常。」\n没什么感情的声音响起又消失，伴随着轻轻的脚步与咔哒声，他知道，记录数据的研究员已经离开，从此刻开始，今晚将空余他一人。\n那些检测只针对冰冷的面板数值，不会关照他因疼痛而紊乱的大脑。\n手术创面尚未痊愈，漆黑一片的世界里，浓重的夜色仿佛正在啃咬他的躯体，慢慢将曾经",
+        "target": "\"10:30, consciousness clear, all vital indicators normal, instruments operating normally.\"\n\nA voice with little emotion sounded and disappeared; accompanied by "
+      },
+      {
+        "stringId": "4113",
+        "resname": "HeroStory.5002_4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "「快吃，快吃，一会妈妈进来了。」\n瑞可催促着，边用肉乎乎的小手剥去糖衣，递到菲恩嘴边。\n菲恩身体不好，父母不允许他吃没有营养的东西，平时压根不会让零食出现在他面前。可最近，瑞可每周都会溜进房间，给他塞一颗糖。\n给的理由也非常有理有据：\n「之前爸爸妈妈去拿检查单的时候，我偷偷问过医生了，他说少吃一点没关系的！你吃那么多苦",
+        "target": "「快吃，快吃，一会妈妈进来了。」\n瑞可催促着，边用肉乎乎的小手剥去糖衣，递到菲恩嘴边。\n菲恩身体不好，父母不允许他吃没有营养的东西，平时压根不会让零食出现在他面前。可最近，瑞可每周都会溜进房间，给他塞一颗糖。\n给的理由也非常有理有据: \n「之前爸爸妈妈去拿检查单的时候，我偷偷问过医生了，他说少吃一点没关系的！你吃那么多"
+      },
+      {
+        "stringId": "4131",
+        "resname": "HeroStory.5005",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "蝎——在这位年轻疯狂的天才走入人们视线后，他身上的非议就再未停止。\n从最初的实验室爆炸事件，到后来惊讶众人的科研成果，蝎一直在创下夺目成绩、突破极限、书写属于自己、科学、齐零科技的传奇。\n他创作出了代表人类改造领域最前沿的作品——那些极致强大的力量、高功能化的机械设计、流畅的外形打造，无一不彰显他傲人的天资。\n然而，这",
+        "target": "蝎——在这位年轻疯狂的天才走入人们视线后，他身上的非议就再未停止。\n从最初的实验室爆炸事件，到后来惊讶众人的科研成果，蝎一直在创下夺目成绩、突破极限、书写属于自己、科学、齐零科技的传奇。\n他创作出了代表人类改造领域最前沿的作品——那些极致强大的力量、高功能化的机械设计、流畅的外形打造，无一不彰显他傲人的天资。\n然而，这"
+      },
+      {
+        "stringId": "4133",
+        "resname": "HeroStory.5005_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "蝎——在这位年轻疯狂的天才走入人们视线后，他身上的非议就再未停止。\n从最初的实验室爆炸事件，到后来惊讶众人的科研成果，蝎一直在创下夺目成绩、突破极限、书写属于自己、科学、齐零科技的传奇。\n他创作出了代表人类改造领域最前沿的作品——那些极致强大的力量、高功能化的机械设计、流畅的外形打造，无一不彰显他傲人的天资。\n然而，这",
+        "target": "蝎——在这位年轻疯狂的天才走入人们视线后，他身上的非议就再未停止。\n从最初的实验室爆炸事件，到后来惊讶众人的科研成果，蝎一直在创下夺目成绩、突破极限、书写属于自己、科学、齐零科技的传奇。\n他创作出了代表人类改造领域最前沿的作品——那些极致强大的力量、高功能化的机械设计、流畅的外形打造，无一不彰显他傲人的天资。\n然而，这"
+      },
+      {
+        "stringId": "4135",
+        "resname": "HeroStory.5005_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "「这怎么坐着个小孩？」\n「你不知道吗？前两天闹得沸沸扬扬的实验室爆炸案，就是他干的。」\n「啊？可看他工牌颜色，还只是个实习生吧，怎么能独立控制操作台？」\n「嘘，快走吧，你怎么不问十岁小孩怎么能进齐零科技实习呢。」\n会议室外，两人的声音清晰落在蝎的耳里，会议室内，隐隐的交谈声传来，在讨论他的去留。\n他不担心这场“审判”—",
+        "target": "\"How is there a kid sitting here?\"\n\"Don't you know? The laboratory explosion case that caused such an uproar two days ago — he did it.\"\n\"Ah? But looking at his "
+      },
+      {
+        "stringId": "4137",
+        "resname": "HeroStory.5005_4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "屏幕里的机械臂正执行手术程序，刀刃划开尾椎皮肤，从满鼻腔的消毒水气味中，蝎闻到一丝细微的铁锈味，与骨节处传来的振动一并提醒他，这破碎残忍的影像正发生在自己身上。\n麻药阻隔疼痛，蝎趴在手术台上，将机械可能造成的偏差一一手动修正。\n他亲眼看着自己身体的改变，金属冷酷优雅的光泽，逐渐闪烁在他蝎尾之上。\n接下来没有什么再值得操",
+        "target": "屏幕里的机械臂正执行手术程序，刀刃划开尾椎皮肤，从满鼻腔的消毒水气味中，蝎闻到一丝细微的铁锈味，与骨节处传来的振动一并提醒他，这破碎残忍的影像正发生在自己身上。\n麻药阻隔疼痛，蝎趴在手术台上，将机械可能造成的偏差一一手动修正。\n他亲眼看着自己身体的改变，金属冷酷优雅的光泽，逐渐闪烁在他蝎尾之上。\n接下来没有什么再值得操"
+      },
+      {
+        "stringId": "4139",
+        "resname": "HeroStory.5005_5",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH",
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "「梅根！蝎教授还不打算出来吗？有份立项申请想请他签字来着……」\n刚给蝎送完物资出来的梅根关上门，耸耸肩，「很遗憾，完全没有打算出来的迹象，已经半个月了。」\n「以前可没这么久过……他看起来状态怎么样？」\n「里头一片狼藉，压根瞧不到人影。」\n「唉，那签字就以后再说吧，毕竟工作中被打扰的蝎教授很恐怖……」\n门外交谈的动静逐渐",
+        "target": "\"Megan! Professor Scorpion still doesn't intend to come out? There's a project application wanting him to sign…\"\n\nMegan, just after delivering supplies to Scorp"
+      },
+      {
+        "stringId": "4141",
+        "resname": "HeroStory.5005_6",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "会场中央，新兴科技分享会正如火如荼进行着，媒体筹备区内，来自各个杂志、报刊、新闻台的记者们搭建着设备、准备采访资料。\n角落里，一个身着深色马甲的男人，将手底下的实习生拉到一边，小声嘱咐。\n「一会儿不要抢正中间的位置，往右边站一点。」\n「可……中间不是视野最好的吗，右边会拍不到那些大人物的全脸。」\n「让你做什么照办就是，",
+        "target": "At the center of the venue, the emerging-technology sharing conference was proceeding in full swing; inside the media preparation area, reporters from various m"
+      },
+      {
+        "stringId": "4143",
+        "resname": "HeroStory.5006",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未来的新人演员们~\n \nAXE：成功的秘诀啊……虽然我并不觉得自己现在算是成功了，但是，勤加练习是永远不会错的！\n再有，就是持续相信努力会有成效吧。嗯没错，勤奋且有信心，少了哪个都不行呢。\n \nQ：感谢",
+        "target": "Q: 恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未来的新人演员们~\n \nAXE: 成功的秘诀啊……虽然我并不觉得自己现在算是成功了，但是，勤加练习是永远不会错的！\n再有，就是持续相信努力会有成效吧。嗯没错，勤奋且有信心，少了哪个都不行呢。\n \nQ:"
+      },
+      {
+        "stringId": "4145",
+        "resname": "HeroStory.5006_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "Q：恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未来的新人演员们~\n \nAXE：成功的秘诀啊……虽然我并不觉得自己现在算是成功了，但是，勤加练习是永远不会错的！\n再有，就是持续相信努力会有成效吧。嗯没错，勤奋且有信心，少了哪个都不行呢。\n \nQ：感谢",
+        "target": "Q: 恭喜您再次夺得最受欢迎男演员这一奖项，您觉得自己获得这一奖项的关键是什么呢？\n也可以借此机会把成功的秘诀传授给我们未来的新人演员们~\n \nAXE: 成功的秘诀啊……虽然我并不觉得自己现在算是成功了，但是，勤加练习是永远不会错的！\n再有，就是持续相信努力会有成效吧。嗯没错，勤奋且有信心，少了哪个都不行呢。\n \nQ:"
+      },
+      {
+        "stringId": "4147",
+        "resname": "HeroStory.5006_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "【漫漫聊天室】\n \n「异常bot」：1609，投稿，今天傍晚6点左右，哈德利公园好像有人在天上飞？有其他人看到吗？还是说只是我眼花了？\n \n「一般路过热心民众」：稿主眼花，鉴定完毕。\n \n「重度蓝色控」：楼上有点对不起自己的ID啊，人心已经如此冷漠了吗？\n \n「光影迷思」：是不是无人机啊？或者人形气球、广告牌之类的？\n",
+        "target": "【漫漫聊天室】\n \n「异常bot」: 1609，投稿，今天傍晚6点左右，哈德利公园好像有人在天上飞？有其他人看到吗？还是说只是我眼花了？\n \n「一般路过热心民众」: 稿主眼花，鉴定完毕。\n \n「重度蓝色控」: 楼上有点对不起自己的ID啊，人心已经如此冷漠了吗？\n \n「光影迷思」: 是不是无人机啊？或者人形气球、广告牌之"
+      },
+      {
+        "stringId": "4155",
+        "resname": "HeroStory.5007",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "齐零科技对灾祸研究中心-生物实验体事前调查报告\n报告编号：QL177321026\n起草人：B362\n此报告为，因弥先生推荐而特许实验资格的两具实验体，收容成功后，针对其家庭成分、成长背景等个人情况，以及当前综合身体检测结果的汇总。\n1.两具实验体为异卵双生，已无其他血缘亲属，社会关系简单，无需特殊处理。\n2.二人已接受",
+        "target": "齐零科技对灾祸研究中心-生物实验体事前调查报告\n报告编号: QL177321026\n起草人: B362\n此报告为，因弥先生推荐而特许实验资格的两具实验体，收容成功后，针对其家庭成分、成长背景等个人情况，以及当前综合身体检测结果的汇总。\n1.两具实验体为异卵双生，已无其他血缘亲属，社会关系简单，无需特殊处理。\n2.二人已"
+      },
+      {
+        "stringId": "4157",
+        "resname": "HeroStory.5007_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "齐零科技对灾祸研究中心-生物实验体事前调查报告\n报告编号：QL177321026\n起草人：B362\n此报告为，因弥先生推荐而特许实验资格的两具实验体，收容成功后，针对其家庭成分、成长背景等个人情况，以及当前综合身体检测结果的汇总。\n1.两具实验体为异卵双生，已无其他血缘亲属，社会关系简单，无需特殊处理。\n2.二人已接受",
+        "target": "齐零科技对灾祸研究中心-生物实验体事前调查报告\n报告编号: QL177321026\n起草人: B362\n此报告为，因弥先生推荐而特许实验资格的两具实验体，收容成功后，针对其家庭成分、成长背景等个人情况，以及当前综合身体检测结果的汇总。\n1.两具实验体为异卵双生，已无其他血缘亲属，社会关系简单，无需特殊处理。\n2.二人已"
+      },
+      {
+        "stringId": "4221",
+        "resname": "HeroTalentDes.3006115",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "万能包每次按顺序再多掏一样，效果为50%",
+        "target": "Each time Utility Pack is used, takes out 1 additional item in sequence; effect is 50%."
+      },
+      {
+        "stringId": "4227",
+        "resname": "HeroTalentDes.3007115",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "拨快时针再选一名友方，效果减半",
+        "target": "Advance the Hour Hand additionally selects 1 ally; effect halved."
+      },
+      {
+        "stringId": "4639",
+        "resname": "Heroinfo.3004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【型号】医疗5号\n【出厂时间】39年\n【产地】诺瓦帝国\n【制造商】西西弗斯号\n【身份】医疗部·船医助理\n【种族】机械\n【出厂日】2月25日\n【高度】90cm\n【特长】心理疏导\n【爱物】古典音乐集\n【厌恶】被提及年纪大\n【能力评级】C级 · 医疗",
+        "target": "[Model] Med-5\n[Year manufactured] Year 39\n[Origin] Nova Empire\n[Manufacturer] Sisyphus\n[Role] Medical Dept. · Ship's Doctor Assistant\n[Species] Machine\n[Manufac"
+      },
+      {
+        "stringId": "4643",
+        "resname": "Heroinfo.4001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【姓名】瑟瓦尔\n【出生地】阿特拉斯\n【所属】放逐者\n【身份】卫队队员\n【种族】薮猫\n【身高】150cm\n【生日】3月21日\n【血型】B型\n【特长】熬夜\n【爱物】磨刀、沙滩椅\n【厌恶】被水弄湿\n【能力评级】A级失序者·夜猎",
+        "target": "[Name] Serval\n[Birthplace] Atlas\n[Affiliation] Exile\n[Role] Guard member\n[Species] Serval cat\n[Height] 150cm\n[Birthday] March 21\n[Blood type] Type B\n[Specialty]"
+      },
+      {
+        "stringId": "4645",
+        "resname": "Heroinfo.4002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【姓名】奥普雷\n【出生地】诺瓦帝国\n【所属】西西弗斯号\n【身份】西西弗斯号通讯员，领航者助理\n【种族】人类\n【身高】140cm\n【生日】3月10日\n【血型】A型\n【爱物】通讯设备、各种毛茸茸（被划掉）\n【厌恶】生病、虚弱、打针吃药\n【能力评级】A级失序者·寄音",
+        "target": "[Name] Opray\n[Birthplace] Nova Empire\n[Affiliation] Sisyphus\n[Role] Sisyphus communications officer, Navigator's assistant\n[Species] Human\n[Height] 140cm\n[Birth"
+      },
+      {
+        "stringId": "4647",
+        "resname": "Heroinfo.4003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【代号】海冥\n【出生地】？？？\n【所属】西西弗斯号\n【身份】船医\n【种族】人类\n【身高】166cm\n【生日】9月7日\n【血型】A型\n【特长】口琴\n【爱物】花草\n【厌恶】霉菌\n【能力评级】A级失序者·音愈",
+        "target": "[Codename] Haiming\n[Birthplace] ???\n[Affiliation] Sisyphus\n[Role] Ship's doctor\n[Species] Human\n[Height] 166cm\n[Birthday] September 7\n[Blood type] Type A\n[Speci"
+      },
+      {
+        "stringId": "4649",
+        "resname": "Heroinfo.4005",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【代号】莱蒙\n【出生地】维多利亚\n【所属】维伦白塔\n【身份】学者，美食家\n【种族】人类\n【身高】142cm\n【生日】5月20日\n【血型】B型血\n【特长】烹饪\n【爱物】美食\n【厌恶】铺张浪费\n【能力评级】A级失序者 · 擅知",
+        "target": "[Codename] Laimont\n[Birthplace] Victoria\n[Affiliation] Viren White Tower\n[Role] Scholar, gourmet\n[Species] Human\n[Height] 142cm\n[Birthday] May 20\n[Blood type] T"
+      },
+      {
+        "stringId": "4655",
+        "resname": "Heroinfo.5001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【代号】零\n【出生地】未知\n【所属】西西弗斯号\n【身份】吉祥物\n【种族】未知\n【身高】155cm\n【生日】6月1日\n【血型】未知\n【特长】卖萌\n【爱物】世间万物\n【厌恶】战争，污染\n【能力评级】S级失序者·奇迹",
+        "target": "[Codename] Zero\n[Birthplace] Unknown\n[Affiliation] Sisyphus\n[Role] Mascot\n[Species] Unknown\n[Height] 155cm\n[Birthday] June 1\n[Blood type] Unknown\n[Specialty] Be"
+      },
+      {
+        "stringId": "4663",
+        "resname": "Heroinfo.5005",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【代号】蝎\n【出生地】诺瓦帝国\n【所属】齐零科技\n【身份】科学家、生物学教授\n【种族】改造人\n【身高】167cm\n【生日】11月11日\n【血型】AB型血\n【特长】破坏、重组\n【爱物】毒剂、手术刀\n【厌恶】平庸\n【能力评级】S级失序者 · 毒刺",
+        "target": "[Codename] Scorpion\n[Birthplace] Nova Empire\n[Affiliation] Qiling Technology\n[Role] Scientist, professor of biology\n[Species] Modified human\n[Height] 167cm\n[Bir"
+      },
+      {
+        "stringId": "4911",
+        "resname": "LetterTemplate.1100",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "领航者：\n\n一百天了。我数过的，没有记错。\n\n这一百天里，我们一起出过航、一起看过海，也一起度过了不少手忙脚乱的时候。每一件小事，现在想起来都很珍贵。\n\n谢谢你一直都在。接下来的日子，也请让我继续待在你身边。",
+        "target": "Pilots: \n\n一百天了。我数过的，没有记错。\n\n这一百天里，我们一起出过航、一起看过海，也一起度过了不少手忙脚乱的时候。每一件小事，现在想起来都很珍贵。\n\n谢谢你一直都在。接下来的日子，也请让我继续待在你身边。"
+      },
+      {
+        "stringId": "4921",
+        "resname": "LetterTemplate.50011100",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "领航者：\n\n一百天！我一天一天数过来的，绝对没有数错！\n\n领航者还记得吗？我们一起看过的海、一起吃过的饭，还有一起遇到的那些麻烦事……我全都记得清清楚楚。\n\n以前我会有点在意忘掉的那些事，可是现在不会了。因为和领航者在一起的每一天，都是零最宝贵的回忆。\n\n——零",
+        "target": "Pilots: \n\n一百天！我一天一天数过来的，绝对没有数错！\n\n领航者还记得吗？我们一起看过的海、一起吃过的饭，还有一起遇到的那些麻烦事……我全都记得清清楚楚。\n\n以前我会有点在意忘掉的那些事，可是现在不会了。因为和领航者在一起的每一天，都是零最宝贵的回忆。\n\n——零"
+      },
+      {
+        "stringId": "8287",
+        "resname": "SubcardTalentDes202",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "技能忽视对方<color=#FF954F>{0}%%防御",
+        "target": "Skills ignore <color=#FF954F>{0}%% of enemy DEF"
+      },
+      {
+        "stringId": "8289",
+        "resname": "SubcardTalentDes203",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "释放大招后加闪避{0}<color=#FF954F>持续{1}秒",
+        "target": "After casting ultimate, gain Dodge {0} <color=#FF954F>for {1}s"
+      },
+      {
+        "stringId": "8291",
+        "resname": "SubcardTalentDes204",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "大招<color=#FF954F>增伤{0}%%",
+        "target": "Ultimate <color=#FF954F>DMG increased by {0}%%"
+      },
+      {
+        "stringId": "8295",
+        "resname": "SubcardTalentDes206",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "感电<color=#FF954F>增强{0}%%",
+        "target": "Shock <color=#FF954F>enhanced by {0}%%"
+      },
+      {
+        "stringId": "8297",
+        "resname": "SubcardTalentDes207",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "毒<color=#FF954F>增强{0}%%",
+        "target": "Poison <color=#FF954F>enhanced by {0}%%"
+      },
+      {
+        "stringId": "8299",
+        "resname": "SubcardTalentDes208",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "灼烧<color=#FF954F>增强{0}%%",
+        "target": "Burn <color=#FF954F>enhanced by {0}%%"
+      },
+      {
+        "stringId": "8301",
+        "resname": "SubcardTalentDes209",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "冰冻<color=#FF954F>增强{0}%%",
+        "target": "Freeze <color=#FF954F>enhanced by {0}%%"
+      },
+      {
+        "stringId": "8303",
+        "resname": "SubcardTalentDes210",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "暗<color=#FF954F>增强{0}%%",
+        "target": "Darkness <color=#FF954F>enhanced by {0}%%"
+      },
+      {
+        "stringId": "8337",
+        "resname": "SubcardTalentDes5001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "伤口……不痛，再来。\n每次被伤害后，提升下次被治疗效果5%，最高叠加5次",
+        "target": "The wound… doesn't hurt. Again.\\nAfter taking damage each time, the next healing received increases by 5%, stacking up to 5 times."
+      },
+      {
+        "stringId": "8339",
+        "resname": "SubcardTalentDes5002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "这个症状……可以解决。\n治疗效果提升10%，如果治疗时对方血量低于50%，再提高10%",
+        "target": "This symptom… can be solved.\\nHealing effectiveness increased by 10%; if the target's HP is below 50% when healing, further increased by 10%."
+      },
+      {
+        "stringId": "8341",
+        "resname": "SubcardTalentDes5004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "嗯？徒劳无功的反抗。\n 攻击提高10%，无视对方12%防御力",
+        "target": "Hm? Futile resistance.\\n ATK increased by 10%, ignoring 12% of enemy DEF"
+      },
+      {
+        "stringId": "8343",
+        "resname": "SubcardTalentDes5005",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "明明就，还没有结束！\n释放大招后，技能1和技能2的伤害效果增加10%，持续10秒",
+        "target": "Clearly, it hasn't ended yet!\\nAfter casting ultimate, Skill 1 and Skill 2 damage effects increase by 10% for 10s."
+      },
+      {
+        "stringId": "8345",
+        "resname": "SubcardTalentDes5007",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "不要害怕，请用心听。\n治疗效果提升8%，治疗时有30%几率驱散伙伴身上的负面效果",
+        "target": "Don't be afraid; please listen carefully.\\nHealing effectiveness increased by 8%; when healing, has a 30% chance to dispel negative effects on allies."
+      },
+      {
+        "stringId": "8347",
+        "resname": "SubcardTalentDes5009",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "热乎乎的美食，要及时品尝哦！\n治疗效果提升8%，被治疗到的人提高伤害3%，持续10秒",
+        "target": "Hot delicious food — taste it in time, oh!\\nHealing effectiveness increased by 8%; allies healed have damage increased by 3% for 10s."
+      },
+      {
+        "stringId": "8349",
+        "resname": "SubcardTalentDes5011",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "珍惜的一切，要勇敢守护。\n终结技伤害提高15%，有概率驱散敌人身上的BUFF",
+        "target": "Everything you treasure must be bravely guarded.\\nUltimate damage increased by 15%; has a chance to dispel enemy BUFFs."
+      },
+      {
+        "stringId": "8351",
+        "resname": "SubcardTalentDes5013",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "就停在这里，别再靠近……\n己方护盾效果增加10%",
+        "target": "Stop right here; don't come any closer…\\nAlly shield effectiveness increased by 10%."
+      },
+      {
+        "stringId": "8353",
+        "resname": "SubcardTalentDes5014",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "诞生于时间的魔法，降下奇迹！\n提升自然伤害5%，释放技能1时有几率增加50点（半格）能量",
+        "target": "Magic born of time, descend with miracles!\\nNatural damage increased by 5%; when casting Skill 1, has a chance to gain 50 Energy (half a bar)."
+      },
+      {
+        "stringId": "8357",
+        "resname": "SubcardTalentDes5016",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "哈！这一招，没想到吧。\n生命值大于70%时，伤害提升10%",
+        "target": "Ha! This move — didn't expect it, right.\\nWhen HP is above 70%, damage increased by 10%."
+      },
+      {
+        "stringId": "8359",
+        "resname": "SubcardTalentDes5017",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "再努力一点，救更多的人……\n普通攻击击中后可以增加治疗效果2%，持续5秒，最多叠加5次",
+        "target": "Try harder still, to save more people…\\nAfter a Normal Attack hits, healing effectiveness increases by 2% for 5s, stacking up to 5 times."
+      },
+      {
+        "stringId": "8419",
+        "resname": "SubcardTalentName5001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "应激反应",
+        "target": "Tidemark Talent Name 5001"
+      },
+      {
+        "stringId": "8421",
+        "resname": "SubcardTalentName5002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "有神垂怜",
+        "target": "Tidemark Talent Name 5002"
+      },
+      {
+        "stringId": "8423",
+        "resname": "SubcardTalentName5004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "唯我主义",
+        "target": "Tidemark Talent Name 5004"
+      },
+      {
+        "stringId": "8425",
+        "resname": "SubcardTalentName5005",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "灼心沸血",
+        "target": "Tidemark Talent Name 5005"
+      },
+      {
+        "stringId": "8427",
+        "resname": "SubcardTalentName5007",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "予此新生",
+        "target": "Tidemark Talent Name 5007"
+      },
+      {
+        "stringId": "8429",
+        "resname": "SubcardTalentName5009",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "美味享用",
+        "target": "Tidemark Talent Name 5009"
+      },
+      {
+        "stringId": "8431",
+        "resname": "SubcardTalentName5011",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "勇气赞歌",
+        "target": "Tidemark Talent Name 5011"
+      },
+      {
+        "stringId": "8433",
+        "resname": "SubcardTalentName5013",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "以我之身",
+        "target": "Tidemark Talent Name 5013"
+      },
+      {
+        "stringId": "8435",
+        "resname": "SubcardTalentName5014",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "争得浮生",
+        "target": "Tidemark Talent Name 5014"
+      },
+      {
+        "stringId": "8437",
+        "resname": "SubcardTalentName5015",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "利息偿还",
+        "target": "Tidemark Talent Name 5015"
+      },
+      {
+        "stringId": "8439",
+        "resname": "SubcardTalentName5016",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "顽心不改",
+        "target": "Tidemark Talent Name 5016"
+      },
+      {
+        "stringId": "8441",
+        "resname": "SubcardTalentName5017",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "心愈旧章",
+        "target": "Tidemark Talent Name 5017"
+      },
+      {
+        "stringId": "10767",
+        "resname": "UI.Equip.EnhanceRule2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "1. 消耗通用耗材或装备获得强化经验，强化消耗金币。\n2. 主属性每升 1 级必定提升。\n3. 每 3 级（+3/+6/+9…）副属性变化一次：有未解锁的副属性时优先解锁一条（类型随机，不与主属性和已有副属性重复）；否则随机提升一条已有副属性。\n4. 装备作为耗材时提供：基础经验 + 已投入强化经验的 {0}%。\n5.",
+        "target": "1. 消耗通用耗材或装备获得强化经验，强化消耗金币。\n2. 主属性每升 1 级必定提升。\n3. 每 3 级（+3/+6/+9…）副属性变化一次: 有未解锁的副属性时优先解锁一条（类型随机，不与主属性和已有副属性重复）；否则随机提升一条已有副属性。\n4. 装备作为耗材时提供: 基础经验 + 已投入强化经验的 {0}%。\n"
+      },
+      {
+        "stringId": "12883",
+        "resname": "UI.LoginUI2.LegalPlaceholder",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "（编辑器 / 模拟器占位）手机上会在游戏内打开{0}：\n{1}",
+        "target": "（编辑器 / 模拟器占位）手机上会在游戏内打开{0}: \n{1}"
+      },
+      {
+        "stringId": "15565",
+        "resname": "UI.SDeck.Desc.Ricochet7",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "每 {0} 秒砍前方 2 格内的一名敌人 {1} 伤害。破反弹：对骇影喵造成 {2} 倍伤害。",
+        "target": "每 {0} 秒砍前方 2 格内的一名敌人 {1} 伤害。破反弹: 对骇影喵造成 {2} 倍伤害。"
+      },
+      {
+        "stringId": "15579",
+        "resname": "UI.SDeck.Desc.Severin",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "樱桃炸弹：放下后吟唱 3 秒（无敌、敌人不会打她），然后以自己为中心 3×3 血爆 500 伤害，随后消失。",
+        "target": "樱桃炸弹: 放下后吟唱 3 秒（无敌、敌人不会打她），然后以自己为中心 3×3 血爆 500 伤害，随后消失。"
+      },
+      {
+        "stringId": "15641",
+        "resname": "UI.SDeck.EvtDesc.Wave",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "随机一行：怪往回推 2 格（重型 1 格），船员各受 {P3} 伤害",
+        "target": "随机一行: 怪往回推 2 格（重型 1 格），船员各受 {P3} 伤害"
+      },
+      {
+        "stringId": "15651",
+        "resname": "UI.SDeck.EvtUi.Warn",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "{0} 秒后：{1}",
+        "target": "{0} 秒后: {1}"
+      },
+      {
+        "stringId": "16157",
+        "resname": "UI.SDeck.Rules",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "<b>胜负</b>\n· 进攻方：任意 1 只怪物走上扶梯（这一行的医疗小车已经出动过）就赢。\n· 防守方：撑满 5 分钟就赢。\n\n<b>操作</b>\n· 领航者：选船员卡 → 点左边 8 列里的空格放下（最右边 2 列是敌人的进场区，不能放）。\n· 灾祸：选怪物卡 → 点某一行，怪物从这一行的传送门出来；也可以点绿格（",
+        "target": "&lt;b&gt;胜负&lt;/b&gt;\n· 进攻方: 任意 1 只怪物走上扶梯（这一行的医疗小车已经出动过）就赢。\n· 防守方: 撑满 5 分钟就赢。\n\n&lt;b&gt;操作&lt;/b&gt;\n· 领航者: 选船员卡 → 点左边 8 列里的空格放下（最右边 2 列是敌人的进场区，不能放）。\n· 灾祸: 选怪物卡"
+      },
+      {
+        "stringId": "16213",
+        "resname": "UI.SDeck.StormRules",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "<b>和普通模式有什么不同</b>\n· 胜负、地图、卡牌、阵容都和普通模式一样；多了下面三样东西。两个模式共用每日奖励进度和「我的阵容」。\n\n<b>指挥官技能</b>\n· 开局双方各拿到 3 个指挥官技能，10 秒内三选一（超时自动选第一张），选完双方公开。\n· 每局随机一个档位，双方同档：大招局（1 次）、常规局（2",
+        "target": "&lt;b&gt;和普通模式有什么不同&lt;/b&gt;\n· 胜负、地图、卡牌、阵容都和普通模式一样；多了下面三样东西。两个模式共用每日奖励进度和「我的阵容」。\n\n&lt;b&gt;指挥官技能&lt;/b&gt;\n· 开局双方各拿到 3 个指挥官技能，10 秒内三选一（超时自动选第一张），选完双方公开。\n· 每局随机"
+      },
+      {
+        "stringId": "16995",
+        "resname": "UI.TDGame.EndBestLine",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "个人最高：第 <color=#E0661F>{0}</color> 波",
+        "target": "个人最高: 第 &lt;color=#E0661F&gt;{0}&lt;/color&gt; 波"
+      },
+      {
+        "stringId": "17091",
+        "resname": "UI.TDGame.EndResultBest",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "个人最高：第 <color=#FFD140>{0}</color> 波",
+        "target": "个人最高: 第 &lt;color=#FFD140&gt;{0}&lt;/color&gt; 波"
+      },
+      {
+        "stringId": "18031",
+        "resname": "UI.TDGame.MechFrost",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "每 15 秒冰冻射程内的一座塔：被冻的塔不能攻击，要靠旁边的塔把冰块打碎（也可以点冰块集火）。",
+        "target": "每 15 秒冰冻射程内的一座塔: 被冻的塔不能攻击，要靠旁边的塔把冰块打碎（也可以点冰块集火）。"
+      },
+      {
+        "stringId": "18577",
+        "resname": "UseableDes.110006",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "用来约{0}出来：一起去一个地方约会。出发前可以写下你对这次约会的期待。",
+        "target": "用来约{0}出来: 一起去一个地方约会。出发前可以写下你对这次约会的期待。"
+      },
+      {
+        "stringId": "21713",
+        "resname": "13.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "医疗兵：光环，每 SkillCdMs 给自己周围 3×3 的受伤怪物各回 P1（P2=横向范围）；普攻 P3% 中毒 P4/秒 P5 毫秒",
+        "target": "Medical Soldiers: 光环，每 SkillCdMs 给自己周围 3×3 的受伤怪物各回 P1（P2=横向范围）；普攻 P3% 中毒 P4/秒 P5 毫秒"
+      },
+      {
+        "stringId": "21923",
+        "resname": "16.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "大兔子玩偶（舞王）：空降到本行第 P5+1 列；落地后引导 P1 毫秒，往上下左右相邻格各召 1 只小兔子（P4=小兔子单位 ID）。之后每 P2 毫秒充能一次：有小兔子阵亡就引导 P1 毫秒只补阵亡的位置。每走 1 格跳舞 P3 毫秒。第八批平衡：花费 225→200",
+        "target": "大兔子玩偶（舞王）: 空降到本行第 P5+1 列；落地后引导 P1 毫秒，往上下左右相邻格各召 1 只小兔子（P4=小兔子单位 ID）。之后每 P2 毫秒充能一次: 有小兔子阵亡就引导 P1 毫秒只补阵亡的位置。每走 1 格跳舞 P3 毫秒。第八批平衡: 花费 225→200"
+      },
+      {
+        "stringId": "22903",
+        "resname": "30.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "魔盾骑士（第八批，形象 = 主线幽灵骑士）：魔法屏障。船员的近战（弹痕、AXE 平刀 / 重拍、流烽火拳、利齿咬、瑟瓦尔背刺那一下和现身后的刀）照常吃；其余所有伤害（零的子弹、蝎的毒瓶、西维林血爆、奥普雷音波、伊格那魔法弹、瑟瓦尔伏击范围里的其他敌人、赤潮风波指挥官技能 / 事件、中毒）只吃 (100-P1)%。生命不",
+        "target": "魔盾骑士（第八批，形象 = 主线幽灵骑士）: 魔法屏障。船员的近战（弹痕、AXE 平刀 / 重拍、流烽火拳、利齿咬、瑟瓦尔背刺那一下和现身后的刀）照常吃；其余所有伤害（零的子弹、蝎的毒瓶、西维林血爆、奥普雷音波、伊格那魔法弹、瑟瓦尔伏击范围里的其他敌人、赤潮风波指挥官技能 / 事件、中毒）只吃 (100-P1)%。生命"
+      },
+      {
+        "stringId": "22973",
+        "resname": "31.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "暴走垃圾桶（自爆小怪，第八批）：不攻击；碰到第一个船员就和他自爆，只炸他一个 P1，自己消失。生命掉到 P3%（一半）就狂奔：走 1 格 P2 毫秒，之后奶回来也不停；狂奔途中被打死原地爆炸，以自己为中心 3×3（上下各 1 行、横向 P5 千分之一格内）船员各 P4；没到半血就被打死不爆。只炸船员（吟唱中的西维林、潜",
+        "target": "暴走垃圾桶（自爆小怪，第八批）: 不攻击；碰到第一个船员就和他自爆，只炸他一个 P1，自己消失。生命掉到 P3%（一半）就狂奔: 走 1 格 P2 毫秒，之后奶回来也不停；狂奔途中被打死原地爆炸，以自己为中心 3×3（上下各 1 行、横向 P5 千分之一格内）船员各 P4；没到半血就被打死不爆。只炸船员（吟唱中的西维林"
+      },
+      {
+        "stringId": "23043",
+        "resname": "32.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "掘地黑刀（第八批 用户要的矿工，类似植物大战僵尸的矿工僵尸；用黑刀的模型）：出场原地刨土 P1 毫秒后钻进甲板下，每 P2 毫秒挖 1 格往扶梯那边挖，途中谁也打不到、挡不住（远程 / 近战 / 爆炸都无效，也不触发瑟瓦尔）；挖到 X=P3（千分之一格，-300 = 扶梯口、紧贴第 1 列船员身后）冒出来（P4 毫秒，",
+        "target": "掘地黑刀（第八批 用户要的矿工，类似植物大战僵尸的矿工僵尸；用黑刀的模型）: 出场原地刨土 P1 毫秒后钻进甲板下，每 P2 毫秒挖 1 格往扶梯那边挖，途中谁也打不到、挡不住（远程 / 近战 / 爆炸都无效，也不触发瑟瓦尔）；挖到 X=P3（千分之一格，-300 = 扶梯口、紧贴第 1 列船员身后）冒出来（P4 毫秒"
+      },
+      {
+        "stringId": "23253",
+        "resname": "35.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "特种枪手「火力点」（v9 远程，克近战；形象 = 主线怪物 Rifer；11-23 用户改需求：边走边开枪、生命 150、每发 10、缓冲区就能开枪、移速中慢、升级卡片 2 / 3 级各 500、2 级双发 3 级 4 发、不压制；升级后只有之后新放的生效）：本行前方 Range 内有船员就每 AtkMs 开一次枪（不",
+        "target": "特种枪手「火力点」（v9 远程，克近战；形象 = 主线怪物 Rifer；11-23 用户改需求: 边走边开枪、生命 150、每发 10、缓冲区就能开枪、移速中慢、升级卡片 2 / 3 级各 500、2 级双发 3 级 4 发、不压制；升级后只有之后新放的生效）: 本行前方 Range 内有船员就每 AtkMs 开一次枪"
+      },
+      {
+        "stringId": "23393",
+        "resname": "37.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "约书亚「危险就好」（v9 强力近战）：11-23 用户改定「只有吸血机制，能持续作战的战士，强力近战，直达一排、范围两格，生命 300；约书亚这类强力近战克魔盾骑士」（击杀回能、升级都去掉）。本行前方 Range（2 格）内有怪就出手，每 AtkMs 一次、HitMs 后命中这段里所有怪各 Atk（穿透一排）；算近战（",
+        "target": "约书亚「危险就好」（v9 强力近战）: 11-23 用户改定「只有吸血机制，能持续作战的战士，强力近战，直达一排、范围两格，生命 300；约书亚这类强力近战克魔盾骑士」（击杀回能、升级都去掉）。本行前方 Range（2 格）内有怪就出手，每 AtkMs 一次、HitMs 后命中这段里所有怪各 Atk（穿透一排）；算近战"
+      },
+      {
+        "stringId": "23673",
+        "resname": "41.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "巨毛球（v9 形象 = 迁移怪 GiantFluffyball；11-23 用户改：定位像僵王博士的冰火球，逼玩家集火它）：一直滚（走 1 格 MoveMs，很慢），不停下、不攻击、谁也挡不住；滚过本行每个船员的中心就把他压死（P1 = 0 直接压死；> 0 时只压掉 P1），防卫3号、流烽这些墙也不例外；压死算进攻方",
+        "target": "巨毛球（v9 形象 = 迁移怪 GiantFluffyball；11-23 用户改: 定位像僵王博士的冰火球，逼玩家集火它）: 一直滚（走 1 格 MoveMs，很慢），不停下、不攻击、谁也挡不住；滚过本行每个船员的中心就把他压死（P1 = 0 直接压死；&gt; 0 时只压掉 P1），防卫3号、流烽这些墙也不例外；压"
+      },
+      {
+        "stringId": "23743",
+        "resname": "42.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "雇佣兵精锐（11-24 用户要，形象 = 雇佣兵放大 + 斯巴达圆盾 / 长剑 / 科林斯头盔）：一张卡放 2 个，同一行、第二个在第一个身后 P3 千分之一格（半个身位）。每人持盾，盾生命 P1；盾是「致命伤害机制」：盾还剩 1 滴血时任何一下伤害（哪怕 9999）都只扣盾、多出来的作废，盾打掉后才扣本体（弹道 / ",
+        "target": "雇佣兵精锐（11-24 用户要，形象 = 雇佣兵放大 + 斯巴达圆盾 / 长剑 / 科林斯头盔）: 一张卡放 2 个，同一行、第二个在第一个身后 P3 千分之一格（半个身位）。每人持盾，盾生命 P1；盾是「致命伤害机制」: 盾还剩 1 滴血时任何一下伤害（哪怕 9999）都只扣盾、多出来的作废，盾打掉后才扣本体（弹道 "
+      },
+      {
+        "stringId": "24023",
+        "resname": "46.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "猎鸦（11-24，不是卡牌，只由稻草人召唤；形象 = QQSpine/lieya，Monster 1013）：飞行单位（第一次空中规则）——飞在离地一段高度，地面近战打不到（弹痕的群攻例外），远程（零、伊格那、蝎、奥普雷）、爆炸 / 范围技能都打得到；碰到船员停下啄（近战 Atk / AtkMs）；走到扶梯照常叫医疗小",
+        "target": "猎鸦（11-24，不是卡牌，只由稻草人召唤；形象 = QQSpine/lieya，Monster 1013）: 飞行单位（第一次空中规则）——飞在离地一段高度，地面近战打不到（弹痕的群攻例外），远程（零、伊格那、蝎、奥普雷）、爆炸 / 范围技能都打得到；碰到船员停下啄（近战 Atk / AtkMs）；走到扶梯照常叫医疗"
+      },
+      {
+        "stringId": "26341",
+        "resname": "2.Text",
+        "file": "/ScarletTide-ZeroEra-GameTables/LetterTemplate.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "领航者：\n\n一百天了。我数过的，没有记错。\n\n这一百天里，我们一起出过航、一起看过海，也一起度过了不少手忙脚乱的时候。每一件小事，现在想起来都很珍贵。\n\n谢谢你一直都在。接下来的日子，也请让我继续待在你身边。",
+        "target": "Pilots: \n\n一百天了。我数过的，没有记错。\n\n这一百天里，我们一起出过航、一起看过海，也一起度过了不少手忙脚乱的时候。每一件小事，现在想起来都很珍贵。\n\n谢谢你一直都在。接下来的日子，也请让我继续待在你身边。"
+      },
+      {
+        "stringId": "26421",
+        "resname": "7.Text",
+        "file": "/ScarletTide-ZeroEra-GameTables/LetterTemplate.json",
+        "issues": [
+          "HAN_IN_TARGET"
+        ],
+        "source": "领航者：\n\n一百天！我一天一天数过来的，绝对没有数错！\n\n领航者还记得吗？我们一起看过的海、一起吃过的饭，还有一起遇到的那些麻烦事……我全都记得清清楚楚。\n\n以前我会有点在意忘掉的那些事，可是现在不会了。因为和领航者在一起的每一天，都是零最宝贵的回忆。\n\n——零",
+        "target": "Pilots: \n\n一百天！我一天一天数过来的，绝对没有数错！\n\n领航者还记得吗？我们一起看过的海、一起吃过的饭，还有一起遇到的那些麻烦事……我全都记得清清楚楚。\n\n以前我会有点在意忘掉的那些事，可是现在不会了。因为和领航者在一起的每一天，都是零最宝贵的回忆。\n\n——零"
+      }
+    ],
+    "unapproved": [
+      {
+        "stringId": "119",
+        "resname": "AvgSummary.1005ps",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "甲板一战过后，领航者终于见到了海冥、流烽和医疗5号等船员。医疗5号似乎早就认识领航者，话没说完却没电关了机；而更强大的灾祸，已掀起风浪逼近。",
+        "target": "After WWWI, the pilot was able to see the crew of the creature of the sea-plutocry, rift, and Medicine. Medicine 5 seemed to have known the pilot, said not to h"
+      },
+      {
+        "stringId": "131",
+        "resname": "AvgSummary.2009bb",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "齐零科技的研究员发来通报：巨神海的0能量已经消失，特别临时行动就此结束，酬金也可以换成其他谢礼。躲着憋气的零刚松了口气，新序军团又一次找上门来。",
+        "target": "The zero tech researcher informed：that the power of zero has disappeared, and that special ad hoc actions have ended and honorable money can be swapped to other"
+      },
+      {
+        "stringId": "139",
+        "resname": "AvgSummary.2014ps",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "领航者连线蝎质问入侵者采样一事，蝎却称这是一场「信任考验」，并委托西西弗斯号前往维多利亚收集分散的0能量。海鸥与笑声中，伙伴们满怀期待；而齐零科技的某间办公室里，有人终于拿到了「钥匙」。",
+        "target": "The pilot asked the invaders about the Scorpion test, calling it a “confidence test” and commissioned the Sithivers to Victoria to collect scattered zero energy"
+      },
+      {
+        "stringId": "833",
+        "resname": "CabinLine.Text.3004007",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "充电中……电量百分之六十三……领航者，晚安。",
+        "target": "Charging……613……… Lights"
+      },
+      {
+        "stringId": "949",
+        "resname": "CabinLine.Text.5001008",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "星星好多呀……领航者，比比谁先数到一百！",
+        "target": "Star is good for……pilot, better than who is up to 100!"
+      },
+      {
+        "stringId": "1093",
+        "resname": "Color.End",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "</color>",
+        "target": "</color>"
+      },
+      {
+        "stringId": "1095",
+        "resname": "Color.Start",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "<color={0}>",
+        "target": "<color={0}>"
+      },
+      {
+        "stringId": "1369",
+        "resname": "CrewLine.10202",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "报告。KPW-3已完成能源补充，用时四十秒。",
+        "target": "Reporting. KPW-3 has completed energy supplementation for 40 seconds."
+      },
+      {
+        "stringId": "1863",
+        "resname": "DesServal_Ultimate_1 ",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "向身前180度发射5枚散射飞镖，攻击距离5码，对范围内目标造成100%攻击力的伤害，并产生伤害增加20%的BUFF，持续6秒",
+        "target": "Shoot five scatter bodyguards at 180th degrees and at a distance of 5 codes, causing damage to 100% attack on targets within range and causing damage to BUF wit"
+      },
+      {
+        "stringId": "2777",
+        "resname": "Gacha.Gacha3StarHeroDes11",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "伙伴：防卫3号/医疗5号/皮皮\n汐痕：玩闹逃逸/有求必应/深度思考",
+        "target": "Partner：Defend 3/Medicine/Piece\nTidal notte：Fugitive from Fugest/Deep Thinking"
+      },
+      {
+        "stringId": "2779",
+        "resname": "Gacha.Gacha3StarHeroDes12",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "伙伴：防卫3号/医疗5号/皮皮\n汐痕：玩闹逃逸/有求必应/深度思考",
+        "target": "Partner：Defend 3/Medicine/Piece\nTidal notte：Fugitive from Fugest/Deep Thinking"
+      },
+      {
+        "stringId": "2781",
+        "resname": "Gacha.Gacha3StarHeroDes2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "防卫3号/医疗5号/皮皮",
+        "target": "Defence No. 3/Medicine/Piece"
+      },
+      {
+        "stringId": "2843",
+        "resname": "Gacha.button2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "联络十次",
+        "target": "Contact 10 times"
+      },
+      {
+        "stringId": "2855",
+        "resname": "Gacha.note3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "占5星伙伴的50%",
+        "target": "50 per cent of five star partners"
+      },
+      {
+        "stringId": "4009",
+        "resname": "HeroStory.3001_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "瑞冬一日计划表\n6：30        起床洗漱，早读\n7：15        吃早餐，额外打包一份带给老师（一定要提醒他吃！）\n7：40        阅读每月文献、书籍，并总结成笔记\n12：00        吃午餐，还要提醒老师吃午餐！\n12：40        收拾老师上午用过的实验器具与书籍，并将实验结果整理",
+        "target": "Winter Day schedule\n6：0 bed washing, read\n7：15 breakfast and pack an extra piece with a teacher (you must remind him to eat!\n7：40 Read the monthly literature, b"
+      },
+      {
+        "stringId": "4053",
+        "resname": "HeroStory.4001_6",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "「莱娜，这是你最爱吃的柠檬鱼，喝汤的时候要小心刺哦！」\n \n「汉克，这是我做的羊奶酪，之前说好了要让你最先尝的……给！」\n \n「佐伊，这是刚炸的肉丸子，味道可能一般，但是用量很足，你别……别客气……」\n \n瑟瓦尔吸吸鼻子，用手套在脸上狠狠蹭了蹭。\n \n三个小小的土包躲在树荫下，堆在一座低矮的山崖上，是瑟瓦尔忙活了一个上",
+        "target": "Lenna, this is your favorite citonfish, and when you drink Ton! Oh!\n \n\"Khank,This is my sheep cheesee, and it was good to make your first……to give!\n \n\"Zoy, a ne"
+      },
+      {
+        "stringId": "4057",
+        "resname": "HeroStory.4002_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "9月12日 星期三 晴\n\n昨天春游，和那个家伙达成了一起吃完整包青芥末牙膏味脆脆虾片的成就！\n\n虽然有点辣，不过配着橘子嘭嘭汽水就变得刚刚好。哈哈！全仰仗我天才般的搭配（˘ω˘）✧。\n\n医生还说我的身体情况不适合在这个季节出门玩，我才不信！每天两小时的锻炼可不是吃素的。\n\n我的牛奶、鸡腿、水煮蛋，晨跑、深蹲、波比跳，从",
+        "target": "On Wednesday, 12 September, sunny\n\nlast spring, arrived with that guy to eat a complete mustard paste with that company!\n\nBut with Orang Threshold Thalt is just"
+      },
+      {
+        "stringId": "4075",
+        "resname": "HeroStory.4003_5",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "「海上弃婴，本就是噩兆，更何况……」\n \n「之前负责照顾他的渔民，没几天就遭遇了暴风雨，一船的人全都……」\n \n「偏偏只有他活了下来，这哪里是个婴儿，根本就是魔鬼……」\n \n「说不定，是有『人鱼』的血脉……」\n \n「别说那些没用的了，现在，该拿这小鬼怎么办？」\n \n闻此，围坐成一圈又一圈的众人皆噤了声，各自望着睡在圆桌",
+        "target": "\"Abandonment at sea is a nightmare, more sophisticated……\n \n\"Former fisherman who cared for him and suffered storm storms in a few days, the boat's……\n \n\"Bias onl"
+      },
+      {
+        "stringId": "4083",
+        "resname": "HeroStory.4005_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "6月24日  晴\n\n今天的毕业典礼上，成功完成了优秀学生演讲！\n\n虽然上台之前确实很紧张，不过一站在那个地方，想要说的话其实很自然就那么出口了。\n\n看着台下坐着的同学们，感觉时间过得好快，又过得好慢，仿佛经历了很多事，又好像一眨眼，就到了告别的时候。\n\n还有……爸爸也曾经在这演讲过，同样的身份、同样的时刻、同样的场景，",
+        "target": "Good Student Speech successfully completed at today's graduation ceremony on June 24, sung\n\n!\n\nAlthough it is really nervous before coming to power, I believe t"
+      },
+      {
+        "stringId": "4101",
+        "resname": "HeroStory.5001_4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "「启，你这家伙，又去跟那群虫子混在一块儿了？」\n \n「不是虫子，是『人』。」\n \n「有区别吗。」\n \n被唤作「启」的少年闻言只摇头轻叹，再轻轻将同伴踩在自己座位上的脚拨开，顺便无视了对方不满的眼神。\n \n「你才是应该多管管『兽』，它们最近给人类添了不少麻烦呢。」\n \n「呵，活该。」\n \n启见状还想说些什么，一件庞然大物",
+        "target": "Let's get to get mixed with that crowd of insects?\n \n\"Not a pest and an 'OTHER.\"\n \n\"Make a difference.\"\n \nThe youngsters who are called 'Enlightly dressed to 'E"
+      },
+      {
+        "stringId": "4125",
+        "resname": "HeroStory.5004_4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH",
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "潮湿的空气缠卷在哀愁中央，借着风雨飘摇，把那种酸软的无力感渗进人的骨髓里。\n \n洛伦佐·兰卡斯特凝望着陷在红丝绒毯里的幼小孩童，黑而浓密的眉毛拧作一团，与那张不安的小小睡脸，痛苦地呼应着。\n \n「老爷，前来悼唁的客人都已被安全送离，您……」\n \n「我未曾料想，安德莉亚的离世会对西维的打击，如此之大。」\n \n「少爷和夫人",
+        "target": "\n \nLorenzo Lancaster condenses young children trapped in red velvet carpets and crushed with pain and anguish.\n \nAformat@@4……\n \n“I did not think that Ander's de"
+      },
+      {
+        "stringId": "4163",
+        "resname": "HeroStory.5007_5",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "搭档突然抽搐休克时，正值行动的关键点，千钧一发之际，弹痕冲出去，用自己的后背替对方抗下一击，将人拖到安全的地方。\n采集信息样本的机会转瞬即逝，弹痕不想错过这次机会。\n今天可是好不容易盼来的，可以去探望利齿的日子。\n弹痕咬牙，手里的棒球棍甩了三圈，燃起熊熊烈火，他朝那只棘手的灾祸冲了过去。\n「本大爷这辈子，就没败过！」\n",
+        "target": "When the tip suddenly pulled a convulsion, at the key point of the action, at the key, the bullet went out, hit the other side with its back and dragged the man"
+      },
+      {
+        "stringId": "4633",
+        "resname": "Heroinfo.3001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "姓名：瑞冬\n【种族】人类\n【年龄】14岁\n【身高】150cm\n【生日】2月20日",
+        "target": "Name：Swiss\n'race' Human\n'Age 14\n'Height' 150cm\n'Birthday 20'"
+      },
+      {
+        "stringId": "4635",
+        "resname": "Heroinfo.3002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "姓名：伊格那\n【种族】人类\n【年龄】14岁\n【身高】150cm\n【生日】11月3日",
+        "target": "Name：Igna\n'race' Human\n'Age 14\n'Height' 150cm\n"
+      },
+      {
+        "stringId": "4637",
+        "resname": "Heroinfo.3003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【姓名】皮皮\n【出生地】喵星球\n【所属】西西弗斯号\n【身份】荣誉水手\n【种族】布偶猫\n【身高】35cm\n【生日】5月19日\n【特长】来无影去无踪\n【爱物】小耗子布偶玩具、猫窝、领航者\n【厌恶】洗澡、饿肚子\n【能力评级】D级 · 萌物",
+        "target": "'Here's\nPlanet\n[Sicifes'\n[Identity Honor\n[Race] Pot\n[Heights' 35cm\n[Birthday\nMay 06 [Special Master] No Missing\n[Love] Small Cloth Buffer toys, cats safe and pi"
+      },
+      {
+        "stringId": "4641",
+        "resname": "Heroinfo.3005",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH",
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "【型号】防卫3号\n【出厂时间】3年\n【产地】诺瓦帝国\n【制造商】西西弗斯号\n【身份】防卫部·战斗机械\n【种族】机械\n【出厂日】9月3日\n【高度】100cm\n【特长】黑嗓\n【爱物】架子鼓\n【厌恶】灰尘\n【能力评级】C级 · 防卫",
+        "target": "[Type\n\n\n Matrix\n'Manufacturers'\n'Provider Cicivers\n'Ethns'\n'Factory Day'\n[Highly 100cm\n'Special Master\n'Love Rest\n'Dissenting Dust\n'Competency Rating C'"
+      },
+      {
+        "stringId": "4651",
+        "resname": "Heroinfo.4006",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "姓名：特洛菲·柯林伍德\n【种族】人类\n【年龄】29岁\n【身高】171cm\n【生日】9月29日",
+        "target": "Name：Trophy Collinwood\n[Ethnically\n[A] 29\n[Height 171cm\n[Birthday 299]"
+      },
+      {
+        "stringId": "4659",
+        "resname": "Heroinfo.5003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH",
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "姓名：萨卡多\n【种族】人类\n【年龄】30岁\n【身高】162cm\n【生日】1月1日",
+        "target": "Name：Sarel\n'race' Human\n'\n0' '\n 'Height' 162cm\n'Birthday 1'"
+      },
+      {
+        "stringId": "4661",
+        "resname": "Heroinfo.5004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【代号】西维林\n【出生地】维多利亚\n【所属】兰卡斯特家\n【身份】贵族少爷\n【种族】血族\n【身高】因涂抹痕迹而无法辨识\n【生日】11月1日\n【血型】AB型\n【特长】模仿\n【爱物】定制皮鞋，黑胶唱片\n【厌恶】日晒，大蒜\n【能力评级】S级失序者·驭兽",
+        "target": "[Token]\n[Raancasteur\n[Langkaster\n[Distinguish\n[Ethns] Blood\n[Race of Hatching] not able to recognize\n[Birthday\n[Blood style] AB\n[Special Elf\n[Love] customized l"
+      },
+      {
+        "stringId": "4665",
+        "resname": "Heroinfo.5007",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "【代号】弹痕\n【出生地】诺瓦帝国\n【所属】齐零科技\n【身份】齐零科技武装实验员\n【种族】人类\n【身高】166cm\n【生日】7月4日\n【血型】未知\n【爱物】棒球、唱歌、钱\n【厌恶】火\n【能力评级】A级失序者·驰速",
+        "target": "[Code Notch\n[Born Novoum]\n[Attende] Zero Technology\n[Identity Z-Z-Z-\n[Ethns] Human\n[Heights] 166cm\n[Birthday\n[Blood style] unknown\n[Love base], singing, and mon"
+      },
+      {
+        "stringId": "4667",
+        "resname": "Heroinfo.5008",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "姓名：沧契\n【种族】精怪\n【年龄】27岁\n【身高】165cm\n【生日】5月5日",
+        "target": "Name：Mostar\n'race'\n'Age 27'\n'Height' 165cm\n'Birthday 5'"
+      },
+      {
+        "stringId": "4669",
+        "resname": "Heroinfo.5009",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "姓名：陆无愿\n【种族】精怪\n【年龄】？？？岁\n【身高】135cm\n【生日】8月15日",
+        "target": "Name：Land does not want\n'race' '\n'age??' year\n'Height' 135 cm\n'Birthday 15 August'"
+      },
+      {
+        "stringId": "4919",
+        "resname": "LetterTemplate.50011030",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "领航者！\n\n一个月啦！奥普雷说「一个月有什么好纪念的」，可是我觉得超级值得纪念！\n\n这三十天里，领航者教了我好多好多事情。虽然我以前的记忆都不见了，但现在每天都有新的回忆装进来，满满的，一点都不空。\n\n下个月也请多指教！今天的布丁分你一半！\n\n——零",
+        "target": "Leader!\n\na month! Opresre says “What a month is commemorating”, but I think super is worth remembering it!\n\nFor these 30 days, the pilot taught me how many thin"
+      },
+      {
+        "stringId": "5267",
+        "resname": "MaterialDes.200002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "转动过一千次、一万次，伤痕累累，也不会停下。",
+        "target": "There have been 1,000 moves, 10,000 times, scarred and not stopped."
+      },
+      {
+        "stringId": "5455",
+        "resname": "MaterialDes.250007",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "纪念「西西弗斯号」启航的限定纪念币，可在商城「启航兑换」中兑换物资。11月28日5:00到期，到期后自动清除。",
+        "target": "Limited memorial coins to mark the start of the voyage “Cysifs,” which can be exchanged for materials in the Merchant Shipping Exchange at 5:00 due on November "
+      },
+      {
+        "stringId": "5583",
+        "resname": "MomentPost.500107",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "把墙上的画数了一遍，一共二十三张。画得最多的，果然还是领航者~",
+        "target": "A total of 23 drawings on the wall. Most painted, but still pilots!"
+      },
+      {
+        "stringId": "5635",
+        "resname": "MonsterCription.3001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "“……”",
+        "target": "“……”"
+      },
+      {
+        "stringId": "5671",
+        "resname": "MonsterDes.3001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "“……”",
+        "target": "“……”"
+      },
+      {
+        "stringId": "6349",
+        "resname": "NonageHint.ModalText",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "根据国家新闻出版署《关于防止未成年人沉迷网络游戏的通知》及《关于进一步严格管理切实防止未成年人沉迷网络游戏的通知》的要求，未成年玩家仅可在周五、周六、周日及法定节假日的20时至21时登录游戏。您已被认定为未成年玩家，请注意合理安排游戏时长。",
+        "target": "In accordance with the requirements of the National Press and Press Agency for the Prevention of Sniper Network Games for Minors and for the Further Strict Regu"
+      },
+      {
+        "stringId": "6351",
+        "resname": "NonageLogin",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "根据国家新闻出版署《关于防止未成年人沉迷网络游戏的通知》及《关于进一步严格管理切实防止未成年人沉迷网络游戏的通知》的要求，未成年玩家仅可在周五、周六、周日及法定节假日的20时至21时登录游戏。您已被认定为未成年玩家，当前时段无法进入游戏。",
+        "target": "In accordance with the requirements of the National Press and Press Agency for the Prevention of Sniper Network Games for Minors and for the Further Strict Regu"
+      },
+      {
+        "stringId": "7289",
+        "resname": "SourceText.SevenDaySignIn",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "七日签到",
+        "target": "7 days to sign"
+      },
+      {
+        "stringId": "7789",
+        "resname": "StageNoHero",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "至少需要1名伙伴前往战斗",
+        "target": "At least one partner is required to fight"
+      },
+      {
+        "stringId": "7791",
+        "resname": "StarDes_4001002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "向身前180度发射5枚散射飞镖，攻击距离5码，对范围内目标造成100%攻击力的伤害，并产生伤害增加20%的BUFF，持续6秒，技能CD20秒",
+        "target": "Shoot five scatter bodyguards at 180th degrees and at a distance of 5 codes, causing 100% attack damage to targets within range and causing damage to BUF with a"
+      },
+      {
+        "stringId": "7793",
+        "resname": "StarDes_4001004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "向身前180度发射5枚散射飞镖，攻击距离5码，对范围内目标造成100%攻击力的伤害，并产生伤害增加30%的BUFF，同时击中目标下降50%的防御，持续6秒，技能CD20秒",
+        "target": "Launch five scatter bodyguards at 180° AD to cause damage to 100% attack on target within range and to increase damage by 30% BUF while hitting the target by 50"
+      },
+      {
+        "stringId": "7795",
+        "resname": "StarDes_4002002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "在地面放置航向盘，半径5码，持续10秒，放置时对敌人造成130%攻击力的伤害，圆盘内我方攻击力上升基础攻击力的30%，技能CD20秒",
+        "target": "Places a tray disk, 5 radius and 10 seconds lasts for 10 seconds, inflicts 130% damage on the enemy, 30% higher base attack on the disc and 20s skill CDs for 20"
+      },
+      {
+        "stringId": "7797",
+        "resname": "StarDes_4002004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "在地面放置航向盘，半径5码，持续10秒，放置时对敌人造成130%攻击力的伤害，圆盘内我方攻击力上升基础攻击力的30%，同时提高电系伤害20%，技能CD20秒",
+        "target": "Places a tray disk, 5 radius and 10 seconds lasts for 10 seconds, inflicts 130% damage on the enemy, 30% higher basic attack on the disc and 20% damage on the e"
+      },
+      {
+        "stringId": "7799",
+        "resname": "StarDes_4003002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "放出治疗无人机，对范围内的我方同伴进行治疗，持续10秒，每2秒回复80%攻击力的血量，并在无人机上场时为身边同伴加200%基础攻击力的盾，技能CD20秒",
+        "target": "Release to treat drones, treat our partners in range for 10 seconds, return 80% of the blood to attack every 2 seconds, and shield up to 200% basic attack force"
+      },
+      {
+        "stringId": "7803",
+        "resname": "StarDes_4005002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "托出茶盘，对3名己方同伴（包括自己）进行450%攻击力的治疗，解除己方同伴定身、沉默、冻结、中毒效果，技能CD30秒",
+        "target": "Tea deck that treats three of his peers (including themselves) for 450 per cent attack and removes their companions' homicide, silence, freezing, poisoning, ski"
+      },
+      {
+        "stringId": "7805",
+        "resname": "StarDes_4005004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "托出茶盘，对3名己方同伴（包括自己）进行500%攻击力的治疗，解除己方同伴定身、沉默、冻结、中毒效果，并附加1个治疗BUFF，持续10秒，每秒进行40%攻击力的治疗，技能CD30秒",
+        "target": "Trait a tray that treats three of his peers (including themselves) with 500 per cent offensive capability, decontamination, silence, freezing, poisoning, and an"
+      },
+      {
+        "stringId": "7807",
+        "resname": "StarDes_5001002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "召唤半径7.5码的法阵，持续3.5秒，攻击范围内敌人4次，每次造成70%攻击力的伤害，并施加禁锢效果，此时零不能移动，该技能可被打断。同时零背后出现4个赤晶能量，对法阵内随机敌人进行4下攻击，每下造成70%攻击力的伤害",
+        "target": "Summon a French position of 7.5radius and lasts 3.5seconds, 4 times in the range, causing 70per cent damage to an enemy in the range of the attack, and inflicti"
+      },
+      {
+        "stringId": "7809",
+        "resname": "StarDes_5001004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "召唤半径7.5码的法阵，持续3.5秒，攻击范围内敌人4次，每次造成70%攻击力的伤害，并施加禁锢效果，此时零不能移动，该技能可被打断。同时零背后出现4个赤晶能量，对法阵内随机敌人进行4下攻击，每下对敌人造成150%攻击力的伤害，击中敌人后爆炸，对范围5码内敌人造成相当于150%攻击力的伤害",
+        "target": "A French array of 7.5 degrees on a radius that lasts for 3.5 seconds, causes 70 per cent damage to an enemy in the range of attacks and inflicts a containment e"
+      },
+      {
+        "stringId": "7811",
+        "resname": "StarDes_5002002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "进入蓄力状态，持续3秒，期间免疫控制, 不可被打断。抬手向下拍地，引发半径为7码的范围伤害，伤害=600%的基础攻击力+蓄力期间承受攻击伤害的20%，拍击同时，棘骨抬头咆哮持续1秒， 同时降低身边7码范围内目标的攻击力20%，持续5秒，技能CD20秒",
+        "target": "Injection into the recharge state, lasting 3 seconds, duration of immune control, and cannot be interrupted. Beauty downwards, causes damage of 7 code radius an"
+      },
+      {
+        "stringId": "7813",
+        "resname": "StarDes_5002004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "进入蓄力状态，持续3.5秒，期间免疫控制, 不可被打断。抬手向下拍地，引发半径为7码的范围伤害，伤害=600%的基础攻击力+蓄力期间承受攻击伤害的30%，拍击同时，棘骨抬头咆哮持续1秒， 同时降低身边7码范围内目标的攻击力20%，持续5秒，技能CD20秒",
+        "target": "Entering the power state, lasting 3.5 seconds, and immune control during the duration cannot be interrupted. Lewings downwards, cause radius 7-bit damage, damag"
+      },
+      {
+        "stringId": "7817",
+        "resname": "StarDes_5004004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "全屏敌人动作减缓，移动速度变为0.1，技能吟唱时间变为过去的10倍，持续5秒，期间我方可继续攻击\n小技能的爆炸范围增加到5，伤害增加1倍，沉默敌人的概率变为40%。当小技能击中敌人后西维林头上会增加1个火焰，最多3个，每个使大招时间增加2秒",
+        "target": "The full screen enemy moves slow, moving at a speed of 0.1, the skill bars turn to 10 times the past and lasts for 5 seconds, while we can continue to attack\nsm"
+      },
+      {
+        "stringId": "7819",
+        "resname": "StarDes_5005002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "选择目标点，对目标点和玩家中间的路径上的敌人连续发出3次攻击，每次造成200%攻击力的伤害，并驱散敌人的增益效果，技能CD20秒",
+        "target": "Select a target point, send three consecutive attacks to enemies on the path between the target point and the player, causing 200% attack damage each time and d"
+      },
+      {
+        "stringId": "7821",
+        "resname": "StarDes_5005004",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "选择目标点，对目标点和玩家中间的路径上的敌人连续发出3次攻击，分别造成200%、400%、600%攻击力的伤害，并驱散敌人的增益效果，技能CD20秒",
+        "target": "Select a target point and send three consecutive attacks to enemies on the path between the target point and the player, causing 200%, 400%, and 600% damage and"
+      },
+      {
+        "stringId": "8187",
+        "resname": "SubCardStory.300101",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "「嘿！发什么呆呢？」\n装扮新潮的少年张牙舞爪，作了个毫无威胁性的鬼脸。\n「在这碰见我很奇怪吗？今天可是假期，当然要出街兜风！」\n「没什么特别想玩的？啧，那你跟着本大爷好了。」\n城市中林立的高楼、多彩的巨屏，化成空气中有力而凉爽的风，从脸颊耳边刮过。\n变化闪烁的霓虹灯，仅在视网膜上留下一个靓丽的信号，就转瞬即逝。\n「怎么",
+        "target": "Hey what did you stay.\n, dance of young people who dance up a new tide, made a ghost face that is unthreatened.\nIn this hit, are I odd to see me? Today it is a "
+      },
+      {
+        "stringId": "8195",
+        "resname": "SubCardStory.300501",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "「防卫3号时刻戒备中。」\n繁忙街道上，车辆与人群川流不息，在易拉罐飞来之际，它及时抬起盾牌，阻止了一起事故。\n「易拉罐里的饮料溅出来了，需要帮忙吗？」\n「不用担心，这也在防卫3号时刻戒备的范畴中。」\n它有些自豪地伸出小型探测手，那上面抓着一卷干净的毛巾。\n很快，它又重新变回了干净精致的防卫3号。",
+        "target": "\nOn a busy street, vehicles and crowds are in constant circulation, and when the tanks fit, it is installing shields in time to prevent an accident.\nThe drink s"
+      },
+      {
+        "stringId": "8211",
+        "resname": "SubCardStory.400601",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "「嘿！别站在一边了，来运动啊！」\n身为防卫部部长，锻炼自我，保持状态是非常必要的。\n不过，流烽还热衷于拉上其他人一起健身。\n「最好的防卫工作，就是在保护大家的同时，也提升身体素质，面对灾祸更加从容。」\n流烽完美执行着工作理念，上到领航者，下到皮皮，都被流烽「强制」训练过。\n「再坚持最后三秒钟，加油！」\n「三——二——二",
+        "target": "Hey!\nas Defence Minister, exercise selfish, and maintain a state is necessary.\nBut there is a tendency to pull others to fit.\n'best defense' is to protect you w"
+      },
+      {
+        "stringId": "8217",
+        "resname": "SubCardStory.500101",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "「怎么回事？！」\n一声惊呼从那座巨大的抓娃娃机中传来。\n明亮的光线将其中误入的少年照得一览无余，他被可爱的公仔围绕，一时间动弹不得。\n「笑够了的话，就快来帮帮我啦！」\n「里面的公仔很像我？好像是有一点……」\n「这一只！很像领航者嘛！真可爱，一会把他也带出去吧。」\n「娃娃机要抓出来的才算数吗？」\n「可是，我现在在娃娃机里",
+        "target": "“What's it?!”\nto make a stunning call from this huge jacket.\nLighted light to care for a mistaken young of it, he was surrounded by a loving jean, and he was no"
+      },
+      {
+        "stringId": "8219",
+        "resname": "SubCardStory.500201",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "NEWLINE_MISMATCH"
+        ],
+        "source": "没有月光，没有怜悯，别再心怀期待\n用囚笼，用禁锢，垂下的刀刃频频割开希望\n冰冷的眼睛沉默凝视着他——\n可怜的猛兽啊，固执的尖牙却从未松懈",
+        "target": "No mooning, no mercy and no longer want\nto hold on to\nin a cell with a confined, vertically blade to cut out the hopes of \n with a cold eye punctuation —\nwith a"
+      },
+      {
+        "stringId": "8453",
+        "resname": "SummoningDeviceTitle",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "TAG_IMBALANCE"
+        ],
+        "source": "<size=94>召<size=80>唤装置</size>",
+        "target": "<size=94>Super<size=80>Walker</size>"
+      },
+      {
+        "stringId": "8485",
+        "resname": "TaskDes_100003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "花费10000金币",
+        "target": "Spend 10,000 gold"
+      },
+      {
+        "stringId": "8571",
+        "resname": "TaskDes_110002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1个伙伴聊天",
+        "target": "Chat with any partner"
+      },
+      {
+        "stringId": "8573",
+        "resname": "TaskDes_110003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意花费10000金币",
+        "target": "Ignore 10,000 gold in any way"
+      },
+      {
+        "stringId": "8593",
+        "resname": "TaskDes_200007",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "通过任意途径赚取3000金币",
+        "target": "Earn 3,000 coins by any way"
+      },
+      {
+        "stringId": "8605",
+        "resname": "TaskDes_200013",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "通过任意途径赚取5000金币",
+        "target": "Earn 5,000 coins by any way"
+      },
+      {
+        "stringId": "8611",
+        "resname": "TaskDes_200016",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "通过任意途径赚取6000金币",
+        "target": "Earn 6,000 coins by any way"
+      },
+      {
+        "stringId": "8617",
+        "resname": "TaskDes_200019",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "通过任意途径赚取7000金币",
+        "target": "Earn 7,000 coins by any way"
+      },
+      {
+        "stringId": "8637",
+        "resname": "TaskDes_200108",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "将1个伙伴突破1次",
+        "target": "Breakthrough 1 partner"
+      },
+      {
+        "stringId": "8669",
+        "resname": "TaskDes_210103",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任1个伙伴聊天",
+        "target": "Chat with any partner"
+      },
+      {
+        "stringId": "8787",
+        "resname": "TaskDes_300003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "花费100000金币",
+        "target": "Spend 1000 gold"
+      },
+      {
+        "stringId": "8791",
+        "resname": "TaskDes_310001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1个伙伴约会",
+        "target": "and any one partner appointment"
+      },
+      {
+        "stringId": "8795",
+        "resname": "TaskDes_310003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意花费50000金币",
+        "target": "Ignore 5000 coins"
+      },
+      {
+        "stringId": "8963",
+        "resname": "TaskTitle_110002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1个伙伴聊天",
+        "target": "Chat with any partner"
+      },
+      {
+        "stringId": "8965",
+        "resname": "TaskTitle_110003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意花费10000金币",
+        "target": "Ignore 10,000 gold in any way"
+      },
+      {
+        "stringId": "9061",
+        "resname": "TaskTitle_210103",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任1个伙伴聊天",
+        "target": "Chat with any partner"
+      },
+      {
+        "stringId": "9183",
+        "resname": "TaskTitle_310001",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1个伙伴约会",
+        "target": "and any one partner appointment"
+      },
+      {
+        "stringId": "9187",
+        "resname": "TaskTitle_310003",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意花费50000金币",
+        "target": "Ignore 5000 coins"
+      },
+      {
+        "stringId": "9443",
+        "resname": "UI.Abyss.Level",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "Lv.{0}",
+        "target": "Lv.{0}"
+      },
+      {
+        "stringId": "9699",
+        "resname": "UI.Achievement.Des.3021",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1名伙伴好感达到3级",
+        "target": "Get to level 3 with any partner"
+      },
+      {
+        "stringId": "9701",
+        "resname": "UI.Achievement.Des.3022",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意5名伙伴好感达到3级",
+        "target": "With any five partners reaching level 3"
+      },
+      {
+        "stringId": "9705",
+        "resname": "UI.Achievement.Des.3024",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1名伙伴好感达到满级",
+        "target": "Have reached the full level with any partner"
+      },
+      {
+        "stringId": "9707",
+        "resname": "UI.Achievement.Des.3025",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意5名伙伴好感达到满级",
+        "target": "Get full with any five partners"
+      },
+      {
+        "stringId": "9711",
+        "resname": "UI.Achievement.Des.3027",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1名伙伴约会",
+        "target": "and any partner appointment"
+      },
+      {
+        "stringId": "9713",
+        "resname": "UI.Achievement.Des.3028",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意5名伙伴约会",
+        "target": "and any five partner appointments"
+      },
+      {
+        "stringId": "9717",
+        "resname": "UI.Achievement.Des.3030",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1名伙伴约会5次",
+        "target": "and any one partner at about 5 times"
+      },
+      {
+        "stringId": "9719",
+        "resname": "UI.Achievement.Des.3031",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "和任意1名伙伴约会10次",
+        "target": "and any one partner approximately 10 times"
+      },
+      {
+        "stringId": "9727",
+        "resname": "UI.Achievement.Des.4035",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意1名伙伴完成1次合作",
+        "target": "One cooperation by any one partner"
+      },
+      {
+        "stringId": "9729",
+        "resname": "UI.Achievement.Des.4036",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意1名伙伴达到满级",
+        "target": "Any partner has reached its full level"
+      },
+      {
+        "stringId": "9731",
+        "resname": "UI.Achievement.Des.4037",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意5名伙伴达到满级",
+        "target": "Any five partners have reached their full rank"
+      },
+      {
+        "stringId": "9735",
+        "resname": "UI.Achievement.Des.4039",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意1名伙伴完成所有能力强化",
+        "target": "Any one partner will complete all capacity enhancements"
+      },
+      {
+        "stringId": "9737",
+        "resname": "UI.Achievement.Des.4040",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意5名伙伴完成所有能力强化",
+        "target": "Any five partners will complete all capacity enhancements"
+      },
+      {
+        "stringId": "9741",
+        "resname": "UI.Achievement.Des.4042",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意1名五星伙伴协同达到满级",
+        "target": "Any five-star partner who collaborates to reach full level"
+      },
+      {
+        "stringId": "9921",
+        "resname": "UI.Battle.Boss.Level",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "Lv.{0}",
+        "target": "Lv.{0}"
+      },
+      {
+        "stringId": "10021",
+        "resname": "UI.BoardViewer.Title",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} · {1}",
+        "target": "{0} · {1}"
+      },
+      {
+        "stringId": "10055",
+        "resname": "UI.CS.Email",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "qa@yomio.cn",
+        "target": "qa@yomio.cn"
+      },
+      {
+        "stringId": "10125",
+        "resname": "UI.Common.CompactK",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0}K",
+        "target": "{0}K"
+      },
+      {
+        "stringId": "10127",
+        "resname": "UI.Common.CompactM",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0}M",
+        "target": "{0}M"
+      },
+      {
+        "stringId": "10875",
+        "resname": "UI.Equip.RateFmt",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0}%",
+        "target": "{0}%"
+      },
+      {
+        "stringId": "10897",
+        "resname": "UI.Equip.Slash",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": " / ",
+        "target": " / "
+      },
+      {
+        "stringId": "10971",
+        "resname": "UI.FavorabilityLevelNumber",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "<size=11>LEVEL</size>{0}",
+        "target": "<size=11>LEVEL</size>{0}"
+      },
+      {
+        "stringId": "11143",
+        "resname": "UI.Friend.HeroCountValue",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0}",
+        "target": "{0}"
+      },
+      {
+        "stringId": "11153",
+        "resname": "UI.Friend.Level",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "Lv.{0}",
+        "target": "Lv.{0}"
+      },
+      {
+        "stringId": "11251",
+        "resname": "UI.Friend.Uid",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "UID {0}",
+        "target": "UID {0}"
+      },
+      {
+        "stringId": "11331",
+        "resname": "UI.Gacha.MultiUp.Guarantee",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每<color=#FBE673>10次</color>联络必出<color=#FBE673>4星</color>或以上失序者",
+        "target": "Every<color=#FBE673>10 times</color>contacts<color=#FBE673>Stars</color>or more disorders"
+      },
+      {
+        "stringId": "11349",
+        "resname": "UI.Gacha.TenTimes",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "联络十次",
+        "target": "Contact 10 times"
+      },
+      {
+        "stringId": "11369",
+        "resname": "UI.GooseGame.ActRules",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "点托盘里的 QQ人放进底槽，凑齐 3 个相同的就会消除；底槽 7 格放满或 8 分钟用完就失败。\n全部消除即可通关，摇一摇手机还能把物品晃开！",
+        "target": "The QQ people in the tray will be removed from the base slot, and 3 identical crays will be eliminated; the slot will be full or 8 minutes running out.\nwill be "
+      },
+      {
+        "stringId": "11397",
+        "resname": "UI.GooseGame.CollectShort",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0}/{1}",
+        "target": "{0}/{1}"
+      },
+      {
+        "stringId": "11543",
+        "resname": "UI.HeroTalent.AttrDes",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} +{1}",
+        "target": "{0} +{1}"
+      },
+      {
+        "stringId": "11633",
+        "resname": "UI.HeroTalent.Trait.1",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "核心能力一",
+        "target": "Core Capacity 1"
+      },
+      {
+        "stringId": "11635",
+        "resname": "UI.HeroTalent.Trait.2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "核心能力二",
+        "target": "Core capacity 2"
+      },
+      {
+        "stringId": "11763",
+        "resname": "UI.HeroWarehouse.SubCard.EmptyHint",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "装配后提升角色属性，五星汐痕解锁专属剧情",
+        "target": "Raise role properties when assembled, 5 star scans unlock exclusive episodes"
+      },
+      {
+        "stringId": "12167",
+        "resname": "UI.LemonKitchen.Goods.DonutClock.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "指针一直停在下午三点。客人耐心 +5%。",
+        "target": "The pointer remains stuck at 3 p.m. Guest patience +5%."
+      },
+      {
+        "stringId": "12171",
+        "resname": "UI.LemonKitchen.Goods.DoubleBeef.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "招牌三明治的豪华版，两片牛肉！",
+        "target": "Bring a luxury version of the Triangular Meat 2 beef!"
+      },
+      {
+        "stringId": "12181",
+        "resname": "UI.LemonKitchen.Goods.Feldspar",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "绛长石 ×20",
+        "target": "Myrik Stone X"
+      },
+      {
+        "stringId": "12655",
+        "resname": "UI.Login.AreaCode",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "+86",
+        "target": "+86"
+      },
+      {
+        "stringId": "12755",
+        "resname": "UI.Login.OneKey",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "本机号码一键登录",
+        "target": "Local number 1 button login"
+      },
+      {
+        "stringId": "12757",
+        "resname": "UI.Login.OneKeyBind",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "本机号码一键绑定",
+        "target": "Local number 1 key bindings"
+      },
+      {
+        "stringId": "12937",
+        "resname": "UI.Mail.CapacityValue",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0}/{1}",
+        "target": "{0}/{1}"
+      },
+      {
+        "stringId": "12967",
+        "resname": "UI.Mail.TimeToday",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "HH:mm",
+        "target": "HH:mm"
+      },
+      {
+        "stringId": "13249",
+        "resname": "UI.PhoneChat.CommPointRecover",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "+1 · {0}",
+        "target": "+1 · {0}"
+      },
+      {
+        "stringId": "13483",
+        "resname": "UI.PhoneChat.GiftDailyLimit2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "PLACEHOLDER_MISMATCH",
+          "DIGIT_MISMATCH"
+        ],
+        "source": "今天已经送了 {0} 次，05:00 后再来",
+        "target": "Today {0} since {0}"
+      },
+      {
+        "stringId": "13749",
+        "resname": "UI.PhoneChat.ItemDiceCost",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每次用 1 个（再摇也是 1 个）· 话题发出去照常扣 1 点通讯点数",
+        "target": "Send 1 point of contact for 1 point each time using 1 (then 1 more wake)"
+      },
+      {
+        "stringId": "13751",
+        "resname": "UI.PhoneChat.ItemDiceDesc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "不知道聊什么？摇一下，{0}会抛出3个话题给你选。其中总有一个，是{0}还记得的事。",
+        "target": "Don't know what to chat? Share,{0}will throw three topics to you. One of these will always be a remembrance of{0}."
+      },
+      {
+        "stringId": "13773",
+        "resname": "UI.PhoneChat.ItemInvitationCost2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每次开演用 1 个 · 共 {0} 幕",
+        "target": "1 of unnamed@@0 of {0}"
+      },
+      {
+        "stringId": "13781",
+        "resname": "UI.PhoneChat.ItemMirrorCost",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每次用 1 个 · 不扣通讯点数",
+        "target": "No number of traffic points per time"
+      },
+      {
+        "stringId": "13809",
+        "resname": "UI.PhoneChat.ItemScheduleCost",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每次用 1 个 · 同时最多约 {0} 件",
+        "target": "Up to about {0} at one time"
+      },
+      {
+        "stringId": "13811",
+        "resname": "UI.PhoneChat.ItemScheduleDesc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "让{0}提几件想和你一起做的事，选一件记进日历。约定时间前后 30 分钟内，在对话或日程里点「去赴约」。",
+        "target": "Let{0}mention a few things you want to do with you and choose a calendar to take them in. Make a couple of minutes in a conversation or calendar."
+      },
+      {
+        "stringId": "13833",
+        "resname": "UI.PhoneChat.ItemWhisperCost",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每次用 1 个 · 不扣通讯点数",
+        "target": "No number of traffic points per time"
+      },
+      {
+        "stringId": "14049",
+        "resname": "UI.PhoneChat.NameSep",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "、",
+        "target": "、"
+      },
+      {
+        "stringId": "14513",
+        "resname": "UI.PhoneChat.StateLabel",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} · {1}",
+        "target": "{0} · {1}"
+      },
+      {
+        "stringId": "14673",
+        "resname": "UI.PhoneChat.SubCardTopic.400601.2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "就练三分钟",
+        "target": "Snap 3 Clock"
+      },
+      {
+        "stringId": "14805",
+        "resname": "UI.PhoneChat.TheaterNote",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "共 4 幕，每幕演完选接下来怎么做",
+        "target": "4 out of 4, each play is checked to do"
+      },
+      {
+        "stringId": "14811",
+        "resname": "UI.PhoneChat.TheaterNoteFree",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "共 4 幕，每幕演完选接下来怎么做 · 这次是 TA 约你，不花邀约函",
+        "target": "In 4 of the 4 screens how each of them is done next, · It's a TA to make you, not to ask for a message"
+      },
+      {
+        "stringId": "15093",
+        "resname": "UI.SDeck.AiName",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "AI · {0}",
+        "target": "AI · {0}"
+      },
+      {
+        "stringId": "15157",
+        "resname": "UI.SDeck.Beats.Piece",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "—",
+        "target": "—"
+      },
+      {
+        "stringId": "15525",
+        "resname": "UI.SDeck.Desc.Crab",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "终结者，生命 1000；普攻每 2 秒 200 伤害；每 12 秒「硫磺天火」烧周围 3×3 的船员，可能眩晕。开局 45 秒后才能派。",
+        "target": "Terminator, HP 1000;Plug every 2 seconds to 200; creep up around 3 x 3 x 3 per 12 seconds for every 12 seconds \"Sulphur flames\" and may be stunted. It will only"
+      },
+      {
+        "stringId": "15527",
+        "resname": "UI.SDeck.Desc.Cutterfish",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "快速接近、骚扰：生命 150，离船员 2 格就停下远程攻击；全程匀速（1.5 秒 1 格）。",
+        "target": "Rapid access, harassment：HP 150, pauses a remote attack away from the crew; full absorption speed (1.5 seconds to 1 character)."
+      },
+      {
+        "stringId": "15533",
+        "resname": "UI.SDeck.Desc.Fireman",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "体型巨大、走得很慢，重锤每 3 秒砸 200。第一次掉到半血时，把背上的垃圾桶怪扔到前方 3 格。只能走传送门，开局 90 秒后才能派。",
+        "target": "The body is large, slowly walking and hammering every 3 seconds. When dropped to half blood for the first time, throw the trash on the back into the front 3. Yo"
+      },
+      {
+        "stringId": "15535",
+        "resname": "UI.SDeck.Desc.Flamethrower",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "戴头盔的喷火兵：生命 200。离船员 3 格就停下，每 0.3 秒喷火烧前方 3 格内的全部船员（每次 10）。",
+        "target": "Spray with helmets：HP 200. Stop away from the crew, slicing all crews in 3 cells every 0.3 seconds (each)."
+      },
+      {
+        "stringId": "15539",
+        "resname": "UI.SDeck.Desc.Igna",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "任意一行有敌人就每 1.5 秒发 2 发追踪魔法子弹（每发 10），自动锁定最近的敌人、能打到别的行；目标死了就改打离子弹最近的敌人。骇影喵会按一半反弹。",
+        "target": "Each row of enemies tracks magic bullets every 1.5 seconds (every 10) and automatically locks the nearest enemy; the target kills and changes the nearest enemy."
+      },
+      {
+        "stringId": "15547",
+        "resname": "UI.SDeck.Desc.Liufeng",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "船上最硬的高墙（生命 600）。跳跃、突刺类的怪越不过他：暗男爵突刺被挡下，狗鱼飞扑落在他面前、不再跳。小被动「火拳」：每 2 秒给贴脸的敌人一拳 20。",
+        "target": "The hardest high wall on the ship (health 600). Leaps, spikes more than his：Dark Baron has been stopped and the dog fish landed in front of him and does not jum"
+      },
+      {
+        "stringId": "15555",
+        "resname": "UI.SDeck.Desc.Opray4",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每 {0} 秒对面前 3×3（前方 3 格 × 本行和上下各一行）内所有敌人造成 {1} 伤害并减速 {2}%，持续 {3} 秒；面前没有敌人就不出手。",
+        "target": "Every {0} seconds deals {1} damage and decelerates {2}% for {3} seconds; no enemy can get in hand without an enemy."
+      },
+      {
+        "stringId": "15557",
+        "resname": "UI.SDeck.Desc.Piece",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "不攻击。放下 10 秒后开始，每 9 秒产出 55 舰能（终极时刻每次 110）。开局第 1 分钟里卡牌冷却只要 5 秒。",
+        "target": "Don't attack. Start after 10 seconds, every 9 seconds at 55 ships (110 for every last minute). Cooling cards in the first minute of the start is only 5 seconds."
+      },
+      {
+        "stringId": "15573",
+        "resname": "UI.SDeck.Desc.Serval",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "放下 8 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 1.5 格内所有敌人各 600，然后现身变成普通近战。",
+        "target": "Drop down 8 seconds to sleep (semi-transparent, unstopped, unchecked, infinite). The first enemy to enter this block triggers sprints：around 1.5 spaces for all "
+      },
+      {
+        "stringId": "15581",
+        "resname": "UI.SDeck.Desc.Trashcan",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "火焰人扔出来的小怪：走到船员面前 2 秒后爆炸，3×3 船员各 60；被打死也会原地爆炸。",
+        "target": "：of the firefighters dropped out of the flames exploded, 3 x 3 crew members in 2 seconds; they also explode in their place of origin."
+      },
+      {
+        "stringId": "15801",
+        "resname": "UI.SDeck.GoalAtk",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "让任意 1 只怪物走上扶梯",
+        "target": "Let any monsters go to the ladder"
+      },
+      {
+        "stringId": "15997",
+        "resname": "UI.SDeck.Phase2Toast",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "第 2 分钟起 · 灾祸能量 +50/次",
+        "target": "Every second minute - Power from Disasters +50/times"
+      },
+      {
+        "stringId": "16055",
+        "resname": "UI.SDeck.Reward.FirstWin",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每日首胜：赤晶×100、贝里×20000、馆藏档案·一级×3",
+        "target": "Daily first wins：brest x 100, Berry x 20000, Archives level 1 x 3"
+      },
+      {
+        "stringId": "16073",
+        "resname": "UI.SDeck.RewardMore",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "+{0}",
+        "target": "+{0}"
+      },
+      {
+        "stringId": "16405",
+        "resname": "UI.ShipCabin.Crew.GroupCount",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} · {1}",
+        "target": "{0} · {1}"
+      },
+      {
+        "stringId": "16413",
+        "resname": "UI.ShipCabin.Crew.Status",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} · {1}",
+        "target": "{0} · {1}"
+      },
+      {
+        "stringId": "16461",
+        "resname": "UI.ShipCabin.LineFallback",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "……",
+        "target": "……"
+      },
+      {
+        "stringId": "16515",
+        "resname": "UI.ShipCabin.StateLabel",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} · {1}",
+        "target": "{0} · {1}"
+      },
+      {
+        "stringId": "16531",
+        "resname": "UI.ShipCabin.Zz",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "Zz {0}",
+        "target": "Zz {0}"
+      },
+      {
+        "stringId": "16653",
+        "resname": "UI.SubCardGrowth.BreakTierTitle",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} · {1}",
+        "target": "{0} · {1}"
+      },
+      {
+        "stringId": "16941",
+        "resname": "UI.TDGame.CrewTitleAndoni",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "百宝成真",
+        "target": "100 True"
+      },
+      {
+        "stringId": "16951",
+        "resname": "UI.TDGame.DescAndoni",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "百宝成真：伤害很低，打中有 25% / 30% / 35% 概率偷 2 / 3 / 4 金币（每只怪最多被偷 3 次）；Lv2 起他打倒的怪金币 ×1.5；Lv3 每波结束送「番薯」+20 金。每关最多 2 座",
+        "target": "Bypal：damage is low, 25 % / 30% / 35% probability of the chunk 2 / 3 / 4 coins (up to 3 times per strangle); Lv2 times his knocked down coins x 1.5; Lv3 ends wi"
+      },
+      {
+        "stringId": "16959",
+        "resname": "UI.TDGame.DescMikololo",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "周围减速 50%，离开后再减速 1 秒；能让隐身怪现形",
+        "target": "A 50% deceleration around it, then a second deceleration after leaving"
+      },
+      {
+        "stringId": "16973",
+        "resname": "UI.TDGame.DescZero2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "单体中伤，2 秒一轮二技能三连击（三箭均匀分布）",
+        "target": "One, 2-second round of Skills3 (evenly distributed in the three arrows)"
+      },
+      {
+        "stringId": "16981",
+        "resname": "UI.TDGame.DossierNo",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "PLACEHOLDER_MISMATCH",
+          "DIGIT_MISMATCH"
+        ],
+        "source": "远征档案 · No.{0:00}",
+        "target": "Distinction Archives No."
+      },
+      {
+        "stringId": "17025",
+        "resname": "UI.TDGame.EndLineupInfo",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "PLACEHOLDER_MISMATCH"
+        ],
+        "source": "第 {0} 名 · 坚持到第 {1} 波 · 用时 {2:00}:{3:00} · {4:MM-dd HH:mm}",
+        "target": "{0} · insist on {1} wap in {2:00}:{3:00} {4:MM-dd H:mm}"
+      },
+      {
+        "stringId": "17079",
+        "resname": "UI.TDGame.EndRankTotal",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "共 {0} 人上榜 · 只记每人最好成绩",
+        "target": "Top unnamed@@0 of {0} people · Remember only the best each"
+      },
+      {
+        "stringId": "17089",
+        "resname": "UI.TDGame.EndResetIn",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "PLACEHOLDER_MISMATCH",
+          "DIGIT_MISMATCH"
+        ],
+        "source": "今日次数已用完 · {0:00}:{1:00}:{2:00} 后刷新",
+        "target": "Number of times you have used for today to refresh"
+      },
+      {
+        "stringId": "17097",
+        "resname": "UI.TDGame.EndRules",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "· 怪物一波比一波强，撑得越久名次越高\\n· 固定 4 轮潜能突破：1 基础 2 进阶 1 究极（顺序随机）\\n· 第 11 波第四条路崩开；第 15 波起每 10 波一个 BOSS",
+        "target": "• A wave of monsters with a wave, the longer, the higher\\n· fixed 4 rounds of potential to break through the：foundation 2 progression 1 pole (random)\\n· Wave 11"
+      },
+      {
+        "stringId": "17119",
+        "resname": "UI.TDGame.EndTip",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "喵！这里是无尽远征——敌人一波比一波强，没有尽头！开局和第 4、8、12 波各选一次潜能突破；第 11 波右边的第四条路会被冲开，提前布防！坚持的波数越多，排行榜名次越高喵！",
+        "target": "Momo! Here is an infinite expedition – the enemy is a wave, not the first wave! Beginnings and waves 4, 8, and 12 each choose a potential break-up; the fourth p"
+      },
+      {
+        "stringId": "17145",
+        "resname": "UI.TDGame.FactoryPhase2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "二阶段 · 保镖肉盾",
+        "target": "Stage 2 bodyguard shield"
+      },
+      {
+        "stringId": "17177",
+        "resname": "UI.TDGame.FrostPhase2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "二阶段 · 吞食",
+        "target": "Stage 2"
+      },
+      {
+        "stringId": "17219",
+        "resname": "UI.TDGame.Guide10",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "嫌太慢就点这里开 2 倍速，右边是暂停。",
+        "target": "It’s too slow to get two times the speed, and the right is paused."
+      },
+      {
+        "stringId": "17259",
+        "resname": "UI.TDGame.Hex.AndoniJackpot.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "安多尼每轮飞刀 3 把 → 5 把；「重金」额外金币 ×2",
+        "target": "Andini Hold 3 Knife 3 HM 5 Gw; \"Heavy\" extra gold x 2"
+      },
+      {
+        "stringId": "17261",
+        "resname": "UI.TDGame.Hex.AndoniJackpot.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "安多尼每轮飞刀 3 把 → 7 把；「重金」额外金币 ×2",
+        "target": "Andini Hold 3 Knife 3 HM 7 GW; \"Heavy\" Extra Gold X 2"
+      },
+      {
+        "stringId": "17283",
+        "resname": "UI.TDGame.Hex.BeltReverse.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "传送带反转间隔 30 → 15 秒、持续 6 → 9 秒；反转时传送带上的敌人每秒受到最大生命 4% 的伤害",
+        "target": "Shift belt reverse interval for 30 -> 15 seconds for 6 seconds and the enemy on the transfer belt receive maximum health 4% of the damage per second"
+      },
+      {
+        "stringId": "17285",
+        "resname": "UI.TDGame.Hex.BeltReverse.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "传送带反转间隔 30 → 15 秒、持续 6 → 9 秒；反转时传送带上的敌人每秒受到最大生命 4% 的伤害",
+        "target": "Shift belt reverse interval for 30 -> 15 seconds for 6 seconds and the enemy on the transfer belt receive maximum health 4% of the damage per second"
+      },
+      {
+        "stringId": "17343",
+        "resname": "UI.TDGame.Hex.Compound.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每持有 10 金币，所有金币收益 +0.5%（持有 500 金 = 收益 +25%）",
+        "target": "All coins +0.5% (hold 500 gold = revenue +25%)"
+      },
+      {
+        "stringId": "17345",
+        "resname": "UI.TDGame.Hex.Compound.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每持有 10 金币，所有金币收益 +0.5%（持有 500 金 = 收益 +25%）",
+        "target": "All coins +0.5% (hold 500 gold = revenue +25%)"
+      },
+      {
+        "stringId": "17355",
+        "resname": "UI.TDGame.Hex.Crossfire.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每个相邻（周围 8 格）的船员让自己攻速 +8%（最多 +32%）",
+        "target": "+8% (max +32%) for each nearby crew member"
+      },
+      {
+        "stringId": "17357",
+        "resname": "UI.TDGame.Hex.Crossfire.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每个相邻（周围 8 格）的船员让自己攻速 +10%（最多 +40%）",
+        "target": "+10% (max +40%) for each nearby crew member"
+      },
+      {
+        "stringId": "17367",
+        "resname": "UI.TDGame.Hex.DigOut.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "第四条路崩开时，在第 4 路旁的塔位上免费造 2 座 Lv1 随机船员（从上阵船员里随机）；路已经开了就立刻造",
+        "target": "When the fourth road crashed, the free Lv1 Random crew on the tower next to Road.4 The road has been opened"
+      },
+      {
+        "stringId": "17511",
+        "resname": "UI.TDGame.Hex.LevelOne",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "一级就是满级",
+        "target": "Level 1 is full"
+      },
+      {
+        "stringId": "17531",
+        "resname": "UI.TDGame.Hex.LoneWolf.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "只要身边没有相邻船员（上下左右和斜角共 8 格内没有其他船员），伤害 +30%",
+        "target": "+30% damage as long as there are no nearby crews (no other crews in 8 squares up and down and down in 8 squares),"
+      },
+      {
+        "stringId": "17543",
+        "resname": "UI.TDGame.Hex.MikoFreeze.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "米可洛洛减速区内的敌人每秒叠 1 层寒意，叠满 3 层冻住 2 秒（之后 2 秒内不会再被冻）",
+        "target": "Enemies in the Michoolo decelerate zone are cold, trash 3 layers of frozen for 2 seconds (after 2 seconds will not be frozen again)"
+      },
+      {
+        "stringId": "17547",
+        "resname": "UI.TDGame.Hex.Minefield.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每波开始，在每条路线上随机埋 2 颗地雷，敌人踩到爆炸（1.2 格内 220 + 波数 × 30 伤害）",
+        "target": "Randomize 2 mines per wave and place them randomly on each route. Enemy stops an explosion (220 + waves x 30 harm)"
+      },
+      {
+        "stringId": "17553",
+        "resname": "UI.TDGame.Hex.MoneyPower.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每持有 1 金币，船员伤害 +0.1%（持有 500 金 = +50%），最高 +200%",
+        "target": "+0.1% damage per gold holder, crew damage (holding 500 gold = +50%), up to +200%"
+      },
+      {
+        "stringId": "17555",
+        "resname": "UI.TDGame.Hex.MoneyPower.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每持有 1 金币，船员伤害 +0.1%（持有 500 金 = +50%），最高 +200%",
+        "target": "+0.1% damage per gold holder, crew damage (holding 500 gold = +50%), up to +200%"
+      },
+      {
+        "stringId": "17577",
+        "resname": "UI.TDGame.Hex.Pierce.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "单体攻击有 30% 概率穿透，额外命中目标身后最近的 1 个敌人（60% 伤害）",
+        "target": "One-Body attacks have 30% chance to penetrate, extra hit the last enemy (60% harm)"
+      },
+      {
+        "stringId": "17579",
+        "resname": "UI.TDGame.Hex.Pierce.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "单体攻击有 50% 概率穿透，额外命中目标身后最近的 1 个敌人（80% 伤害）",
+        "target": "One-Body attacks have a 50% probability of penetrating the last enemy after hitting an extra target (80% injury)"
+      },
+      {
+        "stringId": "17663",
+        "resname": "UI.TDGame.Hex.Veteran.Desc",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每座船员每击败 1 只敌人，自身伤害 +1%（每座最多 +50%）",
+        "target": "+1% of damage per crewman (up to +50% per sea)"
+      },
+      {
+        "stringId": "17665",
+        "resname": "UI.TDGame.Hex.Veteran.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每座船员每击败 1 只敌人，自身伤害 +1%（每座最多 +50%）",
+        "target": "+1% of damage per crewman (up to +50% per sea)"
+      },
+      {
+        "stringId": "17673",
+        "resname": "UI.TDGame.Hex.ZeroFive",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "破晓五连",
+        "target": "Discover 5 Baileys"
+      },
+      {
+        "stringId": "17683",
+        "resname": "UI.TDGame.Hex.ZeroJudgement.Desc2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "零每第 4 次出手改为「破晓审判」：射程 1.5 倍范围内所有敌人头上落下光箭（最多 12 道），每道 = 普通一箭伤害 × 4",
+        "target": "Zero for every fourth appearance to \"dash trial\"：with 1.5 times the range of all enemies falling down the arrow (up to 12 tracks), each channel = 1 arrow damage"
+      },
+      {
+        "stringId": "17843",
+        "resname": "UI.TDGame.IntroBody2_2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "每 40 秒一场暴风雪（提前 2 秒预警），持续 6 秒：随机冰封 1~3 座船员（第 3 波起，越往后越多）、全体船员射程 −0.5。别把船员全挤在一起。",
+        "target": "A snowstorm for every 40 seconds (warning for 2 seconds), lasting 6 seconds：a random ice of 1-3 crew members (waves and more forward), all-crew range - 0.5. Don"
+      },
+      {
+        "stringId": "17845",
+        "resname": "UI.TDGame.IntroBody2_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "① 触须缠绕：缠住身边 2 名船员 4 秒（不能攻击），还会召唤冰鳍小鱼；② < 75% 吞食：吃掉身边的小怪，每只回 4% 血、体型变大——先清掉它身边的小鱼；③ ≤ 50% 冰下潜游：钻进冰下 4 秒打不到，在前方破冰突袭、冻住附近船员；④ ≤ 20% 深海寒潮：10 秒暴风雪 + 缠住 3 名船员 + 冰面滑行冲",
+        "target": "1 touches：entangled around 2 crews for 4 seconds (unable to attack) and summons ice fins small fish;2 < 75% swallow food：to eat a whirly each back 4% of blood a"
+      },
+      {
+        "stringId": "17853",
+        "resname": "UI.TDGame.IntroBody3_3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "① 叫小弟（打手 / 跑腿 / 保镖），手杖枪打晕等级最高的船员 2.5 秒；② < 75% 保镖肉盾：保镖活着时 BOSS 受到的伤害 −60%，还会撒钱收买小弟（移动 +35%）；③ ≤ 50% 雪茄炸弹：炸开闸门 30 秒、震晕附近船员；④ ≤ 20% 坐上老爷车：全速生产线（传送带锁定正转）+ 冲锋 ×1.5。",
+        "target": "1 The younger brother (hand/run/bodyguard), the staff gun hit the highest-ranking crew. 2 < 75% bodyguard shield：bodyguard damage to BOSS when the bodyguard is "
+      },
+      {
+        "stringId": "18049",
+        "resname": "UI.TDGame.ModeLocked",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "通关第五关后解锁该模式",
+        "target": "Unlock this mode after turning off 5"
+      },
+      {
+        "stringId": "18141",
+        "resname": "UI.TDGame.ResetContent",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "清空所有关卡的星级记录（第 2 关起会重新上锁），确定吗？",
+        "target": "Clear all levels' star records (relock from the second puzzle), are you sure?"
+      },
+      {
+        "stringId": "18151",
+        "resname": "UI.TDGame.ResultLevel2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} · {1}",
+        "target": "{0} · {1}"
+      },
+      {
+        "stringId": "18229",
+        "resname": "UI.TDGame.Stage1",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "一阶段",
+        "target": "Stage 1"
+      },
+      {
+        "stringId": "18231",
+        "resname": "UI.TDGame.Stage2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "二阶段",
+        "target": "Stage 2"
+      },
+      {
+        "stringId": "18239",
+        "resname": "UI.TDGame.StarCond2",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "领航者剩余血量 ≥10",
+        "target": "MASS OF PLAYERS OF PLAYERS"
+      },
+      {
+        "stringId": "18241",
+        "resname": "UI.TDGame.StarCond3",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "领航者剩余血量 ≥18",
+        "target": "Remaining Haemorrhage of pilots"
+      },
+      {
+        "stringId": "18287",
+        "resname": "UI.TDGame.TeamStatsLaimont",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "不攻击（辅助）\n光环：周围塔攻击间隔 -15% / -20% / -25%\n光环半径 {0} 格；解冻 每 6 / 4 / 4 秒\n建造 {1} 金币（升级 +{2} / +{3}）",
+        "target": "Do not attack (access)\nRing：Percent / -20% / -25%\nRing {0} ; Freeze every 6 / 4 seconds\nBuilding {1} coins (Upgrade +{2} / +{3})"
+      },
+      {
+        "stringId": "18317",
+        "resname": "UI.TDGame.TowerInfo",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "SOURCE_ECHO"
+        ],
+        "source": "{0} Lv{1}",
+        "target": "{0} Lv{1}"
+      },
+      {
+        "stringId": "18569",
+        "resname": "UseableDes.110002",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "不知道聊什么？摇一下，自动生成3个话题。",
+        "target": "Don't know what to chat? Share, generate three topics automatically."
+      },
+      {
+        "stringId": "19101",
+        "resname": "VoiceDes.400411",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "冬练三九，夏练三伏，师父说过，习武之人就是要能吃苦……小时候我还以为是指要能吃苦的东西，硬吃了一整盘苦瓜，把眼泪都吃出来了，还以为自己不是练武的料，结果哭得更狠了哈哈。",
+        "target": "Winter 3 and 9 summers, as the master said by his father, the use of martial law is to eat the whims of……an hour I thought to mean what to eat, eating a hard pu"
+      },
+      {
+        "stringId": "19199",
+        "resname": "VoiceDes.400612",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "好像只要我一倒霉，身边的人就会遇到好事……比如我摔了一跤，你就能捡到五维币，那如果……我一跤摔进地狱里呢？真让人好奇。",
+        "target": "It looks like just as if I died, people around me will meet good good good luck……like I fell wrestling, and you'll be able to collect 5 VCs, if……I wrestle into "
+      },
+      {
+        "stringId": "19231",
+        "resname": "VoiceDes.500104",
+        "file": "/StringCn_zh-Hans.textmap.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "睡不着吗？那就靠在我身上，我们一起数星星吧，要是中途睡着了，我会负责背你回房间的。来，一颗，两颗，呼……三、三颗……",
+        "target": "Sleep? That's my way to sleep? We're on a few stars. If I sleep in the middle way, I will go back to your room. Come, one, two, ping……three, 3pan……"
+      },
+      {
+        "stringId": "20803",
+        "resname": "0.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "皮皮：产能，不攻击。放下 SkillFirstMs 后首产，之后每 SkillCdMs 产出 P1（终极时刻 ×2）。开局后 P7 秒内卡牌冷却 P6 毫秒（按对局时间），之后 CdMs。第八批平衡：防守方发育放慢，每次产出 55→50",
+        "target": "Pick：capacity, don't attack. Drop SillFirsts, then every SkillCdMs output P1 (ultimate timex2). After P7 seconds of inner card colliding P6 milliseconds (pairin"
+      },
+      {
+        "stringId": "20943",
+        "resname": "2.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "零：射手。每 AtkMs 射一发子弹（P1=飞行速度 千分之一格/秒），撞上本行第一只怪造成 Atk。可单独升级：P2=升 2 级花费、P3=升 3 级花费，2 级每次射 P4 发、3 级 P5 发。第八批平衡：每发 12→11（自由选卡里零太必带）",
+        "target": "Zero：Shooter. Every AtkMs shoot a bullet (P1=1cpm/s flight speed), knocking on the first strings of this row dealing with Atk. Upgrade：P2=2 litter, P3=litter, 2"
+      },
+      {
+        "stringId": "21013",
+        "resname": "3.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "弹痕：近战。每 AtkMs 对前方 Range 内一名敌人造成 Atk。v0.7 追加被动「破反弹」：砍骇影喵（会反弹飞行道具的怪）造成 P1% 伤害（克制骇影喵）。11-26 用户定：攻击间隔 0.45→0.3 秒、生命 250→300（2 格群攻照旧）。平衡定（sdeck-ricochet，困难 AI 矩阵每格 4",
+        "target": "Scratch：Melee Warfare. Attack every AtkMs deals Atks to an enemy in the front Range of Range. v0.7 append the passive \"Brackete\"：hit Momo (the monster that repu"
+      },
+      {
+        "stringId": "21083",
+        "resname": "4.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "奥普雷：近身音波（11-19 第四批用户新定位）。她面前的 3×3（本行和上下各 1 行 × 她所在格往敌方方向的第 1–3 格 = Range 千分之一格；不含本格和身后）里有敌人才出手，每 SkillCdMs 一次：区域内所有敌人 P2 伤害 + 减速 P4%（持续 P3 毫秒；不再感电 +2）。出伤对齐主线普攻：",
+        "target": "Aupré：close to sound wavelength (11-19 fourth class of users). The 3 x 3 in front of her (this row and 1 row below and down of each row by which she is in the d"
+      },
+      {
+        "stringId": "21293",
+        "resname": "7.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "蝎：毒瓶。每 SkillCdMs 投向射程 Range 内最近的敌人（飞行 HitMs），目标 P1 伤害、周围 1 格其他敌人 P2。11-24 sdeck-scorpion「强力投手」（用户：蝎没体现出强力投手的感觉）：溅射改成上下 1 行 × 横向 P3 千分之一格（0 = 老规则 1000）；落点留毒雾 P4 ",
+        "target": "Scorpion：Points. Every SkillCdMs dropped to the nearest enemy in Range (Flight HitMs), Heading P1 Damage, around 1 other enemy P2. 11-24 sdeck-scorpinion \"Power"
+      },
+      {
+        "stringId": "21573",
+        "resname": "11.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "凶爪水母：快速接近、骚扰。2 格远程法术；全程匀速，走 1 格 MoveMs（v0.6 去掉「本行前方没有船员时提速」，P1 不用）。第八批平衡：缓冲区远程打不到后，水母站在第 9 列 2 格射程正好打到第 7 列，花费 125→225",
+        "target": "Cavalry：is fast approaching and harassed. 2 Grid Range;Absorption speed and move to 1 G MoveMs (v0.6 remove 'No crew speed in front of this line',P1 no). When t"
+      },
+      {
+        "stringId": "21643",
+        "resname": "12.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "骇影喵：近战（主线爪击）。不吃飞行道具（零的子弹、蝎的毒瓶），按 P1% 伤害原路反弹给本行第一个船员（毒瓶溅射同样 P1%）。第八批：用户定生命 150→200（近战 60 不变）",
+        "target": "The horror of Melee：(main claw). Don't eat flight items (zero bullets, scorpion bottles) and press P1% to hit the first crewman of the Bank (toxic bottles slash"
+      },
+      {
+        "stringId": "21783",
+        "resname": "14.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "暗男爵：突刺越过第一个船员（11-21 第八批用户定：除了流烽，挡路的是谁都能飞跃过去；落点有人接着越过，碰到流烽落在他面前）。P1=突刺伤害（冷却=技能冷却）；突刺前走 1 格 P2 毫秒，突刺后恢复 MoveMs（第八批用户要「移速变快」：P2 2500→2200、MoveMs 3400→3000，推荐值，#22 ",
+        "target": "Duke：Swift through the first creator (first batch of 11-21 users：apart from fluids, who can jump over the road; point of landing somebody else goes over and tou"
+      },
+      {
+        "stringId": "22133",
+        "resname": "19.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "瑟瓦尔：伏击。放下 P1 毫秒后潜伏（不挡路、选不中、范围打不到；赤潮风波里 SdModeRule.ServalCloak=1 时灾祸完全看不见）；第一个走进他这一格的地面敌人触发闪身背刺：以他为中心半径 P3 千分之一格内所有敌人各 P2，然后现身当普通近战（Atk / AtkMs / 前方 Range）。11-19",
+        "target": "Sovar：ambush. SdModeRule, drops P1 ms down (no stop, no selection, no size; SdModeRule. ervalCloak=1 time scourge is totally invisible); An enemy on the ground "
+      },
+      {
+        "stringId": "22343",
+        "resname": "22.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "伊格那：猫尾草。任意一行有敌人就每 AtkMs 起手一次，起手 HitMs 后（11-19 对齐主线普攻动作的出手点：2.117 秒的 atk 按攻击间隔加速播，第 1.067 秒出手 → 0.733 秒）发 P1 发魔法子弹（每发 Atk 法术），自动锁定离她最近的敌人、能打别的行；子弹速度 P2 千分之一格/秒，目",
+        "target": "Igna：Cat tail. Hit Ms after every AtkMs have an enemy. Hit Ms after HitMs (11-19 Swipe from：2.117 seconds to Zix's main line general offensive accelerates at at"
+      },
+      {
+        "stringId": "22413",
+        "resname": "23.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AXE：开场重拍（v0.7 追加：骇影喵的第二个克星，和弹痕二选一）。近战，每 AtkMs 对前方 Range 内一名敌人 Atk；重拍每 SkillCdMs 充好一次（放下时就是充好的），充好后的下一刀造成 P1（骇影喵 150 血一刀倒下）。第八批：骇影喵生命 150→200，重拍 150→200 保持一刀秒杀（主",
+        "target": "AXE：Introductory Rebeats (v0.7 append：to the second quette of Momo, and bullet 2 selected). Melee wars, every AtkMs hit an enemy in the front Range and repack e"
+      },
+      {
+        "stringId": "22483",
+        "resname": "24.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "黑刀（v0.7 用户定：先不做，InPool=0 下架；逻辑保留）：管道潜行。出场 P1 毫秒后钻进管道（打不到、挡不住、推车撞不到），每 P2 毫秒走 1 格，到本行第 P3+1 列冒出（P4 毫秒，可被打），转身往右砍第一个船员的后背，首刀 ×P5/100；右边没有船员就回头往扶梯走",
+        "target": "Blackblade (v0.7 user's：first not do,InPool=0 offline; logical reservation)：pipe sneak. Drill P1 second after dropping out in P1 milliseconds to P3 +1 (P4 mills"
+      },
+      {
+        "stringId": "22623",
+        "resname": "26.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "火焰人：巨人。重锤每 AtkMs 砸 Atk；第一次掉到半血时把垃圾桶怪（P1=单位 ID）扔到前方 P2 千分之一格（最远到第 P4+1 列），落地砸那一格的船员 P3。只能走传送门。11-23 v9 用户定：重锤伤害 200→500（不动）；平衡补偿：攻击间隔 3→5 秒（重装推进那一列 47.9→45.7，单格都",
+        "target": "The fireman：giant. Restores every AtkMs smelting Atk; throws the trash (P1=unit ID) at the top of P2 ppm (up to P4+1 columns) and knocks that crew P3. Can only "
+      },
+      {
+        "stringId": "22763",
+        "resname": "28.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "黑帮老大：抛射。走到开火线（P4 = 第几列的格子中心，1 起；11-21 第八批用户定「站在缓冲区里就能开炮」→ 10 = 从传送门出来踩到的第一格；0 = 老规则进防守区才开火）、本行有船员就停下，每 AtkMs 单发抛射越过前排，砸本行最靠扶梯的船员 Atk；打萨卡多屏障 P1（场上同时有 P3 个及以上黑帮老大",
+        "target": "Bad：shooting. Walking to open fire lines (P4 = Grid Center in column 1, 11-21 Gun can be opened in the buffer zone10 = first block to be stepped on from the out"
+      },
+      {
+        "stringId": "23113",
+        "resname": "33.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "米可洛洛「魅惑菇」（v9，用户 Q163）：本行前方 Range 内（含正对面）出现能被魅惑的怪（11-23 用户改「除了赤焰蟹和火焰人其他都可以魅惑」：只有赤焰蟹、火焰人写死免疫，P1 改 0 = 不限最大生命，P1 > 0 时另外限最大生命 ≤ P1；被魅惑的魔盾骑士屏障保留；空中 / 地下 / 传送门里 / 赤潮",
+        "target": "Michoollo Charismroom (v9, user Q163)：The charismatic curse in front of the front of Range containing the face (11-23 users can glamorize apart from the red cra"
+      },
+      {
+        "stringId": "23183",
+        "resname": "34.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "萝卜「岩壳」（v9 反弹道，形象 = 主线怪物 Runppini；11-23 用户改需求：全息屏障挡 3 排、弹道伤害 -80%、生命 400、移速中等、攻击低、近战伤害正常）：身边撑一块全息屏障（本行和上下各 P2 行 × 以它为中心左右各 P3 千分之一格，跟着它走），屏障里的怪（含自己）受到的弹道伤害（零的子弹、",
+        "target": "Carrot Crash (v9 Anti-ballistic image = main monster Runppini;11-23 Users changing demand for：fully-interest-bearing barrier 3 platforms, ballistic injury -80%,"
+      },
+      {
+        "stringId": "23323",
+        "resname": "36.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "科维耶洛「杂耍炸球」（v9 投掷群伤）：11-23 用户改定「范围变大、每次伤害较少，依然每轮投掷 3 次；人多的时候投向不同的敌人，敌人少的时候 3 颗砸同一个范围」。每 AtkMs 一轮，一轮扔 P2 颗、相隔 P3 毫秒，每颗越过前排、HitMs 后落地；候选 = 前方 Range 以内、上下 P6 行以内防守方",
+        "target": "Cobielo Broken Bomb (v9 throws wounds)：11-23 users changed the scope to be larger, less damage per round and still threw 3 times per round; more people dropped "
+      },
+      {
+        "stringId": "23463",
+        "resname": "38.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "PLACEHOLDER_MISMATCH",
+          "DIGIT_MISMATCH"
+        ],
+        "source": "小毛球（v9 分裂系，形象 = 迁移怪 Fluffybead）：近战小怪。被打倒时裂成 P2 只 P1（中毛球）；第 1 只留在本行，P3 = 1 时第 2 只跳到隔壁行（上下按自己的编号单双交替；在最上 / 最下一行要往外跳就留在本行、往后错开半格；P3 = 2 时贴边也往里跳；P3 = 0 都留本行）；第 3 只（",
+        "target": "Mautoball (v9 splitters, image = migration giant Fluffybead)：melee bizze. Fluffybead. Breaks up to P2 P1 when knocked down; leave 1 only on this line, P3 = 1 ju"
+      },
+      {
+        "stringId": "23533",
+        "resname": "39.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "中毛球（v9）：不是卡牌，小毛球裂出来的。被打倒再裂成 P2 只 P1（微毛球），规则同小毛球。v9 平衡：生命 80→100、子体数 2→3；巨毛球改成冰火球后单局单位峰值到 132（> 130），这一层子体数退回 2（1→3→6）、生命补到 110。v9 汇总平衡：1→2→4 后生命 110→160",
+        "target": "The middle wool (v9)：is not a card and the small wool crack. Fracted into P2 only P1 (microwool), rules with the small wool. v9 Balance：HP 000 , number of molec"
+      },
+      {
+        "stringId": "23813",
+        "resname": "43.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "赤红试剂（进攻方道具卡，不是单位：没有生命、不占格子、打不到）：扔到任意一格（第 1–10 列都行），一瓶红色试剂从天而降，P5 毫秒后砸地破裂、展开圆形法阵，持续 P1 毫秒（用户定 10 秒）后消失。法阵圆心 = 那一格中心、半径 P2 千分之一格（名义 3×3，判定以实际圆为准）；怪的碰撞圆（半径 P6）和法阵相",
+        "target": "Red reagents (attack proxies card, not unit：has no life, no squares, no squares and no beats)：is thrown into any single grid (line 1–10 columns), a red reagent "
+      },
+      {
+        "stringId": "23883",
+        "resname": "44.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "咏昼「分针魔法球」（11-24 用户要，类似 PvZ 玉米加农炮；重型大炮后排）：不普攻。放下后蓄力 SkillFirstMs 毫秒（0 = 放下就满），满能量时全身紫光；玩家点咏昼进入瞄准、点战场任意位置发射一颗紫色魔法球，高抛物线飞 HitMs 毫秒后在落点爆炸，落点不吸附格子（可以在格子中间、分割线或交点上），怪",
+        "target": "Skillsday \"Magical Ball\" (11-24 users, like PvZ maize cannons; heavy artillery platoons;：Unequal SkillFirstMs mills in milliseconds (0 = full drop), full body l"
+      },
+      {
+        "stringId": "23953",
+        "resname": "45.Comment",
+        "file": "/ScarletTide-ZeroEra-GameTables/SdUnit.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "稻草人（11-24 用户要，形象 = QQSpine/Daocaoren，Monster 2011）：本体只是载体，攻击很低（近战 Atk / AtkMs）。走路一跳一跳：每跳 P6 千分之一格（半格），腾空 P5 毫秒（= 小人 run 动作里离地的那一段 0.17–0.57 秒，席位量的；表现层从 0.17 秒起播",
+        "target": "Straight Rice (11-24 users), image = QQQSine/Docaoren, Monster 2011)：body is just a carrier and attacks are low (near Atk/AtkMs). Walk a jump of：per p6 per squa"
+      },
+      {
+        "stringId": "24211",
+        "resname": "2.Baseinfo",
+        "file": "/ScarletTide-ZeroEra-GameTables/SubCard.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "SubCardinfo.300301",
+        "target": "SubCardinfo.3001"
+      },
+      {
+        "stringId": "24401",
+        "resname": "5.Baseinfo",
+        "file": "/ScarletTide-ZeroEra-GameTables/SubCard.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "SubCardinfo.300601",
+        "target": "SubCardinfo.30060"
+      },
+      {
+        "stringId": "25253",
+        "resname": "18.Baseinfo",
+        "file": "/ScarletTide-ZeroEra-GameTables/SubCard.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "SubCardinfo.500501",
+        "target": "SubCardinfo.5501"
+      },
+      {
+        "stringId": "25387",
+        "resname": "0.Des",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuffDes.90001",
+        "target": "AbyssBuffDes.9001"
+      },
+      {
+        "stringId": "25393",
+        "resname": "0.Icon",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuff_90001",
+        "target": "AbyssBuff_9001"
+      },
+      {
+        "stringId": "25395",
+        "resname": "0.Name",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuffName.90001",
+        "target": "AbyssBuffName.9001"
+      },
+      {
+        "stringId": "25423",
+        "resname": "2.Des",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuffDes.90003",
+        "target": "AbyssBuffDes.9003"
+      },
+      {
+        "stringId": "25429",
+        "resname": "2.Icon",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuff_90003",
+        "target": "AbyssBuff_9003"
+      },
+      {
+        "stringId": "25431",
+        "resname": "2.Name",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuffName.90003",
+        "target": "AbyssBuffName.9003"
+      },
+      {
+        "stringId": "25459",
+        "resname": "4.Des",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuffDes.90005",
+        "target": "AbyssBuffDes.9005"
+      },
+      {
+        "stringId": "25465",
+        "resname": "4.Icon",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuff_90005",
+        "target": "AbyssBuff_9005"
+      },
+      {
+        "stringId": "25467",
+        "resname": "4.Name",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "AbyssBuffName.90005",
+        "target": "AbyssBuffName.9005"
+      },
+      {
+        "stringId": "25491",
+        "resname": "6.DataName",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "3001_Zero_Buff_atk3_1",
+        "target": "361_Zero_Buff_atk3_1"
+      },
+      {
+        "stringId": "25493",
+        "resname": "6.Des",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "BuffDes.3001",
+        "target": "BuffDes.301"
+      },
+      {
+        "stringId": "25497",
+        "resname": "6.Name",
+        "file": "/ScarletTide-ZeroEra-GameTables/Buff.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "BuffName.3001",
+        "target": "BuffName.301"
+      },
+      {
+        "stringId": "26311",
+        "resname": "0.TextKey",
+        "file": "/ScarletTide-ZeroEra-GameTables/LetterTemplate.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "LetterTemplate.1007",
+        "target": "LetterTemplate."
+      },
+      {
+        "stringId": "26391",
+        "resname": "5.TextKey",
+        "file": "/ScarletTide-ZeroEra-GameTables/LetterTemplate.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "LetterTemplate.50011007",
+        "target": "LetterTemplate.1001"
+      },
+      {
+        "stringId": "26405",
+        "resname": "6.Text",
+        "file": "/ScarletTide-ZeroEra-GameTables/LetterTemplate.json",
+        "issues": [
+          "DIGIT_MISMATCH"
+        ],
+        "source": "领航者！\n\n一个月啦！奥普雷说「一个月有什么好纪念的」，可是我觉得超级值得纪念！\n\n这三十天里，领航者教了我好多好多事情。虽然我以前的记忆都不见了，但现在每天都有新的回忆装进来，满满的，一点都不空。\n\n下个月也请多指教！今天的布丁分你一半！\n\n——零",
+        "target": "Leader!\n\na month! Opresre says “What a month is commemorating”, but I think super is worth remembering it!\n\nFor these 30 days, the pilot taught me how many thin"
+      }
+    ]
+  }
+}

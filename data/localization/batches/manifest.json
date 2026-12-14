@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T09:20:31.231Z",
+  "source": "data/localization/coverage-matrix.json",
+  "locales": {
+    "de": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/de/manifest.json"
+    },
+    "en": {
+      "totalPhrases": 2676,
+      "batchCount": 54,
+      "categories": {
+        "UI": 144,
+        "skills": 362,
+        "characters": 132,
+        "equipment": 63,
+        "story": 73,
+        "system": 11,
+        "other": 1891
+      },
+      "manifestFile": "data/localization/batches/en/manifest.json"
+    },
+    "fr": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/fr/manifest.json"
+    },
+    "id": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/id/manifest.json"
+    },
+    "it": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/it/manifest.json"
+    },
+    "ja": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/ja/manifest.json"
+    },
+    "ko": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/ko/manifest.json"
+    },
+    "pt-PT": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/pt-PT/manifest.json"
+    },
+    "ru": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/ru/manifest.json"
+    },
+    "th": {
+      "totalPhrases": 13229,
+      "batchCount": 265,
+      "categories": {
+        "UI": 4532,
+        "skills": 1032,
+        "characters": 866,
+        "equipment": 720,
+        "buffs": 14,
+        "drops": 6,
+        "story": 389,
+        "system": 471,
+        "other": 5199
+      },
+      "manifestFile": "data/localization/batches/th/manifest.json"
+    },
+    "vi": {
+      "totalPhrases": 11946,
+      "batchCount": 239,
+      "categories": {
+        "UI": 4401,
+        "skills": 676,
+        "characters": 716,
+        "equipment": 505,
+        "buffs": 1,
+        "drops": 6,
+        "story": 230,
+        "system": 464,
+        "other": 4947
+      },
+      "manifestFile": "data/localization/batches/vi/manifest.json"
+    }
+  },
+  "totalBatches": 2678,
+  "totalPhrases": 133683,
+  "notes": "Deterministic batches by content category and stable key order. Seed candidates are NOT counted as final translation. No Crowdin API calls made in this step."
+}

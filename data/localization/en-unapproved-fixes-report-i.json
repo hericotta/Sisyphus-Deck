@@ -1,0 +1,317 @@
+[
+  {
+    "stringId": "1357",
+    "resname": "CrewLine.10101",
+    "status": "ok",
+    "source": "早间通报：今天海况良好，风力三级，适合航行。",
+    "translationId": 2685,
+    "from": "Early notification of：is good in the sea today, wind level III and seaworthiness.",
+    "approvalId": 4073
+  },
+  {
+    "stringId": "1359",
+    "resname": "CrewLine.10102",
+    "status": "ok",
+    "source": "另外，是谁又在甲板上撒面包屑？海鸟把天线当成餐桌了。",
+    "translationId": 2687,
+    "from": "In addition, who is the breadcrumbs on the deck? Seabirds use the antenna as a dinner.",
+    "approvalId": 4075
+  },
+  {
+    "stringId": "1361",
+    "resname": "CrewLine.10103",
+    "status": "ok",
+    "source": "是我是我！它们早上也会饿嘛！",
+    "translationId": 2689,
+    "from": "I am me! They will also be hungry in the morning!",
+    "approvalId": 4077
+  },
+  {
+    "stringId": "1363",
+    "resname": "CrewLine.10104",
+    "status": "ok",
+    "source": "……天线被啄歪了，信号都不稳了，你知道吗？",
+    "translationId": 2691,
+    "from": "……antenna is misrepresented and signal is unstable, do you know?",
+    "approvalId": 4079
+  },
+  {
+    "stringId": "1365",
+    "resname": "CrewLine.10105",
+    "status": "ok",
+    "source": "那我下次撒远一点！撒到船尾去！",
+    "translationId": 2693,
+    "from": "That's next time! Go to the ship!",
+    "approvalId": 4081
+  },
+  {
+    "stringId": "1367",
+    "resname": "CrewLine.10201",
+    "status": "ok",
+    "source": "午饭时间到了哦。今天有没有人又打算跳过午饭的？",
+    "translationId": 2695,
+    "from": "The lunch time has arrived. Does anyone want to skip lunch today?",
+    "approvalId": 4083
+  },
+  {
+    "stringId": "1369",
+    "resname": "CrewLine.10202",
+    "status": "ok",
+    "source": "报告。KPW-3已完成能源补充，用时四十秒。",
+    "translationId": 2697,
+    "from": "Reporting. KPW-3 has completed energy supplementation for 40 seconds.",
+    "approvalId": 4085
+  },
+  {
+    "stringId": "1371",
+    "resname": "CrewLine.10203",
+    "status": "ok",
+    "source": "哎呀，那不叫吃饭，那叫充电呀。",
+    "translationId": 2699,
+    "from": "Oops, do not eat, this is a charging.",
+    "approvalId": 4087
+  },
+  {
+    "stringId": "1373",
+    "resname": "CrewLine.10204",
+    "status": "ok",
+    "source": "疑问。两者的区别是？",
+    "translationId": 2701,
+    "from": "Question. The difference between the two is?",
+    "approvalId": 4089
+  },
+  {
+    "stringId": "1375",
+    "resname": "CrewLine.10205",
+    "status": "ok",
+    "source": "区别就是……要坐下来，慢慢地，和大家一起。",
+    "translationId": 2703,
+    "from": "The difference is that……will sit down, slowly and with everyone.",
+    "approvalId": 4091
+  },
+  {
+    "stringId": "1377",
+    "resname": "CrewLine.10301",
+    "status": "ok",
+    "source": "这破东西怎么又把本少爷的字吞",
+    "translationId": 2705,
+    "from": "How can this break down and bring your grandfather's words to the line",
+    "approvalId": 4093
+  },
+  {
+    "stringId": "1379",
+    "resname": "CrewLine.10302",
+    "status": "ok",
+    "source": "吞掉了！",
+    "translationId": 2707,
+    "from": "swallowed!",
+    "approvalId": 4095
+  },
+  {
+    "stringId": "1381",
+    "resname": "CrewLine.10303",
+    "status": "ok",
+    "source": "西维林，要按那个绿色的小箭头才能发出去哦！",
+    "translationId": 2709,
+    "from": "West Velin, tap that green arrow before sending it out!",
+    "approvalId": 4097
+  },
+  {
+    "stringId": "1383",
+    "resname": "CrewLine.10304",
+    "status": "ok",
+    "source": "本少爷当然知道。……咳，刚才是在测试。",
+    "translationId": 2711,
+    "from": "This little knows of course.……Cough, just being tested.",
+    "approvalId": 4099
+  },
+  {
+    "stringId": "1385",
+    "resname": "CrewLine.10305",
+    "status": "ok",
+    "source": "那我教你发表情吧！这个跳舞的小海豹超可爱！",
+    "translationId": 2713,
+    "from": "So I teach you a message! This dance of a small seal is very love!",
+    "approvalId": 4101
+  },
+  {
+    "stringId": "1387",
+    "resname": "CrewLine.10306",
+    "status": "ok",
+    "source": "兰卡斯特家的人不发跳舞的海豹。",
+    "translationId": 2715,
+    "from": "The Lancaster family does not dance seal.",
+    "approvalId": 4103
+  },
+  {
+    "stringId": "1389",
+    "resname": "CrewLine.10401",
+    "status": "ok",
+    "source": "喂，谁看到我放在餐厅的橘子糖了？一整袋！",
+    "translationId": 2717,
+    "from": "Heating, who sees my Orange sugar in the restaurant?, a bait!",
+    "approvalId": 4105
+  },
+  {
+    "stringId": "1391",
+    "resname": "CrewLine.10402",
+    "status": "ok",
+    "source": "……在我这里。",
+    "translationId": 2719,
+    "from": "……is in me.",
+    "approvalId": 4107
+  },
+  {
+    "stringId": "1393",
+    "resname": "CrewLine.10403",
+    "status": "ok",
+    "source": "哥？！你什么时候拿走的？",
+    "translationId": 2721,
+    "from": "Goth?! When do you take it?",
+    "approvalId": 4109
+  },
+  {
+    "stringId": "1395",
+    "resname": "CrewLine.10404",
+    "status": "ok",
+    "source": "你说过，要分我一半。我，只拿了一半。",
+    "translationId": 2723,
+    "from": "You said that I have to divide me. I've just taken half.",
+    "approvalId": 4111
+  },
+  {
+    "stringId": "1397",
+    "resname": "CrewLine.10405",
+    "status": "ok",
+    "source": "……哼，那、那本来就是给你买的。",
+    "translationId": 2725,
+    "from": "……Humph, that's for you.",
+    "approvalId": 4113
+  },
+  {
+    "stringId": "1399",
+    "resname": "CrewLine.10501",
+    "status": "ok",
+    "source": "零，今天的例行检查别忘了哦。",
+    "translationId": 2727,
+    "from": "None. Today's routine check does not forget.",
+    "approvalId": 4115
+  },
+  {
+    "stringId": "1401",
+    "resname": "CrewLine.10502",
+    "status": "ok",
+    "source": "又要检查吗？上次那台机器又「哔哔」乱叫了！",
+    "translationId": 2729,
+    "from": "Check again? The last time the machine and the beep-beep!",
+    "approvalId": 4117
+  },
+  {
+    "stringId": "1403",
+    "resname": "CrewLine.10503",
+    "status": "ok",
+    "source": "哎呀，那台仪器只是……还没习惯你而已。",
+    "translationId": 2731,
+    "from": "Oops, the instrument is just……is not accustomed to you.",
+    "approvalId": 4119
+  },
+  {
+    "stringId": "1405",
+    "resname": "CrewLine.10504",
+    "status": "ok",
+    "source": "那我今天先跟它说「早上好」，它会不会就习惯了？",
+    "translationId": 2733,
+    "from": "And so I say to it today \"Good morning\", will it be accustomed?",
+    "approvalId": 4121
+  },
+  {
+    "stringId": "1407",
+    "resname": "CrewLine.10505",
+    "status": "ok",
+    "source": "呵呵，可以试试。记得先吃早饭。",
+    "translationId": 2735,
+    "from": "Oh, try again. Remember to eat early cooking.",
+    "approvalId": 4123
+  },
+  {
+    "stringId": "1409",
+    "resname": "CrewLine.20101",
+    "status": "ok",
+    "source": "特别行动结束啦！下一站是维多利亚！那里是什么样子的呀？",
+    "translationId": 2737,
+    "from": "The end of the special action! What is the next stop Victoria?",
+    "approvalId": 4125
+  },
+  {
+    "stringId": "1411",
+    "resname": "CrewLine.20102",
+    "status": "ok",
+    "source": "哼，这一路能平平安安的，还不是多亏了我。",
+    "translationId": 2739,
+    "from": "Humph, this road is calm, not thanks to me.",
+    "approvalId": 4127
+  },
+  {
+    "stringId": "1413",
+    "resname": "CrewLine.20103",
+    "status": "ok",
+    "source": "可是那天晚上进贼的时候，奥普雷睡得最香……",
+    "translationId": 2741,
+    "from": "But when the night was thieved, Opurei sleeps the best……",
+    "approvalId": 4129
+  },
+  {
+    "stringId": "1415",
+    "resname": "CrewLine.20104",
+    "status": "ok",
+    "source": "那、那是白天太累了！总之靠港之前，把你的东西收拾好！",
+    "translationId": 2743,
+    "from": "That's the day it is too long for you to go to the port to pick up your things!",
+    "approvalId": 4131
+  },
+  {
+    "stringId": "1417",
+    "resname": "CrewLine.20201",
+    "status": "ok",
+    "source": "喂，明天是那家伙的生日。都别说漏嘴了。",
+    "translationId": 2745,
+    "from": "Feed, tomorrow is the birthday of the guest. Don't say nothing.",
+    "approvalId": 4133
+  },
+  {
+    "stringId": "1419",
+    "resname": "CrewLine.20202",
+    "status": "ok",
+    "source": "哎呀，蛋糕的事交给我吧。我会提醒厨房少放点辣椒。",
+    "translationId": 2747,
+    "from": "Oops, give me something from the cake. I will remind the kitchen that it has little pepper.",
+    "approvalId": 4135
+  },
+  {
+    "stringId": "1421",
+    "resname": "CrewLine.20203",
+    "status": "ok",
+    "source": "……不，他就喜欢辣的。照他喜欢的来。",
+    "translationId": 2749,
+    "from": "……No, he likes a tough one. Like him.",
+    "approvalId": 4137
+  },
+  {
+    "stringId": "1423",
+    "resname": "CrewLine.20204",
+    "status": "ok",
+    "source": "呵呵，原来奥普雷记得这么清楚呀。",
+    "translationId": 2751,
+    "from": "Well, I remember it so well.",
+    "approvalId": 4139
+  },
+  {
+    "stringId": "1425",
+    "resname": "CrewLine.20205",
+    "status": "ok",
+    "source": "只、只是顺便记住的！",
+    "translationId": 2753,
+    "from": "Just remember in pass!",
+    "approvalId": 4141
+  }
+]

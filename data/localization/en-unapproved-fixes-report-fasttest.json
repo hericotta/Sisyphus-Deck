@@ -1,0 +1,42 @@
+[
+  {
+    "stringId": "20091",
+    "resname": "VoiceName.400402",
+    "status": "ok",
+    "translationId": 20847,
+    "from": "call - day",
+    "approvalId": 22235
+  },
+  {
+    "stringId": "20093",
+    "resname": "VoiceName.400403",
+    "status": "ok",
+    "translationId": 20849,
+    "from": "Call - Evening",
+    "approvalId": 22237
+  },
+  {
+    "stringId": "20095",
+    "resname": "VoiceName.400404",
+    "status": "ok",
+    "translationId": 20851,
+    "from": "Call - Dark Night",
+    "approvalId": 22239
+  },
+  {
+    "stringId": "20097",
+    "resname": "VoiceName.400405",
+    "status": "ok",
+    "translationId": 20853,
+    "from": "Role Details Interaction",
+    "approvalId": 22241
+  },
+  {
+    "stringId": "20099",
+    "resname": "VoiceName.400406",
+    "status": "ok",
+    "translationId": 20855,
+    "from": "Chat Interaction",
+    "approvalId": 22243
+  }
+]

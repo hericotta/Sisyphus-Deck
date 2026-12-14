@@ -1,0 +1,227 @@
+[
+  {
+    "stringId": "9293",
+    "resname": "TouchLine.500101",
+    "status": "ok",
+    "source": "风镜？才、才不是拿来遮眼睛的！",
+    "translationId": 10373,
+    "from": "Wind mirror, is not taken to cover your eyes!",
+    "approvalId": 11761
+  },
+  {
+    "stringId": "9295",
+    "resname": "TouchLine.50010122",
+    "status": "ok",
+    "source": "仔细看看，这个夹子尖尖的，有点吓人……啊！错过了！好可惜……拜托了领航者，再试一次吧。",
+    "translationId": 10375,
+    "from": "Look, a little frightened……A! Missing! Spectrum……Baito's pilot, try again.",
+    "approvalId": 11763
+  },
+  {
+    "stringId": "9297",
+    "resname": "TouchLine.50010140",
+    "status": "ok",
+    "source": "唔……什么时候才会被抓住呢？",
+    "translationId": 10377,
+    "from": "When will it be seized before they can be captured by SU……?",
+    "approvalId": 11765
+  },
+  {
+    "stringId": "9299",
+    "resname": "TouchLine.50010141",
+    "status": "ok",
+    "source": "诶？！领航者，请……请帮帮我！",
+    "translationId": 10379,
+    "from": "Huh?! Leader, please help me with……!",
+    "approvalId": 11767
+  },
+  {
+    "stringId": "9301",
+    "resname": "TouchLine.500104",
+    "status": "ok",
+    "source": "别拉挎包的带子啦，里面有布丁！",
+    "translationId": 10381,
+    "from": "Do not pull the chunk with the bucket, inside the bug!",
+    "approvalId": 11769
+  },
+  {
+    "stringId": "9303",
+    "resname": "TouchLine.500107",
+    "status": "ok",
+    "source": "外套是领航者给我的…很帅吧？嘿嘿。",
+    "translationId": 10383,
+    "from": "Lookup is a pilot who has given me…? Hey hey.",
+    "approvalId": 11771
+  },
+  {
+    "stringId": "9305",
+    "resname": "TouchLine.500110",
+    "status": "ok",
+    "source": "鞋带又松了…你帮我系？开、开玩笑的！",
+    "translationId": 10385,
+    "from": "The shoes loosen…you helped me? Open and joke!",
+    "approvalId": 11773
+  },
+  {
+    "stringId": "9307",
+    "resname": "TouchLine.500113",
+    "status": "ok",
+    "source": "那、那里没有布丁！",
+    "translationId": 10387,
+    "from": "No, there is no buty!",
+    "approvalId": 11775
+  },
+  {
+    "stringId": "9309",
+    "resname": "TouchLine.500116",
+    "status": "ok",
+    "source": "好啦好啦，别戳了！",
+    "translationId": 10389,
+    "from": "Okay, don't pod!",
+    "approvalId": 11777
+  },
+  {
+    "stringId": "9311",
+    "resname": "TouchLine.50020101",
+    "status": "ok",
+    "source": "……耳朵，别碰。",
+    "translationId": 10391,
+    "from": "……ears, don't touch.",
+    "approvalId": 11779
+  },
+  {
+    "stringId": "9313",
+    "resname": "TouchLine.50020104",
+    "status": "ok",
+    "source": "别碰……这东西会伤到你。",
+    "translationId": 10393,
+    "from": "Believe……this will hurt you.",
+    "approvalId": 11781
+  },
+  {
+    "stringId": "9315",
+    "resname": "TouchLine.50020107",
+    "status": "ok",
+    "source": "……离我远一点。",
+    "translationId": 10395,
+    "from": "……is a little away from me.",
+    "approvalId": 11783
+  },
+  {
+    "stringId": "9317",
+    "resname": "TouchLine.50020110",
+    "status": "ok",
+    "source": "尾巴……不是给你玩的。",
+    "translationId": 10397,
+    "from": "Tendings……are not playing for you.",
+    "approvalId": 11785
+  },
+  {
+    "stringId": "9319",
+    "resname": "TouchLine.50020113",
+    "status": "ok",
+    "source": "别碰那些……很冷。",
+    "translationId": 10399,
+    "from": "Parking……is cool.",
+    "approvalId": 11787
+  },
+  {
+    "stringId": "9321",
+    "resname": "TouchLine.50020115",
+    "status": "ok",
+    "source": "手，拿开。",
+    "translationId": 10401,
+    "from": "Off the hand.",
+    "approvalId": 11789
+  },
+  {
+    "stringId": "9323",
+    "resname": "TouchLine.50020118",
+    "status": "ok",
+    "source": "（待写）",
+    "translationId": 10403,
+    "from": "(pending)",
+    "approvalId": 11791
+  },
+  {
+    "stringId": "9325",
+    "resname": "TouchLine.50020121",
+    "status": "ok",
+    "source": "嗬——我不是狗，这样扯，也没用。",
+    "translationId": 10405,
+    "from": "Hauh – I am not a dog, and I do not.",
+    "approvalId": 11793
+  },
+  {
+    "stringId": "9327",
+    "resname": "TouchLine.50020122",
+    "status": "ok",
+    "source": "嗬——我不是狗，这样扯，也没用。",
+    "translationId": 10407,
+    "from": "Hauh – I am not a dog, and I do not.",
+    "approvalId": 11795
+  },
+  {
+    "stringId": "9329",
+    "resname": "TouchLine.50020123",
+    "status": "ok",
+    "source": "你露出了……心疼的表情，大可不必，这一点痛，还不算什么。",
+    "translationId": 10409,
+    "from": "You have shown the pain of……you don't need it, this pain and nothing more.",
+    "approvalId": 11797
+  },
+  {
+    "stringId": "9331",
+    "resname": "TouchLine.50020124",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10411,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11799
+  },
+  {
+    "stringId": "9333",
+    "resname": "TouchLine.50020125",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10413,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11801
+  },
+  {
+    "stringId": "9335",
+    "resname": "TouchLine.50020126",
+    "status": "ok",
+    "source": "你露出了……心疼的表情，大可不必，这一点痛，还不算什么。",
+    "translationId": 10415,
+    "from": "You have shown the pain of……you don't need it, this pain and nothing more.",
+    "approvalId": 11803
+  },
+  {
+    "stringId": "9337",
+    "resname": "TouchLine.50020127",
+    "status": "ok",
+    "source": "嗬——我不是狗，这样扯，也没用。",
+    "translationId": 10417,
+    "from": "Hauh – I am not a dog, and I do not.",
+    "approvalId": 11805
+  },
+  {
+    "stringId": "9339",
+    "resname": "TouchLine.50020128",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10419,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11807
+  },
+  {
+    "stringId": "9341",
+    "resname": "TouchLine.50020129",
+    "status": "ok",
+    "source": "……在你面前……不能……我……没事。",
+    "translationId": 10421,
+    "from": "……doesn't have…………me……anymore.",
+    "approvalId": 11809
+  }
+]

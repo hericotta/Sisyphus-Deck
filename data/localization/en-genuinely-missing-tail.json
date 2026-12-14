@@ -1,0 +1,17 @@
+[
+  {
+    "phraseId": 25381,
+    "sourceKey": "0.Comment",
+    "sourceText": "爬塔·加攻:己方全体攻击+5%(整场)"
+  },
+  {
+    "phraseId": 25453,
+    "sourceKey": "4.Comment",
+    "sourceText": "爬塔·灼烧:战斗开始后10秒内敌方全体每秒受50点伤害,并获得物理易伤10%(易伤数值待定)"
+  },
+  {
+    "phraseId": 25471,
+    "sourceKey": "5.Comment",
+    "sourceText": "爬塔·中毒:战斗开始后10秒内敌方全体每秒受50点伤害,并获得法术易伤10%(易伤数值待定)"
+  }
+]

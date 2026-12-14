@@ -1,0 +1,74 @@
+[
+  {
+    "stringId": "8791",
+    "resname": "TaskDes_310001",
+    "status": "ok",
+    "source": "和任意1个伙伴约会",
+    "translationId": 9873,
+    "from": "and any one partner appointment",
+    "approvalId": 11261
+  },
+  {
+    "stringId": "9183",
+    "resname": "TaskTitle_310001",
+    "status": "ok",
+    "source": "和任意1个伙伴约会",
+    "translationId": 10265,
+    "from": "and any one partner appointment",
+    "approvalId": 11653
+  },
+  {
+    "stringId": "8637",
+    "resname": "TaskDes_200108",
+    "status": "ok",
+    "source": "将1个伙伴突破1次",
+    "translationId": 9719,
+    "from": "Breakthrough 1 partner",
+    "approvalId": 11107
+  },
+  {
+    "stringId": "9711",
+    "resname": "UI.Achievement.Des.3027",
+    "status": "ok",
+    "source": "和任意1名伙伴约会",
+    "translationId": 10779,
+    "from": "and any partner appointment",
+    "approvalId": 12167
+  },
+  {
+    "stringId": "9717",
+    "resname": "UI.Achievement.Des.3030",
+    "status": "ok",
+    "source": "和任意1名伙伴约会5次",
+    "translationId": 10785,
+    "from": "and any one partner at about 5 times",
+    "approvalId": 12173
+  },
+  {
+    "stringId": "9719",
+    "resname": "UI.Achievement.Des.3031",
+    "status": "ok",
+    "source": "和任意1名伙伴约会10次",
+    "translationId": 10787,
+    "from": "and any one partner approximately 10 times",
+    "approvalId": 12175
+  },
+  {
+    "stringId": "9727",
+    "resname": "UI.Achievement.Des.4035",
+    "status": "ok",
+    "source": "任意1名伙伴完成1次合作",
+    "translationId": 10795,
+    "from": "One cooperation by any one partner",
+    "approvalId": 12183
+  },
+  {
+    "stringId": "9735",
+    "resname": "UI.Achievement.Des.4039",
+    "status": "ok",
+    "source": "任意1名伙伴完成所有能力强化",
+    "translationId": 10803,
+    "from": "Any one partner will complete all capacity enhancements",
+    "approvalId": 12191
+  }
+]

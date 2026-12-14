@@ -1,0 +1,306 @@
+[
+  {
+    "stringId": "16951",
+    "resname": "UI.TDGame.DescAndoni",
+    "status": "ok",
+    "source": "百宝成真：伤害很低，打中有 25% / 30% / 35% 概率偷 2 / 3 / 4 金币（每只怪最多被偷 3 次）；Lv2 起他打倒的怪金币 ×1.5；Lv3 每波结束送「番薯」+20 金。每关最多 2 座",
+    "note": "expectedCurrent not matched exactly; using latest translation 17777",
+    "translationId": 17777,
+    "from": "Bypal：damage is low, 25 % / 30% / 35% probability of the chunk 2 / 3 / 4 coins (up to 3 times per strangle); Lv2 times his knocked down coins x 1.5; Lv3 ends with the potato+20 gold per wave.",
+    "approvalId": 19165
+  },
+  {
+    "stringId": "16959",
+    "resname": "UI.TDGame.DescMikololo",
+    "status": "ok",
+    "source": "周围减速 50%，离开后再减速 1 秒；能让隐身怪现形",
+    "translationId": 17785,
+    "from": "A 50% deceleration around it, then a second deceleration after leaving",
+    "approvalId": 19173
+  },
+  {
+    "stringId": "16973",
+    "resname": "UI.TDGame.DescZero2",
+    "status": "ok",
+    "source": "单体中伤，2 秒一轮二技能三连击（三箭均匀分布）",
+    "translationId": 17799,
+    "from": "One, 2-second round of Skills3 (evenly distributed in the three arrows)",
+    "approvalId": 19187
+  },
+  {
+    "stringId": "17079",
+    "resname": "UI.TDGame.EndRankTotal",
+    "status": "ok",
+    "source": "共 {0} 人上榜 · 只记每人最好成绩",
+    "translationId": 17897,
+    "from": "Top unnamed@@0 of {0} people · Remember only the best each",
+    "approvalId": 19285
+  },
+  {
+    "stringId": "17097",
+    "resname": "UI.TDGame.EndRules",
+    "status": "ok",
+    "source": "· 怪物一波比一波强，撑得越久名次越高\\n· 固定 4 轮潜能突破：1 基础 2 进阶 1 究极（顺序随机）\\n· 第 11 波第四条路崩开；第 15 波起每 10 波一个 BOSS",
+    "note": "expectedCurrent not matched exactly; using latest translation 17913",
+    "translationId": 17913,
+    "from": "• A wave of monsters with a wave, the longer, the higher\\n· fixed 4 rounds of potential to break through the：foundation 2 progression 1 pole (random)\\n· Wave 11 wave4 crash; 15 waves every 10 waves of BOSS",
+    "approvalId": 19301
+  },
+  {
+    "stringId": "17119",
+    "resname": "UI.TDGame.EndTip",
+    "status": "ok",
+    "source": "喵！这里是无尽远征——敌人一波比一波强，没有尽头！开局和第 4、8、12 波各选一次潜能突破；第 11 波右边的第四条路会被冲开，提前布防！坚持的波数越多，排行榜名次越高喵！",
+    "note": "expectedCurrent not matched exactly; using latest translation 17933",
+    "translationId": 17933,
+    "from": "Momo! Here is an infinite expedition – the enemy is a wave, not the first wave! Beginnings and waves 4, 8, and 12 each choose a potential break-up; the fourth path on the right will be washed off, the higher the number of wavelength you are up!",
+    "approvalId": 19321
+  },
+  {
+    "stringId": "17177",
+    "resname": "UI.TDGame.FrostPhase2",
+    "status": "ok",
+    "source": "二阶段 · 吞食",
+    "translationId": 17991,
+    "from": "Stage 2",
+    "approvalId": 19379
+  },
+  {
+    "stringId": "17259",
+    "resname": "UI.TDGame.Hex.AndoniJackpot.Desc",
+    "status": "ok",
+    "source": "安多尼每轮飞刀 3 把 → 5 把；「重金」额外金币 ×2",
+    "translationId": 18073,
+    "from": "Andini Hold 3 Knife 3 HM 5 Gw; \"Heavy\" extra gold x 2",
+    "approvalId": 19461
+  },
+  {
+    "stringId": "17261",
+    "resname": "UI.TDGame.Hex.AndoniJackpot.Desc2",
+    "status": "ok",
+    "source": "安多尼每轮飞刀 3 把 → 7 把；「重金」额外金币 ×2",
+    "translationId": 18075,
+    "from": "Andini Hold 3 Knife 3 HM 7 GW; \"Heavy\" Extra Gold X 2",
+    "approvalId": 19463
+  },
+  {
+    "stringId": "17283",
+    "resname": "UI.TDGame.Hex.BeltReverse.Desc",
+    "status": "ok",
+    "source": "传送带反转间隔 30 → 15 秒、持续 6 → 9 秒；反转时传送带上的敌人每秒受到最大生命 4% 的伤害",
+    "translationId": 18097,
+    "from": "Shift belt reverse interval for 30 -> 15 seconds for 6 seconds and the enemy on the transfer belt receive maximum health 4% of the damage per second",
+    "approvalId": 19485
+  },
+  {
+    "stringId": "17285",
+    "resname": "UI.TDGame.Hex.BeltReverse.Desc2",
+    "status": "ok",
+    "source": "传送带反转间隔 30 → 15 秒、持续 6 → 9 秒；反转时传送带上的敌人每秒受到最大生命 4% 的伤害",
+    "translationId": 18099,
+    "from": "Shift belt reverse interval for 30 -> 15 seconds for 6 seconds and the enemy on the transfer belt receive maximum health 4% of the damage per second",
+    "approvalId": 19487
+  },
+  {
+    "stringId": "17343",
+    "resname": "UI.TDGame.Hex.Compound.Desc",
+    "status": "ok",
+    "source": "每持有 10 金币，所有金币收益 +0.5%（持有 500 金 = 收益 +25%）",
+    "translationId": 18157,
+    "from": "All coins +0.5% (hold 500 gold = revenue +25%)",
+    "approvalId": 19545
+  },
+  {
+    "stringId": "17345",
+    "resname": "UI.TDGame.Hex.Compound.Desc2",
+    "status": "ok",
+    "source": "每持有 10 金币，所有金币收益 +0.5%（持有 500 金 = 收益 +25%）",
+    "translationId": 18159,
+    "from": "All coins +0.5% (hold 500 gold = revenue +25%)",
+    "approvalId": 19547
+  },
+  {
+    "stringId": "17367",
+    "resname": "UI.TDGame.Hex.DigOut.Desc",
+    "status": "ok",
+    "source": "第四条路崩开时，在第 4 路旁的塔位上免费造 2 座 Lv1 随机船员（从上阵船员里随机）；路已经开了就立刻造",
+    "translationId": 18181,
+    "from": "When the fourth road crashed, the free Lv1 Random crew on the tower next to Road.4 The road has been opened",
+    "approvalId": 19569
+  },
+  {
+    "stringId": "17511",
+    "resname": "UI.TDGame.Hex.LevelOne",
+    "status": "ok",
+    "source": "一级就是满级",
+    "translationId": 18325,
+    "from": "Level 1 is full",
+    "approvalId": 19713
+  },
+  {
+    "stringId": "17531",
+    "resname": "UI.TDGame.Hex.LoneWolf.Desc2",
+    "status": "ok",
+    "source": "只要身边没有相邻船员（上下左右和斜角共 8 格内没有其他船员），伤害 +30%",
+    "translationId": 18345,
+    "from": "+30% damage as long as there are no nearby crews (no other crews in 8 squares up and down and down in 8 squares),",
+    "approvalId": 19733
+  },
+  {
+    "stringId": "17543",
+    "resname": "UI.TDGame.Hex.MikoFreeze.Desc2",
+    "status": "ok",
+    "source": "米可洛洛减速区内的敌人每秒叠 1 层寒意，叠满 3 层冻住 2 秒（之后 2 秒内不会再被冻）",
+    "translationId": 18357,
+    "from": "Enemies in the Michoolo decelerate zone are cold, trash 3 layers of frozen for 2 seconds (after 2 seconds will not be frozen again)",
+    "approvalId": 19745
+  },
+  {
+    "stringId": "17547",
+    "resname": "UI.TDGame.Hex.Minefield.Desc",
+    "status": "ok",
+    "source": "每波开始，在每条路线上随机埋 2 颗地雷，敌人踩到爆炸（1.2 格内 220 + 波数 × 30 伤害）",
+    "translationId": 18361,
+    "from": "Randomize 2 mines per wave and place them randomly on each route. Enemy stops an explosion (220 + waves x 30 harm)",
+    "approvalId": 19749
+  },
+  {
+    "stringId": "17553",
+    "resname": "UI.TDGame.Hex.MoneyPower.Desc",
+    "status": "ok",
+    "source": "每持有 1 金币，船员伤害 +0.1%（持有 500 金 = +50%），最高 +200%",
+    "translationId": 18367,
+    "from": "+0.1% damage per gold holder, crew damage (holding 500 gold = +50%), up to +200%",
+    "approvalId": 19755
+  },
+  {
+    "stringId": "17555",
+    "resname": "UI.TDGame.Hex.MoneyPower.Desc2",
+    "status": "ok",
+    "source": "每持有 1 金币，船员伤害 +0.1%（持有 500 金 = +50%），最高 +200%",
+    "translationId": 18369,
+    "from": "+0.1% damage per gold holder, crew damage (holding 500 gold = +50%), up to +200%",
+    "approvalId": 19757
+  },
+  {
+    "stringId": "17577",
+    "resname": "UI.TDGame.Hex.Pierce.Desc",
+    "status": "ok",
+    "source": "单体攻击有 30% 概率穿透，额外命中目标身后最近的 1 个敌人（60% 伤害）",
+    "translationId": 18391,
+    "from": "One-Body attacks have 30% chance to penetrate, extra hit the last enemy (60% harm)",
+    "approvalId": 19779
+  },
+  {
+    "stringId": "17579",
+    "resname": "UI.TDGame.Hex.Pierce.Desc2",
+    "status": "ok",
+    "source": "单体攻击有 50% 概率穿透，额外命中目标身后最近的 1 个敌人（80% 伤害）",
+    "translationId": 18393,
+    "from": "One-Body attacks have a 50% probability of penetrating the last enemy after hitting an extra target (80% injury)",
+    "approvalId": 19781
+  },
+  {
+    "stringId": "17663",
+    "resname": "UI.TDGame.Hex.Veteran.Desc",
+    "status": "ok",
+    "source": "每座船员每击败 1 只敌人，自身伤害 +1%（每座最多 +50%）",
+    "translationId": 18477,
+    "from": "+1% of damage per crewman (up to +50% per sea)",
+    "approvalId": 19865
+  },
+  {
+    "stringId": "17665",
+    "resname": "UI.TDGame.Hex.Veteran.Desc2",
+    "status": "ok",
+    "source": "每座船员每击败 1 只敌人，自身伤害 +1%（每座最多 +50%）",
+    "translationId": 18479,
+    "from": "+1% of damage per crewman (up to +50% per sea)",
+    "approvalId": 19867
+  },
+  {
+    "stringId": "17673",
+    "resname": "UI.TDGame.Hex.ZeroFive",
+    "status": "ok",
+    "source": "破晓五连",
+    "translationId": 18487,
+    "from": "Discover 5 Baileys",
+    "approvalId": 19875
+  },
+  {
+    "stringId": "17683",
+    "resname": "UI.TDGame.Hex.ZeroJudgement.Desc2",
+    "status": "ok",
+    "source": "零每第 4 次出手改为「破晓审判」：射程 1.5 倍范围内所有敌人头上落下光箭（最多 12 道），每道 = 普通一箭伤害 × 4",
+    "note": "expectedCurrent not matched exactly; using latest translation 18497",
+    "translationId": 18497,
+    "from": "Zero for every fourth appearance to \"dash trial\"：with 1.5 times the range of all enemies falling down the arrow (up to 12 tracks), each channel = 1 arrow damage by 4",
+    "approvalId": 19885
+  },
+  {
+    "stringId": "17843",
+    "resname": "UI.TDGame.IntroBody2_2",
+    "status": "ok",
+    "source": "每 40 秒一场暴风雪（提前 2 秒预警），持续 6 秒：随机冰封 1~3 座船员（第 3 波起，越往后越多）、全体船员射程 −0.5。别把船员全挤在一起。",
+    "note": "expectedCurrent not matched exactly; using latest translation 18655",
+    "translationId": 18655,
+    "from": "A snowstorm for every 40 seconds (warning for 2 seconds), lasting 6 seconds：a random ice of 1-3 crew members (waves and more forward), all-crew range - 0.5. Don't squeeze crew together.",
+    "approvalId": 20043
+  },
+  {
+    "stringId": "17845",
+    "resname": "UI.TDGame.IntroBody2_3",
+    "status": "ok",
+    "source": "① 触须缠绕：缠住身边 2 名船员 4 秒（不能攻击），还会召唤冰鳍小鱼；② < 75% 吞食：吃掉身边的小怪，每只回 4% 血、体型变大——先清掉它身边的小鱼；③ ≤ 50% 冰下潜游：钻进冰下 4 秒打不到，在前方破冰突袭、冻住附近船员；④ ≤ 20% 深海寒潮：10 秒暴风雪 + 缠住 3 名船员 + 冰面滑行冲锋。",
+    "note": "expectedCurrent not matched exactly; using latest translation 18657",
+    "translationId": 18657,
+    "from": "1 touches：entangled around 2 crews for 4 seconds (unable to attack) and summons ice fins small fish;2 < 75% swallow food：to eat a whirly each back 4% of blood and body size - clean up small fish next to it; No more than 50% of the subservient：drill into ice for less than 4 seconds to break ice and freeze nearby crews;4 no fewer than 20% of the deep sea cold and heavy：second snow + entangled 3 snow on 3 snow for 3 snow and ice slippers.",
+    "approvalId": 20045
+  },
+  {
+    "stringId": "17853",
+    "resname": "UI.TDGame.IntroBody3_3",
+    "status": "ok",
+    "source": "① 叫小弟（打手 / 跑腿 / 保镖），手杖枪打晕等级最高的船员 2.5 秒；② < 75% 保镖肉盾：保镖活着时 BOSS 受到的伤害 −60%，还会撒钱收买小弟（移动 +35%）；③ ≤ 50% 雪茄炸弹：炸开闸门 30 秒、震晕附近船员；④ ≤ 20% 坐上老爷车：全速生产线（传送带锁定正转）+ 冲锋 ×1.5。",
+    "note": "expectedCurrent not matched exactly; using latest translation 18665",
+    "translationId": 18665,
+    "from": "1 The younger brother (hand/run/bodyguard), the staff gun hit the highest-ranking crew. 2 < 75% bodyguard shield：bodyguard damage to BOSS when the bodyguard is alive - 60% and will pay for a younger brother (move +35%);3 No 50% Cigar Bomb：blow up the gate for 30 seconds and creep near the crematch;4 No 20% go to the veteran：full speed production line (transmission belt positive turn) + fade x 1.5.",
+    "approvalId": 20053
+  },
+  {
+    "stringId": "18239",
+    "resname": "UI.TDGame.StarCond2",
+    "status": "ok",
+    "source": "领航者剩余血量 ≥10",
+    "translationId": 19041,
+    "from": "MASS OF PLAYERS OF PLAYERS",
+    "approvalId": 20429
+  },
+  {
+    "stringId": "18241",
+    "resname": "UI.TDGame.StarCond3",
+    "status": "ok",
+    "source": "领航者剩余血量 ≥18",
+    "translationId": 19043,
+    "from": "Remaining Haemorrhage of pilots",
+    "approvalId": 20431
+  },
+  {
+    "stringId": "18287",
+    "resname": "UI.TDGame.TeamStatsLaimont",
+    "status": "ok",
+    "source": "不攻击（辅助）\n光环：周围塔攻击间隔 -15% / -20% / -25%\n光环半径 {0} 格；解冻 每 6 / 4 / 4 秒\n建造 {1} 金币（升级 +{2} / +{3}）",
+    "translationId": 19087,
+    "from": "Do not attack (access)\nRing：Percent / -20% / -25%\nRing {0} ; Freeze every 6 / 4 seconds\nBuilding {1} coins (Upgrade +{2} / +{3})",
+    "approvalId": 20475
+  },
+  {
+    "stringId": "18569",
+    "resname": "UseableDes.110002",
+    "status": "ok",
+    "source": "不知道聊什么？摇一下，自动生成3个话题。",
+    "translationId": 19357,
+    "from": "Don't know what to chat? Share, generate three topics automatically.",
+    "approvalId": 20745
+  }
+]

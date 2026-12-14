@@ -1,0 +1,1631 @@
+[
+  {
+    "key": "NameAXE_Attack_1",
+    "stringId": 5913,
+    "to": "War Axe Chop",
+    "status": "ok",
+    "translationId": 7063,
+    "approvalId": 8451,
+    "created": false
+  },
+  {
+    "key": "NameAXE_Attack_2",
+    "stringId": 5915,
+    "to": "Hero's Entrance",
+    "status": "ok",
+    "translationId": 7065,
+    "approvalId": 8453,
+    "created": false
+  },
+  {
+    "key": "NameAXE_Ultimate",
+    "stringId": 5917,
+    "to": "Tremble in Fear!",
+    "status": "ok",
+    "translationId": 7067,
+    "approvalId": 8455,
+    "created": false
+  },
+  {
+    "key": "NameAXE_Ultimate_1",
+    "stringId": 5919,
+    "to": "Encore",
+    "status": "ok",
+    "translationId": 7069,
+    "approvalId": 8457,
+    "created": false
+  },
+  {
+    "key": "NameAXE_Ultimate_2",
+    "stringId": 5921,
+    "to": "Power Chord",
+    "status": "ok",
+    "translationId": 7071,
+    "approvalId": 8459,
+    "created": false
+  },
+  {
+    "key": "NameAXE_Ultimate_3",
+    "stringId": 5923,
+    "to": "Stadium Cheer",
+    "status": "ok",
+    "translationId": 7073,
+    "approvalId": 8461,
+    "created": false
+  },
+  {
+    "key": "NameAXE_Ultimate_4",
+    "stringId": 5925,
+    "to": "Thunder Solo",
+    "status": "ok",
+    "translationId": 7075,
+    "approvalId": 8463,
+    "created": false
+  },
+  {
+    "key": "NameAXE_Ultimate_5",
+    "stringId": 5927,
+    "to": "Justice Undefeated",
+    "status": "ok",
+    "translationId": 7077,
+    "approvalId": 8465,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Attack_1",
+    "stringId": 5929,
+    "to": "Casual Slash",
+    "status": "ok",
+    "translationId": 7079,
+    "approvalId": 8467,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Attack_2",
+    "stringId": 5931,
+    "to": "Utility Pack",
+    "status": "ok",
+    "translationId": 7081,
+    "approvalId": 8469,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Ultimate",
+    "stringId": 5933,
+    "to": "This Order's Mine!",
+    "status": "ok",
+    "translationId": 7083,
+    "approvalId": 8471,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Ultimate_1",
+    "stringId": 5935,
+    "to": "Rush Order",
+    "status": "ok",
+    "translationId": 7085,
+    "approvalId": 8473,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Ultimate_2",
+    "stringId": 5937,
+    "to": "Commission",
+    "status": "ok",
+    "translationId": 7087,
+    "approvalId": 8475,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Ultimate_3",
+    "stringId": 5939,
+    "to": "I've Got It All",
+    "status": "ok",
+    "translationId": 7089,
+    "approvalId": 8477,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Ultimate_4",
+    "stringId": 5941,
+    "to": "Cashback",
+    "status": "ok",
+    "translationId": 7091,
+    "approvalId": 8479,
+    "created": false
+  },
+  {
+    "key": "NameAndoni_Ultimate_5",
+    "stringId": 5943,
+    "to": "Gold Medal Fixer",
+    "status": "ok",
+    "translationId": 7093,
+    "approvalId": 8481,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Attack_1",
+    "stringId": 5945,
+    "to": "Silver Ball",
+    "status": "ok",
+    "translationId": 7095,
+    "approvalId": 8483,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Attack_2",
+    "stringId": 5947,
+    "to": "Carnival Acrobatics",
+    "status": "ok",
+    "translationId": 7097,
+    "approvalId": 8485,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Ultimate",
+    "stringId": 5949,
+    "to": "Finale Carnival",
+    "status": "ok",
+    "translationId": 7099,
+    "approvalId": 8487,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Ultimate_1",
+    "stringId": 5951,
+    "to": "This Show's Fee Isn't Cheap",
+    "status": "ok",
+    "translationId": 7101,
+    "approvalId": 8489,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Ultimate_2",
+    "stringId": 5953,
+    "to": "Return to Stage",
+    "status": "ok",
+    "translationId": 7103,
+    "approvalId": 8491,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Ultimate_3",
+    "stringId": 5955,
+    "to": "Thunderous Applause",
+    "status": "ok",
+    "translationId": 7105,
+    "approvalId": 8493,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Ultimate_4",
+    "stringId": 5957,
+    "to": "Color Ball Chain",
+    "status": "ok",
+    "translationId": 7107,
+    "approvalId": 8495,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Ultimate_5",
+    "stringId": 5959,
+    "to": "Grand Finale",
+    "status": "ok",
+    "translationId": 7109,
+    "approvalId": 8497,
+    "created": false
+  },
+  {
+    "key": "NameCoviello_Ultimate_6",
+    "stringId": 5961,
+    "to": "Happy Reunion Ending",
+    "status": "ok",
+    "translationId": 7111,
+    "approvalId": 8499,
+    "created": false
+  },
+  {
+    "key": "NameFang_Attack_1",
+    "stringId": 5963,
+    "to": "Gleaming Claw",
+    "status": "ok",
+    "translationId": 7113,
+    "approvalId": 8501,
+    "created": false
+  },
+  {
+    "key": "NameFang_Attack_2",
+    "stringId": 5965,
+    "to": "Severed Traces",
+    "status": "ok",
+    "translationId": 7115,
+    "approvalId": 8503,
+    "created": false
+  },
+  {
+    "key": "NameFang_Ultimate",
+    "stringId": 5967,
+    "to": "Overgrown Wastes",
+    "status": "ok",
+    "translationId": 7117,
+    "approvalId": 8505,
+    "created": false
+  },
+  {
+    "key": "NameFang_Ultimate_1",
+    "stringId": 5969,
+    "to": "Overgrown Wastes: Endurance",
+    "status": "ok",
+    "translationId": 7119,
+    "approvalId": 8507,
+    "created": false
+  },
+  {
+    "key": "NameFang_Ultimate_2",
+    "stringId": 5971,
+    "to": "Overgrown Wastes: The Hunt",
+    "status": "ok",
+    "translationId": 7121,
+    "approvalId": 8509,
+    "created": false
+  },
+  {
+    "key": "NameFang_Ultimate_3",
+    "stringId": 5973,
+    "to": "Overgrown Wastes: Ambush",
+    "status": "ok",
+    "translationId": 7123,
+    "approvalId": 8511,
+    "created": false
+  },
+  {
+    "key": "NameFang_Ultimate_4",
+    "stringId": 5975,
+    "to": "Overgrown Wastes: Fury",
+    "status": "ok",
+    "translationId": 7125,
+    "approvalId": 8513,
+    "created": false
+  },
+  {
+    "key": "NameFang_Ultimate_5",
+    "stringId": 5977,
+    "to": "Overgrown Wastes: Devour",
+    "status": "ok",
+    "translationId": 7127,
+    "approvalId": 8515,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Attack_1",
+    "stringId": 5979,
+    "to": "Anesthetic Needle",
+    "status": "ok",
+    "translationId": 7129,
+    "approvalId": 8517,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Attack_2",
+    "stringId": 5981,
+    "to": "First Aid Kit",
+    "status": "ok",
+    "translationId": 7131,
+    "approvalId": 8519,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Ultimate",
+    "stringId": 5983,
+    "to": "Healing Drone",
+    "status": "ok",
+    "translationId": 7133,
+    "approvalId": 8521,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Ultimate_1",
+    "stringId": 5985,
+    "to": "Intensive Healing",
+    "status": "ok",
+    "translationId": 7135,
+    "approvalId": 8523,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Ultimate_2",
+    "stringId": 5987,
+    "to": "Follow-Up Care",
+    "status": "ok",
+    "translationId": 7137,
+    "approvalId": 8525,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Ultimate_3",
+    "stringId": 5989,
+    "to": "Consultation",
+    "status": "ok",
+    "translationId": 7139,
+    "approvalId": 8527,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Ultimate_4",
+    "stringId": 5991,
+    "to": "Protective Membrane",
+    "status": "ok",
+    "translationId": 7141,
+    "approvalId": 8529,
+    "created": false
+  },
+  {
+    "key": "NameHeming_Ultimate_5",
+    "stringId": 5993,
+    "to": "Healing Hands",
+    "status": "ok",
+    "translationId": 7143,
+    "approvalId": 8531,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Attack_1",
+    "stringId": 5995,
+    "to": "Daimo's Fog",
+    "status": "ok",
+    "translationId": 7145,
+    "approvalId": 8533,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Attack_1 ",
+    "stringId": 5997,
+    "to": "Sorcery Strike",
+    "status": "ok",
+    "translationId": 7147,
+    "approvalId": 8535,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Attack_2",
+    "stringId": 5999,
+    "to": "Mischief Trap",
+    "status": "ok",
+    "translationId": 7149,
+    "approvalId": 8537,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Ultimate",
+    "stringId": 6001,
+    "to": "Judgment of Light",
+    "status": "ok",
+    "translationId": 7151,
+    "approvalId": 8539,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Ultimate_1",
+    "stringId": 6003,
+    "to": "Lenient Sentence",
+    "status": "ok",
+    "translationId": 7153,
+    "approvalId": 8541,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Ultimate_2",
+    "stringId": 6005,
+    "to": "Aggravated Sentence",
+    "status": "ok",
+    "translationId": 7155,
+    "approvalId": 8543,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Ultimate_3",
+    "stringId": 6007,
+    "to": "Sin Upon Sin",
+    "status": "ok",
+    "translationId": 7157,
+    "approvalId": 8545,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Ultimate_4",
+    "stringId": 6009,
+    "to": "No Escape",
+    "status": "ok",
+    "translationId": 7159,
+    "approvalId": 8547,
+    "created": false
+  },
+  {
+    "key": "NameIgna_Ultimate_5",
+    "stringId": 6011,
+    "to": "Final Judgment",
+    "status": "ok",
+    "translationId": 7161,
+    "approvalId": 8549,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Attack_1",
+    "stringId": 6013,
+    "to": "Glass Marble",
+    "status": "ok",
+    "translationId": 7163,
+    "approvalId": 8551,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Attack_2",
+    "stringId": 6015,
+    "to": "Water Bomb",
+    "status": "ok",
+    "translationId": 7165,
+    "approvalId": 8553,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Ultimate",
+    "stringId": 6017,
+    "to": "Ascend to Heaven, Quickly",
+    "status": "ok",
+    "translationId": 7167,
+    "approvalId": 8555,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Ultimate_1",
+    "stringId": 6019,
+    "to": "Forget It? Rewrite It",
+    "status": "ok",
+    "translationId": 7169,
+    "approvalId": 8557,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Ultimate_2",
+    "stringId": 6021,
+    "to": "Danger Is Fine",
+    "status": "ok",
+    "translationId": 7171,
+    "approvalId": 8559,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Ultimate_3",
+    "stringId": 6023,
+    "to": "Cross Them All Out",
+    "status": "ok",
+    "translationId": 7173,
+    "approvalId": 8561,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Ultimate_4",
+    "stringId": 6025,
+    "to": "Don't Stop Me",
+    "status": "ok",
+    "translationId": 7175,
+    "approvalId": 8563,
+    "created": false
+  },
+  {
+    "key": "NameJoshua_Ultimate_5",
+    "stringId": 6027,
+    "to": "Tear Out This Page",
+    "status": "ok",
+    "translationId": 7177,
+    "approvalId": 8565,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Attack_1",
+    "stringId": 6029,
+    "to": "Heavy Punch",
+    "status": "ok",
+    "translationId": 7179,
+    "approvalId": 8567,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Attack_2",
+    "stringId": 6031,
+    "to": "Defensive Stance",
+    "status": "ok",
+    "translationId": 7181,
+    "approvalId": 8569,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Ultimate",
+    "stringId": 6033,
+    "to": "Concentrated Fire!",
+    "status": "ok",
+    "translationId": 7183,
+    "approvalId": 8571,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Ultimate_1",
+    "stringId": 6035,
+    "to": "Red Alert",
+    "status": "ok",
+    "translationId": 7185,
+    "approvalId": 8573,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Ultimate_2",
+    "stringId": 6037,
+    "to": "Sustained Alarm",
+    "status": "ok",
+    "translationId": 7187,
+    "approvalId": 8575,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Ultimate_3",
+    "stringId": 6039,
+    "to": "Maximum Readiness",
+    "status": "ok",
+    "translationId": 7189,
+    "approvalId": 8577,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Ultimate_4",
+    "stringId": 6041,
+    "to": "Ship-Wide Broadcast",
+    "status": "ok",
+    "translationId": 7191,
+    "approvalId": 8579,
+    "created": false
+  },
+  {
+    "key": "NameKPW-3_Ultimate_5",
+    "stringId": 6043,
+    "to": "Hold the Post",
+    "status": "ok",
+    "translationId": 7193,
+    "approvalId": 8581,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Attack_1",
+    "stringId": 6045,
+    "to": "Annotation",
+    "status": "ok",
+    "translationId": 7195,
+    "approvalId": 8583,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Attack_2",
+    "stringId": 6047,
+    "to": "A Lemon Slice",
+    "status": "ok",
+    "translationId": 7197,
+    "approvalId": 8585,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Ultimate",
+    "stringId": 6049,
+    "to": "Correction",
+    "status": "ok",
+    "translationId": 7199,
+    "approvalId": 8587,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Ultimate_1",
+    "stringId": 6051,
+    "to": "Proofread",
+    "status": "ok",
+    "translationId": 7201,
+    "approvalId": 8589,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Ultimate_2",
+    "stringId": 6053,
+    "to": "Confiscation",
+    "status": "ok",
+    "translationId": 7203,
+    "approvalId": 8591,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Ultimate_3",
+    "stringId": 6055,
+    "to": "Revision",
+    "status": "ok",
+    "translationId": 7205,
+    "approvalId": 8593,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Ultimate_4",
+    "stringId": 6057,
+    "to": "Clean Proof",
+    "status": "ok",
+    "translationId": 7207,
+    "approvalId": 8595,
+    "created": false
+  },
+  {
+    "key": "NameLaimont_Ultimate_5",
+    "stringId": 6059,
+    "to": "Final Draft",
+    "status": "ok",
+    "translationId": 7209,
+    "approvalId": 8597,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Attack_1",
+    "stringId": 6061,
+    "to": "Twin Fists",
+    "status": "ok",
+    "translationId": 7211,
+    "approvalId": 8599,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Attack_2",
+    "stringId": 6063,
+    "to": "Dragon Leap",
+    "status": "ok",
+    "translationId": 7213,
+    "approvalId": 8601,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Ultimate",
+    "stringId": 6065,
+    "to": "Beacon Flames",
+    "status": "ok",
+    "translationId": 7215,
+    "approvalId": 8603,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Ultimate_1",
+    "stringId": 6067,
+    "to": "Burning",
+    "status": "ok",
+    "translationId": 7217,
+    "approvalId": 8605,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Ultimate_2",
+    "stringId": 6069,
+    "to": "Immolation",
+    "status": "ok",
+    "translationId": 7219,
+    "approvalId": 8607,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Ultimate_3",
+    "stringId": 6071,
+    "to": "Immolation: Blaze",
+    "status": "ok",
+    "translationId": 7221,
+    "approvalId": 8609,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Ultimate_4",
+    "stringId": 6073,
+    "to": "Last Line of Defense",
+    "status": "ok",
+    "translationId": 7223,
+    "approvalId": 8611,
+    "created": false
+  },
+  {
+    "key": "NameLiufeng_Ultimate_5",
+    "stringId": 6075,
+    "to": "Undying War Flames",
+    "status": "ok",
+    "translationId": 7225,
+    "approvalId": 8613,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Attack_1",
+    "stringId": 6077,
+    "to": "Sweep",
+    "status": "ok",
+    "translationId": 7227,
+    "approvalId": 8615,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Attack_2",
+    "stringId": 6079,
+    "to": "Logistics Resupply",
+    "status": "ok",
+    "translationId": 7229,
+    "approvalId": 8617,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Ultimate",
+    "stringId": 6081,
+    "to": "Guardian of the Timid",
+    "status": "ok",
+    "translationId": 7231,
+    "approvalId": 8619,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Ultimate_1",
+    "stringId": 6083,
+    "to": "Bath Time",
+    "status": "ok",
+    "translationId": 7233,
+    "approvalId": 8621,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Ultimate_2",
+    "stringId": 6085,
+    "to": "Grand Cleanup",
+    "status": "ok",
+    "translationId": 7235,
+    "approvalId": 8623,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Ultimate_3",
+    "stringId": 6087,
+    "to": "Warehouse Inventory",
+    "status": "ok",
+    "translationId": 7237,
+    "approvalId": 8625,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Ultimate_4",
+    "stringId": 6089,
+    "to": "Full Resupply",
+    "status": "ok",
+    "translationId": 7239,
+    "approvalId": 8627,
+    "created": false
+  },
+  {
+    "key": "NameMikololo_Ultimate_5",
+    "stringId": 6091,
+    "to": "Protect Everyone",
+    "status": "ok",
+    "translationId": 7241,
+    "approvalId": 8629,
+    "created": false
+  },
+  {
+    "key": "NameOday_Attack_1",
+    "stringId": 6093,
+    "to": "Second Hand",
+    "status": "ok",
+    "translationId": 7243,
+    "approvalId": 8631,
+    "created": false
+  },
+  {
+    "key": "NameOday_Attack_2",
+    "stringId": 6095,
+    "to": "Advance the Hour Hand",
+    "status": "ok",
+    "translationId": 7245,
+    "approvalId": 8633,
+    "created": false
+  },
+  {
+    "key": "NameOday_Ultimate",
+    "stringId": 6097,
+    "to": "Behold the Aurora!",
+    "status": "ok",
+    "translationId": 7247,
+    "approvalId": 8635,
+    "created": false
+  },
+  {
+    "key": "NameOday_Ultimate_1",
+    "stringId": 6099,
+    "to": "Thirty Hours a Day",
+    "status": "ok",
+    "translationId": 7249,
+    "approvalId": 8637,
+    "created": false
+  },
+  {
+    "key": "NameOday_Ultimate_2",
+    "stringId": 6101,
+    "to": "Ahead of Time",
+    "status": "ok",
+    "translationId": 7251,
+    "approvalId": 8639,
+    "created": false
+  },
+  {
+    "key": "NameOday_Ultimate_3",
+    "stringId": 6103,
+    "to": "Aurora Never Sets",
+    "status": "ok",
+    "translationId": 7253,
+    "approvalId": 8641,
+    "created": false
+  },
+  {
+    "key": "NameOday_Ultimate_4",
+    "stringId": 6105,
+    "to": "Echo of Time",
+    "status": "ok",
+    "translationId": 7255,
+    "approvalId": 8643,
+    "created": false
+  },
+  {
+    "key": "NameOday_Ultimate_5",
+    "stringId": 6107,
+    "to": "Song of Eternal Day",
+    "status": "ok",
+    "translationId": 7257,
+    "approvalId": 8645,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Attack_1",
+    "stringId": 6109,
+    "to": "Call Out",
+    "status": "ok",
+    "translationId": 7259,
+    "approvalId": 8647,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Attack_2",
+    "stringId": 6111,
+    "to": "Tactical Comms",
+    "status": "ok",
+    "translationId": 7261,
+    "approvalId": 8649,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Ultimate",
+    "stringId": 6113,
+    "to": "Resonant Harmony",
+    "status": "ok",
+    "translationId": 7263,
+    "approvalId": 8651,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Ultimate_1",
+    "stringId": 6115,
+    "to": "High-Frequency Resonance",
+    "status": "ok",
+    "translationId": 7265,
+    "approvalId": 8653,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Ultimate_2",
+    "stringId": 6117,
+    "to": "Same-Frequency Link",
+    "status": "ok",
+    "translationId": 7267,
+    "approvalId": 8655,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Ultimate_3",
+    "stringId": 6119,
+    "to": "Full-Frequency Broadcast",
+    "status": "ok",
+    "translationId": 7269,
+    "approvalId": 8657,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Ultimate_4",
+    "stringId": 6121,
+    "to": "Chorus of Voices",
+    "status": "ok",
+    "translationId": 7271,
+    "approvalId": 8659,
+    "created": false
+  },
+  {
+    "key": "NameOpray_Ultimate_5",
+    "stringId": 6123,
+    "to": "Resonance of Ten Thousand Sounds",
+    "status": "ok",
+    "translationId": 7273,
+    "approvalId": 8661,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Attack_1",
+    "stringId": 6125,
+    "to": "Kitty Punch",
+    "status": "ok",
+    "translationId": 7275,
+    "approvalId": 8663,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Attack_2",
+    "stringId": 6127,
+    "to": "Colorful Ball",
+    "status": "ok",
+    "translationId": 7277,
+    "approvalId": 8665,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Ultimate",
+    "stringId": 6129,
+    "to": "Meow!",
+    "status": "ok",
+    "translationId": 7279,
+    "approvalId": 8667,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Ultimate_1",
+    "stringId": 6131,
+    "to": "The Cardboard Box Is Mine",
+    "status": "ok",
+    "translationId": 7281,
+    "approvalId": 8669,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Ultimate_2",
+    "stringId": 6133,
+    "to": "Reinforced Cardboard Box",
+    "status": "ok",
+    "translationId": 7283,
+    "approvalId": 8671,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Ultimate_3",
+    "stringId": 6135,
+    "to": "Double-Layer Cardboard Box",
+    "status": "ok",
+    "translationId": 7285,
+    "approvalId": 8673,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Ultimate_4",
+    "stringId": 6137,
+    "to": "The King Sent Me to Patrol the Mountain",
+    "status": "ok",
+    "translationId": 7287,
+    "approvalId": 8675,
+    "created": false
+  },
+  {
+    "key": "NamePiece_Ultimate_5",
+    "stringId": 6139,
+    "to": "Kitty Castle",
+    "status": "ok",
+    "translationId": 7289,
+    "approvalId": 8677,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Attack_1",
+    "stringId": 6141,
+    "to": "Scan Needle",
+    "status": "ok",
+    "translationId": 7291,
+    "approvalId": 8679,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Attack_2",
+    "stringId": 6143,
+    "to": "Body Scan",
+    "status": "ok",
+    "translationId": 7293,
+    "approvalId": 8681,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Ultimate",
+    "stringId": 6145,
+    "to": "Treatment in Progress!",
+    "status": "ok",
+    "translationId": 7295,
+    "approvalId": 8683,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Ultimate_1",
+    "stringId": 6147,
+    "to": "Healing Prelude",
+    "status": "ok",
+    "translationId": 7297,
+    "approvalId": 8685,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Ultimate_2",
+    "stringId": 6149,
+    "to": "Symphony",
+    "status": "ok",
+    "translationId": 7299,
+    "approvalId": 8687,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Ultimate_3",
+    "stringId": 6151,
+    "to": "Virtuoso Movement",
+    "status": "ok",
+    "translationId": 7301,
+    "approvalId": 8689,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Ultimate_4",
+    "stringId": 6153,
+    "to": "Extended Performance",
+    "status": "ok",
+    "translationId": 7303,
+    "approvalId": 8691,
+    "created": false
+  },
+  {
+    "key": "NameRTW-5_Ultimate_5",
+    "stringId": 6155,
+    "to": "Encore Performance",
+    "status": "ok",
+    "translationId": 7305,
+    "approvalId": 8693,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Attack_1",
+    "stringId": 6157,
+    "to": "Lesson",
+    "status": "ok",
+    "translationId": 7307,
+    "approvalId": 8695,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Attack_2",
+    "stringId": 6159,
+    "to": "Bad Advice",
+    "status": "ok",
+    "translationId": 7309,
+    "approvalId": 8697,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Ultimate",
+    "stringId": 6161,
+    "to": "Blazing Charge",
+    "status": "ok",
+    "translationId": 7311,
+    "approvalId": 8699,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Ultimate_1",
+    "stringId": 6163,
+    "to": "Blazing Charge: Shadow",
+    "status": "ok",
+    "translationId": 7313,
+    "approvalId": 8701,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Ultimate_2",
+    "stringId": 6165,
+    "to": "Blazing Charge: Blaze",
+    "status": "ok",
+    "translationId": 7315,
+    "approvalId": 8703,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Ultimate_3",
+    "stringId": 6167,
+    "to": "Blazing Charge: Storm",
+    "status": "ok",
+    "translationId": 7317,
+    "approvalId": 8705,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Ultimate_4",
+    "stringId": 6169,
+    "to": "Blazing Charge: Frenzy",
+    "status": "ok",
+    "translationId": 7319,
+    "approvalId": 8707,
+    "created": false
+  },
+  {
+    "key": "NameRicochet_Ultimate_5",
+    "stringId": 6171,
+    "to": "Blazing Charge: Twin Wolves",
+    "status": "ok",
+    "translationId": 7321,
+    "approvalId": 8709,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Attack_1",
+    "stringId": 6173,
+    "to": "Wooden Staff",
+    "status": "ok",
+    "translationId": 7323,
+    "approvalId": 8711,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Attack_2",
+    "stringId": 6175,
+    "to": "Grapevine",
+    "status": "ok",
+    "translationId": 7325,
+    "approvalId": 8713,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Ultimate",
+    "stringId": 6177,
+    "to": "Blessing of Light",
+    "status": "ok",
+    "translationId": 7327,
+    "approvalId": 8715,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Ultimate_1",
+    "stringId": 6179,
+    "to": "Unforgettable",
+    "status": "ok",
+    "translationId": 7329,
+    "approvalId": 8717,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Ultimate_2",
+    "stringId": 6181,
+    "to": "Once Seen, Never Forgotten",
+    "status": "ok",
+    "translationId": 7331,
+    "approvalId": 8719,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Ultimate_3",
+    "stringId": 6183,
+    "to": "Vivid Before the Eyes",
+    "status": "ok",
+    "translationId": 7333,
+    "approvalId": 8721,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Ultimate_4",
+    "stringId": 6185,
+    "to": "A Little Harder",
+    "status": "ok",
+    "translationId": 7335,
+    "approvalId": 8723,
+    "created": false
+  },
+  {
+    "key": "NameRydon_Ultimate_5",
+    "stringId": 6187,
+    "to": "Remembered Forever",
+    "status": "ok",
+    "translationId": 7337,
+    "approvalId": 8725,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Attack_1",
+    "stringId": 6189,
+    "to": "Light Bullet",
+    "status": "ok",
+    "translationId": 7339,
+    "approvalId": 8727,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Attack_2",
+    "stringId": 6191,
+    "to": "Clinical Prescription",
+    "status": "ok",
+    "translationId": 7341,
+    "approvalId": 8729,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Ultimate",
+    "stringId": 6193,
+    "to": "In My Name, I Bestow Light Upon Thee",
+    "status": "ok",
+    "translationId": 7343,
+    "approvalId": 8731,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Ultimate_1",
+    "stringId": 6195,
+    "to": "Ring of Orpheus",
+    "status": "ok",
+    "translationId": 7345,
+    "approvalId": 8733,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Ultimate_2",
+    "stringId": 6197,
+    "to": "Serpent Staff's Protection",
+    "status": "ok",
+    "translationId": 7347,
+    "approvalId": 8735,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Ultimate_3",
+    "stringId": 6199,
+    "to": "Blood of Longevity",
+    "status": "ok",
+    "translationId": 7349,
+    "approvalId": 8737,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Ultimate_4",
+    "stringId": 6201,
+    "to": "Millennium Pharmacopeia",
+    "status": "ok",
+    "translationId": 7351,
+    "approvalId": 8739,
+    "created": false
+  },
+  {
+    "key": "NameSacador_Ultimate_5",
+    "stringId": 6203,
+    "to": "Sleepless Research",
+    "status": "ok",
+    "translationId": 7353,
+    "approvalId": 8741,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Attack_1",
+    "stringId": 6205,
+    "to": "Tail Sting",
+    "status": "ok",
+    "translationId": 7355,
+    "approvalId": 8743,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Attack_2",
+    "stringId": 6207,
+    "to": "Poison Mist Veil",
+    "status": "ok",
+    "translationId": 7357,
+    "approvalId": 8745,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Ultimate",
+    "stringId": 6209,
+    "to": "Rhapsody of Venom",
+    "status": "ok",
+    "translationId": 7359,
+    "approvalId": 8747,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Ultimate_1",
+    "stringId": 6211,
+    "to": "Rhapsody of Venom: Spread",
+    "status": "ok",
+    "translationId": 7361,
+    "approvalId": 8749,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Ultimate_2",
+    "stringId": 6213,
+    "to": "Rhapsody of Venom: Blaze",
+    "status": "ok",
+    "translationId": 7363,
+    "approvalId": 8751,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Ultimate_3",
+    "stringId": 6215,
+    "to": "Rhapsody of Venom: Scatter",
+    "status": "ok",
+    "translationId": 7365,
+    "approvalId": 8753,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Ultimate_4",
+    "stringId": 6217,
+    "to": "Rhapsody of Venom: Delusion",
+    "status": "ok",
+    "translationId": 7367,
+    "approvalId": 8755,
+    "created": false
+  },
+  {
+    "key": "NameScorpion_Ultimate_5",
+    "stringId": 6219,
+    "to": "Overthrow and Rebuild",
+    "status": "ok",
+    "translationId": 7369,
+    "approvalId": 8757,
+    "created": false
+  },
+  {
+    "key": "NameServal_Attack_1",
+    "stringId": 6221,
+    "to": "Swift Stab",
+    "status": "ok",
+    "translationId": 7371,
+    "approvalId": 8759,
+    "created": false
+  },
+  {
+    "key": "NameServal_Attack_2",
+    "stringId": 6223,
+    "to": "Pounce Kill",
+    "status": "ok",
+    "translationId": 7373,
+    "approvalId": 8761,
+    "created": false
+  },
+  {
+    "key": "NameServal_Ultimate",
+    "stringId": 6225,
+    "to": "Night Hunt",
+    "status": "ok",
+    "translationId": 7375,
+    "approvalId": 8763,
+    "created": false
+  },
+  {
+    "key": "NameServal_Ultimate_1",
+    "stringId": 6227,
+    "to": "Leave No Survivors",
+    "status": "ok",
+    "translationId": 7377,
+    "approvalId": 8765,
+    "created": false
+  },
+  {
+    "key": "NameServal_Ultimate_1 ",
+    "stringId": 6229,
+    "to": "Phantom Steps: Move",
+    "status": "ok",
+    "translationId": 7379,
+    "approvalId": 8767,
+    "created": false
+  },
+  {
+    "key": "NameServal_Ultimate_2",
+    "stringId": 6231,
+    "to": "No Escape",
+    "status": "ok",
+    "translationId": 7381,
+    "approvalId": 8769,
+    "created": false
+  },
+  {
+    "key": "NameServal_Ultimate_3",
+    "stringId": 6233,
+    "to": "Bite and Hold",
+    "status": "ok",
+    "translationId": 7383,
+    "approvalId": 8771,
+    "created": false
+  },
+  {
+    "key": "NameServal_Ultimate_4",
+    "stringId": 6235,
+    "to": "Next Is You",
+    "status": "ok",
+    "translationId": 7385,
+    "approvalId": 8773,
+    "created": false
+  },
+  {
+    "key": "NameServal_Ultimate_5",
+    "stringId": 6237,
+    "to": "Not a Shard Remains",
+    "status": "ok",
+    "translationId": 7387,
+    "approvalId": 8775,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Attack_1",
+    "stringId": 6239,
+    "to": "Summoned",
+    "status": "ok",
+    "translationId": 7389,
+    "approvalId": 8777,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Attack_2",
+    "stringId": 6241,
+    "to": "Scarlet Maze",
+    "status": "ok",
+    "translationId": 7391,
+    "approvalId": 8779,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Attack_2h",
+    "stringId": 6243,
+    "to": "Scarlet Maze",
+    "status": "ok",
+    "translationId": 7393,
+    "approvalId": 8781,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Attack_2hh",
+    "stringId": 6245,
+    "to": "Scarlet Maze",
+    "status": "ok",
+    "translationId": 7395,
+    "approvalId": 8783,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Ultimate",
+    "stringId": 6247,
+    "to": "Devour All Things",
+    "status": "ok",
+    "translationId": 7397,
+    "approvalId": 8785,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Ultimate_1",
+    "stringId": 6249,
+    "to": "Reversing Sands: Eternal",
+    "status": "ok",
+    "translationId": 7399,
+    "approvalId": 8787,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Ultimate_2",
+    "stringId": 6251,
+    "to": "Reversing Sands: Ashes",
+    "status": "ok",
+    "translationId": 7401,
+    "approvalId": 8789,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Ultimate_3",
+    "stringId": 6253,
+    "to": "Reversing Sands: Burning",
+    "status": "ok",
+    "translationId": 7403,
+    "approvalId": 8791,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Ultimate_4",
+    "stringId": 6255,
+    "to": "Reversing Sands: Devouring",
+    "status": "ok",
+    "translationId": 7405,
+    "approvalId": 8793,
+    "created": false
+  },
+  {
+    "key": "NameSeverin_Ultimate_5",
+    "stringId": 6257,
+    "to": "House Head",
+    "status": "ok",
+    "translationId": 7407,
+    "approvalId": 8795,
+    "created": false
+  },
+  {
+    "key": "NameZero_Attack_1",
+    "stringId": 6261,
+    "to": "Resonance",
+    "status": "ok",
+    "translationId": 7411,
+    "approvalId": 8799,
+    "created": false
+  },
+  {
+    "key": "NameZero_Attack_2",
+    "stringId": 6263,
+    "to": "Authority in Unison",
+    "status": "ok",
+    "translationId": 7413,
+    "approvalId": 8801,
+    "created": false
+  },
+  {
+    "key": "NameZero_Ultimate",
+    "stringId": 6265,
+    "to": "Pure Devoted Heart",
+    "status": "ok",
+    "translationId": 7415,
+    "approvalId": 8803,
+    "created": false
+  },
+  {
+    "key": "NameZero_Ultimate_1",
+    "stringId": 6267,
+    "to": "Pure Devoted Heart: Crimson",
+    "status": "ok",
+    "translationId": 7417,
+    "approvalId": 8805,
+    "created": false
+  },
+  {
+    "key": "NameZero_Ultimate_2",
+    "stringId": 6269,
+    "to": "Pure Devoted Heart: Hatred",
+    "status": "ok",
+    "translationId": 7419,
+    "approvalId": 8807,
+    "created": false
+  },
+  {
+    "key": "NameZero_Ultimate_3",
+    "stringId": 6271,
+    "to": "Pure Devoted Heart: Source",
+    "status": "ok",
+    "translationId": 7421,
+    "approvalId": 8809,
+    "created": false
+  },
+  {
+    "key": "NameZero_Ultimate_4",
+    "stringId": 6273,
+    "to": "Pure Devoted Heart: Annihilation",
+    "status": "ok",
+    "translationId": 7423,
+    "approvalId": 8811,
+    "created": false
+  },
+  {
+    "key": "NameZero_Ultimate_5",
+    "stringId": 6275,
+    "to": "……Annihilation",
+    "status": "ok",
+    "translationId": 7425,
+    "approvalId": 8813,
+    "created": false
+  }
+]

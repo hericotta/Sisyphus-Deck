@@ -1,0 +1,163 @@
+[
+  {
+    "stringId": "119",
+    "resname": "AvgSummary.1005ps",
+    "status": "ok",
+    "source": "甲板一战过后，领航者终于见到了海冥、流烽和医疗5号等船员。医疗5号似乎早就认识领航者，话没说完却没电关了机；而更强大的灾祸，已掀起风浪逼近。",
+    "note": "expectedCurrent not matched exactly; using latest translation 1469",
+    "translationId": 1469,
+    "from": "After WWWI, the pilot was able to see the crew of the creature of the sea-plutocry, rift, and Medicine. Medicine 5 seemed to have known the pilot, said not to have a power shutdown; and a more powerful scourge has brought the wind.",
+    "approvalId": 2857
+  },
+  {
+    "stringId": "131",
+    "resname": "AvgSummary.2009bb",
+    "status": "ok",
+    "source": "齐零科技的研究员发来通报：巨神海的0能量已经消失，特别临时行动就此结束，酬金也可以换成其他谢礼。躲着憋气的零刚松了口气，新序军团又一次找上门来。",
+    "note": "expectedCurrent not matched exactly; using latest translation 1481",
+    "translationId": 1481,
+    "from": "The zero tech researcher informed：that the power of zero has disappeared, and that special ad hoc actions have ended and honorable money can be swapped to other thanks. Zero grace to hide is relaxed, and the new regiment is coming to the door again.",
+    "approvalId": 2869
+  },
+  {
+    "stringId": "139",
+    "resname": "AvgSummary.2014ps",
+    "status": "ok",
+    "source": "领航者连线蝎质问入侵者采样一事，蝎却称这是一场「信任考验」，并委托西西弗斯号前往维多利亚收集分散的0能量。海鸥与笑声中，伙伴们满怀期待；而齐零科技的某间办公室里，有人终于拿到了「钥匙」。",
+    "note": "expectedCurrent not matched exactly; using latest translation 1489",
+    "translationId": 1489,
+    "from": "The pilot asked the invaders about the Scorpion test, calling it a “confidence test” and commissioned the Sithivers to Victoria to collect scattered zero energy. In the gulls and smiles, partners looked forward to it, and in an office with zero technology, someone finally got the key.",
+    "approvalId": 2877
+  },
+  {
+    "stringId": "833",
+    "resname": "CabinLine.Text.3004007",
+    "status": "ok",
+    "source": "充电中……电量百分之六十三……领航者，晚安。",
+    "translationId": 2177,
+    "from": "Charging……613……… Lights",
+    "approvalId": 3565
+  },
+  {
+    "stringId": "949",
+    "resname": "CabinLine.Text.5001008",
+    "status": "ok",
+    "source": "星星好多呀……领航者，比比谁先数到一百！",
+    "translationId": 2293,
+    "from": "Star is good for……pilot, better than who is up to 100!",
+    "approvalId": 3681
+  },
+  {
+    "stringId": "4633",
+    "resname": "Heroinfo.3001",
+    "status": "ok",
+    "source": "姓名：瑞冬\n【种族】人类\n【年龄】14岁\n【身高】150cm\n【生日】2月20日",
+    "translationId": 5805,
+    "from": "Name：Swiss\n'race' Human\n'Age 14\n'Height' 150cm\n'Birthday 20'",
+    "approvalId": 7193
+  },
+  {
+    "stringId": "4635",
+    "resname": "Heroinfo.3002",
+    "status": "ok",
+    "source": "姓名：伊格那\n【种族】人类\n【年龄】14岁\n【身高】150cm\n【生日】11月3日",
+    "translationId": 5807,
+    "from": "Name：Igna\n'race' Human\n'Age 14\n'Height' 150cm\n",
+    "approvalId": 7195
+  },
+  {
+    "stringId": "4637",
+    "resname": "Heroinfo.3003",
+    "status": "ok",
+    "source": "【姓名】皮皮\n【出生地】喵星球\n【所属】西西弗斯号\n【身份】荣誉水手\n【种族】布偶猫\n【身高】35cm\n【生日】5月19日\n【特长】来无影去无踪\n【爱物】小耗子布偶玩具、猫窝、领航者\n【厌恶】洗澡、饿肚子\n【能力评级】D级 · 萌物",
+    "note": "expectedCurrent not matched exactly; using latest translation 5809",
+    "translationId": 5809,
+    "from": "'Here's\nPlanet\n[Sicifes'\n[Identity Honor\n[Race] Pot\n[Heights' 35cm\n[Birthday\nMay 06 [Special Master] No Missing\n[Love] Small Cloth Buffer toys, cats safe and pilots\n'bath' and hungry\n",
+    "approvalId": 7197
+  },
+  {
+    "stringId": "4641",
+    "resname": "Heroinfo.3005",
+    "status": "ok",
+    "source": "【型号】防卫3号\n【出厂时间】3年\n【产地】诺瓦帝国\n【制造商】西西弗斯号\n【身份】防卫部·战斗机械\n【种族】机械\n【出厂日】9月3日\n【高度】100cm\n【特长】黑嗓\n【爱物】架子鼓\n【厌恶】灰尘\n【能力评级】C级 · 防卫",
+    "translationId": 5811,
+    "from": "[Type\n\n\n Matrix\n'Manufacturers'\n'Provider Cicivers\n'Ethns'\n'Factory Day'\n[Highly 100cm\n'Special Master\n'Love Rest\n'Dissenting Dust\n'Competency Rating C'",
+    "approvalId": 7199
+  },
+  {
+    "stringId": "4651",
+    "resname": "Heroinfo.4006",
+    "status": "ok",
+    "source": "姓名：特洛菲·柯林伍德\n【种族】人类\n【年龄】29岁\n【身高】171cm\n【生日】9月29日",
+    "translationId": 5813,
+    "from": "Name：Trophy Collinwood\n[Ethnically\n[A] 29\n[Height 171cm\n[Birthday 299]",
+    "approvalId": 7201
+  },
+  {
+    "stringId": "4659",
+    "resname": "Heroinfo.5003",
+    "status": "ok",
+    "source": "姓名：萨卡多\n【种族】人类\n【年龄】30岁\n【身高】162cm\n【生日】1月1日",
+    "translationId": 5817,
+    "from": "Name：Sarel\n'race' Human\n'\n0' '\n 'Height' 162cm\n'Birthday 1'",
+    "approvalId": 7205
+  },
+  {
+    "stringId": "4661",
+    "resname": "Heroinfo.5004",
+    "status": "ok",
+    "source": "【代号】西维林\n【出生地】维多利亚\n【所属】兰卡斯特家\n【身份】贵族少爷\n【种族】血族\n【身高】因涂抹痕迹而无法辨识\n【生日】11月1日\n【血型】AB型\n【特长】模仿\n【爱物】定制皮鞋，黑胶唱片\n【厌恶】日晒，大蒜\n【能力评级】S级失序者·驭兽",
+    "note": "expectedCurrent not matched exactly; using latest translation 5819",
+    "translationId": 5819,
+    "from": "[Token]\n[Raancasteur\n[Langkaster\n[Distinguish\n[Ethns] Blood\n[Race of Hatching] not able to recognize\n[Birthday\n[Blood style] AB\n[Special Elf\n[Love] customized leae, black singer\n[Auntateing,lard\n",
+    "approvalId": 7207
+  },
+  {
+    "stringId": "4665",
+    "resname": "Heroinfo.5007",
+    "status": "ok",
+    "source": "【代号】弹痕\n【出生地】诺瓦帝国\n【所属】齐零科技\n【身份】齐零科技武装实验员\n【种族】人类\n【身高】166cm\n【生日】7月4日\n【血型】未知\n【爱物】棒球、唱歌、钱\n【厌恶】火\n【能力评级】A级失序者·驰速",
+    "note": "expectedCurrent not matched exactly; using latest translation 5821",
+    "translationId": 5821,
+    "from": "[Code Notch\n[Born Novoum]\n[Attende] Zero Technology\n[Identity Z-Z-Z-\n[Ethns] Human\n[Heights] 166cm\n[Birthday\n[Blood style] unknown\n[Love base], singing, and money\n[Dissenting Fire\n",
+    "approvalId": 7209
+  },
+  {
+    "stringId": "4667",
+    "resname": "Heroinfo.5008",
+    "status": "ok",
+    "source": "姓名：沧契\n【种族】精怪\n【年龄】27岁\n【身高】165cm\n【生日】5月5日",
+    "translationId": 5823,
+    "from": "Name：Mostar\n'race'\n'Age 27'\n'Height' 165cm\n'Birthday 5'",
+    "approvalId": 7211
+  },
+  {
+    "stringId": "4669",
+    "resname": "Heroinfo.5009",
+    "status": "ok",
+    "source": "姓名：陆无愿\n【种族】精怪\n【年龄】？？？岁\n【身高】135cm\n【生日】8月15日",
+    "translationId": 5825,
+    "from": "Name：Land does not want\n'race' '\n'age??' year\n'Height' 135 cm\n'Birthday 15 August'",
+    "approvalId": 7213
+  },
+  {
+    "stringId": "4919",
+    "resname": "LetterTemplate.50011030",
+    "status": "ok",
+    "source": "领航者！\n\n一个月啦！奥普雷说「一个月有什么好纪念的」，可是我觉得超级值得纪念！\n\n这三十天里，领航者教了我好多好多事情。虽然我以前的记忆都不见了，但现在每天都有新的回忆装进来，满满的，一点都不空。\n\n下个月也请多指教！今天的布丁分你一半！\n\n——零",
+    "note": "expectedCurrent not matched exactly; using latest translation 6073",
+    "translationId": 6073,
+    "from": "Leader!\n\na month! Opresre says “What a month is commemorating”, but I think super is worth remembering it!\n\nFor these 30 days, the pilot taught me how many things were. Although my previous memories were not seen, there is now a new recollection every day, full of nothing.\n\nAlso like next month, please teach one half of the Butin you today!\n\n— zero is zero",
+    "approvalId": 7461
+  },
+  {
+    "stringId": "26405",
+    "resname": "6.Text",
+    "status": "ok",
+    "source": "领航者！\n\n一个月啦！奥普雷说「一个月有什么好纪念的」，可是我觉得超级值得纪念！\n\n这三十天里，领航者教了我好多好多事情。虽然我以前的记忆都不见了，但现在每天都有新的回忆装进来，满满的，一点都不空。\n\n下个月也请多指教！今天的布丁分你一半！\n\n——零",
+    "note": "expectedCurrent not matched exactly; using latest translation 27133",
+    "translationId": 27133,
+    "from": "Leader!\n\na month! Opresre says “What a month is commemorating”, but I think super is worth remembering it!\n\nFor these 30 days, the pilot taught me how many things were. Although my previous memories were not seen, there is now a new recollection every day, full of nothing.\n\nAlso like next month, please teach one half of the Butin you today!\n\n— zero is zero",
+    "approvalId": 28521
+  }
+]

@@ -389,6 +389,4446 @@
         }
       ],
       "existing": null
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.DetailTitle",
+      "sourceText": "深渊秘境说明",
+      "candidate": "ข้อมูลเกี่ยวกับอาณาจักร Abyss",
+      "locale": "th",
+      "crowdinStringId": 9401,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:57:57.082Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Env",
+      "sourceText": "当前环境：{0}",
+      "candidate": "สภาพแวดล้อมปัจจุบัน：{0}",
+      "locale": "th",
+      "crowdinStringId": 9405,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:03.365Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Go",
+      "sourceText": "前往",
+      "candidate": "ไปยัง",
+      "locale": "th",
+      "crowdinStringId": 9407,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:06.350Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Name",
+      "sourceText": "深渊秘境",
+      "candidate": "อาณาจักร Abyss",
+      "locale": "th",
+      "crowdinStringId": 9409,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:09.320Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.New",
+      "sourceText": "新",
+      "candidate": "ใหม่",
+      "locale": "th",
+      "crowdinStringId": 9411,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:11.988Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.None",
+      "sourceText": "暂无开放的限时深渊",
+      "candidate": "ขณะนี้ไม่มี Abyss แบบจำกัดเวลาเปิดอยู่",
+      "locale": "th",
+      "crowdinStringId": 9413,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:14.907Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Progress",
+      "sourceText": "进度：{0}/{1}",
+      "candidate": "ความคืบหน้า：{0}/{1}",
+      "locale": "th",
+      "crowdinStringId": 9415,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:17.968Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Act.Reward",
+      "sourceText": "奖励",
+      "candidate": "รางวัล",
+      "locale": "th",
+      "crowdinStringId": 9417,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:20.872Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Equipped",
+      "sourceText": "可选择支援计数：{0}/{1}",
+      "candidate": "可选择支援计数: {0}/{1}",
+      "locale": "th",
+      "crowdinStringId": 9421,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:24.677Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Full",
+      "sourceText": "选择已满",
+      "candidate": "เลือกเต็มแล้ว",
+      "locale": "th",
+      "crowdinStringId": 9423,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:32.402Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.FullTip",
+      "sourceText": "可选择的支援已满，请先取消一个",
+      "candidate": "ตัวเลือกสนับสนุนเต็มแล้ว โปรดยกเลิกหนึ่งรายการก่อน",
+      "locale": "th",
+      "crowdinStringId": 9425,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:48.712Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Title",
+      "sourceText": "支援效果",
+      "candidate": "เอฟเฟกต์สนับสนุน",
+      "locale": "th",
+      "crowdinStringId": 9427,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:51.554Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Unequip",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 9431,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:55.288Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Buff.Use",
+      "sourceText": "选择",
+      "candidate": "เลือก",
+      "locale": "th",
+      "crowdinStringId": 9433,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:58:58.874Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.BuffEntry",
+      "sourceText": "支援效果",
+      "candidate": "เอฟเฟกต์สนับสนุน",
+      "locale": "th",
+      "crowdinStringId": 9435,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:04.992Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Cancel",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 9437,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:08.804Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Confirm",
+      "sourceText": "确认",
+      "candidate": "ยืนยัน",
+      "locale": "th",
+      "crowdinStringId": 9439,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:12.029Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Ended",
+      "sourceText": "本期已结束",
+      "candidate": "รอบนี้สิ้นสุดแล้ว",
+      "locale": "th",
+      "crowdinStringId": 9441,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:15.771Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Level",
+      "sourceText": "Lv.{0}",
+      "candidate": "เลเวล {0}",
+      "locale": "th",
+      "crowdinStringId": 9443,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:18.985Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Locked.Feature",
+      "sourceText": "完成新手引导后解锁",
+      "candidate": "ปลดล็อกหลังทำไกด์มือใหม่เสร็จ",
+      "locale": "th",
+      "crowdinStringId": 9445,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:21.938Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Locked.NeedTower",
+      "sourceText": "完成{0}以解锁",
+      "candidate": "ทำ {0} ให้เสร็จเพื่อปลดล็อก",
+      "locale": "th",
+      "crowdinStringId": 9447,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:25.299Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.NotStarted",
+      "sourceText": "尚未开放",
+      "candidate": "ยังไม่เปิด",
+      "locale": "th",
+      "crowdinStringId": 9449,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:28.204Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Enemies",
+      "sourceText": "敌人一览",
+      "candidate": "รายชื่อศัตรู",
+      "locale": "th",
+      "crowdinStringId": 9455,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:31.338Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Enter",
+      "sourceText": "前往作战",
+      "candidate": "เข้าสู่การรบ",
+      "locale": "th",
+      "crowdinStringId": 9457,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:34.408Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Goals",
+      "sourceText": "挑战目标",
+      "candidate": "เป้าหมายความท้าทาย",
+      "locale": "th",
+      "crowdinStringId": 9459,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:37.363Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.NoEnemy",
+      "sourceText": "暂无敌人信息",
+      "candidate": "ขณะนี้ไม่มีข้อมูลศัตรู",
+      "locale": "th",
+      "crowdinStringId": 9463,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:40.469Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Quick",
+      "sourceText": "快速编队",
+      "candidate": "จัดทีมด่วน",
+      "locale": "th",
+      "crowdinStringId": 9467,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:43.782Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Recommend",
+      "sourceText": "推荐等级：{0}",
+      "candidate": "เลเวลแนะนำ：{0}",
+      "locale": "th",
+      "crowdinStringId": 9469,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:47.469Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Team",
+      "sourceText": "队伍配置",
+      "candidate": "การตั้งค่าทีม",
+      "locale": "th",
+      "crowdinStringId": 9471,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:50.554Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Prep.Title",
+      "sourceText": "战前准备",
+      "candidate": "เตรียมตัวก่อนรบ",
+      "locale": "th",
+      "crowdinStringId": 9473,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:54.193Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.RemainDayHour",
+      "sourceText": "{0}天{1}时",
+      "candidate": "{0} วัน {1} ชม.",
+      "locale": "th",
+      "crowdinStringId": 9477,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T13:59:57.132Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.RemainHourMinute",
+      "sourceText": "{0}时{1}分",
+      "candidate": "{0} ชม. {1} นาที",
+      "locale": "th",
+      "crowdinStringId": 9479,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:00.530Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.RemainMinuteSecond",
+      "sourceText": "{0}分{1}秒",
+      "candidate": "{0} นาที {1} วินาที",
+      "locale": "th",
+      "crowdinStringId": 9481,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:07.055Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.EquipUnavailable",
+      "sourceText": "装备所尚未开放",
+      "candidate": "คลังอุปกรณ์ยังไม่เปิด",
+      "locale": "th",
+      "crowdinStringId": 9483,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:11.454Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Exit",
+      "sourceText": "退出",
+      "candidate": "ออก",
+      "locale": "th",
+      "crowdinStringId": 9485,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:16.367Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Go",
+      "sourceText": "前往",
+      "candidate": "ไปยัง",
+      "locale": "th",
+      "crowdinStringId": 9487,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:22.550Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.HowToStrong",
+      "sourceText": "如何变强？",
+      "candidate": "จะเก่งขึ้นได้อย่างไร?",
+      "locale": "th",
+      "crowdinStringId": 9489,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:27.185Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Lose",
+      "sourceText": "失败",
+      "candidate": "ล้มเหลว",
+      "locale": "th",
+      "crowdinStringId": 9491,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:31.137Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Next",
+      "sourceText": "下一关",
+      "candidate": "ด่านถัดไป",
+      "locale": "th",
+      "crowdinStringId": 9495,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:35.693Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Retry",
+      "sourceText": "重试",
+      "candidate": "ลองใหม่",
+      "locale": "th",
+      "crowdinStringId": 9497,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:40.493Z"
+    },
+    {
+      "sourceKey": "UI.Abyss.Result.Tip.Equip",
+      "sourceText": "装备强化",
+      "candidate": "เสริมพลังอุปกรณ์",
+      "locale": "th",
+      "crowdinStringId": 9499,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:00:44.868Z"
+    },
+    {
+      "sourceKey": "UI.Account.ResendIn",
+      "sourceText": "剩余{0}s",
+      "candidate": "เหลือ {0} วินาที",
+      "locale": "th",
+      "crowdinStringId": 9643,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:14.836Z"
+    },
+    {
+      "sourceKey": "UI.Achievement.Goto",
+      "sourceText": "前往",
+      "candidate": "ไปยัง",
+      "locale": "th",
+      "crowdinStringId": 9763,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:25.071Z"
+    },
+    {
+      "sourceKey": "UI.Achievement.Reward",
+      "sourceText": "奖励",
+      "candidate": "รางวัล",
+      "locale": "th",
+      "crowdinStringId": 9773,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:33.363Z"
+    },
+    {
+      "sourceKey": "UI.AvgReplay",
+      "sourceText": "剧情",
+      "candidate": "เนื้อเรื่อง",
+      "locale": "th",
+      "crowdinStringId": 9919,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:05:40.373Z"
+    },
+    {
+      "sourceKey": "UI.Battle.Boss.Level",
+      "sourceText": "Lv.{0}",
+      "candidate": "เลเวล {0}",
+      "locale": "th",
+      "crowdinStringId": 9921,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:06.977Z"
+    },
+    {
+      "sourceKey": "UI.Battle.Commander.Charge",
+      "sourceText": "当前充能进度：{0}",
+      "candidate": "当前充能进度: {0}",
+      "locale": "th",
+      "crowdinStringId": 9927,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:18.862Z"
+    },
+    {
+      "sourceKey": "UI.Battle.Commander.Count",
+      "sourceText": "当前可释放次数：{0}",
+      "candidate": "当前可释放次数: {0}",
+      "locale": "th",
+      "crowdinStringId": 9929,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:23.118Z"
+    },
+    {
+      "sourceKey": "UI.BoardBg.UnlockLabel",
+      "sourceText": "解锁条件：",
+      "candidate": "解锁条件: ",
+      "locale": "th",
+      "crowdinStringId": 9997,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:26.418Z"
+    },
+    {
+      "sourceKey": "UI.BoardViewer.Back",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 9999,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:29.618Z"
+    },
+    {
+      "sourceKey": "UI.CS.ContactBeforeLogin",
+      "sourceText": "登录遇到问题或有其他疑问，请发邮件联系客服：",
+      "candidate": "登录遇到问题或有其他疑问，请发邮件联系客服: ",
+      "locale": "th",
+      "crowdinStringId": 10045,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:34.298Z"
+    },
+    {
+      "sourceKey": "UI.CS.ContactNoPage",
+      "sourceText": "游戏内客服暂时无法使用，请发邮件联系客服：",
+      "candidate": "游戏内客服暂时无法使用，请发邮件联系客服: ",
+      "locale": "th",
+      "crowdinStringId": 10049,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:40.567Z"
+    },
+    {
+      "sourceKey": "UI.CS.EmailLabel",
+      "sourceText": "客服邮箱：",
+      "candidate": "客服邮箱: ",
+      "locale": "th",
+      "crowdinStringId": 10057,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:43.698Z"
+    },
+    {
+      "sourceKey": "UI.CS.FailedHint",
+      "sourceText": "可以稍后重试，或发邮件联系客服：",
+      "candidate": "可以稍后重试，或发邮件联系客服: ",
+      "locale": "th",
+      "crowdinStringId": 10061,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:48.299Z"
+    },
+    {
+      "sourceKey": "UI.CS.Retry",
+      "sourceText": "重试",
+      "candidate": "ลองใหม่",
+      "locale": "th",
+      "crowdinStringId": 10067,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:52.082Z"
+    },
+    {
+      "sourceKey": "UI.Common.AgoDays",
+      "sourceText": "{0}天前",
+      "candidate": "{0} วันที่แล้ว",
+      "locale": "th",
+      "crowdinStringId": 10111,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:06:56.671Z"
+    },
+    {
+      "sourceKey": "UI.Common.CountdownDH",
+      "sourceText": "{0}天{1}时",
+      "candidate": "{0} วัน {1} ชม.",
+      "locale": "th",
+      "crowdinStringId": 10129,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:03.240Z"
+    },
+    {
+      "sourceKey": "UI.Common.CountdownHM",
+      "sourceText": "{0}时{1}分",
+      "candidate": "{0} ชม. {1} นาที",
+      "locale": "th",
+      "crowdinStringId": 10133,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:07.039Z"
+    },
+    {
+      "sourceKey": "UI.Common.CountdownMS",
+      "sourceText": "{0}分{1}秒",
+      "candidate": "{0} นาที {1} วินาที",
+      "locale": "th",
+      "crowdinStringId": 10137,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:11.500Z"
+    },
+    {
+      "sourceKey": "UI.Common.Retry",
+      "sourceText": "重试",
+      "candidate": "ลองใหม่",
+      "locale": "th",
+      "crowdinStringId": 10149,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:14.477Z"
+    },
+    {
+      "sourceKey": "UI.Common.Return",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 10151,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:40.949Z"
+    },
+    {
+      "sourceKey": "UI.Common.Reward",
+      "sourceText": "奖励",
+      "candidate": "รางวัล",
+      "locale": "th",
+      "crowdinStringId": 10153,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:54.261Z"
+    },
+    {
+      "sourceKey": "UI.Confirm",
+      "sourceText": "确定",
+      "candidate": "ตกลง",
+      "locale": "th",
+      "crowdinStringId": 10157,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:07:58.739Z"
+    },
+    {
+      "sourceKey": "UI.Delete",
+      "sourceText": "删除",
+      "candidate": "ลบ",
+      "locale": "th",
+      "crowdinStringId": 10167,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:06.010Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Back",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 10173,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:08.752Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Cancel",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 10175,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:17.425Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.ConfigError",
+      "sourceText": "读取宿舍配置失败：{0}",
+      "candidate": "读取宿舍配置失败: {0}",
+      "locale": "th",
+      "crowdinStringId": 10201,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:21.513Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Confirm",
+      "sourceText": "确认",
+      "candidate": "ยืนยัน",
+      "locale": "th",
+      "crowdinStringId": 10205,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:28.821Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Done",
+      "sourceText": "完成",
+      "candidate": "เสร็จสิ้น",
+      "locale": "th",
+      "crowdinStringId": 10209,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:31.701Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.FilterLabel",
+      "sourceText": "筛选：{0}",
+      "candidate": "กรอง: {0}",
+      "locale": "th",
+      "crowdinStringId": 10221,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:34.670Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.LoadError",
+      "sourceText": "宿舍加载出错：{0}",
+      "candidate": "宿舍加载出错: {0}",
+      "locale": "th",
+      "crowdinStringId": 10359,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:38.405Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.LoadFailed",
+      "sourceText": "读取宿舍失败：{0}",
+      "candidate": "读取宿舍失败: {0}",
+      "locale": "th",
+      "crowdinStringId": 10361,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:45.340Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Net.Failed",
+      "sourceText": "请求失败：{0}",
+      "candidate": "请求失败: {0}",
+      "locale": "th",
+      "crowdinStringId": 10393,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:48.126Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Ok",
+      "sourceText": "确定",
+      "candidate": "ตกลง",
+      "locale": "th",
+      "crowdinStringId": 10431,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:51.595Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.PreviewThemeDesc",
+      "sourceText": "风格预览：可以摆放查看，暂不保存",
+      "candidate": "风格预览: 可以摆放查看，暂不保存",
+      "locale": "th",
+      "crowdinStringId": 10563,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:08:58.836Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.Save",
+      "sourceText": "保存",
+      "candidate": "บันทึก",
+      "locale": "th",
+      "crowdinStringId": 10601,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:06.001Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.ShopNotOpen",
+      "sourceText": "家具商店尚未开放：商城暂无家具切页（待配置家具商品后接入）",
+      "candidate": "家具商店尚未开放: 商城暂无家具切页（待配置家具商品后接入）",
+      "locale": "th",
+      "crowdinStringId": 10611,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:12.766Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.SortLevel",
+      "sourceText": "等级",
+      "candidate": "ระดับ",
+      "locale": "th",
+      "crowdinStringId": 10617,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:15.709Z"
+    },
+    {
+      "sourceKey": "UI.Dorm.StowAll",
+      "sourceText": "删除",
+      "candidate": "ลบ",
+      "locale": "th",
+      "crowdinStringId": 10623,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:19.664Z"
+    },
+    {
+      "sourceKey": "UI.Energy.FullRecoverLabel",
+      "sourceText": "恢复全部精神：",
+      "candidate": "恢复全部精神: ",
+      "locale": "th",
+      "crowdinStringId": 10683,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:24.784Z"
+    },
+    {
+      "sourceKey": "UI.Energy.NextRecoverLabel",
+      "sourceText": "恢复1点精神：",
+      "candidate": "恢复1点精神: ",
+      "locale": "th",
+      "crowdinStringId": 10685,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:31.317Z"
+    },
+    {
+      "sourceKey": "UI.EnterStage",
+      "sourceText": "前往作战",
+      "candidate": "เข้าสู่การรบ",
+      "locale": "th",
+      "crowdinStringId": 10701,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:35.205Z"
+    },
+    {
+      "sourceKey": "UI.Equip.ConfirmTitle",
+      "sourceText": "提示",
+      "candidate": "แจ้งเตือน",
+      "locale": "th",
+      "crowdinStringId": 10739,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:44.243Z"
+    },
+    {
+      "sourceKey": "UI.Equip.EnhanceRule2",
+      "sourceText": "1. 消耗通用耗材或装备获得强化经验，强化消耗金币。\n2. 主属性每升 1 级必定提升。\n3. 每 3 级（+3/+6/+9…）副属性变化一次：有未解锁的副属性时优先解锁一条（类型随机，不与主属性和已有副属性重复）；否则随机提升一条已有副属性。\n4. 装备作为耗材时提供：基础经验 + 已投入强化经验的 {0}%。\n5. 达到等级上限后，溢出的经验不会浪费，会折算成通用强化材料返还。",
+      "candidate": "1. 消耗通用耗材或装备获得强化经验，强化消耗金币。\n2. 主属性每升 1 级必定提升。\n3. 每 3 级（+3/+6/+9…）副属性变化一次: 有未解锁的副属性时优先解锁一条（类型随机，不与主属性和已有副属性重复）；否则随机提升一条已有副属性。\n4. 装备作为耗材时提供: 基础经验 + 已投入强化经验的 {0}%。\n5. 达到等级上限后，溢出的经验不会浪费，会折算成通用强化材料返还。",
+      "locale": "th",
+      "crowdinStringId": 10767,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:47.298Z"
+    },
+    {
+      "sourceKey": "UI.Equip.EnhanceUp",
+      "sourceText": "强化成功：+{0} → +{1}",
+      "candidate": "强化成功: +{0} → +{1}",
+      "locale": "th",
+      "crowdinStringId": 10769,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:50.645Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Filter",
+      "sourceText": "筛选",
+      "candidate": "กรอง",
+      "locale": "th",
+      "crowdinStringId": 10775,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:53.544Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterSub",
+      "sourceText": "副属性",
+      "candidate": "แอตทริบิวต์รอง",
+      "locale": "th",
+      "crowdinStringId": 10793,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:56.659Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterSuit",
+      "sourceText": "套装",
+      "candidate": "เซ็ต",
+      "locale": "th",
+      "crowdinStringId": 10795,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:09:59.740Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterTitle",
+      "sourceText": "筛选",
+      "candidate": "กรอง",
+      "locale": "th",
+      "crowdinStringId": 10797,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:07.728Z"
+    },
+    {
+      "sourceKey": "UI.Equip.FilterWear",
+      "sourceText": "穿戴状态",
+      "candidate": "สวมอยู่",
+      "locale": "th",
+      "crowdinStringId": 10799,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:10.713Z"
+    },
+    {
+      "sourceKey": "UI.Equip.QuickCount",
+      "sourceText": "符合条件的装备数量：&lt;color=#E0402E&gt;{0}&lt;/color&gt;",
+      "candidate": "符合条件的装备数量: &lt;color=#E0402E&gt;{0}&lt;/color&gt;",
+      "locale": "th",
+      "crowdinStringId": 10853,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:14.368Z"
+    },
+    {
+      "sourceKey": "UI.Equip.QuickOther",
+      "sourceText": "其他条件：",
+      "candidate": "其他条件: ",
+      "locale": "th",
+      "crowdinStringId": 10857,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:20.462Z"
+    },
+    {
+      "sourceKey": "UI.Equip.QuickQuality",
+      "sourceText": "选择装备品质：",
+      "candidate": "选择装备品质: ",
+      "locale": "th",
+      "crowdinStringId": 10859,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:23.351Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Recommend",
+      "sourceText": "推荐",
+      "candidate": "แนะนำ",
+      "locale": "th",
+      "crowdinStringId": 10887,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:26.299Z"
+    },
+    {
+      "sourceKey": "UI.Equip.SelectedCount",
+      "sourceText": "已选数量：&lt;color=#EF8941&gt;{0}&lt;/color&gt;/{1}",
+      "candidate": "已选数量: &lt;color=#EF8941&gt;{0}&lt;/color&gt;/{1}",
+      "locale": "th",
+      "crowdinStringId": 10895,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:29.015Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Sort.Recommend",
+      "sourceText": "推荐",
+      "candidate": "แนะนำ",
+      "locale": "th",
+      "crowdinStringId": 10915,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:32.504Z"
+    },
+    {
+      "sourceKey": "UI.Equip.SuitEffect",
+      "sourceText": "装备（{0}）：{1}",
+      "candidate": "装备（{0}）: {1}",
+      "locale": "th",
+      "crowdinStringId": 10925,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:38.554Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Tab",
+      "sourceText": "装备",
+      "candidate": "อุปกรณ์",
+      "locale": "th",
+      "crowdinStringId": 10935,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:41.330Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Unwear",
+      "sourceText": "卸下",
+      "candidate": "ถอดออก",
+      "locale": "th",
+      "crowdinStringId": 10945,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:44.320Z"
+    },
+    {
+      "sourceKey": "UI.Equip.View",
+      "sourceText": "查看",
+      "candidate": "ดู",
+      "locale": "th",
+      "crowdinStringId": 10949,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:47.232Z"
+    },
+    {
+      "sourceKey": "UI.Equip.Wear",
+      "sourceText": "装备",
+      "candidate": "อุปกรณ์",
+      "locale": "th",
+      "crowdinStringId": 10955,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:50.136Z"
+    },
+    {
+      "sourceKey": "UI.Farm.Fertility",
+      "sourceText": "肥力：{0}/{1}",
+      "candidate": "肥力: {0}/{1}",
+      "locale": "th",
+      "crowdinStringId": 10961,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:54.156Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.BuildingDetails.numTitle",
+      "sourceText": "当前建筑数量/最大可建造数量：",
+      "candidate": "当前建筑数量/最大可建造数量: ",
+      "locale": "th",
+      "crowdinStringId": 10987,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:10:57.341Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.MainTaskPanel.rewardTitle",
+      "sourceText": "任务奖励",
+      "candidate": "รางวัลภารกิจ",
+      "locale": "th",
+      "crowdinStringId": 11005,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:00.605Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.NewFormationEditWindow.BattleTxt",
+      "sourceText": "前往作战",
+      "candidate": "เข้าสู่การรบ",
+      "locale": "th",
+      "crowdinStringId": 11007,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:06.547Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.Panel_Drop.LabelDropTitle",
+      "sourceText": "掉落预览",
+      "candidate": "ตัวอย่างดรอป",
+      "locale": "th",
+      "crowdinStringId": 11011,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:09.650Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SettlementWindow.LabelProgress",
+      "sourceText": "当前进度",
+      "candidate": "ความคืบหน้าปัจจุบัน",
+      "locale": "th",
+      "crowdinStringId": 11013,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:12.557Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SettlementWindow.TilteFail",
+      "sourceText": "战斗失败",
+      "candidate": "แพ้การต่อสู้",
+      "locale": "th",
+      "crowdinStringId": 11015,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:15.739Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SettlementWindow.TitleSuccess",
+      "sourceText": "战斗胜利",
+      "candidate": "ชนะการต่อสู้",
+      "locale": "th",
+      "crowdinStringId": 11017,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:18.729Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.StageDetailPanel.TitleText",
+      "sourceText": "敌人预览",
+      "candidate": "ตัวอย่างศัตรู",
+      "locale": "th",
+      "crowdinStringId": 11019,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:21.736Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SubCardBreakPanel.TitleTextTMP5",
+      "sourceText": "等级上限",
+      "candidate": "เลเวลสูงสุด",
+      "locale": "th",
+      "crowdinStringId": 11023,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:24.826Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.SubCardTalentList.TalentSkilTitleTextTMP5",
+      "sourceText": "天赋技能",
+      "candidate": "สกิลพรสวรรค์",
+      "locale": "th",
+      "crowdinStringId": 11027,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:27.682Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.UnionApplicationPanel.LevelTitleTxt",
+      "sourceText": "等级",
+      "candidate": "ระดับ",
+      "locale": "th",
+      "crowdinStringId": 11031,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:30.498Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.UnionApplicationPanel.NameTitleTxt",
+      "sourceText": "名称",
+      "candidate": "ชื่อ",
+      "locale": "th",
+      "crowdinStringId": 11033,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:33.493Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.UnionMessagePanel.TitmeTitleTxt",
+      "sourceText": "时间",
+      "candidate": "เวลา",
+      "locale": "th",
+      "crowdinStringId": 11051,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:36.430Z"
+    },
+    {
+      "sourceKey": "UI.Fixed.WildPlacePortal.reasonableTitle",
+      "sourceText": "船头：推荐等级",
+      "candidate": "船头: 推荐等级",
+      "locale": "th",
+      "crowdinStringId": 11053,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:39.304Z"
+    },
+    {
+      "sourceKey": "UI.Formation.DamageType",
+      "sourceText": "伤害类型",
+      "candidate": "ประเภทดาเมจ",
+      "locale": "th",
+      "crowdinStringId": 11067,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:42.436Z"
+    },
+    {
+      "sourceKey": "UI.Formation.DamageType.Magic",
+      "sourceText": "法术",
+      "candidate": "เวทมนตร์",
+      "locale": "th",
+      "crowdinStringId": 11069,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:45.086Z"
+    },
+    {
+      "sourceKey": "UI.Formation.DamageType.Physical",
+      "sourceText": "物理",
+      "candidate": "กายภาพ",
+      "locale": "th",
+      "crowdinStringId": 11071,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:48.030Z"
+    },
+    {
+      "sourceKey": "UI.Formation.NameSave.Discard",
+      "sourceText": "不保存",
+      "candidate": "ไม่บันทึก",
+      "locale": "th",
+      "crowdinStringId": 11079,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:50.950Z"
+    },
+    {
+      "sourceKey": "UI.Formation.NameSave.Save",
+      "sourceText": "保存",
+      "candidate": "บันทึก",
+      "locale": "th",
+      "crowdinStringId": 11081,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:53.850Z"
+    },
+    {
+      "sourceKey": "UI.Formation.NameSave.Title",
+      "sourceText": "提示",
+      "candidate": "แจ้งเตือน",
+      "locale": "th",
+      "crowdinStringId": 11083,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:56.718Z"
+    },
+    {
+      "sourceKey": "UI.Formation.StoryTag",
+      "sourceText": "剧情",
+      "candidate": "เนื้อเรื่อง",
+      "locale": "th",
+      "crowdinStringId": 11087,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:11:59.709Z"
+    },
+    {
+      "sourceKey": "UI.Formation.TeamFull",
+      "sourceText": "队伍已满",
+      "candidate": "ทีมเต็ม",
+      "locale": "th",
+      "crowdinStringId": 11089,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:02.571Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Agree",
+      "sourceText": "同意",
+      "candidate": "ยอมรับ",
+      "locale": "th",
+      "crowdinStringId": 11093,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:07.928Z"
+    },
+    {
+      "sourceKey": "UI.Friend.ApplyCountLabel",
+      "sourceText": "申请",
+      "candidate": "สมัคร",
+      "locale": "th",
+      "crowdinStringId": 11103,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:29.094Z"
+    },
+    {
+      "sourceKey": "UI.Friend.ApplyShort",
+      "sourceText": "申请",
+      "candidate": "สมัคร",
+      "locale": "th",
+      "crowdinStringId": 11109,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:12:38.310Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Cancel",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 11113,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:00.059Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Confirm",
+      "sourceText": "确认",
+      "candidate": "ยืนยัน",
+      "locale": "th",
+      "crowdinStringId": 11123,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:12.336Z"
+    },
+    {
+      "sourceKey": "UI.Friend.DaysAgo",
+      "sourceText": "{0}天前",
+      "candidate": "{0} วันที่แล้ว",
+      "locale": "th",
+      "crowdinStringId": 11127,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:21.566Z"
+    },
+    {
+      "sourceKey": "UI.Friend.LastOnline",
+      "sourceText": "{0}在线",
+      "candidate": "{0} ออนไลน์",
+      "locale": "th",
+      "crowdinStringId": 11149,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:25.954Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Level",
+      "sourceText": "Lv.{0}",
+      "candidate": "เลเวล {0}",
+      "locale": "th",
+      "crowdinStringId": 11153,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:32.303Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Offline",
+      "sourceText": "离线",
+      "candidate": "ออฟไลน์",
+      "locale": "th",
+      "crowdinStringId": 11169,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:41.305Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Online",
+      "sourceText": "在线",
+      "candidate": "ออนไลน์",
+      "locale": "th",
+      "crowdinStringId": 11171,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:46.629Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Reject",
+      "sourceText": "拒绝",
+      "candidate": "ปฏิเสธ",
+      "locale": "th",
+      "crowdinStringId": 11173,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:13:51.622Z"
+    },
+    {
+      "sourceKey": "UI.Friend.RejectAll",
+      "sourceText": "全部拒绝",
+      "candidate": "ปฏิเสธทั้งหมด",
+      "locale": "th",
+      "crowdinStringId": 11175,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:00.030Z"
+    },
+    {
+      "sourceKey": "UI.Friend.RejectAllTitle",
+      "sourceText": "全部拒绝",
+      "candidate": "ปฏิเสธทั้งหมด",
+      "locale": "th",
+      "crowdinStringId": 11179,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:04.250Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Search",
+      "sourceText": "搜索",
+      "candidate": "ค้นหา",
+      "locale": "th",
+      "crowdinStringId": 11201,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:09.448Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Showcase.Save",
+      "sourceText": "保存",
+      "candidate": "บันทึก",
+      "locale": "th",
+      "crowdinStringId": 11221,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:17.668Z"
+    },
+    {
+      "sourceKey": "UI.Friend.Sort.Level",
+      "sourceText": "等级",
+      "candidate": "ระดับ",
+      "locale": "th",
+      "crowdinStringId": 11231,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:20.836Z"
+    },
+    {
+      "sourceKey": "UI.Function.Achievement",
+      "sourceText": "成就",
+      "candidate": "ความสำเร็จ",
+      "locale": "th",
+      "crowdinStringId": 11265,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:23.753Z"
+    },
+    {
+      "sourceKey": "UI.Function.Activity",
+      "sourceText": "活动",
+      "candidate": "อีเวนต์",
+      "locale": "th",
+      "crowdinStringId": 11267,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:27.234Z"
+    },
+    {
+      "sourceKey": "UI.Function.Backpack",
+      "sourceText": "背包",
+      "candidate": "กระเป๋า",
+      "locale": "th",
+      "crowdinStringId": 11269,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:30.184Z"
+    },
+    {
+      "sourceKey": "UI.Function.Friend",
+      "sourceText": "好友",
+      "candidate": "เพื่อน",
+      "locale": "th",
+      "crowdinStringId": 11281,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:33.279Z"
+    },
+    {
+      "sourceKey": "UI.Function.Mail",
+      "sourceText": "邮件",
+      "candidate": "จดหมาย",
+      "locale": "th",
+      "crowdinStringId": 11293,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:36.245Z"
+    },
+    {
+      "sourceKey": "UI.Function.Setting",
+      "sourceText": "设置",
+      "candidate": "การตั้งค่า",
+      "locale": "th",
+      "crowdinStringId": 11303,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:39.863Z"
+    },
+    {
+      "sourceKey": "UI.Function.Task",
+      "sourceText": "任务",
+      "candidate": "ภารกิจ",
+      "locale": "th",
+      "crowdinStringId": 11307,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:46.596Z"
+    },
+    {
+      "sourceKey": "UI.Gacha.MultiUp.Current",
+      "sourceText": "目前UP选择：&lt;color=#FBE673&gt;{0}&lt;/color&gt;",
+      "candidate": "目前UP选择: &lt;color=#FBE673&gt;{0}&lt;/color&gt;",
+      "locale": "th",
+      "crowdinStringId": 11327,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:49.380Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.ActGo",
+      "sourceText": "前往",
+      "candidate": "ไปยัง",
+      "locale": "th",
+      "crowdinStringId": 11359,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:52.839Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.ActTime",
+      "sourceText": "活动时间：常驻",
+      "candidate": "活动时间: 常驻",
+      "locale": "th",
+      "crowdinStringId": 11371,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:14:58.124Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Back",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 11375,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:03.174Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Cancel",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 11387,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:06.470Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.CollectGot",
+      "sourceText": "已收集：通关小游戏获得",
+      "candidate": "已收集: 通关小游戏获得",
+      "locale": "th",
+      "crowdinStringId": 11393,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:10.334Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Confirm",
+      "sourceText": "确定",
+      "candidate": "ตกลง",
+      "locale": "th",
+      "crowdinStringId": 11401,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:14.235Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Quit",
+      "sourceText": "退出",
+      "candidate": "ออก",
+      "locale": "th",
+      "crowdinStringId": 11447,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:21.529Z"
+    },
+    {
+      "sourceKey": "UI.GooseGame.Unlocked",
+      "sourceText": "解锁 QQ人：{0}（已放入图鉴）",
+      "candidate": "解锁 QQ人: {0}（已放入图鉴）",
+      "locale": "th",
+      "crowdinStringId": 11521,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:25.259Z"
+    },
+    {
+      "sourceKey": "UI.HeroTalent.Attr.16",
+      "sourceText": "攻击",
+      "candidate": "โจมตี",
+      "locale": "th",
+      "crowdinStringId": 11537,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:31.498Z"
+    },
+    {
+      "sourceKey": "UI.HeroTalent.Attr.17",
+      "sourceText": "防御",
+      "candidate": "ป้องกัน",
+      "locale": "th",
+      "crowdinStringId": 11539,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:34.485Z"
+    },
+    {
+      "sourceKey": "UI.HeroTalent.Level",
+      "sourceText": "等级",
+      "candidate": "ระดับ",
+      "locale": "th",
+      "crowdinStringId": 11577,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:38.354Z"
+    },
+    {
+      "sourceKey": "UI.HeroWarehouse.Equip.Confirm",
+      "sourceText": "确认",
+      "candidate": "ยืนยัน",
+      "locale": "th",
+      "crowdinStringId": 11693,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:41.692Z"
+    },
+    {
+      "sourceKey": "UI.HeroWarehouse.Synergy.Next",
+      "sourceText": "下一阶：{0} 阶",
+      "candidate": "下一阶: {0} 阶",
+      "locale": "th",
+      "crowdinStringId": 11803,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:51.061Z"
+    },
+    {
+      "sourceKey": "UI.Herolist_Filter",
+      "sourceText": "筛选",
+      "candidate": "กรอง",
+      "locale": "th",
+      "crowdinStringId": 11811,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:56.893Z"
+    },
+    {
+      "sourceKey": "UI.Integrity.ErrorCode",
+      "sourceText": "错误码：{0}",
+      "candidate": "错误码: {0}",
+      "locale": "th",
+      "crowdinStringId": 11817,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:15:59.921Z"
+    },
+    {
+      "sourceKey": "UI.ItemCompose.ConvertTo",
+      "sourceText": "获得",
+      "candidate": "ได้รับ",
+      "locale": "th",
+      "crowdinStringId": 11849,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:02.799Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.ActProgress",
+      "sourceText": "下一天：第 {0} 天 · 美味币 {1} · 完美出餐 {2} 份",
+      "candidate": "下一天: 第 {0} 天 · 美味币 {1} · 完美出餐 {2} 份",
+      "locale": "th",
+      "crowdinStringId": 11889,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:06.266Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.ActTime",
+      "sourceText": "活动时间：常驻",
+      "candidate": "活动时间: 常驻",
+      "locale": "th",
+      "crowdinStringId": 11893,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:09.092Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Bought",
+      "sourceText": "买到了：{0}",
+      "candidate": "买到了: {0}",
+      "locale": "th",
+      "crowdinStringId": 11933,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:13.816Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.BuildTip",
+      "sourceText": "照票从下往上叠：出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；蛋糕再拖装饰、挤酱，点「完成装盒」；三明治要切的记得对角切",
+      "candidate": "照票从下往上叠: 出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；蛋糕再拖装饰、挤酱，点「完成装盒」；三明治要切的记得对角切",
+      "locale": "th",
+      "crowdinStringId": 11937,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:20.388Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.BuildTip2",
+      "sourceText": "照票从下往上叠：出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；装饰盒按住托到蛋糕上方，会一颗颗掉下去；酱瓶拖到哪松手就在哪挤一下；点「完成装盒」；三明治要切的记得对角切",
+      "candidate": "照票从下往上叠: 出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；装饰盒按住托到蛋糕上方，会一颗颗掉下去；酱瓶拖到哪松手就在哪挤一下；点「完成装盒」；三明治要切的记得对角切",
+      "locale": "th",
+      "crowdinStringId": 11939,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:23.376Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Cancel",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 11949,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:27.103Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Enemy.Guiyi.Great",
+      "sourceText": "诊断结果：心情变好了。",
+      "candidate": "诊断结果: 心情变好了。",
+      "locale": "th",
+      "crowdinStringId": 12025,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:32.227Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.EnemyGreet",
+      "sourceText": "莱蒙：放心，在我的店里，大家都只是客人哦。",
+      "candidate": "莱蒙: 放心，在我的店里，大家都只是客人哦。",
+      "locale": "th",
+      "crowdinStringId": 12079,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:40.451Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.EnemyNew",
+      "sourceText": "新的客人会来了：{0}",
+      "candidate": "新的客人会来了: {0}",
+      "locale": "th",
+      "crowdinStringId": 12081,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:43.427Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.FriendNew",
+      "sourceText": "{0}带来了新朋友：{1}！",
+      "candidate": "{0}带来了新朋友: {1}！",
+      "locale": "th",
+      "crowdinStringId": 12109,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:47.420Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.FryBox",
+      "sourceText": "料箱：选一样装进篮子",
+      "candidate": "料箱: 选一样装进篮子",
+      "locale": "th",
+      "crowdinStringId": 12115,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:55.150Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.GiftToast",
+      "sourceText": "开业礼：美味币 +{0}！",
+      "candidate": "开业礼: 美味币 +{0}！",
+      "locale": "th",
+      "crowdinStringId": 12127,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:16:58.426Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Goods.CocoaTart.Desc",
+      "sourceText": "爸爸的味道：加一点可可粉的蛋挞（用烤箱烤）。",
+      "candidate": "爸爸的味道: 加一点可可粉的蛋挞（用烤箱烤）。",
+      "locale": "th",
+      "crowdinStringId": 12155,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:01.521Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Goods.Poster.Desc",
+      "sourceText": "大家都认识莱蒙的小店啦：小费 +10%。",
+      "candidate": "大家都认识莱蒙的小店啦: 小费 +10%。",
+      "locale": "th",
+      "crowdinStringId": 12195,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:04.583Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Goods.Showcase.Desc",
+      "sourceText": "客人看着甜点更有耐心：等待宽限 +15%。",
+      "candidate": "客人看着甜点更有耐心: 等待宽限 +15%。",
+      "locale": "th",
+      "crowdinStringId": 12203,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:07.892Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.HintCake3",
+      "sourceText": "照票从下往上叠：胚在出炉口，夹层在层架，再加装饰和酱",
+      "candidate": "照票从下往上叠: 胚在出炉口，夹层在层架，再加装饰和酱",
+      "locale": "th",
+      "crowdinStringId": 12233,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:14.164Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.HintSand3",
+      "sourceText": "照票从下往上叠：吐司和肉在出炉口，夹馅在层架",
+      "candidate": "照票从下往上叠: 吐司和肉在出炉口，夹馅在层架",
+      "locale": "th",
+      "crowdinStringId": 12251,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:17.674Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Leave",
+      "sourceText": "退出",
+      "candidate": "ออก",
+      "locale": "th",
+      "crowdinStringId": 12271,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:28.639Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Likes",
+      "sourceText": "喜欢：",
+      "candidate": "喜欢: ",
+      "locale": "th",
+      "crowdinStringId": 12277,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:31.689Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Tomorrow",
+      "sourceText": "明天解锁：",
+      "candidate": "明天解锁: ",
+      "locale": "th",
+      "crowdinStringId": 12601,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:41.782Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Up.PosterDesc",
+      "sourceText": "大家都认识莱蒙的小店啦：小费 +10%",
+      "candidate": "大家都认识莱蒙的小店啦: 小费 +10%",
+      "locale": "th",
+      "crowdinStringId": 12625,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:54.389Z"
+    },
+    {
+      "sourceKey": "UI.LemonKitchen.Up.ShowcaseDesc",
+      "sourceText": "顾客看着甜点更有耐心：等待宽限 +15%",
+      "candidate": "顾客看着甜点更有耐心: 等待宽限 +15%",
+      "locale": "th",
+      "crowdinStringId": 12629,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:17:58.411Z"
+    },
+    {
+      "sourceKey": "UI.Loading.Tip.Atlas",
+      "sourceText": "阿特拉斯习俗：过生日要被大家捶一顿，以纪念母亲的伟大。",
+      "candidate": "阿特拉斯习俗: 过生日要被大家捶一顿，以纪念母亲的伟大。",
+      "locale": "th",
+      "crowdinStringId": 12639,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:01.446Z"
+    },
+    {
+      "sourceKey": "UI.Loading.Tip.Sisyphus",
+      "sourceText": "西西弗斯号出海招募中：包吃包住，归期不定。",
+      "candidate": "西西弗斯号出海招募中: 包吃包住，归期不定。",
+      "locale": "th",
+      "crowdinStringId": 12645,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:04.351Z"
+    },
+    {
+      "sourceKey": "UI.Login.BannedDetail",
+      "sourceText": "封禁原因：{0}，解封时间：{1}",
+      "candidate": "封禁原因: {0}，解封时间: {1}",
+      "locale": "th",
+      "crowdinStringId": 12657,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:07.124Z"
+    },
+    {
+      "sourceKey": "UI.Login.Finish",
+      "sourceText": "完成",
+      "candidate": "เสร็จสิ้น",
+      "locale": "th",
+      "crowdinStringId": 12695,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:09.994Z"
+    },
+    {
+      "sourceKey": "UI.Login.LegalOpenFailed",
+      "sourceText": "暂时无法打开{0}，请访问官网 {1} 查看，或复制网址到浏览器打开：{2}",
+      "candidate": "暂时无法打开{0}，请访问官网 {1} 查看，或复制网址到浏览器打开: {2}",
+      "locale": "th",
+      "crowdinStringId": 12715,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:14.121Z"
+    },
+    {
+      "sourceKey": "UI.Login.LegalOpenFailedTitle",
+      "sourceText": "提示",
+      "candidate": "แจ้งเตือน",
+      "locale": "th",
+      "crowdinStringId": 12717,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:20.534Z"
+    },
+    {
+      "sourceKey": "UI.Login.MockOneKeyDesc",
+      "sourceText": "测试环境模拟一键登录：不会真的取号，输入测试手机号即可",
+      "candidate": "测试环境模拟一键登录: 不会真的取号，输入测试手机号即可",
+      "locale": "th",
+      "crowdinStringId": 12731,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:23.575Z"
+    },
+    {
+      "sourceKey": "UI.Login.RealNameAccount",
+      "sourceText": "当前认证账号：{0}",
+      "candidate": "当前认证账号: {0}",
+      "locale": "th",
+      "crowdinStringId": 12799,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:26.611Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.DaysAgo",
+      "sourceText": "{0}天前",
+      "candidate": "{0} วันที่แล้ว",
+      "locale": "th",
+      "crowdinStringId": 12869,
+      "translationSource": "generated-template",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:30.824Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.LegalPlaceholder",
+      "sourceText": "（编辑器 / 模拟器占位）手机上会在游戏内打开{0}：\n{1}",
+      "candidate": "（编辑器 / 模拟器占位）手机上会在游戏内打开{0}: \n{1}",
+      "locale": "th",
+      "crowdinStringId": 12883,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:38.132Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.LegalRetry",
+      "sourceText": "重试",
+      "candidate": "ลองใหม่",
+      "locale": "th",
+      "crowdinStringId": 12885,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:41.135Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.OnlineTime",
+      "sourceText": "上线时间：{0}",
+      "candidate": "上线时间: {0}",
+      "locale": "th",
+      "crowdinStringId": 12893,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:44.268Z"
+    },
+    {
+      "sourceKey": "UI.LoginUI2.SetPwdAccount",
+      "sourceText": "账号：",
+      "candidate": "账号: ",
+      "locale": "th",
+      "crowdinStringId": 12909,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:48.023Z"
+    },
+    {
+      "sourceKey": "UI.Mail.From",
+      "sourceText": "发件人：{0}",
+      "candidate": "发件人: {0}",
+      "locale": "th",
+      "crowdinStringId": 12949,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:18:54.329Z"
+    },
+    {
+      "sourceKey": "UI.Main.Event",
+      "sourceText": "活动",
+      "candidate": "อีเวนต์",
+      "locale": "th",
+      "crowdinStringId": 13005,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:00.518Z"
+    },
+    {
+      "sourceKey": "UI.Main.Mission",
+      "sourceText": "任务",
+      "candidate": "ภารกิจ",
+      "locale": "th",
+      "crowdinStringId": 13017,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:08.400Z"
+    },
+    {
+      "sourceKey": "UI.Main.Sail.Progress",
+      "sourceText": "当前进度",
+      "candidate": "ความคืบหน้าปัจจุบัน",
+      "locale": "th",
+      "crowdinStringId": 13039,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:11.582Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Back",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 13121,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:15.758Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BirthdayPickBack",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 13143,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:24.814Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BirthdaySaved",
+      "sourceText": "生日记下了：{0}月{1}日",
+      "candidate": "生日记下了: {0}月{1}日",
+      "locale": "th",
+      "crowdinStringId": 13151,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:28.084Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BoardTime",
+      "sourceText": "上舰时间：{0}",
+      "candidate": "上舰时间: {0}",
+      "locale": "th",
+      "crowdinStringId": 13165,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:31.216Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondMax",
+      "sourceText": "羁绊：已满级",
+      "candidate": "羁绊: 已满级",
+      "locale": "th",
+      "crowdinStringId": 13171,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:35.056Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondProgress",
+      "sourceText": "羁绊：&lt;b&gt;&lt;color=#ee8c4b&gt;{0}&lt;/color&gt;&lt;/b&gt;/{1}",
+      "candidate": "羁绊: &lt;b&gt;&lt;color=#ee8c4b&gt;{0}&lt;/color&gt;&lt;/b&gt;/{1}",
+      "locale": "th",
+      "crowdinStringId": 13173,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:39.043Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipAttend",
+      "sourceText": "赴约：+{0}",
+      "candidate": "赴约: +{0}",
+      "locale": "th",
+      "crowdinStringId": 13175,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:42.666Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipChat",
+      "sourceText": "聊天：他每回一条 +{0}（每天最多 +{1}）",
+      "candidate": "聊天: 他每回一条 +{0}（每天最多 +{1}）",
+      "locale": "th",
+      "crowdinStringId": 13177,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:45.982Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipGift",
+      "sourceText": "送礼：每天 {0} 次，他喜欢的礼物 ×2",
+      "candidate": "送礼: 每天 {0} 次，他喜欢的礼物 ×2",
+      "locale": "th",
+      "crowdinStringId": 13179,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:49.342Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipLetter",
+      "sourceText": "读他的来信：+{0}",
+      "candidate": "读他的来信: +{0}",
+      "locale": "th",
+      "crowdinStringId": 13181,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:52.314Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipTheater",
+      "sourceText": "小剧场落幕：+{0}",
+      "candidate": "小剧场落幕: +{0}",
+      "locale": "th",
+      "crowdinStringId": 13183,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:55.630Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.BondTipTouch",
+      "sourceText": "摸摸他：每天第一次 +{0}",
+      "candidate": "摸摸他: 每天第一次 +{0}",
+      "locale": "th",
+      "crowdinStringId": 13185,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:19:59.099Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Cancel",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 13203,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:04.258Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.CommentTarget",
+      "sourceText": "评论 {0}：",
+      "candidate": "评论 {0}: ",
+      "locale": "th",
+      "crowdinStringId": 13261,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:13.002Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FactsOpen",
+      "sourceText": "查看",
+      "candidate": "ดู",
+      "locale": "th",
+      "crowdinStringId": 13417,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:20.900Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FeedbackFailed",
+      "sourceText": "没提交上：{0}。可以再点一次「重试」。",
+      "candidate": "没提交上: {0}。可以再点一次「重试」。",
+      "locale": "th",
+      "crowdinStringId": 13435,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:29.942Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FeedbackPlaceholder",
+      "sourceText": "比如：他平时不会这么说话",
+      "candidate": "比如: 他平时不会这么说话",
+      "locale": "th",
+      "crowdinStringId": 13445,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:33.952Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.FeedbackRetry",
+      "sourceText": "重试",
+      "candidate": "ลองใหม่",
+      "locale": "th",
+      "crowdinStringId": 13455,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:37.222Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.ForgetMsg",
+      "sourceText": "删掉以后，{0}不会再提起：",
+      "candidate": "删掉以后，{0}不会再提起: ",
+      "locale": "th",
+      "crowdinStringId": 13469,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:42.315Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.GiftSelected",
+      "sourceText": "已选择：{0}",
+      "candidate": "已选择: {0}",
+      "locale": "th",
+      "crowdinStringId": 13545,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:20:49.000Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.HowToGetFrom",
+      "sourceText": "{0}可以从这里获得：{1}",
+      "candidate": "{0}可以从这里获得: {1}",
+      "locale": "th",
+      "crowdinStringId": 13645,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:13.014Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.InvitationPlaceholder",
+      "sourceText": "例如：雨天的档案室，{0}想把偷吃布丁的事坦白~",
+      "candidate": "例如: 雨天的档案室，{0}想把偷吃布丁的事坦白~",
+      "locale": "th",
+      "crowdinStringId": 13683,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:25.757Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.ItemMore2",
+      "sourceText": "用完了点「去获取」：商店有卖的直接买，买不到的会写明从哪儿来。",
+      "candidate": "用完了点「去获取」: 商店有卖的直接买，买不到的会写明从哪儿来。",
+      "locale": "th",
+      "crowdinStringId": 13789,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:35.232Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.LetterReadLatest",
+      "sourceText": "最近一封：{0}",
+      "candidate": "最近一封: {0}",
+      "locale": "th",
+      "crowdinStringId": 13869,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:44.492Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MemoEmpty",
+      "sourceText": "还没有备忘：点「记一条」和 TA 约个时间",
+      "candidate": "还没有备忘: 点「记一条」和 TA 约个时间",
+      "locale": "th",
+      "crowdinStringId": 13915,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:51.982Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MemoryNoticeOne",
+      "sourceText": "{0}记住了：{1}",
+      "candidate": "{0}记住了: {1}",
+      "locale": "th",
+      "crowdinStringId": 13959,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:21:57.932Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MilestoneCall",
+      "sourceText": "{0}现在叫你：",
+      "candidate": "{0}现在叫你: ",
+      "locale": "th",
+      "crowdinStringId": 14001,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:05.272Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MilestoneCallOld",
+      "sourceText": "（原来：{0}）",
+      "candidate": "（原来: {0}）",
+      "locale": "th",
+      "crowdinStringId": 14003,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:14.741Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MyBirthday",
+      "sourceText": "我的生日：{0}月{1}日",
+      "candidate": "我的生日: {0}月{1}日",
+      "locale": "th",
+      "crowdinStringId": 14039,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:17.833Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.MyBirthdayEmpty",
+      "sourceText": "我的生日：还没填",
+      "candidate": "我的生日: 还没填",
+      "locale": "th",
+      "crowdinStringId": 14041,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:20.718Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Outing.BondTip",
+      "sourceText": "约会结束：+{0}",
+      "candidate": "约会结束: +{0}",
+      "locale": "th",
+      "crowdinStringId": 14113,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:24.618Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Outing.Empty",
+      "sourceText": "还没有一起出去过：点「约他出来」约 TA 见一面",
+      "candidate": "还没有一起出去过: 点「约他出来」约 TA 见一面",
+      "locale": "th",
+      "crowdinStringId": 14121,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:29.962Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Outing.Placeholder",
+      "sourceText": "例如：想听{0}讲讲小时候的事",
+      "candidate": "例如: 想听{0}讲讲小时候的事",
+      "locale": "th",
+      "crowdinStringId": 14171,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:32.649Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.PanelTip",
+      "sourceText": "按住顶栏拖动：换到另一边，或往下缩小\n点眼睛按钮只看画面",
+      "candidate": "按住顶栏拖动: 换到另一边，或往下缩小\n点眼睛按钮只看画面",
+      "locale": "th",
+      "crowdinStringId": 14201,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:35.844Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.PersonaSign",
+      "sourceText": "签名：{0}",
+      "candidate": "签名: {0}",
+      "locale": "th",
+      "crowdinStringId": 14203,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:41.666Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.PromiseSaved",
+      "sourceText": "记进日历了：{0} {1}",
+      "candidate": "记进日历了: {0} {1}",
+      "locale": "th",
+      "crowdinStringId": 14293,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:44.745Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Retry",
+      "sourceText": "重试",
+      "candidate": "ลองใหม่",
+      "locale": "th",
+      "crowdinStringId": 14381,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:22:48.626Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Save",
+      "sourceText": "保存",
+      "candidate": "บันทึก",
+      "locale": "th",
+      "crowdinStringId": 14387,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:01.146Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.Signature",
+      "sourceText": "个性签名：{0}",
+      "candidate": "个性签名: {0}",
+      "locale": "th",
+      "crowdinStringId": 14485,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:05.213Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.SubCardOpen.300401",
+      "sourceText": "您好，领航者。医疗5号刚完成一次治疗服务：患者一名，手部——更正，爪部轻微划伤，已处理完成。",
+      "candidate": "您好，领航者。医疗5号刚完成一次治疗服务: 患者一名，手部——更正，爪部轻微划伤，已处理完成。",
+      "locale": "th",
+      "crowdinStringId": 14561,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:11.935Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.SubCardOpen.300501",
+      "sourceText": "报告领航者：防卫3号时刻戒备中。刚才拦截飞行物一件，无人受伤。",
+      "candidate": "报告领航者: 防卫3号时刻戒备中。刚才拦截飞行物一件，无人受伤。",
+      "locale": "th",
+      "crowdinStringId": 14563,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:17.250Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterBack",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 14761,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:27.842Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterEmpty",
+      "sourceText": "还没有一起演过小剧场：点「约他出来」约 TA 演一段",
+      "candidate": "还没有一起演过小剧场: 点「约他出来」约 TA 演一段",
+      "locale": "th",
+      "crowdinStringId": 14777,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:34.576Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterExit",
+      "sourceText": "退出",
+      "candidate": "ออก",
+      "locale": "th",
+      "crowdinStringId": 14781,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:38.331Z"
+    },
+    {
+      "sourceKey": "UI.PhoneChat.TheaterSayQuote",
+      "sourceText": "{0}刚才说：「{1}」",
+      "candidate": "{0}刚才说: 「{1}」",
+      "locale": "th",
+      "crowdinStringId": 14837,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:42.629Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Achievement",
+      "sourceText": "成就",
+      "candidate": "ความสำเร็จ",
+      "locale": "th",
+      "crowdinStringId": 15015,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:52.344Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Activity",
+      "sourceText": "活动",
+      "candidate": "อีเวนต์",
+      "locale": "th",
+      "crowdinStringId": 15017,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:23:57.626Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Friend",
+      "sourceText": "好友",
+      "candidate": "เพื่อน",
+      "locale": "th",
+      "crowdinStringId": 15021,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:02.676Z"
+    },
+    {
+      "sourceKey": "UI.PlayerDetail.Entry.Mail",
+      "sourceText": "邮件",
+      "candidate": "จดหมาย",
+      "locale": "th",
+      "crowdinStringId": 15025,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:05.692Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.ActIntroShort",
+      "sourceText": "1V1 塔防对战：守住扶梯，或者让怪物冲上舰桥！",
+      "candidate": "1V1 塔防对战: 守住扶梯，或者让怪物冲上舰桥！",
+      "locale": "th",
+      "crowdinStringId": 15081,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:08.685Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.AiLevel",
+      "sourceText": "AI 难度：{0}（点击切换）",
+      "candidate": "AI 难度: {0}（点击切换）",
+      "locale": "th",
+      "crowdinStringId": 15091,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:11.643Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.AutoOnTip",
+      "sourceText": "已开启托管：AI 替你出牌，再点一次退出",
+      "candidate": "已开启托管: AI 替你出牌，再点一次退出",
+      "locale": "th",
+      "crowdinStringId": 15113,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:15.609Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Back",
+      "sourceText": "返回",
+      "candidate": "กลับ",
+      "locale": "th",
+      "crowdinStringId": 15119,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:24.045Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Beats",
+      "sourceText": "克制：",
+      "candidate": "克制: ",
+      "locale": "th",
+      "crowdinStringId": 15121,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:27.168Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Beats.Ricochet7",
+      "sourceText": "骇影喵（反弹）：3 倍伤害，贴身前就砍倒",
+      "candidate": "骇影喵（反弹）: 3 倍伤害，贴身前就砍倒",
+      "locale": "th",
+      "crowdinStringId": 15163,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:29.918Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Brief.Opray",
+      "sourceText": "近身音波：震伤面前一片的敌人并让它们减速",
+      "candidate": "近身音波: 震伤面前一片的敌人并让它们减速",
+      "locale": "th",
+      "crowdinStringId": 15213,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:33.764Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Cancel",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 15241,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:42.861Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdConfirm",
+      "sourceText": "确定",
+      "candidate": "ตกลง",
+      "locale": "th",
+      "crowdinStringId": 15327,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:46.673Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdNo",
+      "sourceText": "取消",
+      "candidate": "ยกเลิก",
+      "locale": "th",
+      "crowdinStringId": 15419,
+      "translationSource": "dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:24:58.213Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdOppToast",
+      "sourceText": "对方技能「{0}」：{1}",
+      "candidate": "对方技能「{0}」: {1}",
+      "locale": "th",
+      "crowdinStringId": 15427,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:04.496Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier1",
+      "sourceText": "本局：大招局",
+      "candidate": "本局: 大招局",
+      "locale": "th",
+      "crowdinStringId": 15447,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:07.437Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier1Sub",
+      "sourceText": "双方都是大招：一局 1 次，开战 60 秒后可用",
+      "candidate": "双方都是大招: 一局 1 次，开战 60 秒后可用",
+      "locale": "th",
+      "crowdinStringId": 15449,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:10.740Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier2",
+      "sourceText": "本局：常规局",
+      "candidate": "本局: 常规局",
+      "locale": "th",
+      "crowdinStringId": 15451,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:13.687Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier2Sub",
+      "sourceText": "双方都是常规技能：一局 2 次，开战 30 秒后可用、间隔 45 秒",
+      "candidate": "双方都是常规技能: 一局 2 次，开战 30 秒后可用、间隔 45 秒",
+      "locale": "th",
+      "crowdinStringId": 15453,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:16.737Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier3",
+      "sourceText": "本局：小技局",
+      "candidate": "本局: 小技局",
+      "locale": "th",
+      "crowdinStringId": 15455,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:19.604Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.CmdTier3Sub",
+      "sourceText": "双方都是小技：一局 3 次，开战 30 秒后可用、间隔 25 秒",
+      "candidate": "双方都是小技: 一局 3 次，开战 30 秒后可用、间隔 25 秒",
+      "locale": "th",
+      "crowdinStringId": 15457,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:24.468Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DailyRewards",
+      "sourceText": "每日奖励：",
+      "candidate": "每日奖励: ",
+      "locale": "th",
+      "crowdinStringId": 15479,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:28.068Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DeckFull",
+      "sourceText": "阵容满了：先点上面一张要换掉的卡，再点「加入阵容」",
+      "candidate": "阵容满了: 先点上面一张要换掉的卡，再点「加入阵容」",
+      "locale": "th",
+      "crowdinStringId": 15489,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:31.036Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DeckFull2",
+      "sourceText": "阵容满了：把卡拖到要替换的卡槽上，或先点一张卡槽里的卡再点「加入阵容」",
+      "candidate": "阵容满了: 把卡拖到要替换的卡槽上，或先点一张卡槽里的卡再点「加入阵容」",
+      "locale": "th",
+      "crowdinStringId": 15491,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:34.309Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.DeckTip2",
+      "sourceText": "拖动换卡：卡池拖到卡槽 = 加入 / 替换；卡槽之间拖 = 换位；拖回卡池 = 移出。点一张卡看详情",
+      "candidate": "拖动换卡: 卡池拖到卡槽 = 加入 / 替换；卡槽之间拖 = 换位；拖回卡池 = 移出。点一张卡看详情",
+      "locale": "th",
+      "crowdinStringId": 15515,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:38.719Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Armorman",
+      "sourceText": "举盾的小兵：生命 500，走得慢但最抗打。",
+      "candidate": "举盾的小兵: 生命 500，走得慢但最抗打。",
+      "locale": "th",
+      "crowdinStringId": 15519,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:46.863Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Axe",
+      "sourceText": "每 8 秒蓄好一记重拍：下一刀 150，骇影喵冲上来就一刀倒下；平时每 1.5 秒砍 20（前方 2 格）。",
+      "candidate": "每 8 秒蓄好一记重拍: 下一刀 150，骇影喵冲上来就一刀倒下；平时每 1.5 秒砍 20（前方 2 格）。",
+      "locale": "th",
+      "crowdinStringId": 15521,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:50.200Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Cutterfish",
+      "sourceText": "快速接近、骚扰：生命 150，离船员 2 格就停下远程攻击；全程匀速（1.5 秒 1 格）。",
+      "candidate": "快速接近、骚扰: 生命 150，离船员 2 格就停下远程攻击；全程匀速（1.5 秒 1 格）。",
+      "locale": "th",
+      "crowdinStringId": 15527,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:55.570Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Fang",
+      "sourceText": "前方 1 格有敌人就咬：生命 300 以下的整只吞掉，然后咀嚼 15 秒（照样挡路）；更大的每 1.5 秒咬一口 100，咬到 300 以下再吞。",
+      "candidate": "前方 1 格有敌人就咬: 生命 300 以下的整只吞掉，然后咀嚼 15 秒（照样挡路）；更大的每 1.5 秒咬一口 100，咬到 300 以下再吞。",
+      "locale": "th",
+      "crowdinStringId": 15531,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:25:59.166Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Flamethrower",
+      "sourceText": "戴头盔的喷火兵：生命 200。离船员 3 格就停下，每 0.3 秒喷火烧前方 3 格内的全部船员（每次 10）。",
+      "candidate": "戴头盔的喷火兵: 生命 200。离船员 3 格就停下，每 0.3 秒喷火烧前方 3 格内的全部船员（每次 10）。",
+      "locale": "th",
+      "crowdinStringId": 15535,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:03.608Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Gangster",
+      "sourceText": "进到防守区才开火：本行有船员就停下，每 3 秒单发抛射越过前排，砸本行最靠扶梯的船员 20（打萨卡多屏障 40，场上 3 个以上黑帮老大时 30）；本行没人就慢慢往前走。",
+      "candidate": "进到防守区才开火: 本行有船员就停下，每 3 秒单发抛射越过前排，砸本行最靠扶梯的船员 20（打萨卡多屏障 40，场上 3 个以上黑帮老大时 30）；本行没人就慢慢往前走。",
+      "locale": "th",
+      "crowdinStringId": 15537,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:17.910Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Liufeng",
+      "sourceText": "船上最硬的高墙（生命 600）。跳跃、突刺类的怪越不过他：暗男爵突刺被挡下，狗鱼飞扑落在他面前、不再跳。小被动「火拳」：每 2 秒给贴脸的敌人一拳 20。",
+      "candidate": "船上最硬的高墙（生命 600）。跳跃、突刺类的怪越不过他: 暗男爵突刺被挡下，狗鱼飞扑落在他面前、不再跳。小被动「火拳」: 每 2 秒给贴脸的敌人一拳 20。",
+      "locale": "th",
+      "crowdinStringId": 15547,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:20.778Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Octopus",
+      "sourceText": "2 格远程，每 10 秒喷一团墨汁：50 法术伤害，被喷中的船员 4 秒内什么都做不了。",
+      "candidate": "2 格远程，每 10 秒喷一团墨汁: 50 法术伤害，被喷中的船员 4 秒内什么都做不了。",
+      "locale": "th",
+      "crowdinStringId": 15551,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:23.590Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Opray",
+      "sourceText": "每 3 秒以 3 格内最近的敌人为中心打 3×3：10 伤害并「感电」7 秒（减速 30%，每次挨打多受 2 点伤害）。",
+      "candidate": "每 3 秒以 3 格内最近的敌人为中心打 3×3: 10 伤害并「感电」7 秒（减速 30%，每次挨打多受 2 点伤害）。",
+      "locale": "th",
+      "crowdinStringId": 15553,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:27.394Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Rabbit",
+      "sourceText": "舞王：生命 200，从天而降落在第 9 列；落地引导 2 秒，在上下左右各召 1 只小兔子。每 10 秒充能一次，有小兔子阵亡就再引导 2 秒补上。走 1 格就跳 3 秒舞，小兔子跟着一起跳。",
+      "candidate": "舞王: 生命 200，从天而降落在第 9 列；落地引导 2 秒，在上下左右各召 1 只小兔子。每 10 秒充能一次，有小兔子阵亡就再引导 2 秒补上。走 1 格就跳 3 秒舞，小兔子跟着一起跳。",
+      "locale": "th",
+      "crowdinStringId": 15559,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:31.006Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Ricochet7",
+      "sourceText": "每 {0} 秒砍前方 2 格内的一名敌人 {1} 伤害。破反弹：对骇影喵造成 {2} 倍伤害。",
+      "candidate": "每 {0} 秒砍前方 2 格内的一名敌人 {1} 伤害。破反弹: 对骇影喵造成 {2} 倍伤害。",
+      "locale": "th",
+      "crowdinStringId": 15565,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:35.285Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Sacador",
+      "sourceText": "防御屏障：以自己为中心 3×3 内的船员免疫敌人的弹道 / 远程伤害（反弹的子弹、炮弹、喷火、远程攻击）；屏障能挡 1000 伤害，挡够就破。不挡近战，敌人可以照常走过。",
+      "candidate": "防御屏障: 以自己为中心 3×3 内的船员免疫敌人的弹道 / 远程伤害（反弹的子弹、炮弹、喷火、远程攻击）；屏障能挡 1000 伤害，挡够就破。不挡近战，敌人可以照常走过。",
+      "locale": "th",
+      "crowdinStringId": 15567,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:38.237Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Scientist",
+      "sourceText": "治疗光环：每秒给自己周围 3×3 受伤的怪各回 5 血；普攻有小概率让船员中毒。",
+      "candidate": "治疗光环: 每秒给自己周围 3×3 受伤的怪各回 5 血；普攻有小概率让船员中毒。",
+      "locale": "th",
+      "crowdinStringId": 15569,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:41.000Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Scorpion",
+      "sourceText": "每 2.5 秒朝最近的敌人扔一瓶毒药：目标 100 伤害，周围 1 格内其他敌人各 40。",
+      "candidate": "每 2.5 秒朝最近的敌人扔一瓶毒药: 目标 100 伤害，周围 1 格内其他敌人各 40。",
+      "locale": "th",
+      "crowdinStringId": 15571,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:44.037Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Serval",
+      "sourceText": "放下 8 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 1.5 格内所有敌人各 600，然后现身变成普通近战。",
+      "candidate": "放下 8 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺: 周围 1.5 格内所有敌人各 600，然后现身变成普通近战。",
+      "locale": "th",
+      "crowdinStringId": 15573,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:46.987Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Serval7",
+      "sourceText": "放下 {0} 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 {1} 格内所有敌人各 {2}，然后现身变成普通近战。",
+      "candidate": "放下 {0} 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺: 周围 {1} 格内所有敌人各 {2}，然后现身变成普通近战。",
+      "locale": "th",
+      "crowdinStringId": 15575,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:49.977Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Severin",
+      "sourceText": "樱桃炸弹：放下后吟唱 3 秒（无敌、敌人不会打她），然后以自己为中心 3×3 血爆 500 伤害，随后消失。",
+      "candidate": "樱桃炸弹: 放下后吟唱 3 秒（无敌、敌人不会打她），然后以自己为中心 3×3 血爆 500 伤害，随后消失。",
+      "locale": "th",
+      "crowdinStringId": 15579,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:52.748Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Trashcan",
+      "sourceText": "火焰人扔出来的小怪：走到船员面前 2 秒后爆炸，3×3 船员各 60；被打死也会原地爆炸。",
+      "candidate": "火焰人扔出来的小怪: 走到船员面前 2 秒后爆炸，3×3 船员各 60；被打死也会原地爆炸。",
+      "locale": "th",
+      "crowdinStringId": 15581,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:55.553Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.WraithKit",
+      "sourceText": "近战爪击。不吃飞行道具：零的子弹、蝎的毒瓶打到它会按一半伤害原路弹回，打本行第一个船员。",
+      "candidate": "近战爪击。不吃飞行道具: 零的子弹、蝎的毒瓶打到它会按一半伤害原路弹回，打本行第一个船员。",
+      "locale": "th",
+      "crowdinStringId": 15583,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:26:58.343Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Desc.Zero",
+      "sourceText": "每 1 秒射一发子弹（飞行速度 3 格/秒，打中才算），每发 12 伤害。点场上的零可以单独升级：150 升 2 级（每次 2 发）、300 升 3 级（每次 4 发）。",
+      "candidate": "每 1 秒射一发子弹（飞行速度 3 格/秒，打中才算），每发 12 伤害。点场上的零可以单独升级: 150 升 2 级（每次 2 发）、300 升 3 级（每次 4 发）。",
+      "locale": "th",
+      "crowdinStringId": 15585,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:27:01.361Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.EvtDesc.Wave",
+      "sourceText": "随机一行：怪往回推 2 格（重型 1 格），船员各受 {P3} 伤害",
+      "candidate": "随机一行: 怪往回推 2 格（重型 1 格），船员各受 {P3} 伤害",
+      "locale": "th",
+      "crowdinStringId": 15641,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:27:06.645Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.EvtUi.Warn",
+      "sourceText": "{0} 秒后：{1}",
+      "candidate": "{0} 秒后: {1}",
+      "locale": "th",
+      "crowdinStringId": 15651,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:27:13.934Z"
+    },
+    {
+      "sourceKey": "UI.SDeck.Fears",
+      "sourceText": "怕：",
+      "candidate": "怕: ",
+      "locale": "th",
+      "crowdinStringId": 15653,
+      "translationSource": "partial-dictionary",
+      "lqa": {
+        "valid": true,
+        "issues": []
+      },
+      "confidence": "medium",
+      "reviewStatus": "pending-native-review",
+      "createdAt": "2026-12-10T14:27:17.051Z"
     }
   ]
 }

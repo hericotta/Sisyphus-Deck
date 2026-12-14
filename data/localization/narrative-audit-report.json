@@ -1,0 +1,969 @@
+{
+  "generatedAt": "2026-12-14T01:24:22.616Z",
+  "method": "mechanical narrative checks over the source TextMap and normalized localization; no semantic verification",
+  "corpus": {
+    "families": [
+      "AvgSummary",
+      "AvgTitle",
+      "CabinLine",
+      "PlayEventLine",
+      "CrewReply",
+      "CrewLine",
+      "HeroStory",
+      "TouchLine",
+      "VoiceDes",
+      "VoiceName",
+      "HobbyStoryTitle",
+      "StageName",
+      "StageDes",
+      "Material",
+      "MaterialDes",
+      "SubCardinfo",
+      "SubCardDes",
+      "EquipName",
+      "EquipDes",
+      "SkinName",
+      "SkinDes",
+      "HeadDes",
+      "Buildings",
+      "Blueprintname",
+      "BlueprintDes",
+      "BreakSting",
+      "Resource",
+      "ResourceDes",
+      "Expitem",
+      "ExpitemDes",
+      "Gacha",
+      "Guide",
+      "HeroDes",
+      "HeroWarehouse",
+      "MonsterCription",
+      "Monstername"
+    ],
+    "keys": 2950
+  },
+  "locales": {
+    "en": {
+      "keys": 2950,
+      "present": 2865,
+      "empty": 85,
+      "echo": 0,
+      "han": 0,
+      "fullwidth": 69,
+      "replacement": 0,
+      "placeholder": 0,
+      "numbers": 25,
+      "samples": {
+        "han": [],
+        "placeholder": [],
+        "fullwidth": [
+          {
+            "key": "AvgSummary.2009bb",
+            "target": "The zero tech researcher informed：that the power of zero has disappeared, and th"
+          },
+          {
+            "key": "AvgSummary.3002bb",
+            "target": "Prior to the port, Auphore and Medicine 5 introduced Victoria：an ally of the Nov"
+          },
+          {
+            "key": "AvgSummary.3015bb",
+            "target": "The courter’s disorderly ability was unleashed, seeing Nzo's memory：of Jacko, a "
+          },
+          {
+            "key": "BlueprintDes.30001",
+            "target": "Craftable equipped：primary navigator hat. Blueprint can be used repeatedly"
+          },
+          {
+            "key": "BlueprintDes.30002",
+            "target": "Craftable equipment：primary distance jacket. Blueprint can be used repeatedly"
+          },
+          {
+            "key": "BlueprintDes.30003",
+            "target": "Craftable equipment：primary distance romantic. Blueprint can be used repeatedly"
+          },
+          {
+            "key": "BlueprintDes.30004",
+            "target": "Craft an：medium water cap. Blueprint can be used repeatedly"
+          },
+          {
+            "key": "BlueprintDes.30005",
+            "target": "Craftable equipped：medium distance jacket. Blueprint can be used repeatedly"
+          }
+        ]
+      }
+    },
+    "vi": {
+      "keys": 2950,
+      "present": 2949,
+      "empty": 1,
+      "echo": 0,
+      "han": 0,
+      "fullwidth": 88,
+      "replacement": 0,
+      "placeholder": 0,
+      "numbers": 67,
+      "samples": {
+        "han": [],
+        "placeholder": [],
+        "fullwidth": [
+          {
+            "key": "Expitem.400003",
+            "target": "Đá Cường Hóa · Robot Quét Dọn「Ngai Vàng」"
+          },
+          {
+            "key": "ExpitemDes.400003",
+            "target": "Đá cường hóa của Robot Quét Dọn「Ngai Vàng」, có thể phát tiềm năng bản thân của v"
+          },
+          {
+            "key": "Gacha.GachaDescription11",
+            "target": "Kênh này là kênh giới hạn, có thể nhận được đồng đội và Vết Triều. Có thể chọn m"
+          },
+          {
+            "key": "Gacha.main2",
+            "target": "Thời gian kết thúc：{0} ngày {1} giờ {2} phút"
+          },
+          {
+            "key": "Gacha.main3",
+            "target": "Thời gian kết thúc：{0} giờ {1} phút {2} giây"
+          },
+          {
+            "key": "HeroDes.3004",
+            "target": "Máy y tế thế hệ thứ năm tại tàu Sisyphus, cùng tàu Sisyphus trải qua năm tháng d"
+          },
+          {
+            "key": "HeroDes.5003",
+            "target": "Thân là Đại Tế ti thần điện Atlas, lại dùng phương pháp khoa học triển khai một "
+          },
+          {
+            "key": "HeroDes.5005",
+            "target": "Ở lĩnh vực là bức tường cao mà phần lớn người đều khó có thể với tới, nhưng đối "
+          }
+        ]
+      }
+    }
+  },
+  "letters": {
+    "source": 10,
+    "en": {
+      "filled": 10,
+      "empty": 0,
+      "han": 0,
+      "fullwidth": 6,
+      "placeholder": 0,
+      "numbers": 1,
+      "samples": {
+        "han": [],
+        "placeholder": [],
+        "fullwidth": [
+          {
+            "key": "LetterTemplate.1007",
+            "target": "The pilot：\n\nis unconscious and we know that a week has passed. This is a few day"
+          },
+          {
+            "key": "LetterTemplate.1030",
+            "target": "The pilot：\n\nis the thirtieth day we know today. A month is a short time and a sh"
+          },
+          {
+            "key": "LetterTemplate.1365",
+            "target": "The pilot：\n\nhas been a full year.\n\nToday we meet for the first time a year ago. "
+          },
+          {
+            "key": "LetterTemplate.2000",
+            "target": "The pilot：\n\nis my birthday. A great deal of blessing was received early in the m"
+          },
+          {
+            "key": "LetterTemplate.50011007",
+            "target": "Leader!\n\nis the 7th day we know! I steal the circle on the calendar, draw one da"
+          }
+        ]
+      }
+    },
+    "vi": {
+      "filled": 0,
+      "empty": 10,
+      "han": 0,
+      "fullwidth": 0,
+      "placeholder": 0,
+      "numbers": 0,
+      "samples": {
+        "han": [],
+        "placeholder": [],
+        "fullwidth": []
+      }
+    }
+  },
+  "names": {
+    "en": {
+      "canonicalCounts": [
+        {
+          "name": "Zero",
+          "count": 18
+        },
+        {
+          "name": "Victoria",
+          "count": 15
+        },
+        {
+          "name": "Sisyphus",
+          "count": 13
+        },
+        {
+          "name": "Atlas",
+          "count": 12
+        },
+        {
+          "name": "Igna",
+          "count": 10
+        },
+        {
+          "name": "Zero-Alignment",
+          "count": 8
+        },
+        {
+          "name": "Nova Empire",
+          "count": 7
+        },
+        {
+          "name": "Piece",
+          "count": 5
+        },
+        {
+          "name": "Paracel",
+          "count": 4
+        },
+        {
+          "name": "Fang",
+          "count": 3
+        },
+        {
+          "name": "RTW-5",
+          "count": 3
+        },
+        {
+          "name": "Rydon",
+          "count": 3
+        },
+        {
+          "name": "Ricochet",
+          "count": 2
+        },
+        {
+          "name": "Sacador",
+          "count": 2
+        },
+        {
+          "name": "Daimo",
+          "count": 1
+        },
+        {
+          "name": "Enzo",
+          "count": 1
+        },
+        {
+          "name": "Lorenzo Lancaster",
+          "count": 1
+        }
+      ],
+      "forbidden": [
+        {
+          "variant": "Pilot",
+          "count": 3
+        },
+        {
+          "variant": "pilot",
+          "count": 151
+        },
+        {
+          "variant": "Momo",
+          "count": 33
+        },
+        {
+          "variant": "Grugged Mod",
+          "count": 1
+        },
+        {
+          "variant": "Velin",
+          "count": 9
+        },
+        {
+          "variant": "Sevilin",
+          "count": 5
+        },
+        {
+          "variant": "Sicvelin",
+          "count": 4
+        },
+        {
+          "variant": "Siverin",
+          "count": 1
+        },
+        {
+          "variant": "Opule",
+          "count": 8
+        },
+        {
+          "variant": "Andoni",
+          "count": 7
+        },
+        {
+          "variant": "Esailun",
+          "count": 1
+        }
+      ],
+      "observedButNotCanonical": [
+        {
+          "token": "Premium",
+          "count": 107
+        },
+        {
+          "token": "Interaction",
+          "count": 63
+        },
+        {
+          "token": "Momo",
+          "count": 44
+        },
+        {
+          "token": "I'll",
+          "count": 35
+        },
+        {
+          "token": "I'm",
+          "count": 33
+        },
+        {
+          "token": "Huh",
+          "count": 26
+        },
+        {
+          "token": "Lancaster",
+          "count": 23
+        },
+        {
+          "token": "Temple",
+          "count": 22
+        },
+        {
+          "token": "I've",
+          "count": 21
+        },
+        {
+          "token": "MVP",
+          "count": 20
+        },
+        {
+          "token": "Outdated",
+          "count": 20
+        },
+        {
+          "token": "Humph",
+          "count": 17
+        },
+        {
+          "token": "Craftable",
+          "count": 16
+        },
+        {
+          "token": "Rike",
+          "count": 16
+        },
+        {
+          "token": "Julian",
+          "count": 16
+        },
+        {
+          "token": "Ricochet's",
+          "count": 14
+        },
+        {
+          "token": "Fein",
+          "count": 13
+        },
+        {
+          "token": "Hmm",
+          "count": 12
+        },
+        {
+          "token": "Mr",
+          "count": 12
+        },
+        {
+          "token": "Addict",
+          "count": 12
+        },
+        {
+          "token": "West",
+          "count": 11
+        },
+        {
+          "token": "Oops",
+          "count": 11
+        },
+        {
+          "token": "Rydon's",
+          "count": 11
+        },
+        {
+          "token": "Fang's",
+          "count": 11
+        },
+        {
+          "token": "Lemon",
+          "count": 10
+        },
+        {
+          "token": "Velin",
+          "count": 10
+        },
+        {
+          "token": "Citizen",
+          "count": 10
+        },
+        {
+          "token": "Riddle",
+          "count": 10
+        },
+        {
+          "token": "Haha",
+          "count": 9
+        },
+        {
+          "token": "Handza",
+          "count": 9
+        },
+        {
+          "token": "Opule",
+          "count": 8
+        },
+        {
+          "token": "Hadley",
+          "count": 8
+        },
+        {
+          "token": "Piggy",
+          "count": 8
+        },
+        {
+          "token": "Diary",
+          "count": 8
+        },
+        {
+          "token": "Sensitivity",
+          "count": 8
+        },
+        {
+          "token": "Wow",
+          "count": 8
+        },
+        {
+          "token": "Siphus",
+          "count": 7
+        },
+        {
+          "token": "Nova",
+          "count": 7
+        },
+        {
+          "token": "Armor",
+          "count": 7
+        },
+        {
+          "token": "Netatmo",
+          "count": 7
+        },
+        {
+          "token": "No",
+          "count": 7
+        },
+        {
+          "token": "III",
+          "count": 7
+        },
+        {
+          "token": "AXE's",
+          "count": 7
+        },
+        {
+          "token": "Hypothetic",
+          "count": 6
+        },
+        {
+          "token": "Reinforcement",
+          "count": 6
+        },
+        {
+          "token": "Sunday",
+          "count": 6
+        },
+        {
+          "token": "Congratulations",
+          "count": 6
+        },
+        {
+          "token": "I'd",
+          "count": 6
+        },
+        {
+          "token": "Esailun",
+          "count": 6
+        },
+        {
+          "token": "Mi's",
+          "count": 6
+        },
+        {
+          "token": "Megan",
+          "count": 6
+        },
+        {
+          "token": "Miller",
+          "count": 6
+        },
+        {
+          "token": "Replay",
+          "count": 6
+        },
+        {
+          "token": "Sivers",
+          "count": 5
+        },
+        {
+          "token": "Andoni",
+          "count": 5
+        },
+        {
+          "token": "Victorian",
+          "count": 5
+        },
+        {
+          "token": "Defense",
+          "count": 5
+        },
+        {
+          "token": "Sevilin",
+          "count": 5
+        },
+        {
+          "token": "Spectrum",
+          "count": 5
+        },
+        {
+          "token": "Seeds",
+          "count": 5
+        }
+      ]
+    },
+    "vi": {
+      "canonicalCounts": [
+        {
+          "name": "Zero",
+          "count": 52
+        },
+        {
+          "name": "Vết Triều",
+          "count": 46
+        },
+        {
+          "name": "Sisyphus",
+          "count": 43
+        },
+        {
+          "name": "Opray",
+          "count": 32
+        },
+        {
+          "name": "Paracel",
+          "count": 28
+        },
+        {
+          "name": "Severin",
+          "count": 26
+        },
+        {
+          "name": "Piece",
+          "count": 26
+        },
+        {
+          "name": "Ricochet",
+          "count": 24
+        },
+        {
+          "name": "Fang",
+          "count": 23
+        },
+        {
+          "name": "Zero-Alignment",
+          "count": 21
+        },
+        {
+          "name": "RTW-5",
+          "count": 19
+        },
+        {
+          "name": "Victoria",
+          "count": 19
+        },
+        {
+          "name": "Laimont",
+          "count": 18
+        },
+        {
+          "name": "Heming",
+          "count": 18
+        },
+        {
+          "name": "Atlas",
+          "count": 17
+        },
+        {
+          "name": "Igna",
+          "count": 16
+        },
+        {
+          "name": "Anthony",
+          "count": 16
+        },
+        {
+          "name": "Liufeng",
+          "count": 15
+        },
+        {
+          "name": "Rydon",
+          "count": 15
+        },
+        {
+          "name": "Serval",
+          "count": 14
+        },
+        {
+          "name": "Sacador",
+          "count": 14
+        },
+        {
+          "name": "RPW-3",
+          "count": 12
+        },
+        {
+          "name": "Coviello",
+          "count": 9
+        },
+        {
+          "name": "Đế quốc Nova",
+          "count": 9
+        },
+        {
+          "name": "Nhà Lancaster",
+          "count": 8
+        },
+        {
+          "name": "Oday",
+          "count": 6
+        },
+        {
+          "name": "Mikololo",
+          "count": 6
+        },
+        {
+          "name": "Daimo",
+          "count": 5
+        },
+        {
+          "name": "Erselun",
+          "count": 4
+        },
+        {
+          "name": "Lu Wuyuan",
+          "count": 3
+        },
+        {
+          "name": "Enzo",
+          "count": 3
+        },
+        {
+          "name": "Bác sĩ Li",
+          "count": 2
+        },
+        {
+          "name": "Lorenzo Lancaster",
+          "count": 2
+        },
+        {
+          "name": "Y tế Zero-Alignment",
+          "count": 2
+        },
+        {
+          "name": "Bạch Tháp Velen",
+          "count": 2
+        }
+      ],
+      "forbidden": [
+        {
+          "variant": "Viren",
+          "count": 5
+        },
+        {
+          "variant": "Qiling",
+          "count": 6
+        },
+        {
+          "variant": "Sisyphos",
+          "count": 12
+        },
+        {
+          "variant": "Mikolo",
+          "count": 1
+        },
+        {
+          "variant": "Miêu Cua",
+          "count": 1
+        },
+        {
+          "variant": "triều đỏ",
+          "count": 1
+        }
+      ],
+      "observedButNotCanonical": [
+        {
+          "token": "AXE",
+          "count": 69
+        },
+        {
+          "token": "Lancaster",
+          "count": 57
+        },
+        {
+          "token": "Bích",
+          "count": 39
+        },
+        {
+          "token": "RTW",
+          "count": 38
+        },
+        {
+          "token": "Julian",
+          "count": 27
+        },
+        {
+          "token": "RPW",
+          "count": 26
+        },
+        {
+          "token": "Riko",
+          "count": 24
+        },
+        {
+          "token": "Tyr",
+          "count": 20
+        },
+        {
+          "token": "MVP",
+          "count": 20
+        },
+        {
+          "token": "Qiling",
+          "count": 16
+        },
+        {
+          "token": "Viren",
+          "count": 16
+        },
+        {
+          "token": "Mile",
+          "count": 16
+        },
+        {
+          "token": "Nova",
+          "count": 14
+        },
+        {
+          "token": "Finn",
+          "count": 14
+        },
+        {
+          "token": "Liam",
+          "count": 14
+        },
+        {
+          "token": "Megan",
+          "count": 14
+        },
+        {
+          "token": "Yuri",
+          "count": 12
+        },
+        {
+          "token": "Sisyphos",
+          "count": 12
+        },
+        {
+          "token": "Lorenzo",
+          "count": 10
+        },
+        {
+          "token": "Xiềng",
+          "count": 9
+        },
+        {
+          "token": "Nguyệt",
+          "count": 9
+        },
+        {
+          "token": "Heo",
+          "count": 9
+        },
+        {
+          "token": "Mafia",
+          "count": 8
+        },
+        {
+          "token": "Joshua",
+          "count": 8
+        },
+        {
+          "token": "Hadley",
+          "count": 8
+        },
+        {
+          "token": "Technology",
+          "count": 7
+        },
+        {
+          "token": "Ừm",
+          "count": 6
+        },
+        {
+          "token": "Chậc",
+          "count": 6
+        },
+        {
+          "token": "Lenna",
+          "count": 6
+        },
+        {
+          "token": "Karakal",
+          "count": 6
+        },
+        {
+          "token": "Lõi",
+          "count": 6
+        },
+        {
+          "token": "III",
+          "count": 6
+        },
+        {
+          "token": "Titans",
+          "count": 4
+        },
+        {
+          "token": "No",
+          "count": 4
+        },
+        {
+          "token": "Thờ",
+          "count": 4
+        },
+        {
+          "token": "Berry",
+          "count": 4
+        },
+        {
+          "token": "Tẩu",
+          "count": 4
+        },
+        {
+          "token": "Corinth",
+          "count": 4
+        },
+        {
+          "token": "Bot",
+          "count": 4
+        },
+        {
+          "token": "Thỏ",
+          "count": 4
+        },
+        {
+          "token": "Bến",
+          "count": 3
+        },
+        {
+          "token": "Suỵt",
+          "count": 3
+        },
+        {
+          "token": "KPW",
+          "count": 3
+        },
+        {
+          "token": "Tóm",
+          "count": 3
+        },
+        {
+          "token": "Ngai",
+          "count": 3
+        },
+        {
+          "token": "Chóp",
+          "count": 3
+        },
+        {
+          "token": "Thệ",
+          "count": 3
+        },
+        {
+          "token": "UP",
+          "count": 3
+        },
+        {
+          "token": "BOSS",
+          "count": 3
+        },
+        {
+          "token": "Kongsu",
+          "count": 3
+        },
+        {
+          "token": "Cangqi",
+          "count": 3
+        },
+        {
+          "token": "Wuyuan",
+          "count": 3
+        },
+        {
+          "token": "Haizz",
+          "count": 3
+        },
+        {
+          "token": "Vân",
+          "count": 3
+        },
+        {
+          "token": "Carter",
+          "count": 2
+        },
+        {
+          "token": "Velen",
+          "count": 2
+        },
+        {
+          "token": "Hall",
+          "count": 2
+        },
+        {
+          "token": "Yastoli",
+          "count": 2
+        },
+        {
+          "token": "T-Tốt",
+          "count": 2
+        },
+        {
+          "token": "Đ-đó",
+          "count": 2
+        }
+      ]
+    }
+  }
+}

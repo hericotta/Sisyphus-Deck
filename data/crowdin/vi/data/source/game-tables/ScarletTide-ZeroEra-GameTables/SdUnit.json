@@ -5,7 +5,7 @@
 		"Atk2DelayMs": "",
 		"AtkMs": "",
 		"CdMs": "",
-		"Comment": "",
+		"Comment": "Piece: Sản xuất, không tấn công. Sau khi đặt xuống, lần sản xuất đầu tiên sau SkillFirstMs, sau đó cứ mỗi SkillCdMs sản xuất P1 (thời khắc tuyệt chiêu ×2). Trong P7 giây đầu sau khi bắt đầu, hồi chiêu thẻ là P6 mili giây (theo thời gian trận đấu), sau đó là CdMs. Cân bằng đợt thứ tám: Phe phòng thủ phát triển chậm lại, mỗi lần sản xuất 55→50",
 		"Cost": "",
 		"DescKey": "",
 		"DmgType": "",

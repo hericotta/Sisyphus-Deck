@@ -1,0 +1,6020 @@
+[
+  {
+    "stringId": "20101",
+    "resname": "VoiceName.400407",
+    "status": "ok",
+    "translationId": 20857,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22245
+  },
+  {
+    "stringId": "20103",
+    "resname": "VoiceName.400408",
+    "status": "ok",
+    "translationId": 20859,
+    "from": "Thanks1",
+    "approvalId": 22247
+  },
+  {
+    "stringId": "20105",
+    "resname": "VoiceName.400409",
+    "status": "ok",
+    "translationId": 20861,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22249
+  },
+  {
+    "stringId": "20107",
+    "resname": "VoiceName.400410",
+    "status": "ok",
+    "translationId": 20863,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22251
+  },
+  {
+    "stringId": "20109",
+    "resname": "VoiceName.400411",
+    "status": "ok",
+    "translationId": 20865,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22253
+  },
+  {
+    "stringId": "20111",
+    "resname": "VoiceName.400412",
+    "status": "ok",
+    "translationId": 20867,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22255
+  },
+  {
+    "stringId": "20113",
+    "resname": "VoiceName.400413",
+    "status": "ok",
+    "translationId": 20869,
+    "from": "Good Look 3",
+    "approvalId": 22257
+  },
+  {
+    "stringId": "20115",
+    "resname": "VoiceName.400414",
+    "status": "ok",
+    "translationId": 20871,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22259
+  },
+  {
+    "stringId": "20117",
+    "resname": "VoiceName.400415",
+    "status": "ok",
+    "translationId": 20873,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22261
+  },
+  {
+    "stringId": "20119",
+    "resname": "VoiceName.400416",
+    "status": "ok",
+    "translationId": 20875,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22263
+  },
+  {
+    "stringId": "20121",
+    "resname": "VoiceName.400417",
+    "status": "ok",
+    "translationId": 20877,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22265
+  },
+  {
+    "stringId": "20123",
+    "resname": "VoiceName.400418",
+    "status": "ok",
+    "translationId": 20879,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22267
+  },
+  {
+    "stringId": "20125",
+    "resname": "VoiceName.400419",
+    "status": "ok",
+    "translationId": 20881,
+    "from": "Dispatch",
+    "approvalId": 22269
+  },
+  {
+    "stringId": "20127",
+    "resname": "VoiceName.400420",
+    "status": "ok",
+    "translationId": 20883,
+    "from": "Send Battle",
+    "approvalId": 22271
+  },
+  {
+    "stringId": "20129",
+    "resname": "VoiceName.400421",
+    "status": "ok",
+    "translationId": 20885,
+    "from": "Release to take mask",
+    "approvalId": 22273
+  },
+  {
+    "stringId": "20131",
+    "resname": "VoiceName.400422",
+    "status": "ok",
+    "translationId": 20887,
+    "from": "The battle is dying",
+    "approvalId": 22275
+  },
+  {
+    "stringId": "20133",
+    "resname": "VoiceName.400423",
+    "status": "ok",
+    "translationId": 20889,
+    "from": "Combat Victory",
+    "approvalId": 22277
+  },
+  {
+    "stringId": "20135",
+    "resname": "VoiceName.400424",
+    "status": "ok",
+    "translationId": 20891,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22279
+  },
+  {
+    "stringId": "20137",
+    "resname": "VoiceName.400501",
+    "status": "ok",
+    "translationId": 20893,
+    "from": "Initial Access",
+    "approvalId": 22281
+  },
+  {
+    "stringId": "20139",
+    "resname": "VoiceName.400502",
+    "status": "ok",
+    "translationId": 20895,
+    "from": "call - day",
+    "approvalId": 22283
+  },
+  {
+    "stringId": "20141",
+    "resname": "VoiceName.400503",
+    "status": "ok",
+    "translationId": 20897,
+    "from": "Call - Evening",
+    "approvalId": 22285
+  },
+  {
+    "stringId": "20143",
+    "resname": "VoiceName.400504",
+    "status": "ok",
+    "translationId": 20899,
+    "from": "Call - Dark Night",
+    "approvalId": 22287
+  },
+  {
+    "stringId": "20145",
+    "resname": "VoiceName.400505",
+    "status": "ok",
+    "translationId": 20901,
+    "from": "Role Details Interaction",
+    "approvalId": 22289
+  },
+  {
+    "stringId": "20147",
+    "resname": "VoiceName.400506",
+    "status": "ok",
+    "translationId": 20903,
+    "from": "Chat Interaction",
+    "approvalId": 22291
+  },
+  {
+    "stringId": "20149",
+    "resname": "VoiceName.400507",
+    "status": "ok",
+    "translationId": 20905,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22293
+  },
+  {
+    "stringId": "20151",
+    "resname": "VoiceName.400508",
+    "status": "ok",
+    "translationId": 20907,
+    "from": "Thanks1",
+    "approvalId": 22295
+  },
+  {
+    "stringId": "20153",
+    "resname": "VoiceName.400509",
+    "status": "ok",
+    "translationId": 20909,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22297
+  },
+  {
+    "stringId": "20155",
+    "resname": "VoiceName.400510",
+    "status": "ok",
+    "translationId": 20911,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22299
+  },
+  {
+    "stringId": "20157",
+    "resname": "VoiceName.400511",
+    "status": "ok",
+    "translationId": 20913,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22301
+  },
+  {
+    "stringId": "20159",
+    "resname": "VoiceName.400512",
+    "status": "ok",
+    "translationId": 20915,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22303
+  },
+  {
+    "stringId": "20161",
+    "resname": "VoiceName.400513",
+    "status": "ok",
+    "translationId": 20917,
+    "from": "Good Look 3",
+    "approvalId": 22305
+  },
+  {
+    "stringId": "20163",
+    "resname": "VoiceName.400514",
+    "status": "ok",
+    "translationId": 20919,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22307
+  },
+  {
+    "stringId": "20165",
+    "resname": "VoiceName.400515",
+    "status": "ok",
+    "translationId": 20921,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22309
+  },
+  {
+    "stringId": "20167",
+    "resname": "VoiceName.400516",
+    "status": "ok",
+    "translationId": 20923,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22311
+  },
+  {
+    "stringId": "20169",
+    "resname": "VoiceName.400517",
+    "status": "ok",
+    "translationId": 20925,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22313
+  },
+  {
+    "stringId": "20171",
+    "resname": "VoiceName.400518",
+    "status": "ok",
+    "translationId": 20927,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22315
+  },
+  {
+    "stringId": "20173",
+    "resname": "VoiceName.400519",
+    "status": "ok",
+    "translationId": 20929,
+    "from": "Dispatch",
+    "approvalId": 22317
+  },
+  {
+    "stringId": "20175",
+    "resname": "VoiceName.400520",
+    "status": "ok",
+    "translationId": 20931,
+    "from": "Send Battle",
+    "approvalId": 22319
+  },
+  {
+    "stringId": "20177",
+    "resname": "VoiceName.400521",
+    "status": "ok",
+    "translationId": 20933,
+    "from": "Release to take mask",
+    "approvalId": 22321
+  },
+  {
+    "stringId": "20179",
+    "resname": "VoiceName.400522",
+    "status": "ok",
+    "translationId": 20935,
+    "from": "The battle is dying",
+    "approvalId": 22323
+  },
+  {
+    "stringId": "20181",
+    "resname": "VoiceName.400523",
+    "status": "ok",
+    "translationId": 20937,
+    "from": "Combat Victory",
+    "approvalId": 22325
+  },
+  {
+    "stringId": "20183",
+    "resname": "VoiceName.400524",
+    "status": "ok",
+    "translationId": 20939,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22327
+  },
+  {
+    "stringId": "20185",
+    "resname": "VoiceName.400601",
+    "status": "ok",
+    "translationId": 20941,
+    "from": "Initial Access",
+    "approvalId": 22329
+  },
+  {
+    "stringId": "20187",
+    "resname": "VoiceName.400602",
+    "status": "ok",
+    "translationId": 20943,
+    "from": "call - day",
+    "approvalId": 22331
+  },
+  {
+    "stringId": "20189",
+    "resname": "VoiceName.400603",
+    "status": "ok",
+    "translationId": 20945,
+    "from": "Call - Evening",
+    "approvalId": 22333
+  },
+  {
+    "stringId": "20191",
+    "resname": "VoiceName.400604",
+    "status": "ok",
+    "translationId": 20947,
+    "from": "Call - Dark Night",
+    "approvalId": 22335
+  },
+  {
+    "stringId": "20193",
+    "resname": "VoiceName.400605",
+    "status": "ok",
+    "translationId": 20949,
+    "from": "Role Details Interaction",
+    "approvalId": 22337
+  },
+  {
+    "stringId": "20195",
+    "resname": "VoiceName.400606",
+    "status": "ok",
+    "translationId": 20951,
+    "from": "Chat Interaction",
+    "approvalId": 22339
+  },
+  {
+    "stringId": "20197",
+    "resname": "VoiceName.400607",
+    "status": "ok",
+    "translationId": 20953,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22341
+  },
+  {
+    "stringId": "20199",
+    "resname": "VoiceName.400608",
+    "status": "ok",
+    "translationId": 20955,
+    "from": "Thanks1",
+    "approvalId": 22343
+  },
+  {
+    "stringId": "20201",
+    "resname": "VoiceName.400609",
+    "status": "ok",
+    "translationId": 20957,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22345
+  },
+  {
+    "stringId": "20203",
+    "resname": "VoiceName.400610",
+    "status": "ok",
+    "translationId": 20959,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22347
+  },
+  {
+    "stringId": "20205",
+    "resname": "VoiceName.400611",
+    "status": "ok",
+    "translationId": 20961,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22349
+  },
+  {
+    "stringId": "20207",
+    "resname": "VoiceName.400612",
+    "status": "ok",
+    "translationId": 20963,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22351
+  },
+  {
+    "stringId": "20209",
+    "resname": "VoiceName.400613",
+    "status": "ok",
+    "translationId": 20965,
+    "from": "Good Look 3",
+    "approvalId": 22353
+  },
+  {
+    "stringId": "20211",
+    "resname": "VoiceName.400614",
+    "status": "ok",
+    "translationId": 20967,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22355
+  },
+  {
+    "stringId": "20213",
+    "resname": "VoiceName.400615",
+    "status": "ok",
+    "translationId": 20969,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22357
+  },
+  {
+    "stringId": "20215",
+    "resname": "VoiceName.400616",
+    "status": "ok",
+    "translationId": 20971,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22359
+  },
+  {
+    "stringId": "20217",
+    "resname": "VoiceName.400617",
+    "status": "ok",
+    "translationId": 20973,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22361
+  },
+  {
+    "stringId": "20219",
+    "resname": "VoiceName.400618",
+    "status": "ok",
+    "translationId": 20975,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22363
+  },
+  {
+    "stringId": "20221",
+    "resname": "VoiceName.400619",
+    "status": "ok",
+    "translationId": 20977,
+    "from": "Dispatch",
+    "approvalId": 22365
+  },
+  {
+    "stringId": "20223",
+    "resname": "VoiceName.400620",
+    "status": "ok",
+    "translationId": 20979,
+    "from": "Send Battle",
+    "approvalId": 22367
+  },
+  {
+    "stringId": "20225",
+    "resname": "VoiceName.400621",
+    "status": "ok",
+    "translationId": 20981,
+    "from": "Release to take mask",
+    "approvalId": 22369
+  },
+  {
+    "stringId": "20227",
+    "resname": "VoiceName.400622",
+    "status": "ok",
+    "translationId": 20983,
+    "from": "The battle is dying",
+    "approvalId": 22371
+  },
+  {
+    "stringId": "20229",
+    "resname": "VoiceName.400623",
+    "status": "ok",
+    "translationId": 20985,
+    "from": "Combat Victory",
+    "approvalId": 22373
+  },
+  {
+    "stringId": "20231",
+    "resname": "VoiceName.400624",
+    "status": "ok",
+    "translationId": 20987,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22375
+  },
+  {
+    "stringId": "20233",
+    "resname": "VoiceName.500101",
+    "status": "ok",
+    "translationId": 20989,
+    "from": "Initial Access",
+    "approvalId": 22377
+  },
+  {
+    "stringId": "20235",
+    "resname": "VoiceName.500102",
+    "status": "ok",
+    "translationId": 20991,
+    "from": "call - day",
+    "approvalId": 22379
+  },
+  {
+    "stringId": "20237",
+    "resname": "VoiceName.500103",
+    "status": "ok",
+    "translationId": 20993,
+    "from": "Call - Evening",
+    "approvalId": 22381
+  },
+  {
+    "stringId": "20239",
+    "resname": "VoiceName.500104",
+    "status": "ok",
+    "translationId": 20995,
+    "from": "Call - Dark Night",
+    "approvalId": 22383
+  },
+  {
+    "stringId": "20241",
+    "resname": "VoiceName.500105",
+    "status": "ok",
+    "translationId": 20997,
+    "from": "Role Details Interaction",
+    "approvalId": 22385
+  },
+  {
+    "stringId": "20243",
+    "resname": "VoiceName.500106",
+    "status": "ok",
+    "translationId": 20999,
+    "from": "Chat Interaction",
+    "approvalId": 22387
+  },
+  {
+    "stringId": "20245",
+    "resname": "VoiceName.500107",
+    "status": "ok",
+    "translationId": 21001,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22389
+  },
+  {
+    "stringId": "20247",
+    "resname": "VoiceName.500108",
+    "status": "ok",
+    "translationId": 21003,
+    "from": "Thanks1",
+    "approvalId": 22391
+  },
+  {
+    "stringId": "20249",
+    "resname": "VoiceName.500109",
+    "status": "ok",
+    "translationId": 21005,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22393
+  },
+  {
+    "stringId": "20251",
+    "resname": "VoiceName.500110",
+    "status": "ok",
+    "translationId": 21007,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22395
+  },
+  {
+    "stringId": "20253",
+    "resname": "VoiceName.500111",
+    "status": "ok",
+    "translationId": 21009,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22397
+  },
+  {
+    "stringId": "20255",
+    "resname": "VoiceName.500112",
+    "status": "ok",
+    "translationId": 21011,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22399
+  },
+  {
+    "stringId": "20257",
+    "resname": "VoiceName.500113",
+    "status": "ok",
+    "translationId": 21013,
+    "from": "Good Look 3",
+    "approvalId": 22401
+  },
+  {
+    "stringId": "20259",
+    "resname": "VoiceName.500114",
+    "status": "ok",
+    "translationId": 21015,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22403
+  },
+  {
+    "stringId": "20261",
+    "resname": "VoiceName.500115",
+    "status": "ok",
+    "translationId": 21017,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22405
+  },
+  {
+    "stringId": "20263",
+    "resname": "VoiceName.500116",
+    "status": "ok",
+    "translationId": 21019,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22407
+  },
+  {
+    "stringId": "20265",
+    "resname": "VoiceName.500117",
+    "status": "ok",
+    "translationId": 21021,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22409
+  },
+  {
+    "stringId": "20267",
+    "resname": "VoiceName.500118",
+    "status": "ok",
+    "translationId": 21023,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22411
+  },
+  {
+    "stringId": "20269",
+    "resname": "VoiceName.500119",
+    "status": "ok",
+    "translationId": 21025,
+    "from": "Dispatch",
+    "approvalId": 22413
+  },
+  {
+    "stringId": "20271",
+    "resname": "VoiceName.500120",
+    "status": "ok",
+    "translationId": 21027,
+    "from": "Send Battle",
+    "approvalId": 22415
+  },
+  {
+    "stringId": "20273",
+    "resname": "VoiceName.500121",
+    "status": "ok",
+    "translationId": 21029,
+    "from": "Release to take mask",
+    "approvalId": 22417
+  },
+  {
+    "stringId": "20275",
+    "resname": "VoiceName.500122",
+    "status": "ok",
+    "translationId": 21031,
+    "from": "The battle is dying",
+    "approvalId": 22419
+  },
+  {
+    "stringId": "20277",
+    "resname": "VoiceName.500123",
+    "status": "ok",
+    "translationId": 21033,
+    "from": "Combat Victory",
+    "approvalId": 22421
+  },
+  {
+    "stringId": "20279",
+    "resname": "VoiceName.500124",
+    "status": "ok",
+    "translationId": 21035,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22423
+  },
+  {
+    "stringId": "20281",
+    "resname": "VoiceName.500201",
+    "status": "ok",
+    "translationId": 21037,
+    "from": "Initial Access",
+    "approvalId": 22425
+  },
+  {
+    "stringId": "20283",
+    "resname": "VoiceName.500202",
+    "status": "ok",
+    "translationId": 21039,
+    "from": "call - day",
+    "approvalId": 22427
+  },
+  {
+    "stringId": "20285",
+    "resname": "VoiceName.500203",
+    "status": "ok",
+    "translationId": 21041,
+    "from": "Call - Evening",
+    "approvalId": 22429
+  },
+  {
+    "stringId": "20287",
+    "resname": "VoiceName.500204",
+    "status": "ok",
+    "translationId": 21043,
+    "from": "Call - Dark Night",
+    "approvalId": 22431
+  },
+  {
+    "stringId": "20289",
+    "resname": "VoiceName.500205",
+    "status": "ok",
+    "translationId": 21045,
+    "from": "Role Details Interaction",
+    "approvalId": 22433
+  },
+  {
+    "stringId": "20291",
+    "resname": "VoiceName.500206",
+    "status": "ok",
+    "translationId": 21047,
+    "from": "Chat Interaction",
+    "approvalId": 22435
+  },
+  {
+    "stringId": "20293",
+    "resname": "VoiceName.500207",
+    "status": "ok",
+    "translationId": 21049,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22437
+  },
+  {
+    "stringId": "20295",
+    "resname": "VoiceName.500208",
+    "status": "ok",
+    "translationId": 21051,
+    "from": "Thanks1",
+    "approvalId": 22439
+  },
+  {
+    "stringId": "20297",
+    "resname": "VoiceName.500209",
+    "status": "ok",
+    "translationId": 21053,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22441
+  },
+  {
+    "stringId": "20299",
+    "resname": "VoiceName.500210",
+    "status": "ok",
+    "translationId": 21055,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22443
+  },
+  {
+    "stringId": "20301",
+    "resname": "VoiceName.500211",
+    "status": "ok",
+    "translationId": 21057,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22445
+  },
+  {
+    "stringId": "20303",
+    "resname": "VoiceName.500212",
+    "status": "ok",
+    "translationId": 21059,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22447
+  },
+  {
+    "stringId": "20305",
+    "resname": "VoiceName.500213",
+    "status": "ok",
+    "translationId": 21061,
+    "from": "Good Look 3",
+    "approvalId": 22449
+  },
+  {
+    "stringId": "20307",
+    "resname": "VoiceName.500214",
+    "status": "ok",
+    "translationId": 21063,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22451
+  },
+  {
+    "stringId": "20309",
+    "resname": "VoiceName.500215",
+    "status": "ok",
+    "translationId": 21065,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22453
+  },
+  {
+    "stringId": "20311",
+    "resname": "VoiceName.500216",
+    "status": "ok",
+    "translationId": 21067,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22455
+  },
+  {
+    "stringId": "20313",
+    "resname": "VoiceName.500217",
+    "status": "ok",
+    "translationId": 21069,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22457
+  },
+  {
+    "stringId": "20315",
+    "resname": "VoiceName.500218",
+    "status": "ok",
+    "translationId": 21071,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22459
+  },
+  {
+    "stringId": "20317",
+    "resname": "VoiceName.500219",
+    "status": "ok",
+    "translationId": 21073,
+    "from": "Dispatch",
+    "approvalId": 22461
+  },
+  {
+    "stringId": "20319",
+    "resname": "VoiceName.500220",
+    "status": "ok",
+    "translationId": 21075,
+    "from": "Send Battle",
+    "approvalId": 22463
+  },
+  {
+    "stringId": "20321",
+    "resname": "VoiceName.500221",
+    "status": "ok",
+    "translationId": 21077,
+    "from": "Release to take mask",
+    "approvalId": 22465
+  },
+  {
+    "stringId": "20323",
+    "resname": "VoiceName.500222",
+    "status": "ok",
+    "translationId": 21079,
+    "from": "The battle is dying",
+    "approvalId": 22467
+  },
+  {
+    "stringId": "20325",
+    "resname": "VoiceName.500223",
+    "status": "ok",
+    "translationId": 21081,
+    "from": "Combat Victory",
+    "approvalId": 22469
+  },
+  {
+    "stringId": "20327",
+    "resname": "VoiceName.500224",
+    "status": "ok",
+    "translationId": 21083,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22471
+  },
+  {
+    "stringId": "20329",
+    "resname": "VoiceName.500301",
+    "status": "ok",
+    "translationId": 21085,
+    "from": "Initial Access",
+    "approvalId": 22473
+  },
+  {
+    "stringId": "20331",
+    "resname": "VoiceName.500302",
+    "status": "ok",
+    "translationId": 21087,
+    "from": "call - day",
+    "approvalId": 22475
+  },
+  {
+    "stringId": "20333",
+    "resname": "VoiceName.500303",
+    "status": "ok",
+    "translationId": 21089,
+    "from": "Call - Evening",
+    "approvalId": 22477
+  },
+  {
+    "stringId": "20335",
+    "resname": "VoiceName.500304",
+    "status": "ok",
+    "translationId": 21091,
+    "from": "Call - Dark Night",
+    "approvalId": 22479
+  },
+  {
+    "stringId": "20337",
+    "resname": "VoiceName.500305",
+    "status": "ok",
+    "translationId": 21093,
+    "from": "Role Details Interaction",
+    "approvalId": 22481
+  },
+  {
+    "stringId": "20339",
+    "resname": "VoiceName.500306",
+    "status": "ok",
+    "translationId": 21095,
+    "from": "Chat Interaction",
+    "approvalId": 22483
+  },
+  {
+    "stringId": "20341",
+    "resname": "VoiceName.500307",
+    "status": "ok",
+    "translationId": 21097,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22485
+  },
+  {
+    "stringId": "20343",
+    "resname": "VoiceName.500308",
+    "status": "ok",
+    "translationId": 21099,
+    "from": "Thanks1",
+    "approvalId": 22487
+  },
+  {
+    "stringId": "20345",
+    "resname": "VoiceName.500309",
+    "status": "ok",
+    "translationId": 21101,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22489
+  },
+  {
+    "stringId": "20347",
+    "resname": "VoiceName.500310",
+    "status": "ok",
+    "translationId": 21103,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22491
+  },
+  {
+    "stringId": "20349",
+    "resname": "VoiceName.500311",
+    "status": "ok",
+    "translationId": 21105,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22493
+  },
+  {
+    "stringId": "20351",
+    "resname": "VoiceName.500312",
+    "status": "ok",
+    "translationId": 21107,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22495
+  },
+  {
+    "stringId": "20353",
+    "resname": "VoiceName.500313",
+    "status": "ok",
+    "translationId": 21109,
+    "from": "Good Look 3",
+    "approvalId": 22497
+  },
+  {
+    "stringId": "20355",
+    "resname": "VoiceName.500314",
+    "status": "ok",
+    "translationId": 21111,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22499
+  },
+  {
+    "stringId": "20357",
+    "resname": "VoiceName.500315",
+    "status": "ok",
+    "translationId": 21113,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22501
+  },
+  {
+    "stringId": "20359",
+    "resname": "VoiceName.500316",
+    "status": "ok",
+    "translationId": 21115,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22503
+  },
+  {
+    "stringId": "20361",
+    "resname": "VoiceName.500317",
+    "status": "ok",
+    "translationId": 21117,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22505
+  },
+  {
+    "stringId": "20363",
+    "resname": "VoiceName.500318",
+    "status": "ok",
+    "translationId": 21119,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22507
+  },
+  {
+    "stringId": "20365",
+    "resname": "VoiceName.500319",
+    "status": "ok",
+    "translationId": 21121,
+    "from": "Dispatch",
+    "approvalId": 22509
+  },
+  {
+    "stringId": "20367",
+    "resname": "VoiceName.500320",
+    "status": "ok",
+    "translationId": 21123,
+    "from": "Send Battle",
+    "approvalId": 22511
+  },
+  {
+    "stringId": "20369",
+    "resname": "VoiceName.500321",
+    "status": "ok",
+    "translationId": 21125,
+    "from": "Release to take mask",
+    "approvalId": 22513
+  },
+  {
+    "stringId": "20371",
+    "resname": "VoiceName.500322",
+    "status": "ok",
+    "translationId": 21127,
+    "from": "The battle is dying",
+    "approvalId": 22515
+  },
+  {
+    "stringId": "20373",
+    "resname": "VoiceName.500323",
+    "status": "ok",
+    "translationId": 21129,
+    "from": "Combat Victory",
+    "approvalId": 22517
+  },
+  {
+    "stringId": "20375",
+    "resname": "VoiceName.500324",
+    "status": "ok",
+    "translationId": 21131,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22519
+  },
+  {
+    "stringId": "20377",
+    "resname": "VoiceName.500401",
+    "status": "ok",
+    "translationId": 21133,
+    "from": "Initial Access",
+    "approvalId": 22521
+  },
+  {
+    "stringId": "20379",
+    "resname": "VoiceName.500402",
+    "status": "ok",
+    "translationId": 21135,
+    "from": "call - day",
+    "approvalId": 22523
+  },
+  {
+    "stringId": "20381",
+    "resname": "VoiceName.500403",
+    "status": "ok",
+    "translationId": 21137,
+    "from": "Call - Evening",
+    "approvalId": 22525
+  },
+  {
+    "stringId": "20383",
+    "resname": "VoiceName.500404",
+    "status": "ok",
+    "translationId": 21139,
+    "from": "Call - Dark Night",
+    "approvalId": 22527
+  },
+  {
+    "stringId": "20385",
+    "resname": "VoiceName.500405",
+    "status": "ok",
+    "translationId": 21141,
+    "from": "Role Details Interaction",
+    "approvalId": 22529
+  },
+  {
+    "stringId": "20387",
+    "resname": "VoiceName.500406",
+    "status": "ok",
+    "translationId": 21143,
+    "from": "Chat Interaction",
+    "approvalId": 22531
+  },
+  {
+    "stringId": "20389",
+    "resname": "VoiceName.500407",
+    "status": "ok",
+    "translationId": 21145,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22533
+  },
+  {
+    "stringId": "20391",
+    "resname": "VoiceName.500408",
+    "status": "ok",
+    "translationId": 21147,
+    "from": "Thanks1",
+    "approvalId": 22535
+  },
+  {
+    "stringId": "20393",
+    "resname": "VoiceName.500409",
+    "status": "ok",
+    "translationId": 21149,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22537
+  },
+  {
+    "stringId": "20395",
+    "resname": "VoiceName.500410",
+    "status": "ok",
+    "translationId": 21151,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22539
+  },
+  {
+    "stringId": "20397",
+    "resname": "VoiceName.500411",
+    "status": "ok",
+    "translationId": 21153,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22541
+  },
+  {
+    "stringId": "20399",
+    "resname": "VoiceName.500412",
+    "status": "ok",
+    "translationId": 21155,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22543
+  },
+  {
+    "stringId": "20401",
+    "resname": "VoiceName.500413",
+    "status": "ok",
+    "translationId": 21157,
+    "from": "Good Look 3",
+    "approvalId": 22545
+  },
+  {
+    "stringId": "20403",
+    "resname": "VoiceName.500414",
+    "status": "ok",
+    "translationId": 21159,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22547
+  },
+  {
+    "stringId": "20405",
+    "resname": "VoiceName.500415",
+    "status": "ok",
+    "translationId": 21161,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22549
+  },
+  {
+    "stringId": "20407",
+    "resname": "VoiceName.500416",
+    "status": "ok",
+    "translationId": 21163,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22551
+  },
+  {
+    "stringId": "20409",
+    "resname": "VoiceName.500417",
+    "status": "ok",
+    "translationId": 21165,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22553
+  },
+  {
+    "stringId": "20411",
+    "resname": "VoiceName.500418",
+    "status": "ok",
+    "translationId": 21167,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22555
+  },
+  {
+    "stringId": "20413",
+    "resname": "VoiceName.500419",
+    "status": "ok",
+    "translationId": 21169,
+    "from": "Dispatch",
+    "approvalId": 22557
+  },
+  {
+    "stringId": "20415",
+    "resname": "VoiceName.500420",
+    "status": "ok",
+    "translationId": 21171,
+    "from": "Send Battle",
+    "approvalId": 22559
+  },
+  {
+    "stringId": "20417",
+    "resname": "VoiceName.500421",
+    "status": "ok",
+    "translationId": 21173,
+    "from": "Release to take mask",
+    "approvalId": 22561
+  },
+  {
+    "stringId": "20419",
+    "resname": "VoiceName.500422",
+    "status": "ok",
+    "translationId": 21175,
+    "from": "The battle is dying",
+    "approvalId": 22563
+  },
+  {
+    "stringId": "20421",
+    "resname": "VoiceName.500423",
+    "status": "ok",
+    "translationId": 21177,
+    "from": "Combat Victory",
+    "approvalId": 22565
+  },
+  {
+    "stringId": "20423",
+    "resname": "VoiceName.500424",
+    "status": "ok",
+    "translationId": 21179,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22567
+  },
+  {
+    "stringId": "20425",
+    "resname": "VoiceName.500501",
+    "status": "ok",
+    "translationId": 21181,
+    "from": "Initial Access",
+    "approvalId": 22569
+  },
+  {
+    "stringId": "20427",
+    "resname": "VoiceName.500502",
+    "status": "ok",
+    "translationId": 21183,
+    "from": "call - day",
+    "approvalId": 22571
+  },
+  {
+    "stringId": "20429",
+    "resname": "VoiceName.500503",
+    "status": "ok",
+    "translationId": 21185,
+    "from": "Call - Evening",
+    "approvalId": 22573
+  },
+  {
+    "stringId": "20431",
+    "resname": "VoiceName.500504",
+    "status": "ok",
+    "translationId": 21187,
+    "from": "Call - Dark Night",
+    "approvalId": 22575
+  },
+  {
+    "stringId": "20433",
+    "resname": "VoiceName.500505",
+    "status": "ok",
+    "translationId": 21189,
+    "from": "Role Details Interaction",
+    "approvalId": 22577
+  },
+  {
+    "stringId": "20435",
+    "resname": "VoiceName.500506",
+    "status": "ok",
+    "translationId": 21191,
+    "from": "Chat Interaction",
+    "approvalId": 22579
+  },
+  {
+    "stringId": "20437",
+    "resname": "VoiceName.500507",
+    "status": "ok",
+    "translationId": 21193,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22581
+  },
+  {
+    "stringId": "20439",
+    "resname": "VoiceName.500508",
+    "status": "ok",
+    "translationId": 21195,
+    "from": "Thanks1",
+    "approvalId": 22583
+  },
+  {
+    "stringId": "20441",
+    "resname": "VoiceName.500509",
+    "status": "ok",
+    "translationId": 21197,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22585
+  },
+  {
+    "stringId": "20443",
+    "resname": "VoiceName.500510",
+    "status": "ok",
+    "translationId": 21199,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22587
+  },
+  {
+    "stringId": "20445",
+    "resname": "VoiceName.500511",
+    "status": "ok",
+    "translationId": 21201,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22589
+  },
+  {
+    "stringId": "20447",
+    "resname": "VoiceName.500512",
+    "status": "ok",
+    "translationId": 21203,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22591
+  },
+  {
+    "stringId": "20449",
+    "resname": "VoiceName.500513",
+    "status": "ok",
+    "translationId": 21205,
+    "from": "Good Look 3",
+    "approvalId": 22593
+  },
+  {
+    "stringId": "20451",
+    "resname": "VoiceName.500514",
+    "status": "ok",
+    "translationId": 21207,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22595
+  },
+  {
+    "stringId": "20453",
+    "resname": "VoiceName.500515",
+    "status": "ok",
+    "translationId": 21209,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22597
+  },
+  {
+    "stringId": "20455",
+    "resname": "VoiceName.500516",
+    "status": "ok",
+    "translationId": 21211,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22599
+  },
+  {
+    "stringId": "20457",
+    "resname": "VoiceName.500517",
+    "status": "ok",
+    "translationId": 21213,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22601
+  },
+  {
+    "stringId": "20459",
+    "resname": "VoiceName.500518",
+    "status": "ok",
+    "translationId": 21215,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22603
+  },
+  {
+    "stringId": "20461",
+    "resname": "VoiceName.500519",
+    "status": "ok",
+    "translationId": 21217,
+    "from": "Dispatch",
+    "approvalId": 22605
+  },
+  {
+    "stringId": "20463",
+    "resname": "VoiceName.500520",
+    "status": "ok",
+    "translationId": 21219,
+    "from": "Send Battle",
+    "approvalId": 22607
+  },
+  {
+    "stringId": "20465",
+    "resname": "VoiceName.500521",
+    "status": "ok",
+    "translationId": 21221,
+    "from": "Release to take mask",
+    "approvalId": 22609
+  },
+  {
+    "stringId": "20467",
+    "resname": "VoiceName.500522",
+    "status": "ok",
+    "translationId": 21223,
+    "from": "The battle is dying",
+    "approvalId": 22611
+  },
+  {
+    "stringId": "20469",
+    "resname": "VoiceName.500523",
+    "status": "ok",
+    "translationId": 21225,
+    "from": "Combat Victory",
+    "approvalId": 22613
+  },
+  {
+    "stringId": "20471",
+    "resname": "VoiceName.500524",
+    "status": "ok",
+    "translationId": 21227,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22615
+  },
+  {
+    "stringId": "20473",
+    "resname": "VoiceName.500601",
+    "status": "ok",
+    "translationId": 21229,
+    "from": "Initial Access",
+    "approvalId": 22617
+  },
+  {
+    "stringId": "20475",
+    "resname": "VoiceName.500602",
+    "status": "ok",
+    "translationId": 21231,
+    "from": "call - day",
+    "approvalId": 22619
+  },
+  {
+    "stringId": "20477",
+    "resname": "VoiceName.500603",
+    "status": "ok",
+    "translationId": 21233,
+    "from": "Call - Evening",
+    "approvalId": 22621
+  },
+  {
+    "stringId": "20479",
+    "resname": "VoiceName.500604",
+    "status": "ok",
+    "translationId": 21235,
+    "from": "Call - Dark Night",
+    "approvalId": 22623
+  },
+  {
+    "stringId": "20481",
+    "resname": "VoiceName.500605",
+    "status": "ok",
+    "translationId": 21237,
+    "from": "Role Details Interaction",
+    "approvalId": 22625
+  },
+  {
+    "stringId": "20483",
+    "resname": "VoiceName.500606",
+    "status": "ok",
+    "translationId": 21239,
+    "from": "Chat Interaction",
+    "approvalId": 22627
+  },
+  {
+    "stringId": "20485",
+    "resname": "VoiceName.500607",
+    "status": "ok",
+    "translationId": 21241,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22629
+  },
+  {
+    "stringId": "20487",
+    "resname": "VoiceName.500608",
+    "status": "ok",
+    "translationId": 21243,
+    "from": "Thanks1",
+    "approvalId": 22631
+  },
+  {
+    "stringId": "20489",
+    "resname": "VoiceName.500609",
+    "status": "ok",
+    "translationId": 21245,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22633
+  },
+  {
+    "stringId": "20491",
+    "resname": "VoiceName.500610",
+    "status": "ok",
+    "translationId": 21247,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22635
+  },
+  {
+    "stringId": "20493",
+    "resname": "VoiceName.500611",
+    "status": "ok",
+    "translationId": 21249,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22637
+  },
+  {
+    "stringId": "20495",
+    "resname": "VoiceName.500612",
+    "status": "ok",
+    "translationId": 21251,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22639
+  },
+  {
+    "stringId": "20497",
+    "resname": "VoiceName.500613",
+    "status": "ok",
+    "translationId": 21253,
+    "from": "Good Look 3",
+    "approvalId": 22641
+  },
+  {
+    "stringId": "20499",
+    "resname": "VoiceName.500614",
+    "status": "ok",
+    "translationId": 21255,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22643
+  },
+  {
+    "stringId": "20501",
+    "resname": "VoiceName.500615",
+    "status": "ok",
+    "translationId": 21257,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22645
+  },
+  {
+    "stringId": "20503",
+    "resname": "VoiceName.500616",
+    "status": "ok",
+    "translationId": 21259,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22647
+  },
+  {
+    "stringId": "20505",
+    "resname": "VoiceName.500617",
+    "status": "ok",
+    "translationId": 21261,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22649
+  },
+  {
+    "stringId": "20507",
+    "resname": "VoiceName.500618",
+    "status": "ok",
+    "translationId": 21263,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22651
+  },
+  {
+    "stringId": "20509",
+    "resname": "VoiceName.500619",
+    "status": "ok",
+    "translationId": 21265,
+    "from": "Dispatch",
+    "approvalId": 22653
+  },
+  {
+    "stringId": "20511",
+    "resname": "VoiceName.500620",
+    "status": "ok",
+    "translationId": 21267,
+    "from": "Send Battle",
+    "approvalId": 22655
+  },
+  {
+    "stringId": "20513",
+    "resname": "VoiceName.500621",
+    "status": "ok",
+    "translationId": 21269,
+    "from": "Release to take mask",
+    "approvalId": 22657
+  },
+  {
+    "stringId": "20515",
+    "resname": "VoiceName.500622",
+    "status": "ok",
+    "translationId": 21271,
+    "from": "The battle is dying",
+    "approvalId": 22659
+  },
+  {
+    "stringId": "20517",
+    "resname": "VoiceName.500623",
+    "status": "ok",
+    "translationId": 21273,
+    "from": "Combat Victory",
+    "approvalId": 22661
+  },
+  {
+    "stringId": "20519",
+    "resname": "VoiceName.500624",
+    "status": "ok",
+    "translationId": 21275,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22663
+  },
+  {
+    "stringId": "20521",
+    "resname": "VoiceName.500701",
+    "status": "ok",
+    "translationId": 21277,
+    "from": "Initial Access",
+    "approvalId": 22665
+  },
+  {
+    "stringId": "20523",
+    "resname": "VoiceName.500702",
+    "status": "ok",
+    "translationId": 21279,
+    "from": "call - day",
+    "approvalId": 22667
+  },
+  {
+    "stringId": "20525",
+    "resname": "VoiceName.500703",
+    "status": "ok",
+    "translationId": 21281,
+    "from": "Call - Evening",
+    "approvalId": 22669
+  },
+  {
+    "stringId": "20527",
+    "resname": "VoiceName.500704",
+    "status": "ok",
+    "translationId": 21283,
+    "from": "Call - Dark Night",
+    "approvalId": 22671
+  },
+  {
+    "stringId": "20529",
+    "resname": "VoiceName.500705",
+    "status": "ok",
+    "translationId": 21285,
+    "from": "Role Details Interaction",
+    "approvalId": 22673
+  },
+  {
+    "stringId": "20531",
+    "resname": "VoiceName.500706",
+    "status": "ok",
+    "translationId": 21287,
+    "from": "Chat Interaction",
+    "approvalId": 22675
+  },
+  {
+    "stringId": "20533",
+    "resname": "VoiceName.500707",
+    "status": "ok",
+    "translationId": 21289,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22677
+  },
+  {
+    "stringId": "20535",
+    "resname": "VoiceName.500708",
+    "status": "ok",
+    "translationId": 21291,
+    "from": "Thanks1",
+    "approvalId": 22679
+  },
+  {
+    "stringId": "20537",
+    "resname": "VoiceName.500709",
+    "status": "ok",
+    "translationId": 21293,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22681
+  },
+  {
+    "stringId": "20539",
+    "resname": "VoiceName.500710",
+    "status": "ok",
+    "translationId": 21295,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22683
+  },
+  {
+    "stringId": "20541",
+    "resname": "VoiceName.500711",
+    "status": "ok",
+    "translationId": 21297,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22685
+  },
+  {
+    "stringId": "20543",
+    "resname": "VoiceName.500712",
+    "status": "ok",
+    "translationId": 21299,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22687
+  },
+  {
+    "stringId": "20545",
+    "resname": "VoiceName.500713",
+    "status": "ok",
+    "translationId": 21301,
+    "from": "Good Look 3",
+    "approvalId": 22689
+  },
+  {
+    "stringId": "20547",
+    "resname": "VoiceName.500714",
+    "status": "ok",
+    "translationId": 21303,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22691
+  },
+  {
+    "stringId": "20549",
+    "resname": "VoiceName.500715",
+    "status": "ok",
+    "translationId": 21305,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22693
+  },
+  {
+    "stringId": "20551",
+    "resname": "VoiceName.500716",
+    "status": "ok",
+    "translationId": 21307,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22695
+  },
+  {
+    "stringId": "20553",
+    "resname": "VoiceName.500717",
+    "status": "ok",
+    "translationId": 21309,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22697
+  },
+  {
+    "stringId": "20555",
+    "resname": "VoiceName.500718",
+    "status": "ok",
+    "translationId": 21311,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22699
+  },
+  {
+    "stringId": "20557",
+    "resname": "VoiceName.500719",
+    "status": "ok",
+    "translationId": 21313,
+    "from": "Dispatch",
+    "approvalId": 22701
+  },
+  {
+    "stringId": "20559",
+    "resname": "VoiceName.500720",
+    "status": "ok",
+    "translationId": 21315,
+    "from": "Send Battle",
+    "approvalId": 22703
+  },
+  {
+    "stringId": "20561",
+    "resname": "VoiceName.500721",
+    "status": "ok",
+    "translationId": 21317,
+    "from": "Release to take mask",
+    "approvalId": 22705
+  },
+  {
+    "stringId": "20563",
+    "resname": "VoiceName.500722",
+    "status": "ok",
+    "translationId": 21319,
+    "from": "The battle is dying",
+    "approvalId": 22707
+  },
+  {
+    "stringId": "20565",
+    "resname": "VoiceName.500723",
+    "status": "ok",
+    "translationId": 21321,
+    "from": "Combat Victory",
+    "approvalId": 22709
+  },
+  {
+    "stringId": "20567",
+    "resname": "VoiceName.500724",
+    "status": "ok",
+    "translationId": 21323,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22711
+  },
+  {
+    "stringId": "20569",
+    "resname": "VoiceName.501101",
+    "status": "ok",
+    "translationId": 21325,
+    "from": "Initial Access",
+    "approvalId": 22713
+  },
+  {
+    "stringId": "20571",
+    "resname": "VoiceName.501102",
+    "status": "ok",
+    "translationId": 21327,
+    "from": "call - day",
+    "approvalId": 22715
+  },
+  {
+    "stringId": "20573",
+    "resname": "VoiceName.501103",
+    "status": "ok",
+    "translationId": 21329,
+    "from": "Call - Evening",
+    "approvalId": 22717
+  },
+  {
+    "stringId": "20575",
+    "resname": "VoiceName.501104",
+    "status": "ok",
+    "translationId": 21331,
+    "from": "Call - Dark Night",
+    "approvalId": 22719
+  },
+  {
+    "stringId": "20577",
+    "resname": "VoiceName.501105",
+    "status": "ok",
+    "translationId": 21333,
+    "from": "Role Details Interaction",
+    "approvalId": 22721
+  },
+  {
+    "stringId": "20579",
+    "resname": "VoiceName.501106",
+    "status": "ok",
+    "translationId": 21335,
+    "from": "Chat Interaction",
+    "approvalId": 22723
+  },
+  {
+    "stringId": "20581",
+    "resname": "VoiceName.501107",
+    "status": "ok",
+    "translationId": 21337,
+    "from": "Send Gift Screen Interaction",
+    "approvalId": 22725
+  },
+  {
+    "stringId": "20583",
+    "resname": "VoiceName.501108",
+    "status": "ok",
+    "translationId": 21339,
+    "from": "Thanks1",
+    "approvalId": 22727
+  },
+  {
+    "stringId": "20585",
+    "resname": "VoiceName.501109",
+    "status": "ok",
+    "translationId": 21341,
+    "from": "Gift Thanks 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22729
+  },
+  {
+    "stringId": "20587",
+    "resname": "VoiceName.501110",
+    "status": "ok",
+    "translationId": 21343,
+    "from": "Gift Thanks 3",
+    "note": "text already equal; approve only",
+    "approvalId": 22731
+  },
+  {
+    "stringId": "20589",
+    "resname": "VoiceName.501111",
+    "status": "ok",
+    "translationId": 21345,
+    "from": "Premium Upgrade 1",
+    "approvalId": 22733
+  },
+  {
+    "stringId": "20591",
+    "resname": "VoiceName.501112",
+    "status": "ok",
+    "translationId": 21347,
+    "from": "Premium Upgrade 2",
+    "approvalId": 22735
+  },
+  {
+    "stringId": "20593",
+    "resname": "VoiceName.501113",
+    "status": "ok",
+    "translationId": 21349,
+    "from": "Good Look 3",
+    "approvalId": 22737
+  },
+  {
+    "stringId": "20595",
+    "resname": "VoiceName.501114",
+    "status": "ok",
+    "translationId": 21351,
+    "from": "Premium Upgrade 4",
+    "approvalId": 22739
+  },
+  {
+    "stringId": "20597",
+    "resname": "VoiceName.501115",
+    "status": "ok",
+    "translationId": 21353,
+    "from": "Premium Upgrade 5",
+    "approvalId": 22741
+  },
+  {
+    "stringId": "20599",
+    "resname": "VoiceName.501116",
+    "status": "ok",
+    "translationId": 21355,
+    "from": "Premium Upgrade 6",
+    "approvalId": 22743
+  },
+  {
+    "stringId": "20601",
+    "resname": "VoiceName.501117",
+    "status": "ok",
+    "translationId": 21357,
+    "from": "Breakthrough 1",
+    "note": "text already equal; approve only",
+    "approvalId": 22745
+  },
+  {
+    "stringId": "20603",
+    "resname": "VoiceName.501118",
+    "status": "ok",
+    "translationId": 21359,
+    "from": "Breakthrough 2",
+    "note": "text already equal; approve only",
+    "approvalId": 22747
+  },
+  {
+    "stringId": "20605",
+    "resname": "VoiceName.501119",
+    "status": "ok",
+    "translationId": 21361,
+    "from": "Dispatch",
+    "approvalId": 22749
+  },
+  {
+    "stringId": "20607",
+    "resname": "VoiceName.501120",
+    "status": "ok",
+    "translationId": 21363,
+    "from": "Send Battle",
+    "approvalId": 22751
+  },
+  {
+    "stringId": "20609",
+    "resname": "VoiceName.501121",
+    "status": "ok",
+    "translationId": 21365,
+    "from": "Release to take mask",
+    "approvalId": 22753
+  },
+  {
+    "stringId": "20611",
+    "resname": "VoiceName.501122",
+    "status": "ok",
+    "translationId": 21367,
+    "from": "The battle is dying",
+    "approvalId": 22755
+  },
+  {
+    "stringId": "20613",
+    "resname": "VoiceName.501123",
+    "status": "ok",
+    "translationId": 21369,
+    "from": "Combat Victory",
+    "approvalId": 22757
+  },
+  {
+    "stringId": "20615",
+    "resname": "VoiceName.501124",
+    "status": "ok",
+    "translationId": 21371,
+    "from": "Birthday",
+    "note": "text already equal; approve only",
+    "approvalId": 22759
+  },
+  {
+    "stringId": "18601",
+    "resname": "VoiceDes.300101",
+    "status": "ok",
+    "translationId": 19385,
+    "from": "Hello, I am called Riwinter, an apprentice under the great priests. Although I may not be helpful for the time being, I will try to strengthen and not troubleshoot you!",
+    "approvalId": 20773
+  },
+  {
+    "stringId": "18603",
+    "resname": "VoiceDes.300102",
+    "status": "ok",
+    "translationId": 19387,
+    "from": "Having met again, the pilot, hope that you will be able to live a happy day today.",
+    "approvalId": 20775
+  },
+  {
+    "stringId": "18605",
+    "resname": "VoiceDes.300103",
+    "status": "ok",
+    "translationId": 19389,
+    "from": "A lot of new knowledge has been learned today. What is……the pilot? Today, fun?",
+    "approvalId": 20777
+  },
+  {
+    "stringId": "18607",
+    "resname": "VoiceDes.300104",
+    "status": "ok",
+    "translationId": 19391,
+    "from": "Some……must be done more. I'll see the last page and pilot you sleep at a night.",
+    "approvalId": 20779
+  },
+  {
+    "stringId": "18609",
+    "resname": "VoiceDes.300105",
+    "status": "ok",
+    "translationId": 19393,
+    "from": "By the hidden, hair will be more thin than normal. It's not straight to……alas, envious to those with a profit-making type……",
+    "approvalId": 20781
+  },
+  {
+    "stringId": "18611",
+    "resname": "VoiceDes.300106",
+    "status": "ok",
+    "translationId": 19395,
+    "from": "Pilots, please show a finger with……. What, is there any comforting? I am a new therapy.",
+    "approvalId": 20783
+  },
+  {
+    "stringId": "18613",
+    "resname": "VoiceDes.300107",
+    "status": "ok",
+    "translationId": 19397,
+    "from": "Do you want to eat vine? In addition to understanding Uranium, the grape also benefits lung health.",
+    "approvalId": 20785
+  },
+  {
+    "stringId": "18615",
+    "resname": "VoiceDes.300108",
+    "status": "ok",
+    "translationId": 19399,
+    "from": "Huge ?give me ?",
+    "approvalId": 20787
+  },
+  {
+    "stringId": "18617",
+    "resname": "VoiceDes.300109",
+    "status": "ok",
+    "translationId": 19401,
+    "from": "If the pilot does not give a gift, I am amazing……I just want to be a man of this age.",
+    "approvalId": 20789
+  },
+  {
+    "stringId": "18619",
+    "resname": "VoiceDes.300110",
+    "status": "ok",
+    "translationId": 19403,
+    "from": "Well, can you take? Thank you, I will be dear to this gift!",
+    "approvalId": 20791
+  },
+  {
+    "stringId": "18621",
+    "resname": "VoiceDes.300111",
+    "status": "ok",
+    "translationId": 19405,
+    "from": "I do not like to be called “talents”, because that is like denying my efforts, like thinking that all my successes are taken for granted and I am not allowed to make an error of……but I do not want to blame those who are not malicious, so I will try harder to make myself look more like “talents”.",
+    "approvalId": 20793
+  },
+  {
+    "stringId": "18623",
+    "resname": "VoiceDes.300112",
+    "status": "ok",
+    "translationId": 19407,
+    "from": "I felt close and curious from the outset when I first saw……only pilots.",
+    "approvalId": 20795
+  },
+  {
+    "stringId": "18625",
+    "resname": "VoiceDes.300113",
+    "status": "ok",
+    "translationId": 19409,
+    "from": "I am afraid, and maybe there is nothing wrong with it, but if I want to be the priest of the shrine, I cannot even make public speeches less than……and I will have to try it, and that is what the pilot says about “growth”.",
+    "approvalId": 20797
+  },
+  {
+    "stringId": "18627",
+    "resname": "VoiceDes.300114",
+    "status": "ok",
+    "translationId": 19411,
+    "from": "Ping……does not know why. There is a sense of tranquillity if you are with the pilot. If you want to make the next speech, the pilot will also be able to watch me from the podium. So won't you be so greated?",
+    "approvalId": 20799
+  },
+  {
+    "stringId": "18629",
+    "resname": "VoiceDes.300115",
+    "status": "ok",
+    "translationId": 19413,
+    "from": "Does……not have any emotional bias for the pilot to view all as equalist? Super……Distress……",
+    "approvalId": 20801
+  },
+  {
+    "stringId": "18631",
+    "resname": "VoiceDes.300116",
+    "status": "ok",
+    "translationId": 19415,
+    "from": "If there is something uncomfortable for the pilot, please be ready to look for me, even if I will not heal a disease, as long as it is for the pilot, I will spare no effort to learn to treat the trickle now!",
+    "approvalId": 20803
+  },
+  {
+    "stringId": "18633",
+    "resname": "VoiceDes.300117",
+    "status": "ok",
+    "translationId": 19417,
+    "from": "Huh?, that is, I have been helpful for this time, right? Oh, so good! Thank you!",
+    "approvalId": 20805
+  },
+  {
+    "stringId": "18635",
+    "resname": "VoiceDes.300118",
+    "status": "ok",
+    "translationId": 19419,
+    "from": "You're saying, I have spoken more recently than I used to fluent? Real, Really?",
+    "approvalId": 20807
+  },
+  {
+    "stringId": "18637",
+    "resname": "VoiceDes.300119",
+    "status": "ok",
+    "translationId": 19421,
+    "from": "Thanks to the hours of working with my mother, you can help it!",
+    "approvalId": 20809
+  },
+  {
+    "stringId": "18639",
+    "resname": "VoiceDes.300120",
+    "status": "ok",
+    "translationId": 19423,
+    "from": "Thank you and thank you for your trust! I will do my best not to disappoint you!",
+    "approvalId": 20811
+  },
+  {
+    "stringId": "18641",
+    "resname": "VoiceDes.300121",
+    "status": "ok",
+    "translationId": 19425,
+    "from": "Heal your wound with the bright master, Fouze.",
+    "approvalId": 20813
+  },
+  {
+    "stringId": "18643",
+    "resname": "VoiceDes.300122",
+    "status": "ok",
+    "translationId": 19427,
+    "from": "HM……",
+    "approvalId": 20815
+  },
+  {
+    "stringId": "18645",
+    "resname": "VoiceDes.300123",
+    "status": "ok",
+    "translationId": 19429,
+    "from": "call, finally ended……",
+    "approvalId": 20817
+  },
+  {
+    "stringId": "18647",
+    "resname": "VoiceDes.300124",
+    "status": "ok",
+    "translationId": 19431,
+    "from": "Happy birthday, pilots! Nice and always happy to give you a birthday, I made a grape in my hand, please try it again!",
+    "approvalId": 20819
+  },
+  {
+    "stringId": "18649",
+    "resname": "VoiceDes.300201",
+    "status": "ok",
+    "translationId": 19433,
+    "from": "Igna. As you see, it is a priesthouse apprentice. Hear you are the old age here? Do you want to find a little joy together?",
+    "approvalId": 20821
+  },
+  {
+    "stringId": "18651",
+    "resname": "VoiceDes.300202",
+    "status": "ok",
+    "translationId": 19435,
+    "from": "Let me come to the assistant today? That trip will give you a holiday and tomorrow is the day you go! What is good for you!",
+    "approvalId": 20823
+  },
+  {
+    "stringId": "18653",
+    "resname": "VoiceDes.300203",
+    "status": "ok",
+    "translationId": 19437,
+    "from": "Eventually, I waited until evening, hey hey, no one went to blow up the archive gate……? I didn't say anything, you did. Don't take you to the room to see it?",
+    "approvalId": 20825
+  },
+  {
+    "stringId": "18655",
+    "resname": "VoiceDes.300204",
+    "status": "ok",
+    "translationId": 19439,
+    "from": "I am not stupid Egg……don't let me lose……meet with……how did I sleep……Bailing……I just say, no surprises?",
+    "approvalId": 20827
+  },
+  {
+    "stringId": "18657",
+    "resname": "VoiceDes.300205",
+    "status": "ok",
+    "translationId": 19441,
+    "from": "Hi it! You, you will learn to catch the people! Humph, be careful I come back again!",
+    "approvalId": 20829
+  },
+  {
+    "stringId": "18659",
+    "resname": "VoiceDes.300206",
+    "status": "ok",
+    "translationId": 19443,
+    "from": "Oh Wow! Yes, and you are intimidating me to jump……Eh, I'll see my book, if someone comes, remind me, but not suddenly pop me, as I just did.",
+    "approvalId": 20831
+  },
+  {
+    "stringId": "18661",
+    "resname": "VoiceDes.300207",
+    "status": "ok",
+    "translationId": 19445,
+    "from": "Ah? Gift I want to receive? I want to do it on my own. How do I get it out!",
+    "approvalId": 20833
+  },
+  {
+    "stringId": "18663",
+    "resname": "VoiceDes.300208",
+    "status": "ok",
+    "translationId": 19447,
+    "from": "I would like to read……in the archive room, but it is also good!",
+    "approvalId": 20835
+  },
+  {
+    "stringId": "18665",
+    "resname": "VoiceDes.300209",
+    "status": "ok",
+    "translationId": 19449,
+    "from": "Humph, don't deceive me, make a trap inside it? I know best……Hut about this thing? That's just gifted……",
+    "approvalId": 20837
+  },
+  {
+    "stringId": "18667",
+    "resname": "VoiceDes.300210",
+    "status": "ok",
+    "translationId": 19451,
+    "from": "My day! This is not the total……I always want!",
+    "approvalId": 20839
+  },
+  {
+    "stringId": "18669",
+    "resname": "VoiceDes.300211",
+    "status": "ok",
+    "translationId": 19453,
+    "from": "The problem child is not a derogatory word for me, and in a place like Eritrea it is not even available for bread chips.",
+    "approvalId": 20841
+  },
+  {
+    "stringId": "18675",
+    "resname": "VoiceDes.300214",
+    "status": "ok",
+    "translationId": 19455,
+    "from": "It seems like you have recently been particularly excited and have become your exclusive sensor. Oh? The emotions of the lower soul, all of which have been influenced by people around……I, I am happy not to see you, coincidentally, all coincidentally!",
+    "approvalId": 20843
+  },
+  {
+    "stringId": "18677",
+    "resname": "VoiceDes.300215",
+    "status": "ok",
+    "translationId": 19457,
+    "from": "Feed, do you find……I can be at the top of the priesthouse? Uh counted! I don't want to hear an averse answer! You'll be sure I will look to you successfully!",
+    "approvalId": 20845
+  },
+  {
+    "stringId": "18679",
+    "resname": "VoiceDes.300216",
+    "status": "ok",
+    "translationId": 19459,
+    "from": "My……really isn't a naive! It's great to adapt, to learn, and not just to Diomer to pick me, even so great pilots...……cough! You don't think too much, I just worry a little bit about worry about your……just a little bit!",
+    "approvalId": 20847
+  },
+  {
+    "stringId": "18681",
+    "resname": "VoiceDes.300217",
+    "status": "ok",
+    "translationId": 19461,
+    "from": "Permissions upgraded? Does that mean a book in the library deep, that mysterious room I can also read that?Ah?? Not anymore?",
+    "approvalId": 20849
+  },
+  {
+    "stringId": "18683",
+    "resname": "VoiceDes.300218",
+    "status": "ok",
+    "translationId": 19463,
+    "from": "Well, good,Congratulations-Eh? I can take advantage of that small room? It is too good! My books here are too long!",
+    "approvalId": 20851
+  },
+  {
+    "stringId": "18685",
+    "resname": "VoiceDes.300219",
+    "status": "ok",
+    "translationId": 19465,
+    "from": "How, to find what joysticks?",
+    "approvalId": 20853
+  },
+  {
+    "stringId": "18687",
+    "resname": "VoiceDes.300220",
+    "status": "ok",
+    "translationId": 19467,
+    "from": "The turn I could!",
+    "approvalId": 20855
+  },
+  {
+    "stringId": "18689",
+    "resname": "VoiceDes.300221",
+    "status": "ok",
+    "translationId": 19469,
+    "from": "Light! Trial! Judgement!",
+    "approvalId": 20857
+  },
+  {
+    "stringId": "18691",
+    "resname": "VoiceDes.300222",
+    "status": "ok",
+    "translationId": 19471,
+    "from": "a step in the first place!",
+    "approvalId": 20859
+  },
+  {
+    "stringId": "18693",
+    "resname": "VoiceDes.300223",
+    "status": "ok",
+    "translationId": 19473,
+    "from": "Haha, I am really grate!",
+    "approvalId": 20861
+  },
+  {
+    "stringId": "18695",
+    "resname": "VoiceDes.300224",
+    "status": "ok",
+    "translationId": 19475,
+    "from": "Listening to the day of your birthday, you also know that I don't have the money to get any gift from my hands, the performing trick sounds like……is not as good as you would like to wait and I have become a great figure, resupply you!",
+    "approvalId": 20863
+  },
+  {
+    "stringId": "18697",
+    "resname": "VoiceDes.300301",
+    "status": "ok",
+    "translationId": 19477,
+    "from": "Momo!",
+    "approvalId": 20865
+  },
+  {
+    "stringId": "18699",
+    "resname": "VoiceDes.300302",
+    "status": "ok",
+    "translationId": 19479,
+    "from": "Momo!",
+    "approvalId": 20867
+  },
+  {
+    "stringId": "18701",
+    "resname": "VoiceDes.300303",
+    "status": "ok",
+    "translationId": 19481,
+    "from": "Momo!",
+    "approvalId": 20869
+  },
+  {
+    "stringId": "18703",
+    "resname": "VoiceDes.300304",
+    "status": "ok",
+    "translationId": 19483,
+    "from": "(Demolition for)",
+    "approvalId": 20871
+  },
+  {
+    "stringId": "18705",
+    "resname": "VoiceDes.300305",
+    "status": "ok",
+    "translationId": 19485,
+    "from": "Momo!",
+    "approvalId": 20873
+  },
+  {
+    "stringId": "18707",
+    "resname": "VoiceDes.300306",
+    "status": "ok",
+    "translationId": 19487,
+    "from": "Momo!",
+    "approvalId": 20875
+  },
+  {
+    "stringId": "18709",
+    "resname": "VoiceDes.300307",
+    "status": "ok",
+    "translationId": 19489,
+    "from": "Momo!",
+    "approvalId": 20877
+  },
+  {
+    "stringId": "18711",
+    "resname": "VoiceDes.300308",
+    "status": "ok",
+    "translationId": 19491,
+    "from": "(Demolition for)",
+    "approvalId": 20879
+  },
+  {
+    "stringId": "18713",
+    "resname": "VoiceDes.300309",
+    "status": "ok",
+    "translationId": 19493,
+    "from": "(Demolition for)",
+    "approvalId": 20881
+  },
+  {
+    "stringId": "18715",
+    "resname": "VoiceDes.300310",
+    "status": "ok",
+    "translationId": 19495,
+    "from": "(Demolition for)",
+    "approvalId": 20883
+  },
+  {
+    "stringId": "18717",
+    "resname": "VoiceDes.300311",
+    "status": "ok",
+    "translationId": 19497,
+    "from": "Momo!",
+    "approvalId": 20885
+  },
+  {
+    "stringId": "18719",
+    "resname": "VoiceDes.300312",
+    "status": "ok",
+    "translationId": 19499,
+    "from": "Momo!",
+    "approvalId": 20887
+  },
+  {
+    "stringId": "18721",
+    "resname": "VoiceDes.300313",
+    "status": "ok",
+    "translationId": 19501,
+    "from": "Momo!",
+    "approvalId": 20889
+  },
+  {
+    "stringId": "18723",
+    "resname": "VoiceDes.300314",
+    "status": "ok",
+    "translationId": 19503,
+    "from": "Momo!",
+    "approvalId": 20891
+  },
+  {
+    "stringId": "18725",
+    "resname": "VoiceDes.300315",
+    "status": "ok",
+    "translationId": 19505,
+    "from": "Momo!",
+    "approvalId": 20893
+  },
+  {
+    "stringId": "18727",
+    "resname": "VoiceDes.300316",
+    "status": "ok",
+    "translationId": 19507,
+    "from": "Momo!",
+    "approvalId": 20895
+  },
+  {
+    "stringId": "18729",
+    "resname": "VoiceDes.300317",
+    "status": "ok",
+    "translationId": 19509,
+    "from": "Momo!",
+    "approvalId": 20897
+  },
+  {
+    "stringId": "18731",
+    "resname": "VoiceDes.300318",
+    "status": "ok",
+    "translationId": 19511,
+    "from": "Momo!",
+    "approvalId": 20899
+  },
+  {
+    "stringId": "18733",
+    "resname": "VoiceDes.300319",
+    "status": "ok",
+    "translationId": 19513,
+    "from": "Momo!",
+    "approvalId": 20901
+  },
+  {
+    "stringId": "18735",
+    "resname": "VoiceDes.300320",
+    "status": "ok",
+    "translationId": 19515,
+    "from": "(ha)",
+    "approvalId": 20903
+  },
+  {
+    "stringId": "18737",
+    "resname": "VoiceDes.300321",
+    "status": "ok",
+    "translationId": 19517,
+    "from": "(ha)",
+    "approvalId": 20905
+  },
+  {
+    "stringId": "18739",
+    "resname": "VoiceDes.300322",
+    "status": "ok",
+    "translationId": 19519,
+    "from": "Always……",
+    "approvalId": 20907
+  },
+  {
+    "stringId": "18741",
+    "resname": "VoiceDes.300323",
+    "status": "ok",
+    "translationId": 19521,
+    "from": "Momo!",
+    "approvalId": 20909
+  },
+  {
+    "stringId": "18743",
+    "resname": "VoiceDes.300324",
+    "status": "ok",
+    "translationId": 19523,
+    "from": "Momo!",
+    "approvalId": 20911
+  },
+  {
+    "stringId": "18745",
+    "resname": "VoiceDes.300401",
+    "status": "ok",
+    "translationId": 19525,
+    "from": "The Sisyphus medical mechanic RTW-5 is in place, the module is ready - Oops, the pilot. Come down and make me see it well. Have you eat any good food late? Work hard and remember to take care of yourself.",
+    "approvalId": 20913
+  },
+  {
+    "stringId": "18747",
+    "resname": "VoiceDes.300402",
+    "status": "ok",
+    "translationId": 19527,
+    "from": "Well, the pilot. I look at……Hmm. I am in good health today. Well remember to stay there.",
+    "approvalId": 20915
+  },
+  {
+    "stringId": "18749",
+    "resname": "VoiceDes.300403",
+    "status": "ok",
+    "translationId": 19529,
+    "from": "Get up? That's a little while sleep. Well, if there are who will disturb you, I will talk to him well.",
+    "approvalId": 20917
+  },
+  {
+    "stringId": "18751",
+    "resname": "VoiceDes.300404",
+    "status": "ok",
+    "translationId": 19531,
+    "from": "I will need to add a moment of energy.",
+    "approvalId": 20919
+  },
+  {
+    "stringId": "18753",
+    "resname": "VoiceDes.300405",
+    "status": "ok",
+    "translationId": 19533,
+    "from": "Hmm?",
+    "approvalId": 20921
+  },
+  {
+    "stringId": "18755",
+    "resname": "VoiceDes.300406",
+    "status": "ok",
+    "translationId": 19535,
+    "from": "Psychological issues, can I also provide therapy, do the pilots need counselling?",
+    "approvalId": 20923
+  },
+  {
+    "stringId": "18757",
+    "resname": "VoiceDes.300407",
+    "status": "ok",
+    "translationId": 19537,
+    "from": "As before, the pilot likes to play a play in the past, the light of the past is a real reminder of……",
+    "approvalId": 20925
+  },
+  {
+    "stringId": "18759",
+    "resname": "VoiceDes.300408",
+    "status": "ok",
+    "translationId": 19539,
+    "from": "This gift cannot be used as you think, but I will embed it with……in my inner cabin if it is loaded.",
+    "approvalId": 20927
+  },
+  {
+    "stringId": "18761",
+    "resname": "VoiceDes.300409",
+    "status": "ok",
+    "translationId": 19541,
+    "from": "Thank you very much, in return, today's nutritional agent will be made more depressive, and what will happen with a lovely sticker on packaging?",
+    "approvalId": 20929
+  },
+  {
+    "stringId": "18763",
+    "resname": "VoiceDes.300410",
+    "status": "ok",
+    "translationId": 19543,
+    "from": "Have you prepared a gift for me? Thank the pilot, though as a mechanical flow I could not get tears, may I be moved and perhaps some of the oil spills to express my excitement or emotion?",
+    "approvalId": 20931
+  },
+  {
+    "stringId": "18765",
+    "resname": "VoiceDes.300411",
+    "status": "ok",
+    "translationId": 19545,
+    "from": "The music on the ship was particularly chosen by me, and it has the effect of relaxation, healing and healing.",
+    "approvalId": 20933
+  },
+  {
+    "stringId": "18767",
+    "resname": "VoiceDes.300412",
+    "status": "ok",
+    "translationId": 19547,
+    "from": "My age, even though it is no longer small in human beings, is very young in mechanics. The program is set to be older but not older machines.",
+    "approvalId": 20935
+  },
+  {
+    "stringId": "18769",
+    "resname": "VoiceDes.300413",
+    "status": "ok",
+    "translationId": 19549,
+    "from": "The pilot has the time to see more of the green vegetation on my head, which was prepared by Dr. Hygiene Medal, who, while not saying, also cares you very much, is going to catch up with me.",
+    "approvalId": 20937
+  },
+  {
+    "stringId": "18771",
+    "resname": "VoiceDes.300414",
+    "status": "ok",
+    "translationId": 19551,
+    "from": "When the pilot takes office, he automatically binds my sleep monitoring system. If you run into the night, I will hurt - explain the word 'heart' - meaning that the internal parts will be rottated.",
+    "approvalId": 20939
+  },
+  {
+    "stringId": "18775",
+    "resname": "VoiceDes.300416",
+    "status": "ok",
+    "translationId": 19553,
+    "from": "Because my knowledge base also has a great deal of philosophical content because of the psychological treatment, I have first thought about many of the “exists” issues, especially the significance of my mechanical presence as……I now fully understand that machinery will not become ill, will not cause the pilot to fear, and will help you to the best of my limited lives.",
+    "approvalId": 20941
+  },
+  {
+    "stringId": "18777",
+    "resname": "VoiceDes.300417",
+    "status": "ok",
+    "translationId": 19555,
+    "from": "Hmm?That's the prize?! Thank you, the pilot. The pilot, too, has done great work since taking office!",
+    "approvalId": 20943
+  },
+  {
+    "stringId": "18779",
+    "resname": "VoiceDes.300418",
+    "status": "ok",
+    "translationId": 19557,
+    "from": "It is good that the feeling has been going on for several more years.",
+    "approvalId": 20945
+  },
+  {
+    "stringId": "18781",
+    "resname": "VoiceDes.300419",
+    "status": "ok",
+    "translationId": 19559,
+    "from": "Let me help?",
+    "note": "text already equal; approve only",
+    "approvalId": 20947
+  },
+  {
+    "stringId": "18783",
+    "resname": "VoiceDes.300420",
+    "status": "ok",
+    "translationId": 19561,
+    "from": "RTW-5 is already in place.",
+    "approvalId": 20949
+  },
+  {
+    "stringId": "18785",
+    "resname": "VoiceDes.300421",
+    "status": "ok",
+    "translationId": 19563,
+    "from": "Healing in progress!",
+    "approvalId": 20951
+  },
+  {
+    "stringId": "18787",
+    "resname": "VoiceDes.300422",
+    "status": "ok",
+    "translationId": 19565,
+    "from": "Alerts, damage to the air. Requires repair.",
+    "approvalId": 20953
+  },
+  {
+    "stringId": "18789",
+    "resname": "VoiceDes.300423",
+    "status": "ok",
+    "translationId": 19567,
+    "from": "The pilot, congratulate you on your further victory.",
+    "approvalId": 20955
+  },
+  {
+    "stringId": "18791",
+    "resname": "VoiceDes.300424",
+    "status": "ok",
+    "translationId": 19569,
+    "from": "Once again, the pilot, every year, will remind me of your birthday……Hmm? I didn't witness your birth? That is so regrettable. But I will witness you every birthday at you.",
+    "approvalId": 20957
+  },
+  {
+    "stringId": "18793",
+    "resname": "VoiceDes.300501",
+    "status": "ok",
+    "translationId": 19571,
+    "from": "The guarding machinery KPW-3 is already in place. The pilot, please instruct.",
+    "approvalId": 20959
+  },
+  {
+    "stringId": "18795",
+    "resname": "VoiceDes.300502",
+    "status": "ok",
+    "translationId": 19573,
+    "from": "Hello, pilot. It looks like a good spirit today.",
+    "approvalId": 20961
+  },
+  {
+    "stringId": "18797",
+    "resname": "VoiceDes.300503",
+    "status": "ok",
+    "translationId": 19575,
+    "from": "I am always around you. What needs to be at your disposal.",
+    "approvalId": 20963
+  },
+  {
+    "stringId": "18799",
+    "resname": "VoiceDes.300504",
+    "status": "ok",
+    "translationId": 19577,
+    "from": "How long are ……your lamp not cleared?",
+    "approvalId": 20965
+  },
+  {
+    "stringId": "18801",
+    "resname": "VoiceDes.300505",
+    "status": "ok",
+    "translationId": 19579,
+    "from": "Please wait while the machine is busy.",
+    "approvalId": 20967
+  },
+  {
+    "stringId": "18803",
+    "resname": "VoiceDes.300506",
+    "status": "ok",
+    "translationId": 19581,
+    "from": "WARNING, attacked and damaged airplanes, warn……don't misunderstand. This is the course I am studying and called the human “joke”, but I am not yet fully equipped with this skill, and I am sorry if you are unpleased.",
+    "approvalId": 20969
+  },
+  {
+    "stringId": "18805",
+    "resname": "VoiceDes.300507",
+    "status": "ok",
+    "translationId": 19583,
+    "from": "The command is not known and cannot be executed. Please enter the command again.",
+    "approvalId": 20971
+  },
+  {
+    "stringId": "18807",
+    "resname": "VoiceDes.300508",
+    "status": "ok",
+    "translationId": 19585,
+    "from": "Questionnaire. The pilot needs me to put this wrapped object, where is it?",
+    "approvalId": 20973
+  },
+  {
+    "stringId": "18809",
+    "resname": "VoiceDes.300509",
+    "status": "ok",
+    "translationId": 19587,
+    "from": "As mentioned in the relevant teaching text on “gifts”, the gift contains “mind”, although this is somewhat difficult to understand for machinery, I will try to learn to understand.",
+    "approvalId": 20975
+  },
+  {
+    "stringId": "18811",
+    "resname": "VoiceDes.300510",
+    "status": "ok",
+    "translationId": 19589,
+    "from": "There are no \"Acceptable gifts\" programs, but no \"Not Acceptable gifts\" program……gives priority to the pilot instruction. Priority replies, \"Thank you\".",
+    "approvalId": 20977
+  },
+  {
+    "stringId": "18813",
+    "resname": "VoiceDes.300511",
+    "status": "ok",
+    "translationId": 19591,
+    "from": "There is also a risk that small dust will affect the normal functioning of machinery at critical moments, so that everything dirty is cleaned up to the extent possible, which is the first lesson I learned from the operational exercises.",
+    "approvalId": 20979
+  },
+  {
+    "stringId": "18815",
+    "resname": "VoiceDes.300512",
+    "status": "ok",
+    "translationId": 19593,
+    "from": "Please help me to tear this tip down your……you weren't wrecked when you are taken to train by Mr. Jendo. Why does he think it would be useful to create the sticky?",
+    "approvalId": 20981
+  },
+  {
+    "stringId": "18817",
+    "resname": "VoiceDes.300513",
+    "status": "ok",
+    "translationId": 19595,
+    "from": "Cat, dangerous creatures. Attacks are offensive, but are forbidden to attack at home. Shows are shown. Response, carry cat with cat. Well?Why don't you choose to drive?Why……? This is called body stick?Machinery??",
+    "approvalId": 20983
+  },
+  {
+    "stringId": "18819",
+    "resname": "VoiceDes.300514",
+    "status": "ok",
+    "translationId": 19597,
+    "from": "Although I do not have any other users, I believe that you are the best owner.",
+    "approvalId": 20985
+  },
+  {
+    "stringId": "18821",
+    "resname": "VoiceDes.300515",
+    "status": "ok",
+    "translationId": 19599,
+    "from": "It is said that I will wear a butterfly, the designer wants me to realize that I am not just indulging in combat machines. But I do not understand what can I be a friend of the pilot's……sounds good, my friends.",
+    "approvalId": 20987
+  },
+  {
+    "stringId": "18823",
+    "resname": "VoiceDes.300516",
+    "status": "ok",
+    "translationId": 19601,
+    "from": "I love clean, but on the battlefield, nothing of the kind of dirty vandalism will prevent me from standing before you and guarding your safety.",
+    "approvalId": 20989
+  },
+  {
+    "stringId": "18825",
+    "resname": "VoiceDes.300517",
+    "status": "ok",
+    "translationId": 19603,
+    "from": "Medal ? Thank you for your recognition of my work.",
+    "approvalId": 20991
+  },
+  {
+    "stringId": "18827",
+    "resname": "VoiceDes.300518",
+    "status": "ok",
+    "translationId": 19605,
+    "from": "Increased resistance, increased attack and ready to enter into combat.",
+    "approvalId": 20993
+  },
+  {
+    "stringId": "18829",
+    "resname": "VoiceDes.300519",
+    "status": "ok",
+    "translationId": 19607,
+    "from": "Thank you for your appointment.",
+    "note": "text already equal; approve only",
+    "approvalId": 20995
+  },
+  {
+    "stringId": "18831",
+    "resname": "VoiceDes.300520",
+    "status": "ok",
+    "translationId": 19609,
+    "from": "KPW-3 is already in place.",
+    "approvalId": 20997
+  },
+  {
+    "stringId": "18833",
+    "resname": "VoiceDes.300521",
+    "status": "ok",
+    "translationId": 19611,
+    "from": "Collect Fire! Attack!",
+    "approvalId": 20999
+  },
+  {
+    "stringId": "18835",
+    "resname": "VoiceDes.300522",
+    "status": "ok",
+    "translationId": 19613,
+    "from": "……Uh",
+    "approvalId": 21001
+  },
+  {
+    "stringId": "18837",
+    "resname": "VoiceDes.300523",
+    "status": "ok",
+    "translationId": 19615,
+    "from": "Successful battle! Congratulations, pilot.",
+    "approvalId": 21003
+  },
+  {
+    "stringId": "18839",
+    "resname": "VoiceDes.300524",
+    "status": "ok",
+    "translationId": 19617,
+    "from": "Set up – today’s shipboard music, birthday fun songs – monolithic loops – to increase the volume – to be saved. The pilot, wish you a happy birthday.",
+    "approvalId": 21005
+  },
+  {
+    "stringId": "18841",
+    "resname": "VoiceDes.300601",
+    "status": "ok",
+    "translationId": 19619,
+    "from": "Leader? Just like a map telescope, no more than I’m here and there should be a lot of things. No problem to ask me to make a company!",
+    "approvalId": 21007
+  },
+  {
+    "stringId": "18843",
+    "resname": "VoiceDes.300602",
+    "status": "ok",
+    "translationId": 19621,
+    "from": "The bird was eat earlier, oh, oh, though it is not a long time before……but the lazy is only fast, start working!",
+    "approvalId": 21009
+  },
+  {
+    "stringId": "18845",
+    "resname": "VoiceDes.300603",
+    "status": "ok",
+    "translationId": 19623,
+    "from": "Hey, the pilot, I am going to do the right thing and what do you? What kind of help do you have? Oh! Last but not surprise. I don't think you this time!",
+    "approvalId": 21011
+  },
+  {
+    "stringId": "18847",
+    "resname": "VoiceDes.300604",
+    "status": "ok",
+    "translationId": 19625,
+    "from": "Recipient! Time to wait with you in a short time. What good things happen today? Remember me?",
+    "approvalId": 21013
+  },
+  {
+    "stringId": "18849",
+    "resname": "VoiceDes.300605",
+    "status": "ok",
+    "translationId": 19627,
+    "from": "I have a strong sense of confidentiality! Few of my stories are true, careful to be deceit!",
+    "approvalId": 21015
+  },
+  {
+    "stringId": "18851",
+    "resname": "VoiceDes.300606",
+    "status": "ok",
+    "translationId": 19629,
+    "from": "Someone always wants to chat with me to pay, that is, buy intelligence. But you are a special case, and what do you want to talk?",
+    "approvalId": 21017
+  },
+  {
+    "stringId": "18853",
+    "resname": "VoiceDes.300607",
+    "status": "ok",
+    "translationId": 19631,
+    "from": "Hmm?My sensitive sniffer tells me, it looks like good things have happened!",
+    "approvalId": 21019
+  },
+  {
+    "stringId": "18855",
+    "resname": "VoiceDes.300608",
+    "status": "ok",
+    "translationId": 19633,
+    "from": "Huh, it looks inexpensive, don't think you like me……so I won't be kind to me!",
+    "approvalId": 21021
+  },
+  {
+    "stringId": "18859",
+    "resname": "VoiceDes.300610",
+    "status": "ok",
+    "translationId": 19635,
+    "from": "Coughing, on my old home, sending this basically means……Cough, Well, you should know?",
+    "approvalId": 21023
+  },
+  {
+    "stringId": "18861",
+    "resname": "VoiceDes.300611",
+    "status": "ok",
+    "translationId": 19637,
+    "from": "You are my beloved guest, no matter how hard it is, as long as you say it with your voice!",
+    "approvalId": 21025
+  },
+  {
+    "stringId": "18863",
+    "resname": "VoiceDes.300612",
+    "status": "ok",
+    "translationId": 19639,
+    "from": "Don't look at me, so many skills have been learned over these years in order to earn money, but you don't think anything else and do you want to teach about what I did not have?",
+    "approvalId": 21027
+  },
+  {
+    "stringId": "18865",
+    "resname": "VoiceDes.300613",
+    "status": "ok",
+    "translationId": 19641,
+    "from": "As the saying goes, I have a good wine to share and wait for me to be a real wealthy man so you can appreciate my Big Square! You will be proud to get out of my iron chicken like me!",
+    "approvalId": 21029
+  },
+  {
+    "stringId": "18867",
+    "resname": "VoiceDes.300614",
+    "status": "ok",
+    "translationId": 19643,
+    "from": "I have chosen my own way of life and my own guests, who today are scavengers or good performers, who live on their own lives and who have never remorse or have never been tried by an unknown person.",
+    "approvalId": 21031
+  },
+  {
+    "stringId": "18871",
+    "resname": "VoiceDes.300616",
+    "status": "ok",
+    "translationId": 19645,
+    "from": "As you say, an interest based relationship is the strongest, and although it is tempting, I would like to add more points to you outside of the monetary relationship, what……",
+    "approvalId": 21033
+  },
+  {
+    "stringId": "18873",
+    "resname": "VoiceDes.300617",
+    "status": "ok",
+    "translationId": 19647,
+    "from": "Well, this is the feeling……that has the strength, it is better if the grandfather is there.",
+    "approvalId": 21035
+  },
+  {
+    "stringId": "18875",
+    "resname": "VoiceDes.300618",
+    "status": "ok",
+    "translationId": 19649,
+    "from": "This way, even if I am myself, can do something that was too distant and powerless to do with……",
+    "approvalId": 21037
+  },
+  {
+    "stringId": "18877",
+    "resname": "VoiceDes.300619",
+    "status": "ok",
+    "translationId": 19651,
+    "from": "This is the field I take up and see I do it!",
+    "approvalId": 21039
+  },
+  {
+    "stringId": "18879",
+    "resname": "VoiceDes.300620",
+    "status": "ok",
+    "translationId": 19653,
+    "from": "Serious?Line, you're preparing to line……",
+    "approvalId": 21041
+  },
+  {
+    "stringId": "18881",
+    "resname": "VoiceDes.300621",
+    "status": "ok",
+    "translationId": 19655,
+    "from": "Sorry, you died, someone buying!",
+    "approvalId": 21043
+  },
+  {
+    "stringId": "18883",
+    "resname": "VoiceDes.300622",
+    "status": "ok",
+    "translationId": 19657,
+    "from": "No, don't go to……I am fraudulent, defrauding your……",
+    "approvalId": 21045
+  },
+  {
+    "stringId": "18885",
+    "resname": "VoiceDes.300623",
+    "status": "ok",
+    "translationId": 19659,
+    "from": "Haha,Earn one more!",
+    "approvalId": 21047
+  },
+  {
+    "stringId": "18887",
+    "resname": "VoiceDes.300624",
+    "status": "ok",
+    "translationId": 19661,
+    "from": "It finally waited until this date! I tried a long time to prepare you for the birthday gift. Be assured that I was getting better through my hard work! I am not always so good as I have! Are you and should be the same kind of words like Andonie or my best birthday gift?",
+    "approvalId": 21049
+  },
+  {
+    "stringId": "18889",
+    "resname": "VoiceDes.300701",
+    "status": "ok",
+    "translationId": 19663,
+    "from": "(To be planned)",
+    "approvalId": 21051
+  },
+  {
+    "stringId": "18891",
+    "resname": "VoiceDes.300702",
+    "status": "ok",
+    "translationId": 19665,
+    "from": "(To be planned)",
+    "approvalId": 21053
+  },
+  {
+    "stringId": "18893",
+    "resname": "VoiceDes.300703",
+    "status": "ok",
+    "translationId": 19667,
+    "from": "(To be planned)",
+    "approvalId": 21055
+  },
+  {
+    "stringId": "18895",
+    "resname": "VoiceDes.300704",
+    "status": "ok",
+    "translationId": 19669,
+    "from": "(To be planned)",
+    "approvalId": 21057
+  },
+  {
+    "stringId": "18897",
+    "resname": "VoiceDes.300705",
+    "status": "ok",
+    "translationId": 19671,
+    "from": "(To be planned)",
+    "approvalId": 21059
+  },
+  {
+    "stringId": "18899",
+    "resname": "VoiceDes.300706",
+    "status": "ok",
+    "translationId": 19673,
+    "from": "(To be planned)",
+    "approvalId": 21061
+  },
+  {
+    "stringId": "18901",
+    "resname": "VoiceDes.300707",
+    "status": "ok",
+    "translationId": 19675,
+    "from": "(To be planned)",
+    "approvalId": 21063
+  },
+  {
+    "stringId": "18903",
+    "resname": "VoiceDes.300708",
+    "status": "ok",
+    "translationId": 19677,
+    "from": "(To be planned)",
+    "approvalId": 21065
+  },
+  {
+    "stringId": "18905",
+    "resname": "VoiceDes.300709",
+    "status": "ok",
+    "translationId": 19679,
+    "from": "(To be planned)",
+    "approvalId": 21067
+  },
+  {
+    "stringId": "18907",
+    "resname": "VoiceDes.300710",
+    "status": "ok",
+    "translationId": 19681,
+    "from": "(To be planned)",
+    "approvalId": 21069
+  },
+  {
+    "stringId": "18909",
+    "resname": "VoiceDes.300711",
+    "status": "ok",
+    "translationId": 19683,
+    "from": "(To be planned)",
+    "approvalId": 21071
+  },
+  {
+    "stringId": "18911",
+    "resname": "VoiceDes.300712",
+    "status": "ok",
+    "translationId": 19685,
+    "from": "(To be planned)",
+    "approvalId": 21073
+  },
+  {
+    "stringId": "18913",
+    "resname": "VoiceDes.300713",
+    "status": "ok",
+    "translationId": 19687,
+    "from": "(To be planned)",
+    "approvalId": 21075
+  },
+  {
+    "stringId": "18915",
+    "resname": "VoiceDes.300714",
+    "status": "ok",
+    "translationId": 19689,
+    "from": "(To be planned)",
+    "approvalId": 21077
+  },
+  {
+    "stringId": "18917",
+    "resname": "VoiceDes.300715",
+    "status": "ok",
+    "translationId": 19691,
+    "from": "(To be planned)",
+    "approvalId": 21079
+  },
+  {
+    "stringId": "18919",
+    "resname": "VoiceDes.300716",
+    "status": "ok",
+    "translationId": 19693,
+    "from": "(To be planned)",
+    "approvalId": 21081
+  },
+  {
+    "stringId": "18921",
+    "resname": "VoiceDes.300717",
+    "status": "ok",
+    "translationId": 19695,
+    "from": "(To be planned)",
+    "approvalId": 21083
+  },
+  {
+    "stringId": "18923",
+    "resname": "VoiceDes.300718",
+    "status": "ok",
+    "translationId": 19697,
+    "from": "(To be planned)",
+    "approvalId": 21085
+  },
+  {
+    "stringId": "18925",
+    "resname": "VoiceDes.300719",
+    "status": "ok",
+    "translationId": 19699,
+    "from": "(To be planned)",
+    "approvalId": 21087
+  },
+  {
+    "stringId": "18927",
+    "resname": "VoiceDes.300720",
+    "status": "ok",
+    "translationId": 19701,
+    "from": "(To be planned)",
+    "approvalId": 21089
+  },
+  {
+    "stringId": "18929",
+    "resname": "VoiceDes.300721",
+    "status": "ok",
+    "translationId": 19703,
+    "from": "(To be planned)",
+    "approvalId": 21091
+  },
+  {
+    "stringId": "18931",
+    "resname": "VoiceDes.300722",
+    "status": "ok",
+    "translationId": 19705,
+    "from": "(To be planned)",
+    "approvalId": 21093
+  },
+  {
+    "stringId": "18933",
+    "resname": "VoiceDes.300723",
+    "status": "ok",
+    "translationId": 19707,
+    "from": "(To be planned)",
+    "approvalId": 21095
+  },
+  {
+    "stringId": "18935",
+    "resname": "VoiceDes.300724",
+    "status": "ok",
+    "translationId": 19709,
+    "from": "(To be planned)",
+    "approvalId": 21097
+  },
+  {
+    "stringId": "18937",
+    "resname": "VoiceDes.400101",
+    "status": "ok",
+    "translationId": 19711,
+    "from": "Leader? It's really a novelty that humans can go far into……and let me know this good thing and know you really well.",
+    "approvalId": 21099
+  },
+  {
+    "stringId": "18939",
+    "resname": "VoiceDes.400102",
+    "status": "ok",
+    "translationId": 19713,
+    "from": "Ahou……is not the best time to hunt during the day or to nurture the spirit of the boom.",
+    "approvalId": 21101
+  },
+  {
+    "stringId": "18941",
+    "resname": "VoiceDes.400103",
+    "status": "ok",
+    "translationId": 19715,
+    "from": "What, do you not capture the hunting today? My score is good and no more sorry.",
+    "approvalId": 21103
+  },
+  {
+    "stringId": "18943",
+    "resname": "VoiceDes.400104",
+    "status": "ok",
+    "translationId": 19717,
+    "from": "Going to play? Lights of late nights can mean, and how can you too!",
+    "approvalId": 21105
+  },
+  {
+    "stringId": "18945",
+    "resname": "VoiceDes.400105",
+    "status": "ok",
+    "translationId": 19719,
+    "from": "Well, get my itchy meat again! Be untouched, and I would like to get back again!",
+    "approvalId": 21107
+  },
+  {
+    "stringId": "18947",
+    "resname": "VoiceDes.400106",
+    "status": "ok",
+    "translationId": 19721,
+    "from": "Ah! This is a bit dangerous! To the right hand if you want to shake your hand! So……why suddenly you want to shake your hand?",
+    "approvalId": 21109
+  },
+  {
+    "stringId": "18949",
+    "resname": "VoiceDes.400107",
+    "status": "ok",
+    "translationId": 19723,
+    "from": "The circle?……is the only thing that my mother has left for me, how big I was!",
+    "approvalId": 21111
+  },
+  {
+    "stringId": "18951",
+    "resname": "VoiceDes.400108",
+    "status": "ok",
+    "translationId": 19725,
+    "from": "Send me? You're too big! Thank you!",
+    "approvalId": 21113
+  },
+  {
+    "stringId": "18953",
+    "resname": "VoiceDes.400109",
+    "status": "ok",
+    "translationId": 19727,
+    "from": "Your pilot is a Christmas man with……of your pilot? I see it in the shrine collection and feel less like……does not seem all true.",
+    "approvalId": 21115
+  },
+  {
+    "stringId": "18955",
+    "resname": "VoiceDes.400110",
+    "status": "ok",
+    "translationId": 19729,
+    "from": "Thank you, but I have nothing to do with……small shrimp that you should not look like it, but only with the body! Say up the boat, or cooked the dinar?",
+    "approvalId": 21117
+  },
+  {
+    "stringId": "18957",
+    "resname": "VoiceDes.400111",
+    "status": "ok",
+    "translationId": 19731,
+    "from": "The sea water around Atlas is bad for the body and is salt, and tens of millions cannot drink! Dry the drum? How stupid I will not go to drink the water! Just before, cough, not so good water.",
+    "approvalId": 21119
+  },
+  {
+    "stringId": "18959",
+    "resname": "VoiceDes.400112",
+    "status": "ok",
+    "translationId": 19733,
+    "from": "The stealing tells you that I did not get hurt, just……cough, just decorate and don't worry.",
+    "approvalId": 21121
+  },
+  {
+    "stringId": "18961",
+    "resname": "VoiceDes.400113",
+    "status": "ok",
+    "translationId": 19735,
+    "from": "Hey hey, I had a handy triangle of these triangle? It took me a few days in a row and took me a lot of credit for the sun of the shape.",
+    "approvalId": 21123
+  },
+  {
+    "stringId": "18963",
+    "resname": "VoiceDes.400114",
+    "status": "ok",
+    "translationId": 19737,
+    "from": "Well?How is the ears missing a piece of ?Yes, bite by the smellfish ! Hold the brain! Don't think strange!",
+    "approvalId": 21125
+  },
+  {
+    "stringId": "18965",
+    "resname": "VoiceDes.400115",
+    "status": "ok",
+    "translationId": 19739,
+    "from": "I liked to be with you and I did not even say anything but just sit together to blow the story, not to know why. I would find it comfortable and good.",
+    "approvalId": 21127
+  },
+  {
+    "stringId": "18967",
+    "resname": "VoiceDes.400116",
+    "status": "ok",
+    "translationId": 19741,
+    "from": "Did I get anything out of the last……? Or did the pilot wake you awake? How do you get close, I feel hot and jumping fast……",
+    "approvalId": 21129
+  },
+  {
+    "stringId": "18969",
+    "resname": "VoiceDes.400117",
+    "status": "ok",
+    "translationId": 19743,
+    "from": "I said that it is not a distant dream, to be a hero who protects Atlas!",
+    "approvalId": 21131
+  },
+  {
+    "stringId": "18971",
+    "resname": "VoiceDes.400118",
+    "status": "ok",
+    "translationId": 19745,
+    "from": "No one is rightfully harmed and it is up to me to put an end to it if there is to be fighting.",
+    "approvalId": 21133
+  },
+  {
+    "stringId": "18973",
+    "resname": "VoiceDes.400119",
+    "status": "ok",
+    "translationId": 19747,
+    "from": "Ready to go!",
+    "approvalId": 21135
+  },
+  {
+    "stringId": "18975",
+    "resname": "VoiceDes.400120",
+    "status": "ok",
+    "translationId": 19749,
+    "from": "Wait a long time, start now!",
+    "approvalId": 21137
+  },
+  {
+    "stringId": "18977",
+    "resname": "VoiceDes.400121",
+    "status": "ok",
+    "translationId": 19751,
+    "from": "Leaving my territory!",
+    "approvalId": 21139
+  },
+  {
+    "stringId": "18979",
+    "resname": "VoiceDes.400122",
+    "status": "ok",
+    "translationId": 19753,
+    "from": "……I haven't lost…… yet!",
+    "approvalId": 21141
+  },
+  {
+    "stringId": "18981",
+    "resname": "VoiceDes.400123",
+    "status": "ok",
+    "translationId": 19755,
+    "from": "The recent training has worked well, and it seems that the effort will yield a reward!",
+    "approvalId": 21143
+  },
+  {
+    "stringId": "18983",
+    "resname": "VoiceDes.400124",
+    "status": "ok",
+    "translationId": 19757,
+    "from": "Good Birthday pilots! In the tradition of Atlas, this day of birth will imitate the body and remember the birth of the baby, and so that those who have given birth do not forget the great mother's greatness, but I will be a little less than the……right and turn to the force of the course! The pilot can remember me forever!",
+    "approvalId": 21145
+  },
+  {
+    "stringId": "18985",
+    "resname": "VoiceDes.400201",
+    "status": "ok",
+    "translationId": 19759,
+    "from": "Hey an old friend. Enjoy with cooperation.",
+    "approvalId": 21147
+  },
+  {
+    "stringId": "18987",
+    "resname": "VoiceDes.400202",
+    "status": "ok",
+    "translationId": 19761,
+    "from": "The voyage goes smoothly, be assured, Captain.",
+    "approvalId": 21149
+  },
+  {
+    "stringId": "18989",
+    "resname": "VoiceDes.400203",
+    "status": "ok",
+    "translationId": 19763,
+    "from": "Work hard, wait for the restaurant to relax it next time!",
+    "approvalId": 21151
+  },
+  {
+    "stringId": "18991",
+    "resname": "VoiceDes.400204",
+    "status": "ok",
+    "translationId": 19765,
+    "from": "What? Do you really have no……game or old movies? Say, as always, escort you to the bottom.",
+    "approvalId": 21153
+  },
+  {
+    "stringId": "18993",
+    "resname": "VoiceDes.400205",
+    "status": "ok",
+    "translationId": 19767,
+    "from": "What I have in my package? How much more I have to prepare for you by creating stickers, stomachs, sensors, and thugs……don't want to get trouble for you.",
+    "approvalId": 21155
+  },
+  {
+    "stringId": "18995",
+    "resname": "VoiceDes.400206",
+    "status": "ok",
+    "translationId": 19769,
+    "from": "What, troubleshooting? Although I do not necessarily get a hour, how easy it should be in the heart, and say?",
+    "approvalId": 21157
+  },
+  {
+    "stringId": "18997",
+    "resname": "VoiceDes.400207",
+    "status": "ok",
+    "translationId": 19771,
+    "from": "You are all the same, love to take my head on that point of elevation and shield against your……naivette.",
+    "approvalId": 21159
+  },
+  {
+    "stringId": "18999",
+    "resname": "VoiceDes.400208",
+    "status": "ok",
+    "translationId": 19773,
+    "from": "Feed, your deposit is not problematic. Don't spend it again to borrow money.",
+    "approvalId": 21161
+  },
+  {
+    "stringId": "19001",
+    "resname": "VoiceDes.400209",
+    "status": "ok",
+    "translationId": 19775,
+    "from": "True, don't have to bear your gadget?",
+    "approvalId": 21163
+  },
+  {
+    "stringId": "19003",
+    "resname": "VoiceDes.400210",
+    "status": "ok",
+    "translationId": 19777,
+    "from": "Yes, there is an increasing number of leaders.",
+    "approvalId": 21165
+  },
+  {
+    "stringId": "19005",
+    "resname": "VoiceDes.400211",
+    "status": "ok",
+    "translationId": 19779,
+    "from": "I am more aware than anyone of my disadvantage, and that is why I will focus more on my own strengths, so no one can think of my small eyes.",
+    "approvalId": 21167
+  },
+  {
+    "stringId": "19007",
+    "resname": "VoiceDes.400212",
+    "status": "ok",
+    "translationId": 19781,
+    "from": "Poisonous stomach pain……nobody and don't call a ship! You will be good with……",
+    "approvalId": 21169
+  },
+  {
+    "stringId": "19009",
+    "resname": "VoiceDes.400213",
+    "status": "ok",
+    "translationId": 19783,
+    "from": "While that guy is now becoming more and less worrying, I do not know why I felt that there was some silo with……? I just talked about my talk? Forge! I forget!! I forget! I forget!!",
+    "approvalId": 21171
+  },
+  {
+    "stringId": "19011",
+    "resname": "VoiceDes.400214",
+    "status": "ok",
+    "translationId": 19785,
+    "from": "There is something that I have always wanted to say that……, while you are the most aware of my physical condition, has never shown too much care, did not make me embarrassed and thankful for……feeding, not to forget.",
+    "approvalId": 21173
+  },
+  {
+    "stringId": "19013",
+    "resname": "VoiceDes.400215",
+    "status": "ok",
+    "translationId": 19787,
+    "from": "You are truly amazing. You can always attract a wide variety of people around……Ha?Eating ace? What joke! I'll be the first to eat anyone! Is it necessary to eat? Hum.",
+    "approvalId": 21175
+  },
+  {
+    "stringId": "19015",
+    "resname": "VoiceDes.400216",
+    "status": "ok",
+    "translationId": 19789,
+    "from": "Fortunately, you can no longer find someone who knows you better than me and is more willing to cooperate with you unconditionally. It is either said inadvertently or deliberately for you to listen.",
+    "approvalId": 21177
+  },
+  {
+    "stringId": "19017",
+    "resname": "VoiceDes.400217",
+    "status": "ok",
+    "translationId": 19791,
+    "from": "Well, feel comfortable with a lot of things.",
+    "approvalId": 21179
+  },
+  {
+    "stringId": "19019",
+    "resname": "VoiceDes.400218",
+    "status": "ok",
+    "translationId": 19793,
+    "from": "While it may be slower than others, progress is good as long as it is.",
+    "approvalId": 21181
+  },
+  {
+    "stringId": "19021",
+    "resname": "VoiceDes.400219",
+    "status": "ok",
+    "translationId": 19795,
+    "from": "Wait! Hold your card in the sleep in……OK, get started!",
+    "approvalId": 21183
+  },
+  {
+    "stringId": "19023",
+    "resname": "VoiceDes.400220",
+    "status": "ok",
+    "translationId": 19797,
+    "from": "Send me? Deafening them with broadcasting? Serious?",
+    "approvalId": 21185
+  },
+  {
+    "stringId": "19025",
+    "resname": "VoiceDes.400221",
+    "status": "ok",
+    "translationId": 19799,
+    "from": "A resonance of harmony!",
+    "approvalId": 21187
+  },
+  {
+    "stringId": "19027",
+    "resname": "VoiceDes.400222",
+    "status": "ok",
+    "translationId": 19801,
+    "from": "Just say the line is not ready to be seen as……",
+    "approvalId": 21189
+  },
+  {
+    "stringId": "19029",
+    "resname": "VoiceDes.400223",
+    "status": "ok",
+    "translationId": 19803,
+    "from": "Coughness at……calculates us to go.",
+    "approvalId": 21191
+  },
+  {
+    "stringId": "19031",
+    "resname": "VoiceDes.400224",
+    "status": "ok",
+    "translationId": 19805,
+    "from": "With the exception of the years of different schools, you have been on your birthday, giving you the number of days of birth; it is not possible to have someone more than me! Who and who will be happy because of this, or the small child……calculated, what you say today! In sum, the birthday is happy!",
+    "approvalId": 21193
+  },
+  {
+    "stringId": "19033",
+    "resname": "VoiceDes.400301",
+    "status": "ok",
+    "translationId": 19807,
+    "from": "If I want to see it, I will not let you slip down……don't want to see me, open at any time, and I will leave myself.",
+    "approvalId": 21195
+  },
+  {
+    "stringId": "19035",
+    "resname": "VoiceDes.400302",
+    "status": "ok",
+    "translationId": 19809,
+    "from": "I've not snooked……on the eye. I've got a little bit of……to drip up your eyesight.",
+    "approvalId": 21197
+  },
+  {
+    "stringId": "19037",
+    "resname": "VoiceDes.400303",
+    "status": "ok",
+    "translationId": 19811,
+    "from": "With regard to health, I will not condone you even if you are troublesome. Now I will close the eye. Here's listen. If I really feel boring, I can bove you to listen.",
+    "approvalId": 21199
+  },
+  {
+    "stringId": "19039",
+    "resname": "VoiceDes.400304",
+    "status": "ok",
+    "translationId": 19813,
+    "from": "Hh……just now, is asleep……",
+    "approvalId": 21201
+  },
+  {
+    "stringId": "19041",
+    "resname": "VoiceDes.400305",
+    "status": "ok",
+    "translationId": 19815,
+    "from": "I did not have a few good things in the past, I didn't know better about…….",
+    "approvalId": 21203
+  },
+  {
+    "stringId": "19043",
+    "resname": "VoiceDes.400306",
+    "status": "ok",
+    "translationId": 19817,
+    "from": "Do you not have heard of the bad rumors of contacting my body? Of course, it is a fake……farewell.",
+    "approvalId": 21205
+  },
+  {
+    "stringId": "19045",
+    "resname": "VoiceDes.400307",
+    "status": "ok",
+    "translationId": 19819,
+    "from": "Well, a little tick……is just a normal physiological reaction, don't out that strange emotion.",
+    "approvalId": 21207
+  },
+  {
+    "stringId": "19047",
+    "resname": "VoiceDes.400308",
+    "status": "ok",
+    "translationId": 19821,
+    "from": "Are……thank me for not asking for anymore.",
+    "approvalId": 21209
+  },
+  {
+    "stringId": "19049",
+    "resname": "VoiceDes.400309",
+    "status": "ok",
+    "translationId": 19823,
+    "from": "Coming back, I will be ready.",
+    "approvalId": 21211
+  },
+  {
+    "stringId": "19051",
+    "resname": "VoiceDes.400310",
+    "status": "ok",
+    "translationId": 19825,
+    "from": "No one will do this for me, except you. Wait you need my……as long as it is not too much, I will do it.",
+    "approvalId": 21213
+  },
+  {
+    "stringId": "19053",
+    "resname": "VoiceDes.400311",
+    "status": "ok",
+    "translationId": 19827,
+    "from": "Working time, don't talk about things that are irrelevant. As a pilot, it is better to lead by example.",
+    "approvalId": 21215
+  },
+  {
+    "stringId": "19057",
+    "resname": "VoiceDes.400313",
+    "status": "ok",
+    "translationId": 19829,
+    "from": "This is my new green plant, my medical room cannot be loaded. Can it be placed in your room? It is good for vision and mood. I can help if I feel that you are having trouble with water every day.",
+    "approvalId": 21217
+  },
+  {
+    "stringId": "19061",
+    "resname": "VoiceDes.400315",
+    "status": "ok",
+    "translationId": 19831,
+    "from": "I am very interested in seeing you frequently, but if that means that you will be injured or ill, you can count on……I can tolerate the case of……",
+    "approvalId": 21219
+  },
+  {
+    "stringId": "19063",
+    "resname": "VoiceDes.400316",
+    "status": "ok",
+    "translationId": 19833,
+    "from": "In fact, I do not like to say, because, whatever I say in the hour, I will not listen, but I will only assume that I am a curse of……but you did, you will listen attentively to my voice and you will respond seriously to me, your voice, and I like.",
+    "approvalId": 21221
+  },
+  {
+    "stringId": "19065",
+    "resname": "VoiceDes.400317",
+    "status": "ok",
+    "translationId": 19835,
+    "from": "I like strength not for the sake of strength, but for the sake of supporting me and being ready to make choices of my own.",
+    "approvalId": 21223
+  },
+  {
+    "stringId": "19067",
+    "resname": "VoiceDes.400318",
+    "status": "ok",
+    "translationId": 19837,
+    "from": "The assessment of others is irrelevant to me, and I will be good to continue along this way.",
+    "approvalId": 21225
+  },
+  {
+    "stringId": "19069",
+    "resname": "VoiceDes.400319",
+    "status": "ok",
+    "translationId": 19839,
+    "from": "Hopefully, it can be brought to a successful conclusion.",
+    "approvalId": 21227
+  },
+  {
+    "stringId": "19071",
+    "resname": "VoiceDes.400320",
+    "status": "ok",
+    "translationId": 19841,
+    "from": "Dirty dressed……",
+    "approvalId": 21229
+  },
+  {
+    "stringId": "19073",
+    "resname": "VoiceDes.400321",
+    "status": "ok",
+    "translationId": 19843,
+    "from": "Quiet.",
+    "note": "text already equal; approve only",
+    "approvalId": 21231
+  },
+  {
+    "stringId": "19075",
+    "resname": "VoiceDes.400322",
+    "status": "ok",
+    "translationId": 19845,
+    "from": "Don't want to fall down……good with……",
+    "approvalId": 21233
+  },
+  {
+    "stringId": "19077",
+    "resname": "VoiceDes.400323",
+    "status": "ok",
+    "translationId": 19847,
+    "from": "It is good if the so-called curse is such a result.",
+    "approvalId": 21235
+  },
+  {
+    "stringId": "19079",
+    "resname": "VoiceDes.400324",
+    "status": "ok",
+    "translationId": 19849,
+    "from": "Before I did not have the experience of celebrating my birthday, I first prepared……on the basis of the information that I gathered, don't care about my heart and say it directly, so I can do better next time I take……and let me also celebrate your birthday. The pilot, happy birthday.",
+    "approvalId": 21237
+  },
+  {
+    "stringId": "19081",
+    "resname": "VoiceDes.400401",
+    "status": "ok",
+    "translationId": 19851,
+    "from": "You are my pilot. Yourn your name! Learn more about it in the future!",
+    "approvalId": 21239
+  },
+  {
+    "stringId": "19083",
+    "resname": "VoiceDes.400402",
+    "status": "ok",
+    "translationId": 19853,
+    "from": "Good weather, go to the sun on the deck and go to the sun to be healthy!",
+    "approvalId": 21241
+  },
+  {
+    "stringId": "19085",
+    "resname": "VoiceDes.400403",
+    "status": "ok",
+    "translationId": 19855,
+    "from": "Today’s Sisyphus is as usual, as is the peaceful! If anything, it will be better to stay the course.",
+    "approvalId": 21243
+  },
+  {
+    "stringId": "19087",
+    "resname": "VoiceDes.400404",
+    "status": "ok",
+    "translationId": 19857,
+    "from": "Leader……? Show in my Dream another……true……",
+    "approvalId": 21245
+  },
+  {
+    "stringId": "19089",
+    "resname": "VoiceDes.400405",
+    "status": "ok",
+    "translationId": 19859,
+    "from": "I am often said to be strange, what clearly seems to be a force factor, and sometimes a colorful colourful leader of……?",
+    "approvalId": 21247
+  },
+  {
+    "stringId": "19091",
+    "resname": "VoiceDes.400406",
+    "status": "ok",
+    "translationId": 19861,
+    "from": "My grandgrandmother has had to talk with me and let the pilot see me know my power today!",
+    "approvalId": 21249
+  },
+  {
+    "stringId": "19093",
+    "resname": "VoiceDes.400407",
+    "status": "ok",
+    "translationId": 19863,
+    "from": "Well feel right? Hey hey, this level of muscle is long up! If you want it, I can……meets! and more,tail,tail,tailbar not to……",
+    "approvalId": 21251
+  },
+  {
+    "stringId": "19095",
+    "resname": "VoiceDes.400408",
+    "status": "ok",
+    "translationId": 19865,
+    "from": "Huh? Can I take? Hash……I don't work with the luxury, let's help you do!",
+    "approvalId": 21253
+  },
+  {
+    "stringId": "19097",
+    "resname": "VoiceDes.400409",
+    "status": "ok",
+    "translationId": 19867,
+    "from": "Wow, thanks! But do you send me a gift of……wallet?",
+    "approvalId": 21255
+  },
+  {
+    "stringId": "19099",
+    "resname": "VoiceDes.400410",
+    "status": "ok",
+    "translationId": 19869,
+    "from": "The pilot is too familiar to me! That's it, the soul……the soul! Yes, you are my best style!",
+    "approvalId": 21257
+  },
+  {
+    "stringId": "19103",
+    "resname": "VoiceDes.400412",
+    "status": "ok",
+    "translationId": 19873,
+    "from": "When I left the Blue Searfast, I also thought I wanted to become a joyless traveller……a lucky pilot. Let me join the Cicivers mark, thanks to you and pilots!",
+    "approvalId": 21261
+  },
+  {
+    "stringId": "19105",
+    "resname": "VoiceDes.400413",
+    "status": "ok",
+    "translationId": 19875,
+    "from": "While I do not want to be hard for the mighty, many sports are really better for the body, I would like to be sick than you were. And should I be less difficult to move with me?",
+    "approvalId": 21263
+  },
+  {
+    "stringId": "19107",
+    "resname": "VoiceDes.400414",
+    "status": "ok",
+    "translationId": 19877,
+    "from": "I would have liked a little word, the skin under the clothes and the full of two colors……Eh?Who?, or not? Don't see anymore. Unfortunately……",
+    "approvalId": 21265
+  },
+  {
+    "stringId": "19109",
+    "resname": "VoiceDes.400415",
+    "status": "ok",
+    "translationId": 19879,
+    "from": "My ancestors seem to be saying that the tailings are a more private part, and only the closest and most important people can touch……you did, not always curious? Come, move it around!",
+    "approvalId": 21267
+  },
+  {
+    "stringId": "19111",
+    "resname": "VoiceDes.400416",
+    "status": "ok",
+    "translationId": 19881,
+    "from": "The duty of the Department of Defense is to protect everyone without conditions, but in my mind the last……your presence has always been too prominent. Although it is no mistake to give priority to the pilot, this is not the same as my original ideal, and I have nothing to change the meaning of……for what to do as a pilot, I am not very bad?",
+    "approvalId": 21269
+  },
+  {
+    "stringId": "19113",
+    "resname": "VoiceDes.400417",
+    "status": "ok",
+    "translationId": 19883,
+    "from": "So better protect everyone!",
+    "approvalId": 21271
+  },
+  {
+    "stringId": "19115",
+    "resname": "VoiceDes.400418",
+    "status": "ok",
+    "translationId": 19885,
+    "from": "Although it has been said that I existed in response to war, as if I had no war and I had no value in……but I still hope that this world can be a world in which no one needs to fight!",
+    "approvalId": 21273
+  },
+  {
+    "stringId": "19117",
+    "resname": "VoiceDes.400419",
+    "status": "ok",
+    "translationId": 19887,
+    "from": "If it is a work that needs physical strength, do it despite giving me!",
+    "approvalId": 21275
+  },
+  {
+    "stringId": "19119",
+    "resname": "VoiceDes.400420",
+    "status": "ok",
+    "translationId": 19889,
+    "from": "Are you sure to meet your expectations!",
+    "approvalId": 21277
+  },
+  {
+    "stringId": "19121",
+    "resname": "VoiceDes.400421",
+    "status": "ok",
+    "translationId": 19891,
+    "from": "Fire day!",
+    "approvalId": 21279
+  },
+  {
+    "stringId": "19123",
+    "resname": "VoiceDes.400422",
+    "status": "ok",
+    "translationId": 19893,
+    "from": "No, not possible……",
+    "approvalId": 21281
+  },
+  {
+    "stringId": "19125",
+    "resname": "VoiceDes.400423",
+    "status": "ok",
+    "translationId": 19895,
+    "from": "A small event!",
+    "approvalId": 21283
+  },
+  {
+    "stringId": "19127",
+    "resname": "VoiceDes.400424",
+    "status": "ok",
+    "translationId": 19897,
+    "from": "The pilots! Today is your good day, and I wish you a year and the age of……is strange, just as I run away from my mouth as……calculates no matter how yes! I am ready for many celebrations, and I have a good eat! Let you be happy with it!",
+    "approvalId": 21285
+  },
+  {
+    "stringId": "19129",
+    "resname": "VoiceDes.400501",
+    "status": "ok",
+    "translationId": 19899,
+    "from": "Wow, suddenly I am not ready to see the gourn……first come to a triple cursor. I am not a Victorian patch!",
+    "approvalId": 21287
+  },
+  {
+    "stringId": "19131",
+    "resname": "VoiceDes.400502",
+    "status": "ok",
+    "translationId": 19901,
+    "from": "Good morning! Was it good to eat and eat? Weak enough to do what you want to do.",
+    "approvalId": 21289
+  },
+  {
+    "stringId": "19133",
+    "resname": "VoiceDes.400503",
+    "status": "ok",
+    "translationId": 19903,
+    "from": "Book, the world was very free, and people could go to different places, see different scenes without fear of being struck by a disaster, let alone when……could we go back to that world by losing protection from the crystally?",
+    "approvalId": 21291
+  },
+  {
+    "stringId": "19135",
+    "resname": "VoiceDes.400504",
+    "status": "ok",
+    "translationId": 19905,
+    "from": "Super……I am thinking about what should be eating early, the more bad it is, now sleeping without……alas, Victorian Food is trilineally……",
+    "approvalId": 21293
+  },
+  {
+    "stringId": "19137",
+    "resname": "VoiceDes.400505",
+    "status": "ok",
+    "translationId": 19907,
+    "from": "Why, why have I always looked at……won't be and I eat obes?! If this is not enough to enjoy……hour, I am suffering……",
+    "approvalId": 21295
+  },
+  {
+    "stringId": "19139",
+    "resname": "VoiceDes.400506",
+    "status": "ok",
+    "translationId": 19909,
+    "from": "Is there anything to say to me? I'll beat the cup of red tea and slack a chat.",
+    "approvalId": 21297
+  },
+  {
+    "stringId": "19141",
+    "resname": "VoiceDes.400507",
+    "status": "ok",
+    "translationId": 19911,
+    "from": "Is it illusion? It looks like a food vain……",
+    "approvalId": 21299
+  },
+  {
+    "stringId": "19143",
+    "resname": "VoiceDes.400508",
+    "status": "ok",
+    "translationId": 19913,
+    "from": "Thank you for your funding and trust! What I need to do and call on you anyway!",
+    "approvalId": 21301
+  },
+  {
+    "stringId": "19145",
+    "resname": "VoiceDes.400509",
+    "status": "ok",
+    "translationId": 19915,
+    "from": "Congratulations on my new paper for another award? Thank you for your pilots!",
+    "approvalId": 21303
+  },
+  {
+    "stringId": "19147",
+    "resname": "VoiceDes.400510",
+    "status": "ok",
+    "translationId": 19917,
+    "from": "Huh? This is not a day of commemoration! I clearly remember both…………as a normal gift? Yes, the pilot will be too emotion!",
+    "approvalId": 21305
+  },
+  {
+    "stringId": "19149",
+    "resname": "VoiceDes.400511",
+    "status": "ok",
+    "translationId": 19919,
+    "from": "At the beginning of human society, food represents the possibility of survival and hope. Food reflects not only one's preferences but also the historical and cultural content behind them, so I am excited when it comes to food! Of course, greed is part of the cause, hey……",
+    "approvalId": 21307
+  },
+  {
+    "stringId": "19151",
+    "resname": "VoiceDes.400512",
+    "status": "ok",
+    "translationId": 19921,
+    "from": "Connect the islands of the world today so that people around the world can share valuable information. The pilot is really doing a very cool thing! I am lucky!",
+    "approvalId": 21309
+  },
+  {
+    "stringId": "19153",
+    "resname": "VoiceDes.400513",
+    "status": "ok",
+    "translationId": 19923,
+    "from": "In fact, I have no unique learning method, but a lot of look, much, a lot of recollection, rightly, I am often hiding in the College library overnight and the next pilot, which is stimulated!",
+    "approvalId": 21311
+  },
+  {
+    "stringId": "19155",
+    "resname": "VoiceDes.400514",
+    "status": "ok",
+    "translationId": 19925,
+    "from": "The pilot has recently worked hard and I have a new set of massage mysteries ready to work for you!",
+    "approvalId": 21313
+  },
+  {
+    "stringId": "19157",
+    "resname": "VoiceDes.400515",
+    "status": "ok",
+    "translationId": 19927,
+    "from": "quietly tell you that I am drawing a very special picture of……not to see me, that there are a few moments of museum illustrations of my own handbook, and that you will be happy with your portrait with……Oops, how to say…… inadvertently",
+    "approvalId": 21315
+  },
+  {
+    "stringId": "19163",
+    "resname": "VoiceDes.400518",
+    "status": "ok",
+    "translationId": 19929,
+    "from": "It is because of the sense of being healed that it is the desire to bring this beautiful feeling to more people.",
+    "approvalId": 21317
+  },
+  {
+    "stringId": "19165",
+    "resname": "VoiceDes.400519",
+    "status": "ok",
+    "translationId": 19931,
+    "from": "Let me be reassured that I do not dwell on my job. After all, the days of rest are particularly valuable, and it is particularly pleasant that I have working!",
+    "approvalId": 21319
+  },
+  {
+    "stringId": "19167",
+    "resname": "VoiceDes.400520",
+    "status": "ok",
+    "translationId": 19933,
+    "from": "I will refute as long as I can help the pilot's busy!",
+    "approvalId": 21321
+  },
+  {
+    "stringId": "19169",
+    "resname": "VoiceDes.400521",
+    "status": "ok",
+    "translationId": 19935,
+    "from": "You will not be allowed to succeed!",
+    "approvalId": 21323
+  },
+  {
+    "stringId": "19171",
+    "resname": "VoiceDes.400522",
+    "status": "ok",
+    "translationId": 19937,
+    "from": "How can there be light?……",
+    "approvalId": 21325
+  },
+  {
+    "stringId": "19173",
+    "resname": "VoiceDes.400523",
+    "status": "ok",
+    "translationId": 19939,
+    "from": "It is a great battle! Just go down and record now!",
+    "approvalId": 21327
+  },
+  {
+    "stringId": "19175",
+    "resname": "VoiceDes.400524",
+    "status": "ok",
+    "translationId": 19941,
+    "from": "The pilot's birthday happily exported! I have arranged for the program to come to the bookshop and then sit together in a warm sun to eat sweets and feed the Pigeons and finally give the pilot to celebrate his birthday! If this is the day of his birthday, I am the happiest man in the world!",
+    "approvalId": 21329
+  },
+  {
+    "stringId": "19177",
+    "resname": "VoiceDes.400601",
+    "status": "ok",
+    "translationId": 19943,
+    "from": "I call the book. The advantage is to listen, perhaps out. Do I call you the pilot, or the elderly?",
+    "approvalId": 21331
+  },
+  {
+    "stringId": "19179",
+    "resname": "VoiceDes.400602",
+    "status": "ok",
+    "translationId": 19945,
+    "from": "There is a little more than……pilot. What are you doing? What bad things? For example, a long tour of sun.",
+    "approvalId": 21333
+  },
+  {
+    "stringId": "19183",
+    "resname": "VoiceDes.400604",
+    "status": "ok",
+    "translationId": 19947,
+    "from": "How did you not sleep, wait for me to sing hypnotics? I think that hassle…………",
+    "approvalId": 21335
+  },
+  {
+    "stringId": "19185",
+    "resname": "VoiceDes.400605",
+    "status": "ok",
+    "translationId": 19949,
+    "from": "It is a matter of experience that the memorandum just written, the ink has not been done and it is difficult to get rid of it.",
+    "approvalId": 21337
+  },
+  {
+    "stringId": "19187",
+    "resname": "VoiceDes.400606",
+    "status": "ok",
+    "translationId": 19951,
+    "from": "Hh……is not upheaval, itchy.",
+    "approvalId": 21339
+  },
+  {
+    "stringId": "19189",
+    "resname": "VoiceDes.400607",
+    "status": "ok",
+    "translationId": 19953,
+    "from": "Super……stamped into the wound……fractured……bleeding……sorry to deceive you.",
+    "approvalId": 21341
+  },
+  {
+    "stringId": "19191",
+    "resname": "VoiceDes.400608",
+    "status": "ok",
+    "translationId": 19955,
+    "from": "If the clothes are right, there is no place to write the memo.",
+    "approvalId": 21343
+  },
+  {
+    "stringId": "19193",
+    "resname": "VoiceDes.400609",
+    "status": "ok",
+    "translationId": 19957,
+    "from": "Should be used. Thank you.",
+    "approvalId": 21345
+  },
+  {
+    "stringId": "19195",
+    "resname": "VoiceDes.400610",
+    "status": "ok",
+    "translationId": 19959,
+    "from": "This is a grace that will not be forgotten until it dies.",
+    "approvalId": 21347
+  },
+  {
+    "stringId": "19197",
+    "resname": "VoiceDes.400611",
+    "status": "ok",
+    "translationId": 19961,
+    "from": "Do……kill every day, arson robbery, and get protection fee……to do that. I'll just be a secretary, what I can do.",
+    "approvalId": 21349
+  },
+  {
+    "stringId": "19201",
+    "resname": "VoiceDes.400613",
+    "status": "ok",
+    "translationId": 19965,
+    "from": "This bear, the only toy of my hour and the only thing left to me by my parents. Wourse? I am not sure that they have no left and always have something to help me remember their existence.",
+    "approvalId": 21353
+  },
+  {
+    "stringId": "19203",
+    "resname": "VoiceDes.400614",
+    "status": "ok",
+    "translationId": 19967,
+    "from": "When I remember Andoni's face for more than a year. Was the pilot……perhaps first and forever. Well, I lied, I forgot when I forget, correctly, remember, never forget.",
+    "approvalId": 21355
+  },
+  {
+    "stringId": "19205",
+    "resname": "VoiceDes.400615",
+    "status": "ok",
+    "translationId": 19969,
+    "from": "I've been grabbed by my bars and dogs before, so I have a great interest in food, have studied to make cooking, have the opportunity to come to my home, and I am going to give you food. Be sure I cooked good and just occasionally forgot to let my salt.",
+    "approvalId": 21357
+  },
+  {
+    "stringId": "19207",
+    "resname": "VoiceDes.400616",
+    "status": "ok",
+    "translationId": 19971,
+    "from": "The bandage is spreading, can I help me reencapsulate anyway? Hull……, I just lied, I died, I just want to be touched.",
+    "approvalId": 21359
+  },
+  {
+    "stringId": "19209",
+    "resname": "VoiceDes.400617",
+    "status": "ok",
+    "translationId": 19973,
+    "from": "Feel that the brain awakens a point……is right, what do you just say?",
+    "approvalId": 21361
+  },
+  {
+    "stringId": "19211",
+    "resname": "VoiceDes.400618",
+    "status": "ok",
+    "translationId": 19975,
+    "from": "Is this foolish? It's really simple.",
+    "approvalId": 21363
+  },
+  {
+    "stringId": "19213",
+    "resname": "VoiceDes.400619",
+    "status": "ok",
+    "translationId": 19977,
+    "from": "Surely a lesson is being taught how hard the odd is to look outside.",
+    "approvalId": 21365
+  },
+  {
+    "stringId": "19215",
+    "resname": "VoiceDes.400620",
+    "status": "ok",
+    "translationId": 19979,
+    "from": "Risk?dangerous!",
+    "approvalId": 21367
+  },
+  {
+    "stringId": "19217",
+    "resname": "VoiceDes.400621",
+    "status": "ok",
+    "translationId": 19981,
+    "from": "Well trouble, rush the sky.",
+    "approvalId": 21369
+  },
+  {
+    "stringId": "19219",
+    "resname": "VoiceDes.400622",
+    "status": "ok",
+    "translationId": 19983,
+    "from": "Yes, this feeling is……",
+    "approvalId": 21371
+  },
+  {
+    "stringId": "19221",
+    "resname": "VoiceDes.400623",
+    "status": "ok",
+    "translationId": 19985,
+    "from": "Still think…… died",
+    "approvalId": 21373
+  },
+  {
+    "stringId": "19223",
+    "resname": "VoiceDes.400624",
+    "status": "ok",
+    "translationId": 19987,
+    "from": "Happy birthday, the pilot, your birthday I wrote my shirt separately, in the position of the approximate ribs, with clothes, not cosmetic and very good to see it at a low level.",
+    "approvalId": 21375
+  },
+  {
+    "stringId": "19225",
+    "resname": "VoiceDes.500101",
+    "status": "ok",
+    "translationId": 19989,
+    "from": "The pilot, just take you the idea of the way forward, hh……and occasionally let's take you to the way!",
+    "approvalId": 21377
+  },
+  {
+    "stringId": "19227",
+    "resname": "VoiceDes.500102",
+    "status": "ok",
+    "translationId": 19991,
+    "from": "When I feel hard, find me anytime, and I will be responsible for getting the pilot into my spirit!",
+    "approvalId": 21379
+  },
+  {
+    "stringId": "19229",
+    "resname": "VoiceDes.500103",
+    "status": "ok",
+    "translationId": 19993,
+    "from": "Now that the job is finished, painful! If there is still an……away, what do you want to play together?",
+    "approvalId": 21381
+  },
+  {
+    "stringId": "19233",
+    "resname": "VoiceDes.500105",
+    "status": "ok",
+    "translationId": 19997,
+    "from": "The pilot's hand has called for it, comforting!",
+    "approvalId": 21385
+  },
+  {
+    "stringId": "19235",
+    "resname": "VoiceDes.500106",
+    "status": "ok",
+    "translationId": 19999,
+    "from": "To chat? Okay, I have saved many words to say to the pilot!",
+    "approvalId": 21387
+  },
+  {
+    "stringId": "19237",
+    "resname": "VoiceDes.500107",
+    "status": "ok",
+    "translationId": 20001,
+    "from": "What? The pilot, you seem, is a bit nervous? Get me faster.",
+    "approvalId": 21389
+  },
+  {
+    "stringId": "19239",
+    "resname": "VoiceDes.500108",
+    "status": "ok",
+    "translationId": 20003,
+    "from": "This is for me? I liked it! Thank you for your pilots!",
+    "approvalId": 21391
+  },
+  {
+    "stringId": "19241",
+    "resname": "VoiceDes.500109",
+    "status": "ok",
+    "translationId": 20005,
+    "from": "Wow! I want this a long time to come, will the pilot you read the tricky? Excellent!",
+    "approvalId": 21393
+  },
+  {
+    "stringId": "19243",
+    "resname": "VoiceDes.500110",
+    "status": "ok",
+    "translationId": 20007,
+    "from": "Hh……No, I’d like this gift, just annoying what should be paid back to the current mood……you wait! I will give you a super- amazing magnitude!",
+    "approvalId": 21395
+  },
+  {
+    "stringId": "19245",
+    "resname": "VoiceDes.500111",
+    "status": "ok",
+    "translationId": 20009,
+    "from": "Feeling a better relationship with the pilot. This is the greatest good thing today!",
+    "approvalId": 21397
+  },
+  {
+    "stringId": "19247",
+    "resname": "VoiceDes.500112",
+    "status": "ok",
+    "translationId": 20011,
+    "from": "While I forgot the past, I will keep in mind every day with the pilot in the future!",
+    "approvalId": 21399
+  },
+  {
+    "stringId": "19249",
+    "resname": "VoiceDes.500113",
+    "status": "ok",
+    "translationId": 20013,
+    "from": "I will not be as naive as that guess as……I will be naive and take care of me as much as this guy.",
+    "approvalId": 21401
+  },
+  {
+    "stringId": "19251",
+    "resname": "VoiceDes.500114",
+    "status": "ok",
+    "translationId": 20015,
+    "from": "I have recently worked hard to read and learn a lot of new skills! Since the pilot is my favorite man, I would also like to work to become the one of the pilot's favorites.",
+    "approvalId": 21403
+  },
+  {
+    "stringId": "19253",
+    "resname": "VoiceDes.500115",
+    "status": "ok",
+    "translationId": 20017,
+    "from": "And I say you again? My knowledge of many things is still “zero”, so I want to fill in with everything about the pilot.",
+    "approvalId": 21405
+  },
+  {
+    "stringId": "19255",
+    "resname": "VoiceDes.500116",
+    "status": "ok",
+    "translationId": 20019,
+    "from": "I will be stronger in the future, so the pilot, don't separate, always with me, I will protect you, and……will be your most competent player!",
+    "approvalId": 21407
+  },
+  {
+    "stringId": "19257",
+    "resname": "VoiceDes.500117",
+    "status": "ok",
+    "translationId": 20021,
+    "from": "Altogether, it looks like to think about……",
+    "approvalId": 21409
+  },
+  {
+    "stringId": "19259",
+    "resname": "VoiceDes.500118",
+    "status": "ok",
+    "translationId": 20023,
+    "from": "When can humans realize that moving forward, that is to say, approaching the end of……meet? Just a moment ago, what?",
+    "approvalId": 21411
+  },
+  {
+    "stringId": "19261",
+    "resname": "VoiceDes.500119",
+    "status": "ok",
+    "translationId": 20025,
+    "from": "Ensure, pack on me!",
+    "approvalId": 21413
+  },
+  {
+    "stringId": "19263",
+    "resname": "VoiceDes.500120",
+    "status": "ok",
+    "translationId": 20027,
+    "from": "I don't like someone hurting……but this is also to protect our home, and I will refute……",
+    "approvalId": 21415
+  },
+  {
+    "stringId": "19265",
+    "resname": "VoiceDes.500121",
+    "status": "ok",
+    "translationId": 20029,
+    "from": "……is obliterated.",
+    "approvalId": 21417
+  },
+  {
+    "stringId": "19267",
+    "resname": "VoiceDes.500122",
+    "status": "ok",
+    "translationId": 20031,
+    "from": "No, I am just a little more than……",
+    "approvalId": 21419
+  },
+  {
+    "stringId": "19269",
+    "resname": "VoiceDes.500123",
+    "status": "ok",
+    "translationId": 20033,
+    "from": "The end is finally over, and if there is no battle in the future.",
+    "approvalId": 21421
+  },
+  {
+    "stringId": "19271",
+    "resname": "VoiceDes.500124",
+    "status": "ok",
+    "translationId": 20035,
+    "from": "Today is the birthday of the best pilot in the world, the greatest day in the world! Thanks to this day, I do not dare to think how I would have spent……Hey if I had not met the pilot. Although this was a little shame, I would have said every year thereafter. The pilot, thanks you for coming to this world and thank you for finding me, a happy birthday.",
+    "approvalId": 21423
+  },
+  {
+    "stringId": "19273",
+    "resname": "VoiceDes.500201",
+    "status": "ok",
+    "translationId": 20037,
+    "from": "The pilot……is doing as long as you requested it. I understand.",
+    "approvalId": 21425
+  },
+  {
+    "stringId": "19275",
+    "resname": "VoiceDes.500202",
+    "status": "ok",
+    "translationId": 20039,
+    "from": "I’m nothing. It's less comfortable with sunshine……for hours and later for labs. But I should be accustomed very quickly, just as dark as I used in the past.",
+    "approvalId": 21427
+  },
+  {
+    "stringId": "19277",
+    "resname": "VoiceDes.500203",
+    "status": "ok",
+    "translationId": 20041,
+    "from": "As a rule, I was on a mission at this time. I did not think you could be seen in……without knowing why, the mood was light on the Spectrum…….",
+    "approvalId": 21429
+  },
+  {
+    "stringId": "19279",
+    "resname": "VoiceDes.500204",
+    "status": "ok",
+    "translationId": 20043,
+    "from": "I am not trapped, you sleep first. Don't worry, I am there.",
+    "approvalId": 21431
+  },
+  {
+    "stringId": "19281",
+    "resname": "VoiceDes.500205",
+    "status": "ok",
+    "translationId": 20045,
+    "from": "Do you want to look at the experimental report for eight years in……and prepare psychologically.",
+    "approvalId": 21433
+  },
+  {
+    "stringId": "19283",
+    "resname": "VoiceDes.500206",
+    "status": "ok",
+    "translationId": 20047,
+    "from": "Chat……I don't have the skills to learn. Can I teach me?",
+    "approvalId": 21435
+  },
+  {
+    "stringId": "19285",
+    "resname": "VoiceDes.500207",
+    "status": "ok",
+    "translationId": 20049,
+    "from": "Be careful, it would not have been good had I been injured.",
+    "approvalId": 21437
+  },
+  {
+    "stringId": "19287",
+    "resname": "VoiceDes.500208",
+    "status": "ok",
+    "translationId": 20051,
+    "from": "……I don't need anything, because most cannot be brought into a laboratory, owned, and just wasted, simply not.",
+    "approvalId": 21439
+  },
+  {
+    "stringId": "19291",
+    "resname": "VoiceDes.500210",
+    "status": "ok",
+    "translationId": 20053,
+    "from": "I do not know what this is, but you give you something good. Thank you.",
+    "approvalId": 21441
+  },
+  {
+    "stringId": "19293",
+    "resname": "VoiceDes.500211",
+    "status": "ok",
+    "translationId": 20055,
+    "from": "After the age of ten years, I have learned the world through books, so there may be some things that are strange and would like you to think otherwise.",
+    "approvalId": 21443
+  },
+  {
+    "stringId": "19295",
+    "resname": "VoiceDes.500212",
+    "status": "ok",
+    "translationId": 20057,
+    "from": "Hatred……is not none; I am just accumulating the savings until the day when they can really be assigned to it. This is a secret, I hope you can help me and keep it confidential.",
+    "approvalId": 21445
+  },
+  {
+    "stringId": "19297",
+    "resname": "VoiceDes.500213",
+    "status": "ok",
+    "translationId": 20059,
+    "from": "I can accept myself, just……you seem to be more satisfied, and I can accept myself.",
+    "approvalId": 21447
+  },
+  {
+    "stringId": "19299",
+    "resname": "VoiceDes.500214",
+    "status": "ok",
+    "translationId": 20061,
+    "from": "I was accustomed to being touched, to pain long ago, but when you heal my wounds, I will not dwell on……instead of you stabbing me, but the wounds healing and conscious of the signs of recovery, so……touch me even more.",
+    "approvalId": 21449
+  },
+  {
+    "stringId": "19301",
+    "resname": "VoiceDes.500215",
+    "status": "ok",
+    "translationId": 20063,
+    "from": "You already know too many secrets, so I have to be my colleague. I don't always do bad things, that is selfish, and please understand.",
+    "approvalId": 21451
+  },
+  {
+    "stringId": "19303",
+    "resname": "VoiceDes.500216",
+    "status": "ok",
+    "translationId": 20065,
+    "from": "Previously, I was not anxious to leave this cage, even if I had sunlights, flowers and freedom, but I am now a bit anxious, because I am aware that……is outside the cage.",
+    "approvalId": 21453
+  },
+  {
+    "stringId": "19305",
+    "resname": "VoiceDes.500217",
+    "status": "ok",
+    "translationId": 20067,
+    "from": "Tooth……is a bit itchy.",
+    "approvalId": 21455
+  },
+  {
+    "stringId": "19307",
+    "resname": "VoiceDes.500218",
+    "status": "ok",
+    "translationId": 20069,
+    "from": "This force is……is best able to do something useful",
+    "approvalId": 21457
+  },
+  {
+    "stringId": "19309",
+    "resname": "VoiceDes.500219",
+    "status": "ok",
+    "translationId": 20071,
+    "from": "Good work with……",
+    "approvalId": 21459
+  },
+  {
+    "stringId": "19311",
+    "resname": "VoiceDes.500220",
+    "status": "ok",
+    "translationId": 20073,
+    "from": "Received assurances of cleanliness.",
+    "approvalId": 21461
+  },
+  {
+    "stringId": "19313",
+    "resname": "VoiceDes.500221",
+    "status": "ok",
+    "translationId": 20075,
+    "from": "Bit all dead.",
+    "approvalId": 21463
+  },
+  {
+    "stringId": "19317",
+    "resname": "VoiceDes.500223",
+    "status": "ok",
+    "translationId": 20077,
+    "from": "Well, you can get another way.",
+    "approvalId": 21465
+  },
+  {
+    "stringId": "19319",
+    "resname": "VoiceDes.500224",
+    "status": "ok",
+    "translationId": 20079,
+    "from": "Hour, only on the day of my birth can I leave the room for more than an hour. But this special day is no longer a special……until today, I really realize the meaning of “birthday”. Your birthday is truly worth repeating and celebrating one year and a year again and indeed the most valuable miracle of the leader.",
+    "approvalId": 21467
+  },
+  {
+    "stringId": "19321",
+    "resname": "VoiceDes.500301",
+    "status": "ok",
+    "translationId": 20081,
+    "from": "There seems to be something special……for……",
+    "approvalId": 21469
+  },
+  {
+    "stringId": "19323",
+    "resname": "VoiceDes.500302",
+    "status": "ok",
+    "translationId": 20083,
+    "from": "Already in day? Then, either tomorrow, or the day before, day after day after day……, this is no longer important.",
+    "approvalId": 21471
+  },
+  {
+    "stringId": "19325",
+    "resname": "VoiceDes.500303",
+    "status": "ok",
+    "translationId": 20085,
+    "from": "This is our first time to meet? Each time is important, and if you can help me in number, it will not be better.",
+    "approvalId": 21473
+  },
+  {
+    "stringId": "19327",
+    "resname": "VoiceDes.500304",
+    "status": "ok",
+    "translationId": 20087,
+    "from": "It's good to think with……and it is easy for……sleeping on……",
+    "approvalId": 21475
+  },
+  {
+    "stringId": "19329",
+    "resname": "VoiceDes.500305",
+    "status": "ok",
+    "translationId": 20089,
+    "from": "What's……on the head? Don't know when to grow out, go to the lab to see it?",
+    "approvalId": 21477
+  },
+  {
+    "stringId": "19331",
+    "resname": "VoiceDes.500306",
+    "status": "ok",
+    "translationId": 20091,
+    "from": "Is……a long time out of memory, and for me, it is only tomorrow that has passed away. But after you, my idea seems to have changed……now, or it is good now.",
+    "approvalId": 21479
+  },
+  {
+    "stringId": "19333",
+    "resname": "VoiceDes.500307",
+    "status": "ok",
+    "translationId": 20093,
+    "from": "Do not fear, Offis will not hurt people and, as long as I like, it likes.",
+    "approvalId": 21481
+  },
+  {
+    "stringId": "19335",
+    "resname": "VoiceDes.500308",
+    "status": "ok",
+    "translationId": 20095,
+    "from": "What, can eat?",
+    "approvalId": 21483
+  },
+  {
+    "stringId": "19337",
+    "resname": "VoiceDes.500309",
+    "status": "ok",
+    "translationId": 20097,
+    "from": "Don't thank. Thank you.",
+    "approvalId": 21485
+  },
+  {
+    "stringId": "19339",
+    "resname": "VoiceDes.500310",
+    "status": "ok",
+    "translationId": 20099,
+    "from": "Thank you, I love, and please, you?",
+    "approvalId": 21487
+  },
+  {
+    "stringId": "19341",
+    "resname": "VoiceDes.500311",
+    "status": "ok",
+    "translationId": 20101,
+    "from": "The so-called priest is the use of various means to help people achieve a peaceful and productive profession, prayer is a means and medical research is that when the former is found to be unhelpful, I go to the latter. That is nothing more than my preference for thinking and change.",
+    "approvalId": 21489
+  },
+  {
+    "stringId": "19343",
+    "resname": "VoiceDes.500312",
+    "status": "ok",
+    "translationId": 20103,
+    "from": "I like to think, not least because it can create useful things, but also because it will make me realize that I am not just one piece of decoration in this beautiful world, not an object of the observer, not a god toy, but a “myself”.",
+    "approvalId": 21491
+  },
+  {
+    "stringId": "19345",
+    "resname": "VoiceDes.500313",
+    "status": "ok",
+    "translationId": 20105,
+    "from": "When working, I don't like being disturbed, but this is not something you can't find for my……I will finish the work on my hand as soon as I see you.",
+    "approvalId": 21493
+  },
+  {
+    "stringId": "19349",
+    "resname": "VoiceDes.500315",
+    "status": "ok",
+    "translationId": 20107,
+    "from": "I have been too indulging in academic research to the point that when I come back to God, important people have gone back to……I am not regretted, because every second of that time may save the next life, except for the future……I will tread more dear to you every minute and every sec.",
+    "approvalId": 21495
+  },
+  {
+    "stringId": "19351",
+    "resname": "VoiceDes.500316",
+    "status": "ok",
+    "translationId": 20109,
+    "from": "When I first see you, I am thinking about conducting a special study about you, a long-breaching excitement……is not just thinking about it, because you are you, not my research object, but an important person. But if there is one research, I will certainly be the best researcher.",
+    "approvalId": 21497
+  },
+  {
+    "stringId": "19353",
+    "resname": "VoiceDes.500317",
+    "status": "ok",
+    "translationId": 20111,
+    "from": "The novelty of……is fun.",
+    "approvalId": 21499
+  },
+  {
+    "stringId": "19355",
+    "resname": "VoiceDes.500318",
+    "status": "ok",
+    "translationId": 20113,
+    "from": "Never have……been so clear as to do something fun.",
+    "approvalId": 21501
+  },
+  {
+    "stringId": "19357",
+    "resname": "VoiceDes.500319",
+    "status": "ok",
+    "translationId": 20115,
+    "from": "There is no detailed documentation of……on this work, please repeat.",
+    "approvalId": 21503
+  },
+  {
+    "stringId": "19359",
+    "resname": "VoiceDes.500320",
+    "status": "ok",
+    "translationId": 20117,
+    "from": "While fighting is not liked, it is necessary to do so.",
+    "approvalId": 21505
+  },
+  {
+    "stringId": "19361",
+    "resname": "VoiceDes.500321",
+    "status": "ok",
+    "translationId": 20119,
+    "from": "In the name of the Uighty, you have a light.",
+    "approvalId": 21507
+  },
+  {
+    "stringId": "19363",
+    "resname": "VoiceDes.500322",
+    "status": "ok",
+    "translationId": 20121,
+    "from": "Just take this opportunity, sleep at……",
+    "approvalId": 21509
+  },
+  {
+    "stringId": "19365",
+    "resname": "VoiceDes.500323",
+    "status": "ok",
+    "translationId": 20123,
+    "from": "More examples of experiments have been added to thank you for your contribution to Atlas.",
+    "approvalId": 21511
+  },
+  {
+    "stringId": "19367",
+    "resname": "VoiceDes.500324",
+    "status": "ok",
+    "translationId": 20125,
+    "from": "I have always had a different sense of self-confidence in my own minds, but this time I felt a great frustration with……I don't know what to send you and what to prepare for life before you will be happy, so please you tell me directly that all your demands will happen. Yes,……Happy Birthday Lighter, Leader.",
+    "approvalId": 21513
+  },
+  {
+    "stringId": "19369",
+    "resname": "VoiceDes.500401",
+    "status": "ok",
+    "translationId": 20127,
+    "from": "Oh? I want to see that you are not enough to be my pilot.",
+    "approvalId": 21515
+  },
+  {
+    "stringId": "19371",
+    "resname": "VoiceDes.500402",
+    "status": "ok",
+    "translationId": 20129,
+    "from": "Only the poor will be busy during the day, the rich will do something that is inhumane, and naturally will happen in the evening. Yes, the poor will all I have. I like……you will not work.",
+    "approvalId": 21517
+  },
+  {
+    "stringId": "19373",
+    "resname": "VoiceDes.500403",
+    "status": "ok",
+    "translationId": 20131,
+    "from": "The glory of the Lancaster family has been built up over generations and naturally cannot be destroyed in my hands, and I will do better than anyone else, though it remains to be seen.",
+    "approvalId": 21519
+  },
+  {
+    "stringId": "19375",
+    "resname": "VoiceDes.500404",
+    "status": "ok",
+    "translationId": 20133,
+    "from": "How do you not sleep? daddon……cough, as the father has said, under-sleep is not very high, really sleep, do you want to cup milk?",
+    "approvalId": 21521
+  },
+  {
+    "stringId": "19377",
+    "resname": "VoiceDes.500405",
+    "status": "ok",
+    "translationId": 20135,
+    "from": "I do not need to ask me, the Lancaster family is known to be well known and a passer can tell many……?Black-Vampire? Defamator! This is slander and call me to a lawyer!",
+    "approvalId": 21523
+  },
+  {
+    "stringId": "19379",
+    "resname": "VoiceDes.500406",
+    "status": "ok",
+    "translationId": 20137,
+    "from": "Well there! Don't be touched, the nervous distribution on the wings is so dense that it is not a small cat dog that can be touched.",
+    "approvalId": 21525
+  },
+  {
+    "stringId": "19381",
+    "resname": "VoiceDes.500407",
+    "status": "ok",
+    "translationId": 20139,
+    "from": "What, like the decoration on my body? Look at which one of them? Parent your……you don't think much, it's just the same money and nothing of the couple.",
+    "approvalId": 21527
+  },
+  {
+    "stringId": "19383",
+    "resname": "VoiceDes.500408",
+    "status": "ok",
+    "translationId": 20141,
+    "from": "……You're beggar?",
+    "approvalId": 21529
+  },
+  {
+    "stringId": "19385",
+    "resname": "VoiceDes.500409",
+    "status": "ok",
+    "translationId": 20143,
+    "from": "Innumerable people who donate to the Lancaster home are dared to give this gift to their grandfather, but not to be allowed to be picked back by the boarder……!",
+    "approvalId": 21531
+  },
+  {
+    "stringId": "19387",
+    "resname": "VoiceDes.500410",
+    "status": "ok",
+    "translationId": 20145,
+    "from": "How do you know that I want……cough. It is not very much liked, just just useful and helpful. Thanks……Lancaster family never easy! You haven't heard anything!",
+    "approvalId": 21533
+  },
+  {
+    "stringId": "19389",
+    "resname": "VoiceDes.500411",
+    "status": "ok",
+    "translationId": 20147,
+    "from": "Did you know? The music can be remembered for the music that was heard at some special moments and then instantaneously reminiscent of the special memory……when the father left, I didn't listen for a long time, because that would only make me realize that I was alone and I would only feel painful. Well, now it seems not so sorry.",
+    "approvalId": 21535
+  },
+  {
+    "stringId": "19391",
+    "resname": "VoiceDes.500412",
+    "status": "ok",
+    "translationId": 20149,
+    "from": "Do you like a tab? Keep loved objects at this moment, escape the sanctions of “corruption” and “recession” and always accompany themselves on……is just a pity and a beautiful sample is no more than a living and perhaps most of the things are worth it is not “eternal”, so it is just thought to be.",
+    "approvalId": 21537
+  },
+  {
+    "stringId": "19393",
+    "resname": "VoiceDes.500413",
+    "status": "ok",
+    "translationId": 20151,
+    "from": "As long as I do not come to the table, I do not care about the civilian assessments of the Lancaster family that are devil. So long as I am interested in them, I can trust me, see me correctly who……I am talking about, and there should be a number of things.",
+    "approvalId": 21539
+  },
+  {
+    "stringId": "19395",
+    "resname": "VoiceDes.500414",
+    "status": "ok",
+    "translationId": 20153,
+    "from": "You have not seen you for a few days. What is worthy of your heart? Give the Lancaster home in a minute, take time and accompany me with…….",
+    "approvalId": 21541
+  },
+  {
+    "stringId": "19397",
+    "resname": "VoiceDes.500415",
+    "status": "ok",
+    "translationId": 20155,
+    "from": "I have never told anyone how lucky I got into the family home in Lancaster after the night, and how lucky……will not be the nights of quiet, shadowy nights since I now have you.",
+    "approvalId": 21543
+  },
+  {
+    "stringId": "19401",
+    "resname": "VoiceDes.500417",
+    "status": "ok",
+    "translationId": 20157,
+    "from": "Yes, that is just that. Those who wait for me to smile are only disappointed.",
+    "approvalId": 21545
+  },
+  {
+    "stringId": "19403",
+    "resname": "VoiceDes.500418",
+    "status": "ok",
+    "translationId": 20159,
+    "from": "Well, there is no need to eat the kind of malice for now.",
+    "approvalId": 21547
+  },
+  {
+    "stringId": "19405",
+    "resname": "VoiceDes.500419",
+    "status": "ok",
+    "translationId": 20161,
+    "from": "I listened incorrectly?send my grandfather to work with you?Ping Jo Toy?!!",
+    "approvalId": 21549
+  },
+  {
+    "stringId": "19407",
+    "resname": "VoiceDes.500420",
+    "status": "ok",
+    "translationId": 20163,
+    "from": "Now that you are entrusted, I will be barely able to do so.",
+    "approvalId": 21551
+  },
+  {
+    "stringId": "19409",
+    "resname": "VoiceDes.500421",
+    "status": "ok",
+    "translationId": 20165,
+    "from": "Dead Alpha!",
+    "approvalId": 21553
+  },
+  {
+    "stringId": "19411",
+    "resname": "VoiceDes.500422",
+    "status": "ok",
+    "translationId": 20167,
+    "from": "Super……don't want me to get me lost!",
+    "approvalId": 21555
+  },
+  {
+    "stringId": "19413",
+    "resname": "VoiceDes.500423",
+    "status": "ok",
+    "translationId": 20169,
+    "from": "Well, for the Lancaster family, “victory” is taken for granted.",
+    "approvalId": 21557
+  },
+  {
+    "stringId": "19415",
+    "resname": "VoiceDes.500424",
+    "status": "ok",
+    "translationId": 20171,
+    "from": "This evening, all families named in Victoria will be celebrating your birthday, which is the most basic for the Lancaster family. If you want to spend a little more time with you alone, the birthday will have to do something more. How and what? I want to stand with you individually?",
+    "approvalId": 21559
+  },
+  {
+    "stringId": "19417",
+    "resname": "VoiceDes.500501",
+    "status": "ok",
+    "translationId": 20173,
+    "from": "Leader? Interestingly, I am looking forward and you will lead me in the future!",
+    "approvalId": 21561
+  },
+  {
+    "stringId": "19419",
+    "resname": "VoiceDes.500502",
+    "status": "ok",
+    "translationId": 20175,
+    "from": "Do you want to do my experiment? Oh, stupid eggs and smiles.",
+    "approvalId": 21563
+  },
+  {
+    "stringId": "19421",
+    "resname": "VoiceDes.500503",
+    "status": "ok",
+    "translationId": 20177,
+    "from": "Some experiments can be done only at night, curiously, come with me?",
+    "approvalId": 21565
+  },
+  {
+    "stringId": "19423",
+    "resname": "VoiceDes.500504",
+    "status": "ok",
+    "translationId": 20179,
+    "from": "A question that is not understood during the day does not get the right answer because of the nightmare. Instead of annoying this creator, make a dream.",
+    "approvalId": 21567
+  },
+  {
+    "stringId": "19425",
+    "resname": "VoiceDes.500505",
+    "status": "ok",
+    "translationId": 20181,
+    "from": "Don't budge you if you have been hurt by a slicing nose without carelessness.",
+    "approvalId": 21569
+  },
+  {
+    "stringId": "19427",
+    "resname": "VoiceDes.500506",
+    "status": "ok",
+    "translationId": 20183,
+    "from": "I dare to take a hand in hand with a buddy.",
+    "approvalId": 21571
+  },
+  {
+    "stringId": "19429",
+    "resname": "VoiceDes.500507",
+    "status": "ok",
+    "translationId": 20185,
+    "from": "It looks like you are interested in me, and if you have a chance in the future, I do not intend to double your……with a good research me.",
+    "approvalId": 21573
+  },
+  {
+    "stringId": "19431",
+    "resname": "VoiceDes.500508",
+    "status": "ok",
+    "translationId": 20187,
+    "from": "Get your treasures? or get to kill my stolen item? The whole demagogue is not……and thanks for it.",
+    "approvalId": 21575
+  },
+  {
+    "stringId": "19433",
+    "resname": "VoiceDes.500509",
+    "status": "ok",
+    "translationId": 20189,
+    "from": "The taste is good, but you should know what I really want?",
+    "approvalId": 21577
+  },
+  {
+    "stringId": "19435",
+    "resname": "VoiceDes.500510",
+    "status": "ok",
+    "translationId": 20191,
+    "from": "I have never met people who know so much about my preferences. It's you, the pilot, I am increasingly interested in you.",
+    "approvalId": 21579
+  },
+  {
+    "stringId": "19437",
+    "resname": "VoiceDes.500511",
+    "status": "ok",
+    "translationId": 20193,
+    "from": "Science, one of the most interesting things in the world, can be created indefinitely and will never be deceived.",
+    "approvalId": 21581
+  },
+  {
+    "stringId": "19439",
+    "resname": "VoiceDes.500512",
+    "status": "ok",
+    "translationId": 20195,
+    "from": "This world has 'end', and the……I want to destroy that 'end'.",
+    "approvalId": 21583
+  },
+  {
+    "stringId": "19441",
+    "resname": "VoiceDes.500513",
+    "status": "ok",
+    "translationId": 20197,
+    "from": "Do you also feel sad and insane to experiment with this thing? Parent……has nothing to do and is sad to be better than the moderate. And I am sure you will love this madness sooner or later than me.",
+    "approvalId": 21585
+  },
+  {
+    "stringId": "19443",
+    "resname": "VoiceDes.500514",
+    "status": "ok",
+    "translationId": 20199,
+    "from": "Did you know, in your body, there is a mystery that you are not aware of yourself, but that may change the mystery of this boring world. I can help you understand this, as long as you give me myself, unreservedly and unreservedly.",
+    "approvalId": 21587
+  },
+  {
+    "stringId": "19445",
+    "resname": "VoiceDes.500515",
+    "status": "ok",
+    "translationId": 20201,
+    "from": "To be honest, my sniffing was lost in the lab before the day was born, but I could quickly identify……why is you so specified?",
+    "approvalId": 21589
+  },
+  {
+    "stringId": "19447",
+    "resname": "VoiceDes.500516",
+    "status": "ok",
+    "translationId": 20203,
+    "from": "You are different, and I can already imagine the next day, the moment at which we are completely antagonistic……must be interesting, not?",
+    "approvalId": 21591
+  },
+  {
+    "stringId": "19449",
+    "resname": "VoiceDes.500517",
+    "status": "ok",
+    "translationId": 20205,
+    "from": "Coming together, I have not changed much for myself.",
+    "approvalId": 21593
+  },
+  {
+    "stringId": "19451",
+    "resname": "VoiceDes.500518",
+    "status": "ok",
+    "translationId": 20207,
+    "from": "I do need such a positive change that will allow me to feel that I am moving forward, not just towards death.",
+    "approvalId": 21595
+  },
+  {
+    "stringId": "19453",
+    "resname": "VoiceDes.500519",
+    "status": "ok",
+    "translationId": 20209,
+    "from": "I need to look at what has to be done, and to go to me.",
+    "approvalId": 21597
+  },
+  {
+    "stringId": "19455",
+    "resname": "VoiceDes.500520",
+    "status": "ok",
+    "translationId": 20211,
+    "from": "Yes, try new material is not good enough.",
+    "approvalId": 21599
+  },
+  {
+    "stringId": "19457",
+    "resname": "VoiceDes.500521",
+    "status": "ok",
+    "translationId": 20213,
+    "from": "Don't be terrible!",
+    "approvalId": 21601
+  },
+  {
+    "stringId": "19459",
+    "resname": "VoiceDes.500522",
+    "status": "ok",
+    "translationId": 20215,
+    "from": "Is……limited to……",
+    "approvalId": 21603
+  },
+  {
+    "stringId": "19461",
+    "resname": "VoiceDes.500523",
+    "status": "ok",
+    "translationId": 20217,
+    "from": "Not robust.",
+    "approvalId": 21605
+  },
+  {
+    "stringId": "19463",
+    "resname": "VoiceDes.500524",
+    "status": "ok",
+    "translationId": 20219,
+    "from": "I do not have the habit of celebrating my birthday, because the birth of a human being is not so important and it is important that action be taken since then as a result of subjective dynamism, so……I prepared a bit of surprise to you, remember to make a comment, and it is not too late.",
+    "approvalId": 21607
+  },
+  {
+    "stringId": "19465",
+    "resname": "VoiceDes.500601",
+    "status": "ok",
+    "translationId": 20221,
+    "from": "Hi pilot, do you want to be a hero together?",
+    "approvalId": 21609
+  },
+  {
+    "stringId": "19467",
+    "resname": "VoiceDes.500602",
+    "status": "ok",
+    "translationId": 20223,
+    "from": "Blue Heroes must not be allowed to evade a half-heart……Uh! Don't misunderstand! This is a word! Talk! My own console word, and I want to think of a more handful of talent.",
+    "approvalId": 21611
+  },
+  {
+    "stringId": "19469",
+    "resname": "VoiceDes.500603",
+    "status": "ok",
+    "translationId": 20225,
+    "from": "While I prefer myself to be a hero rather than a hero, as a hero, as a hero gives others hope and strength, so I do not hate the job and make……better off the cosmetic.",
+    "approvalId": 21613
+  },
+  {
+    "stringId": "19471",
+    "resname": "VoiceDes.500604",
+    "status": "ok",
+    "translationId": 20227,
+    "from": "How do you not sleep yet? Sleep or don't want to sleep? No……to hear the roll together?",
+    "approvalId": 21615
+  },
+  {
+    "stringId": "19473",
+    "resname": "VoiceDes.500605",
+    "status": "ok",
+    "translationId": 20229,
+    "from": "Well there? Is it not good to hold on this side? This clothes is really hard to wear. Thanks for helping me, thanks!",
+    "approvalId": 21617
+  },
+  {
+    "stringId": "19475",
+    "resname": "VoiceDes.500606",
+    "status": "ok",
+    "translationId": 20231,
+    "from": "I am not going to chat, but I will try to do that, as you think!",
+    "approvalId": 21619
+  },
+  {
+    "stringId": "19477",
+    "resname": "VoiceDes.500607",
+    "status": "ok",
+    "translationId": 20233,
+    "from": "What? Don't fear, whatever happens, I can help me!",
+    "approvalId": 21621
+  },
+  {
+    "stringId": "19479",
+    "resname": "VoiceDes.500608",
+    "status": "ok",
+    "translationId": 20235,
+    "from": "It's fun, but security for all is the most important for me than gifts!",
+    "approvalId": 21623
+  },
+  {
+    "stringId": "19481",
+    "resname": "VoiceDes.500609",
+    "status": "ok",
+    "translationId": 20237,
+    "from": "I was unable to receive the gift in……this time, thanks and thanks to……",
+    "approvalId": 21625
+  },
+  {
+    "stringId": "19483",
+    "resname": "VoiceDes.500610",
+    "status": "ok",
+    "translationId": 20239,
+    "from": "Thank you, but if found by the broker, you may get away with……. Don't worry, I will protect you from giving my gift! Yes!",
+    "approvalId": 21627
+  },
+  {
+    "stringId": "19485",
+    "resname": "VoiceDes.500611",
+    "status": "ok",
+    "translationId": 20241,
+    "from": "The broker said I was good to deceive. Let me always be careful to guard against……only here as the pilot, and I am reassured that if you deceive, I will not do anything against me, right?",
+    "approvalId": 21629
+  },
+  {
+    "stringId": "19487",
+    "resname": "VoiceDes.500612",
+    "status": "ok",
+    "translationId": 20243,
+    "from": "Don't see me, all action guides and fitness coaches exaggerate my way! Whether muscle content, durability, or resilience, is first-class ! Just a small outsize……but my air should be enough to make this difference!",
+    "approvalId": 21631
+  },
+  {
+    "stringId": "19489",
+    "resname": "VoiceDes.500613",
+    "status": "ok",
+    "translationId": 20245,
+    "from": "While there are many strict terms for the broker contract,……is just interested in something. You should not have a relationship with……",
+    "approvalId": 21633
+  },
+  {
+    "stringId": "19491",
+    "resname": "VoiceDes.500614",
+    "status": "ok",
+    "translationId": 20247,
+    "from": "It is a bit unfortunate to see you on the side of your job because you really don't know why…….",
+    "approvalId": 21635
+  },
+  {
+    "stringId": "19493",
+    "resname": "VoiceDes.500615",
+    "status": "ok",
+    "translationId": 20249,
+    "from": "This is true in movies, more physical contact, body contact……coughing, cosmetic things seem to get into the eyes, help me with……or myself! I can't say lies!",
+    "approvalId": 21637
+  },
+  {
+    "stringId": "19495",
+    "resname": "VoiceDes.500616",
+    "status": "ok",
+    "translationId": 20251,
+    "from": "I am not going to say the arrogant words \"I want to protect you\", you are very powerful, never worse than me, but can I just think you can stand side by side with you against all dangers and difficulties……?",
+    "approvalId": 21639
+  },
+  {
+    "stringId": "19497",
+    "resname": "VoiceDes.500617",
+    "status": "ok",
+    "translationId": 20253,
+    "from": "I will use that power well.",
+    "approvalId": 21641
+  },
+  {
+    "stringId": "19499",
+    "resname": "VoiceDes.500618",
+    "status": "ok",
+    "translationId": 20255,
+    "from": "I do not want to be a hero because I want to be admired by others, but……I have been given strength and hope, a feeling that is unspeakable and I think that more people can experience that feeling.",
+    "approvalId": 21643
+  },
+  {
+    "stringId": "19501",
+    "resname": "VoiceDes.500619",
+    "status": "ok",
+    "translationId": 20257,
+    "from": "It is also good to do this occasionally as well.",
+    "approvalId": 21645
+  },
+  {
+    "stringId": "19503",
+    "resname": "VoiceDes.500620",
+    "status": "ok",
+    "translationId": 20259,
+    "from": "Wait a long time. Come fast!",
+    "approvalId": 21647
+  },
+  {
+    "stringId": "19505",
+    "resname": "VoiceDes.500621",
+    "status": "ok",
+    "translationId": 20261,
+    "from": "Feeling chest!",
+    "approvalId": 21649
+  },
+  {
+    "stringId": "19507",
+    "resname": "VoiceDes.500622",
+    "status": "ok",
+    "translationId": 20263,
+    "from": "Even so, justice……doesn't lose……!",
+    "approvalId": 21651
+  },
+  {
+    "stringId": "19509",
+    "resname": "VoiceDes.500623",
+    "status": "ok",
+    "translationId": 20265,
+    "from": "The hero should not be happy to go through……cough, and there is room for progress.",
+    "approvalId": 21653
+  },
+  {
+    "stringId": "19511",
+    "resname": "VoiceDes.500624",
+    "status": "ok",
+    "translationId": 20267,
+    "from": "Happy Birthday Leader! I do not work today and I belong to you alone, YES…………Uh! This is a crystal unfit for me! Let's eat the ovened meat! Forget all the things you have just done!",
+    "approvalId": 21655
+  },
+  {
+    "stringId": "19513",
+    "resname": "VoiceDes.500701",
+    "status": "ok",
+    "translationId": 20269,
+    "from": "Leader? The life of this grandfather is a green light. There is no need to navigate……but at sea, dominating you.",
+    "approvalId": 21657
+  },
+  {
+    "stringId": "19515",
+    "resname": "VoiceDes.500702",
+    "status": "ok",
+    "translationId": 20271,
+    "from": "(Ha'arety) this is a day when you are missing……from the world, sleep back and cage,with……",
+    "approvalId": 21659
+  },
+  {
+    "stringId": "19517",
+    "resname": "VoiceDes.500703",
+    "status": "ok",
+    "translationId": 20273,
+    "from": "Good luck, come and take you to a circle~Huh! Let's get you to the car, don't jump to me!",
+    "approvalId": 21661
+  },
+  {
+    "stringId": "19519",
+    "resname": "VoiceDes.500704",
+    "status": "ok",
+    "translationId": 20275,
+    "from": "This is troubleshooting? It's interesting to start……a moment ago to sleep, to sleep. There are opportunities in the future.",
+    "approvalId": 21663
+  },
+  {
+    "stringId": "19521",
+    "resname": "VoiceDes.500705",
+    "status": "ok",
+    "translationId": 20277,
+    "from": "Who and who let you into my room! I don't hide strange things! Dead, die and don't look to you!",
+    "approvalId": 21665
+  },
+  {
+    "stringId": "19523",
+    "resname": "VoiceDes.500706",
+    "status": "ok",
+    "translationId": 20279,
+    "from": "Stamp me? Come a word.",
+    "approvalId": 21667
+  },
+  {
+    "stringId": "19525",
+    "resname": "VoiceDes.500707",
+    "status": "ok",
+    "translationId": 20281,
+    "from": "The trampling of fabrications is not in……",
+    "approvalId": 21669
+  },
+  {
+    "stringId": "19527",
+    "resname": "VoiceDes.500708",
+    "status": "ok",
+    "translationId": 20283,
+    "from": "Just take me with this too? Look. You don't think anymore.",
+    "approvalId": 21671
+  },
+  {
+    "stringId": "19529",
+    "resname": "VoiceDes.500709",
+    "status": "ok",
+    "translationId": 20285,
+    "from": "Good taste, thank you.",
+    "approvalId": 21673
+  },
+  {
+    "stringId": "19531",
+    "resname": "VoiceDes.500710",
+    "status": "ok",
+    "translationId": 20287,
+    "from": "Still walk, not very hearted……h?Whoktail?!k not allowed to shake!",
+    "approvalId": 21675
+  },
+  {
+    "stringId": "19533",
+    "resname": "VoiceDes.500711",
+    "status": "ok",
+    "translationId": 20289,
+    "from": "Well, my grandfather is not a dog, wolf sounds to be charged!",
+    "approvalId": 21677
+  },
+  {
+    "stringId": "19535",
+    "resname": "VoiceDes.500712",
+    "status": "ok",
+    "translationId": 20291,
+    "from": "The fire left me with bad memories, but I chose fire as my own weapon……because I wanted to overcome the negative effects it brought to me, until I became fearless.",
+    "approvalId": 21679
+  },
+  {
+    "stringId": "19537",
+    "resname": "VoiceDes.500713",
+    "status": "ok",
+    "translationId": 20293,
+    "from": "Both say that a dog is a wolle! The Danne General touches my head……dress?Coming back, it looks like a little brother in the wolf crowd to give the great god……lines to dress,dressing!",
+    "approvalId": 21681
+  },
+  {
+    "stringId": "19539",
+    "resname": "VoiceDes.500714",
+    "status": "ok",
+    "translationId": 20295,
+    "from": "After such a long trip, this grandfather has approved you and later in the Wood neighbourhood, no one dare to dare you by names!",
+    "approvalId": 21683
+  },
+  {
+    "stringId": "19541",
+    "resname": "VoiceDes.500715",
+    "status": "ok",
+    "translationId": 20297,
+    "from": "Wait for enough money to get away from Z-Zone, I should also be hidden, moving into a quiet and safer neighbourhood, and you,how do you think about……calculated, you don't know anything at all! stup!",
+    "approvalId": 21685
+  },
+  {
+    "stringId": "19543",
+    "resname": "VoiceDes.500716",
+    "status": "ok",
+    "translationId": 20299,
+    "from": "I did nothing wrong with……, if you don't like it, I will converge and do it later?",
+    "approvalId": 21687
+  },
+  {
+    "stringId": "19545",
+    "resname": "VoiceDes.500717",
+    "status": "ok",
+    "translationId": 20301,
+    "from": "familiar feeling……stubborn, the memory of the dead……",
+    "approvalId": 21689
+  },
+  {
+    "stringId": "19547",
+    "resname": "VoiceDes.500718",
+    "status": "ok",
+    "translationId": 20303,
+    "from": "There have been many similar experiments, but the feeling……is irritating.",
+    "approvalId": 21691
+  },
+  {
+    "stringId": "19549",
+    "resname": "VoiceDes.500719",
+    "status": "ok",
+    "translationId": 20305,
+    "from": "This small thing is also going to go to your grandfather? Hook, see me get out in minutes!",
+    "approvalId": 21693
+  },
+  {
+    "stringId": "19551",
+    "resname": "VoiceDes.500720",
+    "status": "ok",
+    "translationId": 20307,
+    "from": "Which guys are not afraid to die? Never go and we'll cry for futility.",
+    "approvalId": 21695
+  },
+  {
+    "stringId": "19553",
+    "resname": "VoiceDes.500721",
+    "status": "ok",
+    "translationId": 20309,
+    "from": "Try this!",
+    "approvalId": 21697
+  },
+  {
+    "stringId": "19555",
+    "resname": "VoiceDes.500722",
+    "status": "ok",
+    "translationId": 20311,
+    "from": "What's laughing so I don't lost!",
+    "approvalId": 21699
+  },
+  {
+    "stringId": "19557",
+    "resname": "VoiceDes.500723",
+    "status": "ok",
+    "translationId": 20313,
+    "from": "Humph,a a small group of miniaturs, not enough to see it at all.",
+    "approvalId": 21701
+  },
+  {
+    "stringId": "19559",
+    "resname": "VoiceDes.500724",
+    "status": "ok",
+    "translationId": 20315,
+    "from": "I remember this important day of birthday, of course. Surely today, maybe you can be satisfied by my own grandfather, apart from pulling the groom.",
+    "approvalId": 21703
+  },
+  {
+    "stringId": "19561",
+    "resname": "VoiceDes.501101",
+    "status": "ok",
+    "translationId": 20317,
+    "from": "(To be planned)",
+    "approvalId": 21705
+  },
+  {
+    "stringId": "19563",
+    "resname": "VoiceDes.501102",
+    "status": "ok",
+    "translationId": 20319,
+    "from": "(To be planned)",
+    "approvalId": 21707
+  },
+  {
+    "stringId": "19565",
+    "resname": "VoiceDes.501103",
+    "status": "ok",
+    "translationId": 20321,
+    "from": "(To be planned)",
+    "approvalId": 21709
+  },
+  {
+    "stringId": "19567",
+    "resname": "VoiceDes.501104",
+    "status": "ok",
+    "translationId": 20323,
+    "from": "(To be planned)",
+    "approvalId": 21711
+  },
+  {
+    "stringId": "19569",
+    "resname": "VoiceDes.501105",
+    "status": "ok",
+    "translationId": 20325,
+    "from": "(To be planned)",
+    "approvalId": 21713
+  },
+  {
+    "stringId": "19571",
+    "resname": "VoiceDes.501106",
+    "status": "ok",
+    "translationId": 20327,
+    "from": "(To be planned)",
+    "approvalId": 21715
+  },
+  {
+    "stringId": "19573",
+    "resname": "VoiceDes.501107",
+    "status": "ok",
+    "translationId": 20329,
+    "from": "(To be planned)",
+    "approvalId": 21717
+  },
+  {
+    "stringId": "19575",
+    "resname": "VoiceDes.501108",
+    "status": "ok",
+    "translationId": 20331,
+    "from": "(To be planned)",
+    "approvalId": 21719
+  },
+  {
+    "stringId": "19577",
+    "resname": "VoiceDes.501109",
+    "status": "ok",
+    "translationId": 20333,
+    "from": "(To be planned)",
+    "approvalId": 21721
+  },
+  {
+    "stringId": "19579",
+    "resname": "VoiceDes.501110",
+    "status": "ok",
+    "translationId": 20335,
+    "from": "(To be planned)",
+    "approvalId": 21723
+  },
+  {
+    "stringId": "19581",
+    "resname": "VoiceDes.501111",
+    "status": "ok",
+    "translationId": 20337,
+    "from": "(To be planned)",
+    "approvalId": 21725
+  },
+  {
+    "stringId": "19583",
+    "resname": "VoiceDes.501112",
+    "status": "ok",
+    "translationId": 20339,
+    "from": "(To be planned)",
+    "approvalId": 21727
+  },
+  {
+    "stringId": "19585",
+    "resname": "VoiceDes.501113",
+    "status": "ok",
+    "translationId": 20341,
+    "from": "(To be planned)",
+    "approvalId": 21729
+  },
+  {
+    "stringId": "19587",
+    "resname": "VoiceDes.501114",
+    "status": "ok",
+    "translationId": 20343,
+    "from": "(To be planned)",
+    "approvalId": 21731
+  },
+  {
+    "stringId": "19589",
+    "resname": "VoiceDes.501115",
+    "status": "ok",
+    "translationId": 20345,
+    "from": "(To be planned)",
+    "approvalId": 21733
+  },
+  {
+    "stringId": "19591",
+    "resname": "VoiceDes.501116",
+    "status": "ok",
+    "translationId": 20347,
+    "from": "(To be planned)",
+    "approvalId": 21735
+  },
+  {
+    "stringId": "19593",
+    "resname": "VoiceDes.501117",
+    "status": "ok",
+    "translationId": 20349,
+    "from": "(To be planned)",
+    "approvalId": 21737
+  },
+  {
+    "stringId": "19595",
+    "resname": "VoiceDes.501118",
+    "status": "ok",
+    "translationId": 20351,
+    "from": "(To be planned)",
+    "approvalId": 21739
+  },
+  {
+    "stringId": "19597",
+    "resname": "VoiceDes.501119",
+    "status": "ok",
+    "translationId": 20353,
+    "from": "(To be planned)",
+    "approvalId": 21741
+  },
+  {
+    "stringId": "19599",
+    "resname": "VoiceDes.501120",
+    "status": "ok",
+    "translationId": 20355,
+    "from": "(To be planned)",
+    "approvalId": 21743
+  },
+  {
+    "stringId": "19601",
+    "resname": "VoiceDes.501121",
+    "status": "ok",
+    "translationId": 20357,
+    "from": "(To be planned)",
+    "approvalId": 21745
+  },
+  {
+    "stringId": "19603",
+    "resname": "VoiceDes.501122",
+    "status": "ok",
+    "translationId": 20359,
+    "from": "(To be planned)",
+    "approvalId": 21747
+  },
+  {
+    "stringId": "19605",
+    "resname": "VoiceDes.501123",
+    "status": "ok",
+    "translationId": 20361,
+    "from": "(To be planned)",
+    "approvalId": 21749
+  },
+  {
+    "stringId": "19607",
+    "resname": "VoiceDes.501124",
+    "status": "ok",
+    "translationId": 20363,
+    "from": "(To be planned)",
+    "approvalId": 21751
+  }
+]

@@ -1,0 +1,1611 @@
+{
+  "schemaVersion": 1,
+  "locale": "id",
+  "totalPhrases": 13229,
+  "batchCount": 265,
+  "batchSize": 50,
+  "batches": [
+    {
+      "batchId": "locale-batch-0001",
+      "file": "data/localization/batches/id/batch-0001.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0002",
+      "file": "data/localization/batches/id/batch-0002.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0003",
+      "file": "data/localization/batches/id/batch-0003.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0004",
+      "file": "data/localization/batches/id/batch-0004.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0005",
+      "file": "data/localization/batches/id/batch-0005.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0006",
+      "file": "data/localization/batches/id/batch-0006.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0007",
+      "file": "data/localization/batches/id/batch-0007.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0008",
+      "file": "data/localization/batches/id/batch-0008.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0009",
+      "file": "data/localization/batches/id/batch-0009.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0010",
+      "file": "data/localization/batches/id/batch-0010.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0011",
+      "file": "data/localization/batches/id/batch-0011.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0012",
+      "file": "data/localization/batches/id/batch-0012.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0013",
+      "file": "data/localization/batches/id/batch-0013.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0014",
+      "file": "data/localization/batches/id/batch-0014.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0015",
+      "file": "data/localization/batches/id/batch-0015.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0016",
+      "file": "data/localization/batches/id/batch-0016.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0017",
+      "file": "data/localization/batches/id/batch-0017.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0018",
+      "file": "data/localization/batches/id/batch-0018.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0019",
+      "file": "data/localization/batches/id/batch-0019.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0020",
+      "file": "data/localization/batches/id/batch-0020.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0021",
+      "file": "data/localization/batches/id/batch-0021.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0022",
+      "file": "data/localization/batches/id/batch-0022.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0023",
+      "file": "data/localization/batches/id/batch-0023.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0024",
+      "file": "data/localization/batches/id/batch-0024.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0025",
+      "file": "data/localization/batches/id/batch-0025.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0026",
+      "file": "data/localization/batches/id/batch-0026.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0027",
+      "file": "data/localization/batches/id/batch-0027.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0028",
+      "file": "data/localization/batches/id/batch-0028.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0029",
+      "file": "data/localization/batches/id/batch-0029.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0030",
+      "file": "data/localization/batches/id/batch-0030.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0031",
+      "file": "data/localization/batches/id/batch-0031.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0032",
+      "file": "data/localization/batches/id/batch-0032.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0033",
+      "file": "data/localization/batches/id/batch-0033.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0034",
+      "file": "data/localization/batches/id/batch-0034.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0035",
+      "file": "data/localization/batches/id/batch-0035.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0036",
+      "file": "data/localization/batches/id/batch-0036.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0037",
+      "file": "data/localization/batches/id/batch-0037.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0038",
+      "file": "data/localization/batches/id/batch-0038.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0039",
+      "file": "data/localization/batches/id/batch-0039.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0040",
+      "file": "data/localization/batches/id/batch-0040.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0041",
+      "file": "data/localization/batches/id/batch-0041.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0042",
+      "file": "data/localization/batches/id/batch-0042.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0043",
+      "file": "data/localization/batches/id/batch-0043.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0044",
+      "file": "data/localization/batches/id/batch-0044.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0045",
+      "file": "data/localization/batches/id/batch-0045.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0046",
+      "file": "data/localization/batches/id/batch-0046.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0047",
+      "file": "data/localization/batches/id/batch-0047.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0048",
+      "file": "data/localization/batches/id/batch-0048.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0049",
+      "file": "data/localization/batches/id/batch-0049.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0050",
+      "file": "data/localization/batches/id/batch-0050.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0051",
+      "file": "data/localization/batches/id/batch-0051.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0052",
+      "file": "data/localization/batches/id/batch-0052.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0053",
+      "file": "data/localization/batches/id/batch-0053.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0054",
+      "file": "data/localization/batches/id/batch-0054.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0055",
+      "file": "data/localization/batches/id/batch-0055.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0056",
+      "file": "data/localization/batches/id/batch-0056.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0057",
+      "file": "data/localization/batches/id/batch-0057.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0058",
+      "file": "data/localization/batches/id/batch-0058.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0059",
+      "file": "data/localization/batches/id/batch-0059.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0060",
+      "file": "data/localization/batches/id/batch-0060.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0061",
+      "file": "data/localization/batches/id/batch-0061.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0062",
+      "file": "data/localization/batches/id/batch-0062.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0063",
+      "file": "data/localization/batches/id/batch-0063.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0064",
+      "file": "data/localization/batches/id/batch-0064.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0065",
+      "file": "data/localization/batches/id/batch-0065.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0066",
+      "file": "data/localization/batches/id/batch-0066.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0067",
+      "file": "data/localization/batches/id/batch-0067.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0068",
+      "file": "data/localization/batches/id/batch-0068.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0069",
+      "file": "data/localization/batches/id/batch-0069.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0070",
+      "file": "data/localization/batches/id/batch-0070.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0071",
+      "file": "data/localization/batches/id/batch-0071.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0072",
+      "file": "data/localization/batches/id/batch-0072.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0073",
+      "file": "data/localization/batches/id/batch-0073.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0074",
+      "file": "data/localization/batches/id/batch-0074.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0075",
+      "file": "data/localization/batches/id/batch-0075.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0076",
+      "file": "data/localization/batches/id/batch-0076.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0077",
+      "file": "data/localization/batches/id/batch-0077.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0078",
+      "file": "data/localization/batches/id/batch-0078.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0079",
+      "file": "data/localization/batches/id/batch-0079.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0080",
+      "file": "data/localization/batches/id/batch-0080.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0081",
+      "file": "data/localization/batches/id/batch-0081.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0082",
+      "file": "data/localization/batches/id/batch-0082.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0083",
+      "file": "data/localization/batches/id/batch-0083.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0084",
+      "file": "data/localization/batches/id/batch-0084.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0085",
+      "file": "data/localization/batches/id/batch-0085.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0086",
+      "file": "data/localization/batches/id/batch-0086.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0087",
+      "file": "data/localization/batches/id/batch-0087.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0088",
+      "file": "data/localization/batches/id/batch-0088.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0089",
+      "file": "data/localization/batches/id/batch-0089.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0090",
+      "file": "data/localization/batches/id/batch-0090.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0091",
+      "file": "data/localization/batches/id/batch-0091.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0092",
+      "file": "data/localization/batches/id/batch-0092.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0093",
+      "file": "data/localization/batches/id/batch-0093.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0094",
+      "file": "data/localization/batches/id/batch-0094.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0095",
+      "file": "data/localization/batches/id/batch-0095.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0096",
+      "file": "data/localization/batches/id/batch-0096.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0097",
+      "file": "data/localization/batches/id/batch-0097.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0098",
+      "file": "data/localization/batches/id/batch-0098.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0099",
+      "file": "data/localization/batches/id/batch-0099.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0100",
+      "file": "data/localization/batches/id/batch-0100.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0101",
+      "file": "data/localization/batches/id/batch-0101.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0102",
+      "file": "data/localization/batches/id/batch-0102.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0103",
+      "file": "data/localization/batches/id/batch-0103.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0104",
+      "file": "data/localization/batches/id/batch-0104.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0105",
+      "file": "data/localization/batches/id/batch-0105.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0106",
+      "file": "data/localization/batches/id/batch-0106.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0107",
+      "file": "data/localization/batches/id/batch-0107.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0108",
+      "file": "data/localization/batches/id/batch-0108.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0109",
+      "file": "data/localization/batches/id/batch-0109.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0110",
+      "file": "data/localization/batches/id/batch-0110.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0111",
+      "file": "data/localization/batches/id/batch-0111.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0112",
+      "file": "data/localization/batches/id/batch-0112.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0113",
+      "file": "data/localization/batches/id/batch-0113.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0114",
+      "file": "data/localization/batches/id/batch-0114.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0115",
+      "file": "data/localization/batches/id/batch-0115.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0116",
+      "file": "data/localization/batches/id/batch-0116.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0117",
+      "file": "data/localization/batches/id/batch-0117.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0118",
+      "file": "data/localization/batches/id/batch-0118.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0119",
+      "file": "data/localization/batches/id/batch-0119.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0120",
+      "file": "data/localization/batches/id/batch-0120.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0121",
+      "file": "data/localization/batches/id/batch-0121.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0122",
+      "file": "data/localization/batches/id/batch-0122.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0123",
+      "file": "data/localization/batches/id/batch-0123.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0124",
+      "file": "data/localization/batches/id/batch-0124.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0125",
+      "file": "data/localization/batches/id/batch-0125.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0126",
+      "file": "data/localization/batches/id/batch-0126.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0127",
+      "file": "data/localization/batches/id/batch-0127.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0128",
+      "file": "data/localization/batches/id/batch-0128.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0129",
+      "file": "data/localization/batches/id/batch-0129.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0130",
+      "file": "data/localization/batches/id/batch-0130.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0131",
+      "file": "data/localization/batches/id/batch-0131.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0132",
+      "file": "data/localization/batches/id/batch-0132.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0133",
+      "file": "data/localization/batches/id/batch-0133.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0134",
+      "file": "data/localization/batches/id/batch-0134.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0135",
+      "file": "data/localization/batches/id/batch-0135.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0136",
+      "file": "data/localization/batches/id/batch-0136.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0137",
+      "file": "data/localization/batches/id/batch-0137.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0138",
+      "file": "data/localization/batches/id/batch-0138.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0139",
+      "file": "data/localization/batches/id/batch-0139.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0140",
+      "file": "data/localization/batches/id/batch-0140.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0141",
+      "file": "data/localization/batches/id/batch-0141.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0142",
+      "file": "data/localization/batches/id/batch-0142.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0143",
+      "file": "data/localization/batches/id/batch-0143.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0144",
+      "file": "data/localization/batches/id/batch-0144.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0145",
+      "file": "data/localization/batches/id/batch-0145.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0146",
+      "file": "data/localization/batches/id/batch-0146.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0147",
+      "file": "data/localization/batches/id/batch-0147.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0148",
+      "file": "data/localization/batches/id/batch-0148.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0149",
+      "file": "data/localization/batches/id/batch-0149.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0150",
+      "file": "data/localization/batches/id/batch-0150.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0151",
+      "file": "data/localization/batches/id/batch-0151.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0152",
+      "file": "data/localization/batches/id/batch-0152.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0153",
+      "file": "data/localization/batches/id/batch-0153.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0154",
+      "file": "data/localization/batches/id/batch-0154.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0155",
+      "file": "data/localization/batches/id/batch-0155.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0156",
+      "file": "data/localization/batches/id/batch-0156.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0157",
+      "file": "data/localization/batches/id/batch-0157.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0158",
+      "file": "data/localization/batches/id/batch-0158.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0159",
+      "file": "data/localization/batches/id/batch-0159.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0160",
+      "file": "data/localization/batches/id/batch-0160.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0161",
+      "file": "data/localization/batches/id/batch-0161.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0162",
+      "file": "data/localization/batches/id/batch-0162.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0163",
+      "file": "data/localization/batches/id/batch-0163.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0164",
+      "file": "data/localization/batches/id/batch-0164.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0165",
+      "file": "data/localization/batches/id/batch-0165.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0166",
+      "file": "data/localization/batches/id/batch-0166.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0167",
+      "file": "data/localization/batches/id/batch-0167.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0168",
+      "file": "data/localization/batches/id/batch-0168.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0169",
+      "file": "data/localization/batches/id/batch-0169.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0170",
+      "file": "data/localization/batches/id/batch-0170.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0171",
+      "file": "data/localization/batches/id/batch-0171.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0172",
+      "file": "data/localization/batches/id/batch-0172.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0173",
+      "file": "data/localization/batches/id/batch-0173.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0174",
+      "file": "data/localization/batches/id/batch-0174.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0175",
+      "file": "data/localization/batches/id/batch-0175.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0176",
+      "file": "data/localization/batches/id/batch-0176.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0177",
+      "file": "data/localization/batches/id/batch-0177.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0178",
+      "file": "data/localization/batches/id/batch-0178.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0179",
+      "file": "data/localization/batches/id/batch-0179.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0180",
+      "file": "data/localization/batches/id/batch-0180.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0181",
+      "file": "data/localization/batches/id/batch-0181.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0182",
+      "file": "data/localization/batches/id/batch-0182.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0183",
+      "file": "data/localization/batches/id/batch-0183.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0184",
+      "file": "data/localization/batches/id/batch-0184.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0185",
+      "file": "data/localization/batches/id/batch-0185.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0186",
+      "file": "data/localization/batches/id/batch-0186.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0187",
+      "file": "data/localization/batches/id/batch-0187.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0188",
+      "file": "data/localization/batches/id/batch-0188.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0189",
+      "file": "data/localization/batches/id/batch-0189.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0190",
+      "file": "data/localization/batches/id/batch-0190.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0191",
+      "file": "data/localization/batches/id/batch-0191.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0192",
+      "file": "data/localization/batches/id/batch-0192.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0193",
+      "file": "data/localization/batches/id/batch-0193.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0194",
+      "file": "data/localization/batches/id/batch-0194.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0195",
+      "file": "data/localization/batches/id/batch-0195.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0196",
+      "file": "data/localization/batches/id/batch-0196.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0197",
+      "file": "data/localization/batches/id/batch-0197.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0198",
+      "file": "data/localization/batches/id/batch-0198.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0199",
+      "file": "data/localization/batches/id/batch-0199.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0200",
+      "file": "data/localization/batches/id/batch-0200.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0201",
+      "file": "data/localization/batches/id/batch-0201.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0202",
+      "file": "data/localization/batches/id/batch-0202.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0203",
+      "file": "data/localization/batches/id/batch-0203.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0204",
+      "file": "data/localization/batches/id/batch-0204.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0205",
+      "file": "data/localization/batches/id/batch-0205.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0206",
+      "file": "data/localization/batches/id/batch-0206.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0207",
+      "file": "data/localization/batches/id/batch-0207.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0208",
+      "file": "data/localization/batches/id/batch-0208.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0209",
+      "file": "data/localization/batches/id/batch-0209.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0210",
+      "file": "data/localization/batches/id/batch-0210.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0211",
+      "file": "data/localization/batches/id/batch-0211.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0212",
+      "file": "data/localization/batches/id/batch-0212.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0213",
+      "file": "data/localization/batches/id/batch-0213.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0214",
+      "file": "data/localization/batches/id/batch-0214.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0215",
+      "file": "data/localization/batches/id/batch-0215.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0216",
+      "file": "data/localization/batches/id/batch-0216.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0217",
+      "file": "data/localization/batches/id/batch-0217.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0218",
+      "file": "data/localization/batches/id/batch-0218.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0219",
+      "file": "data/localization/batches/id/batch-0219.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0220",
+      "file": "data/localization/batches/id/batch-0220.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0221",
+      "file": "data/localization/batches/id/batch-0221.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0222",
+      "file": "data/localization/batches/id/batch-0222.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0223",
+      "file": "data/localization/batches/id/batch-0223.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0224",
+      "file": "data/localization/batches/id/batch-0224.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0225",
+      "file": "data/localization/batches/id/batch-0225.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0226",
+      "file": "data/localization/batches/id/batch-0226.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0227",
+      "file": "data/localization/batches/id/batch-0227.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0228",
+      "file": "data/localization/batches/id/batch-0228.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0229",
+      "file": "data/localization/batches/id/batch-0229.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0230",
+      "file": "data/localization/batches/id/batch-0230.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0231",
+      "file": "data/localization/batches/id/batch-0231.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0232",
+      "file": "data/localization/batches/id/batch-0232.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0233",
+      "file": "data/localization/batches/id/batch-0233.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0234",
+      "file": "data/localization/batches/id/batch-0234.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0235",
+      "file": "data/localization/batches/id/batch-0235.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0236",
+      "file": "data/localization/batches/id/batch-0236.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0237",
+      "file": "data/localization/batches/id/batch-0237.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0238",
+      "file": "data/localization/batches/id/batch-0238.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0239",
+      "file": "data/localization/batches/id/batch-0239.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0240",
+      "file": "data/localization/batches/id/batch-0240.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0241",
+      "file": "data/localization/batches/id/batch-0241.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0242",
+      "file": "data/localization/batches/id/batch-0242.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0243",
+      "file": "data/localization/batches/id/batch-0243.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0244",
+      "file": "data/localization/batches/id/batch-0244.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0245",
+      "file": "data/localization/batches/id/batch-0245.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0246",
+      "file": "data/localization/batches/id/batch-0246.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0247",
+      "file": "data/localization/batches/id/batch-0247.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0248",
+      "file": "data/localization/batches/id/batch-0248.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0249",
+      "file": "data/localization/batches/id/batch-0249.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0250",
+      "file": "data/localization/batches/id/batch-0250.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0251",
+      "file": "data/localization/batches/id/batch-0251.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0252",
+      "file": "data/localization/batches/id/batch-0252.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0253",
+      "file": "data/localization/batches/id/batch-0253.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0254",
+      "file": "data/localization/batches/id/batch-0254.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0255",
+      "file": "data/localization/batches/id/batch-0255.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0256",
+      "file": "data/localization/batches/id/batch-0256.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0257",
+      "file": "data/localization/batches/id/batch-0257.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0258",
+      "file": "data/localization/batches/id/batch-0258.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0259",
+      "file": "data/localization/batches/id/batch-0259.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0260",
+      "file": "data/localization/batches/id/batch-0260.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0261",
+      "file": "data/localization/batches/id/batch-0261.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0262",
+      "file": "data/localization/batches/id/batch-0262.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0263",
+      "file": "data/localization/batches/id/batch-0263.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0264",
+      "file": "data/localization/batches/id/batch-0264.json",
+      "phraseCount": 50,
+      "status": "pending-translation"
+    },
+    {
+      "batchId": "locale-batch-0265",
+      "file": "data/localization/batches/id/batch-0265.json",
+      "phraseCount": 29,
+      "status": "pending-translation"
+    }
+  ],
+  "categories": {
+    "UI": 4532,
+    "skills": 1032,
+    "characters": 866,
+    "equipment": 720,
+    "buffs": 14,
+    "drops": 6,
+    "story": 389,
+    "system": 471,
+    "other": 5199
+  },
+  "createdAt": "2026-12-10T09:20:34.422Z"
+}

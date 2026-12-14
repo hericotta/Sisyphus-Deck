@@ -1,0 +1,326 @@
+[
+  {
+    "stringId": "6621",
+    "resname": "PlayEventLine.500412",
+    "status": "ok",
+    "source": "MVP？本·少·爷当然是MVP！……咳，你、你的指挥也还凑合。",
+    "translationId": 7759,
+    "from": "MVP?Bin grandfather is of course MVP!……Cough. You, your commands are also mixed.",
+    "approvalId": 9147
+  },
+  {
+    "stringId": "6623",
+    "resname": "PlayEventLine.500413",
+    "status": "ok",
+    "source": "{0} 级？哼，本少爷的天赋本来就在这里，别得意忘形了。",
+    "translationId": 7761,
+    "from": "{0} ? Humph, my grandfather's talents are here and don't forget them.",
+    "approvalId": 9149
+  },
+  {
+    "stringId": "6625",
+    "resname": "PlayEventLine.500414",
+    "status": "ok",
+    "source": "又变强了……咳，看在你辛苦培养的份上，准你夸本少爷一句。",
+    "translationId": 7763,
+    "from": "Again……cough. Look at your painstaking copy and let you exaggerate your grandfather.",
+    "approvalId": 9151
+  },
+  {
+    "stringId": "6627",
+    "resname": "PlayEventLine.500415",
+    "status": "ok",
+    "source": "哦？这身衣服……倒也配得上本少爷。别、别盯着看了！",
+    "translationId": 7765,
+    "from": "Oh? This clothes……is also worthy of your grandfather. Don't see it!",
+    "approvalId": 9153
+  },
+  {
+    "stringId": "6629",
+    "resname": "PlayEventLine.500416",
+    "status": "ok",
+    "source": "你、你从哪翻出来的！……那种事，本少爷才不在乎。哼。",
+    "translationId": 7767,
+    "from": "You, where you flip out! Something like……doesn't care about it! Humph.",
+    "approvalId": 9155
+  },
+  {
+    "stringId": "6631",
+    "resname": "PlayEventLine.500511",
+    "status": "ok",
+    "source": "{0}？呵，这也值得庆祝？……不过你的指挥，倒还算有点意思~",
+    "translationId": 7769,
+    "from": "{0}? Oh, it is also worth celebrating?……but your command, it is a little meaning!",
+    "approvalId": 9157
+  },
+  {
+    "stringId": "6633",
+    "resname": "PlayEventLine.500512",
+    "status": "ok",
+    "source": "MVP？这种头衔，难道还会落到别人头上么？",
+    "translationId": 7771,
+    "from": "MVP?This title will fall to someone else?",
+    "approvalId": 9159
+  },
+  {
+    "stringId": "6635",
+    "resname": "PlayEventLine.500513",
+    "status": "ok",
+    "source": "{0} 级？呵，进步得还真慢……下次给我找点有趣的对手。",
+    "translationId": 7773,
+    "from": "{0} ? Oh, progress is really slower than……next time I find an interesting opponent.",
+    "approvalId": 9161
+  },
+  {
+    "stringId": "6637",
+    "resname": "PlayEventLine.500514",
+    "status": "ok",
+    "source": "升级而已。……想听我说谢谢？笨蛋，做梦去吧~",
+    "translationId": 7775,
+    "from": "Upgraded and upgraded.……would like to hear me thank you? cloud, make a dream!",
+    "approvalId": 9163
+  },
+  {
+    "stringId": "6639",
+    "resname": "PlayEventLine.500515",
+    "status": "ok",
+    "source": "换衣服？领航者的品味……嗯，比我预想的，稍微强那么一点~",
+    "translationId": 7777,
+    "from": "Transform clothes? The pilot's funny……Hmm, a little bit better than I think!",
+    "approvalId": 9165
+  },
+  {
+    "stringId": "6641",
+    "resname": "PlayEventLine.500516",
+    "status": "ok",
+    "source": "偷看别人的过去？呵，真是个恶劣的爱好……跟我挺像的。",
+    "translationId": 7779,
+    "from": "Look at someone else's past? Oh, it's a bad hobby……like me.",
+    "approvalId": 9167
+  },
+  {
+    "stringId": "6643",
+    "resname": "PlayEventLine.500611",
+    "status": "ok",
+    "source": "邪恶已被肃清——呃、这是台词！{0} 能赢，是我们一起努力的结果！",
+    "translationId": 7781,
+    "from": "Evil has been purged — Oh, this is the word!{0} wins, the result of our work together!",
+    "approvalId": 9169
+  },
+  {
+    "stringId": "6645",
+    "resname": "PlayEventLine.500612",
+    "status": "ok",
+    "source": "MVP……咳，英雄不该骄傲。不过，和你并肩作战，真的很痛快！",
+    "translationId": 7783,
+    "from": "MVP……Cough. Hero should not be proud. But fighting with you side by side is really painful!",
+    "approvalId": 9171
+  },
+  {
+    "stringId": "6647",
+    "resname": "PlayEventLine.500613",
+    "status": "ok",
+    "source": "{0} 级！离真正的英雄又近了一步，领航者，接下来也一起加油吧！",
+    "translationId": 7785,
+    "from": "Lv. {0} ! Get closer to the real heroes, pilots, and go back again!",
+    "approvalId": 9173
+  },
+  {
+    "stringId": "6649",
+    "resname": "PlayEventLine.500614",
+    "status": "ok",
+    "source": "变强了！……咳，要是被经纪人知道，又要让我去拍新戏了。",
+    "translationId": 7787,
+    "from": "Be strong!……cough, if the broker knows, then let's take a new drama.",
+    "approvalId": 9175
+  },
+  {
+    "stringId": "6651",
+    "resname": "PlayEventLine.500615",
+    "status": "ok",
+    "source": "新战服！电蓝英雄，帅气登场——呃，别、别笑！这是台词！",
+    "translationId": 7789,
+    "from": "New war! Electric Blue Heroes are on the front — Oh, don't smile! This is the word!",
+    "approvalId": 9177
+  },
+  {
+    "stringId": "6653",
+    "resname": "PlayEventLine.500616",
+    "status": "ok",
+    "source": "那段过去被你看到了啊……别告诉经纪人，好吗？拜托了！",
+    "translationId": 7791,
+    "from": "That section was seen by you in the past at……not to tell the broker, right? Baito!",
+    "approvalId": 9179
+  },
+  {
+    "stringId": "6655",
+    "resname": "PlayEventLine.500711",
+    "status": "ok",
+    "source": "{0} 搞定！哼，本大爷出马，还有什么摆不平的~",
+    "translationId": 7793,
+    "from": "{0} made it! Humph, my grandfather, something unparallel!",
+    "approvalId": 9181
+  },
+  {
+    "stringId": "6657",
+    "resname": "PlayEventLine.500712",
+    "status": "ok",
+    "source": "MVP？那还用说！……喂，干嘛笑得那么开心，又不是你拿的。",
+    "translationId": 7795,
+    "from": "MVP?That's it!……feed, smiled, and not you!",
+    "approvalId": 9183
+  },
+  {
+    "stringId": "6659",
+    "resname": "PlayEventLine.500713",
+    "status": "ok",
+    "source": "{0} 级了！啧，变强这种事，本大爷可从来不嫌多。",
+    "translationId": 7797,
+    "from": "{0} is level! Tell this thing and never have a great grandfather.",
+    "approvalId": 9185
+  },
+  {
+    "stringId": "6661",
+    "resname": "PlayEventLine.500714",
+    "status": "ok",
+    "source": "升到 {0} 级……喂，别用那种看小狗的眼神看我！是狼！",
+    "translationId": 7799,
+    "from": "Feed up to level {0}……and don't look at me with the eyes of the little dog! Woll!",
+    "approvalId": 9187
+  },
+  {
+    "stringId": "6663",
+    "resname": "PlayEventLine.500715",
+    "status": "ok",
+    "source": "哈？这衣服……还、还行吧。本大爷穿什么都帅，你知道就好。",
+    "translationId": 7801,
+    "from": "Ha?This clothes with……is still on the way. You know it is good for all of us to have.",
+    "approvalId": 9189
+  },
+  {
+    "stringId": "6665",
+    "resname": "PlayEventLine.500716",
+    "status": "ok",
+    "source": "你、你看了那个？！……啧，不许告诉我哥，听到没有，笨蛋！",
+    "translationId": 7803,
+    "from": "You, you see that?!……tk, don't tell my brother, hear noy, stupid!",
+    "approvalId": 9191
+  },
+  {
+    "stringId": "6667",
+    "resname": "PlayEventLine.501011",
+    "status": "ok",
+    "source": "{0} 落幕！掌声在哪里？……哈哈，开个玩笑，有你看着就够了。",
+    "translationId": 7805,
+    "from": "{0} is uncurbed! Where is the appliance?……Haha, start a joke and see it enough.",
+    "approvalId": 9193
+  },
+  {
+    "stringId": "6669",
+    "resname": "PlayEventLine.501012",
+    "status": "ok",
+    "source": "MVP？本Joker的独角戏，观众可只有你一位哦。",
+    "translationId": 7807,
+    "from": "MVP?This Joker's Licorcard, only one of you.",
+    "approvalId": 9195
+  },
+  {
+    "stringId": "6673",
+    "resname": "PlayEventLine.501014",
+    "status": "ok",
+    "source": "升级啦~下一场演出，就由领航者来定剧本吧。",
+    "translationId": 7809,
+    "from": "Update! Next show will be made by the pilot.",
+    "approvalId": 9197
+  },
+  {
+    "stringId": "6675",
+    "resname": "PlayEventLine.501015",
+    "status": "ok",
+    "source": "新戏服！今晚演什么好呢……就演「为你换装的小丑」吧？",
+    "translationId": 7811,
+    "from": "New costum! How good will……play for you today?",
+    "approvalId": 9199
+  },
+  {
+    "stringId": "6677",
+    "resname": "PlayEventLine.501016",
+    "status": "ok",
+    "source": "被你看到幕后了啊……那可是不对外开放的场次。替我保密哦？",
+    "translationId": 7813,
+    "from": "You see the scenes behind……when you don't have open events. Secret for me?",
+    "approvalId": 9201
+  },
+  {
+    "stringId": "6679",
+    "resname": "PlayEventLine.501017",
+    "status": "ok",
+    "source": "突破？这可不是谢幕，是第二幕的开场~请继续看下去吧。",
+    "translationId": 7815,
+    "from": "The breakthrough? This is not the seal, but the second beginning! Please continue to see it.",
+    "approvalId": 9203
+  },
+  {
+    "stringId": "6681",
+    "resname": "PlayEventLine.501018",
+    "status": "ok",
+    "source": "又一次突破……观众越来越期待了吧？哈哈，可别中途离场哦。",
+    "translationId": 7817,
+    "from": "Another breakout to……spectators is increasingly looking for? Haha, not to leave the game.",
+    "approvalId": 9205
+  },
+  {
+    "stringId": "6683",
+    "resname": "PlayEventLine.501111",
+    "status": "ok",
+    "source": "我、我是MVP？……真的吗？能帮上您，帮上您的忙，太好了……",
+    "translationId": 7819,
+    "from": "I'm Mme, I'm MVP?……Really? Help you, help you with your busy and are too good for……",
+    "approvalId": 9207
+  },
+  {
+    "stringId": "6685",
+    "resname": "PlayEventLine.501112",
+    "status": "ok",
+    "source": "{0}，大家都平安回来了……我去给大家，做点甜点吧！",
+    "translationId": 7821,
+    "from": "{0}, all of us returned to……I went to you and made a sweet!",
+    "approvalId": 9209
+  },
+  {
+    "stringId": "6691",
+    "resname": "PlayEventLine.501115",
+    "status": "ok",
+    "source": "这、这么好看的衣服，真的可以给我穿吗？……谢谢您，好幸福……",
+    "translationId": 7823,
+    "from": "Then, so good clothes, can I really wear me?……Thank you, Happy……",
+    "approvalId": 9211
+  },
+  {
+    "stringId": "6693",
+    "resname": "PlayEventLine.501116",
+    "status": "ok",
+    "source": "那段过去……您都看到了吗？对、对不起，让您看到这么狼狈的我……",
+    "translationId": 7825,
+    "from": "That segment of the last……you have seen? Yes, sorry, and let you see this coalous me……",
+    "approvalId": 9213
+  },
+  {
+    "stringId": "6695",
+    "resname": "PlayEventLine.501117",
+    "status": "ok",
+    "source": "突、突破成功了……我也能，变得更有用一点了吗？",
+    "translationId": 7827,
+    "from": "Can I make a breakthrough, just over……a breakup?",
+    "approvalId": 9215
+  },
+  {
+    "stringId": "6697",
+    "resname": "PlayEventLine.501118",
+    "status": "ok",
+    "source": "又突破了……这样，就能一直，一直留在您身边了吧？",
+    "translationId": 7829,
+    "from": "Break out of……, and stay with you forever?",
+    "approvalId": 9217
+  }
+]

@@ -1,0 +1,244 @@
+[
+  {
+    "stringId": "7791",
+    "resname": "StarDes_4001002",
+    "status": "ok",
+    "source": "向身前180度发射5枚散射飞镖，攻击距离5码，对范围内目标造成100%攻击力的伤害，并产生伤害增加20%的BUFF，持续6秒，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8919",
+    "translationId": 8919,
+    "from": "Shoot five scatter bodyguards at 180th degrees and at a distance of 5 codes, causing 100% attack damage to targets within range and causing damage to BUF with a 20% increase in damage lasting 6 seconds, skill CDs 20 seconds",
+    "approvalId": 10307
+  },
+  {
+    "stringId": "7793",
+    "resname": "StarDes_4001004",
+    "status": "ok",
+    "source": "向身前180度发射5枚散射飞镖，攻击距离5码，对范围内目标造成100%攻击力的伤害，并产生伤害增加30%的BUFF，同时击中目标下降50%的防御，持续6秒，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8921",
+    "translationId": 8921,
+    "from": "Launch five scatter bodyguards at 180° AD to cause damage to 100% attack on target within range and to increase damage by 30% BUF while hitting the target by 50% defence,6 second,SkillCD20s",
+    "approvalId": 10309
+  },
+  {
+    "stringId": "7795",
+    "resname": "StarDes_4002002",
+    "status": "ok",
+    "source": "在地面放置航向盘，半径5码，持续10秒，放置时对敌人造成130%攻击力的伤害，圆盘内我方攻击力上升基础攻击力的30%，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8923",
+    "translationId": 8923,
+    "from": "Places a tray disk, 5 radius and 10 seconds lasts for 10 seconds, inflicts 130% damage on the enemy, 30% higher base attack on the disc and 20s skill CDs for 20 seconds",
+    "approvalId": 10311
+  },
+  {
+    "stringId": "7797",
+    "resname": "StarDes_4002004",
+    "status": "ok",
+    "source": "在地面放置航向盘，半径5码，持续10秒，放置时对敌人造成130%攻击力的伤害，圆盘内我方攻击力上升基础攻击力的30%，同时提高电系伤害20%，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8925",
+    "translationId": 8925,
+    "from": "Places a tray disk, 5 radius and 10 seconds lasts for 10 seconds, inflicts 130% damage on the enemy, 30% higher basic attack on the disc and 20% damage on the electric system and 20 seconds skills CDs",
+    "approvalId": 10313
+  },
+  {
+    "stringId": "7799",
+    "resname": "StarDes_4003002",
+    "status": "ok",
+    "source": "放出治疗无人机，对范围内的我方同伴进行治疗，持续10秒，每2秒回复80%攻击力的血量，并在无人机上场时为身边同伴加200%基础攻击力的盾，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8927",
+    "translationId": 8927,
+    "from": "Release to treat drones, treat our partners in range for 10 seconds, return 80% of the blood to attack every 2 seconds, and shield up to 200% basic attack force on the drone when it is on the airport, and CD 20s for 20 seconds",
+    "approvalId": 10315
+  },
+  {
+    "stringId": "7803",
+    "resname": "StarDes_4005002",
+    "status": "ok",
+    "source": "托出茶盘，对3名己方同伴（包括自己）进行450%攻击力的治疗，解除己方同伴定身、沉默、冻结、中毒效果，技能CD30秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8931",
+    "translationId": 8931,
+    "from": "Tea deck that treats three of his peers (including themselves) for 450 per cent attack and removes their companions' homicide, silence, freezing, poisoning, skill CDs 30 seconds",
+    "approvalId": 10319
+  },
+  {
+    "stringId": "7805",
+    "resname": "StarDes_4005004",
+    "status": "ok",
+    "source": "托出茶盘，对3名己方同伴（包括自己）进行500%攻击力的治疗，解除己方同伴定身、沉默、冻结、中毒效果，并附加1个治疗BUFF，持续10秒，每秒进行40%攻击力的治疗，技能CD30秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8933",
+    "translationId": 8933,
+    "from": "Trait a tray that treats three of his peers (including themselves) with 500 per cent offensive capability, decontamination, silence, freezing, poisoning, and an additional healing BUF for 10 seconds and 40 per cent offensive in each section; skill CDs 30 seconds",
+    "approvalId": 10321
+  },
+  {
+    "stringId": "7807",
+    "resname": "StarDes_5001002",
+    "status": "ok",
+    "source": "召唤半径7.5码的法阵，持续3.5秒，攻击范围内敌人4次，每次造成70%攻击力的伤害，并施加禁锢效果，此时零不能移动，该技能可被打断。同时零背后出现4个赤晶能量，对法阵内随机敌人进行4下攻击，每下造成70%攻击力的伤害",
+    "note": "expectedCurrent not matched exactly; using latest translation 8935",
+    "translationId": 8935,
+    "from": "Summon a French position of 7.5radius and lasts 3.5seconds, 4 times in the range, causing 70per cent damage to an enemy in the range of the attack, and inflicting a containment effect at which time zero can not be moved. This skill can be interrupted. At the back of zero, 4 times attacks on random enemies within the position take place each 70per cent of the damage",
+    "approvalId": 10323
+  },
+  {
+    "stringId": "7809",
+    "resname": "StarDes_5001004",
+    "status": "ok",
+    "source": "召唤半径7.5码的法阵，持续3.5秒，攻击范围内敌人4次，每次造成70%攻击力的伤害，并施加禁锢效果，此时零不能移动，该技能可被打断。同时零背后出现4个赤晶能量，对法阵内随机敌人进行4下攻击，每下对敌人造成150%攻击力的伤害，击中敌人后爆炸，对范围5码内敌人造成相当于150%攻击力的伤害",
+    "note": "expectedCurrent not matched exactly; using latest translation 8937",
+    "translationId": 8937,
+    "from": "A French array of 7.5 degrees on a radius that lasts for 3.5 seconds, causes 70 per cent damage to an enemy in the range of attacks and inflicts a containment effect at which point zero cannot be moved and this skill can be interrupted. At the same time, four crystallization forces are present behind zero and four attacks on random enemies in the position of FF, each causing 150% damage to the enemy, exploding after hitting the enemy, inflicting damage equal to 150% attack force in the 5 deck range",
+    "approvalId": 10325
+  },
+  {
+    "stringId": "7811",
+    "resname": "StarDes_5002002",
+    "status": "ok",
+    "source": "进入蓄力状态，持续3秒，期间免疫控制, 不可被打断。抬手向下拍地，引发半径为7码的范围伤害，伤害=600%的基础攻击力+蓄力期间承受攻击伤害的20%，拍击同时，棘骨抬头咆哮持续1秒， 同时降低身边7码范围内目标的攻击力20%，持续5秒，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8939",
+    "translationId": 8939,
+    "from": "Injection into the recharge state, lasting 3 seconds, duration of immune control, and cannot be interrupted. Beauty downwards, causes damage of 7 code radius and damage = 600% of base attack power + 20% of damage sustained by the attack during the force and shoot at the same time throttle lasts for 1 second and reduces attack strength of 20 % and duration of 5 seconds and skill CD 20 seconds",
+    "approvalId": 10327
+  },
+  {
+    "stringId": "7813",
+    "resname": "StarDes_5002004",
+    "status": "ok",
+    "source": "进入蓄力状态，持续3.5秒，期间免疫控制, 不可被打断。抬手向下拍地，引发半径为7码的范围伤害，伤害=600%的基础攻击力+蓄力期间承受攻击伤害的30%，拍击同时，棘骨抬头咆哮持续1秒， 同时降低身边7码范围内目标的攻击力20%，持续5秒，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8941",
+    "translationId": 8941,
+    "from": "Entering the power state, lasting 3.5 seconds, and immune control during the duration cannot be interrupted. Lewings downwards, cause radius 7-bit damage, damage =600% of base offensive power + 30% of damage sustained during the life of the force of the attack and shoot at the same time as the thorny skulling lasts for a second and reduces the attack power of 20% within the 7-deck range, duration of 5 seconds, skill CD 20 seconds",
+    "approvalId": 10329
+  },
+  {
+    "stringId": "7817",
+    "resname": "StarDes_5004004",
+    "status": "ok",
+    "source": "全屏敌人动作减缓，移动速度变为0.1，技能吟唱时间变为过去的10倍，持续5秒，期间我方可继续攻击\n小技能的爆炸范围增加到5，伤害增加1倍，沉默敌人的概率变为40%。当小技能击中敌人后西维林头上会增加1个火焰，最多3个，每个使大招时间增加2秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8945",
+    "translationId": 8945,
+    "from": "The full screen enemy moves slow, moving at a speed of 0.1, the skill bars turn to 10 times the past and lasts for 5 seconds, while we can continue to attack\nsmall skill blast range increases to 5, damage increases by one times and silence enemies becomes 40 percent. When small skills hit the enemy, the flame increases by 1 flame and a maximum 3 stroke, each time increasing the time of recruitment by 2 seconds",
+    "approvalId": 10333
+  },
+  {
+    "stringId": "7819",
+    "resname": "StarDes_5005002",
+    "status": "ok",
+    "source": "选择目标点，对目标点和玩家中间的路径上的敌人连续发出3次攻击，每次造成200%攻击力的伤害，并驱散敌人的增益效果，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8947",
+    "translationId": 8947,
+    "from": "Select a target point, send three consecutive attacks to enemies on the path between the target point and the player, causing 200% attack damage each time and dispersing the enemy's multiplier effect for 20 seconds",
+    "approvalId": 10335
+  },
+  {
+    "stringId": "7821",
+    "resname": "StarDes_5005004",
+    "status": "ok",
+    "source": "选择目标点，对目标点和玩家中间的路径上的敌人连续发出3次攻击，分别造成200%、400%、600%攻击力的伤害，并驱散敌人的增益效果，技能CD20秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 8949",
+    "translationId": 8949,
+    "from": "Select a target point and send three consecutive attacks to enemies on the path between the target point and the player, causing 200%, 400%, and 600% damage and dispersing the enemy's multiplier effect for 20s",
+    "approvalId": 10337
+  },
+  {
+    "stringId": "1863",
+    "resname": "DesServal_Ultimate_1 ",
+    "status": "ok",
+    "source": "向身前180度发射5枚散射飞镖，攻击距离5码，对范围内目标造成100%攻击力的伤害，并产生伤害增加20%的BUFF，持续6秒",
+    "note": "expectedCurrent not matched exactly; using latest translation 3177",
+    "translationId": 3177,
+    "from": "Shoot five scatter bodyguards at 180th degrees and at a distance of 5 codes, causing damage to 100% attack on targets within range and causing damage to BUF with a 20% increase in damage lasting 6 seconds",
+    "approvalId": 4565
+  },
+  {
+    "stringId": "15525",
+    "resname": "UI.SDeck.Desc.Crab",
+    "status": "ok",
+    "source": "终结者，生命 1000；普攻每 2 秒 200 伤害；每 12 秒「硫磺天火」烧周围 3×3 的船员，可能眩晕。开局 45 秒后才能派。",
+    "note": "expectedCurrent not matched exactly; using latest translation 16409",
+    "translationId": 16409,
+    "from": "Terminator, HP 1000;Plug every 2 seconds to 200; creep up around 3 x 3 x 3 per 12 seconds for every 12 seconds \"Sulphur flames\" and may be stunted. It will only be sent after 45 seconds.",
+    "approvalId": 17797
+  },
+  {
+    "stringId": "15527",
+    "resname": "UI.SDeck.Desc.Cutterfish",
+    "status": "ok",
+    "source": "快速接近、骚扰：生命 150，离船员 2 格就停下远程攻击；全程匀速（1.5 秒 1 格）。",
+    "translationId": 16411,
+    "from": "Rapid access, harassment：HP 150, pauses a remote attack away from the crew; full absorption speed (1.5 seconds to 1 character).",
+    "approvalId": 17799
+  },
+  {
+    "stringId": "15533",
+    "resname": "UI.SDeck.Desc.Fireman",
+    "status": "ok",
+    "source": "体型巨大、走得很慢，重锤每 3 秒砸 200。第一次掉到半血时，把背上的垃圾桶怪扔到前方 3 格。只能走传送门，开局 90 秒后才能派。",
+    "note": "expectedCurrent not matched exactly; using latest translation 16417",
+    "translationId": 16417,
+    "from": "The body is large, slowly walking and hammering every 3 seconds. When dropped to half blood for the first time, throw the trash on the back into the front 3. You can only walk away from the portal and start it for 90 seconds.",
+    "approvalId": 17805
+  },
+  {
+    "stringId": "15535",
+    "resname": "UI.SDeck.Desc.Flamethrower",
+    "status": "ok",
+    "source": "戴头盔的喷火兵：生命 200。离船员 3 格就停下，每 0.3 秒喷火烧前方 3 格内的全部船员（每次 10）。",
+    "translationId": 16419,
+    "from": "Spray with helmets：HP 200. Stop away from the crew, slicing all crews in 3 cells every 0.3 seconds (each).",
+    "approvalId": 17807
+  },
+  {
+    "stringId": "15539",
+    "resname": "UI.SDeck.Desc.Igna",
+    "status": "ok",
+    "source": "任意一行有敌人就每 1.5 秒发 2 发追踪魔法子弹（每发 10），自动锁定最近的敌人、能打到别的行；目标死了就改打离子弹最近的敌人。骇影喵会按一半反弹。",
+    "note": "expectedCurrent not matched exactly; using latest translation 16423",
+    "translationId": 16423,
+    "from": "Each row of enemies tracks magic bullets every 1.5 seconds (every 10) and automatically locks the nearest enemy; the target kills and changes the nearest enemy. The horror Momo pulls half of the round.",
+    "approvalId": 17811
+  },
+  {
+    "stringId": "15547",
+    "resname": "UI.SDeck.Desc.Liufeng",
+    "status": "ok",
+    "source": "船上最硬的高墙（生命 600）。跳跃、突刺类的怪越不过他：暗男爵突刺被挡下，狗鱼飞扑落在他面前、不再跳。小被动「火拳」：每 2 秒给贴脸的敌人一拳 20。",
+    "note": "expectedCurrent not matched exactly; using latest translation 16429",
+    "translationId": 16429,
+    "from": "The hardest high wall on the ship (health 600). Leaps, spikes more than his：Dark Baron has been stopped and the dog fish landed in front of him and does not jump any longer. The lightweight \"flashbox\"：gives an enemy in his face every 2 seconds.",
+    "approvalId": 17817
+  },
+  {
+    "stringId": "15555",
+    "resname": "UI.SDeck.Desc.Opray4",
+    "status": "ok",
+    "source": "每 {0} 秒对面前 3×3（前方 3 格 × 本行和上下各一行）内所有敌人造成 {1} 伤害并减速 {2}%，持续 {3} 秒；面前没有敌人就不出手。",
+    "translationId": 16437,
+    "from": "Every {0} seconds deals {1} damage and decelerates {2}% for {3} seconds; no enemy can get in hand without an enemy.",
+    "approvalId": 17825
+  },
+  {
+    "stringId": "15557",
+    "resname": "UI.SDeck.Desc.Piece",
+    "status": "validation-failed:DIGIT_MISSING src=10,9,55,110,1,5 tgt=10,55,9,110,5",
+    "source": "不攻击。放下 10 秒后开始，每 9 秒产出 55 舰能（终极时刻每次 110）。开局第 1 分钟里卡牌冷却只要 5 秒。"
+  },
+  {
+    "stringId": "15573",
+    "resname": "UI.SDeck.Desc.Serval",
+    "status": "ok",
+    "source": "放下 8 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 1.5 格内所有敌人各 600，然后现身变成普通近战。",
+    "note": "expectedCurrent not matched exactly; using latest translation 16453",
+    "translationId": 16453,
+    "from": "Drop down 8 seconds to sleep (semi-transparent, unstopped, unchecked, infinite). The first enemy to enter this block triggers sprints：around 1.5 spaces for all enemies in the field, and then turns into normal melee wars.",
+    "approvalId": 17841
+  },
+  {
+    "stringId": "15581",
+    "resname": "UI.SDeck.Desc.Trashcan",
+    "status": "ok",
+    "source": "火焰人扔出来的小怪：走到船员面前 2 秒后爆炸，3×3 船员各 60；被打死也会原地爆炸。",
+    "translationId": 16459,
+    "from": "：of the firefighters dropped out of the flames exploded, 3 x 3 crew members in 2 seconds; they also explode in their place of origin.",
+    "approvalId": 17847
+  }
+]
