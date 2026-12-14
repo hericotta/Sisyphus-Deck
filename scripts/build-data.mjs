@@ -621,6 +621,7 @@ function main() {
   const stageRows = tableData.Stage || [];
   const voiceRows = tableData.Voice || [];
   const crewTopicRows = tableData.CrewTopic || [];
+  const hobbyLevelRows = tableData.HobbyLevel || [];
   const crewLineRows = tableData.CrewLine || [];
   const crewReplyRows = tableData.CrewReply || [];
   const avgRows = tableData.AvgConfig || [];
@@ -1049,6 +1050,16 @@ function main() {
           skillRate2Mil: level.SkillRate2Mil ?? null
         }))
       }));
+    // Story chapters unlock with affinity levels (HobbyLevel.Archive). The
+    // first chapter has no HobbyLevel row; Cstory itself is the full text.
+    const chapterRows = hobbyLevelRows
+      .filter((row) => row.HeroID === hero.ID && row.Archive && zhMap.has(row.Archive))
+      .sort((a, b) => a.Level - b.Level);
+    const storyChapters = chapterRows.map((row) => ({
+      level: row.Level,
+      title: localized(row.ArchiveTitle, zhMap, viMap, enMap),
+      text: localized(row.Archive, zhMap, viMap, enMap)
+    }));
     const voices = voiceRows
       .filter((row) => row.HeroID === hero.ID)
       .map((row) => ({
@@ -1064,6 +1075,7 @@ function main() {
       name,
       description,
       story,
+      storyChapters,
       baseinfo,
       cv,
       cvPinyin: cvLatin,
@@ -1469,6 +1481,15 @@ function main() {
   console.log('Building stages...');
   const enemyById = new Map(enemies.map((enemy) => [String(enemy.id), enemy]));
   const chapterById = new Map(chapterRows.map((chapter) => [chapter.ID, chapter]));
+  // ChapterSheet.Comment is literal Chinese; resolve it to the translated
+  // StageChapterName (same text) or, failing that, the chapter number.
+  const stageChapterRows = tableData.StageChapter || [];
+  function chapterLabel(chapter) {
+    const byName = stageChapterRows.find((row) => zhMap.get(row.StageChapterName) === chapter.Comment);
+    const row = byName || stageChapterRows.find((r) => r.ID === chapter.ID);
+    const key = byName ? row.StageChapterName : row?.StageChapterNumber;
+    return key ? localized(key, zhMap, viMap, enMap) : null;
+  }
   const stages = stageRows.map((stage) => {
     const previewIds = Array.isArray(stage.MonsterPreview) ? stage.MonsterPreview : [];
     const monsters = previewIds.map((previewId) => {
@@ -1501,7 +1522,7 @@ function main() {
       description: localized(stage.StageDescription, zhMap, viMap, enMap),
       stageIndex: stage.StageIndex || stage.Comment || null,
       comment: stage.Comment || null,
-      chapter: chapter ? { id: chapter.ID, label: chapter.Comment || null, cg: chapter.ChapterCG ?? null } : stage.Chapter ? { id: stage.Chapter, label: null, cg: null } : null,
+      chapter: chapter ? { id: chapter.ID, label: chapter.Comment || null, name: chapterLabel(chapter), cg: chapter.ChapterCG ?? null } : stage.Chapter ? { id: stage.Chapter, label: null, cg: null } : null,
       stageType: stage.StageType ?? null,
       stageHard: stage.StageHard ?? null,
       commentLevel: stage.CommentLevel ?? null,
@@ -1767,10 +1788,18 @@ function main() {
     const text = [doc.title, doc.subtitle, doc.text, doc.aliases].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
     searchDocs.push({ ...doc, text: text.slice(0, 4000) });
   }
+  // Short display excerpt per locale, so results never show the raw index text.
+  function snip(value) {
+    if (!value) return null;
+    const cut = (s) => (typeof s === 'string' && s.trim() ? s.replace(/\s+/g, ' ').trim().slice(0, 220) : null);
+    const out = { zh: cut(value.zh), vi: cut(value.vi), en: cut(value.en) };
+    return out.zh || out.vi || out.en ? out : null;
+  }
   for (const hero of characters) {
     pushDoc({
       key: `character:${hero.id}`,
       type: 'character',
+      snippet: snip(hero.description),
       path: hero.path,
       title: hero.name.zh || `Hero #${hero.id}`,
       titleVi: hero.name.vi,
@@ -1784,6 +1813,7 @@ function main() {
     pushDoc({
       key: `tidemark:${tidemark.id}`,
       type: 'tidemark',
+      snippet: snip(tidemark.description),
       path: tidemark.path,
       title: tidemark.name.zh || `Tidemark #${tidemark.id}`,
       titleVi: tidemark.name.vi,
@@ -1806,6 +1836,7 @@ function main() {
   for (const skill of skills) {    pushDoc({
       key: `skill:${skill.id}`,
       type: 'skill',
+      snippet: snip(skill.description),
       path: skill.path,
       title: skill.name.zh || `Skill #${skill.id}`,
       titleVi: skill.name.vi,
@@ -1831,6 +1862,7 @@ function main() {
     pushDoc({
       key: `item:${item.key}`,
       type: 'item',
+      snippet: snip(item.description),
       path: item.path,
       title: item.name.zh || `Item #${item.id}`,
       titleVi: item.name.vi,
@@ -1855,6 +1887,7 @@ function main() {
     pushDoc({
       key: `enemy:${enemy.id}`,
       type: 'enemy',
+      snippet: snip(enemy.description),
       path: enemy.path,
       title: enemy.name.zh || `Monster #${enemy.id}`,
       titleVi: enemy.name.vi,
@@ -1868,6 +1901,7 @@ function main() {
     pushDoc({
       key: `buff:${buff.id}`,
       type: 'buff',
+      snippet: snip(buff.description),
       path: buff.path,
       title: buff.name.zh || `Buff #${buff.id}`,
       titleVi: buff.name.vi,
@@ -1892,6 +1926,7 @@ function main() {
     pushDoc({
       key: `recipe:${recipe.kind}:${recipe.id}`,
       type: 'recipe',
+      snippet: snip(recipe.description),
       path: recipe.path,
       title: recipe.name.zh || `${recipe.kind} #${recipe.id}`,
       titleVi: recipe.name.vi,
@@ -1904,6 +1939,7 @@ function main() {
     pushDoc({
       key: `story:${story.kind}:${story.id}`,
       type: 'story',
+      snippet: snip({ zh: story.text, vi: story.textValue?.vi, en: story.textValue?.en }),
       path: story.path,
       title: story.title,
       titleVi: story.titleValue?.vi,

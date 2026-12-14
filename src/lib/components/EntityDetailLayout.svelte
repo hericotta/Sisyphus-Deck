@@ -127,17 +127,9 @@
   </div>
 
   {#if aside}
-    <details class="min-w-0 lg:contents">
-      <summary
-        class="mb-2 flex cursor-pointer items-center gap-1.5 text-xs font-medium text-foam-500 lg:hidden"
-      >
-        <Icon name="database" size={12} />
-        {t(locale, 'detail.sourceManifest')}
-      </summary>
-      <div class="space-y-3 lg:block">
-        <aside class="detail-aside">{@render aside()}</aside>
-      </div>
-    </details>
+    <aside class="detail-aside min-w-0 space-y-3 lg:sticky lg:top-[calc(var(--topbar-height-lg)+4rem)] lg:max-h-[calc(100vh-var(--topbar-height-lg)-5rem)] lg:self-start lg:overflow-y-auto">
+      {@render aside()}
+    </aside>
   {/if}
 </div>
 

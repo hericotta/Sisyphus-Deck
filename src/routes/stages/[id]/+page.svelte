@@ -30,7 +30,7 @@
 >
   {#snippet chips()}
     <span class="chip chip-gold">{stage.stageIndex ?? '—'}</span>
-    {#if stage.chapter?.label}<span class="chip">{stage.chapter.label}</span>{/if}
+    {#if stage.chapter?.name}<span class="chip">{display(stage.chapter.name, locale).text}</span>{/if}
   {/snippet}
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">

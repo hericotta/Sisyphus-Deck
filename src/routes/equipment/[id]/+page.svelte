@@ -55,11 +55,11 @@
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each effects as effect}
           <div class="rounded-lg border border-ink-700/70 bg-ink-950/40 p-3">
-            <p class="mb-1 text-[10px] font-semibold text-gold-300">
+            <p class="mb-1 text-2xs font-semibold text-gold-300">
               {t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}
             </p>
             {#each effect.items as item}
-              <p class="text-[11px] leading-5 text-ink-400">{item.label}: <span class="text-ink-100">{item.value}</span></p>
+              <p class="text-xs leading-5 text-ink-400">{item.label}: <span class="text-ink-100">{item.value}</span></p>
             {/each}
           </div>
         {/each}
@@ -71,7 +71,7 @@
 
   <section class="mt-5">
     <h2 class="section-title mb-2">{t(locale, 'equipment.parts')}</h2>
-    <div class="flex gap-2 overflow-x-auto pb-1" role="listbox" aria-label={t(locale, 'equipment.parts')}>
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')}>
       {#each setPieces as piece}
         {@const pieceName = displayName(piece, locale)}
         <button
@@ -79,15 +79,15 @@
           role="option"
           aria-selected={piece.id === selectedId}
           data-equip-part={piece.id}
-          class="flex min-h-11 min-w-[112px] shrink-0 items-center gap-1.5 rounded-lg border p-2 text-left transition {piece.id === selectedId
+          class="flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg border p-2 text-left transition {piece.id === selectedId
             ? 'border-ember-400 bg-ember-500/10'
             : 'border-ink-700/70 bg-ink-950/40 hover:border-ink-500'}"
           onclick={() => select(piece)}
         >
           <EntityPlaceholder category="equipment" compact className="h-7 w-7 shrink-0" />
-          <span class="min-w-0">
-          <span class="block text-[9px] text-ink-500">{equipmentPositionLabel(locale, piece.position)}</span>
-          <span class="mt-0.5 block truncate text-[11px] text-ink-200">{pieceName.text ?? t(locale, 'equipment.title')}</span>
+          <span class="min-w-0 flex-1">
+          <span class="block text-2xs text-ink-500">{equipmentPositionLabel(locale, piece.position)}</span>
+          <span class="mt-0.5 block truncate text-xs text-ink-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
           <RarityStars levels={[piece.rare]} />
           </span>
         </button>
@@ -97,7 +97,7 @@
     <div class="mt-3 rounded-lg border border-ink-700/70 bg-ink-950/40 p-3" data-equip-selected>
       <EntityPlaceholder category="equipment" className="mb-2 h-16 w-16" />
       <div class="flex flex-wrap items-center gap-2">
-        <h3 class="min-w-0 break-words text-[13px] font-medium text-ink-100">{name.text ?? t(locale, 'equipment.title')}</h3>
+        <h3 class="min-w-0 break-words text-sm font-medium text-ink-100">{name.text ?? t(locale, 'equipment.title')}</h3>
         <RarityStars levels={[selected.rare]} />
       </div>
       <div class="mt-2 flex flex-wrap gap-1.5">
@@ -106,7 +106,7 @@
         <span class="chip">{t(locale, 'equipment.maxLevel')}: {selected.maxLevel ?? '—'}</span>
         <span class="chip chip-jade">{rarityLabel(selected.rare)}</span>
       </div>
-      <a class="link mt-2 inline-block text-[11px]" href={selected.path}>{t(locale, 'common.details')}</a>
+      <a class="link mt-2 inline-block text-xs" href={selected.path}>{t(locale, 'common.details')}</a>
     </div>
   </section>
 </section>
