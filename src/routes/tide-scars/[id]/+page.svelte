@@ -80,6 +80,7 @@
   subtitle={`ID ${card.id}`}
   {locale}
   {tabs}
+  split
 >
   {#snippet media()}
     <SplashArt
@@ -88,7 +89,7 @@
       title={name.text ?? ''}
       {locale}
       rarity={card.rareLevel}
-      className="aspect-[4/3] w-full sm:aspect-[16/10]"
+      className="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[4/3]"
       fit="contain"
       showBadge={false}
       loading="eager"

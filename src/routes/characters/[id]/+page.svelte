@@ -61,6 +61,7 @@
   subtitle={`ID ${character.id}`}
   {locale}
   {tabs}
+  split
 >
   {#snippet media()}
     <SplashArt
@@ -69,7 +70,7 @@
       title={name.text ?? ''}
       {locale}
       rarity={character.rareLevel}
-      className="aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[21/9]"
+      className="aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[4/3]"
       fit="contain"
       showBadge={false}
       loading="eager"
@@ -77,12 +78,7 @@
     />
   {/snippet}
 
-  {#snippet chips()}
-    {#if name.fallback}<span class="chip chip-missing">{t(locale, 'common.original')}</span>{/if}
-    <span class="chip chip-ember">{rarityLabel(character.rareLevel)}</span>
-  {/snippet}
-
-  <section class="detail-section panel p-4 sm:p-5">
+  {#snippet heroBody()}
     <p class="max-w-3xl text-sm leading-5 text-foam-300">
       {#if description.text}
         {description.text}
@@ -91,13 +87,19 @@
         <span class="text-foam-500">{t(locale, 'common.noData')}</span>
       {/if}
     </p>
-    <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
-      <div><dt class="text-foam-500">{t(locale, 'characters.birthday')}</dt><dd class="mt-0.5 text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
-      <div><dt class="text-foam-500">{t(locale, 'characters.cv')}</dt><dd class="mt-0.5 text-foam-200">{cvText}</dd></div>
-      <div><dt class="text-foam-500">{t(locale, 'characters.power')}</dt><dd class="mt-0.5 text-foam-200">{character.power ?? '—'}</dd></div>
-      <div><dt class="text-foam-500">{t(locale, 'characters.subcards')}</dt><dd class="mt-0.5 text-foam-200">{character.subcards.length}</dd></div>
+    <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-hull-600/60 bg-hull-600/40 text-xs sm:grid-cols-4 lg:grid-cols-2">
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.birthday')}</dt><dd class="mt-0.5 text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.cv')}</dt><dd class="mt-0.5 text-foam-200">{cvText}</dd></div>
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.power')}</dt><dd class="mt-0.5 text-foam-200">{character.power ?? '—'}</dd></div>
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.subcards')}</dt><dd class="mt-0.5 text-foam-200">{character.subcards.length}</dd></div>
     </dl>
-  </section>
+  {/snippet}
+
+
+  {#snippet chips()}
+    {#if name.fallback}<span class="chip chip-missing">{t(locale, 'common.original')}</span>{/if}
+    <span class="chip chip-ember">{rarityLabel(character.rareLevel)}</span>
+  {/snippet}
 
   <section id="skills" class="detail-section">
     <div class="mb-2 flex items-center justify-between gap-2">

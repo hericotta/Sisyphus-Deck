@@ -132,7 +132,7 @@
           <path d="M10 10c2 2 3.5 3.5 6 3.5S20 12 22 10" fill="none" stroke="#e8bc68" stroke-width="2" stroke-linecap="round" />
           <defs>
             <linearGradient id="bridgeCrestTide" x1="0" x2="1">
-              <stop stop-color="#ff6b83" />
+              <stop stop-color="#ff5a74" />
               <stop offset="1" stop-color="#c41d3b" />
             </linearGradient>
           </defs>

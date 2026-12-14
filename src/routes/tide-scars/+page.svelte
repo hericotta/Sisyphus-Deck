@@ -64,7 +64,7 @@
 </FilterBar>
 
 {#if data.items.length}
-  <EntityGrid>
+  <EntityGrid columns="roster" density="compact">
     {#each data.items as card (card.id)}
       {@const name = display(card.name, locale)}
       {@const description = display(card.description, locale)}
@@ -76,6 +76,7 @@
         imageSrc={card.assets?.subStaticSrc ?? card.assets?.subAnimatedSrc ?? null}
         imageAlt={name.text ?? ''}
         category="tidemark"
+        variant="roster"
         rarity={card.rareLevel}
         badge={rarityLabel(card.rareLevel)}
         secondaryLabel={secondary?.text ?? ''}

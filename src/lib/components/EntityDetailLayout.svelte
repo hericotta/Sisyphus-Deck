@@ -21,6 +21,8 @@
     actions,
     tabs = [],
     aside,
+    split = false,
+    heroBody,
     children
   }: {
     archetype: 'dossier' | 'collectible' | 'ledger' | 'document';
@@ -36,6 +38,10 @@
     actions?: Snippet;
     tabs?: Tab[];
     aside?: Snippet;
+    /** Two-column hero from lg: art on the left, identity and summary on the right. */
+    split?: boolean;
+    /** Extra hero content (summary, key stats) shown under the chips. */
+    heroBody?: Snippet;
     children: Snippet;
   } = $props();
 
@@ -52,23 +58,36 @@
   <span class="truncate text-foam-300">{title}</span>
 </nav>
 
-<header class="detail-hero zr-enter" data-archetype={archetype}>
+<header
+  class="detail-hero zr-enter {split && media ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]' : ''}"
+  data-archetype={archetype}
+>
   {#if media}
-    <div class="border-b border-hull-600/50 bg-gradient-to-br from-crimson-500/10 via-hull-900 to-hull-900 p-3 sm:p-5">
+    <div
+      class="border-b border-hull-600/50 bg-gradient-to-br from-crimson-500/10 via-hull-900 to-hull-900 p-3 sm:p-5 {split
+        ? 'lg:border-b-0 lg:border-r'
+        : ''}"
+    >
       {@render media()}
     </div>
   {/if}
-  <div class="relative p-4 sm:p-5">
+  <div class="relative p-4 sm:p-5 {split && media ? 'lg:flex lg:flex-col lg:justify-center lg:p-8' : ''}">
     {#if eyebrow}
       <p class="kicker">{eyebrow}</p>
     {/if}
     <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-      <h1 class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl" translate="no">{title}</h1>
+      <h1
+        class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {split ? 'lg:text-3xl' : ''}"
+        translate="no"
+      >{title}</h1>
       {#if subtitle}<span class="font-mono text-2xs uppercase tracking-wider text-foam-500">{subtitle}</span>{/if}
       {#if actions}<span class="ml-auto shrink-0">{@render actions()}</span>{/if}
     </div>
     {#if chips}
       <div class="mt-2 flex flex-wrap items-center gap-1.5">{@render chips()}</div>
+    {/if}
+    {#if heroBody}
+      <div class="mt-4">{@render heroBody()}</div>
     {/if}
   </div>
 </header>

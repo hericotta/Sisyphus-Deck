@@ -1,28 +1,32 @@
-@import '@fontsource/archivo-black/400.css';
+@import '@fontsource-variable/noto-sans/wght.css';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Noto Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Archivo Black', 'Noto Sans', system-ui, sans-serif;
+  /* Official site: display 'ZR Noto Black' (a Noto Sans Black cut), body Noto Sans.
+     Self-hosted Noto Sans Variable carries the full Vietnamese subset, so diacritics
+     never fall back to another face. */
+  --font-sans: 'Noto Sans Variable', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'ZR Noto Black', 'Noto Sans Variable', 'Noto Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
   --font-cjk-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', var(--font-sans);
   --font-cjk-jp: 'Noto Sans JP', var(--font-sans);
 
-  /* Hull — backgrounds, from deepest sea to raised panel */
-  --color-hull-950: #05090c;
-  --color-hull-900: #0a1116;
-  --color-hull-850: #0e171d;
-  --color-hull-800: #122029;
-  --color-hull-700: #1a2c36;
-  --color-hull-600: #263d48;
-  --color-hull-500: #36535f;
+  /* Hull — surfaces. 950 = official --zr-bg-dark, 850/800/700 = zr surface steps
+     (800 = official --zr-bg-primary). 600/500 are derived hairlines. */
+  --color-hull-950: #0d0f14;
+  --color-hull-900: #121318;
+  --color-hull-850: #17181c;
+  --color-hull-800: #1b1b1d;
+  --color-hull-700: #232328;
+  --color-hull-600: #33333a;
+  --color-hull-500: #4a4950;
 
-  /* Foam — text and hairlines */
-  --color-foam-100: #eef4ef;
-  --color-foam-200: #d3e0d9;
-  --color-foam-300: #aab9b2;
-  --color-foam-400: #8fa29a;
-  --color-foam-500: #7b9088;
+  /* Foam — warm text ramp. 100 = official --zr-text-light, 400 = --zr-text-muted. */
+  --color-foam-100: #f6ece3;
+  --color-foam-200: #e6ddd4;
+  --color-foam-300: #cbc3bb;
+  --color-foam-400: #a9a6a2;
+  --color-foam-500: #8d8a86;
 
   /* Tides — jade navigation / verified */
   --color-tide-500: #3f8f7b;
@@ -32,7 +36,8 @@
   /* Crimson — brand, actions, danger (official ZeroERA red) */
   --color-crimson-500: #c41d3b;
   --color-crimson-400: #e2334f;
-  --color-crimson-300: #ff6b83;
+  --color-crimson-300: #ff5a74; /* verified official value (see docs/ui-ux/reference-analysis.md) */
+  --color-crimson-700: #8f142b;
 
   /* Brass — rarity, ornament, headings */
   --color-brass-500: #c9a86a;
@@ -40,7 +45,9 @@
   --color-brass-300: #f0dcb4;
 
   /* Sonar / plum — info and resonance */
-  --color-sonar-500: #5b8fb9;
+  --color-sonar-500: #6b76c4; /* lifted from the official navy family (#262b60 / #131b50) */
+  --color-navy-900: #131b50;
+  --color-navy-800: #262b60;
   --color-plum-500: #9b8ac4;
 
   /* Semantic aliases used by new components */
@@ -71,7 +78,7 @@
   --color-ink-300: var(--color-foam-300);
   --color-ink-200: var(--color-foam-200);
   --color-ink-100: var(--color-foam-100);
-  --color-ember-600: #9c1730;
+  --color-ember-600: #8f142b;
   --color-ember-500: var(--color-crimson-500);
   --color-ember-400: var(--color-crimson-400);
   --color-ember-300: var(--color-crimson-300);
@@ -133,9 +140,9 @@
 @theme static {
   /* Rarity ramp (1–6); always paired with a number or stars.
      Emitted even though only dynamic inline styles reference them. */
-  --color-rarity-1: #8fa29a;
+  --color-rarity-1: #a9a6a2;
   --color-rarity-2: #5fb39c;
-  --color-rarity-3: #5b8fb9;
+  --color-rarity-3: #6b8fd6;
   --color-rarity-4: #9b8ac4;
   --color-rarity-5: #c9a86a;
   --color-rarity-6: #e2334f;
@@ -188,9 +195,9 @@
     overflow-x: hidden;
     overflow-x: clip;
     background:
-      radial-gradient(1100px 640px at 88% -8%, rgb(196 29 59 / 0.16), transparent 60%),
-      radial-gradient(900px 560px at -8% 20%, rgb(63 143 123 / 0.12), transparent 62%),
-      linear-gradient(180deg, var(--color-hull-950) 0%, #070d11 70%, #05090c 100%);
+      radial-gradient(1100px 640px at 88% -8%, rgb(196 29 59 / 0.14), transparent 60%),
+      radial-gradient(900px 560px at -8% 20%, rgb(19 27 80 / 0.35), transparent 62%),
+      linear-gradient(180deg, var(--color-hull-950) 0%, #0b0c10 70%, #09090c 100%);
     background-attachment: fixed;
     color: var(--color-text);
   }
@@ -220,8 +227,8 @@
   h1,
   .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-weight: 900;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
@@ -270,7 +277,7 @@
     --domain-accent: var(--color-crimson-400);
   }
   [data-domain='voyage'] {
-    --domain-accent: var(--color-tide-400);
+    --domain-accent: var(--color-crimson-300);
   }
   [data-domain='comms'] {
     --domain-accent: var(--color-brass-400);
@@ -296,6 +303,8 @@
     }
 
     .menu-tile:hover,
+    .roster-card:hover,
+    .roster-card:hover .roster-card-media img,
     .zr-card:hover .zr-card-media img {
       transform: none;
     }
@@ -455,7 +464,7 @@
 
   .section-title::before {
     content: '';
-    @apply block h-3.5 w-1 rounded-full bg-tide-500;
+    @apply block h-3.5 w-1 rounded-full bg-crimson-500;
   }
 
   .empty-state {
@@ -545,13 +554,13 @@
 
   /* Game menu tile */
   .menu-tile {
-    @apply relative flex min-h-[7.5rem] flex-col justify-start overflow-hidden border border-hull-600/70 bg-hull-800/70 p-4 transition-[transform,border-color,background-color] duration-[var(--duration-base)] ease-[var(--ease-quart)] hover:-translate-y-0.5 hover:border-tide-500/60 hover:bg-hull-700/80;
+    @apply relative flex min-h-[7.5rem] flex-col justify-start overflow-hidden border border-hull-600/70 bg-hull-800/70 p-4 transition-[transform,border-color,background-color] duration-[var(--duration-base)] ease-[var(--ease-quart)] hover:-translate-y-0.5 hover:border-crimson-500/60 hover:bg-hull-700/80;
     border-radius: var(--radius-card);
   }
 
   .menu-tile::after {
     content: '';
-    @apply absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-tide-500/60 to-transparent opacity-0 transition-opacity;
+    @apply absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-crimson-500/70 to-transparent opacity-0 transition-opacity;
   }
 
   .menu-tile:hover::after {
@@ -562,6 +571,45 @@
   .card-frame {
     border-radius: var(--radius-card);
     @apply relative overflow-hidden border border-hull-600/70 bg-hull-800/70;
+  }
+
+  /* Roster tile (character / Tidemark lists): dense 3:4 art card whose foot is
+     tinted by rarity, after the media-first catalog grids of game databases. */
+  .roster-card {
+    --rarity: var(--color-hull-500);
+    @apply relative flex min-w-0 flex-col overflow-hidden border border-hull-600/70 bg-hull-850 transition-[transform,border-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-quart)] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-crimson-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-hull-950;
+    border-radius: 0 0.75rem 0 0.75rem;
+    box-shadow: inset 0 -2px 0 var(--rarity);
+  }
+
+  .roster-card:hover {
+    border-color: color-mix(in oklab, var(--rarity) 60%, transparent);
+    box-shadow: inset 0 -2px 0 var(--rarity), 0 10px 26px rgb(0 0 0 / 0.4);
+  }
+
+  .roster-card-media {
+    @apply relative block aspect-[3/4] overflow-hidden;
+    background:
+      radial-gradient(120% 70% at 50% 100%, color-mix(in oklab, var(--rarity) 34%, transparent), transparent 70%),
+      var(--color-hull-950);
+  }
+
+  .roster-card-media img {
+    transition: transform 350ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .roster-card:hover .roster-card-media img {
+    transform: scale(1.04);
+  }
+
+  .roster-card-rarity {
+    @apply absolute left-1.5 top-1.5 rounded-sm bg-hull-950/80 px-1 font-mono text-[10px] leading-4;
+    color: var(--rarity);
+  }
+
+  .roster-card-foot {
+    @apply block px-2 pb-2 pt-1.5;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--rarity) 14%, var(--color-hull-850)), var(--color-hull-850));
   }
 
   .card-gem {
@@ -639,8 +687,8 @@
 /* Decorative chart grid for heroes only; CSS, no assets */
 .chart-grid {
   background-image:
-    linear-gradient(rgb(143 162 154 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(143 162 154 / 0.08) 1px, transparent 1px);
+    linear-gradient(rgb(169 166 162 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(169 166 162 / 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse at 60% 0%, black 0%, transparent 72%);
   mask-image: radial-gradient(ellipse at 60% 0%, black 0%, transparent 72%);
@@ -651,7 +699,7 @@
   content: '';
   position: absolute;
   inset: -40%;
-  background: repeating-radial-gradient(circle at 78% 30%, transparent 0 46px, rgb(63 143 123 / 0.1) 46px 47px);
+  background: repeating-radial-gradient(circle at 78% 30%, transparent 0 46px, rgb(246 236 227 / 0.05) 46px 47px);
   -webkit-mask-image: radial-gradient(circle at 78% 30%, black 0%, transparent 62%);
   mask-image: radial-gradient(circle at 78% 30%, black 0%, transparent 62%);
   pointer-events: none;

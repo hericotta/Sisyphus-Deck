@@ -80,7 +80,7 @@
 <ActiveFilterChips filters={activeFilters} clearHref="/characters" clearLabel={t(locale, 'common.reset')} {locale} />
 
 {#if data.items.length}
-  <EntityGrid>
+  <EntityGrid columns="roster" density="compact">
     {#each data.items as character (character.id)}
       {@const name = displayName(character, locale)}
       {@const description = display(character.description, locale)}
@@ -92,7 +92,7 @@
         imageSrc={character.assets?.staticSrc ?? character.assets?.animatedSrc ?? null}
         imageAlt={name.text ?? ''}
         category="character"
-        variant="portrait"
+        variant="roster"
         rarity={character.rareLevel}
         secondaryLabel={secondary?.text ?? ''}
         lang={secondary?.lang}
