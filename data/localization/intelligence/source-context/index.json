@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 6828,
+  "keyCount": 6991,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -27279,6 +27279,21 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.towers[0].stages[4].enemies[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[26].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[3].units[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[5].units[3].name"
       }
     ],
     "Monstername.2002": [
@@ -27551,6 +27566,21 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.towers[0].stages[4].enemies[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[27].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[4].units[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[5].units[6].name"
       }
     ],
     "Monstername.2008": [
@@ -27583,6 +27613,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.towers[0].stages[9].enemies[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[25].name"
       }
     ],
     "Monstername.2009": [
@@ -27625,6 +27660,16 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.towers[0].stages[9].enemies[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[35].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[3].units[6].name"
       }
     ],
     "Monstername.2010": [
@@ -27667,6 +27712,16 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.towers[0].stages[8].enemies[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[15].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[4].units[6].name"
       }
     ],
     "Monstername.2011": [
@@ -27674,6 +27729,11 @@
         "file": "enemies",
         "category": "enemies",
         "trail": "[52].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[8].name"
       }
     ],
     "Monstername.2014": [
@@ -60181,6 +60241,783 @@
         "trail": "[374].textValue"
       }
     ],
+    "UI.SDeck.Brief.Armorman": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[12].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Axe": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[19].brief"
+      }
+    ],
+    "UI.SDeck.Brief.BDark": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[25].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Crab": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[26].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Cutterfish": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[21].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Dogfish": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[16].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Fang": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[24].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Fireman": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[37].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Flamethrower": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[6].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Gangster": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[27].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Igna": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[31].brief"
+      }
+    ],
+    "UI.SDeck.Brief.KPW3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[1].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Laimont": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[7].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Liufeng": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[9].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Mercenary": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[3].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Octopus": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[17].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Opray": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[28].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Piece": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[0].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Rabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[15].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Ricochet": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[23].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Sacador": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[10].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Scientist": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[11].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Scorpion": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[34].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Serval": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[2].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Severin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[14].brief"
+      }
+    ],
+    "UI.SDeck.Brief.WraithKit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[22].brief"
+      }
+    ],
+    "UI.SDeck.Brief.Zero": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[5].brief"
+      }
+    ],
+    "UI.SDeck.Cmd.Acid": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[17].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Aegis": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[10].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Bulwark": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[4].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Carapace": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[18].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Chain": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[22].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Cleanse": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[28].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Decoy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[19].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Deploy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[21].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Emp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[15].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Freeze": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[13].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Frenzy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[5].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Funds": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[14].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Guard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[23].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Haste": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[26].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Hasten": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[27].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Inspire": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[24].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Mark": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[25].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Medkit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[12].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Pulse": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[7].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Radar": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[20].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Rally": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[1].name"
+      }
+    ],
+    "UI.SDeck.Cmd.RedMoon": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[9].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Reinforce": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[6].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Repair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[2].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Salvo": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[0].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Smoke": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[16].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Stasis": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[3].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Strike": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[11].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Surge": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[29].name"
+      }
+    ],
+    "UI.SDeck.Cmd.Warp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[8].name"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Acid": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[17].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Aegis": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[10].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Bulwark": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[4].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Carapace": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[18].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Chain": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[22].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Cleanse": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[28].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Decoy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[19].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Deploy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[21].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Emp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[15].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Freeze": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[13].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Frenzy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[5].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Funds": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[14].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Guard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[23].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Haste": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[26].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Hasten": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[27].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Inspire": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[24].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Mark": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[25].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Medkit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[12].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Pulse": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[7].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Radar": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[20].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Rally": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[1].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.RedMoon": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[9].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Reinforce": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[6].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Repair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[2].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Salvo": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[0].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Smoke": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[16].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Stasis": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[3].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Strike": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[11].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Surge": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[29].description"
+      }
+    ],
+    "UI.SDeck.CmdDesc.Warp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.commanders[8].description"
+      }
+    ],
+    "UI.SDeck.CmdSideAtk": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.atk.commandTitle"
+      }
+    ],
+    "UI.SDeck.CmdSideDef": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.def.commandTitle"
+      }
+    ],
+    "UI.SDeck.CmdTier1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.tiers[0].name"
+      }
+    ],
+    "UI.SDeck.CmdTier1Sub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.tiers[0].sub"
+      }
+    ],
+    "UI.SDeck.CmdTier2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.tiers[1].name"
+      }
+    ],
+    "UI.SDeck.CmdTier2Sub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.tiers[1].sub"
+      }
+    ],
+    "UI.SDeck.CmdTier3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.tiers[2].name"
+      }
+    ],
+    "UI.SDeck.CmdTier3Sub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.tiers[2].sub"
+      }
+    ],
+    "UI.SDeck.Evt.Airdrop": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[0].name"
+      }
+    ],
+    "UI.SDeck.Evt.Blackout": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[4].name"
+      }
+    ],
+    "UI.SDeck.Evt.Medbay": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[1].name"
+      }
+    ],
+    "UI.SDeck.Evt.RedFog": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[5].name"
+      }
+    ],
+    "UI.SDeck.Evt.Searchlight": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[2].name"
+      }
+    ],
+    "UI.SDeck.Evt.Thunder": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[7].name"
+      }
+    ],
+    "UI.SDeck.Evt.Tide": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[3].name"
+      }
+    ],
+    "UI.SDeck.Evt.Wave": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[6].name"
+      }
+    ],
+    "UI.SDeck.EvtDesc.Airdrop": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[0].description"
+      }
+    ],
+    "UI.SDeck.EvtDesc.Blackout": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[4].description"
+      }
+    ],
+    "UI.SDeck.EvtDesc.Medbay": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[1].description"
+      }
+    ],
+    "UI.SDeck.EvtDesc.RedFog": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[5].description"
+      }
+    ],
+    "UI.SDeck.EvtDesc.Searchlight": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[2].description"
+      }
+    ],
+    "UI.SDeck.EvtDesc.Thunder": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[7].description"
+      }
+    ],
+    "UI.SDeck.EvtDesc.Tide": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[3].description"
+      }
+    ],
+    "UI.SDeck.EvtDesc.Wave": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.events[6].description"
+      }
+    ],
     "UI.SDeck.Fx.CmdDecoy": [
       {
         "file": "story",
@@ -60211,6 +61048,370 @@
         "file": "story",
         "category": "story",
         "trail": "[563].textValue"
+      }
+    ],
+    "UI.SDeck.GoalAtk": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.atk.goal"
+      }
+    ],
+    "UI.SDeck.GoalDef": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.def.goal"
+      }
+    ],
+    "UI.SDeck.ModeNormal": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.modes[0].name"
+      }
+    ],
+    "UI.SDeck.ModeNormalSub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.modes[0].sub"
+      }
+    ],
+    "UI.SDeck.ModeStorm": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.modes[1].name"
+      }
+    ],
+    "UI.SDeck.ModeStormSub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.modes[1].sub"
+      }
+    ],
+    "UI.SDeck.Preset.AtkClassic": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[3].name"
+      }
+    ],
+    "UI.SDeck.Preset.AtkHeavy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[5].name"
+      }
+    ],
+    "UI.SDeck.Preset.AtkRaid": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[4].name"
+      }
+    ],
+    "UI.SDeck.Preset.DefAmbush": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[1].name"
+      }
+    ],
+    "UI.SDeck.Preset.DefClassic": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[0].name"
+      }
+    ],
+    "UI.SDeck.Preset.DefMedic": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.presets[2].name"
+      }
+    ],
+    "UI.SDeck.Reward.FirstWin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[0].text"
+      }
+    ],
+    "UI.SDeck.Reward.Play1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[1].text"
+      }
+    ],
+    "UI.SDeck.Reward.Play3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[2].text"
+      }
+    ],
+    "UI.SDeck.Reward.Play5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[3].text"
+      }
+    ],
+    "UI.SDeck.Reward.Win3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[4].text"
+      }
+    ],
+    "UI.SDeck.Reward.Win5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[5].text"
+      }
+    ],
+    "UI.SDeck.Role.Armorman": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[12].role"
+      }
+    ],
+    "UI.SDeck.Role.Axe": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[19].role"
+      }
+    ],
+    "UI.SDeck.Role.BDark": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[25].role"
+      }
+    ],
+    "UI.SDeck.Role.Crab": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[26].role"
+      }
+    ],
+    "UI.SDeck.Role.Cutterfish": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[21].role"
+      }
+    ],
+    "UI.SDeck.Role.Dogfish": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[16].role"
+      }
+    ],
+    "UI.SDeck.Role.Fang": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[24].role"
+      }
+    ],
+    "UI.SDeck.Role.Fireman": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[37].role"
+      }
+    ],
+    "UI.SDeck.Role.Flamethrower": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[6].role"
+      }
+    ],
+    "UI.SDeck.Role.Gangster": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[27].role"
+      }
+    ],
+    "UI.SDeck.Role.Igna": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[31].role"
+      }
+    ],
+    "UI.SDeck.Role.KPW3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[1].role"
+      }
+    ],
+    "UI.SDeck.Role.Laimont": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[7].role"
+      }
+    ],
+    "UI.SDeck.Role.Liufeng": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[9].role"
+      }
+    ],
+    "UI.SDeck.Role.Mercenary": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[3].role"
+      }
+    ],
+    "UI.SDeck.Role.Octopus": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[17].role"
+      }
+    ],
+    "UI.SDeck.Role.Opray": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[28].role"
+      }
+    ],
+    "UI.SDeck.Role.Piece": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[0].role"
+      }
+    ],
+    "UI.SDeck.Role.Rabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[15].role"
+      }
+    ],
+    "UI.SDeck.Role.Ricochet": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[23].role"
+      }
+    ],
+    "UI.SDeck.Role.Sacador": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[10].role"
+      }
+    ],
+    "UI.SDeck.Role.Scientist": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[11].role"
+      }
+    ],
+    "UI.SDeck.Role.Scorpion": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[34].role"
+      }
+    ],
+    "UI.SDeck.Role.Serval": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[2].role"
+      }
+    ],
+    "UI.SDeck.Role.Severin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[14].role"
+      }
+    ],
+    "UI.SDeck.Role.WraithKit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[22].role"
+      }
+    ],
+    "UI.SDeck.Role.Zero": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.units[5].role"
+      }
+    ],
+    "UI.SDeck.Rules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.modes[0].rules"
+      }
+    ],
+    "UI.SDeck.SideAtk": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.atk.name"
+      }
+    ],
+    "UI.SDeck.SideAtkRole": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.atk.role"
+      }
+    ],
+    "UI.SDeck.SideDef": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.def.name"
+      }
+    ],
+    "UI.SDeck.SideDefRole": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.sides.def.role"
+      }
+    ],
+    "UI.SDeck.StormRules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.modes[1].rules"
+      }
+    ],
+    "UI.SDeck.TitleTwoLine": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.title"
       }
     ],
     "UnionGoods:1": [

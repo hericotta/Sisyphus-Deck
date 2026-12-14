@@ -9,6 +9,7 @@
 
   const CARDS: { href: string; label: TranslationKey; desc: TranslationKey; icon: string; count?: string }[] = [
     { href: '/abyss', label: 'nav.abyss', desc: 'features.abyss', icon: 'skull', count: 'abyss' },
+    { href: '/deck-battle', label: 'nav.deckBattle', desc: 'features.deck', icon: 'shield', count: 'deck' },
     { href: '/life', label: 'nav.life', desc: 'features.life', icon: 'home', count: 'life' },
     { href: '/stages', label: 'nav.stages', desc: 'features.stages', icon: 'map' },
     { href: '/tasks', label: 'nav.tasks', desc: 'features.tasks', icon: 'list-check', count: 'tasks' },
@@ -16,7 +17,7 @@
     { href: '/gacha', label: 'nav.gacha', desc: 'features.gacha', icon: 'star', count: 'gacha' },
     { href: '/recipes', label: 'nav.recipes', desc: 'features.recipes', icon: 'flask' }
   ];
-  const PENDING: TranslationKey[] = ['features.sdeck', 'features.tdgame', 'features.resdungeon'];
+  const PENDING: TranslationKey[] = ['features.tdgame', 'features.resdungeon'];
 </script>
 
 <svelte:head><title>{t(locale, 'features.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
