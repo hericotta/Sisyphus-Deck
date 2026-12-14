@@ -33,18 +33,11 @@
   {locale}
   {tabs}
 >
-  {#snippet chips()}
-    {#if entry.subtitle}<span class="chip">{entry.subtitle}</span>{/if}
-  {/snippet}
-
   <section id="text" class="detail-section space-y-4">
-    {#if entry.section}<p class="text-xs font-medium text-foam-400">{entry.section}</p>{/if}
     {#if body.text}
       <div class="surface-light rounded-md border p-5">
         <h2 class="section-title mb-3">{t(locale, 'common.description')}</h2>
-        <div class="prose-data whitespace-pre-wrap text-sm leading-[var(--leading-lore)]">
-          {body.text}
-        </div>
+        <div class="story-body">{body.text}</div>
       </div>
     {:else}
       <p class="text-xs text-foam-500">{t(locale, 'common.noData')}</p>
@@ -66,10 +59,7 @@
                 <span class="text-foam-400">{line.label}</span>
               {/if}
             </div>
-            <p class="whitespace-pre-wrap text-sm leading-6 text-foam-200">
-              {lineText.text ?? '—'}
-
-            </p>
+            <p class="whitespace-pre-line break-words text-sm leading-6 text-foam-200">{lineText.text ?? '—'}</p>
           </div>
         {/each}
       </div>

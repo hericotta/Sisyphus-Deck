@@ -522,6 +522,15 @@ const vi = {
   "detail.sections": "Các mục",
   "detail.expandAll": "Mở rộng",
   "detail.collapseAll": "Thu gọn",
+  "detail.showMore": "Xem thêm",
+  "detail.showLess": "Thu gọn",
+  "characters.story": "Cốt truyện",
+  "characters.voices": "Lời thoại",
+  "characters.chapterUnlock": "Mở khóa ở Độ Thân Thiết cấp {level}",
+  "characters.allChapters": "Đọc toàn bộ",
+  "characters.levelCap": "Cấp tối đa",
+  "characters.breakDialog": "Lời thoại",
+  "characters.voicesShowAll": "Xem tất cả {count} lời thoại",
 };
 
 export type TranslationKey = keyof typeof vi;
@@ -1043,6 +1052,15 @@ const en: typeof vi = {
   "detail.sections": "Sections",
   "detail.expandAll": "Expand",
   "detail.collapseAll": "Collapse",
+  "detail.showMore": "Show more",
+  "detail.showLess": "Show less",
+  "characters.story": "Story",
+  "characters.voices": "Voice lines",
+  "characters.chapterUnlock": "Unlocks at Affinity Lv. {level}",
+  "characters.allChapters": "Read all",
+  "characters.levelCap": "Level cap",
+  "characters.breakDialog": "Line",
+  "characters.voicesShowAll": "Show all {count} voice lines",
 };
 
 const zh: typeof vi = {
@@ -1562,6 +1580,15 @@ const zh: typeof vi = {
   "detail.sections": "部分",
   "detail.expandAll": "展开",
   "detail.collapseAll": "收起",
+  "detail.showMore": "展开",
+  "detail.showLess": "收起",
+  "characters.story": "故事",
+  "characters.voices": "语音",
+  "characters.chapterUnlock": "好感度 {level} 级解锁",
+  "characters.allChapters": "阅读全部",
+  "characters.levelCap": "等级上限",
+  "characters.breakDialog": "台词",
+  "characters.voicesShowAll": "显示全部 {count} 条语音",
 };
 
 export const messages: Record<string, Partial<typeof vi>> = { vi, en, zh };

@@ -62,6 +62,7 @@
 
   let tabs = $derived([
     { id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') },
+    ...(story.text ? [{ id: 'story', label: t(locale, 'tidemarks.story') }] : []),
     { id: 'levels', label: t(locale, 'tidemarks.levels'), count: card.levels.length },
     { id: 'breaks', label: t(locale, 'tidemarks.breaks'), count: card.breaks.length }
   ]);
@@ -138,7 +139,6 @@
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3 text-sm leading-6 text-foam-200">
           {#if tierValue.text}
             {tierValue.text}
-
           {:else}
             <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
           {/if}
@@ -148,6 +148,13 @@
       <EmptyState icon="layers" title={t(locale, 'tidemarks.noDesc')} />
     {/if}
   </section>
+
+  {#if story.text}
+  <section id="story" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'tidemarks.story')}</h2>
+    <div class="panel-flat px-4 py-4 sm:px-6"><div class="story-body">{story.text}</div></div>
+  </section>
+  {/if}
 
   <section id="levels" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.levels')}</h2>
@@ -190,16 +197,10 @@
   </section>
 
   {#snippet aside()}
-    {#if story.text}
-      <details class="panel-flat p-3" open>
-        <summary class="text-xs font-medium text-foam-300">{t(locale, 'tidemarks.story')}</summary>
-        <div class="prose-data mt-2 max-h-[30rem] overflow-auto whitespace-pre-wrap text-xs leading-5 text-foam-300">{story.text}</div>
-      </details>
-    {/if}
     {#if baseinfo.text}
-      <section class="panel-flat p-3">
-        <h3 class="mb-1 text-sm font-semibold text-foam-200">{t(locale, 'tidemarks.baseinfo')}</h3>
-        <p class="whitespace-pre-wrap text-xs leading-5 text-foam-400">{baseinfo.text}</p>
+      <section class="panel-flat p-4">
+        <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'tidemarks.baseinfo')}</h3>
+        <p class="whitespace-pre-line text-xs leading-6 text-foam-300">{baseinfo.text}</p>
       </section>
     {/if}
   {/snippet}

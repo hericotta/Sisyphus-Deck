@@ -2,7 +2,6 @@
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import { typeLabel, typeTone } from '#lib/format';
-  import { localizeEnumTokens, localizeSearchSubtitle } from '#lib/enum-display';
   import { buildQuery } from '#lib/pagination';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -55,16 +54,14 @@
   </p>
   <div class="space-y-2">
     {#each data.items as doc}
+      {@const excerpt = doc.snippet?.[locale] ?? doc.snippet?.en ?? doc.snippet?.vi ?? null}
       {@const docTitle = locale === 'en' ? (doc.titleEn || doc.title) : locale === 'vi' ? (doc.titleVi || doc.title) : doc.title}
       <a href={doc.path} class="transmission group block">
         <div class="flex flex-wrap items-center gap-2">
           <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
-          <span class="text-2xs text-foam-500">{localizeSearchSubtitle(locale, doc.subtitle)}</span>
+          <p class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">{docTitle ?? typeLabel(locale, doc.type)}</p>
         </div>
-        <div class="mt-1.5 flex flex-wrap items-baseline gap-2">
-          <p class="text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">{docTitle ?? typeLabel(locale, doc.type)}</p>
-        </div>
-        <p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{localizeEnumTokens(locale, doc.text)}</p>
+        {#if excerpt}<p class="mt-1.5 line-clamp-2 text-xs leading-5 text-foam-400">{excerpt}</p>{/if}
       </a>
     {/each}
   </div>
