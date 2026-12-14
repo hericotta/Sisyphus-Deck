@@ -42,8 +42,6 @@
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'characters.title')}
   description={t(locale, 'characters.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 >
   <a href="/search?type=character" class="btn btn-ghost text-xs"><Icon name="search" size={13} /> {t(locale, 'common.search')}</a>
 </PageHeader>
@@ -104,7 +102,7 @@
       />
     {/each}
   </EntityGrid>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="users" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
 {/if}

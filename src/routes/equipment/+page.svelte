@@ -22,14 +22,7 @@
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'equipment.title')}
   description={t(locale, 'equipment.desc')}
-  count={data.totalSets}
-  countLabel={t(locale, 'equipment.sets')}
->
-  <span class="chip">{formatNumber(data.totalAll, locale)} {t(locale, 'equipment.pieces')}</span>
-  {#if data.filters.q || data.filters.position || data.filters.rare}
-    <span class="chip chip-gold">{formatNumber(data.matchedPieces, locale)} {t(locale, 'common.records')}</span>
-  {/if}
-</PageHeader>
+/>
 
 <FilterBar
   {locale}
@@ -82,7 +75,7 @@
               <span class="min-w-0 break-words">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</span>
               <RarityStars levels={set.rarityLevels} />
             </h2>
-            <p class="mt-0.5 text-[11px] text-ink-500">{set.allPieceCount} {t(locale, 'equipment.pieces')} · {set.pieces.length} {t(locale, 'common.records')}</p>
+            <p class="mt-0.5 text-[11px] text-ink-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
           <a href={set.path} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
         </div>
@@ -120,7 +113,7 @@
       </article>
     {/each}
   </div>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="sword" title={t(locale, 'common.noMatch')} />
 {/if}

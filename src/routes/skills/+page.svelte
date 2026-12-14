@@ -20,8 +20,6 @@
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'skills.title')}
   description={t(locale, 'skills.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 />
 
 <FilterBar
@@ -84,7 +82,7 @@
       />
     {/each}
   </EntityGrid>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="sparkles" title={t(locale, 'common.noMatch')} />
 {/if}

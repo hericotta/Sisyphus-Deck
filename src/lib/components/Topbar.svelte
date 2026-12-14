@@ -24,7 +24,7 @@
   let query = $derived(page.url.searchParams.get('q') ?? '');
   let domain = $derived(domainById(activeDomain(page.url.pathname)));
   let domainLink = $derived(activeDomainLink(page.url.pathname));
-  let leafLabel = $derived(domainLink ? t(locale, domainLink.labelKey) : t(locale, 'nav.home'));
+  let leafLabel = $derived(domainLink ? t(locale, domainLink.labelKey) : '');
 
   let searchInput = $state<HTMLInputElement>();
 
@@ -67,8 +67,10 @@
         href={domain.href}
         class="truncate text-[var(--domain-accent)] transition-colors duration-[var(--duration-fast)] hover:text-foam-100"
       >{t(locale, domain.microKey)}</a>
-      <span class="text-hull-500" aria-hidden="true">/</span>
-      <span class="truncate text-foam-200">{leafLabel}</span>
+      {#if domainLink}
+        <span class="text-hull-500" aria-hidden="true">/</span>
+        <span class="truncate text-foam-200">{leafLabel}</span>
+      {/if}
     </nav>
 
     <form action="/search" method="GET" class="relative min-w-0 flex-1 lg:max-w-xl" role="search">

@@ -17,8 +17,6 @@
   microLabel={t(locale, 'domain.voyage.micro')}
   title={t(locale, 'buffs.title')}
   description={t(locale, 'buffs.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 >
   <a href="/database/Buff" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> Buff</a>
 </PageHeader>

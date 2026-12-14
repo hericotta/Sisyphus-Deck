@@ -6,7 +6,6 @@
   import Icon from '#lib/components/Icon.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import DataTable from '#lib/components/DataTable.svelte';
-  import StatCard from '#lib/components/StatCard.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -27,18 +26,10 @@
   microLabel={t(locale, 'domain.voyage.micro')}
   title={t(locale, 'drops.title')}
   description={t(locale, 'drops.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 >
   <a href="/database/Drop" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> Drop</a>
   <a href="/database/DropPool" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> DropPool</a>
 </PageHeader>
-
-<div class="mb-3 grid gap-2 sm:grid-cols-3">
-  <StatCard label={t(locale, 'drops.pools')} value={data.totalPools} icon="layers" tone="jade" />
-  <StatCard label={t(locale, 'drops.rewards')} value={data.totalRewards} icon="gift" tone="gold" />
-  <StatCard label={t(locale, 'common.showing')} value={data.total} icon="list" />
-</div>
 
 <FilterBar
   {locale}
@@ -135,7 +126,7 @@
     mobile={mobileRow}
     caption={t(locale, 'drops.title')}
   />
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="gift" title={t(locale, 'common.noMatch')} />
 {/if}

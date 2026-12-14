@@ -19,8 +19,6 @@
   microLabel={t(locale, 'domain.voyage.micro')}
   title={t(locale, 'stage.title')}
   description={t(locale, 'stage.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 />
 
 <FilterBar
@@ -96,7 +94,7 @@
       </a>
     {/each}
   </EntityGrid>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="map" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
 {/if}

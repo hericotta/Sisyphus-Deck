@@ -26,8 +26,6 @@
   microLabel={t(locale, 'domain.cargo.micro')}
   title={t(locale, 'items.title')}
   description={t(locale, 'items.desc')}
-  count={data.totalAll}
-  countLabel={sourceTab ? t(locale, 'items.tab.source') : t(locale, 'items.tab.itemdb')}
   {tabs}
 />
 
@@ -117,7 +115,7 @@
       {/if}
     {/each}
   </EntityGrid>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="package" title={t(locale, 'common.noMatch')} />
 {/if}

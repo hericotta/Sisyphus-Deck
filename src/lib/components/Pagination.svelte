@@ -5,17 +5,11 @@
   let {
     page,
     totalPages,
-    from,
-    to,
-    total,
     baseUrl,
     locale
   }: {
     page: number;
     totalPages: number;
-    from: number;
-    to: number;
-    total: number;
     baseUrl: string;
     locale: Locale;
   } = $props();
@@ -39,7 +33,6 @@
       <span class="text-foam-200">{t(locale, 'common.page')} {page}</span>
       <span class="mx-1 text-hull-500" aria-hidden="true">/</span>
       <span>{t(locale, 'common.of')} {totalPages}</span>
-      <span class="ml-2 normal-case tracking-normal text-foam-500">{t(locale, 'common.showing')} {from}–{to} / {total}</span>
     </p>
     <div class="flex items-center gap-1">
       <a

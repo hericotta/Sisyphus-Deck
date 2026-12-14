@@ -35,8 +35,6 @@
   microLabel={t(locale, 'domain.cargo.micro')}
   title={t(locale, 'recipes.title')}
   description={t(locale, 'recipes.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
   {tabs}
 >
   <a href="/database/Recipe" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> Recipe</a>
@@ -129,7 +127,7 @@
     mobile={mobileRow}
     caption={t(locale, 'recipes.title')}
   />
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="flask" title={t(locale, 'common.noMatch')} />
 {/if}

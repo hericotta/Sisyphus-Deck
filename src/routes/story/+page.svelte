@@ -8,7 +8,6 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
-  import StatCard from '#lib/components/StatCard.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -36,19 +35,11 @@
   microLabel={t(locale, 'domain.comms.micro')}
   title={t(locale, 'story.title')}
   description={t(locale, 'story.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
   {tabs}
 >
   <a href="/database/AvgConfig" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> AvgConfig</a>
   <a href="/database/CrewTopic" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> CrewTopic</a>
 </PageHeader>
-
-<div class="mb-3 grid gap-2 sm:grid-cols-3">
-  <StatCard label={t(locale, 'story.lines')} value={data.totalLines} icon="scroll" tone="jade" />
-  <StatCard label={t(locale, 'story.kind')} value={data.kinds.length} icon="layers" tone="gold" />
-  <StatCard label={t(locale, 'common.showing')} value={data.total} icon="list" />
-</div>
 
 <FilterBar
   {locale}
@@ -120,7 +111,7 @@
       </a>
     {/each}
   </div>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="scroll" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
 {/if}

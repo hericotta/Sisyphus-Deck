@@ -8,8 +8,6 @@
     eyebrow = '',
     title,
     description = '',
-    count = null,
-    countLabel = '',
     domain,
     microLabel = '',
     tabs,
@@ -20,8 +18,6 @@
     eyebrow?: string;
     title: string;
     description?: string;
-    count?: number | string | null;
-    countLabel?: string;
     domain?: DomainId;
     microLabel?: string;
     tabs?: Snippet;
@@ -46,9 +42,6 @@
         <h1 class="break-words font-display text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.1] tracking-tight text-balance text-foam-100">
           {title}
         </h1>
-        {#if count !== null && count !== undefined}
-          <span class="chip chip-gold font-mono tabular-nums">{count} {countLabel}</span>
-        {/if}
       </div>
       {#if description}<p class="mt-1 max-w-3xl text-sm leading-5 text-foam-400">{description}</p>{/if}
     </div>

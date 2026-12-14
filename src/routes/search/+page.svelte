@@ -24,8 +24,6 @@
   microLabel={t(locale, 'domain.codex.micro')}
   title={t(locale, 'search.title')}
   description={t(locale, 'search.desc')}
-  count={data.filters.q ? data.total : data.totalIndex}
-  countLabel={data.filters.q ? t(locale, 'search.results') : t(locale, 'common.records')}
 />
 
 <FilterBar
@@ -78,8 +76,6 @@
     <span class="text-foam-200">“{data.filters.q}”</span>
     <span aria-hidden="true">·</span>
     {data.total} {t(locale, 'search.results')}
-    <span aria-hidden="true">·</span>
-    {t(locale, 'common.showing')} {data.from}–{data.to}
     {#if data.truncated}<span class="ml-2 text-brass-400">{t(locale, 'search.limitNotice')}</span>{/if}
   </p>
   <div class="space-y-2">
@@ -100,7 +96,7 @@
       </a>
     {/each}
   </div>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="search" title={t(locale, 'search.noResults')} message={t(locale, 'search.try')} />
 {/if}

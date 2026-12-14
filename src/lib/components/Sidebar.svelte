@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
-  import { formatNumber, formatTimestamp } from '#lib/format';
+  import { formatTimestamp } from '#lib/format';
   import { activeDomain, domains, type DomainId } from '#lib/domain';
   import Icon from './Icon.svelte';
 
@@ -9,8 +9,6 @@
     locale,
     collapsed = false,
     mobileOpen = false,
-    tableCount = 0,
-    recordCount = 0,
     dataUpdatedAt = null,
     ontoggle = () => {},
     onclose = () => {}
@@ -18,8 +16,6 @@
     locale: Locale;
     collapsed?: boolean;
     mobileOpen?: boolean;
-    tableCount?: number;
-    recordCount?: number;
     dataUpdatedAt?: string | null;
     ontoggle?: () => void;
     onclose?: () => void;
@@ -192,11 +188,7 @@
 
   <div class="space-y-2 border-t border-hull-600/50 p-3">
     <div class="rounded-md border border-hull-600/60 bg-hull-800/60 p-2.5 {collapsed ? 'lg:hidden' : ''}">
-      <div class="flex items-center gap-2 text-xs text-foam-300">
-        <span class="h-1.5 w-1.5 rounded-full bg-tide-400"></span>
-        <span>{formatNumber(tableCount, locale)} {t(locale, 'database.tables')} · {formatNumber(recordCount, locale)} {t(locale, 'database.records')}</span>
-      </div>
-      <div class="mt-1.5 flex items-center gap-2 text-2xs text-foam-500">
+      <div class="flex items-center gap-2 text-2xs text-foam-500">
         <Icon name="lock" size={11} />
         <span>{t(locale, 'common.verified')} · {t(locale, 'admin.readOnly')}</span>
       </div>
@@ -209,7 +201,6 @@
     </div>
 
     <div class="space-y-0.5">
-      <p class="rail-group-label {collapsed ? 'lg:hidden' : ''}">{t(locale, dock.labelKey)}</p>
       {#each dock.links as link}
         <a
           href={link.href}
