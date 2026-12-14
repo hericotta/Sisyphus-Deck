@@ -9,7 +9,6 @@
     "build:netlify": "DEPLOY_TARGET=netlify vite build",
     "preview": "vite preview",
     "start": "node build",
-    "start:proxied": "PROTOCOL_HEADER=x-forwarded-proto HOST_HEADER=x-forwarded-host node build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "data:build": "node scripts/build-data.mjs",
     "data:validate": "node scripts/validate-data.mjs",
@@ -63,6 +62,7 @@
   "devDependencies": {
     "@sveltejs/adapter-netlify": "^7.1.1",
     "@sveltejs/adapter-node": "^6.0.6",
+    "@sveltejs/adapter-vercel": "^7.0.5",
     "@sveltejs/kit": "^3.5.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",

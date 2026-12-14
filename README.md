@@ -51,7 +51,7 @@ Admin authentication is optional locally but enforced whenever it is configured.
 
 No production deployment is performed by this repository.
 
-Deployment options (Netlify free subdomain, Render/Railway/Fly.io, VPS + Docker + Caddy, or a manual Node service), environment variables, HTTPS, and the difference between a live site and real-time CMS editing are documented in `docs/DEPLOYMENT.md`.
+Production runs on Vercel (free Hobby plan, auto-deploy from `main`). Other deployment options (Netlify free subdomain, Render/Railway/Fly.io, VPS + Docker + Caddy, or a manual Node service), environment variables, HTTPS, and the difference between a live site and real-time CMS editing are documented in `docs/DEPLOYMENT.md`.
 
 ## Routes
 
@@ -234,7 +234,7 @@ Latest local checks:
 
 Documentation:
 
-- `docs/DEPLOYMENT.md` — managed hosting (Railway via `railway.json`) and other options
+- `docs/DEPLOYMENT.md` — production hosting on Vercel (`vercel.json`) and other options
 - `docs/SELF_HOSTING.md` — Termux supervisor, auto-deploy watcher, tunnels, DNS/TLS
 - `docs/CROWDIN.md` — translation sync with Crowdin
 - `docs/DESIGN_SYSTEM.md` — palette, typography, layout patterns
