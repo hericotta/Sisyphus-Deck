@@ -38,25 +38,25 @@
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'drops.search')} />
   </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.status')}</span>
-    <select class="select" name="state">
-      <option value="">{t(locale, 'common.all')}</option>
-      <option value="found" selected={data.filters.state === 'found'}>{t(locale, 'drops.found')}</option>
-      <option value="missing" selected={data.filters.state === 'missing'}>{t(locale, 'drops.missing')}</option>
-      <option value="stages" selected={data.filters.state === 'stages'}>{t(locale, 'drops.stageLink')}</option>
-      <option value="no-pools" selected={data.filters.state === 'no-pools'}>{t(locale, 'drops.noPools')}</option>
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
-    <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'common.defaultOrder')}</option>
-      <option value="pools" selected={data.filters.sort === 'pools'}>{t(locale, 'drops.pools')}</option>
-      <option value="rewards" selected={data.filters.sort === 'rewards'}>{t(locale, 'drops.rewards')}</option>
-      <option value="stages" selected={data.filters.sort === 'stages'}>{t(locale, 'drops.stages')}</option>
-    </select>
-  </label>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.status')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="state" value="" checked={!data.filters.state} /><span>{t(locale, 'common.all')}</span></label>
+      <label class="chip-option"><input type="radio" name="state" value="found" checked={data.filters.state === 'found'} /><span>{t(locale, 'drops.found')}</span></label>
+      <label class="chip-option"><input type="radio" name="state" value="missing" checked={data.filters.state === 'missing'} /><span>{t(locale, 'drops.missing')}</span></label>
+      <label class="chip-option"><input type="radio" name="state" value="stages" checked={data.filters.state === 'stages'} /><span>{t(locale, 'drops.stageLink')}</span></label>
+      <label class="chip-option"><input type="radio" name="state" value="no-pools" checked={data.filters.state === 'no-pools'} /><span>{t(locale, 'drops.noPools')}</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'common.defaultOrder')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="pools" checked={data.filters.sort === 'pools'} /><span>{t(locale, 'drops.pools')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="rewards" checked={data.filters.sort === 'rewards'} /><span>{t(locale, 'drops.rewards')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="stages" checked={data.filters.sort === 'stages'} /><span>{t(locale, 'drops.stages')}</span></label>
+    </div>
+  </fieldset>
 </FilterBar>
 
 {#snippet cell(drop: any, column: { key: string })}

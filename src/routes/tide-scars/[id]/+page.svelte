@@ -78,7 +78,6 @@
   title={name.text ?? t(locale, 'tidemarks.title')}
   {locale}
   {tabs}
-  split
 >
   {#snippet media()}
     <SplashArt
@@ -86,8 +85,6 @@
       kind="tidemark"
       title={name.text ?? ''}
       {locale}
-      rarity={card.rareLevel}
-      className="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[4/3]"
       fit="contain"
       showBadge={false}
       loading="eager"
@@ -103,16 +100,36 @@
     {/if}
   {/snippet}
 
-  <section class="panel p-4 sm:p-5">
-    <p class="max-w-3xl text-sm leading-5 text-foam-300">
+  {#snippet heroBody()}
+    <p class="rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
       {#if description.text}
         {description.text}
-
       {:else}
         <span class="text-foam-500">{t(locale, 'common.noData')}</span>
       {/if}
     </p>
-  </section>
+  {/snippet}
+
+  {#snippet heroSide()}
+    <div class="flex items-center justify-between gap-2 border-b border-hull-600/50 pb-2">
+      <h2 class="font-display text-lg text-foam-100">{t(locale, 'common.level')}</h2>
+      <span class="chip chip-ember tabular-nums">{level}</span>
+    </div>
+    {#if card.levels.length}
+      <input
+        type="range"
+        class="mt-4 h-6 w-full cursor-pointer accent-crimson-500"
+        min={1}
+        max={maxLevel}
+        bind:value={level}
+        aria-label={t(locale, 'common.level')}
+      />
+      <div class="mb-3 flex justify-between text-[10px] tabular-nums text-foam-500"><span>1</span><span>{maxLevel}</span></div>
+      <StatList items={[...baseStats, ...levelPercentStats]} />
+    {:else}
+      <p class="mt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
+    {/if}
+  {/snippet}
 
   <section id="equip-effect" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
@@ -137,32 +154,22 @@
   <section id="levels" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.levels')}</h2>
     {#if card.levels.length}
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
-        <RangeControl id="tide-level" label={t(locale, 'common.level')} min={1} max={maxLevel} bind:value={level} />
-        <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
-          <StatList items={[...baseStats, ...levelPercentStats]} />
-        </div>
-      </div>
-      <details class="mt-2 rounded-md border border-hull-600/60 bg-hull-950/40">
-        <summary class="px-3 py-2 text-xs text-foam-300">{t(locale, 'characters.levelTableToggle')} · {card.levels.length}</summary>
-        <div class="max-h-[24rem] overflow-auto border-t border-hull-600/50">
+      <div class="max-h-[24rem] overflow-auto rounded-lg border border-hull-600/70">
           <table class="data-table">
             <caption class="sr-only">{t(locale, 'tidemarks.levels')}</caption>
-            <thead><tr><th>Lv</th><th>HP</th><th>ATK</th><th>DEF</th><th>HP‰</th></tr></thead>
+            <thead class="sticky top-0"><tr><th>{t(locale, 'common.level')}</th><th>HP</th><th>ATK</th><th>DEF</th></tr></thead>
             <tbody>
               {#each card.levels as row}
-                <tr>
+                <tr class={row.Level === level ? 'bg-crimson-500/10' : ''}>
                   <td>{row.Level}</td>
                   <td>{formatNumber(row.AttrTypeHp, locale)}</td>
                   <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
                   <td>{formatNumber(row.AttrTypeDef, locale)}</td>
-                  <td>{formatNumber(row.AttrTypeHpPerMil, locale)}</td>
                 </tr>
               {/each}
             </tbody>
           </table>
-        </div>
-      </details>
+      </div>
     {:else}
       <EmptyState icon="activity" title={t(locale, 'characters.noLevels')} />
     {/if}

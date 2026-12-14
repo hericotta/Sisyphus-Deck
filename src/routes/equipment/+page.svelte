@@ -35,32 +35,32 @@
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'equipment.search')} />
   </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'equipment.position')}</span>
-    <select class="select" name="position">
-      <option value="">{t(locale, 'common.all')}</option>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'equipment.position')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="position" value="" checked={!data.filters.position} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.positions as position}
-        <option value={position} selected={String(position) === data.filters.position}>{equipmentPositionLabel(locale, position)}</option>
+        <label class="chip-option"><input type="radio" name="position" value={position} checked={String(position) === data.filters.position} /><span>{equipmentPositionLabel(locale, position)}</span></label>
       {/each}
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'equipment.rare')}</span>
-    <select class="select" name="rare">
-      <option value="">{t(locale, 'common.all')}</option>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'equipment.rare')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.rares as rare}
-        <option value={rare} selected={String(rare) === data.filters.rare}>{rarityLabel(rare)}</option>
+        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span>{rarityLabel(rare)}</span></label>
       {/each}
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
-    <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'equipment.sort.id')}</option>
-      <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'equipment.sort.name')}</option>
-      <option value="rare" selected={data.filters.sort === 'rare'}>{t(locale, 'equipment.sort.rare')}</option>
-    </select>
-  </label>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'equipment.sort.id')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'equipment.sort.name')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'equipment.sort.rare')}</span></label>
+    </div>
+  </fieldset>
 </FilterBar>
 
 {#if data.items.length}

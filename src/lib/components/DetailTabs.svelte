@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+
   type Tab = { id: string; label: string; count?: number | string | null };
 
   let {
@@ -7,6 +9,27 @@
     mode = 'anchors',
     label = ''
   }: { tabs: Tab[]; active?: string; mode?: 'anchors' | 'tabs'; label?: string } = $props();
+
+  // Anchor mode: highlight the section in view (scroll spy).
+  onMount(() => {
+    if (mode !== 'anchors' || !tabs.length) return;
+    if (!active) active = tabs[0].id;
+    const sections = tabs
+      .map((tab) => document.getElementById(tab.id))
+      .filter((element): element is HTMLElement => Boolean(element));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length) {
+          visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          active = visible[0].target.id;
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    for (const section of sections) observer.observe(section);
+    return () => observer.disconnect();
+  });
 
   function onkeydown(event: KeyboardEvent, index: number) {
     let next = index;
@@ -23,14 +46,11 @@
 </script>
 
 {#if mode === 'anchors'}
-  <nav
-    class="sticky top-[var(--topbar-height)] z-10 -mx-1 mb-4 flex gap-1 overflow-x-auto border-b border-hull-600/50 bg-hull-950/85 px-1 py-2 backdrop-blur-md [scrollbar-width:none] lg:top-[var(--topbar-height-lg)] [&::-webkit-scrollbar]:hidden"
-    aria-label={label}
-  >
+  <nav class="detail-tabs" aria-label={label}>
     {#each tabs as tab}
       <a
         href={`#${tab.id}`}
-        class="tab-link"
+        class="detail-tab"
         aria-current={active === tab.id ? 'true' : undefined}
         onclick={() => (active = tab.id)}
       >

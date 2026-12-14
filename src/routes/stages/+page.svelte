@@ -31,27 +31,25 @@
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'stage.search')} />
   </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'stage.chapter')}</span>
-    <select class="select max-w-[220px]" name="chapter">
-      <option value="">{t(locale, 'common.all')}</option>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'stage.chapter')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="chapter" value="" checked={!data.filters.chapter} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.chapters as chapter}
-        <option value={chapter.id} selected={String(chapter.id) === data.filters.chapter}>
-          {chapter.label || chapter.id}
-        </option>
+        <label class="chip-option"><input type="radio" name="chapter" value={chapter.id} checked={String(chapter.id) === data.filters.chapter} /><span>{chapter.label || chapter.id}</span></label>
       {/each}
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
-    <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'common.defaultOrder')}</option>
-      <option value="index" selected={data.filters.sort === 'index'}>{t(locale, 'stage.index')}</option>
-      <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'common.name')}</option>
-      <option value="monsters" selected={data.filters.sort === 'monsters'}>{t(locale, 'stage.monsters')}</option>
-      <option value="drops" selected={data.filters.sort === 'drops'}>{t(locale, 'stage.drops')}</option>
-    </select>
-  </label>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'common.defaultOrder')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="index" checked={data.filters.sort === 'index'} /><span>{t(locale, 'stage.index')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'common.name')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="monsters" checked={data.filters.sort === 'monsters'} /><span>{t(locale, 'stage.monsters')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="drops" checked={data.filters.sort === 'drops'} /><span>{t(locale, 'stage.drops')}</span></label>
+    </div>
+  </fieldset>
 </FilterBar>
 
 {#if data.items.length}

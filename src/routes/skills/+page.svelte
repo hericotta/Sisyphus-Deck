@@ -33,31 +33,31 @@
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'skills.search')} />
   </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'skills.type')}</span>
-    <select class="select" name="type">
-      <option value="">{t(locale, 'common.all')}</option>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'skills.type')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="type" value="" checked={!data.filters.type} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.types as type}
-        <option value={type} selected={type === data.filters.type}>{skillTypeLabel(locale, type)}</option>
+        <label class="chip-option"><input type="radio" name="type" value={type} checked={type === data.filters.type} /><span>{skillTypeLabel(locale, type)}</span></label>
       {/each}
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'skills.ultimate')}</span>
-    <select class="select" name="ultimate">
-      <option value="">{t(locale, 'common.all')}</option>
-      <option value="1" selected={data.filters.ultimate === '1'}>{t(locale, 'common.yes')}</option>
-      <option value="0" selected={data.filters.ultimate === '0'}>{t(locale, 'common.no')}</option>
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
-    <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'skills.sort.id')}</option>
-      <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'skills.sort.name')}</option>
-      <option value="cd" selected={data.filters.sort === 'cd'}>{t(locale, 'skills.sort.cd')}</option>
-    </select>
-  </label>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'skills.ultimate')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="ultimate" value="" checked={!data.filters.ultimate} /><span>{t(locale, 'common.all')}</span></label>
+      <label class="chip-option"><input type="radio" name="ultimate" value="1" checked={data.filters.ultimate === '1'} /><span>{t(locale, 'common.yes')}</span></label>
+      <label class="chip-option"><input type="radio" name="ultimate" value="0" checked={data.filters.ultimate === '0'} /><span>{t(locale, 'common.no')}</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'skills.sort.id')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'skills.sort.name')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="cd" checked={data.filters.sort === 'cd'} /><span>{t(locale, 'skills.sort.cd')}</span></label>
+    </div>
+  </fieldset>
 </FilterBar>
 
 {#if data.items.length}

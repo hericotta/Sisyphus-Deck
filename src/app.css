@@ -555,6 +555,20 @@
     @apply border-hull-600/70 bg-hull-800 text-foam-100 shadow-[inset_0_-2px_0_var(--color-brass-400)];
   }
 
+  /* Detail section pills (after hsr.nanoka.cc): centred and sticky on wide
+     screens, a floating bar at the bottom of the viewport on phones. */
+  .detail-tabs {
+    @apply fixed inset-x-3 bottom-3 z-20 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] gap-1 overflow-x-auto rounded-xl border border-hull-600/70 bg-hull-900/90 p-1 shadow-(--shadow-nav) backdrop-blur-md [scrollbar-width:none] pointer-events-auto lg:static lg:mx-0 [&::-webkit-scrollbar]:hidden;
+  }
+
+  .detail-tab {
+    @apply inline-flex shrink-0 items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-foam-300 transition-[color,background-color] duration-[var(--duration-fast)] hover:bg-hull-800 hover:text-foam-100;
+  }
+
+  .detail-tab[aria-current='true'] {
+    @apply bg-crimson-500 text-white hover:bg-crimson-500 hover:text-white;
+  }
+
   /* Game menu tile */
   .menu-tile {
     @apply relative flex min-h-[7.5rem] flex-col justify-start overflow-hidden border border-hull-600/70 bg-hull-800/70 p-4 transition-[transform,border-color,background-color] duration-[var(--duration-base)] ease-[var(--ease-quart)] hover:-translate-y-0.5 hover:border-crimson-500/60 hover:bg-hull-700/80;
@@ -620,21 +634,94 @@
   }
 
   /* Filter console */
+  /* Filter panel (after hsr.nanoka.cc): full-width search, then stacked
+     groups of pill options, actions bottom-right. */
   .filter-console {
-    @apply sticky top-[calc(var(--topbar-height)+0.5rem)] z-10 mb-3 flex flex-wrap items-end gap-2 border border-hull-600/60 bg-hull-850/90 p-2.5 backdrop-blur-md lg:top-[calc(var(--topbar-height-lg)+0.5rem)];
-    border-radius: var(--radius-md);
+    @apply mb-4 flex flex-col gap-3 border border-hull-600/60 bg-hull-850/80 p-4 sm:p-5;
+    border-radius: var(--radius-panel);
   }
 
-  /* Stack each label above its control so bottoms line up with `items-end`
-     (an inline-block select otherwise leaves a descender gap below it). */
-  .filter-console label {
+  .filter-console > label,
+  .filter-console > div > label {
     @apply flex flex-col;
+  }
+
+  .filter-console .input {
+    @apply h-11 text-base;
+  }
+
+  .chip-group {
+    @apply m-0 min-w-0 border-0 p-0;
+  }
+
+  .chip-group legend {
+    @apply mb-1.5 p-0 text-sm font-semibold text-foam-200;
+  }
+
+  .chip-row {
+    @apply flex flex-wrap gap-1.5;
+  }
+
+  .chip-option {
+    @apply relative inline-flex cursor-pointer;
+  }
+
+  .chip-option input {
+    @apply pointer-events-none absolute inset-0 opacity-0;
+  }
+
+  .chip-option span {
+    @apply inline-flex min-h-9 items-center rounded-md border border-transparent bg-hull-800 px-3 text-sm font-medium text-foam-300 transition-[color,background-color,border-color] duration-[var(--duration-fast)];
+  }
+
+  .chip-option:hover span {
+    @apply bg-hull-700 text-foam-100;
+  }
+
+  .chip-option input:checked + span {
+    @apply border-crimson-500/60 bg-crimson-500/15 text-crimson-300;
+  }
+
+  .chip-option input:checked + span::before {
+    content: '';
+    @apply mr-1.5 h-1.5 w-1.5 rounded-full bg-crimson-400;
+  }
+
+  .chip-option input:focus-visible + span {
+    outline: 2px solid var(--color-ember-400);
+    outline-offset: 2px;
   }
 
   /* Detail shell */
   .detail-hero {
     border-radius: var(--radius-panel);
     @apply relative overflow-hidden border border-hull-600/70 bg-hull-800/60;
+  }
+
+  /* Overlay hero (after hsr.nanoka.cc): splash art fills the card, the
+     identity text sits over a scrim on the left (bottom on phones). */
+  .detail-hero-overlay {
+    @apply flex min-h-[30rem] flex-col justify-end lg:min-h-[34rem];
+  }
+
+  .detail-hero-art {
+    @apply absolute inset-0 lg:left-[28%];
+  }
+
+  .detail-hero-art > figure {
+    @apply h-full w-full rounded-none border-0 bg-transparent shadow-none;
+  }
+
+  .detail-hero-scrim {
+    @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-hull-900 via-hull-900/75 to-transparent lg:bg-gradient-to-r lg:from-hull-900 lg:via-hull-900/80 lg:via-40% lg:to-transparent;
+  }
+
+  .detail-hero-copy {
+    @apply pointer-events-none relative z-10 max-w-xl p-5 pt-60 sm:p-7 sm:pt-72 lg:p-9;
+  }
+
+  .detail-hero-copy :is(a, button, input, summary) {
+    @apply pointer-events-auto;
   }
 
   .detail-aside {
