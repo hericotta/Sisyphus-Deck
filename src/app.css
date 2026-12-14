@@ -293,6 +293,9 @@
   [data-domain='cargo'] {
     --domain-accent: var(--color-brass-400);
   }
+  [data-domain='systems'] {
+    --domain-accent: var(--color-brass-400);
+  }
   [data-domain='codex'] {
     --domain-accent: var(--color-sonar-500);
   }
@@ -901,4 +904,22 @@ html[data-theme='light'] ::selection {
   font-size: 0.9375rem;
   line-height: 1.85;
   color: var(--color-foam-200, inherit);
+}
+
+.reward-chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.375rem;
+  border: 1px solid color-mix(in oklab, var(--color-hull-600) 70%, transparent);
+  background: color-mix(in oklab, var(--color-hull-850) 70%, transparent);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-foam-200);
+  transition: color 120ms, border-color 120ms;
+}
+.reward-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brass-300);
 }
