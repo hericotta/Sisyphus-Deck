@@ -2053,7 +2053,137 @@ function main() {
     .map((row) => ({ id: row.ID, heroId: row.HeroID, name: textOrNull(row.SkinName), description: textOrNull(row.SkinDes) }))
     .filter((row) => row.name);
   for (const hero of characters) hero.outfits = outfits.filter((outfit) => outfit.heroId === hero.id);
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners };
+  // ---- Abyss (深渊秘境): Tower + TowerStage + ProgressBox + Buff ----
+  // Replace {0} in every language of a localized string.
+  function fillLocalized(loc, value) {
+    if (!loc) return null;
+    const sub = (text) => (typeof text === 'string' ? text.replaceAll('{0}', String(value)) : text);
+    return {
+      ...loc,
+      zh: sub(loc.zh),
+      vi: sub(loc.vi),
+      en: sub(loc.en),
+      translations: Object.fromEntries(Object.entries(loc.translations || {}).map(([lang, text]) => [lang, sub(text)]))
+    };
+  }
+  // Goal types (TowerGoalType): 1 clear, 2 time limit (s), 3 max fallen partners, 4 team HP % left
+  function towerGoal(type, num) {
+    if (type === 1) return { type, num, text: textOrNull('Enum.TowerGoalTypeClear') };
+    if (type === 2) return { type, num, text: fillLocalized(textOrNull('Enum.TowerGoalTypeTimeLimit'), num) };
+    if (type === 3)
+      return {
+        type,
+        num,
+        text: num === 0 ? textOrNull('Enum.TowerGoalTypeDeadMax.Zero') : fillLocalized(textOrNull('Enum.TowerGoalTypeDeadMax'), num)
+      };
+    if (type === 4) return { type, num, text: fillLocalized(textOrNull('Enum.TowerGoalTypeHpPercent'), num) };
+    return null;
+  }
+  const buffById = new Map((tableData.Buff || []).map((row) => [row.ID, row]));
+  const abyssStageById = new Map(stages.map((stage) => [stage.id, stage]));
+  const abyssBuff = (id) => {
+    const row = buffById.get(id);
+    if (!row) return null;
+    return {
+      id,
+      name: textOrNull(row.Name),
+      description: textOrNull(row.Des),
+      condition: textOrNull(row.Cond),
+      effect: textOrNull(row.Effect),
+      effectKey: String(row.Effect || '').split('.').pop() || null
+    };
+  };
+  const abyssTowers = (tableData.Tower || []).map((tower) => {
+    const stageRowsOfTower = (tableData.TowerStage || [])
+      .filter((row) => row.TowerID === tower.ID)
+      .sort((a, b) => (a.Index ?? 0) - (b.Index ?? 0));
+    return {
+      id: tower.ID,
+      kind: tower.Type === 2 ? 'limited' : 'permanent',
+      typeLabel: textOrNull(tower.Type === 2 ? 'Enum.TowerTypeLimited' : 'Enum.TowerTypePermanent'),
+      name: textOrNull(tower.Name),
+      description: textOrNull(tower.Des),
+      detail: textOrNull(tower.Detail),
+      buffs: (tower.BuffPool || []).map(abyssBuff).filter(Boolean),
+      stages: stageRowsOfTower.map((row) => {
+        const stage = abyssStageById.get(row.ID) || null;
+        return {
+          id: row.ID,
+          index: row.Index,
+          path: stage ? stage.path : null,
+          name: stage ? stage.name : null,
+          recommendedLevel: stage ? stage.commentLevel ?? null : null,
+          enemyLevel: stage ? stage.mobStage ?? null : null,
+          timeLimit: stage ? stage.limitTime ?? null : null,
+          buffSlots: row.BuffSlot ?? 0,
+          goals: [
+            towerGoal(row.Goal1Type, row.Goal1Num),
+            towerGoal(row.Goal2Type, row.Goal2Num),
+            towerGoal(row.Goal3Type, row.Goal3Num)
+          ].filter(Boolean),
+          enemies: stage ? (stage.monsters || []).filter((monster) => monster.resolved).map((monster) => ({ id: monster.id, path: monster.path, name: monster.name })) : []
+        };
+      }),
+      // ProgressBox (Type 1001 = Abyss) rows for this tower: IDs start with the tower ID (1001xx for tower 1001).
+      progress: (tableData.ProgressBox || [])
+        .filter((row) => row.Type === 1001 && String(row.ID).startsWith(String(tower.ID)))
+        .sort((a, b) => (a.Activity ?? 0) - (b.Activity ?? 0))
+        .map((row) => ({ stars: row.Activity, rewards: rewardsOf(row.RewardList) }))
+    };
+  });
+  const abyss = {
+    title: textOrNull('UI.Abyss.Title'),
+    upcoming: ['1002']
+      .filter((id) => !abyssTowers.some((tower) => String(tower.id) === id) && zhMap.has(`AbyssTowerName.${id}`))
+      .map((id) => ({
+        id: Number(id),
+        name: textOrNull(`AbyssTowerName.${id}`),
+        description: textOrNull(`AbyssTowerDes.${id}`),
+        detail: textOrNull(`AbyssTowerDetail.${id}`),
+        typeLabel: textOrNull('Enum.TowerTypeLimited')
+      })),
+    towers: abyssTowers
+  };
+
+  // ---- Life aboard: gathering, insects, farming, furniture ----
+  const gatherObject = (row) => ({
+    id: row.ID,
+    type: row.Type,
+    name: textOrNull(row.StringID),
+    description: textOrNull(row.StringDesID),
+    staminaCost: row.StaminaCost ?? null,
+    regenMin: row.MinRegenerateTime ?? null,
+    regenMax: row.MaxRegenerateTime ?? null,
+    speed: row.Speed ?? null,
+    seedCost: row.CoinCost ?? null,
+    sproutTime: row.CropMiddleTime ?? null,
+    exp: row.Exp ?? null,
+    fertilizer: row.FertilizerConsume ?? null,
+    maxEat: row.MaxEatNum ?? null,
+    lifetime: row.DisappearTime ?? null
+  });
+  const gatherRows = (tableData.GatherObjects || []).filter((row) => row.StringID && zhMap.has(row.StringID));
+  const furnitureCategoryById = new Map((tableData.FurnitureCategory || []).map((row) => [row.ID, row]));
+  const furnitureThemeById = new Map((tableData.FurnitureTheme || []).map((row) => [row.ID, row]));
+  const life = {
+    plants: gatherRows.filter((row) => row.Type === 1).map(gatherObject),
+    insects: gatherRows.filter((row) => row.Type === 3).map(gatherObject),
+    crops: gatherRows.filter((row) => row.Type === 4).map(gatherObject),
+    pests: gatherRows.filter((row) => row.Type === 5).map(gatherObject),
+    farmLevels: (tableData.FarmlandLevel || []).map((row) => ({ level: row.ID, plots: row.LandNum })),
+    furniture: (tableData.Furniture || [])
+      .filter((row) => zhMap.has(row.Name))
+      .map((row) => ({
+        id: row.ID,
+        name: textOrNull(row.Name),
+        description: textOrNull(row.Desc),
+        category: textOrNull(furnitureCategoryById.get(row.Category)?.Name),
+        theme: textOrNull(furnitureThemeById.get(row.ThemeID)?.Name),
+        size: [row.SizeX, row.SizeY]
+      }))
+  };
+
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

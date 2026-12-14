@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 6759,
+  "keyCount": 6828,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -35,6 +35,26 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[5].cond"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[0].condition"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[1].condition"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[2].condition"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[3].condition"
       }
     ],
     "AbyssBuffDes.90001": [
@@ -42,6 +62,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[0].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[0].description"
       }
     ],
     "AbyssBuffDes.90002": [
@@ -49,6 +74,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[1].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[1].description"
       }
     ],
     "AbyssBuffDes.90003": [
@@ -56,6 +86,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[2].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[2].description"
       }
     ],
     "AbyssBuffDes.90004": [
@@ -63,6 +98,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[3].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[3].description"
       }
     ],
     "AbyssBuffDes.90005": [
@@ -70,6 +110,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[4].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[4].description"
       }
     ],
     "AbyssBuffDes.90006": [
@@ -77,6 +122,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[5].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[5].description"
       }
     ],
     "AbyssBuffEffect.Output": [
@@ -99,6 +149,26 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[5].effect"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[0].effect"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[3].effect"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[4].effect"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[5].effect"
       }
     ],
     "AbyssBuffEffect.Survive": [
@@ -111,6 +181,16 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[2].effect"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[1].effect"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[2].effect"
       }
     ],
     "AbyssBuffName.90001": [
@@ -118,6 +198,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[0].name"
       }
     ],
     "AbyssBuffName.90002": [
@@ -125,6 +210,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[1].name"
       }
     ],
     "AbyssBuffName.90003": [
@@ -132,6 +222,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[2].name"
       }
     ],
     "AbyssBuffName.90004": [
@@ -139,6 +234,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[3].name"
       }
     ],
     "AbyssBuffName.90005": [
@@ -146,6 +246,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[4].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[4].name"
       }
     ],
     "AbyssBuffName.90006": [
@@ -153,6 +258,53 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].buffs[5].name"
+      }
+    ],
+    "AbyssTowerDes.1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].description"
+      }
+    ],
+    "AbyssTowerDes.1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upcoming[0].description"
+      }
+    ],
+    "AbyssTowerDetail.1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].detail"
+      }
+    ],
+    "AbyssTowerDetail.1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upcoming[0].detail"
+      }
+    ],
+    "AbyssTowerName.1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].name"
+      }
+    ],
+    "AbyssTowerName.1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upcoming[0].name"
       }
     ],
     "AvgSummary.1001ps": [
@@ -10817,6 +10969,180 @@
         "trail": "[1083]"
       }
     ],
+    "Enum.TowerGoalTypeClear": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[0].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[1].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[2].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[3].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[4].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[5].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[6].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[7].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[8].goals[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].goals[0].text"
+      }
+    ],
+    "Enum.TowerGoalTypeDeadMax": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[0].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[1].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[2].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[3].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[5].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[6].goals[2].text"
+      }
+    ],
+    "Enum.TowerGoalTypeDeadMax.Zero": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[8].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].goals[1].text"
+      }
+    ],
+    "Enum.TowerGoalTypeHpPercent": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[0].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[1].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[2].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[3].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[4].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[5].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[6].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[7].goals[1].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[8].goals[1].text"
+      }
+    ],
+    "Enum.TowerGoalTypeTimeLimit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[4].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[7].goals[2].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].goals[2].text"
+      }
+    ],
+    "Enum.TowerTypeLimited": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upcoming[0].typeLabel"
+      }
+    ],
+    "Enum.TowerTypePermanent": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].typeLabel"
+      }
+    ],
     "Equip:601012": [
       {
         "file": "source-items",
@@ -12526,6 +12852,26 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[29].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].progress[4].rewards[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].progress[5].rewards[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].progress[6].rewards[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].progress[7].rewards[3].name"
       }
     ],
     "Expitem.300003": [
@@ -12553,6 +12899,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[43].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].progress[9].rewards[3].name"
       }
     ],
     "Expitem.300004": [
@@ -26612,6 +26963,16 @@
         "file": "stages",
         "category": "stages",
         "trail": "[75].monsters[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[5].enemies[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].enemies[2].name"
       }
     ],
     "Monstername.1007": [
@@ -26862,6 +27223,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[69].monsters[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[8].enemies[2].name"
       }
     ],
     "Monstername.1012": [
@@ -26908,6 +27274,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[65].monsters[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[4].enemies[0].name"
       }
     ],
     "Monstername.2002": [
@@ -27002,6 +27373,16 @@
         "file": "stages",
         "category": "stages",
         "trail": "[75].monsters[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[3].enemies[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[4].enemies[1].name"
       }
     ],
     "Monstername.2004": [
@@ -27165,6 +27546,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[65].monsters[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[4].enemies[2].name"
       }
     ],
     "Monstername.2008": [
@@ -27192,6 +27578,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[70].monsters[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].enemies[0].name"
       }
     ],
     "Monstername.2009": [
@@ -27224,6 +27615,16 @@
         "file": "stages",
         "category": "stages",
         "trail": "[70].monsters[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[8].enemies[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].enemies[1].name"
       }
     ],
     "Monstername.2010": [
@@ -27256,6 +27657,16 @@
         "file": "stages",
         "category": "stages",
         "trail": "[69].monsters[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[7].enemies[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[8].enemies[0].name"
       }
     ],
     "Monstername.2011": [
@@ -27285,6 +27696,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[70].monsters[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].enemies[3].name"
       }
     ],
     "Monstername.2015": [
@@ -34897,6 +35313,160 @@
         "trail": "[133].names"
       }
     ],
+    "Resource.801001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[0].name"
+      }
+    ],
+    "Resource.801002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[1].name"
+      }
+    ],
+    "Resource.801003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[2].name"
+      }
+    ],
+    "Resource.801004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[3].name"
+      }
+    ],
+    "Resource.801005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[4].name"
+      }
+    ],
+    "Resource.801006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[5].name"
+      }
+    ],
+    "Resource.803001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[0].name"
+      }
+    ],
+    "Resource.803002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[1].name"
+      }
+    ],
+    "Resource.803003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[2].name"
+      }
+    ],
+    "Resource.803004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[3].name"
+      }
+    ],
+    "Resource.803005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[4].name"
+      }
+    ],
+    "Resource.803006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[5].name"
+      }
+    ],
+    "Resource.804001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[0].name"
+      }
+    ],
+    "Resource.804002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[1].name"
+      }
+    ],
+    "Resource.804003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[2].name"
+      }
+    ],
+    "Resource.804004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[3].name"
+      }
+    ],
+    "Resource.804005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[4].name"
+      }
+    ],
+    "Resource.804006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[5].name"
+      }
+    ],
+    "Resource.804007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[6].name"
+      }
+    ],
+    "Resource.804008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[7].name"
+      }
+    ],
+    "Resource.804009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[8].name"
+      }
+    ],
+    "Resource.805111": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.pests[0].name"
+      }
+    ],
     "ResourceDes.1005": [
       {
         "file": "source-items",
@@ -34937,6 +35507,160 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[133].description"
+      }
+    ],
+    "ResourceDes.801001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[0].description"
+      }
+    ],
+    "ResourceDes.801002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[1].description"
+      }
+    ],
+    "ResourceDes.801003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[2].description"
+      }
+    ],
+    "ResourceDes.801004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[3].description"
+      }
+    ],
+    "ResourceDes.801005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[4].description"
+      }
+    ],
+    "ResourceDes.801006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.plants[5].description"
+      }
+    ],
+    "ResourceDes.803001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[0].description"
+      }
+    ],
+    "ResourceDes.803002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[1].description"
+      }
+    ],
+    "ResourceDes.803003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[2].description"
+      }
+    ],
+    "ResourceDes.803004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[3].description"
+      }
+    ],
+    "ResourceDes.803005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[4].description"
+      }
+    ],
+    "ResourceDes.803006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.insects[5].description"
+      }
+    ],
+    "ResourceDes.804001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[0].description"
+      }
+    ],
+    "ResourceDes.804002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[1].description"
+      }
+    ],
+    "ResourceDes.804003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[2].description"
+      }
+    ],
+    "ResourceDes.804004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[3].description"
+      }
+    ],
+    "ResourceDes.804005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[4].description"
+      }
+    ],
+    "ResourceDes.804006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[5].description"
+      }
+    ],
+    "ResourceDes.804007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[6].description"
+      }
+    ],
+    "ResourceDes.804008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[7].description"
+      }
+    ],
+    "ResourceDes.804009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.crops[8].description"
+      }
+    ],
+    "ResourceDes.805111": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.pests[0].description"
       }
     ],
     "search": [
@@ -40755,6 +41479,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[61].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[0].name"
       }
     ],
     "StageName.100102": [
@@ -40772,6 +41501,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[62].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[1].name"
       }
     ],
     "StageName.100103": [
@@ -40789,6 +41523,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[63].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[2].name"
       }
     ],
     "StageName.100104": [
@@ -40816,6 +41555,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[64].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[3].name"
       }
     ],
     "StageName.100105": [
@@ -40843,6 +41587,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[65].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[4].name"
       }
     ],
     "StageName.100106": [
@@ -40860,6 +41609,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[66].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[5].name"
       }
     ],
     "StageName.100107": [
@@ -40887,6 +41641,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[67].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[6].name"
       }
     ],
     "StageName.100108": [
@@ -40909,6 +41668,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[68].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[7].name"
       }
     ],
     "StageName.100109": [
@@ -40936,6 +41700,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[69].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[8].name"
       }
     ],
     "StageName.100110": [
@@ -40963,6 +41732,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[70].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.towers[0].stages[9].name"
       }
     ],
     "StageName.1002": [
@@ -58544,6 +59318,13 @@
         "trail": "[671].textValue"
       }
     ],
+    "UI.Abyss.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.title"
+      }
+    ],
     "UI.Achievement.Des.1001": [
       {
         "file": "systems",
@@ -59284,6 +60065,108 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].name"
+      }
+    ],
+    "UI.Dorm.Cat3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[0].category"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[1].category"
+      }
+    ],
+    "UI.Dorm.Cat4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[2].category"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[3].category"
+      }
+    ],
+    "UI.Dorm.Furniture.3001.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[0].description"
+      }
+    ],
+    "UI.Dorm.Furniture.3001.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[0].name"
+      }
+    ],
+    "UI.Dorm.Furniture.3002.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[1].description"
+      }
+    ],
+    "UI.Dorm.Furniture.3002.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[1].name"
+      }
+    ],
+    "UI.Dorm.Furniture.3003.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[2].description"
+      }
+    ],
+    "UI.Dorm.Furniture.3003.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[2].name"
+      }
+    ],
+    "UI.Dorm.Furniture.3004.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[3].description"
+      }
+    ],
+    "UI.Dorm.Furniture.3004.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[3].name"
+      }
+    ],
+    "UI.Dorm.Theme.4.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[0].theme"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[1].theme"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[2].theme"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[3].theme"
       }
     ],
     "UI.PhoneChat.SubCardTopic.300501.1": [
