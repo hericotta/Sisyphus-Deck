@@ -78,7 +78,10 @@ export const domains: Domain[] = [
     links: [
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
-      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' }
+      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' },
+      { href: '/features', labelKey: 'nav.features', icon: 'layers' },
+      { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
+      { href: '/life', labelKey: 'nav.life', icon: 'home' }
     ]
   },
   {

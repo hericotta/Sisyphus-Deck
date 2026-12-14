@@ -1,0 +1,99 @@
+<script lang="ts">
+  import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
+  import { display, formatNumber } from '#lib/format';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+
+  let { data }: { data: any } = $props();
+  let locale: Locale = $derived(data.locale);
+  let life: any = $derived(data.life ?? {});
+
+  const secs = (n: number | null, locale: Locale) => (n === null || n === undefined ? null : tf(locale, 'abyss.seconds', { n: formatNumber(n, locale) }));
+  const range = (a: number | null, b: number | null, locale: Locale) =>
+    a !== null && b !== null && a !== b ? `${secs(a, locale)} – ${secs(b, locale)}` : secs(b ?? a, locale);
+
+  let sections: { id: string; title: TranslationKey; list: any[] }[] = $derived(([
+    { id: 'plants', title: 'life.plants', list: life.plants ?? [] },
+    { id: 'insects', title: 'life.insects', list: life.insects ?? [] },
+    { id: 'crops', title: 'life.crops', list: life.crops ?? [] },
+    { id: 'pests', title: 'life.pests', list: life.pests ?? [] }
+  ] as { id: string; title: TranslationKey; list: any[] }[]).filter((section) => section.list.length));
+
+  function stats(entry: any, locale: Locale): [string, string][] {
+    const out: [string, string][] = [];
+    if (entry.type === 4) {
+      if (entry.seedCost !== null) out.push([t(locale, 'life.seedCost'), `${formatNumber(entry.seedCost, locale)} ${t(locale, 'life.gold')}`]);
+      if (entry.regenMax !== null) out.push([t(locale, 'life.growTime'), secs(entry.regenMax, locale)!]);
+      if (entry.sproutTime !== null) out.push([t(locale, 'life.sprout'), secs(entry.sproutTime, locale)!]);
+      if (entry.exp !== null) out.push([t(locale, 'life.exp'), formatNumber(entry.exp, locale)]);
+      if (entry.fertilizer !== null) out.push([t(locale, 'life.fertilizer'), formatNumber(entry.fertilizer, locale)]);
+    } else if (entry.type === 5) {
+      if (entry.maxEat !== null) out.push([t(locale, 'life.maxEat'), formatNumber(entry.maxEat, locale)]);
+      if (entry.lifetime !== null) out.push([t(locale, 'life.lifetime'), secs(entry.lifetime, locale)!]);
+      if (entry.speed !== null) out.push([t(locale, 'life.speed'), formatNumber(entry.speed, locale)]);
+    } else {
+      if (entry.regenMax !== null) out.push([t(locale, 'life.respawn'), range(entry.regenMin, entry.regenMax, locale)!]);
+      if (entry.speed !== null) out.push([t(locale, 'life.speed'), formatNumber(entry.speed, locale)]);
+    }
+    if (entry.staminaCost !== null && entry.type !== 5) out.push([t(locale, 'life.stamina'), formatNumber(entry.staminaCost, locale)]);
+    return out;
+  }
+</script>
+
+<svelte:head><title>{t(locale, 'nav.life')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+
+<PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'nav.life')} description={t(locale, 'life.subtitle')} />
+
+<nav class="mb-4 flex flex-wrap gap-2" aria-label={t(locale, 'nav.life')}>
+  {#each sections as section (section.id)}
+    <a href={`#life-${section.id}`} class="chip hover:border-brass-500/50">{t(locale, section.title)} · {section.list.length}</a>
+  {/each}
+  {#if life.furniture?.length}<a href="#life-furniture" class="chip hover:border-brass-500/50">{t(locale, 'life.furniture')} · {life.furniture.length}</a>{/if}
+</nav>
+
+<div class="space-y-6">
+  {#each sections as section (section.id)}
+    <section id={`life-${section.id}`} class="panel scroll-mt-20 p-4 sm:p-5">
+      <h2 class="font-display text-lg text-foam-100">{t(locale, section.title)}</h2>
+      {#if section.id === 'crops' && life.farmLevels?.length}
+        <p class="mt-2 text-xs font-semibold text-brass-300">{t(locale, 'life.farmLevels')}</p>
+        <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
+          {#each life.farmLevels as level (level.level)}
+            <li class="chip">{tf(locale, 'life.farmLevel', { n: level.level })}: {tf(locale, 'life.plots', { n: level.plots })}</li>
+          {/each}
+        </ul>
+      {/if}
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {#each section.list as entry (entry.id)}
+          <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+            <p class="font-medium text-foam-100">{display(entry.name, locale).text}</p>
+            {#if display(entry.description, locale).text}<p class="mt-1 text-xs leading-5 text-foam-400">{display(entry.description, locale).text?.trim()}</p>{/if}
+            <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs">
+              {#each stats(entry, locale) as [label, value] (label)}
+                <dt class="text-foam-500">{label}</dt><dd class="text-right text-foam-200">{value}</dd>
+              {/each}
+            </dl>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
+
+  {#if life.furniture?.length}
+    <section id="life-furniture" class="panel scroll-mt-20 p-4 sm:p-5">
+      <h2 class="font-display text-lg text-foam-100">{t(locale, 'life.furniture')}</h2>
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {#each life.furniture as item (item.id)}
+          <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-medium text-foam-100">{display(item.name, locale).text}</span>
+              {#if item.category}<span class="chip text-2xs">{display(item.category, locale).text}</span>{/if}
+              {#if item.theme}<span class="chip chip-gold text-2xs">{display(item.theme, locale).text}</span>{/if}
+            </div>
+            {#if display(item.description, locale).text}<p class="mt-1 text-xs leading-5 text-foam-400">{display(item.description, locale).text}</p>{/if}
+            <p class="mt-2 text-2xs text-foam-500">{t(locale, 'life.size')}: {item.size[0]} × {item.size[1]}</p>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+</div>
