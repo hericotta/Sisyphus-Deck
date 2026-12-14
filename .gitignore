@@ -20,3 +20,4 @@ data/imports
 
 # Temporary generated asset derivatives (installed copies live under static/)
 .asset-cache
+.vercel

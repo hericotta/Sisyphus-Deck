@@ -32,7 +32,25 @@ required for the current read-only wiki.
 
 Do not commit real `.env` values.
 
-## Option A — Netlify (recommended free option, no card expected)
+## Production — Vercel (current)
+
+The live site runs on Vercel's free Hobby plan (no card required), linked to
+this GitHub repository: every merge into `main` deploys to production, and
+other branches get preview URLs.
+
+- `vercel.json` sets the build command (`npm run data:build && npm run build`).
+- `vite.config.ts` switches to `@sveltejs/adapter-vercel` when `VERCEL=1`
+  (set by Vercel during builds). Locally the default stays `adapter-node`;
+  `DEPLOY_TARGET=vercel npm run build` reproduces the Vercel output.
+- The server function bundles `data/normalized` and the raw game tables
+  (traced automatically from `src/lib/server/data.ts`).
+- Custom domain: Vercel dashboard → Project → Settings → Domains → add the
+  domain, then create the DNS record it shows (CNAME `cname.vercel-dns.com`
+  for a subdomain, or the A record for an apex domain). HTTPS is automatic.
+- Admin (optional): add `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` under
+  Settings → Environment Variables (see `docs/ADMIN_AUTH.md`), then redeploy.
+
+## Option A — Netlify (free option, no card expected)
 
 Netlify supports this project with `@sveltejs/adapter-netlify` and provides a
 free `*.netlify.app` subdomain. A custom domain is optional.
