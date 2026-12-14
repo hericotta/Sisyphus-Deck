@@ -69,14 +69,13 @@
 </FilterBar>
 
 {#if data.items.length}
-  <div class="space-y-2">
+  <div class="grid gap-2 md:grid-cols-2">
     {#each data.items as entry (entry.path)}
       {@const title = display(entry.titleValue, locale)}
       {@const body = display(entry.textValue, locale)}
       <a href={entry.path} class="transmission group block">
         <div class="flex flex-wrap items-center gap-2">
           <span class="chip chip-ember">{storyKindLabel(locale, entry.kind)}</span>
-          {#if entry.subtitle}<span class="text-2xs text-foam-500">{entry.subtitle}</span>{/if}
           {#if entry.heroes.length}
             <span class="text-2xs text-foam-500">· {entry.heroes.map((hero: any) => display(hero.name, locale).text).filter(Boolean).join(', ')}</span>
           {/if}
@@ -85,9 +84,7 @@
           {title.text || storyKindLabel(locale, entry.kind)}
         </p>
         {#if body.text}
-          <p class="mt-1 line-clamp-2 whitespace-pre-wrap text-xs leading-5 text-foam-400">
-            {body.text}
-          </p>
+          <p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{body.text}</p>
         {:else if entry.lines.length}
           <p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">
             {entry.lines.map((line: any) => display(line.textValue, locale).text).filter(Boolean).join(' / ')}

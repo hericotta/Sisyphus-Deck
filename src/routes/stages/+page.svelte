@@ -36,7 +36,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="chapter" value="" checked={!data.filters.chapter} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.chapters as chapter}
-        <label class="chip-option"><input type="radio" name="chapter" value={chapter.id} checked={String(chapter.id) === data.filters.chapter} /><span>{chapter.label || chapter.id}</span></label>
+        <label class="chip-option"><input type="radio" name="chapter" value={chapter.id} checked={String(chapter.id) === data.filters.chapter} /><span>{display(chapter.name, locale).text ?? `#${chapter.id}`}</span></label>
       {/each}
     </div>
   </fieldset>
@@ -60,8 +60,8 @@
       <a href={stage.path} class="panel-flat group flex min-w-0 flex-col p-3 transition-colors hover:border-tide-500/40">
         <span class="flex items-center gap-2">
           {#if stage.stageIndex}<span class="chip chip-gold">{stage.stageIndex}</span>{/if}
-          {#if stage.chapter?.label}
-            <span class="chip truncate">{stage.chapter.label}</span>
+          {#if stage.chapter?.name}
+            <span class="chip truncate">{display(stage.chapter.name, locale).text}</span>
           {/if}
         </span>
         <span class="mt-2 flex items-center gap-3">

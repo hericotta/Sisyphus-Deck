@@ -30,7 +30,7 @@ export const load: PageServerLoad = ({ url, locals }) => {
   const chapters = [...new Map(
     all
       .filter((stage) => stage.chapter?.id !== undefined && stage.chapter?.id !== null)
-      .map((stage) => [String(stage.chapter.id), { id: stage.chapter.id, label: stage.chapter.label ?? '' }])
+      .map((stage) => [String(stage.chapter.id), { id: stage.chapter.id, name: stage.chapter.name ?? null }])
   ).values()].sort((a, b) => Number(a.id) - Number(b.id));
 
   let filtered = all.filter((stage) => {

@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 6278,
+  "keyCount": 6345,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -15235,11 +15235,67 @@
         "trail": "[0].story"
       }
     ],
+    "HeroStory.3001_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.3001_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.3001_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.3001_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[3].text"
+      }
+    ],
     "HeroStory.3002": [
       {
         "file": "characters",
         "category": "characters",
         "trail": "[1].story"
+      }
+    ],
+    "HeroStory.3002_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.3002_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.3002_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.3002_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[3].text"
       }
     ],
     "HeroStory.3003": [
@@ -15249,6 +15305,13 @@
         "trail": "[2].story"
       }
     ],
+    "HeroStory.3003_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].storyChapters[0].text"
+      }
+    ],
     "HeroStory.3004": [
       {
         "file": "characters",
@@ -15256,11 +15319,25 @@
         "trail": "[3].story"
       }
     ],
+    "HeroStory.3004_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].storyChapters[0].text"
+      }
+    ],
     "HeroStory.3005": [
       {
         "file": "characters",
         "category": "characters",
         "trail": "[4].story"
+      }
+    ],
+    "HeroStory.3005_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].storyChapters[0].text"
       }
     ],
     "HeroStory.3006": [
@@ -15284,6 +15361,41 @@
         "trail": "[7].story"
       }
     ],
+    "HeroStory.4001_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.4001_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.4001_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.4001_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.4001_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[4].text"
+      }
+    ],
     "HeroStory.4002": [
       {
         "file": "characters",
@@ -15291,11 +15403,81 @@
         "trail": "[8].story"
       }
     ],
+    "HeroStory.4002_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.4002_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.4002_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.4002_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.4002_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[4].text"
+      }
+    ],
     "HeroStory.4003": [
       {
         "file": "characters",
         "category": "characters",
         "trail": "[9].story"
+      }
+    ],
+    "HeroStory.4003_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.4003_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.4003_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.4003_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.4003_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[4].text"
       }
     ],
     "HeroStory.4004": [
@@ -15312,6 +15494,41 @@
         "trail": "[11].story"
       }
     ],
+    "HeroStory.4005_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.4005_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.4005_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.4005_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.4005_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[4].text"
+      }
+    ],
     "HeroStory.4006": [
       {
         "file": "characters",
@@ -15326,11 +15543,81 @@
         "trail": "[13].story"
       }
     ],
+    "HeroStory.5001_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.5001_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.5001_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.5001_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.5001_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[4].text"
+      }
+    ],
     "HeroStory.5002": [
       {
         "file": "characters",
         "category": "characters",
         "trail": "[14].story"
+      }
+    ],
+    "HeroStory.5002_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.5002_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.5002_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.5002_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.5002_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[4].text"
       }
     ],
     "HeroStory.5003": [
@@ -15347,11 +15634,81 @@
         "trail": "[16].story"
       }
     ],
+    "HeroStory.5004_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.5004_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.5004_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.5004_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.5004_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[4].text"
+      }
+    ],
     "HeroStory.5005": [
       {
         "file": "characters",
         "category": "characters",
         "trail": "[17].story"
+      }
+    ],
+    "HeroStory.5005_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.5005_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.5005_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.5005_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.5005_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[4].text"
       }
     ],
     "HeroStory.5006": [
@@ -15361,11 +15718,81 @@
         "trail": "[18].story"
       }
     ],
+    "HeroStory.5006_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.5006_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.5006_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.5006_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.5006_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].storyChapters[4].text"
+      }
+    ],
     "HeroStory.5007": [
       {
         "file": "characters",
         "category": "characters",
         "trail": "[19].story"
+      }
+    ],
+    "HeroStory.5007_2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].storyChapters[0].text"
+      }
+    ],
+    "HeroStory.5007_3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].storyChapters[1].text"
+      }
+    ],
+    "HeroStory.5007_4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].storyChapters[2].text"
+      }
+    ],
+    "HeroStory.5007_5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].storyChapters[3].text"
+      }
+    ],
+    "HeroStory.5007_6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].storyChapters[4].text"
       }
     ],
     "HeroStory.5010": [
@@ -15380,6 +15807,266 @@
         "file": "characters",
         "category": "characters",
         "trail": "[21].story"
+      }
+    ],
+    "HeroStoryTitle.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[0].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[0].title"
+      }
+    ],
+    "HeroStoryTitle.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[1].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[1].title"
+      }
+    ],
+    "HeroStoryTitle.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[2].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[2].title"
+      }
+    ],
+    "HeroStoryTitle.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[3].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[3].title"
+      }
+    ],
+    "HeroStoryTitle.6": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].storyChapters[4].title"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].storyChapters[4].title"
       }
     ],
     "HeroTalentDes.3001115": [
@@ -38173,6 +38860,51 @@
     ],
     "StageChapterName_0": [
       {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[0].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[1].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[2].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[3].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[4].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[5].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[6].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[7].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[8].chapter.name"
+      },
+      {
         "file": "story",
         "category": "story",
         "trail": "[83].titleValue"
@@ -38180,9 +38912,106 @@
     ],
     "StageChapterName_1": [
       {
-        "file": "story",
-        "category": "story",
-        "trail": "[84].titleValue"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[9].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[10].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[11].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[12].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[13].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[14].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[15].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[16].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[17].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[18].chapter.name"
+      }
+    ],
+    "StageChapterNumber_2": [
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[23].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[24].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[25].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[26].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[27].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[28].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[29].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[30].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[31].chapter.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[32].chapter.name"
       }
     ],
     "StageDes.1001": [

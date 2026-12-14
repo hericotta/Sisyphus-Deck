@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, type Locale } from '#lib/i18n';
+  import { t, tf, type Locale } from '#lib/i18n';
   import { display, displayName, formatBirthday, formatNumber, rarityLabel } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
@@ -19,6 +19,22 @@
   let description = $derived(display(character.description, locale));
   let story = $derived(display(character.story, locale));
   let baseinfo = $derived(display(character.baseinfo, locale));
+  let chapters = $derived(
+    (character.storyChapters ?? [])
+      .map((chapter: any) => ({ ...chapter, titleText: display(chapter.title, locale).text, body: display(chapter.text, locale).text }))
+      .filter((chapter: any) => chapter.body)
+  );
+  let hasStory = $derived(chapters.length > 0 || Boolean(story.text));
+  let voices = $derived(
+    character.voices
+      .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text }))
+      .filter((voice: any) => voice.line)
+  );
+  const VOICE_PREVIEW = 8;
+  let showAllVoices = $state(false);
+  let visibleVoices = $derived(showAllVoices ? voices : voices.slice(0, VOICE_PREVIEW));
+  let descOpen = $state(false);
+  let descLong = $derived((description.text ?? '').length > 240);
   // CV: pinyin for Chinese names (from the original Chinese), Latin names kept.
   let cvText = $derived(
     character.cvPinyin ?? character.cv?.zh ?? display(character.cv, locale).text ?? '—'
@@ -62,6 +78,8 @@
     { id: 'skills', label: t(locale, 'detail.tab.skills'), count: character.skills.length },
     { id: 'resonance', label: t(locale, 'characters.resonance') },
     ...(talentGroups.length ? [{ id: 'talents', label: t(locale, 'detail.tab.talents') }] : []),
+    ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
+    ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
     { id: 'levels', label: t(locale, 'detail.tab.levels') },
     { id: 'breaks', label: t(locale, 'characters.breakSection') },
     { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
@@ -96,13 +114,18 @@
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
     </dl>
-    <p class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
+    <div class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
       {#if description.text}
-        {description.text}
+        <p class="whitespace-pre-line {descLong && !descOpen ? 'line-clamp-3' : ''}">{description.text}</p>
+        {#if descLong}
+          <button type="button" class="mt-1 text-xs font-medium text-crimson-400 hover:text-crimson-300" aria-expanded={descOpen} onclick={() => (descOpen = !descOpen)}>
+            {descOpen ? t(locale, 'detail.showLess') : t(locale, 'detail.showMore')}
+          </button>
+        {/if}
       {:else}
         <span class="text-foam-500">{t(locale, 'common.noData')}</span>
       {/if}
-    </p>
+    </div>
   {/snippet}
 
   {#snippet heroSide()}
@@ -207,6 +230,49 @@
   </section>
   {/if}
 
+  {#if hasStory}
+  <section id="story" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'characters.story')}</h2>
+    {#if chapters.length}
+      <div class="space-y-2">
+        {#each chapters as chapter, index (chapter.level)}
+          <details class="story-chapter panel-flat" open={index === 0}>
+            <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
+              <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
+              <span class="font-medium text-foam-100">{chapter.titleText ?? `#${index + 1}`}</span>
+              <span class="ml-auto text-2xs text-foam-500">{tf(locale, 'characters.chapterUnlock', { level: chapter.level })}</span>
+            </summary>
+            <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6"><div class="story-body">{chapter.body}</div></div>
+          </details>
+        {/each}
+      </div>
+    {:else}
+      <div class="story-body panel-flat px-4 py-4 sm:px-6">{story.text}</div>
+    {/if}
+  </section>
+  {/if}
+
+  {#if voices.length}
+  <section id="voices" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'characters.voices')}</h2>
+    <ul class="grid gap-2 md:grid-cols-2">
+      {#each visibleVoices as voice (voice.id)}
+        <li class="panel-flat min-w-0 p-3">
+          <p class="text-2xs font-semibold uppercase tracking-wide text-crimson-400">{voice.label}</p>
+          <p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200">{voice.line}</p>
+        </li>
+      {/each}
+    </ul>
+    {#if voices.length > VOICE_PREVIEW}
+      <div class="mt-2 flex justify-center">
+        <button type="button" class="btn-ghost text-xs" aria-expanded={showAllVoices} onclick={() => (showAllVoices = !showAllVoices)}>
+          {showAllVoices ? t(locale, 'detail.showLess') : tf(locale, 'characters.voicesShowAll', { count: voices.length })}
+        </button>
+      </div>
+    {/if}
+  </section>
+  {/if}
+
   <section id="levels" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.levelTable')}</h2>
     {#if character.levels.length}
@@ -236,12 +302,10 @@
   <section id="breaks" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.breakSection')}</h2>
     {#if character.breaks.length}
-      <details class="rounded-md border border-hull-600/60 bg-hull-950/40">
-        <summary class="px-3 py-2 text-xs text-foam-300">{character.breaks.length} · Lv {character.breakRange?.min}–{character.breakRange?.max}</summary>
-        <div class="max-h-72 overflow-auto border-t border-hull-600/50">
+      <div class="overflow-auto rounded-lg border border-hull-600/70">
           <table class="data-table">
             <caption class="sr-only">{t(locale, 'characters.breakSection')}</caption>
-            <thead><tr><th>Break</th><th>Lv limit</th><th>ATK</th><th>HP</th><th>DEF</th><th>Dialog</th></tr></thead>
+            <thead><tr><th>#</th><th>{t(locale, 'characters.levelCap')}</th><th>ATK</th><th>HP</th><th>DEF</th><th>{t(locale, 'characters.breakDialog')}</th></tr></thead>
             <tbody>
               {#each character.breaks as row}
                 <tr>
@@ -250,13 +314,12 @@
                   <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
                   <td>{formatNumber(row.AttrTypeHp, locale)}</td>
                   <td>{formatNumber(row.AttrTypeDef, locale)}</td>
-                  <td class="max-w-[220px] truncate text-2xs text-foam-500">{display(row.dialog, locale).text ?? '—'}</td>
+                  <td class="min-w-[16rem] whitespace-normal text-2xs leading-5 text-foam-400">{display(row.dialog, locale).text ?? '—'}</td>
                 </tr>
               {/each}
             </tbody>
           </table>
-        </div>
-      </details>
+      </div>
     {:else}
       <EmptyState icon="activity" />
     {/if}
@@ -288,43 +351,21 @@
   </section>
 
   {#snippet aside()}
-    {#if story.text}
-      <details class="panel-flat p-3" open>
-        <summary class="text-xs font-medium text-foam-300">{t(locale, 'characters.storySection')}</summary>
-        <div class="prose-data mt-2 max-h-[30rem] overflow-auto whitespace-pre-wrap text-xs leading-5 text-foam-300">{story.text}</div>
-      </details>
-    {/if}
     {#if baseinfo.text}
-      <section class="panel-flat p-3">
-        <h3 class="mb-1 text-sm font-semibold text-foam-200">{t(locale, 'characters.profile')}</h3>
-        <p class="whitespace-pre-wrap text-xs leading-5 text-foam-400">{baseinfo.text}</p>
+      <section class="panel-flat p-4">
+        <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.profile')}</h3>
+        <p class="whitespace-pre-line text-xs leading-6 text-foam-300">{baseinfo.text}</p>
       </section>
     {/if}
     {#if character.topics.length}
-      <section class="panel-flat p-3">
-        <h3 class="mb-2 text-sm font-semibold text-foam-200">{t(locale, 'characters.crewTopics')}</h3>
+      <section class="panel-flat p-4">
+        <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.crewTopics')}</h3>
         <ul class="space-y-1.5">
           {#each character.topics as topic}
             {@const topicName = display(topic.title, locale)}
             <li><a href={`/story/crew-topic-${topic.id}`} class="link text-xs">{topicName.text ?? t(locale, 'story.kind.crew-topic')}</a></li>
           {/each}
         </ul>
-      </section>
-    {/if}
-    {#if character.voices.length}
-      <section class="panel-flat p-3">
-        <h3 class="mb-1 text-sm font-semibold text-foam-200">{t(locale, 'characters.voicesProfile')} · {character.voices.length}</h3>
-        <p class="mb-2 text-2xs leading-4 text-foam-500">{t(locale, 'characters.skillVoiceNote')}</p>
-        <div class="max-h-80 space-y-1 overflow-auto">
-          {#each character.voices as voice}
-            {@const voiceName = display(voice.name, locale)}
-            {@const voiceDes = display(voice.description, locale)}
-            <div class="border-b border-hull-600/40 py-1 text-2xs last:border-0">
-              <span class="block truncate text-foam-300">{voiceName.text ?? voice.Comment ?? t(locale, 'characters.voicesProfile')}</span>
-              {#if voiceDes.text}<p class="mt-0.5 line-clamp-2 text-foam-500">{voiceDes.text}</p>{/if}
-            </div>
-          {/each}
-        </div>
       </section>
     {/if}
   {/snippet}
