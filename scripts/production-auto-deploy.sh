@@ -311,6 +311,18 @@ restart_production() {
   return 1
 }
 
+# Pages and tabs opened before a deploy still reference the previous build's
+# content-hashed CSS/JS. Keep those files next to the new ones for a while so
+# such pages do not render unstyled or fail to load route chunks (404).
+carry_immutable_assets() {
+  local previous=$1 target=$2
+  local from="$previous/client/_app/immutable" to="$target/client/_app/immutable"
+  [ -n "$previous" ] && [ -d "$from" ] && [ -d "$to" ] || return 0
+  cp -an "$from/." "$to/" 2>/dev/null || log "could not carry previous immutable assets"
+  # New files carry the build time; carried ones keep their original mtime.
+  find "$to" -type f -mtime +"${ZEROERA_ASSET_RETENTION_DAYS:-7}" -delete 2>/dev/null || true
+}
+
 restore_previous() {
   local previous=$1
   [ -n "$previous" ] && [ -d "$previous" ] || return 1
@@ -395,6 +407,7 @@ deploy_once() {
   previous="$STATE/build.previous-$stamp"
   [ -d "$STATE/build" ] && mv "$STATE/build" "$previous"
   cp -a "$DEPLOY_WT/build" "$STATE/build"
+  carry_immutable_assets "$previous" "$STATE/build"
   # Ship the exact data this build was verified with, inside the build dir so
   # rollback (restore_previous) automatically restores the paired data.
   cp -a "$DEPLOY_WT/data/normalized" "$STATE/build/data"

@@ -10,7 +10,10 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     sveltekit({
-      adapter
+      adapter,
+      // Detect a new deploy so the next navigation does a full page load
+      // instead of requesting chunks from the replaced build.
+      version: { pollInterval: 120_000 }
     })
   ],
   server: {
