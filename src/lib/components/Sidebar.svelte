@@ -109,7 +109,7 @@
       </span>
       <span class="min-w-0 {collapsed ? 'lg:hidden' : ''}">
         <span class="font-display block truncate text-sm tracking-wide text-foam-100">{t(locale, 'site.title')}</span>
-        <span class="block truncate font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-crimson-300">{t(locale, 'site.subtitle')}</span>
+        <span class="block truncate text-xs font-medium text-crimson-300">{t(locale, 'site.subtitle')}</span>
       </span>
     </a>
     <button
@@ -187,18 +187,12 @@
   </nav>
 
   <div class="space-y-2 border-t border-hull-600/50 p-3">
-    <div class="rounded-md border border-hull-600/60 bg-hull-800/60 p-2.5 {collapsed ? 'lg:hidden' : ''}">
-      <div class="flex items-center gap-2 text-2xs text-foam-500">
-        <Icon name="lock" size={11} />
-        <span>{t(locale, 'common.verified')} · {t(locale, 'admin.readOnly')}</span>
-      </div>
-      {#if updatedLabel}
-        <div class="mt-1.5 flex items-center gap-2 text-2xs text-foam-500">
-          <Icon name="clock" size={11} />
-          <span>{t(locale, 'shell.dataUpdated')}: {updatedLabel}</span>
-        </div>
-      {/if}
-    </div>
+    {#if updatedLabel}
+      <p class="flex items-center gap-2 px-1 text-2xs text-foam-500 {collapsed ? 'lg:hidden' : ''}">
+        <Icon name="clock" size={11} />
+        <span>{t(locale, 'shell.dataUpdated')}: {updatedLabel}</span>
+      </p>
+    {/if}
 
     <div class="space-y-0.5">
       {#each dock.links as link}

@@ -182,6 +182,14 @@
   --z-drawer: 50;
   --z-dialog: 60;
   --z-skip: 70;
+
+  /* Theme-dependent decoration (overridden for the light theme below) */
+  --bg-glow-a: rgb(196 29 59 / 0.14);
+  --bg-glow-b: rgb(19 27 80 / 0.35);
+  --bg-base-end: #09090c;
+  --grid-line: rgb(169 166 162 / 0.07);
+  --ring-line: rgb(246 236 227 / 0.05);
+  --shadow-lift: 0 10px 26px rgb(0 0 0 / 0.4);
 }
 
 @layer base {
@@ -195,9 +203,9 @@
     overflow-x: hidden;
     overflow-x: clip;
     background:
-      radial-gradient(1100px 640px at 88% -8%, rgb(196 29 59 / 0.14), transparent 60%),
-      radial-gradient(900px 560px at -8% 20%, rgb(19 27 80 / 0.35), transparent 62%),
-      linear-gradient(180deg, var(--color-hull-950) 0%, #0b0c10 70%, #09090c 100%);
+      radial-gradient(1100px 640px at 88% -8%, var(--bg-glow-a), transparent 60%),
+      radial-gradient(900px 560px at -8% 20%, var(--bg-glow-b), transparent 62%),
+      linear-gradient(180deg, var(--color-hull-950) 0%, var(--bg-base-end) 100%);
     background-attachment: fixed;
     color: var(--color-text);
   }
@@ -340,7 +348,7 @@
   }
 
   .kicker {
-    @apply font-mono text-2xs font-semibold uppercase tracking-[var(--tracking-label)] text-brass-400;
+    @apply text-xs font-semibold text-crimson-300;
   }
 
   .muted {
@@ -407,7 +415,7 @@
   }
 
   .data-table thead {
-    @apply bg-hull-850 text-xs uppercase tracking-wider text-foam-400;
+    @apply bg-hull-850 text-xs font-semibold text-foam-300;
   }
 
   .data-table th {
@@ -451,7 +459,7 @@
   }
 
   .stat-label {
-    @apply text-2xs font-semibold uppercase tracking-wider text-foam-400;
+    @apply text-xs font-medium text-foam-400;
   }
 
   .stat-value {
@@ -459,7 +467,7 @@
   }
 
   .section-title {
-    @apply flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-foam-200;
+    @apply flex items-center gap-2 text-base font-bold text-foam-100;
   }
 
   .section-title::before {
@@ -535,7 +543,7 @@
   }
 
   .rail-group-label {
-    @apply px-2 pb-1 pt-4 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500;
+    @apply px-2 pb-1 pt-4 text-xs font-semibold text-foam-500;
   }
 
   /* Section tabs (items warehouse, recipes bench, story kinds) */
@@ -579,7 +587,7 @@
 
   .roster-card:hover {
     border-color: color-mix(in oklab, var(--rarity) 60%, transparent);
-    box-shadow: inset 0 -2px 0 var(--rarity), 0 10px 26px rgb(0 0 0 / 0.4);
+    box-shadow: inset 0 -2px 0 var(--rarity), var(--shadow-lift);
   }
 
   .roster-card-media {
@@ -650,11 +658,11 @@
   }
 
   .readout-label {
-    @apply font-mono text-2xs uppercase tracking-wider text-foam-500;
+    @apply text-xs text-foam-400;
   }
 
   .readout-value {
-    @apply mt-1 font-mono text-lg tabular-nums text-foam-100;
+    @apply mt-1 text-lg font-semibold tabular-nums text-foam-100;
   }
 
   /* Transmission (story feed) */
@@ -678,8 +686,8 @@
 /* Decorative chart grid for heroes only; CSS, no assets */
 .chart-grid {
   background-image:
-    linear-gradient(rgb(169 166 162 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(169 166 162 / 0.07) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse at 60% 0%, black 0%, transparent 72%);
   mask-image: radial-gradient(ellipse at 60% 0%, black 0%, transparent 72%);
@@ -690,8 +698,77 @@
   content: '';
   position: absolute;
   inset: -40%;
-  background: repeating-radial-gradient(circle at 78% 30%, transparent 0 46px, rgb(246 236 227 / 0.05) 46px 47px);
+  background: repeating-radial-gradient(circle at 78% 30%, transparent 0 46px, var(--ring-line) 46px 47px);
   -webkit-mask-image: radial-gradient(circle at 78% 30%, black 0%, transparent 62%);
   mask-image: radial-gradient(circle at 78% 30%, black 0%, transparent 62%);
   pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------
+   Light theme — official ZeroERA light sections: cream/white surfaces,
+   #313133 text, #d4d4d4 hairlines, crimson #c41d3b accents, navy depth.
+   Every component reads the same hull/foam/accent tokens, so remapping the
+   ramps here keeps the dark and light themes structurally identical.
+   The ramps invert: hull = surfaces (950 deepest well → 800 raised card),
+   foam = text (100 strongest → 500 muted).
+   ------------------------------------------------------------------------ */
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --color-hull-950: #ebe7e1;
+  --color-hull-900: #f4f2ee;
+  --color-hull-850: #faf8f5;
+  --color-hull-800: #ffffff;
+  --color-hull-700: #efebe6;
+  --color-hull-600: #d4d4d4;
+  --color-hull-500: #bdbdbd;
+
+  --color-foam-100: #222224;
+  --color-foam-200: #313133;
+  --color-foam-300: #4a4a4e;
+  --color-foam-400: #67676c;
+  --color-foam-500: #8a8a8a;
+
+  --color-crimson-300: #c41d3b;
+  --color-crimson-400: #d6284b;
+  --color-crimson-500: #c41d3b;
+  --color-crimson-700: #8f142b;
+
+  --color-brass-300: #7d5f26;
+  --color-brass-400: #8f6e30;
+  --color-brass-500: #a9884c;
+
+  --color-tide-300: #23705c;
+  --color-tide-400: #2c7c67;
+  --color-tide-500: #3f8f7b;
+
+  --color-sonar-500: #262b60;
+
+  --color-rarity-1: #8a8a8a;
+  --color-rarity-2: #2c8f74;
+  --color-rarity-3: #3f63b8;
+  --color-rarity-4: #7a5fb4;
+  --color-rarity-5: #b0852f;
+  --color-rarity-6: #c41d3b;
+
+  --shadow-panel: 0 18px 44px rgb(49 49 51 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --shadow-card: 0 8px 22px rgb(49 49 51 / 0.1);
+  --shadow-nav: 0 8px 22px rgb(49 49 51 / 0.08);
+
+  --bg-glow-a: rgb(196 29 59 / 0.07);
+  --bg-glow-b: rgb(38 43 96 / 0.07);
+  --bg-base-end: #f4f2ee;
+  --grid-line: rgb(49 49 51 / 0.06);
+  --ring-line: rgb(49 49 51 / 0.05);
+  --shadow-lift: 0 10px 24px rgb(49 49 51 / 0.14);
+}
+
+html[data-theme='light'] .btn-primary,
+html[data-theme='light'] .btn-primary:hover {
+  color: #fff;
+}
+
+html[data-theme='light'] ::selection {
+  background: rgb(196 29 59 / 0.2);
+  color: var(--color-foam-100);
 }

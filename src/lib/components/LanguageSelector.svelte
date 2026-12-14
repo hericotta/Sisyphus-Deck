@@ -106,7 +106,7 @@
       aria-label={t(locale, 'language.select')}
       onkeydown={onListboxKeydown}
     >
-      <div class="flex items-center justify-between gap-2 border-b border-ink-800 px-3 py-2 text-[10px] uppercase tracking-wider text-ink-500">
+      <div class="flex items-center justify-between gap-2 border-b border-ink-800 px-3 py-2 text-xs text-ink-500">
         <span class="shrink-0">{t(locale, 'common.language')}</span>
         <span class="truncate normal-case tracking-normal">{configured} {t(locale, 'language.configured')} · {ready} {t(locale, 'language.ready')}</span>
       </div>

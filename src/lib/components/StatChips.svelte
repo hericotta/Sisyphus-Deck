@@ -36,8 +36,8 @@
   <div class="grid gap-1.5" style={`grid-template-columns: repeat(auto-fit, minmax(min(${columns <= 2 ? '180px' : '150px'}, 100%), 1fr))`}>
     {#each entries as entry (entry.field)}
       <div class="rounded border border-ink-800/80 bg-ink-900/50 px-2 py-1">
-        <p class="truncate text-[9px] uppercase tracking-wide text-ink-500">{entry.label}</p>
-        <p class="font-mono text-[11px] text-ink-200">{entry.value}</p>
+        <p class="truncate text-[10px] text-ink-500">{entry.label}</p>
+        <p class="tabular-nums text-[11px] text-ink-200">{entry.value}</p>
       </div>
     {/each}
   </div>

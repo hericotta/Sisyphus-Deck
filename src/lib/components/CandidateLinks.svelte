@@ -12,12 +12,9 @@
         <a
           href={candidate.path}
           class="inline-flex max-w-full items-center gap-1.5 rounded-md border border-hull-600/70 bg-hull-850/70 px-1.5 py-0.5 text-2xs text-foam-300 transition-colors duration-[var(--duration-fast)] hover:border-brass-500/40 hover:text-brass-300"
-          title={candidate.kind === 'source-item' ? `${candidate.table}:${candidate.id}` : `${candidate.type}:${candidate.id}`}
         >
           <span class="h-1 w-1 shrink-0 rounded-full bg-brass-400/70" aria-hidden="true"></span>
-          <span class="shrink-0 text-foam-500">{candidate.kind === 'source-item' ? candidate.table : candidate.type}</span>
-          <span class="truncate">{candidate.name ?? `#${candidate.id}`}</span>
-          <span class="shrink-0 font-mono text-hull-500">#{candidate.id}</span>
+          <span class="truncate">{candidate.name ?? t(locale, 'common.unknown')}</span>
         </a>
       </li>
     {/each}

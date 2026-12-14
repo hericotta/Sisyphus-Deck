@@ -15,7 +15,7 @@
 <div class="rounded-lg border border-hull-600/70 bg-hull-900/40 p-3">
   <div class="flex flex-wrap items-center gap-2">
     {#if name.text}<p class="text-[12px] font-medium text-ink-100">{name.text}</p>{/if}
-    {#if name.fallback}<span class="text-[9px] text-ink-500">ZH</span>{/if}
+
     <span class="ml-auto text-[10px] text-ink-500">{talent.levels.length} {t(locale, 'common.levels')}</span>
   </div>
   {#if description.text}<p class="mt-1 text-[11px] leading-5 text-foam-400">{description.text}</p>{/if}

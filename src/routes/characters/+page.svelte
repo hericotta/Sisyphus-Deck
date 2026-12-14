@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, rarityLabel, secondaryDisplay } from '#lib/format';
+  import { display, displayName, rarityLabel } from '#lib/format';
   import { buildQuery } from '#lib/pagination';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -53,11 +53,11 @@
   resetHref="/characters"
 >
   <label class="min-w-[200px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'characters.search')} />
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'characters.rarity')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'characters.rarity')}</span>
     <select class="select" name="rarity">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.rarities as rarity}
@@ -66,7 +66,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
     <select class="select" name="sort">
       <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'characters.sort.id')}</option>
       <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'characters.sort.name')}</option>
@@ -82,7 +82,6 @@
     {#each data.items as character (character.id)}
       {@const name = displayName(character, locale)}
       {@const description = display(character.description, locale)}
-      {@const secondary = secondaryDisplay(character.name, locale, name.text)}
       <EntityCard
         href={character.path}
         title={name.text ?? t(locale, 'characters.title')}
@@ -92,13 +91,6 @@
         category="character"
         variant="roster"
         rarity={character.rareLevel}
-        secondaryLabel={secondary?.text ?? ''}
-        lang={secondary?.lang}
-        meta={[
-          { label: `${character.counts.skills} ${t(locale, 'characters.skills')}` },
-          { label: `${character.counts.subcards} ${t(locale, 'characters.subcards')}`, tone: 'gold' },
-          { label: `${character.counts.levels} ${t(locale, 'characters.levels')}` }
-        ]}
       />
     {/each}
   </EntityGrid>

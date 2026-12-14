@@ -99,12 +99,3 @@ export function localizeEnumTokens(locale: Locale, text: string | null | undefin
 }
 
 /** Element ids (1–5) have no verified id→name mapping in the repo yet. */
-export function enemyElementLabel(locale: Locale, _id: number | string | null | undefined): string {
-  void _id;
-  return t(locale, 'enemies.elementUnknown');
-}
-
-export function lifeSkillTypeLabel(locale: Locale, _id: number | string | null | undefined): string {
-  void _id;
-  return t(locale, 'recipes.lifeSkillUnknown');
-}

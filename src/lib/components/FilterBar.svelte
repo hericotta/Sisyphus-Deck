@@ -42,9 +42,9 @@
 <form method="GET" {action} class="filter-console {className}">
   {#if title || activeCount}
     <div class="flex w-full items-center justify-between gap-2 border-b border-hull-600/40 pb-2">
-      <span class="font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500">{title}</span>
+      <span class="text-xs font-medium text-foam-500">{title}</span>
       {#if activeCount}
-        <span class="chip chip-gold font-mono text-[9px]">{activeCount} {t(locale, 'common.filtersActive')}</span>
+        <span class="chip chip-gold tabular-nums text-[9px]">{activeCount} {t(locale, 'common.filtersActive')}</span>
       {/if}
     </div>
   {/if}
@@ -52,14 +52,14 @@
   {#if collapsible}
     <button
       type="button"
-      class="flex w-full items-center gap-1.5 py-1 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-400 md:hidden"
+      class="flex w-full items-center gap-1.5 py-1 text-xs font-medium text-foam-400 md:hidden"
       aria-expanded={expanded}
       aria-controls={panelId}
       onclick={() => (expanded = !expanded)}
     >
       <Icon name="filter" size={12} />
       {summaryLabel || t(locale, 'common.filter')}
-      {#if activeCount}<span class="chip chip-gold font-mono text-[9px]">{activeCount}</span>{/if}
+      {#if activeCount}<span class="chip chip-gold tabular-nums text-[9px]">{activeCount}</span>{/if}
       <Icon name="chevron-down" size={12} className="ml-auto transition-transform {expanded ? 'rotate-180' : ''}" />
     </button>
     <div id={panelId} class="w-full space-y-2 md:contents md:space-y-0 {expanded ? 'block' : 'hidden'}">

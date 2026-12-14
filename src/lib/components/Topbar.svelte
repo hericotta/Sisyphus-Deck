@@ -4,6 +4,7 @@
   import type { LanguageOption } from '#lib/languages';
   import { activeDomain, activeDomainLink, domainById } from '#lib/domain';
   import Icon from './Icon.svelte';
+  import ThemeToggle from './ThemeToggle.svelte';
   import LanguageSelector from './LanguageSelector.svelte';
   import SearchPalette from './SearchPalette.svelte';
 
@@ -60,7 +61,7 @@
     </button>
 
     <nav
-      class="hidden min-w-0 shrink-0 items-center gap-1.5 font-mono text-2xs uppercase tracking-[var(--tracking-label)] lg:flex"
+      class="hidden min-w-0 shrink-0 items-center gap-1.5 text-xs font-medium lg:flex"
       aria-label={t(locale, 'nav.breadcrumb')}
     >
       <a
@@ -107,13 +108,7 @@
     </button>
 
     <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
-      <a
-        href="/admin"
-        class="hidden items-center gap-1.5 rounded-md border border-tide-500/30 bg-tide-500/5 px-2.5 py-1.5 text-xs text-tide-400 transition-colors duration-[var(--duration-fast)] hover:border-tide-500/60 xl:flex"
-      >
-        <span class="h-1.5 w-1.5 rounded-full bg-tide-400"></span>
-        {t(locale, 'common.verified')}
-      </a>
+      <ThemeToggle {locale} />
       <LanguageSelector {locale} {languages} />
     </div>
   </div>

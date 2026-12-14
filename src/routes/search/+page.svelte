@@ -34,11 +34,11 @@
   action="/search"
 >
   <label class="min-w-[240px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'search.placeholder')} autocomplete="off" />
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'search.filterType')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'search.filterType')}</span>
     <select class="select" name="type">
       <option value="">{t(locale, 'search.allTypes')}</option>
       {#each data.types as type}
@@ -64,7 +64,6 @@
       aria-current={type.value === data.filters.type ? 'true' : undefined}
     >
       {typeLabel(locale, type.value)}
-      <span class="font-mono text-[9px] opacity-70">{type.count}</span>
     </a>
   {/each}
 </nav>
@@ -72,10 +71,8 @@
 {#if !data.filters.q}
   <EmptyState icon="search" title={t(locale, 'search.noQuery')} message={t(locale, 'search.try')} />
 {:else if data.items.length}
-  <p class="mb-2 font-mono text-2xs uppercase tracking-wider text-foam-500" aria-live="polite">
-    <span class="text-foam-200">“{data.filters.q}”</span>
-    <span aria-hidden="true">·</span>
-    {data.total} {t(locale, 'search.results')}
+  <p class="mb-2 text-xs text-foam-400" aria-live="polite">
+    {t(locale, 'search.resultsFor')} <span class="text-foam-200">“{data.filters.q}”</span>
     {#if data.truncated}<span class="ml-2 text-brass-400">{t(locale, 'search.limitNotice')}</span>{/if}
   </p>
   <div class="space-y-2">
@@ -84,13 +81,10 @@
       <a href={doc.path} class="transmission group block">
         <div class="flex flex-wrap items-center gap-2">
           <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
-          <span class="font-mono text-2xs text-foam-500">{localizeSearchSubtitle(locale, doc.subtitle)}</span>
-          <span class="ml-auto font-mono text-2xs text-foam-500" translate="no">{doc.key}</span>
+          <span class="text-2xs text-foam-500">{localizeSearchSubtitle(locale, doc.subtitle)}</span>
         </div>
         <div class="mt-1.5 flex flex-wrap items-baseline gap-2">
-          <p class="text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">{docTitle ?? doc.key}</p>
-          {#if doc.titleVi && doc.titleVi !== docTitle}<span lang="vi" class="text-xs text-tide-400">{doc.titleVi}</span>{/if}
-          {#if doc.titleEn && doc.titleEn !== docTitle && doc.titleEn !== doc.titleVi}<span lang="en" class="text-xs text-brass-300">{doc.titleEn}</span>{/if}
+          <p class="text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">{docTitle ?? typeLabel(locale, doc.type)}</p>
         </div>
         <p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{localizeEnumTokens(locale, doc.text)}</p>
       </a>

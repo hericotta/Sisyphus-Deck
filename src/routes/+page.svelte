@@ -46,17 +46,6 @@
     brokenImages = { ...brokenImages, [id]: true };
   }
 
-  function secondaryName(name: any, primary: string | null): { text: string; lang: string } | null {
-    if (!name) return null;
-    const order = locale === 'en' ? ['zh', 'vi'] : ['en', 'zh'];
-    for (const key of order) {
-      const value = name[key];
-      if (value && value.trim() && value !== primary) {
-        return { text: value, lang: key === 'zh' ? 'zh-Hans' : key };
-      }
-    }
-    return null;
-  }
 
 </script>
 
@@ -85,7 +74,7 @@
       </span>
       <div class="min-w-0">
         <p class="kicker">{t(locale, 'home.kicker')}</p>
-        <p class="mt-0.5 truncate font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500">
+        <p class="mt-0.5 truncate text-xs font-medium text-foam-500">
           {t(locale, 'site.title')} / {t(locale, 'site.subtitle')}
         </p>
       </div>
@@ -146,7 +135,7 @@
       </div>
       <a
         href={dock.href}
-        class="mt-2 inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500 transition-colors duration-[var(--duration-fast)] hover:text-brass-300"
+        class="mt-2 inline-flex items-center gap-2 text-xs font-medium text-foam-500 transition-colors duration-[var(--duration-fast)] hover:text-brass-300"
       >
         <Icon name="settings" size={13} />
         {t(locale, 'home.menu.dock')}
@@ -166,7 +155,6 @@
         <ul class="-mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
           {#each data.characters as character (character.id)}
             {@const name = displayName(character, locale)}
-            {@const secondary = secondaryName(character.name, name.text)}
             {@const rarity = Math.min(Math.max(Number(character.rareLevel) || 1, 1), 6)}
             {@const image = crewImage(character)}
             <li class="w-[9.5rem] shrink-0 snap-start sm:w-auto">
@@ -200,14 +188,6 @@
                   <span class="block truncate text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">
                     {name.text ?? t(locale, 'common.unknown')}
                   </span>
-                  {#if secondary}
-                    <span class="mt-0.5 block truncate text-2xs text-foam-500" lang={secondary.lang} translate="no">
-                      {secondary.text}
-                    </span>
-                  {/if}
-                  {#if name.fallback}
-                    <span class="chip chip-missing mt-1.5 px-1 py-0 text-[9px]">{t(locale, 'common.original')}</span>
-                  {/if}
                 </span>
               </a>
             </li>

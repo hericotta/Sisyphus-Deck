@@ -18,7 +18,6 @@
   title={t(locale, 'buffs.title')}
   description={t(locale, 'buffs.desc')}
 >
-  <a href="/database/Buff" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> Buff</a>
 </PageHeader>
 
 <FilterBar
@@ -28,7 +27,7 @@
   resetHref="/buffs"
 >
   <label class="min-w-[220px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'buffs.search')} />
   </label>
 </FilterBar>
@@ -50,11 +49,7 @@
               <p class="truncate text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">
                 {name.text ?? t(locale, 'buffs.title')}
               </p>
-              {#if name.fallback}
-                <span class="chip chip-missing shrink-0 px-1 py-0 text-[9px]">{t(locale, 'common.original')}</span>
-              {/if}
             </div>
-            <p class="mt-0.5 font-mono text-2xs text-foam-500" translate="no">{buff.dataName ?? `#${buff.id}`}</p>
             <p class="mt-1.5 line-clamp-2 text-xs leading-4 text-foam-400">{desc.text ?? t(locale, 'common.noData')}</p>
             <div class="mt-2 flex flex-wrap gap-1">
               {#if effect.text}<span class="chip">{effect.text}</span>{/if}

@@ -20,12 +20,12 @@
 
 <div class="rounded-md border border-hull-600/60 bg-hull-850/60 p-2.5">
   <div class="flex items-center justify-between gap-2">
-    <label class="font-mono text-2xs font-semibold uppercase tracking-wider text-foam-400" for={id}>{label}</label>
-    <output for={id} class="chip chip-gold font-mono text-[10px]">{value}</output>
+    <label class="text-xs font-medium text-foam-400" for={id}>{label}</label>
+    <output for={id} class="chip chip-gold tabular-nums text-[10px]">{value}</output>
   </div>
   <input
     {id}
-    class="mt-2 h-6 w-full cursor-pointer accent-brass-500"
+    class="mt-2 h-6 w-full cursor-pointer accent-crimson-500"
     type="range"
     {min}
     {max}

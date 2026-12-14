@@ -17,9 +17,7 @@
     badge = '',
     meta = [],
     variant = 'dossier',
-    rarity = null,
-    secondaryLabel = '',
-    lang
+    rarity = null
   }: {
     href: string;
     title: string;
@@ -32,8 +30,6 @@
     meta?: MetaItem[];
     variant?: 'portrait' | 'dossier' | 'compact' | 'roster';
     rarity?: number | null;
-    secondaryLabel?: string;
-    lang?: string;
   } = $props();
 
   let broken = $state(false);
@@ -93,9 +89,7 @@
     </span>
     <span class="roster-card-foot">
       <span class="block truncate text-[13px] font-semibold leading-5 text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{title}</span>
-      {#if secondaryLabel}
-        <span class="block truncate text-2xs leading-4 text-foam-500" lang={lang} translate="no">{secondaryLabel}</span>
-      {:else if subtitle}
+      {#if subtitle}
         <span class="block truncate text-2xs leading-4 text-foam-500">{subtitle}</span>
       {/if}
     </span>
@@ -142,9 +136,6 @@
       class="zr-card-title truncate {variant === 'compact' ? 'text-xs' : 'text-sm'} font-semibold"
       translate="no"
     >{title}</h3>
-    {#if secondaryLabel}
-      <p class="mt-0.5 truncate font-mono text-2xs text-foam-500" lang={lang} translate="no">{secondaryLabel}</p>
-    {/if}
     {#if subtitle}
       <p class="mt-0.5 truncate text-2xs text-foam-500">{subtitle}</p>
     {/if}

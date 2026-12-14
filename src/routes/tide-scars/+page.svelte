@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber, rarityLabel, secondaryDisplay } from '#lib/format';
+  import { display, rarityLabel } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -29,11 +29,11 @@
   resetHref="/tide-scars"
 >
   <label class="min-w-[220px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'tidemarks.search')} />
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'tidemarks.rare')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'tidemarks.rare')}</span>
     <select class="select" name="rare">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.rares as rare}
@@ -42,7 +42,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'tidemarks.linkedCharacter')}</span>
     <select class="select max-w-[220px]" name="hero">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.heroes as hero}
@@ -51,7 +51,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
     <select class="select" name="sort">
       <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'characters.sort.id')}</option>
       <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'common.name')}</option>
@@ -66,7 +66,6 @@
     {#each data.items as card (card.id)}
       {@const name = display(card.name, locale)}
       {@const description = display(card.description, locale)}
-      {@const secondary = secondaryDisplay(card.name, locale, name.text)}
       <EntityCard
         href={card.path}
         title={name.text ?? t(locale, 'tidemarks.title')}
@@ -77,13 +76,6 @@
         variant="roster"
         rarity={card.rareLevel}
         badge={rarityLabel(card.rareLevel)}
-        secondaryLabel={secondary?.text ?? ''}
-        lang={secondary?.lang}
-        meta={[
-          { label: `${formatNumber(card.counts.levels, locale)} ${t(locale, 'common.levels')}` },
-          { label: `${card.counts.breaks} ${t(locale, 'tidemarks.breaks')}`, tone: 'gold' },
-          { label: `${card.counts.talents} ${t(locale, 'tidemarks.talents')}` }
-        ]}
       />
     {/each}
   </EntityGrid>

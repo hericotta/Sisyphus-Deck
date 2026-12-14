@@ -80,7 +80,7 @@
         class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {split ? 'lg:text-3xl' : ''}"
         translate="no"
       >{title}</h1>
-      {#if subtitle}<span class="font-mono text-2xs uppercase tracking-wider text-foam-500">{subtitle}</span>{/if}
+      {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
       {#if actions}<span class="ml-auto shrink-0">{@render actions()}</span>{/if}
     </div>
     {#if chips}
@@ -106,7 +106,7 @@
   {#if aside}
     <details class="min-w-0 lg:contents">
       <summary
-        class="mb-2 flex cursor-pointer items-center gap-1.5 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500 lg:hidden"
+        class="mb-2 flex cursor-pointer items-center gap-1.5 text-xs font-medium text-foam-500 lg:hidden"
       >
         <Icon name="database" size={12} />
         {t(locale, 'detail.sourceManifest')}

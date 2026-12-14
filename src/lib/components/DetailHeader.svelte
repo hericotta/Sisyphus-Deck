@@ -31,7 +31,7 @@
   <div class="flex flex-wrap items-center gap-2">
     {#if kicker}<span class="chip chip-gold">{kicker}</span>{/if}
     <h1 class="text-2xl font-semibold text-ink-100">{title}</h1>
-    {#if fallback}<span class="chip chip-missing">ZH</span>{/if}
+
     {#each chips as chip, index (index)}
       <span class="chip {toneClass(chip.tone)}" title={chip.title}>{chip.label}</span>
     {/each}

@@ -7,8 +7,6 @@
   import DetailBreadcrumb from '#lib/components/DetailBreadcrumb.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
   import RarityStars from '#lib/components/RarityStars.svelte';
-  import JsonBlock from '#lib/components/JsonBlock.svelte';
-  import Provenance from '#lib/components/Provenance.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -57,7 +55,7 @@
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each effects as effect}
           <div class="rounded-lg border border-ink-700/70 bg-ink-950/40 p-3">
-            <p class="mb-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300">
+            <p class="mb-1 text-[10px] font-semibold text-gold-300">
               {t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}
             </p>
             {#each effect.items as item}
@@ -100,7 +98,6 @@
       <EntityPlaceholder category="equipment" className="mb-2 h-16 w-16" />
       <div class="flex flex-wrap items-center gap-2">
         <h3 class="min-w-0 break-words text-[13px] font-medium text-ink-100">{name.text ?? t(locale, 'equipment.title')}</h3>
-        {#if name.fallback}<span class="chip chip-missing">ZH</span>{/if}
         <RarityStars levels={[selected.rare]} />
       </div>
       <div class="mt-2 flex flex-wrap gap-1.5">
@@ -114,7 +111,3 @@
   </section>
 </section>
 
-<section class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-  <JsonBlock value={selected.raw} {locale} label={`Equip #${selected.id} · raw JSON`} />
-  <Provenance entity={selected} {locale} />
-</section>

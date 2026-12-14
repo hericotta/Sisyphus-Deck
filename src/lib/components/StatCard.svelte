@@ -49,10 +49,10 @@
 
 <div class="rounded-md border p-3 {tones[tone] ?? tones.default}">
   <div class="flex items-center justify-between gap-2">
-    <span class="font-mono text-2xs uppercase tracking-wider opacity-80">{label}</span>
+    <span class="text-xs font-medium opacity-80">{label}</span>
     <Icon name={icon} size={14} />
   </div>
-  <p class="mt-1.5 font-mono text-lg font-semibold tabular-nums text-foam-100">{value}</p>
+  <p class="mt-1.5 tabular-nums text-lg font-semibold tabular-nums text-foam-100">{value}</p>
   {#if variant === 'gauge' && max !== undefined}
     <div class="mt-2 h-1 overflow-hidden rounded-full bg-hull-700/80" role="presentation">
       <span class="block h-full rounded-full {bars[tone] ?? bars.default}" style={`width:${percent}%`}></span>
