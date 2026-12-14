@@ -9,6 +9,7 @@
     "build:netlify": "DEPLOY_TARGET=netlify vite build",
     "preview": "vite preview",
     "start": "node build",
+    "start:proxied": "PROTOCOL_HEADER=x-forwarded-proto HOST_HEADER=x-forwarded-host node build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "data:build": "node scripts/build-data.mjs",
     "data:validate": "node scripts/validate-data.mjs",
@@ -80,5 +81,8 @@
   "imports": {
     "#lib": "./src/lib",
     "#lib/*": "./src/lib/*"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
