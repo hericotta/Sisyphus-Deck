@@ -17,7 +17,7 @@ const MODULES = [
   { key: 'items', label: 'Items and source items', countKey: 'items', matchers: [/^ITEM-/, /^DET-003$/, /^DET-008$/] },
   { key: 'enemies', label: 'Enemies', countKey: 'enemies', matchers: [/^ENEMY-/, /^DET-004$/] },
   { key: 'story', label: 'Story', countKey: 'story', matchers: [/^STORY-/, /^DET-005$/] },
-  { key: 'tide-scars', label: 'Tide Scars', countKey: 'tidemarks', matchers: [/^TIDE-/, /^DET-006$/] },
+  { key: 'tidemarks', label: 'Tidemarks', countKey: 'tidemarks', matchers: [/^TIDE-/, /^DET-006$/] },
   { key: 'stages', label: 'Stages', countKey: 'stages', matchers: [/^DET-007$/] },
   { key: 'skills', label: 'Skills', countKey: 'skills', matchers: [/^SKILL-/] },
   { key: 'buffs', label: 'Buffs', countKey: 'buffs', matchers: [/^BUFF-/] },

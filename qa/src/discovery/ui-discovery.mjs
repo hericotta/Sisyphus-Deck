@@ -42,7 +42,7 @@ function isAllowedRoute(path) {
   const allowed = [
     '/',
     '/characters',
-    '/tide-scars',
+    '/tidemarks',
     '/skills',
     '/equipment',
     '/items',
@@ -64,7 +64,7 @@ export function discoverySeeds(fixtures) {
   const seeds = [
     ['home', '/'],
     ['characters-list', '/characters'],
-    ['tidemarks-list', '/tide-scars'],
+    ['tidemarks-list', '/tidemarks'],
     ['skills-list', '/skills'],
     ['equipment-list', '/equipment'],
     ['items-list', '/items'],

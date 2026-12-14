@@ -525,19 +525,19 @@ export const listTests = [
     severity: 'P1',
     preconditions: 'Tidemark data exposes hero facets.',
     steps: [
-      'Open /tide-scars and assert cards.',
+      'Open /tidemarks and assert cards.',
       'Apply the first non-empty hero filter.',
       'Open the first filtered card and assert the detail heading.'
     ],
     expected: 'Tidemark hero filtering returns cards and detail routes resolve.',
     async run(ctx) {
-      await ctx.goto('/tide-scars');
-      assertAtLeast(await cards(ctx.page, '/tide-scars/').count(), 1, 'Tidemark list rendered no cards');
+      await ctx.goto('/tidemarks');
+      assertAtLeast(await cards(ctx.page, '/tidemarks/').count(), 1, 'Tidemark list rendered no cards');
       const form = ctx.page.locator('main form[method="GET"]').first();
       const hero = await selectFirstNonEmpty(ctx.page, 'main select[name="hero"]');
       await submitForm(ctx.page, form);
       assertEqual(new URL(ctx.page.url()).searchParams.get('hero'), hero, 'Tidemark hero missing from URL');
-      const filtered = cards(ctx.page, '/tide-scars/');
+      const filtered = cards(ctx.page, '/tidemarks/');
       const count = await filtered.count();
       assertAtLeast(count, 1, `Tidemark hero ${hero} returned no cards`);
       const href = await filtered.first().getAttribute('href');

@@ -29,7 +29,7 @@ export const domains: Domain[] = [
     tone: 'crimson',
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
-      { href: '/tide-scars', labelKey: 'nav.tidemarks', icon: 'layers' },
+      { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'layers' },
       { href: '/equipment', labelKey: 'nav.equipment', icon: 'sword' }
     ]
   },

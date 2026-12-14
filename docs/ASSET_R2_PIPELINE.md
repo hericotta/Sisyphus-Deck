@@ -173,7 +173,7 @@ npm run build
   PASS
 
 production route smoke
-  home, characters, character detail, tide-scars, tide-scar detail,
+  home, characters, character detail, tidemarks, tidemark detail,
   items (both tabs), skills, skill detail, equipment, enemies, database,
   admin redirect, admin login, placeholder SVG, manifest JSON: expected status
 ```

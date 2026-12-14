@@ -135,7 +135,7 @@ Physical Android verification was not performed.
 svelte-check: 0 errors, 0 warnings
 npm run build: PASS
 Route smoke: PASS
-  /, /characters, /characters/3001, /tide-scars, /tide-scars/300301,
+  /, /characters, /characters/3001, /tidemarks, /tidemarks/300301,
   /items, /skills, /equipment, /enemies, /story, /story/avg-1,
   /database, /admin (303), /admin/login
 Design marker checks:

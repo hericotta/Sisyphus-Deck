@@ -70,4 +70,4 @@ Every registered definition carries `category` (`core` for flat stats, `rate` fo
 
 ## Consumers
 
-`StatChips.svelte` (character/tidemark levels & breaks, enemy growth, talent AttrList), equipment detail suit bonuses, skill/talent rate panels (via `formatPermilleAsPercent`), tide-scars HP% column, enemy detail stat labels.
+`StatChips.svelte` (character/tidemark levels & breaks, enemy growth, talent AttrList), equipment detail suit bonuses, skill/talent rate panels (via `formatPermilleAsPercent`), tidemarks HP% column, enemy detail stat labels.

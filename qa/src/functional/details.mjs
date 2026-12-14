@@ -282,16 +282,16 @@ export const detailTests = [
     severity: 'P1',
     preconditions: 'The tidemark list and all tidemark detail entries are available.',
     steps: [
-      'Open /tide-scars and collect every tidemark detail link.',
+      'Open /tidemarks and collect every tidemark detail link.',
       'Visit each detail page.',
       'Assert linked-character link, closed story accordion, unified stat panel and profile section.',
       'Assert no talent/ascension sliders and no level/talent count badges.'
     ],
     expected: 'All Tidemark detail entries inherit the same shared layout with story collapsed by default.',
     async run(ctx) {
-      await ctx.goto('/tide-scars');
+      await ctx.goto('/tidemarks');
       const hrefs = await ctx.page
-        .locator('main a[href^="/tide-scars/"]')
+        .locator('main a[href^="/tidemarks/"]')
         .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute('href')))]);
       const expected = ctx.fixtures.dataPresent.tidemarks;
       assertEqual(hrefs.length, expected, `Expected ${expected} tidemark detail links, found ${hrefs.length}`);
@@ -549,20 +549,20 @@ export const detailTests = [
     suite: 'details',
     tags: ['regression', 'assets'],
     severity: 'P2',
-    preconditions: 'AXE (character 5006) and Tidemark 500601 have both animated and still splash art; /tide-scars/300301 has only a still.',
+    preconditions: 'AXE (character 5006) and Tidemark 500601 have both animated and still splash art; /tidemarks/300301 has only a still.',
     steps: [
       'Open /characters/5006 and assert the splash mode toggle exists.',
       'Switch mode and back, checking src, data-splash-mode, localStorage and the image bounding box.',
-      'Repeat on /tide-scars/500601.',
-      'Open /tide-scars/300301 and assert no dead toggle is rendered.'
+      'Repeat on /tidemarks/500601.',
+      'Open /tidemarks/300301 and assert no dead toggle is rendered.'
     ],
     expected: 'The toggle only appears when both forms exist, switches instantly without layout shift and persists the preference.',
     async run(ctx) {
       await ctx.goto('/characters/5006');
       const character = await exerciseSplashToggle(ctx.page);
-      await ctx.goto('/tide-scars/500601');
+      await ctx.goto('/tidemarks/500601');
       const tidemark = await exerciseSplashToggle(ctx.page);
-      await ctx.goto('/tide-scars/300301');
+      await ctx.goto('/tidemarks/300301');
       assertEqual(
         await ctx.page.locator('[data-splash-toggle]').count(),
         0,

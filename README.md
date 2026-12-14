@@ -59,7 +59,7 @@ Production runs on Vercel (free Hobby plan, auto-deploy from `main`). Other depl
 |---|---|
 | `/` | Dashboard, source status, module summary, featured characters, story |
 | `/characters`, `/characters/[id]` | Characters, stars, levels, skills, resonance, subcards, voices |
-| `/tide-scars`, `/tide-scars/[id]` | Tidemark cards (SubCard system), levels, breakthroughs, tiered effects, story |
+| `/tidemarks`, `/tidemarks/[id]` | Tidemark cards (SubCard system), levels, breakthroughs, tiered effects, story |
 | `/equipment`, `/equipment/[id]` | Equipment, suits, main attribute references |
 | `/items`, `/items/[slug]` | Item catalog and source-item table browser |
 | `/source-items/[slug]` | Individual source-table item record |

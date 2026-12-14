@@ -780,7 +780,7 @@ function main() {
     return {
       kind: 'tidemark',
       id: card.ID,
-      path: entityPath('tide-scars', card.ID),
+      path: entityPath('tidemarks', card.ID),
       slug: `tidemark-${card.ID}`,
       name: localized(card.Name, zhMap, viMap, enMap),
       description: localized(card.Description, zhMap, viMap, enMap),
@@ -2366,7 +2366,7 @@ function main() {
     ],
     modules: [
       { key: 'characters', label: 'Characters', count: characters.length, href: '/characters' },
-      { key: 'tidemarks', label: 'Tidemarks', count: tidemarks.length, href: '/tide-scars' },
+      { key: 'tidemarks', label: 'Tidemarks', count: tidemarks.length, href: '/tidemarks' },
       { key: 'skills', label: 'Skills', count: skills.length, href: '/skills' },
       { key: 'equipment', label: 'Weapons / Equipment', count: equipment.length, href: '/equipment' },
       { key: 'items', label: 'Items / Materials', count: items.length + sourceItems.length, href: '/items' },

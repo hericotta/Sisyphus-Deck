@@ -64,7 +64,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 | Source items | 296 | `/source-items/[slug]` | ITEM-001, DET-008 |
 | Enemies | 59 | `/enemies`, `/enemies/[id]` | ENEMY-001, DET-004 |
 | Story | 1,214 | `/story`, `/story/[id]` | STORY-001, DET-005 |
-| Tidemarks | 20 | `/tide-scars`, `/tide-scars/[id]` | TIDE-001, DET-006 |
+| Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006 |
 | Stages | 108 | `/stages/[id]` | DET-007 |
 | Skills | 278 | `/skills`, `/skills/[id]` | SKILL-001 |
 | Buffs | 8 | `/buffs`, `/buffs/[id]` | BUFF-001 |
@@ -87,7 +87,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 - Source item: `/source-items/goods-100001`.
 - Enemy: `/enemies/1001`.
 - Story: `/story/avg-1`.
-- Tidemark: `/tide-scars/300101`.
+- Tidemark: `/tidemarks/300101`.
 - Stage: `/stages/1001`.
 - Equipment: `/equipment/601016`.
 - Buff: `/buffs/90001`.

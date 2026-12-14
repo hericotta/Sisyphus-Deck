@@ -26,7 +26,7 @@
   collapsible
   submitLabel={t(locale, 'common.apply')}
   resetLabel={t(locale, 'common.reset')}
-  resetHref="/tide-scars"
+  resetHref="/tidemarks"
 >
   <label class="min-w-[220px] flex-1">
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
