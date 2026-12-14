@@ -859,3 +859,17 @@ html[data-theme='light'] ::selection {
   background: rgb(196 29 59 / 0.2);
   color: var(--color-foam-100);
 }
+
+/* Overlay hero on phones/tablets: keep the art in the top part, above the
+   text (unlayered so it beats the image's own h-full utility). */
+@media (max-width: 1023px) {
+  .detail-hero-art img {
+    height: 22rem;
+    object-position: top;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .detail-hero-art img {
+    height: 26rem;
+  }
+}
