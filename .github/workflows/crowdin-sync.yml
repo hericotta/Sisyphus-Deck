@@ -1,10 +1,9 @@
 name: Crowdin localization sync
 
 on:
-  schedule:
-    # Intentionally off the :00/:30 boundaries: GitHub's scheduler is least
-    # reliable at the top of the hour/half hour. This still runs every 30 min.
-    - cron: '7,37 * * * *'
+  # The scheduled sync was removed: the Crowdin trial expired and the site now
+  # ships only zh-CN (source), en and vi. A real sync would re-add every
+  # Crowdin target language, so run it by hand only after pruning the project.
   workflow_dispatch:
     inputs:
       mode:
