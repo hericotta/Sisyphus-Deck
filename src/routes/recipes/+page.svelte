@@ -47,25 +47,25 @@
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'recipes.search')} />
   </label>
   {#if data.facets.rareLevels.length}
-    <label>
-      <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.rarity')}</span>
-      <select class="select" name="rare">
-        <option value="">{t(locale, 'common.all')}</option>
+    <fieldset class="chip-group">
+      <legend>{t(locale, 'common.rarity')}</legend>
+      <div class="chip-row">
+        <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
         {#each data.facets.rareLevels as rare}
-          <option value={rare} selected={String(rare) === data.filters.rare}>{rarityLabel(rare)}</option>
+          <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span>{rarityLabel(rare)}</span></label>
         {/each}
-      </select>
-    </label>
+      </div>
+    </fieldset>
   {/if}
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
-    <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'common.defaultOrder')}</option>
-      <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'common.name')}</option>
-      <option value="rare" selected={data.filters.sort === 'rare'}>{t(locale, 'common.rarity')}</option>
-      <option value="rewards" selected={data.filters.sort === 'rewards'}>{t(locale, 'recipes.rewards')}</option>
-    </select>
-  </label>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'common.defaultOrder')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'common.name')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'common.rarity')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="rewards" checked={data.filters.sort === 'rewards'} /><span>{t(locale, 'recipes.rewards')}</span></label>
+    </div>
+  </fieldset>
 </FilterBar>
 
 {#snippet cell(recipe: any, column: { key: string })}

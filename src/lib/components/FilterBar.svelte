@@ -37,9 +37,15 @@
   let expanded = $state(false);
   const uid = $props.id();
   const panelId = `filters-${uid}`;
+
+  // Filter groups are radio pills: picking one applies it at once.
+  function onchange(event: Event) {
+    const target = event.target as HTMLInputElement | null;
+    if (target?.type === 'radio') target.form?.requestSubmit();
+  }
 </script>
 
-<form method="GET" {action} class="filter-console {className}">
+<form method="GET" {action} class="filter-console {className}" {onchange}>
   {#if title || activeCount}
     <div class="flex w-full items-center justify-between gap-2 border-b border-hull-600/40 pb-2">
       <span class="text-xs font-medium text-foam-500">{title}</span>
@@ -62,7 +68,7 @@
       {#if activeCount}<span class="chip chip-gold tabular-nums text-[9px]">{activeCount}</span>{/if}
       <Icon name="chevron-down" size={12} className="ml-auto transition-transform {expanded ? 'rotate-180' : ''}" />
     </button>
-    <div id={panelId} class="w-full space-y-2 md:contents md:space-y-0 {expanded ? 'block' : 'hidden'}">
+    <div id={panelId} class="w-full flex-col gap-3 md:contents {expanded ? 'flex' : 'hidden'}">
       {@render children()}
     </div>
   {:else}
@@ -70,12 +76,12 @@
   {/if}
 
   {#if submitLabel || resetLabel}
-    <div class="ml-auto items-center gap-1.5 {collapsible && !expanded ? 'hidden md:flex' : 'flex'}">
+    <div class="items-center justify-end gap-1.5 {collapsible && !expanded ? 'hidden md:flex' : 'flex'}">
       {#if submitLabel}
         <button class="btn btn-primary h-9" type="submit">{submitLabel}</button>
       {/if}
       {#if resetHref && resetLabel}
-        <a class="btn btn-ghost h-9" href={resetHref}>{resetLabel}</a>
+        <a class="btn h-9" href={resetHref}><Icon name="arrow-left" size={13} />{resetLabel}</a>
       {:else if onreset && resetLabel}
         <button class="btn btn-ghost h-9" type="button" onclick={onreset}>{resetLabel}</button>
       {/if}

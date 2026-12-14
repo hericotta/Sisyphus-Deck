@@ -49,23 +49,23 @@
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'story.search')} />
   </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'story.kind')}</span>
-    <select class="select" name="kind">
-      <option value="">{t(locale, 'common.all')}</option>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'story.kind')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="kind" value="" checked={!data.filters.kind} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.kinds as kind}
-        <option value={kind.value} selected={kind.value === data.filters.kind}>{storyKindLabel(locale, kind.value)} ({kind.count})</option>
+        <label class="chip-option"><input type="radio" name="kind" value={kind.value} checked={kind.value === data.filters.kind} /><span>{storyKindLabel(locale, kind.value)} ({kind.count})</span></label>
       {/each}
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
-    <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'common.defaultOrder')}</option>
-      <option value="title" selected={data.filters.sort === 'title'}>{t(locale, 'common.name')}</option>
-      <option value="kind" selected={data.filters.sort === 'kind'}>{t(locale, 'story.kind')}</option>
-    </select>
-  </label>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'common.defaultOrder')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="title" checked={data.filters.sort === 'title'} /><span>{t(locale, 'common.name')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="kind" checked={data.filters.sort === 'kind'} /><span>{t(locale, 'story.kind')}</span></label>
+    </div>
+  </fieldset>
 </FilterBar>
 
 {#if data.items.length}

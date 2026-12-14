@@ -12,9 +12,6 @@
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
 
-  function typeHref(value: string | null): string {
-    return `/search${buildQuery(page.url, { type: value, page: null })}`;
-  }
 </script>
 
 <svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
@@ -37,36 +34,17 @@
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'search.placeholder')} autocomplete="off" />
   </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'search.filterType')}</span>
-    <select class="select" name="type">
-      <option value="">{t(locale, 'search.allTypes')}</option>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'search.filterType')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="type" value="" checked={!data.filters.type} /><span>{t(locale, 'search.allTypes')}</span></label>
       {#each data.types as type}
-        <option value={type.value} selected={type.value === data.filters.type}>{typeLabel(locale, type.value)} ({type.count})</option>
+        <label class="chip-option"><input type="radio" name="type" value={type.value} checked={type.value === data.filters.type} /><span>{typeLabel(locale, type.value)}</span></label>
       {/each}
-    </select>
-  </label>
+    </div>
+  </fieldset>
 </FilterBar>
 
-<nav
-  class="sticky top-[var(--topbar-height)] z-10 -mx-1 mb-3 flex gap-1 overflow-x-auto border-b border-hull-600/40 bg-hull-950/85 px-1 py-2 backdrop-blur-md [scrollbar-width:none] lg:top-[var(--topbar-height-lg)] [&::-webkit-scrollbar]:hidden"
-  aria-label={t(locale, 'search.filterType')}
->
-  <a
-    href={typeHref(null)}
-    class="chip shrink-0 {!data.filters.type ? 'chip-gold' : ''}"
-    aria-current={!data.filters.type ? 'true' : undefined}
-  >{t(locale, 'search.allTypes')}</a>
-  {#each data.types as type}
-    <a
-      href={typeHref(type.value)}
-      class="chip shrink-0 {typeTone(type.value)}"
-      aria-current={type.value === data.filters.type ? 'true' : undefined}
-    >
-      {typeLabel(locale, type.value)}
-    </a>
-  {/each}
-</nav>
 
 {#if !data.filters.q}
   <EmptyState icon="search" title={t(locale, 'search.noQuery')} message={t(locale, 'search.try')} />

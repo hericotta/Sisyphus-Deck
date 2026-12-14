@@ -23,6 +23,7 @@
     aside,
     split = false,
     heroBody,
+    heroSide,
     children
   }: {
     archetype: 'dossier' | 'collectible' | 'ledger' | 'document';
@@ -42,6 +43,9 @@
     split?: boolean;
     /** Extra hero content (summary, key stats) shown under the chips. */
     heroBody?: Snippet;
+    /** Right-hand hero panel (e.g. level picker + stats). Turns the hero into the
+        overlay layout: art behind the identity text, this panel beside it. */
+    heroSide?: Snippet;
     children: Snippet;
   } = $props();
 
@@ -58,42 +62,61 @@
   <span class="truncate text-foam-300">{title}</span>
 </nav>
 
-<header
-  class="detail-hero zr-enter {split && media ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]' : ''}"
-  data-archetype={archetype}
->
-  {#if media}
-    <div
-      class="border-b border-hull-600/50 bg-gradient-to-br from-crimson-500/10 via-hull-900 to-hull-900 p-3 sm:p-5 {split
-        ? 'lg:border-b-0 lg:border-r'
-        : ''}"
-    >
-      {@render media()}
-    </div>
+{#snippet identity(large: boolean)}
+  {#if eyebrow}
+    <p class="kicker">{eyebrow}</p>
   {/if}
-  <div class="relative p-4 sm:p-5 {split && media ? 'lg:flex lg:flex-col lg:justify-center lg:p-8' : ''}">
-    {#if eyebrow}
-      <p class="kicker">{eyebrow}</p>
-    {/if}
-    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-      <h1
-        class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {split ? 'lg:text-3xl' : ''}"
-        translate="no"
-      >{title}</h1>
-      {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
-      {#if actions}<span class="ml-auto shrink-0">{@render actions()}</span>{/if}
-    </div>
-    {#if chips}
-      <div class="mt-2 flex flex-wrap items-center gap-1.5">{@render chips()}</div>
-    {/if}
-    {#if heroBody}
-      <div class="mt-4">{@render heroBody()}</div>
-    {/if}
+  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+    <h1
+      class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : split ? 'lg:text-3xl' : ''}"
+      translate="no"
+    >{title}</h1>
+    {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
+    {#if actions}<span class="ml-auto shrink-0">{@render actions()}</span>{/if}
   </div>
-</header>
+  {#if chips}
+    <div class="mt-2 flex flex-wrap items-center gap-1.5">{@render chips()}</div>
+  {/if}
+  {#if heroBody}
+    <div class="mt-4">{@render heroBody()}</div>
+  {/if}
+{/snippet}
+
+{#if heroSide}
+  <div class="zr-enter grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+    <header class="detail-hero detail-hero-overlay" data-archetype={archetype}>
+      {#if media}
+        <div class="detail-hero-art">{@render media()}</div>
+        <div class="detail-hero-scrim"></div>
+      {/if}
+      <div class="detail-hero-copy">
+        {@render identity(true)}
+      </div>
+    </header>
+    <section class="panel min-w-0 self-start p-4 sm:p-5">{@render heroSide()}</section>
+  </div>
+{:else}
+  <header
+    class="detail-hero zr-enter {split && media ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]' : ''}"
+    data-archetype={archetype}
+  >
+    {#if media}
+      <div
+        class="border-b border-hull-600/50 bg-gradient-to-br from-crimson-500/10 via-hull-900 to-hull-900 p-3 sm:p-5 {split
+          ? 'lg:border-b-0 lg:border-r'
+          : ''}"
+      >
+        {@render media()}
+      </div>
+    {/if}
+    <div class="relative p-4 sm:p-5 {split && media ? 'lg:flex lg:flex-col lg:justify-center lg:p-8' : ''}">
+      {@render identity(false)}
+    </div>
+  </header>
+{/if}
 
 {#if tabs.length}
-  <div class="mt-3">
+  <div class="pointer-events-none mt-4 flex justify-center lg:sticky lg:top-[calc(var(--topbar-height-lg)+0.5rem)] lg:z-20">
     <DetailTabs {tabs} label={t(locale, 'detail.sections')} />
   </div>
 {/if}
@@ -117,3 +140,8 @@
     </details>
   {/if}
 </div>
+
+{#if tabs.length}
+  <!-- room for the floating section bar on phones -->
+  <div class="h-16 lg:hidden" aria-hidden="true"></div>
+{/if}

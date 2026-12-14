@@ -56,23 +56,23 @@
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'characters.search')} />
   </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'characters.rarity')}</span>
-    <select class="select" name="rarity">
-      <option value="">{t(locale, 'common.all')}</option>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'characters.rarity')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="rarity" value="" checked={!data.filters.rarity} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.rarities as rarity}
-        <option value={rarity} selected={String(rarity) === data.filters.rarity}>{rarityLabel(rarity)}</option>
+        <label class="chip-option"><input type="radio" name="rarity" value={rarity} checked={String(rarity) === data.filters.rarity} /><span>{rarityLabel(rarity)}</span></label>
       {/each}
-    </select>
-  </label>
-  <label>
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
-    <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'characters.sort.id')}</option>
-      <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'characters.sort.name')}</option>
-      <option value="rarity" selected={data.filters.sort === 'rarity'}>{t(locale, 'characters.sort.rarity')}</option>
-    </select>
-  </label>
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'characters.sort.id')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'characters.sort.name')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="rarity" checked={data.filters.sort === 'rarity'} /><span>{t(locale, 'characters.sort.rarity')}</span></label>
+    </div>
+  </fieldset>
 </FilterBar>
 
 <ActiveFilterChips filters={activeFilters} clearHref="/characters" clearLabel={t(locale, 'common.reset')} {locale} />
