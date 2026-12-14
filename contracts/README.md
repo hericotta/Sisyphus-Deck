@@ -68,41 +68,41 @@ data file. A report is written only when `--report` is supplied.
 The inventory command reads the 156 source tables and the existing
 `data/normalized/*.json` artifacts. It emits SHA-256 fingerprints, source table
 metadata, and normalized-file counts without writing a report or modifying
-project data. See `docs/RUST_PHASE_2.md`.
+project data. See `tools/zeroera/README.md`.
 
 The schema detection command reads every extracted source table and emits
 field presence, nullability, JSON type counts, array item types, object keys,
 nesting depth, exact ID-field selection, duplicate-ID counts, and ID
 uniqueness. It is read-only and has no report option. See
-`docs/RUST_PHASE_3.md`.
+`tools/zeroera/README.md`.
 
 The source validation command adds explicit referential checks to the
 structural schema checks. Unresolved references are warnings, not silently
-corrected data. It is read-only. See `docs/RUST_PHASE_4.md`.
+corrected data. It is read-only. See `tools/zeroera/README.md`.
 
 The table normalization command is a dry-run unless `--out PATH` is supplied.
 It preserves complete row objects, row order, and unknown fields while
 canonicalizing JSON formatting. A write requires a new output directory and
 refuses the repository root, `data/source`, `data/normalized`, and `.git`. It
 does not produce the TypeScript domain entity files. See
-`docs/RUST_PHASE_4.md`.
+`tools/zeroera/README.md`.
 
 The version diff command compares two source snapshots without modifying
 either. Each snapshot path may be a repository root or a direct JSON table
 directory. Records or tables present only in the base are classified as
 missing/incomplete unless `--target-complete` is explicitly supplied; records
 or tables present only in the target are unverified additions unless
-`--base-complete` is supplied. See `docs/RUST_PHASE_5.md`.
+`--base-complete` is supplied. See `tools/zeroera/README.md`.
 
 The asset inventory command reads `static` assets, inspects PNG/WebP/SVG
 container metadata, and validates an optional asset manifest. `--manifest` and
 `--source` are resolved relative to `--root` unless absolute. It never writes
-or modifies assets. See `docs/RUST_PHASE_6.md`.
+or modifies assets. See `tools/zeroera/README.md`.
 
 The localization audit recomputes the VI/EN source layers with the documented
 precedence, reports coverage gaps, and compares its counts with
 `data/normalized/localization.json` when present. It never invents translations
-and is read-only. See `docs/RUST_PHASE_7.md`.
+and is read-only. See `tools/zeroera/README.md`.
 
 ## Validation
 

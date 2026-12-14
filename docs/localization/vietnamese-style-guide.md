@@ -1,7 +1,6 @@
 # Vietnamese localization style guide and glossary
 
-Scope: all Vietnamese (`vi`) content in Crowdin project 950551. Companion to
-`docs/localization/quality-overhaul-audit-2026-12-13.md`. The glossary records
+Scope: all Vietnamese (`vi`) content in Crowdin project 950551. The glossary records
 renderings already used by the project corpus; it is a working reference, not a
 Crowdin glossary approval (the project glossary is still empty).
 

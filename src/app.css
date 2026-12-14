@@ -36,7 +36,7 @@
   /* Crimson — brand, actions, danger (official ZeroERA red) */
   --color-crimson-500: #c41d3b;
   --color-crimson-400: #e2334f;
-  --color-crimson-300: #ff5a74; /* verified official value (see docs/ui-ux/reference-analysis.md) */
+  --color-crimson-300: #ff5a74; /* verified official value (see docs/DESIGN_SYSTEM.md) */
   --color-crimson-700: #8f142b;
 
   /* Brass — rarity, ornament, headings */

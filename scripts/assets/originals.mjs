@@ -672,7 +672,7 @@ function deploy() {
 
 function textFiles() {
   const roots = ['src', 'scripts', 'tests', 'qa', 'docs', 'data', 'tools', 'config', 'contracts'];
-  const files = [path.join(ROOT, 'README.md'), path.join(ROOT, 'PROGRESS.md'), path.join(ROOT, 'package.json')];
+  const files = [path.join(ROOT, 'README.md'), path.join(ROOT, 'package.json')];
   for (const dir of roots) {
     const full = path.join(ROOT, dir);
     if (!fs.existsSync(full)) continue;

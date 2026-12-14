@@ -306,7 +306,7 @@ export function objectKey(record) {
 export function referenceIndex(filenames) {
   const wanted = new Map(filenames.map((filename) => [filename, new Set()]));
   const roots = ['src', 'scripts', 'docs', 'tests', 'data/crowdin'];
-  const rootFiles = ['README.md', 'PROGRESS.md', 'package.json', 'crowdin.yml'];
+  const rootFiles = ['README.md', 'package.json', 'crowdin.yml'];
   const candidates = rootFiles.map((file) => path.join(ROOT, file));
   const stack = roots.map((dir) => path.join(ROOT, dir)).filter((dir) => fs.existsSync(dir));
   while (stack.length) {
