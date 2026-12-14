@@ -1,7 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { getSystems } from '#lib/server/data';
+import { localizedLoad } from '#lib/server/locale-projection';
 
-export const load: PageServerLoad = () => {
+export const load: PageServerLoad = localizedLoad(() => {
   const systems = getSystems();
   const abyssStages = (systems.abyss?.towers ?? []).reduce((sum: number, tower: any) => sum + tower.stages.length, 0);
   return {
@@ -14,4 +15,4 @@ export const load: PageServerLoad = () => {
       gacha: (systems.gacha ?? []).length
     }
   };
-};
+});

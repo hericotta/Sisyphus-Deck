@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getDrops } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(drop: any): string {
   return searchText([
@@ -13,7 +14,7 @@ function haystack(drop: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = localizedLoad(({ url }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const sort = url.searchParams.get('sort') ?? 'id';
   const state = url.searchParams.get('state') ?? '';
@@ -44,4 +45,4 @@ export const load: PageServerLoad = ({ url }) => {
     totalPools: all.reduce((sum, drop) => sum + drop.counts.pools, 0),
     totalRewards: all.reduce((sum, drop) => sum + drop.counts.rewards, 0)
   };
-};
+});

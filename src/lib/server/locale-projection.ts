@@ -1,0 +1,62 @@
+/**
+ * Page payloads only need the visitor's language. A localized value
+ * `{ key, zh, vi, en, translations }` is reduced to `{ key, zh, translations: { [locale]: text } }`,
+ * keeping zh as the fallback `display()` already uses. Switching language
+ * reloads the page (/api/locale redirect), so nothing else is needed client-side.
+ *
+ * Results are memoized per source object and locale, so the shared cached
+ * data is projected once, not on every request.
+ */
+import type { ServerLoadEvent } from '@sveltejs/kit';
+
+const LOCALIZED_FIELDS = new Set(['key', 'zh', 'vi', 'en', 'translations', 'viSource', 'enSource', 'translationSources']);
+const memo = new Map<string, WeakMap<object, unknown>>();
+
+function isLocalized(value: Record<string, unknown>): boolean {
+  return 'zh' in value && ('translations' in value || ('vi' in value && 'en' in value));
+}
+
+export function forLocale<T>(value: T, locale: string): T {
+  if (!value || typeof value !== 'object') return value;
+  let cache = memo.get(locale);
+  if (!cache) memo.set(locale, (cache = new WeakMap()));
+  const hit = cache.get(value as object);
+  if (hit !== undefined) return hit as T;
+
+  let out: unknown;
+  if (Array.isArray(value)) {
+    out = value.map((item) => forLocale(item, locale));
+  } else {
+    const record = value as Record<string, unknown>;
+    if (isLocalized(record)) {
+      const translations = record.translations as Record<string, string> | undefined;
+      const fromMap = translations?.[locale];
+      const direct = record[locale];
+      const text = typeof fromMap === 'string' && fromMap.trim() ? fromMap : typeof direct === 'string' && direct.trim() ? direct : null;
+      const slim: Record<string, unknown> = {};
+      if ('key' in record) slim.key = record.key;
+      slim.zh = record.zh ?? null;
+      if (text) slim.translations = { [locale]: text };
+      else if (!record.zh) {
+        // No zh to fall back on: keep the other languages display() would try next.
+        slim.vi = record.vi ?? null;
+        slim.en = record.en ?? null;
+      }
+      for (const [key, child] of Object.entries(record)) {
+        if (!LOCALIZED_FIELDS.has(key)) slim[key] = forLocale(child, locale);
+      }
+      out = slim;
+    } else {
+      const copy: Record<string, unknown> = {};
+      for (const [key, child] of Object.entries(record)) copy[key] = forLocale(child, locale);
+      out = copy;
+    }
+  }
+  cache.set(value as object, out);
+  return out as T;
+}
+
+/** Wrap a server load so its result is projected to the request's locale. */
+export function localizedLoad<E extends ServerLoadEvent<any, any, any>, R>(fn: (event: E) => R | Promise<R>) {
+  return async (event: E): Promise<R> => forLocale(await fn(event), String((event.locals as any).locale ?? 'vi'));
+}

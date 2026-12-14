@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getEquipment } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 // Search covers individual equipment IDs/names/icons and the parent set
 // (ID + every localized name), so a set can be found by its own identity.
@@ -19,7 +20,7 @@ function haystack(item: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url, locals }) => {
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const position = url.searchParams.get('position') ?? '';
   const rare = url.searchParams.get('rare') ?? '';
@@ -88,4 +89,4 @@ export const load: PageServerLoad = ({ url, locals }) => {
     totalSets: sets.length,
     matchedPieces: filtered.length
   };
-};
+});
