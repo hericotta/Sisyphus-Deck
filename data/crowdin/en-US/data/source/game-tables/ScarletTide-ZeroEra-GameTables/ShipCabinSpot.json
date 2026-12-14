@@ -31,7 +31,7 @@
 	},
 	{
 		"CabinId": 1,
-		"Comment": "In front of the left pilot seat",
+		"Comment": "In front of the left Navigator seat",
 		"Face": 1,
 		"ID": 104,
 		"Scale": 10000,
@@ -41,7 +41,7 @@
 	},
 	{
 		"CabinId": 1,
-		"Comment": "In front of the right pilot seat",
+		"Comment": "In front of the right Navigator seat",
 		"Face": -1,
 		"ID": 105,
 		"Scale": 10000,
