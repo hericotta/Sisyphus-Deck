@@ -44,6 +44,9 @@ other branches get preview URLs.
   `DEPLOY_TARGET=vercel npm run build` reproduces the Vercel output.
 - The server function bundles `data/normalized` and the raw game tables
   (traced automatically from `src/lib/server/data.ts`).
+- Public URL: https://sisyphus-deck-nguyenducanh7208-5986.vercel.app (project
+  `sisyphus-deck`). Deployment Protection is set to previews only, so production
+  is public while preview URLs require a Vercel login.
 - Custom domain: Vercel dashboard → Project → Settings → Domains → add the
   domain, then create the DNS record it shows (CNAME `cname.vercel-dns.com`
   for a subdomain, or the A record for an apex domain). HTTPS is automatic.
