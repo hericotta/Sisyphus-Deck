@@ -81,7 +81,7 @@
               <tr>
                 <td>
                   {#if skill.resolved}
-                    <a href={skill.path} class="link">{display(skill.name, locale).text ?? t(locale, 'skills.title')}</a>
+                    <span class="text-foam-100">{display(skill.name, locale).text ?? t(locale, 'skills.title')}</span>
                   {:else}
                     <span class="text-foam-500">{t(locale, 'enemies.unresolvedSkill')}</span>
                   {/if}

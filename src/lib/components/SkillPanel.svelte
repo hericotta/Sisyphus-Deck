@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display, formatPermilleAsPercent } from '#lib/format';
-  import Icon from './Icon.svelte';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import RangeControl from './RangeControl.svelte';
 
@@ -42,8 +41,7 @@
       {/if}
     </span>
     <span class="chip {tone}">{title}</span>
-    <a href={skill?.skillPath} class="link min-w-0 truncate text-[12px] font-medium">{name.text ?? t(locale, 'common.noData')}</a>
-    <a href={skill?.skillPath} class="ml-auto text-brass-400 hover:text-brass-300" aria-label={t(locale, 'common.details')}><Icon name="arrow-right" size={12} /></a>
+    <span class="min-w-0 truncate text-[12px] font-medium text-foam-100">{name.text ?? t(locale, 'common.noData')}</span>
   </div>
 
   <p class="mt-1.5 whitespace-pre-wrap text-[11px] leading-5 text-foam-400">

@@ -144,8 +144,6 @@ try {
     '/characters/3001',
     '/tide-scars',
     '/tide-scars/400401',
-    '/skills',
-    '/skills/1',
     '/equipment',
     '/equipment/601016',
     '/items',
