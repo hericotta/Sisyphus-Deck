@@ -1,7 +1,6 @@
 <script lang="ts">
   import EntityPlaceholder from './EntityPlaceholder.svelte';
-  import Icon from './Icon.svelte';
-  import { placeholderFor, type EntityCategory } from '#lib/entity-display';
+  import type { EntityCategory } from '#lib/entity-display';
   import { resolveAssetUrl } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
@@ -47,7 +46,6 @@
   let mediaAspect = $derived(
     variant === 'portrait' ? 'aspect-[3/4]' : variant === 'compact' ? 'aspect-[4/3]' : 'aspect-square'
   );
-  let categoryIcon = $derived(placeholderFor(category).icon);
 
   function toneClass(tone: MetaItem['tone']): string {
     if (tone === 'ember') return 'chip-ember';
@@ -99,26 +97,18 @@
   {href}
   class="zr-card group flex min-w-0 flex-col focus-visible:ring-2 focus-visible:ring-crimson-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-hull-950"
 >
+  {#if showImage}
   <div class="zr-card-media relative {mediaAspect} overflow-hidden border-b border-hull-600/50 bg-hull-950/75">
-    {#if showImage}
-      <img
-        src={resolution?.url ?? ''}
-        alt={imageAlt || title}
-        width={resolution?.asset?.width ?? 600}
-        height={resolution?.asset?.height ?? 600}
-        loading="lazy"
-        decoding="async"
-        class="relative h-full w-full object-contain object-center p-2"
-        onerror={() => (broken = true)}
-      />
-    {:else}
-      <EntityPlaceholder {category} label={title} className="h-full w-full rounded-none border-0" />
-    {/if}
-
-    <span class="pointer-events-none absolute -bottom-4 -right-2 text-foam-100/[0.04]" aria-hidden="true">
-      <Icon name={categoryIcon} size={72} />
-    </span>
-
+    <img
+      src={resolution?.url ?? ''}
+      alt={imageAlt || title}
+      width={resolution?.asset?.width ?? 600}
+      height={resolution?.asset?.height ?? 600}
+      loading="lazy"
+      decoding="async"
+      class="relative h-full w-full object-contain object-center p-2"
+      onerror={() => (broken = true)}
+    />
     {#if rarityLevel}
       <span class="absolute inset-x-0 top-0 z-10 h-0.5" style={`background: var(--color-rarity-${rarityLevel})`}></span>
       <span class="card-gem" style={`border-color: color-mix(in oklab, var(--color-rarity-${rarityLevel}) 55%, transparent); color: var(--color-rarity-${rarityLevel})`}>
@@ -130,8 +120,17 @@
       </span>
     {/if}
   </div>
+  {:else if rarityLevel}
+    <span class="h-0.5 w-full" style={`background: var(--color-rarity-${rarityLevel})`}></span>
+  {/if}
 
   <div class="flex min-h-0 flex-1 flex-col {variant === 'compact' ? 'p-2.5' : 'p-3'}">
+    {#if !showImage && (badge || rarityLevel)}
+      <span class="mb-1 flex gap-1">
+        {#if rarityLevel}<span class="chip px-1.5 py-0 text-[9px]" style={`color: var(--color-rarity-${rarityLevel})`}>{rarityLevel}★</span>{/if}
+        {#if badge}<span class="chip chip-gold px-1.5 py-0 text-[9px]">{badge}</span>{/if}
+      </span>
+    {/if}
     <h3
       class="zr-card-title truncate {variant === 'compact' ? 'text-xs' : 'text-sm'} font-semibold"
       translate="no"

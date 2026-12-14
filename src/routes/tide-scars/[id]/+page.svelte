@@ -8,7 +8,6 @@
   import RangeControl from '#lib/components/RangeControl.svelte';
   import StatList from '#lib/components/StatList.svelte';
   import StatChips from '#lib/components/StatChips.svelte';
-  import TidemarkTalent from '#lib/components/TidemarkTalent.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -64,8 +63,7 @@
   let tabs = $derived([
     { id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') },
     { id: 'levels', label: t(locale, 'tidemarks.levels'), count: card.levels.length },
-    { id: 'breaks', label: t(locale, 'tidemarks.breaks'), count: card.breaks.length },
-    { id: 'talents', label: t(locale, 'tidemarks.talents'), count: card.talents.length }
+    { id: 'breaks', label: t(locale, 'tidemarks.breaks'), count: card.breaks.length }
   ]);
 </script>
 
@@ -188,19 +186,6 @@
       </div>
     {:else}
       <EmptyState icon="activity" />
-    {/if}
-  </section>
-
-  <section id="talents" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'tidemarks.talents')}</h2>
-    {#if card.talents.length}
-      <div class="space-y-2">
-        {#each card.talents as talent}
-          <TidemarkTalent {talent} {locale} />
-        {/each}
-      </div>
-    {:else}
-      <EmptyState icon="sparkles" title={t(locale, 'tidemarks.noTalents')} />
     {/if}
   </section>
 

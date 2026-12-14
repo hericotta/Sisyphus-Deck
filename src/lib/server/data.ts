@@ -54,14 +54,6 @@ export function getCharacter(id: string | number): any | null {
   return getCharacters().find((item) => String(item.id) === String(id)) ?? null;
 }
 
-export function getSkills(): any[] {
-  return normalized('skills.json');
-}
-
-export function getSkill(id: string | number): any | null {
-  return getSkills().find((item) => String(item.id) === String(id)) ?? null;
-}
-
 export function getEquipment(): any[] {
   return normalized('equipment.json');
 }
@@ -134,8 +126,13 @@ export function getStoryEntry(slug: string): any | null {
   return getStory().find((item) => item.slug === slug) ?? null;
 }
 
+// Skills have no public section of their own; they are shown inside character and enemy pages.
+const HIDDEN_SEARCH_TYPES = new Set(['skill']);
+let publicSearchIndex: any[] | null = null;
+
 export function getSearchIndex(): any[] {
-  return normalized('search-index.json');
+  publicSearchIndex ??= normalized<any[]>('search-index.json').filter((doc) => !HIDDEN_SEARCH_TYPES.has(doc.type));
+  return publicSearchIndex;
 }
 
 export function getLocalization(): any {

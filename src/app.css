@@ -873,3 +873,13 @@ html[data-theme='light'] ::selection {
     height: 26rem;
   }
 }
+
+.talent-group > summary {
+  list-style: none;
+}
+.talent-group > summary::-webkit-details-marker {
+  display: none;
+}
+.talent-group:not([open]) .talent-group-caret {
+  transform: rotate(-90deg);
+}

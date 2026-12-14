@@ -30,7 +30,6 @@ export const domains: Domain[] = [
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
       { href: '/tide-scars', labelKey: 'nav.tidemarks', icon: 'layers' },
-      { href: '/skills', labelKey: 'nav.skills', icon: 'sparkles' },
       { href: '/equipment', labelKey: 'nav.equipment', icon: 'sword' }
     ]
   },

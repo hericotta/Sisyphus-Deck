@@ -10,6 +10,7 @@
   import StatList from '#lib/components/StatList.svelte';
   import SkillPanel from '#lib/components/SkillPanel.svelte';
   import TalentPanel from '#lib/components/TalentPanel.svelte';
+  import { attributeForType } from '#lib/attribute-registry';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -40,10 +41,27 @@
     character.skillGroups.resonance.find((row: any) => row.level === resonanceLevel) ?? character.skillGroups.resonance[0] ?? null
   );
 
+  const TALENT_GROUPS = [
+    { type: 1, label: 'characters.talentCore', open: true },
+    { type: 3, label: 'characters.talentMajor', open: true },
+    { type: 2, label: 'characters.talentMinor', open: false }
+  ] as const;
+  // Only talents with readable text or stat bonuses; raw skill coefficients and unmapped stat types are not shown.
+  let talentGroups = $derived(
+    TALENT_GROUPS.map((group) => ({
+      ...group,
+      talents: character.talents.filter(
+        (talent: any) =>
+          talent.NodeType === group.type &&
+          (display(talent.name, locale).text || display(talent.description, locale).text || talent.AttrList?.some((attr: any) => attributeForType(attr.Type)))
+      )
+    })).filter((group) => group.talents.length)
+  );
+
   let tabs = $derived([
     { id: 'skills', label: t(locale, 'detail.tab.skills'), count: character.skills.length },
     { id: 'resonance', label: t(locale, 'characters.resonance') },
-    { id: 'talents', label: t(locale, 'detail.tab.talents'), count: character.talents.length },
+    ...(talentGroups.length ? [{ id: 'talents', label: t(locale, 'detail.tab.talents') }] : []),
     { id: 'levels', label: t(locale, 'detail.tab.levels') },
     { id: 'breaks', label: t(locale, 'characters.breakSection') },
     { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
@@ -150,7 +168,6 @@
             skill={{
               ...selectedResonance,
               skillId: selectedResonance.skillId,
-              skillPath: selectedResonance.path,
               name: selectedResonance.name,
               description: selectedResonance.description,
               scaling: selectedResonance.scaling,
@@ -167,32 +184,28 @@
     {/if}
   </section>
 
+  {#if talentGroups.length}
   <section id="talents" class="detail-section">
     <div class="mb-2 flex items-center justify-between gap-2">
       <h2 class="section-title">{t(locale, 'characters.talents')}</h2>
     </div>
-    {#if character.talents.length}
-      <div class="space-y-2">
-        {#each [{ type: 1, label: 'characters.talentCore', open: true }, { type: 3, label: 'characters.talentMajor', open: true }, { type: 2, label: 'characters.talentMinor', open: false }] as group}
-          {@const groupTalents = character.talents.filter((talent: any) => talent.NodeType === group.type)}
-          {#if groupTalents.length}
-            <details class="rounded-md border border-hull-600/60 bg-hull-950/40" open={group.open}>
-              <summary class="flex items-center gap-2 px-3 py-2 text-xs text-foam-300">
-                <span class="font-medium">{t(locale, group.label as any)}</span>
-              </summary>
-              <div class="space-y-2 border-t border-hull-600/40 p-2">
-                {#each groupTalents as talent}
-                  <TalentPanel {talent} {locale} />
-                {/each}
-              </div>
-            </details>
-          {/if}
-        {/each}
-      </div>
-    {:else}
-      <EmptyState icon="sparkles" />
-    {/if}
+    <div class="space-y-4">
+      {#each talentGroups as group (group.type)}
+        <details class="talent-group" open={group.open}>
+          <summary class="flex cursor-pointer items-center gap-2 py-1 text-sm font-medium text-foam-400 hover:text-foam-200">
+            <Icon name="chevron-down" size={14} className="talent-group-caret transition-transform" />
+            {t(locale, group.label)}
+          </summary>
+          <ul class="mt-1.5 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
+            {#each group.talents as talent}
+              <TalentPanel {talent} {locale} />
+            {/each}
+          </ul>
+        </details>
+      {/each}
+    </div>
   </section>
+  {/if}
 
   <section id="levels" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.levelTable')}</h2>
