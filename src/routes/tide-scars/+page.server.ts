@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getTidemarks } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(card: any): string {
   return searchText([
@@ -21,7 +22,7 @@ function haystack(card: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url, locals }) => {
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const rare = url.searchParams.get('rare') ?? '';
   const hero = url.searchParams.get('hero') ?? '';
@@ -66,4 +67,4 @@ export const load: PageServerLoad = ({ url, locals }) => {
     facets: { rares, heroes },
     totalAll: all.length
   };
-};
+});

@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getRecipes } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(recipe: any): string {
   return searchText([
@@ -20,7 +21,7 @@ function haystack(recipe: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url, locals }) => {
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const tab = url.searchParams.get('tab') === 'compose' ? 'compose' : 'recipe';
   const sort = url.searchParams.get('sort') ?? 'id';
@@ -56,4 +57,4 @@ export const load: PageServerLoad = ({ url, locals }) => {
     totalCompose: all.filter((recipe) => recipe.kind === 'compose').length,
     facets: { rareLevels }
   };
-};
+});

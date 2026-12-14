@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { getStages } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(stage: any): string {
   return [
@@ -21,7 +22,7 @@ function haystack(stage: any): string {
     .toLowerCase();
 }
 
-export const load: PageServerLoad = ({ url, locals }) => {
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const chapter = url.searchParams.get('chapter') ?? '';
   const sort = url.searchParams.get('sort') ?? 'id';
@@ -75,4 +76,4 @@ export const load: PageServerLoad = ({ url, locals }) => {
     facets: { chapters },
     totalAll: all.length
   };
-};
+});

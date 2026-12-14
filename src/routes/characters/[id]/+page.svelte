@@ -19,11 +19,30 @@
   let description = $derived(display(character.description, locale));
   let story = $derived(display(character.story, locale));
   let baseinfo = $derived(display(character.baseinfo, locale));
+  // Chapter 1 ships with the page; the rest are fetched once, when a chapter is first opened.
+  let loadedBodies = $state<Record<number, any> | null>(null);
+  // Open state lives here so re-rendering after a fetch does not collapse chapters.
+  let openChapters = $state<Record<number, boolean>>({});
+  let storyState = $state<'idle' | 'loading' | 'error'>('idle');
   let chapters = $derived(
-    (character.storyChapters ?? [])
-      .map((chapter: any) => ({ ...chapter, titleText: display(chapter.title, locale).text, body: display(chapter.text, locale).text }))
-      .filter((chapter: any) => chapter.body)
+    (character.storyChapters ?? []).map((chapter: any) => {
+      const text = chapter.text ?? loadedBodies?.[chapter.level] ?? null;
+      return { ...chapter, titleText: display(chapter.title, locale).text, body: text ? display(text, locale).text : null };
+    })
   );
+  async function loadChapters() {
+    if (loadedBodies || storyState === 'loading') return;
+    storyState = 'loading';
+    try {
+      const response = await fetch(`/characters/${character.id}/story`);
+      if (!response.ok) throw new Error(String(response.status));
+      const rows: any[] = await response.json();
+      loadedBodies = Object.fromEntries(rows.map((row) => [row.level, row.text]));
+      storyState = 'idle';
+    } catch {
+      storyState = 'error';
+    }
+  }
   let hasStory = $derived(chapters.length > 0 || Boolean(story.text));
   let voices = $derived(
     character.voices
@@ -78,7 +97,7 @@
   );
 
   let tabs = $derived([
-    { id: 'skills', label: t(locale, 'detail.tab.skills'), count: character.skills.length },
+    { id: 'skills', label: t(locale, 'detail.tab.skills'), count: character.skillCount },
     { id: 'resonance', label: t(locale, 'characters.resonance') },
     ...(talentGroups.length ? [{ id: 'talents', label: t(locale, 'detail.tab.talents') }] : []),
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
@@ -240,13 +259,29 @@
     {#if chapters.length}
       <div class="space-y-2">
         {#each chapters as chapter, index (chapter.level)}
-          <details class="story-chapter panel-flat" open={index === 0}>
+          <details
+            class="story-chapter panel-flat"
+            open={openChapters[chapter.level] ?? index === 0}
+            ontoggle={(event) => {
+              const isOpen = (event.currentTarget as HTMLDetailsElement).open;
+              openChapters[chapter.level] = isOpen;
+              if (isOpen && !chapter.body) loadChapters();
+            }}
+          >
             <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
               <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
               <span class="font-medium text-foam-100">{chapter.titleText ?? `#${index + 1}`}</span>
               <span class="ml-auto text-2xs text-foam-500">{tf(locale, 'characters.chapterUnlock', { level: chapter.level })}</span>
             </summary>
-            <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6"><div class="story-body">{chapter.body}</div></div>
+            <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
+              {#if chapter.body}
+                <div class="story-body">{chapter.body}</div>
+              {:else if storyState === 'error'}
+                <button type="button" class="btn-ghost text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
+              {:else}
+                <p class="animate-pulse text-xs text-foam-500">{t(locale, 'common.loading')}</p>
+              {/if}
+            </div>
           </details>
         {/each}
       </div>

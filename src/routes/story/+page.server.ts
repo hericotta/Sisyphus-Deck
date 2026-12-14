@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getStory } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(entry: any): string {
   return searchText([
@@ -21,7 +22,7 @@ function haystack(entry: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url, locals }) => {
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const kind = url.searchParams.get('kind') ?? '';
   const sort = url.searchParams.get('sort') ?? 'id';
@@ -51,4 +52,4 @@ export const load: PageServerLoad = ({ url, locals }) => {
     kinds: kinds.map((value) => ({ value, count: kindCounts.get(value) ?? 0 })),
     totalLines: all.reduce((sum, entry) => sum + entry.lines.length, 0)
   };
-};
+});

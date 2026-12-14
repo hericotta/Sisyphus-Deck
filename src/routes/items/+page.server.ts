@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { getItems, getSourceItems } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 function itemHaystack(item: any): string {
   return [item.id, item.type, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.en].filter(Boolean).join(' ').toLowerCase();
@@ -12,7 +13,7 @@ function sourceHaystack(item: any): string {
     .toLowerCase();
 }
 
-export const load: PageServerLoad = ({ url, locals }) => {
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const tab = url.searchParams.get('tab') === 'source' ? 'source' : 'itemdb';
   const q = (url.searchParams.get('q') ?? '').trim();
   const type = url.searchParams.get('type') ?? '';
@@ -70,4 +71,4 @@ export const load: PageServerLoad = ({ url, locals }) => {
     itemCount: items.length,
     sourceCount: sourceItems.length
   };
-};
+});

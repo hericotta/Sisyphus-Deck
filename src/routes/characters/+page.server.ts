@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getCharacters } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
+import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(item: any): string {
   return searchText([
@@ -15,7 +16,7 @@ function haystack(item: any): string {
   ]);
 }
 
-export const load: PageServerLoad = ({ url, locals }) => {
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const rarity = url.searchParams.get('rarity') ?? '';
   const sort = url.searchParams.get('sort') ?? 'id';
@@ -55,4 +56,4 @@ export const load: PageServerLoad = ({ url, locals }) => {
     facets: { rarities: facetRarities },
     totalAll: all.length
   };
-};
+});
