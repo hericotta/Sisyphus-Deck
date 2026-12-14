@@ -48,7 +48,7 @@ The two download paths resolve to the same storage.
 - **Duplicate IDs within a table:** 0.
 - **Malformed JSON:** 0.
 - **Matches the legacy `MANIFEST.json` hash:** yes.
-- **Schema inventory:** `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md` and `docs/source-table-inventory.json`.
+- **Schema inventory:** `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md`.
 
 ### 3.2 `StringCn_zh-Hans.textmap.json`
 
@@ -73,7 +73,6 @@ The two download paths resolve to the same storage.
 - **Empty descriptions:** 26 of 382.
 - **Names equal to `无`:** 3.
 - **Not listed in the legacy `MANIFEST.json`.** It is accepted as authoritative by user declaration, but it has no package-level checksum outside this audit.
-- **Overlap with game tables:** see `docs/DATA_INTEGRITY_REPORT.md` §5.
 
 ### 3.4 `Thủy Triều Đỏ_ ZeroERA_vi.xliff`
 
@@ -172,7 +171,4 @@ No named dataset was silently substituted. No data was fabricated to fill these 
 
 ## 7. Related documents
 
-- `docs/PHASE_0_AUDIT.md` — full Phase 0 audit
 - `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md` — human-readable 156-table schema inventory
-- `docs/source-table-inventory.json` — machine-readable 156-table inventory
-- `docs/DATA_INTEGRITY_REPORT.md` — findings, conflicts, duplicates, and import gates

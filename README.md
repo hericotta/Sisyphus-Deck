@@ -59,8 +59,7 @@ Deployment options (Netlify free subdomain, Render/Railway/Fly.io, VPS + Docker 
 |---|---|
 | `/` | Dashboard, source status, module summary, featured characters, story |
 | `/characters`, `/characters/[id]` | Characters, stars, levels, skills, resonance, subcards, voices |
-| `/tide-scars`, `/tide-scars/[id]` | Tidemark cards (SubCard system), levels, breakthroughs, talents, tiered effects, story |
-| `/skills`, `/skills/[id]` | Skills, descriptions, cooldowns, owners |
+| `/tide-scars`, `/tide-scars/[id]` | Tidemark cards (SubCard system), levels, breakthroughs, tiered effects, story |
 | `/equipment`, `/equipment/[id]` | Equipment, suits, main attribute references |
 | `/items`, `/items/[slug]` | Item catalog and source-item table browser |
 | `/source-items/[slug]` | Individual source-table item record |
@@ -233,4 +232,11 @@ Latest local checks:
 | production smoke test | all major routes returned 200; unknown route returned 404 |
 | admin dry-run smoke test | JSON inspect and ZIP inspect returned 200; ZIP traversal path flagged, no writes |
 
-See `PROGRESS.md` for the phase log, `docs/ASSET_R2_PIPELINE.md` for the asset inventory and R2 pipeline report, and `docs/` for the source audit.
+Documentation:
+
+- `docs/DEPLOYMENT.md` — managed hosting (Railway via `railway.json`) and other options
+- `docs/SELF_HOSTING.md` — Termux supervisor, auto-deploy watcher, tunnels, DNS/TLS
+- `docs/CROWDIN.md` — translation sync with Crowdin
+- `docs/DESIGN_SYSTEM.md` — palette, typography, layout patterns
+- `docs/ASSET_R2_PIPELINE.md` — asset inventory and R2 pipeline
+- `docs/SOURCE_INVENTORY.md`, `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md` — game data sources
