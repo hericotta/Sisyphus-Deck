@@ -9,7 +9,7 @@
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-  const menuIds = ['crew', 'voyage', 'comms', 'cargo', 'codex'];
+  const menuIds = ['crew', 'voyage', 'comms', 'cargo', 'systems', 'codex'];
   let menuDomains = $derived(domains.filter((domain) => menuIds.includes(domain.id)));
   let dock = $derived(domains.find((domain) => domain.id === 'dock') ?? domains[0]);
 

@@ -1,6 +1,6 @@
 import type { TranslationKey } from './i18n';
 
-export type DomainId = 'bridge' | 'crew' | 'voyage' | 'comms' | 'cargo' | 'codex' | 'dock';
+export type DomainId = 'bridge' | 'crew' | 'voyage' | 'comms' | 'cargo' | 'systems' | 'codex' | 'dock';
 
 export type DomainLink = {
   href: string;
@@ -66,6 +66,19 @@ export const domains: Domain[] = [
     links: [
       { href: '/items', labelKey: 'nav.items', icon: 'package' },
       { href: '/recipes', labelKey: 'nav.recipes', icon: 'flask' }
+    ]
+  },
+  {
+    id: 'systems',
+    href: '/achievements',
+    icon: 'trophy',
+    labelKey: 'nav.systems',
+    microKey: 'domain.systems.micro',
+    tone: 'brass',
+    links: [
+      { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
+      { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
+      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' }
     ]
   },
   {

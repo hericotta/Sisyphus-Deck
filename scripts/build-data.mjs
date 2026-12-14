@@ -1958,6 +1958,103 @@ function main() {
     });
   }
 
+  // ---- Game systems: achievements, tasks, recruitment, outfits ----
+  console.log('Building game systems...');
+  const textOrNull = (key) => (key && zhMap.has(key) ? localized(key, zhMap, viMap, enMap) : null);
+  const characterById = new Map(characters.map((hero) => [hero.id, hero]));
+  function rewardRef(reward) {
+    const id = reward?.ID;
+    if (id === undefined || id === null) return null;
+    if (reward.Type === 3 && characterById.has(id)) {
+      const hero = characterById.get(id);
+      return { num: reward.Num ?? 1, name: hero.name, path: hero.path };
+    }
+    const candidates = sourceItemsById.get(String(id)) || [];
+    const order = reward.Type === 1 ? ['Res'] : ['Goods', 'Equip', 'SubCard', 'Box', 'EquipMaterial', 'SubCardMaterial', 'UnionGoods'];
+    const match = order.map((table) => candidates.find((item) => item.sourceTable === table)).find(Boolean) || candidates[0];
+    return { num: reward.Num ?? 1, name: match ? match.names : null, path: match ? match.path : null, id };
+  }
+  const rewardsOf = (list) => (Array.isArray(list) ? list.map(rewardRef).filter(Boolean) : []);
+  function taskEntry(row, extra = {}) {
+    const title = textOrNull(row.TaskTitle);
+    if (!title) return null;
+    return {
+      id: row.ID,
+      title,
+      description: textOrNull(row.TaskDes),
+      detail: textOrNull(row.TaskDetail),
+      goal: row.FinishEvent?.Num ?? null,
+      rewards: rewardsOf(row.RewardList),
+      ...extra
+    };
+  }
+  const achievementTypes = (tableData.AchievementType || [])
+    .slice()
+    .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
+    .map((type) => ({
+      id: type.ID,
+      name: textOrNull(type.Name),
+      entries: (tableData.TaskAchievement || [])
+        .filter((row) => row.Type === type.ID && row.Open !== 0)
+        .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
+        .map((row) => taskEntry(row))
+        .filter(Boolean)
+    }))
+    .filter((type) => type.entries.length);
+  const tasks = {
+    main: (tableData.TaskMain || []).map((row) => taskEntry(row)).filter(Boolean),
+    daily: (tableData.TaskDaily || []).map((row) => taskEntry(row)).filter(Boolean),
+    weekly: (tableData.TaskWeekly || []).map((row) => taskEntry(row)).filter(Boolean),
+    novice: (tableData.TaskNovice || [])
+      .map((row) => taskEntry(row, { day: row.UnlockDate ?? null }))
+      .filter(Boolean)
+  };
+  const gachaPoolById = new Map((tableData.GachaPool || []).map((pool) => [pool.ID, pool]));
+  const gachaTypeByType = new Map((tableData.GachaType || []).map((row) => [row.GachaType, row]));
+  function poolMembers(poolId) {
+    const pool = gachaPoolById.get(poolId);
+    if (!pool) return [];
+    const ids = (pool.CardPoolList || []).flatMap((entry) => entry.CardIDList || []);
+    return ids
+      .map((id) => {
+        const hero = characterById.get(id);
+        if (hero) return { id, name: hero.name, path: hero.path };
+        const card = tidemarks.find((tidemark) => tidemark.id === id);
+        return card ? { id, name: card.name, path: card.path } : null;
+      })
+      .filter(Boolean);
+  }
+  // Internal test pools (e.g. 测试混池) are not player-facing.
+  const gachaBanners = (tableData.Gacha || []).filter((row) => !/测试/.test(zhMap.get(row.GachaTabDes) || '')).map((row) => {
+    const type = gachaTypeByType.get(row.GachaType) || {};
+    return {
+      id: row.ID,
+      kind: row.GachaType === 2 ? 'tidemark' : 'character',
+      name: textOrNull(row.GachaTabDes) || textOrNull(row.GachaBgDes),
+      description: textOrNull(row.GachaDescription),
+      rates: {
+        5: textOrNull(row.Gacha5StarHeroOddDes),
+        4: textOrNull(row.Gacha4StarHeroOddDes),
+        3: textOrNull(row.Gacha3StarHeroOddDes)
+      },
+      rateNotes: {
+        5: textOrNull(row.Gacha5StarHeroDes),
+        4: textOrNull(row.Gacha4StarHeroDes),
+        3: textOrNull(row.Gacha3StarHeroDes)
+      },
+      pity4: type.Rare4CertainNum ?? null,
+      pity5: type.Rare5CertainNum ?? null,
+      costDiamond: row.GachaCostDiamond ?? null,
+      costItem: row.GachaCostItem ? rewardRef({ ID: row.GachaCostItem, Type: 2, Num: row.GachaUniCost ?? 1 }) : null,
+      pools: { 5: poolMembers(row.Rare5Pool), 4: poolMembers(row.Rare4Pool), 3: poolMembers(row.Rare3Pool) }
+    };
+  });
+  const outfits = (tableData.Skin || [])
+    .map((row) => ({ id: row.ID, heroId: row.HeroID, name: textOrNull(row.SkinName), description: textOrNull(row.SkinDes) }))
+    .filter((row) => row.name);
+  for (const hero of characters) hero.outfits = outfits.filter((outfit) => outfit.heroId === hero.id);
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners };
+
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {
     generatedAt: new Date().toISOString(),
@@ -2064,6 +2161,7 @@ function main() {
   sizes['recipes.json'] = writeJson('recipes.json', recipes);
   sizes['stages.json'] = writeJson('stages.json', stages);
   sizes['story.json'] = writeJson('story.json', storyEntries);
+  sizes['systems.json'] = writeJson('systems.json', systems);
   sizes['search-index.json'] = writeJson('search-index.json', searchDocs);
   sizes['localization.json'] = writeJson('localization.json', {
     stats: meta.localization,

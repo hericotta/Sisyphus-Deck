@@ -30,6 +30,9 @@
       .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text }))
       .filter((voice: any) => voice.line)
   );
+  let outfits = $derived(
+    (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text }))
+  );
   const VOICE_PREVIEW = 8;
   let showAllVoices = $state(false);
   let visibleVoices = $derived(showAllVoices ? voices : voices.slice(0, VOICE_PREVIEW));
@@ -80,6 +83,7 @@
     ...(talentGroups.length ? [{ id: 'talents', label: t(locale, 'detail.tab.talents') }] : []),
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
+    ...(outfits.length ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
     { id: 'levels', label: t(locale, 'detail.tab.levels') },
     { id: 'breaks', label: t(locale, 'characters.breakSection') },
     { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
@@ -270,6 +274,20 @@
         </button>
       </div>
     {/if}
+  </section>
+  {/if}
+
+  {#if outfits.length}
+  <section id="outfits" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'characters.outfits')}</h2>
+    <ul class="grid gap-2 md:grid-cols-2">
+      {#each outfits as outfit (outfit.id)}
+        <li class="panel-flat min-w-0 p-3">
+          <p class="text-sm font-medium text-foam-100">{outfit.name}</p>
+          {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400">{outfit.description}</p>{/if}
+        </li>
+      {/each}
+    </ul>
   </section>
   {/if}
 
