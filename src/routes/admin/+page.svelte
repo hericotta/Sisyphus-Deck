@@ -51,8 +51,6 @@
   microLabel={t(locale, 'domain.dock.micro')}
   title={t(locale, 'admin.title')}
   description={t(locale, 'admin.desc')}
-  count={data.meta.counts.tables}
-  countLabel={t(locale, 'database.tables')}
 >
   <span class="chip chip-missing">{t(locale, 'admin.readOnly')}</span>
   <span class="chip chip-gold">{t(locale, 'admin.dryRun')}</span>

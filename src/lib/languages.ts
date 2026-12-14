@@ -221,20 +221,6 @@ export function htmlLangForLocale(locale: string): string {
   return languageOption(locale)?.htmlLang ?? locale;
 }
 
-export function languageCounts() {
-  return {
-    configuredTargetLanguages:
-      data.project.counts?.configuredTargetLanguages ?? data.project.targetLanguages.length,
-    translationReadyLanguages:
-      data.project.counts?.translationReadyLanguages ??
-      data.project.targetLanguages.filter((entry) => entry.translationReady).length,
-    selectableTargetLanguages:
-      data.project.counts?.selectableTargetLanguages ??
-      data.project.targetLanguages.filter((entry) => entry.selectable).length,
-    websiteLocales: availableLocaleCodes().length
-  };
-}
-
 export function registryGeneratedAt(): string | null {
   return data.generatedAt ?? null;
 }

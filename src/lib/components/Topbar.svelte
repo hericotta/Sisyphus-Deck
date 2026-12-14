@@ -4,6 +4,7 @@
   import type { LanguageOption } from '#lib/languages';
   import { activeDomain, activeDomainLink, domainById } from '#lib/domain';
   import Icon from './Icon.svelte';
+  import ThemeToggle from './ThemeToggle.svelte';
   import LanguageSelector from './LanguageSelector.svelte';
   import SearchPalette from './SearchPalette.svelte';
 
@@ -24,7 +25,7 @@
   let query = $derived(page.url.searchParams.get('q') ?? '');
   let domain = $derived(domainById(activeDomain(page.url.pathname)));
   let domainLink = $derived(activeDomainLink(page.url.pathname));
-  let leafLabel = $derived(domainLink ? t(locale, domainLink.labelKey) : t(locale, 'nav.home'));
+  let leafLabel = $derived(domainLink ? t(locale, domainLink.labelKey) : '');
 
   let searchInput = $state<HTMLInputElement>();
 
@@ -60,15 +61,17 @@
     </button>
 
     <nav
-      class="hidden min-w-0 shrink-0 items-center gap-1.5 font-mono text-2xs uppercase tracking-[var(--tracking-label)] lg:flex"
+      class="hidden min-w-0 shrink-0 items-center gap-1.5 text-xs font-medium lg:flex"
       aria-label={t(locale, 'nav.breadcrumb')}
     >
       <a
         href={domain.href}
         class="truncate text-[var(--domain-accent)] transition-colors duration-[var(--duration-fast)] hover:text-foam-100"
       >{t(locale, domain.microKey)}</a>
-      <span class="text-hull-500" aria-hidden="true">/</span>
-      <span class="truncate text-foam-200">{leafLabel}</span>
+      {#if domainLink}
+        <span class="text-hull-500" aria-hidden="true">/</span>
+        <span class="truncate text-foam-200">{leafLabel}</span>
+      {/if}
     </nav>
 
     <form action="/search" method="GET" class="relative min-w-0 flex-1 lg:max-w-xl" role="search">
@@ -105,13 +108,7 @@
     </button>
 
     <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
-      <a
-        href="/admin"
-        class="hidden items-center gap-1.5 rounded-md border border-tide-500/30 bg-tide-500/5 px-2.5 py-1.5 text-xs text-tide-400 transition-colors duration-[var(--duration-fast)] hover:border-tide-500/60 xl:flex"
-      >
-        <span class="h-1.5 w-1.5 rounded-full bg-tide-400"></span>
-        {t(locale, 'common.verified')}
-      </a>
+      <ThemeToggle {locale} />
       <LanguageSelector {locale} {languages} />
     </div>
   </div>

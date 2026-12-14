@@ -3,7 +3,6 @@
   import { display, displayName, formatBirthday, formatNumber, rarityLabel } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
-  import Provenance from '#lib/components/Provenance.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
@@ -58,9 +57,9 @@
   domain="crew"
   eyebrow={t(locale, 'characters.title')}
   title={name.text ?? t(locale, 'characters.title')}
-  subtitle={`ID ${character.id}`}
   {locale}
   {tabs}
+  split
 >
   {#snippet media()}
     <SplashArt
@@ -69,7 +68,7 @@
       title={name.text ?? ''}
       {locale}
       rarity={character.rareLevel}
-      className="aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[21/9]"
+      className="aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[4/3]"
       fit="contain"
       showBadge={false}
       loading="eager"
@@ -77,32 +76,31 @@
     />
   {/snippet}
 
-  {#snippet chips()}
-    {#if name.fallback}<span class="chip chip-missing">{t(locale, 'common.original')}</span>{/if}
-    <span class="chip chip-ember">{rarityLabel(character.rareLevel)}</span>
-  {/snippet}
-
-  <section class="detail-section panel p-4 sm:p-5">
+  {#snippet heroBody()}
     <p class="max-w-3xl text-sm leading-5 text-foam-300">
       {#if description.text}
         {description.text}
-        {#if description.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}
+
       {:else}
         <span class="text-foam-500">{t(locale, 'common.noData')}</span>
       {/if}
     </p>
-    <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:grid-cols-4">
-      <div><dt class="text-foam-500">{t(locale, 'characters.birthday')}</dt><dd class="mt-0.5 text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
-      <div><dt class="text-foam-500">{t(locale, 'characters.cv')}</dt><dd class="mt-0.5 text-foam-200">{cvText}</dd></div>
-      <div><dt class="text-foam-500">{t(locale, 'characters.power')}</dt><dd class="mt-0.5 text-foam-200">{character.power ?? '—'}</dd></div>
-      <div><dt class="text-foam-500">{t(locale, 'characters.subcards')}</dt><dd class="mt-0.5 text-foam-200">{character.subcards.length}</dd></div>
+    <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-hull-600/60 bg-hull-600/40 text-xs sm:grid-cols-4 lg:grid-cols-2">
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.birthday')}</dt><dd class="mt-0.5 text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.cv')}</dt><dd class="mt-0.5 text-foam-200">{cvText}</dd></div>
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.power')}</dt><dd class="mt-0.5 text-foam-200">{character.power ?? '—'}</dd></div>
+      <div class="bg-hull-900/80 px-3 py-2"><dt class="text-foam-500">{t(locale, 'characters.subcards')}</dt><dd class="mt-0.5 text-foam-200">{character.subcards.length}</dd></div>
     </dl>
-  </section>
+  {/snippet}
+
+
+  {#snippet chips()}
+    <span class="chip chip-ember">{rarityLabel(character.rareLevel)}</span>
+  {/snippet}
 
   <section id="skills" class="detail-section">
     <div class="mb-2 flex items-center justify-between gap-2">
       <h2 class="section-title">{t(locale, 'characters.skills')}</h2>
-      <span class="chip">{character.skills.length}</span>
     </div>
     <div class="space-y-2">
       {#if character.skillGroups.normal}
@@ -154,7 +152,6 @@
   <section id="talents" class="detail-section">
     <div class="mb-2 flex items-center justify-between gap-2">
       <h2 class="section-title">{t(locale, 'characters.talents')}</h2>
-      <span class="chip">{character.talents.length}</span>
     </div>
     {#if character.talents.length}
       <div class="space-y-2">
@@ -164,7 +161,6 @@
             <details class="rounded-md border border-hull-600/60 bg-hull-950/40" open={group.open}>
               <summary class="flex items-center gap-2 px-3 py-2 text-xs text-foam-300">
                 <span class="font-medium">{t(locale, group.label as any)}</span>
-                <span class="chip text-[9px]">{groupTalents.length}</span>
               </summary>
               <div class="space-y-2 border-t border-hull-600/40 p-2">
                 {#each groupTalents as talent}
@@ -284,7 +280,6 @@
   </section>
 
   {#snippet aside()}
-    <Provenance entity={character} {locale} />
     {#if story.text}
       <details class="panel-flat p-3" open>
         <summary class="text-xs font-medium text-foam-300">{t(locale, 'characters.storySection')}</summary>
@@ -293,13 +288,13 @@
     {/if}
     {#if baseinfo.text}
       <section class="panel-flat p-3">
-        <h3 class="mb-1 font-mono text-2xs font-medium uppercase tracking-wider text-foam-400">{t(locale, 'characters.profile')}</h3>
+        <h3 class="mb-1 text-sm font-semibold text-foam-200">{t(locale, 'characters.profile')}</h3>
         <p class="whitespace-pre-wrap text-xs leading-5 text-foam-400">{baseinfo.text}</p>
       </section>
     {/if}
     {#if character.topics.length}
       <section class="panel-flat p-3">
-        <h3 class="mb-2 font-mono text-2xs font-medium uppercase tracking-wider text-foam-400">{t(locale, 'characters.crewTopics')}</h3>
+        <h3 class="mb-2 text-sm font-semibold text-foam-200">{t(locale, 'characters.crewTopics')}</h3>
         <ul class="space-y-1.5">
           {#each character.topics as topic}
             {@const topicName = display(topic.title, locale)}
@@ -310,7 +305,7 @@
     {/if}
     {#if character.voices.length}
       <section class="panel-flat p-3">
-        <h3 class="mb-1 font-mono text-2xs font-medium uppercase tracking-wider text-foam-400">{t(locale, 'characters.voicesProfile')} · {character.voices.length}</h3>
+        <h3 class="mb-1 text-sm font-semibold text-foam-200">{t(locale, 'characters.voicesProfile')} · {character.voices.length}</h3>
         <p class="mb-2 text-2xs leading-4 text-foam-500">{t(locale, 'characters.skillVoiceNote')}</p>
         <div class="max-h-80 space-y-1 overflow-auto">
           {#each character.voices as voice}

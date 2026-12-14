@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, secondaryDisplay } from '#lib/format';
+  import { display, displayName } from '#lib/format';
   import { skillTypeLabel } from '#lib/enum-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -20,8 +20,6 @@
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'skills.title')}
   description={t(locale, 'skills.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 />
 
 <FilterBar
@@ -32,11 +30,11 @@
   resetHref="/skills"
 >
   <label class="min-w-[200px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'skills.search')} />
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'skills.type')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'skills.type')}</span>
     <select class="select" name="type">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.types as type}
@@ -45,7 +43,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'skills.ultimate')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'skills.ultimate')}</span>
     <select class="select" name="ultimate">
       <option value="">{t(locale, 'common.all')}</option>
       <option value="1" selected={data.filters.ultimate === '1'}>{t(locale, 'common.yes')}</option>
@@ -53,7 +51,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
     <select class="select" name="sort">
       <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'skills.sort.id')}</option>
       <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'skills.sort.name')}</option>
@@ -67,7 +65,6 @@
     {#each data.items as skill (skill.id)}
       {@const name = displayName(skill, locale)}
       {@const heroNames = skill.heroes.map((hero: any) => displayName(hero, locale).text).filter(Boolean)}
-      {@const secondary = secondaryDisplay(skill.name, locale, name.text)}
       <EntityCard
         href={skill.path}
         title={name.text ?? t(locale, 'skills.title')}
@@ -75,8 +72,6 @@
         summary={display(skill.description, locale).text ?? t(locale, 'common.noData')}
         category="skill"
         badge={skill.isUltimate ? t(locale, 'skills.ultimate') : ''}
-        secondaryLabel={secondary?.text ?? ''}
-        lang={secondary?.lang}
         meta={[
           ...heroNames.slice(0, 2).map((hero: string) => ({ label: hero, tone: 'gold' as const })),
           ...(heroNames.length > 2 ? [{ label: `+${heroNames.length - 2}` }] : [])
@@ -84,7 +79,7 @@
       />
     {/each}
   </EntityGrid>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="sparkles" title={t(locale, 'common.noMatch')} />
 {/if}

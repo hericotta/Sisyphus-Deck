@@ -19,7 +19,6 @@ export const load: PageServerLoad = ({ url }) => {
     return [table.name, table.file, ...table.fieldNames].join(' ').toLowerCase().includes(q);
   });
   filtered = filtered.slice().sort((a, b) => {
-    if (sort === 'records') return b.records - a.records || a.name.localeCompare(b.name);
     if (sort === 'fields') return b.fields - a.fields || a.name.localeCompare(b.name);
     if (sort === 'duplicates') return b.duplicateIds - a.duplicateIds || a.name.localeCompare(b.name);
     return a.name.localeCompare(b.name);

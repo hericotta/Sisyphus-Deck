@@ -35,9 +35,6 @@
         onclick={() => (active = tab.id)}
       >
         <span>{tab.label}</span>
-        {#if tab.count !== null && tab.count !== undefined}
-          <span class="font-mono text-2xs text-foam-500">{tab.count}</span>
-        {/if}
       </a>
     {/each}
   </nav>
@@ -63,9 +60,6 @@
         onkeydown={(event) => onkeydown(event, index)}
       >
         <span>{tab.label}</span>
-        {#if tab.count !== null && tab.count !== undefined}
-          <span class="font-mono text-[9px] text-foam-500">{tab.count}</span>
-        {/if}
       </button>
     {/each}
   </div>

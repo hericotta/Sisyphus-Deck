@@ -25,13 +25,6 @@
   let maxLevel = $derived(Math.max(1, scalingLevels.length));
   let level = $state(1);
   let selected = $derived(scalingLevels.find((row: any) => row.level === level) ?? scalingLevels[0] ?? null);
-  let hasLevelDescription = $derived(
-    scalingLevels.some((row: any) =>
-      ['description', 'desc', 'des', 'text'].some(
-        (field) => typeof row?.[field] === 'string' && row[field].trim().length > 0
-      )
-    )
-  );
 
   function rate(value: number | null | undefined): string {
     if (value === null || value === undefined) return '—';
@@ -50,38 +43,34 @@
     </span>
     <span class="chip {tone}">{title}</span>
     <a href={skill?.skillPath} class="link min-w-0 truncate text-[12px] font-medium">{name.text ?? t(locale, 'common.noData')}</a>
-    {#if name.fallback}<span class="chip chip-missing">ZH</span>{/if}
     <a href={skill?.skillPath} class="ml-auto text-brass-400 hover:text-brass-300" aria-label={t(locale, 'common.details')}><Icon name="arrow-right" size={12} /></a>
   </div>
 
   <p class="mt-1.5 whitespace-pre-wrap text-[11px] leading-5 text-foam-400">
-    {#if description.text}{description.text}{#if description.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
+    {#if description.text}{description.text}{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
   </p>
 
   {#if note}<p class="mt-1 text-[10px] text-foam-500">{note}</p>{/if}
 
   {#if scalingLevels.length}
-    {#if !hasLevelDescription}
-      <p class="mt-1.5 text-[10px] leading-4 text-foam-500">{t(locale, 'characters.levelDescriptionUnavailable')}</p>
-    {/if}
     <div class="mt-2 grid gap-2 sm:grid-cols-[220px_minmax(0,1fr)]">
       <RangeControl id={`skill-${skill?.skillId}`} label={t(locale, 'characters.skillLevel')} min={1} max={maxLevel} bind:value={level} />
       <div class="rounded border border-hull-600/80 bg-hull-950/40 p-2">
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <p class="text-[9px] uppercase tracking-wide text-foam-500">{t(locale, 'characters.mainRate')}</p>
+            <p class="text-[10px] text-foam-500">{t(locale, 'characters.mainRate')}</p>
             {#if selected?.skillRateMil === null || selected?.skillRateMil === undefined}
-              <p class="chip chip-missing mt-1 text-[9px]">{t(locale, 'common.noData')}</p>
+              <p class="text-[12px] text-foam-500">—</p>
             {:else}
-              <p class="font-mono text-[12px] text-ink-200">{rate(selected.skillRateMil)}</p>
+              <p class="text-[12px] font-semibold text-ink-200">{rate(selected.skillRateMil)}</p>
             {/if}
           </div>
           <div>
-            <p class="text-[9px] uppercase tracking-wide text-foam-500">{t(locale, 'characters.secondaryRate')}</p>
+            <p class="text-[10px] text-foam-500">{t(locale, 'characters.secondaryRate')}</p>
             {#if selected?.skillRate2Mil === null || selected?.skillRate2Mil === undefined}
-              <p class="chip chip-missing mt-1 text-[9px]">{t(locale, 'common.noData')}</p>
+              <p class="text-[12px] text-foam-500">—</p>
             {:else}
-              <p class="font-mono text-[12px] text-ink-200">{rate(selected.skillRate2Mil)}</p>
+              <p class="text-[12px] font-semibold text-ink-200">{rate(selected.skillRate2Mil)}</p>
             {/if}
           </div>
         </div>
@@ -89,14 +78,12 @@
           {#each scalingLevels as row}
             <button
               type="button"
-              class="min-h-6 min-w-6 rounded border px-1.5 py-1 font-mono text-[9px] {row.level === level ? 'border-brass-500/60 bg-brass-500/10 text-brass-300' : 'border-hull-600 text-foam-500 hover:text-foam-200'}"
+              class="min-h-6 min-w-6 rounded border px-1.5 py-1 text-[10px] {row.level === level ? 'border-brass-500/60 bg-brass-500/10 text-brass-300' : 'border-hull-600 text-foam-500 hover:text-foam-200'}"
               onclick={() => (level = row.level)}
             >L{row.level}</button>
           {/each}
         </div>
       </div>
     </div>
-  {:else}
-    <p class="mt-2 text-[10px] text-foam-500">{t(locale, 'characters.noScaling')}</p>
   {/if}
 </div>

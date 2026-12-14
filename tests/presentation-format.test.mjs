@@ -12,7 +12,6 @@ const { attributeForField, attributeForType, formatAttributeField, formatAttribu
   '../src/lib/attribute-registry.ts'
 );
 const {
-  enemyElementLabel,
   equipmentPositionLabel,
   itemTypeLabel,
   localizeEnumTokens,
@@ -141,11 +140,6 @@ test('enum token replacement localizes prose excerpts without touching other tex
   assert.equal(localizeEnumTokens('vi', '木杖 SkillTypeHeal'), '木杖 Kỹ năng hồi phục');
   assert.equal(localizeEnumTokens('en', 'plain text'), 'plain text');
   assert.equal(localizeEnumTokens('en', null), '');
-});
-
-test('unverified enemy elements never invent a name', () => {
-  assert.equal(enemyElementLabel('en', 1), 'Unverified element');
-  assert.equal(enemyElementLabel('vi', 3), 'Nguyên tố chưa xác minh');
 });
 
 test('rarity renders repeated stars without a numeric prefix (global rule)', () => {

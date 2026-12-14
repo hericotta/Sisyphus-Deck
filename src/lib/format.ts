@@ -11,20 +11,6 @@ export type Localized = {
   translationSources?: Record<string, string>;
 };
 
-export function translationSourceLabel(locale: Locale, source: string | null | undefined): string {
-  if (!source) return '';
-  const labels: Record<string, Record<Locale, string>> = {
-    crowdin: { vi: 'Crowdin', en: 'Crowdin', zh: 'Crowdin' },
-    secondary: { vi: 'Nguồn thứ cấp', en: 'Secondary source', zh: '次要来源' },
-    'reuse-crowdin': { vi: 'Dùng lại bản dịch Crowdin khớp chính xác', en: 'Reused exact Crowdin translation', zh: '复用完全一致的 Crowdin 译文' },
-    'reuse-secondary': { vi: 'Dùng lại bản dịch thứ cấp khớp chính xác', en: 'Reused exact secondary translation', zh: '复用完全一致的次要译文' },
-    'legacy-dist-v30': { vi: 'TextMap VI cũ (DIST v30)', en: 'Legacy VI TextMap (DIST v30)', zh: '旧版 VI TextMap（DIST v30）' },
-    'reuse-legacy': { vi: 'Dùng lại bản dịch cũ khớp chính xác', en: 'Reused exact legacy translation', zh: '复用完全一致的旧版译文' },
-    'hero-name': { vi: 'Tên EN từ Hero.NameEng', en: 'Hero.NameEng source', zh: 'Hero.NameEng 来源' }
-  };
-  return labels[source]?.[locale] ?? source;
-}
-
 export type DisplayValue = {
   text: string | null;
   fallback: boolean;
@@ -56,17 +42,6 @@ export function display(value: Localized | null | undefined, locale: Locale): Di
 
 export function displayName(entity: { name?: Localized | null } | null | undefined, locale: Locale): DisplayValue {
   return display(entity?.name, locale);
-}
-
-export function displayText(value: Localized | null | undefined, locale: Locale, missingLabel = '—'): string {
-  return display(value, locale).text ?? missingLabel;
-}
-
-export function sourceLabel(entity: { provenance?: { sourceTable?: string; originalId?: unknown } } | null | undefined): string {
-  const table = entity?.provenance?.sourceTable;
-  const id = entity?.provenance?.originalId;
-  if (!table && (id === undefined || id === null)) return '—';
-  return `${table ?? 'source'} #${id ?? '—'}`;
 }
 
 export function localeTag(locale: Locale): string {
@@ -199,21 +174,6 @@ export function shortJson(value: unknown, length = 160): string {
   const text = typeof value === 'string' ? value : JSON.stringify(value);
   if (!text) return '—';
   return text.length > length ? `${text.slice(0, length)}…` : text;
-}
-
-/** The other-language name line for a Localized label, e.g. EN next to a VI title. */
-export function secondaryDisplay(
-  value: Localized | null | undefined,
-  locale: Locale,
-  primary?: string | null
-): { text: string; lang: string } | null {
-  if (!value) return null;
-  const order: Array<'zh' | 'vi' | 'en'> = locale === 'en' ? ['zh', 'vi'] : ['en', 'zh'];
-  for (const key of order) {
-    const text = value[key];
-    if (text && text.trim() && text !== primary) return { text, lang: key === 'zh' ? 'zh-Hans' : key };
-  }
-  return null;
 }
 
 const storyKindKeys = {

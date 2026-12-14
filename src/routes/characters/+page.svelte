@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, rarityLabel, secondaryDisplay } from '#lib/format';
+  import { display, displayName, rarityLabel } from '#lib/format';
   import { buildQuery } from '#lib/pagination';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -42,8 +42,6 @@
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'characters.title')}
   description={t(locale, 'characters.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 >
   <a href="/search?type=character" class="btn btn-ghost text-xs"><Icon name="search" size={13} /> {t(locale, 'common.search')}</a>
 </PageHeader>
@@ -55,11 +53,11 @@
   resetHref="/characters"
 >
   <label class="min-w-[200px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'characters.search')} />
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'characters.rarity')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'characters.rarity')}</span>
     <select class="select" name="rarity">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.rarities as rarity}
@@ -68,7 +66,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
     <select class="select" name="sort">
       <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'characters.sort.id')}</option>
       <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'characters.sort.name')}</option>
@@ -80,11 +78,10 @@
 <ActiveFilterChips filters={activeFilters} clearHref="/characters" clearLabel={t(locale, 'common.reset')} {locale} />
 
 {#if data.items.length}
-  <EntityGrid>
+  <EntityGrid columns="roster" density="compact">
     {#each data.items as character (character.id)}
       {@const name = displayName(character, locale)}
       {@const description = display(character.description, locale)}
-      {@const secondary = secondaryDisplay(character.name, locale, name.text)}
       <EntityCard
         href={character.path}
         title={name.text ?? t(locale, 'characters.title')}
@@ -92,19 +89,12 @@
         imageSrc={character.assets?.staticSrc ?? character.assets?.animatedSrc ?? null}
         imageAlt={name.text ?? ''}
         category="character"
-        variant="portrait"
+        variant="roster"
         rarity={character.rareLevel}
-        secondaryLabel={secondary?.text ?? ''}
-        lang={secondary?.lang}
-        meta={[
-          { label: `${character.counts.skills} ${t(locale, 'characters.skills')}` },
-          { label: `${character.counts.subcards} ${t(locale, 'characters.subcards')}`, tone: 'gold' },
-          { label: `${character.counts.levels} ${t(locale, 'characters.levels')}` }
-        ]}
       />
     {/each}
   </EntityGrid>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="users" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
 {/if}

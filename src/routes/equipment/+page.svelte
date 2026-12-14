@@ -22,14 +22,7 @@
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'equipment.title')}
   description={t(locale, 'equipment.desc')}
-  count={data.totalSets}
-  countLabel={t(locale, 'equipment.sets')}
->
-  <span class="chip">{formatNumber(data.totalAll, locale)} {t(locale, 'equipment.pieces')}</span>
-  {#if data.filters.q || data.filters.position || data.filters.rare}
-    <span class="chip chip-gold">{formatNumber(data.matchedPieces, locale)} {t(locale, 'common.records')}</span>
-  {/if}
-</PageHeader>
+/>
 
 <FilterBar
   {locale}
@@ -39,11 +32,11 @@
   resetHref="/equipment"
 >
   <label class="min-w-[200px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'equipment.search')} />
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'equipment.position')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'equipment.position')}</span>
     <select class="select" name="position">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.positions as position}
@@ -52,7 +45,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'equipment.rare')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'equipment.rare')}</span>
     <select class="select" name="rare">
       <option value="">{t(locale, 'common.all')}</option>
       {#each data.facets.rares as rare}
@@ -61,7 +54,7 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
     <select class="select" name="sort">
       <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'equipment.sort.id')}</option>
       <option value="name" selected={data.filters.sort === 'name'}>{t(locale, 'equipment.sort.name')}</option>
@@ -82,7 +75,7 @@
               <span class="min-w-0 break-words">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</span>
               <RarityStars levels={set.rarityLevels} />
             </h2>
-            <p class="mt-0.5 text-[11px] text-ink-500">{set.allPieceCount} {t(locale, 'equipment.pieces')} · {set.pieces.length} {t(locale, 'common.records')}</p>
+            <p class="mt-0.5 text-[11px] text-ink-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
           <a href={set.path} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
         </div>
@@ -91,7 +84,7 @@
           <div class="mt-3 grid gap-2 sm:grid-cols-2">
             {#each effects as effect}
               <div class="rounded-lg border border-ink-700/70 bg-ink-950/40 p-3">
-                <p class="mb-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
+                <p class="mb-1 text-[10px] font-semibold text-gold-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
                 {#each effect.items as item}
                   <p class="text-[11px] leading-5 text-ink-400">{item.label}: <span class="text-ink-100">{item.value}</span></p>
                 {/each}
@@ -120,7 +113,7 @@
       </article>
     {/each}
   </div>
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="sword" title={t(locale, 'common.noMatch')} />
 {/if}

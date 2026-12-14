@@ -50,8 +50,3 @@ export function breakBonusStats(
   }
   return stats;
 }
-
-/** True when the selected level sits exactly on a break milestone boundary. */
-export function isBreakMilestone(breaks: any[] | null | undefined, level: number): boolean {
-  return Boolean(breaks?.some((row) => Number(row.HeroLevelUpLimit) === level));
-}

@@ -145,3 +145,46 @@ Design marker checks:
 - Several database list pages still use dense table layouts rather than fully
   bespoke card variants.
 - Light-surface usage is intentionally limited to story reading.
+
+## 2026-12-14 — Official palette and Vietnamese-capable type
+
+Source: the repository's recorded inspection of the official site
+(`docs/ui-ux/reference-analysis.md`) and of hsr.nanoka.cc
+(`docs/NANOKA_UI_UX_ANALYSIS.md`). Neither site was reachable from this
+session, so no new values were taken from them live.
+
+- Surface ramp `hull-*` now starts at the official `--zr-bg-dark` `#0D0F14`
+  and steps through `#17181C` / `#1B1B1D` (`--zr-bg-primary`) / `#232328`.
+- Text ramp `foam-*` is warm: `#F6ECE3` (`--zr-text-light`) down to
+  `#A9A6A2` (`--zr-text-muted`). `crimson-300` is the verified `#FF5A74`.
+- Decorative teal (section bars, tile hover, background glow) became crimson
+  or the official navy `#131B50`; teal stays only as a success/verified status.
+- Typography: the official stack is `'ZR Noto Black'` over Noto Sans.
+  Archivo Black had no Vietnamese subset, so diacritics fell back to another
+  face. Display and body now use self-hosted `@fontsource-variable/noto-sans`
+  (display at weight 900), which includes the Vietnamese subset; browsers only
+  download the `unicode-range` subsets a page needs.
+- Layout patterns adopted from the Nanoka analysis: a dense 3:4 roster grid
+  (`EntityCard variant="roster"`, `EntityGrid columns="roster"`) for character
+  and Tidemark lists, and a two-column detail hero (`EntityDetailLayout split`)
+  with art on the left and identity, summary and key stats on the right.
+
+## 2026-12-14 — Light theme and less technical presentation
+
+Source: a saved snapshot of the official site supplied by the project owner.
+Values taken from its CSS: cream `#F6ECE3`, white, alternating rows
+`#F4F4F4`, text `#383838` / `#222`, muted `#8A8A8A`, hairlines `#D4D4D4` /
+`#C9C4C4`, crimson `#C41D3B` / focus `#D6284B`, navy `#262B60` / `#131B50`.
+
+- Themes are switched by `data-theme` on `<html>` (`dark` | `light`). An inline
+  script in `src/app.html` applies the saved choice (`localStorage.theme`) or
+  `prefers-color-scheme` before first paint; `ThemeToggle.svelte` in the top
+  bar switches and saves it.
+- Both themes share one token set. `html[data-theme='light']` in `app.css`
+  remaps the ramps (hull = surfaces, foam = text, both invert) plus the accent
+  text shades, rarity colours, shadows and decorative gradients. Components
+  use only tokens, so a new component gets both themes without extra rules.
+- Public pages no longer show raw identifiers: no `ID …` subtitles, source
+  table names, provenance panels, raw JSON blocks, localisation keys,
+  fallback-language badges, secondary-language names, record counts or
+  monospace upper-case micro labels. The raw view stays on `/database`.

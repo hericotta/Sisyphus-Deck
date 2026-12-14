@@ -65,8 +65,6 @@
     locale={data.locale}
     {collapsed}
     {mobileOpen}
-    tableCount={data.meta.counts.tables}
-    recordCount={data.meta.counts.tableRecords}
     dataUpdatedAt={data.meta.generatedAt}
     ontoggle={toggleSidebar}
     onclose={() => (mobileOpen = false)}
@@ -83,9 +81,9 @@
     </main>
     <footer class="mt-8 border-t border-hull-600/40 px-[var(--page-x)] py-3 text-2xs text-foam-500">
       <div
-        class="mx-auto flex max-w-[var(--content-max)] flex-col gap-1.5 font-mono uppercase tracking-wider sm:flex-row sm:items-center sm:justify-between"
+        class="mx-auto flex max-w-[var(--content-max)] flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
       >
-        <p class="normal-case tracking-normal">{t(data.locale, 'footer.note')}</p>
+        <p>{t(data.locale, 'footer.note')}</p>
         <div class="flex shrink-0 flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5">
             <span class="h-1 w-1 rounded-full bg-tide-400"></span>

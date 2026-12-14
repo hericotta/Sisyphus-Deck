@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { formatBytes, formatNumber, shortJson } from '#lib/format';
+  import { formatBytes, shortJson } from '#lib/format';
   import { TABLE_FAMILIES, tableFamily } from '#lib/domain';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -39,8 +39,6 @@
   microLabel={t(locale, 'database.rawRows')}
   title={data.table.name}
   description={t(locale, 'database.rawNotice')}
-  count={data.totalRows}
-  countLabel={t(locale, 'database.records')}
 >
   <a href={`/api/raw/${encodeURIComponent(data.table.name)}`} class="btn btn-ghost h-7 px-2 text-xs">
     <Icon name="file" size={12} /> JSON
@@ -95,9 +93,6 @@
 {/snippet}
 
 {#if data.items.length}
-  <p class="mb-2 text-xs text-foam-500">
-    {t(locale, 'common.showing')} {data.from}–{data.to} / {data.matchedRows} {t(locale, 'database.records')}
-  </p>
   <DataTable
     {columns}
     rows={data.items}
@@ -106,7 +101,7 @@
     mobile={mobileRow}
     caption={`${data.table.name} · ${t(locale, 'database.rawRows')}`}
   />
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.matchedRows} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="table" title={t(locale, 'database.noRows')}>
     {#snippet action()}

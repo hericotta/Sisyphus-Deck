@@ -67,21 +67,9 @@ const manifest: AssetManifest =
         assets: []
       };
 
-export const assetManifestStatus = {
-  valid: validationErrors.length === 0,
-  errors: validationErrors,
-  schemaVersion: manifest.schema_version,
-  generatedAt: manifest.generated_at,
-  baseUrl: manifest.base_url,
-  totalAssets: manifest.total_assets,
-  verifiedAssets: manifest.verified_assets
-};
-
 const byEntity = new Map<string, AssetRecord[]>();
 const byFilename = new Map<string, AssetRecord[]>();
-const byKey = new Map<string, AssetRecord>();
 for (const asset of manifest.assets) {
-  byKey.set(asset.object_key, asset);
   const entityKey = `${asset.category_group}:${asset.entity_id ?? 'none'}`;
   const entityList = byEntity.get(entityKey) ?? [];
   entityList.push(asset);
@@ -95,10 +83,6 @@ function verified(asset: AssetRecord | undefined, allowPending: boolean): AssetR
   if (!asset) return null;
   if (asset.upload_status === 'verified') return asset;
   return allowPending && asset.upload_status === 'pending' ? asset : null;
-}
-
-export function assetByObjectKey(objectKey: string): AssetRecord | null {
-  return byKey.get(objectKey) ?? null;
 }
 
 export function assetForEntity(
@@ -115,14 +99,6 @@ export function assetForFilename(
   options: { allowPending?: boolean } = {}
 ): AssetRecord | null {
   return verified(byFilename.get(filename)?.[0], options.allowPending ?? false);
-}
-
-export function assetUrl(
-  categoryGroup: string,
-  entityId: string | number,
-  options: { allowPending?: boolean } = {}
-): string | null {
-  return assetForEntity(categoryGroup, entityId, options)?.public_url ?? null;
 }
 
 const categoryGroups: Record<string, EntityCategory> = {
@@ -173,18 +149,4 @@ export function resolveAssetUrl(options: {
   if (asset) return { url: asset.public_url, source: 'r2', asset };
   if (options.localUrl) return { url: options.localUrl, source: 'local', asset: null };
   return { url: placeholderUrl(options.category), source: 'placeholder', asset: null };
-}
-
-export function imageAttributes(asset: AssetRecord | null): {
-  width?: number;
-  height?: number;
-  loading: 'lazy';
-  decoding: 'async';
-} {
-  return {
-    ...(asset?.width ? { width: asset.width } : {}),
-    ...(asset?.height ? { height: asset.height } : {}),
-    loading: 'lazy',
-    decoding: 'async'
-  };
 }

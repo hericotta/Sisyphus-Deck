@@ -8,8 +8,6 @@
     eyebrow = '',
     title,
     description = '',
-    count = null,
-    countLabel = '',
     domain,
     microLabel = '',
     tabs,
@@ -20,8 +18,6 @@
     eyebrow?: string;
     title: string;
     description?: string;
-    count?: number | string | null;
-    countLabel?: string;
     domain?: DomainId;
     microLabel?: string;
     tabs?: Snippet;
@@ -37,7 +33,7 @@
   <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
     <div class="min-w-0">
       {#if domain || micro}
-        <p class="mb-1 flex items-center gap-2 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-brass-400">
+        <p class="mb-1 flex items-center gap-2 text-xs font-medium text-brass-400">
           {#if domain}<Icon name={domainById(domain).icon} size={13} />{/if}
           <span class="truncate">{micro}</span>
         </p>
@@ -46,9 +42,6 @@
         <h1 class="break-words font-display text-[clamp(1.5rem,2.8vw,2rem)] leading-[1.1] tracking-tight text-balance text-foam-100">
           {title}
         </h1>
-        {#if count !== null && count !== undefined}
-          <span class="chip chip-gold font-mono tabular-nums">{count} {countLabel}</span>
-        {/if}
       </div>
       {#if description}<p class="mt-1 max-w-3xl text-sm leading-5 text-foam-400">{description}</p>{/if}
     </div>

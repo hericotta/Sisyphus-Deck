@@ -81,7 +81,7 @@
     >
       <div class="flex items-center gap-2 border-b border-hull-600/50 px-3 py-2">
         <Icon name="search" size={15} />
-        <h2 id="search-palette-title" class="font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500">
+        <h2 id="search-palette-title" class="text-xs font-medium text-foam-500">
           {t(locale, 'search.palette.title')}
         </h2>
         <button
@@ -108,7 +108,7 @@
       </form>
 
       <div class="p-3">
-        <p class="mb-1.5 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500">{t(locale, 'search.palette.jump')}</p>
+        <p class="mb-1.5 text-xs font-medium text-foam-500">{t(locale, 'search.palette.jump')}</p>
         <ul class="grid grid-cols-2 gap-1">
           {#each domains as domain}
             <li>

@@ -17,9 +17,7 @@
     badge = '',
     meta = [],
     variant = 'dossier',
-    rarity = null,
-    secondaryLabel = '',
-    lang
+    rarity = null
   }: {
     href: string;
     title: string;
@@ -30,10 +28,8 @@
     category?: EntityCategory;
     badge?: string;
     meta?: MetaItem[];
-    variant?: 'portrait' | 'dossier' | 'compact';
+    variant?: 'portrait' | 'dossier' | 'compact' | 'roster';
     rarity?: number | null;
-    secondaryLabel?: string;
-    lang?: string;
   } = $props();
 
   let broken = $state(false);
@@ -62,6 +58,43 @@
   }
 </script>
 
+{#if variant === 'roster'}
+  <!-- Dense roster tile: art-first 3:4 card, name over a rarity-tinted foot. -->
+  <a
+    {href}
+    class="roster-card group"
+    style={rarityLevel ? `--rarity: var(--color-rarity-${rarityLevel})` : undefined}
+    title={title}
+  >
+    <span class="roster-card-media">
+      {#if showImage}
+        <img
+          src={resolution?.url ?? ''}
+          alt={imageAlt || title}
+          width={resolution?.asset?.width ?? 480}
+          height={resolution?.asset?.height ?? 640}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-top"
+          onerror={() => (broken = true)}
+        />
+      {:else}
+        <EntityPlaceholder {category} label={title} className="h-full w-full rounded-none border-0" />
+      {/if}
+      {#if rarityLevel}
+        <span class="roster-card-rarity" aria-label={`${rarityLevel}★`}>{rarityLevel}★</span>
+      {:else if badge}
+        <span class="roster-card-rarity">{badge}</span>
+      {/if}
+    </span>
+    <span class="roster-card-foot">
+      <span class="block truncate text-[13px] font-semibold leading-5 text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{title}</span>
+      {#if subtitle}
+        <span class="block truncate text-2xs leading-4 text-foam-500">{subtitle}</span>
+      {/if}
+    </span>
+  </a>
+{:else}
 <a
   {href}
   class="zr-card group flex min-w-0 flex-col focus-visible:ring-2 focus-visible:ring-crimson-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-hull-950"
@@ -103,9 +136,6 @@
       class="zr-card-title truncate {variant === 'compact' ? 'text-xs' : 'text-sm'} font-semibold"
       translate="no"
     >{title}</h3>
-    {#if secondaryLabel}
-      <p class="mt-0.5 truncate font-mono text-2xs text-foam-500" lang={lang} translate="no">{secondaryLabel}</p>
-    {/if}
     {#if subtitle}
       <p class="mt-0.5 truncate text-2xs text-foam-500">{subtitle}</p>
     {/if}
@@ -121,3 +151,4 @@
     {/if}
   </div>
 </a>
+{/if}

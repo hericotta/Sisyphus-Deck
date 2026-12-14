@@ -6,12 +6,10 @@
   import Icon from '#lib/components/Icon.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import DataTable from '#lib/components/DataTable.svelte';
-  import StatCard from '#lib/components/StatCard.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let columns = $derived([
-    { key: 'id', label: 'ID' },
     { key: 'comment', label: t(locale, 'drops.comment') },
     { key: 'pools', label: t(locale, 'drops.pools') },
     { key: 'rewards', label: t(locale, 'drops.rewards'), align: 'right' as const },
@@ -27,18 +25,8 @@
   microLabel={t(locale, 'domain.voyage.micro')}
   title={t(locale, 'drops.title')}
   description={t(locale, 'drops.desc')}
-  count={data.totalAll}
-  countLabel={t(locale, 'common.records')}
 >
-  <a href="/database/Drop" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> Drop</a>
-  <a href="/database/DropPool" class="btn btn-ghost text-xs"><Icon name="table" size={13} /> DropPool</a>
 </PageHeader>
-
-<div class="mb-3 grid gap-2 sm:grid-cols-3">
-  <StatCard label={t(locale, 'drops.pools')} value={data.totalPools} icon="layers" tone="jade" />
-  <StatCard label={t(locale, 'drops.rewards')} value={data.totalRewards} icon="gift" tone="gold" />
-  <StatCard label={t(locale, 'common.showing')} value={data.total} icon="list" />
-</div>
 
 <FilterBar
   {locale}
@@ -47,11 +35,11 @@
   resetHref="/drops"
 >
   <label class="min-w-[220px] flex-1">
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'drops.search')} />
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.status')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.status')}</span>
     <select class="select" name="state">
       <option value="">{t(locale, 'common.all')}</option>
       <option value="found" selected={data.filters.state === 'found'}>{t(locale, 'drops.found')}</option>
@@ -61,9 +49,9 @@
     </select>
   </label>
   <label>
-    <span class="mb-1 block font-mono text-2xs uppercase tracking-wider text-foam-500">{t(locale, 'common.sort')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.sort')}</span>
     <select class="select" name="sort">
-      <option value="id" selected={data.filters.sort === 'id'}>ID</option>
+      <option value="id" selected={data.filters.sort === 'id'}>{t(locale, 'common.defaultOrder')}</option>
       <option value="pools" selected={data.filters.sort === 'pools'}>{t(locale, 'drops.pools')}</option>
       <option value="rewards" selected={data.filters.sort === 'rewards'}>{t(locale, 'drops.rewards')}</option>
       <option value="stages" selected={data.filters.sort === 'stages'}>{t(locale, 'drops.stages')}</option>
@@ -72,17 +60,13 @@
 </FilterBar>
 
 {#snippet cell(drop: any, column: { key: string })}
-  {#if column.key === 'id'}
-    <span class="font-mono text-2xs text-foam-500">{drop.id}</span>
-  {:else if column.key === 'comment'}
-    <a href={drop.path} class="link font-medium">{drop.comment ?? `Drop #${drop.id}`}</a>
+  {#if column.key === 'comment'}
+    <a href={drop.path} class="link font-medium">{drop.comment ?? t(locale, 'drops.title')}</a>
     <div class="mt-0.5 max-w-[520px] truncate text-2xs text-foam-500">
       {drop.pools.map((pool: any) => pool.comment).filter(Boolean).join(' · ') || '—'}
     </div>
   {:else if column.key === 'pools'}
-    <span class="chip">{drop.counts.pools}</span>
-    {#if drop.pools.some((pool: any) => pool.found)}<span class="ml-1 chip chip-jade">DropPool</span>{/if}
-    {#if drop.pools.some((pool: any) => !pool.found)}<span class="ml-1 chip chip-missing">{t(locale, 'common.missing')}</span>{/if}
+    <span class="tabular-nums">{drop.counts.pools}</span>
   {:else if column.key === 'rewards'}
     <span class="tabular-nums">{drop.counts.rewards}</span>
   {:else if column.key === 'stages'}
@@ -108,14 +92,13 @@
 {#snippet mobileRow(drop: any)}
   <a href={drop.path} class="panel-flat block p-3">
     <div class="flex items-center justify-between gap-2">
-      <span class="font-mono text-2xs text-foam-500">#{drop.id}</span>
+      <span class="truncate text-sm font-medium text-foam-100">{drop.comment ?? t(locale, 'drops.title')}</span>
       {#if drop.counts.rewards}
         <span class="chip chip-jade">{t(locale, 'common.available')}</span>
       {:else}
         <span class="chip chip-missing">{t(locale, 'common.notAvailable')}</span>
       {/if}
     </div>
-    <p class="mt-1 truncate text-sm font-medium text-foam-100">{drop.comment ?? `Drop #${drop.id}`}</p>
     <div class="mt-1 flex flex-wrap items-center gap-1.5 text-2xs text-foam-500">
       <span>{drop.counts.pools} {t(locale, 'drops.pools')}</span>
       <span aria-hidden="true">·</span>
@@ -135,7 +118,7 @@
     mobile={mobileRow}
     caption={t(locale, 'drops.title')}
   />
-  <Pagination page={data.page} totalPages={data.totalPages} from={data.from} to={data.to} total={data.total} baseUrl={data.baseUrl} {locale} />
+  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="gift" title={t(locale, 'common.noMatch')} />
 {/if}

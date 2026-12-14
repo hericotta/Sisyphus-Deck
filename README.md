@@ -163,7 +163,7 @@ Latest coverage:
 - 60 VI name occurrences corrected (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) without modifying source files
 - 528 story records still have no Vietnamese text in any supplied source and remain Chinese with a fallback marker
 
-Translation provenance is exposed in `LocalizedText` tooltips, detail-page provenance panels, `localization.json`, and `/admin`.
+Translation provenance is exposed in fallback badges, detail-page provenance panels, `localization.json`, and `/admin`.
 
 ## Admin scope
 

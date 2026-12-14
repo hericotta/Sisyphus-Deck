@@ -5,17 +5,11 @@
   let {
     page,
     totalPages,
-    from,
-    to,
-    total,
     baseUrl,
     locale
   }: {
     page: number;
     totalPages: number;
-    from: number;
-    to: number;
-    total: number;
     baseUrl: string;
     locale: Locale;
   } = $props();
@@ -35,11 +29,10 @@
     class="mt-4 flex flex-col gap-2 border-t border-hull-600/50 pt-3 sm:flex-row sm:items-center sm:justify-between"
     aria-label={`${t(locale, 'common.page')} ${page} / ${totalPages}`}
   >
-    <p class="font-mono text-2xs uppercase tracking-wider text-foam-500">
+    <p class="text-xs font-medium text-foam-500">
       <span class="text-foam-200">{t(locale, 'common.page')} {page}</span>
       <span class="mx-1 text-hull-500" aria-hidden="true">/</span>
       <span>{t(locale, 'common.of')} {totalPages}</span>
-      <span class="ml-2 normal-case tracking-normal text-foam-500">{t(locale, 'common.showing')} {from}–{to} / {total}</span>
     </p>
     <div class="flex items-center gap-1">
       <a
@@ -53,7 +46,7 @@
       {#each pages as number}
         <a
           href={href(number)}
-          class="grid h-8 min-w-8 place-items-center rounded border px-2 font-mono text-xs tabular-nums transition-colors duration-[var(--duration-fast)] {number === page
+          class="grid h-8 min-w-8 place-items-center rounded border px-2 tabular-nums text-xs tabular-nums transition-colors duration-[var(--duration-fast)] {number === page
             ? 'border-brass-500/60 bg-brass-500/10 text-brass-300'
             : 'border-hull-600 bg-hull-900 text-foam-300 hover:border-hull-500 hover:text-foam-100'}"
           aria-current={number === page ? 'page' : undefined}

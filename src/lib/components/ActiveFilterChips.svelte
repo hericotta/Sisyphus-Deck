@@ -43,7 +43,7 @@
     {#if clearHref}
       <a
         href={clearHref}
-        class="ml-1 font-mono text-2xs uppercase tracking-wider text-foam-500 underline decoration-hull-600 underline-offset-4 transition-colors hover:text-foam-200"
+        class="ml-1 text-xs font-medium text-foam-500 underline decoration-hull-600 underline-offset-4 transition-colors hover:text-foam-200"
       >{clearLabel || t(locale, 'common.reset')}</a>
     {/if}
   </div>

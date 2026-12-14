@@ -225,14 +225,3 @@ export function search(query: string, options: SearchOptions = {}): any[] {
     .slice(0, limit)
     .map((entry) => entry.doc);
 }
-
-export function getDataStatus() {
-  const meta = getMeta();
-  const tables = getTablesIndex();
-  return {
-    meta,
-    tables,
-    emptyTables: tables.filter((table) => table.empty),
-    largestTables: [...tables].sort((a, b) => b.records - a.records).slice(0, 10)
-  };
-}

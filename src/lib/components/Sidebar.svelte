@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
-  import { formatNumber, formatTimestamp } from '#lib/format';
+  import { formatTimestamp } from '#lib/format';
   import { activeDomain, domains, type DomainId } from '#lib/domain';
   import Icon from './Icon.svelte';
 
@@ -9,8 +9,6 @@
     locale,
     collapsed = false,
     mobileOpen = false,
-    tableCount = 0,
-    recordCount = 0,
     dataUpdatedAt = null,
     ontoggle = () => {},
     onclose = () => {}
@@ -18,8 +16,6 @@
     locale: Locale;
     collapsed?: boolean;
     mobileOpen?: boolean;
-    tableCount?: number;
-    recordCount?: number;
     dataUpdatedAt?: string | null;
     ontoggle?: () => void;
     onclose?: () => void;
@@ -105,7 +101,7 @@
           <path d="M10 10c2 2 3.5 3.5 6 3.5S20 12 22 10" fill="none" stroke="#e8bc68" stroke-width="2" stroke-linecap="round" />
           <defs>
             <linearGradient id="sidebarTide" x1="0" x2="1">
-              <stop stop-color="#ff6b83" />
+              <stop stop-color="#ff5a74" />
               <stop offset="1" stop-color="#c41d3b" />
             </linearGradient>
           </defs>
@@ -113,7 +109,7 @@
       </span>
       <span class="min-w-0 {collapsed ? 'lg:hidden' : ''}">
         <span class="font-display block truncate text-sm tracking-wide text-foam-100">{t(locale, 'site.title')}</span>
-        <span class="block truncate font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-crimson-300">{t(locale, 'site.subtitle')}</span>
+        <span class="block truncate text-xs font-medium text-crimson-300">{t(locale, 'site.subtitle')}</span>
       </span>
     </a>
     <button
@@ -191,25 +187,14 @@
   </nav>
 
   <div class="space-y-2 border-t border-hull-600/50 p-3">
-    <div class="rounded-md border border-hull-600/60 bg-hull-800/60 p-2.5 {collapsed ? 'lg:hidden' : ''}">
-      <div class="flex items-center gap-2 text-xs text-foam-300">
-        <span class="h-1.5 w-1.5 rounded-full bg-tide-400"></span>
-        <span>{formatNumber(tableCount, locale)} {t(locale, 'database.tables')} · {formatNumber(recordCount, locale)} {t(locale, 'database.records')}</span>
-      </div>
-      <div class="mt-1.5 flex items-center gap-2 text-2xs text-foam-500">
-        <Icon name="lock" size={11} />
-        <span>{t(locale, 'common.verified')} · {t(locale, 'admin.readOnly')}</span>
-      </div>
-      {#if updatedLabel}
-        <div class="mt-1.5 flex items-center gap-2 text-2xs text-foam-500">
-          <Icon name="clock" size={11} />
-          <span>{t(locale, 'shell.dataUpdated')}: {updatedLabel}</span>
-        </div>
-      {/if}
-    </div>
+    {#if updatedLabel}
+      <p class="flex items-center gap-2 px-1 text-2xs text-foam-500 {collapsed ? 'lg:hidden' : ''}">
+        <Icon name="clock" size={11} />
+        <span>{t(locale, 'shell.dataUpdated')}: {updatedLabel}</span>
+      </p>
+    {/if}
 
     <div class="space-y-0.5">
-      <p class="rail-group-label {collapsed ? 'lg:hidden' : ''}">{t(locale, dock.labelKey)}</p>
       {#each dock.links as link}
         <a
           href={link.href}

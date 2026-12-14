@@ -4,7 +4,6 @@
   import { attributeForField } from '#lib/attribute-registry';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import Provenance from '#lib/components/Provenance.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
   import StatList from '#lib/components/StatList.svelte';
@@ -77,9 +76,9 @@
   domain="crew"
   eyebrow={t(locale, 'tidemarks.title')}
   title={name.text ?? t(locale, 'tidemarks.title')}
-  subtitle={`ID ${card.id}`}
   {locale}
   {tabs}
+  split
 >
   {#snippet media()}
     <SplashArt
@@ -88,7 +87,7 @@
       title={name.text ?? ''}
       {locale}
       rarity={card.rareLevel}
-      className="aspect-[4/3] w-full sm:aspect-[16/10]"
+      className="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[4/3]"
       fit="contain"
       showBadge={false}
       loading="eager"
@@ -97,23 +96,18 @@
   {/snippet}
 
   {#snippet chips()}
-    {#if name.fallback}<span class="chip chip-missing">{t(locale, 'common.original')}</span>{/if}
     <span class="chip chip-gold">{rarityLabel(card.rareLevel)}</span>
-    <span class="text-xs text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
     {#if card.hero}
+      <span class="text-xs text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
       <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400">{heroName.text ?? t(locale, 'characters.title')}</a>
-    {:else}
-      <span class="chip chip-missing">{t(locale, 'tidemarks.noHero')}</span>
     {/if}
-    <span class="chip">{formatNumber(card.counts.levels, locale)} {t(locale, 'common.levels')}</span>
-    <span class="chip">{card.counts.talents} {t(locale, 'tidemarks.talents')}</span>
   {/snippet}
 
   <section class="panel p-4 sm:p-5">
     <p class="max-w-3xl text-sm leading-5 text-foam-300">
       {#if description.text}
         {description.text}
-        {#if description.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}
+
       {:else}
         <span class="text-foam-500">{t(locale, 'common.noData')}</span>
       {/if}
@@ -129,7 +123,7 @@
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3 text-sm leading-6 text-foam-200">
           {#if tierValue.text}
             {tierValue.text}
-            {#if tierValue.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}
+
           {:else}
             <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
           {/if}
@@ -181,7 +175,7 @@
         <RangeControl id="tide-break" label={t(locale, 'tidemarks.breakLevel')} min={0} max={maxBreak} bind:value={breakLevel} />
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
           <p class="mb-1 text-xs text-foam-400">{t(locale, 'tidemarks.heroLevelLimit')}: <b class="text-foam-100">{selectedBreak?.HeroLevelUpLimit ?? '—'}</b></p>
-          {#if breakDes.text}<p class="mb-2 text-xs leading-5 text-foam-300">{breakDes.text}{#if breakDes.fallback}<span class="ml-1 text-[9px] text-foam-500">ZH</span>{/if}</p>{/if}
+          {#if breakDes.text}<p class="mb-2 text-xs leading-5 text-foam-300">{breakDes.text}</p>{/if}
           <StatChips value={selectedBreak} {locale} columns={3} skip={["HeroLevelUpLimit", "DeductList", "StarDes"]} />
         </div>
       </div>
@@ -204,7 +198,6 @@
   </section>
 
   {#snippet aside()}
-    <Provenance entity={card} {locale} />
     {#if story.text}
       <details class="panel-flat p-3" open>
         <summary class="text-xs font-medium text-foam-300">{t(locale, 'tidemarks.story')}</summary>
@@ -213,7 +206,7 @@
     {/if}
     {#if baseinfo.text}
       <section class="panel-flat p-3">
-        <h3 class="mb-1 font-mono text-2xs font-medium uppercase tracking-wider text-foam-400">{t(locale, 'tidemarks.baseinfo')}</h3>
+        <h3 class="mb-1 text-sm font-semibold text-foam-200">{t(locale, 'tidemarks.baseinfo')}</h3>
         <p class="whitespace-pre-wrap text-xs leading-5 text-foam-400">{baseinfo.text}</p>
       </section>
     {/if}

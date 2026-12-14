@@ -188,7 +188,7 @@
   {#if rarity !== null && rarity !== undefined}
     {@const level = Math.min(Math.max(Number(rarity) || 1, 1), 6)}
     <span
-      class="absolute bottom-1.5 right-1.5 rounded-sm border bg-hull-950/85 px-1.5 py-0.5 font-mono text-[9px] leading-3"
+      class="absolute bottom-1.5 right-1.5 rounded-sm border bg-hull-950/85 px-1.5 py-0.5 tabular-nums text-[9px] leading-3"
       style={`border-color: color-mix(in oklab, var(--color-rarity-${level}) 55%, transparent); color: var(--color-rarity-${level})`}
     >{level}★</span>
   {/if}
