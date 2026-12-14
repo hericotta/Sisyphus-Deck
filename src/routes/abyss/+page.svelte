@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -16,12 +17,20 @@
 
 <svelte:head><title>{pageTitle} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={pageTitle} description={t(locale, 'abyss.subtitle')} />
+<PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={pageTitle} description={t(locale, 'abyss.subtitle')} />
+
+<SectionNav
+  items={[
+    ...towers.map((tower) => ({ id: `tower-${tower.id}-s`, label: display(tower.name, locale).text ?? `#${tower.id}`, count: tower.stages.length })),
+    ...(upcoming.length ? [{ id: 'abyss-upcoming', label: t(locale, 'abyss.upcoming'), count: upcoming.length }] : [])
+  ]}
+  label={t(locale, 'common.onThisPage')}
+/>
 
 <div class="space-y-6">
   {#each towers as tower (tower.id)}
     {@const detail = display(tower.detail, locale).text}
-    <section class="panel p-4 sm:p-5" aria-labelledby={`tower-${tower.id}`}>
+    <section id={`tower-${tower.id}-s`} class="panel anchor-target p-4 sm:p-5" aria-labelledby={`tower-${tower.id}`}>
       <div class="flex flex-wrap items-center gap-2">
         <Icon name="skull" size={18} className="text-brass-300" />
         <h2 id={`tower-${tower.id}`} class="font-display text-lg text-foam-100">{display(tower.name, locale).text}</h2>
@@ -95,7 +104,7 @@
   {/each}
 
   {#if upcoming.length}
-    <section class="panel p-4 sm:p-5">
+    <section id="abyss-upcoming" class="panel anchor-target p-4 sm:p-5">
       <h2 class="font-display text-lg text-foam-100">{t(locale, 'abyss.upcoming')}</h2>
       <p class="mt-1 text-xs text-foam-500">{t(locale, 'abyss.upcomingNote')}</p>
       {#each upcoming as route (route.id)}

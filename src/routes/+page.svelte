@@ -9,13 +9,15 @@
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-  const menuIds = ['crew', 'voyage', 'comms', 'cargo', 'systems', 'codex'];
+  const menuIds = ['crew', 'voyage', 'modes', 'comms', 'cargo', 'systems', 'codex'];
   let menuDomains = $derived(domains.filter((domain) => menuIds.includes(domain.id)));
   let dock = $derived(domains.find((domain) => domain.id === 'dock') ?? domains[0]);
 
   const menuTitle: Record<string, TranslationKey> = {
     crew: 'home.menu.crew',
     voyage: 'home.menu.voyage',
+    modes: 'home.menu.modes',
+    systems: 'home.menu.systems',
     comms: 'home.menu.comms',
     cargo: 'home.menu.cargo',
     codex: 'home.menu.codex'
@@ -24,6 +26,8 @@
   const menuDesc: Record<string, TranslationKey> = {
     crew: 'home.menu.crew.desc',
     voyage: 'home.menu.voyage.desc',
+    modes: 'home.menu.modes.desc',
+    systems: 'home.menu.systems.desc',
     comms: 'home.menu.comms.desc',
     cargo: 'home.menu.cargo.desc',
     codex: 'home.menu.codex.desc'
@@ -110,7 +114,7 @@
       <div class="mb-3 flex items-center justify-between gap-2">
         <h2 id="home-menu" class="section-title">{t(locale, 'home.menu')}</h2>
       </div>
-      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
         {#each menuDomains as domain (domain.id)}
           <a href={domain.href} class="menu-tile group">
             <span class="flex items-start justify-between gap-2">

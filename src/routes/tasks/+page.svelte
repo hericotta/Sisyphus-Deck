@@ -3,6 +3,10 @@
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
+  import ListFilter from '#lib/components/ListFilter.svelte';
+  import EmptyState from '#lib/components/EmptyState.svelte';
+  import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -13,21 +17,27 @@
     { id: 'weekly', label: 'tasks.weekly' },
     { id: 'novice', label: 'tasks.novice' }
   ] as const;
-  let kinds = $derived(KINDS.filter((kind) => data.tasks[kind.id]?.length));
-  let noviceDays = $derived(
-    [...new Set((data.tasks.novice ?? []).map((task: any) => task.day))].sort((a: any, b: any) => Number(a) - Number(b))
+  let query = $state('');
+  const taskText = (task: any) => [display(task.title, locale).text, display(task.description, locale).text, task.title?.zh].join(' ');
+  let filtered: Record<string, any[]> = $derived(
+    Object.fromEntries(KINDS.map((kind) => [kind.id, (data.tasks[kind.id] ?? []).filter((task: any) => matchesQuery(taskText(task), query))]))
   );
+  let total = $derived(KINDS.reduce((n, kind) => n + (data.tasks[kind.id]?.length ?? 0), 0));
+  let shownCount = $derived(KINDS.reduce((n, kind) => n + filtered[kind.id].length, 0));
+  let kinds = $derived(KINDS.filter((kind) => filtered[kind.id]?.length));
+  let noviceDays = $derived(
+    [...new Set(filtered.novice.map((task: any) => task.day))].sort((a: any, b: any) => Number(a) - Number(b))
+  );
+  let navItems = $derived(kinds.map((kind) => ({ id: `tasks-${kind.id}`, label: t(locale, kind.label), count: filtered[kind.id].length })));
 </script>
 
 <svelte:head><title>{t(locale, 'tasks.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'tasks.title')} description={t(locale, 'tasks.subtitle')} />
 
-<nav class="mb-4 flex flex-wrap gap-2" aria-label={t(locale, 'tasks.title')}>
-  {#each kinds as kind (kind.id)}
-    <a href={`#tasks-${kind.id}`} class="chip hover:border-brass-500/50">{t(locale, kind.label)} · {data.tasks[kind.id].length}</a>
-  {/each}
-</nav>
+<SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
+<div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'tasks.filterPlaceholder')} shown={shownCount} total={total} /></div>
+{#if !kinds.length}<EmptyState icon="search" title={t(locale, 'common.noMatch')} />{/if}
 
 {#snippet taskList(list: any[])}
   <ul class="divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
@@ -52,14 +62,14 @@
       {#if kind.id === 'novice'}
         <div class="space-y-3">
           {#each noviceDays as day (day)}
-            <details class="talent-group" open={day === noviceDays[0]}>
+            <details class="talent-group" open={day === noviceDays[0] || Boolean(query)}>
               <summary class="cursor-pointer py-1 text-sm font-medium text-foam-300 hover:text-foam-100">{tf(locale, 'tasks.day', { day: String(day ?? '—') })}</summary>
-              <div class="mt-1.5">{@render taskList(data.tasks.novice.filter((task: any) => task.day === day))}</div>
+              <div class="mt-1.5">{@render taskList(filtered.novice.filter((task: any) => task.day === day))}</div>
             </details>
           {/each}
         </div>
       {:else}
-        {@render taskList(data.tasks[kind.id])}
+        {@render taskList(filtered[kind.id])}
       {/if}
     </section>
   {/each}

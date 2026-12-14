@@ -3,6 +3,10 @@
   import { display, formatNumber } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
+  import ListFilter from '#lib/components/ListFilter.svelte';
+  import EmptyState from '#lib/components/EmptyState.svelte';
+  import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -33,15 +37,45 @@
   let mode = $derived((deck.modes ?? []).find((m: any) => m.id === activeMode) ?? deck.modes?.[0]);
   let rules = $derived(parseRules(txt(mode?.rules)));
 
-  const unitsOf = (side: string, described: boolean) =>
-    (deck.units ?? []).filter((u: any) => u.side === side && Boolean(u.role || u.brief) === described);
-  const commandersOf = (side: string, tier: number) => (deck.commanders ?? []).filter((c: any) => c.side === side && c.tier === tier);
+  // Card list: one filterable, sortable grid so it scales as cards are added.
+  let cardQuery = $state('');
+  let cardSide = $state<'all' | 'def' | 'atk'>('all');
+  let cardSort = $state<'cost' | 'hp' | 'name'>('cost');
+  const unitText = (u: any) => [txt(u.name), txt(u.role), txt(u.brief), u.name?.zh, u.role?.zh].join(' ');
+  let allUnits: any[] = $derived(deck.units ?? []);
+  let shownUnits: any[] = $derived(
+    allUnits
+      .filter((u) => (cardSide === 'all' || u.side === cardSide) && matchesQuery(unitText(u), cardQuery))
+      .slice()
+      .sort((a, b) =>
+        cardSort === 'hp'
+          ? (b.hp ?? 0) - (a.hp ?? 0) || a.cost - b.cost
+          : cardSort === 'name'
+            ? String(txt(a.name)).localeCompare(String(txt(b.name)), locale)
+            : a.cost - b.cost || a.id - b.id
+      )
+  );
+  let cmdQuery = $state('');
+  const cmdMatches = (c: any) => matchesQuery([txt(c.name), txt(c.description), c.name?.zh].join(' '), cmdQuery);
+
+  let sections = $derived([
+    { id: 'deck-rules', label: t(locale, 'deck.rules') },
+    { id: 'deck-cards', label: t(locale, 'deck.cards'), count: allUnits.length },
+    { id: 'deck-cmd', label: t(locale, 'deck.commanders'), count: (deck.commanders ?? []).length },
+    { id: 'deck-events', label: t(locale, 'deck.events'), count: (deck.events ?? []).length },
+    { id: 'deck-rewards', label: t(locale, 'deck.rewards') },
+    { id: 'deck-presets', label: t(locale, 'deck.presets'), count: (deck.presets ?? []).length }
+  ]);
+  const commandersOf = (side: string, tier: number) =>
+    (deck.commanders ?? []).filter((c: any) => c.side === side && c.tier === tier && cmdMatches(c));
   const favorKey = (type: number) => `deck.eventFavor${type}` as TranslationKey;
 </script>
 
 <svelte:head><title>{pageTitle} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={pageTitle} description={t(locale, 'deck.subtitle')} />
+<PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={pageTitle} description={t(locale, 'deck.subtitle')} />
+
+<SectionNav items={sections} label={t(locale, 'common.onThisPage')} />
 
 <div class="space-y-6">
   {#if gameTitle}<p class="font-display text-base text-brass-300">{gameTitle}</p>{/if}
@@ -62,8 +96,8 @@
   </section>
 
   <!-- Modes + rules -->
-  <section class="panel p-4 sm:p-5" aria-labelledby="deck-rules">
-    <h2 id="deck-rules" class="font-display text-lg text-foam-100">{t(locale, 'deck.rules')}</h2>
+  <section id="deck-rules" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rules-h">
+    <h2 id="deck-rules-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.rules')}</h2>
     <div class="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={t(locale, 'deck.modes')}>
       {#each deck.modes ?? [] as m (m.id)}
         <button
@@ -91,18 +125,37 @@
   </section>
 
   <!-- Cards -->
-  {#each SIDES as side (side)}
-    {@const described = unitsOf(side, true)}
-    {@const extra = unitsOf(side, false)}
-    <section class="panel p-4 sm:p-5" aria-labelledby={`cards-${side}`}>
-      <h2 id={`cards-${side}`} class="font-display text-lg text-foam-100">
-        {t(locale, 'deck.cards')} · {txt(deck.sides?.[side]?.name)}
-        <span class="chip ml-1 align-middle text-2xs">{formatNumber(described.length + extra.length, locale)}</span>
-      </h2>
+  <section id="deck-cards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-cards-h">
+    <h2 id="deck-cards-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.cards')}</h2>
+    <div class="mt-3 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+      <ListFilter bind:value={cardQuery} placeholder={t(locale, 'deck.filterPlaceholder')} shown={shownUnits.length} total={allUnits.length} />
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex rounded-md border border-hull-600/70 p-0.5" role="group" aria-label={t(locale, 'deck.sides')}>
+          {#each [['all', t(locale, 'common.all')], ['def', txt(deck.sides?.def?.name)], ['atk', txt(deck.sides?.atk?.name)]] as [id, label] (id)}
+            <button
+              type="button"
+              aria-pressed={cardSide === id}
+              class="rounded px-2.5 py-1 text-xs {cardSide === id ? 'bg-brass-500/15 text-brass-300' : 'text-foam-400 hover:text-foam-100'}"
+              onclick={() => (cardSide = id as typeof cardSide)}>{label}</button
+            >
+          {/each}
+        </div>
+        <label class="flex items-center gap-1.5 text-xs text-foam-500">
+          {t(locale, 'common.sort')}
+          <select class="input h-8 w-auto py-0 pr-7 text-xs" bind:value={cardSort}>
+            <option value="cost">{t(locale, 'deck.sortCost')}</option>
+            <option value="hp">{t(locale, 'deck.sortHp')}</option>
+            <option value="name">{t(locale, 'deck.sortName')}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    {#if shownUnits.length}
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {#each described as unit (unit.id)}
-          <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+        {#each shownUnits as unit (unit.id)}
+          <li class="flex flex-col rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
             <div class="flex flex-wrap items-baseline gap-2">
+              <span class="size-2 shrink-0 self-center rounded-full {unit.side === 'def' ? 'bg-brass-400' : 'bg-crimson-400'}" title={txt(deck.sides?.[unit.side]?.name)}></span>
               {#if unit.path}
                 <a href={unit.path} class="font-medium text-foam-100 hover:text-brass-300">{txt(unit.name)}</a>
               {:else}
@@ -110,8 +163,8 @@
               {/if}
               {#if unit.role}<span class="chip text-2xs">{txt(unit.role)}</span>{/if}
             </div>
-            {#if unit.brief}<p class="mt-1.5 text-sm leading-6 text-foam-400">{txt(unit.brief)}</p>{/if}
-            <dl class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-foam-400">
+            {#if unit.brief}<p class="mt-1.5 text-sm leading-6 text-foam-400">{txt(unit.brief)}</p>{:else}<p class="mt-1.5 text-xs italic text-foam-500">{t(locale, 'deck.newCards')}</p>{/if}
+            <dl class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-foam-400">
               <div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cost')}</dt><dd class="text-brass-300">{formatNumber(unit.cost, locale)}</dd></div>
               {#if unit.cdSec}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cooldown')}</dt><dd>{tf(locale, 'deck.seconds', { n: formatNumber(unit.cdSec, locale) })}</dd></div>{/if}
               {#if unit.hp}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.hp')}</dt><dd>{formatNumber(unit.hp, locale)}</dd></div>{/if}
@@ -120,24 +173,16 @@
           </li>
         {/each}
       </ul>
-      {#if extra.length}
-        <h3 class="mt-4 text-sm font-semibold text-foam-300">{t(locale, 'deck.newCards')}</h3>
-        <ul class="mt-2 flex flex-wrap gap-2">
-          {#each extra as unit (unit.id)}
-            <li class="reward-chip">
-              {#if unit.path}<a href={unit.path} class="hover:text-brass-300">{txt(unit.name)}</a>{:else}{txt(unit.name)}{/if}
-              <span class="text-brass-300">· {formatNumber(unit.cost, locale)}</span>
-            </li>
-          {/each}
-        </ul>
-      {/if}
-    </section>
-  {/each}
+    {:else}
+      <div class="mt-3"><EmptyState icon="search" title={t(locale, 'common.noMatch')} /></div>
+    {/if}
+  </section>
 
   <!-- Commander skills -->
-  <section class="panel p-4 sm:p-5" aria-labelledby="deck-cmd">
-    <h2 id="deck-cmd" class="font-display text-lg text-foam-100">{t(locale, 'deck.commanders')}</h2>
+  <section id="deck-cmd" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-cmd-h">
+    <h2 id="deck-cmd-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.commanders')}</h2>
     <p class="mt-1 text-xs text-foam-500">{t(locale, 'deck.commandersNote')}</p>
+    <div class="mt-3"><ListFilter bind:value={cmdQuery} placeholder={t(locale, 'deck.cmdFilterPlaceholder')} shown={(deck.commanders ?? []).filter(cmdMatches).length} total={(deck.commanders ?? []).length} /></div>
     <div class="mt-4 space-y-5">
       {#each deck.tiers ?? [] as tier (tier.tier)}
         <div>
@@ -162,8 +207,8 @@
 
   <div class="grid gap-6 lg:grid-cols-2">
     <!-- Events -->
-    <section class="panel p-4 sm:p-5" aria-labelledby="deck-events">
-      <h2 id="deck-events" class="font-display text-lg text-foam-100">{t(locale, 'deck.events')}</h2>
+    <section id="deck-events" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-events-h">
+      <h2 id="deck-events-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.events')}</h2>
       <ul class="mt-3 space-y-2">
         {#each deck.events ?? [] as event (event.id)}
           <li class="text-sm leading-6">
@@ -177,8 +222,8 @@
 
     <div class="space-y-6">
       <!-- Rewards -->
-      <section class="panel p-4 sm:p-5" aria-labelledby="deck-rewards">
-        <h2 id="deck-rewards" class="font-display text-lg text-foam-100">{t(locale, 'deck.rewards')}</h2>
+      <section id="deck-rewards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rewards-h">
+        <h2 id="deck-rewards-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.rewards')}</h2>
         <ul class="mt-3 space-y-1.5 text-sm text-foam-300">
           {#each deck.rewards ?? [] as reward (reward.id)}
             <li class="flex items-start gap-2"><Icon name="gift" size={14} className="mt-1 shrink-0 text-brass-300" />{txt(reward.text)}</li>
@@ -187,8 +232,8 @@
       </section>
 
       <!-- Presets -->
-      <section class="panel p-4 sm:p-5" aria-labelledby="deck-presets">
-        <h2 id="deck-presets" class="font-display text-lg text-foam-100">{t(locale, 'deck.presets')}</h2>
+      <section id="deck-presets" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-presets-h">
+        <h2 id="deck-presets-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.presets')}</h2>
         <ul class="mt-3 space-y-3">
           {#each deck.presets ?? [] as preset (preset.id)}
             <li>
