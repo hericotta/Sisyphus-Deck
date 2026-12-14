@@ -46,7 +46,7 @@ function fail(label, detail = '') {
 const routes = [
   '/',
   '/characters',
-  '/tide-scars',
+  '/tidemarks',
   '/skills',
   '/equipment',
   '/items',

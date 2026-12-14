@@ -12,7 +12,7 @@ const PAGES = [
   { id: 'equipment-list', path: '/equipment' },
   { id: 'equipment-detail', path: '/equipment/601016' },
   { id: 'story-detail', path: '/story/avg-1' },
-  { id: 'tidemark-detail', path: '/tide-scars/300101' }
+  { id: 'tidemark-detail', path: '/tidemarks/300101' }
 ];
 
 const platformKey = process.env.QA_VISUAL_PLATFORM || (process.platform === 'android' ? 'termux' : process.platform);

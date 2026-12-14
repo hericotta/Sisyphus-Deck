@@ -253,7 +253,7 @@ console.log('Validating internal links...');
 const tableNames = new Set(tables.map((table) => table.name));
 const routeSets = [
   ['/characters/', new Set(characters.map((row) => String(row.id)))],
-  ['/tide-scars/', new Set(tidemarks.map((row) => String(row.id)))],
+  ['/tidemarks/', new Set(tidemarks.map((row) => String(row.id)))],
   ['/skills/', new Set(skills.map((row) => String(row.id)))],
   ['/equipment/', new Set(equipment.map((row) => String(row.id)))],
   ['/items/', new Set(items.map((row) => String(row.slug)))],
@@ -279,7 +279,7 @@ function checkPath(link, context) {
     if (!ids.has(id)) error(`${context}: unresolved internal link ${link}`);
     return;
   }
-  if (link === '/' || link === '/search' || link === '/characters' || link === '/tide-scars' || link === '/skills' || link === '/equipment' || link === '/items' || link === '/enemies' || link === '/buffs' || link === '/drops' || link === '/recipes' || link === '/story' || link === '/database' || link === '/admin') return;
+  if (link === '/' || link === '/search' || link === '/characters' || link === '/tidemarks' || link === '/skills' || link === '/equipment' || link === '/items' || link === '/enemies' || link === '/buffs' || link === '/drops' || link === '/recipes' || link === '/story' || link === '/database' || link === '/admin') return;
   error(`${context}: path does not match a known route: ${link}`);
 }
 

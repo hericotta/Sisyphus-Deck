@@ -142,8 +142,8 @@ try {
     '/',
     '/characters',
     '/characters/3001',
-    '/tide-scars',
-    '/tide-scars/400401',
+    '/tidemarks',
+    '/tidemarks/400401',
     '/equipment',
     '/equipment/601016',
     '/items',
@@ -232,16 +232,16 @@ try {
   assert.match(characterHtml, /data-splash-toggle/, 'character page with both modes has no dynamic/still toggle');
   checks.push('/characters/5006 references the registry splash and the mode toggle');
 
-  const tideScarPage = await expectStatus(origin, '/tide-scars/500601', 200);
+  const tideScarPage = await expectStatus(origin, '/tidemarks/500601', 200);
   const tideScarHtml = await tideScarPage.text();
   assert.match(tideScarHtml, new RegExp(animationPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'Tidemark page does not reference the animated splash');
   assert.match(tideScarHtml, /data-splash-toggle/, 'Tidemark page with both modes has no dynamic/still toggle');
-  checks.push('/tide-scars/500601 references animated splash and the mode toggle');
+  checks.push('/tidemarks/500601 references animated splash and the mode toggle');
 
-  const stillOnlyPage = await expectStatus(origin, '/tide-scars/300301', 200);
+  const stillOnlyPage = await expectStatus(origin, '/tidemarks/300301', 200);
   const stillOnlyHtml = await stillOnlyPage.text();
   assert.doesNotMatch(stillOnlyHtml, /data-splash-toggle/, 'Tidemark page with only a still image shows a dead toggle');
-  checks.push('/tide-scars/300301 has no dead toggle');
+  checks.push('/tidemarks/300301 has no dead toggle');
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');

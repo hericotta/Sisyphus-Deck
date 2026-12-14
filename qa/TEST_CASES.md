@@ -578,7 +578,7 @@
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /tide-scars and assert cards. |
+| 1 | Open /tidemarks and assert cards. |
 | 2 | Apply the first non-empty hero filter. |
 | 3 | Open the first filtered card and assert the detail heading. |
 
@@ -701,7 +701,7 @@
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /tide-scars and collect every tidemark detail link. |
+| 1 | Open /tidemarks and collect every tidemark detail link. |
 | 2 | Visit each detail page. |
 | 3 | Assert linked-character link, closed story accordion, unified stat panel and profile section. |
 | 4 | Assert no talent/ascension sliders and no level/talent count badges. |
@@ -816,15 +816,15 @@
 - **Viewport:** `desktop`
 - **Severity hint:** P2
 - **Tags:** `regression`, `assets`
-- **Preconditions:** AXE (character 5006) and Tidemark 500601 have both animated and still splash art; /tide-scars/300301 has only a still.
+- **Preconditions:** AXE (character 5006) and Tidemark 500601 have both animated and still splash art; /tidemarks/300301 has only a still.
 - **Expected:** The toggle only appears when both forms exist, switches instantly without layout shift and persists the preference.
 
 | # | Step |
 | ---: | --- |
 | 1 | Open /characters/5006 and assert the splash mode toggle exists. |
 | 2 | Switch mode and back, checking src, data-splash-mode, localStorage and the image bounding box. |
-| 3 | Repeat on /tide-scars/500601. |
-| 4 | Open /tide-scars/300301 and assert no dead toggle is rendered. |
+| 3 | Repeat on /tidemarks/500601. |
+| 4 | Open /tidemarks/300301 and assert no dead toggle is rendered. |
 
 ### Suite: responsive
 
@@ -1468,7 +1468,7 @@
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
-#### VIS-TIDEMARK-DETAIL-MOBILE-360 — Visual baseline: /tide-scars/300101 at mobile-360
+#### VIS-TIDEMARK-DETAIL-MOBILE-360 — Visual baseline: /tidemarks/300101 at mobile-360
 
 - **Suite:** `visual`
 - **Viewport:** `mobile-360`
@@ -1479,7 +1479,7 @@
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /tide-scars/300101 at mobile-360. |
+| 1 | Open /tidemarks/300101 at mobile-360. |
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
@@ -1558,7 +1558,7 @@
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
-#### VIS-TIDEMARK-DETAIL-MOBILE — Visual baseline: /tide-scars/300101 at mobile
+#### VIS-TIDEMARK-DETAIL-MOBILE — Visual baseline: /tidemarks/300101 at mobile
 
 - **Suite:** `visual`
 - **Viewport:** `mobile`
@@ -1569,7 +1569,7 @@
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /tide-scars/300101 at mobile. |
+| 1 | Open /tidemarks/300101 at mobile. |
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
@@ -1648,7 +1648,7 @@
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
-#### VIS-TIDEMARK-DETAIL-TABLET — Visual baseline: /tide-scars/300101 at tablet
+#### VIS-TIDEMARK-DETAIL-TABLET — Visual baseline: /tidemarks/300101 at tablet
 
 - **Suite:** `visual`
 - **Viewport:** `tablet`
@@ -1659,7 +1659,7 @@
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /tide-scars/300101 at tablet. |
+| 1 | Open /tidemarks/300101 at tablet. |
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
@@ -1738,7 +1738,7 @@
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
-#### VIS-TIDEMARK-DETAIL-DESKTOP-1366 — Visual baseline: /tide-scars/300101 at desktop-1366
+#### VIS-TIDEMARK-DETAIL-DESKTOP-1366 — Visual baseline: /tidemarks/300101 at desktop-1366
 
 - **Suite:** `visual`
 - **Viewport:** `desktop-1366`
@@ -1749,7 +1749,7 @@
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /tide-scars/300101 at desktop-1366. |
+| 1 | Open /tidemarks/300101 at desktop-1366. |
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
@@ -1828,7 +1828,7 @@
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
-#### VIS-TIDEMARK-DETAIL-DESKTOP — Visual baseline: /tide-scars/300101 at desktop
+#### VIS-TIDEMARK-DETAIL-DESKTOP — Visual baseline: /tidemarks/300101 at desktop
 
 - **Suite:** `visual`
 - **Viewport:** `desktop`
@@ -1839,7 +1839,7 @@
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /tide-scars/300101 at desktop. |
+| 1 | Open /tidemarks/300101 at desktop. |
 | 2 | Wait for fonts and images. |
 | 3 | Capture a full-page screenshot and compare it with the approved baseline. |
 
