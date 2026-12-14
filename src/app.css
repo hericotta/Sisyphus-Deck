@@ -500,11 +500,6 @@
     @apply text-crimson-300;
   }
 
-  .zr-nav-active {
-    @apply bg-crimson-500/10 text-white;
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.55);
-  }
-
   .zr-hero {
     border-radius: var(--radius-hero);
     @apply relative overflow-hidden border border-hull-600/70 bg-hull-800/60 shadow-(--shadow-panel);
@@ -632,10 +627,6 @@
   .detail-hero {
     border-radius: var(--radius-panel);
     @apply relative overflow-hidden border border-hull-600/70 bg-hull-800/60;
-  }
-
-  .detail-grid {
-    @apply grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem];
   }
 
   .detail-aside {

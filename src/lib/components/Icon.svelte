@@ -38,8 +38,6 @@
     <rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
   {:else if name === 'flask'}
     <path d="M9 3h6" /><path d="M10 3v5.5L5.5 17A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3L14 8.5V3" /><path d="M7 15h10" />
-  {:else if name === 'book'}
-    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
   {:else if name === 'search'}
     <circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" />
   {:else if name === 'database'}
@@ -62,8 +60,6 @@
     <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
   {:else if name === 'filter'}
     <path d="M3 5h18l-7 8v6l-4 2v-8Z" />
-  {:else if name === 'external'}
-    <path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
   {:else if name === 'alert'}
     <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4" /><path d="M12 17h.01" />
   {:else if name === 'check'}
@@ -82,8 +78,6 @@
     <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
   {:else if name === 'clock'}
     <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
-  {:else if name === 'coins'}
-    <circle cx="8" cy="8" r="5" /><path d="M18.1 5.2a5 5 0 0 1 0 9.6" /><path d="M8 13a5 5 0 1 0 0-10" /><path d="M18 13a5 5 0 0 0 0-10" />
   {:else if name === 'star'}
     <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9Z" />
   {:else if name === 'info'}
@@ -98,34 +92,20 @@
     <circle cx="6" cy="4" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="6" cy="20" r="2" /><path d="M6 6v12" /><path d="M6 12h6a6 6 0 0 0 6-6" />
   {:else if name === 'activity'}
     <path d="M3 12h4l3 8 4-16 3 8h4" />
-  {:else if name === 'grid'}
-    <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
   {:else if name === 'list'}
     <path d="M8 6h13M8 12h13M8 18h13" /><path d="M3 6h.01M3 12h.01M3 18h.01" />
-  {:else if name === 'refresh'}
-    <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M3 21v-5h5" /><path d="M21 3v5h-5" />
   {:else if name === 'upload'}
     <path d="M12 16V3" /><path d="m7 8 5-5 5 5" /><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
   {:else if name === 'arrow-left'}
     <path d="M19 12H5" /><path d="m11 18-6-6 6-6" />
-  {:else if name === 'anchor'}
-    <path d="M12 22V8" /><path d="M5 12H2a10 10 0 0 0 20 0h-3" /><circle cx="12" cy="5" r="3" />
-  {:else if name === 'compass'}
-    <circle cx="12" cy="12" r="9" /><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36Z" />
   {:else if name === 'ship'}
     <path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z" /><path d="M21 14 10 2 3 14h18Z" /><path d="M10 2v16" />
-  {:else if name === 'crosshair'}
-    <circle cx="12" cy="12" r="8" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-  {:else if name === 'wrench'}
-    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
   {:else if name === 'mic'}
     <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><path d="M12 19v3" />
   {:else if name === 'heart'}
     <path d="M19 14c1.5-1.5 3-3.3 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.2 1.5 4 3 5.5l7 7Z" />
   {:else if name === 'gauge'}
     <path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" />
-  {:else if name === 'map-pin'}
-    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
   {:else if name === 'bookmark'}
     <path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
   {:else if name === 'mail'}

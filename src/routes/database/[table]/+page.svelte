@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { formatBytes, formatNumber, shortJson } from '#lib/format';
+  import { formatBytes, shortJson } from '#lib/format';
   import { TABLE_FAMILIES, tableFamily } from '#lib/domain';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';

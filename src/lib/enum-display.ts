@@ -104,27 +104,6 @@ export function enemyElementLabel(locale: Locale, _id: number | string | null | 
   return t(locale, 'enemies.elementUnknown');
 }
 
-/** Career ids (1–4) have no verified id→name mapping in the repo yet. */
-export function enemyCareerLabel(locale: Locale, _id: number | string | null | undefined): string {
-  void _id;
-  return t(locale, 'enemies.careerUnknown');
-}
-
-export function stageTypeLabel(locale: Locale, _id: number | string | null | undefined): string {
-  void _id;
-  return t(locale, 'stage.typeUnknown');
-}
-
-export function stageHardLabel(locale: Locale, _id: number | string | null | undefined): string {
-  void _id;
-  return t(locale, 'stage.difficultyUnknown');
-}
-
-export function stageConsumeTypeLabel(locale: Locale, _id: number | string | null | undefined): string {
-  void _id;
-  return t(locale, 'stage.consumeUnknown');
-}
-
 export function lifeSkillTypeLabel(locale: Locale, _id: number | string | null | undefined): string {
   void _id;
   return t(locale, 'recipes.lifeSkillUnknown');

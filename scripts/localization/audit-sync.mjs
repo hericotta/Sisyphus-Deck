@@ -482,7 +482,6 @@ const validationReport = {
 // Website localization regression report
 const hardcodedHints = [
   { file: 'src/lib/i18n.ts', kind: 'UI message catalogue (intentional)', note: 'Hardcoded vi/en/zg UI strings; the canonical i18n catalogue, not a Crowdin export.' },
-  { file: 'src/lib/components/LocalizedText.svelte', kind: 'component', note: 'Renders localized data with fallback badges.' },
   { file: 'src/lib/components/LanguageSelector.svelte', kind: 'component', note: 'Language selector; requires progress bar (see Giai đoạn IV).' },
   { file: 'src/routes/api/locale/[locale]/+server.ts', kind: 'route', note: 'Locale switcher (sets locale cookie).' }
 ];

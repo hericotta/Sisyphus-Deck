@@ -58,17 +58,6 @@ export function displayName(entity: { name?: Localized | null } | null | undefin
   return display(entity?.name, locale);
 }
 
-export function displayText(value: Localized | null | undefined, locale: Locale, missingLabel = '—'): string {
-  return display(value, locale).text ?? missingLabel;
-}
-
-export function sourceLabel(entity: { provenance?: { sourceTable?: string; originalId?: unknown } } | null | undefined): string {
-  const table = entity?.provenance?.sourceTable;
-  const id = entity?.provenance?.originalId;
-  if (!table && (id === undefined || id === null)) return '—';
-  return `${table ?? 'source'} #${id ?? '—'}`;
-}
-
 export function localeTag(locale: Locale): string {
   if (locale === 'vi') return 'vi-VN';
   if (locale === 'zh') return 'zh-CN';

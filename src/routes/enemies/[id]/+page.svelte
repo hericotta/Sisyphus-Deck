@@ -7,7 +7,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
   import StatChips from '#lib/components/StatChips.svelte';
-  import { enemyCareerLabel, enemyElementLabel } from '#lib/enum-display';
+  import { enemyElementLabel } from '#lib/enum-display';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
