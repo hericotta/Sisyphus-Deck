@@ -1,0 +1,23 @@
+<script lang="ts">
+  import { display, formatNumber } from '#lib/format';
+  import type { Locale } from '#lib/i18n';
+
+  let { rewards = [], locale }: { rewards?: any[]; locale: Locale } = $props();
+</script>
+
+{#if rewards.length}
+  <ul class="flex flex-wrap gap-1.5">
+    {#each rewards as reward, index (index)}
+      {@const label = display(reward.name, locale).text ?? `#${reward.id ?? '?'}`}
+      <li>
+        {#if reward.path}
+          <a href={reward.path} class="reward-chip hover:border-brass-500/50 hover:text-brass-300">
+            <span class="truncate">{label}</span><span class="reward-num">×{formatNumber(reward.num, locale)}</span>
+          </a>
+        {:else}
+          <span class="reward-chip"><span class="truncate">{label}</span><span class="reward-num">×{formatNumber(reward.num, locale)}</span></span>
+        {/if}
+      </li>
+    {/each}
+  </ul>
+{/if}

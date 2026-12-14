@@ -38,6 +38,10 @@ export function getTablesIndex(): any[] {
   return normalized('tables-index.json');
 }
 
+export function getSystems(): any {
+  return normalized('systems.json');
+}
+
 export function getCharacters(): any[] {
   return normalized('characters.json');
 }

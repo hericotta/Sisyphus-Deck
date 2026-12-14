@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 6345,
+  "keyCount": 6759,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -12459,6 +12459,41 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[220].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[0].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[1].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[2].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[3].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[4].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[5].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[6].rewards[0].name"
       }
     ],
     "Expitem.300002": [
@@ -12476,6 +12511,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[227].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[15].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[22].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[29].rewards[0].name"
       }
     ],
     "Expitem.300003": [
@@ -12493,6 +12543,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[228].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[36].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[43].rewards[0].name"
       }
     ],
     "Expitem.300004": [
@@ -12507,6 +12567,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[79].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[5].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[12].rewards[0].name"
       }
     ],
     "Expitem.410002": [
@@ -12514,6 +12584,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[80].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[19].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[26].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[33].rewards[0].name"
       }
     ],
     "Expitem.410003": [
@@ -12521,6 +12606,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[81].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[40].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[47].rewards[0].name"
       }
     ],
     "Expitem.420001": [
@@ -12528,6 +12623,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[82].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[18].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[25].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[32].rewards[0].name"
       }
     ],
     "Expitem.420002": [
@@ -12535,6 +12645,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[83].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[39].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[46].rewards[0].name"
       }
     ],
     "Expitem.420003": [
@@ -12556,6 +12676,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[111].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[4].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[11].rewards[0].name"
       }
     ],
     "Expitem.420007": [
@@ -12708,6 +12838,218 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[188].description"
+      }
+    ],
+    "Gacha.Gacha3StarHeroDes11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].rateNotes.3"
+      }
+    ],
+    "Gacha.Gacha3StarHeroDes12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].rateNotes.3"
+      }
+    ],
+    "Gacha.Gacha3StarHeroDes2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].rateNotes.3"
+      }
+    ],
+    "Gacha.Gacha3StarHeroOddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].rates.3"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].rates.3"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].rates.3"
+      }
+    ],
+    "Gacha.Gacha3StarSubCardDes2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].rateNotes.3"
+      }
+    ],
+    "Gacha.Gacha3StarSubCardOddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].rates.3"
+      }
+    ],
+    "Gacha.Gacha4StarHeroDes11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].rateNotes.4"
+      }
+    ],
+    "Gacha.Gacha4StarHeroDes12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].rateNotes.4"
+      }
+    ],
+    "Gacha.Gacha4StarHeroDes2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].rateNotes.4"
+      }
+    ],
+    "Gacha.Gacha4StarHeroOddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].rates.4"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].rates.4"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].rates.4"
+      }
+    ],
+    "Gacha.Gacha4StarSubCardDes2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].rateNotes.4"
+      }
+    ],
+    "Gacha.Gacha4StarSubCardOddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].rates.4"
+      }
+    ],
+    "Gacha.Gacha5StarHeroDes11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].rateNotes.5"
+      }
+    ],
+    "Gacha.Gacha5StarHeroDes12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].rateNotes.5"
+      }
+    ],
+    "Gacha.Gacha5StarHeroDes2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].rateNotes.5"
+      }
+    ],
+    "Gacha.Gacha5StarHeroOddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].rates.5"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].rates.5"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].rates.5"
+      }
+    ],
+    "Gacha.Gacha5StarSubCardDes2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].rateNotes.5"
+      }
+    ],
+    "Gacha.Gacha5StarSubCardOddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].rates.5"
+      }
+    ],
+    "Gacha.GachaDescription11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].description"
+      }
+    ],
+    "Gacha.GachaDescription12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].description"
+      }
+    ],
+    "Gacha.GachaDescription2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].description"
+      }
+    ],
+    "Gacha.GachaSubCardDescription2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].description"
+      }
+    ],
+    "Gacha.GachaTabDes11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].name"
+      }
+    ],
+    "Gacha.GachaTabDes12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].name"
+      }
+    ],
+    "Gacha.GachaTabDes2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].name"
+      }
+    ],
+    "Gacha.GachaTabDes4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].name"
       }
     ],
     "Goods:100001": [
@@ -24033,6 +24375,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[28].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[2].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[9].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[16].rewards[0].name"
       }
     ],
     "Material.220002": [
@@ -24064,6 +24421,26 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[221].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[23].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[30].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[37].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[44].rewards[0].name"
       }
     ],
     "Material.220005": [
@@ -24085,6 +24462,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[34].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[2].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[9].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[16].rewards[1].name"
       }
     ],
     "Material.220008": [
@@ -24116,6 +24508,26 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[222].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[23].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[30].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[37].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[44].rewards[1].name"
       }
     ],
     "Material.220011": [
@@ -24137,6 +24549,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[40].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[2].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[9].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[16].rewards[2].name"
       }
     ],
     "Material.220014": [
@@ -24168,6 +24595,26 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[223].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[23].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[30].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[37].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[44].rewards[2].name"
       }
     ],
     "Material.220017": [
@@ -24304,6 +24751,51 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[52].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[6].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[13].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[20].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[27].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[34].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[41].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[48].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].costItem.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].costItem.name"
       }
     ],
     "Material.250002": [
@@ -24486,6 +24978,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[116].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[3].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[10].rewards[0].name"
       }
     ],
     "Material.310012": [
@@ -24493,6 +24995,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[117].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[17].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[24].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[31].rewards[0].name"
       }
     ],
     "Material.310013": [
@@ -24500,6 +25017,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[118].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[38].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[45].rewards[0].name"
       }
     ],
     "Material.310021": [
@@ -24507,6 +25034,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[119].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[3].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[10].rewards[1].name"
       }
     ],
     "Material.310022": [
@@ -24514,6 +25051,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[120].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[17].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[24].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[31].rewards[1].name"
       }
     ],
     "Material.310023": [
@@ -24521,6 +25073,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[121].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[38].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[45].rewards[1].name"
       }
     ],
     "Material.310031": [
@@ -24528,6 +25090,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[122].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[3].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[10].rewards[2].name"
       }
     ],
     "Material.310032": [
@@ -24535,6 +25107,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[123].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[17].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[24].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[31].rewards[2].name"
       }
     ],
     "Material.310033": [
@@ -24542,6 +25129,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[124].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[38].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[45].rewards[2].name"
       }
     ],
     "Material.390001": [
@@ -34173,6 +34770,51 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[128].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[0].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[1].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[2].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[3].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[4].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[5].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[6].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[7].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[8].rewards[1].name"
       }
     ],
     "Resource.1006": [
@@ -34187,6 +34829,51 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[130].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[0].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[1].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[2].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[3].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[4].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[5].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[0].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[1].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[2].rewards[0].name"
       }
     ],
     "Resource.1008": [
@@ -36488,6 +37175,454 @@
         "file": "meta",
         "category": "meta",
         "trail": "modules[2]"
+      }
+    ],
+    "SkinDes.300101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].outfits[0].description"
+      }
+    ],
+    "SkinDes.300102": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].outfits[1].description"
+      }
+    ],
+    "SkinDes.300201": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].outfits[0].description"
+      }
+    ],
+    "SkinDes.300301": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].outfits[0].description"
+      }
+    ],
+    "SkinDes.300302": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].outfits[1].description"
+      }
+    ],
+    "SkinDes.300401": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].outfits[0].description"
+      }
+    ],
+    "SkinDes.300501": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].outfits[0].description"
+      }
+    ],
+    "SkinDes.300702": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].outfits[0].description"
+      }
+    ],
+    "SkinDes.400101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].outfits[0].description"
+      }
+    ],
+    "SkinDes.400102": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].outfits[1].description"
+      }
+    ],
+    "SkinDes.400201": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].outfits[0].description"
+      }
+    ],
+    "SkinDes.400301": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].outfits[0].description"
+      }
+    ],
+    "SkinDes.400302": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].outfits[1].description"
+      }
+    ],
+    "SkinDes.400401": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].outfits[0].description"
+      }
+    ],
+    "SkinDes.400402": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].outfits[1].description"
+      }
+    ],
+    "SkinDes.400501": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].outfits[0].description"
+      }
+    ],
+    "SkinDes.400502": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].outfits[1].description"
+      }
+    ],
+    "SkinDes.400601": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].outfits[0].description"
+      }
+    ],
+    "SkinDes.500101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].outfits[0].description"
+      }
+    ],
+    "SkinDes.500201": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].outfits[0].description"
+      }
+    ],
+    "SkinDes.500202": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].outfits[1].description"
+      }
+    ],
+    "SkinDes.500301": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].outfits[0].description"
+      }
+    ],
+    "SkinDes.500302": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].outfits[1].description"
+      }
+    ],
+    "SkinDes.500401": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].outfits[0].description"
+      }
+    ],
+    "SkinDes.500402": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].outfits[1].description"
+      }
+    ],
+    "SkinDes.500501": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].outfits[0].description"
+      }
+    ],
+    "SkinDes.500502": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].outfits[1].description"
+      }
+    ],
+    "SkinDes.500601": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].outfits[0].description"
+      }
+    ],
+    "SkinDes.500602": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].outfits[1].description"
+      }
+    ],
+    "SkinDes.500701": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].outfits[0].description"
+      }
+    ],
+    "SkinDes.501001": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].outfits[0].description"
+      }
+    ],
+    "SkinDes.501101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].outfits[0].description"
+      }
+    ],
+    "SkinName.300101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].outfits[0].name"
+      }
+    ],
+    "SkinName.300102": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].outfits[1].name"
+      }
+    ],
+    "SkinName.300201": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].outfits[0].name"
+      }
+    ],
+    "SkinName.300301": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].outfits[0].name"
+      }
+    ],
+    "SkinName.300302": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].outfits[1].name"
+      }
+    ],
+    "SkinName.300401": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].outfits[0].name"
+      }
+    ],
+    "SkinName.300501": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].outfits[0].name"
+      }
+    ],
+    "SkinName.300702": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].outfits[0].name"
+      }
+    ],
+    "SkinName.400101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].outfits[0].name"
+      }
+    ],
+    "SkinName.400102": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].outfits[1].name"
+      }
+    ],
+    "SkinName.400201": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].outfits[0].name"
+      }
+    ],
+    "SkinName.400301": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].outfits[0].name"
+      }
+    ],
+    "SkinName.400302": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].outfits[1].name"
+      }
+    ],
+    "SkinName.400401": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].outfits[0].name"
+      }
+    ],
+    "SkinName.400402": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].outfits[1].name"
+      }
+    ],
+    "SkinName.400501": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].outfits[0].name"
+      }
+    ],
+    "SkinName.400502": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].outfits[1].name"
+      }
+    ],
+    "SkinName.400601": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].outfits[0].name"
+      }
+    ],
+    "SkinName.500101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].outfits[0].name"
+      }
+    ],
+    "SkinName.500201": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].outfits[0].name"
+      }
+    ],
+    "SkinName.500202": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].outfits[1].name"
+      }
+    ],
+    "SkinName.500301": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].outfits[0].name"
+      }
+    ],
+    "SkinName.500302": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].outfits[1].name"
+      }
+    ],
+    "SkinName.500401": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].outfits[0].name"
+      }
+    ],
+    "SkinName.500402": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].outfits[1].name"
+      }
+    ],
+    "SkinName.500501": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].outfits[0].name"
+      }
+    ],
+    "SkinName.500502": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].outfits[1].name"
+      }
+    ],
+    "SkinName.500601": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].outfits[0].name"
+      }
+    ],
+    "SkinName.500602": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].outfits[1].name"
+      }
+    ],
+    "SkinName.500701": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].outfits[0].name"
+      }
+    ],
+    "SkinName.501001": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].outfits[0].name"
+      }
+    ],
+    "SkinName.501101": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].outfits[0].name"
       }
     ],
     "source-item:Box:201": [
@@ -54174,6 +55309,21 @@
         "trail": "[230].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.3[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.3[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.3[7].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[0].name"
@@ -54189,6 +55339,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[231].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.3[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.3[8].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.3[8].name"
       },
       {
         "file": "tidemarks",
@@ -54208,6 +55373,21 @@
         "trail": "[232].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.3[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.3[9].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.3[9].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[2].name"
@@ -54223,6 +55403,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[233].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.3[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.3[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.3[10].name"
       },
       {
         "file": "tidemarks",
@@ -54242,6 +55437,21 @@
         "trail": "[234].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.3[4].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.3[11].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.3[11].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[4].name"
@@ -54257,6 +55467,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[235].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.3[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.3[12].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.3[12].name"
       },
       {
         "file": "tidemarks",
@@ -54276,6 +55501,21 @@
         "trail": "[236].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[6].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[6].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[6].name"
@@ -54291,6 +55531,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[237].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[7].name"
       },
       {
         "file": "tidemarks",
@@ -54310,6 +55565,21 @@
         "trail": "[238].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[8].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[8].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[8].name"
@@ -54325,6 +55595,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[239].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[9].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[9].name"
       },
       {
         "file": "tidemarks",
@@ -54344,6 +55629,21 @@
         "trail": "[240].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[4].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[10].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[10].name"
@@ -54359,6 +55659,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[241].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[11].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[11].name"
       },
       {
         "file": "tidemarks",
@@ -54378,6 +55693,21 @@
         "trail": "[242].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[6].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[12].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[12].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[12].name"
@@ -54393,6 +55723,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[243].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.4[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.4[13].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.4[13].name"
       },
       {
         "file": "tidemarks",
@@ -54412,6 +55757,21 @@
         "trail": "[244].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.5[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.5[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.5[5].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[14].name"
@@ -54427,6 +55787,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[245].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.5[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.5[6].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.5[6].name"
       },
       {
         "file": "tidemarks",
@@ -54446,6 +55821,21 @@
         "trail": "[246].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.5[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.5[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.5[7].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[16].name"
@@ -54461,6 +55851,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[247].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.5[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.5[8].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.5[8].name"
       },
       {
         "file": "tidemarks",
@@ -54480,6 +55885,21 @@
         "trail": "[248].names"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.5[4].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.5[9].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.5[9].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[18].name"
@@ -54495,6 +55915,21 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[249].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[1].pools.5[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[2].pools.5[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[3].pools.5[10].name"
       },
       {
         "file": "tidemarks",
@@ -55122,6 +56557,1532 @@
         "trail": "[9].talents[0].name"
       }
     ],
+    "TaskDes_1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[0].description"
+      }
+    ],
+    "TaskDes_1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[1].description"
+      }
+    ],
+    "TaskDes_1003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[2].description"
+      }
+    ],
+    "TaskDes_1004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[3].description"
+      }
+    ],
+    "TaskDes_1005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[4].description"
+      }
+    ],
+    "TaskDes_1006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[5].description"
+      }
+    ],
+    "TaskDes_1007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[6].description"
+      }
+    ],
+    "TaskDes_1008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[7].description"
+      }
+    ],
+    "TaskDes_1009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[8].description"
+      }
+    ],
+    "TaskDes_1010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[9].description"
+      }
+    ],
+    "TaskDes_1011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[10].description"
+      }
+    ],
+    "TaskDes_1012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[11].description"
+      }
+    ],
+    "TaskDes_1013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[12].description"
+      }
+    ],
+    "TaskDes_1014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[13].description"
+      }
+    ],
+    "TaskDes_1015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[14].description"
+      }
+    ],
+    "TaskDes_1016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[15].description"
+      }
+    ],
+    "TaskDes_1017": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[16].description"
+      }
+    ],
+    "TaskDes_1018": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[17].description"
+      }
+    ],
+    "TaskDes_1019": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[18].description"
+      }
+    ],
+    "TaskDes_1020": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[19].description"
+      }
+    ],
+    "TaskDes_1021": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[20].description"
+      }
+    ],
+    "TaskDes_1022": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[21].description"
+      }
+    ],
+    "TaskDes_1023": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[22].description"
+      }
+    ],
+    "TaskDes_1024": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[23].description"
+      }
+    ],
+    "TaskDes_1025": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[24].description"
+      }
+    ],
+    "TaskDes_1026": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[25].description"
+      }
+    ],
+    "TaskDes_1027": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[26].description"
+      }
+    ],
+    "TaskDes_1028": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[27].description"
+      }
+    ],
+    "TaskDes_1029": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[28].description"
+      }
+    ],
+    "TaskDes_1030": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[29].description"
+      }
+    ],
+    "TaskDes_1031": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[30].description"
+      }
+    ],
+    "TaskDes_1032": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[31].description"
+      }
+    ],
+    "TaskDes_110001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[0].description"
+      }
+    ],
+    "TaskDes_110002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[1].description"
+      }
+    ],
+    "TaskDes_110003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[2].description"
+      }
+    ],
+    "TaskDes_110004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[3].description"
+      }
+    ],
+    "TaskDes_110005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[4].description"
+      }
+    ],
+    "TaskDes_110006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[5].description"
+      }
+    ],
+    "TaskDes_210101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[0].description"
+      }
+    ],
+    "TaskDes_210102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[1].description"
+      }
+    ],
+    "TaskDes_210103": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[2].description"
+      }
+    ],
+    "TaskDes_210104": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[3].description"
+      }
+    ],
+    "TaskDes_210105": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[4].description"
+      }
+    ],
+    "TaskDes_210106": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[5].description"
+      }
+    ],
+    "TaskDes_210107": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[6].description"
+      }
+    ],
+    "TaskDes_210201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[7].description"
+      }
+    ],
+    "TaskDes_210202": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[8].description"
+      }
+    ],
+    "TaskDes_210203": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[9].description"
+      }
+    ],
+    "TaskDes_210204": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[10].description"
+      }
+    ],
+    "TaskDes_210205": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[11].description"
+      }
+    ],
+    "TaskDes_210206": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[12].description"
+      }
+    ],
+    "TaskDes_210207": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[13].description"
+      }
+    ],
+    "TaskDes_210301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[14].description"
+      }
+    ],
+    "TaskDes_210302": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[15].description"
+      }
+    ],
+    "TaskDes_210303": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[16].description"
+      }
+    ],
+    "TaskDes_210304": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[17].description"
+      }
+    ],
+    "TaskDes_210305": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[18].description"
+      }
+    ],
+    "TaskDes_210306": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[19].description"
+      }
+    ],
+    "TaskDes_210307": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[20].description"
+      }
+    ],
+    "TaskDes_210401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[21].description"
+      }
+    ],
+    "TaskDes_210402": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[22].description"
+      }
+    ],
+    "TaskDes_210403": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[23].description"
+      }
+    ],
+    "TaskDes_210404": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[24].description"
+      }
+    ],
+    "TaskDes_210405": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[25].description"
+      }
+    ],
+    "TaskDes_210406": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[26].description"
+      }
+    ],
+    "TaskDes_210407": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[27].description"
+      }
+    ],
+    "TaskDes_210501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[28].description"
+      }
+    ],
+    "TaskDes_210502": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[29].description"
+      }
+    ],
+    "TaskDes_210503": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[30].description"
+      }
+    ],
+    "TaskDes_210504": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[31].description"
+      }
+    ],
+    "TaskDes_210505": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[32].description"
+      }
+    ],
+    "TaskDes_210506": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[33].description"
+      }
+    ],
+    "TaskDes_210507": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[34].description"
+      }
+    ],
+    "TaskDes_210601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[35].description"
+      }
+    ],
+    "TaskDes_210602": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[36].description"
+      }
+    ],
+    "TaskDes_210603": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[37].description"
+      }
+    ],
+    "TaskDes_210604": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[38].description"
+      }
+    ],
+    "TaskDes_210605": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[39].description"
+      }
+    ],
+    "TaskDes_210606": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[40].description"
+      }
+    ],
+    "TaskDes_210607": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[41].description"
+      }
+    ],
+    "TaskDes_210701": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[42].description"
+      }
+    ],
+    "TaskDes_210702": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[43].description"
+      }
+    ],
+    "TaskDes_210703": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[44].description"
+      }
+    ],
+    "TaskDes_210704": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[45].description"
+      }
+    ],
+    "TaskDes_210705": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[46].description"
+      }
+    ],
+    "TaskDes_210706": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[47].description"
+      }
+    ],
+    "TaskDes_210707": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[48].description"
+      }
+    ],
+    "TaskDes_310001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[3].description"
+      }
+    ],
+    "TaskDes_310002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[0].description"
+      }
+    ],
+    "TaskDes_310003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[1].description"
+      }
+    ],
+    "TaskDes_310004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[2].description"
+      }
+    ],
+    "TaskDes_310005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[4].description"
+      }
+    ],
+    "TaskDes_310006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[5].description"
+      }
+    ],
+    "TaskDetail_1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[0].detail"
+      }
+    ],
+    "TaskDetail_1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[1].detail"
+      }
+    ],
+    "TaskDetail_1003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[2].detail"
+      }
+    ],
+    "TaskDetail_1004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[3].detail"
+      }
+    ],
+    "TaskDetail_1005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[4].detail"
+      }
+    ],
+    "TaskDetail_1006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[5].detail"
+      }
+    ],
+    "TaskDetail_1007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[6].detail"
+      }
+    ],
+    "TaskDetail_1008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[7].detail"
+      }
+    ],
+    "TaskDetail_1009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[8].detail"
+      }
+    ],
+    "TaskDetail_1010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[9].detail"
+      }
+    ],
+    "TaskDetail_1011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[10].detail"
+      }
+    ],
+    "TaskDetail_1012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[11].detail"
+      }
+    ],
+    "TaskDetail_1013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[12].detail"
+      }
+    ],
+    "TaskDetail_1014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[13].detail"
+      }
+    ],
+    "TaskDetail_1015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[14].detail"
+      }
+    ],
+    "TaskDetail_1016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[15].detail"
+      }
+    ],
+    "TaskDetail_1017": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[16].detail"
+      }
+    ],
+    "TaskDetail_1018": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[17].detail"
+      }
+    ],
+    "TaskDetail_1019": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[18].detail"
+      }
+    ],
+    "TaskDetail_1020": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[19].detail"
+      }
+    ],
+    "TaskDetail_1021": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[20].detail"
+      }
+    ],
+    "TaskDetail_1022": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[21].detail"
+      }
+    ],
+    "TaskDetail_1023": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[22].detail"
+      }
+    ],
+    "TaskDetail_1024": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[23].detail"
+      }
+    ],
+    "TaskDetail_1025": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[24].detail"
+      }
+    ],
+    "TaskDetail_1026": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[25].detail"
+      }
+    ],
+    "TaskDetail_1027": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[26].detail"
+      }
+    ],
+    "TaskDetail_1028": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[27].detail"
+      }
+    ],
+    "TaskDetail_1029": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[28].detail"
+      }
+    ],
+    "TaskDetail_1030": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[29].detail"
+      }
+    ],
+    "TaskDetail_1031": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[30].detail"
+      }
+    ],
+    "TaskDetail_1032": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[31].detail"
+      }
+    ],
+    "TaskTitle_1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[0].title"
+      }
+    ],
+    "TaskTitle_1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[1].title"
+      }
+    ],
+    "TaskTitle_1003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[2].title"
+      }
+    ],
+    "TaskTitle_1004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[3].title"
+      }
+    ],
+    "TaskTitle_1005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[4].title"
+      }
+    ],
+    "TaskTitle_1006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[5].title"
+      }
+    ],
+    "TaskTitle_1007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[6].title"
+      }
+    ],
+    "TaskTitle_1008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[7].title"
+      }
+    ],
+    "TaskTitle_1009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[8].title"
+      }
+    ],
+    "TaskTitle_1010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[9].title"
+      }
+    ],
+    "TaskTitle_1011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[10].title"
+      }
+    ],
+    "TaskTitle_1012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[11].title"
+      }
+    ],
+    "TaskTitle_1013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[12].title"
+      }
+    ],
+    "TaskTitle_1014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[13].title"
+      }
+    ],
+    "TaskTitle_1015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[14].title"
+      }
+    ],
+    "TaskTitle_1016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[15].title"
+      }
+    ],
+    "TaskTitle_1017": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[16].title"
+      }
+    ],
+    "TaskTitle_1018": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[17].title"
+      }
+    ],
+    "TaskTitle_1019": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[18].title"
+      }
+    ],
+    "TaskTitle_1020": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[19].title"
+      }
+    ],
+    "TaskTitle_1021": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[20].title"
+      }
+    ],
+    "TaskTitle_1022": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[21].title"
+      }
+    ],
+    "TaskTitle_1023": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[22].title"
+      }
+    ],
+    "TaskTitle_1024": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[23].title"
+      }
+    ],
+    "TaskTitle_1025": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[24].title"
+      }
+    ],
+    "TaskTitle_1026": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[25].title"
+      }
+    ],
+    "TaskTitle_1027": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[26].title"
+      }
+    ],
+    "TaskTitle_1028": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[27].title"
+      }
+    ],
+    "TaskTitle_1029": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[28].title"
+      }
+    ],
+    "TaskTitle_1030": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[29].title"
+      }
+    ],
+    "TaskTitle_1031": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[30].title"
+      }
+    ],
+    "TaskTitle_1032": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.main[31].title"
+      }
+    ],
+    "TaskTitle_110001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[0].title"
+      }
+    ],
+    "TaskTitle_110002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[1].title"
+      }
+    ],
+    "TaskTitle_110003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[2].title"
+      }
+    ],
+    "TaskTitle_110004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[3].title"
+      }
+    ],
+    "TaskTitle_110005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[4].title"
+      }
+    ],
+    "TaskTitle_110006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.daily[5].title"
+      }
+    ],
+    "TaskTitle_210101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[0].title"
+      }
+    ],
+    "TaskTitle_210102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[1].title"
+      }
+    ],
+    "TaskTitle_210103": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[2].title"
+      }
+    ],
+    "TaskTitle_210104": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[3].title"
+      }
+    ],
+    "TaskTitle_210105": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[4].title"
+      }
+    ],
+    "TaskTitle_210106": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[5].title"
+      }
+    ],
+    "TaskTitle_210107": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[6].title"
+      }
+    ],
+    "TaskTitle_210201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[7].title"
+      }
+    ],
+    "TaskTitle_210202": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[8].title"
+      }
+    ],
+    "TaskTitle_210203": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[9].title"
+      }
+    ],
+    "TaskTitle_210204": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[10].title"
+      }
+    ],
+    "TaskTitle_210205": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[11].title"
+      }
+    ],
+    "TaskTitle_210206": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[12].title"
+      }
+    ],
+    "TaskTitle_210207": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[13].title"
+      }
+    ],
+    "TaskTitle_210301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[14].title"
+      }
+    ],
+    "TaskTitle_210302": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[15].title"
+      }
+    ],
+    "TaskTitle_210303": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[16].title"
+      }
+    ],
+    "TaskTitle_210304": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[17].title"
+      }
+    ],
+    "TaskTitle_210305": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[18].title"
+      }
+    ],
+    "TaskTitle_210306": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[19].title"
+      }
+    ],
+    "TaskTitle_210307": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[20].title"
+      }
+    ],
+    "TaskTitle_210401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[21].title"
+      }
+    ],
+    "TaskTitle_210402": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[22].title"
+      }
+    ],
+    "TaskTitle_210403": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[23].title"
+      }
+    ],
+    "TaskTitle_210404": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[24].title"
+      }
+    ],
+    "TaskTitle_210405": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[25].title"
+      }
+    ],
+    "TaskTitle_210406": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[26].title"
+      }
+    ],
+    "TaskTitle_210407": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[27].title"
+      }
+    ],
+    "TaskTitle_210501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[28].title"
+      }
+    ],
+    "TaskTitle_210502": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[29].title"
+      }
+    ],
+    "TaskTitle_210503": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[30].title"
+      }
+    ],
+    "TaskTitle_210504": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[31].title"
+      }
+    ],
+    "TaskTitle_210505": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[32].title"
+      }
+    ],
+    "TaskTitle_210506": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[33].title"
+      }
+    ],
+    "TaskTitle_210507": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[34].title"
+      }
+    ],
+    "TaskTitle_210601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[35].title"
+      }
+    ],
+    "TaskTitle_210602": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[36].title"
+      }
+    ],
+    "TaskTitle_210603": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[37].title"
+      }
+    ],
+    "TaskTitle_210604": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[38].title"
+      }
+    ],
+    "TaskTitle_210605": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[39].title"
+      }
+    ],
+    "TaskTitle_210606": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[40].title"
+      }
+    ],
+    "TaskTitle_210607": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[41].title"
+      }
+    ],
+    "TaskTitle_210701": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[42].title"
+      }
+    ],
+    "TaskTitle_210702": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[43].title"
+      }
+    ],
+    "TaskTitle_210703": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[44].title"
+      }
+    ],
+    "TaskTitle_210704": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[45].title"
+      }
+    ],
+    "TaskTitle_210705": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[46].title"
+      }
+    ],
+    "TaskTitle_210706": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[47].title"
+      }
+    ],
+    "TaskTitle_210707": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[48].title"
+      }
+    ],
+    "TaskTitle_310001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[3].title"
+      }
+    ],
+    "TaskTitle_310002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[0].title"
+      }
+    ],
+    "TaskTitle_310003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[1].title"
+      }
+    ],
+    "TaskTitle_310004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[2].title"
+      }
+    ],
+    "TaskTitle_310005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[4].title"
+      }
+    ],
+    "TaskTitle_310006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.weekly[5].title"
+      }
+    ],
     "tidemark:300101": [
       {
         "file": "search-index",
@@ -55583,6 +58544,748 @@
         "trail": "[671].textValue"
       }
     ],
+    "UI.Achievement.Des.1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[0].description"
+      }
+    ],
+    "UI.Achievement.Des.1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[5].description"
+      }
+    ],
+    "UI.Achievement.Des.1003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[1].description"
+      }
+    ],
+    "UI.Achievement.Des.1005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[2].description"
+      }
+    ],
+    "UI.Achievement.Des.1006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[3].description"
+      }
+    ],
+    "UI.Achievement.Des.1007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[4].description"
+      }
+    ],
+    "UI.Achievement.Des.2008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[0].description"
+      }
+    ],
+    "UI.Achievement.Des.2009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[1].description"
+      }
+    ],
+    "UI.Achievement.Des.2010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[2].description"
+      }
+    ],
+    "UI.Achievement.Des.2011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[3].description"
+      }
+    ],
+    "UI.Achievement.Des.2012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[4].description"
+      }
+    ],
+    "UI.Achievement.Des.2013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[5].description"
+      }
+    ],
+    "UI.Achievement.Des.2014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[6].description"
+      }
+    ],
+    "UI.Achievement.Des.3015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[0].description"
+      }
+    ],
+    "UI.Achievement.Des.3016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[1].description"
+      }
+    ],
+    "UI.Achievement.Des.3017": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[2].description"
+      }
+    ],
+    "UI.Achievement.Des.3018": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[3].description"
+      }
+    ],
+    "UI.Achievement.Des.3019": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[4].description"
+      }
+    ],
+    "UI.Achievement.Des.3020": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[5].description"
+      }
+    ],
+    "UI.Achievement.Des.3021": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[6].description"
+      }
+    ],
+    "UI.Achievement.Des.3022": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[7].description"
+      }
+    ],
+    "UI.Achievement.Des.3023": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[8].description"
+      }
+    ],
+    "UI.Achievement.Des.3024": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[9].description"
+      }
+    ],
+    "UI.Achievement.Des.3025": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[10].description"
+      }
+    ],
+    "UI.Achievement.Des.3026": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[11].description"
+      }
+    ],
+    "UI.Achievement.Des.3027": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[12].description"
+      }
+    ],
+    "UI.Achievement.Des.3028": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[13].description"
+      }
+    ],
+    "UI.Achievement.Des.3029": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[14].description"
+      }
+    ],
+    "UI.Achievement.Des.3030": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[15].description"
+      }
+    ],
+    "UI.Achievement.Des.3031": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[16].description"
+      }
+    ],
+    "UI.Achievement.Des.3032": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[17].description"
+      }
+    ],
+    "UI.Achievement.Des.3033": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[18].description"
+      }
+    ],
+    "UI.Achievement.Des.3034": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[19].description"
+      }
+    ],
+    "UI.Achievement.Des.4035": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[0].description"
+      }
+    ],
+    "UI.Achievement.Des.4036": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[1].description"
+      }
+    ],
+    "UI.Achievement.Des.4037": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[2].description"
+      }
+    ],
+    "UI.Achievement.Des.4038": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[3].description"
+      }
+    ],
+    "UI.Achievement.Des.4039": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[4].description"
+      }
+    ],
+    "UI.Achievement.Des.4040": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[5].description"
+      }
+    ],
+    "UI.Achievement.Des.4041": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[6].description"
+      }
+    ],
+    "UI.Achievement.Des.4042": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[7].description"
+      }
+    ],
+    "UI.Achievement.Des.4043": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[8].description"
+      }
+    ],
+    "UI.Achievement.Des.4044": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[9].description"
+      }
+    ],
+    "UI.Achievement.Des.4045": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[10].description"
+      }
+    ],
+    "UI.Achievement.Des.4046": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[11].description"
+      }
+    ],
+    "UI.Achievement.Des.4047": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[12].description"
+      }
+    ],
+    "UI.Achievement.Des.4048": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[13].description"
+      }
+    ],
+    "UI.Achievement.Des.4049": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[14].description"
+      }
+    ],
+    "UI.Achievement.Des.4050": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[15].description"
+      }
+    ],
+    "UI.Achievement.Des.4051": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[16].description"
+      }
+    ],
+    "UI.Achievement.Des.4052": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[17].description"
+      }
+    ],
+    "UI.Achievement.Title.1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[0].title"
+      }
+    ],
+    "UI.Achievement.Title.1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[5].title"
+      }
+    ],
+    "UI.Achievement.Title.1003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[1].title"
+      }
+    ],
+    "UI.Achievement.Title.1005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[2].title"
+      }
+    ],
+    "UI.Achievement.Title.1006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[3].title"
+      }
+    ],
+    "UI.Achievement.Title.1007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].entries[4].title"
+      }
+    ],
+    "UI.Achievement.Title.2008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[0].title"
+      }
+    ],
+    "UI.Achievement.Title.2009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[1].title"
+      }
+    ],
+    "UI.Achievement.Title.2010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[2].title"
+      }
+    ],
+    "UI.Achievement.Title.2011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[3].title"
+      }
+    ],
+    "UI.Achievement.Title.2012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[4].title"
+      }
+    ],
+    "UI.Achievement.Title.2013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[5].title"
+      }
+    ],
+    "UI.Achievement.Title.2014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].entries[6].title"
+      }
+    ],
+    "UI.Achievement.Title.3015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[0].title"
+      }
+    ],
+    "UI.Achievement.Title.3016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[1].title"
+      }
+    ],
+    "UI.Achievement.Title.3017": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[2].title"
+      }
+    ],
+    "UI.Achievement.Title.3018": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[3].title"
+      }
+    ],
+    "UI.Achievement.Title.3019": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[4].title"
+      }
+    ],
+    "UI.Achievement.Title.3020": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[5].title"
+      }
+    ],
+    "UI.Achievement.Title.3021": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[6].title"
+      }
+    ],
+    "UI.Achievement.Title.3022": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[7].title"
+      }
+    ],
+    "UI.Achievement.Title.3023": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[8].title"
+      }
+    ],
+    "UI.Achievement.Title.3024": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[9].title"
+      }
+    ],
+    "UI.Achievement.Title.3025": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[10].title"
+      }
+    ],
+    "UI.Achievement.Title.3026": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[11].title"
+      }
+    ],
+    "UI.Achievement.Title.3027": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[12].title"
+      }
+    ],
+    "UI.Achievement.Title.3028": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[13].title"
+      }
+    ],
+    "UI.Achievement.Title.3029": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[14].title"
+      }
+    ],
+    "UI.Achievement.Title.3030": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[15].title"
+      }
+    ],
+    "UI.Achievement.Title.3031": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[16].title"
+      }
+    ],
+    "UI.Achievement.Title.3032": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[17].title"
+      }
+    ],
+    "UI.Achievement.Title.3033": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[18].title"
+      }
+    ],
+    "UI.Achievement.Title.3034": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].entries[19].title"
+      }
+    ],
+    "UI.Achievement.Title.4035": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[0].title"
+      }
+    ],
+    "UI.Achievement.Title.4036": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[1].title"
+      }
+    ],
+    "UI.Achievement.Title.4037": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[2].title"
+      }
+    ],
+    "UI.Achievement.Title.4038": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[3].title"
+      }
+    ],
+    "UI.Achievement.Title.4039": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[4].title"
+      }
+    ],
+    "UI.Achievement.Title.4040": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[5].title"
+      }
+    ],
+    "UI.Achievement.Title.4041": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[6].title"
+      }
+    ],
+    "UI.Achievement.Title.4042": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[7].title"
+      }
+    ],
+    "UI.Achievement.Title.4043": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[8].title"
+      }
+    ],
+    "UI.Achievement.Title.4044": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[9].title"
+      }
+    ],
+    "UI.Achievement.Title.4045": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[10].title"
+      }
+    ],
+    "UI.Achievement.Title.4046": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[11].title"
+      }
+    ],
+    "UI.Achievement.Title.4047": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[12].title"
+      }
+    ],
+    "UI.Achievement.Title.4048": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[13].title"
+      }
+    ],
+    "UI.Achievement.Title.4049": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[14].title"
+      }
+    ],
+    "UI.Achievement.Title.4050": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[15].title"
+      }
+    ],
+    "UI.Achievement.Title.4051": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[16].title"
+      }
+    ],
+    "UI.Achievement.Title.4052": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].entries[17].title"
+      }
+    ],
+    "UI.Achievement.Type.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[0].name"
+      }
+    ],
+    "UI.Achievement.Type.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[1].name"
+      }
+    ],
+    "UI.Achievement.Type.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[2].name"
+      }
+    ],
+    "UI.Achievement.Type.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "achievements[3].name"
+      }
+    ],
     "UI.PhoneChat.SubCardTopic.300501.1": [
       {
         "file": "story",
@@ -55666,6 +59369,41 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[2].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[0].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[7].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[14].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[21].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[28].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[35].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[42].rewards[0].name"
       }
     ],
     "Useable.110001": [
