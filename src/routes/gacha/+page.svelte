@@ -3,6 +3,7 @@
   import { display, formatNumber } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -13,11 +14,16 @@
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 
+<SectionNav
+  items={data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` }))}
+  label={t(locale, 'common.onThisPage')}
+/>
+
 <div class="space-y-5">
   {#each data.banners as banner (banner.id)}
     {@const name = display(banner.name, locale).text ?? `#${banner.id}`}
     {@const desc = display(banner.description, locale).text}
-    <section class="panel p-4 sm:p-5">
+    <section id={`banner-${banner.id}`} class="panel anchor-target p-4 sm:p-5">
       <div class="flex flex-wrap items-center gap-2">
         <Icon name="star" size={18} className="text-brass-300" />
         <h2 class="font-display text-lg text-foam-100">{name}</h2>

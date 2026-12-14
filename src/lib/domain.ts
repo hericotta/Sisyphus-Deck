@@ -1,6 +1,6 @@
 import type { TranslationKey } from './i18n';
 
-export type DomainId = 'bridge' | 'crew' | 'voyage' | 'comms' | 'cargo' | 'systems' | 'codex' | 'dock';
+export type DomainId = 'bridge' | 'crew' | 'voyage' | 'modes' | 'comms' | 'cargo' | 'systems' | 'codex' | 'dock';
 
 export type DomainLink = {
   href: string;
@@ -48,6 +48,22 @@ export const domains: Domain[] = [
     ]
   },
   {
+    // Game modes. A new mode page (e.g. a future tower-defense or resource dungeon page)
+    // only needs a link here plus a card on /features.
+    id: 'modes',
+    href: '/features',
+    icon: 'layers',
+    labelKey: 'nav.modes',
+    microKey: 'domain.modes.micro',
+    tone: 'tide',
+    links: [
+      { href: '/features', labelKey: 'nav.modesOverview', icon: 'layers' },
+      { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
+      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
+      { href: '/life', labelKey: 'nav.life', icon: 'home' }
+    ]
+  },
+  {
     id: 'comms',
     href: '/story',
     icon: 'scroll',
@@ -78,11 +94,7 @@ export const domains: Domain[] = [
     links: [
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
-      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' },
-      { href: '/features', labelKey: 'nav.features', icon: 'layers' },
-      { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
-      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
-      { href: '/life', labelKey: 'nav.life', icon: 'home' }
+      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' }
     ]
   },
   {
