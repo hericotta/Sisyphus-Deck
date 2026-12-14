@@ -25,9 +25,9 @@
   count={data.totalSets}
   countLabel={t(locale, 'equipment.sets')}
 >
-  <span class="chip">{formatNumber(data.totalAll)} {t(locale, 'equipment.pieces')}</span>
+  <span class="chip">{formatNumber(data.totalAll, locale)} {t(locale, 'equipment.pieces')}</span>
   {#if data.filters.q || data.filters.position || data.filters.rare}
-    <span class="chip chip-gold">{formatNumber(data.matchedPieces)} {t(locale, 'common.records')}</span>
+    <span class="chip chip-gold">{formatNumber(data.matchedPieces, locale)} {t(locale, 'common.records')}</span>
   {/if}
 </PageHeader>
 

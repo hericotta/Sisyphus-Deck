@@ -54,7 +54,7 @@
               {/if}
               <span class="text-xs text-foam-400">{pool.comment ?? '—'}</span>
               {#if pool.dropRate !== null}
-                <span class="ml-auto text-2xs text-foam-500">{t(locale, 'drops.rawRate')}: <span class="font-mono text-foam-300">{formatNumber(pool.dropRate)}</span></span>
+                <span class="ml-auto text-2xs text-foam-500">{t(locale, 'drops.rawRate')}: <span class="font-mono text-foam-300">{formatNumber(pool.dropRate, locale)}</span></span>
               {/if}
             </header>
 
@@ -97,7 +97,7 @@
   <section id="stages" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'drops.stages')}</h2>
     {#if drop.stages.length}
-      <div class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {#each drop.stages as stage (stage.id)}
           {@const stageName = display(stage.name, locale)}
           <a href={stage.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">

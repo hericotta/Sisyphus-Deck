@@ -54,7 +54,7 @@
   <section class="mt-4">
     <h2 class="section-title mb-2">{t(locale, 'equipment.setEffects')}</h2>
     {#if effects.length}
-      <div class="grid gap-2 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each effects as effect}
           <div class="rounded-lg border border-ink-700/70 bg-ink-950/40 p-3">
             <p class="mb-1 text-[10px] font-semibold uppercase tracking-wider text-gold-300">

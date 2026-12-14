@@ -316,6 +316,10 @@
 }
 
 @layer components {
+  .detail-section {
+    @apply min-w-0;
+  }
+
   .panel {
     border-radius: var(--radius-panel);
     @apply border border-hull-600/70 bg-hull-800/80;
@@ -541,7 +545,7 @@
 
   /* Game menu tile */
   .menu-tile {
-    @apply relative flex min-h-[7.5rem] flex-col justify-between overflow-hidden border border-hull-600/70 bg-hull-800/70 p-4 transition-[transform,border-color,background-color] duration-[var(--duration-base)] ease-[var(--ease-quart)] hover:-translate-y-0.5 hover:border-tide-500/60 hover:bg-hull-700/80;
+    @apply relative flex min-h-[7.5rem] flex-col justify-start overflow-hidden border border-hull-600/70 bg-hull-800/70 p-4 transition-[transform,border-color,background-color] duration-[var(--duration-base)] ease-[var(--ease-quart)] hover:-translate-y-0.5 hover:border-tide-500/60 hover:bg-hull-700/80;
     border-radius: var(--radius-card);
   }
 
@@ -568,6 +572,12 @@
   .filter-console {
     @apply sticky top-[calc(var(--topbar-height)+0.5rem)] z-10 mb-3 flex flex-wrap items-end gap-2 border border-hull-600/60 bg-hull-850/90 p-2.5 backdrop-blur-md lg:top-[calc(var(--topbar-height-lg)+0.5rem)];
     border-radius: var(--radius-md);
+  }
+
+  /* Stack each label above its control so bottoms line up with `items-end`
+     (an inline-block select otherwise leaves a descender gap below it). */
+  .filter-console label {
+    @apply flex flex-col;
   }
 
   /* Detail shell */

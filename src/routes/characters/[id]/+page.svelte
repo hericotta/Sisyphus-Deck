@@ -200,12 +200,12 @@
                 {#each character.levels as row}
                   <tr class={row.Level === level ? 'bg-brass-500/10' : ''}>
                     <td>{row.Level}</td>
-                    <td>{formatNumber(row.BaseHp)}</td>
-                    <td>{formatNumber(row.AttrTypeHp)}</td>
-                    <td>{formatNumber(row.AttrTypeAtt)}</td>
-                    <td>{formatNumber(row.AttrTypeDef)}</td>
-                    <td>{formatNumber(row.RequireExp)}</td>
-                    <td>{formatNumber(row.RequireGold)}</td>
+                    <td>{formatNumber(row.BaseHp, locale)}</td>
+                    <td>{formatNumber(row.AttrTypeHp, locale)}</td>
+                    <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
+                    <td>{formatNumber(row.AttrTypeDef, locale)}</td>
+                    <td>{formatNumber(row.RequireExp, locale)}</td>
+                    <td>{formatNumber(row.RequireGold, locale)}</td>
                   </tr>
                 {/each}
               </tbody>
@@ -215,12 +215,12 @@
       {/if}
     </div>
     {#if character.levels.length}
-      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
         <RangeControl id="hero-level" label={t(locale, 'characters.levelPicker')} min={1} max={maxLevel} bind:value={level} />
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
           <StatList items={levelStats} />
           <p class="mt-1.5 text-2xs text-foam-500">
-            EXP {formatNumber(selectedLevel?.RequireExp)} · Gold {formatNumber(selectedLevel?.RequireGold)}
+            EXP {formatNumber(selectedLevel?.RequireExp, locale)} · Gold {formatNumber(selectedLevel?.RequireGold, locale)}
           </p>
         </div>
       </div>
@@ -243,9 +243,9 @@
                 <tr>
                   <td>{row.BreakLevel}</td>
                   <td>{row.HeroLevelUpLimit ?? '—'}</td>
-                  <td>{formatNumber(row.AttrTypeAtt)}</td>
-                  <td>{formatNumber(row.AttrTypeHp)}</td>
-                  <td>{formatNumber(row.AttrTypeDef)}</td>
+                  <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
+                  <td>{formatNumber(row.AttrTypeHp, locale)}</td>
+                  <td>{formatNumber(row.AttrTypeDef, locale)}</td>
                   <td class="max-w-[220px] truncate text-2xs text-foam-500">{display(row.dialog, locale).text ?? '—'}</td>
                 </tr>
               {/each}
@@ -261,7 +261,7 @@
   <section id="tidemarks" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.tidemarkSection')}</h2>
     {#if character.subcards.length}
-      <div class="grid gap-2 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each character.subcards as card}
           {@const cardName = display(card.name, locale)}
           <a href={card.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">

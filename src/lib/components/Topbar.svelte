@@ -4,7 +4,7 @@
   import type { LanguageOption } from '#lib/languages';
   import { activeDomain, activeDomainLink, domainById } from '#lib/domain';
   import Icon from './Icon.svelte';
-  import LocaleSwitch from './LocaleSwitch.svelte';
+  import LanguageSelector from './LanguageSelector.svelte';
   import SearchPalette from './SearchPalette.svelte';
 
   let {
@@ -21,12 +21,29 @@
 
   let paletteOpen = $state(false);
 
-  let current = $derived(`${page.url.pathname}${page.url.search}`);
   let query = $derived(page.url.searchParams.get('q') ?? '');
   let domain = $derived(domainById(activeDomain(page.url.pathname)));
   let domainLink = $derived(activeDomainLink(page.url.pathname));
   let leafLabel = $derived(domainLink ? t(locale, domainLink.labelKey) : t(locale, 'nav.home'));
+
+  let searchInput = $state<HTMLInputElement>();
+
+  function isEditable(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) return false;
+    return target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+  }
+
+  /** Honour the "/" hint shown in the search box: focus it from anywhere outside a text field. */
+  function onWindowKeydown(event: KeyboardEvent) {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || paletteOpen) return;
+    if (isEditable(event.target)) return;
+    event.preventDefault();
+    searchInput?.focus();
+    searchInput?.select();
+  }
 </script>
+
+<svelte:window onkeydown={onWindowKeydown} />
 
 <header
   class="sticky top-0 z-[var(--z-topbar)] border-b border-hull-600/60 bg-hull-950/80 shadow-(--shadow-nav) backdrop-blur-xl"
@@ -43,7 +60,7 @@
     </button>
 
     <nav
-      class="hidden min-w-0 shrink-0 items-center gap-1.5 font-mono text-2xs uppercase tracking-[var(--tracking-label)] md:flex"
+      class="hidden min-w-0 shrink-0 items-center gap-1.5 font-mono text-2xs uppercase tracking-[var(--tracking-label)] lg:flex"
       aria-label={t(locale, 'nav.breadcrumb')}
     >
       <a
@@ -60,7 +77,8 @@
       </span>
       <input
         id="global-search"
-        class="input h-9 pl-9 pr-16"
+        bind:this={searchInput}
+        class="input h-9 pl-9 pr-3 sm:pr-10"
         type="search"
         name="q"
         value={query}
@@ -75,7 +93,7 @@
 
     <button
       type="button"
-      class="hidden shrink-0 items-center gap-1 rounded-md border border-hull-600 bg-hull-900 px-2 py-1.5 font-mono text-2xs text-foam-400 transition-colors duration-[var(--duration-fast)] hover:border-hull-500 hover:text-foam-100 md:flex"
+      class="hidden shrink-0 items-center gap-1 rounded-md border border-hull-600 bg-hull-900 px-2 py-1.5 font-mono text-2xs text-foam-400 transition-colors duration-[var(--duration-fast)] hover:border-hull-500 hover:text-foam-100 lg:flex"
       aria-label={t(locale, 'search.palette.open')}
       title={t(locale, 'search.palette.open')}
       aria-haspopup="dialog"
@@ -89,12 +107,12 @@
     <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
       <a
         href="/admin"
-        class="hidden items-center gap-1.5 rounded-md border border-tide-500/30 bg-tide-500/5 px-2.5 py-1.5 text-xs text-tide-400 transition-colors duration-[var(--duration-fast)] hover:border-tide-500/60 sm:flex"
+        class="hidden items-center gap-1.5 rounded-md border border-tide-500/30 bg-tide-500/5 px-2.5 py-1.5 text-xs text-tide-400 transition-colors duration-[var(--duration-fast)] hover:border-tide-500/60 xl:flex"
       >
         <span class="h-1.5 w-1.5 rounded-full bg-tide-400"></span>
         {t(locale, 'common.verified')}
       </a>
-      <LocaleSwitch languages={languages} current={locale} redirectTo={current} />
+      <LanguageSelector {locale} {languages} />
     </div>
   </div>
 

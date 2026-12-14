@@ -105,7 +105,7 @@
     {:else}
       <span class="chip chip-missing">{t(locale, 'tidemarks.noHero')}</span>
     {/if}
-    <span class="chip">{formatNumber(card.counts.levels)} {t(locale, 'common.levels')}</span>
+    <span class="chip">{formatNumber(card.counts.levels, locale)} {t(locale, 'common.levels')}</span>
     <span class="chip">{card.counts.talents} {t(locale, 'tidemarks.talents')}</span>
   {/snippet}
 
@@ -124,7 +124,7 @@
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
     <p class="mb-2 text-xs text-foam-500">{t(locale, 'tidemarks.equipEffectDesc')}</p>
     {#if card.equipDesc.length}
-      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
         <RangeControl id="equip-tier" label={t(locale, 'tidemarks.equipEffect')} min={0} max={maxTier} bind:value={tier} />
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3 text-sm leading-6 text-foam-200">
           {#if tierValue.text}
@@ -143,7 +143,7 @@
   <section id="levels" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.levels')}</h2>
     {#if card.levels.length}
-      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
         <RangeControl id="tide-level" label={t(locale, 'common.level')} min={1} max={maxLevel} bind:value={level} />
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
           <StatList items={[...baseStats, ...levelPercentStats]} />
@@ -159,10 +159,10 @@
               {#each card.levels as row}
                 <tr>
                   <td>{row.Level}</td>
-                  <td>{formatNumber(row.AttrTypeHp)}</td>
-                  <td>{formatNumber(row.AttrTypeAtt)}</td>
-                  <td>{formatNumber(row.AttrTypeDef)}</td>
-                  <td>{formatNumber(row.AttrTypeHpPerMil)}</td>
+                  <td>{formatNumber(row.AttrTypeHp, locale)}</td>
+                  <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
+                  <td>{formatNumber(row.AttrTypeDef, locale)}</td>
+                  <td>{formatNumber(row.AttrTypeHpPerMil, locale)}</td>
                 </tr>
               {/each}
             </tbody>
@@ -177,7 +177,7 @@
   <section id="breaks" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.breaks')}</h2>
     {#if card.breaks.length}
-      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
         <RangeControl id="tide-break" label={t(locale, 'tidemarks.breakLevel')} min={0} max={maxBreak} bind:value={breakLevel} />
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
           <p class="mb-1 text-xs text-foam-400">{t(locale, 'tidemarks.heroLevelLimit')}: <b class="text-foam-100">{selectedBreak?.HeroLevelUpLimit ?? '—'}</b></p>
