@@ -61,9 +61,9 @@
         <div class="readout"><p class="readout-label">{t(locale, 'common.rarity')}</p><p class="readout-value text-base">{recipe.rareLevel ?? '—'}</p></div>
         <div class="readout"><p class="readout-label">{t(locale, 'recipes.lifeSkill')}</p><p class="readout-value text-base">{lifeSkillTypeLabel(locale, recipe.lifeSkillType)}</p></div>
         <div class="readout"><p class="readout-label">{t(locale, 'recipes.building')}</p><p class="readout-value text-base">{recipe.building ?? '—'}</p></div>
-        <div class="readout"><p class="readout-label">{t(locale, 'recipes.time')}</p><p class="readout-value text-base">{formatNumber(recipe.timeCost)}</p></div>
-        <div class="readout"><p class="readout-label">{t(locale, 'recipes.coin')}</p><p class="readout-value text-base">{formatNumber(recipe.coinCost)}</p></div>
-        <div class="readout"><p class="readout-label">{t(locale, 'recipes.exp')}</p><p class="readout-value text-base">{formatNumber(recipe.exp)}</p></div>
+        <div class="readout"><p class="readout-label">{t(locale, 'recipes.time')}</p><p class="readout-value text-base">{formatNumber(recipe.timeCost, locale)}</p></div>
+        <div class="readout"><p class="readout-label">{t(locale, 'recipes.coin')}</p><p class="readout-value text-base">{formatNumber(recipe.coinCost, locale)}</p></div>
+        <div class="readout"><p class="readout-label">{t(locale, 'recipes.exp')}</p><p class="readout-value text-base">{formatNumber(recipe.exp, locale)}</p></div>
       {:else}
         <div class="readout"><p class="readout-label">{t(locale, 'recipes.category')}</p><p class="readout-value text-base">{recipe.category ?? '—'}</p></div>
         <div class="readout"><p class="readout-label">{t(locale, 'recipes.mode')}</p><p class="readout-value text-base">{recipe.mode ?? '—'}</p></div>

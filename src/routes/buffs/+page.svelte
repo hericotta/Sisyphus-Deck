@@ -36,7 +36,7 @@
 </FilterBar>
 
 {#if data.items.length}
-  <div class="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+  <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
     {#each data.items as buff (buff.id)}
       {@const name = displayName(buff, locale)}
       {@const desc = display(buff.description, locale)}

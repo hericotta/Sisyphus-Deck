@@ -70,7 +70,15 @@ export function sourceLabel(entity: { provenance?: { sourceTable?: string; origi
 }
 
 export function localeTag(locale: Locale): string {
-  return locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US';
+  if (locale === 'vi') return 'vi-VN';
+  if (locale === 'zh') return 'zh-CN';
+  if (locale === 'en') return 'en-US';
+  // Any other registry locale (de, fr, ja, pt-BR, …) is a valid BCP 47 tag on its own.
+  try {
+    return Intl.getCanonicalLocales(locale)[0] ?? 'en-US';
+  } catch {
+    return 'en-US';
+  }
 }
 
 export function formatNumber(

@@ -98,20 +98,20 @@
 <div class="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
   <StatCard
     label={t(locale, 'admin.sourceCounts')}
-    value={formatNumber(data.meta.counts.tableRecords)}
+    value={formatNumber(data.meta.counts.tableRecords, locale)}
     hint={`${data.meta.counts.tables} ${t(locale, 'database.tables')}`}
     icon="database"
     tone="jade"
   />
   <StatCard
     label={t(locale, 'admin.viUsable')}
-    value={formatNumber(vi.usableKeys)}
-    hint={`/ ${formatNumber(vi.usableKeys + vi.missingKeys)}`}
+    value={formatNumber(vi.usableKeys, locale)}
+    hint={`/ ${formatNumber(vi.usableKeys + vi.missingKeys, locale)}`}
     icon="translate"
   />
   <StatCard
     label={t(locale, 'admin.viMissing')}
-    value={formatNumber(vi.missingKeys)}
+    value={formatNumber(vi.missingKeys, locale)}
     hint={`${vi.conflicts} ${t(locale, 'admin.viConflicts')}`}
     icon="alert"
     tone="ember"
@@ -125,7 +125,7 @@
   />
 </div>
 
-<div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
+<div class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
   <div class="space-y-4">
     <section id="admin-source" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.source')}</h2>
@@ -150,24 +150,24 @@
     <section id="admin-localization" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.translation')}</h2>
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.rawKeys')}</p><p class="stat-value">{formatNumber(data.meta.localization.zhRawKeys)}</p></div>
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.viUsable')}</p><p class="stat-value">{formatNumber(vi.usableKeys)}</p></div>
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.crowdinKeys')}</p><p class="stat-value">{formatNumber(sources.crowdin ?? 0)}</p></div>
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.secondaryKeys')}</p><p class="stat-value">{formatNumber(sources.secondary ?? 0)}</p></div>
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.reuseKeys')}</p><p class="stat-value">{formatNumber(sources['reuse-crowdin'] ?? 0)}</p></div>
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.viMissing')}</p><p class="stat-value">{formatNumber(vi.missingKeys)}</p></div>
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.contextKeys')}</p><p class="stat-value">{formatNumber(vi.contextKeys)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.rawKeys')}</p><p class="stat-value">{formatNumber(data.meta.localization.zhRawKeys, locale)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.viUsable')}</p><p class="stat-value">{formatNumber(vi.usableKeys, locale)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.crowdinKeys')}</p><p class="stat-value">{formatNumber(sources.crowdin ?? 0, locale)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.secondaryKeys')}</p><p class="stat-value">{formatNumber(sources.secondary ?? 0, locale)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.reuseKeys')}</p><p class="stat-value">{formatNumber(sources['reuse-crowdin'] ?? 0, locale)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.viMissing')}</p><p class="stat-value">{formatNumber(vi.missingKeys, locale)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.contextKeys')}</p><p class="stat-value">{formatNumber(vi.contextKeys, locale)}</p></div>
         <div class="stat"><p class="stat-label">{t(locale, 'admin.viConflicts')}</p><p class="stat-value">{vi.conflicts}</p></div>
         <div class="stat"><p class="stat-label">{t(locale, 'admin.whitespaceKeys')}</p><p class="stat-value">{data.meta.localization.zhWhitespaceKeys}</p></div>
         <div class="stat"><p class="stat-label">sourceMismatches</p><p class="stat-value">{vi.sourceMismatches}</p></div>
-        <div class="stat"><p class="stat-label">targetEqualsSource</p><p class="stat-value">{formatNumber(vi.targetEqualsSource)}</p></div>
-        <div class="stat"><p class="stat-label">{t(locale, 'admin.itemDirect')}</p><p class="stat-value">{formatNumber(vi.directItemTranslations ?? 0)}</p></div>
+        <div class="stat"><p class="stat-label">targetEqualsSource</p><p class="stat-value">{formatNumber(vi.targetEqualsSource, locale)}</p></div>
+        <div class="stat"><p class="stat-label">{t(locale, 'admin.itemDirect')}</p><p class="stat-value">{formatNumber(vi.directItemTranslations ?? 0, locale)}</p></div>
       </div>
       <div class="mt-3">
         <div class="mb-1 flex items-center justify-between text-[10px] text-ink-500"><span>{t(locale, 'home.viCoverage')}</span><span>{((vi.usableKeys / Math.max(vi.usableKeys + vi.missingKeys, 1)) * 100).toFixed(1)}%</span></div>
         <div class="h-2 overflow-hidden rounded-full bg-ink-800"><div class="h-full rounded-full bg-jade-500" style={`width:${Math.min(100, (vi.usableKeys / Math.max(vi.usableKeys + vi.missingKeys, 1)) * 100)}%`}></div></div>
       </div>
-      <p class="mt-2 text-[10px] text-ink-500">{t(locale, 'admin.localeStatus')}: VI {formatNumber(vi.usableKeys)} · ZH {formatNumber(data.meta.localization.zhRawKeys)} · EN {formatNumber(enKeys)}</p>
+      <p class="mt-2 text-[10px] text-ink-500">{t(locale, 'admin.localeStatus')}: VI {formatNumber(vi.usableKeys, locale)} · ZH {formatNumber(data.meta.localization.zhRawKeys, locale)} · EN {formatNumber(enKeys, locale)}</p>
       <p class="mt-2 rounded border border-ink-700 bg-ink-850/60 p-2 text-[10px] leading-5 text-ink-400">{t(locale, 'admin.translationPriorityText')}</p>
     </section>
 
@@ -180,7 +180,7 @@
             {#each data.meta.modules as module}
               <tr>
                 <td>{t(locale, `module.${module.key}` as any)}</td>
-                <td class="tabular-nums">{formatNumber(module.count)}</td>
+                <td class="tabular-nums">{formatNumber(module.count, locale)}</td>
                 <td><a href={module.href} class="link text-[11px]">{t(locale, 'common.viewAll')} →</a></td>
               </tr>
             {/each}
@@ -248,7 +248,7 @@
       {:else if form?.inspect}
         <div class="mt-3 space-y-2 rounded border border-jade-500/30 bg-jade-500/5 p-2.5 text-[11px] text-ink-300">
           <div class="grid grid-cols-2 gap-x-3 gap-y-1">
-            <span>{t(locale, 'admin.rows')}: <b class="text-ink-100">{formatNumber(form.inspect.rows)}</b></span>
+            <span>{t(locale, 'admin.rows')}: <b class="text-ink-100">{formatNumber(form.inspect.rows, locale)}</b></span>
             <span>{t(locale, 'admin.fields')}: <b class="text-ink-100">{form.inspect.fields.length}</b></span>
             <span>{t(locale, 'admin.duplicateIdsFound')}: <b class="text-ember-300">{form.inspect.duplicateIds}</b></span>
             <span>{t(locale, 'admin.invalidRows')}: <b class="text-ember-300">{form.inspect.invalidRows}</b></span>
@@ -320,9 +320,9 @@
       {:else if form?.zip}
         <div class="mt-3 space-y-2 rounded border border-jade-500/30 bg-jade-500/5 p-2.5 text-[11px] text-ink-300">
           <div class="grid grid-cols-2 gap-x-3 gap-y-1">
-            <span>{t(locale, 'admin.zipEntries')}: <b class="text-ink-100">{formatNumber(form.zip.entries)}</b></span>
-            <span>{t(locale, 'admin.zipJsonFiles')}: <b class="text-ink-100">{formatNumber(form.zip.jsonEntries)}</b></span>
-            <span>{t(locale, 'admin.zipInspected')}: <b class="text-ink-100">{formatNumber(form.zip.inspected)}</b></span>
+            <span>{t(locale, 'admin.zipEntries')}: <b class="text-ink-100">{formatNumber(form.zip.entries, locale)}</b></span>
+            <span>{t(locale, 'admin.zipJsonFiles')}: <b class="text-ink-100">{formatNumber(form.zip.jsonEntries, locale)}</b></span>
+            <span>{t(locale, 'admin.zipInspected')}: <b class="text-ink-100">{formatNumber(form.zip.inspected, locale)}</b></span>
             <span>{t(locale, 'admin.zipTotalUncompressed')}: <b class="text-ink-100">{formatBytes(form.zip.totalUncompressed)}</b></span>
           </div>
           <p class="text-[10px] text-ink-500">{formatBytes(form.zip.bytes)} ZIP · {t(locale, 'admin.noWrites')}</p>
@@ -370,7 +370,7 @@
 
           {#each form.zip.files as file}
             <details class="rounded border border-ink-700 bg-ink-850/50 p-2">
-              <summary class="cursor-pointer break-all font-mono text-[10px] text-ink-200">{file.name} <span class="text-ink-500">· {formatNumber(file.analysis.rows)} {t(locale, 'admin.rows').toLowerCase()} · {formatBytes(file.bytes)}</span></summary>
+              <summary class="cursor-pointer break-all font-mono text-[10px] text-ink-200">{file.name} <span class="text-ink-500">· {formatNumber(file.analysis.rows, locale)} {t(locale, 'admin.rows').toLowerCase()} · {formatBytes(file.bytes)}</span></summary>
               <div class="mt-2 space-y-1.5">
                 <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px]">
                   <span>{t(locale, 'admin.fields')}: <b class="text-ink-100">{file.analysis.fields.length}</b></span>

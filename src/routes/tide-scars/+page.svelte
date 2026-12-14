@@ -81,7 +81,7 @@
         secondaryLabel={secondary?.text ?? ''}
         lang={secondary?.lang}
         meta={[
-          { label: `${formatNumber(card.counts.levels)} ${t(locale, 'common.levels')}` },
+          { label: `${formatNumber(card.counts.levels, locale)} ${t(locale, 'common.levels')}` },
           { label: `${card.counts.breaks} ${t(locale, 'tidemarks.breaks')}`, tone: 'gold' },
           { label: `${card.counts.talents} ${t(locale, 'tidemarks.talents')}` }
         ]}

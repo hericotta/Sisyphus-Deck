@@ -60,8 +60,8 @@
 
 <div class="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
   <StatCard label={t(locale, 'database.tables')} value={data.totalTables} icon="database" tone="jade" />
-  <StatCard label={t(locale, 'common.records')} value={formatNumber(data.totalRecords)} icon="list" />
-  <StatCard label={t(locale, 'database.fields')} value={formatNumber(data.totalFields)} icon="table" tone="gold" />
+  <StatCard label={t(locale, 'common.records')} value={formatNumber(data.totalRecords, locale)} icon="list" />
+  <StatCard label={t(locale, 'database.fields')} value={formatNumber(data.totalFields, locale)} icon="table" tone="gold" />
   <StatCard label={`${t(locale, 'database.empty')} / ${t(locale, 'database.duplicateIds')}`} value={`${data.emptyCount} / ${data.duplicateTables}`} icon="alert" tone="ember" />
 </div>
 
@@ -97,7 +97,7 @@
   {:else if column.key === 'file'}
     <span class="font-mono text-2xs text-foam-400">{table.file}</span>
   {:else if column.key === 'records'}
-    <span class="tabular-nums">{formatNumber(table.records)}</span>
+    <span class="tabular-nums">{formatNumber(table.records, locale)}</span>
   {:else if column.key === 'fields'}
     <span class="tabular-nums">{table.fields}</span>
   {:else if column.key === 'duplicates'}
@@ -116,7 +116,7 @@
       <span class="chip chip-gold shrink-0">{familyLabel(table.name)}</span>
     </div>
     <div class="mt-1 flex flex-wrap items-center gap-1.5 text-2xs text-foam-500">
-      <span>{formatNumber(table.records)} {t(locale, 'database.records')}</span>
+      <span>{formatNumber(table.records, locale)} {t(locale, 'database.records')}</span>
       <span aria-hidden="true">·</span>
       <span>{table.fields} {t(locale, 'database.fields')}</span>
       <span aria-hidden="true">·</span>

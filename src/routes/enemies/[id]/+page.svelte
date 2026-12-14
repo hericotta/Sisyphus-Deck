@@ -81,10 +81,10 @@
           <div class="readout"><dt class="readout-label">{t(locale, 'enemies.occupation')}</dt><dd class="readout-value text-base">{enemy.unit.occupation ?? '—'}</dd></div>
           <div class="readout"><dt class="readout-label">{t(locale, 'enemies.position')}</dt><dd class="readout-value text-base">{enemy.unit.position ?? '—'}</dd></div>
           <div class="readout"><dt class="readout-label">{t(locale, 'enemies.rank')}</dt><dd class="readout-value text-base">{enemy.unit.rank ?? '—'}</dd></div>
-          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.searchRadius')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.searchRadius)}</dd></div>
-          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.moveSpeed')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.moveSpeed)}</dd></div>
-          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.physResist')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.physResist)}</dd></div>
-          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.magicResist')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.magicResist)}</dd></div>
+          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.searchRadius')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.searchRadius, locale)}</dd></div>
+          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.moveSpeed')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.moveSpeed, locale)}</dd></div>
+          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.physResist')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.physResist, locale)}</dd></div>
+          <div class="readout"><dt class="readout-label">{t(locale, 'enemies.magicResist')}</dt><dd class="readout-value text-base">{formatNumber(enemy.unit.magicResist, locale)}</dd></div>
         </dl>
       </div>
     {:else}
@@ -154,7 +154,7 @@
     <h2 class="section-title mb-2">{t(locale, 'enemies.growth')}</h2>
     <p class="mb-2 text-xs text-foam-500">{t(locale, 'enemies.growthDesc')}</p>
     {#if enemy.growth.length}
-      <div class="grid gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
         <RangeControl
           id="enemy-growth"
           label={t(locale, 'common.level')}
@@ -177,9 +177,9 @@
     {#if maxLevel}
       <div class="mb-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div class="readout"><p class="readout-label">Max Lv</p><p class="readout-value text-base">{maxLevel.Level}</p></div>
-        <div class="readout"><p class="readout-label">AttrHp</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeHp)}</p></div>
-        <div class="readout"><p class="readout-label">AttrAtt</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeAtt)}</p></div>
-        <div class="readout"><p class="readout-label">AttrDef</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeDef)}</p></div>
+        <div class="readout"><p class="readout-label">AttrHp</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeHp, locale)}</p></div>
+        <div class="readout"><p class="readout-label">AttrAtt</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeAtt, locale)}</p></div>
+        <div class="readout"><p class="readout-label">AttrDef</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeDef, locale)}</p></div>
       </div>
       <details class="rounded-md border border-hull-600/60 bg-hull-950/40">
         <summary class="px-3 py-2 text-xs text-foam-300">{enemy.levels.length} levels</summary>
@@ -191,8 +191,8 @@
               {#each enemy.levels as level}
                 <tr>
                   <td>{level.Level}</td><td class="font-mono text-2xs text-foam-500">{level.ID}</td>
-                  <td>{formatNumber(level.AttrTypeHp)}</td><td>{formatNumber(level.AttrTypeAtt)}</td><td>{formatNumber(level.AttrTypeDef)}</td>
-                  <td>{formatNumber(level.DropCoin)}</td><td>{formatNumber(level.DropGoods1)}</td>
+                  <td>{formatNumber(level.AttrTypeHp, locale)}</td><td>{formatNumber(level.AttrTypeAtt, locale)}</td><td>{formatNumber(level.AttrTypeDef, locale)}</td>
+                  <td>{formatNumber(level.DropCoin, locale)}</td><td>{formatNumber(level.DropGoods1, locale)}</td>
                 </tr>
               {/each}
             </tbody>
@@ -204,7 +204,7 @@
     {/if}
   </section>
 
-  <div class="grid gap-4 xl:grid-cols-2">
+  <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
     <section id="stages" class="detail-section">
       <h2 class="section-title mb-2">{t(locale, 'enemies.stages')}</h2>
       {#if enemy.stages.length}

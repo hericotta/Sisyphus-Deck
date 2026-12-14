@@ -46,16 +46,16 @@
   };
 
   let gauges = $derived([
-    { label: t(locale, 'home.tables'), value: formatNumber(meta.counts.tables), hint: t(locale, 'home.jsonArrays'), percent: 100, tone: 'bg-tide-500' },
-    { label: t(locale, 'home.records'), value: formatNumber(meta.counts.tableRecords), hint: tf(locale, 'home.tablesHint', { count: meta.counts.tables }), percent: 100, tone: 'bg-sonar-500' },
+    { label: t(locale, 'home.tables'), value: formatNumber(meta.counts.tables, locale), hint: t(locale, 'home.jsonArrays'), percent: 100, tone: 'bg-tide-500' },
+    { label: t(locale, 'home.records'), value: formatNumber(meta.counts.tableRecords, locale), hint: tf(locale, 'home.tablesHint', { count: meta.counts.tables }), percent: 100, tone: 'bg-sonar-500' },
     { label: t(locale, 'home.languages'), value: String(languages.length), hint: languages.map((item) => item.short).join(' · '), percent: 100, tone: 'bg-brass-500' },
-    { label: t(locale, 'home.viCoverage'), value: `${coverage}%`, hint: `${formatNumber(vi.usableKeys)} / ${formatNumber(vi.usableKeys + vi.missingKeys)} ${t(locale, 'home.keys')}`, percent: Number(coverage), tone: 'bg-tide-500' },
+    { label: t(locale, 'home.viCoverage'), value: `${coverage}%`, hint: `${formatNumber(vi.usableKeys, locale)} / ${formatNumber(vi.usableKeys + vi.missingKeys, locale)} ${t(locale, 'home.keys')}`, percent: Number(coverage), tone: 'bg-tide-500' },
     { label: t(locale, 'home.verifiedMedia'), value: '0 / 428', hint: t(locale, 'home.slotsRegistered'), percent: 0, tone: 'bg-crimson-500' }
   ]);
 
   let notes = $derived([
-    { tone: 'warn', text: tf(locale, 'home.noteMissingVi', { count: formatNumber(vi.missingKeys) }) },
-    { tone: 'warn', text: tf(locale, 'home.noteConflicts', { conflicts: vi.conflicts, context: formatNumber(vi.contextKeys) }) },
+    { tone: 'warn', text: tf(locale, 'home.noteMissingVi', { count: formatNumber(vi.missingKeys, locale) }) },
+    { tone: 'warn', text: tf(locale, 'home.noteConflicts', { conflicts: vi.conflicts, context: formatNumber(vi.contextKeys, locale) }) },
     { tone: 'warn', text: t(locale, 'home.noteFallback') },
     { tone: 'info', text: t(locale, 'home.noteItemIds') },
     { tone: 'info', text: t(locale, 'home.noteMedia') }
@@ -179,7 +179,7 @@
           {tf(locale, 'home.modulesCount', { count: menuDomains.length })}
         </span>
       </div>
-      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
+      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 2xl:grid-cols-5">
         {#each menuDomains as domain (domain.id)}
           <a href={domain.href} class="menu-tile group">
             <span class="flex items-start justify-between gap-2">
@@ -199,14 +199,14 @@
               <span class="block font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-500">
                 {t(locale, domain.microKey)}
               </span>
-              <span class="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span class="font-display text-sm text-foam-100">{t(locale, menuTitle[domain.id])}</span>
-                <span class="font-mono text-base tabular-nums text-brass-300">{formatNumber(menuCounts[domain.id])}</span>
+              <span class="mt-0.5 block font-display text-sm text-foam-100">{t(locale, menuTitle[domain.id])}</span>
+              <span class="mt-0.5 flex flex-wrap items-baseline gap-x-1.5">
+                <span class="font-mono text-base tabular-nums text-brass-300">{formatNumber(menuCounts[domain.id], locale)}</span>
                 <span class="text-2xs uppercase tracking-wider text-foam-500">
                   {domain.id === 'codex' ? t(locale, 'database.tables') : t(locale, 'common.records')}
                 </span>
               </span>
-              <span class="mt-1 line-clamp-2 block text-xs leading-5 text-foam-400">{t(locale, menuDesc[domain.id])}</span>
+              <span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{t(locale, menuDesc[domain.id])}</span>
             </span>
           </a>
         {/each}
@@ -294,7 +294,7 @@
         </a>
       </div>
       {#if data.story.length}
-        <ul class="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+        <ul class="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
           {#each data.story as entry (entry.path)}
             {@const title = display(entry.titleValue, locale)}
             {@const excerpt = excerptOf(entry)}
@@ -311,7 +311,7 @@
                   {title.text ?? entry.title}
                 </span>
                 {#if excerpt}
-                  <span class="mt-1 line-clamp-2 block text-xs leading-5 text-foam-400">{excerpt}</span>
+                  <span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{excerpt}</span>
                 {/if}
                 {#if title.fallback}
                   <span class="chip chip-missing mt-2 self-start px-1 py-0 text-[9px]">{t(locale, 'common.original')}</span>

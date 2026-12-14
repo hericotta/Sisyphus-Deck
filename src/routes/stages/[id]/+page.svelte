@@ -57,10 +57,10 @@
       <div class="readout"><p class="readout-label">{t(locale, 'stage.type')}</p><p class="readout-value text-base">{stage.stageType ?? '—'}</p></div>
       <div class="readout"><p class="readout-label">{t(locale, 'stage.hard')}</p><p class="readout-value text-base">{stage.stageHard ?? '—'}</p></div>
       <div class="readout"><p class="readout-label">{t(locale, 'stage.level')}</p><p class="readout-value text-base">{stage.commentLevel ?? '—'}</p></div>
-      <div class="readout"><p class="readout-label">{t(locale, 'stage.time')}</p><p class="readout-value text-base">{formatNumber(stage.maxTime)}</p></div>
+      <div class="readout"><p class="readout-label">{t(locale, 'stage.time')}</p><p class="readout-value text-base">{formatNumber(stage.maxTime, locale)}</p></div>
       <div class="readout"><p class="readout-label">{t(locale, 'stage.consume')}</p><p class="readout-value text-base">{stage.consumeType ?? '—'} × {stage.consumeAmount ?? '—'}</p></div>
-      <div class="readout"><p class="readout-label">DropCoin</p><p class="readout-value text-base">{formatNumber(stage.dropCoin)}</p></div>
-      <div class="readout"><p class="readout-label">PlayerEXP</p><p class="readout-value text-base">{formatNumber(stage.playerExp)}</p></div>
+      <div class="readout"><p class="readout-label">DropCoin</p><p class="readout-value text-base">{formatNumber(stage.dropCoin, locale)}</p></div>
+      <div class="readout"><p class="readout-label">PlayerEXP</p><p class="readout-value text-base">{formatNumber(stage.playerExp, locale)}</p></div>
       <div class="readout"><p class="readout-label">RebornTime</p><p class="readout-value text-base">{stage.rebornTime ?? '—'}</p></div>
     </div>
   </section>
@@ -68,7 +68,7 @@
   <section id="monsters" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'stage.monsters')}</h2>
     {#if stage.monsters.length}
-      <div class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {#each stage.monsters as preview}
           {#if preview.resolved}
             {@const enemyName = display(preview.name, locale)}
@@ -103,7 +103,7 @@
   <section id="drops" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'stage.drops')}</h2>
     {#if stage.drops.length}
-      <div class="grid gap-2 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each stage.drops as drop}
           {#if drop.resolved}
             <a href={drop.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">

@@ -30,6 +30,13 @@
     children: Snippet;
     className?: string;
   } = $props();
+
+  // A closed <details> hides its content even when styled `display: contents`, so the
+  // old markup left the filter fields invisible on desktop. Toggle with state instead:
+  // fields are always shown from md up, and behind a disclosure button below md.
+  let expanded = $state(false);
+  const uid = $props.id();
+  const panelId = `filters-${uid}`;
 </script>
 
 <form method="GET" {action} class="filter-console {className}">
@@ -43,23 +50,27 @@
   {/if}
 
   {#if collapsible}
-    <details class="w-full md:contents">
-      <summary
-        class="flex cursor-pointer items-center gap-1.5 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-400 md:hidden"
-      >
-        <Icon name="filter" size={12} />
-        {summaryLabel || t(locale, 'common.filter')}
-      </summary>
-      <div class="mt-2 space-y-2 md:contents md:space-y-0">
-        {@render children()}
-      </div>
-    </details>
+    <button
+      type="button"
+      class="flex w-full items-center gap-1.5 py-1 font-mono text-2xs uppercase tracking-[var(--tracking-label)] text-foam-400 md:hidden"
+      aria-expanded={expanded}
+      aria-controls={panelId}
+      onclick={() => (expanded = !expanded)}
+    >
+      <Icon name="filter" size={12} />
+      {summaryLabel || t(locale, 'common.filter')}
+      {#if activeCount}<span class="chip chip-gold font-mono text-[9px]">{activeCount}</span>{/if}
+      <Icon name="chevron-down" size={12} className="ml-auto transition-transform {expanded ? 'rotate-180' : ''}" />
+    </button>
+    <div id={panelId} class="w-full space-y-2 md:contents md:space-y-0 {expanded ? 'block' : 'hidden'}">
+      {@render children()}
+    </div>
   {:else}
     {@render children()}
   {/if}
 
   {#if submitLabel || resetLabel}
-    <div class="ml-auto flex items-center gap-1.5">
+    <div class="ml-auto items-center gap-1.5 {collapsible && !expanded ? 'hidden md:flex' : 'flex'}">
       {#if submitLabel}
         <button class="btn btn-primary h-9" type="submit">{submitLabel}</button>
       {/if}

@@ -93,9 +93,9 @@
   aria-modal={mobileOpen ? 'true' : undefined}
   aria-label={t(locale, 'site.title')}
   onkeydown={trapFocus}
-  class="fixed inset-y-0 left-0 z-[var(--z-drawer)] flex w-[min(88vw,320px)] flex-col border-r border-hull-600/60 bg-hull-850/95 backdrop-blur transition-[width,transform,visibility] duration-[var(--duration-base)] lg:sticky lg:top-0 lg:z-[var(--z-rail)] lg:h-dvh lg:translate-x-0 lg:visible {mobileOpen
-    ? 'visible translate-x-0'
-    : 'invisible -translate-x-full'} {collapsed ? 'lg:w-[var(--rail-collapsed)]' : 'lg:w-[var(--rail-width)]'}"
+  class="fixed inset-y-0 left-0 z-[var(--z-drawer)] flex w-[min(88vw,320px)] flex-col border-r border-hull-600/60 bg-hull-850/95 backdrop-blur duration-[var(--duration-base)] lg:sticky lg:top-0 lg:z-[var(--z-rail)] lg:h-dvh lg:translate-x-0 lg:visible {mobileOpen
+    ? 'visible translate-x-0 transition-[width,transform]'
+    : 'invisible -translate-x-full transition-[width,transform,visibility]'} {collapsed ? 'lg:w-[var(--rail-collapsed)]' : 'lg:w-[var(--rail-width)]'}"
 >
   <div class="flex h-[var(--topbar-height)] items-center gap-3 border-b border-hull-600/50 px-4 sm:h-[var(--topbar-height-lg)]">
     <a href="/" class="flex min-w-0 items-center gap-3" aria-label={t(locale, 'home.title')}>
@@ -194,7 +194,7 @@
     <div class="rounded-md border border-hull-600/60 bg-hull-800/60 p-2.5 {collapsed ? 'lg:hidden' : ''}">
       <div class="flex items-center gap-2 text-xs text-foam-300">
         <span class="h-1.5 w-1.5 rounded-full bg-tide-400"></span>
-        <span>{formatNumber(tableCount)} {t(locale, 'database.tables')} · {formatNumber(recordCount)} {t(locale, 'database.records')}</span>
+        <span>{formatNumber(tableCount, locale)} {t(locale, 'database.tables')} · {formatNumber(recordCount, locale)} {t(locale, 'database.records')}</span>
       </div>
       <div class="mt-1.5 flex items-center gap-2 text-2xs text-foam-500">
         <Icon name="lock" size={11} />

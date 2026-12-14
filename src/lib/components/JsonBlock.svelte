@@ -29,7 +29,7 @@
     <Icon name="chevron-right" size={13} className="transition-transform group-open:rotate-90" />
     <span>{label || t(locale, 'common.rawData')}</span>
     <span class="ml-auto font-mono text-2xs text-foam-500">
-      {formatNumber(text.length)}
+      {formatNumber(text.length, locale)}
       {t(locale, 'common.chars')}
     </span>
   </summary>

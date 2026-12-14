@@ -327,7 +327,7 @@
                         <span class="mt-0.5 block truncate text-[10px] text-ink-500">{localizeSearchSubtitle(locale, item.subtitle)}</span>
                       {/if}
                       {#if item.text}
-                        <span class="mt-0.5 line-clamp-1 block text-[10px] leading-4 text-ink-500">{localizeEnumTokens(locale, item.text)}</span>
+                        <span class="mt-0.5 line-clamp-1 text-[10px] leading-4 text-ink-500">{localizeEnumTokens(locale, item.text)}</span>
                       {/if}
                     </span>
                     <Icon name="arrow-right" size={12} className="shrink-0 text-ink-600" />
