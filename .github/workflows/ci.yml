@@ -48,7 +48,6 @@ jobs:
       - name: Self-contained Node tests
         run: |
           node --test \
-            tests/admin-auth.test.mjs \
             tests/crowdin-agent-workflow.test.mjs \
             tests/crowdin-autonomous-pipeline.test.mjs \
             tests/crowdin-translations.test.mjs \
@@ -57,11 +56,9 @@ jobs:
             tests/dev-comments.test.mjs \
             tests/entity-display.test.mjs \
             tests/hashes.test.mjs \
-            tests/import-analysis.test.mjs \
             tests/language-registry.test.mjs \
             tests/localization-intelligence.test.mjs \
-            tests/pagination.test.mjs \
-            tests/rust-operations.test.mjs
+            tests/pagination.test.mjs
 
       - name: Production build
         run: npm run build

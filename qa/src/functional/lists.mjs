@@ -396,42 +396,6 @@ export const listTests = [
     }
   },
   {
-    id: 'DB-001',
-    name: 'Database index opens a table, filters rows and exposes the raw JSON endpoint',
-    suite: 'modules',
-    tags: ['regression'],
-    severity: 'P1',
-    preconditions: 'The tables index contains non-empty tables.',
-    steps: [
-      'Open /database and assert the table list.',
-      'Open the first table and assert rows and a JSON link.',
-      'Filter by a value from the first row and assert matching rows remain.'
-    ],
-    expected: 'The database browser renders tables, filters rows and links to the read-only JSON endpoint.',
-    async run(ctx) {
-      await ctx.goto('/database');
-      const tableLinks = ctx.page.locator('main a[href^="/database/"]');
-      const tableCount = await tableLinks.count();
-      assertAtLeast(tableCount, 100, `Database index rendered only ${tableCount} table links`);
-      const href = await tableLinks.first().getAttribute('href');
-      await tableLinks.first().click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
-      const heading = await mainHeading(ctx.page);
-      assert(heading.length > 0, 'Database table H1 is empty');
-      assertAtLeast(await tableRows(ctx.page).count(), 1, 'Database table rendered no rows');
-      const jsonHref = await ctx.page.locator(`main a[href^="/api/raw/"]`).first().getAttribute('href');
-      assertIncludes(jsonHref, '/api/raw/', 'Raw JSON link is missing from the table page');
-      const firstCell = (await ctx.page.locator('main table.data-table tbody tr').first().locator('td').nth(1).innerText()).trim();
-      const filterValue = firstCell.slice(0, 12);
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      await form.locator('input[name="q"]').fill(filterValue);
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('q'), filterValue, 'Database row filter missing from URL');
-      assertAtLeast(await tableRows(ctx.page).count(), 1, `Database filter "${filterValue}" returned no rows`);
-      ctx.setActual(`Table ${href} rendered rows, JSON ${jsonHref}, and filter "${filterValue}" returned rows.`);
-    }
-  },
-  {
     id: 'DROP-001',
     name: 'Drops state filter renders a stable result state',
     suite: 'modules',

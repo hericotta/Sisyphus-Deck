@@ -75,18 +75,6 @@ The production build must exist:
 npm run build
 ```
 
-Admin authentication must be configured:
-
-```sh
-node scripts/setup-local-admin-auth.mjs
-```
-
-This writes a scrypt password verifier and a 32-byte session secret to `.env`
-(mode 600). The generated one-time password is written to
-`.runtime/admin-password.txt` (mode 600, gitignored). Save it in a password
-manager and delete the file when no longer needed. The password is never printed
-by the setup script.
-
 ### Start and stop
 
 Combined start:
@@ -115,9 +103,7 @@ scripts/zeroera-local-hosting.sh health
 node scripts/check-public-access.mjs
 ```
 
-The second command checks HTTPS, public routes, a static asset, the admin
-redirect, an unauthenticated admin action, and (when the password file exists)
-a Secure/HttpOnly admin session. It never prints the password or cookie.
+The second command checks HTTPS, public routes and a static asset.
 
 Stop everything:
 
@@ -225,9 +211,7 @@ The hosting script sets:
 | `BODY_SIZE_LIMIT` | `8M` |
 | `SHUTDOWN_TIMEOUT` | `30` seconds |
 
-`ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` are loaded from `.env` by
-`node --env-file`. The script refuses to start if they are missing, invalid, or
-the secret is shorter than 32 bytes.
+An optional `.env` is loaded with `node --env-file` when it exists.
 
 ### Domain and stable hostname
 
@@ -264,31 +248,12 @@ behave correctly. Do not invent a domain or claim it is configured.
   to the network.
 - `PROTOCOL_HEADER` and `HOST_HEADER` let adapter-node derive the public HTTPS
   origin from Cloudflare's forwarded headers.
-- Verified through the tunnel: `/admin` redirects to the HTTPS login URL and
-  the admin session cookie is `Secure`, `HttpOnly`, and `SameSite=Strict`.
 
-### Authentication and admin protection
+### Exposed routes
 
-- `/admin` requires a valid signed session when auth is configured.
-- Admin JSON/ZIP inspection actions reject unauthenticated requests.
-- The raw-table API is intentionally public and read-only.
-- `.env` must remain mode 600 and must never be committed.
-- The tunnel exposes the same routes as localhost. Do not add an unauthenticated
-  admin mutation endpoint.
-
-To rotate the admin password later, generate a new verifier locally without
-committing or logging the password:
-
-```sh
-read -s ADMIN_PASSWORD
-export ADMIN_PASSWORD
-npm run admin:hash
-unset ADMIN_PASSWORD
-```
-
-Replace `ADMIN_PASSWORD_HASH` in `.env`, restart the app, and keep
-`ADMIN_SESSION_SECRET` strong. Rotating the session secret invalidates existing
-sessions.
+- The tunnel exposes the same read-only routes as localhost. There is no admin
+  console or write endpoint.
+- `.env`, if used, must remain mode 600 and must never be committed.
 
 ### Android / Termux reliability
 
@@ -322,7 +287,6 @@ sessions.
 | Quick URL stopped resolving | Read the current URL from `.runtime/public-url`; DNS can lag after a hostname change. Do not reuse the old URL. |
 | Stale PIDs after a Termux restart | `down` then `up` |
 | Port 3000 occupied | Find the listener; do not kill unrelated processes; change `ZEROERA_APP_PORT` if appropriate |
-| Admin login unavailable | Verify `.env`, run `node scripts/setup-local-admin-auth.mjs`, restart |
 | Phone rebooted | Open Termux, run `up`, then optionally re-check the URL |
 | Repeated tunnel restarts | Check mobile-network stability and `.runtime/tunnel-supervisor.log`; a named tunnel with a domain is more stable than a Quick Tunnel. |
 
@@ -339,10 +303,7 @@ sessions.
 - Quick Tunnel URLs are public to anyone who knows them. Treat them as public
   wiki addresses, not private links.
 - No Cloudflare Access policy or WAF rule is available without an account.
-- Login throttling exists in the app, but there is no custom edge rate limit on
-  the Quick Tunnel.
-- The admin password file is a one-time bootstrap secret. Move the password to a
-  password manager and remove the file.
+- There is no custom edge rate limit on the Quick Tunnel.
 - Do not put tunnel tokens, cookies, or `.env` values in shell history, logs, or
   frontend JavaScript.
 - A provider-generated hostname is not a long-term production identity. Use a

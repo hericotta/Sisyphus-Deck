@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import { formatTimestamp } from '#lib/format';
-  import { activeDomain, domains, type DomainId } from '#lib/domain';
+  import { activeDomain, navDomains, type DomainId } from '#lib/domain';
   import Icon from './Icon.svelte';
 
   let {
@@ -24,8 +24,7 @@
   const updatedLabel = $derived(formatTimestamp(dataUpdatedAt, locale));
 
   let active = $derived(activeDomain(page.url.pathname));
-  let primaryDomains = $derived(domains.filter((domain) => domain.id !== 'dock'));
-  let dock = $derived(domains.find((domain) => domain.id === 'dock') ?? domains[0]);
+  let primaryDomains = navDomains;
   let openGroups = $state<Record<string, boolean>>({});
 
   const isActive = (href: string) => (href === '/' ? page.url.pathname === '/' : page.url.pathname === href || page.url.pathname.startsWith(`${href}/`));
@@ -194,21 +193,6 @@
       </p>
     {/if}
 
-    <div class="space-y-0.5">
-      {#each dock.links as link}
-        <a
-          href={link.href}
-          onclick={onclose}
-          class="rail-link"
-          aria-current={isActive(link.href) ? 'page' : undefined}
-          aria-label={t(locale, link.labelKey)}
-          title={collapsed ? t(locale, link.labelKey) : undefined}
-        >
-          <Icon name={link.icon} size={17} />
-          <span class="truncate {collapsed ? 'lg:hidden' : ''}">{t(locale, link.labelKey)}</span>
-        </a>
-      {/each}
-    </div>
 
     <button
       class="hidden w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs text-foam-400 hover:bg-hull-800 hover:text-foam-100 lg:flex {collapsed

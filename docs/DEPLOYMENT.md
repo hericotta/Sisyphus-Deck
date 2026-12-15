@@ -8,8 +8,8 @@ required for the current read-only wiki.
 
 - **Live website:** yes. Each request is server-rendered from the current
   normalized data, so visitors always see the deployed version.
-- **Instant content editing:** not implemented. `/admin` is read-only; there is
-  no database, write API, CMS editor, or WebSocket/SSE feed. Updating content
+- **Instant content editing:** not implemented. There is no admin console,
+  database, write API, CMS editor, or WebSocket/SSE feed. Updating content
   currently means rebuilding the data and redeploying the Node process.
 - **Multi-user real-time CMS:** would require a persistent database, write
   endpoints, authorization, audit log, rollback, and a live-update channel. That
@@ -20,13 +20,8 @@ required for the current read-only wiki.
 | Variable | Required | Purpose |
 |---|---|---|
 | `ORIGIN` | adapter-node production: yes; Netlify: no | Public URL, e.g. `https://wiki.example.com`. Keeps SvelteKit CSRF/origin checks correct. |
-| `BODY_SIZE_LIMIT` | adapter-node, for JSON/ZIP dry-runs | `8M` covers the admin dry-run limits. adapter-node defaults to 512K. Netlify uses its own function payload limit. |
 | `PORT` | adapter-node only | Node listen port. |
 | `HOST` | adapter-node only | Listen address inside a container/VPS. |
-| `ADMIN_PASSWORD_HASH` | Recommended in public | Enables admin authentication. See `docs/ADMIN_AUTH.md`. |
-| `ADMIN_SESSION_SECRET` | Recommended in public | At least 32 random bytes; signs admin sessions. |
-| `ADDRESS_HEADER` | adapter-node behind a proxy | Set to `X-Forwarded-For` so login throttling sees the real client IP. |
-| `XFF_DEPTH` | adapter-node behind one proxy | Set to `1` when using `ADDRESS_HEADER`. |
 | `DATA_DIR` | Optional | Alternative path to the normalized JSON directory. |
 | `NODE_VERSION` | Netlify/Render | Pin the runtime, e.g. `24`. |
 
@@ -50,8 +45,6 @@ other branches get preview URLs.
 - Custom domain: Vercel dashboard → Project → Settings → Domains → add the
   domain, then create the DNS record it shows (CNAME `cname.vercel-dns.com`
   for a subdomain, or the A record for an apex domain). HTTPS is automatic.
-- Admin (optional): add `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` under
-  Settings → Environment Variables (see `docs/ADMIN_AUTH.md`), then redeploy.
 
 ## Option A — Netlify (free option, no card expected)
 
@@ -87,17 +80,8 @@ raw source tables at runtime.
 5. Set environment variables (Site configuration → Environment variables):
    ```env
    NODE_VERSION=24
-   ADMIN_PASSWORD_HASH=<generated hash>
-   ADMIN_SESSION_SECRET=<random secret>
    ```
 6. Deploy. Open the `*.netlify.app` URL.
-
-Generate the admin values locally:
-
-```bash
-ADMIN_PASSWORD='your long password' npm run admin:hash
-node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
-```
 
 No `ORIGIN` is needed for Netlify deployments: the request URL is the public
 URL, so SvelteKit's origin check matches. Set it only if you later put the site
@@ -164,8 +148,6 @@ A ZIP cannot be deployed directly to Render. Put the project in GitHub first.
    NODE_VERSION=24
    BODY_SIZE_LIMIT=8M
    ORIGIN=https://<your-service>.onrender.com
-   ADMIN_PASSWORD_HASH=<generated hash>
-   ADMIN_SESSION_SECRET=<random secret>
    ```
    `ORIGIN` must exactly match the public Render URL, with `https://` and no
    trailing slash. If forms return a cross-site POST error, this value is wrong.
@@ -248,8 +230,6 @@ services:
       HOST: 0.0.0.0
       ADDRESS_HEADER: X-Forwarded-For
       XFF_DEPTH: 1
-      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
-      ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET}
     expose:
       - "3000"
 
@@ -310,8 +290,6 @@ ORIGIN=https://wiki.example.com \
 BODY_SIZE_LIMIT=8M \
 PORT=3000 HOST=127.0.0.1 \
 ADDRESS_HEADER=X-Forwarded-For XFF_DEPTH=1 \
-ADMIN_PASSWORD_HASH="$ADMIN_PASSWORD_HASH" \
-ADMIN_SESSION_SECRET="$ADMIN_SESSION_SECRET" \
 node build
 ```
 
@@ -371,7 +349,6 @@ and a rollback procedure before enabling writes.
 
 ## Security checklist
 
-- Set admin authentication before exposing `/admin`.
 - Use HTTPS only.
 - Keep `.env` out of Git; back it up securely.
 - Set `ORIGIN` to the exact public origin.

@@ -94,7 +94,7 @@ export function discoverySeeds(fixtures) {
     ['recipe-detail', fixtures.recipe?.path],
     ['skill-detail', fixtures.skill?.path],
     ['buff-detail', fixtures.buff?.path],
-    ['database-table', fixtures.table ? `/database/${encodeURIComponent(fixtures.table.name)}` : null]
+    // (raw-table pages were removed)
   ];
 
   for (const [label, path] of fixtureSeeds) {

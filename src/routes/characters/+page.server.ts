@@ -20,7 +20,17 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const rarity = url.searchParams.get('rarity') ?? '';
   const sort = url.searchParams.get('sort') ?? 'id';
+  const role = url.searchParams.get('role') ?? '';
+  const formation = url.searchParams.get('formation') ?? '';
   const all = getCharacters();
+  const facetOf = (field: 'role' | 'formation') => {
+    const byKey = new Map<string, any>();
+    for (const item of all as any[]) {
+      const entry = item[field];
+      if (entry?.key && !byKey.has(entry.key)) byKey.set(entry.key, { key: entry.key, id: entry.id, name: entry.name });
+    }
+    return [...byKey.values()].sort((a, b) => a.id - b.id);
+  };
   const facetRarities = [...new Set(all.map((item) => item.rareLevel).filter((value) => value !== null))].sort(
     (a, b) => Number(b) - Number(a)
   ) as number[];
@@ -28,6 +38,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   let filtered = all.filter((item) => {
     if (q && !haystack(item).includes(q.toLowerCase())) return false;
     if (rarity && String(item.rareLevel) !== rarity) return false;
+    if (role && (item as any).role?.key !== role) return false;
+    if (formation && (item as any).formation?.key !== formation) return false;
     return true;
   });
 
@@ -49,13 +61,15 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       description: item.description,
       dataName: item.dataName,
       rareLevel: item.rareLevel,
+      role: (item as any).role ? { key: (item as any).role.key, name: (item as any).role.name } : null,
+      formation: (item as any).formation ? { key: (item as any).formation.key, name: (item as any).formation.name } : null,
       counts: item.counts,
       // Only the R2 still/animated URLs the card needs (the card prefers the still).
       assets: { staticSrc: item.assets?.staticSrc ?? null, animatedSrc: item.assets?.animatedSrc ?? null }
     })),
     baseUrl: `${url.pathname}${url.search}`,
-    filters: { q, rarity, sort },
-    facets: { rarities: facetRarities },
+    filters: { q, rarity, sort, role, formation },
+    facets: { rarities: facetRarities, roles: facetOf('role'), formations: facetOf('formation') },
     totalAll: all.length
   };
 });

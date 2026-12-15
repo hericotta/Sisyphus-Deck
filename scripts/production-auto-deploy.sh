@@ -243,7 +243,7 @@ check_build() {
     ok=false
   fi
   if [ "$ok" = true ]; then
-    for route in / /characters /admin/login; do
+    for route in / /characters /search; do
       if ! curl -fsS --max-time 5 "http://127.0.0.1:$port$route" >/dev/null; then
         log "candidate route failed: $route (pid=$tmp_pid port=$port)"
         ok=false
