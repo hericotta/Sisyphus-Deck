@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { t, type Locale } from '#lib/i18n';
-  import { resolveAssetUrl } from '#lib/assets';
+  import { r2Src } from '#lib/assets';
   import Icon from './Icon.svelte';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
 
@@ -38,69 +37,24 @@
     rarity?: number | null;
   } = $props();
 
-  let animatedSrc = $derived(kind === 'tidemark' ? assets?.subAnimatedSrc : assets?.animatedSrc);
-  let stillSrc = $derived(kind === 'tidemark' ? assets?.subStaticSrc : assets?.staticSrc);
+  let animatedSrc = $derived(r2Src(kind === 'tidemark' ? assets?.subAnimatedSrc : assets?.animatedSrc));
+  let stillSrc = $derived(r2Src(kind === 'tidemark' ? assets?.subStaticSrc : assets?.staticSrc));
   let broken = $state<Record<string, boolean>>({});
-  let remoteFailed = $state<Record<string, boolean>>({});
-  let reduceMotion = $state(false);
-  let preferred = $state<'auto' | 'animated' | 'still'>('auto');
+  // Still art is always the default; the animated version is shown only when
+  // the visitor asks for it with the toggle (the choice is not persisted).
+  let wantAnimated = $state(false);
+  let hasBoth = $derived(Boolean(animatedSrc && stillSrc && !broken[animatedSrc] && !broken[stillSrc]));
 
-  // Persisted user choice; the project had no splash-mode preference before.
-  const MODE_KEY = 'st-splash-mode';
-
-  onMount(() => {
-    try {
-      const stored = localStorage.getItem(MODE_KEY);
-      if (stored === 'animated' || stored === 'still') preferred = stored;
-    } catch {
-      /* storage unavailable (private mode) */
-    }
-    // Warm the alternate mode so toggling swaps instantly without a flash.
-    if (allowModeToggle) {
-      for (const src of [animatedSrc, stillSrc]) {
-        if (!src) continue;
-        const preload = new Image();
-        preload.src = src;
-      }
-    }
-    if (typeof matchMedia !== 'function') return;
-    const query = matchMedia('(prefers-reduced-motion: reduce)');
-    reduceMotion = query.matches;
-    const onChange = () => (reduceMotion = query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  });
-
-  let showAnimated = $derived(
-    preferred === 'animated' ? true : preferred === 'still' ? false : !reduceMotion
-  );
   let liveSrc = $derived(
-    animatedSrc && showAnimated && !broken[animatedSrc]
+    wantAnimated && animatedSrc && !broken[animatedSrc]
       ? animatedSrc
       : stillSrc && !broken[stillSrc]
         ? stillSrc
-        : !reduceMotion && animatedSrc && !broken[animatedSrc]
+        : animatedSrc && !broken[animatedSrc]
           ? animatedSrc
           : null
   );
   let isAnimated = $derived(Boolean(liveSrc && liveSrc === animatedSrc));
-  let resolution = $derived(
-    liveSrc
-      ? resolveAssetUrl({
-          category: kind === 'tidemark' ? 'tidemark/splash' : 'characters/splash',
-          filename: liveSrc.split('/').at(-1) ?? null,
-          localUrl: liveSrc,
-          preferLocal: true
-        })
-      : null
-  );
-  let imageSrc = $derived(
-    liveSrc && resolution
-      ? resolution.source === 'r2' && remoteFailed[liveSrc]
-        ? liveSrc
-        : resolution.url
-      : null
-  );
   let modeLabel = $derived(
     liveSrc
       ? isAnimated
@@ -109,27 +63,15 @@
       : t(locale, 'assets.missing')
   );
 
-  function markBroken(src?: string | null) {
-    if (!src) return;
-    broken = { ...broken, [src]: true };
-  }
-
   function toggleMode() {
-    preferred = isAnimated ? 'still' : 'animated';
-    try {
-      localStorage.setItem(MODE_KEY, preferred);
-    } catch {
-      /* storage unavailable */
-    }
+    wantAnimated = !isAnimated;
+    // Warm the other file once the visitor shows interest in switching.
+    const other = isAnimated ? stillSrc : animatedSrc;
+    if (other) new Image().src = other;
   }
 
   function handleImageError() {
-    if (!liveSrc) return;
-    if (resolution?.source === 'r2' && !remoteFailed[liveSrc]) {
-      remoteFailed = { ...remoteFailed, [liveSrc]: true };
-      return;
-    }
-    markBroken(liveSrc);
+    if (liveSrc) broken = { ...broken, [liveSrc]: true };
   }
 </script>
 
@@ -139,7 +81,7 @@
 >
   {#if liveSrc}
     <img
-      src={imageSrc}
+      src={liveSrc}
       alt={title}
       {width}
       {height}
@@ -159,7 +101,7 @@
       />
     </div>
   {/if}
-  {#if allowModeToggle && animatedSrc && stillSrc}
+  {#if allowModeToggle && hasBoth}
     <button
       type="button"
       data-splash-toggle

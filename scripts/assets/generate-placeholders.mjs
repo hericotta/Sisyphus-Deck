@@ -2,7 +2,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { ROOT } from './lib.mjs';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 const OUT = path.join(ROOT, 'static', 'placeholders');
 const items = [

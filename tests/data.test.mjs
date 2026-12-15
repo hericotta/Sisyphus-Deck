@@ -49,7 +49,7 @@ test('module counts match metadata', () => {
   assert.equal(meta.counts.stages, stages.length);
 });
 
-test('splash assets are resolved through the local registry with placeholder fallback data', () => {
+test('splash assets are public R2 URLs from the registry, with placeholder fallback data', () => {
   const registry = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'assets', 'splash-registry.json'), 'utf8'));
   assert.equal(meta.counts.splashFiles, registry.assets.length);
   const slot = (base, scope, mode) =>
@@ -69,6 +69,9 @@ test('splash assets are resolved through the local registry with placeholder fal
   const odayTide = tidemarks.find((row) => row.id === 400301);
   assert.equal(odayTide.assets.subAnimatedSrc, slot('Oday', 'tidemark', 'dynamic'));
   assert.equal(odayTide.assets.subStaticSrc, slot('Oday', 'tidemark', 'static'));
+  const opray = characters.find((row) => row.id === 4002);
+  assert.match(opray.assets.staticSrc, /^https:\/\/pub-[0-9a-f]+\.r2\.dev\/characters\/static_splashart\/Opray_FullArt-T\.png$/);
+  assert.match(opray.assets.animatedSrc, /\/characters\/dynamic_splashart\/Opray_idle\.webp$/);
 });
 
 test('entity identities are unique', () => {

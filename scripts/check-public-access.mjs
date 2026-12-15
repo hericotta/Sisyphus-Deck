@@ -92,21 +92,15 @@ for (const route of routes) {
   }
 }
 
+// Art is served from the public R2 bucket, not from the site: probe one object there.
 const publicProbe = (() => {
-  try {
-    const registry = JSON.parse(
-      fs.readFileSync(path.join(ROOT, 'data', 'assets', 'splash-registry.json'), 'utf8')
-    );
-    const entry = registry.assets.find((item) => item.format === 'Animated WebP');
-    if (entry) return { path: entry.path, type: 'image/webp' };
-  } catch {
-    /* fall through to a retained still */
-  }
-  return { path: '/assets/splash/AXE_FullArt-T.png', type: 'image/png' };
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'splash-registry.json'), 'utf8'));
+  const entry = registry.assets.find((item) => item.format === 'Animated WebP');
+  return { path: entry.path, type: 'image/webp' };
 })();
 
 try {
-  const response = await fetch(`${base}${publicProbe.path}`);
+  const response = await fetch(publicProbe.path);
   const type = response.headers.get('content-type') || '';
   const bytes = (await response.arrayBuffer()).byteLength;
   if (response.status === 200 && type === publicProbe.type && bytes > 0) pass(publicProbe.path, `${type}, ${bytes} bytes`);
