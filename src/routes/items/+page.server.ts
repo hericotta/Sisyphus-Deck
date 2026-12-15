@@ -29,7 +29,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       return true;
     });
     filtered = filtered.slice().sort((a, b) => {
-      if (sort === 'name') return String(a.name).localeCompare(String(b.name), locals.locale);
+      if (sort === 'name') return String(a.names?.[locals.locale] ?? a.name).localeCompare(String(b.names?.[locals.locale] ?? b.name), locals.locale);
       if (sort === 'table') return a.sourceTable.localeCompare(b.sourceTable) || Number(a.sourceId) - Number(b.sourceId);
       return Number(a.sourceId) - Number(b.sourceId) || a.sourceTable.localeCompare(b.sourceTable);
     });

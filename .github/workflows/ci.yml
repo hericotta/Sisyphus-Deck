@@ -54,6 +54,7 @@ jobs:
             tests/crowdin-translations.test.mjs \
             tests/crowdin-prune.test.mjs \
             tests/crowdin-validation.test.mjs \
+            tests/dev-comments.test.mjs \
             tests/entity-display.test.mjs \
             tests/hashes.test.mjs \
             tests/import-analysis.test.mjs \

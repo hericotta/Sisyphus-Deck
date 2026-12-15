@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, textOf } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -59,7 +59,7 @@
       {@const description = display(stage.description, locale)}
       <a href={stage.path} class="panel-flat group flex min-w-0 flex-col p-3 transition-colors hover:border-tide-500/40">
         <span class="flex items-center gap-2">
-          {#if stage.stageIndex}<span class="chip chip-gold">{stage.stageIndex}</span>{/if}
+          {#if stage.stageIndex}<span class="chip chip-gold">{textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex}</span>{/if}
           {#if stage.chapter?.name}
             <span class="chip truncate">{display(stage.chapter.name, locale).text}</span>
           {/if}
@@ -73,7 +73,7 @@
               {name.text ?? `Stage #${stage.id}`}
             </span>
             <span class="block truncate text-2xs text-foam-500">
-              {description.text ?? stage.comment ?? '—'}
+              {description.text ?? textOf(stage.commentLabel, locale) ?? stage.comment ?? '—'}
             </span>
           </span>
         </span>

@@ -21,7 +21,7 @@
       ? linkedItems.map((linked: any) => ({ path: linked.path, name: displayName(linked, locale).text }))
       : [...item.sourceMatches, ...item.candidateMatches].map((match: any) => ({
           path: match.path,
-          name: locale === 'vi' && match.nameVi ? match.nameVi : match.name
+          name: (match.names ? display(match.names, locale).text : null) ?? (locale === 'vi' && match.nameVi ? match.nameVi : match.name)
         }))
   );
   let backLabel = $derived(isSource ? t(locale, 'items.tab.source') : t(locale, 'items.tab.itemdb'));
