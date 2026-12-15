@@ -6,6 +6,7 @@
   import ListFilter from '#lib/components/ListFilter.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
+  import ClampText from '#lib/components/ClampText.svelte';
   import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
@@ -22,6 +23,8 @@
   // Long list: first rows only until expanded or filtered.
   const LIMIT = 9;
   let allShown = $state(false);
+  const ENEMY_LIMIT = 6;
+  let allEnemies = $state(false);
   let visibleBreakthroughs = $derived(allShown || query ? shownBreakthroughs : shownBreakthroughs.slice(0, LIMIT));
   const lines = (value: any) => (text(value) ?? '').split(/\n|\\n/).map((line) => line.replace(/^·\s*/, '').trim()).filter(Boolean);
 </script>
@@ -66,12 +69,12 @@
 
   <section id="ex-stages" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'expedition.stages')}</h2>
-    <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <ol class="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
       {#each ex.stages ?? [] as stage (stage.no)}
         <li class="panel p-3.5">
           <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{tf(locale, 'expedition.stageNo', { 0: stage.no })}</p>
           <p class="mt-0.5 font-display text-base text-foam-100">{text(stage.name)}</p>
-          {#if text(stage.intro)}<p class="mt-1.5 text-sm leading-6 text-foam-400">{text(stage.intro)}</p>{/if}
+          {#if text(stage.intro)}<ClampText text={text(stage.intro) ?? ''} lines={2} {locale} class="mt-1.5 text-sm leading-6 text-foam-400" />{/if}
         </li>
       {/each}
     </ol>
@@ -88,10 +91,13 @@
           </div>
           <h3 class="mt-1 font-display text-lg text-foam-100">{text(challenge.name)}</h3>
           {#if text(challenge.mechanic)}<p class="mt-1 text-xs text-brass-300">{text(challenge.mechanic)}</p>{/if}
-          {#if text(challenge.intro)}<p class="mt-2 text-sm leading-6 text-foam-300">{text(challenge.intro)}</p>{/if}
-          <div class="mt-3 rounded-lg border border-crimson-500/30 bg-crimson-500/5 p-3">
-            <p class="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="skull" size={12} />{t(locale, 'expedition.boss')}</p>
-            <p class="mt-0.5 font-medium text-foam-100">{text(challenge.boss?.name)}</p>
+          {#if text(challenge.intro)}<ClampText text={text(challenge.intro) ?? ''} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
+          <details class="mt-3 rounded-lg border border-crimson-500/30 bg-crimson-500/5 p-3">
+            <summary class="cursor-pointer">
+              <span class="inline-flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="skull" size={12} />{t(locale, 'expedition.boss')}</span>
+              <span class="ml-1 font-medium text-foam-100">{text(challenge.boss?.name)}</span>
+              {#if challenge.boss?.phases?.length}<span class="ml-1 text-2xs tabular-nums text-foam-500">· {challenge.boss.phases.length}</span>{/if}
+            </summary>
             <ol class="mt-2 space-y-2">
               {#each challenge.boss?.phases ?? [] as phase, index (index)}
                 <li class="text-xs leading-5">
@@ -100,7 +106,7 @@
                 </li>
               {/each}
             </ol>
-          </div>
+          </details>
           {#if challenge.hints?.length}
             <details class="mt-3 text-sm">
               <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'expedition.hints')}</summary>
@@ -133,12 +139,12 @@
 
   <section id="ex-crew" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'expedition.crew')}</h2>
-    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <ul class="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
       {#each ex.crew ?? [] as member (member.heroId)}
         <li class="panel flex flex-col p-3.5">
           <a href={member.path} class="-my-1 inline-block py-1 font-display text-base text-foam-100 hover:text-brass-300">{text(member.name)}</a>
           {#if text(member.title)}<span class="mt-0.5 text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(member.title)}</span>{/if}
-          <p class="mt-1.5 text-sm leading-6 text-foam-400">{text(member.description)}</p>
+          {#if text(member.description)}<ClampText text={text(member.description) ?? ''} {locale} class="mt-1.5 text-sm leading-6 text-foam-400" />{/if}
         </li>
       {/each}
     </ul>
@@ -148,19 +154,23 @@
   <section id="ex-enemies" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'expedition.enemies')}</h2>
     <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-      {#each ex.enemies ?? [] as enemy (enemy.id)}
+      {#each allEnemies ? (ex.enemies ?? []) : (ex.enemies ?? []).slice(0, ENEMY_LIMIT) as enemy (enemy.id)}
         <li class="panel p-3.5">
           <p class="font-medium text-foam-100">{text(enemy.name)}</p>
           {#if text(enemy.quip)}<p class="mt-1 text-sm italic leading-6 text-foam-400">{text(enemy.quip)}</p>{/if}
           {#if text(enemy.tip)}<p class="mt-1.5 flex items-start gap-1.5 text-xs leading-5 text-brass-300"><Icon name="info" size={12} className="mt-0.5 shrink-0" />{text(enemy.tip)}</p>{/if}
           {#if enemy.phases?.length}
-            <ul class="mt-1.5 space-y-1 text-xs leading-5 text-foam-400">
-              {#each enemy.phases as phase, index (index)}<li>{text(phase)}</li>{/each}
-            </ul>
+            <details class="mt-1.5 text-xs">
+              <summary class="cursor-pointer text-2xs font-semibold text-foam-300">{t(locale, 'expedition.phases')} · {enemy.phases.length}</summary>
+              <ul class="mt-1 space-y-1 leading-5 text-foam-400">
+                {#each enemy.phases as phase, index (index)}<li>{text(phase)}</li>{/each}
+              </ul>
+            </details>
           {/if}
         </li>
       {/each}
     </ul>
+    <ShowMore bind:expanded={allEnemies} total={ex.enemies?.length ?? 0} limit={ENEMY_LIMIT} {locale} />
   </section>
 
   <section id="ex-breakthroughs" class="anchor-target">
