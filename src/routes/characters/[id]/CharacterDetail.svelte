@@ -12,6 +12,7 @@
   import StatList from '#lib/components/StatList.svelte';
   import SkillPanel from '#lib/components/SkillPanel.svelte';
   import TalentPanel from '#lib/components/TalentPanel.svelte';
+  import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
   import { attributeForType } from '#lib/attribute-registry';
 
   let { data }: { data: any } = $props();
@@ -130,6 +131,7 @@
     { id: 'skills', label: t(locale, 'detail.tab.skills'), count: character.skillCount },
     { id: 'resonance', label: t(locale, 'characters.resonance') },
     ...(talentGroups.length ? [{ id: 'talents', label: t(locale, 'detail.tab.talents') }] : []),
+    ...(character.upgrade?.levels?.length ? [{ id: 'planner', label: t(locale, 'planner.title') }] : []),
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
     ...(favorCg ? [{ id: 'affinity-cg', label: t(locale, 'characters.favorCg') }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
@@ -313,6 +315,15 @@
         </details>
       {/each}
     </div>
+  </section>
+  {/if}
+
+  {#if character.upgrade?.levels?.length}
+  <section id="planner" class="detail-section">
+    <h2 class="section-title mb-3">{t(locale, 'planner.title')}</h2>
+    {#key character.id}
+      <UpgradePlanner upgrade={character.upgrade} {locale} />
+    {/key}
   </section>
   {/if}
 
