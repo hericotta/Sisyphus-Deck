@@ -710,7 +710,8 @@ function main() {
       base,
       animatedSrc,
       staticSrc,
-      cardSrc: find('character', 'card'),
+      // Card crop kept in the repo (static/cards, from scripts/assets/card-thumbs.py), else an R2 card slot.
+      cardSrc: fs.existsSync(path.join(ROOT, 'static', 'cards', `${base}.webp`)) ? `/cards/${base}.webp` : find('character', 'card'),
       cardFrame,
       subAnimatedSrc: find('tidemark', 'dynamic'),
       subStaticSrc: find('tidemark', 'static')

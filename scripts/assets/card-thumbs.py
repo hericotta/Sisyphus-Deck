@@ -16,7 +16,8 @@ the visible-pixel box and the head/torso centre (source pixels). The list page
 uses it to frame the full splash the same way while no card WebP is on R2.
 
     python3 -I scripts/assets/card-thumbs.py                    # framing JSON only
-    python3 -I scripts/assets/card-thumbs.py OUT_DIR            # + card WebPs
+    python3 -I scripts/assets/card-thumbs.py static/cards       # + card WebPs the site serves at /cards/
+    python3 -I scripts/assets/card-thumbs.py OUT_DIR            # + card WebPs elsewhere
     python3 -I scripts/assets/card-thumbs.py OUT_DIR --upload   # + PUT to R2 (needs R2 write)
 
 Upload goes through the Cloudflare API with curl (the proxy or
