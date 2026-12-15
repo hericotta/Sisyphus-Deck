@@ -215,7 +215,7 @@ requireFields(equipment, 'equipment', ['id', 'path', 'name', 'provenance']);
 requireFields(items, 'items', ['id', 'slug', 'path', 'name', 'description', 'provenance']);
 requireFields(sourceItems, 'source items', ['sourceTable', 'sourceId', 'slug', 'path', 'names', 'provenance']);
 requireFields(enemies, 'enemies', ['id', 'path', 'name', 'provenance']);
-requireFields(buffs, 'buffs', ['id', 'path', 'name', 'provenance']);
+requireFields(buffs, 'buffs', ['id', 'name', 'provenance']);
 requireFields(drops, 'drops', ['id', 'path', 'provenance']);
 requireFields(recipes, 'recipes', ['id', 'slug', 'path', 'name', 'provenance']);
 requireFields(stages, 'stages', ['id', 'path', 'name', 'provenance']);
@@ -260,7 +260,7 @@ const routeSets = [
   ['/items/', new Set(items.map((row) => String(row.slug)))],
   ['/source-items/', new Set(sourceItems.map((row) => String(row.slug)))],
   ['/enemies/', new Set(enemies.map((row) => String(row.id)))],
-  ['/buffs/', new Set(buffs.map((row) => String(row.id)))],
+  // Buff rows have no page: /buffs redirects to /abyss.
   ['/drops/', new Set(drops.map((row) => String(row.id)))],
   ['/recipes/', new Set(recipes.map((row) => String(row.slug)))],
   ['/stages/', new Set(stages.map((row) => String(row.id)))],
@@ -275,7 +275,7 @@ function checkPath(link, context) {
     if (!ids.has(id)) error(`${context}: unresolved internal link ${link}`);
     return;
   }
-  if (link === '/' || link === '/search' || link === '/characters' || link === '/tidemarks' || link === '/skills' || link === '/equipment' || link === '/items' || link === '/enemies' || link === '/buffs' || link === '/drops' || link === '/recipes' || link === '/story') return;
+  if (link === '/' || link === '/search' || link === '/characters' || link === '/tidemarks' || link === '/skills' || link === '/equipment' || link === '/items' || link === '/enemies' || link === '/abyss' || link === '/drops' || link === '/recipes' || link === '/story') return;
   error(`${context}: path does not match a known route: ${link}`);
 }
 

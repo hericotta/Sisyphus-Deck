@@ -44,21 +44,19 @@ export const domains: Domain[] = [
     tone: 'tide',
     links: [
       { href: '/stages', labelKey: 'nav.stages', icon: 'map' },
-      { href: '/enemies', labelKey: 'nav.enemies', icon: 'skull' },
-      { href: '/buffs', labelKey: 'nav.buffs', icon: 'shield' }
+      { href: '/enemies', labelKey: 'nav.enemies', icon: 'skull' }
     ]
   },
   {
-    // Game modes. A new mode page (e.g. a future tower-defense or resource dungeon page)
-    // only needs a link here plus a card on /features.
+    // Game modes. A new mode page only needs a link here. The group has no
+    // overview page of its own: its entry point is the first mode.
     id: 'modes',
-    href: '/features',
+    href: '/abyss',
     icon: 'layers',
     labelKey: 'nav.modes',
     microKey: 'domain.modes.micro',
     tone: 'tide',
     links: [
-      { href: '/features', labelKey: 'nav.modesOverview', icon: 'layers' },
       { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
       { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
       { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },

@@ -1437,7 +1437,8 @@ function main() {
   const buffs = buffRows.map((buff) => ({
     kind: 'buff',
     id: buff.ID,
-    path: entityPath('buffs', buff.ID),
+    // No buff pages: Abyss support buffs are shown on /abyss, the rest on no page.
+    path: String(buff.Name ?? '').startsWith('AbyssBuff') ? '/abyss' : null,
     name: localized(buff.Name, zhMap, viMap, enMap),
     description: localized(buff.Des, zhMap, viMap, enMap),
     effect: localized(buff.Effect, zhMap, viMap, enMap),
@@ -2125,7 +2126,9 @@ function main() {
       aliases: enemy.dataName
     });
   }
-  for (const buff of buffs) {
+  // Buffs have no page of their own: the Abyss support buffs (AbyssBuff*) are
+  // shown on /abyss; the others are not referenced by any page.
+  for (const buff of buffs.filter((row) => row.path)) {
     pushDoc({
       key: `buff:${buff.id}`,
       type: 'buff',
@@ -2788,7 +2791,6 @@ function main() {
       { key: 'equipment', label: 'Weapons / Equipment', count: equipment.length, href: '/equipment' },
       { key: 'items', label: 'Items / Materials', count: items.length + sourceItems.length, href: '/items' },
       { key: 'enemies', label: 'Enemies', count: enemies.length, href: '/enemies' },
-      { key: 'buffs', label: 'Buffs / Effects', count: buffs.length, href: '/buffs' },
       { key: 'drops', label: 'Drops', count: drops.length, href: '/drops' },
       { key: 'recipes', label: 'Recipes', count: recipes.length, href: '/recipes' },
       { key: 'story', label: 'Story / Lore', count: storyEntries.length, href: '/story' },
