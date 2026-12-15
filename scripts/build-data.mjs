@@ -1000,7 +1000,8 @@ function main() {
     .map((row) => [String(row.ID), row.RestoreNum]);
   // Tidemark upgrade planner: per-level EXP (SubCardExp) paid with Tidemark EXP
   // items (SubCardMaterial), plus the SubCardLevel DeductList of level N for
-  // N→N+1; breakthroughs spend duplicate items; talents level 1..10.
+  // N→N+1; breakthroughs spend duplicate items. SubCardTalentLevel costs are
+  // test placeholders (0000_Test_Buff, hero EXP archives), so talents are left out.
   const subCardExpByLevel = new Map((tableData.SubCardExp || []).map((row) => [row.ID, row.RequireExp ?? 0]));
   const tidemarkExpItems = (tableData.SubCardMaterial || [])
     .filter((row) => row.Exp > 0)
@@ -1027,8 +1028,6 @@ function main() {
         return extra.length ? [subCardExpByLevel.get(row.Level) ?? 0, cree, extra] : [subCardExpByLevel.get(row.Level) ?? 0, cree];
       });
     if (levels.length) for (const [key] of tidemarkExpItems) materials[key] = materialRef(key);
-    // Talent level costs are the same table for every talent; use the card's first.
-    const talentLevels = card.talents.find((talent) => talent.levels.length)?.levels ?? [];
     card.upgrade = {
       maxLevel,
       levels,
@@ -1037,9 +1036,6 @@ function main() {
       skills: [],
       major: [],
       minor: [],
-      talents: talentLevels.length
-        ? { slots: card.unlockTalentPools.length, max: talentLevels.length, costs: talentLevels.map((level) => costOf(level.deduct)) }
-        : null,
       materials
     };
   }

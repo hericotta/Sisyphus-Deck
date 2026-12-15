@@ -3,10 +3,9 @@
   import { display, formatNumber, rarityStyle } from '#lib/format';
   import { splitExp } from '#lib/ascension';
   import RangePair from './RangePair.svelte';
-  import RangeControl from './RangeControl.svelte';
 
   type Cost = [string, number];
-  // kind 'tidemark' swaps the second section to talent levels × talent count.
+  // kind 'tidemark' has only the level/breakthrough section.
   let { upgrade, locale, kind = 'character' }: { upgrade: any; locale: Locale; kind?: 'character' | 'tidemark' } = $props();
 
   // The parent keys this component by character, so props are read once here.
@@ -20,9 +19,6 @@
   let majorTo = $state(init.major.length);
   let minorFrom = $state(0);
   let minorTo = $state(init.minor.length);
-  let talentFrom = $state(0);
-  let talentTo = $state(init.talents?.max ?? 0);
-  let talentCount = $state(init.talents?.slots ?? 0);
 
   function total(costs: Cost[][]) {
     const sum = new Map<string, number>();
@@ -57,12 +53,6 @@
     });
     for (const node of upgrade.major.slice(majorFrom, majorTo)) lists.push(node.cost);
     for (const node of upgrade.minor.slice(minorFrom, minorTo)) lists.push(node.cost);
-    if (upgrade.talents) {
-      for (let level = talentFrom + 1; level <= talentTo; level += 1) {
-        const cost: Cost[] = upgrade.talents.costs[level - 1] ?? [];
-        lists.push(cost.map(([key, num]) => [key, num * talentCount]));
-      }
-    }
     return total(lists);
   });
 
@@ -120,8 +110,9 @@
     </div>
   </div>
 
+  {#if upgrade.skills.length || upgrade.major.length || upgrade.minor.length}
   <div>
-    <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, kind === 'tidemark' ? 'planner.talentMats' : 'planner.skillMats')}</h3>
+    <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'planner.skillMats')}</h3>
     {@render mats(skillList)}
     <div class="planner-grid mt-3">
       {#each upgrade.skills as skill, index (skill.slot)}
@@ -141,12 +132,9 @@
       {#if upgrade.minor.length}
         <RangePair id="plan-minor" label={t(locale, 'planner.minor')} min={0} max={upgrade.minor.length} bind:from={minorFrom} bind:to={minorTo} {...fromTo} />
       {/if}
-      {#if upgrade.talents}
-        <RangePair id="plan-talent" label={t(locale, 'planner.talentLevel')} min={0} max={upgrade.talents.max} bind:from={talentFrom} bind:to={talentTo} {...fromTo} />
-        <RangeControl id="plan-talent-count" label={t(locale, 'planner.talentCount')} min={1} max={upgrade.talents.slots} bind:value={talentCount} />
-      {/if}
     </div>
   </div>
+  {/if}
   <p class="text-2xs leading-4 text-foam-500">{t(locale, kind === 'tidemark' ? 'planner.tidemarkNote' : 'planner.note')}</p>
 </div>
 
