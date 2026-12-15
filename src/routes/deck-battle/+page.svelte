@@ -5,6 +5,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import { matchesQuery } from '#lib/text-fold';
 
@@ -42,6 +43,8 @@
   let cardSide = $state<'all' | 'def' | 'atk'>('all');
   let cardSort = $state<'cost' | 'hp' | 'name'>('cost');
   const unitText = (u: any) => [txt(u.name), txt(u.role), txt(u.brief), u.name?.zh, u.role?.zh].join(' ');
+  const UNIT_LIMIT = 9;
+  let allUnitsShown = $state(false);
   let allUnits: any[] = $derived(deck.units ?? []);
   let shownUnits: any[] = $derived(
     allUnits
@@ -152,7 +155,7 @@
     </div>
     {#if shownUnits.length}
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {#each shownUnits as unit (unit.id)}
+        {#each allUnitsShown || cardQuery ? shownUnits : shownUnits.slice(0, UNIT_LIMIT) as unit (unit.id)}
           <li class="flex flex-col rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
             <div class="flex flex-wrap items-baseline gap-2">
               <span class="size-2 shrink-0 self-center rounded-full {unit.side === 'def' ? 'bg-brass-400' : 'bg-crimson-400'}" title={txt(deck.sides?.[unit.side]?.name)}></span>
@@ -173,6 +176,7 @@
           </li>
         {/each}
       </ul>
+      {#if !cardQuery}<ShowMore bind:expanded={allUnitsShown} total={shownUnits.length} limit={UNIT_LIMIT} {locale} />{/if}
     {:else}
       <div class="mt-3"><EmptyState icon="search" title={t(locale, 'common.noMatch')} /></div>
     {/if}

@@ -5,6 +5,8 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import StatTables from '#lib/components/StatTables.svelte';
+  import StatTable from '#lib/components/StatTable.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
   import StatList from '#lib/components/StatList.svelte';
@@ -65,15 +67,30 @@
   // Role / formation chips toggle their description; the stat tables open in a dialog.
   let openInfo = $state<'role' | 'formation' | null>(null);
   let infoEntry = $derived(openInfo ? character[openInfo] : null);
-  let tablesDialog = $state<HTMLDialogElement | null>(null);
   // Affinity CG: a wide illustration shown inline, full screen on demand.
   let favorCg = $derived(character.assets?.favorCg ?? null);
   let cgDialog = $state<HTMLDialogElement | null>(null);
-  let tablesTab = $state<'levels' | 'breaks'>('levels');
-  function openTables(tab: 'levels' | 'breaks' = 'levels') {
-    tablesTab = tab;
-    tablesDialog?.showModal();
-  }
+  let tableTabs = $derived([
+    ...(character.levels.length ? [{ id: 'levels', label: t(locale, 'characters.levelTable') }] : []),
+    ...(character.breaks.length ? [{ id: 'breaks', label: t(locale, 'characters.breakSection') }] : [])
+  ]);
+  let levelColumns = $derived([
+    { field: 'Level', label: t(locale, 'common.level') },
+    { field: 'AttrTypeHp', label: 'HP' },
+    { field: 'AttrTypeAtt', label: 'ATK' },
+    { field: 'AttrTypeDef', label: 'DEF' },
+    { field: 'RequireExp', label: t(locale, 'characters.reqExp') },
+    { field: 'RequireGold', label: t(locale, 'characters.reqGold') }
+  ]);
+  let breakRows = $derived(character.breaks.map((row: any) => ({ ...row, text: display(row.dialog, locale).text ?? '—' })));
+  let breakColumns = $derived([
+    { field: 'BreakLevel', label: '#' },
+    { field: 'HeroLevelUpLimit', label: t(locale, 'characters.levelCap') },
+    { field: 'AttrTypeAtt', label: 'ATK' },
+    { field: 'AttrTypeHp', label: 'HP' },
+    { field: 'AttrTypeDef', label: 'DEF' },
+    { field: 'text', label: t(locale, 'characters.breakDialog') }
+  ]);
 
   let maxLevel = $derived(Math.max(1, character.levels.length));
   let level = $state(1);
@@ -176,18 +193,15 @@
       <h2 class="font-display text-lg text-foam-100">{t(locale, 'common.level')}</h2>
       <div class="flex items-center gap-1.5">
         <span class="chip chip-ember tabular-nums">{level}</span>
-        {#if character.levels.length || character.breaks.length}
-          <button
-            type="button"
-            class="grid h-8 w-8 place-items-center rounded-md border border-hull-600/70 text-foam-300 transition-colors hover:border-crimson-400/60 hover:text-crimson-300"
-            title={t(locale, 'characters.statTables')}
-            aria-label={t(locale, 'characters.statTables')}
-            aria-haspopup="dialog"
-            onclick={() => openTables('levels')}
-          >
-            <Icon name="table" className="h-4 w-4" />
-          </button>
-        {/if}
+        <StatTables tabs={tableTabs} label={t(locale, 'characters.statTables')} {locale}>
+          {#snippet content(tab)}
+            {#if tab === 'levels'}
+              <StatTable rows={character.levels} columns={levelColumns} caption={t(locale, 'characters.levelTable')} {locale} highlight={(row) => row.Level === level} />
+            {:else}
+              <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'characters.breakSection')} {locale} />
+            {/if}
+          {/snippet}
+        </StatTables>
       </div>
     </div>
     {#if character.levels.length}
@@ -408,74 +422,6 @@
   </section>
   {/if}
 
-  <dialog
-    bind:this={tablesDialog}
-    class="stat-dialog"
-    aria-label={t(locale, 'characters.statTables')}
-    onclick={(event) => { if (event.target === tablesDialog) tablesDialog?.close(); }}
-  >
-    <div class="flex max-h-[85vh] flex-col">
-      <div class="flex items-center justify-between gap-2 border-b border-hull-600/60 px-4 py-3">
-        <div class="flex gap-1" role="tablist">
-          {#each [{ id: 'levels' as const, label: t(locale, 'characters.levelTable') }, { id: 'breaks' as const, label: t(locale, 'characters.breakSection') }] as tab (tab.id)}
-            <button type="button" role="tab" aria-selected={tablesTab === tab.id} class="chip {tablesTab === tab.id ? 'chip-ember' : ''}" onclick={() => (tablesTab = tab.id)}>{tab.label}</button>
-          {/each}
-        </div>
-        <button type="button" class="grid h-8 w-8 place-items-center rounded-md text-foam-300 hover:text-crimson-300" aria-label={t(locale, 'common.close')} onclick={() => tablesDialog?.close()}>
-          <Icon name="x" className="h-4 w-4" />
-        </button>
-      </div>
-      <div class="min-h-0 flex-1 overflow-auto p-3">
-        {#if tablesTab === 'levels'}
-    {#if character.levels.length}
-      <div class="overflow-auto rounded-lg border border-hull-600/70">
-        <table class="data-table">
-          <caption class="sr-only">{t(locale, 'characters.levelTable')}</caption>
-          <thead class="sticky top-0"><tr><th>{t(locale, 'common.level')}</th><th>HP</th><th>ATK</th><th>DEF</th><th>{t(locale, 'characters.reqExp')}</th><th>{t(locale, 'characters.reqGold')}</th></tr></thead>
-          <tbody>
-            {#each character.levels as row}
-              <tr class={row.Level === level ? 'bg-crimson-500/10' : ''}>
-                <td>{row.Level}</td>
-                <td>{formatNumber(row.AttrTypeHp, locale)}</td>
-                <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
-                <td>{formatNumber(row.AttrTypeDef, locale)}</td>
-                <td>{formatNumber(row.RequireExp, locale)}</td>
-                <td>{formatNumber(row.RequireGold, locale)}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-    {:else}
-      <EmptyState icon="activity" title={t(locale, 'characters.noLevels')} />
-    {/if}
-        {:else}
-    {#if character.breaks.length}
-      <div class="overflow-auto rounded-lg border border-hull-600/70">
-          <table class="data-table">
-            <caption class="sr-only">{t(locale, 'characters.breakSection')}</caption>
-            <thead><tr><th>#</th><th>{t(locale, 'characters.levelCap')}</th><th>ATK</th><th>HP</th><th>DEF</th><th>{t(locale, 'characters.breakDialog')}</th></tr></thead>
-            <tbody>
-              {#each character.breaks as row}
-                <tr>
-                  <td>{row.BreakLevel}</td>
-                  <td>{row.HeroLevelUpLimit ?? '—'}</td>
-                  <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
-                  <td>{formatNumber(row.AttrTypeHp, locale)}</td>
-                  <td>{formatNumber(row.AttrTypeDef, locale)}</td>
-                  <td class="min-w-[16rem] whitespace-normal text-2xs leading-5 text-foam-400">{display(row.dialog, locale).text ?? '—'}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-      </div>
-    {:else}
-      <EmptyState icon="activity" />
-    {/if}
-        {/if}
-      </div>
-    </div>
-  </dialog>
 
   <section id="tidemarks" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.tidemarkSection')}</h2>

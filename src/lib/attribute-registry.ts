@@ -89,6 +89,15 @@ export function attributeForType(type: number): AttributeDef | null {
   return ATTRIBUTE_TYPES[type] ?? null;
 }
 
+// Percent bonuses of a base stat share its name; mark them so "HP" and "HP %" read apart.
+const BASE_STAT_KEYS = new Set<TranslationKey>(['attr.hp', 'attr.atk', 'attr.def']);
+
+/** Localized name of an attribute; percent bonuses of HP/ATK/DEF get a "%" suffix. */
+export function attributeLabel(def: AttributeDef, locale: Locale): string {
+  const name = t(locale, def.key);
+  return def.unit === 'permille' && BASE_STAT_KEYS.has(def.key) ? `${name} %` : name;
+}
+
 export type FormattedAttribute = { label: string; value: string; known: boolean };
 
 export function formatAttributeField(field: string, value: unknown, locale: Locale): FormattedAttribute {
@@ -101,7 +110,7 @@ export function formatAttributeField(field: string, value: unknown, locale: Loca
     };
   }
   return {
-    label: t(locale, def.key),
+    label: attributeLabel(def, locale),
     value: formatTypedValue(value as number, def.unit, locale),
     known: true
   };
@@ -117,7 +126,7 @@ export function formatAttributeType(type: number, value: unknown, locale: Locale
     };
   }
   return {
-    label: t(locale, def.key),
+    label: attributeLabel(def, locale),
     value: formatTypedValue(value as number, def.unit, locale),
     known: true
   };

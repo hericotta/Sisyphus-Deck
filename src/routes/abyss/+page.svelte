@@ -12,6 +12,16 @@
   let upcoming: any[] = $derived(data.abyss?.upcoming ?? []);
   let pageTitle = $derived(display(data.abyss?.title, locale).text ?? t(locale, 'nav.abyss'));
 
+  // Each tower splits stages / supports / star rewards into tabs to keep the page short.
+  let towerTab = $state<Record<string, string>>({});
+  function tabsOf(tower: any) {
+    return [
+      { id: 'stages', label: t(locale, 'abyss.stages'), count: tower.stages.length },
+      ...(tower.buffs.length ? [{ id: 'supports', label: t(locale, 'abyss.supports'), count: tower.buffs.length }] : []),
+      ...(tower.progress.length ? [{ id: 'progress', label: t(locale, 'abyss.progress'), count: tower.progress.length }] : [])
+    ];
+  }
+
   const EFFECT_TONE: Record<string, string> = { Output: 'chip-ember', Survive: 'chip-gold', Control: '' };
 </script>
 
@@ -30,6 +40,7 @@
 <div class="space-y-6">
   {#each towers as tower (tower.id)}
     {@const detail = display(tower.detail, locale).text}
+    {@const tab = towerTab[tower.id] ?? 'stages'}
     <section id={`tower-${tower.id}-s`} class="panel anchor-target p-4 sm:p-5" aria-labelledby={`tower-${tower.id}`}>
       <div class="flex flex-wrap items-center gap-2">
         <Icon name="skull" size={18} className="text-brass-300" />
@@ -39,8 +50,15 @@
       {#if display(tower.description, locale).text}<p class="mt-1 text-sm text-foam-300">{display(tower.description, locale).text}</p>{/if}
       {#if detail}<p class="mt-2 text-sm leading-6 text-foam-400">{detail}</p>{/if}
 
-      <h3 class="mt-5 text-sm font-semibold text-brass-300">{t(locale, 'abyss.stages')}</h3>
-      <ol class="mt-2 grid gap-3 lg:grid-cols-2">
+      <div class="mt-4 flex flex-wrap gap-1.5" role="tablist" aria-label={display(tower.name, locale).text}>
+        {#each tabsOf(tower) as item (item.id)}
+          <button type="button" role="tab" aria-selected={tab === item.id} class="chip {tab === item.id ? 'chip-ember' : ''}" onclick={() => (towerTab[tower.id] = item.id)}>
+            {item.label}<span class="ml-1 tabular-nums opacity-70">{item.count}</span>
+          </button>
+        {/each}
+      </div>
+      {#if tab === 'stages'}
+      <ol class="mt-3 grid gap-3 lg:grid-cols-2">
         {#each tower.stages as stage (stage.id)}
           <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -71,10 +89,8 @@
           </li>
         {/each}
       </ol>
-
-      {#if tower.buffs.length}
-        <h3 class="mt-6 text-sm font-semibold text-brass-300">{t(locale, 'abyss.supports')}</h3>
-        <p class="mt-1 text-xs text-foam-500">{t(locale, 'abyss.supportsNote')}</p>
+      {:else if tab === 'supports'}
+        <p class="mt-3 text-xs text-foam-500">{t(locale, 'abyss.supportsNote')}</p>
         <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {#each tower.buffs as buff (buff.id)}
             <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
@@ -87,11 +103,8 @@
             </li>
           {/each}
         </ul>
-      {/if}
-
-      {#if tower.progress.length}
-        <h3 class="mt-6 text-sm font-semibold text-brass-300">{t(locale, 'abyss.progress')}</h3>
-        <ul class="mt-2 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
+      {:else}
+        <ul class="mt-3 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
           {#each tower.progress as step (step.stars)}
             <li class="grid gap-2 p-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center">
               <span class="flex items-center gap-1 text-sm font-semibold text-brass-300"><Icon name="star" size={14} />{tf(locale, 'abyss.stars', { n: formatNumber(step.stars, locale) })}</span>
