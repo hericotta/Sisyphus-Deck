@@ -1,12 +1,12 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
+  import { splitExp } from '#lib/ascension';
   import RangePair from './RangePair.svelte';
 
   type Cost = [string, number];
   let { upgrade, locale }: { upgrade: any; locale: Locale } = $props();
 
-  const EXP = '300004';
   // The parent keys this component by character, so props are read once here.
   const init = (() => upgrade)();
   let maxLevel = $derived(Math.max(1, upgrade.maxLevel ?? 1));
@@ -28,16 +28,17 @@
   let levelTotal = $derived.by(() => {
     const lists: Cost[][] = [];
     let exp = 0;
-    let gold = 0;
+    let cree = 0;
     for (let level = levelFrom; level < levelTo; level += 1) {
       const row = upgrade.levels[level - 1];
       if (row) {
         exp += row[0];
-        gold += row[1];
+        cree += row[1];
       }
     }
-    if (exp) lists.push([[EXP, exp]]);
-    if (gold) lists.push([['gold', gold]]);
+    // EXP is paid with EXP items (largest first, rounded up with the smallest).
+    lists.push(splitExp(exp, upgrade.expItems ?? []));
+    if (cree) lists.push([['cree', cree]]);
     for (const ascension of upgrade.breaks) if (ascension.at >= levelFrom && ascension.at < levelTo) lists.push(ascension.cost);
     return total(lists);
   });
@@ -53,21 +54,16 @@
     return total(lists);
   });
 
-  // Gold first, then character EXP, then items by rarity and id.
+  // Cree first, then EXP items (largest first), then other items by rarity and id.
+  let expRank = $derived(new Map<string, number>((upgrade.expItems ?? []).map(([key]: [string, number], index: number) => [key, index - 100])));
   function entries(sum: Map<string, number>) {
-    const rank = (key: string) => (key === 'gold' ? -2 : key === EXP ? -1 : (upgrade.materials[key]?.rare ?? 0));
+    const rank = (key: string) => (key === 'cree' ? -1000 : (expRank.get(key) ?? upgrade.materials[key]?.rare ?? 0));
     return [...sum.entries()]
       .filter(([, num]) => num > 0)
       .sort(([a], [b]) => rank(a) - rank(b) || Number(a) - Number(b))
       .map(([key, num]) => {
-        const ref = key === 'gold' ? null : upgrade.materials[key];
-        return {
-          key,
-          num,
-          name: key === 'gold' ? t(locale, 'planner.gold') : (display(ref?.name, locale).text ?? `#${key}`),
-          path: ref?.path ?? null,
-          rare: key === 'gold' ? 4 : (ref?.rare ?? null)
-        };
+        const ref = upgrade.materials[key];
+        return { key, num, name: display(ref?.name, locale).text ?? `#${key}`, path: ref?.path ?? null, rare: ref?.rare ?? null };
       });
   }
 
