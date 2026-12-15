@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { displayName, rarityLabel, rarityLevelsLabel } from '#lib/format';
+  import { displayName, rarityLabel, rarityStyle, rarityLevelsLabel } from '#lib/format';
   import DetailHeader from '#lib/components/DetailHeader.svelte';
   import { equipmentPositionLabel } from '#lib/enum-display';
   import { rarityLevels, suitEffects, suitName } from '#lib/equipment-display';
@@ -104,7 +104,7 @@
         <span class="chip">{t(locale, 'equipment.position')}: {equipmentPositionLabel(locale, selected.position)}</span>
         <span class="chip">{t(locale, 'equipment.star')}: {selected.star ?? '—'}</span>
         <span class="chip">{t(locale, 'equipment.maxLevel')}: {selected.maxLevel ?? '—'}</span>
-        <span class="chip chip-jade">{rarityLabel(selected.rare)}</span>
+        <span class="chip chip-rarity" style={rarityStyle(selected.rare)}>{rarityLabel(selected.rare)}</span>
       </div>
       <a class="link mt-2 inline-block text-xs" href={selected.path}>{t(locale, 'common.details')}</a>
     </div>

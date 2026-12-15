@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { rarityLabel } from '#lib/format';
+  import { rarityLabel, rarityStyle } from '#lib/format';
 
   let {
     levels,
@@ -22,7 +22,7 @@
   >
     {#each unique as level, index (level)}
       {#if index > 0}<span class="text-ink-600" aria-hidden="true">·</span>{/if}
-      <span>{rarityLabel(level)}</span>
+      <span class="chip-rarity-text" style={rarityStyle(level)}>{rarityLabel(level)}</span>
     {/each}
   </span>
 {/if}

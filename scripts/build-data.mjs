@@ -11,6 +11,7 @@ const SOURCE_DIR = path.join(ROOT, 'data', 'source');
 const SECONDARY_DIR = path.join(ROOT, 'data', 'secondary');
 const TABLES_DIR = path.join(SOURCE_DIR, 'game-tables', 'ScarletTide-ZeroEra-GameTables');
 const SPLASH_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'splash-registry.json');
+const CARD_FRAMING_PATH = path.join(ROOT, 'data', 'assets', 'card-framing.json');
 const SKILL_ICON_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'skill-icon-registry.json');
 const OUT_DIR = path.join(ROOT, 'data', 'normalized');
 
@@ -691,16 +692,26 @@ function main() {
   function splashBase(dataName) {
     return String(dataName || '').replace(/_Data$/i, '') || null;
   }
+  const cardFraming = fs.existsSync(CARD_FRAMING_PATH) ? JSON.parse(fs.readFileSync(CARD_FRAMING_PATH, 'utf8')).heroes ?? {} : {};
   function splashForBase(base) {
     if (!base) {
-      return { base: null, animatedSrc: null, staticSrc: null, subAnimatedSrc: null, subStaticSrc: null };
+      return { base: null, animatedSrc: null, staticSrc: null, cardSrc: null, cardFrame: null, subAnimatedSrc: null, subStaticSrc: null };
     }
     const entries = splashByBase.get(base) ?? [];
     const find = (scope, mode) => entries.find((entry) => entry.scope === scope && entry.mode === mode)?.path ?? null;
+    const animatedSrc = find('character', 'dynamic');
+    const staticSrc = find('character', 'static');
+    // List-card framing of the splash the card would otherwise show (still first).
+    const frame = cardFraming[base];
+    const cardFrame = frame && (frame.src === staticSrc || (!staticSrc && frame.src === animatedSrc))
+      ? { src: frame.src, animated: Boolean(frame.animated), w: frame.w, h: frame.h, box: frame.box, cx: frame.cx }
+      : null;
     return {
       base,
-      animatedSrc: find('character', 'dynamic'),
-      staticSrc: find('character', 'static'),
+      animatedSrc,
+      staticSrc,
+      cardSrc: find('character', 'card'),
+      cardFrame,
       subAnimatedSrc: find('tidemark', 'dynamic'),
       subStaticSrc: find('tidemark', 'static')
     };
@@ -936,15 +947,17 @@ function main() {
 
   console.log('Building characters...');
   const unitById = new Map(unitRows.map((row) => [row.ID, row]));
-  // Unit.BattleRole -> the four official hero classes shown in HeroWarehouse
-  // (ClassDesc.Career1-4). Damage sub-types (2/3/4/7) collapse into Damage.
+  // Unit.BattleRole -> Attack / Defense / Support (descriptions from
+  // HeroWarehouse.ClassDesc.Career1-4). Damage sub-types (2/3/4/7) collapse into Attack.
   const HERO_ROLE = {
-    1: { key: 'warrior', name: 'Enum.CareerWarrior', desc: 'HeroWarehouse.ClassDesc.Career1' },
-    2: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    3: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    4: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    7: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    5: { key: 'healer', name: 'Enum.CareerHealer', desc: 'HeroWarehouse.ClassDesc.Career4' },
+    1: { key: 'defense', name: 'Enum.CareerWarrior', desc: 'HeroWarehouse.ClassDesc.Career1' },
+    2: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    3: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    4: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    7: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    // The formation screen has three classes (UI.Formation.Career.Damage/Guard/Support):
+    // healers sit under Support; their description stays the healing one.
+    5: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career4' },
     6: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career3' }
   };
   const HERO_POSITION = {

@@ -13,6 +13,7 @@
  * Bucket layout (object key -> slot):
  *   characters/dynamic_splashart/{Base}_idle.webp          character, animated
  *   characters/static_splashart/{Base}_FullArt-T.png       character, still
+ *   characters/card/{Base}.webp                            character list card (scripts/assets/card-thumbs.py)
  *   tidemarks/dynamic_splashart_tm/{Base}Sub1_idle.webp    Tidemark, animated
  *   tidemarks/static_splashart_tm/{Base}Sub1_FullArt-T.png Tidemark, still
  *   skills/{basic_attack|skill|ultimate}/{SkillID}_*.png   skill icon
@@ -101,6 +102,7 @@ function writeJson(file, value) {
 const SPLASH_PATTERNS = [
   { re: /^characters\/dynamic_splashart\/(.+)_idle\.webp$/, scope: 'character', mode: 'dynamic' },
   { re: /^characters\/static_splashart\/(.+)_FullArt-T\.(?:png|webp)$/, scope: 'character', mode: 'static' },
+  { re: /^characters\/card\/(.+)\.webp$/, scope: 'character', mode: 'card' },
   { re: /^tidemarks\/dynamic_splashart_tm\/(.+)Sub1_idle\.webp$/, scope: 'tidemark', mode: 'dynamic' },
   { re: /^tidemarks\/static_splashart_tm\/(.+)Sub1_FullArt-T\.(?:png|webp)$/, scope: 'tidemark', mode: 'static' }
 ];

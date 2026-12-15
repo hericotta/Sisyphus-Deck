@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, rarityLabel } from '#lib/format';
+  import { display, displayName, rarityLabel, rarityStyle } from '#lib/format';
   import { buildQuery } from '#lib/pagination';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -67,7 +67,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="rarity" value="" checked={!data.filters.rarity} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.rarities as rarity}
-        <label class="chip-option"><input type="radio" name="rarity" value={rarity} checked={String(rarity) === data.filters.rarity} /><span>{rarityLabel(rarity)}</span></label>
+        <label class="chip-option"><input type="radio" name="rarity" value={rarity} checked={String(rarity) === data.filters.rarity} /><span class="chip-rarity-text" style={rarityStyle(rarity)}>{rarityLabel(rarity)}</span></label>
       {/each}
     </div>
   </fieldset>
@@ -105,7 +105,8 @@
         href={character.path}
         title={name.text ?? t(locale, 'characters.title')}
         summary={description.text ?? t(locale, 'common.noData')}
-        imageSrc={character.assets?.staticSrc ?? character.assets?.animatedSrc ?? null}
+        imageSrc={character.assets?.cardSrc ?? character.assets?.cardFrame?.src ?? character.assets?.staticSrc ?? character.assets?.animatedSrc ?? null}
+        imageFrame={character.assets?.cardSrc ? null : (character.assets?.cardFrame ?? null)}
         imageAlt={name.text ?? ''}
         category="character"
         variant="roster"
