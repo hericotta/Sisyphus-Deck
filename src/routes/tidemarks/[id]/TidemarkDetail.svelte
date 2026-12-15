@@ -77,6 +77,7 @@
   let tierValue = $derived(display(selectedTier?.value, locale));
 
   let tabs = $derived([
+    ...(card.exclusiveTalents?.length ? [{ id: 'talent', label: t(locale, 'tidemarks.talent') }] : []),
     { id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') },
     ...(card.upgrade?.levels?.length ? [{ id: 'planner', label: t(locale, 'planner.title') }] : []),
     ...(story.text ? [{ id: 'story', label: t(locale, 'tidemarks.story') }] : [])
@@ -156,6 +157,23 @@
       <p class="mt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
     {/if}
   {/snippet}
+
+  {#if card.exclusiveTalents?.length}
+    <section id="talent" class="detail-section">
+      <h2 class="section-title mb-2">{t(locale, 'tidemarks.talent')}</h2>
+      <div class="space-y-2">
+        {#each card.exclusiveTalents as talent (talent.id)}
+          {@const desc = display(talent.description, locale).text ?? ''}
+          {@const lines = desc.split('\n')}
+          <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3">
+            <p class="text-sm font-semibold text-foam-50">{display(talent.name, locale).text ?? '—'}</p>
+            {#if lines.length > 1}<p class="mt-1 text-xs italic text-foam-400">{lines[0]}</p>{/if}
+            <p class="mt-1 whitespace-pre-line text-sm leading-6 text-foam-200">{lines.length > 1 ? lines.slice(1).join('\n') : desc}</p>
+          </div>
+        {/each}
+      </div>
+    </section>
+  {/if}
 
   <section id="equip-effect" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>

@@ -27,5 +27,10 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
     throw error(404, 'Tidemark not found');
   }
   const { talents, raw, provenance, counts, levels, ...rest } = full as any;
-  return { card: { ...rest, levels: slimLevels(levels) } };
+  // Exclusive talents carry a real buff; the shared pool (0000_Test_Buff,
+  // placeholder names) is beta filler and stays hidden.
+  const exclusiveTalents = (talents ?? [])
+    .filter((talent: any) => talent.raw?.BufflName && talent.raw.BufflName !== '0000_Test_Buff')
+    .map((talent: any) => ({ id: talent.id, name: talent.name, description: talent.description }));
+  return { card: { ...rest, levels: slimLevels(levels), exclusiveTalents } };
 });
