@@ -22,8 +22,8 @@
 <svelte:head><title>{t(locale, 'drops.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
 <PageHeader
-  domain="voyage"
-  microLabel={t(locale, 'domain.voyage.micro')}
+  domain="cargo"
+  microLabel={t(locale, 'domain.cargo.micro')}
   title={t(locale, 'drops.title')}
   description={t(locale, 'drops.desc')}
 >

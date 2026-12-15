@@ -9,11 +9,30 @@
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   const RARES = ['5', '4', '3'] as const;
+
+  // Limited banners repeat the standard pools. When a banner's pool is exactly
+  // the union of earlier banners' pools, its list is folded and names them.
+  const memberIds = (banner: any) => new Set(RARES.flatMap((rare) => (banner.pools[rare] ?? []).map((m: any) => `${rare}:${m.id}`)));
+  let coveredBy = $derived.by(() => {
+    const out: Record<string, any[]> = {};
+    data.banners.forEach((banner: any, index: number) => {
+      const own = memberIds(banner);
+      if (!own.size) return;
+      const parts = data.banners.slice(0, index).filter((other: any) => [...memberIds(other)].every((id) => own.has(id)));
+      const union = new Set(parts.flatMap((other: any) => [...memberIds(other)]));
+      if (parts.length && union.size === own.size) {
+        // Prefer one identical earlier banner over a list of parts.
+        const same = parts.find((other: any) => memberIds(other).size === own.size);
+        out[banner.id] = same ? [same] : parts;
+      }
+    });
+    return out;
+  });
 </script>
 
 <svelte:head><title>{t(locale, 'gacha.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
+<PageHeader domain="crew" microLabel={t(locale, 'domain.crew.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 
 <SectionNav
   items={data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` }))}
@@ -38,30 +57,42 @@
           <span class="chip">{t(locale, 'gacha.cost')}: {display(banner.costItem.name, locale).text} ×{banner.costItem.num}{#if banner.costDiamond} / {formatNumber(banner.costDiamond, locale)}{/if}</span>
         {/if}
       </div>
-      <div class="mt-4 grid gap-3 lg:grid-cols-3">
-        {#each RARES as rare (rare)}
-          {@const members = banner.pools[rare] ?? []}
-          {@const rate = display(banner.rates[rare], locale).text}
-          <div class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
-            <p class="text-xs font-semibold text-brass-300">{tf(locale, 'gacha.pool', { rare })}</p>
-            {#if rate}<p class="mt-1 text-2xs leading-4 text-foam-500">{rate}</p>{/if}
-            {#if members.length}
-              <ul class="mt-2 flex flex-wrap gap-1.5">
-                {#each members as member (member.id)}
-                  <li>
-                    <a href={member.path} class="reward-chip gap-1.5 hover:border-brass-500/50 hover:text-brass-300 {member.image ? 'pl-1' : ''}">
-                      {#if member.image}<span class="avatar-dot" aria-hidden="true"><img src={member.image} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>{/if}
-                      {display(member.name, locale).text ?? `#${member.id}`}
-                    </a>
-                  </li>
-                {/each}
-              </ul>
-            {:else}
-              <p class="mt-2 text-2xs text-foam-500">—</p>
-            {/if}
-          </div>
-        {/each}
-      </div>
+      {#snippet pools()}
+        <div class="mt-4 grid gap-3 lg:grid-cols-3">
+          {#each RARES as rare (rare)}
+            {@const members = banner.pools[rare] ?? []}
+            {@const rate = display(banner.rates[rare], locale).text}
+            <div class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+              <p class="text-xs font-semibold text-brass-300">{tf(locale, 'gacha.pool', { rare })}</p>
+              {#if rate}<p class="mt-1 text-2xs leading-4 text-foam-500">{rate}</p>{/if}
+              {#if members.length}
+                <ul class="mt-2 flex flex-wrap gap-1.5">
+                  {#each members as member (member.id)}
+                    <li>
+                      <a href={member.path} class="reward-chip gap-1.5 hover:border-brass-500/50 hover:text-brass-300 {member.image ? 'pl-1' : ''}">
+                        {#if member.image}<span class="avatar-dot" aria-hidden="true"><img src={member.image} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>{/if}
+                        {display(member.name, locale).text ?? `#${member.id}`}
+                      </a>
+                    </li>
+                  {/each}
+                </ul>
+              {:else}
+                <p class="mt-2 text-2xs text-foam-500">—</p>
+              {/if}
+            </div>
+          {/each}
+        </div>
+      {/snippet}
+      {#if coveredBy[banner.id]}
+        <details class="mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
+          <summary class="cursor-pointer text-xs text-foam-300">
+            {tf(locale, 'gacha.samePool', { names: coveredBy[banner.id].map((other) => display(other.name, locale).text ?? `#${other.id}`).join(' + ') })}
+          </summary>
+          {@render pools()}
+        </details>
+      {:else}
+        {@render pools()}
+      {/if}
     </section>
   {/each}
 </div>

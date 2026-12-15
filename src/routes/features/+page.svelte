@@ -33,17 +33,9 @@
     '/gacha': 'gacha'
   };
   const linksOf = (id: string) => (domains.find((d) => d.id === id)?.links ?? []).filter((link) => link.href !== '/features');
-  const GROUPS: { title: TranslationKey; links: DomainLink[] }[] = [
-    { title: 'features.groupModes', links: linksOf('modes') },
-    { title: 'features.groupSystems', links: linksOf('systems') },
-    {
-      title: 'features.groupOther',
-      links: [
-        { href: '/stages', labelKey: 'nav.stages', icon: 'map' },
-        { href: '/recipes', labelKey: 'nav.recipes', icon: 'flask' }
-      ]
-    }
-  ];
+  // Hub of the game-mode group only: other groups have their own pages and
+  // the home menu, so they are not repeated here.
+  const GROUPS: { title: TranslationKey; links: DomainLink[] }[] = [{ title: 'features.groupModes', links: linksOf('modes') }];
 </script>
 
 <svelte:head><title>{t(locale, 'features.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>

@@ -30,7 +30,9 @@ export const domains: Domain[] = [
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
       { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'layers' },
-      { href: '/equipment', labelKey: 'nav.equipment', icon: 'sword' }
+      { href: '/equipment', labelKey: 'nav.equipment', icon: 'sword' },
+      // Recruitment is where characters and Tidemarks are obtained.
+      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' }
     ]
   },
   {
@@ -43,7 +45,6 @@ export const domains: Domain[] = [
     links: [
       { href: '/stages', labelKey: 'nav.stages', icon: 'map' },
       { href: '/enemies', labelKey: 'nav.enemies', icon: 'skull' },
-      { href: '/drops', labelKey: 'nav.drops', icon: 'gift' },
       { href: '/buffs', labelKey: 'nav.buffs', icon: 'shield' }
     ]
   },
@@ -59,10 +60,9 @@ export const domains: Domain[] = [
     links: [
       { href: '/features', labelKey: 'nav.modesOverview', icon: 'layers' },
       { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
-      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
-      { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },
       { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
-      { href: '/life', labelKey: 'nav.life', icon: 'home' }
+      { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },
+      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' }
     ]
   },
   {
@@ -72,7 +72,10 @@ export const domains: Domain[] = [
     labelKey: 'nav.comms',
     microKey: 'domain.comms.micro',
     tone: 'brass',
-    links: [{ href: '/story', labelKey: 'nav.story', icon: 'scroll' }]
+    links: [
+      { href: '/story', labelKey: 'nav.story', icon: 'scroll' },
+      { href: '/life', labelKey: 'nav.life', icon: 'home' }
+    ]
   },
   {
     id: 'cargo',
@@ -83,20 +86,20 @@ export const domains: Domain[] = [
     tone: 'brass',
     links: [
       { href: '/items', labelKey: 'nav.items', icon: 'package' },
+      { href: '/drops', labelKey: 'nav.drops', icon: 'gift' },
       { href: '/recipes', labelKey: 'nav.recipes', icon: 'flask' }
     ]
   },
   {
     id: 'systems',
-    href: '/achievements',
+    href: '/tasks',
     icon: 'trophy',
     labelKey: 'nav.systems',
     microKey: 'domain.systems.micro',
     tone: 'brass',
     links: [
-      { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
-      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' }
+      { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' }
     ]
   },
   // Search is reached from the top bar; this entry only gives /search its

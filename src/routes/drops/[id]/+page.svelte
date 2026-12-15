@@ -22,7 +22,7 @@
 
 <EntityDetailLayout
   archetype="ledger"
-  domain="voyage"
+  domain="cargo"
   eyebrow={t(locale, 'drops.title')}
   title={textOf(drop.label, locale) ?? t(locale, 'drops.title')}
   {locale}
