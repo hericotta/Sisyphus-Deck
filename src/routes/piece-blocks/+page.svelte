@@ -1,0 +1,60 @@
+<script lang="ts">
+  import { t, type Locale } from '#lib/i18n';
+  import { display } from '#lib/format';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import Icon from '#lib/components/Icon.svelte';
+
+  let { data }: { data: any } = $props();
+  let locale: Locale = $derived(data.locale);
+  let game = $derived(data.game ?? {});
+  const text = (value: any) => display(value, locale).text;
+  const lines = (value: any) => (text(value) ?? '').split(/\n|\\n/).map((line) => line.trim()).filter(Boolean);
+  let title = $derived(text(game.name) ?? t(locale, 'nav.blockGame'));
+</script>
+
+<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+
+<PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} {title} description={t(locale, 'bg.subtitle')} />
+
+<div class="space-y-6">
+  <section class="panel p-4 sm:p-5">
+    {#if text(game.time)}<p class="text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(game.time)}</p>{/if}
+    {#if text(game.intro)}<p class="mt-1 font-display text-lg leading-7 text-foam-100">{text(game.intro)}</p>{/if}
+    <h2 class="mt-4 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'bg.rules')}</h2>
+    <div class="mt-1 space-y-2 text-sm leading-6 text-foam-300">
+      {#each lines(game.rules) as line, index (index)}<p>{line}</p>{/each}
+      {#if text(game.startTip)}<p class="text-foam-400">{text(game.startTip)}</p>{/if}
+    </div>
+    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'event.sourceNote')}</p>
+  </section>
+
+  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <section class="panel p-4">
+      <h2 class="font-display text-base text-foam-100">{t(locale, 'bg.props')}</h2>
+      <div class="mt-2 flex flex-wrap gap-1.5 text-xs">{#each game.props ?? [] as prop, index (index)}<span class="chip">{text(prop)}</span>{/each}</div>
+      {#if text(game.loseTip)}<p class="mt-2 text-xs leading-5 text-foam-400">{text(game.loseTip)}</p>{/if}
+    </section>
+    <section class="panel p-4">
+      <h2 class="font-display text-base text-foam-100">{t(locale, 'bg.fail')}</h2>
+      <ul class="mt-2 space-y-1 text-sm text-foam-300">{#each game.fail ?? [] as item, index (index)}<li class="flex items-center gap-2"><Icon name="skull" size={12} className="text-crimson-300" />{text(item)}</li>{/each}</ul>
+    </section>
+    <section class="panel p-4">
+      <h2 class="font-display text-base text-foam-100">{t(locale, 'bg.help')}</h2>
+      <ul class="mt-2 space-y-1.5 text-sm text-foam-300">
+        {#each [game.rescue, game.revive] as help, index (index)}
+          {#if text(help?.name)}<li><span class="chip chip-gold text-2xs">{text(help.name)}</span> <span class="text-xs text-foam-400">{text(help.done)}</span></li>{/if}
+        {/each}
+      </ul>
+    </section>
+    <section class="panel p-4">
+      <h2 class="font-display text-base text-foam-100">{text(game.reward?.title)}</h2>
+      {#if text(game.reward?.text)}<p class="mt-2 text-sm leading-6 text-foam-300">{text(game.reward.text)}</p>{/if}
+      {#if text(game.collection?.title)}<p class="mt-2 text-xs text-foam-400"><span class="chip text-2xs">{text(game.collection.title)}</span> {text(game.collection?.how)}</p>{/if}
+    </section>
+    <section class="panel p-4">
+      <h2 class="font-display text-base text-foam-100">{text(game.modes?.title) ?? t(locale, 'bg.modes')}</h2>
+      <div class="mt-2 flex flex-wrap gap-1.5 text-xs">{#each game.modes?.items ?? [] as mode, index (index)}<span class="chip">{text(mode)}</span>{/each}</div>
+      {#if text(game.shake?.name)}<p class="mt-3 text-xs leading-5 text-foam-400"><span class="font-semibold text-foam-200">{text(game.shake.name)}:</span> {text(game.shake.tip)}</p>{/if}
+    </section>
+  </div>
+</div>
