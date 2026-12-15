@@ -7,7 +7,6 @@ function keyPaths(fixtures) {
     { path: '/characters', label: 'characters' },
     { path: '/items', label: 'items' },
     { path: '/story', label: 'story' },
-    { path: '/database', label: 'database' },
     ...(fixtures.character ? [{ path: fixtures.character.path, label: 'character detail' }] : []),
     ...(fixtures.tidemark ? [{ path: fixtures.tidemark.path, label: 'tidemark detail' }] : [])
   ];
@@ -166,7 +165,7 @@ export const responsiveTests = [
     viewport: 'mobile',
     preconditions: 'The mobile viewport is active.',
     steps: [
-      'Open home, character list, item list, story and database routes.',
+      'Open home, character list, item list, and story routes.',
       'Assert each page has a document title and a non-empty main H1.'
     ],
     expected: 'Core mobile routes retain a title and visible H1.',
@@ -179,7 +178,7 @@ export const responsiveTests = [
         if (!title || !heading) issues.push({ path: entry.path, title, heading });
       }
       assert(issues.length === 0, `Missing mobile title or H1: ${JSON.stringify(issues)}`, { issues });
-      ctx.setActual('Home, characters, items, story and database expose titles and H1s on mobile.');
+      ctx.setActual('Home, characters, items and story expose titles and H1s on mobile.');
     }
   },
   {

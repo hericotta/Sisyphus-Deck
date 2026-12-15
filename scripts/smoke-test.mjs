@@ -5,10 +5,8 @@ import { fileURLToPath } from 'node:url';
 import net from 'node:net';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { zipSync } from 'fflate';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const encoder = new TextEncoder();
 
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -115,11 +113,7 @@ try {
     '/story',
     '/story/avg-1',
     '/stages/1001',
-    '/search?q=Zero',
-    '/database',
-    '/database/Hero',
-    '/admin',
-    '/api/raw/Hero'
+    '/search?q=Zero'
   ];
 
   for (const route of routes) {
@@ -166,48 +160,11 @@ try {
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');
 
-  const raw = await expectStatus(origin, '/api/raw/Hero', 200);
-  const etag = raw.headers.get('etag');
-  assert.ok(etag, 'raw API did not return an ETag');
-  const notModified = await fetch(`${origin}/api/raw/Hero`, {
-    headers: { 'if-none-match': etag },
-    signal: AbortSignal.timeout(5000)
-  });
-  assert.equal(notModified.status, 304, 'raw API did not honor If-None-Match');
-  checks.push('/api/raw/Hero 304 with ETag');
-
-  const jsonForm = new FormData();
-  jsonForm.append('payload', '[{"ID":1,"Name":"Alpha","Value":null},{"ID":1,"Name":"Beta"}]');
-  const jsonResponse = await fetch(`${origin}/admin?/inspect`, {
-    method: 'POST',
-    headers: { Origin: origin, Accept: 'text/html' },
-    body: jsonForm,
-    signal: AbortSignal.timeout(5000)
-  });
-  const jsonBody = await jsonResponse.text();
-  assert.equal(jsonResponse.status, 200, 'JSON dry-run action failed');
-  assert.match(jsonBody, /Alpha/, 'JSON dry-run did not render the sample');
-  checks.push('POST /admin?/inspect 200');
-
-  const archive = zipSync({
-    'Hero.json': encoder.encode(JSON.stringify([{ ID: 1, Name: 'Alpha' }, { ID: 1, Name: 'Beta' }])),
-    'nested/Skill.json': encoder.encode(JSON.stringify({ ID: 9, Name: 'Skill' })),
-    '../evil.json': encoder.encode('{}'),
-    'notes.txt': encoder.encode('not json')
-  });
-  const zipForm = new FormData();
-  zipForm.append('zip', new Blob([archive], { type: 'application/zip' }), 'smoke.zip');
-  const zipResponse = await fetch(`${origin}/admin?/inspectZip`, {
-    method: 'POST',
-    headers: { Origin: origin, Accept: 'text/html' },
-    body: zipForm,
-    signal: AbortSignal.timeout(5000)
-  });
-  const zipBody = await zipResponse.text();
-  assert.equal(zipResponse.status, 200, 'ZIP dry-run action failed');
-  assert.match(zipBody, /Hero\.json/, 'ZIP dry-run did not render the inspected entry');
-  assert.match(zipBody, /\.\.\/evil\.json/, 'ZIP dry-run did not report the unsafe path');
-  checks.push('POST /admin?/inspectZip 200');
+  // The admin console and raw-table pages were removed: they must stay gone.
+  for (const route of ['/admin', '/admin/login', '/database', '/database/Hero', '/api/raw/Hero']) {
+    await expectStatus(origin, route, 404);
+    checks.push(`${route} 404`);
+  }
 
   for (const check of checks) console.log(`ok ${check}`);
   console.log(`Smoke test passed (${checks.length} checks).`);

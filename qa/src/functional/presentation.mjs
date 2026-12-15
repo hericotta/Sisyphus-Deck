@@ -270,25 +270,4 @@ export const presentationTests = [
       ctx.setActual('Buffs cards render without DataName identifiers or id fallbacks.');
     }
   },
-  {
-    id: 'PRES-012',
-    name: 'Database page is labelled as advanced raw inspection and keeps raw tables accessible',
-    suite: 'presentation',
-    tags: ['regression', 'presentation'],
-    severity: 'P2',
-    preconditions: 'Database browser data is available.',
-    steps: [
-      'Open /database.',
-      'Assert the raw-inspection notice is present.',
-      'Assert raw table links remain available (inspector preserved, not hidden).'
-    ],
-    expected: 'The database browser is explicitly labelled as verbatim raw inspection while table access remains intact.',
-    async run(ctx) {
-      await ctx.goto('/database');
-      const text = await ctx.page.locator('#main-content').innerText();
-      assertIncludes(text, 'Rendered verbatim', 'Database page does not show the raw-inspection notice');
-      assertAtLeast(await ctx.page.locator('main a[href^="/database/"]').count(), 1, 'Database raw table links missing');
-      ctx.setActual('Database browser shows the verbatim raw-inspection notice with table links preserved.');
-    }
-  }
 ];

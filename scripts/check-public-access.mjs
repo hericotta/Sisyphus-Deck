@@ -6,7 +6,6 @@ const ROOT = process.cwd();
 const URL_FILE = path.join(ROOT, '.runtime', 'public-url');
 const ZROK_URL_FILE = path.join(ROOT, '.runtime', 'zrok-url');
 const ZROK_PID_FILE = path.join(ROOT, '.runtime', 'zrok.pid');
-const PASSWORD_FILE = path.join(ROOT, '.runtime', 'admin-password.txt');
 
 function pidAlive(file) {
   try {
@@ -55,9 +54,7 @@ const routes = [
   '/drops',
   '/recipes',
   '/story',
-  '/database',
-  '/search?q=Zero',
-  '/admin/login'
+  '/search?q=Zero'
 ];
 
 for (const route of routes) {
@@ -107,74 +104,6 @@ try {
   else fail(publicProbe.path, `${response.status} ${type} ${bytes} bytes`);
 } catch (error) {
   fail(publicProbe.path, error instanceof Error ? error.message : String(error));
-}
-
-try {
-  const response = await fetch(`${base}/admin`, { redirect: 'manual' });
-  const location = response.headers.get('location') || '';
-  const resolved = new URL(location, base).toString();
-  if (response.status === 303 && resolved.startsWith(`${base}/admin/login`)) {
-    pass('/admin redirects to login over HTTPS', resolved.replace(base, ''));
-  } else {
-    fail('/admin redirects to login over HTTPS', `${response.status} ${location}`);
-  }
-  await response.arrayBuffer();
-} catch (error) {
-  fail('/admin redirect', error instanceof Error ? error.message : String(error));
-}
-
-try {
-  const response = await fetch(`${base}/admin?/inspect`, {
-    method: 'POST',
-    headers: {
-      origin: base,
-      'content-type': 'application/x-www-form-urlencoded'
-    },
-    body: new URLSearchParams({ payload: '{}' }),
-    redirect: 'manual'
-  });
-  if (response.status === 401) pass('unauthenticated admin action rejected', '401');
-  else fail('unauthenticated admin action rejected', String(response.status));
-  await response.arrayBuffer();
-} catch (error) {
-  fail('unauthenticated admin action', error instanceof Error ? error.message : String(error));
-}
-
-if (!fs.existsSync(PASSWORD_FILE)) {
-  console.log('skip admin login/session check (no .runtime/admin-password.txt)');
-} else {
-  const password = fs.readFileSync(PASSWORD_FILE, 'utf8').trim();
-  try {
-    const login = await fetch(`${base}/admin/login?/login`, {
-      method: 'POST',
-      headers: {
-        origin: base,
-        'content-type': 'application/x-www-form-urlencoded'
-      },
-      body: new URLSearchParams({ password, redirect: '/admin' }),
-      redirect: 'manual'
-    });
-    const setCookie = login.headers.get('set-cookie') || '';
-    const hasSession = /admin_session=/.test(setCookie);
-    const secure = /;\s*Secure/i.test(setCookie);
-    const httpOnly = /;\s*HttpOnly/i.test(setCookie);
-    if (hasSession && secure && httpOnly) pass('admin login sets Secure HttpOnly session');
-    else fail('admin login session cookie', `session=${hasSession} secure=${secure} httpOnly=${httpOnly}`);
-
-    if (hasSession) {
-      const cookie = setCookie.split(';')[0];
-      const admin = await fetch(`${base}/admin`, {
-        headers: { cookie },
-        redirect: 'manual'
-      });
-      const body = await admin.text();
-      if (admin.status === 200 && !/admin\/login/.test(body)) pass('authenticated admin page');
-      else fail('authenticated admin page', `${admin.status}`);
-    }
-    await login.arrayBuffer();
-  } catch (error) {
-    fail('admin login/session', error instanceof Error ? error.message : String(error));
-  }
 }
 
 if (failures > 0) {

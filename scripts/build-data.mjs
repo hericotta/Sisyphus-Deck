@@ -935,6 +935,33 @@ function main() {
   });
 
   console.log('Building characters...');
+  const unitById = new Map(unitRows.map((row) => [row.ID, row]));
+  // Unit.BattleRole -> the four official hero classes shown in HeroWarehouse
+  // (ClassDesc.Career1-4). Damage sub-types (2/3/4/7) collapse into Damage.
+  const HERO_ROLE = {
+    1: { key: 'warrior', name: 'Enum.CareerWarrior', desc: 'HeroWarehouse.ClassDesc.Career1' },
+    2: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    3: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    4: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    7: { key: 'damage', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
+    5: { key: 'healer', name: 'Enum.CareerHealer', desc: 'HeroWarehouse.ClassDesc.Career4' },
+    6: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career3' }
+  };
+  const HERO_POSITION = {
+    1: { key: 'front', name: 'Enum.PositionFront', desc: 'HeroWarehouse.ClassDesc.Position1' },
+    2: { key: 'middle', name: 'Enum.PositionMiddle', desc: 'HeroWarehouse.ClassDesc.Position2' },
+    3: { key: 'back', name: 'Enum.PositionBack', desc: 'HeroWarehouse.ClassDesc.Position3' }
+  };
+  const classEntry = (table, value) => {
+    const def = table[value];
+    if (!def) return null;
+    return {
+      id: value,
+      key: def.key,
+      name: localized(def.name, zhMap, viMap, enMap),
+      description: localized(def.desc, zhMap, viMap, enMap)
+    };
+  };
   const characters = heroRows.map((hero) => {
     const name = localized(hero.Name, zhMap, viMap, enMap);
     const description = localized(hero.Description, zhMap, viMap, enMap);
@@ -1090,6 +1117,8 @@ function main() {
       rareLevel: hero.RareLevel ?? null,
       power: hero.Power ?? null,
       unitId: hero.UnitID ?? null,
+      role: classEntry(HERO_ROLE, unitById.get(hero.UnitID)?.BattleRole),
+      formation: classEntry(HERO_POSITION, unitById.get(hero.UnitID)?.Position),
       assets: splashForBase(splashBase(hero.DataName)),
       skillUnlocks: skillEntries,
       skills: [...uniqueSkills.values()],
@@ -1196,7 +1225,6 @@ function main() {
     }
   }
   const dropById = new Map(dropRows.map((row) => [row.ID, row]));
-  const unitById = new Map(unitRows.map((row) => [row.ID, row]));
   const enemies = monsterRows.map((monster) => {
     const levels = monsterLevelRows.filter((row) => row.MonsterID === monster.ID).sort((a, b) => a.Level - b.Level);
     const skillIds = Array.isArray(monster.Skills) ? monster.Skills : [];

@@ -31,8 +31,7 @@ npm run data:validate   # validates counts, IDs, links, provenance, and hashes
 npm run check           # svelte-check
 npm test                # node:test
 npm run build           # production build via adapter-node
-npm run test:e2e        # spawn the built server and smoke-test routes + admin dry-runs
-npm run test:auth       # smoke-test admin login, session, dry-run access, and logout
+npm run test:e2e        # spawn the built server and smoke-test routes
 npm run dev             # development server
 ```
 
@@ -45,9 +44,9 @@ npm run build
 ORIGIN=http://127.0.0.1:4173 BODY_SIZE_LIMIT=8M PORT=4173 HOST=127.0.0.1 node build
 ```
 
-`ORIGIN` keeps SvelteKit's CSRF origin check aligned with the local HTTP URL. `BODY_SIZE_LIMIT` is required for JSON/ZIP dry-run uploads above adapter-node's 512 KiB default. Behind a reverse proxy, configure `ORIGIN` or the adapter-node protocol/host headers instead.
+`ORIGIN` keeps SvelteKit's CSRF origin check aligned with the local HTTP URL. Behind a reverse proxy, configure `ORIGIN` or the adapter-node protocol/host headers instead.
 
-Admin authentication is optional locally but enforced whenever it is configured. See `docs/ADMIN_AUTH.md` for generating `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`.
+The site has no admin console or raw-table browser: both were removed because readers do not use them. Source tables stay in `data/source/` and the generated read model in `data/normalized/`.
 
 No production deployment is performed by this repository.
 
@@ -70,10 +69,6 @@ Production runs on Vercel (free Hobby plan, auto-deploy from `main`). Other depl
 | `/stages/[id]` | Stage detail, preview monsters, drops |
 | `/story`, `/story/[slug]` | Story/lore archive |
 | `/search` | Global search across normalized entities |
-| `/database`, `/database/[table]` | Raw immutable table browser |
-| `/admin` | Read-only data status, JSON dry-run inspector, and safe ZIP analysis |
-| `/admin/login` | Admin sign-in and sign-out |
-| `/api/raw/[table]` | Raw source-table JSON download |
 | `/api/locale/[locale]` | Locale cookie switch |
 
 Locales: Vietnamese (`vi`, default), Simplified Chinese (`zh`), English (`en`). The locale is stored in the `locale` cookie and resolved in `hooks.server.ts`.
@@ -162,40 +157,7 @@ Latest coverage:
 - 60 VI name occurrences corrected (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) without modifying source files
 - 528 story records still have no Vietnamese text in any supplied source and remain Chinese with a fallback marker
 
-Translation provenance is exposed in fallback badges, detail-page provenance panels, `localization.json`, and `/admin`.
-
-## Admin scope
-
-`/admin` is **read-only**.
-
-Implemented:
-
-- admin authentication when `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` are configured
-- scrypt password verification, HMAC-SHA256 signed sessions, httpOnly/SameSite=Strict cookies, and 8-hour expiry
-- login throttling (five failed attempts per client address per 15-minute window, in process memory)
-- source and secondary-source hash verification
-- record and table counts
-- localization source coverage
-- warnings and table integrity
-- in-memory JSON dry-run inspection (pasted or uploaded JSON, 1,000,000-byte limit)
-- inferred field structure: observed types, present/missing/null counts, and samples
-- duplicate-ID and invalid-row detection inside the supplied JSON payload
-- in-memory ZIP dry-run analysis with strict limits: 4 MB archive, 1 MB per JSON entry, 8 MB total uncompressed, 256 entries
-- ZIP path-traversal rejection, duplicate-entry detection, oversized-entry reporting, ignored metadata detection, and per-entry JSON analysis
-- no archive member or uploaded file is written to disk
-
-Not implemented:
-
-- authorization roles or multiple admin identities
-- persistent sessions or server-side session revocation
-- import commit or staging persistence
-- translation editing/approval
-- persistent change log
-- rollback
-- general CMS content editing
-- table-specific JSON Schema validation (the dry-run infers structure but does not claim official schema conformance)
-
-The UI states these limitations explicitly. Do not deploy the admin route publicly without HTTPS and a reviewed configuration.
+Translation provenance is exposed in fallback badges, detail-page provenance panels, and `localization.json`.
 
 ## Known limitations
 
@@ -208,8 +170,6 @@ The UI states these limitations explicitly. Do not deploy the admin route public
 - Nine `Stage.MonsterPreview` references do not resolve to `Monster` records and are marked unresolved.
 - Item IDs are not globally unique; item identity is `(id, type)`, and source-item identity is `(table, id)`.
 - No formal JSON Schemas exist for all 156 tables; the validator checks the normalized read model and inventory, not every source field.
-- Admin sessions are stateless: a copied cookie stays valid until expiry, and logout cannot revoke it server-side.
-- Admin login throttling is in-memory, resets on restart, and is not shared between server processes.
 - A local Git repository has an `origin` remote configured, but nothing has been pushed.
 
 ## Verification
@@ -224,11 +184,9 @@ Latest local checks:
 | `npm test` | 34 passed, 0 failed, 1 skipped by default; 35/35 with `ZEROERA_ASSET_DIR` set |
 | `npm run build` | passed; no asset exceeds 25 MB |
 | `npm run test:e2e` | 39 HTTP checks passed against the built adapter-node server, including served animation bytes/loop/MIME |
-| `npm run test:auth` | 9 auth checks passed: redirect, login, wrong password, session, dry-run access, denial, logout |
 | `npm run build:netlify` | passed; Netlify function generated; no asset exceeds 25 MB |
-| Netlify function direct test | home, admin, login, character, story, raw API, 404, and JSON dry-run POST behaved correctly |
+| Netlify function direct test | home, character, story, 404 behaved correctly |
 | production smoke test | all major routes returned 200; unknown route returned 404 |
-| admin dry-run smoke test | JSON inspect and ZIP inspect returned 200; ZIP traversal path flagged, no writes |
 
 Documentation:
 

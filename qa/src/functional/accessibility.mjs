@@ -7,7 +7,6 @@ function pages(fixtures) {
     { path: '/characters', label: 'characters' },
     { path: '/items', label: 'items' },
     { path: '/story', label: 'story' },
-    { path: '/database', label: 'database' },
     ...(fixtures.character ? [{ path: fixtures.character.path, label: 'character-detail' }] : [])
   ];
 }
@@ -21,7 +20,7 @@ export const accessibilityTests = [
     severity: 'P3',
     preconditions: 'Key pages are reachable and rendered at desktop width.',
     steps: [
-      'Open home, characters, items, story, database and a character detail page.',
+      'Open home, characters, items, story and a character detail page.',
       'Collect visible links, buttons, inputs, selects and ARIA controls with empty accessible names.',
       'Fail with a selector list for every unnamed control.'
     ],

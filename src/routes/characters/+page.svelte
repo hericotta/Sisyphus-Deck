@@ -28,6 +28,12 @@
       data.filters.rarity
         ? { label: t(locale, 'characters.rarity'), value: rarityLabel(data.filters.rarity), href: `${page.url.pathname}${buildQuery(page.url, { rarity: null, page: null })}` }
         : null,
+      data.filters.role
+        ? { label: t(locale, 'characters.role'), value: display(data.facets.roles.find((o: any) => o.key === data.filters.role)?.name, locale).text ?? data.filters.role, href: `${page.url.pathname}${buildQuery(page.url, { role: null, page: null })}` }
+        : null,
+      data.filters.formation
+        ? { label: t(locale, 'characters.position'), value: display(data.facets.formations.find((o: any) => o.key === data.filters.formation)?.name, locale).text ?? data.filters.formation, href: `${page.url.pathname}${buildQuery(page.url, { formation: null, page: null })}` }
+        : null,
       data.filters.sort !== 'id'
         ? { label: t(locale, 'common.sort'), value: sortLabels[data.filters.sort] ?? data.filters.sort, href: `${page.url.pathname}${buildQuery(page.url, { sort: null, page: null })}` }
         : null
@@ -65,6 +71,19 @@
       {/each}
     </div>
   </fieldset>
+  {#each [{ name: 'role', label: t(locale, 'characters.role'), options: data.facets.roles, value: data.filters.role }, { name: 'formation', label: t(locale, 'characters.position'), options: data.facets.formations, value: data.filters.formation }] as group (group.name)}
+    {#if group.options.length}
+      <fieldset class="chip-group">
+        <legend>{group.label}</legend>
+        <div class="chip-row">
+          <label class="chip-option"><input type="radio" name={group.name} value="" checked={!group.value} /><span>{t(locale, 'common.all')}</span></label>
+          {#each group.options as option (option.key)}
+            <label class="chip-option"><input type="radio" name={group.name} value={option.key} checked={option.key === group.value} /><span>{display(option.name, locale).text}</span></label>
+          {/each}
+        </div>
+      </fieldset>
+    {/if}
+  {/each}
   <fieldset class="chip-group">
     <legend>{t(locale, 'common.sort')}</legend>
     <div class="chip-row">

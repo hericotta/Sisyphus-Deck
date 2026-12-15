@@ -147,12 +147,6 @@ require_build() {
   [ -f "$BUILD_DIR/index.js" ] || die "Production build missing. Run: npm run build"
 }
 
-require_auth() {
-  [ -f "$ENV_FILE" ] || die "Missing .env. Run: node scripts/setup-local-admin-auth.mjs"
-  if ! node --env-file="$ENV_FILE" -e "const h=process.env.ADMIN_PASSWORD_HASH||''; const s=process.env.ADMIN_SESSION_SECRET||''; process.exit(h.startsWith('scrypt') && Buffer.byteLength(s)>=32 ? 0 : 1)"; then
-    die "Admin authentication is not configured. Run: node scripts/setup-local-admin-auth.mjs"
-  fi
-}
 
 acquire_wake_lock() {
   if [ ! -f "$WAKE_FILE" ] && command -v termux-wake-lock >/dev/null 2>&1; then
@@ -218,7 +212,6 @@ primary_url() {
 
 start_app() {
   require_build
-  require_auth
   if pid_running "$SUPERVISOR_PID_FILE"; then
     if app_health; then
       log "Server supervisor is already running (pid $(read_pid "$SUPERVISOR_PID_FILE"))"
@@ -595,7 +588,7 @@ __supervise() {
     log "Starting node production server"
     local started
     started=$(date +%s)
-    node --env-file="$ENV_FILE" "$BUILD_DIR" >>"$APP_LOG" 2>&1 &
+    node $( [ -f "$ENV_FILE" ] && printf -- "--env-file=%s" "$ENV_FILE" ) "$BUILD_DIR" >>"$APP_LOG" 2>&1 &
     child=$!
     printf '%s\n' "$child" > "$APP_PID_FILE"
 

@@ -2,16 +2,15 @@
   import { t, type Locale, type TranslationKey } from '#lib/i18n';
   import { displayName } from '#lib/format';
   import { r2Src } from '#lib/assets';
-  import { domains } from '#lib/domain';
+  import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-  const menuIds = ['crew', 'voyage', 'modes', 'comms', 'cargo', 'systems', 'codex'];
-  let menuDomains = $derived(domains.filter((domain) => menuIds.includes(domain.id)));
-  let dock = $derived(domains.find((domain) => domain.id === 'dock') ?? domains[0]);
+  const menuIds = ['crew', 'voyage', 'modes', 'comms', 'cargo', 'systems'];
+  let menuDomains = $derived(navDomains.filter((domain) => menuIds.includes(domain.id)));
 
   const menuTitle: Record<string, TranslationKey> = {
     crew: 'home.menu.crew',
@@ -19,8 +18,7 @@
     modes: 'home.menu.modes',
     systems: 'home.menu.systems',
     comms: 'home.menu.comms',
-    cargo: 'home.menu.cargo',
-    codex: 'home.menu.codex'
+    cargo: 'home.menu.cargo'
   };
 
   const menuDesc: Record<string, TranslationKey> = {
@@ -29,8 +27,7 @@
     modes: 'home.menu.modes.desc',
     systems: 'home.menu.systems.desc',
     comms: 'home.menu.comms.desc',
-    cargo: 'home.menu.cargo.desc',
-    codex: 'home.menu.codex.desc'
+    cargo: 'home.menu.cargo.desc'
   };
 
   let brokenImages = $state<Record<string, boolean>>({});
@@ -131,14 +128,6 @@
           </a>
         {/each}
       </div>
-      <a
-        href={dock.href}
-        class="mt-2 inline-flex items-center gap-2 text-xs font-medium text-foam-500 transition-colors duration-[var(--duration-fast)] hover:text-brass-300"
-      >
-        <Icon name="settings" size={13} />
-        {t(locale, 'home.menu.dock')}
-        <Icon name="arrow-right" size={12} />
-      </a>
     </section>
 
     <section aria-labelledby="home-crew">

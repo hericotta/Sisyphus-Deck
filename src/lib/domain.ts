@@ -1,6 +1,6 @@
 import type { TranslationKey } from './i18n';
 
-export type DomainId = 'bridge' | 'crew' | 'voyage' | 'modes' | 'comms' | 'cargo' | 'systems' | 'codex' | 'dock';
+export type DomainId = 'bridge' | 'crew' | 'voyage' | 'modes' | 'comms' | 'cargo' | 'systems' | 'codex';
 
 export type DomainLink = {
   href: string;
@@ -99,28 +99,21 @@ export const domains: Domain[] = [
       { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' }
     ]
   },
+  // Search is reached from the top bar; this entry only gives /search its
+  // breadcrumb and icon and is not listed in the navigation.
   {
     id: 'codex',
-    href: '/database',
-    icon: 'database',
-    labelKey: 'nav.codex',
+    href: '/search',
+    icon: 'search',
+    labelKey: 'nav.search',
     microKey: 'domain.codex.micro',
     tone: 'sonar',
-    links: [
-      { href: '/database', labelKey: 'nav.database', icon: 'database' },
-      { href: '/search', labelKey: 'nav.search', icon: 'search' }
-    ]
-  },
-  {
-    id: 'dock',
-    href: '/admin',
-    icon: 'settings',
-    labelKey: 'nav.dock',
-    microKey: 'domain.dock.micro',
-    tone: 'neutral',
-    links: [{ href: '/admin', labelKey: 'nav.admin', icon: 'activity' }]
+    links: [{ href: '/search', labelKey: 'nav.search', icon: 'search' }]
   }
 ];
+
+/** Domains listed in the sidebar and on the home page. */
+export const navDomains = domains.filter((domain) => domain.id !== 'codex');
 
 function matches(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';
@@ -155,103 +148,3 @@ export function domainById(id: DomainId): Domain {
   return domains.find((domain) => domain.id === id) ?? domains[0];
 }
 
-export type TableFamilyId = 'crew' | 'voyage' | 'ship' | 'comms' | 'cargo' | 'modes' | 'systems' | 'union' | 'other';
-
-export type TableFamily = {
-  id: TableFamilyId;
-  labelKey: TranslationKey;
-  tables: string[];
-};
-
-/**
- * Codex table families (spec Appendix B). Assignment is by exact source-table
- * name; any table not listed resolves to `other`, so nothing is hidden.
- */
-export const TABLE_FAMILIES: TableFamily[] = [
-  {
-    id: 'crew',
-    labelKey: 'database.family.crew',
-    tables: [
-      'Hero', 'HeroBreak', 'HeroLevel', 'HeroStar', 'HeroState', 'HeroTalentLayout', 'HeroTalentLevel',
-      'HeroTalentNode', 'HeroVoiceTier', 'Skill', 'Voice', 'VoiceRule', 'VoiceFestival', 'Skin', 'SkinVoice',
-      'HeadIcon', 'SubCard', 'SubCardBreak', 'SubCardExp', 'SubCardLevel', 'SubCardMaterial', 'SubCardTalent',
-      'SubCardTalentLevel', 'SubCardTalentPool', 'Equip', 'EquipAttr', 'EquipExp', 'EquipLevelUP',
-      'EquipMaterial', 'EquipQuality', 'EquipRecommend', 'EquipSubAttr', 'EquipSuit', 'RelationTier'
-    ]
-  },
-  {
-    id: 'voyage',
-    labelKey: 'database.family.voyage',
-    tables: [
-      'Stage', 'StageChapter', 'ChapterSheet', 'AvgConfig', 'Monster', 'MonsterGrowth', 'MonsterLevel',
-      'MonsterSkill', 'Unit', 'GrowthCurve', 'FormationBonus', 'Buff', 'Drop', 'DropPool', 'BattleAreaLevel',
-      'BossLevel', 'HangupMap'
-    ]
-  },
-  {
-    id: 'ship',
-    labelKey: 'database.family.ship',
-    tables: [
-      'Dormitory', 'DormitoryBlocked', 'DormitoryInitLayout', 'Furniture', 'FurnitureCategory', 'FurnitureTheme',
-      'FurnitureThemeLayout', 'ShipCabin', 'ShipCabinCrew', 'ShipCabinSpot', 'Building', 'BuildingAmount',
-      'BuildingLevel', 'HallLevel', 'FarmlandLevel', 'SawmillLevel', 'ArmorStoreLevel', 'OrnamentStoreLevel',
-      'BourseLevel', 'FortificationLevel', 'Gather', 'GatherArea', 'GatherAreaLevel', 'GatherObjectType',
-      'GatherObjects', 'LifeSkill', 'LifeSkillLevel', 'HobbyLevel', 'HobbyLevelBase', 'HobbyPush'
-    ]
-  },
-  {
-    id: 'comms',
-    labelKey: 'database.family.comms',
-    tables: [
-      'CrewTopic', 'CrewLine', 'CrewReply', 'LetterTemplate', 'MomentPost', 'BirthdayReply', 'NPCVoice',
-      'HobbyDialogue', 'TouchLine', 'CabinLine'
-    ]
-  },
-  {
-    id: 'cargo',
-    labelKey: 'database.family.cargo',
-    tables: [
-      'Goods', 'Shop', 'ShopRefreshPool', 'ShopSlot', 'Gacha', 'GachaOddsHero', 'GachaOddsSubCard',
-      'GachaPool', 'GachaShow', 'GachaType', 'Recharge', 'RechargeDiamond', 'RechargeLimit', 'Box',
-      'ProgressBox', 'Res', 'ResDungeon', 'Recipe', 'ItemCompose', 'Exp', 'ExpLevel', 'PlayerLevel', 'Blueprint'
-    ]
-  },
-  {
-    id: 'modes',
-    labelKey: 'database.family.modes',
-    tables: [
-      'SdCommander', 'SdEvent', 'SdModeRule', 'SdModeUnit', 'SdPreset', 'SdReward', 'SdRule', 'SdUnit',
-      'Tower', 'TowerStage', 'PlayEvent', 'PlayEventLine'
-    ]
-  },
-  {
-    id: 'systems',
-    labelKey: 'database.family.systems',
-    tables: [
-      'Function', 'PlayerDetailEntry', 'PlayerInit', 'Map', 'BoardBg', 'TheaterScene', 'TachieAdjust',
-      'TachieCalib', 'TachieStage', 'TachieStageBind', 'TaskAchievement', 'TaskDaily', 'TaskMain', 'TaskNovice',
-      'TaskWeekly', 'AchievementType', 'Activity', 'Additional', 'AttrPower', 'BattlePoint', 'GuideMain',
-      'Robot', 'LoginReward'
-    ]
-  },
-  {
-    id: 'union',
-    labelKey: 'database.family.union',
-    tables: [
-      'UnionBuildingHome', 'UnionBuildingLv', 'UnionBuildingType', 'UnionDonate', 'UnionGoods', 'UnionIcon',
-      'UnionJob'
-    ]
-  },
-  { id: 'other', labelKey: 'database.family.other', tables: [] }
-];
-
-const familyByTable = new Map<string, TableFamilyId>();
-for (const family of TABLE_FAMILIES) {
-  for (const table of family.tables) {
-    if (!familyByTable.has(table)) familyByTable.set(table, family.id);
-  }
-}
-
-export function tableFamily(name: string): TableFamilyId {
-  return familyByTable.get(name) ?? 'other';
-}

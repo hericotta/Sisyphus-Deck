@@ -137,6 +137,21 @@
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
     </dl>
+    {#if character.role || character.formation}
+      <dl class="mt-3 grid gap-2 sm:grid-cols-2">
+        {#each [{ label: t(locale, 'characters.role'), entry: character.role }, { label: t(locale, 'characters.formation'), entry: character.formation }] as cell (cell.label)}
+          {#if cell.entry}
+            <div class="rounded-lg border border-hull-600/50 bg-hull-900/70 p-3 backdrop-blur-sm">
+              <dt class="text-2xs uppercase tracking-wide text-foam-400">{cell.label}</dt>
+              <dd class="mt-0.5 font-display text-base text-foam-100">{display(cell.entry.name, locale).text}</dd>
+              {#if display(cell.entry.description, locale).text}
+                <dd class="mt-1 text-xs leading-5 text-foam-300">{display(cell.entry.description, locale).text}</dd>
+              {/if}
+            </div>
+          {/if}
+        {/each}
+      </dl>
+    {/if}
     <div class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
       {#if description.text}
         <p class="whitespace-pre-line {descLong && !descOpen ? 'line-clamp-3' : ''}">{description.text}</p>
@@ -178,6 +193,8 @@
 
   {#snippet chips()}
     <span class="chip chip-ember">{rarityLabel(character.rareLevel)}</span>
+    {#if character.role}<span class="chip">{display(character.role.name, locale).text}</span>{/if}
+    {#if character.formation}<span class="chip">{display(character.formation.name, locale).text}</span>{/if}
   {/snippet}
 
   <section id="skills" class="detail-section">
