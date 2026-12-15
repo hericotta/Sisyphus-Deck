@@ -6,143 +6,99 @@
    "animated": false,
    "w": 1848,
    "h": 1923,
-   "box": [
-    0,
-    0,
-    1847,
-    1922
-   ],
-   "cx": 865.0
+   "fx": 813.1,
+   "fy": 367.3,
+   "wy": 961.5
   },
   "Andoni": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/dynamic_splashart/Andoni_idle.webp",
    "animated": true,
    "w": 403,
    "h": 898,
-   "box": [
-    5,
-    0,
-    391,
-    898
-   ],
-   "cx": 181.7
+   "fx": 201.5,
+   "fy": 100.6,
+   "wy": 332.3
   },
   "Coviello": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/dynamic_splashart/Coviello_idle.webp",
    "animated": true,
    "w": 466,
    "h": 899,
-   "box": [
-    9,
-    2,
-    466,
-    899
-   ],
-   "cx": 238.3
+   "fx": 205.0,
+   "fy": 93.5,
+   "wy": 377.6
   },
   "Fang": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/static_splashart/Fang_FullArt-T.png",
    "animated": false,
    "w": 1588,
    "h": 1921,
-   "box": [
-    27,
-    126,
-    1587,
-    1920
-   ],
-   "cx": 720.8
+   "fx": 825.8,
+   "fy": 380.4,
+   "wy": 902.9
   },
   "Heming": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/dynamic_splashart/Heming_idle.webp",
    "animated": true,
    "w": 588,
    "h": 902,
-   "box": [
-    3,
-    1,
-    575,
-    901
-   ],
-   "cx": 273.9
+   "fx": 258.7,
+   "fy": 101.0,
+   "wy": 360.8
   },
   "Joshua": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/dynamic_splashart/Joshua_idle.webp",
    "animated": true,
    "w": 407,
    "h": 898,
-   "box": [
-    13,
-    1,
-    396,
-    898
-   ],
-   "cx": 187.4
+   "fx": 183.2,
+   "fy": 53.9,
+   "wy": 296.3
   },
   "Liufeng": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/dynamic_splashart/Liufeng_idle.webp",
    "animated": true,
    "w": 570,
    "h": 850,
-   "box": [
-    12,
-    2,
-    564,
-    838
-   ],
-   "cx": 294.6
+   "fx": 245.1,
+   "fy": 87.5,
+   "wy": 331.5
   },
   "Oday": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/dynamic_splashart/Oday_idle.webp",
    "animated": true,
    "w": 700,
    "h": 898,
-   "box": [
-    1,
-    1,
-    622,
-    897
-   ],
-   "cx": 260.7
+   "fx": 294.0,
+   "fy": 215.5,
+   "wy": 493.9
   },
   "Opray": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/static_splashart/Opray_FullArt-T.png",
    "animated": false,
    "w": 793,
    "h": 1800,
-   "box": [
-    10,
-    3,
-    792,
-    1799
-   ],
-   "cx": 410.0
+   "fx": 341.0,
+   "fy": 255.6,
+   "wy": 828.0
   },
   "Ricochet": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/static_splashart/Ricochet_FullArt-T.png",
    "animated": false,
    "w": 1814,
    "h": 1550,
-   "box": [
-    17,
-    26,
-    1813,
-    1550
-   ],
-   "cx": 827.1
+   "fx": 907.0,
+   "fy": 204.6,
+   "wy": 573.5
   },
   "Severin": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/characters/static_splashart/Severin_FullArt-T.png",
    "animated": false,
    "w": 1811,
    "h": 1735,
-   "box": [
-    16,
-    1,
-    1809,
-    1734
-   ],
-   "cx": 877.9
+   "fx": 1050.4,
+   "fy": 303.6,
+   "wy": 815.4
   }
  }
 }

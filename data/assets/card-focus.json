@@ -1,0 +1,60 @@
+{
+  "_comment": "Hand-set card focus per hero art (fractions of the source image: fx/fy = face centre, wy = waist line). Measured on the art scripts/assets/card-thumbs.py uses (still splash, else first frame of the idle). Cards put the face at 50%/28% and the waist near the bottom, like portrait cards on hsr.nanoka.cc. Heroes without an entry fall back to the visible-pixel box.",
+  "heroes": {
+    "AXE": {
+      "fx": 0.44,
+      "fy": 0.191,
+      "wy": 0.5
+    },
+    "Andoni": {
+      "fx": 0.5,
+      "fy": 0.112,
+      "wy": 0.37
+    },
+    "Coviello": {
+      "fx": 0.44,
+      "fy": 0.104,
+      "wy": 0.42
+    },
+    "Fang": {
+      "fx": 0.52,
+      "fy": 0.198,
+      "wy": 0.47
+    },
+    "Heming": {
+      "fx": 0.44,
+      "fy": 0.112,
+      "wy": 0.4
+    },
+    "Joshua": {
+      "fx": 0.45,
+      "fy": 0.06,
+      "wy": 0.33
+    },
+    "Liufeng": {
+      "fx": 0.43,
+      "fy": 0.103,
+      "wy": 0.39
+    },
+    "Oday": {
+      "fx": 0.42,
+      "fy": 0.24,
+      "wy": 0.55
+    },
+    "Opray": {
+      "fx": 0.43,
+      "fy": 0.142,
+      "wy": 0.46
+    },
+    "Ricochet": {
+      "fx": 0.5,
+      "fy": 0.132,
+      "wy": 0.37
+    },
+    "Severin": {
+      "fx": 0.58,
+      "fy": 0.175,
+      "wy": 0.47
+    }
+  }
+}

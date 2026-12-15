@@ -4,8 +4,8 @@
   import { r2Src } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
-  /** Visible-pixel box of the source art (scripts/assets/card-thumbs.py). */
-  type ImageFrame = { animated?: boolean; w: number; h: number; box: [number, number, number, number]; cx: number };
+  /** Face centre (fx, fy) and waist line (wy) of the source art, in source pixels (scripts/assets/card-thumbs.py). */
+  type ImageFrame = { animated?: boolean; w: number; h: number; fx: number; fy: number; wy: number };
 
   let {
     href,
@@ -35,15 +35,14 @@
     imageFrame?: ImageFrame | null;
   } = $props();
 
-  // Same figure height and head/torso centring for every roster card (3:4 box):
-  // figure spans 92% of the height from 6% down, centred on frame.cx.
+  // Portrait crop like the card WebPs: face centre at 50% / 28%, waist at 92% of the 3:4 box.
   let frameStyle = $derived.by(() => {
     const f = imageFrame;
-    if (!f || !f.box || f.box[3] <= f.box[1]) return null;
-    const k = 0.92 / (f.box[3] - f.box[1]);
-    const width = f.w * k * (4 / 3) * 100;
-    const left = 50 - f.cx * k * (4 / 3) * 100;
-    const top = 6 - f.box[1] * k * 100;
+    if (!f || !(f.wy > f.fy)) return null;
+    const r = 0.64 / (f.wy - f.fy);
+    const width = f.w * r * (4 / 3) * 100;
+    const left = 50 - f.fx * r * (4 / 3) * 100;
+    const top = 28 - f.fy * r * 100;
     return `position:absolute;max-width:none;width:${width.toFixed(2)}%;height:auto;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%`;
   });
 

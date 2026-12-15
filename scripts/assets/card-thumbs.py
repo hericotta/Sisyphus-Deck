@@ -5,9 +5,10 @@ Source per hero (all from the R2 bucket): the still splash
 (characters/static_splashart/{Base}_FullArt-T.png) when there is one, else the
 first frame of the animated idle (characters/dynamic_splashart/{Base}_idle.webp).
 
-Each image is trimmed to its visible pixels, scaled so every figure has the same
-height, centred on the head/torso (alpha centroid of the top 40%) and written as
-a 600x800 WebP to characters/card/{Base}.webp. r2-index.mjs maps that prefix to
+Each card is a face + upper-body portrait: the face centre (data/assets/card-focus.json,
+hand-set per hero) sits at 50% across / 28% down and the waist near the bottom, so
+every hero shows the same head size. Heroes without a focus entry are estimated from
+the visible-pixel box. Written as a 600x800 WebP to characters/card/{Base}.webp. r2-index.mjs maps that prefix to
 the `card` slot; the list page prefers it over the full splash.
 
 It also writes data/assets/card-framing.json: per hero, the source URL, its size,
@@ -34,7 +35,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ACCOUNT_ID = os.environ.get('R2_ACCOUNT_ID', '3478f2ed71c91d9101439bc17afe0315')
 BUCKET = os.environ.get('R2_BUCKET', 'zeroera-assets')
 W, H = 600, 800
-TOP_PAD, BOTTOM_PAD = 0.06, 0.02
+FACE_X, FACE_Y, WAIST_Y = 0.5, 0.28, 0.92
+FOCUS = json.load(open(os.path.join(ROOT, 'data', 'assets', 'card-focus.json')))['heroes']
 
 
 def curl(args, data=None):
@@ -77,27 +79,22 @@ def measure(im):
     return list(box), round(cx, 1)
 
 
-def card(im):
-    alpha = im.getchannel('A').point(lambda a: 255 if a > 24 else 0)
-    box = alpha.getbbox()
-    im = im.crop(box)
-    alpha = alpha.crop(box)
-    fig_h = H * (1 - TOP_PAD - BOTTOM_PAD)
-    scale = fig_h / im.height
-    im = im.resize((max(1, round(im.width * scale)), round(fig_h)), Image.LANCZOS)
-    alpha = alpha.resize(im.size)
-    # Horizontal anchor: centroid of the head/torso band.
-    band = alpha.crop((0, 0, alpha.width, max(1, int(alpha.height * 0.4))))
-    hist = [0] * band.width
-    px = band.load()
-    for x in range(band.width):
-        hist[x] = sum(1 for y in range(0, band.height, 2) if px[x, y])
-    total = sum(hist) or 1
-    cx = sum(x * v for x, v in enumerate(hist)) / total
+def focus(base, im, box, cx):
+    """Face centre (fx, fy) and waist line (wy) in source pixels."""
+    f = FOCUS.get(base)
+    if f:
+        return f['fx'] * im.width, f['fy'] * im.height, f['wy'] * im.height
+    bh = box[3] - box[1]
+    return cx, box[1] + 0.08 * bh, box[1] + 0.45 * bh
+
+
+def card(im, fx, fy, wy):
+    scale = (WAIST_Y - FACE_Y) * H / (wy - fy)
+    im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    out.paste(im, (round(W / 2 - cx), round(H * TOP_PAD)), im)
+    out.paste(im, (round(W * FACE_X - fx * scale), round(H * FACE_Y - fy * scale)), im)
     buf = io.BytesIO()
-    out.save(buf, 'WEBP', quality=82, method=6)
+    out.save(buf, 'WEBP', quality=84, method=6)
     return buf.getvalue()
 
 
@@ -121,11 +118,12 @@ def main():
             continue
         im = frame(url)
         box, cx = measure(im)
-        framing[base] = {'src': url, 'animated': '/dynamic_splashart/' in url,
-                         'w': im.width, 'h': im.height, 'box': box, 'cx': cx}
-        print(f'{base}: box {box} cx {cx}')
+        fx, fy, wy = focus(base, im, box, cx)
+        framing[base] = {'src': url, 'animated': '/dynamic_splashart/' in url, 'w': im.width, 'h': im.height,
+                         'fx': round(fx, 1), 'fy': round(fy, 1), 'wy': round(wy, 1)}
+        print(f'{base}: face ({fx:.0f}, {fy:.0f}) waist {wy:.0f}')
         if out_dir:
-            body = card(im)
+            body = card(im, fx, fy, wy)
             open(os.path.join(out_dir, f'{base}.webp'), 'wb').write(body)
             if do_upload:
                 upload(f'characters/card/{base}.webp', body)
