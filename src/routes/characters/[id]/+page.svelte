@@ -66,6 +66,9 @@
   let openInfo = $state<'role' | 'formation' | null>(null);
   let infoEntry = $derived(openInfo ? character[openInfo] : null);
   let tablesDialog = $state<HTMLDialogElement | null>(null);
+  // Affinity CG: a wide illustration shown inline, full screen on demand.
+  let favorCg = $derived(character.assets?.favorCg ?? null);
+  let cgDialog = $state<HTMLDialogElement | null>(null);
   let tablesTab = $state<'levels' | 'breaks'>('levels');
   function openTables(tab: 'levels' | 'breaks' = 'levels') {
     tablesTab = tab;
@@ -111,6 +114,7 @@
     { id: 'resonance', label: t(locale, 'characters.resonance') },
     ...(talentGroups.length ? [{ id: 'talents', label: t(locale, 'detail.tab.talents') }] : []),
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
+    ...(favorCg ? [{ id: 'affinity-cg', label: t(locale, 'characters.favorCg') }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
     ...(outfits.length ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
     { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
@@ -333,6 +337,39 @@
     {:else}
       <div class="story-body panel-flat px-4 py-4 sm:px-6">{story.text}</div>
     {/if}
+  </section>
+  {/if}
+
+  {#if favorCg}
+  <section id="affinity-cg" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'characters.favorCg')}</h2>
+    <figure class="panel-flat overflow-hidden">
+      <button
+        type="button"
+        class="cg-frame group block w-full"
+        style={favorCg.w && favorCg.h ? `aspect-ratio:${favorCg.w} / ${favorCg.h}` : undefined}
+        aria-label={t(locale, 'characters.favorCgOpen')}
+        onclick={() => cgDialog?.showModal()}
+      >
+        <img src={favorCg.src} alt={`${t(locale, 'characters.favorCg')} · ${name.text ?? ''}`} width={favorCg.w ?? undefined} height={favorCg.h ?? undefined} loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]" />
+        <span class="cg-zoom" aria-hidden="true"><Icon name="maximize" size={14} /></span>
+      </button>
+      <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-hull-600/50 px-4 py-2.5 text-xs text-foam-400">
+        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-400" />{tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })}</span>
+        <a href={favorCg.src} target="_blank" rel="noopener" class="text-foam-300 underline-offset-2 hover:text-crimson-300 hover:underline">{t(locale, 'characters.favorCgOriginal')}</a>
+      </figcaption>
+    </figure>
+    <dialog
+      bind:this={cgDialog}
+      class="cg-dialog"
+      aria-label={t(locale, 'characters.favorCg')}
+      onclick={() => cgDialog?.close()}
+    >
+      <img src={favorCg.src} alt="" class="max-h-[92vh] max-w-[96vw] object-contain" />
+      <button type="button" class="cg-close" aria-label={t(locale, 'common.close')} onclick={() => cgDialog?.close()}>
+        <Icon name="x" className="h-5 w-5" />
+      </button>
+    </dialog>
   </section>
   {/if}
 

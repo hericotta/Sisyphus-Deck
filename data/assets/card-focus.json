@@ -1,127 +1,147 @@
 {
-  "_comment": "Hand-set card focus per hero art (fractions of the source image: fx/fy = face centre, wy = waist line). Measured on the art (characters: heroes, Tidemarks: tidemarks) scripts/assets/card-thumbs.py uses (still splash, else first frame of the idle). Cards put the face at 50%/28% and the waist near the bottom, like portrait cards on hsr.nanoka.cc. Heroes without an entry fall back to the visible-pixel box. `cover: true` marks scene art with a background: the crop stays inside the picture.",
+  "_comment": "Face box per art, as fractions of the source image: centre (cx of width, cy of height) and box width s (of width). Measured with an anime face detector (lbpcascade_animeface) and checked by eye; entries marked \"manual\" were measured by hand. scripts/assets/card-thumbs.py scales every card so the face box is the same width and sits at the same spot.",
   "heroes": {
     "AXE": {
-      "fx": 0.44,
-      "fy": 0.191,
-      "wy": 0.5
+      "cx": 0.5056,
+      "cy": 0.2184,
+      "s": 0.1426
     },
     "Andoni": {
-      "fx": 0.5,
-      "fy": 0.112,
-      "wy": 0.37
+      "cx": 0.493,
+      "cy": 0.198,
+      "s": 0.264
     },
     "Coviello": {
-      "fx": 0.44,
-      "fy": 0.104,
-      "wy": 0.42
+      "cx": 0.4695,
+      "cy": 0.2153,
+      "s": 0.2137
     },
     "Fang": {
-      "fx": 0.52,
-      "fy": 0.198,
-      "wy": 0.47
+      "cx": 0.4503,
+      "cy": 0.2249,
+      "s": 0.1378
     },
     "Heming": {
-      "fx": 0.44,
-      "fy": 0.112,
-      "wy": 0.4
+      "cx": 0.5072,
+      "cy": 0.1652,
+      "s": 0.1843
     },
     "Joshua": {
-      "fx": 0.45,
-      "fy": 0.06,
-      "wy": 0.33
+      "cx": 0.4086,
+      "cy": 0.1387,
+      "s": 0.2551
     },
     "Liufeng": {
-      "fx": 0.43,
-      "fy": 0.103,
-      "wy": 0.39
+      "cx": 0.4776,
+      "cy": 0.1214,
+      "s": 0.2179
     },
     "Oday": {
-      "fx": 0.42,
-      "fy": 0.24,
-      "wy": 0.55
+      "cx": 0.4377,
+      "cy": 0.2631,
+      "s": 0.1889
     },
     "Opray": {
-      "fx": 0.43,
-      "fy": 0.142,
-      "wy": 0.46
+      "cx": 0.4696,
+      "cy": 0.1688,
+      "s": 0.3301
     },
     "Ricochet": {
-      "fx": 0.5,
-      "fy": 0.132,
-      "wy": 0.37
+      "cx": 0.5088,
+      "cy": 0.1655,
+      "s": 0.117
+    },
+    "Sacador": {
+      "cx": 0.48,
+      "cy": 0.2471,
+      "s": 0.1619
+    },
+    "Scorpion": {
+      "cx": 0.5,
+      "cy": 0.1884,
+      "s": 0.1442,
+      "manual": true
+    },
+    "Serval": {
+      "cx": 0.5039,
+      "cy": 0.203,
+      "s": 0.1984
     },
     "Severin": {
-      "fx": 0.58,
-      "fy": 0.175,
-      "wy": 0.47
+      "cx": 0.5601,
+      "cy": 0.1968,
+      "s": 0.1458
     }
   },
   "tidemarks": {
     "AXE": {
-      "fx": 0.59,
-      "fy": 0.45,
-      "wy": 0.93,
-      "cover": true
+      "cx": 0.605,
+      "cy": 0.414,
+      "s": 0.058,
+      "manual": true
     },
     "Andoni": {
-      "fx": 0.5,
-      "fy": 0.1,
-      "wy": 0.42
+      "cx": 0.5483,
+      "cy": 0.1429,
+      "s": 0.1203
     },
     "Fang": {
-      "fx": 0.49,
-      "fy": 0.355,
-      "wy": 0.755,
-      "cover": true
+      "cx": 0.468,
+      "cy": 0.39,
+      "s": 0.064,
+      "manual": true
     },
     "Heming": {
-      "fx": 0.505,
-      "fy": 0.252,
-      "wy": 0.482
+      "cx": 0.5,
+      "cy": 0.2995,
+      "s": 0.0836
     },
     "Joshua": {
-      "fx": 0.47,
-      "fy": 0.07,
-      "wy": 0.33
+      "cx": 0.5213,
+      "cy": 0.1167,
+      "s": 0.1097
     },
     "Liufeng": {
-      "fx": 0.5,
-      "fy": 0.27,
-      "wy": 0.55
+      "cx": 0.5408,
+      "cy": 0.3271,
+      "s": 0.116
     },
     "Oday": {
-      "fx": 0.47,
-      "fy": 0.38,
-      "wy": 0.68
+      "cx": 0.4497,
+      "cy": 0.3866,
+      "s": 0.0443
     },
     "Opray": {
-      "fx": 0.4,
-      "fy": 0.47,
-      "wy": 1.01,
-      "cover": true
+      "cx": 0.397,
+      "cy": 0.5085,
+      "s": 0.177
     },
     "Ricochet": {
-      "fx": 0.52,
-      "fy": 0.134,
-      "wy": 0.404
+      "cx": 0.5184,
+      "cy": 0.1563,
+      "s": 0.1575
     },
     "Sacador": {
-      "fx": 0.52,
-      "fy": 0.27,
-      "wy": 0.7,
-      "cover": true
+      "cx": 0.5026,
+      "cy": 0.3411,
+      "s": 0.0785
+    },
+    "Scorpion": {
+      "cx": 0.4555,
+      "cy": 0.3178,
+      "s": 0.1267
     },
     "Serval": {
-      "fx": 0.48,
-      "fy": 0.433,
-      "wy": 0.723
+      "cx": 0.5117,
+      "cy": 0.3674,
+      "s": 0.0894,
+      "manual": true
     },
     "Severin": {
-      "fx": 0.66,
-      "fy": 0.62,
-      "wy": 1.07,
-      "cover": true
+      "cx": 0.688,
+      "cy": 0.6,
+      "s": 0.072,
+      "manual": true
     }
   }
 }
