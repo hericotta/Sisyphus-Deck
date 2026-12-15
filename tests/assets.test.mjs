@@ -68,12 +68,16 @@ test('image headers are parsed, and all-zero uploads are rejected', () => {
   assert.equal(imageInfo(Buffer.alloc(1024)).format, 'unknown');
 });
 
-test('the repository ships no game images except the character card crops', () => {
-  // static/cards/{Base}.webp are crops of R2 splash art (scripts/assets/card-thumbs.py),
-  // one per hero in data/assets/card-framing.json; nothing else may be an image.
-  const framed = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'card-framing.json'), 'utf8')).heroes));
+test('the repository ships no game images except the card crops', () => {
+  // static/cards/{Base}.webp (characters) and static/cards/tm/{Base}.webp (Tidemarks) are crops
+  // of R2 art (scripts/assets/card-thumbs.py), one per entry in data/assets/card-framing.json.
+  const framing = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'card-framing.json'), 'utf8'));
+  const framed = { '': new Set(Object.keys(framing.heroes)), 'tm/': new Set(Object.keys(framing.tidemarks ?? {})) };
   const files = walk(path.join(ROOT, 'static')).map((file) => path.relative(ROOT, file));
-  const isCard = (file) => /^static\/cards\/[A-Za-z0-9_-]+\.webp$/.test(file) && framed.has(path.basename(file, '.webp'));
+  const isCard = (file) => {
+    const m = /^static\/cards\/(tm\/)?([A-Za-z0-9_-]+)\.webp$/.exec(file);
+    return Boolean(m && framed[m[1] ?? ''].has(m[2]));
+  };
   const images = files.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file) && !isCard(file));
   assert.deepEqual(images, [], `local images found: ${images.join(', ')}`);
   const unexpected = files.filter((file) => !isCard(file) && !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file));
@@ -85,7 +89,7 @@ test('entity asset fields hold R2 URLs or null', () => {
     for (const row of readNormalized(name)) {
       for (const [key, value] of Object.entries(row.assets ?? {})) {
         if (!/Src$/.test(key) || value === null) continue;
-        if (key === 'cardSrc' && /^\/cards\/[A-Za-z0-9_-]+\.webp$/.test(String(value))) {
+        if (/^(cardSrc|subCardSrc)$/.test(key) && /^\/cards\/(tm\/)?[A-Za-z0-9_-]+\.webp$/.test(String(value))) {
           assert.ok(fs.existsSync(path.join(ROOT, 'static', String(value))), `${name} ${row.id} ${key}: ${value} missing`);
           continue;
         }

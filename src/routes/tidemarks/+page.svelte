@@ -70,7 +70,7 @@
         href={card.path}
         title={name.text ?? t(locale, 'tidemarks.title')}
         summary={description.text ?? t(locale, 'common.noData')}
-        imageSrc={card.assets?.subStaticSrc ?? card.assets?.subAnimatedSrc ?? null}
+        imageSrc={card.assets?.subCardSrc ?? card.assets?.subStaticSrc ?? card.assets?.subAnimatedSrc ?? null}
         imageAlt={name.text ?? ''}
         category="tidemark"
         variant="roster"
