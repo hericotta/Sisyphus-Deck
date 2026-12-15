@@ -102,7 +102,7 @@ test('equipment positions 8-13 use verified slot names, others fall back', () =>
 
 test('skill and item type labels localize known tokens and fall back honestly', () => {
   assert.equal(skillTypeLabel('en', 'SkillTypeAttack'), 'Attack skill');
-  assert.equal(skillTypeLabel('vi', 'SkillTypeHeal'), 'Kỹ năng hồi phục');
+  assert.equal(skillTypeLabel('vi', 'SkillTypeHeal'), 'Kỹ Năng Hồi Phục');
   assert.equal(skillTypeLabel('en', 'SkillTypeMystery'), 'Unverified skill type');
   assert.equal(itemTypeLabel('vi', 'Material'), 'Nguyên liệu');
   assert.equal(itemTypeLabel('en', 'EquipName'), 'Equipment');
@@ -131,7 +131,7 @@ test('missing translation keys never render the raw key (UX-021 F-01)', () => {
 
 test('search subtitles localize known type tokens only (UX-021 F-04)', () => {
   assert.equal(localizeSearchSubtitle('en', 'SkillTypeAttack · Rydon_Attack_1'), 'Attack skill · Rydon_Attack_1');
-  assert.equal(localizeSearchSubtitle('vi', 'SkillTypeHeal · X'), 'Kỹ năng hồi phục · X');
+  assert.equal(localizeSearchSubtitle('vi', 'SkillTypeHeal · X'), 'Kỹ Năng Hồi Phục · X');
   assert.equal(localizeSearchSubtitle('en', 'Hero · Rydon_Data'), 'Hero · Rydon_Data');
   assert.equal(localizeSearchSubtitle('en', null), '');
   assert.equal(localizeSearchSubtitle('en', ''), '');
@@ -139,7 +139,7 @@ test('search subtitles localize known type tokens only (UX-021 F-04)', () => {
 
 test('enum token replacement localizes prose excerpts without touching other text', () => {
   assert.equal(localizeEnumTokens('en', 'Staff SkillTypeAttack deals damage'), 'Staff Attack skill deals damage');
-  assert.equal(localizeEnumTokens('vi', '木杖 SkillTypeHeal'), '木杖 Kỹ năng hồi phục');
+  assert.equal(localizeEnumTokens('vi', '木杖 SkillTypeHeal'), '木杖 Kỹ Năng Hồi Phục');
   assert.equal(localizeEnumTokens('en', 'plain text'), 'plain text');
   assert.equal(localizeEnumTokens('en', null), '');
 });

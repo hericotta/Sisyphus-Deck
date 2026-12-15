@@ -894,8 +894,16 @@ function main() {
     const directSecondaryName = correctVi(String(secondaryVi?.name_vi ?? '').trim());
     const nameVi = crowdinName || (directSecondaryName && directSecondaryName !== row.name ? directSecondaryName : null);
     const nameViSource = crowdinName ? 'crowdin' : nameVi ? 'secondary' : null;
+    // EN: the reviewed textmap (via the matching game-table row) wins over the
+    // secondary item dump, the same way VI does.
+    const enNames = [...new Set(exact.map((candidate) => candidate.names.en).filter(Boolean))];
+    const textmapNameEn = enNames.length === 1 ? enNames[0] : null;
     const secondaryNameEn = correctEn(String(secondaryEn?.name_en ?? '').trim());
-    const nameEn = secondaryNameEn && secondaryNameEn !== row.name ? secondaryNameEn : null;
+    const nameEn = textmapNameEn || (secondaryNameEn && secondaryNameEn !== row.name ? secondaryNameEn : null);
+    const textmapDescEn = [...new Set(exact
+      .filter((candidate) => candidate.description?.zh && collapse(candidate.description.zh) === collapse(row.description ?? ''))
+      .map((candidate) => candidate.description.en)
+      .filter(Boolean))];
     const crowdinDescription = pickTextTranslation(row.description, crowdinViText.byText);
     const secondaryDescription = correctVi(String(secondaryVi?.description_vi ?? '').trim());
     const descriptionVi = crowdinDescription
@@ -907,23 +915,24 @@ function main() {
         ? 'secondary'
         : null;
     const secondaryDescriptionEn = correctEn(String(secondaryEn?.description_en ?? '').trim());
-    const descriptionEn = secondaryDescriptionEn && secondaryDescriptionEn !== row.description
-      ? secondaryDescriptionEn
-      : correctEn(pickTextTranslation(row.description, secondaryEnText.byText));
+    const descriptionEn = (textmapDescEn.length === 1 ? textmapDescEn[0] : null)
+      || (secondaryDescriptionEn && secondaryDescriptionEn !== row.description
+        ? secondaryDescriptionEn
+        : correctEn(pickTextTranslation(row.description, secondaryEnText.byText)));
     return {
       key: `itemdb:${id}:${row.type}`,
       slug: itemSlug,
       path: `/items/${itemSlug}`,
       id: row.id,
       type: row.type,
-      name: { zh: row.name || null, vi: nameVi, en: nameEn, key: null, viSource: nameViSource, enSource: nameEn ? 'secondary' : null },
+      name: { zh: row.name || null, vi: nameVi, en: nameEn, key: null, viSource: nameViSource, enSource: textmapNameEn ? 'crowdin' : nameEn ? 'secondary' : null },
       description: {
         zh: row.description || null,
         vi: descriptionVi,
         en: descriptionEn,
         key: null,
         viSource: descriptionViSource,
-        enSource: descriptionEn ? 'secondary' : null
+        enSource: textmapDescEn.length === 1 ? 'crowdin' : descriptionEn ? 'secondary' : null
       },
       sourceMatches: exact.map((candidate) => ({
         table: candidate.sourceTable,
@@ -2683,10 +2692,10 @@ function main() {
       { id: 'heavy', name: td('MonHeavy'), quip: td('QuipHeavy') },
       { id: 'stealth', name: td('MonStealth'), quip: td('QuipStealth') },
       // These four have no name string in the TextMap; the names come from the hint texts.
-      { id: 'knight', name: literal('幽灵骑士', 'Kỵ Sĩ U Linh', 'Phantom Knight'), quip: td('QuipKnight'), tip: td('TipKnight') },
-      { id: 'medic', name: literal('医疗兵', 'Lính Cứu Thương', 'Medic'), quip: td('QuipMedic'), tip: td('TipMedic2') },
-      { id: 'redRabbit', name: literal('红兔子玩偶', 'Búp bê thỏ đỏ', 'Red Rabbit Doll'), quip: td('QuipRedRabbit'), tip: td('TipRabbit') },
-      { id: 'blueRabbit', name: literal('蓝兔子', 'Thỏ xanh', 'Blue Rabbit'), quip: td('QuipBlueRabbit') },
+      { id: 'knight', name: literal('幽灵骑士', 'Kỵ Sĩ U Linh', 'Ghost Knight'), quip: td('QuipKnight'), tip: td('TipKnight') },
+      { id: 'medic', name: literal('医疗兵', 'Lính Quân Y', 'Field Medic'), quip: td('QuipMedic'), tip: td('TipMedic2') },
+      { id: 'redRabbit', name: literal('红兔子玩偶', 'Búp Bê Thỏ Đỏ', 'Red Rabbit Doll'), quip: td('QuipRedRabbit'), tip: td('TipRabbit') },
+      { id: 'blueRabbit', name: literal('蓝兔子', 'Thỏ Xanh', 'Blue Rabbit'), quip: td('QuipBlueRabbit') },
       { id: 'boss', name: td('MonBoss'), quip: td('QuipBoss') },
       { id: 'lava', name: td('MonLavaBoss'), phases: [1, 2, 3].map((i) => td(`LavaP${i}`)).filter(Boolean) }
     ].filter((enemy) => enemy.name),
@@ -2709,10 +2718,10 @@ function main() {
   // ---- Daily resource dungeons (ResDungeon): names/descriptions are still placeholders ----
   const resStageById = new Map(stages.map((stage) => [stage.id, stage]));
   const resWorkingName = {
-    2001: literal('弹痕·金币本', 'Ricochet · Phó bản Vàng', 'Ricochet · Gold Dungeon'),
+    2001: literal('弹痕·金币本', 'Ricochet · Phó bản Cree', 'Ricochet · Cree Dungeon'),
     2002: literal('蝎·升级材料本', 'Paracel · Phó bản nguyên liệu nâng cấp', 'Paracel · Upgrade Material Dungeon'),
-    2003: literal('懒惰·突破材料本', 'Lười Biếng · Phó bản nguyên liệu đột phá', 'Sloth · Breakthrough Material Dungeon'),
-    2004: literal('科维耶洛·天赋材料本', 'Coviello · Phó bản nguyên liệu thiên phú', 'Coviello · Talent Material Dungeon'),
+    2003: literal('懒惰·突破材料本', 'Lười Biếng · Phó bản nguyên liệu Đột Phá', 'Sloth · Breakthrough Material Dungeon'),
+    2004: literal('科维耶洛·天赋材料本', 'Coviello · Phó bản nguyên liệu Thiên Phú', 'Coviello · Talent Material Dungeon'),
     2005: literal('愤怒·装备本', 'Phẫn Nộ · Phó bản trang bị', 'Wrath · Equipment Dungeon')
   };
   const resDungeons = (tableData.ResDungeon || [])
