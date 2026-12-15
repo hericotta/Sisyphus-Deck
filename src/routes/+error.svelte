@@ -3,7 +3,7 @@
   import { t, type Locale } from '#lib/i18n';
   import Icon from '#lib/components/Icon.svelte';
 
-  let locale = $derived((page.data.locale ?? 'vi') as Locale);
+  let locale = $derived((page.data.locale ?? 'en') as Locale);
 </script>
 
 <svelte:head><title>{page.status === 404 ? t(locale, 'error.notFound') : `Error ${page.status}`} · {t(locale, 'site.subtitle')}</title></svelte:head>

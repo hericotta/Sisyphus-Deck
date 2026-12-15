@@ -8,7 +8,7 @@
     action = '',
     title = '',
     activeCount,
-    locale = 'vi',
+    locale = 'en',
     collapsible = true,
     summaryLabel = '',
     submitLabel = '',

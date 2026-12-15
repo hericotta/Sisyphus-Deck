@@ -6,7 +6,7 @@
     filters = [],
     clearHref = '',
     clearLabel = '',
-    locale = 'vi'
+    locale = 'en'
   }: {
     filters?: Array<{ label: string; value: string; href?: string }>;
     clearHref?: string;
