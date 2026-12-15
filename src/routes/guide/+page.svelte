@@ -1,0 +1,90 @@
+<script lang="ts">
+  import { t, type Locale } from '#lib/i18n';
+  import { display } from '#lib/format';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
+  import EmptyState from '#lib/components/EmptyState.svelte';
+  import Icon from '#lib/components/Icon.svelte';
+
+  let { data }: { data: any } = $props();
+  let locale: Locale = $derived(data.locale);
+  let categories: any[] = $derived(data.guides ?? []);
+  let query = $state('');
+
+  // Game strings carry Unity rich-text tags and an undefined {0} in a few rules: show plain text.
+  const clean = (value: any) =>
+    (display(value, locale).text ?? '')
+      .replace(/<\/?(b|i|u|size|color)(=[^>]*)?>/gi, '')
+      .replace(/\{\d+\}/g, 'X')
+      .trim();
+  const titleOf = (value: any) => (value ? clean(value) : '');
+
+  const matches = (item: any) => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return true;
+    return `${titleOf(item.title)} ${clean(item.text)}`.toLowerCase().includes(needle);
+  };
+  let filtered = $derived(
+    categories
+      .map((category) => ({
+        ...category,
+        groups: category.groups.map((group: any) => ({ ...group, items: group.items.filter(matches) })).filter((group: any) => group.items.length)
+      }))
+      .filter((category) => category.groups.length)
+  );
+  let total = $derived(categories.reduce((sum, category) => sum + category.groups.reduce((n: number, group: any) => n + group.items.length, 0), 0));
+</script>
+
+<svelte:head><title>{t(locale, 'nav.guide')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+
+<PageHeader domain="comms" microLabel={t(locale, 'domain.comms.micro')} title={t(locale, 'nav.guide')} description={t(locale, 'guide.subtitle')} />
+
+{#if categories.length}
+  <SectionNav
+    label={t(locale, 'common.onThisPage')}
+    items={categories.map((category) => ({
+      id: `guide-${category.id}`,
+      label: titleOf(category.title),
+      count: category.groups.reduce((n: number, group: any) => n + group.items.length, 0)
+    }))}
+  />
+
+  <label class="mb-4 flex items-center gap-2 rounded-md border border-hull-600/60 bg-hull-900/40 px-3 py-2 text-sm">
+    <Icon name="search" size={14} className="text-foam-500" />
+    <input type="search" class="w-full bg-transparent text-foam-100 outline-none placeholder:text-foam-500" placeholder={t(locale, 'guide.search')} bind:value={query} aria-label={t(locale, 'guide.search')} />
+  </label>
+  <p class="mb-4 text-xs text-foam-500">{t(locale, 'guide.note')} · {total}</p>
+
+  <div class="space-y-8">
+    {#each filtered as category (category.id)}
+      <section id={`guide-${category.id}`} class="anchor-target" aria-labelledby={`guide-${category.id}-title`}>
+        <h2 id={`guide-${category.id}-title`} class="section-title mb-3">{titleOf(category.title)}</h2>
+        <div class="grid gap-4 lg:grid-cols-2">
+          {#each category.groups as group (group.id)}
+            <article class="panel p-4 sm:p-5" data-guide-group={`${category.id}.${group.id}`}>
+              <h3 class="mb-2 font-display text-base text-foam-100">{titleOf(group.title)} <span class="text-xs text-foam-500">({group.items.length})</span></h3>
+              {#if group.items.some((item: any) => item.title)}
+                <dl class="space-y-2 text-sm leading-6">
+                  {#each group.items as item, index (index)}
+                    <div>
+                      <dt class="font-semibold text-foam-100">{titleOf(item.title)}</dt>
+                      <dd class="whitespace-pre-line text-foam-300">{clean(item.text)}</dd>
+                    </div>
+                  {/each}
+                </dl>
+              {:else}
+                <ol class="list-decimal space-y-1.5 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
+                  {#each group.items as item, index (index)}<li class="whitespace-pre-line">{clean(item.text)}</li>{/each}
+                </ol>
+              {/if}
+            </article>
+          {/each}
+        </div>
+      </section>
+    {:else}
+      <EmptyState icon="search" title={t(locale, 'common.noData')} />
+    {/each}
+  </div>
+{:else}
+  <EmptyState icon="scroll" title={t(locale, 'common.noData')} />
+{/if}
