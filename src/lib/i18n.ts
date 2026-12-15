@@ -222,7 +222,7 @@ const vi = {
   "skillType.attack": "Kỹ năng tấn công",
   "skillType.heal": "Kỹ năng hồi phục",
   "skillType.auxiliary": "Kỹ năng hỗ trợ",
-  "skillType.defense": "Kỹ năng phòng thủ",
+  "skillType.defense": "Kỹ năng phòng ngự",
   "skillType.unknown": "Loại kỹ năng chưa xác minh",
   "itemType.material": "Nguyên liệu",
   "itemType.equipName": "Trang bị",
