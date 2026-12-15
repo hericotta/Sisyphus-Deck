@@ -7788,7 +7788,7 @@
   "UI.SDeck.Desc.Serval": "Goes into hiding 8 s after placement (semi-transparent, doesn't block, can't be targeted, immune to area damage). The first enemy to step onto his tile triggers a flash backstab: every enemy within 1.5 tiles takes 600, then he reveals himself as a normal melee unit.",
   "UI.SDeck.Desc.Serval7": "Goes into hiding {0} s after placement (semi-transparent, doesn't block, can't be targeted, immune to area damage). The first enemy to step onto his tile triggers a flash backstab: every enemy within {1} tiles takes {2}, then he reveals himself as a normal melee unit.",
   "UI.SDeck.Desc.ServalCloak": "In Scarlet Tide Storm, the Calamity side can't see him at all once he's hidden.",
-  "UI.SDeck.Desc.Severin": "Cherry Bomb: After being placed, channels for 3 seconds (invincible, enemies won't attack her), then blood-bursts for 500 damage in a 3×3 area centered on herself, and then disappears.",
+  "UI.SDeck.Desc.Severin": "Cherry Bomb: After being placed, channels for 3 seconds (invincible, enemies won't attack him), then blood-bursts for 500 damage in a 3×3 area centered on himself, and then disappears.",
   "UI.SDeck.Desc.Trashcan": "A minion thrown out by the Fireman: explodes 2s after walking in front of crew, each crew in the 3×3 takes 60; when killed, it also explodes on the spot.",
   "UI.SDeck.Desc.WraithKit": "Melee claws. Do not eat：zero bullets and the scorpion bottle hit it by half of the damage to the original track, hitting the first crew of the line.",
   "UI.SDeck.Desc.Zero": "Shoot a bullet every 1 second (flight velocity 3 per second), and every 12 injuries. Zero on a point can be individually upgraded to：150 liters 2 for every 2 tons, 300 liters 3 for every 4 tons.",

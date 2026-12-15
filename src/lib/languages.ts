@@ -211,7 +211,7 @@ export function isAvailableLocale(value: string | null | undefined): boolean {
 
 export function defaultLocale(): string {
   const available = availableLocaleCodes();
-  if (available.includes('vi')) return 'vi';
+  if (available.includes('en')) return 'en';
   const source = data.project.sourceLanguage.websiteLocale;
   if (available.includes(source)) return source;
   return available[0] ?? 'en';

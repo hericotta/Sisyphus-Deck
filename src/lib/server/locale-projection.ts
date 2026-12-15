@@ -58,5 +58,5 @@ export function forLocale<T>(value: T, locale: string): T {
 
 /** Wrap a server load so its result is projected to the request's locale. */
 export function localizedLoad<E extends ServerLoadEvent<any, any, any>, R>(fn: (event: E) => R | Promise<R>) {
-  return async (event: E): Promise<R> => forLocale(await fn(event), String((event.locals as any).locale ?? 'vi'));
+  return async (event: E): Promise<R> => forLocale(await fn(event), String((event.locals as any).locale ?? 'en'));
 }
