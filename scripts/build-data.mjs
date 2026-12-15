@@ -983,6 +983,13 @@ function main() {
       description: localized(def.desc, zhMap, viMap, enMap)
     };
   };
+  // Name / link / rarity of an upgrade material (items have no icons on R2).
+  const itemDbById = new Map(items.map((item) => [String(item.id), item]));
+  const materialRef = (id) => {
+    const item = itemDbById.get(String(id));
+    const rare = (sourceItemsById.get(String(id)) || []).map((row) => row.rareLevel).find((value) => value != null) ?? null;
+    return { name: item?.name ?? null, path: item?.path ?? null, rare };
+  };
   const characters = heroRows.map((hero) => {
     const name = localized(hero.Name, zhMap, viMap, enMap);
     const description = localized(hero.Description, zhMap, viMap, enMap);
@@ -1104,6 +1111,42 @@ function main() {
           skillRate2Mil: level.SkillRate2Mil ?? null
         }))
       }));
+    // Upgrade planner (level, ascension, skills, talents). Costs are compact
+    // [materialKey, num] pairs; materialKey is 'gold' (currency 5) or an item id.
+    const upgradeMaterials = {};
+    const costOf = (deduct) =>
+      (Array.isArray(deduct) ? deduct : []).flatMap((entry) => {
+        if (entry.Type === 1 && entry.ID === 5) return [['gold', entry.Num]];
+        if (entry.Type !== 2) return [];
+        const key = String(entry.ID);
+        if (!upgradeMaterials[key]) upgradeMaterials[key] = materialRef(key);
+        return [[key, entry.Num]];
+      });
+    const breakCaps = breaks.map((row) => row.HeroLevelUpLimit).filter(Number.isFinite);
+    const upgradeMax = breakCaps.length ? Math.max(...breakCaps) : levels.at(-1)?.Level ?? 1;
+    const levelCosts = levels
+      .filter((row) => row.Level < upgradeMax)
+      .map((row) => [row.RequireExp ?? 0, row.RequireGold ?? 0]);
+    if (levelCosts.length) upgradeMaterials['300004'] = materialRef('300004');
+    const nodeCost = (node, level) => costOf((talentLevelsByGroup.get(node.LevelGroup) || []).find((row) => row.Level === level)?.DeductList);
+    const heroNodes = heroTalentRows.filter((row) => row.HeroID === hero.ID);
+    const byUnlock = (a, b) => (a.UnlockList?.[0]?.Num ?? 0) - (b.UnlockList?.[0]?.Num ?? 0) || a.Slot - b.Slot;
+    const upgrade = {
+      maxLevel: upgradeMax,
+      levels: levelCosts,
+      breaks: breaks.filter((row) => row.DeductList?.length).map((row) => ({ at: row.HeroLevelUpLimit, cost: costOf(row.DeductList) })),
+      skills: heroNodes
+        .filter((row) => row.NodeType === 1)
+        .sort((a, b) => a.SkillSlot - b.SkillSlot)
+        .map((row) => ({
+          slot: row.SkillSlot,
+          max: row.MaxLevel,
+          costs: Array.from({ length: Math.max(0, row.MaxLevel - 1) }, (_, index) => nodeCost(row, index + 2))
+        })),
+      major: heroNodes.filter((row) => row.NodeType === 3).sort(byUnlock).map((row) => ({ name: localized(row.Name, zhMap, viMap, enMap), at: row.UnlockList?.[0]?.Num ?? null, cost: nodeCost(row, 1) })),
+      minor: heroNodes.filter((row) => row.NodeType === 2).sort(byUnlock).map((row) => ({ at: row.UnlockList?.[0]?.Num ?? null, cost: nodeCost(row, 1) })),
+      materials: upgradeMaterials
+    };
     // Story chapters unlock with affinity levels (HobbyLevel.Archive). The
     // first chapter has no HobbyLevel row; Cstory itself is the full text.
     const chapterRows = hobbyLevelRows
@@ -1151,6 +1194,7 @@ function main() {
       breaks,
       breakRange: breaks.length ? { min: breaks[0].BreakLevel, max: breaks[breaks.length - 1].BreakLevel } : null,
       talents: talentNodes,
+      upgrade,
       voices,
       counts: {
         skills: uniqueSkills.size,

@@ -18269,6 +18269,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[0].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.3001125": [
@@ -18276,6 +18281,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[0].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.3002115": [
@@ -18283,6 +18293,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[1].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.3002125": [
@@ -18290,6 +18305,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[1].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.3003115": [
@@ -18297,6 +18317,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[2].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.3003125": [
@@ -18304,6 +18329,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[2].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.3004115": [
@@ -18311,6 +18341,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[3].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.3004125": [
@@ -18318,6 +18353,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[3].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.3005115": [
@@ -18325,6 +18365,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[4].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.3005125": [
@@ -18332,6 +18377,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[4].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.3006115": [
@@ -18339,6 +18389,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[5].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.3006125": [
@@ -18346,6 +18401,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[5].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.3007115": [
@@ -18353,6 +18413,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[6].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.3007125": [
@@ -18360,6 +18425,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[6].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.4001115": [
@@ -18367,6 +18437,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[7].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.4001125": [
@@ -18374,6 +18449,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[7].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.4002115": [
@@ -18381,6 +18461,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[8].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.4002125": [
@@ -18388,6 +18473,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[8].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.4003115": [
@@ -18395,6 +18485,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[9].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.4003125": [
@@ -18402,6 +18497,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[9].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.4004115": [
@@ -18409,6 +18509,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[10].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.4004125": [
@@ -18416,6 +18521,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[10].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.4005115": [
@@ -18423,6 +18533,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[11].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.4005125": [
@@ -18430,6 +18545,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[11].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.4006115": [
@@ -18437,6 +18557,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[12].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.4006125": [
@@ -18444,6 +18569,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[12].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5001115": [
@@ -18451,6 +18581,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[13].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5001125": [
@@ -18458,6 +18593,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[13].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5002115": [
@@ -18465,6 +18605,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[14].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5002125": [
@@ -18472,6 +18617,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[14].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5003115": [
@@ -18479,6 +18629,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[15].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5003125": [
@@ -18486,6 +18641,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[15].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5004115": [
@@ -18493,6 +18653,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[16].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5004125": [
@@ -18500,6 +18665,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[16].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5005115": [
@@ -18507,6 +18677,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[17].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5005125": [
@@ -18514,6 +18689,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[17].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5006115": [
@@ -18521,6 +18701,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[18].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5006125": [
@@ -18528,6 +18713,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[18].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5007115": [
@@ -18535,6 +18725,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[19].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5007125": [
@@ -18542,6 +18737,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[19].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5010115": [
@@ -18549,6 +18749,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[20].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5010125": [
@@ -18556,6 +18761,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[20].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].upgrade.major[1].name"
       }
     ],
     "HeroTalentName.5011115": [
@@ -18563,6 +18773,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[21].talents[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].upgrade.major[0].name"
       }
     ],
     "HeroTalentName.5011125": [
@@ -18570,6 +18785,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[21].talents[12].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].upgrade.major[1].name"
       }
     ],
     "HeroWarehouse.ClassDesc.Career1": [
