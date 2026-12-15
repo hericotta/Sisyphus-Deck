@@ -2820,6 +2820,102 @@ function main() {
         }))
     }));
 
+  // ---- Whole-game totals of the gacha currencies (Scarlet Crystal, two key items) ----
+  // Only fixed rewards count: every source below gives a set amount, never a random roll.
+  // LoginReward.DeductList is the make-up check-in cost, not a reward, so it is skipped.
+  const totalTargets = [
+    { id: 'crystal', type: 1, itemId: 7, name: textOrNull('Resource.1007') },
+    { id: 'keyStandard', type: 2, itemId: 250001, name: textOrNull('Material.250001') },
+    { id: 'keyLimited', type: 2, itemId: 250002, name: textOrNull('Material.250002') }
+  ];
+  const amountsOf = (list) => {
+    const out = {};
+    for (const reward of Array.isArray(list) ? list : list ? [list] : []) {
+      const target = totalTargets.find((entry) => entry.type === reward.Type && entry.itemId === reward.ID);
+      if (target) out[target.id] = (out[target.id] || 0) + (reward.Num || 0);
+    }
+    return out;
+  };
+  const hasAmount = (amounts) => Object.values(amounts).some((value) => value > 0);
+  const dropRowById = new Map((tableData.Drop || []).map((row) => [row.ID, row]));
+  const dropPoolRowById = new Map((tableData.DropPool || []).map((row) => [row.ID, row]));
+  const stageDropAmounts = (row) => {
+    const pools = (dropRowById.get(row.DropID)?.DropPoolIds || []).map((id) => dropPoolRowById.get(id)).filter((pool) => pool && pool.DropRate === 1000 && (pool.RewardPools || []).length === 1);
+    return amountsOf(pools.flatMap((pool) => pool.RewardPools));
+  };
+  const normalizedStageById = new Map(stages.map((stage) => [stage.id, stage]));
+  const stageItems = (type) =>
+    (tableData.Stage || [])
+      .filter((row) => row.StageType === type)
+      .map((row) => {
+        const stage = normalizedStageById.get(row.ID);
+        return { id: `stage-${row.ID}`, name: stage?.name ?? null, sub: stage?.chapter?.name ?? null, path: stage?.path ?? null, amounts: stageDropAmounts(row) };
+      })
+      .filter((item) => hasAmount(item.amounts));
+  const chapterNameById = new Map((tableData.StageChapter || []).map((row) => [row.ID, textOrNull(row.StageChapterName)]));
+  const progressRows = (predicate) => (tableData.ProgressBox || []).filter(predicate).sort((a, b) => a.Type - b.Type || (a.Activity ?? 0) - (b.Activity ?? 0));
+  const resDungeonByStage = new Map(resDungeons.flatMap((dungeon) => dungeon.stages.map((stage) => [stage.id, dungeon])));
+  const totalCategories = [
+    { id: 'mainStages', items: stageItems(1) },
+    { id: 'storyStages', items: stageItems(6) },
+    {
+      id: 'resDungeons',
+      placeholder: true,
+      items: stageItems(7).map((item) => ({ ...item, sub: resDungeonByStage.get(Number(item.id.slice(6)))?.workingName ?? item.sub }))
+    },
+    {
+      id: 'chapterProgress',
+      items: progressRows((row) => row.Type >= 301 && row.Type < 400).map((row) => ({ id: `pb-${row.ID}`, name: chapterNameById.get(row.Type - 300) ?? null, threshold: row.Activity ?? null, unit: 'star', amounts: amountsOf(row.RewardList) }))
+    },
+    {
+      id: 'abyss',
+      items: progressRows((row) => row.Type === 1001).map((row) => ({ id: `pb-${row.ID}`, name: null, threshold: row.Activity ?? null, unit: 'star', amounts: amountsOf(row.RewardList) }))
+    },
+    {
+      id: 'novice',
+      items: [
+        ...(tableData.TaskNovice || []).map((row) => ({ id: `tn-${row.ID}`, name: textOrNull(row.TaskTitle), amounts: amountsOf(row.RewardList) })),
+        ...progressRows((row) => row.Type === 2).map((row) => ({ id: `pb-${row.ID}`, name: null, threshold: row.Activity ?? null, unit: 'progress', amounts: amountsOf(row.RewardList) }))
+      ]
+    },
+    {
+      id: 'achievements',
+      items: (tableData.TaskAchievement || []).filter((row) => row.Open !== 0).map((row) => ({ id: `ta-${row.ID}`, name: textOrNull(row.TaskTitle), amounts: amountsOf(row.RewardList) }))
+    },
+    {
+      id: 'affinity',
+      items: [...new Set((tableData.HobbyLevel || []).map((row) => row.HeroID))].map((heroId) => {
+        const hero = characterById.get(heroId);
+        const rows = (tableData.HobbyLevel || []).filter((row) => row.HeroID === heroId);
+        return { id: `hobby-${heroId}`, name: hero?.name ?? literal(String(heroId), String(heroId), String(heroId)), path: hero?.path ?? null, levels: rows.length, amounts: amountsOf(rows.flatMap((row) => row.RewardList || [])) };
+      })
+    },
+    {
+      id: 'noviceLogin',
+      items: (tableData.LoginReward || []).filter((row) => row.Type === 2).map((row, index) => ({ id: `login-${row.ID}`, day: index + 1, amounts: amountsOf([...(row.RegularRewardList || []), ...(row.ExtraRewardList || [])]) }))
+    },
+    { id: 'starting', items: (tableData.PlayerInit || []).map((row) => ({ id: `init-${row.ID}`, amounts: amountsOf(row.Reward) })) }
+  ]
+    .map((category) => ({ ...category, items: category.items.filter((item) => hasAmount(item.amounts)) }))
+    .filter((category) => category.items.length);
+  const monthlyLogin = (tableData.LoginReward || []).filter((row) => row.Type === 1);
+  const sdRows = (level) => (tableData.SdReward || []).filter((row) => row.Level === level && [1, 2, 3].includes(row.Type));
+  const recurringTotals = [
+    { id: 'dailyActivity', period: 'day', amounts: amountsOf(progressRows((row) => row.Type === 1).flatMap((row) => row.RewardList || [])) },
+    { id: 'weeklyActivity', period: 'week', amounts: amountsOf(progressRows((row) => row.Type === 3).flatMap((row) => row.RewardList || [])) },
+    { id: 'monthlyLogin', period: 'month', days: monthlyLogin.length, amounts: amountsOf(monthlyLogin.flatMap((row) => [...(row.RegularRewardList || []), ...(row.ExtraRewardList || [])])) },
+    { id: 'deckDaily1', period: 'day', amounts: amountsOf(sdRows(1).flatMap((row) => row.Rewards || [])) },
+    { id: 'deckDaily2', period: 'day', uncertain: true, amounts: amountsOf(sdRows(2).flatMap((row) => row.Rewards || [])) }
+  ].filter((entry) => hasAmount(entry.amounts));
+  // Shop rate: the item shop sells one standard key for 150 Scarlet Crystal.
+  const keyShopRow = (tableData.ShopRefreshPool || []).find((row) => row.Reward?.ID === 250001 && row.Deduct?.Type === 1 && row.Deduct?.ID === 7);
+  const resourceTotals = {
+    targets: totalTargets.map(({ id, name }) => ({ id, name })),
+    categories: totalCategories,
+    recurring: recurringTotals,
+    crystalPerKey: keyShopRow?.Deduct?.Num ?? null
+  };
+
   // ---- Equipment system: qualities, sub-attribute pool, enhancement, recommendations ----
   // Equip* tables. Attribute ids follow EquipSubAttr (1 ATK, 2 DEF, 3 HP, 4 hit, …,
   // 16 ATK%, 17 DEF%, 18 HP%, 19 healing, 20 healing received); 14/15 have no name source.
@@ -2979,7 +3075,7 @@ function main() {
     }
   ].map((category) => ({ ...category, groups: category.groups.filter((entry) => entry.items.length) }));
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, equipment: equipSystem, guides };
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, equipment: equipSystem, guides };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

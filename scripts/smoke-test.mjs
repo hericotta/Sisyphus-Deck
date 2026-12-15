@@ -101,6 +101,7 @@ try {
     '/tidemarks/500801',
     '/expedition',
     '/laimont-kitchen',
+    '/resource-totals',
     '/piece-blocks',
     '/abyss',
     '/abyss/shallow-survey',
