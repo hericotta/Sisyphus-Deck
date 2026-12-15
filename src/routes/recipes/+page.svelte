@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, rarityLabel, recipeKindLabel } from '#lib/format';
+  import { display, displayName, rarityLabel, rarityStyle, recipeKindLabel } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -52,7 +52,7 @@
       <div class="chip-row">
         <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
         {#each data.facets.rareLevels as rare}
-          <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span>{rarityLabel(rare)}</span></label>
+          <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare)}</span></label>
         {/each}
       </div>
     </fieldset>

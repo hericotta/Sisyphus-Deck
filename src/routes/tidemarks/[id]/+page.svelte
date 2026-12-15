@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber, formatPermilleAsPercent, rarityLabel } from '#lib/format';
+  import { display, formatNumber, formatPermilleAsPercent, rarityLabel, rarityStyle } from '#lib/format';
   import { attributeForField } from '#lib/attribute-registry';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -92,7 +92,7 @@
   {/snippet}
 
   {#snippet chips()}
-    <span class="chip chip-gold">{rarityLabel(card.rareLevel)}</span>
+    <span class="chip chip-rarity" style={rarityStyle(card.rareLevel)}>{rarityLabel(card.rareLevel)}</span>
     {#if card.hero}
       <span class="text-xs text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
       <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400">{heroName.text ?? t(locale, 'characters.title')}</a>

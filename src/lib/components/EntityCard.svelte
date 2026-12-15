@@ -4,6 +4,8 @@
   import { r2Src } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
+  /** Visible-pixel box of the source art (scripts/assets/card-thumbs.py). */
+  type ImageFrame = { animated?: boolean; w: number; h: number; box: [number, number, number, number]; cx: number };
 
   let {
     href,
@@ -16,7 +18,8 @@
     badge = '',
     meta = [],
     variant = 'dossier',
-    rarity = null
+    rarity = null,
+    imageFrame = null
   }: {
     href: string;
     title: string;
@@ -29,7 +32,46 @@
     meta?: MetaItem[];
     variant?: 'portrait' | 'dossier' | 'compact' | 'roster';
     rarity?: number | null;
+    imageFrame?: ImageFrame | null;
   } = $props();
+
+  // Same figure height and head/torso centring for every roster card (3:4 box):
+  // figure spans 92% of the height from 6% down, centred on frame.cx.
+  let frameStyle = $derived.by(() => {
+    const f = imageFrame;
+    if (!f || !f.box || f.box[3] <= f.box[1]) return null;
+    const k = 0.92 / (f.box[3] - f.box[1]);
+    const width = f.w * k * (4 / 3) * 100;
+    const left = 50 - f.cx * k * (4 / 3) * 100;
+    const top = 6 - f.box[1] * k * 100;
+    return `position:absolute;max-width:none;width:${width.toFixed(2)}%;height:auto;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%`;
+  });
+
+  /** Show the first frame of an animated image as a still (canvas copy). */
+  function freeze(node: HTMLImageElement, enabled: boolean) {
+    if (!enabled) return;
+    let canvas: HTMLCanvasElement | null = null;
+    node.style.opacity = '0';
+    const draw = () => {
+      if (!node.naturalWidth) return;
+      canvas = document.createElement('canvas');
+      canvas.width = node.naturalWidth;
+      canvas.height = node.naturalHeight;
+      canvas.getContext('2d')?.drawImage(node, 0, 0);
+      canvas.className = node.className;
+      canvas.setAttribute('style', node.getAttribute('style') ?? '');
+      canvas.style.opacity = '';
+      canvas.setAttribute('aria-hidden', 'true');
+      node.after(canvas);
+    };
+    if (node.complete) draw();
+    else node.addEventListener('load', draw, { once: true });
+    return {
+      destroy() {
+        canvas?.remove();
+      }
+    };
+  }
 
   let broken = $state(false);
   let resolvedSrc = $derived(broken ? null : r2Src(imageSrc));
@@ -58,16 +100,29 @@
   >
     <span class="roster-card-media">
       {#if showImage}
-        <img
-          src={resolvedSrc ?? ''}
-          alt={imageAlt || title}
-          width={480}
-          height={640}
-          loading="lazy"
-          decoding="async"
-          class="h-full w-full object-cover object-top"
-          onerror={() => (broken = true)}
-        />
+        {#if frameStyle}
+          <img
+            src={resolvedSrc ?? ''}
+            alt={imageAlt || title}
+            loading="lazy"
+            decoding="async"
+            class="roster-card-art"
+            style={frameStyle}
+            use:freeze={Boolean(imageFrame?.animated)}
+            onerror={() => (broken = true)}
+          />
+        {:else}
+          <img
+            src={resolvedSrc ?? ''}
+            alt={imageAlt || title}
+            width={480}
+            height={640}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover object-top"
+            onerror={() => (broken = true)}
+          />
+        {/if}
       {:else}
         <EntityPlaceholder {category} label={title} className="h-full w-full rounded-none border-0" />
       {/if}

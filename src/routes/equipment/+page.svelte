@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, formatNumber, rarityLabel } from '#lib/format';
+  import { display, displayName, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
   import { equipmentPositionLabel } from '#lib/enum-display';
   import { suitEffects } from '#lib/equipment-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -49,7 +49,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.rares as rare}
-        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span>{rarityLabel(rare)}</span></label>
+        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare)}</span></label>
       {/each}
     </div>
   </fieldset>

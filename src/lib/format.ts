@@ -150,6 +150,13 @@ export function formatBytes(bytes: number): string {
  * The numeric rarity value in data is never changed; filters and sorting keep
  * using the raw value. This is the single shared renderer for the whole site.
  */
+/** Inline style that points --rarity at the rarity colour token (1–6). */
+export function rarityStyle(value: number | string | null | undefined): string | undefined {
+  const level = Math.round(Number(value));
+  if (!Number.isFinite(level) || level < 1) return undefined;
+  return `--rarity: var(--color-rarity-${Math.min(level, 6)})`;
+}
+
 export function rarityLabel(value: number | string | null | undefined): string {
   if (value === null || value === undefined || value === '') return '—';
   const count = Number(value);

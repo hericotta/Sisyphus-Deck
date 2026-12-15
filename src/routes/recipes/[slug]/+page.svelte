@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, formatNumber, rarityLabel, recipeKindLabel } from '#lib/format';
+  import { display, displayName, formatNumber, rarityLabel, rarityStyle, recipeKindLabel } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import CandidateLinks from '#lib/components/CandidateLinks.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -31,7 +31,7 @@
 >
   {#snippet chips()}
     <span class="chip chip-gold">{recipeKindLabel(locale, recipe.kind)}</span>
-    {#if recipe.rareLevel !== null}<span class="chip">{rarityLabel(recipe.rareLevel)}</span>{/if}
+    {#if recipe.rareLevel !== null}<span class="chip chip-rarity" style={rarityStyle(recipe.rareLevel)}>{rarityLabel(recipe.rareLevel)}</span>{/if}
   {/snippet}
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">

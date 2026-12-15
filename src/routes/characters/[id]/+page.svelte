@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, displayName, formatBirthday, formatNumber, rarityLabel } from '#lib/format';
+  import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -192,7 +192,7 @@
 
 
   {#snippet chips()}
-    <span class="chip chip-ember">{rarityLabel(character.rareLevel)}</span>
+    <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}>{rarityLabel(character.rareLevel)}</span>
     {#if character.role}<span class="chip">{display(character.role.name, locale).text}</span>{/if}
     {#if character.formation}<span class="chip">{display(character.formation.name, locale).text}</span>{/if}
   {/snippet}

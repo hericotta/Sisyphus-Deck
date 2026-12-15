@@ -64,8 +64,13 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       role: (item as any).role ? { key: (item as any).role.key, name: (item as any).role.name } : null,
       formation: (item as any).formation ? { key: (item as any).formation.key, name: (item as any).formation.name } : null,
       counts: item.counts,
-      // Only the R2 still/animated URLs the card needs (the card prefers the still).
-      assets: { staticSrc: item.assets?.staticSrc ?? null, animatedSrc: item.assets?.animatedSrc ?? null }
+      // Only the R2 URLs the card needs: framed card art first, else the still.
+      assets: {
+        staticSrc: item.assets?.staticSrc ?? null,
+        animatedSrc: item.assets?.animatedSrc ?? null,
+        cardSrc: (item.assets as any)?.cardSrc ?? null,
+        cardFrame: (item.assets as any)?.cardFrame ?? null
+      }
     })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, rarity, sort, role, formation },
