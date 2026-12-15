@@ -3,16 +3,20 @@ import { error } from '@sveltejs/kit';
 import { getEquipment, getEquipmentItem } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
+// Fields the set page renders for each piece; the shared suit is sent once.
+const PIECE_FIELDS = ['id', 'path', 'name', 'position', 'rare', 'star', 'maxLevel'] as const;
+const pick = (piece: any) => Object.fromEntries(PIECE_FIELDS.map((field) => [field, piece[field] ?? null]));
+
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const equipment = getEquipmentItem(params.id);
   if (!equipment) throw error(404, 'Equipment not found');
-  const suitId = equipment.suit?.id ?? null;
+  const suit = equipment.suit ?? null;
   // All pieces of the same set, grouped for the Parts selector. Data is
   // read-only; no relationship is invented when a piece has no suit.
-  const setPieces = suitId === null
+  const setPieces = suit?.id == null
     ? [equipment]
     : getEquipment()
-        .filter((item: any) => item.suit?.id === suitId)
+        .filter((item: any) => item.suit?.id === suit.id)
         .sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0) || (b.rare ?? 0) - (a.rare ?? 0));
-  return { equipment, setPieces };
+  return { equipment: pick(equipment), setPieces: setPieces.map(pick), suit };
 });

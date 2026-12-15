@@ -14,7 +14,7 @@
   let selectedId = $state<string | number | null>(null);
   let selected = $derived(setPieces.find((piece: any) => piece.id === selectedId) ?? data.equipment);
   let name = $derived(displayName(selected, locale));
-  let suit = $derived(selected.suit);
+  let suit = $derived(data.suit);
   let setName = $derived(suitName(suit, locale, t(locale, 'equipment.suit')));
   let setLevels = $derived(rarityLevels(setPieces));
   let effects = $derived(suitEffects(suit, locale));
