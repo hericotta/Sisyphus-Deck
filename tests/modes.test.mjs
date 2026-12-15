@@ -63,3 +63,12 @@ test('whole-game resource totals add only fixed one-time rewards', () => {
   assert.ok(!totals.categories.some((category) => category.id === 'monthlyLogin'));
   for (const entry of totals.recurring) assert.ok(['day', 'week', 'month'].includes(entry.period));
 });
+
+test('top-up page lists the nine recharge tiers and flags the unbuilt month card', () => {
+  const topUp = systems.topUp;
+  assert.equal(topUp.packs.length, 9);
+  assert.deepEqual(topUp.packs.map((p) => p.priceCny), [6, 18, 30, 68, 98, 128, 198, 328, 648]);
+  for (const pack of topUp.packs) assert.equal(pack.firstBonus, pack.base);
+  assert.deepEqual(topUp.coreToCrystal, { cost: 1, gain: 1 });
+  assert.equal(topUp.monthCard.developed, false);
+});
