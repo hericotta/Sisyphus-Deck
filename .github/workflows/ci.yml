@@ -49,7 +49,6 @@ jobs:
         run: |
           node --test \
             tests/admin-auth.test.mjs \
-            tests/asset-pipeline.test.mjs \
             tests/crowdin-agent-workflow.test.mjs \
             tests/crowdin-autonomous-pipeline.test.mjs \
             tests/crowdin-translations.test.mjs \

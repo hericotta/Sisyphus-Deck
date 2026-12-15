@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { r2Src } from '#lib/assets';
   import { t, type Locale } from '#lib/i18n';
   import { display, formatPermilleAsPercent } from '#lib/format';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
@@ -34,8 +35,8 @@
 <div class="rounded-lg border border-hull-600/70 bg-hull-900/40 p-3">
   <div class="flex flex-wrap items-center gap-2">
     <span data-skill-icon aria-hidden="true" class="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-md border border-ink-700/80 bg-ink-950/60">
-      {#if skill?.iconSrc}
-        <img src={skill.iconSrc} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
+      {#if r2Src(skill?.iconSrc)}
+        <img src={r2Src(skill.iconSrc)} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
       {:else}
         <EntityPlaceholder category="skill" compact className="h-full w-full rounded-none border-0" />
       {/if}

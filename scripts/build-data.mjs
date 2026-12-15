@@ -667,8 +667,9 @@ function main() {
   }
   const skillById = new Map(skillRows.map((skill) => [skill.ID, skill]));
 
-  // Splash art is resolved through the checked-in local registry produced by
-  // scripts/assets/originals.mjs from the verified R2 staging originals.
+  // All art comes from the public R2 bucket. data/assets/*-registry.json are
+  // produced by scripts/assets/r2-index.mjs from a listing of the bucket, and
+  // only absolute R2 URLs are accepted here (no repository-local images).
   //   {Base}_idle.webp          animated hero splash
   //   {Base}_FullArt-T.png      still hero splash
   //   {Base}Sub1_idle.webp      animated Tidemark splash
@@ -678,6 +679,8 @@ function main() {
   const splashRegistry = fs.existsSync(SPLASH_REGISTRY_PATH)
     ? JSON.parse(fs.readFileSync(SPLASH_REGISTRY_PATH, 'utf8'))
     : { assets: [] };
+  const R2_PREFIX = 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/';
+  splashRegistry.assets = splashRegistry.assets.filter((entry) => String(entry.path).startsWith(R2_PREFIX));
   const splashByBase = new Map();
   for (const entry of splashRegistry.assets) {
     if (!splashByBase.has(entry.base)) splashByBase.set(entry.base, []);
@@ -704,7 +707,9 @@ function main() {
   const skillIconRegistry = fs.existsSync(SKILL_ICON_REGISTRY_PATH)
     ? JSON.parse(fs.readFileSync(SKILL_ICON_REGISTRY_PATH, 'utf8'))
     : { icons: [] };
-  const skillIconById = new Map(skillIconRegistry.icons.map((icon) => [icon.skillId, icon.path]));
+  const skillIconById = new Map(
+    skillIconRegistry.icons.filter((icon) => String(icon.path).startsWith(R2_PREFIX)).map((icon) => [icon.skillId, icon.path])
+  );
 
   const talentLevelsByGroup = new Map();
   for (const row of heroTalentLevelRows) {
@@ -2361,7 +2366,7 @@ function main() {
       `${xliff.stats.contextKeys} XLIFF context keys not present in TextMap were quarantined.`,
       `${xliff.stats.conflicts} conflicting TextMap keys were excluded from VI import.`,
       `${zhMap.size - new Set([...zhMap.keys()].map((key) => key.trim())).size} TextMap keys collide after whitespace trimming.`,
-      `${splashFiles.size} splash assets are resolved through data/assets/splash-registry.json (verified R2 originals, content-addressed); missing slots fall back to a placeholder.`,
+      `${splashFiles.size} splash assets are public R2 URLs from data/assets/splash-registry.json (built by scripts/assets/r2-index.mjs); missing slots fall back to a placeholder.`,
       `${emptyTables.length} source tables are empty: ${emptyTables.join(', ')}.`
     ],
     modules: [

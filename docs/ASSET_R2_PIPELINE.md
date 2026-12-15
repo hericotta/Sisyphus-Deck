@@ -1,193 +1,64 @@
-# Asset discovery, R2 manifest and runtime loader
+# Assets: Cloudflare R2 only
 
-Date: 2026-12-08
-Branch: `dev/zeroera-hosting`
-
-## Approved discovery scope
-
-Only these directories are allowlisted:
-
-- `static` in the project worktree.
-- `/storage/emulated/0/ MyDocuments/Zeroera Asset`.
-
-The whole Android filesystem was not scanned. Symlinks are not followed.
-Dependency caches, build outputs, `.runtime`, Git data, logs, backups and
-credential files are excluded. Supported image extensions are PNG, JPEG, WebP,
-GIF, SVG, BMP and TIFF.
-
-## Inventory results
+The website loads every piece of game art from the public Cloudflare R2 bucket
+`zeroera-assets`. That covers character and Tidemark splash art and skill icons.
 
 ```text
-Discovered image files:       67
-Unique contents by SHA-256:    65
-Duplicate files:               2
-Eligible unique assets:       35
-Total bytes discovered:      354,059,271
-Unique bytes:                335,515,851
-Eligible bytes:              283,735,743
-Confidence:                  high 36, medium 24, low 5
+https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/<object key>
 ```
 
-Categories:
+The repository ships no game images. `static/` holds only two things:
 
-| Category | Unique assets | Eligible |
-| --- | ---: | ---: |
-| `characters/splash` | 36 | 20 |
-| `tidemark/splash` | 23 | 15 |
-| `misc/branding` | 1 | 0 |
-| `misc/quarantine` | 5 | 0 |
+- `favicon.svg`;
+- the generated UI placeholders in `static/placeholders/`, made by `npm run assets:placeholders`.
 
-The two duplicate files are byte-identical Severin idle copies. The five
-quarantined files are reserve/preview renders without a playable Hero mapping.
+`tests/assets.test.mjs` fails in three cases:
 
-Project copies that differ from the approved source asset with the same
-filename are marked **medium confidence and not upload-eligible** until
-reviewed. This prevents older or incomplete worktree copies from being uploaded
-as if they were originals.
+- any other image is added under `static/`;
+- source code references a `/assets/` path;
+- a registry entry is not an R2 URL.
 
-Outputs:
+## Bucket layout and naming rules
 
-- `data/assets/asset-inventory.json`
-- `data/assets/asset-inventory-report.md`
-- `data/assets/asset-categories.json`
-- `data/assets/source-allowlist.json`
+| Object key | Slot |
+| --- | --- |
+| `characters/static_splashart/{Base}_FullArt-T.png` (or `.webp`) | character still |
+| `characters/dynamic_splashart/{Base}_idle.webp` (animated WebP) | character animated |
+| `tidemarks/static_splashart_tm/{Base}Sub1_FullArt-T.png` (or `.webp`) | Tidemark still |
+| `tidemarks/dynamic_splashart_tm/{Base}Sub1_idle.webp` (animated WebP) | Tidemark animated |
+| `skills/{basic_attack,skill,ultimate}/{SkillID}_*.png` (or `.webp`) | skill icon |
 
-## Manifest
+`{Base}` is the hero `DataName` without `_Data`; for example, `Serval_Data` becomes `Serval`.
 
-Generated at:
+A Tidemark slot belongs to the first `SubCard` whose `HeroID` is that hero.
 
-```text
-static/data/assets/asset-manifest.json
+When a slot has both a PNG and a WebP, the PNG is used.
+
+## Refreshing after an upload
+
+```bash
+npm run assets:r2-index                 # list bucket, read image headers, rewrite registries
+npm run assets:r2-index -- --offline    # rebuild registries from the saved listing only
+npm run data:build
 ```
 
-Current statistics:
+`scripts/assets/r2-index.mjs` works in three steps:
 
-```text
-schema_version:   1
-storage_provider: cloudflare-r2
-bucket:           zeroera-assets
-base_url:         https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev
-total assets:     65
-verified assets:  0
-```
+1. It lists the bucket through the Cloudflare API with `curl`. When `CLOUDFLARE_API_TOKEN` is set, it sends that token. A read-only R2 token is enough.
+2. It downloads the first 1 KiB of each new or changed object from the public URL and reads the format and dimensions. Any object whose header is not a PNG or WebP is never linked; for example, an upload that stored only zero bytes.
+3. It writes three files:
+   - `data/assets/r2-objects.json`: the listing snapshot.
+   - `data/assets/splash-registry.json`: the slots, plus an `unmapped` list giving the reason each file was skipped.
+   - `data/assets/skill-icon-registry.json`.
 
-Every entry has a stable content-derived asset ID, object key, public URL,
-original filename, SHA-256, MIME type, dimensions, entity/category metadata and
-upload status. The manifest contains metadata only, not binaries or credentials.
+`scripts/build-data.mjs` copies the registry URLs into each entity's `assets`.
 
-## Runtime loader
+- It accepts R2 URLs only.
+- A slot with no readable file falls back to a placeholder.
 
-`src/lib/assets.ts` imports the local manifest, validates its schema/version and
-HTTPS base URL, builds entity/filename/object-key indexes, and exposes:
+## Runtime
 
-- `assetUrl(category, entityId)`
-- `assetForEntity()` / `assetForFilename()`
-- `resolveAssetUrl()` with `r2`, `local`, or `placeholder` result sources
-- `placeholderUrl(category)`
-- `imageAttributes()` for lazy/async image loading and dimensions
-
-Only manifest entries marked `verified` are used as R2 URLs. Because no upload
-has been verified, the resolver currently falls back to existing local media or
-the local placeholder. R2 being unavailable cannot block page rendering.
-
-`SplashArt` and `EntityCard` now use the resolver while preserving their local
-fallbacks and error handling.
-
-## Placeholder system
-
-Nine local SVG placeholders were generated under `static/placeholders/`:
-
-```text
-character, tidemark, skill, resonance, weapon,
-artifact, equipment, enemy, item
-```
-
-They are 96×96 square, dark industrial surfaces with category-specific symbols
-and accents. They are served locally and do not depend on R2.
-
-## R2 synchronization engine
-
-Commands added:
-
-```sh
-npm run assets:scan
-npm run assets:classify
-npm run assets:manifest
-npm run assets:placeholders
-npm run assets:upload -- --dry-run
-npm run assets:verify
-npm run assets:sync:dry
-```
-
-`assets:upload` and `assets:sync` perform real uploads only when the required
-environment variables are present.
-
-Required for real upload:
-
-```text
-R2_ENDPOINT
-R2_ACCESS_KEY_ID
-R2_SECRET_ACCESS_KEY
-```
-
-Optional:
-
-```text
-R2_BUCKET=zeroera-assets
-R2_PUBLIC_BASE_URL=https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev
-```
-
-`R2_ENDPOINT` is the S3-compatible endpoint (normally
-`https://<account-id>.r2.cloudflarestorage.com`). It was not supplied in the task.
-No credential was requested or read.
-
-The engine:
-
-- signs S3 requests in-process with SigV4, so secrets never enter argv or a
-  temporary credentials file;
-- retries transient HTTP/network failures with exponential backoff;
-- persists per-object state in `.runtime/r2-upload-state.json` for resume;
-- skips already verified checksums;
-- verifies uploaded object metadata and the public download checksum;
-- supports dry-run.
-
-Dry-run result:
-
-```text
-total 65, eligible 35, wouldUpload 35, uploaded 0
-```
-
-Real upload without credentials stops with exit code 2 and lists only the
-missing variable names.
-
-## Tests
-
-```text
-node --test tests/asset-pipeline.test.mjs tests/entity-display.test.mjs
-  7 passed, 0 failed
-
-svelte-check
-  0 errors, 0 warnings
-
-npm run build
-  PASS
-
-production route smoke
-  home, characters, character detail, tidemarks, tidemark detail,
-  items (both tabs), skills, skill detail, equipment, enemies, database,
-  admin redirect, admin login, placeholder SVG, manifest JSON: expected status
-```
-
-## Not done
-
-- No object was uploaded to R2.
-- No checksum of an uploaded object was verified against R2.
-- No binary asset was removed from Git.
-- No manifest entry is marked `verified`.
-- The SigV4 helper has structural/unit coverage but has not authenticated against
-  the live R2 API.
-- The R2 public endpoint is treated as a development endpoint, not a permanent
-  production CDN.
-- Playwright is not installed; mobile viewport screenshots were not captured.
-
-Tracked image assets still in Git: **25 files, 44,947,326 bytes**.
+- `src/lib/assets.ts` provides `r2Src()`. It returns a URL only when the URL points at the bucket.
+- `SplashArt.svelte` always shows the still image first.
+- When a character or Tidemark has both a still and an animated file, a toggle switches between them.
+- The toggle choice is not stored, so every visit starts on the still image.

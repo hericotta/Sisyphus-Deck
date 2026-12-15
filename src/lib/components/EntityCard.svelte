@@ -1,7 +1,7 @@
 <script lang="ts">
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import type { EntityCategory } from '#lib/entity-display';
-  import { resolveAssetUrl } from '#lib/assets';
+  import { r2Src } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
 
@@ -32,16 +32,8 @@
   } = $props();
 
   let broken = $state(false);
-  let resolution = $derived(
-    imageSrc && !broken
-      ? resolveAssetUrl({
-          category,
-          filename: imageSrc.split('/').at(-1) ?? null,
-          localUrl: imageSrc
-        })
-      : null
-  );
-  let showImage = $derived(Boolean(resolution));
+  let resolvedSrc = $derived(broken ? null : r2Src(imageSrc));
+  let showImage = $derived(Boolean(resolvedSrc));
   let rarityLevel = $derived(rarity !== null && rarity !== undefined ? Math.min(Math.max(Number(rarity) || 1, 1), 6) : null);
   let mediaAspect = $derived(
     variant === 'portrait' ? 'aspect-[3/4]' : variant === 'compact' ? 'aspect-[4/3]' : 'aspect-square'
@@ -67,10 +59,10 @@
     <span class="roster-card-media">
       {#if showImage}
         <img
-          src={resolution?.url ?? ''}
+          src={resolvedSrc ?? ''}
           alt={imageAlt || title}
-          width={resolution?.asset?.width ?? 480}
-          height={resolution?.asset?.height ?? 640}
+          width={480}
+          height={640}
           loading="lazy"
           decoding="async"
           class="h-full w-full object-cover object-top"
@@ -100,10 +92,10 @@
   {#if showImage}
   <div class="zr-card-media relative {mediaAspect} overflow-hidden border-b border-hull-600/50 bg-hull-950/75">
     <img
-      src={resolution?.url ?? ''}
+      src={resolvedSrc ?? ''}
       alt={imageAlt || title}
-      width={resolution?.asset?.width ?? 600}
-      height={resolution?.asset?.height ?? 600}
+      width={600}
+      height={600}
       loading="lazy"
       decoding="async"
       class="relative h-full w-full object-contain object-center p-2"

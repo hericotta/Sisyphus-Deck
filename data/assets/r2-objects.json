@@ -1,0 +1,896 @@
+{
+  "listedAt": "2026-12-14T23:57:23.925Z",
+  "bucket": "zeroera-assets",
+  "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
+  "objects": [
+    {
+      "key": "characters/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:09:24.926Z"
+    },
+    {
+      "key": "characters/dynamic_splashart/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:11:27.437Z"
+    },
+    {
+      "key": "characters/dynamic_splashart/AXE_idle.webp",
+      "size": 10230450,
+      "etag": "fcb817a38795b63b304e986268c4ec64",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:41:11.246Z",
+      "width": 871,
+      "height": 898,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Andoni_idle.webp",
+      "size": 4549724,
+      "etag": "71c1a601d00eb9ea660e96f0e046137e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:40:27.344Z",
+      "width": 403,
+      "height": 898,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Coviello_idle.webp",
+      "size": 9037086,
+      "etag": "80a2ae3707b81e338efc77b7881ed2fa",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:41:03.984Z",
+      "width": 466,
+      "height": 899,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Fang_idle.webp",
+      "size": 16068306,
+      "etag": "823d6aa77edce13967cf2bd1cb53a4bf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:41:52.243Z",
+      "width": 781,
+      "height": 898,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Heming_idle.webp",
+      "size": 8935722,
+      "etag": "46a2b2cfca16b7504bf920cf74b3194e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:41:03.189Z",
+      "width": 588,
+      "height": 902,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Joshua_idle.webp",
+      "size": 5212946,
+      "etag": "5541c1edde894f895c205081095a61d4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:41:11.196Z",
+      "width": 407,
+      "height": 898,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Liufeng_idle.webp",
+      "size": 6665476,
+      "etag": "5c4d884ef169b7e5d3b126315d653f51",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:41:50.810Z",
+      "width": 570,
+      "height": 850,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Oday_idle.webp",
+      "size": 6356092,
+      "etag": "d6347ab451d44a0a0938c966a78ef4ff",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-08T16:41:49.878Z",
+      "width": 700,
+      "height": 898,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Opray_idle.webp",
+      "size": 10144820,
+      "etag": "a2a7d5d03ff28f0a984e80dd10904131",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-14T23:43:33.750Z",
+      "width": 386,
+      "height": 903,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/dynamic_splashart/Severin_idle.webp",
+      "size": 9271710,
+      "etag": "3a449a28a135894e2cae352c8e7b11c1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-09T08:02:28.277Z",
+      "width": 920,
+      "height": 880,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "characters/icon/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:10:32.861Z"
+    },
+    {
+      "key": "characters/static_splashart/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:11:14.166Z"
+    },
+    {
+      "key": "characters/static_splashart/AXE_FullArt-T.png",
+      "size": 1831373,
+      "etag": "dfcb17cbb70313306d3cf78f59cd4fc1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:51:11.051Z",
+      "width": 1848,
+      "height": 1923,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Chonglan_assembled.png",
+      "size": 1052373,
+      "etag": "324f69b44a8433ba2d5f871f9e0b1915",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:50:31.906Z",
+      "width": 917,
+      "height": 1939,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Fang_FullArt-T.png",
+      "size": 2208230,
+      "etag": "35dda0bcb101ec93bad18c0f7a10a9cd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:52:17.111Z",
+      "width": 1588,
+      "height": 1921,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/LuWuyuan_FullArt-T.png",
+      "size": 979079,
+      "etag": "76d5abd49c4e97777177e3ef065b4e17",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:50:29.210Z",
+      "width": 2106,
+      "height": 1466,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Opray_FullArt-T.png",
+      "size": 1332636,
+      "etag": "4efa35418091cad41c656a9bcf776a3c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-14T23:45:41.858Z",
+      "width": 793,
+      "height": 1800,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Preview_Cangqi.png",
+      "size": 1847029,
+      "etag": "b40dabfcf452cb7a07c6e407dfca6be4",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:51:14.097Z",
+      "width": 2044,
+      "height": 2044,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Preview_Trophy.png",
+      "size": 1302931,
+      "etag": "1863ccdf82a5e330c6c59fe7baaeda77",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:52:41.174Z",
+      "width": 1020,
+      "height": 2044,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Preview_Tyr.png",
+      "size": 1651370,
+      "etag": "036509c6557407ac170f48d5a3f4c17c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:52:55.424Z",
+      "width": 2044,
+      "height": 2044,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Ricochet_FullArt-T.png",
+      "size": 1859556,
+      "etag": "b48f3e3701f5ff2e3de089a6c7c8b420",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:53:17.445Z",
+      "width": 1814,
+      "height": 1550,
+      "format": "PNG"
+    },
+    {
+      "key": "characters/static_splashart/Severin_FullArt-T.png",
+      "size": 1823704,
+      "etag": "e7eebd662d56456c14b449781ae5cb18",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:53:17.281Z",
+      "width": 1811,
+      "height": 1735,
+      "format": "PNG"
+    },
+    {
+      "key": "enemies/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:13:00.969Z"
+    },
+    {
+      "key": "equipments/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:12:54.949Z"
+    },
+    {
+      "key": "items/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:13:11.885Z"
+    },
+    {
+      "key": "resonances/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:12:35.157Z"
+    },
+    {
+      "key": "skills/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:12:21.572Z"
+    },
+    {
+      "key": "skills/basic_attack/102_Joshua_Attack_1__Thought_Bind__.png",
+      "size": 18618,
+      "etag": "c7ef4409d2558bb725730a4ba3c8cc23",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:44:57.361Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/107_Oday_Attack_1__Flying_Ray__.png",
+      "size": 21887,
+      "etag": "00e1dc6f94d8613c5c6ed58dab13ac98",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:03.852Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/112_Andoni_Attack_1__Close_Assault__.png",
+      "size": 19598,
+      "etag": "fc625ce0fa908985c7e5e9c1760ae7a9",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:04.354Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/13_Opray_Attack_1__Distant_Sound__.png",
+      "size": 17802,
+      "etag": "fe3c298cf9fa43e31c5746aa23b587dc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-14T23:46:46.519Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/46_Sacador_Attack_1__Awakening__.png",
+      "size": 16048,
+      "etag": "a7a4f5f607bd26c34f6da3020c56e504",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:04.908Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/50_Severin_Attack_1__Summoned__.png",
+      "size": 19300,
+      "etag": "a4b8aa354d82c49e73f32239767de2ec",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:04.592Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/77_Fang_Attack_1__Wolf_Strike__.png",
+      "size": 21263,
+      "etag": "483abd1481677daf3cbabeee89320371",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:05.101Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/82_AXE_Attack_1__Sound_Performance__.png",
+      "size": 18884,
+      "etag": "2c1f4c26a97a0649496f89a9e4abe3d5",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:05.485Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/87_Scorpion_Attack_1__Tail_Sting__.png",
+      "size": 15949,
+      "etag": "ff982b8ea2f900eb3ffc076e72971944",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:06.207Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/8_Serval_Attack_1__Chain_Stab__.png",
+      "size": 18561,
+      "etag": "377b150f27290920485fda1e773d8fc3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:06.122Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/92_Liufeng_Attack_1__Fist_Intent__.png",
+      "size": 17936,
+      "etag": "8bd668c429005cbf91e945d8ebd97249",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:04:05.625Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/97_Ricochet_Attack_1__Lesson__.png",
+      "size": 18299,
+      "etag": "23c0805dff047d06433ea266fce32768",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:06.377Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/basic_attack/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:14:52.898Z"
+    },
+    {
+      "key": "skills/skill/103_Joshua_Attack_2__Chant_of_the_Sorrow_Rune__.png",
+      "size": 19664,
+      "etag": "006ca44e317fe22077d03310f73cac5f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:46.408Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/108_Oday_Attack_2__Blessing_Magic__.png",
+      "size": 17831,
+      "etag": "f86e85fd23bf88128f16ecb9f3079528",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:47.086Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/113_Andoni_Attack_2__Hundred_Treasures__.png",
+      "size": 18193,
+      "etag": "4587e97ee4fa1edf8a1d65360c1f2c45",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:45.795Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/14_Opray_Attack_2__Resounding_Soundwave__.png",
+      "size": 21692,
+      "etag": "eba91598a740c8b605e2753ad9d96b65",
+      "contentType": "image/png",
+      "lastModified": "2026-12-14T23:46:59.640Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/47_Sacador_Attack_2__Heart_of_Pity__.png",
+      "size": 16441,
+      "etag": "a5e24d76079cd4127bfc98b00a625a99",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:46.602Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/51_Severin_Attack_2__Crimson_Maze__.png",
+      "size": 18020,
+      "etag": "7e6a23e1d9120b4b682c9b137d654ef8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:22.766Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/78_Fang_Attack_2__Trail_of_Scars__.png",
+      "size": 20831,
+      "etag": "7dd229a7b15b2f07009d1b7fa16dc69b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:47.082Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/83_AXE_Attack_2__Straightforward_Serenade__.png",
+      "size": 21612,
+      "etag": "d5acada62d945d06629a2f1cf094fb92",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:47.532Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/88_Scorpion_Attack_2__Bewildering_Venom_Screen__.png",
+      "size": 16082,
+      "etag": "03d2e9eddd7911b0ca8250275410818b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:47.971Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/93_Liufeng_Attack_2__Earthshatter_Slam__.png",
+      "size": 16046,
+      "etag": "1a395183bc6e3bce5ea5e1e28546ed43",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:04:24.872Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/98_Ricochet_Attack_2__Delinquents_Advice__.png",
+      "size": 20473,
+      "etag": "eed84d68fc4fc4a93784017982937489",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:48.335Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/9_Serval_Attack_2__Twin-Form_Flashback__.png",
+      "size": 21956,
+      "etag": "49256770e8e3fdbfa1944596058baf9f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:45:48.792Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/skill/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:14:58.859Z"
+    },
+    {
+      "key": "skills/ultimate/104_Joshua_Ultimate__A_Poem_for_Sorrow__.png",
+      "size": 18604,
+      "etag": "30c695e373b7eb44d1e51a1913d2a4dc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:04.317Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/109_Oday_Ultimate__Everyone_Look_at_the_Aurora__.png",
+      "size": 17831,
+      "etag": "f86e85fd23bf88128f16ecb9f3079528",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:05.396Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/10_Serval_Ultimate__Phantom_Prowl__.png",
+      "size": 21700,
+      "etag": "2fee8ccd2d2a074c13623e5280cb53b2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:06.012Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/15_Opray_Ultimate__Guiding_Broadcast__.png",
+      "size": 17559,
+      "etag": "9b0b439dd7022ce7a9c1ecd7dcbe6975",
+      "contentType": "image/png",
+      "lastModified": "2026-12-14T03:37:49.051Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "skills/ultimate/15_Opray_Ultimate__Guiding_Broadcast__.webp",
+      "size": 11618,
+      "etag": "bcaadae1fe1d73c38c48ca56075660b6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-14T23:48:08.079Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "skills/ultimate/48_Sacador_Ultimate__Awaiting_the_Gods_Favor__.png",
+      "size": 24808,
+      "etag": "c2078d7e558893ff978142b2bfc8bc14",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:05.939Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/54_Severin_Ultimate__The_Sands_That_Flow_Backward__.png",
+      "size": 19707,
+      "etag": "a8f7c98fa67688c84a54001cb4c32e03",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:06.018Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/79_Fang_Ultimate__Overgrown_Wasteland__.png",
+      "size": 21223,
+      "etag": "26b3be733a98862c4d968949471c2608",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:06.033Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/84_AXE_Ultimate__Explosive_Rock__.png",
+      "size": 18572,
+      "etag": "5c27c2d9ba08e02b53d4541bece0ed2b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:07.753Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/85_AXE_Ultimate_1__Explosive_Rock__.png",
+      "size": 23536,
+      "etag": "22d9d2352ad10e2d2bd665c7d735cc5f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:46:39.650Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/89_Scorpion_Ultimate__Frenzied_Venom__.png",
+      "size": 14745,
+      "etag": "ddd9c1a641c65d20f9969d0909c6da81",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:09.056Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/94_Liufeng_Ultimate__Phantom_Rush__.png",
+      "size": 18110,
+      "etag": "c01535c54b0c3c0cfd00a75f18bc1521",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:04:40.431Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/99_Ricochet_Ultimate__Blazing_Rush__.png",
+      "size": 19893,
+      "etag": "f97f23c90df321ec5f6a6380c6010636",
+      "contentType": "image/png",
+      "lastModified": "2026-12-08T00:47:09.514Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "skills/ultimate/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:15:06.018Z"
+    },
+    {
+      "key": "test/1f418ad2f211ab6f89df3dcf169aafdc21721c28.jpg_1200w_630h.jpg",
+      "size": 49464,
+      "etag": "bba4e3a3f7f07b361e6561cba70e75e1",
+      "contentType": "image/jpeg",
+      "lastModified": "2026-12-07T18:02:43.136Z",
+      "width": null,
+      "height": null,
+      "format": "JPEG"
+    },
+    {
+      "key": "test/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:02:23.258Z"
+    },
+    {
+      "key": "tidemarks/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:12:01.949Z"
+    },
+    {
+      "key": "tidemarks/dynamic_splashart_tm/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:14:08.489Z"
+    },
+    {
+      "key": "tidemarks/dynamic_splashart_tm/AXESub1_idle.webp",
+      "size": 12678870,
+      "etag": "0a6c63dbc2eb7a0d732b17b5e2bc814d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-09T08:10:39.574Z",
+      "width": 1040,
+      "height": 456,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "tidemarks/dynamic_splashart_tm/FangSub1_idle.webp",
+      "size": 12166082,
+      "etag": "5077951201b0ca23b7f275cc09faf82f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-09T08:10:36.339Z",
+      "width": 1040,
+      "height": 705,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "tidemarks/dynamic_splashart_tm/OdaySub1_idle.webp",
+      "size": 47870260,
+      "etag": "7d14ea2216566518e9353875aa8f7f57",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-09T08:12:06.764Z",
+      "width": 1040,
+      "height": 897,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "tidemarks/dynamic_splashart_tm/SacadorSub1_idle.webp",
+      "size": 20889314,
+      "etag": "55fa0926e6553dc5b74452f726c31a52",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-09T08:11:17.049Z",
+      "width": 1040,
+      "height": 802,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "tidemarks/dynamic_splashart_tm/ServalSub1_idle.webp",
+      "size": 19055820,
+      "etag": "bbe4a87b046e96f235b35866e82a868d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-09T08:11:10.217Z",
+      "width": 1007,
+      "height": 1040,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "tidemarks/dynamic_splashart_tm/SeverinSub1_idle.webp",
+      "size": 12746200,
+      "etag": "d9685efd1dcf8ae2119625e3057bac99",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-09T08:11:29.930Z",
+      "width": 1040,
+      "height": 547,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "tidemarks/icon/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:13:34.439Z"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-07T18:13:58.141Z"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/AXESub1_FullArt-T.png",
+      "size": 5150750,
+      "etag": "2ecbe8d30008a80cfb29eccce63ae6a7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:14:52.654Z",
+      "width": 3072,
+      "height": 1318,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/AndoniSub1_FullArt-T.png",
+      "size": 3898930,
+      "etag": "723823e817eeaf06e0a5c5a9d5cf7d6f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:14:46.110Z",
+      "width": 2970,
+      "height": 3072,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/FangSub1_FullArt-T.png",
+      "size": 4595829,
+      "etag": "73c4066f9587e577338245d5138ef334",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:14:49.881Z",
+      "width": 3072,
+      "height": 2066,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/HemingSub1_FullArt-T.png",
+      "size": 5443088,
+      "etag": "7cf150f0bf6831671dc99667c541c346",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:14:53.059Z",
+      "width": 3042,
+      "height": 3071,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/JoshuaSub1_FullArt-T.png",
+      "size": 2691965,
+      "etag": "3d08914fce84d48444683e0d6b52bd35",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:14:35.866Z",
+      "width": 2744,
+      "height": 3072,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/LiufengSub1_FullArt-T.png",
+      "size": 4346834,
+      "etag": "e4c0497324fc388dd98e77c9579dff76",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:15:19.496Z",
+      "width": 2802,
+      "height": 3071,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/OdaySub1_FullArt-T.png",
+      "size": 4820908,
+      "etag": "a13bf1a23b3208a79d035aa55a42ad52",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:15:35.317Z",
+      "width": 2928,
+      "height": 2593,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/OpraySub1_FullArt-T.png",
+      "size": 3409908,
+      "etag": "70f1d09e75940f51472aff21090c0736",
+      "contentType": "image/png",
+      "lastModified": "2026-12-14T03:40:32.976Z",
+      "width": 3072,
+      "height": 1317,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/OpraySub1_FullArt-T.webp",
+      "size": 1889622,
+      "etag": "121781704e504acbfd03f1ad1b6ebe4c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-14T23:48:54.406Z",
+      "width": 2796,
+      "height": 1200,
+      "format": "WebP"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/RicochetSub1_FullArt-T.png",
+      "size": 3506512,
+      "etag": "661e501c811f5bb8fd5228d199ac92cd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:15:30.673Z",
+      "width": 2862,
+      "height": 3070,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/SacadorSub1_FullArt-T.png",
+      "size": 4233113,
+      "etag": "348a489dd9a219f72aaeb2d8127beb5b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:15:37.038Z",
+      "width": 2739,
+      "height": 1632,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/ServalSub1_FullArt-T.png",
+      "size": 6523395,
+      "etag": "8d931b071f8db35880c0601686197204",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:15:46.387Z",
+      "width": 2909,
+      "height": 2946,
+      "format": "PNG"
+    },
+    {
+      "key": "tidemarks/static_splashart_tm/SeverinSub1_FullArt-T.png",
+      "size": 3872934,
+      "etag": "e2de0483f843deb192f49f4ccbcc22c9",
+      "contentType": "image/png",
+      "lastModified": "2026-12-09T08:15:44.706Z",
+      "width": 3072,
+      "height": 1591,
+      "format": "PNG"
+    }
+  ]
+}

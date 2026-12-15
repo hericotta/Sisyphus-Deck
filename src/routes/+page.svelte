@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t, type Locale, type TranslationKey } from '#lib/i18n';
   import { displayName } from '#lib/format';
-  import { resolveAssetUrl } from '#lib/assets';
+  import { r2Src } from '#lib/assets';
   import { domains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
@@ -37,13 +37,7 @@
 
   function crewImage(character: any): string | null {
     if (brokenImages[character.id]) return null;
-    const src = character.assets?.staticSrc ?? character.assets?.animatedSrc;
-    if (!src) return null;
-    return resolveAssetUrl({
-      category: 'characters/splash',
-      filename: src.split('/').at(-1) ?? null,
-      localUrl: src
-    }).url;
+    return r2Src(character.assets?.staticSrc ?? character.assets?.animatedSrc);
   }
 
   function markBroken(id: string | number) {

@@ -318,37 +318,23 @@ node build
 Put Nginx/Caddy in front for HTTPS. If the proxy is on the same host, binding
 Node to `127.0.0.1` is safer.
 
-## Asset delivery and static-host limits
+## Asset delivery
 
-Splash art is the only large media category currently shipped. Individual
-animated originals can exceed 10 MB, so check the current host's per-file limit
-before deploying: Cloudflare Pages allows 25 MiB per file, while Netlify's
-guidance is stricter. The files are served as static assets from
-`static/assets/{characters,tidemarks,skills}/` with content-addressed names.
+The site ships no game art. Every splash and skill icon is loaded straight
+from the public Cloudflare R2 bucket `zeroera-assets`
+(`https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev`), so host per-file
+limits do not apply. `static/` holds only the favicon and generated UI
+placeholders, and `tests/assets.test.mjs` fails if any other image appears.
 
-Do not rely on files being present only on the build machine:
-
-- every file listed in `data/assets/splash-registry.json` and
-  `data/assets/skill-icon-registry.json` must be committed;
-- `.gitignore` must not exclude the asset directories;
-- run `npm run assets:originals:validate` before a release (checks SHA-256,
-  dimensions, animation frames, alpha, looping and staging integrity);
-- run `npm run build` and `npm run test:e2e` to verify the served bytes, MIME
-  types, animation frame counts and loop metadata.
-
-Before a Git-based deployment, confirm the deployed tree really contains every
-registered asset:
+After files are uploaded or replaced on R2, refresh the registries and rebuild:
 
 ```bash
-node -e "const r=require('./data/assets/splash-registry.json'); console.log(r.assets.length)"
-git check-ignore -v static/assets/characters static/assets/tidemarks static/assets/skills  # must print nothing
+npm run assets:r2-index   # lists the bucket (Cloudflare API), checks headers, rewrites data/assets/*.json
+npm run data:build
 ```
 
-Content-addressed paths can use a long-lived immutable cache rule; legacy
-`/assets/splash/*` paths without a content hash must keep ETag revalidation.
-After deployment, verify one animation and one PNG return the correct
-`content-type`, exact `content-length`, `accept-ranges: bytes`, and a strong
-`ETag`.
+Commit `data/assets/r2-objects.json`, `splash-registry.json` and
+`skill-icon-registry.json`. See `docs/ASSET_R2_PIPELINE.md`.
 
 No video asset is shipped. Do not add a `<video>` element or a generic player
 without a verified, deployment-ready clip; the external 61-minute reference

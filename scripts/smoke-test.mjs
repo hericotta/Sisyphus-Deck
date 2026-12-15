@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -51,66 +50,19 @@ async function expectStatus(origin, path, status) {
   return response;
 }
 
-const u16le = (buf, offset) => buf[offset] | (buf[offset + 1] << 8);
-const u24le = (buf, offset) => buf[offset] | (buf[offset + 1] << 8) | (buf[offset + 2] << 16);
-const u32le = (buf, offset) =>
-  buf[offset] + (buf[offset + 1] << 8) + (buf[offset + 2] << 16) + (buf[offset + 3] << 24);
-
-function parseWebp(buf) {
-  assert.equal(buf.toString('ascii', 0, 4), 'RIFF', 'served WebP has no RIFF header');
-  assert.equal(buf.toString('ascii', 8, 12), 'WEBP', 'served WebP has no WEBP signature');
-  const declared = u32le(buf, 4) + 8;
-  assert.ok(buf.length >= declared, `served WebP is truncated (${buf.length} < ${declared})`);
-  let offset = 12;
-  let animated = false;
-  let alpha = false;
-  let frames = 0;
-  let loop = null;
-  let durationMs = 0;
-  let width = 0;
-  let height = 0;
-  while (offset + 8 <= buf.length) {
-    const fourcc = buf.toString('ascii', offset, offset + 4);
-    const length = u32le(buf, offset + 4);
-    const data = offset + 8;
-    if (data + length > buf.length) throw new Error(`served WebP has a truncated ${fourcc} chunk`);
-    if (fourcc === 'VP8X' && length >= 10) {
-      animated = Boolean(buf[data] & 0x02);
-      alpha = Boolean(buf[data] & 0x10);
-      width = u24le(buf, data + 4) + 1;
-      height = u24le(buf, data + 7) + 1;
-    } else if (fourcc === 'ANIM' && length >= 6) {
-      loop = u16le(buf, data + 4);
-    } else if (fourcc === 'ANMF') {
-      frames += 1;
-      if (length >= 15) durationMs += u24le(buf, data + 12);
-    }
-    offset = data + length + (length % 2);
-  }
-  return { animated, alpha, frames, loop, durationMs, width, height, bytes: buf.length };
-}
-
 const checks = [];
 
 const splashRegistry = JSON.parse(
   fs.readFileSync(path.join(root, 'data', 'assets', 'splash-registry.json'), 'utf8')
 );
-const buildClientDir = [path.join(root, 'build', 'client'), path.join(root, 'build')].find(
-  (candidate) => fs.existsSync(path.join(candidate, 'assets')) || fs.existsSync(path.join(candidate, 'placeholders'))
-);
-assert.ok(buildClientDir, 'production build is missing the static asset tree; run npm run build first');
-for (const entry of splashRegistry.assets) {
-  const relative = entry.path.replace(/^\//, '');
-  const source = path.join(root, 'static', relative);
-  const built = path.join(buildClientDir, relative);
-  assert.ok(fs.existsSync(source), `static splash is missing ${entry.path}`);
-  assert.ok(fs.existsSync(built), `production build is missing ${entry.path}`);
-  const sourceHash = crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex');
-  const builtHash = crypto.createHash('sha256').update(fs.readFileSync(built)).digest('hex');
-  assert.equal(builtHash, sourceHash, `production build changed ${entry.path}`);
-  assert.equal(sourceHash, entry.sha256, `static splash does not match the registry: ${entry.path}`);
+// Art is served from the public R2 bucket; the build must not ship any of it.
+for (const candidate of [path.join(root, 'build', 'client'), path.join(root, 'build')]) {
+  assert.ok(!fs.existsSync(path.join(candidate, 'assets')), `${candidate}/assets exists: game art must come from R2`);
 }
-checks.push(`production build contains all ${splashRegistry.assets.length} registry splash assets byte-for-byte`);
+for (const entry of splashRegistry.assets) {
+  assert.match(entry.path, /^https:\/\/pub-[0-9a-f]+\.r2\.dev\//, `registry path is not an R2 URL: ${entry.path}`);
+}
+checks.push(`all ${splashRegistry.assets.length} registry splash assets are R2 URLs; build ships no local art`);
 
 const port = await freePort();
 const origin = `http://127.0.0.1:${port}`;
@@ -173,75 +125,41 @@ try {
     checks.push(`${route} 200`);
   }
 
-  const animationEntry = splashRegistry.assets.find(
-    (entry) => entry.base === 'AXE' && entry.scope === 'tidemark' && entry.mode === 'dynamic'
-  );
-  assert.ok(animationEntry, 'splash registry has no AXE tidemark animation');
-  const animationPath = animationEntry.path;
-  const animationResponse = await fetch(`${origin}${animationPath}`, {
-    headers: { 'accept-encoding': 'identity' },
-    signal: AbortSignal.timeout(15000)
-  });
-  assert.equal(animationResponse.status, 200, `${animationPath} returned ${animationResponse.status}`);
-  assert.match(animationResponse.headers.get('content-type') || '', /^image\/webp\b/, 'animated WebP has the wrong MIME type');
-  const animationBytes = Buffer.from(await animationResponse.arrayBuffer());
-  const animation = parseWebp(animationBytes);
-  assert.equal(animation.animated, true, 'served WebP is not animated');
-  assert.equal(animation.frames, animationEntry.frames, `served WebP has ${animation.frames} frames, expected ${animationEntry.frames}`);
-  assert.equal(animation.loop, 0, `served WebP loop is ${animation.loop}, expected 0`);
-  assert.equal(animation.alpha, true, 'served WebP lost alpha');
-  assert.equal(animation.width, animationEntry.width, `served WebP is ${animation.width}px wide, expected the original ${animationEntry.width}px`);
-  assert.equal(animation.height, animationEntry.height, `served WebP height differs from the original`);
-  const expectedAnimation = fs.readFileSync(path.join(root, 'static', animationPath.replace(/^\//, '')));
-  assert.equal(animationBytes.length, expectedAnimation.length, 'served WebP length differs from the build asset');
-  assert.equal(
-    crypto.createHash('sha256').update(animationBytes).digest('hex'),
-    crypto.createHash('sha256').update(expectedAnimation).digest('hex'),
-    'served WebP bytes differ from the build asset'
-  );
-  const contentLength = animationResponse.headers.get('content-length');
-  if (contentLength) assert.equal(Number(contentLength), animationBytes.length, 'WebP Content-Length is incorrect');
-  checks.push(`${animationPath} 200 animated/image/webp (${animation.frames}f, loop ${animation.loop})`);
-
-  const stillEntry = splashRegistry.assets.find(
-    (entry) => entry.base === 'AXE' && entry.scope === 'character' && entry.mode === 'static'
-  );
-  assert.ok(stillEntry, 'splash registry has no AXE character still');
-  const stillPath = stillEntry.path;
-  const stillResponse = await fetch(`${origin}${stillPath}`, {
-    headers: { 'accept-encoding': 'identity' },
-    signal: AbortSignal.timeout(15000)
-  });
-  assert.equal(stillResponse.status, 200, `${stillPath} returned ${stillResponse.status}`);
-  assert.match(stillResponse.headers.get('content-type') || '', /^image\/png\b/, 'still PNG has the wrong MIME type');
-  const stillBytes = Buffer.from(await stillResponse.arrayBuffer());
-  assert.equal(stillBytes.toString('ascii', stillBytes.length - 8, stillBytes.length - 4), 'IEND', 'served PNG is truncated');
-  checks.push(`${stillPath} 200 complete/image/png`);
-
   const iconResponse = await expectStatus(origin, '/favicon.svg', 200);
   assert.match(iconResponse.headers.get('content-type') || '', /^image\/svg\+xml\b/, 'favicon has the wrong MIME type');
   checks.push('/favicon.svg 200 image/svg+xml');
 
-  const axeCharacter = splashRegistry.assets.find(
-    (entry) => entry.base === 'AXE' && entry.scope === 'character'
-  );
-  const characterPage = await expectStatus(origin, '/characters/5006', 200);
-  const characterHtml = await characterPage.text();
-  assert.match(characterHtml, new RegExp(axeCharacter.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'character page does not reference the registry splash');
+  const slot = (base, scope, mode) =>
+    splashRegistry.assets.find((entry) => entry.base === base && entry.scope === scope && entry.mode === mode);
+  const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const imgSrcOf = (html) => html.match(/<figure[^>]*data-splash-mode="(\w+)"[\s\S]*?<img[^>]*src="([^"]+)"/);
+
+  const axeStill = slot('AXE', 'character', 'static');
+  assert.ok(axeStill && slot('AXE', 'character', 'dynamic'), 'registry lacks the AXE character still/animated pair');
+  const characterHtml = await (await expectStatus(origin, '/characters/5006', 200)).text();
+  const characterImg = imgSrcOf(characterHtml);
+  assert.ok(characterImg, 'character page renders no splash image');
+  assert.equal(characterImg[1], 'still', 'character splash does not default to the still image');
+  assert.equal(characterImg[2].replace(/&amp;/g, '&'), axeStill.path, 'character splash is not the R2 still');
   assert.match(characterHtml, /fetchpriority="high"/, 'character splash is not marked high priority');
-  assert.match(characterHtml, /data-splash-toggle/, 'character page with both modes has no dynamic/still toggle');
-  checks.push('/characters/5006 references the registry splash and the mode toggle');
+  assert.match(characterHtml, /data-splash-toggle/, 'character page with both modes has no animated/still toggle');
+  checks.push('/characters/5006 shows the R2 still by default with an animated/still toggle');
 
-  const tideScarPage = await expectStatus(origin, '/tidemarks/500601', 200);
-  const tideScarHtml = await tideScarPage.text();
-  assert.match(tideScarHtml, new RegExp(animationPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'Tidemark page does not reference the animated splash');
-  assert.match(tideScarHtml, /data-splash-toggle/, 'Tidemark page with both modes has no dynamic/still toggle');
-  checks.push('/tidemarks/500601 references animated splash and the mode toggle');
+  const tideStill = slot('AXE', 'tidemark', 'static');
+  assert.ok(tideStill && slot('AXE', 'tidemark', 'dynamic'), 'registry lacks the AXE Tidemark still/animated pair');
+  const tideHtml = await (await expectStatus(origin, '/tidemarks/500601', 200)).text();
+  const tideImg = imgSrcOf(tideHtml);
+  assert.equal(tideImg?.[1], 'still', 'Tidemark splash does not default to the still image');
+  assert.match(tideHtml, new RegExp(escape(tideStill.path)), 'Tidemark page does not reference the R2 still');
+  assert.match(tideHtml, /data-splash-toggle/, 'Tidemark page with both modes has no animated/still toggle');
+  checks.push('/tidemarks/500601 shows the R2 still by default with an animated/still toggle');
 
-  const stillOnlyPage = await expectStatus(origin, '/tidemarks/300301', 200);
-  const stillOnlyHtml = await stillOnlyPage.text();
+  const stillOnlyHtml = await (await expectStatus(origin, '/tidemarks/300301', 200)).text();
   assert.doesNotMatch(stillOnlyHtml, /data-splash-toggle/, 'Tidemark page with only a still image shows a dead toggle');
   checks.push('/tidemarks/300301 has no dead toggle');
+  for (const html of [characterHtml, tideHtml, stillOnlyHtml]) {
+    assert.doesNotMatch(html, /src="\/assets\//, 'page references a repository-local image');
+  }
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');

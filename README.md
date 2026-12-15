@@ -201,9 +201,8 @@ The UI states these limitations explicitly. Do not deploy the admin route public
 
 - No official English game localization exists. English is limited to `Hero.NameEng` plus clearly-labelled secondary item fields.
 - No complete canonical Vietnamese master exists. Crowdin alone covers a small fraction of TextMap keys.
-- Hero and Tidemark pages show splash art resolved through `data/assets/splash-registry.json`, which `scripts/assets/originals.mjs` generates from the verified R2 staging originals. Verified originals live at content-stable paths under `static/assets/{characters,tidemarks}/<entityId>/`; the few website files without a staging original stay at their legacy `static/assets/splash/` path until their origin is verified. Missing slots automatically fall back to a placeholder panel.
-- Splash art is mapped to playable characters and Tidemarks in `data/assets/asset-mapping.json`; entities without supplied art remain placeholder-only. See `data/assets/downgraded-assets-audit.json` and `data/assets/asset-deployment-report.json`.
-- Five reserve-character renders in `Zeroera Asset` (Chonglan, LuWuyuan, Cangqi, Trophy, Tyr) have no playable `Hero` row and are intentionally not integrated. Two Severin idle files are byte-identical duplicates.
+- All art is served from the public Cloudflare R2 bucket `zeroera-assets`; the repository ships none. `npm run assets:r2-index` lists the bucket and writes `data/assets/splash-registry.json` and `skill-icon-registry.json` with public R2 URLs. Slots with no readable file on R2 fall back to a placeholder. Character and Tidemark pages show the still image by default, with a toggle to the animated one when both exist.
+- R2 files that match no playable hero or naming rule (Chonglan, LuWuyuan, Preview_Cangqi/Trophy/Tyr, a test JPEG) and unreadable uploads are listed under `unmapped` in the splash registry and are not shown.
 - No verified skill/equipment/item/enemy/UI/story/video asset manifest exists because those source assets were not supplied.
 - Five source tables are empty: `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`.
 - Nine `Stage.MonsterPreview` references do not resolve to `Monster` records and are marked unresolved.
@@ -221,7 +220,6 @@ Latest local checks:
 |---|---|
 | `npm run data:build` | passed; 16 files, 15.90 MB |
 | `npm run data:validate` | passed; 2 warnings |
-| `npm run assets:validate` | passed; 36 assets, 16 animations, 0 errors, 0 missing references |
 | `npm run check` | 0 errors, 0 warnings |
 | `npm test` | 34 passed, 0 failed, 1 skipped by default; 35/35 with `ZEROERA_ASSET_DIR` set |
 | `npm run build` | passed; no asset exceeds 25 MB |
