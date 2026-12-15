@@ -2715,6 +2715,76 @@ function main() {
     }
   };
 
+  // ---- Laimont's Kitchen event (UI.LemonKitchen.*): defined only by TextMap strings ----
+  const lk = (key) => textOrNull(`UI.LemonKitchen.${key}`);
+  const lkKeys = (prefix) => [...zhMap.keys()].filter((key) => key.startsWith(`UI.LemonKitchen.${prefix}.`) && key.split('.').length === 4).map((key) => key.split('.')[3]);
+  const lkList = (prefix) => lkKeys(prefix).map((id) => ({ id, name: lk(`${prefix}.${id}`) })).filter((entry) => entry.name);
+  const heroByEngName = new Map(heroRows.filter((row) => row.NameEng).map((row) => [String(row.NameEng).toLowerCase(), row.ID]));
+  heroByEngName.set('andoni', 3006);
+  const lkGoods = lkKeys('Goods').map((id) => ({ id, name: lk(`Goods.${id}`), description: lk(`Goods.${id}.Desc`), mainGame: /×\d+$/.test(zhMap.get(`UI.LemonKitchen.Goods.${id}`) || '') })).filter((good) => good.name);
+  const lemonKitchen = {
+    name: lk('Title'),
+    slogan: lk('Slogan'),
+    intro: lk('ActIntro'),
+    time: lk('ActTime'),
+    rules: lk('ActRules'),
+    stations: [
+      ['Counter', 'CounterTip2'],
+      ['Bake', 'BakeHint'],
+      ['Fry', 'FryHint3'],
+      ['Build', 'BuildTip2'],
+      ['Drink', 'DrinkTip2']
+    ].map(([id, tip]) => ({ id, name: lk(`Station.${id}`), tip: lk(tip) })).filter((station) => station.name),
+    scoring: ['ScoreBake', 'ScoreGrill', 'ScoreSide', 'ScoreCake', 'ScoreDrink', 'ScoreWait'].map(lk).filter(Boolean),
+    grades: [0, 1, 2, 3].map((grade) => ({ grade, name: lk(`Grade${grade}`) })).filter((grade) => grade.name),
+    menu: [
+      { id: 'cake', name: lk('Cake'), groups: [['Batter'], ['Layer'], ['Decor'], ['Sauce']] },
+      { id: 'sandwich', name: lk('Sandwich'), groups: [['Sand'], ['SandSauce']] },
+      { id: 'side', name: lk('ScoreSide'), groups: [['Side'], ['Season']] },
+      { id: 'drink', name: lk('DrinkLabel'), groups: [['Flavor'], ['Topping']] }
+    ].map((course) => ({ ...course, groups: course.groups.map(([prefix]) => ({ id: prefix, items: lkList(prefix) })).filter((group) => group.items.length) })),
+    shopTabs: ['TabRecipe', 'TabKitchen', 'TabDecor', 'TabMain'].map((key) => lk(`Shop.${key}`)).filter(Boolean),
+    shopNote: lk('Shop.ComingSoonTip'),
+    goods: lkGoods,
+    tiers: [0, 1, 2, 3, 4].map((tier) => lk(`Tier${tier}`)).filter(Boolean),
+    heroGuests: [...zhMap.keys()].filter((key) => /^UI\.LemonKitchen\.Npc\.[^.]+\.Great$/.test(key)).map((key) => key.split('.')[3])
+      .map((id) => {
+        const heroId = heroByEngName.get(id.toLowerCase());
+        const hero = heroId ? characterById.get(heroId) : null;
+        return { id, heroId: hero?.id ?? null, name: hero?.name ?? literal(id, id, id), path: hero?.path ?? null, line: lk(`Npc.${id}.Great`) };
+      })
+      .filter((guest) => guest.line),
+    enemyGuests: lkKeys('Enemy').map((id) => ({ id, name: lk(`Enemy.${id}`), line: lk(`Enemy.${id}.Great`) })).filter((guest) => guest.name),
+    enemyGreet: lk('EnemyGreet'),
+    story: {
+      intro: [1, 2, 3, 4, 5, 6, 7].map((i) => lk(`Story.Intro${i}`)).filter(Boolean),
+      ending: [1, 2, 3, 4, 5].map((i) => lk(`Story.End${i}`)).filter(Boolean),
+      choices: [1, 2].map((i) => ({ option: lk(`Story.End6.Opt${i}`), reply: lk(`Story.End6.Reply${i}`) })).filter((choice) => choice.option),
+      finale: lk('Story.End7'),
+      endTitle: lk('EndTitle')
+    }
+  };
+
+  // ---- Piece's block puzzle event (UI.GooseGame.*): defined only by TextMap strings ----
+  const gg = (key) => textOrNull(`UI.GooseGame.${key}`);
+  const blockGame = {
+    name: gg('ActName'),
+    intro: gg('ActIntro'),
+    time: gg('ActTime'),
+    rules: gg('ActRules'),
+    startTip: gg('StartTip'),
+    loseTip: gg('LoseTip'),
+    reward: { title: gg('ActReward'), text: gg('ActRewardDesc') },
+    collection: { title: gg('Collection'), how: gg('CollectHow') },
+    modes: { title: gg('ModeTitle'), items: ['ModeQQ', 'ModeToy'].map(gg).filter(Boolean) },
+    props: ['PropGather', 'PropMoveOut', 'PropShuffle'].map(gg).filter(Boolean),
+    fail: ['FailFull', 'FailTime'].map(gg).filter(Boolean),
+    rescue: { name: gg('RescueOk'), done: gg('RescueDone') },
+    revive: { name: gg('ReviveOk'), done: gg('ReviveDone') },
+    shake: { name: gg('SetShake'), tip: gg('SetShakeTip') },
+    board: { title: gg('BoardTitle'), challenge: gg('BoardChallenge'), cleared: gg('BoardCleared') }
+  };
+
   // ---- Daily resource dungeons (ResDungeon): names/descriptions are still placeholders ----
   const resStageById = new Map(stages.map((stage) => [stage.id, stage]));
   const resWorkingName = {
@@ -2898,8 +2968,8 @@ function main() {
           ].map(([title, text]) => [typeof title === 'string' ? tdKey(title) : title, tdKey(text)]))
         ),
         group('loan', literal('以贷养贷 · 金币银行', 'Vay Nợ Đảo Nợ · Ngân Hàng Vàng', 'Borrow to Repay · Gold Bank'), lines(['LoanRule', 'LoanRule2', 'LoanOverdueLine', 'LoanOverdueLine2', 'LoanSevereLine', 'LoanSevereLine2'].map(tdKey))),
-        group('goose', literal('皮皮搭积木', 'Xếp khối cùng Piece', 'Block Stacking with Piece'), lines(['UI.GooseGame.ActIntro', 'UI.GooseGame.ActRules', 'UI.GooseGame.StartTip'])),
-        group('kitchen', literal('莱蒙的美食店', 'Quán ăn của Laimont', "Laimont's Kitchen"), lines(['UI.LemonKitchen.ActIntro', 'UI.LemonKitchen.ActRules', 'UI.LemonKitchen.CounterTip2', 'UI.LemonKitchen.BakeHint', 'UI.LemonKitchen.FryHint3', 'UI.LemonKitchen.BuildTip2', 'UI.LemonKitchen.DrinkTip2']))
+        group('goose', literal('皮皮的积木计划', 'Kế Hoạch Ghép Khối Của Piece', "Piece's Block Project"), lines(['UI.GooseGame.ActIntro', 'UI.GooseGame.ActRules', 'UI.GooseGame.StartTip'])),
+        group('kitchen', literal('莱蒙的美食店', 'Tiệm Ăn Của Laimont', "Laimont's Kitchen"), lines(['UI.LemonKitchen.ActIntro', 'UI.LemonKitchen.ActRules', 'UI.LemonKitchen.CounterTip2', 'UI.LemonKitchen.BakeHint', 'UI.LemonKitchen.FryHint3', 'UI.LemonKitchen.BuildTip2', 'UI.LemonKitchen.DrinkTip2']))
       ]
     },
     {
@@ -2909,7 +2979,7 @@ function main() {
     }
   ].map((category) => ({ ...category, groups: category.groups.filter((entry) => entry.items.length) }));
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, resDungeons, equipment: equipSystem, guides };
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, equipment: equipSystem, guides };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

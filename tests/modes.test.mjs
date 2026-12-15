@@ -32,3 +32,22 @@ test('resource dungeons list their stages and flag locked entries', () => {
     for (const stage of dungeon.stages) assert.equal(stage.path, `/stages/${stage.id}`);
   }
 });
+
+test("Laimont's Kitchen and Piece's block event pages are built from UI strings with vi/en", () => {
+  const lk = systems.lemonKitchen;
+  assert.ok(hasText(lk.name));
+  assert.equal(lk.stations.length, 5);
+  assert.equal(lk.menu.length, 4);
+  assert.ok(lk.goods.length >= 20);
+  assert.ok(lk.heroGuests.length >= 15);
+  for (const guest of lk.heroGuests) assert.match(guest.path, /^\/characters\/\d+$/);
+  assert.equal(lk.story.intro.length, 7);
+  const block = systems.blockGame;
+  assert.ok(hasText(block.name));
+  assert.equal(block.props.length, 3);
+  const shown = [lk.name, lk.intro, ...lk.menu.flatMap((c) => c.groups.flatMap((g) => g.items.map((i) => i.name))), ...lk.goods.map((g) => g.name), ...lk.story.intro, block.name, block.rules];
+  for (const value of shown) {
+    assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
+    assert.doesNotMatch(value.vi + value.en, /[一-鿿]/, `${value.key} has untranslated Chinese`);
+  }
+});

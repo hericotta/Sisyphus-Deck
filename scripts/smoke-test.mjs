@@ -100,6 +100,8 @@ try {
     '/characters/5008',
     '/tidemarks/500801',
     '/expedition',
+    '/laimont-kitchen',
+    '/piece-blocks',
     '/abyss',
     '/abyss/shallow-survey',
     '/abyss/perilous-rift',

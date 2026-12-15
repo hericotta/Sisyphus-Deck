@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7416,
+  "keyCount": 7638,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -63476,17 +63476,200 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "blockGame.intro"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[5].items[0].text"
+      }
+    ],
+    "UI.GooseGame.ActName": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.name"
+      }
+    ],
+    "UI.GooseGame.ActReward": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.reward.title"
+      }
+    ],
+    "UI.GooseGame.ActRewardDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.reward.text"
       }
     ],
     "UI.GooseGame.ActRules": [
       {
         "file": "systems",
         "category": "systems",
+        "trail": "blockGame.rules"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[5].items[1].text"
       }
     ],
+    "UI.GooseGame.ActTime": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.time"
+      }
+    ],
+    "UI.GooseGame.BoardChallenge": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.board.challenge"
+      }
+    ],
+    "UI.GooseGame.BoardCleared": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.board.cleared"
+      }
+    ],
+    "UI.GooseGame.BoardTitle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.board.title"
+      }
+    ],
+    "UI.GooseGame.CollectHow": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.collection.how"
+      }
+    ],
+    "UI.GooseGame.Collection": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.collection.title"
+      }
+    ],
+    "UI.GooseGame.FailFull": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.fail[0]"
+      }
+    ],
+    "UI.GooseGame.FailTime": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.fail[1]"
+      }
+    ],
+    "UI.GooseGame.LoseTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.loseTip"
+      }
+    ],
+    "UI.GooseGame.ModeQQ": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.modes.items[0]"
+      }
+    ],
+    "UI.GooseGame.ModeTitle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.modes.title"
+      }
+    ],
+    "UI.GooseGame.ModeToy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.modes.items[1]"
+      }
+    ],
+    "UI.GooseGame.PropGather": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.props[0]"
+      }
+    ],
+    "UI.GooseGame.PropMoveOut": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.props[1]"
+      }
+    ],
+    "UI.GooseGame.PropShuffle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.props[2]"
+      }
+    ],
+    "UI.GooseGame.RescueDone": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.rescue.done"
+      }
+    ],
+    "UI.GooseGame.RescueOk": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.rescue.name"
+      }
+    ],
+    "UI.GooseGame.ReviveDone": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.revive.done"
+      }
+    ],
+    "UI.GooseGame.ReviveOk": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.revive.name"
+      }
+    ],
+    "UI.GooseGame.SetShake": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.shake.name"
+      }
+    ],
+    "UI.GooseGame.SetShakeTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.shake.tip"
+      }
+    ],
     "UI.GooseGame.StartTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.startTip"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -63525,6 +63708,11 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "lemonKitchen.intro"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[6].items[0].text"
       }
     ],
@@ -63532,42 +63720,1463 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "lemonKitchen.rules"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[6].items[1].text"
+      }
+    ],
+    "UI.LemonKitchen.ActTime": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.time"
       }
     ],
     "UI.LemonKitchen.BakeHint": [
       {
         "file": "systems",
         "category": "systems",
+        "trail": "lemonKitchen.stations[1].tip"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[6].items[3].text"
+      }
+    ],
+    "UI.LemonKitchen.Batter.Cocoa": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[0].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Batter.DarkChoco": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[0].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Batter.Matcha": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[0].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Batter.Vanilla": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[0].items[3].name"
       }
     ],
     "UI.LemonKitchen.BuildTip2": [
       {
         "file": "systems",
         "category": "systems",
+        "trail": "lemonKitchen.stations[3].tip"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[6].items[5].text"
+      }
+    ],
+    "UI.LemonKitchen.Cake": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].name"
       }
     ],
     "UI.LemonKitchen.CounterTip2": [
       {
         "file": "systems",
         "category": "systems",
+        "trail": "lemonKitchen.stations[0].tip"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[6].items[2].text"
+      }
+    ],
+    "UI.LemonKitchen.Decor.Blueberry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[2].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Decor.Cranberry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[2].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Decor.HoneyBall": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[2].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Decor.Strawberry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[2].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Decor.Swirl": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[2].items[4].name"
+      }
+    ],
+    "UI.LemonKitchen.DrinkLabel": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].name"
       }
     ],
     "UI.LemonKitchen.DrinkTip2": [
       {
         "file": "systems",
         "category": "systems",
+        "trail": "lemonKitchen.stations[4].tip"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[6].items[6].text"
+      }
+    ],
+    "UI.LemonKitchen.EndTitle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.endTitle"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.annanjue": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[9].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.annanjue.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[9].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Armorman": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Armorman.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[0].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Cutterfish": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Cutterfish.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[1].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Flamethrower": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Flamethrower.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[2].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Guiyi": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Guiyi.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[3].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heibangdashou": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[10].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heibangdashou.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[10].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heibanglaoda": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[11].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heibanglaoda.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[11].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heidao": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[12].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heidao.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[12].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heiqishi": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[13].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.heiqishi.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[13].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.jingyingtuzi": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[14].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.jingyingtuzi.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[14].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.lazhuguai": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[15].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.lazhuguai.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[15].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Mercenary": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Mercenary.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[4].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Octopus": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[5].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Octopus.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[5].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Pumpkin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[6].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Pumpkin.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[6].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Scientist": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[7].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.Scientist.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[7].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.WraithKit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[8].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.WraithKit.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[8].line"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.xiaoguaituzi": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[16].name"
+      }
+    ],
+    "UI.LemonKitchen.Enemy.xiaoguaituzi.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGuests[16].line"
+      }
+    ],
+    "UI.LemonKitchen.EnemyGreet": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.enemyGreet"
+      }
+    ],
+    "UI.LemonKitchen.Flavor.BlackCoffee": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[0].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Flavor.ChiliSoda": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[0].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Flavor.EnergySoda": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[0].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Flavor.Juice": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[0].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Flavor.Latte": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[0].items[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Flavor.LemonTea": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[0].items[5].name"
+      }
+    ],
+    "UI.LemonKitchen.Flavor.MilkTea": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[0].items[6].name"
       }
     ],
     "UI.LemonKitchen.FryHint3": [
       {
         "file": "systems",
         "category": "systems",
+        "trail": "lemonKitchen.stations[2].tip"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "guides[2].groups[6].items[4].text"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Archive": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Archive.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[0].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Bell": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Bell.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[1].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CakeSign": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CakeSign.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[2].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CallingCard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CallingCard.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[3].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.ChiliSoda": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.ChiliSoda.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[4].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CloudCake": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[5].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CloudCake.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[5].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CocoaTart": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[6].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.CocoaTart.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[6].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Cookie": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[7].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Cookie.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[7].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Curtain": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[8].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Curtain.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[8].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.DonutClock": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[9].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.DonutClock.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[9].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.DoubleBeef": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[10].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.DoubleBeef.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[10].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.DoubleTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[11].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.DoubleTip.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[11].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.EnhanceBox": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[12].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.EnhanceBox.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[12].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Feldspar": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[13].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Feldspar.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[13].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Kreli": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[14].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Kreli.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[14].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Notebook": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[15].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Notebook.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[15].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Poster": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[16].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Poster.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[16].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Psyche": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[17].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Psyche.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[17].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Showcase": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[18].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Showcase.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[18].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Slots": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[19].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Slots.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[19].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.StarLights": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[20].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.StarLights.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[20].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.SubCardUp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[21].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.SubCardUp.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[21].description"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Tablecloth": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[22].name"
+      }
+    ],
+    "UI.LemonKitchen.Goods.Tablecloth.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[22].description"
+      }
+    ],
+    "UI.LemonKitchen.Grade0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.grades[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Grade1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.grades[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Grade2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.grades[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Grade3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.grades[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Layer.Blueberry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[1].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Layer.Cream": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[1].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Layer.Honey": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[1].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Layer.Jam": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[1].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Layer.Strawberry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[1].items[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Andoni.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[1].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.AXE.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[0].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Coviello.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[2].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Heming.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[3].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Igna.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[4].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Joshua.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[5].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Liufeng.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[6].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Mikololo.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[7].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Oday.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[8].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Opray.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[9].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Piece.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[10].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Ricochet.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[11].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Rydon.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[12].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Sacador.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[13].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Serval.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[14].line"
+      }
+    ],
+    "UI.LemonKitchen.Npc.Zero.Great": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.heroGuests[15].line"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Bacon": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Beef": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Cheese": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Egg": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Ham": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Lettuce": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[5].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.PepperBeef": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[6].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Toast": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[7].name"
+      }
+    ],
+    "UI.LemonKitchen.Sand.Tomato": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[0].items[8].name"
+      }
+    ],
+    "UI.LemonKitchen.SandSauce.HoneyMustard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[1].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.SandSauce.Hot": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[1].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.SandSauce.Ketchup": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[1].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.SandSauce.Mayo": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[1].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.SandSauce.None": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].groups[1].items[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Sandwich": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Sauce.Berry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[3].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Sauce.Caramel": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[3].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Sauce.Choco": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[3].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Sauce.None": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[0].groups[3].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.ScoreBake": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.scoring[0]"
+      }
+    ],
+    "UI.LemonKitchen.ScoreCake": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.scoring[3]"
+      }
+    ],
+    "UI.LemonKitchen.ScoreDrink": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.scoring[4]"
+      }
+    ],
+    "UI.LemonKitchen.ScoreGrill": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.scoring[1]"
+      }
+    ],
+    "UI.LemonKitchen.ScoreSide": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.scoring[2]"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].name"
+      }
+    ],
+    "UI.LemonKitchen.ScoreWait": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.scoring[5]"
+      }
+    ],
+    "UI.LemonKitchen.Season.Cinnamon": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[1].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Season.Fire": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[1].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Season.Salt": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[1].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Season.Sugar": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[1].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Shop.ComingSoonTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.shopNote"
+      }
+    ],
+    "UI.LemonKitchen.Shop.TabDecor": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.shopTabs[2]"
+      }
+    ],
+    "UI.LemonKitchen.Shop.TabKitchen": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.shopTabs[1]"
+      }
+    ],
+    "UI.LemonKitchen.Shop.TabMain": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.shopTabs[3]"
+      }
+    ],
+    "UI.LemonKitchen.Shop.TabRecipe": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.shopTabs[0]"
+      }
+    ],
+    "UI.LemonKitchen.Side.Donut": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[0].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Side.Fries": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[0].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Side.None": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[0].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Side.Nuggets": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[0].items[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Side.Tart": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[2].groups[0].items[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Slogan": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.slogan"
+      }
+    ],
+    "UI.LemonKitchen.Station.Bake": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.stations[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Station.Build": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.stations[3].name"
+      }
+    ],
+    "UI.LemonKitchen.Station.Counter": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.stations[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Station.Drink": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.stations[4].name"
+      }
+    ],
+    "UI.LemonKitchen.Station.Fry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.stations[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Story.End1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.ending[0]"
+      }
+    ],
+    "UI.LemonKitchen.Story.End2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.ending[1]"
+      }
+    ],
+    "UI.LemonKitchen.Story.End3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.ending[2]"
+      }
+    ],
+    "UI.LemonKitchen.Story.End4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.ending[3]"
+      }
+    ],
+    "UI.LemonKitchen.Story.End5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.ending[4]"
+      }
+    ],
+    "UI.LemonKitchen.Story.End6.Opt1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.choices[0].option"
+      }
+    ],
+    "UI.LemonKitchen.Story.End6.Opt2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.choices[1].option"
+      }
+    ],
+    "UI.LemonKitchen.Story.End6.Reply1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.choices[0].reply"
+      }
+    ],
+    "UI.LemonKitchen.Story.End6.Reply2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.choices[1].reply"
+      }
+    ],
+    "UI.LemonKitchen.Story.End7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.finale"
+      }
+    ],
+    "UI.LemonKitchen.Story.Intro1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.intro[0]"
+      }
+    ],
+    "UI.LemonKitchen.Story.Intro2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.intro[1]"
+      }
+    ],
+    "UI.LemonKitchen.Story.Intro3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.intro[2]"
+      }
+    ],
+    "UI.LemonKitchen.Story.Intro4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.intro[3]"
+      }
+    ],
+    "UI.LemonKitchen.Story.Intro5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.intro[4]"
+      }
+    ],
+    "UI.LemonKitchen.Story.Intro6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.intro[5]"
+      }
+    ],
+    "UI.LemonKitchen.Story.Intro7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.story.intro[6]"
+      }
+    ],
+    "UI.LemonKitchen.Tier0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.tiers[0]"
+      }
+    ],
+    "UI.LemonKitchen.Tier1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.tiers[1]"
+      }
+    ],
+    "UI.LemonKitchen.Tier2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.tiers[2]"
+      }
+    ],
+    "UI.LemonKitchen.Tier3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.tiers[3]"
+      }
+    ],
+    "UI.LemonKitchen.Tier4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.tiers[4]"
+      }
+    ],
+    "UI.LemonKitchen.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.name"
+      }
+    ],
+    "UI.LemonKitchen.Topping.Coconut": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[1].items[0].name"
+      }
+    ],
+    "UI.LemonKitchen.Topping.Foam": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[1].items[1].name"
+      }
+    ],
+    "UI.LemonKitchen.Topping.None": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[1].items[2].name"
+      }
+    ],
+    "UI.LemonKitchen.Topping.Pearl": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.menu[3].groups[1].items[3].name"
       }
     ],
     "UI.Loading.Tip.Atlas": [

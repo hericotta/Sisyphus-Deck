@@ -60,7 +60,9 @@ export const domains: Domain[] = [
       { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
       { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
       { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },
-      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' }
+      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
+      { href: '/laimont-kitchen', labelKey: 'nav.laimontKitchen', icon: 'flask' },
+      { href: '/piece-blocks', labelKey: 'nav.blockGame', icon: 'layers' }
     ]
   },
   {
