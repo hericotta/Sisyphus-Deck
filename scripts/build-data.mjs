@@ -2916,6 +2916,36 @@ function main() {
     crystalPerKey: keyShopRow?.Deduct?.Num ?? null
   };
 
+  // ---- Paid top-ups (Recharge / RechargeDiamond / RechargeLimit) and the unbuilt month card / pass ----
+  const rechargeById = new Map((tableData.Recharge || []).map((row) => [row.ID, row]));
+  const coreToCrystal = (tableData.ShopRefreshPool || []).find((row) => row.Deduct?.Type === 1 && row.Deduct?.ID === 6 && row.Reward?.Type === 1 && row.Reward?.ID === 7);
+  const monthCardFunction = (tableData.Function || []).find((row) => row.ConstName === 'FunctionIdMonthCard');
+  const topUp = {
+    currency: textOrNull('Resource.1006'),
+    currencyDescription: textOrNull('ResourceDes.1006'),
+    crystal: textOrNull('Resource.1007'),
+    // Shop rate for turning the paid currency into Scarlet Crystal (1 : 1 in the current data).
+    coreToCrystal: coreToCrystal ? { cost: coreToCrystal.Deduct.Num, gain: coreToCrystal.Reward.Num } : null,
+    crystalPerKey: keyShopRow?.Deduct?.Num ?? null,
+    packs: (tableData.RechargeDiamond || [])
+      .filter((row) => row.Online !== 0)
+      .sort((a, b) => (a.Order ?? a.ID) - (b.Order ?? b.ID))
+      .map((row) => ({
+        id: row.ID,
+        priceCny: rechargeById.get(row.PayID)?.China ?? row.PayID,
+        priceOther: rechargeById.get(row.PayID)?.Other ?? null,
+        base: row.Num ?? 0,
+        firstBonus: row.FirstExtraNum ?? 0,
+        bonus: row.OtherExtraNum ?? 0
+      })),
+    limits: (tableData.RechargeLimit || []).filter((row) => row.AgeMax !== undefined).map((row) => ({ id: row.ID, ageMin: row.AgeMin, ageMax: row.AgeMax, single: row.SingleMax ?? 0, monthly: row.MonthMax ?? 0 })),
+    monthCard: {
+      names: [textOrNull('UI.Function.MonthCard'), textOrNull('UI.PlayerDetail.Entry.MonthCard')].filter(Boolean),
+      developed: monthCardFunction ? !/未开发/.test(monthCardFunction.Comment || '') : false
+    },
+    pass: { name: textOrNull('UI.Main.Passport') }
+  };
+
   // ---- Equipment system: qualities, sub-attribute pool, enhancement, recommendations ----
   // Equip* tables. Attribute ids follow EquipSubAttr (1 ATK, 2 DEF, 3 HP, 4 hit, …,
   // 16 ATK%, 17 DEF%, 18 HP%, 19 healing, 20 healing received); 14/15 have no name source.
@@ -3075,7 +3105,7 @@ function main() {
     }
   ].map((category) => ({ ...category, groups: category.groups.filter((entry) => entry.items.length) }));
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, equipment: equipSystem, guides };
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, equipment: equipSystem, guides };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

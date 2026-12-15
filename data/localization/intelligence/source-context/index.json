@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7640,
+  "keyCount": 7643,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -38132,6 +38132,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[129].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "topUp.currency"
       }
     ],
     "Resource.1007": [
@@ -38373,6 +38378,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[129].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "topUp.currencyDescription"
       }
     ],
     "ResourceDes.1007": [
@@ -64171,6 +64181,13 @@
         "trail": "equipment.recommend.title"
       }
     ],
+    "UI.Function.MonthCard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "topUp.monthCard.names[0]"
+      }
+    ],
     "UI.GooseGame.ActIntro": [
       {
         "file": "systems",
@@ -65911,6 +65928,20 @@
         "file": "systems",
         "category": "systems",
         "trail": "guides[3].groups[0].items[4].text"
+      }
+    ],
+    "UI.Main.Passport": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "topUp.pass.name"
+      }
+    ],
+    "UI.PlayerDetail.Entry.MonthCard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "topUp.monthCard.names[1]"
       }
     ],
     "UI.SDeck.ActIntro": [

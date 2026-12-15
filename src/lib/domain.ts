@@ -101,7 +101,8 @@ export const domains: Domain[] = [
     links: [
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
-      { href: '/resource-totals', labelKey: 'nav.resourceTotals', icon: 'sparkles' }
+      { href: '/resource-totals', labelKey: 'nav.resourceTotals', icon: 'sparkles' },
+      { href: '/top-up', labelKey: 'nav.topUp', icon: 'gift' }
     ]
   },
   // Search is reached from the top bar; this entry only gives /search its

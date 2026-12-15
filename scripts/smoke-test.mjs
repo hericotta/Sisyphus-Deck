@@ -102,6 +102,7 @@ try {
     '/expedition',
     '/laimont-kitchen',
     '/resource-totals',
+    '/top-up',
     '/piece-blocks',
     '/abyss',
     '/abyss/shallow-survey',
