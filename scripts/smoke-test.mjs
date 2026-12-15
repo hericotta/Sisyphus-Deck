@@ -110,8 +110,6 @@ try {
     '/source-items/goods-100001',
     '/enemies',
     '/enemies/1001',
-    '/buffs',
-    '/buffs/90001',
     '/drops',
     '/drops/1',
     '/recipes',
@@ -176,6 +174,14 @@ try {
   for (const route of ['/admin', '/admin/login', '/database', '/database/Hero', '/api/raw/Hero']) {
     await expectStatus(origin, route, 404);
     checks.push(`${route} 404`);
+  }
+
+  // Removed pages redirect to the Abyss page.
+  for (const route of ['/buffs', '/buffs/90001', '/features']) {
+    const response = await fetch(`${origin}${route}`, { redirect: 'manual', signal: AbortSignal.timeout(5000) });
+    assert.equal(response.status, 301, `${route} returned ${response.status}, expected 301`);
+    assert.equal(new URL(response.headers.get('location'), origin).pathname, '/abyss');
+    checks.push(`${route} 301 -> /abyss`);
   }
 
   for (const check of checks) console.log(`ok ${check}`);
