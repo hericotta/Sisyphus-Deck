@@ -165,7 +165,7 @@
         bind:value={level}
         aria-label={t(locale, 'characters.levelPicker')}
       />
-      <div class="mb-3 flex justify-between text-[10px] tabular-nums text-foam-500"><span>1</span><span>{maxLevel}</span></div>
+      <div class="mb-3 flex justify-between text-2xs tabular-nums text-foam-500"><span>1</span><span>{maxLevel}</span></div>
       <StatList items={[...levelStats, { label: t(locale, 'characters.power'), value: character.power }]} />
       <p class="mt-2 text-2xs text-foam-500">
         {t(locale, 'characters.reqExp')} {formatNumber(selectedLevel?.RequireExp, locale)} · {t(locale, 'characters.reqGold')} {formatNumber(selectedLevel?.RequireGold, locale)}

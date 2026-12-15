@@ -16,7 +16,7 @@
 
 {#if unique.length}
   <span
-    class="inline-flex flex-wrap items-center gap-x-1 text-[10px] leading-4 text-gold-300 {className}"
+    class="inline-flex flex-wrap items-center gap-x-1 text-2xs leading-4 text-gold-300 {className}"
     title={unique.join(', ')}
     data-rarity-stars={unique.join(',')}
   >

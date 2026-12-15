@@ -240,7 +240,7 @@
               <p class="text-sm font-medium {preset.side === 'def' ? 'text-brass-300' : 'text-ember-300'}">{txt(preset.name)} <span class="text-xs text-foam-500">· {txt(deck.sides?.[preset.side]?.name)}</span></p>
               <ul class="mt-1 flex flex-wrap gap-1.5">
                 {#each preset.units as unit (unit.id)}
-                  <li class="reward-chip text-xs">{#if unit.path}<a href={unit.path} class="hover:text-brass-300">{txt(unit.name)}</a>{:else}{txt(unit.name)}{/if}</li>
+                  <li class="reward-chip text-xs">{#if unit.path}<a href={unit.path} class="-my-1 inline-block py-1 hover:text-brass-300">{txt(unit.name)}</a>{:else}{txt(unit.name)}{/if}</li>
                 {/each}
               </ul>
             </li>

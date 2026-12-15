@@ -107,7 +107,7 @@
         {rarityLevel}★
       </span>
     {:else if badge}
-      <span class="absolute left-2 top-2 chip chip-gold border-hull-950/70 bg-hull-950/85 px-1.5 py-0 text-[9px]">
+      <span class="absolute left-2 top-2 chip chip-gold border-hull-950/70 bg-hull-950/85 px-1.5 py-0 text-2xs">
         {badge}
       </span>
     {/if}
@@ -119,8 +119,8 @@
   <div class="flex min-h-0 flex-1 flex-col {variant === 'compact' ? 'p-2.5' : 'p-3'}">
     {#if !showImage && (badge || rarityLevel)}
       <span class="mb-1 flex gap-1">
-        {#if rarityLevel}<span class="chip px-1.5 py-0 text-[9px]" style={`color: var(--color-rarity-${rarityLevel})`}>{rarityLevel}★</span>{/if}
-        {#if badge}<span class="chip chip-gold px-1.5 py-0 text-[9px]">{badge}</span>{/if}
+        {#if rarityLevel}<span class="chip px-1.5 py-0 text-2xs" style={`color: var(--color-rarity-${rarityLevel})`}>{rarityLevel}★</span>{/if}
+        {#if badge}<span class="chip chip-gold px-1.5 py-0 text-2xs">{badge}</span>{/if}
       </span>
     {/if}
     <h3
@@ -136,7 +136,7 @@
     {#if meta.length}
       <div class="mt-auto flex flex-wrap gap-1 {variant === 'compact' ? 'pt-1' : 'pt-2.5'}">
         {#each meta as item}
-          <span class="chip {toneClass(item.tone)} px-1.5 py-0 text-[9px]">{item.label}</span>
+          <span class="chip {toneClass(item.tone)} px-1.5 py-0 text-2xs">{item.label}</span>
         {/each}
       </div>
     {/if}

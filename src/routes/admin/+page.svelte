@@ -134,7 +134,7 @@
             {#each data.meta.sourceVerification as source}
               <tr>
                 <td class="break-all text-[11px] text-ink-200">{source.file}</td>
-                <td class="break-all font-mono text-[9px] text-ink-500">{source.sha256}</td>
+                <td class="break-all font-mono text-2xs text-ink-500">{source.sha256}</td>
                 <td class="text-[11px] text-ink-400">{formatBytes(source.bytes)}</td>
                 <td><span class="chip chip-jade">{t(locale, 'common.verified')}</span></td>
               </tr>
@@ -142,7 +142,7 @@
           </tbody>
         </table>
       </div>
-      <p class="mt-2 text-[10px] text-ink-500">{t(locale, 'admin.generatedAt')}: <span class="font-mono">{data.meta.generatedAt}</span></p>
+      <p class="mt-2 text-2xs text-ink-500">{t(locale, 'admin.generatedAt')}: <span class="font-mono">{data.meta.generatedAt}</span></p>
     </section>
 
     <section id="admin-localization" class="detail-section panel p-4">
@@ -162,11 +162,11 @@
         <div class="stat"><p class="stat-label">{t(locale, 'admin.itemDirect')}</p><p class="stat-value">{formatNumber(vi.directItemTranslations ?? 0, locale)}</p></div>
       </div>
       <div class="mt-3">
-        <div class="mb-1 flex items-center justify-between text-[10px] text-ink-500"><span>{t(locale, 'home.viCoverage')}</span><span>{((vi.usableKeys / Math.max(vi.usableKeys + vi.missingKeys, 1)) * 100).toFixed(1)}%</span></div>
+        <div class="mb-1 flex items-center justify-between text-2xs text-ink-500"><span>{t(locale, 'home.viCoverage')}</span><span>{((vi.usableKeys / Math.max(vi.usableKeys + vi.missingKeys, 1)) * 100).toFixed(1)}%</span></div>
         <div class="h-2 overflow-hidden rounded-full bg-ink-800"><div class="h-full rounded-full bg-jade-500" style={`width:${Math.min(100, (vi.usableKeys / Math.max(vi.usableKeys + vi.missingKeys, 1)) * 100)}%`}></div></div>
       </div>
-      <p class="mt-2 text-[10px] text-ink-500">{t(locale, 'admin.localeStatus')}: VI {formatNumber(vi.usableKeys, locale)} · ZH {formatNumber(data.meta.localization.zhRawKeys, locale)} · EN {formatNumber(enKeys, locale)}</p>
-      <p class="mt-2 rounded border border-ink-700 bg-ink-850/60 p-2 text-[10px] leading-5 text-ink-400">{t(locale, 'admin.translationPriorityText')}</p>
+      <p class="mt-2 text-2xs text-ink-500">{t(locale, 'admin.localeStatus')}: VI {formatNumber(vi.usableKeys, locale)} · ZH {formatNumber(data.meta.localization.zhRawKeys, locale)} · EN {formatNumber(enKeys, locale)}</p>
+      <p class="mt-2 rounded border border-ink-700 bg-ink-850/60 p-2 text-2xs leading-5 text-ink-400">{t(locale, 'admin.translationPriorityText')}</p>
     </section>
 
     <section id="admin-coverage" class="detail-section panel p-4">
@@ -216,20 +216,20 @@
           </li>
         {/each}
       </ul>
-      <p class="mt-3 rounded border border-ink-700 bg-ink-850/60 p-2 text-[10px] leading-5 text-ink-400">{t(locale, 'admin.importNotReady')}</p>
-      <p class="mt-2 text-[10px] leading-5 text-ink-500">{t(locale, 'admin.zipPending')}</p>
+      <p class="mt-3 rounded border border-ink-700 bg-ink-850/60 p-2 text-2xs leading-5 text-ink-400">{t(locale, 'admin.importNotReady')}</p>
+      <p class="mt-2 text-2xs leading-5 text-ink-500">{t(locale, 'admin.zipPending')}</p>
     </section>
 
     <section id="admin-import" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.jsonDryRun')}</h2>
-      <p class="mb-2 text-[10px] leading-5 text-ink-500">{t(locale, 'admin.dryRunOnly')}</p>
+      <p class="mb-2 text-2xs leading-5 text-ink-500">{t(locale, 'admin.dryRunOnly')}</p>
       <form method="POST" action="?/inspect" enctype="multipart/form-data" class="space-y-2">
         <label class="block">
-          <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'admin.pasteJson')}</span>
+          <span class="mb-1 block text-2xs uppercase tracking-wider text-ink-500">{t(locale, 'admin.pasteJson')}</span>
           <textarea class="input h-32 resize-y font-mono text-[11px]" name="payload" placeholder={'[{"ID":1,"Comment":"example"}]'}></textarea>
         </label>
         <label class="block">
-          <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'admin.uploadJson')}</span>
+          <span class="mb-1 block text-2xs uppercase tracking-wider text-ink-500">{t(locale, 'admin.uploadJson')}</span>
           <input class="input h-auto py-1.5 text-[11px]" type="file" name="file" accept="application/json,.json" />
         </label>
         <button class="btn btn-primary w-full" type="submit"><Icon name="upload" size={14} /> {t(locale, 'admin.inspect')}</button>
@@ -251,15 +251,15 @@
             <span>{t(locale, 'admin.duplicateIdsFound')}: <b class="text-ember-300">{form.inspect.duplicateIds}</b></span>
             <span>{t(locale, 'admin.invalidRows')}: <b class="text-ember-300">{form.inspect.invalidRows}</b></span>
           </div>
-          <p class="text-[10px] text-ink-500">{form.inspect.rootIsArray ? t(locale, 'admin.arrayRoot') : t(locale, 'admin.objectRoot')} · {t(locale, 'admin.idField')}: <span class="font-mono">{form.inspect.idField ?? '—'}</span> · {formatBytes(form.inspect.bytes)}</p>
+          <p class="text-2xs text-ink-500">{form.inspect.rootIsArray ? t(locale, 'admin.arrayRoot') : t(locale, 'admin.objectRoot')} · {t(locale, 'admin.idField')}: <span class="font-mono">{form.inspect.idField ?? '—'}</span> · {formatBytes(form.inspect.bytes)}</p>
           {#if form.inspect.fields.length}
-            <div class="flex max-h-24 flex-wrap gap-1 overflow-auto">{#each form.inspect.fields as field}<span class="chip font-mono text-[9px]">{field}</span>{/each}</div>
+            <div class="flex max-h-24 flex-wrap gap-1 overflow-auto">{#each form.inspect.fields as field}<span class="chip font-mono text-2xs">{field}</span>{/each}</div>
           {/if}
           {#if form.inspect.duplicateSamples.length}
-            <div class="text-[10px] text-ember-300">{t(locale, 'admin.duplicateSamples')}: {form.inspect.duplicateSamples.map((entry: any) => `${entry.id}×${entry.count}`).join(', ')}</div>
+            <div class="text-2xs text-ember-300">{t(locale, 'admin.duplicateSamples')}: {form.inspect.duplicateSamples.map((entry: any) => `${entry.id}×${entry.count}`).join(', ')}</div>
           {/if}
           {#if form.inspect.missingIds}
-            <div class="text-[10px] text-ember-300">{t(locale, 'admin.missingIds')}: {form.inspect.missingIds}</div>
+            <div class="text-2xs text-ember-300">{t(locale, 'admin.missingIds')}: {form.inspect.missingIds}</div>
           {/if}
           {#if form.inspect.fieldDetails.length}
             <div class="overflow-auto rounded border border-ink-700">
@@ -268,38 +268,38 @@
                 <tbody>
                   {#each form.inspect.fieldDetails as field}
                     <tr>
-                      <td class="font-mono text-[10px] text-ink-200">{field.name}</td>
-                      <td class="text-[10px] text-ink-400">{field.types.map((item: any) => `${item.type}:${item.count}`).join(', ')}</td>
-                      <td class="tabular-nums text-[10px]">{field.present}</td>
-                      <td class="tabular-nums text-[10px]">{field.missing}</td>
-                      <td class="tabular-nums text-[10px]">{field.nulls}</td>
-                      <td class="max-w-56 truncate text-[10px] text-ink-500" title={field.samples.join(' · ')}>{field.samples.join(' · ')}</td>
+                      <td class="font-mono text-2xs text-ink-200">{field.name}</td>
+                      <td class="text-2xs text-ink-400">{field.types.map((item: any) => `${item.type}:${item.count}`).join(', ')}</td>
+                      <td class="tabular-nums text-2xs">{field.present}</td>
+                      <td class="tabular-nums text-2xs">{field.missing}</td>
+                      <td class="tabular-nums text-2xs">{field.nulls}</td>
+                      <td class="max-w-56 truncate text-2xs text-ink-500" title={field.samples.join(' · ')}>{field.samples.join(' · ')}</td>
                     </tr>
                   {/each}
                 </tbody>
               </table>
             </div>
-            {#if form.inspect.fieldDetailsTruncated}<p class="text-[10px] text-ink-500">{t(locale, 'admin.fieldDetailsTruncated')}</p>{/if}
+            {#if form.inspect.fieldDetailsTruncated}<p class="text-2xs text-ink-500">{t(locale, 'admin.fieldDetailsTruncated')}</p>{/if}
           {/if}
           <JsonBlock value={form.inspect.sample} {locale} label={t(locale, 'admin.dryRunSample')} />
-          <p class="text-[10px] text-ink-500">{t(locale, 'admin.noWrites')}</p>
+          <p class="text-2xs text-ink-500">{t(locale, 'admin.noWrites')}</p>
         </div>
       {:else}
-        <p class="mt-3 text-[10px] text-ink-600">{t(locale, 'admin.inspectEmpty')}</p>
+        <p class="mt-3 text-2xs text-ink-600">{t(locale, 'admin.inspectEmpty')}</p>
       {/if}
     </section>
 
     <section id="admin-zip" class="detail-section panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'admin.zipAnalysis')}</h2>
-      <p class="mb-2 text-[10px] leading-5 text-ink-500">{t(locale, 'admin.zipReadOnlyNotice')}</p>
+      <p class="mb-2 text-2xs leading-5 text-ink-500">{t(locale, 'admin.zipReadOnlyNotice')}</p>
       <form method="POST" action="?/inspectZip" enctype="multipart/form-data" class="space-y-2">
         <label class="block">
-          <span class="mb-1 block text-[10px] uppercase tracking-wider text-ink-500">{t(locale, 'admin.uploadZip')}</span>
+          <span class="mb-1 block text-2xs uppercase tracking-wider text-ink-500">{t(locale, 'admin.uploadZip')}</span>
           <input class="input h-auto py-1.5 text-[11px]" type="file" name="zip" accept=".zip,application/zip" />
         </label>
         <button class="btn btn-primary w-full" type="submit"><Icon name="upload" size={14} /> {t(locale, 'admin.analyzeZip')}</button>
       </form>
-      <p class="mt-2 text-[10px] leading-5 text-ink-600">{t(locale, 'admin.zipLimits')}</p>
+      <p class="mt-2 text-2xs leading-5 text-ink-600">{t(locale, 'admin.zipLimits')}</p>
 
       {#if form?.zipError}
         <div class="mt-3 rounded border border-ember-500/40 bg-ember-500/10 p-2 text-[11px] text-ember-300">
@@ -313,7 +313,7 @@
             {:else if form.zipError === 'auth-required'}{t(locale, 'admin.authRequired')}
             {:else}{form.zipError}{/if}
           </p>
-          {#if form.zipMessage}<p class="mt-1 break-all font-mono text-[10px] text-ember-200/80">{form.zipMessage}</p>{/if}
+          {#if form.zipMessage}<p class="mt-1 break-all font-mono text-2xs text-ember-200/80">{form.zipMessage}</p>{/if}
         </div>
       {:else if form?.zip}
         <div class="mt-3 space-y-2 rounded border border-jade-500/30 bg-jade-500/5 p-2.5 text-[11px] text-ink-300">
@@ -323,19 +323,19 @@
             <span>{t(locale, 'admin.zipInspected')}: <b class="text-ink-100">{formatNumber(form.zip.inspected, locale)}</b></span>
             <span>{t(locale, 'admin.zipTotalUncompressed')}: <b class="text-ink-100">{formatBytes(form.zip.totalUncompressed)}</b></span>
           </div>
-          <p class="text-[10px] text-ink-500">{formatBytes(form.zip.bytes)} ZIP · {t(locale, 'admin.noWrites')}</p>
+          <p class="text-2xs text-ink-500">{formatBytes(form.zip.bytes)} ZIP · {t(locale, 'admin.noWrites')}</p>
 
           {#if form.zip.unsafePaths.length}
-            <p class="text-[10px] text-ember-300">{t(locale, 'admin.zipUnsafe')}: {form.zip.unsafePaths.join(', ')}</p>
+            <p class="text-2xs text-ember-300">{t(locale, 'admin.zipUnsafe')}: {form.zip.unsafePaths.join(', ')}</p>
           {/if}
           {#if form.zip.duplicateEntries.length}
-            <p class="text-[10px] text-ember-300">{t(locale, 'admin.zipDuplicates')}: {form.zip.duplicateEntries.join(', ')}</p>
+            <p class="text-2xs text-ember-300">{t(locale, 'admin.zipDuplicates')}: {form.zip.duplicateEntries.join(', ')}</p>
           {/if}
           {#if form.zip.oversizedEntries.length}
-            <p class="text-[10px] text-ember-300">{t(locale, 'admin.zipOversized')}: {form.zip.oversizedEntries.map((entry: any) => `${entry.name} (${formatBytes(entry.bytes)})`).join(', ')}</p>
+            <p class="text-2xs text-ember-300">{t(locale, 'admin.zipOversized')}: {form.zip.oversizedEntries.map((entry: any) => `${entry.name} (${formatBytes(entry.bytes)})`).join(', ')}</p>
           {/if}
           {#if form.zip.errors.length}
-            <div class="rounded border border-ember-500/30 bg-ember-500/5 p-2 text-[10px] text-ember-200">
+            <div class="rounded border border-ember-500/30 bg-ember-500/5 p-2 text-2xs text-ember-200">
               <p class="font-medium">{t(locale, 'admin.zipParseErrors')}</p>
               <ul class="mt-1 space-y-0.5">
                 {#each form.zip.errors as error}
@@ -352,8 +352,8 @@
                 <tbody>
                   {#each form.zip.entryList as entry}
                     <tr>
-                      <td class="break-all font-mono text-[9px] text-ink-300">{entry.name}</td>
-                      <td class="whitespace-nowrap text-[10px] text-ink-500">{formatBytes(entry.originalSize)}</td>
+                      <td class="break-all font-mono text-2xs text-ink-300">{entry.name}</td>
+                      <td class="whitespace-nowrap text-2xs text-ink-500">{formatBytes(entry.originalSize)}</td>
                       <td><span class="chip {zipStatusClass(entry.status)}">{t(locale, zipStatusKey(entry.status))}</span></td>
                     </tr>
                   {/each}
@@ -363,25 +363,25 @@
           {/if}
 
           {#if !form.zip.jsonEntries}
-            <p class="text-[10px] text-gold-300">{t(locale, 'admin.zipNoJson')}</p>
+            <p class="text-2xs text-gold-300">{t(locale, 'admin.zipNoJson')}</p>
           {/if}
 
           {#each form.zip.files as file}
             <details class="rounded border border-ink-700 bg-ink-850/50 p-2">
-              <summary class="cursor-pointer break-all font-mono text-[10px] text-ink-200">{file.name} <span class="text-ink-500">· {formatNumber(file.analysis.rows, locale)} {t(locale, 'admin.rows').toLowerCase()} · {formatBytes(file.bytes)}</span></summary>
+              <summary class="cursor-pointer break-all font-mono text-2xs text-ink-200">{file.name} <span class="text-ink-500">· {formatNumber(file.analysis.rows, locale)} {t(locale, 'admin.rows').toLowerCase()} · {formatBytes(file.bytes)}</span></summary>
               <div class="mt-2 space-y-1.5">
-                <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px]">
+                <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-2xs">
                   <span>{t(locale, 'admin.fields')}: <b class="text-ink-100">{file.analysis.fields.length}</b></span>
                   <span>{t(locale, 'admin.duplicateIdsFound')}: <b class="text-ember-300">{file.analysis.duplicateIds}</b></span>
                   <span>{t(locale, 'admin.invalidRows')}: <b class="text-ember-300">{file.analysis.invalidRows}</b></span>
                   <span>{t(locale, 'admin.missingIds')}: <b class="text-ember-300">{file.analysis.missingIds}</b></span>
                 </div>
-                <p class="text-[10px] text-ink-500">{file.analysis.rootIsArray ? t(locale, 'admin.arrayRoot') : t(locale, 'admin.objectRoot')} · {t(locale, 'admin.idField')}: <span class="font-mono">{file.analysis.idField ?? '—'}</span></p>
+                <p class="text-2xs text-ink-500">{file.analysis.rootIsArray ? t(locale, 'admin.arrayRoot') : t(locale, 'admin.objectRoot')} · {t(locale, 'admin.idField')}: <span class="font-mono">{file.analysis.idField ?? '—'}</span></p>
                 {#if file.analysis.fields.length}
-                  <div class="flex max-h-20 flex-wrap gap-1 overflow-auto">{#each file.analysis.fields as field}<span class="chip font-mono text-[9px]">{field}</span>{/each}</div>
+                  <div class="flex max-h-20 flex-wrap gap-1 overflow-auto">{#each file.analysis.fields as field}<span class="chip font-mono text-2xs">{field}</span>{/each}</div>
                 {/if}
                 {#if file.analysis.duplicateSamples.length}
-                  <p class="text-[10px] text-ember-300">{t(locale, 'admin.duplicateSamples')}: {file.analysis.duplicateSamples.map((entry: any) => `${entry.id}×${entry.count}`).join(', ')}</p>
+                  <p class="text-2xs text-ember-300">{t(locale, 'admin.duplicateSamples')}: {file.analysis.duplicateSamples.map((entry: any) => `${entry.id}×${entry.count}`).join(', ')}</p>
                 {/if}
                 <JsonBlock value={file.analysis.sample} {locale} label={t(locale, 'admin.dryRunSample')} />
               </div>
@@ -389,7 +389,7 @@
           {/each}
         </div>
       {:else}
-        <p class="mt-3 text-[10px] text-ink-600">{t(locale, 'admin.inspectEmpty')}</p>
+        <p class="mt-3 text-2xs text-ink-600">{t(locale, 'admin.inspectEmpty')}</p>
       {/if}
     </section>
 

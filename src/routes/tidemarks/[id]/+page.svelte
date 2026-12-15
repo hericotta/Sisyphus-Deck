@@ -123,7 +123,7 @@
         bind:value={level}
         aria-label={t(locale, 'common.level')}
       />
-      <div class="mb-3 flex justify-between text-[10px] tabular-nums text-foam-500"><span>1</span><span>{maxLevel}</span></div>
+      <div class="mb-3 flex justify-between text-2xs tabular-nums text-foam-500"><span>1</span><span>{maxLevel}</span></div>
       <StatList items={[...baseStats, ...levelPercentStats]} />
     {:else}
       <p class="mt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
