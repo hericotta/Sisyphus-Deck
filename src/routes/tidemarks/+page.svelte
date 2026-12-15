@@ -53,9 +53,9 @@
   <fieldset class="chip-group">
     <legend>{t(locale, 'common.sort')}</legend>
     <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'tidemarks.rare')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'characters.sort.id')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'common.name')}</span></label>
-      <label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'tidemarks.rare')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="hero" checked={data.filters.sort === 'hero'} /><span>{t(locale, 'tidemarks.linkedCharacter')}</span></label>
     </div>
   </fieldset>
@@ -82,4 +82,26 @@
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="layers" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
+{/if}
+
+{#if data.upcoming?.length}
+  <section class="mt-8" aria-labelledby="upcoming-title" data-upcoming-list>
+    <h2 id="upcoming-title" class="section-title mb-1">{t(locale, 'upcoming.title')}</h2>
+    <p class="mb-3 text-xs text-foam-500">{t(locale, 'upcoming.desc')}</p>
+    <EntityGrid columns="roster" density="compact">
+      {#each data.upcoming as entry (entry.id)}
+        {@const entryName = display(entry.name, locale).text ?? `#${entry.id}`}
+        <EntityCard
+          href={entry.path}
+          title={entryName}
+          summary={t(locale, 'upcoming.badge')}
+          imageSrc={entry.src}
+          imageAlt={entryName}
+          category="tidemark"
+          variant="roster"
+          badge={t(locale, 'upcoming.badge')}
+        />
+      {/each}
+    </EntityGrid>
+  </section>
 {/if}

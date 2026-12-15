@@ -72,18 +72,20 @@ test('attribute fields resolve names and permille units', () => {
   assert.equal(hp.value, '194');
 });
 
-test('numeric attribute types 1-13 resolve; unknown ids fall back without conversion', () => {
+test('numeric attribute types 1-13 and 16-20 resolve; unknown ids fall back without conversion', () => {
   assert.deepEqual(attributeForType(1), { key: 'attr.atk', unit: 'flat', category: 'core', verified: true });
   assert.deepEqual(attributeForType(10), { key: 'attr.criDmg', unit: 'permille', category: 'rate', verified: true });
   assert.deepEqual(attributeForType(13), { key: 'attr.pierceStr', unit: 'permille', category: 'rate', verified: true });
-  assert.equal(attributeForType(16), null);
+  assert.deepEqual(attributeForType(16)?.key, 'attr.atk');
+  assert.equal(attributeForType(16)?.unit, 'permille');
+  assert.equal(attributeForType(14), null);
   assert.equal(attributeForType(5001), null);
 
   const suit = formatAttributeType(10, 400, 'en');
   assert.equal(suit.label, 'CRIT DMG');
   assert.equal(suit.value, '40%');
 
-  const unknown = formatAttributeType(16, 150, 'en');
+  const unknown = formatAttributeType(14, 150, 'en');
   assert.equal(unknown.known, false);
   assert.equal(unknown.label, 'Attribute');
   assert.equal(unknown.value, '150');

@@ -34,7 +34,7 @@
       data.filters.formation
         ? { label: t(locale, 'characters.position'), value: display(data.facets.formations.find((o: any) => o.key === data.filters.formation)?.name, locale).text ?? data.filters.formation, href: `${page.url.pathname}${buildQuery(page.url, { formation: null, page: null })}` }
         : null,
-      data.filters.sort !== 'id'
+      data.filters.sort !== 'rarity'
         ? { label: t(locale, 'common.sort'), value: sortLabels[data.filters.sort] ?? data.filters.sort, href: `${page.url.pathname}${buildQuery(page.url, { sort: null, page: null })}` }
         : null
     ].filter((item): item is { label: string; value: string; href: string } => Boolean(item))
@@ -86,9 +86,9 @@
   <fieldset class="chip-group">
     <legend>{t(locale, 'common.sort')}</legend>
     <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="rarity" checked={data.filters.sort === 'rarity'} /><span>{t(locale, 'characters.sort.rarity')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'characters.sort.id')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'characters.sort.name')}</span></label>
-      <label class="chip-option"><input type="radio" name="sort" value="rarity" checked={data.filters.sort === 'rarity'} /><span>{t(locale, 'characters.sort.rarity')}</span></label>
     </div>
   </fieldset>
 </FilterBar>
@@ -116,4 +116,26 @@
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
   <EmptyState icon="users" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
+{/if}
+
+{#if data.upcoming?.length}
+  <section class="mt-8" aria-labelledby="upcoming-title" data-upcoming-list>
+    <h2 id="upcoming-title" class="section-title mb-1">{t(locale, 'upcoming.title')}</h2>
+    <p class="mb-3 text-xs text-foam-500">{t(locale, 'upcoming.desc')}</p>
+    <EntityGrid columns="roster" density="compact">
+      {#each data.upcoming as entry (entry.id)}
+        {@const entryName = display(entry.name, locale).text ?? `#${entry.id}`}
+        <EntityCard
+          href={entry.path}
+          title={entryName}
+          summary={t(locale, 'upcoming.badge')}
+          imageSrc={entry.src}
+          imageAlt={entryName}
+          category="character"
+          variant="roster"
+          badge={t(locale, 'upcoming.badge')}
+        />
+      {/each}
+    </EntityGrid>
+  </section>
 {/if}

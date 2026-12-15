@@ -4,7 +4,7 @@ import { getEquipment, getEquipmentItem } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 // Fields the set page renders for each piece; the shared suit is sent once.
-const PIECE_FIELDS = ['id', 'path', 'name', 'position', 'rare', 'star', 'maxLevel'] as const;
+const PIECE_FIELDS = ['id', 'path', 'name', 'position', 'rare', 'star', 'maxLevel', 'mainStats', 'baseExp'] as const;
 const pick = (piece: any) => Object.fromEntries(PIECE_FIELDS.map((field) => [field, piece[field] ?? null]));
 
 export const load: PageServerLoad = localizedLoad(({ params }) => {
@@ -17,6 +17,6 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
     ? [equipment]
     : getEquipment()
         .filter((item: any) => item.suit?.id === suit.id)
-        .sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0) || (b.rare ?? 0) - (a.rare ?? 0));
+        .sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0) || (b.star ?? 0) - (a.star ?? 0));
   return { equipment: pick(equipment), setPieces: setPieces.map(pick), suit };
 });

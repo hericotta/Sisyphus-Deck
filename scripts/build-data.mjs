@@ -1166,6 +1166,59 @@ function main() {
     return card;
   });
 
+  // Upcoming roster: characters and Tidemarks whose IDs carry textmap entries
+  // (Heroname.{id} / SubCardName.{id}) but have no Hero / SubCard row in this
+  // beta. Only their text is real; every battle field is absent, so the site
+  // shows a placeholder page. Text that is a placeholder in the source ("？？",
+  // "…描述") or a copy of a released entry's text is dropped.
+  console.log('Building upcoming roster...');
+  const upcoming = (() => {
+    const heroIds = new Set(heroRows.map((row) => row.ID));
+    const subIds = new Set(subCardRows.map((row) => row.ID));
+    const placeholderText = (zh) => !zh || /^[？?\s]+$/.test(zh) || /描述$/.test(zh.trim());
+    const field = (key, released) => {
+      if (!zhMap.has(key)) return null;
+      const zh = String(zhMap.get(key));
+      if (placeholderText(zh) || released.has(zh)) return null;
+      return localized(key, zhMap, viMap, enMap);
+    };
+    const releasedText = (prefix, ids) => new Set([...ids].map((id) => zhMap.get(`${prefix}.${id}`)).filter(Boolean).map(String));
+    const idsFor = (re, known) =>
+      [...new Set([...zhMap.keys()].map((key) => String(key).match(re)?.[1]).filter(Boolean).map(Number))]
+        .filter((id) => !known.has(id))
+        .sort((a, b) => b - a);
+    const heroSeen = { des: releasedText('HeroDes', heroIds), info: releasedText('Heroinfo', heroIds), story: releasedText('HeroStory', heroIds) };
+    const characters = idsFor(/^Heroname\.(\d{4})$/, heroIds).map((id) => ({
+      kind: 'character',
+      id,
+      path: `/characters/${id}`,
+      upcoming: true,
+      name: localized(`Heroname.${id}`, zhMap, viMap, enMap),
+      description: field(`HeroDes.${id}`, heroSeen.des),
+      info: field(`Heroinfo.${id}`, heroSeen.info),
+      story: field(`HeroStory.${id}`, heroSeen.story),
+      assets: splashForBase(String(id))
+    }));
+    const subSeen = { des: releasedText('SubCardDes', subIds), info: new Set(), story: releasedText('SubCardStory', subIds) };
+    const tidemarks = idsFor(/^SubCardName\.(\d{6})$/, subIds).map((id) => {
+      const name = localized(`SubCardName.${id}`, zhMap, viMap, enMap);
+      const info = field(`SubCardinfo.${id}`, subSeen.info);
+      return {
+        kind: 'tidemark',
+        id,
+        path: `/tidemarks/${id}`,
+        upcoming: true,
+        name,
+        description: field(`SubCardDes.${id}`, subSeen.des),
+        // SubCardinfo repeats the name for every upcoming card; keep it only when it says more.
+        info: info && info.zh !== name.zh ? info : null,
+        story: field(`SubCardStory.${id}`, subSeen.story),
+        assets: splashForBase(String(id))
+      };
+    });
+    return { characters, tidemarks };
+  })();
+
   console.log('Building skills...');
   const skillHeroes = new Map();
   for (const star of heroStarRows) {
@@ -1219,6 +1272,20 @@ function main() {
       mainAttrs: Array.isArray(equip.MainAttrs)
         ? equip.MainAttrs.map((id) => ({ id, raw: attrById.get(id) || null }))
         : [],
+      // Main attribute options for this piece's quality (EquipAttr Rare × AttrType).
+      // MainGrowMil is read as a per-level gain in thousandths (base + grow/1000 × level).
+      mainStats: (Array.isArray(equip.MainAttrs) ? equip.MainAttrs : []).map((type) => {
+        const row = equipAttrRows.find((attr) => attr.Rare === equip.Rare && attr.AttrType === type);
+        const perLevel = row ? (row.MainGrowMil ?? 0) / 1000 + (row.MainGrow ?? 0) : null;
+        return {
+          type,
+          base: row?.MainBase ?? null,
+          perLevel,
+          max: row ? Math.round((row.MainBase + perLevel * (equip.MaxLevel ?? 0)) * 10) / 10 : null
+        };
+      }),
+      baseExp: equip.BaseExp ?? null,
+      coinCost: equip.CoinCost ?? null,
       suit: suit
         ? {
             id: suit.ID,
@@ -1943,6 +2010,19 @@ function main() {
     const out = { zh: cut(value.zh), vi: cut(value.vi), en: cut(value.en) };
     return out.zh || out.vi || out.en ? out : null;
   }
+  for (const entry of [...upcoming.characters, ...upcoming.tidemarks]) {
+    pushDoc({
+      key: `${entry.kind}:${entry.id}`,
+      type: entry.kind,
+      snippet: snip(entry.description ?? entry.story ?? entry.info),
+      path: entry.path,
+      title: entry.name.zh || `#${entry.id}`,
+      titleVi: entry.name.vi,
+      titleEn: entry.name.en,
+      subtitle: `${entry.kind === 'character' ? 'Hero' : 'SubCard'} · ${entry.id}`,
+      text: [entry.name.zh, entry.name.vi, entry.name.en, entry.description?.zh, entry.description?.vi, entry.story?.zh].filter(Boolean).join(' · ')
+    });
+  }
   for (const hero of characters) {
     pushDoc({
       key: `character:${hero.id}`,
@@ -2564,7 +2644,67 @@ function main() {
         }))
     }));
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, resDungeons };
+  // ---- Equipment system: qualities, sub-attribute pool, enhancement, recommendations ----
+  // Equip* tables. Attribute ids follow EquipSubAttr (1 ATK, 2 DEF, 3 HP, 4 hit, …,
+  // 16 ATK%, 17 DEF%, 18 HP%, 19 healing, 20 healing received); 14/15 have no name source.
+  const pairList = (value) =>
+    String(value || '')
+      .split('|')
+      .map((part) => part.split(',').map(Number))
+      .filter((pair) => pair.length === 2 && pair.every(Number.isFinite));
+  const equipExpRows = tableData.EquipExp || [];
+  const equipSystem = {
+    rules: textOrNull('UI.Equip.EnhanceRule2'),
+    qualities: (tableData.EquipQuality || [])
+      .slice()
+      .sort((a, b) => a.ID - b.ID)
+      .map((row) => {
+        const steps = equipExpRows.filter((exp) => exp.Rare === row.ID).sort((a, b) => a.Level - b.Level);
+        const pieces = equipRows.filter((equip) => equip.Rare === row.ID);
+        return {
+          rare: row.ID,
+          star: pieces[0]?.Star ?? row.ID - 1,
+          color: textOrNull(`UI.Equip.Rare.${row.ID}`),
+          maxLevel: pieces.length ? Math.max(...pieces.map((equip) => equip.MaxLevel ?? 0)) : steps.length,
+          baseExp: pieces[0]?.BaseExp ?? null,
+          subInit: { min: row.SubInitMin, max: row.SubInitMax, weights: pairList(row.SubInitWeights) },
+          // Sub-attribute values scale by this permille for the quality.
+          subRatio: row.SubRatio,
+          mainRand: { min: row.MainRandMin, max: row.MainRandMax },
+          expSteps: steps.map((exp) => exp.RequireExp),
+          totalExp: steps.reduce((sum, exp) => sum + (exp.RequireExp ?? 0), 0)
+        };
+      }),
+    // Roll spread for sub-attribute upgrades: [permille, weight].
+    subFloat: pairList((tableData.EquipQuality || [])[0]?.SubFloat),
+    subAttrs: (() => {
+      const rows = tableData.EquipSubAttr || [];
+      const totalWeight = rows.reduce((sum, row) => sum + (row.Weight ?? 0), 0);
+      return rows.map((row) => ({ type: row.ID, value: row.SubMax, weight: row.Weight, share: totalWeight ? row.Weight / totalWeight : null }));
+    })(),
+    materials: (tableData.EquipMaterial || [])
+      .slice()
+      .sort((a, b) => (a.Sort ?? 0) - (b.Sort ?? 0))
+      .map((row) => ({ ...rewardRef({ ID: row.ID, Type: 2, Num: 1 }), exp: row.Exp })),
+    recommend: (() => {
+      const row = (tableData.EquipRecommend || [])[0];
+      if (!row) return null;
+      const slots = { MainHeadwear: 8, MainNeck: 9, MainTop: 10, MainBottom: 11, MainLegwear: 12, MainShoes: 13 };
+      return {
+        title: textOrNull('UI.Equip.SystemRec'),
+        main: Object.entries(slots).map(([field, position]) => ({ position, types: row[field] || [] })),
+        sub: row.SubAttrs || [],
+        suits: (row.Suits || []).map((id, index) => ({
+          id,
+          pieces: (row.SuitPieces || [])[index] ?? null,
+          name: textOrNull(suitById.get(id)?.Name),
+          path: equipment.find((equip) => equip.suit?.id === id)?.path ?? null
+        }))
+      };
+    })()
+  };
+
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, resDungeons, equipment: equipSystem };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {
@@ -2662,6 +2802,7 @@ function main() {
   sizes['tables-index.json'] = writeJson('tables-index.json', tableIndex);
   sizes['characters.json'] = writeJson('characters.json', characters);
   sizes['tidemarks.json'] = writeJson('tidemarks.json', tidemarks);
+  sizes['upcoming.json'] = writeJson('upcoming.json', upcoming);
   sizes['skills.json'] = writeJson('skills.json', skills);
   sizes['equipment.json'] = writeJson('equipment.json', equipment);
   sizes['items.json'] = writeJson('items.json', items);

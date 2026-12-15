@@ -1,0 +1,65 @@
+<script lang="ts">
+  import { t, type Locale } from '#lib/i18n';
+  import { display } from '#lib/format';
+  import EntityDetailLayout from './EntityDetailLayout.svelte';
+  import SplashArt from './SplashArt.svelte';
+  import Icon from './Icon.svelte';
+
+  // Placeholder page for a character or Tidemark that the textmap names but
+  // this beta does not ship: only text from the source, no battle data.
+  let { entity, locale }: { entity: any; locale: Locale } = $props();
+  let isHero = $derived(entity.kind === 'character');
+  let section = $derived(isHero ? 'characters' : 'tidemarks');
+  let sectionTitle = $derived(t(locale, isHero ? 'characters.title' : 'tidemarks.title'));
+  let name = $derived(display(entity.name, locale).text ?? `#${entity.id}`);
+  let blocks = $derived(
+    [
+      { label: t(locale, 'upcoming.description'), text: display(entity.description, locale).text },
+      { label: t(locale, isHero ? 'characters.profile' : 'upcoming.info'), text: display(entity.info, locale).text },
+      { label: t(locale, isHero ? 'characters.story' : 'tidemarks.story'), text: display(entity.story, locale).text }
+    ].filter((block) => block.text)
+  );
+  let assets = $derived(
+    isHero ? entity.assets : { ...entity.assets, animatedSrc: entity.assets?.subAnimatedSrc ?? null, staticSrc: entity.assets?.subStaticSrc ?? null }
+  );
+</script>
+
+<svelte:head><title>{name} · {sectionTitle}</title></svelte:head>
+
+<div data-upcoming={entity.id}>
+  <EntityDetailLayout
+    archetype="dossier"
+    domain="crew"
+    eyebrow={sectionTitle}
+    title={name}
+    {locale}
+    backHref={`/${section}`}
+    backLabel={sectionTitle}
+  >
+    {#snippet chips()}
+      <span class="chip chip-ember text-2xs">{t(locale, 'upcoming.badge')}</span>
+    {/snippet}
+
+    {#snippet media()}
+      <SplashArt {assets} kind={isHero ? 'hero' : 'tidemark'} title={name} {locale} fit="contain" showBadge={false} loading="eager" allowModeToggle />
+    {/snippet}
+
+    {#snippet heroBody()}
+      <p class="flex items-start gap-1.5 rounded-lg border border-hull-600/50 bg-hull-900/60 px-3 py-2 text-xs leading-5 text-foam-300">
+        <Icon name="info" size={14} className="mt-0.5 shrink-0 text-brass-400" />
+        {t(locale, isHero ? 'upcoming.noteHero' : 'upcoming.noteTidemark')}
+      </p>
+    {/snippet}
+
+    {#if blocks.length}
+      <div class="panel space-y-5 p-4 sm:p-5">
+        {#each blocks as block (block.label)}
+          <section>
+            <h2 class="section-title mb-1.5">{block.label}</h2>
+            <p class="whitespace-pre-line text-sm leading-6 text-foam-200">{block.text}</p>
+          </section>
+        {/each}
+      </div>
+    {/if}
+  </EntityDetailLayout>
+</div>
