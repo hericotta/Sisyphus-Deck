@@ -41,22 +41,40 @@ test('registries point only at readable objects listed in the R2 snapshot', () =
 
 test('unreadable or duplicate R2 uploads are never linked', () => {
   const objects = [
-    { key: 'characters/static_splashart/Zero_FullArt-T.png', size: 10, etag: 'a', format: 'unknown' },
-    { key: 'tidemarks/static_splashart_tm/ZeroSub1_FullArt-T.png', size: 10, etag: 'b', format: 'PNG', width: 2, height: 1 },
-    { key: 'tidemarks/static_splashart_tm/ZeroSub1_FullArt-T.webp', size: 10, etag: 'c', format: 'WebP', width: 2, height: 1 },
-    { key: 'skills/ultimate/9_Zero.png', size: 10, etag: 'd', format: 'unknown' },
-    { key: 'skills/ultimate/9_Zero.webp', size: 10, etag: 'e', format: 'WebP', width: 1, height: 1 }
+    { key: 'Zero_FullArt-T.png', size: 10, etag: 'a', format: 'unknown' },
+    { key: 'ZeroSub1_FullArt-T.png', size: 10, etag: 'b', format: 'PNG', width: 2, height: 1 },
+    { key: 'ZeroSub1_FullArt-T.webp', size: 10, etag: 'c', format: 'WebP', width: 2, height: 1 },
+    { key: '9_Zero_Ultimate__Z__.png', size: 10, etag: 'd', format: 'unknown' },
+    { key: '9_Zero_Ultimate__Z__.webp', size: 10, etag: 'e', format: 'WebP', width: 1, height: 1 }
   ];
   const { splashRegistry, skillIconRegistry } = buildRegistries(
     { listedAt: 'x', bucket: 'b', publicBaseUrl: R2.slice(0, -1), objects },
     { heroes: [{ ID: 5001, DataName: 'Zero_Data' }], subCards: [{ ID: 300101, HeroID: 5001 }], skills: [{ ID: 9, DataName: 'Z' }] }
   );
-  assert.deepEqual(splashRegistry.assets.map((entry) => entry.objectKey), ['tidemarks/static_splashart_tm/ZeroSub1_FullArt-T.png']);
+  assert.deepEqual(splashRegistry.assets.map((entry) => entry.objectKey), ['ZeroSub1_FullArt-T.png']);
   assert.equal(splashRegistry.assets[0].entityId, 300101);
-  assert.deepEqual(skillIconRegistry.icons.map((icon) => icon.objectKey), ['skills/ultimate/9_Zero.webp']);
+  assert.deepEqual(skillIconRegistry.icons.map((icon) => icon.objectKey), ['9_Zero_Ultimate__Z__.webp']);
   const reasons = Object.fromEntries(splashRegistry.unmapped.map((entry) => [entry.objectKey, entry.reason]));
-  assert.match(reasons['characters/static_splashart/Zero_FullArt-T.png'], /not a readable/);
-  assert.match(reasons['tidemarks/static_splashart_tm/ZeroSub1_FullArt-T.webp'], /duplicate/);
+  assert.match(reasons['Zero_FullArt-T.png'], /not a readable/);
+  assert.match(reasons['ZeroSub1_FullArt-T.webp'], /duplicate/);
+  assert.equal(skillIconRegistry.icons[0].kind, 'ultimate');
+});
+
+test('flat R2 file names map to the right slot', () => {
+  const objects = ['AXESub1_idle.webp', 'AXE_idle.webp', 'AXE_FullArt-T.png', 'AXE_FavorCG_HQ.png', '82_AXE_Attack_1__Sound_Performance__.png', '83_AXE_Attack_2__S__.png']
+    .map((key, i) => ({ key, size: 10, etag: String(i), format: key.includes('idle') ? 'Animated WebP' : 'PNG', width: 1, height: 1 }));
+  const { splashRegistry, skillIconRegistry } = buildRegistries(
+    { listedAt: 'x', bucket: 'b', publicBaseUrl: R2.slice(0, -1), objects },
+    { heroes: [{ ID: 5006, DataName: 'AXE_Data' }], subCards: [{ ID: 500601, HeroID: 5006 }], skills: [{ ID: 82 }, { ID: 83 }] }
+  );
+  const slots = Object.fromEntries(splashRegistry.assets.map((e) => [e.objectKey, `${e.base}|${e.scope}|${e.mode}`]));
+  assert.deepEqual(slots, {
+    'AXESub1_idle.webp': 'AXE|tidemark|dynamic',
+    'AXE_idle.webp': 'AXE|character|dynamic',
+    'AXE_FullArt-T.png': 'AXE|character|static',
+    'AXE_FavorCG_HQ.png': 'AXE|character|favor-cg'
+  });
+  assert.deepEqual(skillIconRegistry.icons.map((i) => i.kind), ['basic_attack', 'skill']);
 });
 
 test('image headers are parsed, and all-zero uploads are rejected', () => {
