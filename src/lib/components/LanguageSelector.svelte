@@ -124,22 +124,22 @@
               : 'text-ink-300 hover:bg-ink-800 hover:text-ink-100 focus-visible:bg-ink-800'}"
             onclick={() => (open = false)}
           >
-            <span class="flex h-5 w-8 shrink-0 items-center justify-center rounded border border-ink-700 bg-ink-950 text-[9px] font-semibold tracking-wide text-ink-400">
+            <span class="flex h-5 w-8 shrink-0 items-center justify-center rounded border border-ink-700 bg-ink-950 text-2xs font-semibold tracking-wide text-ink-400">
               {option.short}
             </span>
             <span class="min-w-0 flex-1">
               <span class="block truncate">{option.label}</span>
-              <span class="block truncate text-[10px] text-ink-500">
+              <span class="block truncate text-2xs text-ink-500">
                 {option.code}{option.kind === 'source' ? ` · ${t(locale, 'language.original')}` : ''}{option.kind === 'target' && option.partial ? ` · ${t(locale, 'language.updating')}` : ''}
               </span>
             </span>
             <span class="w-20 shrink-0 text-right" title={`${t(locale, 'common.translated')} ${progress}%`}>
-              <span class="block text-[10px] tabular-nums text-ink-200">{progress}%</span>
+              <span class="block text-2xs tabular-nums text-ink-200">{progress}%</span>
               <span class="mt-0.5 block h-1 w-full overflow-hidden rounded-full bg-ink-800" aria-hidden="true">
                 <span class="block h-full rounded-full bg-ember-500" style:width={progress + '%'}></span>
               </span>
               {#if option.approvalProgress !== null && option.approvalProgress !== undefined}
-                <span class="mt-0.5 block truncate text-[9px] text-ink-500">{t(locale, 'common.verified')} {option.approvalProgress}%</span>
+                <span class="mt-0.5 block truncate text-2xs text-ink-500">{t(locale, 'common.verified')} {option.approvalProgress}%</span>
               {/if}
             </span>
             <span class="w-3.5 shrink-0">
@@ -154,14 +154,14 @@
             lang={option.htmlLang}
             class="flex items-center gap-2.5 px-3 py-2 text-[12px] text-ink-500 opacity-70"
           >
-            <span class="flex h-5 w-8 shrink-0 items-center justify-center rounded border border-dashed border-ink-700 bg-ink-950 text-[9px] font-semibold tracking-wide">
+            <span class="flex h-5 w-8 shrink-0 items-center justify-center rounded border border-dashed border-ink-700 bg-ink-950 text-2xs font-semibold tracking-wide">
               {option.short}
             </span>
             <span class="min-w-0 flex-1">
               <span class="block truncate">{option.label}</span>
-              <span class="block truncate text-[10px]">{option.code} · {t(locale, 'language.notReady')}</span>
+              <span class="block truncate text-2xs">{option.code} · {t(locale, 'language.notReady')}</span>
             </span>
-            <span class="w-20 shrink-0 text-right text-[10px] tabular-nums">0%</span>
+            <span class="w-20 shrink-0 text-right text-2xs tabular-nums">0%</span>
             <span class="w-3.5 shrink-0"></span>
           </div>
         {/if}

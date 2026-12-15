@@ -49,7 +49,9 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       description: item.description,
       dataName: item.dataName,
       rareLevel: item.rareLevel,
-      counts: item.counts
+      counts: item.counts,
+      // Only the R2 still/animated URLs the card needs (the card prefers the still).
+      assets: { staticSrc: item.assets?.staticSrc ?? null, animatedSrc: item.assets?.animatedSrc ?? null }
     })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, rarity, sort },

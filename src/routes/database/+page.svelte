@@ -91,7 +91,7 @@
   {:else if column.key === 'bytes'}
     <span class="text-xs text-foam-400">{formatBytes(table.bytes)}</span>
   {:else}
-    <span class="font-mono text-[9px] text-foam-500">{table.sha256.slice(0, 12)}…</span>
+    <span class="font-mono text-2xs text-foam-500">{table.sha256.slice(0, 12)}…</span>
   {/if}
 {/snippet}
 

@@ -131,7 +131,7 @@
     <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {#each ex.crew ?? [] as member (member.heroId)}
         <li class="panel flex flex-col p-3.5">
-          <a href={member.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(member.name)}</a>
+          <a href={member.path} class="-my-1 inline-block py-1 font-display text-base text-foam-100 hover:text-brass-300">{text(member.name)}</a>
           {#if text(member.title)}<span class="mt-0.5 text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(member.title)}</span>{/if}
           <p class="mt-1.5 text-sm leading-6 text-foam-400">{text(member.description)}</p>
         </li>

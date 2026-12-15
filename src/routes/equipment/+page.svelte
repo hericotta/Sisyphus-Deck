@@ -84,7 +84,7 @@
           <div class="mt-3 grid gap-2 sm:grid-cols-2">
             {#each effects as effect}
               <div class="rounded-lg border border-ink-700/70 bg-ink-950/40 p-3">
-                <p class="mb-1 text-[10px] font-semibold text-gold-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
+                <p class="mb-1 text-2xs font-semibold text-gold-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
                 {#each effect.items as item}
                   <p class="text-[11px] leading-5 text-ink-400">{item.label}: <span class="text-ink-100">{item.value}</span></p>
                 {/each}
@@ -104,7 +104,7 @@
               class="chip inline-flex items-center gap-1.5 hover:border-gold-500/50 hover:text-ink-100"
               title={`${pieceName.text ?? ''} · ${equipmentPositionLabel(locale, piece.position)}`}
             >
-              <span class="text-[9px] text-ink-500">{equipmentPositionLabel(locale, piece.position)}</span>
+              <span class="text-2xs text-ink-500">{equipmentPositionLabel(locale, piece.position)}</span>
               <span class="max-w-40 truncate">{pieceName.text ?? t(locale, 'equipment.title')}</span>
               <RarityStars levels={[piece.rare]} />
             </a>

@@ -50,7 +50,7 @@
     <div class="flex w-full items-center justify-between gap-2 border-b border-hull-600/40 pb-2">
       <span class="text-xs font-medium text-foam-500">{title}</span>
       {#if activeCount}
-        <span class="chip chip-gold tabular-nums text-[9px]">{activeCount} {t(locale, 'common.filtersActive')}</span>
+        <span class="chip chip-gold tabular-nums text-2xs">{activeCount} {t(locale, 'common.filtersActive')}</span>
       {/if}
     </div>
   {/if}
@@ -65,7 +65,7 @@
     >
       <Icon name="filter" size={12} />
       {summaryLabel || t(locale, 'common.filter')}
-      {#if activeCount}<span class="chip chip-gold tabular-nums text-[9px]">{activeCount}</span>{/if}
+      {#if activeCount}<span class="chip chip-gold tabular-nums text-2xs">{activeCount}</span>{/if}
       <Icon name="chevron-down" size={12} className="ml-auto transition-transform {expanded ? 'rotate-180' : ''}" />
     </button>
     <div id={panelId} class="w-full flex-col gap-3 md:contents {expanded ? 'flex' : 'hidden'}">

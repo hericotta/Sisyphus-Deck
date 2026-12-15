@@ -21,7 +21,7 @@
 <div class="rounded-md border border-hull-600/60 bg-hull-850/60 p-2.5">
   <div class="flex items-center justify-between gap-2">
     <label class="text-xs font-medium text-foam-400" for={id}>{label}</label>
-    <output for={id} class="chip chip-gold tabular-nums text-[10px]">{value}</output>
+    <output for={id} class="chip chip-gold tabular-nums text-2xs">{value}</output>
   </div>
   <input
     {id}
@@ -33,7 +33,7 @@
     aria-valuetext={String(value)}
     bind:value
   />
-  <div class="mt-1 flex justify-between text-[9px] text-foam-500">
+  <div class="mt-1 flex justify-between text-2xs text-foam-500">
     <span>{min}</span>
     {#if hint}<span class="truncate px-2 text-foam-500">{hint}</span>{/if}
     <span>{max}</span>

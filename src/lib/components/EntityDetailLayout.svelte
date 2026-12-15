@@ -56,7 +56,7 @@
 
 <nav class="mb-3 flex items-center gap-1.5 text-2xs text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
   {#if parentHref}
-    <a href={parentHref} class="truncate transition-colors hover:text-foam-200">{parentLabel}</a>
+    <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
     <Icon name="chevron-right" size={11} />
   {/if}
   <span class="truncate text-foam-300">{title}</span>

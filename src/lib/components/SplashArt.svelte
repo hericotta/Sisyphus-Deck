@@ -108,7 +108,7 @@
       aria-pressed={isAnimated}
       aria-label={isAnimated ? t(locale, 'assets.still') : t(locale, 'assets.animated')}
       title={isAnimated ? t(locale, 'assets.still') : t(locale, 'assets.animated')}
-      class="absolute right-1.5 top-1.5 z-10 inline-flex min-h-8 items-center gap-1 rounded border border-hull-600/80 bg-hull-950/85 px-2 py-1 text-[9px] text-foam-200 backdrop-blur transition hover:border-crimson-400 hover:text-white"
+      class="absolute right-1.5 top-1.5 z-10 inline-flex min-h-8 items-center gap-1 rounded border border-hull-600/80 bg-hull-950/85 px-2 py-1 text-2xs text-foam-200 backdrop-blur transition hover:border-crimson-400 hover:text-white"
       onclick={toggleMode}
     >
       <Icon name={isAnimated ? 'image' : 'sparkles'} size={10} />
@@ -117,7 +117,7 @@
   {/if}
   {#if showBadge}
     <span
-      class="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[9px] leading-3 {liveSrc
+      class="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-2xs leading-3 {liveSrc
         ? isAnimated
           ? 'border-crimson-500/50 bg-hull-950/80 text-crimson-300'
           : 'border-tide-500/40 bg-hull-950/80 text-tide-400'
@@ -130,7 +130,7 @@
   {#if rarity !== null && rarity !== undefined}
     {@const level = Math.min(Math.max(Number(rarity) || 1, 1), 6)}
     <span
-      class="absolute bottom-1.5 right-1.5 rounded-sm border bg-hull-950/85 px-1.5 py-0.5 tabular-nums text-[9px] leading-3"
+      class="absolute bottom-1.5 right-1.5 rounded-sm border bg-hull-950/85 px-1.5 py-0.5 tabular-nums text-2xs leading-3"
       style={`border-color: color-mix(in oklab, var(--color-rarity-${level}) 55%, transparent); color: var(--color-rarity-${level})`}
     >{level}★</span>
   {/if}

@@ -109,7 +109,7 @@
   --color-zr-accent-soft: #7e1830;
 
   /* Role typography scale (Tailwind: text-2xs … text-3xl) */
-  --text-2xs: 0.625rem; /* 10px micro labels, badges */
+  --text-2xs: 0.6875rem; /* 11px micro labels, badges (10px failed legibility audit on phones) */
   --text-xs: 0.6875rem; /* 11px meta, chips */
   --text-sm: 0.8125rem; /* 13px UI body */
   --text-base: 0.875rem; /* 14px default */
@@ -626,7 +626,7 @@
   }
 
   .roster-card-rarity {
-    @apply absolute left-1.5 top-1.5 rounded-sm bg-hull-950/80 px-1 font-mono text-[10px] leading-4;
+    @apply absolute left-1.5 top-1.5 rounded-sm bg-hull-950/80 px-1 font-mono text-2xs leading-4;
     color: var(--rarity);
   }
 
@@ -948,4 +948,35 @@ html[data-theme='light'] ::selection {
 .reward-num {
   font-variant-numeric: tabular-nums;
   color: var(--color-brass-300);
+}
+
+/* ---- Responsive ergonomics -------------------------------------------- */
+/* Touch screens: give small inline controls a hit area of at least 28px
+   (chips, section links, segmented buttons, breadcrumbs, "see more"). */
+@media (pointer: coarse) {
+  a.chip,
+  button.chip,
+  a.reward-chip,
+  .section-nav-link {
+    min-height: 1.75rem;
+  }
+  main a.inline-flex,
+  main button.inline-flex,
+  main button:not([class*='h-']) {
+    min-height: 1.75rem;
+  }
+  nav[aria-label] ol a,
+  nav[aria-label] ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+  }
+}
+
+/* Phones in landscape (and other short viewports): the sticky topbar alone
+   already takes a sixth of the height, so section navigation scrolls away. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .section-nav {
+    position: static;
+  }
 }

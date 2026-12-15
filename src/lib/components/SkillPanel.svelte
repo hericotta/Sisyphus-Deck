@@ -49,7 +49,7 @@
     {#if description.text}{description.text}{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
   </p>
 
-  {#if note}<p class="mt-1 text-[10px] text-foam-500">{note}</p>{/if}
+  {#if note}<p class="mt-1 text-2xs text-foam-500">{note}</p>{/if}
 
   {#if scalingLevels.length}
     <div class="mt-2 grid gap-2 sm:grid-cols-[220px_minmax(0,1fr)]">
@@ -57,7 +57,7 @@
       <div class="rounded border border-hull-600/80 bg-hull-950/40 p-2">
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <p class="text-[10px] text-foam-500">{t(locale, 'characters.mainRate')}</p>
+            <p class="text-2xs text-foam-500">{t(locale, 'characters.mainRate')}</p>
             {#if selected?.skillRateMil === null || selected?.skillRateMil === undefined}
               <p class="text-[12px] text-foam-500">—</p>
             {:else}
@@ -65,7 +65,7 @@
             {/if}
           </div>
           <div>
-            <p class="text-[10px] text-foam-500">{t(locale, 'characters.secondaryRate')}</p>
+            <p class="text-2xs text-foam-500">{t(locale, 'characters.secondaryRate')}</p>
             {#if selected?.skillRate2Mil === null || selected?.skillRate2Mil === undefined}
               <p class="text-[12px] text-foam-500">—</p>
             {:else}
@@ -77,7 +77,7 @@
           {#each scalingLevels as row}
             <button
               type="button"
-              class="min-h-6 min-w-6 rounded border px-1.5 py-1 text-[10px] {row.level === level ? 'border-brass-500/60 bg-brass-500/10 text-brass-300' : 'border-hull-600 text-foam-500 hover:text-foam-200'}"
+              class="min-h-6 min-w-6 rounded border px-1.5 py-1 text-2xs {row.level === level ? 'border-brass-500/60 bg-brass-500/10 text-brass-300' : 'border-hull-600 text-foam-500 hover:text-foam-200'}"
               onclick={() => (level = row.level)}
             >L{row.level}</button>
           {/each}
