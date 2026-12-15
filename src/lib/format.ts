@@ -259,3 +259,10 @@ export function textOf(value: Localized | string | null | undefined, locale: Loc
   if (typeof value === 'string') return value;
   return display(value, locale).text;
 }
+
+/** CSS percentage of `value` along [min, max] for a slider's filled track. */
+export function rangeFill(value: number, min: number, max: number): string {
+  const span = max - min;
+  const ratio = span > 0 ? (Math.min(Math.max(value, min), max) - min) / span : 1;
+  return `${Math.round(ratio * 1000) / 10}%`;
+}

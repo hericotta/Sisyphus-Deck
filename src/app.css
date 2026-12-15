@@ -196,6 +196,7 @@
   html {
     color-scheme: dark;
     scrollbar-color: var(--color-hull-600) var(--color-hull-950);
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -342,6 +343,129 @@
 @layer components {
   .detail-section {
     @apply min-w-0;
+  }
+
+  /* ---- Range sliders (one look site-wide) ----
+     .range: a native <input type=range>; set --fill (0–100%) for the filled
+     track. .range-dual: two overlaid .range inputs sharing one track drawn by
+     the wrapper from --from to --to; only the thumbs take pointer events. */
+  .range {
+    --range-track: color-mix(in srgb, var(--color-foam-500) 35%, transparent);
+    --range-accent: var(--color-crimson-500);
+    --range-thumb: 1rem;
+    --range-bar: 0.375rem;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: calc(var(--range-thumb) + 0.5rem);
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: var(--range-bar);
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--range-accent) var(--fill, 0%), var(--range-track) var(--fill, 0%));
+  }
+  .range::-moz-range-track {
+    height: var(--range-bar);
+    border-radius: 999px;
+    background: var(--range-track);
+  }
+  .range::-moz-range-progress {
+    height: var(--range-bar);
+    border-radius: 999px;
+    background: var(--range-accent);
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--range-thumb);
+    height: var(--range-thumb);
+    margin-top: calc((var(--range-bar) - var(--range-thumb)) / 2);
+    border-radius: 50%;
+    border: 2px solid var(--color-hull-950);
+    background: var(--range-accent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+    transition: transform var(--duration-fast, 120ms), box-shadow var(--duration-fast, 120ms);
+  }
+  .range::-moz-range-thumb {
+    width: var(--range-thumb);
+    height: var(--range-thumb);
+    border-radius: 50%;
+    border: 2px solid var(--color-hull-950);
+    background: var(--range-accent);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+  .range:hover::-webkit-slider-thumb,
+  .range:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--range-accent) 40%, transparent);
+  }
+  .range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--range-accent) 40%, transparent);
+  }
+  @media (pointer: coarse) {
+    .range {
+      --range-thumb: 1.375rem;
+    }
+  }
+
+  .range-dual {
+    position: relative;
+    height: calc(var(--range-thumb, 1rem) + 0.5rem);
+    --range-thumb: 1rem;
+  }
+  @media (pointer: coarse) {
+    .range-dual {
+      --range-thumb: 1.375rem;
+    }
+  }
+  .range-dual::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 0.375rem;
+    translate: 0 -50%;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-foam-500) 35%, transparent) var(--from, 0%),
+      var(--color-crimson-500) var(--from, 0%) var(--to, 100%),
+      color-mix(in srgb, var(--color-foam-500) 35%, transparent) var(--to, 100%)
+    );
+  }
+  .range-dual .range {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .range-dual .range::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+  .range-dual .range::-moz-range-track,
+  .range-dual .range::-moz-range-progress {
+    background: transparent;
+  }
+  .range-dual .range::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+  .range-dual .range::-moz-range-thumb {
+    pointer-events: auto;
+  }
+
+  /* Box around a labelled slider: same padding and spacing everywhere. */
+  .range-box {
+    @apply flex flex-col gap-1.5 rounded-lg border border-hull-600/60 bg-hull-850/60 px-3 py-2.5;
+  }
+  .range-scale {
+    @apply flex justify-between text-2xs tabular-nums text-foam-500;
   }
 
   .panel {
@@ -839,6 +963,15 @@
 
   .detail-hero-art > figure {
     @apply h-full w-full rounded-none border-0 bg-transparent shadow-none;
+  }
+
+  /* No splash art: keep the placeholder as a faint backdrop so it never
+     competes with the name and description layered over it. */
+  .detail-hero-art .splash-placeholder {
+    @apply bg-none bg-transparent;
+  }
+  .detail-hero-art .splash-placeholder > [role='img'] {
+    @apply bg-transparent opacity-25;
   }
 
   .detail-hero-scrim {

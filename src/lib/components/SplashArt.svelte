@@ -93,7 +93,7 @@
       onerror={handleImageError}
     />
   {:else}
-    <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-crimson-500/15 via-hull-900 to-hull-950 p-3">
+    <div class="splash-placeholder flex h-full w-full items-center justify-center bg-gradient-to-br from-crimson-500/15 via-hull-900 to-hull-950 p-3">
       <EntityPlaceholder
         category={kind === 'tidemark' ? 'tidemark' : 'character'}
         label={title}
