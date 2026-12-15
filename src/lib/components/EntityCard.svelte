@@ -5,7 +5,7 @@
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
   /** Face centre (fx, fy) and waist line (wy) of the source art, in source pixels (scripts/assets/card-thumbs.py). */
-  type ImageFrame = { animated?: boolean; w: number; h: number; fx: number; fy: number; wy: number };
+  type ImageFrame = { animated?: boolean; w: number; h: number; cx: number; cy: number; s: number };
 
   let {
     href,
@@ -35,14 +35,16 @@
     imageFrame?: ImageFrame | null;
   } = $props();
 
-  // Portrait crop like the card WebPs: face centre at 50% / 28%, waist at 92% of the 3:4 box.
+  // Portrait crop like the card WebPs (scripts/assets/card-thumbs.py): the face box
+  // (centre cx, cy and width s, in source pixels) is 36% of the card width, centred
+  // across and 42% down the 3:4 box.
   let frameStyle = $derived.by(() => {
     const f = imageFrame;
-    if (!f || !(f.wy > f.fy)) return null;
-    const r = 0.64 / (f.wy - f.fy);
-    const width = f.w * r * (4 / 3) * 100;
-    const left = 50 - f.fx * r * (4 / 3) * 100;
-    const top = 28 - f.fy * r * 100;
+    if (!f || !(f.s > 0)) return null;
+    const k = 0.36 / f.s; // card widths per source pixel
+    const width = f.w * k * 100;
+    const left = 50 - f.cx * k * 100;
+    const top = 42 - f.cy * k * 0.75 * 100;
     return `position:absolute;max-width:none;width:${width.toFixed(2)}%;height:auto;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%`;
   });
 

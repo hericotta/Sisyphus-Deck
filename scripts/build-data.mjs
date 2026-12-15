@@ -695,7 +695,7 @@ function main() {
   const cardFraming = fs.existsSync(CARD_FRAMING_PATH) ? JSON.parse(fs.readFileSync(CARD_FRAMING_PATH, 'utf8')).heroes ?? {} : {};
   function splashForBase(base) {
     if (!base) {
-      return { base: null, animatedSrc: null, staticSrc: null, cardSrc: null, cardFrame: null, subAnimatedSrc: null, subStaticSrc: null, subCardSrc: null };
+      return { base: null, animatedSrc: null, staticSrc: null, cardSrc: null, cardFrame: null, subAnimatedSrc: null, subStaticSrc: null, subCardSrc: null, favorCg: null };
     }
     const entries = splashByBase.get(base) ?? [];
     const find = (scope, mode) => entries.find((entry) => entry.scope === scope && entry.mode === mode)?.path ?? null;
@@ -704,7 +704,7 @@ function main() {
     // List-card framing of the splash the card would otherwise show (still first).
     const frame = cardFraming[base];
     const cardFrame = frame && (frame.src === staticSrc || (!staticSrc && frame.src === animatedSrc))
-      ? { src: frame.src, animated: Boolean(frame.animated), w: frame.w, h: frame.h, fx: frame.fx, fy: frame.fy, wy: frame.wy }
+      ? { src: frame.src, animated: Boolean(frame.animated), w: frame.w, h: frame.h, cx: frame.cx, cy: frame.cy, s: frame.s }
       : null;
     return {
       base,
@@ -716,7 +716,12 @@ function main() {
       subAnimatedSrc: find('tidemark', 'dynamic'),
       subStaticSrc: find('tidemark', 'static'),
       // Tidemark card crop kept in the repo (static/cards/tm, same script), else null.
-      subCardSrc: fs.existsSync(path.join(ROOT, 'static', 'cards', 'tm', `${base}.webp`)) ? `/cards/tm/${base}.webp` : null
+      subCardSrc: fs.existsSync(path.join(ROOT, 'static', 'cards', 'tm', `${base}.webp`)) ? `/cards/tm/${base}.webp` : null,
+      // Affinity CG ({Base}_FavorCG_HQ on R2): wide illustration, with its size for the layout box.
+      favorCg: (() => {
+        const entry = entries.find((e) => e.scope === 'character' && e.mode === 'favor-cg');
+        return entry ? { src: entry.path, w: entry.width ?? null, h: entry.height ?? null } : null;
+      })()
     };
   }
   const skillIconRegistry = fs.existsSync(SKILL_ICON_REGISTRY_PATH)
