@@ -79,9 +79,7 @@
     { field: 'Level', label: t(locale, 'common.level') },
     { field: 'AttrTypeHp', label: t(locale, 'attr.hp') },
     { field: 'AttrTypeAtt', label: t(locale, 'attr.atk') },
-    { field: 'AttrTypeDef', label: t(locale, 'attr.def') },
-    { field: 'RequireExp', label: t(locale, 'characters.reqExp') },
-    { field: 'RequireGold', label: t(locale, 'characters.reqGold') }
+    { field: 'AttrTypeDef', label: t(locale, 'attr.def') }
   ]);
   let breakRows = $derived(character.breaks.map((row: any) => ({ ...row, text: display(row.dialog, locale).text ?? '—' })));
   let breakColumns = $derived([
@@ -218,9 +216,6 @@
       />
       <div class="range-scale mb-3 mt-1"><span>1</span><span>{maxLevel}</span></div>
       <StatList items={[...levelStats, { label: t(locale, 'characters.power'), value: character.power }]} />
-      <p class="mt-2 text-2xs text-foam-500">
-        {t(locale, 'characters.reqExp')} {formatNumber(selectedLevel?.RequireExp, locale)} · {t(locale, 'characters.reqGold')} {formatNumber(selectedLevel?.RequireGold, locale)}
-      </p>
     {:else}
       <p class="mt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
     {/if}

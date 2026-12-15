@@ -38072,54 +38072,54 @@
     ],
     "Resource.1005": [
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[114].pools[0].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[115].pools[1].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[116].pools[0].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[117].pools[1].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[118].pools[0].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[119].pools[1].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[120].pools[0].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[121].pools[1].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[122].pools[0].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].upgrade.materials.cree.name"
       },
       {
-        "file": "drops",
-        "category": "drops",
-        "trail": "[123].pools[1].rewards[0].candidates[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].upgrade.materials.cree.name"
       }
     ],
     "Resource.1006": [

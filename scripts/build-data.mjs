@@ -990,6 +990,14 @@ function main() {
     const rare = (sourceItemsById.get(String(id)) || []).map((row) => row.rareLevel).find((value) => value != null) ?? null;
     return { name: item?.name ?? null, path: item?.path ?? null, rare };
   };
+  // Currency 5 (Res table) is 贝里 / Cree: the coin every upgrade spends.
+  const creeRow = (tableData.Res || []).find((row) => row.ID === 5);
+  const creeRef = { name: localized(creeRow?.StringID ?? 'Resource.1005', zhMap, viMap, enMap), path: null, rare: creeRow?.RareLevel ?? 3 };
+  // Character EXP items (Goods ItemType 3), largest first: [itemKey, exp].
+  const heroExpItems = (tableData.Goods || [])
+    .filter((row) => row.ItemType === 3 && row.RestoreNum > 0)
+    .sort((a, b) => b.RestoreNum - a.RestoreNum)
+    .map((row) => [String(row.ID), row.RestoreNum]);
   const characters = heroRows.map((hero) => {
     const name = localized(hero.Name, zhMap, viMap, enMap);
     const description = localized(hero.Description, zhMap, viMap, enMap);
@@ -1112,11 +1120,11 @@ function main() {
         }))
       }));
     // Upgrade planner (level, ascension, skills, talents). Costs are compact
-    // [materialKey, num] pairs; materialKey is 'gold' (currency 5) or an item id.
-    const upgradeMaterials = {};
+    // [materialKey, num] pairs; materialKey is 'cree' (currency 5) or an item id.
+    const upgradeMaterials = { cree: creeRef };
     const costOf = (deduct) =>
       (Array.isArray(deduct) ? deduct : []).flatMap((entry) => {
-        if (entry.Type === 1 && entry.ID === 5) return [['gold', entry.Num]];
+        if (entry.Type === 1 && entry.ID === 5) return [['cree', entry.Num]];
         if (entry.Type !== 2) return [];
         const key = String(entry.ID);
         if (!upgradeMaterials[key]) upgradeMaterials[key] = materialRef(key);
@@ -1127,13 +1135,14 @@ function main() {
     const levelCosts = levels
       .filter((row) => row.Level < upgradeMax)
       .map((row) => [row.RequireExp ?? 0, row.RequireGold ?? 0]);
-    if (levelCosts.length) upgradeMaterials['300004'] = materialRef('300004');
+    if (levelCosts.length) for (const [key] of heroExpItems) upgradeMaterials[key] = materialRef(key);
     const nodeCost = (node, level) => costOf((talentLevelsByGroup.get(node.LevelGroup) || []).find((row) => row.Level === level)?.DeductList);
     const heroNodes = heroTalentRows.filter((row) => row.HeroID === hero.ID);
     const byUnlock = (a, b) => (a.UnlockList?.[0]?.Num ?? 0) - (b.UnlockList?.[0]?.Num ?? 0) || a.Slot - b.Slot;
     const upgrade = {
       maxLevel: upgradeMax,
       levels: levelCosts,
+      expItems: heroExpItems,
       breaks: breaks.filter((row) => row.DeductList?.length).map((row) => ({ at: row.HeroLevelUpLimit, cost: costOf(row.DeductList) })),
       skills: heroNodes
         .filter((row) => row.NodeType === 1)

@@ -3,7 +3,7 @@ import { error } from '@sveltejs/kit';
 import { getCharacter, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
-const LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef', 'RequireExp', 'RequireGold'] as const;
+const LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef'] as const;
 
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const full = getCharacter(params.id);
@@ -14,7 +14,7 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
     throw error(404, 'Character not found');
   }
   // Send only what the page renders. Skills come from skillGroups; the level
-  // table shows six columns; story chapters after the first are fetched from
+  // table shows four columns; story chapters after the first are fetched from
   // ./story when the reader opens one (see story/+server.ts).
   const { skillUnlocks: _unlocks, skills, story, raw, levels, storyChapters, ...rest } = full;
   const hasText = (chapter: any) => Boolean(chapter.text?.zh || chapter.text?.vi || chapter.text?.en);

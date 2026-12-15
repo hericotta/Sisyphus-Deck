@@ -50,3 +50,22 @@ export function breakBonusStats(
   }
   return stats;
 }
+
+/**
+ * Split an EXP total into EXP items, largest first: take as many of the biggest
+ * item as fit, then the next size down, and so on; any remainder still left
+ * after the smallest item adds one more smallest item, so the result never
+ * falls short. `items` is [key, exp] pairs; returns [key, count] pairs > 0.
+ */
+export function splitExp(total: number, items: Array<[string, number]>): Array<[string, number]> {
+  const sorted = [...items].filter(([, exp]) => exp > 0).sort((a, b) => b[1] - a[1]);
+  if (!sorted.length || total <= 0) return [];
+  let rest = total;
+  const counts = sorted.map(([key, exp]) => {
+    const count = Math.floor(rest / exp);
+    rest -= count * exp;
+    return [key, count] as [string, number];
+  });
+  if (rest > 0) counts[counts.length - 1][1] += 1;
+  return counts.filter(([, count]) => count > 0);
+}
