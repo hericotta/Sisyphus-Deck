@@ -10,13 +10,14 @@
  *   data/assets/splash-registry.json   character / Tidemark splash slots -> R2 URLs
  *   data/assets/skill-icon-registry.json  skill icons -> R2 URLs
  *
- * Bucket layout (object key -> slot):
- *   characters/dynamic_splashart/{Base}_idle.webp          character, animated
- *   characters/static_splashart/{Base}_FullArt-T.png       character, still
- *   characters/card/{Base}.webp                            character list card (scripts/assets/card-thumbs.py)
- *   tidemarks/dynamic_splashart_tm/{Base}Sub1_idle.webp    Tidemark, animated
- *   tidemarks/static_splashart_tm/{Base}Sub1_FullArt-T.png Tidemark, still
- *   skills/{basic_attack|skill|ultimate}/{SkillID}_*.png   skill icon
+ * Bucket layout: flat keys (any folder prefix is ignored), matched on the file name:
+ *   {Base}Sub1_idle.webp                  Tidemark, animated
+ *   {Base}Sub1_FullArt-T.{png|webp}       Tidemark, still
+ *   {Base}_idle.webp                      character, animated
+ *   {Base}_FullArt-T.{png|webp}           character, still
+ *   {Base}_FavorCG_HQ.{png|webp}          character Affinity CG (max-Affinity reward)
+ *   {Base}_card.webp / card/{Base}.webp   character list card (scripts/assets/card-thumbs.py)
+ *   {SkillID}_{Hero}_{Attack_1|Attack_2|Ultimate[_n]}__{Name}__.{png|webp}  skill icon
  * {Base} is the hero DataName without "_Data". Objects that match no game
  * entity are listed under `unmapped` and not used.
  *
@@ -99,14 +100,33 @@ function writeJson(file, value) {
   fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
 }
 
+// Matched against the object's file name, so the bucket may be flat or foldered.
+// Tidemark ("Sub1") rules come first: "AXESub1_idle" must not read as hero "AXESub1".
 const SPLASH_PATTERNS = [
-  { re: /^characters\/dynamic_splashart\/(.+)_idle\.webp$/, scope: 'character', mode: 'dynamic' },
-  { re: /^characters\/static_splashart\/(.+)_FullArt-T\.(?:png|webp)$/, scope: 'character', mode: 'static' },
-  { re: /^characters\/card\/(.+)\.webp$/, scope: 'character', mode: 'card' },
-  { re: /^tidemarks\/dynamic_splashart_tm\/(.+)Sub1_idle\.webp$/, scope: 'tidemark', mode: 'dynamic' },
-  { re: /^tidemarks\/static_splashart_tm\/(.+)Sub1_FullArt-T\.(?:png|webp)$/, scope: 'tidemark', mode: 'static' }
+  { re: /^(.+)Sub1_idle\.webp$/, scope: 'tidemark', mode: 'dynamic' },
+  { re: /^(.+)Sub1_FullArt-T\.(?:png|webp)$/, scope: 'tidemark', mode: 'static' },
+  { re: /^(.+)_idle\.webp$/, scope: 'character', mode: 'dynamic' },
+  { re: /^(.+)_FullArt-T\.(?:png|webp)$/, scope: 'character', mode: 'static' },
+  { re: /^(.+)_FavorCG_HQ\.(?:png|webp)$/, scope: 'character', mode: 'favor-cg' }
 ];
-const SKILL_RE = /^skills\/(basic_attack|skill|ultimate)\/(\d+)_[^/]+\.(?:png|webp)$/;
+const CARD_RE = /(?:^|\/)card\/([^/]+)\.webp$/;
+const SKILL_RE = /^(\d+)_.+?_(Attack_1|Attack_2|Ultimate(?:_\d+)?)__.*\.(?:png|webp)$/;
+const SKILL_KIND = { Attack_1: 'basic_attack', Attack_2: 'skill' };
+
+export function fileName(key) {
+  return key.slice(key.lastIndexOf('/') + 1);
+}
+
+function matchSplash(key) {
+  const card = key.match(CARD_RE);
+  if (card) return { scope: 'character', mode: 'card', heroBase: card[1] };
+  const name = fileName(key);
+  for (const p of SPLASH_PATTERNS) {
+    const m = name.match(p.re);
+    if (m) return { scope: p.scope, mode: p.mode, heroBase: m[1] };
+  }
+  return null;
+}
 
 export function buildRegistries(snapshot, { heroes, subCards, skills }) {
   const heroByBase = new Map(heroes.map((hero) => [String(hero.DataName || '').replace(/_Data$/i, ''), hero]));
@@ -128,34 +148,35 @@ export function buildRegistries(snapshot, { heroes, subCards, skills }) {
       continue;
     }
     const base = { objectKey: object.key, path: publicUrl(object.key), md5: object.etag, bytes: object.size, width: object.width, height: object.height, format: object.format };
-    const splashMatch = SPLASH_PATTERNS.map((p) => ({ p, m: object.key.match(p.re) })).find((x) => x.m);
+    const splashMatch = matchSplash(object.key);
     if (splashMatch) {
-      const heroBase = splashMatch.m[1];
+      const { heroBase, scope, mode } = splashMatch;
       const hero = heroByBase.get(heroBase);
-      const entityId = hero ? (splashMatch.p.scope === 'character' ? hero.ID : firstSubCardByHero.get(hero.ID)?.ID) : null;
+      const entityId = hero ? (scope === 'character' ? hero.ID : firstSubCardByHero.get(hero.ID)?.ID) : null;
       if (!entityId) {
         unmapped.push({ objectKey: object.key, reason: hero ? 'hero has no Tidemark' : `no hero with DataName ${heroBase}_Data` });
         continue;
       }
       splash.push({
         base: heroBase,
-        scope: splashMatch.p.scope,
-        mode: splashMatch.p.mode,
-        entityType: splashMatch.p.scope,
+        scope,
+        mode,
+        entityType: scope,
         entityId,
-        assetRole: `${splashMatch.p.scope}-${splashMatch.p.mode}-splash`,
+        assetRole: `${scope}-${mode}-splash`,
         source: 'r2',
         ...base
       });
       continue;
     }
-    const skillMatch = object.key.match(SKILL_RE);
-    if (skillMatch && skillIds.has(Number(skillMatch[2]))) {
-      const skillId = Number(skillMatch[2]);
-      icons.push({ skillId, dataName: skillById.get(skillId)?.DataName ?? null, kind: skillMatch[1], source: 'r2', ...base });
+    const skillMatch = fileName(object.key).match(SKILL_RE);
+    if (skillMatch && skillIds.has(Number(skillMatch[1]))) {
+      const skillId = Number(skillMatch[1]);
+      const kind = SKILL_KIND[skillMatch[2]] ?? 'ultimate';
+      icons.push({ skillId, dataName: skillById.get(skillId)?.DataName ?? null, kind, source: 'r2', ...base });
       continue;
     }
-    unmapped.push({ objectKey: object.key, reason: skillMatch ? `no skill ${skillMatch[2]}` : 'no naming rule' });
+    unmapped.push({ objectKey: object.key, reason: skillMatch ? `no skill ${skillMatch[1]}` : 'no naming rule' });
   }
   // One file per slot. When R2 holds a PNG and a WebP for the same slot (both readable),
   // keep the PNG (the original export) and record the other as unmapped.

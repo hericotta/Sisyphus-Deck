@@ -70,8 +70,8 @@ test('splash assets are public R2 URLs from the registry, with placeholder fallb
   assert.equal(odayTide.assets.subAnimatedSrc, slot('Oday', 'tidemark', 'dynamic'));
   assert.equal(odayTide.assets.subStaticSrc, slot('Oday', 'tidemark', 'static'));
   const opray = characters.find((row) => row.id === 4002);
-  assert.match(opray.assets.staticSrc, /^https:\/\/pub-[0-9a-f]+\.r2\.dev\/characters\/static_splashart\/Opray_FullArt-T\.png$/);
-  assert.match(opray.assets.animatedSrc, /\/characters\/dynamic_splashart\/Opray_idle\.webp$/);
+  assert.match(opray.assets.staticSrc, /^https:\/\/pub-[0-9a-f]+\.r2\.dev\/Opray_FullArt-T\.png$/);
+  assert.match(opray.assets.animatedSrc, /\/Opray_idle\.webp$/);
 });
 
 test('entity identities are unique', () => {
