@@ -245,3 +245,10 @@ export function typeLabel(locale: Locale, type: string): string {
   };
   return labels[type]?.[locale] ?? type;
 }
+
+/** Text of a value that may be a plain string or a localized object. */
+export function textOf(value: Localized | string | null | undefined, locale: Locale): string | null {
+  if (value === null || value === undefined) return null;
+  if (typeof value === 'string') return value;
+  return display(value, locale).text;
+}

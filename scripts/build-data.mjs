@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 import { loadCrowdinTranslations } from './localization/crowdin-translations.mjs';
+import { translateDevComment } from './localization/dev-comments.mjs';
 import { pinyin } from 'pinyin-pro';
 
 const ROOT = process.cwd();
@@ -1332,6 +1333,75 @@ function main() {
     raw: buff
   }));
 
+  // Designer comments shown where the game has no string (drop packs,
+  // compose recipes, comment-named source items): see dev-comments.mjs.
+  const pairOf = (value) => (value?.vi && value?.en ? { vi: value.vi, en: value.en } : null);
+  const heroNameByZhMap = new Map();
+  for (const key of zhMap.keys()) {
+    const m = key.match(/^Break1Script(\d+)$/);
+    if (m) {
+      const value = localized(key, zhMap, viMap, enMap);
+      if (pairOf(value) && !heroNameByZhMap.has(value.zh)) heroNameByZhMap.set(value.zh, pairOf(value));
+    }
+  }
+  // Old working names of the two Defense Department units in the
+  // per-hero drop packs (rows ordered 3001…3005).
+  for (const [oldName, heroId] of [['急救5号', 3004], ['主战3号', 3005]]) {
+    const hero = heroById.get(heroId);
+    const value = hero ? localized(hero.Name, zhMap, viMap, enMap) : null;
+    if (pairOf(value)) heroNameByZhMap.set(oldName, pairOf(value));
+  }
+  const itemPairById = new Map();
+  const itemPairByZh = new Map();
+  for (const item of items) {
+    const pair = pairOf(item.name);
+    if (!pair) continue;
+    if (!itemPairById.has(String(item.id))) itemPairById.set(String(item.id), pair);
+    if (!itemPairByZh.has(item.name.zh)) itemPairByZh.set(item.name.zh, pair);
+  }
+  for (const item of sourceItems) {
+    const pair = pairOf(item.names);
+    if (!pair) continue;
+    if (!itemPairById.has(String(item.sourceId))) itemPairById.set(String(item.sourceId), pair);
+    if (!itemPairByZh.has(item.names.zh)) itemPairByZh.set(item.names.zh, pair);
+  }
+  const devCtx = {
+    heroNameByZh: (zh) => heroNameByZhMap.get(zh) ?? null,
+    itemNameById: (id) => itemPairById.get(String(id)) ?? null,
+    itemNameByZh: (zh) => itemPairByZh.get(zh) ?? null
+  };
+  function devLocalized(zh) {
+    if (typeof zh !== 'string' || !zh.trim()) return null;
+    const t = translateDevComment(zh, devCtx);
+    return {
+      key: null,
+      zh,
+      vi: t?.vi ?? null,
+      en: t?.en ?? null,
+      viSource: t ? 'dev-comment' : null,
+      enSource: t ? 'dev-comment' : null,
+      translations: {},
+      translationSources: {}
+    };
+  }
+  // Source items named only by their Comment: prefer the item database's
+  // name for the same id, else translate the comment.
+  for (const item of sourceItems) {
+    if (item.hasLocalizedName || !item.comment) continue;
+    const byId = itemPairById.get(String(item.sourceId));
+    const head = item.comment.replace(/\s*[（(][^（()）]*[）)]\s*$/, '');
+    const dbItem = items.find((entry) => String(entry.id) === String(item.sourceId) && entry.name?.zh === head);
+    item.names = dbItem ? dbItem.name : devLocalized(item.comment) ?? item.names;
+    if (!dbItem && byId && !item.names.vi) item.names = { ...item.names, vi: byId.vi, en: byId.en };
+  }
+  const sourceItemByKey = new Map(sourceItems.map((item) => [item.key, item]));
+  for (const item of items) {
+    for (const match of [...item.sourceMatches, ...item.candidateMatches]) {
+      const source = sourceItemByKey.get(`${match.table}:${match.id}`);
+      if (source?.names?.zh) match.names = source.names;
+    }
+  }
+
   const poolById = new Map(dropPoolRows.map((row) => [row.ID, row]));
   const itemByNumericId = new Map();
   for (const item of items) {
@@ -1344,10 +1414,10 @@ function main() {
     const key = String(id);
     const refs = [];
     for (const item of itemByNumericId.get(key) || []) {
-      refs.push({ kind: 'itemdb', id: item.id, type: item.type, path: item.path, name: item.name.zh });
+      refs.push({ kind: 'itemdb', id: item.id, type: item.type, path: item.path, name: item.name });
     }
     for (const item of sourceByNumericId.get(key) || []) {
-      refs.push({ kind: 'source-item', table: item.sourceTable, id: item.sourceId, path: item.path, name: item.name });
+      refs.push({ kind: 'source-item', table: item.sourceTable, id: item.sourceId, path: item.path, name: item.names?.zh ? item.names : devLocalized(item.name) });
     }
     return refs.slice(0, 6);
   }
@@ -1367,6 +1437,7 @@ function main() {
         id,
         found: Boolean(pool),
         comment: pool?.Comment || null,
+        label: devLocalized(pool?.Comment),
         dropRate: pool?.DropRate ?? null,
         rewards: Array.isArray(pool?.RewardPools)
           ? pool.RewardPools.map((reward) => ({
@@ -1385,6 +1456,7 @@ function main() {
       id: drop.ID,
       path: entityPath('drops', drop.ID),
       comment: drop.Comment || null,
+      label: devLocalized(drop.Comment),
       pools,
       stages: (stagesByDrop.get(drop.ID) || []).map((stage) => ({
         id: stage.ID,
@@ -1446,13 +1518,8 @@ function main() {
       id: compose.ID,
       path: `/recipes/compose-${compose.ID}`,
       slug: `compose-${compose.ID}`,
-      name: {
-        zh: targetItem?.name || compose.Comment || `ItemCompose #${compose.ID}`,
-        vi: null,
-        en: null,
-        key: null
-      },
-      description: { zh: compose.Comment || null, vi: null, en: null, key: null },
+      name: targetItem?.name?.zh ? targetItem.name : devLocalized(compose.Comment) ?? { zh: `ItemCompose #${compose.ID}`, vi: null, en: null, key: null },
+      description: devLocalized(compose.Comment) ?? { zh: null, vi: null, en: null, key: null },
       comment: compose.Comment || null,
       icon: null,
       rareLevel: null,
@@ -1514,7 +1581,8 @@ function main() {
         id,
         resolved: Boolean(drop),
         path: drop ? entityPath('drops', drop.ID) : null,
-        comment: drop?.Comment || null
+        comment: drop?.Comment || null,
+        label: devLocalized(drop?.Comment)
       };
     });
     const chapter = chapterById.get(stage.Chapter) || null;
@@ -1526,6 +1594,10 @@ function main() {
       name: localized(stage.StageName, zhMap, viMap, enMap),
       description: localized(stage.StageDescription, zhMap, viMap, enMap),
       stageIndex: stage.StageIndex || stage.Comment || null,
+      // Stages without an index (placeholder resource-dungeon rows) show their comment.
+      stageIndexLabel: stage.StageIndex ? null : devLocalized(stage.Comment),
+      // Shown only in place of a missing description.
+      commentLabel: zhMap.get(stage.StageDescription) ? null : devLocalized(stage.Comment),
       comment: stage.Comment || null,
       chapter: chapter ? { id: chapter.ID, label: chapter.Comment || null, name: chapterLabel(chapter), cg: chapter.ChapterCG ?? null } : stage.Chapter ? { id: stage.Chapter, label: null, cg: null } : null,
       stageType: stage.StageType ?? null,
@@ -1576,8 +1648,25 @@ function main() {
     if (!zhTextToKey.has(normalized)) zhTextToKey.set(normalized, new Set());
     zhTextToKey.get(normalized).add(key);
   }
+  // Story text the game ships only as literal Chinese, translated in-repo.
+  const storyLiteralFile = path.join(ROOT, 'data', 'localization', 'story-literal-translations.json');
+  const storyLiteral = new Map(Object.entries(fs.existsSync(storyLiteralFile) ? readJson(storyLiteralFile).entries : {}));
+  // Several lines shown as one block: translate line by line, then join.
+  function storyJoined(lines) {
+    const parts = lines.map((line) => storyLocalized(line));
+    const zh = lines.join('\n\n');
+    const joinLang = (lang) => (parts.every((part) => part?.[lang]) ? parts.map((part) => part[lang]).join('\n\n') : null);
+    const vi = joinLang('vi');
+    const en = joinLang('en');
+    if (!vi && !en) return storyLocalized(zh);
+    return { key: null, zh, vi, en, viSource: vi ? 'story-literal' : null, enSource: en ? 'story-literal' : null, translations: {}, translationSources: {} };
+  }
   function storyLocalized(keyOrText) {
     if (keyOrText === null || keyOrText === undefined || keyOrText === '') return null;
+    if (typeof keyOrText === 'string' && !zhMap.has(keyOrText) && storyLiteral.has(keyOrText)) {
+      const { vi, en } = storyLiteral.get(keyOrText);
+      return { key: null, zh: keyOrText, vi, en, viSource: 'story-literal', enSource: 'story-literal', translations: {}, translationSources: {} };
+    }
     if (typeof keyOrText !== 'string') {
       const zh = safeText(keyOrText);
       const { translations, translationSources } = genericTranslations(zh, zhMap, null);
@@ -1598,7 +1687,9 @@ function main() {
       return localized([...matchingKeys][0], zhMap, viMap, enMap);
     }
     const vi = pickTextTranslation(keyOrText, crowdinViText.byText, secondaryViText.byText);
-    const en = pickTextTranslation(keyOrText, secondaryEnText.byText);
+    // Same zh text under several keys: use their English when it agrees.
+    const sameTextEn = [...new Set([...(matchingKeys || [])].map((key) => enMap.get(key)).filter(Boolean))];
+    const en = pickTextTranslation(keyOrText, secondaryEnText.byText) || (sameTextEn.length === 1 ? sameTextEn[0] : null);
     const { translations, translationSources } = genericTranslations(keyOrText, zhMap, null);
     if (vi) translations.vi = vi;
     if (en) translations.en = en;
@@ -1656,7 +1747,7 @@ function main() {
     const row = chapterRows[i];
     addStory('chapter', row, i, {
       table: 'ChapterSheet',
-      title: row.Comment || `Chapter #${row.ID}`,
+      title: (row.Comment && chapterLabel(row)?.vi ? chapterLabel(row) : null) || row.Comment || `Chapter #${row.ID}`,
       subtitle: `Chapter ${row.ID}`,
       text: null,
       section: 'Chapters'
@@ -1729,7 +1820,7 @@ function main() {
       table: 'HobbyDialogue',
       title: storyLocalized(Array.isArray(row.Text) ? row.Text[0] : row.Text),
       subtitle: `Hobby dialogue · ${row.Comment || ''}`,
-      text: storyLocalized(Array.isArray(row.Text) ? row.Text.join('\n\n') : row.Text),
+      text: Array.isArray(row.Text) ? storyJoined(row.Text) : storyLocalized(row.Text),
       section: 'Hobby dialogue'
     });
   }
@@ -1871,7 +1962,7 @@ function main() {
       path: item.path,
       title: item.name.zh || `Item #${item.id}`,
       titleVi: item.name.vi,
-      titleEn: null,
+      titleEn: item.name.en,
       subtitle: `${item.type} · ${item.id}`,
       text: [item.name.zh, item.name.vi, item.description.zh, item.type].filter(Boolean).join(' · ')
     });
@@ -1883,7 +1974,7 @@ function main() {
       path: item.path,
       title: item.name,
       titleVi: item.names.vi,
-      titleEn: null,
+      titleEn: item.names.en,
       subtitle: `${item.sourceTable} · ${item.sourceId}`,
       text: [item.name, item.names.vi, item.description.zh, item.sourceTable, item.comment].filter(Boolean).join(' · ')
     });
@@ -1896,7 +1987,7 @@ function main() {
       path: enemy.path,
       title: enemy.name.zh || `Monster #${enemy.id}`,
       titleVi: enemy.name.vi,
-      titleEn: null,
+      titleEn: enemy.name.en,
       subtitle: `Monster · ${enemy.dataName || enemy.id}`,
       text: [enemy.name.zh, enemy.name.vi, enemy.description.zh, enemy.description.vi, enemy.dataName].filter(Boolean).join(' · '),
       aliases: enemy.dataName
@@ -1910,7 +2001,7 @@ function main() {
       path: buff.path,
       title: buff.name.zh || `Buff #${buff.id}`,
       titleVi: buff.name.vi,
-      titleEn: null,
+      titleEn: buff.name.en,
       subtitle: `Buff · ${buff.dataName || buff.id}`,
       text: [buff.name.zh, buff.name.vi, buff.description.zh, buff.description.vi, buff.effect.zh, buff.dataName].filter(Boolean).join(' · ')
     });
@@ -1920,11 +2011,11 @@ function main() {
       key: `drop:${drop.id}`,
       type: 'drop',
       path: drop.path,
-      title: `Drop #${drop.id}`,
-      titleVi: null,
-      titleEn: null,
+      title: drop.label?.zh || `Drop #${drop.id}`,
+      titleVi: drop.label?.vi ?? null,
+      titleEn: drop.label?.en ?? null,
       subtitle: `${drop.counts.pools} pools · ${drop.counts.rewards} rewards`,
-      text: [drop.comment, drop.counts.pools, drop.counts.rewards].filter(Boolean).join(' · ')
+      text: [drop.comment, drop.label?.vi, drop.label?.en, drop.counts.pools, drop.counts.rewards].filter(Boolean).join(' · ')
     });
   }
   for (const recipe of recipes) {
@@ -1935,7 +2026,7 @@ function main() {
       path: recipe.path,
       title: recipe.name.zh || `${recipe.kind} #${recipe.id}`,
       titleVi: recipe.name.vi,
-      titleEn: null,
+      titleEn: recipe.name.en,
       subtitle: `${recipe.kind} · ${recipe.id}`,
       text: [recipe.name.zh, recipe.name.vi, recipe.description.zh, recipe.comment].filter(Boolean).join(' · ')
     });

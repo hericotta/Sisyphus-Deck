@@ -4,6 +4,7 @@
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import { textOf } from '#lib/format';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import DataTable from '#lib/components/DataTable.svelte';
 
@@ -45,7 +46,7 @@
       <label class="chip-option"><input type="radio" name="state" value="found" checked={data.filters.state === 'found'} /><span>{t(locale, 'drops.found')}</span></label>
       <label class="chip-option"><input type="radio" name="state" value="missing" checked={data.filters.state === 'missing'} /><span>{t(locale, 'drops.missing')}</span></label>
       <label class="chip-option"><input type="radio" name="state" value="stages" checked={data.filters.state === 'stages'} /><span>{t(locale, 'drops.stageLink')}</span></label>
-      <label class="chip-option"><input type="radio" name="state" value="no-pools" checked={data.filters.state === 'no-pools'} /><span>{t(locale, 'drops.noPools')}</span></label>
+      <label class="chip-option"><input type="radio" name="state" value="no-pools" checked={data.filters.state === 'no-pools'} /><span>{t(locale, 'drops.filterNoPools')}</span></label>
     </div>
   </fieldset>
   <fieldset class="chip-group">
@@ -61,9 +62,9 @@
 
 {#snippet cell(drop: any, column: { key: string })}
   {#if column.key === 'comment'}
-    <a href={drop.path} class="link font-medium">{drop.comment ?? t(locale, 'drops.title')}</a>
+    <a href={drop.path} class="link font-medium">{textOf(drop.label, locale) ?? t(locale, 'drops.title')}</a>
     <div class="mt-0.5 max-w-[520px] truncate text-2xs text-foam-500">
-      {drop.pools.map((pool: any) => pool.comment).filter(Boolean).join(' · ') || '—'}
+      {drop.pools.map((pool: any) => textOf(pool.label, locale)).filter(Boolean).join(' · ') || '—'}
     </div>
   {:else if column.key === 'pools'}
     <span class="tabular-nums">{drop.counts.pools}</span>
@@ -92,7 +93,7 @@
 {#snippet mobileRow(drop: any)}
   <a href={drop.path} class="panel-flat block p-3">
     <div class="flex items-center justify-between gap-2">
-      <span class="truncate text-sm font-medium text-foam-100">{drop.comment ?? t(locale, 'drops.title')}</span>
+      <span class="truncate text-sm font-medium text-foam-100">{textOf(drop.label, locale) ?? t(locale, 'drops.title')}</span>
       {#if drop.counts.rewards}
         <span class="chip chip-jade">{t(locale, 'common.available')}</span>
       {:else}

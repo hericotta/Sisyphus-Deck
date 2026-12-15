@@ -62,6 +62,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       name: stage.name,
       description: stage.description,
       stageIndex: stage.stageIndex,
+      stageIndexLabel: stage.stageIndexLabel,
+      commentLabel: stage.commentLabel,
       comment: stage.comment,
       chapter: stage.chapter,
       stageType: stage.stageType,

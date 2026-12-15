@@ -8,8 +8,10 @@ function haystack(drop: any): string {
   return searchText([
     drop.id,
     drop.comment,
+    drop.label?.vi,
+    drop.label?.en,
     drop.provenance?.sourceTable,
-    ...drop.pools.flatMap((pool: any) => [pool.id, pool.comment, pool.dropRate]),
+    ...drop.pools.flatMap((pool: any) => [pool.id, pool.comment, pool.label?.vi, pool.label?.en, pool.dropRate]),
     ...drop.stages.flatMap((stage: any) => [stage.id, stage.stageIndex, stage.name?.zh, stage.name?.vi, stage.name?.en])
   ]);
 }

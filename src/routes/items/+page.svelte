@@ -89,7 +89,7 @@
       {#if sourceTab}
         <EntityCard
           href={item.path}
-          title={item.name}
+          title={display(item.names, locale).text ?? item.name}
           subtitle={knownType(item.itemType ? String(item.itemType) : null)}
           category="item"
           variant="compact"

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber } from '#lib/format';
+  import { display, formatNumber, textOf } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -18,18 +18,18 @@
   ]);
 </script>
 
-<svelte:head><title>{name.text ?? stage.stageIndex ?? t(locale, 'stage.title')} · {t(locale, 'stage.title')}</title></svelte:head>
+<svelte:head><title>{name.text ?? textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex ?? t(locale, 'stage.title')} · {t(locale, 'stage.title')}</title></svelte:head>
 
 <EntityDetailLayout
   archetype="ledger"
   domain="voyage"
   eyebrow={t(locale, 'stage.title')}
-  title={name.text ?? stage.stageIndex ?? t(locale, 'stage.title')}
+  title={name.text ?? textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex ?? t(locale, 'stage.title')}
   {locale}
   {tabs}
 >
   {#snippet chips()}
-    <span class="chip chip-gold">{stage.stageIndex ?? '—'}</span>
+    <span class="chip chip-gold">{textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex ?? '—'}</span>
     {#if stage.chapter?.name}<span class="chip">{display(stage.chapter.name, locale).text}</span>{/if}
   {/snippet}
 
@@ -91,7 +91,7 @@
               <span class="grid h-9 w-9 place-items-center rounded-md border border-brass-500/30 bg-brass-500/5 text-brass-300"><Icon name="gift" size={15} /></span>
               <div class="min-w-0">
                 <p class="truncate text-sm text-foam-100">{t(locale, 'stage.drops')} {drop.id}</p>
-                <p class="truncate text-2xs text-foam-500">{drop.comment ?? '—'}</p>
+                <p class="truncate text-2xs text-foam-500">{textOf(drop.label, locale) ?? '—'}</p>
               </div>
             </a>
           {:else}

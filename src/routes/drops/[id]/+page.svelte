@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber } from '#lib/format';
+  import { display, formatNumber, textOf } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import CandidateLinks from '#lib/components/CandidateLinks.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -18,13 +18,13 @@
   ]);
 </script>
 
-<svelte:head><title>{drop.comment ?? t(locale, 'drops.title')} · {t(locale, 'drops.title')}</title></svelte:head>
+<svelte:head><title>{textOf(drop.label, locale) ?? t(locale, 'drops.title')} · {t(locale, 'drops.title')}</title></svelte:head>
 
 <EntityDetailLayout
   archetype="ledger"
   domain="voyage"
   eyebrow={t(locale, 'drops.title')}
-  title={drop.comment ?? t(locale, 'drops.title')}
+  title={textOf(drop.label, locale) ?? t(locale, 'drops.title')}
   {locale}
   {tabs}
 >
@@ -41,7 +41,7 @@
           <article class="panel-flat overflow-hidden">
             <header class="flex flex-wrap items-center gap-2 border-b border-hull-600/50 px-3 py-2.5">
               <span class="grid h-6 w-6 place-items-center rounded border border-hull-600 bg-hull-800 tabular-nums text-2xs text-foam-400">{index + 1}</span>
-              <span class="text-xs text-foam-400">{pool.comment ?? '—'}</span>
+              <span class="text-xs text-foam-400">{textOf(pool.label, locale) ?? '—'}</span>
               {#if pool.dropRate !== null}
                 <span class="ml-auto text-2xs text-foam-500">{t(locale, 'drops.rate')}: <span class="text-foam-300">{formatNumber(pool.dropRate, locale)}</span></span>
               {/if}

@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7254,
+  "keyCount": 7242,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -547,12 +547,22 @@
     ],
     "Box.201": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[374].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[250].names"
       }
     ],
     "Box.202": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[375].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -561,37 +571,14 @@
     ],
     "Box.203": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[376].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[252].names"
-      }
-    ],
-    "Box.211": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[253].names"
-      }
-    ],
-    "Box.212": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[254].names"
-      }
-    ],
-    "Box.213": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[255].names"
-      }
-    ],
-    "Box.214": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[256].names"
       }
     ],
     "BoxDes.201": [
@@ -1677,20 +1664,6 @@
         "trail": "[100].names"
       }
     ],
-    "Craft.390101": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[126].names"
-      }
-    ],
-    "Craft.390102": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[127].names"
-      }
-    ],
     "Craft.810002": [
       {
         "file": "recipes",
@@ -1950,6 +1923,11 @@
         "trail": "[22].name"
       },
       {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[22].rewards[0].candidates[0].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[86].names"
@@ -1965,6 +1943,11 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[23].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[23].rewards[0].candidates[0].name"
       },
       {
         "file": "source-items",
@@ -1984,6 +1967,11 @@
         "trail": "[24].name"
       },
       {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[24].rewards[0].candidates[0].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[88].names"
@@ -1999,6 +1987,11 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[25].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[25].rewards[0].candidates[0].name"
       },
       {
         "file": "source-items",
@@ -2018,6 +2011,11 @@
         "trail": "[26].name"
       },
       {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[26].rewards[0].candidates[0].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[90].names"
@@ -2033,6 +2031,11 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[27].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[27].rewards[0].candidates[0].name"
       },
       {
         "file": "source-items",
@@ -2052,6 +2055,11 @@
         "trail": "[28].name"
       },
       {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[28].rewards[0].candidates[0].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[92].names"
@@ -2067,6 +2075,11 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[29].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[29].rewards[0].candidates[0].name"
       },
       {
         "file": "source-items",
@@ -2086,6 +2099,11 @@
         "trail": "[30].name"
       },
       {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[30].rewards[0].candidates[0].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[94].names"
@@ -2101,6 +2119,11 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[31].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[31].rewards[0].candidates[0].name"
       },
       {
         "file": "source-items",
@@ -12772,146 +12795,166 @@
     ],
     "Expitem.300001": [
       {
-        "file": "recipes",
-        "category": "recipes",
-        "trail": "[32].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[31].pools[1].rewards[1].candidates[1].name"
       },
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[76].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[32].pools[1].rewards[1].candidates[1].name"
       },
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[220].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[33].pools[1].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[0].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[34].pools[1].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[1].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[35].pools[1].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[2].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[36].pools[1].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[3].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[37].pools[1].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[4].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[39].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[5].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[40].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[6].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[41].pools[0].rewards[0].candidates[1].name"
       }
     ],
     "Expitem.300002": [
       {
-        "file": "recipes",
-        "category": "recipes",
-        "trail": "[39].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[76].pools[2].rewards[0].candidates[1].name"
       },
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[77].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[77].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[227].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[78].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[15].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[79].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[22].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[80].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[29].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[81].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.towers[0].progress[4].rewards[3].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[82].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.towers[0].progress[5].rewards[3].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[83].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.towers[0].progress[6].rewards[3].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[84].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.towers[0].progress[7].rewards[3].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[85].pools[1].rewards[0].candidates[1].name"
       }
     ],
     "Expitem.300003": [
       {
-        "file": "recipes",
-        "category": "recipes",
-        "trail": "[40].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[87].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[78].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[88].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[228].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[89].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[36].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[90].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[43].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[91].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.towers[0].progress[9].rewards[3].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[92].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[1].preview[2].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[93].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[94].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[95].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[96].pools[1].rewards[0].candidates[1].name"
       }
     ],
     "Expitem.300004": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[259].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -12920,27 +12963,62 @@
     ],
     "Expitem.410001": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[79].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[21].pools[0].rewards[4].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[5].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[22].pools[0].rewards[4].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[12].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[23].pools[0].rewards[4].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[4].preview[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[24].pools[0].rewards[4].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[25].pools[0].rewards[4].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[26].pools[0].rewards[4].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[27].pools[0].rewards[4].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[28].pools[1].rewards[4].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[29].pools[1].rewards[4].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[30].pools[1].rewards[4].candidates[1].name"
       }
     ],
     "Expitem.410002": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[280].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -12964,6 +13042,11 @@
     ],
     "Expitem.410003": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[281].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[81].names"
@@ -12981,44 +13064,114 @@
     ],
     "Expitem.420001": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[82].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[31].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[18].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[32].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[25].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[33].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[32].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[34].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[35].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[36].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[37].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[71].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[72].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[73].pools[2].rewards[0].candidates[1].name"
       }
     ],
     "Expitem.420002": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[83].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[87].pools[2].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[39].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[88].pools[2].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[46].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[89].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[90].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[91].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[92].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[93].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[94].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[95].pools[2].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[96].pools[2].rewards[0].candidates[1].name"
       }
     ],
     "Expitem.420003": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[284].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -13027,12 +13180,22 @@
     ],
     "Expitem.420004": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[285].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[85].names"
       }
     ],
     "Expitem.420006": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[287].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -13050,6 +13213,11 @@
       }
     ],
     "Expitem.420007": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[288].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -14456,27 +14624,6 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[265].description"
-      }
-    ],
-    "GuildGoodsName_1": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[263].names"
-      }
-    ],
-    "GuildGoodsName_2": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[264].names"
-      }
-    ],
-    "GuildGoodsName_3": [
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[265].names"
       }
     ],
     "HeroDes.3001": [
@@ -24579,12 +24726,22 @@
     ],
     "Material.213001": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[24].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[9].names"
       }
     ],
     "Material.213002": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[25].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24593,12 +24750,22 @@
     ],
     "Material.213003": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[26].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[11].names"
       }
     ],
     "Material.213004": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[27].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24607,12 +24774,22 @@
     ],
     "Material.213005": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[28].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[13].names"
       }
     ],
     "Material.213006": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[29].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24621,12 +24798,22 @@
     ],
     "Material.213007": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[30].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[98].names"
       }
     ],
     "Material.214001": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[31].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24635,12 +24822,22 @@
     ],
     "Material.214002": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[32].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[15].names"
       }
     ],
     "Material.214003": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[33].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24649,12 +24846,22 @@
     ],
     "Material.214004": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[34].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[17].names"
       }
     ],
     "Material.214005": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[35].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24663,12 +24870,22 @@
     ],
     "Material.214006": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[36].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[19].names"
       }
     ],
     "Material.215001": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[39].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24677,12 +24894,22 @@
     ],
     "Material.215002": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[40].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[21].names"
       }
     ],
     "Material.215003": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[41].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24691,12 +24918,22 @@
     ],
     "Material.215004": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[42].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[23].names"
       }
     ],
     "Material.215005": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[43].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24705,12 +24942,22 @@
     ],
     "Material.215006": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[44].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[25].names"
       }
     ],
     "Material.215007": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[45].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24719,12 +24966,22 @@
     ],
     "Material.215010": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[48].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[27].names"
       }
     ],
     "Material.215011": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[49].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24733,39 +24990,124 @@
     ],
     "Material.220001": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[28].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[21].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[2].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[22].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[9].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[23].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[16].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[24].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[2].preview[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[25].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[26].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[27].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[28].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[29].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[30].pools[1].rewards[0].candidates[1].name"
       }
     ],
     "Material.220002": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[29].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[31].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[32].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[33].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[34].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[35].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[36].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[37].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[53].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[60].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[51].sourceMatches[0].names"
       }
     ],
     "Material.220003": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[52].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[46].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[47].rewards[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24774,9 +25116,39 @@
     ],
     "Material.220004": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[53].sourceMatches[0].names"
+      },
+      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[33].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[33].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[42].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[42].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[43].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[43].deduct[0].candidates[1].name"
       },
       {
         "file": "source-items",
@@ -24792,24 +25164,34 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[23].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[30].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[37].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[44].rewards[0].name"
       }
     ],
     "Material.220005": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[54].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[44].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[44].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[45].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[45].deduct[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24818,6 +25200,31 @@
     ],
     "Material.220006": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[55].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[46].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[46].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[47].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[47].deduct[0].candidates[1].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[33].names"
@@ -24825,39 +25232,144 @@
     ],
     "Material.220007": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[34].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[21].pools[0].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[2].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[22].pools[0].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[9].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[23].pools[0].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[16].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[24].pools[0].rewards[1].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[2].preview[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[25].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[26].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[27].pools[0].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[28].pools[1].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[29].pools[1].rewards[1].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[30].pools[1].rewards[1].candidates[1].name"
       }
     ],
     "Material.220008": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[35].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[31].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[32].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[33].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[34].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[35].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[36].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[37].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[54].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[61].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[57].sourceMatches[0].names"
       }
     ],
     "Material.220009": [
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[28].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[29].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[30].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[65].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[58].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[52].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[53].rewards[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24866,9 +25378,39 @@
     ],
     "Material.220010": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[59].sourceMatches[0].names"
+      },
+      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[34].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[34].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[48].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[48].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[49].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[49].deduct[0].candidates[1].name"
       },
       {
         "file": "source-items",
@@ -24884,24 +25426,34 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[23].rewards[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[30].rewards[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[37].rewards[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[44].rewards[1].name"
       }
     ],
     "Material.220011": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[60].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[50].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[50].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[51].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[51].deduct[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24910,6 +25462,31 @@
     ],
     "Material.220012": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[61].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[52].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[52].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[53].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[53].deduct[0].candidates[1].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[39].names"
@@ -24917,39 +25494,129 @@
     ],
     "Material.220013": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[40].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[21].pools[0].rewards[2].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[2].rewards[2].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[22].pools[0].rewards[2].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[9].rewards[2].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[23].pools[0].rewards[2].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[16].rewards[2].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[24].pools[0].rewards[2].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[2].preview[2].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[25].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[26].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[27].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[28].pools[1].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[29].pools[1].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[30].pools[1].rewards[2].candidates[1].name"
       }
     ],
     "Material.220014": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[41].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[31].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[32].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[33].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[34].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[35].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[36].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[37].pools[0].rewards[2].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[55].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[62].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[63].sourceMatches[0].names"
       }
     ],
     "Material.220015": [
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[66].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[64].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[58].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[59].rewards[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -24958,9 +25625,39 @@
     ],
     "Material.220016": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[65].sourceMatches[0].names"
+      },
+      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[35].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[35].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[54].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[54].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[55].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[55].deduct[0].candidates[1].name"
       },
       {
         "file": "source-items",
@@ -24976,24 +25673,34 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[23].rewards[2].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[30].rewards[2].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[37].rewards[2].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[44].rewards[2].name"
       }
     ],
     "Material.220017": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[66].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[56].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[56].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[57].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[57].deduct[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25002,6 +25709,31 @@
     ],
     "Material.220018": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[67].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[58].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[58].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[59].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[59].deduct[0].candidates[1].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[45].names"
@@ -25009,24 +25741,119 @@
     ],
     "Material.220019": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[46].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[21].pools[0].rewards[3].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[2].preview[3].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[22].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[23].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[24].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[25].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[26].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[27].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[28].pools[1].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[29].pools[1].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[30].pools[1].rewards[3].candidates[1].name"
       }
     ],
     "Material.220020": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[47].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[31].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[32].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[33].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[34].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[35].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[36].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[37].pools[0].rewards[3].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[56].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[63].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[69].sourceMatches[0].names"
       }
     ],
     "Material.220021": [
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[67].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[70].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25035,9 +25862,19 @@
     ],
     "Material.220022": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[71].sourceMatches[0].names"
+      },
+      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[36].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[36].rewards[0].candidates[1].name"
       },
       {
         "file": "source-items",
@@ -25052,12 +25889,22 @@
     ],
     "Material.220023": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[72].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[50].names"
       }
     ],
     "Material.220024": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[73].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25066,12 +25913,22 @@
     ],
     "Material.220025": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[74].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[102].names"
       }
     ],
     "Material.220026": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[75].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25080,12 +25937,22 @@
     ],
     "Material.220027": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[76].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[104].names"
       }
     ],
     "Material.220028": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[77].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25094,12 +25961,22 @@
     ],
     "Material.220029": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[78].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[106].names"
       }
     ],
     "Material.220030": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[79].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25108,12 +25985,22 @@
     ],
     "Material.220031": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[80].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[108].names"
       }
     ],
     "Material.220032": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[81].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25122,6 +26009,11 @@
     ],
     "Material.220033": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[82].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[110].names"
@@ -25129,57 +26021,62 @@
     ],
     "Material.250001": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[52].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[71].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[6].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[72].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[13].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[73].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[20].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[74].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[27].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[75].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[34].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[76].pools[1].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[41].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[77].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[48].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[78].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "gacha[0].costItem.name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[79].pools[0].rewards[0].candidates[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "gacha[1].costItem.name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[80].pools[0].rewards[0].candidates[1].name"
       }
     ],
     "Material.250002": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[94].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25188,12 +26085,22 @@
     ],
     "Material.250003": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[95].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[54].names"
       }
     ],
     "Material.250004": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[96].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25202,12 +26109,22 @@
     ],
     "Material.250008": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[100].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[114].names"
       }
     ],
     "Material.250009": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[101].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25216,12 +26133,22 @@
     ],
     "Material.263001": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[102].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[56].names"
       }
     ],
     "Material.263002": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[103].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25230,12 +26157,22 @@
     ],
     "Material.263003": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[104].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[58].names"
       }
     ],
     "Material.263004": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[105].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25244,12 +26181,22 @@
     ],
     "Material.263005": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[106].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[60].names"
       }
     ],
     "Material.263006": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[107].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25258,12 +26205,22 @@
     ],
     "Material.264001": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[109].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[62].names"
       }
     ],
     "Material.264002": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[110].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25272,12 +26229,22 @@
     ],
     "Material.264003": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[111].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[64].names"
       }
     ],
     "Material.264004": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[112].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25286,12 +26253,22 @@
     ],
     "Material.264005": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[113].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[66].names"
       }
     ],
     "Material.264006": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[114].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25300,12 +26277,22 @@
     ],
     "Material.264007": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[115].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[68].names"
       }
     ],
     "Material.264008": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[116].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25314,12 +26301,22 @@
     ],
     "Material.265001": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[117].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[70].names"
       }
     ],
     "Material.265002": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[118].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25328,12 +26325,22 @@
     ],
     "Material.265003": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[119].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[72].names"
       }
     ],
     "Material.265004": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[120].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25342,6 +26349,11 @@
     ],
     "Material.265005": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[121].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[74].names"
@@ -25349,12 +26361,57 @@
     ],
     "Material.265006": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[122].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[75].names"
       }
     ],
     "Material.310011": [
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[146].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[148].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[150].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[152].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[154].pools[0].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[127].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[60].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[61].rewards[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25364,19 +26421,44 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[3].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[10].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[3].preview[0].name"
       }
     ],
     "Material.310012": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[128].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[60].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[60].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[61].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[61].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[62].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[63].rewards[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25391,14 +26473,34 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[24].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[31].rewards[0].name"
       }
     ],
     "Material.310013": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[129].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[62].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[62].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[63].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[63].deduct[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25417,6 +26519,46 @@
     ],
     "Material.310021": [
       {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[146].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[148].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[150].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[152].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "drops",
+        "category": "drops",
+        "trail": "[154].pools[1].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[130].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[64].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[65].rewards[0].candidates[1].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[119].names"
@@ -25425,19 +26567,44 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[3].rewards[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[10].rewards[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resDungeons[3].preview[1].name"
       }
     ],
     "Material.310022": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[131].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[64].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[64].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[65].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[65].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[66].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[67].rewards[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25452,14 +26619,34 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[24].rewards[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[31].rewards[1].name"
       }
     ],
     "Material.310023": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[132].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[66].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[66].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[67].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[67].deduct[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25477,6 +26664,21 @@
       }
     ],
     "Material.310031": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[133].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[68].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[69].rewards[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25500,6 +26702,41 @@
     ],
     "Material.310032": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[134].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[68].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[68].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[69].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[69].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[70].deduct[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[71].rewards[0].candidates[1].name"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[123].names"
@@ -25513,14 +26750,34 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[24].rewards[2].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[31].rewards[2].name"
       }
     ],
     "Material.310033": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[135].sourceMatches[0].names"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[70].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[70].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[71].targetCandidates[1].name"
+      },
+      {
+        "file": "recipes",
+        "category": "recipes",
+        "trail": "[71].deduct[0].candidates[1].name"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -25539,16 +26796,14 @@
     ],
     "Material.390001": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[101].names"
-      }
-    ],
-    "Material.390004": [
+        "file": "items",
+        "category": "items",
+        "trail": "[140].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
-        "trail": "[125].names"
+        "trail": "[101].names"
       }
     ],
     "MaterialDes.213001": [
@@ -35288,54 +36543,54 @@
     ],
     "Resource.1005": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[128].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[114].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[0].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[115].pools[1].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[1].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[116].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[2].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[117].pools[1].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[3].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[118].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[4].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[119].pools[1].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[5].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[120].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[6].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[121].pools[1].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[7].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[122].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.main[8].rewards[1].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[123].pools[1].rewards[0].candidates[0].name"
       }
     ],
     "Resource.1006": [
@@ -35347,54 +36602,54 @@
     ],
     "Resource.1007": [
       {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[130].names"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[1].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[0].entries[0].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[38].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[0].entries[1].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[57].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[0].entries[2].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[58].pools[1].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[0].entries[3].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[76].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[0].entries[4].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[86].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[0].entries[5].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[98].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[1].entries[0].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[113].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[1].entries[1].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[115].pools[0].rewards[0].candidates[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "achievements[1].entries[2].rewards[0].name"
+        "file": "drops",
+        "category": "drops",
+        "trail": "[117].pools[0].rewards[0].candidates[0].name"
       }
     ],
     "Resource.1008": [
@@ -56235,6 +57490,11 @@
         "trail": "[19].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[290].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[230].names"
@@ -56265,6 +57525,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[1].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[291].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56299,6 +57564,11 @@
         "trail": "[5].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[292].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[232].names"
@@ -56329,6 +57599,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[3].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[293].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56363,6 +57638,11 @@
         "trail": "[4].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[294].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[234].names"
@@ -56393,6 +57673,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[12].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[295].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56427,6 +57712,11 @@
         "trail": "[7].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[297].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[236].names"
@@ -56457,6 +57747,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[17].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[298].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56491,6 +57786,11 @@
         "trail": "[6].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[299].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[238].names"
@@ -56521,6 +57821,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[0].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[300].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56555,6 +57860,11 @@
         "trail": "[11].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[301].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[240].names"
@@ -56585,6 +57895,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[10].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[302].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56619,6 +57934,11 @@
         "trail": "[9].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[303].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[242].names"
@@ -56649,6 +57969,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[2].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[304].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56683,6 +58008,11 @@
         "trail": "[13].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[305].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[244].names"
@@ -56713,6 +58043,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[14].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[306].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56747,6 +58082,11 @@
         "trail": "[15].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[307].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[246].names"
@@ -56777,6 +58117,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[16].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[308].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -56811,6 +58156,11 @@
         "trail": "[8].subcards[0].name"
       },
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[309].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[248].names"
@@ -56841,6 +58191,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[18].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[310].sourceMatches[0].names"
       },
       {
         "file": "source-items",
@@ -60326,18 +61681,6 @@
         "trail": "life.furniture[3].theme"
       }
     ],
-    "UI.PhoneChat.SubCardTopic.300501.1": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[374].titleValue"
-      },
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[374].textValue"
-      }
-    ],
     "UI.SDeck.Brief.Armorman": [
       {
         "file": "systems",
@@ -61113,38 +62456,6 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.events[6].description"
-      }
-    ],
-    "UI.SDeck.Fx.CmdDecoy": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[175].titleValue"
-      },
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[175].textValue"
-      },
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[242].titleValue"
-      },
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[242].textValue"
-      },
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[563].titleValue"
-      },
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[563].textValue"
       }
     ],
     "UI.SDeck.GoalAtk": [
@@ -63371,6 +64682,11 @@
     ],
     "Useable.100001": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[351].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[0].names"
@@ -63414,14 +64730,14 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[35].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[42].rewards[0].name"
       }
     ],
     "Useable.110001": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[352].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -63430,12 +64746,22 @@
     ],
     "Useable.110002": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[353].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[4].names"
       }
     ],
     "Useable.110003": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[354].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
@@ -63444,6 +64770,11 @@
     ],
     "Useable.110004": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[355].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[6].names"
@@ -63451,12 +64782,22 @@
     ],
     "Useable.110005": [
       {
+        "file": "items",
+        "category": "items",
+        "trail": "[356].sourceMatches[0].names"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[7].names"
       }
     ],
     "Useable.110006": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[357].sourceMatches[0].names"
+      },
       {
         "file": "source-items",
         "category": "source-items",
