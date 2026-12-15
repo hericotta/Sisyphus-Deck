@@ -704,7 +704,7 @@ function main() {
     // List-card framing of the splash the card would otherwise show (still first).
     const frame = cardFraming[base];
     const cardFrame = frame && (frame.src === staticSrc || (!staticSrc && frame.src === animatedSrc))
-      ? { src: frame.src, animated: Boolean(frame.animated), w: frame.w, h: frame.h, box: frame.box, cx: frame.cx }
+      ? { src: frame.src, animated: Boolean(frame.animated), w: frame.w, h: frame.h, fx: frame.fx, fy: frame.fy, wy: frame.wy }
       : null;
     return {
       base,
