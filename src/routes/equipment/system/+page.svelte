@@ -17,7 +17,11 @@
   const text = (value: any) => display(value, locale).text;
   const cap = (value: string | null | undefined) => (value ? value.charAt(0).toUpperCase() + value.slice(1) : '');
   const pct = (permille: number) => `${formatNumber(permille / 10, locale)}%`;
-  const attrName = (type: number) => formatAttributeType(type, 0, locale).label;
+  // Unnamed attributes (#14, #15) keep their id so two of them in one slot stay distinguishable.
+  const attrName = (type: number) => {
+    const attr = formatAttributeType(type, 0, locale);
+    return attr.known ? attr.label : `${attr.label} #${type}`;
+  };
 
   // Rule 4 carries a {0}% the tables do not define: show X instead of a raw placeholder.
   let rules = $derived(
@@ -32,6 +36,13 @@
   let floatMax = $derived(Math.max(...(sys?.subFloat ?? [[1000]]).map((pair: number[]) => pair[0])));
 
   // EXP per level for each quality, shown in the table dialog.
+  // Main stat pool per slot, shown for one quality at a time (default: highest).
+  let mainPool = $derived(sys?.mainPool ?? null);
+  let mainRare = $state<number | null>(null);
+  let activeRare = $derived(mainRare ?? (qualities.length ? qualities[qualities.length - 1].rare : null));
+  let activeQuality = $derived(qualities.find((q) => q.rare === activeRare) ?? null);
+  const mainValue = (type: number) => mainPool?.values.find((row: any) => row.rare === activeRare && row.type === type) ?? null;
+
   let expTabs = $derived(qualities.map((q) => ({ id: String(q.rare), label: rarityLabel(q.star), count: q.expSteps.length })));
   const expRows = (q: any) => {
     let total = 0;
@@ -55,6 +66,7 @@
     items={[
       { id: 'eq-rules', label: t(locale, 'equipment.rules') },
       { id: 'eq-qualities', label: t(locale, 'equipment.qualities'), count: qualities.length },
+      ...(mainPool ? [{ id: 'eq-mains', label: t(locale, 'equipment.mainPool'), count: mainPool.positions.length }] : []),
       { id: 'eq-subs', label: t(locale, 'equipment.subPool'), count: sys.subAttrs.length },
       { id: 'eq-materials', label: t(locale, 'equipment.materials'), count: sys.materials.length },
       ...(sys.recommend ? [{ id: 'eq-recommend', label: t(locale, 'equipment.recommend') }] : [])
@@ -116,6 +128,46 @@
       </div>
     </section>
 
+    {#if mainPool}
+      <section id="eq-mains" class="anchor-target">
+        <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="section-title">{t(locale, 'equipment.mainPool')}</h2>
+          <div class="flex flex-wrap gap-1" role="group" aria-label={t(locale, 'equipment.quality')}>
+            {#each qualities as q (q.rare)}
+              <button type="button" class="chip text-2xs {q.rare === activeRare ? 'chip-gold' : ''}" aria-pressed={q.rare === activeRare} onclick={() => (mainRare = q.rare)}>
+                <span class="chip-rarity-text" style={rarityStyle(q.star)}>{rarityLabel(q.star)}</span>
+              </button>
+            {/each}
+          </div>
+        </div>
+        <p class="mb-2 text-xs text-foam-500">{tf(locale, 'equipment.mainPoolNote', { max: activeQuality?.maxLevel ?? '?' })}</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">{t(locale, 'equipment.mainPool')}</caption>
+            <thead><tr><th>{t(locale, 'equipment.position')}</th><th>{t(locale, 'equipment.mainStats')}</th></tr></thead>
+            <tbody>
+              {#each mainPool.positions as slot (slot.position)}
+                <tr>
+                  <td class="whitespace-nowrap align-top text-foam-100">{equipmentPositionLabel(locale, slot.position)}</td>
+                  <td>
+                    <ul class="flex flex-wrap gap-1.5">
+                      {#each slot.types as type (type)}
+                        {@const row = mainValue(type)}
+                        <li class="rounded-md border border-hull-600/60 bg-hull-900/40 px-2 py-1 text-xs" data-main-pool={type}>
+                          <span class="text-foam-300">{attrName(type)}</span>
+                          {#if row}<span class="ml-1 tabular-nums text-foam-100">{formatAttributeType(type, row.base, locale).value} → {formatAttributeType(type, row.max, locale).value}</span>{/if}
+                        </li>
+                      {/each}
+                    </ul>
+                  </td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    {/if}
+
     <section id="eq-subs" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'equipment.subPool')}</h2>
       <p class="mb-2 text-xs text-foam-500">{tf(locale, 'equipment.subPoolNote', { min: pct(floatMin), max: pct(floatMax) })}</p>
@@ -159,9 +211,13 @@
     </section>
 
     {#if sys.recommend}
-      <section id="eq-recommend" class="panel anchor-target p-4 sm:p-5">
-        <h2 class="section-title mb-3">{t(locale, 'equipment.recommend')}</h2>
-        <div class="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <details id="eq-recommend" class="panel anchor-target group p-4 sm:p-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2">
+          <h2 class="section-title">{t(locale, 'equipment.recommend')}</h2>
+          <Icon name="chevron-down" size={16} className="text-foam-500 transition-transform group-open:rotate-180" />
+        </summary>
+        <p class="mt-2 text-xs text-foam-500">{t(locale, 'equipment.recommendHint')}</p>
+        <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
             <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'equipment.recMain')}</h3>
             <dl class="grid gap-1.5 sm:grid-cols-2">
@@ -191,7 +247,7 @@
             </div>
           </div>
         </div>
-      </section>
+      </details>
     {/if}
   </div>
 {:else}

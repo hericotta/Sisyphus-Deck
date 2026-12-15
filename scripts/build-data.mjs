@@ -2685,6 +2685,26 @@ function main() {
       const totalWeight = rows.reduce((sum, row) => sum + (row.Weight ?? 0), 0);
       return rows.map((row) => ({ type: row.ID, value: row.SubMax, weight: row.Weight, share: totalWeight ? row.Weight / totalWeight : null }));
     })(),
+    // Every main stat a slot can roll (union of Equip.MainAttrs per Position, table order kept),
+    // with +0 and max-level values per quality from EquipAttr (same formula as the detail page).
+    mainPool: (() => {
+      const byPosition = new Map();
+      for (const equip of equipRows) {
+        const list = byPosition.get(equip.Position) ?? [];
+        for (const type of equip.MainAttrs || []) if (!list.includes(type)) list.push(type);
+        byPosition.set(equip.Position, list);
+      }
+      const maxLevelByRare = new Map();
+      for (const equip of equipRows) maxLevelByRare.set(equip.Rare, Math.max(maxLevelByRare.get(equip.Rare) ?? 0, equip.MaxLevel ?? 0));
+      return {
+        positions: [...byPosition.entries()].sort((a, b) => a[0] - b[0]).map(([position, types]) => ({ position, types })),
+        values: equipAttrRows.map((row) => {
+          const perLevel = (row.MainGrowMil ?? 0) / 1000 + (row.MainGrow ?? 0);
+          const maxLevel = maxLevelByRare.get(row.Rare) ?? 0;
+          return { rare: row.Rare, type: row.AttrType, base: row.MainBase, max: Math.round((row.MainBase + perLevel * maxLevel) * 10) / 10, maxLevel };
+        })
+      };
+    })(),
     materials: (tableData.EquipMaterial || [])
       .slice()
       .sort((a, b) => (a.Sort ?? 0) - (b.Sort ?? 0))
