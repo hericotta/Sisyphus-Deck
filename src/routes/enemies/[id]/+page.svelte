@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, formatNumber } from '#lib/format';
+  import { display, displayName, formatNumber, textOf } from '#lib/format';
+  import Icon from '#lib/components/Icon.svelte';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
@@ -201,19 +202,17 @@
     <section id="drops" class="detail-section">
       <h2 class="section-title mb-2">{t(locale, 'enemies.drops')}</h2>
       {#if enemy.drops.length}
-        <div class="table-wrap">
-          <table class="data-table">
-            <caption class="sr-only">{t(locale, 'enemies.drops')}</caption>
-            <thead><tr><th>{t(locale, 'stage.drops')}</th><th>{t(locale, 'drops.pools')}</th></tr></thead>
-            <tbody>
-              {#each enemy.drops as drop}
-                <tr>
-                  <td><a href={drop.path} class="link">{t(locale, 'common.details')}</a></td>
-                  <td>{drop.pools}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {#each enemy.drops as drop (drop.id)}
+            <a href={drop.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-brass-500/30 bg-brass-500/5 text-brass-300"><Icon name="gift" size={15} /></span>
+              <div class="min-w-0">
+                <p class="truncate text-sm text-foam-100">{textOf(drop.label, locale) ?? `${t(locale, 'stage.drops')} ${drop.id}`}</p>
+                <p class="text-2xs text-foam-500">{drop.pools} {t(locale, 'drops.pools').toLowerCase()}</p>
+              </div>
+              <Icon name="arrow-right" size={13} className="ml-auto shrink-0 text-foam-500" />
+            </a>
+          {/each}
         </div>
       {:else}
         <EmptyState icon="gift" />

@@ -47,7 +47,12 @@
             {#if members.length}
               <ul class="mt-2 flex flex-wrap gap-1.5">
                 {#each members as member (member.id)}
-                  <li><a href={member.path} class="reward-chip hover:border-brass-500/50 hover:text-brass-300">{display(member.name, locale).text ?? `#${member.id}`}</a></li>
+                  <li>
+                    <a href={member.path} class="reward-chip gap-1.5 hover:border-brass-500/50 hover:text-brass-300 {member.image ? 'pl-1' : ''}">
+                      {#if member.image}<span class="avatar-dot" aria-hidden="true"><img src={member.image} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>{/if}
+                      {display(member.name, locale).text ?? `#${member.id}`}
+                    </a>
+                  </li>
                 {/each}
               </ul>
             {:else}
