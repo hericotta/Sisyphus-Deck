@@ -1,7 +1,7 @@
 <script lang="ts">
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import type { EntityCategory } from '#lib/entity-display';
-  import { r2Src } from '#lib/assets';
+  import { cardSrc } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
   /** Face centre (fx, fy) and waist line (wy) of the source art, in source pixels (scripts/assets/card-thumbs.py). */
@@ -73,7 +73,7 @@
   }
 
   let broken = $state(false);
-  let resolvedSrc = $derived(broken ? null : r2Src(imageSrc));
+  let resolvedSrc = $derived(broken ? null : cardSrc(imageSrc));
   let showImage = $derived(Boolean(resolvedSrc));
   let rarityLevel = $derived(rarity !== null && rarity !== undefined ? Math.min(Math.max(Number(rarity) || 1, 1), 6) : null);
   let mediaAspect = $derived(
