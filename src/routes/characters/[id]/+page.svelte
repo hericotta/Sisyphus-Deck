@@ -62,6 +62,16 @@
     character.cvPinyin ?? character.cv?.zh ?? display(character.cv, locale).text ?? '—'
   );
 
+  // Role / formation chips toggle their description; the stat tables open in a dialog.
+  let openInfo = $state<'role' | 'formation' | null>(null);
+  let infoEntry = $derived(openInfo ? character[openInfo] : null);
+  let tablesDialog = $state<HTMLDialogElement | null>(null);
+  let tablesTab = $state<'levels' | 'breaks'>('levels');
+  function openTables(tab: 'levels' | 'breaks' = 'levels') {
+    tablesTab = tab;
+    tablesDialog?.showModal();
+  }
+
   let maxLevel = $derived(Math.max(1, character.levels.length));
   let level = $state(1);
   let selectedLevel = $derived(character.levels.find((row: any) => row.Level === level) ?? character.levels[0] ?? null);
@@ -103,8 +113,6 @@
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
     ...(outfits.length ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
-    { id: 'levels', label: t(locale, 'detail.tab.levels') },
-    { id: 'breaks', label: t(locale, 'characters.breakSection') },
     { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
   ]);
 </script>
@@ -137,20 +145,13 @@
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
     </dl>
-    {#if character.role || character.formation}
-      <dl class="mt-3 grid gap-2 sm:grid-cols-2">
-        {#each [{ label: t(locale, 'characters.role'), entry: character.role }, { label: t(locale, 'characters.formation'), entry: character.formation }] as cell (cell.label)}
-          {#if cell.entry}
-            <div class="rounded-lg border border-hull-600/50 bg-hull-900/70 p-3 backdrop-blur-sm">
-              <dt class="text-2xs uppercase tracking-wide text-foam-400">{cell.label}</dt>
-              <dd class="mt-0.5 font-display text-base text-foam-100">{display(cell.entry.name, locale).text}</dd>
-              {#if display(cell.entry.description, locale).text}
-                <dd class="mt-1 text-xs leading-5 text-foam-300">{display(cell.entry.description, locale).text}</dd>
-              {/if}
-            </div>
-          {/if}
-        {/each}
-      </dl>
+    {#if infoEntry}
+      <div id="hero-class-info" class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 px-3 py-2 backdrop-blur-sm" role="region" aria-label={t(locale, openInfo === 'role' ? 'characters.role' : 'characters.formation')}>
+        <p class="text-2xs uppercase tracking-wide text-foam-400">{t(locale, openInfo === 'role' ? 'characters.role' : 'characters.formation')} · <span class="text-foam-100">{display(infoEntry.name, locale).text}</span></p>
+        {#if display(infoEntry.description, locale).text}
+          <p class="mt-0.5 text-xs leading-5 text-foam-300">{display(infoEntry.description, locale).text}</p>
+        {/if}
+      </div>
     {/if}
     <div class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
       {#if description.text}
@@ -169,7 +170,21 @@
   {#snippet heroSide()}
     <div class="flex items-center justify-between gap-2 border-b border-hull-600/50 pb-2">
       <h2 class="font-display text-lg text-foam-100">{t(locale, 'common.level')}</h2>
-      <span class="chip chip-ember tabular-nums">{level}</span>
+      <div class="flex items-center gap-1.5">
+        <span class="chip chip-ember tabular-nums">{level}</span>
+        {#if character.levels.length || character.breaks.length}
+          <button
+            type="button"
+            class="grid h-8 w-8 place-items-center rounded-md border border-hull-600/70 text-foam-300 transition-colors hover:border-crimson-400/60 hover:text-crimson-300"
+            title={t(locale, 'characters.statTables')}
+            aria-label={t(locale, 'characters.statTables')}
+            aria-haspopup="dialog"
+            onclick={() => openTables('levels')}
+          >
+            <Icon name="table" className="h-4 w-4" />
+          </button>
+        {/if}
+      </div>
     </div>
     {#if character.levels.length}
       <input
@@ -193,8 +208,21 @@
 
   {#snippet chips()}
     <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}>{rarityLabel(character.rareLevel)}</span>
-    {#if character.role}<span class="chip">{display(character.role.name, locale).text}</span>{/if}
-    {#if character.formation}<span class="chip">{display(character.formation.name, locale).text}</span>{/if}
+    {#each [{ id: 'role' as const, entry: character.role, label: 'characters.role' as const }, { id: 'formation' as const, entry: character.formation, label: 'characters.formation' as const }] as chip (chip.id)}
+      {#if chip.entry}
+        <button
+          type="button"
+          class="chip cursor-pointer gap-1 transition-colors hover:border-crimson-400/60 {openInfo === chip.id ? 'chip-ember' : ''}"
+          aria-expanded={openInfo === chip.id}
+          aria-controls="hero-class-info"
+          title={t(locale, chip.label)}
+          onclick={() => (openInfo = openInfo === chip.id ? null : chip.id)}
+        >
+          {display(chip.entry.name, locale).text}
+          <Icon name="chevron-down" className="h-3 w-3 transition-transform {openInfo === chip.id ? 'rotate-180' : ''}" />
+        </button>
+      {/if}
+    {/each}
   {/snippet}
 
   <section id="skills" class="detail-section">
@@ -343,10 +371,27 @@
   </section>
   {/if}
 
-  <section id="levels" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.levelTable')}</h2>
+  <dialog
+    bind:this={tablesDialog}
+    class="stat-dialog"
+    aria-label={t(locale, 'characters.statTables')}
+    onclick={(event) => { if (event.target === tablesDialog) tablesDialog?.close(); }}
+  >
+    <div class="flex max-h-[85vh] flex-col">
+      <div class="flex items-center justify-between gap-2 border-b border-hull-600/60 px-4 py-3">
+        <div class="flex gap-1" role="tablist">
+          {#each [{ id: 'levels' as const, label: t(locale, 'characters.levelTable') }, { id: 'breaks' as const, label: t(locale, 'characters.breakSection') }] as tab (tab.id)}
+            <button type="button" role="tab" aria-selected={tablesTab === tab.id} class="chip {tablesTab === tab.id ? 'chip-ember' : ''}" onclick={() => (tablesTab = tab.id)}>{tab.label}</button>
+          {/each}
+        </div>
+        <button type="button" class="grid h-8 w-8 place-items-center rounded-md text-foam-300 hover:text-crimson-300" aria-label={t(locale, 'common.close')} onclick={() => tablesDialog?.close()}>
+          <Icon name="x" className="h-4 w-4" />
+        </button>
+      </div>
+      <div class="min-h-0 flex-1 overflow-auto p-3">
+        {#if tablesTab === 'levels'}
     {#if character.levels.length}
-      <div class="max-h-[24rem] overflow-auto rounded-lg border border-hull-600/70">
+      <div class="overflow-auto rounded-lg border border-hull-600/70">
         <table class="data-table">
           <caption class="sr-only">{t(locale, 'characters.levelTable')}</caption>
           <thead class="sticky top-0"><tr><th>{t(locale, 'common.level')}</th><th>HP</th><th>ATK</th><th>DEF</th><th>{t(locale, 'characters.reqExp')}</th><th>{t(locale, 'characters.reqGold')}</th></tr></thead>
@@ -367,10 +412,7 @@
     {:else}
       <EmptyState icon="activity" title={t(locale, 'characters.noLevels')} />
     {/if}
-  </section>
-
-  <section id="breaks" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.breakSection')}</h2>
+        {:else}
     {#if character.breaks.length}
       <div class="overflow-auto rounded-lg border border-hull-600/70">
           <table class="data-table">
@@ -393,7 +435,10 @@
     {:else}
       <EmptyState icon="activity" />
     {/if}
-  </section>
+        {/if}
+      </div>
+    </div>
+  </dialog>
 
   <section id="tidemarks" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.tidemarkSection')}</h2>
