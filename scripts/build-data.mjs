@@ -998,6 +998,51 @@ function main() {
     .filter((row) => row.ItemType === 3 && row.RestoreNum > 0)
     .sort((a, b) => b.RestoreNum - a.RestoreNum)
     .map((row) => [String(row.ID), row.RestoreNum]);
+  // Tidemark upgrade planner: per-level EXP (SubCardExp) paid with Tidemark EXP
+  // items (SubCardMaterial), plus the SubCardLevel DeductList of level N for
+  // N→N+1; breakthroughs spend duplicate items; talents level 1..10.
+  const subCardExpByLevel = new Map((tableData.SubCardExp || []).map((row) => [row.ID, row.RequireExp ?? 0]));
+  const tidemarkExpItems = (tableData.SubCardMaterial || [])
+    .filter((row) => row.Exp > 0)
+    .sort((a, b) => b.Exp - a.Exp)
+    .map((row) => [String(row.ID), row.Exp]);
+  for (const card of tidemarks) {
+    const materials = { cree: creeRef };
+    const costOf = (deduct) =>
+      (Array.isArray(deduct) ? deduct : []).flatMap((entry) => {
+        if (entry.Type === 1 && entry.ID === 5) return [['cree', entry.Num]];
+        if (entry.Type !== 2) return [];
+        const key = String(entry.ID);
+        if (!materials[key]) materials[key] = materialRef(key);
+        return [[key, entry.Num]];
+      });
+    const caps = card.breaks.map((row) => row.HeroLevelUpLimit).filter(Number.isFinite);
+    const maxLevel = caps.length ? Math.max(...caps) : card.levels.at(-1)?.Level ?? 1;
+    const levels = card.levels
+      .filter((row) => row.Level < maxLevel)
+      .map((row) => {
+        const cost = costOf(row.DeductList);
+        const cree = cost.filter(([key]) => key === 'cree').reduce((sum, [, num]) => sum + num, 0);
+        const extra = cost.filter(([key]) => key !== 'cree');
+        return extra.length ? [subCardExpByLevel.get(row.Level) ?? 0, cree, extra] : [subCardExpByLevel.get(row.Level) ?? 0, cree];
+      });
+    if (levels.length) for (const [key] of tidemarkExpItems) materials[key] = materialRef(key);
+    // Talent level costs are the same table for every talent; use the card's first.
+    const talentLevels = card.talents.find((talent) => talent.levels.length)?.levels ?? [];
+    card.upgrade = {
+      maxLevel,
+      levels,
+      expItems: tidemarkExpItems,
+      breaks: card.breaks.filter((row) => row.DeductList?.length).map((row) => ({ at: row.HeroLevelUpLimit, cost: costOf(row.DeductList) })),
+      skills: [],
+      major: [],
+      minor: [],
+      talents: talentLevels.length
+        ? { slots: card.unlockTalentPools.length, max: talentLevels.length, costs: talentLevels.map((level) => costOf(level.deduct)) }
+        : null,
+      materials
+    };
+  }
   const characters = heroRows.map((hero) => {
     const name = localized(hero.Name, zhMap, viMap, enMap);
     const description = localized(hero.Description, zhMap, viMap, enMap);

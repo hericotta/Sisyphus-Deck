@@ -9,6 +9,7 @@
   import StatList from '#lib/components/StatList.svelte';
   import StatTables, { attributeColumns } from '#lib/components/StatTables.svelte';
   import StatTable from '#lib/components/StatTable.svelte';
+  import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -77,6 +78,7 @@
 
   let tabs = $derived([
     { id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') },
+    ...(card.upgrade?.levels?.length ? [{ id: 'planner', label: t(locale, 'planner.title') }] : []),
     ...(story.text ? [{ id: 'story', label: t(locale, 'tidemarks.story') }] : [])
   ]);
 </script>
@@ -173,6 +175,13 @@
       <EmptyState icon="layers" title={t(locale, 'tidemarks.noDesc')} />
     {/if}
   </section>
+
+  {#if card.upgrade?.levels?.length}
+    <section id="planner" class="detail-section">
+      <h2 class="section-title mb-3">{t(locale, 'planner.title')}</h2>
+      {#key card.id}<UpgradePlanner upgrade={card.upgrade} {locale} kind="tidemark" />{/key}
+    </section>
+  {/if}
 
   {#if story.text}
   <section id="story" class="detail-section">
