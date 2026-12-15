@@ -378,6 +378,21 @@
     @apply border-tide-500/40 bg-tide-500/10 text-tide-400;
   }
 
+  .stat-dialog {
+    @apply w-[min(56rem,calc(100vw-1.5rem))] max-w-none rounded-xl border border-hull-600/70 bg-hull-900 p-0 text-foam-200 shadow-2xl;
+    position: fixed;
+    inset: 0;
+    /* Parent space-y-* would otherwise set block margins and pin it to the top. */
+    margin: auto !important;
+    height: fit-content;
+    max-height: 88vh;
+  }
+
+  .stat-dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+
   .chip-rarity-text {
     color: var(--rarity);
   }
