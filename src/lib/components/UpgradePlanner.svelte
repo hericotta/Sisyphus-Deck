@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
+  import RangePair from './RangePair.svelte';
 
   type Cost = [string, number];
   let { upgrade, locale }: { upgrade: any; locale: Locale } = $props();
@@ -17,10 +18,6 @@
   let majorTo = $state(init.major.length);
   let minorFrom = $state(0);
   let minorTo = $state(init.minor.length);
-
-  // "From" never passes "to": moving one thumb past the other drags it along.
-  const clampPair = (from: number, to: number, moved: 'from' | 'to') =>
-    from <= to ? [from, to] : moved === 'from' ? [from, from] : [to, to];
 
   function total(costs: Cost[][]) {
     const sum = new Map<string, number>();
@@ -74,11 +71,13 @@
       });
   }
 
+  let levelList = $derived(entries(levelTotal));
+  let skillList = $derived(entries(skillTotal));
+  let fromTo = $derived({ fromLabel: t(locale, 'planner.from'), toLabel: t(locale, 'planner.to') });
   const SKILL_LABEL: Record<number, 'characters.normalAttack' | 'characters.skill'> = { 1: 'characters.normalAttack', 2: 'characters.skill' };
 </script>
 
-{#snippet mats(sum: Map<string, number>)}
-  {@const list = entries(sum)}
+{#snippet mats(list: ReturnType<typeof entries>)}
   {#if list.length}
     <ul class="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
       {#each list as mat (mat.key)}
@@ -100,41 +99,6 @@
   {/if}
 {/snippet}
 
-{#snippet pair(id: string, label: string, min: number, max: number, from: number, to: number, set: (f: number, t: number) => void)}
-  <div class="rounded-md border border-hull-600/60 bg-hull-850/60 p-2.5">
-    <div class="flex items-center justify-between gap-2">
-      <span class="text-xs font-medium text-foam-300">{label}</span>
-      <span class="chip chip-gold tabular-nums text-2xs">{from} → {to}</span>
-    </div>
-    <label class="mt-2 block text-2xs uppercase tracking-wide text-foam-500" for="{id}-from">{t(locale, 'planner.from')}</label>
-    <input
-      id="{id}-from"
-      type="range"
-      class="h-6 w-full cursor-pointer accent-crimson-500"
-      {min}
-      {max}
-      value={from}
-      oninput={(event) => {
-        const [f, tt] = clampPair(Number(event.currentTarget.value), to, 'from');
-        set(f, tt);
-      }}
-    />
-    <label class="block text-2xs uppercase tracking-wide text-foam-500" for="{id}-to">{t(locale, 'planner.to')}</label>
-    <input
-      id="{id}-to"
-      type="range"
-      class="h-6 w-full cursor-pointer accent-crimson-500"
-      {min}
-      {max}
-      value={to}
-      oninput={(event) => {
-        const [f, tt] = clampPair(from, Number(event.currentTarget.value), 'to');
-        set(f, tt);
-      }}
-    />
-    <div class="flex justify-between text-2xs tabular-nums text-foam-500"><span>{min}</span><span>{max}</span></div>
-  </div>
-{/snippet}
 
 <div class="space-y-5">
   <div>
@@ -142,36 +106,32 @@
       <h3 class="text-sm font-semibold text-foam-100">{t(locale, 'planner.levelMats')}</h3>
       <span class="text-2xs text-foam-400">Lv.{levelFrom} → Lv.{levelTo} · {tf(locale, 'planner.ascensions', { n: ascensionCount })}</span>
     </div>
-    {@render mats(levelTotal)}
+    {@render mats(levelList)}
     <div class="mt-3">
-      {@render pair('plan-level', t(locale, 'common.level'), 1, maxLevel, levelFrom, levelTo, (f, tt) => {
-        levelFrom = f;
-        levelTo = tt;
-      })}
+      <RangePair id="plan-level" label={t(locale, 'common.level')} min={1} max={maxLevel} bind:from={levelFrom} bind:to={levelTo} {...fromTo} />
     </div>
   </div>
 
   <div>
     <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'planner.skillMats')}</h3>
-    {@render mats(skillTotal)}
-    <div class="mt-3 grid gap-2 sm:grid-cols-2">
+    {@render mats(skillList)}
+    <div class="planner-grid mt-3">
       {#each upgrade.skills as skill, index (skill.slot)}
-        {@render pair(`plan-skill-${skill.slot}`, SKILL_LABEL[skill.slot] ? t(locale, SKILL_LABEL[skill.slot]) : `#${skill.slot}`, 1, skill.max, skillFrom[index] ?? 1, skillTo[index] ?? skill.max, (f, tt) => {
-          skillFrom[index] = f;
-          skillTo[index] = tt;
-        })}
+        <RangePair
+          id="plan-skill-{skill.slot}"
+          label={SKILL_LABEL[skill.slot] ? t(locale, SKILL_LABEL[skill.slot]) : `#${skill.slot}`}
+          min={1}
+          max={skill.max}
+          bind:from={skillFrom[index]}
+          bind:to={skillTo[index]}
+          {...fromTo}
+        />
       {/each}
       {#if upgrade.major.length}
-        {@render pair('plan-major', t(locale, 'planner.major'), 0, upgrade.major.length, majorFrom, majorTo, (f, tt) => {
-          majorFrom = f;
-          majorTo = tt;
-        })}
+        <RangePair id="plan-major" label={t(locale, 'planner.major')} min={0} max={upgrade.major.length} bind:from={majorFrom} bind:to={majorTo} {...fromTo} />
       {/if}
       {#if upgrade.minor.length}
-        {@render pair('plan-minor', t(locale, 'planner.minor'), 0, upgrade.minor.length, minorFrom, minorTo, (f, tt) => {
-          minorFrom = f;
-          minorTo = tt;
-        })}
+        <RangePair id="plan-minor" label={t(locale, 'planner.minor')} min={0} max={upgrade.minor.length} bind:from={minorFrom} bind:to={minorTo} {...fromTo} />
       {/if}
     </div>
   </div>
@@ -189,6 +149,11 @@
     background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, #6b7280) 16%, transparent), transparent 70%);
     padding: 0.5rem 0.625rem;
     transition: border-color 0.15s;
+  }
+  .planner-grid {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   }
   a.mat-tile:hover {
     border-color: var(--rarity, #9ca3af);

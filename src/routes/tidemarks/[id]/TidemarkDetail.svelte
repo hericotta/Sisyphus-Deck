@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber, formatPermilleAsPercent, rarityLabel, rarityStyle } from '#lib/format';
+  import { display, formatNumber, formatPermilleAsPercent, rarityLabel, rarityStyle, rangeFill } from '#lib/format';
   import { attributeForField, attributeLabel } from '#lib/attribute-registry';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -141,13 +141,14 @@
     {#if card.levels.length}
       <input
         type="range"
-        class="mt-4 h-6 w-full cursor-pointer accent-crimson-500"
+        class="range mt-4"
         min={1}
         max={maxLevel}
+        style:--fill={rangeFill(level, 1, maxLevel)}
         bind:value={level}
         aria-label={t(locale, 'common.level')}
       />
-      <div class="mb-3 flex justify-between text-2xs tabular-nums text-foam-500"><span>1</span><span>{maxLevel}</span></div>
+      <div class="range-scale mb-3 mt-1"><span>1</span><span>{maxLevel}</span></div>
       <StatList items={[...baseStats, ...levelPercentStats]} />
     {:else}
       <p class="mt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
