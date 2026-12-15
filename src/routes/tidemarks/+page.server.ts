@@ -61,7 +61,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       rareLevel: card.rareLevel,
       hero: card.hero,
       counts: card.counts,
-      assets: { subStaticSrc: card.assets?.subStaticSrc ?? null, subAnimatedSrc: card.assets?.subAnimatedSrc ?? null }
+      assets: { subCardSrc: card.assets?.subCardSrc ?? null, subStaticSrc: card.assets?.subStaticSrc ?? null, subAnimatedSrc: card.assets?.subAnimatedSrc ?? null }
     })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, rare, hero, sort },

@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-set card focus per hero art (fractions of the source image: fx/fy = face centre, wy = waist line). Measured on the art scripts/assets/card-thumbs.py uses (still splash, else first frame of the idle). Cards put the face at 50%/28% and the waist near the bottom, like portrait cards on hsr.nanoka.cc. Heroes without an entry fall back to the visible-pixel box.",
+  "_comment": "Hand-set card focus per hero art (fractions of the source image: fx/fy = face centre, wy = waist line). Measured on the art (characters: heroes, Tidemarks: tidemarks) scripts/assets/card-thumbs.py uses (still splash, else first frame of the idle). Cards put the face at 50%/28% and the waist near the bottom, like portrait cards on hsr.nanoka.cc. Heroes without an entry fall back to the visible-pixel box. `cover: true` marks scene art with a background: the crop stays inside the picture.",
   "heroes": {
     "AXE": {
       "fx": 0.44,
@@ -55,6 +55,73 @@
       "fx": 0.58,
       "fy": 0.175,
       "wy": 0.47
+    }
+  },
+  "tidemarks": {
+    "AXE": {
+      "fx": 0.59,
+      "fy": 0.45,
+      "wy": 0.93,
+      "cover": true
+    },
+    "Andoni": {
+      "fx": 0.5,
+      "fy": 0.1,
+      "wy": 0.42
+    },
+    "Fang": {
+      "fx": 0.49,
+      "fy": 0.355,
+      "wy": 0.755,
+      "cover": true
+    },
+    "Heming": {
+      "fx": 0.505,
+      "fy": 0.252,
+      "wy": 0.482
+    },
+    "Joshua": {
+      "fx": 0.47,
+      "fy": 0.07,
+      "wy": 0.33
+    },
+    "Liufeng": {
+      "fx": 0.5,
+      "fy": 0.27,
+      "wy": 0.55
+    },
+    "Oday": {
+      "fx": 0.47,
+      "fy": 0.38,
+      "wy": 0.68
+    },
+    "Opray": {
+      "fx": 0.4,
+      "fy": 0.47,
+      "wy": 1.01,
+      "cover": true
+    },
+    "Ricochet": {
+      "fx": 0.52,
+      "fy": 0.134,
+      "wy": 0.404
+    },
+    "Sacador": {
+      "fx": 0.52,
+      "fy": 0.27,
+      "wy": 0.7,
+      "cover": true
+    },
+    "Serval": {
+      "fx": 0.48,
+      "fy": 0.433,
+      "wy": 0.723
+    },
+    "Severin": {
+      "fx": 0.66,
+      "fy": 0.62,
+      "wy": 1.07,
+      "cover": true
     }
   }
 }
