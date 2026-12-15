@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getTidemark } from '#lib/server/data';
+import { getTidemark, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 const BASE_LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef'];
@@ -20,7 +20,12 @@ function slimLevels(levels: any[] = []) {
 
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const full = getTidemark(params.id);
-  if (!full) throw error(404, 'Tidemark not found');
+  if (!full) {
+    // Named in the textmap, not playable in this beta: placeholder page.
+    const upcoming = getUpcomingEntry('tidemarks', params.id);
+    if (upcoming) return { upcoming };
+    throw error(404, 'Tidemark not found');
+  }
   const { talents, raw, provenance, counts, levels, ...rest } = full as any;
   return { card: { ...rest, levels: slimLevels(levels) } };
 });

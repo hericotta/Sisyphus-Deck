@@ -1,13 +1,18 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getCharacter } from '#lib/server/data';
+import { getCharacter, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 const LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef', 'RequireExp', 'RequireGold'] as const;
 
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const full = getCharacter(params.id);
-  if (!full) throw error(404, 'Character not found');
+  if (!full) {
+    // Named in the textmap, not playable in this beta: placeholder page.
+    const upcoming = getUpcomingEntry('characters', params.id);
+    if (upcoming) return { upcoming };
+    throw error(404, 'Character not found');
+  }
   // Send only what the page renders. Skills come from skillGroups; the level
   // table shows six columns; story chapters after the first are fetched from
   // ./story when the reader opens one (see story/+server.ts).

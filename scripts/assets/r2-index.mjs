@@ -18,7 +18,9 @@
  *   {Base}_FavorCG_HQ.{png|webp}          character Affinity CG (max-Affinity reward)
  *   {Base}_card.webp / card/{Base}.webp   character list card (scripts/assets/card-thumbs.py)
  *   {SkillID}_{Hero}_{Attack_1|Attack_2|Ultimate[_n]}__{Name}__.{png|webp}  skill icon
- * {Base} is the hero DataName without "_Data". Objects that match no game
+ * {Base} is the hero DataName without "_Data". An upcoming character or Tidemark
+ * with no DataName yet uses its game ID as {Base} ({HeroId}_FullArt-T.webp,
+ * {TidemarkId}_idle.webp); six digits read as a Tidemark. Objects that match no game
  * entity are listed under `unmapped` and not used.
  *
  * Auth: set CLOUDFLARE_API_TOKEN (R2 read) or run behind a proxy that injects
@@ -150,9 +152,16 @@ export function buildRegistries(snapshot, { heroes, subCards, skills }) {
     const base = { objectKey: object.key, path: publicUrl(object.key), md5: object.etag, bytes: object.size, width: object.width, height: object.height, format: object.format };
     const splashMatch = matchSplash(object.key);
     if (splashMatch) {
-      const { heroBase, scope, mode } = splashMatch;
+      const { heroBase, mode } = splashMatch;
+      let { scope } = splashMatch;
       const hero = heroByBase.get(heroBase);
-      const entityId = hero ? (scope === 'character' ? hero.ID : firstSubCardByHero.get(hero.ID)?.ID) : null;
+      let entityId = hero ? (scope === 'character' ? hero.ID : firstSubCardByHero.get(hero.ID)?.ID) : null;
+      // Upcoming entries have no DataName yet: their art is named by game ID
+      // ({HeroId}_FullArt-T, {TidemarkId}_FullArt-T). Six digits = Tidemark.
+      if (!hero && /^\d{4}$|^\d{6}$/.test(heroBase) && mode !== 'favor-cg' && mode !== 'card') {
+        entityId = Number(heroBase);
+        if (heroBase.length === 6) scope = 'tidemark';
+      }
       if (!entityId) {
         unmapped.push({ objectKey: object.key, reason: hero ? 'hero has no Tidemark' : `no hero with DataName ${heroBase}_Data` });
         continue;

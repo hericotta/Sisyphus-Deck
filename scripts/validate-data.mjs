@@ -101,6 +101,8 @@ const meta = readJson('meta.json');
 const tables = readJson('tables-index.json');
 const characters = readJson('characters.json');
 const tidemarks = readJson('tidemarks.json');
+// Placeholder pages for entries named in the textmap but not in this beta.
+const upcoming = readJson('upcoming.json');
 const skills = readJson('skills.json');
 const equipment = readJson('equipment.json');
 const items = readJson('items.json');
@@ -251,8 +253,8 @@ for (const [label, rows] of [
 
 console.log('Validating internal links...');
 const routeSets = [
-  ['/characters/', new Set(characters.map((row) => String(row.id)))],
-  ['/tidemarks/', new Set(tidemarks.map((row) => String(row.id)))],
+  ['/characters/', new Set([...characters, ...upcoming.characters].map((row) => String(row.id)))],
+  ['/tidemarks/', new Set([...tidemarks, ...upcoming.tidemarks].map((row) => String(row.id)))],
   ['/skills/', new Set(skills.map((row) => String(row.id)))],
   ['/equipment/', new Set(equipment.map((row) => String(row.id)))],
   ['/items/', new Set(items.map((row) => String(row.slug)))],

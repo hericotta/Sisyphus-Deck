@@ -3,11 +3,11 @@ import { display } from './format';
 import { formatAttributeType } from './attribute-registry';
 
 /** Distinct sorted rarity levels across equipment pieces (empty when no data). */
-export function rarityLevels(pieces: Array<{ rare?: number | string | null }> | null | undefined): number[] {
+export function rarityLevels(pieces: Array<{ star?: number | string | null }> | null | undefined): number[] {
   return [
     ...new Set(
       (pieces ?? [])
-        .map((piece) => Number(piece?.rare))
+        .map((piece) => Number(piece?.star))
         .filter((value) => Number.isFinite(value) && value > 0)
     )
   ].sort((a, b) => a - b);

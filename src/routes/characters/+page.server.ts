@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getCharacters } from '#lib/server/data';
+import { getCharacters, getUpcoming } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
@@ -19,7 +19,8 @@ function haystack(item: any): string {
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const rarity = url.searchParams.get('rarity') ?? '';
-  const sort = url.searchParams.get('sort') ?? 'id';
+  // Default: rarity high → low, then newest id first.
+  const sort = url.searchParams.get('sort') || 'rarity';
   const role = url.searchParams.get('role') ?? '';
   const formation = url.searchParams.get('formation') ?? '';
   const all = getCharacters();
@@ -47,13 +48,24 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     if (sort === 'name') {
       return String(a.name?.[locals.locale] ?? a.name?.en ?? a.name?.zh ?? '').localeCompare(String(b.name?.[locals.locale] ?? b.name?.en ?? b.name?.zh ?? ''), locals.locale);
     }
-    if (sort === 'rarity') return (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || a.id - b.id;
-    return a.id - b.id;
+    if (sort === 'id') return b.id - a.id;
+    return (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || b.id - a.id;
   });
 
   const page = paginate(filtered, url.searchParams.get('page'), 24);
+  // Upcoming entries (named in the textmap, not in this beta) close the unfiltered list.
+  const upcoming =
+    !q && !rarity && !role && !formation && page.page >= page.totalPages
+      ? getUpcoming().characters.map((entry: any) => ({
+          id: entry.id,
+          path: entry.path,
+          name: entry.name,
+          src: entry.assets?.cardSrc ?? entry.assets?.staticSrc ?? entry.assets?.subStaticSrc ?? null
+        }))
+      : [];
   return {
     ...page,
+    upcoming,
     items: page.items.map((item) => ({
       id: item.id,
       path: item.path,

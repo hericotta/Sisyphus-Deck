@@ -12,8 +12,8 @@ import { formatTypedValue, type ValueUnit } from './format';
  * - Numeric ids 1–13: `AttrPower.json` / `BattlePoint.json` Comment columns
  *   (1 攻击, 2 防御, 3 血量, 4 命中千分比, …, 10 暴击伤害千分比, …, 13 穿透强度千分比).
  *
- * Numeric ids outside 1–13 (14–20 in EquipAttr, 5000-series in tidemark
- * talents) have no verified name/unit source in the repo. They deliberately
+ * Ids 16–20 come from EquipSubAttr comments. Ids 14–15 (EquipAttr) and the
+ * 5000-series in tidemark talents have no verified name/unit source in the repo. They deliberately
  * resolve to a generic localized fallback with no unit conversion — names
  * must never be guessed.
  */
@@ -78,7 +78,14 @@ export const ATTRIBUTE_TYPES: Record<number, AttributeDef> = {
   10: permille('attr.criDmg'),
   11: permille('attr.criDmgRed'),
   12: permille('attr.blockStr'),
-  13: permille('attr.pierceStr')
+  13: permille('attr.pierceStr'),
+  // 16–20 from EquipSubAttr comments (攻击%‰, 防御%‰, 生命%‰, 治疗加成‰, 受治疗加成‰).
+  // 14 and 15 have no name source and keep the generic fallback.
+  16: permille('attr.atk'),
+  17: permille('attr.def'),
+  18: permille('attr.hp'),
+  19: permille('attr.heal'),
+  20: permille('attr.healed')
 };
 
 export function attributeForField(field: string): AttributeDef | null {

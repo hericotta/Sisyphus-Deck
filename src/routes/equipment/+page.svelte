@@ -10,6 +10,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import RarityStars from '#lib/components/RarityStars.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
+  import EquipmentTabs from '#lib/components/EquipmentTabs.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -17,11 +18,13 @@
 
 <svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
+{#snippet tabs()}<EquipmentTabs {locale} current="sets" />{/snippet}
 <PageHeader
   domain="crew"
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'equipment.title')}
   description={t(locale, 'equipment.desc')}
+  {tabs}
 />
 
 <FilterBar
@@ -56,9 +59,9 @@
   <fieldset class="chip-group">
     <legend>{t(locale, 'common.sort')}</legend>
     <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'equipment.sort.rare')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'equipment.sort.id')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'equipment.sort.name')}</span></label>
-      <label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'equipment.sort.rare')}</span></label>
     </div>
   </fieldset>
 </FilterBar>
@@ -71,11 +74,11 @@
         <div class="flex flex-wrap items-start gap-3">
           <EntityPlaceholder category="equipment" compact className="h-12 w-12 shrink-0" />
           <div class="min-w-0 flex-1">
-            <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-semibold text-ink-100">
+            <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-semibold text-foam-100">
               <span class="min-w-0 break-words">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</span>
               <RarityStars levels={set.rarityLevels} />
             </h2>
-            <p class="mt-0.5 text-[11px] text-ink-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
+            <p class="mt-0.5 text-[11px] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
           <a href={set.path} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
         </div>
@@ -83,16 +86,16 @@
         {#if effects.length}
           <div class="mt-3 grid gap-2 sm:grid-cols-2">
             {#each effects as effect}
-              <div class="rounded-lg border border-ink-700/70 bg-ink-950/40 p-3">
-                <p class="mb-1 text-2xs font-semibold text-gold-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
+              <div class="rounded-lg border border-hull-600/70 bg-hull-900/40 p-3">
+                <p class="mb-1 text-2xs font-semibold text-brass-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
                 {#each effect.items as item}
-                  <p class="text-[11px] leading-5 text-ink-400">{item.label}: <span class="text-ink-100">{item.value}</span></p>
+                  <p class="text-[11px] leading-5 text-foam-400">{item.label}: <span class="text-foam-100">{item.value}</span></p>
                 {/each}
               </div>
             {/each}
           </div>
         {:else}
-          <p class="mt-3 text-[11px] text-ink-600">{t(locale, 'common.noData')}</p>
+          <p class="mt-3 text-[11px] text-foam-500">{t(locale, 'common.noData')}</p>
         {/if}
 
         <div class="mt-3 flex flex-wrap gap-1.5">
@@ -101,12 +104,12 @@
             <a
               href={piece.path}
               data-equip-piece
-              class="chip inline-flex items-center gap-1.5 hover:border-gold-500/50 hover:text-ink-100"
+              class="chip inline-flex items-center gap-1.5 hover:border-brass-500/50 hover:text-foam-100"
               title={`${pieceName.text ?? ''} · ${equipmentPositionLabel(locale, piece.position)}`}
             >
-              <span class="text-2xs text-ink-500">{equipmentPositionLabel(locale, piece.position)}</span>
+              <span class="text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
               <span class="max-w-40 truncate">{pieceName.text ?? t(locale, 'equipment.title')}</span>
-              <RarityStars levels={[piece.rare]} />
+              <RarityStars levels={[piece.star]} />
             </a>
           {/each}
         </div>

@@ -24,19 +24,20 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const position = url.searchParams.get('position') ?? '';
   const rare = url.searchParams.get('rare') ?? '';
-  const sort = url.searchParams.get('sort') ?? 'id';
+  // Default: rarity high → low, then newest first.
+  const sort = url.searchParams.get('sort') || 'rare';
   const all = getEquipment();
   const positions = [...new Set(all.map((item) => item.position).filter((value) => value !== null))].sort(
     (a, b) => Number(a) - Number(b)
   ) as number[];
-  const rares = [...new Set(all.map((item) => item.rare).filter((value) => value !== null))].sort(
+  const rares = [...new Set(all.map((item) => item.star).filter((value) => value !== null))].sort(
     (a, b) => Number(b) - Number(a)
   ) as number[];
 
   const filtered = all.filter((item) => {
     if (q && !haystack(item).includes(q.toLowerCase())) return false;
     if (position && String(item.position) !== position) return false;
-    if (rare && String(item.rare) !== rare) return false;
+    if (rare && String(item.star) !== rare) return false;
     return true;
   });
 
@@ -49,7 +50,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     groups.get(suitId)!.pieces.push(item);
   }
 
-  const pieceOrder = (a: any, b: any) => (a.position ?? 0) - (b.position ?? 0) || (b.rare ?? 0) - (a.rare ?? 0);
+  const pieceOrder = (a: any, b: any) => (a.position ?? 0) - (b.position ?? 0) || (b.star ?? 0) - (a.star ?? 0);
   let sets = [...groups.values()].map((group) => {
     const allPieces = all.filter((item) => Number(item.suit?.id ?? 0) === group.id);
     return {
@@ -62,22 +63,20 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       // Deterministic representative: the smallest child equipment id.
       minPieceId: Math.min(...allPieces.map((item: any) => item.id)),
       rarityLevels: [
-        ...new Set(allPieces.map((item: any) => item.rare).filter((value: any) => value !== null && value !== undefined))
+        ...new Set(allPieces.map((item: any) => item.star).filter((value: any) => value !== null && value !== undefined))
       ].sort((a: any, b: any) => Number(a) - Number(b))
     };
   });
 
   // Deterministic set-level sort rules:
-  //   id   -> smallest child equipment id (stable under filters)
+  //   rare -> highest available rarity desc, then newest (largest) set id (default)
+  //   id   -> newest first: largest smallest-child equipment id (stable under filters)
   //   name -> source set name (zh collation), tie-break by set id
-  //   rare -> highest available rarity desc, tie-break by set id
   sets = sets.sort((a, b) => {
     if (sort === 'name') return String(a.name?.zh ?? '').localeCompare(String(b.name?.zh ?? ''), 'zh-Hans') || a.id - b.id;
-    if (sort === 'rare') {
-      const max = (set: any) => Math.max(0, ...set.rarityLevels.map(Number));
-      return max(b) - max(a) || a.id - b.id;
-    }
-    return a.minPieceId - b.minPieceId;
+    if (sort === 'id') return b.minPieceId - a.minPieceId;
+    const max = (set: any) => Math.max(0, ...set.rarityLevels.map(Number));
+    return max(b) - max(a) || b.minPieceId - a.minPieceId;
   });
 
   return {
