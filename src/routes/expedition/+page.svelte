@@ -1,0 +1,187 @@
+<script lang="ts">
+  import { t, tf, type Locale } from '#lib/i18n';
+  import { display } from '#lib/format';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
+  import ListFilter from '#lib/components/ListFilter.svelte';
+  import Icon from '#lib/components/Icon.svelte';
+  import { matchesQuery } from '#lib/text-fold';
+
+  let { data }: { data: any } = $props();
+  let locale: Locale = $derived(data.locale);
+  let ex = $derived(data.expedition ?? {});
+  const text = (value: any) => display(value, locale).text;
+  let title = $derived(text(ex.name) ?? t(locale, 'nav.expedition'));
+
+  let query = $state('');
+  let breakthroughs: any[] = $derived(ex.breakthroughs?.items ?? []);
+  let shownBreakthroughs = $derived(
+    breakthroughs.filter((item) => matchesQuery(`${text(item.name) ?? ''} ${text(item.description) ?? ''} ${text(item.hero?.name) ?? ''}`, query))
+  );
+  const lines = (value: any) => (text(value) ?? '').split(/\n|\\n/).map((line) => line.replace(/^·\s*/, '').trim()).filter(Boolean);
+</script>
+
+<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+
+<PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} {title} description={t(locale, 'expedition.subtitle')} />
+
+<SectionNav
+  label={t(locale, 'common.onThisPage')}
+  items={[
+    { id: 'ex-overview', label: t(locale, 'expedition.overview') },
+    { id: 'ex-stages', label: t(locale, 'expedition.stages'), count: ex.stages?.length ?? 0 },
+    { id: 'ex-challenges', label: t(locale, 'expedition.challenges'), count: ex.challenges?.length ?? 0 },
+    { id: 'ex-endless', label: t(locale, 'expedition.endless') },
+    { id: 'ex-crew', label: t(locale, 'expedition.crew'), count: ex.crew?.length ?? 0 },
+    { id: 'ex-enemies', label: t(locale, 'expedition.enemies'), count: ex.enemies?.length ?? 0 },
+    { id: 'ex-breakthroughs', label: t(locale, 'expedition.breakthroughs'), count: breakthroughs.length }
+  ]}
+/>
+
+<div class="space-y-6">
+  <section id="ex-overview" class="panel anchor-target p-4 sm:p-5">
+    {#if text(ex.kicker)}<p class="text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(ex.kicker)}</p>{/if}
+    {#if text(ex.slogan)}<p class="mt-1 font-display text-lg leading-7 text-foam-100">{text(ex.slogan)}</p>{/if}
+    <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+      <div class="space-y-2 text-sm leading-6 text-foam-300">
+        {#each lines(ex.rules) as line, index (index)}<p>{line}</p>{/each}
+        {#if text(ex.levelRules)}<p class="text-foam-400">{text(ex.levelRules)}</p>{/if}
+      </div>
+      <div class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+        <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'expedition.stars')}</p>
+        <ul class="mt-1.5 space-y-1 text-sm text-foam-200">
+          {#each ex.stars ?? [] as star (star.stars)}
+            <li class="flex items-center gap-2"><span class="text-brass-300 tabular-nums">{'★'.repeat(star.stars)}</span>{text(star.condition)}</li>
+          {/each}
+        </ul>
+      </div>
+    </div>
+    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'expedition.sourceNote')}</p>
+  </section>
+
+  <section id="ex-stages" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'expedition.stages')}</h2>
+    <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {#each ex.stages ?? [] as stage (stage.no)}
+        <li class="panel p-3.5">
+          <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{tf(locale, 'expedition.stageNo', { 0: stage.no })}</p>
+          <p class="mt-0.5 font-display text-base text-foam-100">{text(stage.name)}</p>
+          {#if text(stage.intro)}<p class="mt-1.5 text-sm leading-6 text-foam-400">{text(stage.intro)}</p>{/if}
+        </li>
+      {/each}
+    </ol>
+  </section>
+
+  <section id="ex-challenges" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'expedition.challenges')}</h2>
+    <div class="grid gap-4 xl:grid-cols-3">
+      {#each ex.challenges ?? [] as challenge (challenge.no)}
+        <article class="panel flex flex-col p-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{tf(locale, 'expedition.challengeNo', { 0: challenge.no })}</span>
+            {#if text(challenge.difficulty)}<span class="chip chip-gold ml-auto text-2xs">{text(challenge.difficulty)}</span>{/if}
+          </div>
+          <h3 class="mt-1 font-display text-lg text-foam-100">{text(challenge.name)}</h3>
+          {#if text(challenge.mechanic)}<p class="mt-1 text-xs text-brass-300">{text(challenge.mechanic)}</p>{/if}
+          {#if text(challenge.intro)}<p class="mt-2 text-sm leading-6 text-foam-300">{text(challenge.intro)}</p>{/if}
+          <div class="mt-3 rounded-lg border border-crimson-500/30 bg-crimson-500/5 p-3">
+            <p class="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="skull" size={12} />{t(locale, 'expedition.boss')}</p>
+            <p class="mt-0.5 font-medium text-foam-100">{text(challenge.boss?.name)}</p>
+            <ol class="mt-2 space-y-2">
+              {#each challenge.boss?.phases ?? [] as phase, index (index)}
+                <li class="text-xs leading-5">
+                  <span class="font-semibold text-foam-200">{text(phase.name)}</span>
+                  <span class="block text-foam-400">{text(phase.text)}</span>
+                </li>
+              {/each}
+            </ol>
+          </div>
+          {#if challenge.hints?.length}
+            <details class="mt-3 text-sm">
+              <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'expedition.hints')}</summary>
+              <div class="mt-2 space-y-2 text-xs leading-5 text-foam-400">
+                {#each challenge.hints as hint, index (index)}<p>{text(hint)}</p>{/each}
+              </div>
+            </details>
+          {/if}
+        </article>
+      {/each}
+    </div>
+  </section>
+
+  <section id="ex-endless" class="panel anchor-target p-4 sm:p-5">
+    <div class="flex flex-wrap items-center gap-2">
+      <Icon name="activity" size={18} className="text-brass-300" />
+      <h2 class="font-display text-lg text-foam-100">{text(ex.endless?.name) ?? t(locale, 'expedition.endless')}</h2>
+    </div>
+    <ul class="mt-2 space-y-1.5 text-sm leading-6 text-foam-300">
+      {#each lines(ex.endless?.rules) as line, index (index)}
+        <li class="flex items-start gap-2"><Icon name="check" size={14} className="mt-1 shrink-0 text-brass-300" />{line}</li>
+      {/each}
+    </ul>
+    <div class="mt-3 flex flex-wrap gap-1.5 text-2xs">
+      {#each [ex.endless?.unlock, ex.endless?.attempts, ex.endless?.reset] as note, index (index)}
+        {#if text(note)}<span class="chip">{text(note)}</span>{/if}
+      {/each}
+    </div>
+  </section>
+
+  <section id="ex-crew" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'expedition.crew')}</h2>
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {#each ex.crew ?? [] as member (member.heroId)}
+        <li class="panel flex flex-col p-3.5">
+          <a href={member.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(member.name)}</a>
+          {#if text(member.title)}<span class="mt-0.5 text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(member.title)}</span>{/if}
+          <p class="mt-1.5 text-sm leading-6 text-foam-400">{text(member.description)}</p>
+        </li>
+      {/each}
+    </ul>
+    {#if text(ex.crewUnlock)}<p class="mt-2 flex items-center gap-1.5 text-xs text-foam-500"><Icon name="lock" size={12} />{text(ex.crewUnlock)}</p>{/if}
+  </section>
+
+  <section id="ex-enemies" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'expedition.enemies')}</h2>
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {#each ex.enemies ?? [] as enemy (enemy.id)}
+        <li class="panel p-3.5">
+          <p class="font-medium text-foam-100">{text(enemy.name)}</p>
+          {#if text(enemy.quip)}<p class="mt-1 text-sm italic leading-6 text-foam-400">{text(enemy.quip)}</p>{/if}
+          {#if text(enemy.tip)}<p class="mt-1.5 flex items-start gap-1.5 text-xs leading-5 text-brass-300"><Icon name="info" size={12} className="mt-0.5 shrink-0" />{text(enemy.tip)}</p>{/if}
+          {#if enemy.phases?.length}
+            <ul class="mt-1.5 space-y-1 text-xs leading-5 text-foam-400">
+              {#each enemy.phases as phase, index (index)}<li>{text(phase)}</li>{/each}
+            </ul>
+          {/if}
+        </li>
+      {/each}
+    </ul>
+  </section>
+
+  <section id="ex-breakthroughs" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'expedition.breakthroughs')}</h2>
+    <div class="panel mb-3 space-y-2 p-4 text-sm leading-6 text-foam-300">
+      {#each ex.breakthroughs?.guide ?? [] as line, index (index)}<p>{text(line)}</p>{/each}
+      <div class="flex flex-wrap items-center gap-1.5 pt-1 text-2xs">
+        <span class="text-foam-500">{t(locale, 'expedition.tiers')}:</span>
+        {#each ex.breakthroughs?.tiers ?? [] as tier, index (index)}<span class="chip">{text(tier)}</span>{/each}
+        <span class="ml-2 text-foam-500">{t(locale, 'expedition.categories')}:</span>
+        {#each ex.breakthroughs?.categories ?? [] as category, index (index)}<span class="chip">{text(category)}</span>{/each}
+      </div>
+    </div>
+    <div class="mb-3"><ListFilter bind:value={query} placeholder={t(locale, 'expedition.filter')} shown={shownBreakthroughs.length} total={breakthroughs.length} /></div>
+    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      {#each shownBreakthroughs as item (item.id)}
+        <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+          <div class="flex flex-wrap items-baseline gap-2">
+            <span class="font-medium text-foam-100">{text(item.name)}</span>
+            {#if item.hero}<a href={item.hero.path} class="chip chip-ember ml-auto text-2xs">{t(locale, 'expedition.crewOnly')}: {text(item.hero.name)}</a>{/if}
+          </div>
+          <p class="mt-1 text-xs leading-5 text-foam-400">{text(item.description)}</p>
+        </li>
+      {:else}
+        <li class="text-sm text-foam-500">{t(locale, 'common.noMatch')}</li>
+      {/each}
+    </ul>
+  </section>
+</div>

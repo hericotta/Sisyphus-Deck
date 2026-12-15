@@ -2292,7 +2292,109 @@ function main() {
     rewards: sdRewards,
     presets: sdPresets
   };
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck };
+  // ---- Tower-defense mini-game (UI.TDGame.*): defined only by TextMap strings ----
+  const td = (key) => textOrNull(`UI.TDGame.${key}`);
+  const literal = (zh, vi, en) => ({ key: null, zh, vi, en, translations: {} });
+  const tdHero = (heroId, descKey, titleKey = null) => {
+    const hero = characterById.get(heroId);
+    return hero ? { heroId, name: hero.name, path: hero.path, title: titleKey ? td(titleKey) : null, description: td(descKey) } : null;
+  };
+  const tdPhases = (prefix, count = 4) =>
+    Array.from({ length: count }, (_, i) => ({ name: td(`${prefix}Phase${i + 1}`), text: td(`${prefix}P${i + 1}`) })).filter((phase) => phase.text);
+  const crewHexHero = { AndoniJackpot: 3006, LaimontTea: 4005, MikoFreeze: 5011, OprayQuake: 4002, OprayStun: 4002, RicoRage: 5007, ScorpionFever: 5005, SeverinStorm: 5004, ZeroFive: 5001, ZeroJudgement: 5001 };
+  const hexIds = [...new Set([...zhMap.keys()].filter((key) => /^UI\.TDGame\.Hex\.[A-Za-z]+$/.test(key)).map((key) => key.slice('UI.TDGame.Hex.'.length)))].sort();
+  const expedition = {
+    name: td('ActName'),
+    kicker: td('ActKicker'),
+    slogan: td('ActSlogan'),
+    rules: td('ActRules'),
+    levelRules: td('LevelRules'),
+    stars: [3, 2].map((stars) => ({ stars, condition: td(`StarCond${stars}`) })),
+    stages: Array.from({ length: 7 }, (_, i) => ({ no: i + 1, name: td(`Level${i + 1}`), intro: td(`Intro${i + 1}`) })),
+    challenges: [
+      { no: 1, name: td('Level8V2'), intro: td('Intro8'), mechanic: td('ChallengeMech1V2'), difficulty: td('ChallengeDiff1'), boss: { name: td('MonFinalBoss'), phases: tdPhases('Boss') }, hints: [td('HexGuide05'), td('HexGuide06')].filter(Boolean) },
+      { no: 2, name: td('Level9'), intro: td('Intro9'), mechanic: td('ChallengeMech2'), difficulty: td('ChallengeDiff2'), boss: { name: td('MonFrostBoss'), phases: tdPhases('Frost') }, hints: [] },
+      { no: 3, name: td('Level10'), intro: td('Intro10'), mechanic: td('ChallengeMech3'), difficulty: td('ChallengeDiff3'), boss: { name: td('MonFactoryBoss'), phases: tdPhases('Factory') }, hints: [] }
+    ],
+    endless: { name: td('LevelEndless'), rules: td('EndRules'), unlock: td('EndLocked'), attempts: td('EndStarRule2'), reset: td('EndResetAt') },
+    crew: [
+      tdHero(5001, 'DescZero2'),
+      tdHero(5005, 'DescScorpion', 'CrewTitleScorpion'),
+      tdHero(4002, 'DescOpray'),
+      tdHero(5007, 'DescRicochet'),
+      tdHero(5004, 'DescSeverin2'),
+      tdHero(5011, 'DescMikololo'),
+      tdHero(3006, 'DescAndoni4', 'CrewTitleAndoni'),
+      tdHero(4005, 'DescLaimont', 'CrewTitleLaimont')
+    ].filter(Boolean),
+    crewUnlock: td('ScorpionLocked'),
+    enemies: [
+      { id: 'normal', name: td('MonNormal'), quip: td('QuipNormal') },
+      { id: 'fast', name: td('MonFast'), quip: td('QuipFast') },
+      { id: 'big', name: td('MonBig'), quip: td('QuipBig') },
+      { id: 'frost', name: td('MonFrost'), quip: td('QuipFrost') },
+      { id: 'heavy', name: td('MonHeavy'), quip: td('QuipHeavy') },
+      { id: 'stealth', name: td('MonStealth'), quip: td('QuipStealth') },
+      // These four have no name string in the TextMap; the names come from the hint texts.
+      { id: 'knight', name: literal('幽灵骑士', 'Kỵ Sĩ U Linh', 'Phantom Knight'), quip: td('QuipKnight'), tip: td('TipKnight') },
+      { id: 'medic', name: literal('医疗兵', 'Lính Cứu Thương', 'Medic'), quip: td('QuipMedic'), tip: td('TipMedic2') },
+      { id: 'redRabbit', name: literal('红兔子玩偶', 'Búp bê thỏ đỏ', 'Red Rabbit Doll'), quip: td('QuipRedRabbit'), tip: td('TipRabbit') },
+      { id: 'blueRabbit', name: literal('蓝兔子', 'Thỏ xanh', 'Blue Rabbit'), quip: td('QuipBlueRabbit') },
+      { id: 'boss', name: td('MonBoss'), quip: td('QuipBoss') },
+      { id: 'lava', name: td('MonLavaBoss'), phases: [1, 2, 3].map((i) => td(`LavaP${i}`)).filter(Boolean) }
+    ].filter((enemy) => enemy.name),
+    breakthroughs: {
+      guide: ['HexGuide02V2', 'HexGuide03V2', 'HexGuide04V2'].map(td).filter(Boolean),
+      tiers: ['SilverV2', 'GoldV2', 'PrismV2'].map((key) => td(`HexRare.${key}`)).filter(Boolean),
+      categories: ['StatV2', 'Econ', 'Tactic', 'Crew'].map((key) => td(`HexCat.${key}`)).filter(Boolean),
+      items: hexIds
+        .map((id) => ({
+          id,
+          name: td(`Hex.${id}`),
+          // Desc2 is the "Potential Breakthrough" (V2) wording; a few have only Desc.
+          description: td(`Hex.${id}.Desc2`) ?? td(`Hex.${id}.Desc`),
+          hero: crewHexHero[id] && characterById.has(crewHexHero[id]) ? { id: crewHexHero[id], name: characterById.get(crewHexHero[id]).name, path: characterById.get(crewHexHero[id]).path } : null
+        }))
+        .filter((item) => item.name && item.description)
+    }
+  };
+
+  // ---- Daily resource dungeons (ResDungeon): names/descriptions are still placeholders ----
+  const resStageById = new Map(stages.map((stage) => [stage.id, stage]));
+  const resWorkingName = {
+    2001: literal('弹痕·金币本', 'Ricochet · Phó bản Vàng', 'Ricochet · Gold Dungeon'),
+    2002: literal('蝎·升级材料本', 'Paracel · Phó bản nguyên liệu nâng cấp', 'Paracel · Upgrade Material Dungeon'),
+    2003: literal('懒惰·突破材料本', 'Lười Biếng · Phó bản nguyên liệu đột phá', 'Sloth · Breakthrough Material Dungeon'),
+    2004: literal('科维耶洛·天赋材料本', 'Coviello · Phó bản nguyên liệu thiên phú', 'Coviello · Talent Material Dungeon'),
+    2005: literal('愤怒·装备本', 'Phẫn Nộ · Phó bản trang bị', 'Wrath · Equipment Dungeon')
+  };
+  const resDungeons = (tableData.ResDungeon || [])
+    .slice()
+    .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
+    .map((row) => ({
+      id: row.ID,
+      name: textOrNull(row.Name),
+      workingName: resWorkingName[row.ID] ?? null,
+      description: textOrNull(row.Des),
+      settleType: row.SettleType ?? null,
+      locked: (row.UnlockList || []).some((rule) => rule.EventType === 1 && Number(rule.Num) >= 999),
+      preview: rewardsOf(row.PreviewList).filter((reward) => reward.name),
+      stages: (row.StageList || [])
+        .map((id) => resStageById.get(id))
+        .filter(Boolean)
+        .map((stage) => ({
+          id: stage.id,
+          path: stage.path,
+          index: stage.stageIndex,
+          recommendedLevel: stage.commentLevel,
+          staminaCost: stage.consumeType === 1 ? stage.consumeAmount : null,
+          timeLimit: stage.limitTime,
+          goal: stage.baseCond ? textOrNull(stage.baseCond) : null,
+          drops: stage.counts?.drops ?? (stage.drops || []).length
+        }))
+    }));
+
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, resDungeons };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

@@ -13,6 +13,8 @@
   const DESC: Record<string, TranslationKey> = {
     '/abyss': 'features.abyss',
     '/deck-battle': 'features.deck',
+    '/expedition': 'features.tdgame',
+    '/resource-dungeons': 'features.resdungeon',
     '/life': 'features.life',
     '/tasks': 'features.tasks',
     '/achievements': 'features.achievements',
@@ -23,6 +25,8 @@
   const COUNT: Record<string, string> = {
     '/abyss': 'abyss',
     '/deck-battle': 'deck',
+    '/expedition': 'expedition',
+    '/resource-dungeons': 'resDungeons',
     '/life': 'life',
     '/tasks': 'tasks',
     '/achievements': 'achievements',
@@ -40,7 +44,6 @@
       ]
     }
   ];
-  const PENDING: TranslationKey[] = ['features.tdgame', 'features.resdungeon'];
 </script>
 
 <svelte:head><title>{t(locale, 'features.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
@@ -71,12 +74,3 @@
   {/each}
 </div>
 
-<section class="panel mt-6 p-4 sm:p-5">
-  <h2 class="font-display text-lg text-foam-100">{t(locale, 'features.pending')}</h2>
-  <p class="mt-1 text-xs text-foam-500">{t(locale, 'features.pendingNote')}</p>
-  <ul class="mt-3 space-y-1.5 text-sm text-foam-300">
-    {#each PENDING as key (key)}
-      <li class="flex items-start gap-2"><Icon name="clock" size={14} className="mt-1 shrink-0 text-foam-500" />{t(locale, key)}</li>
-    {/each}
-  </ul>
-</section>

@@ -12,10 +12,10 @@
       <li>
         {#if reward.path}
           <a href={reward.path} class="reward-chip hover:border-brass-500/50 hover:text-brass-300">
-            <span class="truncate">{label}</span><span class="reward-num">×{formatNumber(reward.num, locale)}</span>
+            <span class="truncate">{label}</span>{#if reward.num}<span class="reward-num">×{formatNumber(reward.num, locale)}</span>{/if}
           </a>
         {:else}
-          <span class="reward-chip"><span class="truncate">{label}</span><span class="reward-num">×{formatNumber(reward.num, locale)}</span></span>
+          <span class="reward-chip"><span class="truncate">{label}</span>{#if reward.num}<span class="reward-num">×{formatNumber(reward.num, locale)}</span>{/if}</span>
         {/if}
       </li>
     {/each}
