@@ -14,7 +14,13 @@
 
   let isSource = $derived(kind === 'source');
   let name = $derived(isSource ? display(item.names, locale) : displayName(item, locale));
-  let description = $derived(display(item.description, locale));
+  // Some game rows carry a stub description ("<name>的描述"); show none instead.
+  let stubDescription = $derived.by(() => {
+    const zh = item.description?.zh;
+    const zhName = (isSource ? item.names : item.name)?.zh;
+    return Boolean(zh && zhName && (zh === `${zhName}的描述` || zh === `${zhName}描述`));
+  });
+  let description = $derived(stubDescription ? { text: null } : display(item.description, locale));
   let backHref = $derived(isSource ? '/items?tab=source' : '/items');
   let related = $derived(
     isSource

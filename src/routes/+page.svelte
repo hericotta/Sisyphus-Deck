@@ -1,11 +1,9 @@
 <script lang="ts">
   import { t, type Locale, type TranslationKey } from '#lib/i18n';
-  import { displayName } from '#lib/format';
-  import { r2Src } from '#lib/assets';
+  import { displayName, rarityStyle } from '#lib/format';
   import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -31,11 +29,6 @@
   };
 
   let brokenImages = $state<Record<string, boolean>>({});
-
-  function crewImage(character: any): string | null {
-    if (brokenImages[character.id]) return null;
-    return r2Src(character.assets?.staticSrc ?? character.assets?.animatedSrc);
-  }
 
   function markBroken(id: string | number) {
     brokenImages = { ...brokenImages, [id]: true };
@@ -105,7 +98,7 @@
       <div class="mb-3 flex items-center justify-between gap-2">
         <h2 id="home-menu" class="section-title">{t(locale, 'home.menu')}</h2>
       </div>
-      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         {#each menuDomains as domain (domain.id)}
           <a href={domain.href} class="menu-tile group">
             <span class="flex items-start justify-between gap-2">
@@ -130,59 +123,55 @@
       </div>
     </section>
 
-    <section aria-labelledby="home-crew">
+    {#each [{ id: 'home-crew', title: t(locale, 'home.featuredCharacters'), href: '/characters', items: data.characters, icon: 'users' }, { id: 'home-tidemarks', title: t(locale, 'home.featuredTidemarks'), href: '/tidemarks', items: data.tidemarks, icon: 'layers' }] as strip (strip.id)}
+    {#if strip.items.length}
+    <section aria-labelledby={strip.id}>
       <div class="mb-3 flex items-center justify-between gap-2">
-        <h2 id="home-crew" class="section-title">{t(locale, 'home.featuredCharacters')}</h2>
-        <a href="/characters" class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-brass-300">
+        <h2 id={strip.id} class="section-title">{strip.title}</h2>
+        <a href={strip.href} class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-brass-300">
           {t(locale, 'common.viewAll')}
           <Icon name="arrow-right" size={12} />
         </a>
       </div>
-      {#if data.characters.length}
-        <ul class="-mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
-          {#each data.characters as character (character.id)}
-            {@const name = displayName(character, locale)}
-            {@const rarity = Math.min(Math.max(Number(character.rareLevel) || 1, 1), 6)}
-            {@const image = crewImage(character)}
-            <li class="w-[9.5rem] shrink-0 snap-start sm:w-auto">
-              <a
-                href={character.path}
-                class="card-frame group block h-full"
-                style={`border-color: color-mix(in oklab, var(--color-rarity-${rarity}) 45%, transparent)`}
-              >
-                <span class="card-gem">{character.rareLevel ?? '—'}★</span>
-                <span class="relative block aspect-[3/4] overflow-hidden border-b border-hull-600/50 bg-hull-950/70">
-                  {#if image}
-                    <img
-                      src={image}
-                      alt={name.text ?? ''}
-                      width="480"
-                      height="640"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
-                      onerror={() => markBroken(character.id)}
-                    />
-                  {:else}
-                    <EntityPlaceholder
-                      category="character"
-                      label={name.text ?? ''}
-                      className="h-full w-full rounded-none border-0"
-                    />
-                  {/if}
+      <ul class="-mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+        {#each strip.items as entry (entry.id)}
+          {@const name = displayName(entry, locale)}
+          {@const rarity = Math.min(Math.max(Number(entry.rareLevel) || 1, 1), 6)}
+          {@const image = brokenImages[`${strip.id}-${entry.id}`] ? null : entry.image}
+          <li class="w-[9.5rem] shrink-0 snap-start sm:w-auto">
+            <a
+              href={entry.path}
+              class="card-frame group block h-full"
+              style={`border-color: color-mix(in oklab, var(--color-rarity-${rarity}) 45%, transparent)`}
+            >
+              <span class="card-gem" style={rarityStyle(rarity)}>{entry.rareLevel ?? '—'}★</span>
+              <span class="relative block aspect-[3/4] overflow-hidden border-b border-hull-600/50 bg-hull-950/70">
+                {#if image}
+                  <img
+                    src={image}
+                    alt={name.text ?? ''}
+                    width="600"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+                    onerror={() => markBroken(`${strip.id}-${entry.id}`)}
+                  />
+                {:else}
+                  <EntityPlaceholder category={strip.id === 'home-crew' ? 'character' : 'tidemark'} label={name.text ?? ''} className="h-full w-full rounded-none border-0" />
+                {/if}
+              </span>
+              <span class="block p-2.5">
+                <span class="block truncate text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">
+                  {name.text ?? t(locale, 'common.unknown')}
                 </span>
-                <span class="block p-2.5">
-                  <span class="block truncate text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">
-                    {name.text ?? t(locale, 'common.unknown')}
-                  </span>
-                </span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      {:else}
-        <EmptyState icon="users" title={t(locale, 'characters.title')} message={t(locale, 'search.try')} />
-      {/if}
+              </span>
+            </a>
+          </li>
+        {/each}
+      </ul>
     </section>
+    {/if}
+    {/each}
   </div>
 </div>

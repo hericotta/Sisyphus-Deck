@@ -49,7 +49,6 @@
   title={t(locale, 'characters.title')}
   description={t(locale, 'characters.desc')}
 >
-  <a href="/search?type=character" class="btn btn-ghost text-xs"><Icon name="search" size={13} /> {t(locale, 'common.search')}</a>
 </PageHeader>
 
 <FilterBar

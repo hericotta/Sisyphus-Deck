@@ -709,6 +709,11 @@
     @apply absolute right-2 top-2 z-10 grid h-6 min-w-6 place-items-center rounded-sm border border-brass-500/50 bg-hull-950/85 px-1 font-mono text-2xs text-brass-300;
   }
 
+  .card-gem[style*='--rarity'] {
+    color: var(--rarity);
+    border-color: color-mix(in oklab, var(--rarity) 55%, transparent);
+  }
+
   /* Filter console */
   /* Filter panel (after hsr.nanoka.cc): full-width search, then stacked
      groups of pill options, actions bottom-right. */
@@ -723,7 +728,28 @@
   }
 
   .filter-console .input {
-    @apply h-11 text-base;
+    @apply h-11 text-base md:h-10 md:text-sm;
+  }
+
+  /* Mobile: the search field stays, chip groups wait behind the "Filter" toggle. */
+  @media (max-width: 767.98px) {
+    .filters-collapsed .chip-group {
+      display: none;
+    }
+  }
+
+  .filter-footer {
+    @apply -mb-1 flex items-center gap-2;
+  }
+
+  @media (min-width: 768px) {
+    .filter-footer:not(:has(.btn)) {
+      display: none;
+    }
+  }
+
+  .filter-toggle {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-md px-1 text-sm font-medium text-foam-300 hover:text-foam-100;
   }
 
   .chip-group {
@@ -732,6 +758,33 @@
 
   .chip-group legend {
     @apply mb-1.5 p-0 text-sm font-semibold text-foam-200;
+  }
+
+  /* Desktop: one row per group, label column on the left. */
+  @media (min-width: 768px) {
+    .filter-console {
+      @apply gap-2.5;
+    }
+
+    .chip-group legend {
+      float: left;
+      width: 9rem;
+      margin: 0;
+      padding-top: 0.4rem;
+      @apply text-xs font-semibold uppercase tracking-wide text-foam-500;
+    }
+
+    .chip-group .chip-row {
+      overflow: hidden;
+    }
+
+    .filter-console > label {
+      @apply flex-row items-center;
+    }
+
+    .filter-console > label > span:first-child {
+      @apply mb-0 w-[9rem] shrink-0 text-xs font-semibold uppercase tracking-wide text-foam-500;
+    }
   }
 
   .chip-row {
@@ -1000,6 +1053,26 @@ html[data-theme='light'] ::selection {
   font-size: 0.9375rem;
   line-height: 1.85;
   color: var(--color-foam-200, inherit);
+}
+
+/* Round face crop from a 3:4 list card (face box ~36% wide, centred, 42% down). */
+.avatar-dot {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--color-hull-950);
+}
+
+.avatar-dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  transform: scale(1.9);
+  transform-origin: 50% 46%;
 }
 
 .reward-chip {

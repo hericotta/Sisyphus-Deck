@@ -1349,7 +1349,7 @@ function main() {
       drops: relatedDrops.map((id) => ({
         id,
         path: entityPath('drops', id),
-        comment: dropById.get(id)?.Comment || null,
+        label: null, // filled in once drops are built (see below)
         pools: dropById.get(id)?.DropPoolIds?.length || 0
       })),
       counts: {
@@ -1522,6 +1522,9 @@ function main() {
       raw: drop
     };
   });
+  // Enemy pages name their drop packs like the drop pages do.
+  const dropLabelById = new Map(drops.map((drop) => [drop.id, drop.label]));
+  for (const enemy of enemies) for (const drop of enemy.drops) drop.label = dropLabelById.get(drop.id) ?? null;
 
   const recipeEntities = recipeRows.map((recipe) => ({
     kind: 'recipe',
@@ -2163,9 +2166,9 @@ function main() {
     return ids
       .map((id) => {
         const hero = characterById.get(id);
-        if (hero) return { id, name: hero.name, path: hero.path };
+        if (hero) return { id, name: hero.name, path: hero.path, image: hero.assets?.cardSrc ?? null };
         const card = tidemarks.find((tidemark) => tidemark.id === id);
-        return card ? { id, name: card.name, path: card.path } : null;
+        return card ? { id, name: card.name, path: card.path, image: card.assets?.subCardSrc ?? null } : null;
       })
       .filter(Boolean);
   }

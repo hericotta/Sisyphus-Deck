@@ -1,19 +1,28 @@
 import type { PageServerLoad } from './$types';
-import { getCharacters } from '#lib/server/data';
+import { getCharacters, getTidemarks } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
+const STRIP = 6;
+const byRarity = (a: any, b: any) => (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || a.id - b.id;
+
 export const load: PageServerLoad = localizedLoad(() => {
-  // Only what the featured strip renders: a full character record is ~200 KB.
+  // Only what the featured strips render (a full character record is ~200 KB),
+  // and only entries that have card art: placeholders make a weak showcase.
   const characters = getCharacters()
-    .slice()
-    .sort((a, b) => (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || a.id - b.id)
-    .slice(0, 6)
+    .filter((character) => character.assets?.cardSrc)
+    .sort(byRarity)
+    .slice(0, STRIP)
     .map((character) => ({
       id: character.id,
       path: character.path,
       name: character.name,
       rareLevel: character.rareLevel,
-      assets: { staticSrc: character.assets?.staticSrc ?? null, animatedSrc: character.assets?.animatedSrc ?? null }
+      image: character.assets.cardSrc
     }));
-  return { characters };
+  const tidemarks = getTidemarks()
+    .filter((card) => card.assets?.subCardSrc)
+    .sort(byRarity)
+    .slice(0, STRIP)
+    .map((card) => ({ id: card.id, path: card.path, name: card.name, rareLevel: card.rareLevel, image: card.assets.subCardSrc }));
+  return { characters, tidemarks };
 });

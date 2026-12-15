@@ -11,10 +11,13 @@
   let name = $derived(display(stage.name, locale));
   let description = $derived(display(stage.description, locale));
 
+  // Entries the data could not link to a game record are left out rather than shown as "unresolved".
+  let monsters = $derived(stage.monsters.filter((preview: any) => preview.resolved));
+  let drops = $derived(stage.drops.filter((drop: any) => drop.resolved));
   let tabs = $derived([
     { id: 'overview', label: t(locale, 'detail.tab.overview') },
-    { id: 'monsters', label: t(locale, 'stage.monsters'), count: stage.monsters.length },
-    { id: 'drops', label: t(locale, 'stage.drops'), count: stage.drops.length }
+    ...(monsters.length ? [{ id: 'monsters', label: t(locale, 'stage.monsters'), count: monsters.length }] : []),
+    ...(drops.length ? [{ id: 'drops', label: t(locale, 'stage.drops'), count: drops.length }] : [])
   ]);
 </script>
 
@@ -53,56 +56,37 @@
     </div>
   </section>
 
+  {#if monsters.length}
   <section id="monsters" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'stage.monsters')}</h2>
-    {#if stage.monsters.length}
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        {#each stage.monsters as preview}
-          {#if preview.resolved}
-            {@const enemyName = display(preview.name, locale)}
-            <a href={preview.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-crimson-500/40">
-              <span class="grid h-9 w-9 place-items-center rounded-md border border-crimson-500/30 bg-crimson-500/5 text-crimson-300"><Icon name="skull" size={15} /></span>
-              <div class="min-w-0">
-                <p class="truncate text-sm text-foam-100">{enemyName.text ?? t(locale, 'enemies.title')}</p>
-              </div>
-            </a>
-          {:else}
-            <div class="panel-flat flex items-center gap-3 border-dashed p-3">
-              <span class="grid h-9 w-9 place-items-center rounded-md border border-hull-600 bg-hull-800 text-foam-500"><Icon name="alert" size={15} /></span>
-              <div class="min-w-0">
-                <p class="text-sm text-foam-300">{t(locale, 'common.unresolved')}</p>
-              </div>
-            </div>
-          {/if}
-        {/each}
-      </div>
-    {:else}
-      <EmptyState icon="skull" title={t(locale, 'stage.noMonsters')} />
-    {/if}
+    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      {#each monsters as preview}
+        {@const enemyName = display(preview.name, locale)}
+        <a href={preview.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-crimson-500/40">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-crimson-500/30 bg-crimson-500/5 text-crimson-300"><Icon name="skull" size={15} /></span>
+          <p class="min-w-0 truncate text-sm text-foam-100">{enemyName.text ?? t(locale, 'enemies.title')}</p>
+          <Icon name="arrow-right" size={13} className="ml-auto shrink-0 text-foam-500" />
+        </a>
+      {/each}
+    </div>
   </section>
+  {/if}
 
+  {#if drops.length}
   <section id="drops" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'stage.drops')}</h2>
-    {#if stage.drops.length}
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {#each stage.drops as drop}
-          {#if drop.resolved}
-            <a href={drop.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">
-              <span class="grid h-9 w-9 place-items-center rounded-md border border-brass-500/30 bg-brass-500/5 text-brass-300"><Icon name="gift" size={15} /></span>
-              <div class="min-w-0">
-                <p class="truncate text-sm text-foam-100">{t(locale, 'stage.drops')} {drop.id}</p>
-                <p class="truncate text-2xs text-foam-500">{textOf(drop.label, locale) ?? '—'}</p>
-              </div>
-            </a>
-          {:else}
-            <div class="panel-flat border-dashed p-3">
-              <p class="text-sm text-foam-300">{t(locale, 'common.unresolved')}</p>
-            </div>
-          {/if}
-        {/each}
-      </div>
-    {:else}
-      <p class="text-xs text-foam-500">{t(locale, 'common.noData')}</p>
-    {/if}
+    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {#each drops as drop}
+        <a href={drop.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-brass-500/30 bg-brass-500/5 text-brass-300"><Icon name="gift" size={15} /></span>
+          <div class="min-w-0">
+            <p class="truncate text-sm text-foam-100">{textOf(drop.label, locale) ?? `${t(locale, 'stage.drops')} ${drop.id}`}</p>
+            <p class="text-2xs text-foam-500">{t(locale, 'stage.drops')} {drop.id}</p>
+          </div>
+          <Icon name="arrow-right" size={13} className="ml-auto shrink-0 text-foam-500" />
+        </a>
+      {/each}
+    </div>
   </section>
+  {/if}
 </EntityDetailLayout>
