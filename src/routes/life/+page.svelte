@@ -6,6 +6,7 @@
   import ListFilter from '#lib/components/ListFilter.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
+  import ClampText from '#lib/components/ClampText.svelte';
   import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
@@ -87,7 +88,7 @@
         {#each cut(section.id, section.list) as entry (entry.id)}
           <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
             <p class="font-medium text-foam-100">{display(entry.name, locale).text}</p>
-            {#if display(entry.description, locale).text}<p class="mt-1 text-xs leading-5 text-foam-400">{display(entry.description, locale).text?.trim()}</p>{/if}
+            {#if display(entry.description, locale).text}<ClampText text={display(entry.description, locale).text?.trim() ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs">
               {#each stats(entry, locale) as [label, value] (label)}
                 <dt class="text-foam-500">{label}</dt><dd class="text-right text-foam-200">{value}</dd>
@@ -111,7 +112,7 @@
               {#if item.category}<span class="chip text-2xs">{display(item.category, locale).text}</span>{/if}
               {#if item.theme}<span class="chip chip-gold text-2xs">{display(item.theme, locale).text}</span>{/if}
             </div>
-            {#if display(item.description, locale).text}<p class="mt-1 text-xs leading-5 text-foam-400">{display(item.description, locale).text}</p>{/if}
+            {#if display(item.description, locale).text}<ClampText text={display(item.description, locale).text ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <p class="mt-2 text-2xs text-foam-500">{t(locale, 'life.size')}: {item.size[0]} × {item.size[1]}</p>
           </li>
         {/each}

@@ -69,6 +69,8 @@
     { id: 'deck-rewards', label: t(locale, 'deck.rewards') },
     { id: 'deck-presets', label: t(locale, 'deck.presets'), count: (deck.presets ?? []).length }
   ]);
+  // Commander skills: one side at a time.
+  let cmdSide = $state<'def' | 'atk'>('def');
   const commandersOf = (side: string, tier: number) =>
     (deck.commanders ?? []).filter((c: any) => c.side === side && c.tier === tier && cmdMatches(c));
   const favorKey = (type: number) => `deck.eventFavor${type}` as TranslationKey;
@@ -115,14 +117,20 @@
         </button>
       {/each}
     </div>
-    <div class="mt-4 grid gap-4 lg:grid-cols-2">
-      {#each rules as section, i (i)}
-        <div>
-          {#if section.title}<h3 class="text-sm font-semibold text-brass-300">{section.title}</h3>{/if}
-          <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
+    <div class="mt-4 grid items-start gap-3 lg:grid-cols-2">
+      {#each rules as section, i (`${activeMode}-${i}`)}
+        {#if section.title}
+          <details class="rounded-lg border border-hull-600/60 bg-hull-900/40 px-3 py-2" open={i < 2}>
+            <summary class="cursor-pointer text-sm font-semibold text-brass-300">{section.title}<span class="ml-1.5 text-2xs font-normal tabular-nums text-foam-500">{section.items.length}</span></summary>
+            <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
+              {#each section.items as item, j (j)}<li>{item}</li>{/each}
+            </ul>
+          </details>
+        {:else}
+          <ul class="list-disc space-y-1 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
             {#each section.items as item, j (j)}<li>{item}</li>{/each}
           </ul>
-        </div>
+        {/if}
       {/each}
     </div>
   </section>
@@ -187,23 +195,25 @@
     <h2 id="deck-cmd-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.commanders')}</h2>
     <p class="mt-1 text-xs text-foam-500">{t(locale, 'deck.commandersNote')}</p>
     <div class="mt-3"><ListFilter bind:value={cmdQuery} placeholder={t(locale, 'deck.cmdFilterPlaceholder')} shown={(deck.commanders ?? []).filter(cmdMatches).length} total={(deck.commanders ?? []).length} /></div>
+    <div class="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label={t(locale, 'deck.sides')}>
+      {#each SIDES as side (side)}
+        <button type="button" role="tab" aria-selected={cmdSide === side} class="chip {cmdSide === side ? 'chip-ember' : ''}" onclick={() => (cmdSide = side)}>
+          {txt(deck.sides?.[side]?.commandTitle) ?? txt(deck.sides?.[side]?.name)}<span class="ml-1 tabular-nums opacity-70">{(deck.commanders ?? []).filter((c: any) => c.side === side && cmdMatches(c)).length}</span>
+        </button>
+      {/each}
+    </div>
     <div class="mt-4 space-y-5">
       {#each deck.tiers ?? [] as tier (tier.tier)}
         <div>
           <h3 class="text-sm font-semibold text-brass-300">{txt(tier.name)}</h3>
           <p class="text-xs text-foam-500">{txt(tier.sub)}</p>
-          <div class="mt-2 grid gap-3 lg:grid-cols-2">
-            {#each SIDES as side (side)}
-              <div>
-                <p class="text-xs font-medium uppercase tracking-wide {side === 'def' ? 'text-brass-400' : 'text-ember-300'}">{txt(deck.sides?.[side]?.commandTitle)}</p>
-                <ul class="mt-1.5 space-y-1.5">
-                  {#each commandersOf(side, tier.tier) as cmd (cmd.id)}
-                    <li class="text-sm leading-6"><span class="font-medium text-foam-100">{txt(cmd.name)}</span> <span class="text-foam-400">— {txt(cmd.description)}</span></li>
-                  {/each}
-                </ul>
-              </div>
+          <ul class="mt-1.5 space-y-1.5">
+            {#each commandersOf(cmdSide, tier.tier) as cmd (cmd.id)}
+              <li class="text-sm leading-6"><span class="font-medium text-foam-100">{txt(cmd.name)}</span> <span class="text-foam-400">— {txt(cmd.description)}</span></li>
+            {:else}
+              <li class="text-xs text-foam-500">—</li>
             {/each}
-          </div>
+          </ul>
         </div>
       {/each}
     </div>

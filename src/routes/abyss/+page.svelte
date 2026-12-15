@@ -5,6 +5,7 @@
   import RewardList from '#lib/components/RewardList.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -21,6 +22,9 @@
       ...(tower.progress.length ? [{ id: 'progress', label: t(locale, 'abyss.progress'), count: tower.progress.length }] : [])
     ];
   }
+
+  const STAGE_LIMIT = 4;
+  let allStages = $state<Record<string, boolean>>({});
 
   const EFFECT_TONE: Record<string, string> = { Output: 'chip-ember', Survive: 'chip-gold', Control: '' };
 </script>
@@ -59,7 +63,7 @@
       </div>
       {#if tab === 'stages'}
       <ol class="mt-3 grid gap-3 lg:grid-cols-2">
-        {#each tower.stages as stage (stage.id)}
+        {#each allStages[tower.id] ? tower.stages : tower.stages.slice(0, STAGE_LIMIT) as stage (stage.id)}
           <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               {#if stage.path}
@@ -89,6 +93,7 @@
           </li>
         {/each}
       </ol>
+      <ShowMore bind:expanded={() => allStages[tower.id] ?? false, (v) => (allStages[tower.id] = v)} total={tower.stages.length} limit={STAGE_LIMIT} {locale} />
       {:else if tab === 'supports'}
         <p class="mt-3 text-xs text-foam-500">{t(locale, 'abyss.supportsNote')}</p>
         <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

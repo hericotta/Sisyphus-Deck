@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
+  import ClampText from '#lib/components/ClampText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -29,7 +30,7 @@
         <h2 class="font-display text-lg text-foam-100">{name}</h2>
         <span class="chip">{banner.kind === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</span>
       </div>
-      {#if desc}<p class="mt-2 whitespace-pre-line text-sm leading-6 text-foam-300">{desc}</p>{/if}
+      {#if desc}<ClampText text={desc} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
       <div class="mt-3 flex flex-wrap gap-2 text-xs">
         {#if banner.pity5}<span class="chip chip-ember">{tf(locale, 'gacha.pity5', { n: banner.pity5 })}</span>{/if}
         {#if banner.pity4}<span class="chip chip-gold">{tf(locale, 'gacha.pity4', { n: banner.pity4 })}</span>{/if}
