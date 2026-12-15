@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7291,
+  "keyCount": 7416,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -67,6 +67,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[0].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[0].text"
       }
     ],
     "AbyssBuffDes.90002": [
@@ -79,6 +84,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[1].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[1].text"
       }
     ],
     "AbyssBuffDes.90003": [
@@ -91,6 +101,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[2].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[2].text"
       }
     ],
     "AbyssBuffDes.90004": [
@@ -103,6 +118,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[3].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[3].text"
       }
     ],
     "AbyssBuffDes.90005": [
@@ -115,6 +135,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[4].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[4].text"
       }
     ],
     "AbyssBuffDes.90006": [
@@ -127,6 +152,18 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[5].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[5].text"
+      }
+    ],
+    "AbyssBuffDes.90007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[6].text"
       }
     ],
     "AbyssBuffEffect.Output": [
@@ -203,6 +240,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[0].title"
       }
     ],
     "AbyssBuffName.90002": [
@@ -215,6 +257,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[1].title"
       }
     ],
     "AbyssBuffName.90003": [
@@ -227,6 +274,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[2].title"
       }
     ],
     "AbyssBuffName.90004": [
@@ -239,6 +291,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[3].title"
       }
     ],
     "AbyssBuffName.90005": [
@@ -251,6 +308,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[4].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[4].title"
       }
     ],
     "AbyssBuffName.90006": [
@@ -263,6 +325,18 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.buffs[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[5].title"
+      }
+    ],
+    "AbyssBuffName.90007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[6].title"
       }
     ],
     "AbyssTowerDes.1001": [
@@ -1554,6 +1628,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[6].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[0].items[0].text"
       }
     ],
     "BuffDes.6012": [
@@ -1561,6 +1640,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[7].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[0].items[1].text"
       }
     ],
     "BuffName.3001": [
@@ -1568,6 +1652,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[6].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[0].items[0].title"
       }
     ],
     "BuffName.6012": [
@@ -1575,6 +1664,11 @@
         "file": "buffs",
         "category": "buffs",
         "trail": "[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[0].items[1].title"
       }
     ],
     "character:3001": [
@@ -15056,6 +15150,433 @@
         "category": "source-items",
         "path": "/source-items/goods-820010",
         "trail": "[95]"
+      }
+    ],
+    "Guide.Tip.2001.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[0].text"
+      }
+    ],
+    "Guide.Tip.2001.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[1].text"
+      }
+    ],
+    "Guide.Tip.2001.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[2].text"
+      }
+    ],
+    "Guide.Tip.2001.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[3].text"
+      }
+    ],
+    "Guide.Tip.2005.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[4].text"
+      }
+    ],
+    "Guide.Tip.2005.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[5].text"
+      }
+    ],
+    "Guide.Tip.2005.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[6].text"
+      }
+    ],
+    "Guide.Tip.2005.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[7].text"
+      }
+    ],
+    "Guide.Tip.2005.5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[8].text"
+      }
+    ],
+    "Guide.Tip.3011.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[0].text"
+      }
+    ],
+    "Guide.Tip.3011.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[1].text"
+      }
+    ],
+    "Guide.Tip.3015.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[2].text"
+      }
+    ],
+    "Guide.Tip.3020.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[3].text"
+      }
+    ],
+    "Guide.Tip.3020.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[4].text"
+      }
+    ],
+    "Guide.Tip.3025.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[5].text"
+      }
+    ],
+    "Guide.Tip.3025.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[6].text"
+      }
+    ],
+    "Guide.Tip.3025.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[7].text"
+      }
+    ],
+    "Guide.Tip.3025.5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[8].text"
+      }
+    ],
+    "Guide.Tip.3025.6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[9].text"
+      }
+    ],
+    "Guide.Tip.3025.9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[10].text"
+      }
+    ],
+    "Guide.Tip.3050.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[0].text"
+      }
+    ],
+    "Guide.Tip.3050.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[1].text"
+      }
+    ],
+    "Guide.Tip.3050.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[2].text"
+      }
+    ],
+    "Guide.Tip.3050.5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[3].text"
+      }
+    ],
+    "Guide.Tip.3050.6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[4].text"
+      }
+    ],
+    "Guide.Tip.3055.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[5].text"
+      }
+    ],
+    "Guide.Tip.3055.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[6].text"
+      }
+    ],
+    "Guide.Tip.3055.6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[7].text"
+      }
+    ],
+    "Guide.Tip.3065.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[8].text"
+      }
+    ],
+    "Guide.Tip.3065.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[9].text"
+      }
+    ],
+    "Guide.Tip.3070.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[3].items[0].text"
+      }
+    ],
+    "Guide.Tip.3070.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[3].items[1].text"
+      }
+    ],
+    "Guide.Tip.3070.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[3].items[2].text"
+      }
+    ],
+    "Guide.Tip.4001.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[4].items[0].text"
+      }
+    ],
+    "Guide.Tip.4001.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[4].items[1].text"
+      }
+    ],
+    "Guide.Tip.4004.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[5].items[0].text"
+      }
+    ],
+    "Guide.Tip.4004.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[5].items[1].text"
+      }
+    ],
+    "Guide.Tip.4004.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[5].items[2].text"
+      }
+    ],
+    "Guide.Tip.4005.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[6].items[0].text"
+      }
+    ],
+    "Guide.Tip.4005.7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[6].items[1].text"
+      }
+    ],
+    "Guide.Tip.4005.8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[6].items[2].text"
+      }
+    ],
+    "Guide.Tip.4005.9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[6].items[3].text"
+      }
+    ],
+    "Guide.Tip.4010.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[4].items[2].text"
+      }
+    ],
+    "Guide.Tip.4010.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[4].items[3].text"
+      }
+    ],
+    "Guide.Tip.4010.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[4].items[4].text"
+      }
+    ],
+    "Guide.Tip.4010.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[4].items[5].text"
+      }
+    ],
+    "Guide.Tip.4010.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[4].items[6].text"
+      }
+    ],
+    "Guide.Tip.4020.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[7].items[0].text"
+      }
+    ],
+    "Guide.Tip.4021.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[7].items[1].text"
+      }
+    ],
+    "Guide.Tip.4022.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[7].items[2].text"
+      }
+    ],
+    "Guide.Tip.4022.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[7].items[3].text"
+      }
+    ],
+    "Guide.Tip.4022.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[7].items[4].text"
+      }
+    ],
+    "Guide.Tip.4022.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[7].items[5].text"
+      }
+    ],
+    "Guide.Tip.4022.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[7].items[6].text"
+      }
+    ],
+    "Guide.Tip.5001.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[8].items[0].text"
+      }
+    ],
+    "Guide.Tip.5001.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[8].items[1].text"
+      }
+    ],
+    "Guide.Tip.5001.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[8].items[2].text"
+      }
+    ],
+    "Guide.Tip.5002.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[10].text"
+      }
+    ],
+    "Guide.Tip.5005.0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[8].items[3].text"
+      }
+    ],
+    "Guide.Tip.5005.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[8].items[4].text"
+      }
+    ],
+    "Guide.Tip.5005.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[8].items[5].text"
       }
     ],
     "GuildGoodsDes_1": [
@@ -61476,6 +61997,41 @@
         "trail": "modules[1]"
       }
     ],
+    "Tips_Food": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[10].text"
+      }
+    ],
+    "Tips_MechanMedic": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[13].text"
+      }
+    ],
+    "Tips_Mechant": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[11].text"
+      }
+    ],
+    "Tips_MechantFood": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[1].items[12].text"
+      }
+    ],
+    "Tips_Medic": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[2].items[11].text"
+      }
+    ],
     "TouchLine.500101": [
       {
         "file": "story",
@@ -62621,11 +63177,30 @@
         "trail": "life.furniture[3].theme"
       }
     ],
+    "UI.DoubleFavorabilityTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[2].items[2].text"
+      }
+    ],
     "UI.Equip.EnhanceRule2": [
       {
         "file": "systems",
         "category": "systems",
         "trail": "equipment.rules"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[3].items[0].text"
+      }
+    ],
+    "UI.Equip.HintOverflow": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[3].items[1].text"
       }
     ],
     "UI.Equip.Rare.2": [
@@ -62663,11 +63238,158 @@
         "trail": "equipment.qualities[4].color"
       }
     ],
+    "UI.Equip.RecRule": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[3].items[2].text"
+      }
+    ],
     "UI.Equip.SystemRec": [
       {
         "file": "systems",
         "category": "systems",
         "trail": "equipment.recommend.title"
+      }
+    ],
+    "UI.GooseGame.ActIntro": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[5].items[0].text"
+      }
+    ],
+    "UI.GooseGame.ActRules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[5].items[1].text"
+      }
+    ],
+    "UI.GooseGame.StartTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[5].items[2].text"
+      }
+    ],
+    "UI.HeroWarehouse.Growth.CapHint": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[2].items[0].text"
+      }
+    ],
+    "UI.HeroWarehouse.Likability.Hint": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[2].items[1].text"
+      }
+    ],
+    "UI.HeroWarehouse.SubCard.EmptyHint": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[2].items[3].text"
+      }
+    ],
+    "UI.HeroWarehouse.SubCard.StoryHint": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[2].items[4].text"
+      }
+    ],
+    "UI.LemonKitchen.ActIntro": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[6].items[0].text"
+      }
+    ],
+    "UI.LemonKitchen.ActRules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[6].items[1].text"
+      }
+    ],
+    "UI.LemonKitchen.BakeHint": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[6].items[3].text"
+      }
+    ],
+    "UI.LemonKitchen.BuildTip2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[6].items[5].text"
+      }
+    ],
+    "UI.LemonKitchen.CounterTip2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[6].items[2].text"
+      }
+    ],
+    "UI.LemonKitchen.DrinkTip2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[6].items[6].text"
+      }
+    ],
+    "UI.LemonKitchen.FryHint3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[6].items[4].text"
+      }
+    ],
+    "UI.Loading.Tip.Atlas": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[3].groups[0].items[0].text"
+      }
+    ],
+    "UI.Loading.Tip.Nova": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[3].groups[0].items[1].text"
+      }
+    ],
+    "UI.Loading.Tip.Qiling": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[3].groups[0].items[2].text"
+      }
+    ],
+    "UI.Loading.Tip.Sisyphus": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[3].groups[0].items[3].text"
+      }
+    ],
+    "UI.Loading.Tip.Victoria": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[3].groups[0].items[4].text"
+      }
+    ],
+    "UI.SDeck.ActIntro": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[0].items[0].text"
       }
     ],
     "UI.SDeck.Brief.Armorman": [
@@ -63767,6 +64489,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.modes[0].rules"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[0].items[1].text"
       }
     ],
     "UI.SDeck.SideAtk": [
@@ -63802,6 +64529,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.modes[1].rules"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[0].items[2].text"
       }
     ],
     "UI.SDeck.TitleTwoLine": [
@@ -63830,6 +64562,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.rules"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[1].items[0].text"
       }
     ],
     "UI.TDGame.ActSlogan": [
@@ -64042,6 +64779,13 @@
         "trail": "expedition.endless.attempts"
       }
     ],
+    "UI.TDGame.EndTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[1].items[3].text"
+      }
+    ],
     "UI.TDGame.FactoryP1": [
       {
         "file": "systems",
@@ -64152,6 +64896,90 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.challenges[1].boss.phases[3].name"
+      }
+    ],
+    "UI.TDGame.Guide01": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[0].text"
+      }
+    ],
+    "UI.TDGame.Guide02": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[1].text"
+      }
+    ],
+    "UI.TDGame.Guide03": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[2].text"
+      }
+    ],
+    "UI.TDGame.Guide04": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[3].text"
+      }
+    ],
+    "UI.TDGame.Guide05": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[4].text"
+      }
+    ],
+    "UI.TDGame.Guide06": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[5].text"
+      }
+    ],
+    "UI.TDGame.Guide07": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[6].text"
+      }
+    ],
+    "UI.TDGame.Guide08": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[7].text"
+      }
+    ],
+    "UI.TDGame.Guide10": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[8].text"
+      }
+    ],
+    "UI.TDGame.Guide11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[9].text"
+      }
+    ],
+    "UI.TDGame.Guide12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[10].text"
+      }
+    ],
+    "UI.TDGame.Guide13": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[2].items[11].text"
       }
     ],
     "UI.TDGame.Hex.AltarResonance": [
@@ -65447,6 +66275,130 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.levelRules"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[1].items[1].text"
+      }
+    ],
+    "UI.TDGame.LoanOverdueLine": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[4].items[2].text"
+      }
+    ],
+    "UI.TDGame.LoanOverdueLine2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[4].items[3].text"
+      }
+    ],
+    "UI.TDGame.LoanRule": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[4].items[0].text"
+      }
+    ],
+    "UI.TDGame.LoanRule2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[4].items[1].text"
+      }
+    ],
+    "UI.TDGame.LoanSevereLine": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[4].items[4].text"
+      }
+    ],
+    "UI.TDGame.LoanSevereLine2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[4].items[5].text"
+      }
+    ],
+    "UI.TDGame.MechBig": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[2].text"
+      }
+    ],
+    "UI.TDGame.MechBlueRabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[10].text"
+      }
+    ],
+    "UI.TDGame.MechBoss": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[3].text"
+      }
+    ],
+    "UI.TDGame.MechFast": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[1].text"
+      }
+    ],
+    "UI.TDGame.MechFrost": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[5].text"
+      }
+    ],
+    "UI.TDGame.MechHeavy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[6].text"
+      }
+    ],
+    "UI.TDGame.MechKnight": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[7].text"
+      }
+    ],
+    "UI.TDGame.MechMedic2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[8].text"
+      }
+    ],
+    "UI.TDGame.MechNormal": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[0].text"
+      }
+    ],
+    "UI.TDGame.MechRedRabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[9].text"
+      }
+    ],
+    "UI.TDGame.MechStealth": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[4].text"
       }
     ],
     "UI.TDGame.MonBig": [
@@ -65454,6 +66406,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[2].title"
       }
     ],
     "UI.TDGame.MonBoss": [
@@ -65461,6 +66418,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[3].title"
       }
     ],
     "UI.TDGame.MonFactoryBoss": [
@@ -65475,6 +66437,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[1].title"
       }
     ],
     "UI.TDGame.MonFinalBoss": [
@@ -65489,6 +66456,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[5].title"
       }
     ],
     "UI.TDGame.MonFrostBoss": [
@@ -65503,6 +66475,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[4].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[6].title"
       }
     ],
     "UI.TDGame.MonLavaBoss": [
@@ -65517,6 +66494,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[0].title"
       }
     ],
     "UI.TDGame.MonStealth": [
@@ -65524,6 +66506,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[3].items[4].title"
       }
     ],
     "UI.TDGame.QuipBig": [
@@ -65624,6 +66611,13 @@
         "trail": "expedition.stars[0].condition"
       }
     ],
+    "UI.TDGame.Tip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[1].items[2].text"
+      }
+    ],
     "UI.TDGame.TipKnight": [
       {
         "file": "systems",
@@ -65643,6 +66637,27 @@
         "file": "systems",
         "category": "systems",
         "trail": "expedition.enemies[8].tip"
+      }
+    ],
+    "UI.TDGame.Tut10": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[1].items[5].text"
+      }
+    ],
+    "UI.TDGame.Tut9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[2].groups[1].items[4].text"
+      }
+    ],
+    "UltimateHitAllTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[0].groups[0].items[9].text"
       }
     ],
     "UnionGoods:1": [
