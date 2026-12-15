@@ -60,6 +60,8 @@ export const domains: Domain[] = [
       { href: '/features', labelKey: 'nav.modesOverview', icon: 'layers' },
       { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
       { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
+      { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },
+      { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
       { href: '/life', labelKey: 'nav.life', icon: 'home' }
     ]
   },

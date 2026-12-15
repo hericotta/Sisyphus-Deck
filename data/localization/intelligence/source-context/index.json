@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 6991,
+  "keyCount": 7254,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -12904,6 +12904,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.towers[0].progress[9].rewards[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[1].preview[2].name"
       }
     ],
     "Expitem.300004": [
@@ -12928,6 +12933,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[12].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[4].preview[0].name"
       }
     ],
     "Expitem.410002": [
@@ -24741,6 +24751,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[16].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].preview[0].name"
       }
     ],
     "Material.220002": [
@@ -24828,6 +24843,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[16].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].preview[1].name"
       }
     ],
     "Material.220008": [
@@ -24915,6 +24935,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[16].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].preview[2].name"
       }
     ],
     "Material.220014": [
@@ -24987,6 +25012,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[46].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].preview[3].name"
       }
     ],
     "Material.220020": [
@@ -25339,6 +25369,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[10].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[3].preview[0].name"
       }
     ],
     "Material.310012": [
@@ -25395,6 +25430,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[10].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[3].preview[1].name"
       }
     ],
     "Material.310022": [
@@ -25451,6 +25491,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[10].rewards[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[3].preview[2].name"
       }
     ],
     "Material.310032": [
@@ -40775,6 +40820,58 @@
         "category": "search-index",
         "path": "/source-items/uniongoods-3",
         "trail": "[1021]"
+      }
+    ],
+    "stage_1_1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].stages[0].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].stages[1].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].stages[2].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].stages[3].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].stages[4].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[2].stages[5].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[3].stages[0].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[3].stages[1].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[3].stages[2].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resDungeons[3].stages[3].goal"
       }
     ],
     "StageChapterName_0": [
@@ -61412,6 +61509,1840 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.title"
+      }
+    ],
+    "UI.TDGame.ActKicker": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.kicker"
+      }
+    ],
+    "UI.TDGame.ActName": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.name"
+      }
+    ],
+    "UI.TDGame.ActRules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.rules"
+      }
+    ],
+    "UI.TDGame.ActSlogan": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.slogan"
+      }
+    ],
+    "UI.TDGame.BossP1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[0].text"
+      }
+    ],
+    "UI.TDGame.BossP2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[1].text"
+      }
+    ],
+    "UI.TDGame.BossP3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[2].text"
+      }
+    ],
+    "UI.TDGame.BossP4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[3].text"
+      }
+    ],
+    "UI.TDGame.BossPhase1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[0].name"
+      }
+    ],
+    "UI.TDGame.BossPhase2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[1].name"
+      }
+    ],
+    "UI.TDGame.BossPhase3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[2].name"
+      }
+    ],
+    "UI.TDGame.BossPhase4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.phases[3].name"
+      }
+    ],
+    "UI.TDGame.ChallengeDiff1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].difficulty"
+      }
+    ],
+    "UI.TDGame.ChallengeDiff2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].difficulty"
+      }
+    ],
+    "UI.TDGame.ChallengeDiff3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].difficulty"
+      }
+    ],
+    "UI.TDGame.ChallengeMech1V2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].mechanic"
+      }
+    ],
+    "UI.TDGame.ChallengeMech2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].mechanic"
+      }
+    ],
+    "UI.TDGame.ChallengeMech3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].mechanic"
+      }
+    ],
+    "UI.TDGame.CrewTitleAndoni": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[6].title"
+      }
+    ],
+    "UI.TDGame.CrewTitleLaimont": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[7].title"
+      }
+    ],
+    "UI.TDGame.CrewTitleScorpion": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[1].title"
+      }
+    ],
+    "UI.TDGame.DescAndoni4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[6].description"
+      }
+    ],
+    "UI.TDGame.DescLaimont": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[7].description"
+      }
+    ],
+    "UI.TDGame.DescMikololo": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[5].description"
+      }
+    ],
+    "UI.TDGame.DescOpray": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[2].description"
+      }
+    ],
+    "UI.TDGame.DescRicochet": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[3].description"
+      }
+    ],
+    "UI.TDGame.DescScorpion": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[1].description"
+      }
+    ],
+    "UI.TDGame.DescSeverin2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[4].description"
+      }
+    ],
+    "UI.TDGame.DescZero2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crew[0].description"
+      }
+    ],
+    "UI.TDGame.EndLocked": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.endless.unlock"
+      }
+    ],
+    "UI.TDGame.EndResetAt": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.endless.reset"
+      }
+    ],
+    "UI.TDGame.EndRules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.endless.rules"
+      }
+    ],
+    "UI.TDGame.EndStarRule2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.endless.attempts"
+      }
+    ],
+    "UI.TDGame.FactoryP1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[0].text"
+      }
+    ],
+    "UI.TDGame.FactoryP2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[1].text"
+      }
+    ],
+    "UI.TDGame.FactoryP3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[2].text"
+      }
+    ],
+    "UI.TDGame.FactoryP4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[3].text"
+      }
+    ],
+    "UI.TDGame.FactoryPhase1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[0].name"
+      }
+    ],
+    "UI.TDGame.FactoryPhase2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[1].name"
+      }
+    ],
+    "UI.TDGame.FactoryPhase3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[2].name"
+      }
+    ],
+    "UI.TDGame.FactoryPhase4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.phases[3].name"
+      }
+    ],
+    "UI.TDGame.FrostP1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[0].text"
+      }
+    ],
+    "UI.TDGame.FrostP2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[1].text"
+      }
+    ],
+    "UI.TDGame.FrostP3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[2].text"
+      }
+    ],
+    "UI.TDGame.FrostP4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[3].text"
+      }
+    ],
+    "UI.TDGame.FrostPhase1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[0].name"
+      }
+    ],
+    "UI.TDGame.FrostPhase2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[1].name"
+      }
+    ],
+    "UI.TDGame.FrostPhase3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[2].name"
+      }
+    ],
+    "UI.TDGame.FrostPhase4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.phases[3].name"
+      }
+    ],
+    "UI.TDGame.Hex.AltarResonance": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[0].name"
+      }
+    ],
+    "UI.TDGame.Hex.AltarResonance.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[0].description"
+      }
+    ],
+    "UI.TDGame.Hex.AltarWard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[1].name"
+      }
+    ],
+    "UI.TDGame.Hex.AltarWard.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[1].description"
+      }
+    ],
+    "UI.TDGame.Hex.AndoniJackpot": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[2].name"
+      }
+    ],
+    "UI.TDGame.Hex.AndoniJackpot.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[2].description"
+      }
+    ],
+    "UI.TDGame.Hex.Arcane": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[3].name"
+      }
+    ],
+    "UI.TDGame.Hex.Arcane.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[3].description"
+      }
+    ],
+    "UI.TDGame.Hex.ArmorPierce": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[4].name"
+      }
+    ],
+    "UI.TDGame.Hex.ArmorPierce.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[4].description"
+      }
+    ],
+    "UI.TDGame.Hex.AttackGold": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[5].name"
+      }
+    ],
+    "UI.TDGame.Hex.AttackGold.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[5].description"
+      }
+    ],
+    "UI.TDGame.Hex.BeltReverse": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[6].name"
+      }
+    ],
+    "UI.TDGame.Hex.BeltReverse.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[6].description"
+      }
+    ],
+    "UI.TDGame.Hex.BlackHole": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[7].name"
+      }
+    ],
+    "UI.TDGame.Hex.BlackHole.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[7].description"
+      }
+    ],
+    "UI.TDGame.Hex.Bounty": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[8].name"
+      }
+    ],
+    "UI.TDGame.Hex.Bounty.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[8].description"
+      }
+    ],
+    "UI.TDGame.Hex.Brazier": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[9].name"
+      }
+    ],
+    "UI.TDGame.Hex.Brazier.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[9].description"
+      }
+    ],
+    "UI.TDGame.Hex.BuyNowPayLater": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[10].name"
+      }
+    ],
+    "UI.TDGame.Hex.BuyNowPayLater.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[10].description"
+      }
+    ],
+    "UI.TDGame.Hex.ChainLightning": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[11].name"
+      }
+    ],
+    "UI.TDGame.Hex.ChainLightning.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[11].description"
+      }
+    ],
+    "UI.TDGame.Hex.ChainReaction": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[12].name"
+      }
+    ],
+    "UI.TDGame.Hex.ChainReaction.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[12].description"
+      }
+    ],
+    "UI.TDGame.Hex.Clearing": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[13].name"
+      }
+    ],
+    "UI.TDGame.Hex.Clearing.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[13].description"
+      }
+    ],
+    "UI.TDGame.Hex.Clone": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[14].name"
+      }
+    ],
+    "UI.TDGame.Hex.Clone.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[14].description"
+      }
+    ],
+    "UI.TDGame.Hex.Closer": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[15].name"
+      }
+    ],
+    "UI.TDGame.Hex.Closer.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[15].description"
+      }
+    ],
+    "UI.TDGame.Hex.Compound": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[16].name"
+      }
+    ],
+    "UI.TDGame.Hex.Compound.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[16].description"
+      }
+    ],
+    "UI.TDGame.Hex.Crit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[17].name"
+      }
+    ],
+    "UI.TDGame.Hex.Crit.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[17].description"
+      }
+    ],
+    "UI.TDGame.Hex.Crossfire": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[18].name"
+      }
+    ],
+    "UI.TDGame.Hex.Crossfire.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[18].description"
+      }
+    ],
+    "UI.TDGame.Hex.Decoy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[19].name"
+      }
+    ],
+    "UI.TDGame.Hex.Decoy.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[19].description"
+      }
+    ],
+    "UI.TDGame.Hex.DigOut": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[20].name"
+      }
+    ],
+    "UI.TDGame.Hex.DigOut.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[20].description"
+      }
+    ],
+    "UI.TDGame.Hex.EarlyBird": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[21].name"
+      }
+    ],
+    "UI.TDGame.Hex.EarlyBird.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[21].description"
+      }
+    ],
+    "UI.TDGame.Hex.Elder": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[22].name"
+      }
+    ],
+    "UI.TDGame.Hex.Elder.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[22].description"
+      }
+    ],
+    "UI.TDGame.Hex.EliteHunter": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[23].name"
+      }
+    ],
+    "UI.TDGame.Hex.EliteHunter.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[23].description"
+      }
+    ],
+    "UI.TDGame.Hex.EndlessTide": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[24].name"
+      }
+    ],
+    "UI.TDGame.Hex.EndlessTide.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[24].description"
+      }
+    ],
+    "UI.TDGame.Hex.Execute": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[25].name"
+      }
+    ],
+    "UI.TDGame.Hex.Execute.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[25].description"
+      }
+    ],
+    "UI.TDGame.Hex.Explosive": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[26].name"
+      }
+    ],
+    "UI.TDGame.Hex.Explosive.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[26].description"
+      }
+    ],
+    "UI.TDGame.Hex.Focus": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[27].name"
+      }
+    ],
+    "UI.TDGame.Hex.Focus.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[27].description"
+      }
+    ],
+    "UI.TDGame.Hex.FocusOrder": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[28].name"
+      }
+    ],
+    "UI.TDGame.Hex.FocusOrder.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[28].description"
+      }
+    ],
+    "UI.TDGame.Hex.Fortify": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[29].name"
+      }
+    ],
+    "UI.TDGame.Hex.Fortify.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[29].description"
+      }
+    ],
+    "UI.TDGame.Hex.FrostRounds": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[30].name"
+      }
+    ],
+    "UI.TDGame.Hex.FrostRounds.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[30].description"
+      }
+    ],
+    "UI.TDGame.Hex.FullRefund": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[31].name"
+      }
+    ],
+    "UI.TDGame.Hex.FullRefund.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[31].description"
+      }
+    ],
+    "UI.TDGame.Hex.Fusion": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[32].name"
+      }
+    ],
+    "UI.TDGame.Hex.Fusion.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[32].description"
+      }
+    ],
+    "UI.TDGame.Hex.GateTrap": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[33].name"
+      }
+    ],
+    "UI.TDGame.Hex.GateTrap.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[33].description"
+      }
+    ],
+    "UI.TDGame.Hex.Giant": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[34].name"
+      }
+    ],
+    "UI.TDGame.Hex.Giant.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[34].description"
+      }
+    ],
+    "UI.TDGame.Hex.GoldRain": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[35].name"
+      }
+    ],
+    "UI.TDGame.Hex.GoldRain.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[35].description"
+      }
+    ],
+    "UI.TDGame.Hex.HawkEye": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[36].name"
+      }
+    ],
+    "UI.TDGame.Hex.HawkEye.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[36].description"
+      }
+    ],
+    "UI.TDGame.Hex.HeavyCaliber": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[37].name"
+      }
+    ],
+    "UI.TDGame.Hex.HeavyCaliber.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[37].description"
+      }
+    ],
+    "UI.TDGame.Hex.IceHammer": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[38].name"
+      }
+    ],
+    "UI.TDGame.Hex.IceHammer.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[38].description"
+      }
+    ],
+    "UI.TDGame.Hex.Industry": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[39].name"
+      }
+    ],
+    "UI.TDGame.Hex.Industry.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[39].description"
+      }
+    ],
+    "UI.TDGame.Hex.Inhuman": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[40].name"
+      }
+    ],
+    "UI.TDGame.Hex.Inhuman.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[40].description"
+      }
+    ],
+    "UI.TDGame.Hex.Insurance": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[41].name"
+      }
+    ],
+    "UI.TDGame.Hex.Insurance.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[41].description"
+      }
+    ],
+    "UI.TDGame.Hex.LaimontTea": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[42].name"
+      }
+    ],
+    "UI.TDGame.Hex.LaimontTea.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[42].description"
+      }
+    ],
+    "UI.TDGame.Hex.LastStand": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[43].name"
+      }
+    ],
+    "UI.TDGame.Hex.LastStand.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[43].description"
+      }
+    ],
+    "UI.TDGame.Hex.LavaVent": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[44].name"
+      }
+    ],
+    "UI.TDGame.Hex.LavaVent.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[44].description"
+      }
+    ],
+    "UI.TDGame.Hex.LevelOne": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[45].name"
+      }
+    ],
+    "UI.TDGame.Hex.LevelOne.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[45].description"
+      }
+    ],
+    "UI.TDGame.Hex.Loan": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[46].name"
+      }
+    ],
+    "UI.TDGame.Hex.Loan.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[46].description"
+      }
+    ],
+    "UI.TDGame.Hex.LoneHero": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[47].name"
+      }
+    ],
+    "UI.TDGame.Hex.LoneHero.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[47].description"
+      }
+    ],
+    "UI.TDGame.Hex.LoneWolf": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[48].name"
+      }
+    ],
+    "UI.TDGame.Hex.LoneWolf.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[48].description"
+      }
+    ],
+    "UI.TDGame.Hex.Meteor": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[49].name"
+      }
+    ],
+    "UI.TDGame.Hex.Meteor.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[49].description"
+      }
+    ],
+    "UI.TDGame.Hex.MikoFreeze": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[50].name"
+      }
+    ],
+    "UI.TDGame.Hex.MikoFreeze.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[50].description"
+      }
+    ],
+    "UI.TDGame.Hex.Minefield": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[51].name"
+      }
+    ],
+    "UI.TDGame.Hex.Minefield.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[51].description"
+      }
+    ],
+    "UI.TDGame.Hex.MoneyPower": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[52].name"
+      }
+    ],
+    "UI.TDGame.Hex.MoneyPower.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[52].description"
+      }
+    ],
+    "UI.TDGame.Hex.OprayQuake": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[53].name"
+      }
+    ],
+    "UI.TDGame.Hex.OprayQuake.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[53].description"
+      }
+    ],
+    "UI.TDGame.Hex.OprayStun": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[54].name"
+      }
+    ],
+    "UI.TDGame.Hex.OprayStun.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[54].description"
+      }
+    ],
+    "UI.TDGame.Hex.Overdrive": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[55].name"
+      }
+    ],
+    "UI.TDGame.Hex.Overdrive.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[55].description"
+      }
+    ],
+    "UI.TDGame.Hex.Pierce": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[56].name"
+      }
+    ],
+    "UI.TDGame.Hex.Pierce.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[56].description"
+      }
+    ],
+    "UI.TDGame.Hex.PiggyBank": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[57].name"
+      }
+    ],
+    "UI.TDGame.Hex.PiggyBank.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[57].description"
+      }
+    ],
+    "UI.TDGame.Hex.QuickReload": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[58].name"
+      }
+    ],
+    "UI.TDGame.Hex.QuickReload.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[58].description"
+      }
+    ],
+    "UI.TDGame.Hex.Recruit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[59].name"
+      }
+    ],
+    "UI.TDGame.Hex.Recruit.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[59].description"
+      }
+    ],
+    "UI.TDGame.Hex.RedPacket": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[60].name"
+      }
+    ],
+    "UI.TDGame.Hex.RedPacket.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[60].description"
+      }
+    ],
+    "UI.TDGame.Hex.Rewind": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[61].name"
+      }
+    ],
+    "UI.TDGame.Hex.Rewind.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[61].description"
+      }
+    ],
+    "UI.TDGame.Hex.RicoRage": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[62].name"
+      }
+    ],
+    "UI.TDGame.Hex.RicoRage.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[62].description"
+      }
+    ],
+    "UI.TDGame.Hex.ScorpionFever": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[63].name"
+      }
+    ],
+    "UI.TDGame.Hex.ScorpionFever.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[63].description"
+      }
+    ],
+    "UI.TDGame.Hex.SeverinStorm": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[64].name"
+      }
+    ],
+    "UI.TDGame.Hex.SeverinStorm.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[64].description"
+      }
+    ],
+    "UI.TDGame.Hex.Sharpen": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[65].name"
+      }
+    ],
+    "UI.TDGame.Hex.Sharpen.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[65].description"
+      }
+    ],
+    "UI.TDGame.Hex.ShieldCharge": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[66].name"
+      }
+    ],
+    "UI.TDGame.Hex.ShieldCharge.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[66].description"
+      }
+    ],
+    "UI.TDGame.Hex.Supply": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[67].name"
+      }
+    ],
+    "UI.TDGame.Hex.Supply.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[67].description"
+      }
+    ],
+    "UI.TDGame.Hex.TimeRift": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[68].name"
+      }
+    ],
+    "UI.TDGame.Hex.TimeRift.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[68].description"
+      }
+    ],
+    "UI.TDGame.Hex.UpgradeRebate": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[69].name"
+      }
+    ],
+    "UI.TDGame.Hex.UpgradeRebate.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[69].description"
+      }
+    ],
+    "UI.TDGame.Hex.Veteran": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[70].name"
+      }
+    ],
+    "UI.TDGame.Hex.Veteran.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[70].description"
+      }
+    ],
+    "UI.TDGame.Hex.Wholesale": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[71].name"
+      }
+    ],
+    "UI.TDGame.Hex.Wholesale.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[71].description"
+      }
+    ],
+    "UI.TDGame.Hex.ZeroFive": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[72].name"
+      }
+    ],
+    "UI.TDGame.Hex.ZeroFive.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[72].description"
+      }
+    ],
+    "UI.TDGame.Hex.ZeroJudgement": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[73].name"
+      }
+    ],
+    "UI.TDGame.Hex.ZeroJudgement.Desc2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.items[73].description"
+      }
+    ],
+    "UI.TDGame.HexCat.Crew": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.categories[3]"
+      }
+    ],
+    "UI.TDGame.HexCat.Econ": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.categories[1]"
+      }
+    ],
+    "UI.TDGame.HexCat.StatV2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.categories[0]"
+      }
+    ],
+    "UI.TDGame.HexCat.Tactic": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.categories[2]"
+      }
+    ],
+    "UI.TDGame.HexGuide02V2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.guide[0]"
+      }
+    ],
+    "UI.TDGame.HexGuide03V2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.guide[1]"
+      }
+    ],
+    "UI.TDGame.HexGuide04V2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.guide[2]"
+      }
+    ],
+    "UI.TDGame.HexGuide05": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].hints[0]"
+      }
+    ],
+    "UI.TDGame.HexGuide06": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].hints[1]"
+      }
+    ],
+    "UI.TDGame.HexRare.GoldV2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.tiers[1]"
+      }
+    ],
+    "UI.TDGame.HexRare.PrismV2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.tiers[2]"
+      }
+    ],
+    "UI.TDGame.HexRare.SilverV2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.breakthroughs.tiers[0]"
+      }
+    ],
+    "UI.TDGame.Intro1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[0].intro"
+      }
+    ],
+    "UI.TDGame.Intro10": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].intro"
+      }
+    ],
+    "UI.TDGame.Intro2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[1].intro"
+      }
+    ],
+    "UI.TDGame.Intro3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[2].intro"
+      }
+    ],
+    "UI.TDGame.Intro4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[3].intro"
+      }
+    ],
+    "UI.TDGame.Intro5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[4].intro"
+      }
+    ],
+    "UI.TDGame.Intro6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[5].intro"
+      }
+    ],
+    "UI.TDGame.Intro7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[6].intro"
+      }
+    ],
+    "UI.TDGame.Intro8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].intro"
+      }
+    ],
+    "UI.TDGame.Intro9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].intro"
+      }
+    ],
+    "UI.TDGame.LavaP1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[11].phases[0]"
+      }
+    ],
+    "UI.TDGame.LavaP2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[11].phases[1]"
+      }
+    ],
+    "UI.TDGame.LavaP3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[11].phases[2]"
+      }
+    ],
+    "UI.TDGame.Level1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[0].name"
+      }
+    ],
+    "UI.TDGame.Level10": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].name"
+      }
+    ],
+    "UI.TDGame.Level2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[1].name"
+      }
+    ],
+    "UI.TDGame.Level3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[2].name"
+      }
+    ],
+    "UI.TDGame.Level4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[3].name"
+      }
+    ],
+    "UI.TDGame.Level5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[4].name"
+      }
+    ],
+    "UI.TDGame.Level6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[5].name"
+      }
+    ],
+    "UI.TDGame.Level7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stages[6].name"
+      }
+    ],
+    "UI.TDGame.Level8V2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].name"
+      }
+    ],
+    "UI.TDGame.Level9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].name"
+      }
+    ],
+    "UI.TDGame.LevelEndless": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.endless.name"
+      }
+    ],
+    "UI.TDGame.LevelRules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.levelRules"
+      }
+    ],
+    "UI.TDGame.MonBig": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[2].name"
+      }
+    ],
+    "UI.TDGame.MonBoss": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[10].name"
+      }
+    ],
+    "UI.TDGame.MonFactoryBoss": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[2].boss.name"
+      }
+    ],
+    "UI.TDGame.MonFast": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[1].name"
+      }
+    ],
+    "UI.TDGame.MonFinalBoss": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[0].boss.name"
+      }
+    ],
+    "UI.TDGame.MonFrost": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[3].name"
+      }
+    ],
+    "UI.TDGame.MonFrostBoss": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.challenges[1].boss.name"
+      }
+    ],
+    "UI.TDGame.MonHeavy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[4].name"
+      }
+    ],
+    "UI.TDGame.MonLavaBoss": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[11].name"
+      }
+    ],
+    "UI.TDGame.MonNormal": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[0].name"
+      }
+    ],
+    "UI.TDGame.MonStealth": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[5].name"
+      }
+    ],
+    "UI.TDGame.QuipBig": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[2].quip"
+      }
+    ],
+    "UI.TDGame.QuipBlueRabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[9].quip"
+      }
+    ],
+    "UI.TDGame.QuipBoss": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[10].quip"
+      }
+    ],
+    "UI.TDGame.QuipFast": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[1].quip"
+      }
+    ],
+    "UI.TDGame.QuipFrost": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[3].quip"
+      }
+    ],
+    "UI.TDGame.QuipHeavy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[4].quip"
+      }
+    ],
+    "UI.TDGame.QuipKnight": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[6].quip"
+      }
+    ],
+    "UI.TDGame.QuipMedic": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[7].quip"
+      }
+    ],
+    "UI.TDGame.QuipNormal": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[0].quip"
+      }
+    ],
+    "UI.TDGame.QuipRedRabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[8].quip"
+      }
+    ],
+    "UI.TDGame.QuipStealth": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[5].quip"
+      }
+    ],
+    "UI.TDGame.ScorpionLocked": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.crewUnlock"
+      }
+    ],
+    "UI.TDGame.StarCond2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stars[1].condition"
+      }
+    ],
+    "UI.TDGame.StarCond3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.stars[0].condition"
+      }
+    ],
+    "UI.TDGame.TipKnight": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[6].tip"
+      }
+    ],
+    "UI.TDGame.TipMedic2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[7].tip"
+      }
+    ],
+    "UI.TDGame.TipRabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "expedition.enemies[8].tip"
       }
     ],
     "UnionGoods:1": [

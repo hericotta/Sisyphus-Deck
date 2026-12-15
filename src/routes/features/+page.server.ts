@@ -12,7 +12,9 @@ export const load: PageServerLoad = localizedLoad(() => {
       tasks: Object.values(systems.tasks ?? {}).reduce((sum: number, list: any) => sum + (list?.length ?? 0), 0),
       achievements: (systems.achievements ?? []).reduce((sum: number, type: any) => sum + type.entries.length, 0),
       deck: (systems.sdeck?.units ?? []).length,
-      gacha: (systems.gacha ?? []).length
+      gacha: (systems.gacha ?? []).length,
+      expedition: (systems.expedition?.stages?.length ?? 0) + (systems.expedition?.challenges?.length ?? 0),
+      resDungeons: (systems.resDungeons ?? []).length
     }
   };
 });

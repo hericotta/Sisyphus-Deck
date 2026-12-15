@@ -98,6 +98,8 @@ try {
     '/tidemarks/400401',
     '/equipment',
     '/equipment/601016',
+    '/expedition',
+    '/resource-dungeons',
     '/items',
     '/items?tab=source',
     '/items/itemdb-200001-material',
