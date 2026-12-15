@@ -58,7 +58,7 @@
 
 <svelte:head><title>{t(locale, 'nav.life')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={t(locale, 'nav.life')} description={t(locale, 'life.subtitle')} />
+<PageHeader domain="comms" microLabel={t(locale, 'domain.comms.micro')} title={t(locale, 'nav.life')} description={t(locale, 'life.subtitle')} />
 
 <SectionNav
   items={[
