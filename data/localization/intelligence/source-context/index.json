@@ -39,22 +39,22 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[0].condition"
+        "trail": "abyss.routes[0].tower.buffs[0].condition"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[1].condition"
+        "trail": "abyss.routes[0].tower.buffs[1].condition"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[2].condition"
+        "trail": "abyss.routes[0].tower.buffs[2].condition"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[3].condition"
+        "trail": "abyss.routes[0].tower.buffs[3].condition"
       }
     ],
     "AbyssBuffDes.90001": [
@@ -66,7 +66,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[0].description"
+        "trail": "abyss.routes[0].tower.buffs[0].description"
       }
     ],
     "AbyssBuffDes.90002": [
@@ -78,7 +78,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[1].description"
+        "trail": "abyss.routes[0].tower.buffs[1].description"
       }
     ],
     "AbyssBuffDes.90003": [
@@ -90,7 +90,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[2].description"
+        "trail": "abyss.routes[0].tower.buffs[2].description"
       }
     ],
     "AbyssBuffDes.90004": [
@@ -102,7 +102,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[3].description"
+        "trail": "abyss.routes[0].tower.buffs[3].description"
       }
     ],
     "AbyssBuffDes.90005": [
@@ -114,7 +114,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[4].description"
+        "trail": "abyss.routes[0].tower.buffs[4].description"
       }
     ],
     "AbyssBuffDes.90006": [
@@ -126,7 +126,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[5].description"
+        "trail": "abyss.routes[0].tower.buffs[5].description"
       }
     ],
     "AbyssBuffEffect.Output": [
@@ -153,22 +153,22 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[0].effect"
+        "trail": "abyss.routes[0].tower.buffs[0].effect"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[3].effect"
+        "trail": "abyss.routes[0].tower.buffs[3].effect"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[4].effect"
+        "trail": "abyss.routes[0].tower.buffs[4].effect"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[5].effect"
+        "trail": "abyss.routes[0].tower.buffs[5].effect"
       }
     ],
     "AbyssBuffEffect.Survive": [
@@ -185,12 +185,12 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[1].effect"
+        "trail": "abyss.routes[0].tower.buffs[1].effect"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[2].effect"
+        "trail": "abyss.routes[0].tower.buffs[2].effect"
       }
     ],
     "AbyssBuffName.90001": [
@@ -202,7 +202,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[0].name"
+        "trail": "abyss.routes[0].tower.buffs[0].name"
       }
     ],
     "AbyssBuffName.90002": [
@@ -214,7 +214,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[1].name"
+        "trail": "abyss.routes[0].tower.buffs[1].name"
       }
     ],
     "AbyssBuffName.90003": [
@@ -226,7 +226,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[2].name"
+        "trail": "abyss.routes[0].tower.buffs[2].name"
       }
     ],
     "AbyssBuffName.90004": [
@@ -238,7 +238,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[3].name"
+        "trail": "abyss.routes[0].tower.buffs[3].name"
       }
     ],
     "AbyssBuffName.90005": [
@@ -250,7 +250,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[4].name"
+        "trail": "abyss.routes[0].tower.buffs[4].name"
       }
     ],
     "AbyssBuffName.90006": [
@@ -262,49 +262,64 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].buffs[5].name"
+        "trail": "abyss.routes[0].tower.buffs[5].name"
       }
     ],
     "AbyssTowerDes.1001": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].description"
+        "trail": "abyss.routes[0].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].tower.description"
       }
     ],
     "AbyssTowerDes.1002": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.upcoming[0].description"
+        "trail": "abyss.routes[1].description"
       }
     ],
     "AbyssTowerDetail.1001": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].detail"
+        "trail": "abyss.routes[0].detail"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].tower.detail"
       }
     ],
     "AbyssTowerDetail.1002": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.upcoming[0].detail"
+        "trail": "abyss.routes[1].detail"
       }
     ],
     "AbyssTowerName.1001": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].name"
+        "trail": "abyss.routes[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].tower.name"
       }
     ],
     "AbyssTowerName.1002": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.upcoming[0].name"
+        "trail": "abyss.routes[1].name"
       }
     ],
     "attack": [
@@ -11366,174 +11381,179 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[0].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[0].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[1].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[1].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[2].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[2].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[3].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[3].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[4].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[4].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[5].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[5].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[6].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[6].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[7].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[7].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[8].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[8].goals[0].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].goals[0].text"
+        "trail": "abyss.routes[0].tower.stages[9].goals[0].text"
       }
     ],
     "Enum.TowerGoalTypeDeadMax": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[0].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[0].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[1].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[1].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[2].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[2].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[3].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[3].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[5].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[5].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[6].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[6].goals[2].text"
       }
     ],
     "Enum.TowerGoalTypeDeadMax.Zero": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[8].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[8].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[9].goals[1].text"
       }
     ],
     "Enum.TowerGoalTypeHpPercent": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[0].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[0].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[1].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[1].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[2].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[2].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[3].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[3].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[4].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[4].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[5].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[5].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[6].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[6].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[7].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[7].goals[1].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[8].goals[1].text"
+        "trail": "abyss.routes[0].tower.stages[8].goals[1].text"
       }
     ],
     "Enum.TowerGoalTypeTimeLimit": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[4].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[4].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[7].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[7].goals[2].text"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].goals[2].text"
+        "trail": "abyss.routes[0].tower.stages[9].goals[2].text"
       }
     ],
     "Enum.TowerTypeLimited": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.upcoming[0].typeLabel"
+        "trail": "abyss.routes[1].typeLabel"
       }
     ],
     "Enum.TowerTypePermanent": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].typeLabel"
+        "trail": "abyss.routes[0].typeLabel"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].tower.typeLabel"
       }
     ],
     "Equip:601012": [
@@ -28953,12 +28973,12 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[5].enemies[0].name"
+        "trail": "abyss.routes[0].tower.stages[5].enemies[0].name"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].enemies[2].name"
+        "trail": "abyss.routes[0].tower.stages[9].enemies[2].name"
       }
     ],
     "Monstername.1007": [
@@ -29213,7 +29233,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[8].enemies[2].name"
+        "trail": "abyss.routes[0].tower.stages[8].enemies[2].name"
       }
     ],
     "Monstername.1012": [
@@ -29264,7 +29284,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[4].enemies[0].name"
+        "trail": "abyss.routes[0].tower.stages[4].enemies[0].name"
       },
       {
         "file": "systems",
@@ -29378,12 +29398,12 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[3].enemies[0].name"
+        "trail": "abyss.routes[0].tower.stages[3].enemies[0].name"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[4].enemies[1].name"
+        "trail": "abyss.routes[0].tower.stages[4].enemies[1].name"
       }
     ],
     "Monstername.2004": [
@@ -29551,7 +29571,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[4].enemies[2].name"
+        "trail": "abyss.routes[0].tower.stages[4].enemies[2].name"
       },
       {
         "file": "systems",
@@ -29598,7 +29618,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].enemies[0].name"
+        "trail": "abyss.routes[0].tower.stages[9].enemies[0].name"
       },
       {
         "file": "systems",
@@ -29640,12 +29660,12 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[8].enemies[1].name"
+        "trail": "abyss.routes[0].tower.stages[8].enemies[1].name"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].enemies[1].name"
+        "trail": "abyss.routes[0].tower.stages[9].enemies[1].name"
       },
       {
         "file": "systems",
@@ -29692,12 +29712,12 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[7].enemies[0].name"
+        "trail": "abyss.routes[0].tower.stages[7].enemies[0].name"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[8].enemies[0].name"
+        "trail": "abyss.routes[0].tower.stages[8].enemies[0].name"
       },
       {
         "file": "systems",
@@ -29746,7 +29766,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].enemies[3].name"
+        "trail": "abyss.routes[0].tower.stages[9].enemies[3].name"
       }
     ],
     "Monstername.2015": [
@@ -43581,7 +43601,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[0].name"
+        "trail": "abyss.routes[0].tower.stages[0].name"
       }
     ],
     "StageName.100102": [
@@ -43603,7 +43623,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[1].name"
+        "trail": "abyss.routes[0].tower.stages[1].name"
       }
     ],
     "StageName.100103": [
@@ -43625,7 +43645,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[2].name"
+        "trail": "abyss.routes[0].tower.stages[2].name"
       }
     ],
     "StageName.100104": [
@@ -43657,7 +43677,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[3].name"
+        "trail": "abyss.routes[0].tower.stages[3].name"
       }
     ],
     "StageName.100105": [
@@ -43689,7 +43709,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[4].name"
+        "trail": "abyss.routes[0].tower.stages[4].name"
       }
     ],
     "StageName.100106": [
@@ -43711,7 +43731,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[5].name"
+        "trail": "abyss.routes[0].tower.stages[5].name"
       }
     ],
     "StageName.100107": [
@@ -43743,7 +43763,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[6].name"
+        "trail": "abyss.routes[0].tower.stages[6].name"
       }
     ],
     "StageName.100108": [
@@ -43770,7 +43790,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[7].name"
+        "trail": "abyss.routes[0].tower.stages[7].name"
       }
     ],
     "StageName.100109": [
@@ -43802,7 +43822,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[8].name"
+        "trail": "abyss.routes[0].tower.stages[8].name"
       }
     ],
     "StageName.100110": [
@@ -43834,7 +43854,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "abyss.towers[0].stages[9].name"
+        "trail": "abyss.routes[0].tower.stages[9].name"
       }
     ],
     "StageName.1002": [

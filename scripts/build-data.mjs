@@ -2252,6 +2252,9 @@ function main() {
       name: textOrNull(tower.Name),
       description: textOrNull(tower.Des),
       detail: textOrNull(tower.Detail),
+      // Unix seconds; 0 in the table means "no window" (permanent).
+      startTime: tower.StartTime || null,
+      endTime: tower.EndTime || null,
       buffs: (tower.BuffPool || []).map(abyssBuff).filter(Boolean),
       stages: stageRowsOfTower.map((row) => {
         const stage = abyssStageById.get(row.ID) || null;
@@ -2279,18 +2282,42 @@ function main() {
         .map((row) => ({ stars: row.Activity, rewards: rewardsOf(row.RewardList) }))
     };
   });
+  // Abyss routes each get their own page. Shallow Survey (1001) is permanent;
+  // Perilous Rift (1002) refreshes stages and rewards every season, so it is a
+  // list of seasons that will keep growing.
+  // Assumption until the game ships a season table: every limited Tower row
+  // (Type 2, with StartTime/EndTime) is one Rift season. The 1002 stage rows in
+  // TowerStage are placeholders (占位) and are not shown.
+  const ABYSS_ROUTES = [
+    { id: 1001, slug: 'shallow-survey', kind: 'permanent' },
+    { id: 1002, slug: 'perilous-rift', kind: 'seasonal' }
+  ];
+  const abyssRoutes = ABYSS_ROUTES.filter(
+    (route) => abyssTowers.some((tower) => tower.id === route.id) || zhMap.has(`AbyssTowerName.${route.id}`)
+  ).map((route) => {
+    const base = {
+      id: route.id,
+      slug: route.slug,
+      path: `/abyss/${route.slug}`,
+      kind: route.kind,
+      typeLabel: textOrNull(route.kind === 'seasonal' ? 'Enum.TowerTypeLimited' : 'Enum.TowerTypePermanent'),
+      name: textOrNull(`AbyssTowerName.${route.id}`),
+      description: textOrNull(`AbyssTowerDes.${route.id}`),
+      detail: textOrNull(`AbyssTowerDetail.${route.id}`)
+    };
+    if (route.kind === 'permanent') {
+      return { ...base, tower: abyssTowers.find((tower) => tower.id === route.id) ?? null, seasons: [] };
+    }
+    const seasons = abyssTowers
+      .filter((tower) => tower.kind === 'limited')
+      .sort((a, b) => (a.startTime ?? 0) - (b.startTime ?? 0) || a.id - b.id)
+      .map((tower, index) => ({ ...tower, no: index + 1, path: `/abyss/${route.slug}/${tower.id}` }))
+      .reverse();
+    return { ...base, tower: null, seasons };
+  });
   const abyss = {
     title: textOrNull('UI.Abyss.Title'),
-    upcoming: ['1002']
-      .filter((id) => !abyssTowers.some((tower) => String(tower.id) === id) && zhMap.has(`AbyssTowerName.${id}`))
-      .map((id) => ({
-        id: Number(id),
-        name: textOrNull(`AbyssTowerName.${id}`),
-        description: textOrNull(`AbyssTowerDes.${id}`),
-        detail: textOrNull(`AbyssTowerDetail.${id}`),
-        typeLabel: textOrNull('Enum.TowerTypeLimited')
-      })),
-    towers: abyssTowers
+    routes: abyssRoutes
   };
 
   // ---- Life aboard: gathering, insects, farming, furniture ----

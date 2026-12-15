@@ -97,6 +97,9 @@ try {
     '/equipment',
     '/equipment/601016',
     '/expedition',
+    '/abyss',
+    '/abyss/shallow-survey',
+    '/abyss/perilous-rift',
     '/resource-dungeons',
     '/items',
     '/items?tab=source',
@@ -159,6 +162,12 @@ try {
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');
+
+  // Unknown Abyss routes and seasons, and seasons under a permanent route, are 404s.
+  for (const route of ['/abyss/no-such-route', '/abyss/perilous-rift/999999', '/abyss/shallow-survey/1001']) {
+    await expectStatus(origin, route, 404);
+    checks.push(`${route} 404`);
+  }
 
   // The admin console and raw-table pages were removed: they must stay gone.
   for (const route of ['/admin', '/admin/login', '/database', '/database/Hero', '/api/raw/Hero']) {
