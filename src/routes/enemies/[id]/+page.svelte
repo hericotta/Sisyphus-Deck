@@ -4,8 +4,8 @@
   import Icon from '#lib/components/Icon.svelte';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import RangeControl from '#lib/components/RangeControl.svelte';
-  import StatChips from '#lib/components/StatChips.svelte';
+  import StatTables, { attributeColumns } from '#lib/components/StatTables.svelte';
+  import StatTable from '#lib/components/StatTable.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -13,16 +13,26 @@
   let name = $derived(displayName(enemy, locale));
   let description = $derived(display(enemy.description, locale));
   let maxLevel = $derived(enemy.levels.length ? enemy.levels[enemy.levels.length - 1] : null);
-  let maxGrowth = $derived(Math.max(1, enemy.growth.length));
-  let growthLevel = $state(1);
-  let selectedGrowth = $derived(enemy.growth.find((row: any) => row.level === growthLevel) ?? enemy.growth[0] ?? null);
+  // Per-level tables open in a dialog; the section only shows the top level.
+  let levelColumns = $derived([
+    { field: 'Level', label: t(locale, 'common.level') },
+    ...attributeColumns(enemy.levels, locale),
+    { field: 'DropCoin', label: t(locale, 'enemies.dropCoin') }
+  ]);
+  let growthColumns = $derived([
+    { field: 'level', label: t(locale, 'common.level') },
+    ...attributeColumns(enemy.growth, locale, ['level'])
+  ]);
+  let tableTabs = $derived([
+    ...(enemy.levels.length ? [{ id: 'levels', label: t(locale, 'enemies.levels'), count: enemy.levels.length }] : []),
+    ...(enemy.growth.length ? [{ id: 'growth', label: t(locale, 'enemies.growth'), count: enemy.growth.length }] : [])
+  ]);
 
   let tabs = $derived([
     { id: 'overview', label: t(locale, 'detail.tab.overview') },
     { id: 'combat', label: t(locale, 'detail.tab.combat') },
     { id: 'skills', label: t(locale, 'detail.tab.skills'), count: enemy.skills.length },
-    { id: 'growth', label: t(locale, 'detail.tab.growth'), count: enemy.growth.length },
-    { id: 'levels', label: t(locale, 'detail.tab.levels'), count: enemy.levels.length },
+    ...(tableTabs.length ? [{ id: 'levels', label: t(locale, 'detail.tab.levels') }] : []),
     { id: 'stages', label: t(locale, 'detail.tab.stages'), count: enemy.stages.length },
     { id: 'drops', label: t(locale, 'detail.tab.drops'), count: enemy.drops.length }
   ]);
@@ -121,58 +131,32 @@
     {/if}
   </section>
 
-  <section id="growth" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'enemies.growth')}</h2>
-    <p class="mb-2 text-xs text-foam-500">{t(locale, 'enemies.growthDesc')}</p>
-    {#if enemy.growth.length}
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
-        <RangeControl
-          id="enemy-growth"
-          label={t(locale, 'common.level')}
-          min={enemy.growthRange?.min ?? 1}
-          max={enemy.growthRange?.max ?? maxGrowth}
-          bind:value={growthLevel}
-        />
-        <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
-          <StatChips value={selectedGrowth} {locale} columns={3} />
-        </div>
-      </div>
-    {:else}
-      <EmptyState icon="activity" title={t(locale, 'enemies.noGrowth')} />
-    {/if}
-  </section>
-
+  {#if tableTabs.length}
   <section id="levels" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'enemies.levels')}</h2>
+    <div class="mb-2 flex items-center justify-between gap-2">
+      <h2 class="section-title">{t(locale, 'enemies.levels')}</h2>
+      <StatTables tabs={tableTabs} label={t(locale, 'enemies.allLevels')} {locale}>
+        {#snippet content(tab)}
+          {#if tab === 'levels'}
+            <StatTable rows={enemy.levels} columns={levelColumns} caption={t(locale, 'enemies.levels')} {locale} />
+          {:else}
+            <StatTable rows={enemy.growth} columns={growthColumns} caption={t(locale, 'enemies.growth')} {locale} />
+          {/if}
+        {/snippet}
+      </StatTables>
+    </div>
     {#if maxLevel}
-      <div class="mb-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div class="readout"><p class="readout-label">{t(locale, 'common.maxLevel')}</p><p class="readout-value text-base">{maxLevel.Level}</p></div>
         <div class="readout"><p class="readout-label">{t(locale, 'attr.hp')}</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeHp, locale)}</p></div>
         <div class="readout"><p class="readout-label">{t(locale, 'attr.atk')}</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeAtt, locale)}</p></div>
         <div class="readout"><p class="readout-label">{t(locale, 'attr.def')}</p><p class="readout-value text-base">{formatNumber(maxLevel.AttrTypeDef, locale)}</p></div>
       </div>
-      <details class="rounded-md border border-hull-600/60 bg-hull-950/40">
-        <summary class="px-3 py-2 text-xs text-foam-300">{t(locale, 'enemies.allLevels')}</summary>
-        <div class="max-h-[22rem] overflow-auto border-t border-hull-600/50">
-          <table class="data-table">
-            <caption class="sr-only">{t(locale, 'enemies.levels')}</caption>
-            <thead><tr><th>{t(locale, 'common.level')}</th><th>{t(locale, 'attr.hp')}</th><th>{t(locale, 'attr.atk')}</th><th>{t(locale, 'attr.def')}</th><th>{t(locale, 'enemies.dropCoin')}</th></tr></thead>
-            <tbody>
-              {#each enemy.levels as level}
-                <tr>
-                  <td>{level.Level}</td>
-                  <td>{formatNumber(level.AttrTypeHp, locale)}</td><td>{formatNumber(level.AttrTypeAtt, locale)}</td><td>{formatNumber(level.AttrTypeDef, locale)}</td>
-                  <td>{formatNumber(level.DropCoin, locale)}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        </div>
-      </details>
     {:else}
-      <EmptyState icon="activity" />
+      <p class="text-xs text-foam-500">{t(locale, 'enemies.growthDesc')}</p>
     {/if}
   </section>
+  {/if}
 
   <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
     <section id="stages" class="detail-section">

@@ -1,13 +1,14 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display, formatNumber, formatPermilleAsPercent, rarityLabel, rarityStyle } from '#lib/format';
-  import { attributeForField } from '#lib/attribute-registry';
+  import { attributeForField, attributeLabel } from '#lib/attribute-registry';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
   import StatList from '#lib/components/StatList.svelte';
-  import StatChips from '#lib/components/StatChips.svelte';
+  import StatTables, { attributeColumns } from '#lib/components/StatTables.svelte';
+  import StatTable from '#lib/components/StatTable.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -22,10 +23,24 @@
   let level = $state(1);
   let selectedLevel = $derived(card.levels.find((row: any) => row.Level === level) ?? card.levels[0] ?? null);
 
-  let maxBreak = $derived(Math.max(0, card.breaks.length - 1));
-  let breakLevel = $state(0);
-  let selectedBreak = $derived(card.breaks.find((row: any) => row.BreakLevel === breakLevel) ?? card.breaks[0] ?? null);
-  let breakDes = $derived(display(selectedBreak?.starDesValue, locale));
+  // Level and breakthrough tables open from the Level panel, like on character pages.
+  let levelColumns = $derived([
+    { field: 'Level', label: t(locale, 'common.level') },
+    ...attributeColumns(card.levels, locale)
+  ]);
+  let breakRows = $derived(
+    card.breaks.map((row: any) => ({ ...row, text: display(row.starDesValue, locale).text ?? '—' }))
+  );
+  let breakColumns = $derived([
+    { field: 'BreakLevel', label: '#' },
+    { field: 'HeroLevelUpLimit', label: t(locale, 'tidemarks.heroLevelLimit') },
+    ...attributeColumns(card.breaks, locale, ['HeroLevelUpLimit']),
+    ...(breakRows.some((row: any) => row.text !== '—') ? [{ field: 'text', label: t(locale, 'common.description') }] : [])
+  ]);
+  let tableTabs = $derived([
+    ...(card.levels.length ? [{ id: 'levels', label: t(locale, 'tidemarks.levels'), count: card.levels.length }] : []),
+    ...(card.breaks.length ? [{ id: 'breaks', label: t(locale, 'tidemarks.breaks'), count: card.breaks.length }] : [])
+  ]);
 
   // Base stats at the selected level.
   let baseStats = $derived([
@@ -39,7 +54,7 @@
   // CRIT% (some carry none), so the columns/labels follow the source data.
   function percentLabel(field: string): string {
     const def = attributeForField(field);
-    return def ? t(locale, def.key) : t(locale, 'attr.unknown');
+    return def ? attributeLabel(def, locale) : t(locale, 'attr.unknown');
   }
   let percentFields = $derived(
     card.levels.length
@@ -62,9 +77,7 @@
 
   let tabs = $derived([
     { id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') },
-    ...(story.text ? [{ id: 'story', label: t(locale, 'tidemarks.story') }] : []),
-    { id: 'levels', label: t(locale, 'tidemarks.levels'), count: card.levels.length },
-    { id: 'breaks', label: t(locale, 'tidemarks.breaks'), count: card.breaks.length }
+    ...(story.text ? [{ id: 'story', label: t(locale, 'tidemarks.story') }] : [])
   ]);
 </script>
 
@@ -112,7 +125,18 @@
   {#snippet heroSide()}
     <div class="flex items-center justify-between gap-2 border-b border-hull-600/50 pb-2">
       <h2 class="font-display text-lg text-foam-100">{t(locale, 'common.level')}</h2>
-      <span class="chip chip-ember tabular-nums">{level}</span>
+      <div class="flex items-center gap-1.5">
+        <span class="chip chip-ember tabular-nums">{level}</span>
+        <StatTables tabs={tableTabs} label={t(locale, 'characters.statTables')} {locale}>
+          {#snippet content(tab)}
+            {#if tab === 'levels'}
+              <StatTable rows={card.levels} columns={levelColumns} caption={t(locale, 'tidemarks.levels')} {locale} highlight={(row) => row.Level === level} />
+            {:else}
+              <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'tidemarks.breaks')} {locale} />
+            {/if}
+          {/snippet}
+        </StatTables>
+      </div>
     </div>
     {#if card.levels.length}
       <input
@@ -155,46 +179,6 @@
     <div class="panel-flat px-4 py-4 sm:px-6"><div class="story-body">{story.text}</div></div>
   </section>
   {/if}
-
-  <section id="levels" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'tidemarks.levels')}</h2>
-    {#if card.levels.length}
-      <div class="max-h-[24rem] overflow-auto rounded-lg border border-hull-600/70">
-          <table class="data-table">
-            <caption class="sr-only">{t(locale, 'tidemarks.levels')}</caption>
-            <thead class="sticky top-0"><tr><th>{t(locale, 'common.level')}</th><th>HP</th><th>ATK</th><th>DEF</th></tr></thead>
-            <tbody>
-              {#each card.levels as row}
-                <tr class={row.Level === level ? 'bg-crimson-500/10' : ''}>
-                  <td>{row.Level}</td>
-                  <td>{formatNumber(row.AttrTypeHp, locale)}</td>
-                  <td>{formatNumber(row.AttrTypeAtt, locale)}</td>
-                  <td>{formatNumber(row.AttrTypeDef, locale)}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-      </div>
-    {:else}
-      <EmptyState icon="activity" title={t(locale, 'characters.noLevels')} />
-    {/if}
-  </section>
-
-  <section id="breaks" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'tidemarks.breaks')}</h2>
-    {#if card.breaks.length}
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
-        <RangeControl id="tide-break" label={t(locale, 'tidemarks.breakLevel')} min={0} max={maxBreak} bind:value={breakLevel} />
-        <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-2.5">
-          <p class="mb-1 text-xs text-foam-400">{t(locale, 'tidemarks.heroLevelLimit')}: <b class="text-foam-100">{selectedBreak?.HeroLevelUpLimit ?? '—'}</b></p>
-          {#if breakDes.text}<p class="mb-2 text-xs leading-5 text-foam-300">{breakDes.text}</p>{/if}
-          <StatChips value={selectedBreak} {locale} columns={3} skip={["HeroLevelUpLimit", "DeductList", "StarDes"]} />
-        </div>
-      </div>
-    {:else}
-      <EmptyState icon="activity" />
-    {/if}
-  </section>
 
   {#snippet aside()}
     {#if baseinfo.text}

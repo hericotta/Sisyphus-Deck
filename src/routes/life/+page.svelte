@@ -5,6 +5,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
   import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
@@ -27,6 +28,11 @@
     { id: 'crops', title: 'life.crops', list: keep(life.crops ?? []) },
     { id: 'pests', title: 'life.pests', list: keep(life.pests ?? []) }
   ] as { id: string; title: TranslationKey; list: any[] }[]).filter((section) => section.list.length));
+
+  // Each list shows its first entries until expanded; a search shows every match.
+  const LIMIT = 9;
+  let expanded = $state<Record<string, boolean>>({});
+  const cut = (id: string, list: any[]) => (expanded[id] || query ? list : list.slice(0, LIMIT));
 
   function stats(entry: any, locale: Locale): [string, string][] {
     const out: [string, string][] = [];
@@ -78,7 +84,7 @@
         </ul>
       {/if}
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {#each section.list as entry (entry.id)}
+        {#each cut(section.id, section.list) as entry (entry.id)}
           <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
             <p class="font-medium text-foam-100">{display(entry.name, locale).text}</p>
             {#if display(entry.description, locale).text}<p class="mt-1 text-xs leading-5 text-foam-400">{display(entry.description, locale).text?.trim()}</p>{/if}
@@ -90,6 +96,7 @@
           </li>
         {/each}
       </ul>
+      {#if !query}<ShowMore bind:expanded={() => expanded[section.id] ?? false, (v) => (expanded[section.id] = v)} total={section.list.length} limit={LIMIT} {locale} />{/if}
     </section>
   {/each}
 
@@ -97,7 +104,7 @@
     <section id="life-furniture" class="panel anchor-target p-4 sm:p-5">
       <h2 class="font-display text-lg text-foam-100">{t(locale, 'life.furniture')}</h2>
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {#each furniture as item (item.id)}
+        {#each cut('furniture', furniture) as item (item.id)}
           <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="font-medium text-foam-100">{display(item.name, locale).text}</span>
@@ -109,6 +116,7 @@
           </li>
         {/each}
       </ul>
+      {#if !query}<ShowMore bind:expanded={() => expanded.furniture ?? false, (v) => (expanded.furniture = v)} total={furniture.length} limit={LIMIT} {locale} />{/if}
     </section>
   {/if}
 </div>

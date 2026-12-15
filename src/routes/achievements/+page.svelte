@@ -7,6 +7,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
   import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
@@ -20,6 +21,9 @@
       .filter((g: any) => g.shown.length)
   );
   let shownCount = $derived(groups.reduce((n: number, g: any) => n + g.shown.length, 0));
+  // Each group shows its first entries until expanded; a search shows every match.
+  const LIMIT = 8;
+  let expanded = $state<Record<string, boolean>>({});
   let navItems = $derived(groups.map((g: any) => ({ id: `ach-${g.id}`, label: display(g.name, locale).text ?? `#${g.id}`, count: g.shown.length })));
 </script>
 
@@ -36,7 +40,7 @@
       <section id={`ach-${group.id}`} class="detail-section">
         <h2 class="section-title mb-2">{display(group.name, locale).text ?? `#${group.id}`}</h2>
         <ul class="grid gap-2 md:grid-cols-2">
-          {#each group.shown as entry (entry.id)}
+          {#each expanded[group.id] || query ? group.shown : group.shown.slice(0, LIMIT) as entry (entry.id)}
             {@const title = display(entry.title, locale).text}
             {@const desc = display(entry.description, locale).text}
             <li class="panel-flat flex min-w-0 gap-3 p-3">
@@ -49,6 +53,7 @@
             </li>
           {/each}
         </ul>
+        {#if !query}<ShowMore bind:expanded={() => expanded[group.id] ?? false, (v) => (expanded[group.id] = v)} total={group.shown.length} limit={LIMIT} {locale} />{/if}
       </section>
     {/each}
   </div>

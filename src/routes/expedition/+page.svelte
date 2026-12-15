@@ -5,6 +5,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
   import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
@@ -18,6 +19,10 @@
   let shownBreakthroughs = $derived(
     breakthroughs.filter((item) => matchesQuery(`${text(item.name) ?? ''} ${text(item.description) ?? ''} ${text(item.hero?.name) ?? ''}`, query))
   );
+  // Long list: first rows only until expanded or filtered.
+  const LIMIT = 9;
+  let allShown = $state(false);
+  let visibleBreakthroughs = $derived(allShown || query ? shownBreakthroughs : shownBreakthroughs.slice(0, LIMIT));
   const lines = (value: any) => (text(value) ?? '').split(/\n|\\n/).map((line) => line.replace(/^·\s*/, '').trim()).filter(Boolean);
 </script>
 
@@ -171,7 +176,7 @@
     </div>
     <div class="mb-3"><ListFilter bind:value={query} placeholder={t(locale, 'expedition.filter')} shown={shownBreakthroughs.length} total={breakthroughs.length} /></div>
     <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-      {#each shownBreakthroughs as item (item.id)}
+      {#each visibleBreakthroughs as item (item.id)}
         <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
           <div class="flex flex-wrap items-baseline gap-2">
             <span class="font-medium text-foam-100">{text(item.name)}</span>
@@ -183,5 +188,6 @@
         <li class="text-sm text-foam-500">{t(locale, 'common.noMatch')}</li>
       {/each}
     </ul>
+    {#if !query}<ShowMore bind:expanded={allShown} total={breakthroughs.length} limit={LIMIT} {locale} />{/if}
   </section>
 </div>

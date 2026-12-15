@@ -6,6 +6,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
   import { matchesQuery } from '#lib/text-fold';
 
   let { data }: { data: any } = $props();
@@ -28,6 +29,10 @@
   let noviceDays = $derived(
     [...new Set(filtered.novice.map((task: any) => task.day))].sort((a: any, b: any) => Number(a) - Number(b))
   );
+  // Long lists show their first rows until expanded; a search shows every match.
+  const LIMIT = 10;
+  let expanded = $state<Record<string, boolean>>({});
+  const cut = (id: string, list: any[]) => (expanded[id] || query ? list : list.slice(0, LIMIT));
   let navItems = $derived(kinds.map((kind) => ({ id: `tasks-${kind.id}`, label: t(locale, kind.label), count: filtered[kind.id].length })));
 </script>
 
@@ -69,7 +74,8 @@
           {/each}
         </div>
       {:else}
-        {@render taskList(filtered[kind.id])}
+        {@render taskList(cut(kind.id, filtered[kind.id]))}
+        {#if !query}<ShowMore bind:expanded={() => expanded[kind.id] ?? false, (v) => (expanded[kind.id] = v)} total={filtered[kind.id].length} limit={LIMIT} {locale} />{/if}
       {/if}
     </section>
   {/each}
