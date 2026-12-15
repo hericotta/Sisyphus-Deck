@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7638,
+  "keyCount": 7640,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -27572,6 +27572,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[53].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.targets[2].name"
       }
     ],
     "Material.250003": [
@@ -43762,6 +43767,40 @@
         "trail": "[18].chapter.name"
       }
     ],
+    "StageChapterName_2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[3].items[6].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[3].items[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[3].items[8].name"
+      }
+    ],
+    "StageChapterName_3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[3].items[9].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[3].items[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[3].items[11].name"
+      }
+    ],
     "StageChapterNumber_2": [
       {
         "file": "stages",
@@ -44403,6 +44442,11 @@
         "file": "story",
         "category": "story",
         "trail": "[28].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[1].items[0].name"
       }
     ],
     "StageName.100101": [
@@ -44710,6 +44754,11 @@
         "file": "story",
         "category": "story",
         "trail": "[30].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[0].name"
       }
     ],
     "StageName.100201": [
@@ -45064,6 +45113,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[1].name"
       }
     ],
     "StageName.1005": [
@@ -45128,6 +45182,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[5].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[2].name"
       }
     ],
     "StageName.1007": [
@@ -45160,6 +45219,11 @@
         "file": "story",
         "category": "story",
         "trail": "[33].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[3].name"
       }
     ],
     "StageName.1008": [
@@ -45187,6 +45251,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[4].name"
       }
     ],
     "StageName.1009": [
@@ -45219,6 +45288,11 @@
         "file": "story",
         "category": "story",
         "trail": "[34].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[5].name"
       }
     ],
     "StageName.2001": [
@@ -45278,6 +45352,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[81].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[0].name"
       }
     ],
     "StageName.200102": [
@@ -45290,6 +45369,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[82].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[1].name"
       }
     ],
     "StageName.200103": [
@@ -45302,6 +45386,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[83].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[2].name"
       }
     ],
     "StageName.200104": [
@@ -45314,6 +45403,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[84].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[3].name"
       }
     ],
     "StageName.200105": [
@@ -45326,6 +45420,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[85].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[4].name"
       }
     ],
     "StageName.2002": [
@@ -45348,6 +45447,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[6].name"
       }
     ],
     "StageName.200201": [
@@ -45360,6 +45464,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[86].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[5].name"
       }
     ],
     "StageName.200202": [
@@ -45372,6 +45481,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[87].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[6].name"
       }
     ],
     "StageName.200203": [
@@ -45384,6 +45498,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[88].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[7].name"
       }
     ],
     "StageName.200204": [
@@ -45396,6 +45515,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[89].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[8].name"
       }
     ],
     "StageName.200205": [
@@ -45408,6 +45532,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[90].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[9].name"
       }
     ],
     "StageName.2003": [
@@ -45430,6 +45559,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[11].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[7].name"
       }
     ],
     "StageName.200301": [
@@ -45442,6 +45576,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[91].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[10].name"
       }
     ],
     "StageName.200302": [
@@ -45454,6 +45593,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[92].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[11].name"
       }
     ],
     "StageName.200303": [
@@ -45466,6 +45610,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[93].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[12].name"
       }
     ],
     "StageName.200304": [
@@ -45478,6 +45627,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[94].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[13].name"
       }
     ],
     "StageName.200305": [
@@ -45490,6 +45644,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[95].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[14].name"
       }
     ],
     "StageName.200306": [
@@ -45502,6 +45661,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[96].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[15].name"
       }
     ],
     "StageName.2004": [
@@ -45561,6 +45725,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[97].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[16].name"
       }
     ],
     "StageName.200402": [
@@ -45573,6 +45742,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[98].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[17].name"
       }
     ],
     "StageName.200403": [
@@ -45585,6 +45759,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[99].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[18].name"
       }
     ],
     "StageName.200404": [
@@ -45597,6 +45776,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[100].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[19].name"
       }
     ],
     "StageName.200405": [
@@ -45609,6 +45793,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[101].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[20].name"
       }
     ],
     "StageName.2005": [
@@ -45636,6 +45825,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[13].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[8].name"
       }
     ],
     "StageName.200501": [
@@ -45648,6 +45842,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[102].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[21].name"
       }
     ],
     "StageName.200502": [
@@ -45660,6 +45859,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[103].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[22].name"
       }
     ],
     "StageName.200503": [
@@ -45672,6 +45876,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[104].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[23].name"
       }
     ],
     "StageName.200504": [
@@ -45684,6 +45893,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[105].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[24].name"
       }
     ],
     "StageName.200505": [
@@ -45696,6 +45910,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[106].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[25].name"
       }
     ],
     "StageName.200506": [
@@ -45708,6 +45927,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[107].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[2].items[26].name"
       }
     ],
     "StageName.2006": [
@@ -45735,6 +45959,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[14].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[9].name"
       }
     ],
     "StageName.2007": [
@@ -45762,6 +45991,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[15].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[10].name"
       }
     ],
     "StageName.2008": [
@@ -45826,6 +46060,11 @@
         "file": "story",
         "category": "story",
         "trail": "[38].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[11].name"
       }
     ],
     "StageName.2010": [
@@ -45848,6 +46087,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[18].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[12].name"
       }
     ],
     "StageName.2011": [
@@ -45870,6 +46114,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[19].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[13].name"
       }
     ],
     "StageName.2012": [
@@ -45912,6 +46161,11 @@
         "file": "story",
         "category": "story",
         "trail": "[40].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[14].name"
       }
     ],
     "StageName.2013": [
@@ -45949,6 +46203,11 @@
         "file": "story",
         "category": "story",
         "trail": "[41].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[15].name"
       }
     ],
     "StageName.2014": [
@@ -46010,6 +46269,11 @@
         "file": "story",
         "category": "story",
         "trail": "[44].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[16].name"
       }
     ],
     "StageName.3003": [
@@ -46032,6 +46296,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[25].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[17].name"
       }
     ],
     "StageName.3004": [
@@ -46059,6 +46328,11 @@
         "file": "story",
         "category": "story",
         "trail": "[45].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[18].name"
       }
     ],
     "StageName.3005": [
@@ -46098,6 +46372,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[28].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[19].name"
       }
     ],
     "StageName.3007": [
@@ -46125,6 +46404,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[29].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[20].name"
       }
     ],
     "StageName.3008": [
@@ -46147,6 +46431,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[30].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[21].name"
       }
     ],
     "StageName.3009": [
@@ -46196,6 +46485,11 @@
         "file": "story",
         "category": "story",
         "trail": "[48].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[22].name"
       }
     ],
     "StageName.3011": [
@@ -46218,6 +46512,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[33].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[23].name"
       }
     ],
     "StageName.3012": [
@@ -46250,6 +46549,11 @@
         "file": "story",
         "category": "story",
         "trail": "[49].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[24].name"
       }
     ],
     "StageName.3013": [
@@ -46314,6 +46618,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[36].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[25].name"
       }
     ],
     "StageName.3015": [
@@ -46351,6 +46660,11 @@
         "file": "story",
         "category": "story",
         "trail": "[51].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[26].name"
       }
     ],
     "StageName.3016": [
@@ -46388,6 +46702,11 @@
         "file": "story",
         "category": "story",
         "trail": "[52].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[27].name"
       }
     ],
     "StageName.3017": [
@@ -46420,6 +46739,11 @@
         "file": "story",
         "category": "story",
         "trail": "[53].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[1].items[1].name"
       }
     ],
     "StageName.4001": [
@@ -46452,6 +46776,11 @@
         "file": "story",
         "category": "story",
         "trail": "[76].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[1].items[2].name"
       }
     ],
     "StageName.4002": [
@@ -46479,6 +46808,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[41].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[28].name"
       }
     ],
     "StageName.4003": [
@@ -46501,6 +46835,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[42].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[29].name"
       }
     ],
     "StageName.4004": [
@@ -46528,6 +46867,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[43].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[30].name"
       }
     ],
     "StageName.4005": [
@@ -46597,6 +46941,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[45].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[31].name"
       }
     ],
     "StageName.4007": [
@@ -46624,6 +46973,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[46].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[32].name"
       }
     ],
     "StageName.4008": [
@@ -46651,6 +47005,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[47].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[33].name"
       }
     ],
     "StageName.4009": [
@@ -46715,6 +47074,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[49].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[34].name"
       }
     ],
     "StageName.4011": [
@@ -46742,6 +47106,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[50].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[35].name"
       }
     ],
     "StageName.4012": [
@@ -46769,6 +47138,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[51].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[36].name"
       }
     ],
     "StageName.4013": [
@@ -46833,6 +47207,11 @@
         "file": "story",
         "category": "story",
         "trail": "[80].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[37].name"
       }
     ],
     "StageName.4015": [
@@ -46855,6 +47234,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[54].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[38].name"
       }
     ],
     "StageName.4016": [
@@ -46882,6 +47266,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[55].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[39].name"
       }
     ],
     "StageName.4017": [
@@ -46951,6 +47340,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[57].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[40].name"
       }
     ],
     "StageName.4019": [
@@ -46983,6 +47377,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[58].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[41].name"
       }
     ],
     "StageName.4020": [
@@ -47010,6 +47409,11 @@
         "file": "stages",
         "category": "stages",
         "trail": "[59].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[0].items[42].name"
       }
     ],
     "StageName.4021": [
@@ -47047,6 +47451,11 @@
         "file": "story",
         "category": "story",
         "trail": "[82].titleValue"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[1].items[3].name"
       }
     ],
     "StarDes_30010100": [
@@ -61672,6 +62081,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[6].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[5].items[0].name"
       }
     ],
     "TaskTitle_210201": [
@@ -61721,6 +62135,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[13].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[5].items[1].name"
       }
     ],
     "TaskTitle_210301": [
@@ -61770,6 +62189,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[20].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[5].items[2].name"
       }
     ],
     "TaskTitle_210401": [
@@ -61819,6 +62243,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[27].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[5].items[3].name"
       }
     ],
     "TaskTitle_210501": [
@@ -61868,6 +62297,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[34].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[5].items[4].name"
       }
     ],
     "TaskTitle_210601": [
@@ -61917,6 +62351,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[41].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[5].items[5].name"
       }
     ],
     "TaskTitle_210701": [
@@ -61966,6 +62405,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[48].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[5].items[6].name"
       }
     ],
     "TaskTitle_310001": [
@@ -62915,6 +63359,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[0].entries[0].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[0].name"
       }
     ],
     "UI.Achievement.Title.1002": [
@@ -62922,6 +63371,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[0].entries[5].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[1].name"
       }
     ],
     "UI.Achievement.Title.1003": [
@@ -62929,6 +63383,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[0].entries[1].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[2].name"
       }
     ],
     "UI.Achievement.Title.1005": [
@@ -62936,6 +63395,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[0].entries[2].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[3].name"
       }
     ],
     "UI.Achievement.Title.1006": [
@@ -62943,6 +63407,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[0].entries[3].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[4].name"
       }
     ],
     "UI.Achievement.Title.1007": [
@@ -62950,6 +63419,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[0].entries[4].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[5].name"
       }
     ],
     "UI.Achievement.Title.2008": [
@@ -62957,6 +63431,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[1].entries[0].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[6].name"
       }
     ],
     "UI.Achievement.Title.2009": [
@@ -62964,6 +63443,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[1].entries[1].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[7].name"
       }
     ],
     "UI.Achievement.Title.2010": [
@@ -62971,6 +63455,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[1].entries[2].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[8].name"
       }
     ],
     "UI.Achievement.Title.2011": [
@@ -62978,6 +63467,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[1].entries[3].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[9].name"
       }
     ],
     "UI.Achievement.Title.2012": [
@@ -62985,6 +63479,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[1].entries[4].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[10].name"
       }
     ],
     "UI.Achievement.Title.2013": [
@@ -62992,6 +63491,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[1].entries[5].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[11].name"
       }
     ],
     "UI.Achievement.Title.2014": [
@@ -62999,6 +63503,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[1].entries[6].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[12].name"
       }
     ],
     "UI.Achievement.Title.3015": [
@@ -63006,6 +63515,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[0].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[13].name"
       }
     ],
     "UI.Achievement.Title.3016": [
@@ -63013,6 +63527,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[1].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[14].name"
       }
     ],
     "UI.Achievement.Title.3017": [
@@ -63020,6 +63539,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[2].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[15].name"
       }
     ],
     "UI.Achievement.Title.3018": [
@@ -63027,6 +63551,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[3].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[16].name"
       }
     ],
     "UI.Achievement.Title.3019": [
@@ -63034,6 +63563,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[4].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[17].name"
       }
     ],
     "UI.Achievement.Title.3020": [
@@ -63041,6 +63575,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[5].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[18].name"
       }
     ],
     "UI.Achievement.Title.3021": [
@@ -63048,6 +63587,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[6].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[19].name"
       }
     ],
     "UI.Achievement.Title.3022": [
@@ -63055,6 +63599,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[7].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[20].name"
       }
     ],
     "UI.Achievement.Title.3023": [
@@ -63062,6 +63611,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[8].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[21].name"
       }
     ],
     "UI.Achievement.Title.3024": [
@@ -63069,6 +63623,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[9].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[22].name"
       }
     ],
     "UI.Achievement.Title.3025": [
@@ -63076,6 +63635,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[10].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[23].name"
       }
     ],
     "UI.Achievement.Title.3026": [
@@ -63083,6 +63647,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[11].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[24].name"
       }
     ],
     "UI.Achievement.Title.3027": [
@@ -63090,6 +63659,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[12].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[25].name"
       }
     ],
     "UI.Achievement.Title.3028": [
@@ -63097,6 +63671,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[13].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[26].name"
       }
     ],
     "UI.Achievement.Title.3029": [
@@ -63104,6 +63683,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[14].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[27].name"
       }
     ],
     "UI.Achievement.Title.3030": [
@@ -63111,6 +63695,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[15].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[28].name"
       }
     ],
     "UI.Achievement.Title.3031": [
@@ -63118,6 +63707,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[16].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[29].name"
       }
     ],
     "UI.Achievement.Title.3032": [
@@ -63125,6 +63719,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[17].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[30].name"
       }
     ],
     "UI.Achievement.Title.3033": [
@@ -63132,6 +63731,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[18].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[31].name"
       }
     ],
     "UI.Achievement.Title.3034": [
@@ -63139,6 +63743,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[2].entries[19].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[32].name"
       }
     ],
     "UI.Achievement.Title.4035": [
@@ -63146,6 +63755,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[0].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[33].name"
       }
     ],
     "UI.Achievement.Title.4036": [
@@ -63153,6 +63767,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[1].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[34].name"
       }
     ],
     "UI.Achievement.Title.4037": [
@@ -63160,6 +63779,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[2].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[35].name"
       }
     ],
     "UI.Achievement.Title.4038": [
@@ -63167,6 +63791,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[3].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[36].name"
       }
     ],
     "UI.Achievement.Title.4039": [
@@ -63174,6 +63803,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[4].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[37].name"
       }
     ],
     "UI.Achievement.Title.4040": [
@@ -63181,6 +63815,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[5].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[38].name"
       }
     ],
     "UI.Achievement.Title.4041": [
@@ -63188,6 +63827,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[6].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[39].name"
       }
     ],
     "UI.Achievement.Title.4042": [
@@ -63195,6 +63839,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[7].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[40].name"
       }
     ],
     "UI.Achievement.Title.4043": [
@@ -63202,6 +63851,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[8].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[41].name"
       }
     ],
     "UI.Achievement.Title.4044": [
@@ -63209,6 +63863,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[9].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[42].name"
       }
     ],
     "UI.Achievement.Title.4045": [
@@ -63216,6 +63875,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[10].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[43].name"
       }
     ],
     "UI.Achievement.Title.4046": [
@@ -63223,6 +63887,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[11].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[44].name"
       }
     ],
     "UI.Achievement.Title.4047": [
@@ -63230,6 +63899,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[12].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[45].name"
       }
     ],
     "UI.Achievement.Title.4048": [
@@ -63237,6 +63911,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[13].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[46].name"
       }
     ],
     "UI.Achievement.Title.4049": [
@@ -63244,6 +63923,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[14].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[47].name"
       }
     ],
     "UI.Achievement.Title.4050": [
@@ -63251,6 +63935,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[15].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[48].name"
       }
     ],
     "UI.Achievement.Title.4051": [
@@ -63258,6 +63947,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[16].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[49].name"
       }
     ],
     "UI.Achievement.Title.4052": [
@@ -63265,6 +63959,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].entries[17].title"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "resourceTotals.categories[6].items[50].name"
       }
     ],
     "UI.Achievement.Type.1": [

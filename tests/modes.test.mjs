@@ -51,3 +51,15 @@ test("Laimont's Kitchen and Piece's block event pages are built from UI strings 
     assert.doesNotMatch(value.vi + value.en, /[一-鿿]/, `${value.key} has untranslated Chinese`);
   }
 });
+
+test('whole-game resource totals add only fixed one-time rewards', () => {
+  const totals = systems.resourceTotals;
+  assert.deepEqual(totals.targets.map((t) => t.id), ['crystal', 'keyStandard', 'keyLimited']);
+  const sum = {};
+  for (const category of totals.categories) for (const item of category.items) for (const [k, v] of Object.entries(item.amounts)) sum[k] = (sum[k] ?? 0) + v;
+  assert.ok(sum.crystal > 0 && sum.keyStandard > 0);
+  assert.equal(totals.crystalPerKey, 150);
+  // Make-up check-in costs (LoginReward.DeductList) must never count as income.
+  assert.ok(!totals.categories.some((category) => category.id === 'monthlyLogin'));
+  for (const entry of totals.recurring) assert.ok(['day', 'week', 'month'].includes(entry.period));
+});

@@ -5968,7 +5968,7 @@
   "UI.LemonKitchen.Bought": "Đã mua được: {0}",
   "UI.LemonKitchen.Boxed": "Đã đóng hộp √",
   "UI.LemonKitchen.BuildTip": "Xếp theo phiếu từ dưới lên: Lấy đế bánh / bánh mì nướng / thịt đã nướng ở cửa ra lò, lấy lớp nhân ở kệ tầng, thả tay là sẽ rơi xuống; với bánh kem thì kéo thêm trang trí, bóp sốt, bấm「Hoàn tất đóng hộp」; bánh sandwich cần cắt thì nhớ cắt chéo.",
-  "UI.LemonKitchen.BuildTip2": "Xếp theo phiếu từ dưới lên: Lấy đế bánh / bánh mì nướng / thịt đã nướng ở cửa ra lò, lấy lớp nhân ở kệ tầng, thả tay là sẽ rơi xuống; giữ hộp trang trí rồi kéo lên trên bánh kem, từng viên sẽ rơi xuống; kéo chai sốt đến đâu, thả tay là bóp tại đó; bấm「Hoàn tất đóng hộp」; bánh sandwich cần cắt thì nhớ cắt chéo.",
+  "UI.LemonKitchen.BuildTip2": "Xếp theo phiếu từ dưới lên: Lấy đế bánh / bánh mì nướng / thịt đã nướng ở cửa ra lò, lấy lớp nhân ở kệ tầng, thả tay là sẽ rơi xuống; giữ hộp trang trí rồi kéo lên trên bánh kem, từng viên sẽ rơi xuống; kéo chai sốt đến đâu, thả tay là bóp tại đó; bấm「Đóng hộp xong」; bánh sandwich cần cắt thì nhớ cắt chéo.",
   "UI.LemonKitchen.Buy": "{0} Mua",
   "UI.LemonKitchen.Cake": "Bánh kem",
   "UI.LemonKitchen.CakeAlready": "Phần này đã đóng hộp rồi",

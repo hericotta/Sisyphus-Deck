@@ -1,0 +1,137 @@
+<script lang="ts">
+  import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
+  import { display } from '#lib/format';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import Icon from '#lib/components/Icon.svelte';
+
+  let { data }: { data: any } = $props();
+  let locale: Locale = $derived(data.locale);
+  let totals = $derived(data.totals ?? {});
+  const text = (value: any) => display(value, locale).text;
+  const fmt = (value: number) => new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US').format(Math.round(value));
+  let targets: any[] = $derived(totals.targets ?? []);
+  let categories: any[] = $derived(totals.categories ?? []);
+  let recurring: any[] = $derived(totals.recurring ?? []);
+
+  // Category toggles; everything one-time is included by default.
+  let excluded = $state<Record<string, boolean>>({});
+  let recurringOff = $state<Record<string, boolean>>({ deckDaily2: true });
+  let days = $state(0);
+
+  const sum = (list: any[]) => {
+    const out: Record<string, number> = {};
+    for (const entry of list) for (const [key, value] of Object.entries(entry.amounts ?? {})) out[key] = (out[key] ?? 0) + (value as number);
+    return out;
+  };
+  let categoryTotals = $derived(Object.fromEntries(categories.map((category) => [category.id, sum(category.items)])));
+  let oneTime = $derived(sum(categories.filter((category) => !excluded[category.id]).map((category) => ({ amounts: categoryTotals[category.id] }))));
+  const periodsIn = (period: string, d: number) => (period === 'day' ? d : period === 'week' ? Math.floor(d / 7) : Math.floor(d / 30));
+  let recurringTotal = $derived(
+    sum(recurring.filter((entry) => !recurringOff[entry.id]).map((entry) => ({ amounts: Object.fromEntries(Object.entries(entry.amounts).map(([key, value]) => [key, (value as number) * periodsIn(entry.period, days || 0)])) })))
+  );
+  let grand = $derived(sum([{ amounts: oneTime }, { amounts: days > 0 ? recurringTotal : {} }]));
+  const pulls = (amounts: Record<string, number>) => (amounts.keyStandard ?? 0) + (totals.crystalPerKey ? Math.floor((amounts.crystal ?? 0) / totals.crystalPerKey) : 0);
+
+  const itemLabel = (item: any) => {
+    if (item.unit === 'star') return [text(item.name), tf(locale, 'rt.stars', { 0: item.threshold })].filter(Boolean).join(' · ');
+    if (item.unit === 'progress') return tf(locale, 'rt.progress', { 0: item.threshold });
+    if (item.day) return tf(locale, 'rt.day', { 0: item.day });
+    if (item.levels) return text(item.name);
+    if (!item.name) return targets.filter((target) => item.amounts[target.id]).map((target) => text(target.name)).join(', ');
+    return text(item.name);
+  };
+  const periodKey = (period: string) => (period === 'day' ? 'rt.perDay' : period === 'week' ? 'rt.perWeek' : 'rt.perMonth') as TranslationKey;
+  const amountChips = (amounts: Record<string, number>) => targets.filter((target) => amounts?.[target.id]).map((target) => ({ id: target.id, value: amounts[target.id] }));
+  const shortName = (id: string) => text(targets.find((target) => target.id === id)?.name) ?? id;
+  let title = $derived(t(locale, 'nav.resourceTotals'));
+</script>
+
+<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+
+<PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} {title} description={t(locale, 'rt.subtitle')} />
+
+<div class="space-y-6">
+  <section class="grid gap-3 sm:grid-cols-3">
+    {#each targets as target (target.id)}
+      <div class="panel p-4">
+        <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{text(target.name)}</p>
+        <p class="mt-1 font-display text-3xl tabular-nums text-foam-100">{fmt(grand[target.id] ?? 0)}</p>
+        <p class="mt-1 text-xs text-foam-500">{t(locale, 'rt.total')}: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
+        {#if !(grand[target.id] ?? 0)}<p class="mt-1 text-xs text-crimson-300">{t(locale, 'rt.noneFree')}</p>{/if}
+      </div>
+    {/each}
+  </section>
+
+  {#if totals.crystalPerKey}
+    <section class="panel flex flex-wrap items-center gap-x-4 gap-y-1 p-4">
+      <p class="text-sm text-foam-300">{t(locale, 'rt.pulls')}</p>
+      <p class="font-display text-2xl tabular-nums text-brass-300">≈ {fmt(pulls(grand))}</p>
+      <p class="w-full text-xs text-foam-500">{tf(locale, 'rt.pullsNote', { 0: totals.crystalPerKey })}</p>
+    </section>
+  {/if}
+
+  <section>
+    <div class="mb-3 flex flex-wrap items-center gap-2">
+      <h2 class="section-title">{t(locale, 'rt.sources')}</h2>
+      <button type="button" class="chip ml-auto text-2xs" onclick={() => (excluded = {})}>{t(locale, 'rt.selectAll')}</button>
+    </div>
+    <ul class="space-y-2">
+      {#each categories as category (category.id)}
+        <li class="panel p-0">
+          <details>
+            <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3">
+              <input
+                type="checkbox"
+                class="size-4 accent-current"
+                checked={!excluded[category.id]}
+                onclick={(event) => event.stopPropagation()}
+                onchange={(event) => (excluded = { ...excluded, [category.id]: !(event.currentTarget as HTMLInputElement).checked })}
+                aria-label={t(locale, `rt.cat.${category.id}` as TranslationKey)}
+              />
+              <span class="font-medium text-foam-100">{t(locale, `rt.cat.${category.id}` as TranslationKey)}</span>
+              <span class="text-2xs text-foam-500 tabular-nums">{category.items.length} {t(locale, 'rt.items')}</span>
+              {#if category.placeholder}<span class="chip chip-ember text-2xs">{t(locale, 'rt.placeholder')}</span>{/if}
+              <span class="ml-auto flex flex-wrap gap-1.5 text-xs">
+                {#each amountChips(categoryTotals[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>{/each}
+              </span>
+            </summary>
+            <ul class="grid gap-x-4 border-t border-hull-600/60 px-3 py-2 text-xs lg:grid-cols-2">
+              {#each category.items as item (item.id)}
+                <li class="flex items-baseline gap-2 py-1">
+                  <span class="min-w-0 flex-1 truncate">
+                    {#if item.path}<a href={item.path} class="text-foam-200 hover:text-brass-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
+                    {#if text(item.sub)}<span class="text-foam-500"> · {text(item.sub)}</span>{/if}
+                    {#if item.levels}<span class="text-foam-500"> · {tf(locale, 'rt.levels', { 0: item.levels })}</span>{/if}
+                  </span>
+                  <span class="shrink-0 tabular-nums text-foam-400">{amountChips(item.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')}</span>
+                </li>
+              {/each}
+            </ul>
+          </details>
+        </li>
+      {/each}
+    </ul>
+  </section>
+
+  <section class="panel p-4 sm:p-5">
+    <h2 class="font-display text-lg text-foam-100">{t(locale, 'rt.recurring')}</h2>
+    <p class="mt-1 text-sm text-foam-400">{t(locale, 'rt.recurringNote')}</p>
+    <label class="mt-3 flex items-center gap-2 text-sm text-foam-200">
+      {t(locale, 'rt.days')}
+      <input type="number" min="0" max="3650" bind:value={days} class="w-24 rounded-md border border-hull-600 bg-hull-900/60 px-2 py-1 tabular-nums" />
+    </label>
+    <ul class="mt-3 space-y-1.5 text-sm">
+      {#each recurring as entry (entry.id)}
+        <li class="flex flex-wrap items-center gap-2">
+          <input type="checkbox" class="size-4" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} />
+          <span class="text-foam-200">{t(locale, `rt.rec.${entry.id}` as TranslationKey)}</span>
+          {#if entry.uncertain}<span class="chip chip-ember text-2xs" title={t(locale, 'rt.deck2Note')}>{t(locale, 'rt.uncertain')}</span>{/if}
+          <span class="ml-auto tabular-nums text-foam-400">{amountChips(entry.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} {t(locale, periodKey(entry.period))}</span>
+        </li>
+      {/each}
+    </ul>
+    <p class="mt-2 text-xs text-foam-500">{t(locale, 'rt.deck2Note')}</p>
+  </section>
+
+  <p class="flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'rt.method')}</p>
+</div>
