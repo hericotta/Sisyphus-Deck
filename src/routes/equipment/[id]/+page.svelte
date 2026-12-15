@@ -139,7 +139,7 @@
             {#each selected.mainStats as main (main.type)}
               {@const from = stat(main.type, main.base)}
               <li class="flex items-center justify-between gap-3 py-1.5" data-equip-main={main.type}>
-                <span class="text-foam-300">{from.label}</span>
+                <span class="text-foam-300">{from.known ? from.label : `${from.label} #${main.type}`}</span>
                 <span class="tabular-nums text-foam-100">{from.value} <span class="text-foam-500">→</span> {stat(main.type, main.max).value}</span>
               </li>
             {/each}
