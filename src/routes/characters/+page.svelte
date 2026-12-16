@@ -41,7 +41,7 @@
   );
 </script>
 
-<svelte:head><title>{t(locale, 'characters.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'characters.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader
   domain="crew"

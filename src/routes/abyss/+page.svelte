@@ -12,7 +12,7 @@
   const text = (value: any) => display(value, locale).text;
 </script>
 
-<svelte:head><title>{pageTitle} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{pageTitle} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="voyage" microLabel={t(locale, 'domain.voyage.micro')} title={pageTitle} description={t(locale, 'abyss.subtitle')} />
 

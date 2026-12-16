@@ -27,7 +27,7 @@
   let navItems = $derived(groups.map((g: any) => ({ id: `ach-${g.id}`, label: display(g.name, locale).text ?? `#${g.id}`, count: g.shown.length })));
 </script>
 
-<svelte:head><title>{t(locale, 'achievements.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'achievements.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'achievements.title')} description={t(locale, 'achievements.subtitle')} />
 

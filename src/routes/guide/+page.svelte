@@ -35,7 +35,7 @@
   let total = $derived(categories.reduce((sum, category) => sum + category.groups.reduce((n: number, group: any) => n + group.items.length, 0), 0));
 </script>
 
-<svelte:head><title>{t(locale, 'nav.guide')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'nav.guide')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'nav.guide')} description={t(locale, 'guide.subtitle')} />
 

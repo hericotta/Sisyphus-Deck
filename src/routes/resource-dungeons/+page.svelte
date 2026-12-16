@@ -13,7 +13,7 @@
   const nameOf = (dungeon: any) => text(dungeon.name) ?? text(dungeon.workingName) ?? `#${dungeon.id}`;
 </script>
 
-<svelte:head><title>{t(locale, 'nav.resDungeons')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'nav.resDungeons')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="voyage" microLabel={t(locale, 'domain.voyage.micro')} title={t(locale, 'nav.resDungeons')} description={t(locale, 'res.subtitle')} />
 

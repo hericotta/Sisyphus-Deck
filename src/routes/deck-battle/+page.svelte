@@ -76,7 +76,7 @@
   const favorKey = (type: number) => `deck.eventFavor${type}` as TranslationKey;
 </script>
 
-<svelte:head><title>{pageTitle} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{pageTitle} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={pageTitle} description={t(locale, 'deck.subtitle')} />
 

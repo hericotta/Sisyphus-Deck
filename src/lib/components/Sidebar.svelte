@@ -73,6 +73,7 @@
       first.focus();
     }
   }
+  import SiteMark from './SiteMark.svelte';
 </script>
 
 {#snippet navLink(link: DomainLink, depth: number)}
@@ -124,21 +125,19 @@
 >
   <div class="flex h-[var(--topbar-height)] items-center gap-3 border-b border-hull-600/50 px-4 sm:h-[var(--topbar-height-lg)]">
     <a href="/" class="flex min-w-0 items-center gap-3" aria-label={t(locale, 'home.title')}>
-      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-crimson-500/40 bg-crimson-500/10">
-        <svg viewBox="0 0 32 32" class="h-6 w-6" aria-hidden="true">
-          <path d="M6 22c4-1 6.5-4 10-4s6 3 10 4v4H6z" fill="url(#sidebarTide)" />
-          <path d="M10 10c2 2 3.5 3.5 6 3.5S20 12 22 10" fill="none" stroke="#e8bc68" stroke-width="2" stroke-linecap="round" />
-          <defs>
-            <linearGradient id="sidebarTide" x1="0" x2="1">
-              <stop stop-color="#ff5a74" />
-              <stop offset="1" stop-color="#c41d3b" />
-            </linearGradient>
-          </defs>
-        </svg>
+      <span class="grid h-9 w-9 shrink-0 place-items-center text-foam-100">
+        <SiteMark size={34} />
       </span>
       <span class="min-w-0 {collapsed ? 'lg:hidden' : ''}">
-        <span class="font-display block truncate text-sm tracking-wide text-foam-100">{t(locale, 'site.title')}</span>
-        <span class="block truncate text-xs font-medium text-crimson-300">{t(locale, 'site.subtitle')}</span>
+        <span class="font-display block truncate text-lg font-extrabold italic uppercase leading-5 tracking-[0.06em] text-foam-50">{t(locale, 'site.title')}</span>
+        <!-- Slanted caption bar with two lead-in stripes, after the game logo's style. -->
+        <span class="mt-1 flex items-center gap-[3px]">
+          <span class="h-3 w-[3px] -skew-x-[18deg] bg-foam-100"></span>
+          <span class="h-3 w-[3px] -skew-x-[18deg] bg-foam-100"></span>
+          <span class="ml-0.5 -skew-x-[18deg] bg-foam-100 px-1.5 leading-3">
+            <span class="inline-block skew-x-[18deg] truncate text-[9px] font-semibold italic tracking-[0.14em] text-hull-950">{t(locale, 'site.subtitle')}</span>
+          </span>
+        </span>
       </span>
     </a>
     <button
