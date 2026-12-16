@@ -4,6 +4,7 @@
   import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
+  import { cardSrcset } from '#lib/assets';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -67,7 +68,7 @@
 
     <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
       <a href="/characters" class="btn btn-primary h-10">{t(locale, 'home.setSail')}</a>
-      <form action="/search" method="GET" class="relative w-full sm:max-w-sm" role="search">
+      <form action="/search" method="GET" class="relative w-full sm:max-w-sm" role="search" aria-label={t(locale, 'home.searchLabel')}>
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foam-500">
           <Icon name="search" size={16} />
         </span>
@@ -140,6 +141,8 @@
                 {#if image}
                   <img
                     src={image}
+                    srcset={cardSrcset(image)}
+                    sizes="(min-width: 1280px) 9vw, (min-width: 768px) 14vw, 30vw"
                     alt={name.text ?? ''}
                     width="600"
                     height="800"

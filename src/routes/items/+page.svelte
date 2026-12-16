@@ -84,6 +84,7 @@
 </FilterBar>
 
 {#if data.items.length}
+  <h2 class="sr-only">{t(locale, 'items.title')}</h2>
   <EntityGrid density="compact">
     {#each data.items as item (item.path)}
       {#if sourceTab}

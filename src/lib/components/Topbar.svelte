@@ -47,7 +47,7 @@
 <svelte:window onkeydown={onWindowKeydown} />
 
 <header
-  class="sticky top-0 z-[var(--z-topbar)] border-b border-hull-600/60 bg-hull-950/80 shadow-(--shadow-nav) backdrop-blur-xl"
+  class="vt-topbar sticky top-0 z-[var(--z-topbar)] border-b border-hull-600/60 bg-hull-950/80 shadow-(--shadow-nav) backdrop-blur-xl"
 >
   <div class="flex h-[var(--topbar-height)] items-center gap-2 px-3 sm:h-[var(--topbar-height-lg)] sm:gap-3 sm:px-6 lg:px-8">
     <button
@@ -74,7 +74,7 @@
       {/if}
     </nav>
 
-    <form action="/search" method="GET" class="relative min-w-0 flex-1 lg:max-w-xl" role="search">
+    <form action="/search" method="GET" class="relative min-w-0 flex-1 lg:max-w-xl" role="search" aria-label={t(locale, 'search.title')}>
       <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foam-500">
         <Icon name="search" size={16} />
       </span>
@@ -97,13 +97,14 @@
     <button
       type="button"
       class="hidden shrink-0 items-center gap-1 rounded-md border border-hull-600 bg-hull-900 px-2 py-1.5 font-mono text-2xs text-foam-400 transition-colors duration-[var(--duration-fast)] hover:border-hull-500 hover:text-foam-100 lg:flex"
-      aria-label={t(locale, 'search.palette.open')}
       title={t(locale, 'search.palette.open')}
+      aria-keyshortcuts="Meta+K Control+K"
       aria-haspopup="dialog"
       aria-expanded={paletteOpen}
       onclick={() => (paletteOpen = true)}
     >
       <Icon name="search" size={11} />
+      <span class="sr-only">{t(locale, 'search.palette.open')}</span>
       <span aria-hidden="true">⌘K</span>
     </button>
 

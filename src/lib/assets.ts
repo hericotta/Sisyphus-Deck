@@ -19,7 +19,14 @@ export function r2Src(value: string | null | undefined): string | null {
   return isR2Url(value) ? value : null;
 }
 
-const CARD_PATH = /^\/cards\/(tm\/|avatar\/)?[A-Za-z0-9_-]+\.webp$/;
+const CARD_PATH = /^\/cards\/(sm\/)?(tm\/|avatar\/)?[A-Za-z0-9_-]+\.webp$/;
+
+/** srcset for a 600x800 repo card crop: its 300w copy (scripts/assets/card-sizes.py) and itself. */
+export function cardSrcset(value: string | null | undefined): string | undefined {
+  return typeof value === 'string' && /^\/cards\/(tm\/)?[A-Za-z0-9_-]+\.webp$/.test(value)
+    ? `${value.replace('/cards/', '/cards/sm/')} 300w, ${value} 600w`
+    : undefined;
+}
 
 /** An R2 URL or a repo card crop (/cards/{Base}.webp); anything else is null. */
 export function cardSrc(value: string | null | undefined): string | null {

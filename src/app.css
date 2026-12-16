@@ -1393,3 +1393,132 @@ html[data-theme='light'] ::selection {
     position: static;
   }
 }
+
+/* ---- Progressive enhancements (modern CSS, ignored where unsupported) --- */
+
+/* View Transitions (onNavigate in +layout.svelte): the page body slides up and
+   fades in; the rail and topbar are their own groups so they never flicker. */
+#app-sidebar {
+  view-transition-name: rail;
+}
+.vt-topbar {
+  view-transition-name: topbar;
+}
+.vt-page {
+  view-transition-name: page;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(page) {
+  animation: vt-out 140ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(page) {
+  animation: vt-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Scroll-driven reveal: tiles rise into place as they enter the viewport,
+   computed by the compositor (no JS, no IntersectionObserver). Only the
+   transform/opacity of the tile itself are animated; hover lifts use the
+   separate `translate` property, so they still work. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .roster-card,
+    .zr-card,
+    .menu-tile,
+    .ticket {
+      animation: tile-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes tile-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* Entry animations for things that appear (discrete transitions, no JS). */
+.pop-in {
+  transition:
+    opacity 140ms ease,
+    transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+@starting-style {
+  .pop-in {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+dialog[open] {
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0, 0, 1),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+dialog::backdrop {
+  transition: background-color 220ms ease;
+}
+@starting-style {
+  dialog[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+/* Smoothly open/close the long <details> blocks (talents, story chapters):
+   animate to and from `auto` height. */
+:root {
+  interpolate-size: allow-keywords;
+}
+.talent-group::details-content,
+.story-chapter::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 260ms cubic-bezier(0.2, 0, 0, 1),
+    content-visibility 260ms allow-discrete;
+}
+.talent-group[open]::details-content,
+.story-chapter[open]::details-content {
+  block-size: auto;
+}
+
+/* Container queries: roster tiles size their foot and badges from their own
+   width (3 columns on a phone vs 8 on a wide screen), not the viewport. */
+.roster-card {
+  container-type: inline-size;
+}
+@container (max-width: 130px) {
+  .roster-card-foot > span:first-child {
+    font-size: 12px;
+  }
+  .roster-card-stars {
+    font-size: 10px;
+  }
+  .roster-card-badge {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+}
+
