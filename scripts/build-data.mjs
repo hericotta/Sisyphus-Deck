@@ -3294,9 +3294,15 @@ function main() {
     const assets = hero?.assets;
     if (!assets) return null;
     const face = (group) => avatarFaces[group]?.[assets.base] ?? null;
+    // Boxes measured on the full-size art are baked by scripts/assets/avatar-crops.py
+    // into a square that already frames the face (60% wide, 60% down).
+    const baked = (group) => (face(group)?.src ? { src: `/cards/avatar/${group}-${assets.base}.webp`, cx: 0.5, cy: 0.6, s: 0.6, ar: 1 } : null);
+    if (kind === 'outfit' && baked('tidemarkCard')) return baked('tidemarkCard');
+    if (kind === 'affinity' && baked('favorCg')) return baked('favorCg');
     if (kind === 'outfit') {
       const focus = face('tidemarkCard');
-      return assets.subCardSrc && focus ? { src: assets.subCardSrc, ...focus, ar: CARD_AR } : null;
+      if (!focus) return null;
+      return assets.subCardSrc ? { src: assets.subCardSrc, ...focus, ar: CARD_AR } : null;
     }
     if (kind === 'affinity') {
       const focus = face('favorCg');

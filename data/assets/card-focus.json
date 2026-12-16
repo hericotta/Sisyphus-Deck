@@ -230,9 +230,12 @@
         "s": 0.34
       },
       "Fang": {
-        "cx": 0.52,
-        "cy": 0.3,
-        "s": 0.36
+        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/FangSub1_FullArt-T.png",
+        "w": 624,
+        "h": 420,
+        "cx": 0.475,
+        "cy": 0.355,
+        "s": 0.08
       },
       "Heming": {
         "cx": 0.4983,
@@ -250,9 +253,12 @@
         "s": 0.2679
       },
       "Oday": {
-        "cx": 0.55,
-        "cy": 0.34,
-        "s": 0.47
+        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/OdaySub1_FullArt-T.webp",
+        "w": 2484,
+        "h": 2199,
+        "cx": 0.465,
+        "cy": 0.375,
+        "s": 0.075
       },
       "Opray": {
         "cx": 0.4983,
@@ -265,14 +271,20 @@
         "s": 0.2821
       },
       "Sacador": {
-        "cx": 0.53,
-        "cy": 0.33,
-        "s": 0.46
+        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/SacadorSub1_FullArt-T.png",
+        "w": 624,
+        "h": 372,
+        "cx": 0.49,
+        "cy": 0.345,
+        "s": 0.1125
       },
       "Scorpion": {
-        "cx": 0.665,
-        "cy": 0.43,
-        "s": 0.1826
+        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ScorpionSub1_FullArt-T.png",
+        "w": 1089,
+        "h": 1050,
+        "cx": 0.525,
+        "cy": 0.295,
+        "s": 0.0625
       },
       "Serval": {
         "cx": 0.4992,
@@ -280,9 +292,12 @@
         "s": 0.295
       },
       "Severin": {
-        "cx": 0.45,
-        "cy": 0.5,
-        "s": 0.475
+        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/SeverinSub1_FullArt-T.png",
+        "w": 624,
+        "h": 324,
+        "cx": 0.665,
+        "cy": 0.57,
+        "s": 0.125
       }
     },
     "favorCg": {
@@ -292,9 +307,12 @@
         "s": 0.0641
       },
       "Fang": {
-        "cx": 0.4797,
-        "cy": 0.1843,
-        "s": 0.0876
+        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Fang_FavorCG_HQ.png",
+        "w": 936,
+        "h": 396,
+        "cx": 0.475,
+        "cy": 0.25,
+        "s": 0.083
       },
       "Ricochet": {
         "cx": 0.5491,
@@ -302,9 +320,12 @@
         "s": 0.0914
       },
       "Sacador": {
-        "cx": 0.435,
-        "cy": 0.42,
-        "s": 0.09
+        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Sacador_FavorCG_HQ.png",
+        "w": 1650,
+        "h": 699,
+        "cx": 0.44,
+        "cy": 0.47,
+        "s": 0.11
       },
       "Scorpion": {
         "cx": 0.4824,
