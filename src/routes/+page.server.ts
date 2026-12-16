@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getCharacters, getTidemarks } from '#lib/server/data';
+import { getCharacters, getEquipment, getTidemarks } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 const STRIP = 6;
@@ -24,5 +24,11 @@ export const load: PageServerLoad = localizedLoad(() => {
     .sort(byRarity)
     .slice(0, STRIP)
     .map((card) => ({ id: card.id, path: card.path, name: card.name, rareLevel: card.rareLevel, image: card.assets.subCardSrc }));
-  return { characters, tidemarks };
+  // Totals for the hero ticket: the same counts the list pages show.
+  const counts = {
+    characters: getCharacters().length,
+    tidemarks: getTidemarks().length,
+    equipmentSets: new Set(getEquipment().map((item: any) => item.suit?.id ?? 0)).size
+  };
+  return { characters, tidemarks, counts };
 });

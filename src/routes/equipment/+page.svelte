@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
-  import { equipmentPositionLabel } from '#lib/enum-display';
+  import { display } from '#lib/format';
   import { suitEffects } from '#lib/equipment-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -9,20 +8,11 @@
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
-  import FilterBar from '#lib/components/FilterBar.svelte';
   import EquipmentTabs from '#lib/components/EquipmentTabs.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
 
-  /** Set page link carrying the list's position / rarity filters into its piece filters. */
-  function setHref(set: any): string {
-    const query = new URLSearchParams();
-    if (data.filters.position) query.set('position', data.filters.position);
-    if (data.filters.rare) query.set('rare', data.filters.rare);
-    const qs = query.toString();
-    return qs ? `${set.path}?${qs}` : set.path;
-  }
 </script>
 
 <svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -36,45 +26,6 @@
   {tabs}
 />
 
-<FilterBar
-  {locale}
-  collapsible
-  submitLabel={t(locale, 'common.apply')}
-  resetLabel={t(locale, 'common.reset')}
-  resetHref="/equipment"
->
-  <label class="min-w-[200px] flex-1">
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
-    <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'equipment.search')} />
-  </label>
-  <fieldset class="chip-group">
-    <legend>{t(locale, 'equipment.position')}</legend>
-    <div class="chip-row">
-      <label class="chip-option"><input type="radio" name="position" value="" checked={!data.filters.position} /><span>{t(locale, 'common.all')}</span></label>
-      {#each data.facets.positions as position}
-        <label class="chip-option"><input type="radio" name="position" value={position} checked={String(position) === data.filters.position} /><span>{equipmentPositionLabel(locale, position)}</span></label>
-      {/each}
-    </div>
-  </fieldset>
-  <fieldset class="chip-group">
-    <legend>{t(locale, 'equipment.rare')}</legend>
-    <div class="chip-row">
-      <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
-      {#each data.facets.rares as rare}
-        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare)}</span></label>
-      {/each}
-    </div>
-  </fieldset>
-  <fieldset class="chip-group">
-    <legend>{t(locale, 'common.sort')}</legend>
-    <div class="chip-row">
-      <label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'equipment.sort.rare')}</span></label>
-      <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'equipment.sort.id')}</span></label>
-      <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'equipment.sort.name')}</span></label>
-    </div>
-  </fieldset>
-</FilterBar>
-
 {#if data.items.length}
   <div class="space-y-3">
     {#each data.items as set (set.id)}
@@ -84,11 +35,11 @@
           <EntityPlaceholder category="equipment" compact className="h-12 w-12 shrink-0" />
           <div class="min-w-0 flex-1">
             <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-semibold text-foam-100">
-              <a href={setHref(set)} class="min-w-0 break-words hover:text-crimson-300">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</a>
+              <a href={set.path} class="min-w-0 break-words hover:text-crimson-300">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</a>
             </h2>
             <p class="mt-0.5 text-[11px] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
-          <a href={setHref(set)} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
+          <a href={set.path} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
         </div>
 
         {#if effects.length}

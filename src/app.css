@@ -548,16 +548,186 @@
     letter-spacing: 0;
   }
 
-  /* Official milestone ticket: notched sides and perforated top/bottom. */
+  /* ---- Official ZeroERA ticket family (vé tàu), recreated in CSS ----
+     Shapes only: no official images are copied. A ticket has perforated
+     (scalloped) top and bottom edges and round notches on both sides at
+     --notch-y. Masks clip borders and shadows too, so give a masked box its
+     shadow from a parent with `filter: drop-shadow(...)`.
+     Layers, top first: right notch ∩ left notch ∩ (top bites ∪ body ∪ bottom bites). */
   .ticket {
+    --perf-r: 3px;
+    --perf-gap: 10px;
     --notch: 7px;
-    -webkit-mask:
-      radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
-      radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
-    mask:
-      radial-gradient(circle var(--notch) at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
-      radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
-    border-top: 2px dotted color-mix(in oklab, var(--color-crimson-500) 55%, transparent);
+    --notch-y: 50%;
+    --ticket-mask:
+      radial-gradient(circle var(--notch) at 100% var(--notch-y), #0000 97%, #000) 0 0 / 100% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 0 var(--notch-y), #0000 97%, #000) 0 0 / 100% 100% no-repeat,
+      radial-gradient(circle var(--perf-r) at 50% 0, #0000 96%, #000) 0 0 / var(--perf-gap) calc(var(--perf-r) * 2) round no-repeat,
+      linear-gradient(#000 0 0) 0 50% / 100% calc(100% - var(--perf-r) * 4) no-repeat,
+      radial-gradient(circle var(--perf-r) at 50% 100%, #0000 96%, #000) 0 100% / var(--perf-gap) calc(var(--perf-r) * 2) round no-repeat;
+    -webkit-mask: var(--ticket-mask);
+    -webkit-mask-composite: source-in, source-in, source-over, source-over, source-over;
+    mask: var(--ticket-mask);
+    mask-composite: intersect, intersect, add, add, add;
+    position: relative;
+  }
+  /* Perforation only (no side notches): forms and popovers, after the
+     official feedback-form frame. */
+  .ticket-edge {
+    --notch: 0px;
+  }
+  /* Red ticket: the official reward / login panel. */
+  .ticket-red {
+    color: #fff;
+    background:
+      radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.07) 0 1px, transparent 1.5px) 0 0 / 6px 6px,
+      radial-gradient(120% 70% at 85% 0%, rgb(255 255 255 / 0.16), transparent 60%),
+      linear-gradient(170deg, #de2645 0%, #c41d3b 55%, #a3142e 100%);
+  }
+  /* Grey ticket: the official "not reached yet" milestone. */
+  .ticket-grey {
+    color: #fff;
+    background:
+      radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.08) 0 1px, transparent 1.5px) 0 0 / 6px 6px,
+      linear-gradient(170deg, #9b9b9f 0%, #7d7d82 100%);
+  }
+  /* Faint "ZEROERA" type running down the ticket's left edge. */
+  .ticket-watermark {
+    @apply pointer-events-none absolute -left-1 top-2 select-none font-black uppercase leading-none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 2.6rem;
+    letter-spacing: -0.02em;
+    color: rgb(255 255 255 / 0.08);
+  }
+  /* Dashed tear line between the ticket's head and body, with the series text. */
+  .ticket-perf {
+    @apply relative my-2 block h-px;
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 4px, transparent 4px 8px);
+  }
+  /* Official "✦ REWARD ✦" pill. */
+  .reward-pill {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-1.5 py-px text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#1b1b1d];
+  }
+  .reward-pill::before,
+  .reward-pill::after {
+    content: '';
+    @apply h-2 w-2 shrink-0 bg-crimson-500;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  }
+
+  /* Reward ticket track: tickets in a row, a node line underneath (official
+     pre-registration rewards). Scrolls sideways when it doesn't fit. */
+  .ticket-track {
+    @apply -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-3 pt-1;
+    scrollbar-width: thin;
+  }
+  .ticket-stop {
+    @apply flex w-[9.25rem] shrink-0 snap-start flex-col items-center;
+  }
+  .ticket-stop-card {
+    filter: drop-shadow(0 6px 10px rgb(196 29 59 / 0.22));
+    @apply w-full flex-1;
+  }
+  .reward-ticket {
+    /* Notches on the tear line: pt-3 + value (2.1rem) + perf margin. */
+    --notch-y: calc(0.75rem + 2.1rem + 0.5rem);
+    @apply flex h-full flex-col overflow-hidden px-3 pb-3.5 pt-3 text-center;
+  }
+  .reward-ticket-value {
+    @apply relative flex items-center justify-center gap-1 text-[2.1rem] leading-none text-white;
+  }
+  .reward-ticket-lines {
+    @apply mt-2 space-y-0.5 text-[11px] font-semibold leading-4 text-white;
+  }
+  .reward-ticket-lines a:hover {
+    @apply underline decoration-white/60 underline-offset-2;
+  }
+  .ticket-node-row {
+    @apply relative mt-3 flex w-full justify-center;
+  }
+  .ticket-node {
+    @apply grid h-9 w-9 place-items-center rounded-full border-2 border-hull-500 bg-hull-900;
+  }
+  .ticket-node::after {
+    content: '';
+    @apply h-2.5 w-2.5 rounded-full bg-crimson-500;
+  }
+  /* Rail to the next stop (node centres are 10rem apart), with the official
+     "›››" marks in a gap halfway. */
+  .ticket-stop:not(:last-child) .ticket-node-row::after {
+    content: '';
+    @apply pointer-events-none absolute top-1/2 h-0.5 -translate-y-1/2;
+    left: calc(50% + 1.125rem + 3px);
+    width: calc(100% + 0.75rem - 2.25rem - 6px);
+    background: linear-gradient(
+      90deg,
+      var(--color-hull-500) 0 calc(50% - 14px),
+      transparent calc(50% - 14px) calc(50% + 14px),
+      var(--color-hull-500) calc(50% + 14px)
+    );
+  }
+  .ticket-stop:not(:last-child) .ticket-node-row::before {
+    content: '\203A\203A\203A' / '';
+    @apply pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-sm font-bold leading-none tracking-[-0.1em] text-foam-500;
+    left: calc(100% + 0.375rem);
+  }
+  .ticket-stop-label {
+    @apply mt-1.5 text-sm font-extrabold text-foam-100;
+  }
+
+  /* Home hero: the red ticket with the database totals. */
+  .hero-ticket {
+    filter: drop-shadow(0 10px 16px rgb(196 29 59 / 0.28));
+    rotate: 2deg;
+  }
+  .hero-ticket-card {
+    --notch-y: 3.4rem;
+    @apply flex flex-col px-4 pb-5 pt-5;
+  }
+  .hero-ticket-row {
+    @apply relative flex items-baseline gap-2 rounded-sm text-white transition-[translate] duration-[var(--duration-fast)] hover:translate-x-0.5;
+  }
+  .hero-ticket-row:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  /* Official m__menu-sel: a red bar ending in a ticket stub (tear line, two
+     notches, serrated edge). Used for the current sidebar link. */
+  .stub-bar,
+  .rail-link[aria-current='page'] {
+    --stub: 15px;
+    --stub-mask:
+      radial-gradient(circle 3px at calc(100% - var(--stub)) 0, #0000 95%, #000) 0 0 / 100% 100% no-repeat,
+      radial-gradient(circle 3px at calc(100% - var(--stub)) 100%, #0000 95%, #000) 0 0 / 100% 100% no-repeat,
+      radial-gradient(circle 1.6px at 100% 50%, #0000 94%, #000) 100% 0 / 3px 5px repeat-y,
+      linear-gradient(#000 0 0) 0 0 / calc(100% - 3px) 100% no-repeat;
+    -webkit-mask: var(--stub-mask);
+    -webkit-mask-composite: source-in, source-in, source-over, source-over;
+    mask: var(--stub-mask);
+    mask-composite: intersect, intersect, add, add;
+    position: relative;
+  }
+  .stub-bar::after,
+  .rail-link[aria-current='page']::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-[5px];
+    right: var(--stub);
+    border-left: 1.5px dotted rgb(255 255 255 / 0.6);
+  }
+
+  /* Official nav-active: a flat red tape with two small notches near its end. */
+  .tape-active,
+  .tab-link[aria-current='page'],
+  .detail-tab[aria-current='true'] {
+    --tape-mask:
+      radial-gradient(circle 2.5px at calc(100% - 11px) 0, #0000 95%, #000) 0 0 / 100% 100% no-repeat,
+      radial-gradient(circle 2.5px at calc(100% - 11px) 100%, #0000 95%, #000) 0 0 / 100% 100% no-repeat;
+    -webkit-mask: var(--tape-mask);
+    -webkit-mask-composite: source-in;
+    mask: var(--tape-mask);
+    mask-composite: intersect;
   }
 
   .muted {
@@ -838,8 +1008,7 @@
 
   /* Official nav-active: a red tape behind the current item. */
   .rail-link[aria-current='page'] {
-    @apply bg-crimson-500 font-semibold text-white hover:bg-crimson-500 hover:text-white;
-    clip-path: polygon(0 10%, 1.5% 0, 100% 6%, 99% 50%, 100% 94%, 98.5% 100%, 0.5% 92%);
+    @apply rounded-none bg-crimson-500 pr-6 font-semibold text-white hover:bg-crimson-500 hover:text-white;
   }
 
   .rail-group-label {
@@ -856,11 +1025,7 @@
     position: relative;
   }
   .tab-link[aria-current='page'] {
-    @apply font-bold text-foam-100;
-  }
-  .tab-link[aria-current='page']::after {
-    content: '';
-    @apply absolute inset-x-2 bottom-0.5 h-1 rounded-full bg-crimson-500;
+    @apply rounded-none bg-crimson-500 pr-5 font-bold text-white hover:bg-crimson-500 hover:text-white;
   }
 
   /* Detail section pills (after hsr.nanoka.cc): centred and sticky on wide
@@ -874,7 +1039,7 @@
   }
 
   .detail-tab[aria-current='true'] {
-    @apply bg-crimson-500 text-white hover:bg-crimson-500 hover:text-white;
+    @apply rounded-none bg-crimson-500 pr-5 text-white hover:bg-crimson-500 hover:text-white;
   }
 
   /* Game menu tile */
@@ -963,8 +1128,10 @@
   /* Filter panel (after hsr.nanoka.cc): full-width search, then stacked
      groups of pill options, actions bottom-right. */
   .filter-console {
-    @apply mb-4 flex flex-col gap-3 border border-hull-600/60 bg-hull-850/80 p-4 sm:p-5;
-    border-radius: var(--radius-panel);
+    @apply mb-4 flex flex-col gap-3 border-x border-hull-600/60 bg-hull-850/80 p-4 pt-5 sm:p-5 sm:pt-6;
+  }
+  .settings-panel {
+    filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.28));
   }
 
   .filter-console > label,
@@ -1423,7 +1590,7 @@ html[data-theme='light'] ::selection {
     .roster-card,
     .zr-card,
     .menu-tile,
-    .ticket {
+    .ticket:not(.ticket-edge) {
       animation: tile-reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 30%;

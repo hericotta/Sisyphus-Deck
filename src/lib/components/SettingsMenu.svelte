@@ -119,8 +119,10 @@
       id="settings-panel"
       role="dialog"
       aria-labelledby="settings-title"
-      class="settings-panel pop-in absolute right-0 top-full z-40 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)] rounded-md border border-hull-600 bg-hull-900 shadow-(--shadow-nav)"
+      class="settings-panel pop-in absolute right-0 top-full z-40 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)]"
     >
+      <!-- Official form frame: a perforated ticket; the shadow sits on the parent so the mask keeps it. -->
+      <div class="ticket ticket-edge border-x border-hull-600 bg-hull-900 py-1.5">
       <p id="settings-title" class="tape-label m-3 mb-1">{t(locale, 'settings.title')}</p>
 
       <div class="settings-section">
@@ -205,6 +207,7 @@
         {#if bgm.blocked}
           <p class="mt-2 text-2xs leading-4 text-foam-400" role="status">{t(locale, 'settings.musicBlocked')}</p>
         {/if}
+      </div>
       </div>
     </div>
   {/if}
