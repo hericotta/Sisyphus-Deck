@@ -1044,6 +1044,7 @@ const zh: typeof vi = {
   "gcalc.note": "计算频段内任意 5 星。按游戏表中的概率（含递增与保底）精确计算，并非随机模拟。",
   "gcalc.noteUp": "计算所选 UP：每次 5 星有 50% 为 UP，歪了则下次 5 星必为 UP（依频段说明与游戏表）。精确计算，并非随机模拟。更换 UP 不影响进度。",
   "characters.damageType": "伤害类型",
+  "abyss.unlockLevel": "玩家等级达到18级后解锁深渊秘境。",
 };
 
 export default zh;

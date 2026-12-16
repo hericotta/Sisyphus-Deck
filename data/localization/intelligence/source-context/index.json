@@ -14780,6 +14780,16 @@
         "trail": "[287].sourceMatches[0].names"
       },
       {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[3]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[3]"
+      },
+      {
         "file": "source-items",
         "category": "source-items",
         "trail": "[111].names"
@@ -31346,6 +31356,16 @@
         "trail": "[127].sourceMatches[0].names"
       },
       {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[4]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[4]"
+      },
+      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[60].deduct[0].candidates[1].name"
@@ -31354,16 +31374,6 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[61].rewards[0].candidates[1].name"
-      },
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[116].names"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[3].rewards[0].name"
       }
     ],
     "Material.310012": [
@@ -31371,6 +31381,16 @@
         "file": "items",
         "category": "items",
         "trail": "[128].sourceMatches[0].names"
+      },
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[5]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[5]"
       },
       {
         "file": "recipes",
@@ -31406,16 +31426,6 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[117].names"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[17].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[24].rewards[0].name"
       }
     ],
     "Material.310013": [
@@ -31423,6 +31433,16 @@
         "file": "items",
         "category": "items",
         "trail": "[129].sourceMatches[0].names"
+      },
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[6]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[6]"
       },
       {
         "file": "recipes",
@@ -31492,6 +31512,16 @@
         "trail": "[130].sourceMatches[0].names"
       },
       {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[7]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[7]"
+      },
+      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[64].deduct[0].candidates[1].name"
@@ -31500,16 +31530,6 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[65].rewards[0].candidates[1].name"
-      },
-      {
-        "file": "source-items",
-        "category": "source-items",
-        "trail": "[119].names"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[3].rewards[1].name"
       }
     ],
     "Material.310022": [
@@ -31517,6 +31537,16 @@
         "file": "items",
         "category": "items",
         "trail": "[131].sourceMatches[0].names"
+      },
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[8]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[8]"
       },
       {
         "file": "recipes",
@@ -31552,16 +31582,6 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[120].names"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[17].rewards[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "tasks.novice[24].rewards[1].name"
       }
     ],
     "Material.310023": [
@@ -31569,6 +31589,16 @@
         "file": "items",
         "category": "items",
         "trail": "[132].sourceMatches[0].names"
+      },
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[9]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[9]"
       },
       {
         "file": "recipes",
@@ -36447,7 +36477,7 @@
       {
         "file": "localization",
         "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[2]"
+        "trail": "stats.vi.duplicatedKeySamples[2]"
       }
     ],
     "NameIgna_Attack_2": [
@@ -39749,22 +39779,12 @@
       {
         "file": "localization",
         "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[3]"
-      },
-      {
-        "file": "localization",
-        "category": "localization",
         "trail": "stats.vi.duplicatedKeySamples[3]"
       },
       {
         "file": "meta",
         "category": "meta",
         "trail": "localization.vi.conflictKeys[3]"
-      },
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[3]"
       },
       {
         "file": "meta",
@@ -67760,42 +67780,42 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[0].description"
+        "trail": "achievements[0].entries[1].description"
       }
     ],
     "UI.Achievement.Des.1002": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[5].description"
+        "trail": "achievements[0].entries[10].description"
       }
     ],
     "UI.Achievement.Des.1003": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[1].description"
+        "trail": "achievements[0].entries[2].description"
       }
     ],
     "UI.Achievement.Des.1005": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[2].description"
+        "trail": "achievements[0].entries[3].description"
       }
     ],
     "UI.Achievement.Des.1006": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[3].description"
+        "trail": "achievements[0].entries[4].description"
       }
     ],
     "UI.Achievement.Des.1007": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[4].description"
+        "trail": "achievements[0].entries[5].description"
       }
     ],
     "UI.Achievement.Des.2008": [
@@ -68117,7 +68137,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[0].title"
+        "trail": "achievements[0].entries[1].title"
       },
       {
         "file": "systems",
@@ -68129,7 +68149,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[5].title"
+        "trail": "achievements[0].entries[10].title"
       },
       {
         "file": "systems",
@@ -68141,7 +68161,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[1].title"
+        "trail": "achievements[0].entries[2].title"
       },
       {
         "file": "systems",
@@ -68153,7 +68173,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[2].title"
+        "trail": "achievements[0].entries[3].title"
       },
       {
         "file": "systems",
@@ -68165,7 +68185,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[3].title"
+        "trail": "achievements[0].entries[4].title"
       },
       {
         "file": "systems",
@@ -68177,7 +68197,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "achievements[0].entries[4].title"
+        "trail": "achievements[0].entries[5].title"
       },
       {
         "file": "systems",
@@ -72649,7 +72669,7 @@
         "trail": "shops[3].name"
       }
     ],
-    "UI.Shop.Tab.Special": [
+    "UI.Shop.Type.2": [
       {
         "file": "systems",
         "category": "systems",

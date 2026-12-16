@@ -174,3 +174,27 @@ test('hero class, position and damage type match the beta character screen', () 
     assert.equal(hero.damage?.key, damage, `${id} damage`);
   }
 });
+
+test('shops and achievements match the beta screens', () => {
+  const shops = new Map(systems.shops.map((shop) => [shop.id, shop]));
+  const daily = new Map(shops.get(3).items.map((item) => [item.id, item]));
+  // Beta 每日补给 limits: advanced badges 4, advanced materials 6, basic badges 9; prices unchanged.
+  for (const [id, limit, price] of [[302, 4, 8000], [321, 6, 8000], [327, 9, 2670], [305, 9, 570], [310, 3, 1710]]) {
+    assert.equal(daily.get(id).limit, limit, `limit of ${id}`);
+    assert.equal(daily.get(id).cost.num, price, `price of ${id}`);
+  }
+  assert.equal(shops.get(3).name.zh, '每日补给');
+  assert.equal(shops.get(4).name.zh, '深海藏秘');
+  assert.equal(shops.get(14).name.zh, '源晶兑换');
+  assert.equal(daily.get(305).reward.name.zh, '初级希望之种');
+  assert.equal(daily.get(310).reward.name.zh, '中级希望之种');
+  assert.equal(daily.get(312).reward.name.zh, '初级塑炼试体');
+  // Beta achievement screen: 21 / 7 / 23 / 18, 69 in all, each worth 50 赤晶.
+  assert.deepEqual(systems.achievements.map((type) => type.entries.length), [21, 7, 23, 18]);
+  for (const type of systems.achievements) {
+    for (const entry of type.entries) {
+      assert.ok(entry.title?.vi && entry.title?.en, `achievement ${entry.id} has vi/en`);
+      assert.equal(entry.rewards[0]?.num, 50);
+    }
+  }
+});

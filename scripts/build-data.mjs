@@ -458,8 +458,36 @@ function main() {
 
   const zhObject = readJson(zhFile);
   const zhMap = new Map(Object.entries(zhObject));
+  // Names the beta build (2026-11-28) shows that this textmap still has under
+  // their old wording. The seed renames are also recorded in the Goods / SubCardMaterial
+  // comments ("原名…，11-24 方案 B 只换名字"); the rest are read off the beta shop,
+  // upgrade and inventory screens. The 高级 handbook tier is not on screen and
+  // follows the same pattern.
+  const BETA_ZH_NAMES = {
+    'Expitem.420006': '初级希望之种',
+    'Expitem.420001': '中级希望之种',
+    'Material.310011': '初级塑炼试体',
+    'Material.310012': '中级塑炼试体',
+    'Material.310013': '高级塑炼试体',
+    'Material.310021': '初级利攻试体',
+    'Material.310022': '中级利攻试体',
+    'Material.310023': '高级利攻试体',
+    'Material.310031': '初级辅益试体',
+    'Material.310032': '中级辅益试体',
+    'Material.310033': '高级辅益试体',
+    'Useable.110001': '通讯补给',
+    'UI.Shop.Tab.Goods': '每日补给'
+  };
+  for (const [key, value] of Object.entries(BETA_ZH_NAMES)) zhMap.set(key, value);
   const zhRawKeyCount = zhMap.size;
   const itemRows = readJson(itemFile);
+  // The item dump carries the same old names; rename its rows so they still
+  // match their game-table rows (and so their reviewed translations).
+  for (const row of itemRows) {
+    for (const [key, value] of Object.entries(BETA_ZH_NAMES)) {
+      if (key.endsWith(`.${row.id}`) && zhObject[key] === row.name) row.name = value;
+    }
+  }
 
   const crowdinFileMap = readJson(path.join(ROOT, 'data', 'crowdin', 'file-map.json'));
   let languageRegistry = null;
@@ -2337,6 +2365,44 @@ function main() {
       ...extra
     };
   }
+  // Achievements that are open in game (the beta lists 69: 51 with text plus
+  // these 18) but have no title or description in this textmap. Their goal is
+  // taken from the table's own condition note; only 1071's title is known,
+  // from the beta achievement screen.
+  const ACHIEVEMENT_FALLBACK = {
+    1071: { title: ["出发了！", "Lên Đường!", "Setting Off!"], goal: ["完成主线序章「肇始之地」", "Hoàn thành Chương Mở Đầu「Vùng Đất Khởi Nguyên」 cốt truyện chính", "Complete the Main Story Prologue \"Land of Beginnings\""] },
+    1058: { title: null, goal: ["完成主线第三章", "Hoàn thành Chương 3 cốt truyện chính", "Complete Main Story Chapter 3"] },
+    1067: { title: null, goal: ["累计赚取100,000贝里", "Tích lũy kiếm được 100.000 Cree", "Earn a total of 100,000 Cree"] },
+    1068: { title: null, goal: ["累计赚取300,000贝里", "Tích lũy kiếm được 300.000 Cree", "Earn a total of 300,000 Cree"] },
+    1069: { title: null, goal: ["累计赚取500,000贝里", "Tích lũy kiếm được 500.000 Cree", "Earn a total of 500,000 Cree"] },
+    1070: { title: null, goal: ["累计赚取1,000,000贝里", "Tích lũy kiếm được 1.000.000 Cree", "Earn a total of 1,000,000 Cree"] },
+    1053: { title: null, goal: ["满星完成“深渊秘境”第一部分", "Hoàn thành phần 1 của「Bí Cảnh Vực Thẳm」 với số sao tối đa", "Complete Part 1 of \"Abyssal Secret Realm\" with full stars"] },
+    1054: { title: null, goal: ["通关所有金币副本", "Vượt qua tất cả phó bản Cree", "Clear every Cree Dungeon"] },
+    1055: { title: null, goal: ["通关所有升级材料副本", "Vượt qua tất cả phó bản nguyên liệu nâng cấp", "Clear every Upgrade Material Dungeon"] },
+    1056: { title: null, goal: ["通关所有天赋材料副本", "Vượt qua tất cả phó bản nguyên liệu Thiên Phú", "Clear every Talent Material Dungeon"] },
+    1059: { title: null, goal: ["完成所有“新航导向”任务", "Hoàn thành tất cả nhiệm vụ Tân thủ", "Complete every Beginner mission"] },
+    1060: { title: null, goal: ["累计5天完成所有日常任务", "Hoàn thành tất cả nhiệm vụ hằng ngày trong tổng cộng 5 ngày", "Complete all daily missions on 5 days in total"] },
+    1061: { title: null, goal: ["完成10个成就", "Hoàn thành 10 thành tựu", "Complete 10 achievements"] },
+    1062: { title: null, goal: ["完成30个成就", "Hoàn thành 30 thành tựu", "Complete 30 achievements"] },
+    1063: { title: null, goal: ["完成50个成就", "Hoàn thành 50 thành tựu", "Complete 50 achievements"] },
+    3064: { title: null, goal: ["在舱内实况探班并获取好感1次", "Ghé thăm Trực Tiếp Khoang Tàu và nhận Độ Thân Thiết 1 lần", "Visit Cabin Live and gain Affinity 1 time"] },
+    3065: { title: null, goal: ["在舱内实况探班并获取好感10次", "Ghé thăm Trực Tiếp Khoang Tàu và nhận Độ Thân Thiết 10 lần", "Visit Cabin Live and gain Affinity 10 times"] },
+    3066: { title: null, goal: ["在舱内实况探班并获取好感50次", "Ghé thăm Trực Tiếp Khoang Tàu và nhận Độ Thân Thiết 50 lần", "Visit Cabin Live and gain Affinity 50 times"] },
+  };
+  function achievementFallback(row) {
+    const entry = ACHIEVEMENT_FALLBACK[row.ID];
+    if (!entry) return null;
+    const plain = (zh, vi, en) => ({ key: null, zh, vi, en, translations: {} });
+    const goal = plain(...entry.goal);
+    return {
+      id: row.ID,
+      title: entry.title ? plain(...entry.title) : goal,
+      description: entry.title ? goal : null,
+      detail: null,
+      goal: row.FinishEvent?.Num ?? null,
+      rewards: rewardsOf(row.RewardList)
+    };
+  }
   const achievementTypes = (tableData.AchievementType || [])
     .slice()
     .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
@@ -2346,7 +2412,7 @@ function main() {
       entries: (tableData.TaskAchievement || [])
         .filter((row) => row.Type === type.ID && row.Open !== 0)
         .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
-        .map((row) => taskEntry(row))
+        .map((row) => taskEntry(row) ?? achievementFallback(row))
         .filter(Boolean)
     }))
     .filter((type) => type.entries.length);
@@ -3017,13 +3083,21 @@ function main() {
   const shopNames = {
     1: literal('赤晶商店', 'Cửa hàng Tinh Thể Đỏ', 'Scarlet Crystal Shop'),
     3: textOrNull('UI.Shop.Tab.Goods'),
-    4: textOrNull('UI.Shop.Tab.Special'),
+    // The beta shop tabs read 每日补给 / 深海藏秘 / 源晶兑换.
+    4: textOrNull('UI.Shop.Type.2'),
     7: textOrNull('UI.Shop.Tab.Skin'),
     11: textOrNull('UI.Shop.Tab.Furniture'),
-    14: literal('兑换商店', 'Cửa hàng đổi', 'Exchange Shop')
+    14: literal('源晶兑换', 'Đổi Nguyên Tinh', 'Source Crystal Exchange')
   };
   const shopNotes = {
     11: textOrNull('UI.Shop.FurnitureNotOpen')
+  };
+  // Daily limits the beta 每日补给 tab shows where they differ from this table:
+  // advanced badges 4 (table 6), advanced materials 6 (table 9), basic badges 9 (table 3).
+  const BETA_SHOP_LIMITS = {
+    302: 4, 303: 4, 304: 4,
+    321: 6, 322: 6, 323: 6, 324: 6, 325: 6, 326: 6,
+    327: 9, 328: 9, 329: 9
   };
   const shopPoolById = new Map((tableData.ShopRefreshPool || []).map((row) => [row.ID, row]));
   const shops = (tableData.Shop || [])
@@ -3043,7 +3117,7 @@ function main() {
           cost: rewardRef(row.Deduct),
           // Escalating prices per purchase (only the stamina row has them).
           prices: Array.isArray(row.Param) && row.Param.length > 1 && row.Param[0] === row.Deduct?.Num ? row.Param : null,
-          limit: row.PurchaseLimit > 0 ? row.PurchaseLimit : null,
+          limit: BETA_SHOP_LIMITS[row.ID] ?? (row.PurchaseLimit > 0 ? row.PurchaseLimit : null),
           unlockLevel: slot.UnlockLevel ?? null,
           test: /测试/.test(row.Comment || '')
         }));
