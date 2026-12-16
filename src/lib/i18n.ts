@@ -944,7 +944,8 @@ const vi = {
   "phone.birthdayNote": "Nhiều ngày sinh nhật trong dữ liệu nằm liên tiếp nhau (5/2, 6/2, 7/2…), có thể chỉ là giá trị tạm.",
   "phone.items": "Vật phẩm trò chuyện",
   "phone.tidemarks": "Lời mở đầu của Vết Triều",
-  "phone.tidemarksDesc": "Khi nhận một Vết Triều, nhân vật trong đó nhắn tin mở đầu; bên dưới là ba câu gợi ý để Người Dẫn Lối trả lời.",
+  "phone.tidemarksDesc": "Khi nhận một Vết Triều, nhân vật trong đó nhắn tin mở đầu. Người Dẫn Lối chọn một trong ba câu trả lời gợi ý (hoặc tự gõ) để tiếp tục trò chuyện.",
+  "phone.replyChoices": "Chọn câu trả lời",
 };
 
 export type TranslationKey = keyof typeof vi;
@@ -1888,7 +1889,8 @@ const en: typeof vi = {
   "phone.birthdayNote": "Many birthdays in the data are consecutive (Feb 5, 6, 7…) and may be placeholders.",
   "phone.items": "Chat items",
   "phone.tidemarks": "Tidemark opening messages",
-  "phone.tidemarksDesc": "When you get a Tidemark, its character sends an opening message; below it are the three suggested replies for the Navigator.",
+  "phone.tidemarksDesc": "When you get a Tidemark, its character sends an opening message. The Navigator picks one of three suggested replies (or types their own) to continue the chat.",
+  "phone.replyChoices": "Choose a reply",
 };
 
 const zh: typeof vi = {
@@ -2830,7 +2832,8 @@ const zh: typeof vi = {
   "phone.birthdayNote": "数据中许多生日日期连续（2月5日、6日、7日……），可能只是占位值。",
   "phone.items": "聊天道具",
   "phone.tidemarks": "汐痕开场消息",
-  "phone.tidemarksDesc": "获得汐痕时，其中的角色会发来开场消息；下方为领航者可选的三句回复。",
+  "phone.tidemarksDesc": "获得汐痕时，其中的角色会发来开场消息；领航者从三句推荐回复中选一句（或自行输入）继续聊天。",
+  "phone.replyChoices": "选择回复",
 };
 
 export const messages: Record<string, Partial<typeof vi>> = { vi, en, zh };
