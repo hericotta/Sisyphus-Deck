@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7643,
+  "keyCount": 7648,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -13713,6 +13713,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[11].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[15].reward.name"
       }
     ],
     "Expitem.420007": [
@@ -14105,6 +14110,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gachaOdds[0].banners[1].name"
       }
     ],
     "Gacha.GachaTabDes12": [
@@ -14112,6 +14122,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gachaOdds[0].banners[2].name"
       }
     ],
     "Gacha.GachaTabDes2": [
@@ -14119,6 +14134,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gachaOdds[0].banners[0].name"
       }
     ],
     "Gacha.GachaTabDes4": [
@@ -14126,6 +14146,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gachaOdds[1].banners[0].name"
       }
     ],
     "Goods:100001": [
@@ -26687,6 +26712,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[32].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[3].reward.name"
       }
     ],
     "Material.220006": [
@@ -26719,6 +26749,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[33].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[4].reward.name"
       }
     ],
     "Material.220007": [
@@ -26949,6 +26984,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[38].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[5].reward.name"
       }
     ],
     "Material.220012": [
@@ -26981,6 +27021,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[39].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[6].reward.name"
       }
     ],
     "Material.220013": [
@@ -27196,6 +27241,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[44].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[7].reward.name"
       }
     ],
     "Material.220018": [
@@ -27228,6 +27278,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[45].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[8].reward.name"
       }
     ],
     "Material.220019": [
@@ -27589,6 +27644,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[54].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[5].items[0].cost.name"
       }
     ],
     "Material.250004": [
@@ -27601,6 +27661,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[55].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[5].items[1].cost.name"
       }
     ],
     "Material.250008": [
@@ -28194,6 +28259,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "resDungeons[3].preview[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[19].reward.name"
       }
     ],
     "Material.310032": [
@@ -38137,6 +38207,16 @@
         "file": "systems",
         "category": "systems",
         "trail": "topUp.currency"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[0].items[2].cost.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].items[25].cost.name"
       }
     ],
     "Resource.1007": [
@@ -38196,6 +38276,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[131].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[0].items[1].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.stamina"
       }
     ],
     "Resource.1010": [
@@ -41041,6 +41131,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[0].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].items[4].reward.name"
       }
     ],
     "SkinName.300201": [
@@ -41083,6 +41178,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[6].outfits[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].items[7].reward.name"
       }
     ],
     "SkinName.400101": [
@@ -41097,6 +41197,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[7].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].items[1].reward.name"
       }
     ],
     "SkinName.400201": [
@@ -41146,6 +41251,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[11].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].items[0].reward.name"
       }
     ],
     "SkinName.400601": [
@@ -41174,6 +41284,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[14].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].items[6].reward.name"
       }
     ],
     "SkinName.500301": [
@@ -41188,6 +41303,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[15].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].items[2].reward.name"
       }
     ],
     "SkinName.500401": [
@@ -41230,6 +41350,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[18].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].items[3].reward.name"
       }
     ],
     "SkinName.500701": [
@@ -67102,6 +67227,41 @@
         "trail": "sdeck.title"
       }
     ],
+    "UI.Shop.FurnitureNotOpen": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[4].note"
+      }
+    ],
+    "UI.Shop.Tab.Furniture": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[4].name"
+      }
+    ],
+    "UI.Shop.Tab.Goods": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[1].name"
+      }
+    ],
+    "UI.Shop.Tab.Skin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[3].name"
+      }
+    ],
+    "UI.Shop.Tab.Special": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[2].name"
+      }
+    ],
     "UI.TDGame.ActKicker": [
       {
         "file": "systems",
@@ -69305,6 +69465,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[3].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "shops[2].items[1].reward.name"
       }
     ],
     "Useable.110002": [

@@ -58,6 +58,7 @@ export const domains: Domain[] = [
     links: [
       { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' },
       { href: '/resource-totals', labelKey: 'nav.resourceTotals', icon: 'sparkles' },
+      { href: '/shops', labelKey: 'nav.shops', icon: 'package' },
       { href: '/top-up', labelKey: 'nav.topUp', icon: 'gift' }
     ]
   },
@@ -143,6 +144,7 @@ export const domains: Domain[] = [
     microKey: 'domain.systems.micro',
     tone: 'brass',
     links: [
+      { href: '/player-level', labelKey: 'nav.playerLevel', icon: 'gauge' },
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
       { href: '/guide', labelKey: 'nav.guide', icon: 'info' }

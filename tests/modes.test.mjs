@@ -72,3 +72,29 @@ test('top-up page lists the nine recharge tiers and flags the unbuilt month card
   assert.deepEqual(topUp.coreToCrystal, { cost: 1, gain: 1 });
   assert.equal(topUp.monthCard.developed, false);
 });
+
+test('gacha odds curves reproduce the in-game consolidated 5★ rates', () => {
+  const byId = Object.fromEntries(systems.gachaOdds.map((curve) => [curve.id, curve]));
+  assert.equal(byId.character.hard, 70);
+  assert.equal(byId.character.softStart, 51);
+  assert.equal(byId.character.rate.toFixed(4), '0.0214');
+  assert.equal(byId.tidemark.hard, 50);
+  assert.equal(byId.tidemark.rate.toFixed(4), '0.0315');
+  for (const curve of systems.gachaOdds) assert.equal(curve.pulls.at(-1).cumulative, 1);
+});
+
+test('shops list slotted items with costs and refresh cycles', () => {
+  const byId = Object.fromEntries(systems.shops.map((shop) => [shop.id, shop]));
+  assert.ok(!byId[2] && !byId[12] && !byId[13], 'guild and hidden mini-game shops are left out');
+  assert.equal(byId[4].cycle, 'week');
+  assert.equal(byId[14].cycle, 'month');
+  assert.ok(byId[3].items.length > 20);
+  for (const shop of systems.shops) for (const item of shop.items) assert.ok(item.cost && item.cost.num > 0, `shop ${shop.id} item ${item.id} has no cost`);
+});
+
+test('player level table covers levels 1-100', () => {
+  const pl = systems.playerLevel;
+  assert.equal(pl.levels.length, 100);
+  assert.equal(pl.levels.at(-1).exp, null);
+  assert.ok(pl.totalExp > 0);
+});
