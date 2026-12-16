@@ -5,6 +5,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
+  import GachaCalculator from '#lib/components/GachaCalculator.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -41,7 +42,7 @@
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 
 <SectionNav
-  items={[...data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` })), ...(data.odds.length ? [{ id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
+  items={[...data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` })), ...(data.odds.length ? [{ id: 'gacha-calc', label: t(locale, 'gcalc.title') }, { id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
   label={t(locale, 'common.onThisPage')}
 />
 
@@ -103,6 +104,12 @@
   {/each}
 
   {#if data.odds.length}
+    <section id="gacha-calc" class="anchor-target">
+      <h2 class="section-title mb-1">{t(locale, 'gcalc.title')}</h2>
+      <p class="mb-3 text-xs text-foam-400">{t(locale, 'gcalc.desc')}</p>
+      <GachaCalculator banners={data.banners} odds={data.odds} {locale} />
+    </section>
+
     <section id="gacha-odds" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gacha.odds.title')}</h2>
       <p class="mb-3 text-xs text-foam-400">{t(locale, 'gacha.odds.desc')}</p>

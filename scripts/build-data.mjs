@@ -2385,6 +2385,8 @@ function main() {
       pity4: type.Rare4CertainNum ?? null,
       pity5: type.Rare5CertainNum ?? null,
       costDiamond: row.GachaCostDiamond ?? null,
+      // Chance that a 5★ is the chosen featured one (‰), limited banners only.
+      upRate: row.Rare5UpOdds ? row.Rare5UpOdds / 1000 : null,
       costItem: row.GachaCostItem ? rewardRef({ ID: row.GachaCostItem, Type: 2, Num: row.GachaUniCost ?? 1 }) : null,
       pools: { 5: poolMembers(row.Rare5Pool), 4: poolMembers(row.Rare4Pool), 3: poolMembers(row.Rare3Pool) }
     };
