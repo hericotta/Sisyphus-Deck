@@ -144,43 +144,178 @@
       "manual": true
     }
   },
-  "favorCg": {
-    "_comment": "Face box in each Affinity CG (same fractions as above), measured by hand on 2026-12-16 for the memory avatars.",
-    "AXE": {
-      "cx": 0.42,
-      "cy": 0.34,
-      "s": 0.07,
-      "manual": true
+  "avatarFaces": {
+    "_comment": "Face box (cx, cy, s as fractions of the image width/height/width) on each image the avatar thumbnails crop: character cards (static/cards), tidemark cards (static/cards/tm) and Affinity CGs. Measured 2026-12-16 with lbpcascade_animeface on the image itself, corrected by hand where it missed, so every avatar can zoom to the same face size.",
+    "card": {
+      "AXE": {
+        "cx": 0.5033,
+        "cy": 0.4162,
+        "s": 0.3733
+      },
+      "Andoni": {
+        "cx": 0.4992,
+        "cy": 0.4206,
+        "s": 0.3483
+      },
+      "Coviello": {
+        "cx": 0.5,
+        "cy": 0.425,
+        "s": 0.3333
+      },
+      "Fang": {
+        "cx": 0.4867,
+        "cy": 0.42,
+        "s": 0.35
+      },
+      "Heming": {
+        "cx": 0.4942,
+        "cy": 0.4194,
+        "s": 0.3317
+      },
+      "Joshua": {
+        "cx": 0.5033,
+        "cy": 0.4188,
+        "s": 0.3767
+      },
+      "Liufeng": {
+        "cx": 0.4983,
+        "cy": 0.42,
+        "s": 0.3533
+      },
+      "Oday": {
+        "cx": 0.5,
+        "cy": 0.4062,
+        "s": 0.3767
+      },
+      "Opray": {
+        "cx": 0.5017,
+        "cy": 0.4338,
+        "s": 0.3733
+      },
+      "Ricochet": {
+        "cx": 0.5,
+        "cy": 0.4062,
+        "s": 0.35
+      },
+      "Sacador": {
+        "cx": 0.5017,
+        "cy": 0.4038,
+        "s": 0.3333
+      },
+      "Scorpion": {
+        "cx": 0.4942,
+        "cy": 0.42,
+        "s": 0.37
+      },
+      "Serval": {
+        "cx": 0.5017,
+        "cy": 0.42,
+        "s": 0.37
+      },
+      "Severin": {
+        "cx": 0.4983,
+        "cy": 0.43,
+        "s": 0.34
+      }
     },
-    "Fang": {
-      "cx": 0.465,
-      "cy": 0.27,
-      "s": 0.08,
-      "manual": true
+    "tidemarkCard": {
+      "AXE": {
+        "cx": 0.51,
+        "cy": 0.4438,
+        "s": 0.6
+      },
+      "Andoni": {
+        "cx": 0.495,
+        "cy": 0.425,
+        "s": 0.34
+      },
+      "Fang": {
+        "cx": 0.52,
+        "cy": 0.3,
+        "s": 0.36
+      },
+      "Heming": {
+        "cx": 0.4983,
+        "cy": 0.4225,
+        "s": 0.3567
+      },
+      "Joshua": {
+        "cx": 0.5008,
+        "cy": 0.4206,
+        "s": 0.3717
+      },
+      "Liufeng": {
+        "cx": 0.5025,
+        "cy": 0.4231,
+        "s": 0.3483
+      },
+      "Oday": {
+        "cx": 0.55,
+        "cy": 0.34,
+        "s": 0.47
+      },
+      "Opray": {
+        "cx": 0.4983,
+        "cy": 0.5038,
+        "s": 0.5567
+      },
+      "Ricochet": {
+        "cx": 0.505,
+        "cy": 0.4175,
+        "s": 0.3667
+      },
+      "Sacador": {
+        "cx": 0.53,
+        "cy": 0.33,
+        "s": 0.46
+      },
+      "Scorpion": {
+        "cx": 0.665,
+        "cy": 0.43,
+        "s": 0.21
+      },
+      "Serval": {
+        "cx": 0.4992,
+        "cy": 0.4744,
+        "s": 0.295
+      },
+      "Severin": {
+        "cx": 0.45,
+        "cy": 0.5,
+        "s": 0.38
+      }
     },
-    "Ricochet": {
-      "cx": 0.52,
-      "cy": 0.27,
-      "s": 0.07,
-      "manual": true
-    },
-    "Sacador": {
-      "cx": 0.43,
-      "cy": 0.44,
-      "s": 0.09,
-      "manual": true
-    },
-    "Scorpion": {
-      "cx": 0.455,
-      "cy": 0.43,
-      "s": 0.065,
-      "manual": true
-    },
-    "Severin": {
-      "cx": 0.335,
-      "cy": 0.37,
-      "s": 0.075,
-      "manual": true
+    "favorCg": {
+      "AXE": {
+        "cx": 0.43,
+        "cy": 0.3321,
+        "s": 0.0737
+      },
+      "Fang": {
+        "cx": 0.4797,
+        "cy": 0.1843,
+        "s": 0.0876
+      },
+      "Ricochet": {
+        "cx": 0.5491,
+        "cy": 0.3162,
+        "s": 0.1188
+      },
+      "Sacador": {
+        "cx": 0.435,
+        "cy": 0.42,
+        "s": 0.09
+      },
+      "Scorpion": {
+        "cx": 0.4824,
+        "cy": 0.4366,
+        "s": 0.0844
+      },
+      "Severin": {
+        "cx": 0.3643,
+        "cy": 0.3893,
+        "s": 0.109
+      }
     }
   }
 }
