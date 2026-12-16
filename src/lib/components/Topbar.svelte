@@ -4,8 +4,7 @@
   import type { LanguageOption } from '#lib/languages';
   import { activeDomain, activeDomainLink, domainById } from '#lib/domain';
   import Icon from './Icon.svelte';
-  import ThemeToggle from './ThemeToggle.svelte';
-  import LanguageSelector from './LanguageSelector.svelte';
+  import SettingsMenu from './SettingsMenu.svelte';
   import SearchPalette from './SearchPalette.svelte';
 
   let {
@@ -109,8 +108,7 @@
     </button>
 
     <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
-      <ThemeToggle {locale} />
-      <LanguageSelector {locale} {languages} />
+      <SettingsMenu {locale} {languages} />
     </div>
   </div>
 

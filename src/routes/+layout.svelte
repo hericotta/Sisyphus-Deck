@@ -7,6 +7,7 @@
   import { onNavigate } from '$app/navigation';
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
+  import BgmPlayer from '#lib/components/BgmPlayer.svelte';
   import { t } from '#lib/i18n';
   import { activeDomain } from '#lib/domain';
 
@@ -106,6 +107,7 @@
 
   <div class="flex min-w-0 flex-col">
     <Topbar locale={data.locale} languages={data.languages} {mobileOpen} onmenu={() => (mobileOpen = true)} />
+    <BgmPlayer />
     <main
       id="main-content"
       tabindex="-1"

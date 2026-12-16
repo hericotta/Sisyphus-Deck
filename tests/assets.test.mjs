@@ -111,8 +111,17 @@ test('the repository ships no game images except the card and avatar crops', () 
   const isShare = (file) => file === 'static/og.jpg';
   const images = files.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file) && !isCard(file) && !isShare(file));
   assert.deepEqual(images, [], `local images found: ${images.join(', ')}`);
-  const unexpected = files.filter((file) => !isCard(file) && !isShare(file) && !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file));
-  assert.deepEqual(unexpected, [], 'static/ should only hold the favicon and UI placeholders');
+  // static/audio/bgm-*.m4a are the background-music tracks listed in src/lib/bgm.svelte.ts
+  // (game OST supplied by the site owner; the R2 token is read-only).
+  const bgmSource = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'bgm.svelte.ts'), 'utf8');
+  const tracks = new Set([...bgmSource.matchAll(/src: '\/(audio\/bgm-[a-z0-9-]+\.m4a)'/g)].map((m) => `static/${m[1]}`));
+  assert.ok(tracks.size >= 1, 'bgm tracks listed');
+  for (const track of tracks) assert.ok(fs.existsSync(path.join(ROOT, track)), `${track} missing`);
+  const isTrack = (file) => tracks.has(file);
+  const unexpected = files.filter(
+    (file) => !isCard(file) && !isShare(file) && !isTrack(file) && !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file)
+  );
+  assert.deepEqual(unexpected, [], 'static/ should only hold the favicon, UI placeholders, card crops and bgm tracks');
 });
 
 test('entity asset fields hold R2 URLs or null', () => {

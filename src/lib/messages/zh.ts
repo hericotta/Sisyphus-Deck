@@ -1046,6 +1046,16 @@ const zh: typeof vi = {
   "characters.damageType": "伤害类型",
   "abyss.unlockLevel": "玩家等级达到18级后解锁深渊秘境。",
   "home.searchLabel": "从首页快速搜索",
+  "settings.title": "设置",
+  "settings.language": "语言",
+  "settings.theme": "外观",
+  "settings.light": "浅色",
+  "settings.dark": "深色",
+  "settings.music": "背景音乐",
+  "settings.on": "开",
+  "settings.off": "关",
+  "settings.track": "选择曲目",
+  "settings.musicBlocked": "浏览器阻止了自动播放。点击页面任意位置即可开始。",
 };
 
 export default zh;

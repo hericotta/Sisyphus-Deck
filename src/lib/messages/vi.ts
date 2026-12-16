@@ -1045,6 +1045,16 @@ const vi = {
   "characters.damageType": "Loại sát thương",
   "abyss.unlockLevel": "Mở khóa khi Người Dẫn Lối đạt cấp 18.",
   "home.searchLabel": "Tìm nhanh từ trang chủ",
+  "settings.title": "Cài Đặt",
+  "settings.language": "Ngôn ngữ",
+  "settings.theme": "Giao diện",
+  "settings.light": "Sáng",
+  "settings.dark": "Tối",
+  "settings.music": "Nhạc nền",
+  "settings.on": "Bật",
+  "settings.off": "Tắt",
+  "settings.track": "Chọn nhạc nền",
+  "settings.musicBlocked": "Trình duyệt chặn tự phát nhạc. Nhấn vào bất kỳ đâu trên trang để bắt đầu.",
 };
 
 export default vi;
