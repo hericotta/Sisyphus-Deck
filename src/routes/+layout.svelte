@@ -6,7 +6,6 @@
   import { page } from '$app/state';
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
-  import Icon from '#lib/components/Icon.svelte';
   import { t } from '#lib/i18n';
   import { activeDomain } from '#lib/domain';
 
@@ -42,6 +41,7 @@
     collapsed = !collapsed;
     localStorage.setItem('st-sidebar-collapsed', collapsed ? '1' : '0');
   }
+  import BuiltWith from '#lib/components/BuiltWith.svelte';
 </script>
 
 <svelte:head>
@@ -90,10 +90,7 @@
             {t(data.locale, 'site.title')}
           </span>
           <span class="text-hull-500" aria-hidden="true">/</span>
-          <span class="inline-flex items-center gap-1.5">
-            <Icon name="database" size={11} />
-            {t(data.locale, 'footer.built')}
-          </span>
+          <BuiltWith locale={data.locale} />
         </div>
       </div>
     </footer>
