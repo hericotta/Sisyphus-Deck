@@ -27,9 +27,9 @@
   // Scale the art so the measured face box spans half the circle, centred a
   // little below the middle so hair and ears stay in frame.
   function faceStyle(crop: { cx: number; cy: number; s: number; ar: number }): string {
-    const width = 50 / crop.s;
+    const width = 60 / crop.s; // face box = 60% of the circle, as on the HSR round icons
     const height = width * crop.ar;
-    return `width:${width}%;height:${height}%;left:${50 - crop.cx * width}%;top:${55 - crop.cy * height}%`;
+    return `width:${width}%;height:${height}%;left:${50 - crop.cx * width}%;top:${60 - crop.cy * height}%`;
   }
   function unlockText(avatar: any): string {
     if (avatar.kind === 'default') return t(locale, 'cust.unlock.default');

@@ -1,6 +1,7 @@
 <script lang="ts">
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import type { EntityCategory } from '#lib/entity-display';
+  import Icon from './Icon.svelte';
   import { cardSrc } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
@@ -19,7 +20,9 @@
     meta = [],
     variant = 'dossier',
     rarity = null,
-    imageFrame = null
+    imageFrame = null,
+    role = null,
+    formation = null
   }: {
     href: string;
     title: string;
@@ -33,7 +36,14 @@
     variant?: 'portrait' | 'dossier' | 'compact' | 'roster';
     rarity?: number | null;
     imageFrame?: ImageFrame | null;
+    /** Roster corner badges: combat role (top right) and formation row (bottom right). */
+    role?: { key: string; label: string } | null;
+    formation?: { key: string; label: string } | null;
   } = $props();
+
+  const roleIcon: Record<string, string> = { attack: 'sword', defense: 'shield', support: 'heart' };
+  // Formation rows as three columns, front on the right (the enemy side).
+  const formationColumn: Record<string, number> = { back: 0, middle: 1, front: 2 };
 
   // Portrait crop like the card WebPs (scripts/assets/card-thumbs.py): the face box
   // (centre cx, cy and width s, in source pixels) is 36% of the card width, centred
@@ -127,16 +137,31 @@
       {:else}
         <EntityPlaceholder {category} label={title} className="h-full w-full rounded-none border-0" />
       {/if}
-      {#if rarityLevel}
-        <span class="roster-card-rarity" aria-label={`${rarityLevel}★`}>{rarityLevel}★</span>
-      {:else if badge}
+      {#if !rarityLevel && badge}
         <span class="roster-card-rarity">{badge}</span>
+      {/if}
+      {#if role}
+        <span class="roster-card-badge top-1.5" title={role.label} aria-label={role.label} role="img">
+          <Icon name={roleIcon[role.key] ?? 'circle'} size={14} strokeWidth={2} />
+        </span>
+      {/if}
+      {#if formation && formation.key in formationColumn}
+        <span class="roster-card-badge bottom-1.5" title={formation.label} aria-label={formation.label} role="img">
+          <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+            {#each [0, 1, 2] as col (col)}
+              <rect x={1 + col * 4.5} y="2" width="3" height="10" rx="1" fill="currentColor" opacity={col === formationColumn[formation.key] ? 1 : 0.28} />
+            {/each}
+          </svg>
+        </span>
       {/if}
     </span>
     <span class="roster-card-foot">
       <span class="block truncate text-[13px] font-semibold leading-5 text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{title}</span>
       {#if subtitle}
         <span class="block truncate text-2xs leading-4 text-foam-500">{subtitle}</span>
+      {/if}
+      {#if rarityLevel}
+        <span class="roster-card-stars" aria-label={`${rarityLevel}★`}>{'★'.repeat(rarityLevel)}</span>
       {/if}
     </span>
   </a>

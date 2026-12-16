@@ -110,6 +110,8 @@
         category="character"
         variant="roster"
         rarity={character.rareLevel}
+        role={character.role ? { key: character.role.key, label: `${t(locale, 'characters.role')}: ${display(character.role.name, locale).text ?? character.role.key}` } : null}
+        formation={character.formation ? { key: character.formation.key, label: `${t(locale, 'characters.position')}: ${display(character.formation.name, locale).text ?? character.formation.key}` } : null}
       />
     {/each}
   </EntityGrid>
