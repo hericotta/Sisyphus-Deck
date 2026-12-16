@@ -122,3 +122,16 @@ test('phone page has gifts with liked characters and translated Tidemark openers
     }
   }
 });
+
+test('customization lists named avatars with their unlock source and the home backgrounds', () => {
+  const { avatars, backgrounds } = systems.customization;
+  const kinds = new Set(avatars.map((avatar) => avatar.kind));
+  assert.deepEqual([...kinds].sort(), ['affinity', 'character', 'default', 'outfit']);
+  for (const avatar of avatars) {
+    assert.ok(avatar.hero, `avatar ${avatar.id} has no character`);
+    if (avatar.kind === 'outfit') assert.ok(avatar.skin?.vi && avatar.skin?.en, `avatar ${avatar.id} outfit unnamed`);
+    if (avatar.kind === 'affinity') assert.ok(avatar.level > 0);
+  }
+  assert.deepEqual(backgrounds.map((bg) => bg.id), [1, 4]);
+  for (const bg of backgrounds) assert.ok(bg.name.vi && bg.name.en);
+});

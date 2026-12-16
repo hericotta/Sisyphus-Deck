@@ -149,6 +149,7 @@ export const domains: Domain[] = [
       { href: '/player-level', labelKey: 'nav.playerLevel', icon: 'gauge' },
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
+      { href: '/customization', labelKey: 'nav.customization', icon: 'image' },
       { href: '/guide', labelKey: 'nav.guide', icon: 'info' }
     ]
   },
