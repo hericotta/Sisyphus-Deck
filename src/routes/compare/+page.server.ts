@@ -35,6 +35,7 @@ export const load: PageServerLoad = localizedLoad(({ url }) => {
       card: hero.assets?.cardSrc ?? null,
       role: hero.role?.name ?? null,
       formation: hero.formation?.name ?? null,
+      damage: hero.damage?.name ?? null,
       base: statFields(row),
       bonus: statFields(ascension),
       breakLevel: ascension?.BreakLevel ?? null

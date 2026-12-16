@@ -79,7 +79,8 @@
   );
 
   // Role / formation chips toggle their description; the stat tables open in a dialog.
-  let openInfo = $state<'role' | 'formation' | null>(null);
+  let openInfo = $state<'role' | 'formation' | 'damage' | null>(null);
+  const infoLabel = { role: 'characters.role', formation: 'characters.formation', damage: 'characters.damageType' } as const;
   let infoEntry = $derived(openInfo ? character[openInfo] : null);
   // Affinity CG: a wide illustration shown inline, full screen on demand.
   let favorCg = $derived(character.assets?.favorCg ?? null);
@@ -181,8 +182,8 @@
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
     </dl>
     {#if infoEntry}
-      <div id="hero-class-info" class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 px-3 py-2 backdrop-blur-sm" role="region" aria-label={t(locale, openInfo === 'role' ? 'characters.role' : 'characters.formation')}>
-        <p class="text-2xs uppercase tracking-wide text-foam-400">{t(locale, openInfo === 'role' ? 'characters.role' : 'characters.formation')} · <span class="text-foam-100">{display(infoEntry.name, locale).text}</span></p>
+      <div id="hero-class-info" class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 px-3 py-2 backdrop-blur-sm" role="region" aria-label={t(locale, infoLabel[openInfo ?? 'role'])}>
+        <p class="text-2xs uppercase tracking-wide text-foam-400">{t(locale, infoLabel[openInfo ?? 'role'])} · <span class="text-foam-100">{display(infoEntry.name, locale).text}</span></p>
         {#if display(infoEntry.description, locale).text}
           <p class="mt-0.5 text-xs leading-5 text-foam-300">{display(infoEntry.description, locale).text}</p>
         {/if}
@@ -238,7 +239,7 @@
 
   {#snippet chips()}
     <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}>{rarityLabel(character.rareLevel)}</span>
-    {#each [{ id: 'role' as const, entry: character.role, label: 'characters.role' as const }, { id: 'formation' as const, entry: character.formation, label: 'characters.formation' as const }] as chip (chip.id)}
+    {#each [{ id: 'role' as const, entry: character.role, label: 'characters.role' as const }, { id: 'formation' as const, entry: character.formation, label: 'characters.formation' as const }, { id: 'damage' as const, entry: character.damage, label: 'characters.damageType' as const }] as chip (chip.id)}
       {#if chip.entry}
         <button
           type="button"

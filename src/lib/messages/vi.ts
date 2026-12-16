@@ -1042,6 +1042,7 @@ const vi = {
   "gcalc.worst": "Tối đa (chắc chắn đạt)",
   "gcalc.note": "Chỉ đếm 5★ bất kỳ của kênh. Tính đúng theo tỷ lệ trong bảng game (cả tăng dần lẫn bảo hiểm cứng), không mô phỏng ngẫu nhiên.",
   "gcalc.noteUp": "Đếm bản UP đã chọn: mỗi lần ra 5★ có 50% là UP, trượt thì 5★ kế tiếp chắc chắn là UP (theo mô tả kênh và bảng game). Tính chính xác, không mô phỏng ngẫu nhiên. Đổi nhân vật UP không làm mất tiến độ.",
+  "characters.damageType": "Loại sát thương",
 };
 
 export default vi;
