@@ -148,7 +148,7 @@
   --color-rarity-2: #4f9bea;
   --color-rarity-3: #a274e8;
   --color-rarity-4: #e3b341;
-  --color-rarity-5: #f0603a;
+  --color-rarity-5: #ff5252;
   --color-rarity-6: #e2334f;
 }
 
@@ -640,7 +640,7 @@
     color: var(--rarity);
   }
 
-  /* Rarity chip: set --rarity via rarityStyle() (green 1★ … orange-red 5★). */
+  /* Rarity chip: set --rarity via rarityStyle() (green 1★ … red 5★, as EquipQuality). */
   .chip-rarity {
     color: var(--rarity);
     border-color: color-mix(in oklab, var(--rarity) 45%, transparent);
@@ -1242,7 +1242,7 @@ html[data-theme='light'] {
   --color-rarity-2: #2468c4;
   --color-rarity-3: #7a45c9;
   --color-rarity-4: #b07d0a;
-  --color-rarity-5: #d4471f;
+  --color-rarity-5: #c62828;
   --color-rarity-6: #c41d3b;
 
   --shadow-panel: 0 18px 44px rgb(49 49 51 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.6);
