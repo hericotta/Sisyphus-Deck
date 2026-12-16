@@ -5,7 +5,7 @@
  *
  * This module deliberately contains no language list. The only locale list is
  * UI_MESSAGE_LOCALES, which describes which UI message catalogues ship in
- * src/lib/i18n.ts. It is not a list of Crowdin languages.
+ * src/lib/messages/ (see src/lib/i18n.ts). It is not a list of Crowdin languages.
  */
 
 export const UI_MESSAGE_LOCALES = ['vi', 'en', 'zh'];

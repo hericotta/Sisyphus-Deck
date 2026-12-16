@@ -1,3 +1,4 @@
+import '#lib/server/messages';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { redirect } from '@sveltejs/kit';
 import { defaultLocale, htmlLangForLocale, isAvailableLocale } from '#lib/languages';

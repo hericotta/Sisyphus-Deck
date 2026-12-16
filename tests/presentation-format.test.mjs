@@ -18,7 +18,8 @@ const {
   localizeSearchSubtitle,
   skillTypeLabel
 } = await import('../src/lib/enum-display.ts');
-const { t } = await import('../src/lib/i18n.ts');
+const { t, registerMessages } = await import('../src/lib/i18n.ts');
+for (const code of ['vi', 'en', 'zh']) registerMessages(code, (await import(`../src/lib/messages/${code}.ts`)).default);
 
 test('permille converts to percent by /10 with trimmed zeros', () => {
   assert.equal(formatPermilleAsPercent(25, 'en'), '2.5%');

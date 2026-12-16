@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { messages, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
+  import { isTranslationKey, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle, rangeFill } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
@@ -51,7 +51,7 @@
   // trigger text comes from VoiceRule, rewritten as voice.trigger.<type>.
   function voiceTrigger(id: number): string | null {
     const key = `voice.trigger.${id % 100}` as TranslationKey;
-    return key in messages.vi ? t(locale, key) : null;
+    return isTranslationKey(key) ? t(locale, key) : null;
   }
   // Phone reaction messages; {0} is the stage (event 1) or the level (event 2).
   let reactions = $derived(
