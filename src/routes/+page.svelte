@@ -37,6 +37,7 @@
   }
 
 
+  import SiteMark from '#lib/components/SiteMark.svelte';
 </script>
 
 <svelte:head>
@@ -50,17 +51,8 @@
 
   <div class="relative">
     <div class="flex items-center gap-3">
-      <span class="grid h-12 w-12 shrink-0 place-items-center rounded-sm border border-brass-500/40 bg-hull-950/60">
-        <svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true">
-          <path d="M6 22c4-1 6.5-4 10-4s6 3 10 4v4H6z" fill="url(#bridgeCrestTide)" />
-          <path d="M10 10c2 2 3.5 3.5 6 3.5S20 12 22 10" fill="none" stroke="#e8bc68" stroke-width="2" stroke-linecap="round" />
-          <defs>
-            <linearGradient id="bridgeCrestTide" x1="0" x2="1">
-              <stop stop-color="#ff5a74" />
-              <stop offset="1" stop-color="#c41d3b" />
-            </linearGradient>
-          </defs>
-        </svg>
+      <span class="grid h-12 w-12 shrink-0 place-items-center rounded-sm border border-brass-500/40 bg-hull-950/60 text-foam-100">
+        <SiteMark size={36} />
       </span>
       <div class="min-w-0">
         <p class="kicker">{t(locale, 'home.kicker')}</p>
