@@ -121,7 +121,8 @@ export const domains: Domain[] = [
     links: [
       { href: '/story', labelKey: 'nav.story', icon: 'scroll' },
       { href: '/life', labelKey: 'nav.life', icon: 'home' },
-      { href: '/cabin-live', labelKey: 'nav.cabinLive', icon: 'ship' }
+      { href: '/cabin-live', labelKey: 'nav.cabinLive', icon: 'ship' },
+      { href: '/phone', labelKey: 'nav.phone', icon: 'scroll' }
     ]
   },
   {

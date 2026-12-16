@@ -3112,6 +3112,50 @@ function main() {
       .map((hero) => ({ id: hero.id, name: hero.name, path: hero.path, own: statedHeroes.has(hero.id) }))
   };
 
+  // ---- Phone (通讯): chat items, gifts and preferences, birthdays, letters, Tidemark openers ----
+  // Gifts are Goods with ItemType 11; RestoreNum is the bond they give (liked
+  // gifts and birthdays ×2, per UI.PhoneChat). Hero.GiftPreference lists the
+  // liked gifts; Hero.Birthday is "month.day". Chat items are ItemType 10.
+  const goodsRows = tableData.Goods || [];
+  const giftRows = goodsRows.filter((row) => row.ItemType === 11).sort((a, b) => (a.RareLevel ?? 0) - (b.RareLevel ?? 0) || a.ID - b.ID);
+  const heroRowsForPhone = (tableData.Hero || []).filter((row) => characterById.has(row.ID));
+  const parseBirthday = (value) => {
+    const [month, day] = String(value ?? '').split('.').map(Number);
+    return month >= 1 && month <= 12 && day >= 1 && day <= 31 ? { month, day } : null;
+  };
+  const phone = {
+    items: goodsRows
+      .filter((row) => row.ItemType === 10)
+      .map((row) => ({ id: row.ID, ...rewardRef({ ID: row.ID, Type: 2, Num: 1 }), description: textOrNull(row.StringDesID) })),
+    gifts: giftRows.map((row) => ({
+      id: row.ID,
+      ...rewardRef({ ID: row.ID, Type: 2, Num: 1 }),
+      rare: row.RareLevel ?? null,
+      bond: row.RestoreNum ?? null,
+      likedBy: heroRowsForPhone.filter((hero) => (hero.GiftPreference || []).includes(row.ID)).map((hero) => hero.ID)
+    })),
+    heroes: heroRowsForPhone.map((row) => {
+      const hero = characterById.get(row.ID);
+      return { id: row.ID, name: hero.name, path: hero.path, birthday: parseBirthday(row.Birthday), liked: row.GiftPreference || [] };
+    }),
+    letterDays: [...new Set((tableData.LetterTemplate || []).map((row) => row.Day).filter((day) => day > 0))].sort((a, b) => a - b),
+    tidemarks: tidemarks
+      .map((card) => {
+        const open = textOrNull(`UI.PhoneChat.SubCardOpen.${card.id}`);
+        if (!open) return null;
+        const hero = characterById.get(card.heroId);
+        return {
+          id: card.id,
+          name: card.name,
+          path: card.path,
+          hero: hero ? { id: hero.id, name: hero.name, path: hero.path } : null,
+          open,
+          topics: [1, 2, 3].map((n) => textOrNull(`UI.PhoneChat.SubCardTopic.${card.id}.${n}`)).filter(Boolean)
+        };
+      })
+      .filter(Boolean)
+  };
+
   // ---- Equipment system: qualities, sub-attribute pool, enhancement, recommendations ----
   // Equip* tables. Attribute ids follow EquipSubAttr (1 ATK, 2 DEF, 3 HP, 4 hit, …,
   // 16 ATK%, 17 DEF%, 18 HP%, 19 healing, 20 healing received); 14/15 have no name source.
@@ -3271,7 +3315,7 @@ function main() {
     }
   ].map((category) => ({ ...category, groups: category.groups.filter((entry) => entry.items.length) }));
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, equipment: equipSystem, guides };
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, equipment: equipSystem, guides };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

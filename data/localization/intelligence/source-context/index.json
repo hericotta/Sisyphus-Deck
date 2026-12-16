@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8092,
+  "keyCount": 8172,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -3222,6 +3222,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[210].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[0].name"
       }
     ],
     "Craft.820002": [
@@ -3244,6 +3249,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[211].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[1].name"
       }
     ],
     "Craft.820003": [
@@ -3266,6 +3276,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[212].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[2].name"
       }
     ],
     "Craft.820004": [
@@ -3288,6 +3303,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[213].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[3].name"
       }
     ],
     "Craft.820005": [
@@ -3310,6 +3330,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[214].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[4].name"
       }
     ],
     "Craft.820006": [
@@ -3332,6 +3357,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[215].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[5].name"
       }
     ],
     "Craft.820007": [
@@ -3354,6 +3384,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[216].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[6].name"
       }
     ],
     "Craft.820008": [
@@ -3376,6 +3411,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[217].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[7].name"
       }
     ],
     "Craft.820009": [
@@ -3398,6 +3438,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[218].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[8].name"
       }
     ],
     "Craft.820010": [
@@ -3420,6 +3465,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[219].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.gifts[9].name"
       }
     ],
     "Craft.820011": [
@@ -62633,6 +62683,11 @@
         "trail": "gacha[3].pools.3[7].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[0].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[0].name"
@@ -62668,6 +62723,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.3[8].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[1].name"
       },
       {
         "file": "tidemarks",
@@ -62707,6 +62767,11 @@
         "trail": "gacha[3].pools.3[9].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[2].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[2].name"
@@ -62742,6 +62807,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.3[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[3].name"
       },
       {
         "file": "tidemarks",
@@ -62781,6 +62851,11 @@
         "trail": "gacha[3].pools.3[11].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[4].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[4].name"
@@ -62816,6 +62891,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.3[12].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[5].name"
       },
       {
         "file": "tidemarks",
@@ -62862,6 +62942,11 @@
         "trail": "gacha[3].pools.4[6].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[6].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[6].name"
@@ -62897,6 +62982,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.4[7].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[7].name"
       },
       {
         "file": "tidemarks",
@@ -62936,6 +63026,11 @@
         "trail": "gacha[3].pools.4[8].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[8].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[8].name"
@@ -62971,6 +63066,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.4[9].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[9].name"
       },
       {
         "file": "tidemarks",
@@ -63010,6 +63110,11 @@
         "trail": "gacha[3].pools.4[10].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[10].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[10].name"
@@ -63045,6 +63150,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.4[11].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[11].name"
       },
       {
         "file": "tidemarks",
@@ -63084,6 +63194,11 @@
         "trail": "gacha[3].pools.4[12].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[12].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[12].name"
@@ -63119,6 +63234,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.4[13].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[13].name"
       },
       {
         "file": "tidemarks",
@@ -63158,6 +63278,11 @@
         "trail": "gacha[3].pools.5[5].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[14].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[14].name"
@@ -63193,6 +63318,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.5[6].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[15].name"
       },
       {
         "file": "tidemarks",
@@ -63232,6 +63362,11 @@
         "trail": "gacha[3].pools.5[7].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[16].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[16].name"
@@ -63267,6 +63402,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.5[8].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[17].name"
       },
       {
         "file": "tidemarks",
@@ -63306,6 +63446,11 @@
         "trail": "gacha[3].pools.5[9].name"
       },
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[18].name"
+      },
+      {
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[18].name"
@@ -63341,6 +63486,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[3].pools.5[10].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[19].name"
       },
       {
         "file": "tidemarks",
@@ -69121,6 +69271,566 @@
         "trail": "topUp.pass.name"
       }
     ],
+    "UI.PhoneChat.SubCardOpen.300101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[0].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.300201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[1].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.300301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[2].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.300401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[3].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.300501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[4].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.300601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[5].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[6].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[7].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[8].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[9].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[10].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[11].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400701": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[12].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.400801": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[13].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.500101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[14].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.500201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[15].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.500301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[16].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.500401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[17].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.500501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[18].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardOpen.500601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[19].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300101.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[0].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300101.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[0].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300101.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[0].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300201.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[1].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300201.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[1].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300201.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[1].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300301.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[2].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300301.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[2].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300301.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[2].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300401.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[3].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300401.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[3].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300401.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[3].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300501.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[4].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300501.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[4].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300501.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[4].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300601.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[5].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300601.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[5].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.300601.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[5].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400101.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[6].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400101.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[6].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400101.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[6].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400201.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[7].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400201.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[7].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400201.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[7].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400301.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[8].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400301.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[8].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400301.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[8].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400401.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[9].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400401.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[9].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400401.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[9].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400501.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[10].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400501.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[10].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400501.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[10].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400601.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[11].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400601.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[11].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400601.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[11].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400701.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[12].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400701.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[12].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400701.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[12].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400801.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[13].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400801.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[13].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.400801.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[13].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500101.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[14].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500101.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[14].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500101.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[14].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500201.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[15].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500201.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[15].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500201.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[15].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500301.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[16].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500301.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[16].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500301.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[16].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500401.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[17].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500401.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[17].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500401.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[17].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500501.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[18].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500501.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[18].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500501.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[18].topics[2]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500601.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[19].topics[0]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500601.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[19].topics[1]"
+      }
+    ],
+    "UI.PhoneChat.SubCardTopic.500601.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[19].topics[2]"
+      }
+    ],
     "UI.PlayerDetail.Entry.MonthCard": [
       {
         "file": "systems",
@@ -72598,6 +73308,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[2].items[1].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[0].name"
       }
     ],
     "Useable.110002": [
@@ -72610,6 +73325,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[4].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[1].name"
       }
     ],
     "Useable.110003": [
@@ -72622,6 +73342,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[5].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[2].name"
       }
     ],
     "Useable.110004": [
@@ -72634,6 +73359,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[6].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[3].name"
       }
     ],
     "Useable.110005": [
@@ -72646,6 +73376,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[7].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[4].name"
       }
     ],
     "Useable.110006": [
@@ -72658,6 +73393,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[8].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[5].name"
       }
     ],
     "UseableDes.100001": [
@@ -72682,6 +73422,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[3].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[0].description"
       }
     ],
     "UseableDes.110002": [
@@ -72689,6 +73434,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[4].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[1].description"
       }
     ],
     "UseableDes.110003": [
@@ -72696,6 +73446,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[5].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[2].description"
       }
     ],
     "UseableDes.110004": [
@@ -72703,6 +73458,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[6].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[3].description"
       }
     ],
     "UseableDes.110005": [
@@ -72710,6 +73470,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[7].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[4].description"
       }
     ],
     "UseableDes.110006": [
@@ -72717,6 +73482,11 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[8].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.items[5].description"
       }
     ],
     "VoiceDes.300101": [

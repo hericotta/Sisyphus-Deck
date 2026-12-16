@@ -108,3 +108,17 @@ test('cabin live keeps only the everyday schedule and translated lines', () => {
     assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
   }
 });
+
+test('phone page has gifts with liked characters and translated Tidemark openers', () => {
+  const phone = systems.phone;
+  assert.equal(phone.gifts.length, 10);
+  for (const gift of phone.gifts) assert.ok(gift.bond > 0 && gift.likedBy.length > 0);
+  assert.deepEqual(phone.letterDays, [7, 30, 100, 365]);
+  assert.equal(phone.tidemarks.length, 20);
+  for (const card of phone.tidemarks) {
+    for (const value of [card.open, ...card.topics]) {
+      assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
+      assert.doesNotMatch(value.vi + value.en, /[一-鿿]/, `${value.key} has untranslated Chinese`);
+    }
+  }
+});
