@@ -845,8 +845,17 @@
     color: var(--rarity);
   }
 
+  .roster-card-badge {
+    @apply absolute right-1.5 grid h-6 w-6 place-items-center rounded-full bg-hull-950/75 text-foam-100 shadow-sm backdrop-blur-sm sm:h-7 sm:w-7;
+  }
+
+  .roster-card-stars {
+    @apply mt-0.5 block text-[11px] leading-4 tracking-[0.08em];
+    color: var(--rarity);
+  }
+
   .roster-card-foot {
-    @apply block px-2 pb-2 pt-1.5;
+    @apply block border-t border-hull-600/50 px-2 pb-2 pt-1.5;
     background: linear-gradient(180deg, color-mix(in oklab, var(--rarity) 14%, var(--color-hull-850)), var(--color-hull-850));
   }
 
