@@ -33,8 +33,8 @@
   <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
     <div class="min-w-0">
       {#if domain || micro}
-        <p class="mb-1 flex items-center gap-2 text-xs font-medium text-brass-400">
-          {#if domain}<Icon name={domainById(domain).icon} size={13} />{/if}
+        <p class="tape-label mb-2 max-w-full">
+          {#if domain}<Icon name={domainById(domain).icon} size={12} strokeWidth={2.4} />{/if}
           <span class="truncate">{micro}</span>
         </p>
       {/if}

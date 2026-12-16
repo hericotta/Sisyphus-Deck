@@ -37,7 +37,7 @@
     <div class="flex items-center gap-1">
       <a
         href={href(page - 1)}
-        class="btn btn-ghost h-8 gap-1 px-2 text-xs {page <= 1 ? 'pointer-events-none opacity-40' : ''}"
+        class="page-step {page <= 1 ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.prev')}
         aria-disabled={page <= 1}
         tabindex={page <= 1 ? -1 : undefined}
@@ -46,15 +46,15 @@
       {#each pages as number}
         <a
           href={href(number)}
-          class="grid h-8 min-w-8 place-items-center rounded border px-2 tabular-nums text-xs tabular-nums transition-colors duration-[var(--duration-fast)] {number === page
-            ? 'border-brass-500/60 bg-brass-500/10 text-brass-300'
-            : 'border-hull-600 bg-hull-900 text-foam-300 hover:border-hull-500 hover:text-foam-100'}"
+          class="font-num grid h-8 min-w-8 place-items-center rounded-full px-1.5 text-xs tabular-nums transition-colors duration-[var(--duration-fast)] {number === page
+            ? 'bg-crimson-500 text-white'
+            : 'text-foam-400 hover:bg-hull-700 hover:text-foam-100'}"
           aria-current={number === page ? 'page' : undefined}
         >{number}</a>
       {/each}
       <a
         href={href(page + 1)}
-        class="btn btn-ghost h-8 gap-1 px-2 text-xs {page >= totalPages ? 'pointer-events-none opacity-40' : ''}"
+        class="page-step {page >= totalPages ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.next')}
         aria-disabled={page >= totalPages}
         tabindex={page >= totalPages ? -1 : undefined}

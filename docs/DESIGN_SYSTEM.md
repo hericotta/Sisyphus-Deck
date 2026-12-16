@@ -325,3 +325,20 @@ Observed from the official HTML snapshot:
 - Pattern catalogue: reference-pattern-library.md
 - Design tokens: design-system.md
 - Improvement backlog: improvement-backlog.md
+
+## Official-site motifs (zeroera.global, checked 2026-12-16)
+
+Recreated in CSS (no official UI images are copied):
+
+| Official asset | Wiki class | Notes |
+| --- | --- | --- |
+| `reserve-*.webp` crimson pill button with white inner ring and ▶ | `.btn-primary` | inner ring via inset shadows, arrow via `::after` |
+| `nav-active.webp` red tape behind the current nav item | `.rail-link[aria-current]` | ragged `clip-path` |
+| `news/tab-on.webp` red bar under the current tab | `.tab-link[aria-current]::after` | |
+| `count-label.webp` black tape label | `.tape-label` | page eyebrow in `PageHeader` |
+| `ch` CV / Affiliation two-part tag | `.tag-pair` | role / formation / damage chips |
+| `rw` milestone tickets | `.ticket` | side notches via mask, dotted perforation |
+| `news/page-l/r.webp`, red current page dot | `.page-step`, `Pagination` | |
+| `ft/frame.webp` dark footer | `.site-footer` | |
+| light sections #f2f2f2 + blueprint grid | light `--color-hull-*`, body grid | 64px grid, `--grid-line` |
+| Archivo Black numerals | `--font-num`, `.font-num` | Latin only: digits/ASCII, never localized text |
