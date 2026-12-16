@@ -75,12 +75,15 @@ export const domains: Domain[] = [
       { href: '/stages', labelKey: 'nav.stages', icon: 'map' },
       { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
       {
-        // Only the permanent route lives here; the seasonal (limited-time)
-        // route is listed under events.
+        // Both routes live here: the permanent Shallow Survey and the seasonal
+        // (limited-time) Perilous Rift.
         href: '/abyss',
         labelKey: 'nav.abyss',
         icon: 'skull',
-        children: [{ href: '/abyss/shallow-survey', labelKey: 'nav.abyssPermanent', icon: 'layers' }]
+        children: [
+          { href: '/abyss/shallow-survey', labelKey: 'nav.abyssPermanent', icon: 'layers' },
+          { href: '/abyss/perilous-rift', labelKey: 'nav.abyssLimited', icon: 'skull' }
+        ]
       },
       { href: '/enemies', labelKey: 'nav.enemies', icon: 'skull' }
     ]
@@ -105,11 +108,6 @@ export const domains: Domain[] = [
           { href: '/laimont-kitchen', labelKey: 'nav.laimontKitchen', icon: 'flask' },
           { href: '/piece-blocks', labelKey: 'nav.blockGame', icon: 'layers' }
         ]
-      },
-      {
-        labelKey: 'nav.eventsLimited',
-        icon: 'clock',
-        children: [{ href: '/abyss/perilous-rift', labelKey: 'nav.abyssLimited', icon: 'skull' }]
       }
     ]
   },
