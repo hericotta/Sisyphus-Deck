@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale, type TranslationKey } from '#lib/i18n';
-  import { displayName } from '#lib/format';
+  import { displayName, formatNumber } from '#lib/format';
   import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
@@ -32,6 +32,12 @@
     cargo: 'home.menu.cargo.desc'
   };
 
+  let heroStats = $derived([
+    { href: '/characters', value: data.counts.characters, label: t(locale, 'characters.title') },
+    { href: '/tidemarks', value: data.counts.tidemarks, label: t(locale, 'tidemarks.title') },
+    { href: '/equipment', value: data.counts.equipmentSets, label: t(locale, 'equipment.tabSets') }
+  ]);
+
   let brokenImages = $state<Record<string, boolean>>({});
 
   function markBroken(id: string | number) {
@@ -51,7 +57,8 @@
   <div class="sonar-rings pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-tide-500/50 to-transparent" aria-hidden="true"></div>
 
-  <div class="relative">
+  <div class="relative grid gap-6 sm:grid-cols-[minmax(0,1fr)_11.5rem] sm:items-center">
+  <div class="min-w-0">
     <div class="flex items-center gap-3">
       <span class="grid h-12 w-12 shrink-0 place-items-center rounded-sm border border-brass-500/40 bg-hull-950/60 text-foam-100">
         <SiteMark size={36} />
@@ -82,6 +89,22 @@
         />
       </form>
     </div>
+  </div>
+
+  <!-- Official red ticket (login panel / reward ticket), recreated in CSS: the database at a glance. -->
+  <div class="hero-ticket hidden sm:block">
+    <nav class="ticket ticket-red hero-ticket-card" aria-label={t(locale, 'site.subtitle')}>
+      <span class="ticket-watermark" aria-hidden="true">ZEROERA</span>
+      <p class="tape-label relative">{t(locale, 'site.title')}</p>
+      {#each heroStats as stat, index (stat.href)}
+        {#if index}<span class="ticket-perf" aria-hidden="true"></span>{/if}
+        <a href={stat.href} class="hero-ticket-row">
+          <span class="font-num text-[2rem] leading-none">{formatNumber(stat.value, locale)}</span>
+          <span class="text-xs font-semibold uppercase tracking-wide text-white/85">{stat.label}</span>
+        </a>
+      {/each}
+    </nav>
+  </div>
   </div>
 </section>
 

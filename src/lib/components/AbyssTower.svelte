@@ -2,7 +2,6 @@
   /** One Abyss tower (a permanent route or one Rift season): stages, supports and star rewards as tabs. */
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
-  import RewardList from './RewardList.svelte';
   import Icon from './Icon.svelte';
 
   let { tower, locale }: { tower: any; locale: Locale } = $props();
@@ -70,12 +69,30 @@
     {/each}
   </ul>
 {:else}
-  <ul class="mt-3 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
+  <ol class="ticket-track mt-3" aria-label={t(locale, 'abyss.progress')}>
     {#each tower.progress as step (step.stars)}
-      <li class="grid gap-2 p-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center">
-        <span class="flex items-center gap-1 text-sm font-semibold text-brass-300"><Icon name="star" size={14} />{tf(locale, 'abyss.stars', { n: formatNumber(step.stars, locale) })}</span>
-        <RewardList rewards={step.rewards} {locale} />
+      {@const starsLabel = tf(locale, 'abyss.stars', { n: formatNumber(step.stars, locale) })}
+      <li class="ticket-stop">
+        <div class="ticket-stop-card">
+          <article class="ticket ticket-red reward-ticket" aria-label={starsLabel}>
+            <span class="ticket-watermark" aria-hidden="true">ZEROERA</span>
+            <p class="reward-ticket-value font-num" aria-hidden="true">{formatNumber(step.stars, locale)}<Icon name="star" size={22} /></p>
+            <span class="ticket-perf" aria-hidden="true"></span>
+            <span class="reward-pill mx-auto">{t(locale, 'common.rewards')}</span>
+            <ul class="reward-ticket-lines">
+              {#each step.rewards as reward, index (index)}
+                {@const label = display(reward.name, locale).text ?? `#${reward.id ?? '?'}`}
+                <li>
+                  {#if reward.path}<a href={reward.path}>{label}</a>{:else}{label}{/if}
+                  {#if reward.num}<span class="tabular-nums"> ×{formatNumber(reward.num, locale)}</span>{/if}
+                </li>
+              {/each}
+            </ul>
+          </article>
+        </div>
+        <span class="ticket-node-row" aria-hidden="true"><span class="ticket-node"></span></span>
+        <span class="ticket-stop-label" aria-hidden="true">{starsLabel}</span>
       </li>
     {/each}
-  </ul>
+  </ol>
 {/if}

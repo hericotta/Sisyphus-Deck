@@ -60,7 +60,7 @@
   method="GET"
   {action}
   id={panelId}
-  class="filter-console {collapsible && !expanded ? 'filters-collapsed' : ''} {className}"
+  class="filter-console ticket ticket-edge {collapsible && !expanded ? 'filters-collapsed' : ''} {className}"
   {onchange}
 >
   {#if title}
