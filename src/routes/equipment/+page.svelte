@@ -8,7 +8,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
   import Icon from '#lib/components/Icon.svelte';
-  import RarityStars from '#lib/components/RarityStars.svelte';
+  import RarityStrip from '#lib/components/RarityStrip.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import EquipmentTabs from '#lib/components/EquipmentTabs.svelte';
 
@@ -70,13 +70,12 @@
   <div class="space-y-3">
     {#each data.items as set (set.id)}
       {@const effects = suitEffects(set.suit, locale)}
-      <article class="panel p-4" data-equipment-set={set.id}>
+      <article class="panel relative overflow-hidden p-4" data-equipment-set={set.id}>
         <div class="flex flex-wrap items-start gap-3">
           <EntityPlaceholder category="equipment" compact className="h-12 w-12 shrink-0" />
           <div class="min-w-0 flex-1">
             <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-semibold text-foam-100">
               <span class="min-w-0 break-words">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</span>
-              <RarityStars levels={set.rarityLevels} />
             </h2>
             <p class="mt-0.5 text-[11px] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
@@ -104,15 +103,16 @@
             <a
               href={piece.path}
               data-equip-piece
-              class="chip inline-flex items-center gap-1.5 hover:border-brass-500/50 hover:text-foam-100"
+              class="chip relative inline-flex items-center gap-1.5 overflow-hidden hover:border-brass-500/50 hover:text-foam-100"
               title={`${pieceName.text ?? ''} · ${equipmentPositionLabel(locale, piece.position)}`}
             >
               <span class="text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
               <span class="max-w-40 truncate">{pieceName.text ?? t(locale, 'equipment.title')}</span>
-              <RarityStars levels={[piece.star]} />
+              <RarityStrip levels={piece.star} thin />
             </a>
           {/each}
         </div>
+        <RarityStrip levels={set.rarityLevels} />
       </article>
     {/each}
   </div>

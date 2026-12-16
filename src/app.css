@@ -904,12 +904,11 @@
     --rarity: var(--color-hull-500);
     @apply relative flex min-w-0 flex-col overflow-hidden border border-hull-600/70 bg-hull-850 transition-[transform,border-color,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-quart)] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-crimson-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-hull-950;
     border-radius: 0 0.75rem 0 0.75rem;
-    box-shadow: inset 0 -2px 0 var(--rarity);
   }
 
   .roster-card:hover {
     border-color: color-mix(in oklab, var(--rarity) 60%, transparent);
-    box-shadow: inset 0 -2px 0 var(--rarity), var(--shadow-lift);
+    box-shadow: var(--shadow-lift);
   }
 
   .roster-card-media {
@@ -955,23 +954,9 @@
     @apply absolute right-1.5 grid h-6 w-6 place-items-center rounded-full bg-hull-950/75 text-foam-100 shadow-sm backdrop-blur-sm sm:h-7 sm:w-7;
   }
 
-  .roster-card-stars {
-    @apply mt-0.5 block text-[11px] leading-4 tracking-[0.08em];
-    color: var(--rarity);
-  }
-
   .roster-card-foot {
-    @apply block border-t border-hull-600/50 px-2 pb-2 pt-1.5;
+    @apply block border-t border-hull-600/50 px-2 pb-2.5 pt-1.5;
     background: linear-gradient(180deg, color-mix(in oklab, var(--rarity) 14%, var(--color-hull-850)), var(--color-hull-850));
-  }
-
-  .card-gem {
-    @apply absolute right-2 top-2 z-10 grid h-6 min-w-6 place-items-center rounded-sm border border-brass-500/50 bg-hull-950/85 px-1 font-mono text-2xs text-brass-300;
-  }
-
-  .card-gem[style*='--rarity'] {
-    color: var(--rarity);
-    border-color: color-mix(in oklab, var(--rarity) 55%, transparent);
   }
 
   /* Filter console */
@@ -1513,9 +1498,6 @@ dialog::backdrop {
   .roster-card-foot > span:first-child {
     font-size: 12px;
   }
-  .roster-card-stars {
-    font-size: 10px;
-  }
   .roster-card-badge {
     width: 1.375rem;
     height: 1.375rem;
@@ -1704,5 +1686,35 @@ dialog::backdrop {
   .settings-eq > i {
     animation: none;
     transform: scaleY(0.7);
+  }
+}
+
+/* Rarity strip: a bar in the rarity colour along the bottom edge of an entity
+   card (RarityStrip.svelte), in place of star glyphs. Colours: --color-rarity-1…6. */
+.rarity-strip {
+  --rarity: var(--color-hull-500);
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 4px;
+  background: var(--rarity);
+  box-shadow: 0 0 10px 0 color-mix(in oklab, var(--rarity) 55%, transparent);
+  pointer-events: none;
+  transition:
+    height var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+.rarity-strip-thin {
+  height: 2px;
+  box-shadow: none;
+}
+:is(a, article):hover > .rarity-strip:not(.rarity-strip-thin) {
+  height: 5px;
+  box-shadow: 0 0 14px 1px color-mix(in oklab, var(--rarity) 65%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rarity-strip {
+    transition: none;
   }
 }

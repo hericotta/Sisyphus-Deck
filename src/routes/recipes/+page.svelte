@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display, displayName, rarityLabel, rarityStyle, recipeKindLabel } from '#lib/format';
+  import RarityStrip from '#lib/components/RarityStrip.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -78,7 +79,7 @@
       {recipeKindLabel(locale, recipe.kind)}
     </span>
   {:else if column.key === 'rarity'}
-    {recipe.rareLevel !== null ? `${recipe.rareLevel}★` : '—'}
+    {#if recipe.rareLevel !== null}<span class="chip-rarity-text" style={rarityStyle(recipe.rareLevel)}>{rarityLabel(recipe.rareLevel)}</span>{:else}—{/if}
   {:else}
     {@const description = display(recipe.description, locale)}
     <span class="block max-w-[360px] truncate text-2xs text-foam-500">{description.text ?? recipe.comment ?? '—'}</span>
@@ -88,15 +89,13 @@
 {#snippet mobileRow(recipe: any)}
   {@const name = displayName(recipe, locale)}
   {@const description = display(recipe.description, locale)}
-  <a href={recipe.path} class="panel-flat block p-3">
+  <a href={recipe.path} class="panel-flat relative block overflow-hidden p-3">
     <div class="flex items-center justify-between gap-2">
       <span class="chip {recipe.kind === 'recipe' ? 'chip-ember' : 'chip-gold'}">{recipeKindLabel(locale, recipe.kind)}</span>
     </div>
     <p class="mt-1 truncate text-sm font-medium text-foam-100">{name.text ?? recipe.comment ?? t(locale, 'recipes.title')}</p>
-    <div class="mt-1 flex flex-wrap items-center gap-1.5 text-2xs text-foam-500">
-      {#if recipe.rareLevel !== null}<span>{recipe.rareLevel}★</span>{/if}
-    </div>
     {#if description.text}<p class="mt-1 line-clamp-2 text-xs leading-4 text-foam-400">{description.text}</p>{/if}
+    <RarityStrip levels={recipe.rareLevel} />
   </a>
 {/snippet}
 

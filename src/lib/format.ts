@@ -145,11 +145,6 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / 1024 ** index).toFixed(index === 0 ? 0 : 1)} ${units[index]}`;
 }
 
-/**
- * Global rarity display: repeated star glyphs instead of "n★" (3★ → ★★★).
- * The numeric rarity value in data is never changed; filters and sorting keep
- * using the raw value. This is the single shared renderer for the whole site.
- */
 /** Inline style that points --rarity at the rarity colour token (1–6). */
 export function rarityStyle(value: number | string | null | undefined): string | undefined {
   const level = Math.round(Number(value));
@@ -157,19 +152,27 @@ export function rarityStyle(value: number | string | null | undefined): string |
   return `--rarity: var(--color-rarity-${Math.min(level, 6)})`;
 }
 
+/**
+ * Rarity as text: one compact "n★" label (5★), never a row of star glyphs.
+ * Cards show rarity as a coloured strip instead (RarityStrip). The numeric value
+ * in data is unchanged; filters and sorting use the raw value.
+ */
 export function rarityLabel(value: number | string | null | undefined): string {
   if (value === null || value === undefined || value === '') return '—';
   const count = Number(value);
   if (!Number.isFinite(count)) return String(value);
-  const stars = Math.round(count);
-  if (stars < 1) return `${value}★`;
-  return '★'.repeat(stars);
+  return `${Math.round(count)}★`;
 }
 
+/** Several levels: a run reads "1–5★", otherwise "3★ · 5★". */
 export function rarityLevelsLabel(levels: Array<number | string | null | undefined>): string {
   const unique = [...new Set(levels.filter((v) => v !== null && v !== undefined && v !== '').map(Number))]
     .filter((v) => Number.isFinite(v))
+    .map((v) => Math.round(v))
     .sort((a, b) => a - b);
+  if (unique.length > 2 && unique[unique.length - 1] - unique[0] === unique.length - 1) {
+    return `${unique[0]}–${unique[unique.length - 1]}★`;
+  }
   return unique.map((level) => rarityLabel(level)).join(' · ');
 }
 

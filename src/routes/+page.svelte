@@ -1,9 +1,10 @@
 <script lang="ts">
   import { t, type Locale, type TranslationKey } from '#lib/i18n';
-  import { displayName, rarityStyle } from '#lib/format';
+  import { displayName } from '#lib/format';
   import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
+  import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { cardSrcset } from '#lib/assets';
 
   let { data }: { data: any } = $props();
@@ -136,7 +137,6 @@
               class="card-frame group block h-full"
               style={`border-color: color-mix(in oklab, var(--color-rarity-${rarity}) 45%, transparent)`}
             >
-              <span class="card-gem" style={rarityStyle(rarity)}>{entry.rareLevel ?? '—'}★</span>
               <span class="relative block aspect-[3/4] overflow-hidden border-b border-hull-600/50 bg-hull-950/70">
                 {#if image}
                   <img
@@ -160,6 +160,7 @@
                   {name.text ?? t(locale, 'common.unknown')}
                 </span>
               </span>
+              <RarityStrip levels={entry.rareLevel} />
             </a>
           </li>
         {/each}
