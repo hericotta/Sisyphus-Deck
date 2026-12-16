@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { BGM_TRACKS, bgm, readStoredBgm, storeBgm } from '#lib/bgm.svelte';
+  import { BGM_TRACKS, bgm, readStoredBgm, storeBgm, trackTitle } from '#lib/bgm.svelte';
+
+  let { locale = 'en' }: { locale?: string } = $props();
 
   const VOLUME = 0.5;
   const FADE_MS = 700;
@@ -30,7 +32,11 @@
 
   function setMediaSession() {
     if (!('mediaSession' in navigator)) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: bgm.track.title, artist: 'Scarlet Tide: ZeroERA', album: 'OST' });
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: trackTitle(bgm.track, locale).text,
+      artist: locale === 'zh' ? '赤潮：零纪元' : 'Scarlet Tide: ZeroERA',
+      album: 'OST'
+    });
     navigator.mediaSession.setActionHandler('play', () => {
       bgm.enabled = true;
       void start();
