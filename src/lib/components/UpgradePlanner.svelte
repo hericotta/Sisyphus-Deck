@@ -1,10 +1,9 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
-  import { splitExp } from '#lib/ascension';
+  import { addCosts, expToItems, levelCosts, skillCosts, sortedEntries } from '#lib/planner';
   import RangePair from './RangePair.svelte';
 
-  type Cost = [string, number];
   // kind 'tidemark' has only the level/breakthrough section.
   let { upgrade, locale, kind = 'character' }: { upgrade: any; locale: Locale; kind?: 'character' | 'tidemark' } = $props();
 
@@ -20,53 +19,18 @@
   let minorFrom = $state(0);
   let minorTo = $state(init.minor.length);
 
-  function total(costs: Cost[][]) {
-    const sum = new Map<string, number>();
-    for (const list of costs) for (const [key, num] of list) sum.set(key, (sum.get(key) ?? 0) + num);
-    return sum;
-  }
+  let levelResult = $derived(levelCosts(upgrade, levelFrom, levelTo));
+  let levelTotal = $derived(addCosts(new Map(levelResult.sum), [...expToItems(levelResult.exp, upgrade.expItems)]));
+  let ascensionCount = $derived(levelResult.breaks);
+  let skillTotal = $derived(
+    skillCosts(upgrade, { levelFrom, levelTo, skillFrom, skillTo, majorFrom, majorTo, minorFrom, minorTo })
+  );
 
-  let levelTotal = $derived.by(() => {
-    const lists: Cost[][] = [];
-    let exp = 0;
-    let cree = 0;
-    for (let level = levelFrom; level < levelTo; level += 1) {
-      const row = upgrade.levels[level - 1];
-      if (row) {
-        exp += row[0];
-        cree += row[1];
-        if (row[2]) lists.push(row[2]);
-      }
-    }
-    // EXP is paid with EXP items (largest first, rounded up with the smallest).
-    lists.push(splitExp(exp, upgrade.expItems ?? []));
-    if (cree) lists.push([['cree', cree]]);
-    for (const ascension of upgrade.breaks) if (ascension.at >= levelFrom && ascension.at < levelTo) lists.push(ascension.cost);
-    return total(lists);
-  });
-  let ascensionCount = $derived(upgrade.breaks.filter((b: any) => b.at >= levelFrom && b.at < levelTo).length);
-
-  let skillTotal = $derived.by(() => {
-    const lists: Cost[][] = [];
-    upgrade.skills.forEach((skill: any, index: number) => {
-      for (let level = (skillFrom[index] ?? 1) + 1; level <= (skillTo[index] ?? 1); level += 1) lists.push(skill.costs[level - 2] ?? []);
-    });
-    for (const node of upgrade.major.slice(majorFrom, majorTo)) lists.push(node.cost);
-    for (const node of upgrade.minor.slice(minorFrom, minorTo)) lists.push(node.cost);
-    return total(lists);
-  });
-
-  // Cree first, then EXP items (largest first), then other items by rarity and id.
-  let expRank = $derived(new Map<string, number>((upgrade.expItems ?? []).map(([key]: [string, number], index: number) => [key, index - 100])));
   function entries(sum: Map<string, number>) {
-    const rank = (key: string) => (key === 'cree' ? -1000 : (expRank.get(key) ?? upgrade.materials[key]?.rare ?? 0));
-    return [...sum.entries()]
-      .filter(([, num]) => num > 0)
-      .sort(([a], [b]) => rank(a) - rank(b) || Number(a) - Number(b))
-      .map(([key, num]) => {
-        const ref = upgrade.materials[key];
-        return { key, num, name: display(ref?.name, locale).text ?? `#${key}`, path: ref?.path ?? null, rare: ref?.rare ?? null };
-      });
+    return sortedEntries(sum, upgrade.expItems, upgrade.materials).map(([key, num]) => {
+      const ref = upgrade.materials[key];
+      return { key, num, name: display(ref?.name, locale).text ?? `#${key}`, path: ref?.path ?? null, rare: ref?.rare ?? null };
+    });
   }
 
   let levelList = $derived(entries(levelTotal));
@@ -137,25 +101,3 @@
   {/if}
   <p class="text-2xs leading-4 text-foam-500">{t(locale, kind === 'tidemark' ? 'planner.tidemarkNote' : 'planner.note')}</p>
 </div>
-
-<style>
-  .mat-tile {
-    display: flex;
-    min-height: 4.75rem;
-    flex-direction: column;
-    gap: 0.25rem;
-    border-radius: 0.5rem;
-    border: 1px solid color-mix(in srgb, var(--rarity, #6b7280) 70%, transparent);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, #6b7280) 16%, transparent), transparent 70%);
-    padding: 0.5rem 0.625rem;
-    transition: border-color 0.15s;
-  }
-  .planner-grid {
-    display: grid;
-    gap: 0.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  }
-  a.mat-tile:hover {
-    border-color: var(--rarity, #9ca3af);
-  }
-</style>
