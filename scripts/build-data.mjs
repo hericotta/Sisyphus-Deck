@@ -3280,25 +3280,31 @@ function main() {
   // Avatar thumbnails: a face crop of the character card (/cards), of the
   // character's tidemark card for outfit avatars (each outfit is the
   // tidemark's look: Skin Comment 「…副卡1」), and of the Affinity CG for memory
-  // avatars. card-thumbs.py places every card face at the same spot.
-  const CARD_FACE = { cx: 0.5, cy: 0.42, s: 0.36, ar: 800 / 600 };
-  const favorFocus = (() => {
+  // avatars. The face box of every such image is measured (card-focus.json →
+  // avatarFaces) so the page can zoom them all to the same head size.
+  const avatarFaces = (() => {
     try {
-      return readJson(path.join(ROOT, 'data', 'assets', 'card-focus.json')).favorCg ?? {};
+      return readJson(path.join(ROOT, 'data', 'assets', 'card-focus.json')).avatarFaces ?? {};
     } catch {
       return {};
     }
   })();
+  const CARD_AR = 800 / 600;
   function avatarCrop(kind, hero) {
     const assets = hero?.assets;
     if (!assets) return null;
-    if (kind === 'outfit') return assets.subCardSrc ? { src: assets.subCardSrc, ...CARD_FACE } : null;
-    if (kind === 'affinity') {
-      const focus = favorFocus[assets.base];
-      const cg = assets.favorCg;
-      return cg?.src && focus ? { src: cg.src, cx: focus.cx, cy: focus.cy, s: focus.s, ar: cg.h / cg.w } : null;
+    const face = (group) => avatarFaces[group]?.[assets.base] ?? null;
+    if (kind === 'outfit') {
+      const focus = face('tidemarkCard');
+      return assets.subCardSrc && focus ? { src: assets.subCardSrc, ...focus, ar: CARD_AR } : null;
     }
-    return assets.cardSrc ? { src: assets.cardSrc, ...CARD_FACE } : null;
+    if (kind === 'affinity') {
+      const focus = face('favorCg');
+      const cg = assets.favorCg;
+      return cg?.src && focus ? { src: cg.src, ...focus, ar: cg.h / cg.w } : null;
+    }
+    const focus = face('card');
+    return assets.cardSrc && focus ? { src: assets.cardSrc, ...focus, ar: CARD_AR } : null;
   }
   const avatarKinds = { 0: 'default', 11: 'character', 1016: 'outfit', 4: 'affinity', 5: 'item' };
   const avatars = (tableData.HeadIcon || [])

@@ -24,10 +24,10 @@
     if (avatar.kind === 'affinity') return tf(locale, 'cust.memoryName', { hero: heroName(avatar.hero) });
     return heroName(avatar.hero) ?? text(avatar.name) ?? '—';
   }
-  // Scale the art so the face box spans 55% of the circle, centred a little
-  // below the middle so hair and ears stay in frame.
+  // Scale the art so the measured face box spans half the circle, centred a
+  // little below the middle so hair and ears stay in frame.
   function faceStyle(crop: { cx: number; cy: number; s: number; ar: number }): string {
-    const width = 55 / crop.s;
+    const width = 50 / crop.s;
     const height = width * crop.ar;
     return `width:${width}%;height:${height}%;left:${50 - crop.cx * width}%;top:${55 - crop.cy * height}%`;
   }
