@@ -16,6 +16,8 @@
 
 <PageHeader domain="voyage" microLabel={t(locale, 'domain.voyage.micro')} title={pageTitle} description={t(locale, 'abyss.subtitle')} />
 
+<p class="mb-4 inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 px-3 py-1.5 text-sm text-foam-300"><Icon name="lock" size={14} className="text-brass-300" />{t(locale, 'abyss.unlockLevel')}</p>
+
 <h2 class="section-title mb-3">{t(locale, 'abyss.routes')}</h2>
 <div class="grid gap-4 lg:grid-cols-2">
   {#each data.routes as route (route.id)}

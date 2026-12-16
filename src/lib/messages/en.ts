@@ -1044,6 +1044,7 @@ const en: typeof vi = {
   "gcalc.note": "Counts any 5★ from the banner. Exact maths from the game tables' rates (soft and hard pity), not a random simulation.",
   "gcalc.noteUp": "Counts the chosen UP: each 5★ is the UP with a 50% chance, and after a miss the next 5★ is guaranteed UP (per the banner text and tables). Exact maths, not a random simulation. Switching the UP keeps your progress.",
   "characters.damageType": "Damage type",
+  "abyss.unlockLevel": "Unlocks at Navigator level 18.",
 };
 
 export default en;

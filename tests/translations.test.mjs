@@ -19,7 +19,8 @@ test('Crowdin remains the primary direct translation source', () => {
   assert.ok(stats.sourceCounts.crowdin >= 1164, `Crowdin direct keys: ${stats.sourceCounts.crowdin}`);
   assert.ok(stats.crowdinUsableKeys >= 1164, `Crowdin usable keys: ${stats.crowdinUsableKeys}`);
   assert.equal(stats.conflicts, 4);
-  assert.equal(stats.sourceMismatches, 4);
+  // 4 upstream mismatches plus the 13 names renamed to their beta wording (BETA_ZH_NAMES).
+  assert.equal(stats.sourceMismatches, 17);
 });
 
 test('secondary, exact-reuse, and legacy layers are additive, not overwriting Crowdin', () => {

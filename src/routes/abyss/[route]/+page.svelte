@@ -2,6 +2,7 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import DetailBreadcrumb from '#lib/components/DetailBreadcrumb.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import AbyssTower from '#lib/components/AbyssTower.svelte';
@@ -26,6 +27,7 @@
 <PageHeader domain={route.kind === 'permanent' ? 'voyage' : 'modes'} microLabel={text(route.typeLabel) ?? t(locale, 'nav.abyss')} {title} description={text(route.description) ?? ''} />
 
 {#if text(route.detail)}<p class="mb-5 max-w-3xl text-sm leading-6 text-foam-400">{text(route.detail)}</p>{/if}
+<p class="mb-5 inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 px-3 py-1.5 text-sm text-foam-300"><Icon name="lock" size={14} className="text-brass-300" />{t(locale, 'abyss.unlockLevel')}</p>
 
 {#if route.kind === 'permanent'}
   {#if route.tower}
