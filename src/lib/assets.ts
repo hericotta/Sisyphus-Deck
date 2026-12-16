@@ -19,7 +19,7 @@ export function r2Src(value: string | null | undefined): string | null {
   return isR2Url(value) ? value : null;
 }
 
-const CARD_PATH = /^\/cards\/(tm\/)?[A-Za-z0-9_-]+\.webp$/;
+const CARD_PATH = /^\/cards\/(tm\/|avatar\/)?[A-Za-z0-9_-]+\.webp$/;
 
 /** An R2 URL or a repo card crop (/cards/{Base}.webp); anything else is null. */
 export function cardSrc(value: string | null | undefined): string | null {
