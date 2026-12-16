@@ -981,7 +981,7 @@ const en: typeof vi = {
   "cust.unlock.outfit": "Own the outfit \"{outfit}\"",
   "cust.unlock.affinity": "Reach Affinity level {level} with {hero}",
   "cust.affinityNote": "Memory avatars are cropped from each character's Affinity CG. The game tables have no official name yet; the names here follow the \"<Character> Memory\" pattern given in the table notes.",
-  "cust.thumbNote": "Thumbnails are this site's character cards, not the in-game avatar art (not in the asset bucket yet). Avatars that are in the game tables but have no name in the text files are not listed.",
+  "cust.thumbNote": "Thumbnails are face crops of the character card, the Tidemark art (outfits) and the Affinity CG (memories), not the in-game avatar art (not in the asset bucket yet). Avatars that are in the game tables but have no name in the text files are not listed.",
   "cust.backgrounds": "Home backgrounds",
   "cust.backgroundsDesc": "Home-screen scene and music, switched from Change Background.",
   "cust.bg.locked": "Requires unlock",

@@ -3277,6 +3277,29 @@ function main() {
   const heroByBase = new Map(characters.filter((hero) => hero.dataName).map((hero) => [splashBase(hero.dataName), hero]));
   const skinRowById = new Map((tableData.Skin || []).map((row) => [row.ID, row]));
   const heroBrief = (hero) => (hero ? { id: hero.id, name: hero.name, path: hero.path, card: hero.assets?.cardSrc ?? null } : null);
+  // Avatar thumbnails: a face crop of the character card (/cards), of the
+  // character's tidemark card for outfit avatars (each outfit is the
+  // tidemark's look: Skin Comment 「…副卡1」), and of the Affinity CG for memory
+  // avatars. card-thumbs.py places every card face at the same spot.
+  const CARD_FACE = { cx: 0.5, cy: 0.42, s: 0.36, ar: 800 / 600 };
+  const favorFocus = (() => {
+    try {
+      return readJson(path.join(ROOT, 'data', 'assets', 'card-focus.json')).favorCg ?? {};
+    } catch {
+      return {};
+    }
+  })();
+  function avatarCrop(kind, hero) {
+    const assets = hero?.assets;
+    if (!assets) return null;
+    if (kind === 'outfit') return assets.subCardSrc ? { src: assets.subCardSrc, ...CARD_FACE } : null;
+    if (kind === 'affinity') {
+      const focus = favorFocus[assets.base];
+      const cg = assets.favorCg;
+      return cg?.src && focus ? { src: cg.src, cx: focus.cx, cy: focus.cy, s: focus.s, ar: cg.h / cg.w } : null;
+    }
+    return assets.cardSrc ? { src: assets.cardSrc, ...CARD_FACE } : null;
+  }
   const avatarKinds = { 0: 'default', 11: 'character', 1016: 'outfit', 4: 'affinity', 5: 'item' };
   const avatars = (tableData.HeadIcon || [])
     .map((row) => {
@@ -3297,7 +3320,7 @@ function main() {
       if (!name && kind !== 'affinity' && !(kind === 'default' && hero)) return null;
       if (kind === 'outfit' && !skin) return null;
       if (kind === 'item') return null;
-      return { id: row.ID, kind, name, hero: heroBrief(hero), skin, level: kind === 'affinity' ? row.Num ?? null : null };
+      return { id: row.ID, kind, name, hero: heroBrief(hero), skin, level: kind === 'affinity' ? row.Num ?? null : null, crop: avatarCrop(kind, hero) };
     })
     .filter(Boolean);
   const customization = {

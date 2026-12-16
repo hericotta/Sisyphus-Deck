@@ -980,7 +980,7 @@ const vi = {
   "cust.unlock.outfit": "Sở hữu trang phục 「{outfit}」",
   "cust.unlock.affinity": "Độ Thân Thiết với {hero} đạt cấp {level}",
   "cust.affinityNote": "Ảnh hồi ức được cắt từ tranh CG Độ Thân Thiết của nhân vật. Bảng game chưa có tên chính thức; tên ở đây theo mẫu「Hồi Ức + tên nhân vật」trong ghi chú của bảng.",
-  "cust.thumbNote": "Hình thu nhỏ là ảnh thẻ nhân vật của trang này, không phải ảnh đại diện thật trong game (chưa có trên kho ảnh). Ảnh có trong bảng game nhưng chưa có tên trong bản dịch thì không được liệt kê.",
+  "cust.thumbNote": "Hình thu nhỏ được cắt quanh khuôn mặt từ ảnh thẻ nhân vật, art Vết Triều (trang phục) và CG Độ Thân Thiết (hồi ức), không phải ảnh đại diện gốc trong game (chưa có trên kho ảnh). Ảnh có trong bảng game nhưng chưa có tên trong bản dịch thì không được liệt kê.",
   "cust.backgrounds": "Hình nền sảnh chính",
   "cust.backgroundsDesc": "Cảnh nền và nhạc nền của sảnh chính, đổi trong mục Đổi nền.",
   "cust.bg.locked": "Cần mở khóa",
