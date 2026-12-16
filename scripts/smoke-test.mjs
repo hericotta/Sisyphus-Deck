@@ -106,6 +106,7 @@ try {
     '/shops',
     '/player-level',
     '/cabin-live',
+    '/phone',
     '/piece-blocks',
     '/abyss',
     '/abyss/shallow-survey',
