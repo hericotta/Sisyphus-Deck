@@ -479,6 +479,13 @@ function main() {
     'UI.Shop.Tab.Goods': '每日补给'
   };
   for (const [key, value] of Object.entries(BETA_ZH_NAMES)) zhMap.set(key, value);
+  // The beta names the star-upgrade system 重构 (tab, levels, 「用于提升蝎的重构等级」)
+  // where this textmap says 共鸣. Skill, talent and item names that merely use
+  // the word 共鸣 are left alone.
+  const BETA_RECONSTRUCTION_KEYS = ["Enhance.Noitem", "HeroWarehouse.SuccessTitle.Synergy", "HeroWarehouse.SynergyBtn", "HeroWarehouse.SynergyHint", "HeroWarehouse.SynergyLevel", "HeroWarehouse.Tab.Synergy", "Heroino.Star", "UI.HeroTalent.Cond.Star", "UI.HeroTalent.NeedStar", "UI.HeroTalent.NeedStarBtn", "UI.HeroWarehouse.Progress.Synergy", "UI.HeroWarehouse.Synergy.Full", "UI.HeroWarehouse.Synergy.SkillChanged", "MaterialDes.213001", "MaterialDes.213002", "MaterialDes.213003", "MaterialDes.213004", "MaterialDes.213005", "MaterialDes.213006", "MaterialDes.213007", "MaterialDes.214001", "MaterialDes.214002", "MaterialDes.214003", "MaterialDes.214004", "MaterialDes.214005", "MaterialDes.214006", "MaterialDes.214007", "MaterialDes.214008", "MaterialDes.215001", "MaterialDes.215002", "MaterialDes.215003", "MaterialDes.215004", "MaterialDes.215005", "MaterialDes.215006", "MaterialDes.215007", "MaterialDes.215008", "MaterialDes.215009", "MaterialDes.215010", "MaterialDes.215011"];
+  for (const key of BETA_RECONSTRUCTION_KEYS) {
+    if (zhMap.has(key)) zhMap.set(key, String(zhMap.get(key)).replaceAll('共鸣', '重构'));
+  }
   const zhRawKeyCount = zhMap.size;
   const itemRows = readJson(itemFile);
   // The item dump carries the same old names; rename its rows so they still
@@ -486,6 +493,9 @@ function main() {
   for (const row of itemRows) {
     for (const [key, value] of Object.entries(BETA_ZH_NAMES)) {
       if (key.endsWith(`.${row.id}`) && zhObject[key] === row.name) row.name = value;
+    }
+    if (typeof row.description === 'string' && /的共鸣等级。$/.test(row.description)) {
+      row.description = row.description.replace('共鸣等级', '重构等级');
     }
   }
 
@@ -989,6 +999,13 @@ function main() {
       raw: row
     };
   });
+  // Hero-notes descriptions filled from the secondary EN dump still say Resonance.
+  for (const item of items) {
+    const description = item.description;
+    if (description?.zh?.includes('重构等级') && description.en) {
+      description.en = description.en.replace('Resonance level', 'Reconstruction level');
+    }
+  }
 
   console.log('Building characters...');
   const unitById = new Map(unitRows.map((row) => [row.ID, row]));

@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8355,
+  "keyCount": 8361,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -12348,6 +12348,18 @@
         "trail": "[1092]"
       }
     ],
+    "Enhance.Noitem": [
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[2]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[2]"
+      }
+    ],
     "Enum.CareerDamage": [
       {
         "file": "characters",
@@ -14782,12 +14794,12 @@
       {
         "file": "localization",
         "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[3]"
+        "trail": "stats.vi.sourceMismatchSamples[4]"
       },
       {
         "file": "meta",
         "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[3]"
+        "trail": "localization.vi.sourceMismatchSamples[4]"
       },
       {
         "file": "source-items",
@@ -22379,6 +22391,66 @@
         "file": "characters",
         "category": "characters",
         "trail": "[20].damage.name"
+      }
+    ],
+    "HeroWarehouse.SuccessTitle.Synergy": [
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[5]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[5]"
+      }
+    ],
+    "HeroWarehouse.SynergyBtn": [
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[6]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[6]"
+      }
+    ],
+    "HeroWarehouse.SynergyHint": [
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[7]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[7]"
+      }
+    ],
+    "HeroWarehouse.SynergyLevel": [
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[8]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[8]"
+      }
+    ],
+    "HeroWarehouse.Tab.Synergy": [
+      {
+        "file": "localization",
+        "category": "localization",
+        "trail": "stats.vi.sourceMismatchSamples[9]"
+      },
+      {
+        "file": "meta",
+        "category": "meta",
+        "trail": "localization.vi.sourceMismatchSamples[9]"
       }
     ],
     "HobbyStoryDes.400101": [
@@ -31356,16 +31428,6 @@
         "trail": "[127].sourceMatches[0].names"
       },
       {
-        "file": "localization",
-        "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[4]"
-      },
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[4]"
-      },
-      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[60].deduct[0].candidates[1].name"
@@ -31374,6 +31436,16 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[61].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "source-items",
+        "category": "source-items",
+        "trail": "[116].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[3].rewards[0].name"
       }
     ],
     "Material.310012": [
@@ -31381,16 +31453,6 @@
         "file": "items",
         "category": "items",
         "trail": "[128].sourceMatches[0].names"
-      },
-      {
-        "file": "localization",
-        "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[5]"
-      },
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[5]"
       },
       {
         "file": "recipes",
@@ -31426,6 +31488,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[117].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[17].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[24].rewards[0].name"
       }
     ],
     "Material.310013": [
@@ -31433,16 +31505,6 @@
         "file": "items",
         "category": "items",
         "trail": "[129].sourceMatches[0].names"
-      },
-      {
-        "file": "localization",
-        "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[6]"
-      },
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[6]"
       },
       {
         "file": "recipes",
@@ -31512,16 +31574,6 @@
         "trail": "[130].sourceMatches[0].names"
       },
       {
-        "file": "localization",
-        "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[7]"
-      },
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[7]"
-      },
-      {
         "file": "recipes",
         "category": "recipes",
         "trail": "[64].deduct[0].candidates[1].name"
@@ -31530,6 +31582,16 @@
         "file": "recipes",
         "category": "recipes",
         "trail": "[65].rewards[0].candidates[1].name"
+      },
+      {
+        "file": "source-items",
+        "category": "source-items",
+        "trail": "[119].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[3].rewards[1].name"
       }
     ],
     "Material.310022": [
@@ -31537,16 +31599,6 @@
         "file": "items",
         "category": "items",
         "trail": "[131].sourceMatches[0].names"
-      },
-      {
-        "file": "localization",
-        "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[8]"
-      },
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[8]"
       },
       {
         "file": "recipes",
@@ -31582,6 +31634,16 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[120].names"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[17].rewards[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "tasks.novice[24].rewards[1].name"
       }
     ],
     "Material.310023": [
@@ -31589,16 +31651,6 @@
         "file": "items",
         "category": "items",
         "trail": "[132].sourceMatches[0].names"
-      },
-      {
-        "file": "localization",
-        "category": "localization",
-        "trail": "stats.vi.sourceMismatchSamples[9]"
-      },
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "localization.vi.sourceMismatchSamples[9]"
       },
       {
         "file": "recipes",

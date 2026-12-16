@@ -198,3 +198,14 @@ test('shops and achievements match the beta screens', () => {
     }
   }
 });
+
+test('the star-upgrade system uses the beta name 重构 / Tái Cấu Trúc / Reconstruction', () => {
+  const items = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'items.json'), 'utf8'));
+  const notes = items.filter((item) => /^21[345]\d{3}$/.test(String(item.id)) && item.description?.zh);
+  assert.ok(notes.length >= 26);
+  for (const item of notes) {
+    assert.match(item.description.zh, /重构等级/);
+    assert.match(item.description.vi, /Tái Cấu Trúc/);
+    assert.match(item.description.en, /Reconstruction/);
+  }
+});

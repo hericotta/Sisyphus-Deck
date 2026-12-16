@@ -46,7 +46,7 @@ export const ENTITY_PLACEHOLDERS: Record<EntityCategory, PlaceholderConfig> = {
     icon: 'activity',
     accent: 'border-violet-500/40 bg-violet-500/10 text-violet-500',
     glow: 'from-violet-500/20',
-    label: 'Resonance',
+    label: 'Reconstruction',
     placeholderPath: '/placeholders/resonance.svg'
   },
   weapon: {
