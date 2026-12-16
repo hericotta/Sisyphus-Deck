@@ -43,7 +43,7 @@
           {#each expanded[group.id] || query ? group.shown : group.shown.slice(0, LIMIT) as entry (entry.id)}
             {@const title = display(entry.title, locale).text}
             {@const desc = display(entry.description, locale).text}
-            <li class="panel-flat flex min-w-0 gap-3 p-3">
+            <li class="panel-flat ticket flex min-w-0 gap-3 p-3 pl-4">
               <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-brass-500/40 bg-brass-500/10 text-brass-300"><Icon name="trophy" size={16} /></span>
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-medium text-foam-100">{title}</p>

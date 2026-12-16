@@ -243,14 +243,17 @@
       {#if chip.entry}
         <button
           type="button"
-          class="chip cursor-pointer gap-1 transition-colors hover:border-crimson-400/60 {openInfo === chip.id ? 'chip-ember' : ''}"
+          class="tag-pair cursor-pointer transition-opacity hover:opacity-90"
           aria-expanded={openInfo === chip.id}
           aria-controls="hero-class-info"
           title={t(locale, chip.label)}
           onclick={() => (openInfo = openInfo === chip.id ? null : chip.id)}
         >
-          {display(chip.entry.name, locale).text}
-          <Icon name="chevron-down" className="h-3 w-3 transition-transform {openInfo === chip.id ? 'rotate-180' : ''}" />
+          <span>{t(locale, chip.label)}</span>
+          <span class="inline-flex items-center gap-1">
+            {display(chip.entry.name, locale).text}
+            <Icon name="chevron-down" className="h-3 w-3 transition-transform {openInfo === chip.id ? 'rotate-180' : ''}" />
+          </span>
         </button>
       {/if}
     {/each}
