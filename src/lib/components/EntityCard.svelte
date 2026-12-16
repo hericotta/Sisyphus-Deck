@@ -2,6 +2,7 @@
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import type { EntityCategory } from '#lib/entity-display';
   import Icon from './Icon.svelte';
+  import RarityStrip from './RarityStrip.svelte';
   import { cardSrc, cardSrcset as cardSrcsetOf } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
@@ -176,10 +177,8 @@
       {#if subtitle}
         <span class="block truncate text-2xs leading-4 text-foam-500">{subtitle}</span>
       {/if}
-      {#if rarityLevel}
-        <span class="roster-card-stars" aria-label={`${rarityLevel}★`}>{'★'.repeat(rarityLevel)}</span>
-      {/if}
     </span>
+    <RarityStrip levels={rarityLevel} />
   </a>
 {:else}
 <a
@@ -198,26 +197,18 @@
       class="relative h-full w-full object-contain object-center p-2"
       onerror={() => (broken = true)}
     />
-    {#if rarityLevel}
-      <span class="absolute inset-x-0 top-0 z-10 h-0.5" style={`background: var(--color-rarity-${rarityLevel})`}></span>
-      <span class="card-gem" style={`border-color: color-mix(in oklab, var(--color-rarity-${rarityLevel}) 55%, transparent); color: var(--color-rarity-${rarityLevel})`}>
-        {rarityLevel}★
-      </span>
-    {:else if badge}
+    {#if badge}
       <span class="absolute left-2 top-2 chip chip-gold border-hull-950/70 bg-hull-950/85 px-1.5 py-0 text-2xs">
         {badge}
       </span>
     {/if}
   </div>
-  {:else if rarityLevel}
-    <span class="h-0.5 w-full" style={`background: var(--color-rarity-${rarityLevel})`}></span>
   {/if}
 
   <div class="flex min-h-0 flex-1 flex-col {variant === 'compact' ? 'p-2.5' : 'p-3'}">
-    {#if !showImage && (badge || rarityLevel)}
+    {#if !showImage && badge}
       <span class="mb-1 flex gap-1">
-        {#if rarityLevel}<span class="chip px-1.5 py-0 text-2xs" style={`color: var(--color-rarity-${rarityLevel})`}>{rarityLevel}★</span>{/if}
-        {#if badge}<span class="chip chip-gold px-1.5 py-0 text-2xs">{badge}</span>{/if}
+        <span class="chip chip-gold px-1.5 py-0 text-2xs">{badge}</span>
       </span>
     {/if}
     <h3
@@ -238,5 +229,6 @@
       </div>
     {/if}
   </div>
+  <RarityStrip levels={rarityLevel} />
 </a>
 {/if}

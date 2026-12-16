@@ -4,7 +4,7 @@ import test from 'node:test';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
-const { formatBirthday, formatNumber, formatPermilleAsPercent, formatTimestamp, formatTypedValue, rarityLabel } = await import(
+const { formatBirthday, formatNumber, formatPermilleAsPercent, formatTimestamp, formatTypedValue, rarityLabel, rarityLevelsLabel } = await import(
   '../src/lib/format.ts'
 );
 const { activeBreak, breakBonusStats } = await import('../src/lib/ascension.ts');
@@ -145,12 +145,14 @@ test('enum token replacement localizes prose excerpts without touching other tex
   assert.equal(localizeEnumTokens('en', null), '');
 });
 
-test('rarity renders repeated stars without a numeric prefix (global rule)', () => {
-  assert.equal(rarityLabel(1), '★');
-  assert.equal(rarityLabel(3), '★★★');
-  assert.equal(rarityLabel(5), '★★★★★');
-  assert.equal(rarityLabel(6), '★★★★★★');
+test('rarity text is one compact "n★" label, never a row of star glyphs', () => {
+  // Cards show rarity as a coloured strip (RarityStrip); text uses one glyph.
+  assert.equal(rarityLabel(1), '1★');
+  assert.equal(rarityLabel(5), '5★');
+  assert.equal(rarityLabel(6), '6★');
   assert.equal(rarityLabel(null), '—');
+  assert.equal(rarityLevelsLabel([5, 1, 2, 3, 4]), '1–5★');
+  assert.equal(rarityLevelsLabel([3, 5]), '3★ · 5★');
 });
 
 test('ascension bonuses follow the active break milestone without interpolation', () => {

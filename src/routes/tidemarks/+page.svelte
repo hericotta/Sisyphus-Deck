@@ -76,7 +76,6 @@
         variant="roster"
         rarity={card.rareLevel}
         eager={index < 3}
-        badge={rarityLabel(card.rareLevel)}
       />
     {/each}
   </EntityGrid>

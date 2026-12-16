@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, rarityLabel, rarityStyle } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -66,7 +66,7 @@
           {#each phone.gifts as gift (gift.id)}
             <tr class="border-b border-hull-700/40 last:border-0">
               <td class="p-3">{#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-brass-300">{text(gift.name)}</a>{:else}{text(gift.name)}{/if}</td>
-              <td class="p-3 text-right text-brass-300">{gift.rare ? '★'.repeat(gift.rare) : '—'}</td>
+              <td class="p-3 text-right"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare) : '—'}</span></td>
               <td class="p-3 text-right tabular-nums text-foam-200">+{gift.bond}<span class="ml-1 text-xs text-foam-500">/ +{gift.bond * 2}</span></td>
               <td class="p-3">
                 <span class="flex flex-wrap gap-1">

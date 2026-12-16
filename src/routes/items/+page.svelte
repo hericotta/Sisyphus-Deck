@@ -94,7 +94,7 @@
           subtitle={knownType(item.itemType ? String(item.itemType) : null)}
           category="item"
           variant="compact"
-          badge={item.rareLevel ? `${item.rareLevel}★` : ''}
+          rarity={item.rareLevel || null}
         />
       {:else}
         {@const name = displayName(item, locale)}

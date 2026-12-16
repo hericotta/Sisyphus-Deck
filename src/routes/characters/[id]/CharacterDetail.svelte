@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { isTranslationKey, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle, rangeFill } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
@@ -471,7 +472,7 @@
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each character.subcards as card}
           {@const cardName = display(card.name, locale)}
-          <a href={card.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">
+          <a href={card.path} class="panel-flat relative flex items-center gap-3 overflow-hidden p-3 transition-colors hover:border-brass-500/40">
             {#if card.thumbSrc}
               <img src={card.thumbSrc} alt="" width="44" height="44" loading="lazy" decoding="async" class="h-11 w-11 shrink-0 rounded-md border border-hull-600 object-cover object-top" />
             {:else}
@@ -479,9 +480,10 @@
             {/if}
             <div class="min-w-0">
               <p class="truncate text-sm text-foam-100">{cardName.text ?? t(locale, 'tidemarks.title')}</p>
-              <p class="text-2xs text-foam-500">{card.rareLevel ?? '—'}★ · Lv {card.levelRange?.min ?? '—'}–{card.levelRange?.max ?? '—'}</p>
+              <p class="text-2xs text-foam-500">Lv {card.levelRange?.min ?? '—'}–{card.levelRange?.max ?? '—'}</p>
             </div>
             <Icon name="arrow-right" size={13} className="ml-auto text-foam-500" />
+            <RarityStrip levels={card.rareLevel} thin />
           </a>
         {/each}
       </div>
