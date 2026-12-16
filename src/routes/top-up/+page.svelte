@@ -19,7 +19,7 @@
 
 <svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} {title} description={t(locale, 'tu.subtitle')} />
+<PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} {title} description={t(locale, 'tu.subtitle')} />
 
 <div class="space-y-6">
   <section>

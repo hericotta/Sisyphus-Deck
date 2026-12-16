@@ -14,7 +14,7 @@
 
 <svelte:head><title>{pageTitle} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={pageTitle} description={t(locale, 'abyss.subtitle')} />
+<PageHeader domain="voyage" microLabel={t(locale, 'domain.voyage.micro')} title={pageTitle} description={t(locale, 'abyss.subtitle')} />
 
 <h2 class="section-title mb-3">{t(locale, 'abyss.routes')}</h2>
 <div class="grid gap-4 lg:grid-cols-2">

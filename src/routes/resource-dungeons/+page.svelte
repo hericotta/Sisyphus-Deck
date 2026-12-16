@@ -15,7 +15,7 @@
 
 <svelte:head><title>{t(locale, 'nav.resDungeons')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={t(locale, 'nav.resDungeons')} description={t(locale, 'res.subtitle')} />
+<PageHeader domain="voyage" microLabel={t(locale, 'domain.voyage.micro')} title={t(locale, 'nav.resDungeons')} description={t(locale, 'res.subtitle')} />
 
 <p class="panel mb-4 flex items-start gap-2 border-brass-500/40 p-3 text-xs leading-5 text-foam-300">
   <Icon name="alert" size={14} className="mt-0.5 shrink-0 text-brass-300" />{t(locale, 'res.placeholderNote')}

@@ -1,11 +1,19 @@
 import type { TranslationKey } from './i18n';
 
-export type DomainId = 'bridge' | 'crew' | 'voyage' | 'modes' | 'comms' | 'cargo' | 'systems' | 'codex';
+export type DomainId = 'bridge' | 'crew' | 'recruit' | 'voyage' | 'modes' | 'comms' | 'cargo' | 'systems' | 'codex';
 
+/**
+ * A navigation node. Domains hold up to two levels of nodes, so the sidebar
+ * has three levels at most: domain → node → child node.
+ *  - With `href`: a page link; its `children` (optional) are sub-pages shown
+ *    indented under it.
+ *  - Without `href`: a heading that only groups its `children`.
+ */
 export type DomainLink = {
-  href: string;
+  href?: string;
   labelKey: TranslationKey;
   icon: string;
+  children?: DomainLink[];
 };
 
 export type Domain = {
@@ -30,9 +38,27 @@ export const domains: Domain[] = [
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
       { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'layers' },
-      { href: '/equipment', labelKey: 'nav.equipment', icon: 'sword' },
-      // Recruitment is where characters and Tidemarks are obtained.
-      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' }
+      {
+        href: '/equipment',
+        labelKey: 'nav.equipment',
+        icon: 'sword',
+        children: [{ href: '/equipment/system', labelKey: 'equipment.systemTitle', icon: 'gauge' }]
+      }
+    ]
+  },
+  {
+    // Recruitment and the currencies that pay for it: banners, how much free
+    // currency the game hands out, and paid top-up packs.
+    id: 'recruit',
+    href: '/gacha',
+    icon: 'star',
+    labelKey: 'nav.recruit',
+    microKey: 'domain.recruit.micro',
+    tone: 'crimson',
+    links: [
+      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' },
+      { href: '/resource-totals', labelKey: 'nav.resourceTotals', icon: 'sparkles' },
+      { href: '/top-up', labelKey: 'nav.topUp', icon: 'gift' }
     ]
   },
   {
@@ -44,25 +70,44 @@ export const domains: Domain[] = [
     tone: 'tide',
     links: [
       { href: '/stages', labelKey: 'nav.stages', icon: 'map' },
+      { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
+      {
+        // Only the permanent route lives here; the seasonal (limited-time)
+        // route is listed under events.
+        href: '/abyss',
+        labelKey: 'nav.abyss',
+        icon: 'skull',
+        children: [{ href: '/abyss/shallow-survey', labelKey: 'nav.abyssPermanent', icon: 'layers' }]
+      },
       { href: '/enemies', labelKey: 'nav.enemies', icon: 'skull' }
     ]
   },
   {
-    // Game modes. A new mode page only needs a link here. The group has no
-    // overview page of its own: its entry point is the first mode.
+    // In-game events ("活动"). The game labels each one either permanent
+    // ("活动时间：常驻") or limited-time; a new event page only needs a link in
+    // the right heading. The group has no overview page of its own.
     id: 'modes',
-    href: '/abyss',
+    href: '/expedition',
     icon: 'layers',
     labelKey: 'nav.modes',
     microKey: 'domain.modes.micro',
     tone: 'tide',
     links: [
-      { href: '/abyss', labelKey: 'nav.abyss', icon: 'skull' },
-      { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
-      { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },
-      { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
-      { href: '/laimont-kitchen', labelKey: 'nav.laimontKitchen', icon: 'flask' },
-      { href: '/piece-blocks', labelKey: 'nav.blockGame', icon: 'layers' }
+      {
+        labelKey: 'nav.eventsPermanent',
+        icon: 'clock',
+        children: [
+          { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },
+          { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
+          { href: '/laimont-kitchen', labelKey: 'nav.laimontKitchen', icon: 'flask' },
+          { href: '/piece-blocks', labelKey: 'nav.blockGame', icon: 'layers' }
+        ]
+      },
+      {
+        labelKey: 'nav.eventsLimited',
+        icon: 'clock',
+        children: [{ href: '/abyss/perilous-rift', labelKey: 'nav.abyssLimited', icon: 'skull' }]
+      }
     ]
   },
   {
@@ -74,8 +119,7 @@ export const domains: Domain[] = [
     tone: 'brass',
     links: [
       { href: '/story', labelKey: 'nav.story', icon: 'scroll' },
-      { href: '/life', labelKey: 'nav.life', icon: 'home' },
-      { href: '/guide', labelKey: 'nav.guide', icon: 'info' }
+      { href: '/life', labelKey: 'nav.life', icon: 'home' }
     ]
   },
   {
@@ -101,8 +145,7 @@ export const domains: Domain[] = [
     links: [
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
-      { href: '/resource-totals', labelKey: 'nav.resourceTotals', icon: 'sparkles' },
-      { href: '/top-up', labelKey: 'nav.topUp', icon: 'gift' }
+      { href: '/guide', labelKey: 'nav.guide', icon: 'info' }
     ]
   },
   // Search is reached from the top bar; this entry only gives /search its
@@ -118,6 +161,19 @@ export const domains: Domain[] = [
   }
 ];
 
+/** Every page link of a domain, at any depth (headings are skipped). */
+export function domainPageLinks(domain: Domain): (DomainLink & { href: string })[] {
+  const out: (DomainLink & { href: string })[] = [];
+  const walk = (links: DomainLink[]) => {
+    for (const link of links) {
+      if (link.href) out.push(link as DomainLink & { href: string });
+      if (link.children) walk(link.children);
+    }
+  };
+  walk(domain.links);
+  return out;
+}
+
 /** Domains listed in the sidebar and on the home page. */
 export const navDomains = domains.filter((domain) => domain.id !== 'codex');
 
@@ -130,7 +186,7 @@ function matches(pathname: string, href: string): boolean {
 export function activeDomain(pathname: string): DomainId {
   let best: { id: DomainId; length: number } | null = null;
   for (const domain of domains) {
-    for (const href of [domain.href, ...domain.links.map((link) => link.href)]) {
+    for (const href of [domain.href, ...domainPageLinks(domain).map((link) => link.href)]) {
       if (!matches(pathname, href)) continue;
       if (!best || href.length > best.length) best = { id: domain.id, length: href.length };
     }
@@ -139,10 +195,10 @@ export function activeDomain(pathname: string): DomainId {
 }
 
 /** Longest matching child link of the active domain, if any. */
-export function activeDomainLink(pathname: string): DomainLink | null {
-  let best: { link: DomainLink; length: number } | null = null;
+export function activeDomainLink(pathname: string): (DomainLink & { href: string }) | null {
+  let best: { link: DomainLink & { href: string }; length: number } | null = null;
   for (const domain of domains) {
-    for (const link of domain.links) {
+    for (const link of domainPageLinks(domain)) {
       if (!matches(pathname, link.href)) continue;
       if (!best || link.href.length > best.length) best = { link, length: link.href.length };
     }

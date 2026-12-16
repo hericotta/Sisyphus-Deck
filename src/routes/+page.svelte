@@ -7,11 +7,12 @@
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-  const menuIds = ['crew', 'voyage', 'modes', 'comms', 'cargo', 'systems'];
+  const menuIds = ['crew', 'recruit', 'voyage', 'modes', 'cargo', 'comms', 'systems'];
   let menuDomains = $derived(navDomains.filter((domain) => menuIds.includes(domain.id)));
 
   const menuTitle: Record<string, TranslationKey> = {
     crew: 'home.menu.crew',
+    recruit: 'home.menu.recruit',
     voyage: 'home.menu.voyage',
     modes: 'home.menu.modes',
     systems: 'home.menu.systems',
@@ -21,6 +22,7 @@
 
   const menuDesc: Record<string, TranslationKey> = {
     crew: 'home.menu.crew.desc',
+    recruit: 'home.menu.recruit.desc',
     voyage: 'home.menu.voyage.desc',
     modes: 'home.menu.modes.desc',
     systems: 'home.menu.systems.desc',
