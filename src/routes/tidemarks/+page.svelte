@@ -63,7 +63,7 @@
 
 {#if data.items.length}
   <EntityGrid columns="roster" density="compact">
-    {#each data.items as card (card.id)}
+    {#each data.items as card, index (card.id)}
       {@const name = display(card.name, locale)}
       {@const description = display(card.description, locale)}
       <EntityCard
@@ -75,6 +75,7 @@
         category="tidemark"
         variant="roster"
         rarity={card.rareLevel}
+        eager={index < 3}
         badge={rarityLabel(card.rareLevel)}
       />
     {/each}

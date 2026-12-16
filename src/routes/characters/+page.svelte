@@ -97,7 +97,7 @@
 
 {#if data.items.length}
   <EntityGrid columns="roster" density="compact">
-    {#each data.items as character (character.id)}
+    {#each data.items as character, index (character.id)}
       {@const name = displayName(character, locale)}
       {@const description = display(character.description, locale)}
       <EntityCard
@@ -110,6 +110,7 @@
         category="character"
         variant="roster"
         rarity={character.rareLevel}
+        eager={index < 3}
         role={character.role ? { key: character.role.key, label: `${t(locale, 'characters.role')}: ${display(character.role.name, locale).text ?? character.role.key}` } : null}
         formation={character.formation ? { key: character.formation.key, label: `${t(locale, 'characters.position')}: ${display(character.formation.name, locale).text ?? character.formation.key}` } : null}
       />

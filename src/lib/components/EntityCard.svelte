@@ -2,7 +2,7 @@
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import type { EntityCategory } from '#lib/entity-display';
   import Icon from './Icon.svelte';
-  import { cardSrc } from '#lib/assets';
+  import { cardSrc, cardSrcset as cardSrcsetOf } from '#lib/assets';
 
   type MetaItem = { label: string; tone?: 'default' | 'ember' | 'gold' | 'jade' | 'missing' };
   /** Face centre (fx, fy) and waist line (wy) of the source art, in source pixels (scripts/assets/card-thumbs.py). */
@@ -22,7 +22,8 @@
     rarity = null,
     imageFrame = null,
     role = null,
-    formation = null
+    formation = null,
+    eager = false
   }: {
     href: string;
     title: string;
@@ -39,6 +40,8 @@
     /** Roster corner badges: combat role (top right) and formation row (bottom right). */
     role?: { key: string; label: string } | null;
     formation?: { key: string; label: string } | null;
+    /** Above-the-fold tile: load at once and at high priority (LCP candidate). */
+    eager?: boolean;
   } = $props();
 
   const roleIcon: Record<string, string> = { attack: 'sword', defense: 'shield', support: 'heart' };
@@ -93,6 +96,10 @@
   let showImage = $derived(Boolean(resolvedSrc));
   // Card WebPs (scripts/assets/card-thumbs.py) put the face box at 36% of the width, 42% down.
   let isCardCrop = $derived(category === 'character' && /\/cards\//.test(resolvedSrc ?? ''));
+  // 300w copies of the 600w card WebPs (scripts/assets/card-sizes.py) for responsive tiles.
+  let cardSrcset = $derived(cardSrcsetOf(resolvedSrc));
+  // Roster grid: 3 columns on phones up to 8 on 2xl screens; the bust tile is ~6% wider.
+  const ROSTER_SIZES = '(min-width: 1536px) 13vw, (min-width: 1280px) 15vw, (min-width: 768px) 19vw, (min-width: 640px) 24vw, 34vw';
   let rarityLevel = $derived(rarity !== null && rarity !== undefined ? Math.min(Math.max(Number(rarity) || 1, 1), 6) : null);
   let mediaAspect = $derived(
     variant === 'portrait' ? 'aspect-[3/4]' : variant === 'compact' ? 'aspect-[4/3]' : 'aspect-square'
@@ -131,10 +138,13 @@
         {:else}
           <img
             src={resolvedSrc ?? ''}
+            srcset={cardSrcset}
+            sizes={cardSrcset ? ROSTER_SIZES : undefined}
             alt={imageAlt || title}
             width={480}
             height={640}
-            loading="lazy"
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : undefined}
             decoding="async"
             class={isCardCrop ? 'roster-card-art roster-card-bust' : 'h-full w-full object-cover object-top'}
             onerror={() => (broken = true)}

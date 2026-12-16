@@ -87,10 +87,11 @@
     class="flex h-9 items-center gap-1.5 rounded-md border border-ink-700 bg-ink-900 px-2.5 text-[11px] font-medium text-ink-200 transition hover:border-ink-600 hover:text-ink-100"
     aria-haspopup="listbox"
     aria-expanded={open}
-    aria-label={t(locale, 'language.select')}
     onclick={() => (open = !open)}
     onkeydown={onTriggerKeydown}
   >
+    <!-- Name from content (WCAG 2.5.3): the hidden prefix plus the visible label. -->
+    <span class="sr-only">{t(locale, 'language.select')}:</span>
     <Icon name="globe" size={13} />
     <span class="hidden max-w-28 truncate sm:inline">{current?.label ?? locale}</span>
     <span class="sm:hidden">{current?.short ?? locale.toUpperCase()}</span>
@@ -100,7 +101,7 @@
 
   {#if open}
     <div
-      class="absolute right-0 top-full z-40 mt-1 max-h-[min(70vh,26rem)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-md border border-ink-700 bg-ink-900 py-1 shadow-(--shadow-nav)"
+      class="pop-in absolute right-0 top-full z-40 mt-1 max-h-[min(70vh,26rem)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto overscroll-contain rounded-md border border-ink-700 bg-ink-900 py-1 shadow-(--shadow-nav)"
       role="listbox"
       tabindex="-1"
       aria-label={t(locale, 'language.select')}

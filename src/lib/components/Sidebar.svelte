@@ -124,7 +124,7 @@
     : 'invisible -translate-x-full transition-[width,transform,visibility]'} {collapsed ? 'lg:w-[var(--rail-collapsed)]' : 'lg:w-[var(--rail-width)]'}"
 >
   <div class="flex h-[var(--topbar-height)] items-center gap-3 border-b border-hull-600/50 px-4 sm:h-[var(--topbar-height-lg)]">
-    <a href="/" class="flex min-w-0 items-center gap-3" aria-label={t(locale, 'home.title')}>
+    <a href="/" class="flex min-w-0 items-center gap-3" aria-label="{t(locale, 'site.title')} {t(locale, 'site.subtitle')}">
       <span class="grid h-9 w-9 shrink-0 place-items-center text-foam-100">
         <SiteMark size={34} />
       </span>

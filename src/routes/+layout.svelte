@@ -4,6 +4,7 @@
   import type { Snippet } from 'svelte';
   import type { LayoutData } from './$types';
   import { page } from '$app/state';
+  import { onNavigate } from '$app/navigation';
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
   import { t } from '#lib/i18n';
@@ -35,6 +36,21 @@
       desktop.removeEventListener('change', onDesktop);
       window.removeEventListener('keydown', onKeydown);
     };
+  });
+
+  // View Transitions API: cross-fade the page body between routes; the rail and
+  // topbar keep their own view-transition-name, so they stay put. Filter/sort
+  // changes on the same route update in place without a transition.
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
   });
 
   function toggleSidebar() {
@@ -93,7 +109,7 @@
     <main
       id="main-content"
       tabindex="-1"
-      class="mx-auto w-full min-w-0 max-w-[var(--content-max)] flex-1 px-[var(--page-x)] py-5 outline-none"
+      class="vt-page mx-auto w-full min-w-0 max-w-[var(--content-max)] flex-1 px-[var(--page-x)] py-5 outline-none"
     >
       {@render children()}
     </main>

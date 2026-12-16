@@ -1044,6 +1044,7 @@ const vi = {
   "gcalc.noteUp": "Đếm bản UP đã chọn: mỗi lần ra 5★ có 50% là UP, trượt thì 5★ kế tiếp chắc chắn là UP (theo mô tả kênh và bảng game). Tính chính xác, không mô phỏng ngẫu nhiên. Đổi nhân vật UP không làm mất tiến độ.",
   "characters.damageType": "Loại sát thương",
   "abyss.unlockLevel": "Mở khóa khi Người Dẫn Lối đạt cấp 18.",
+  "home.searchLabel": "Tìm nhanh từ trang chủ",
 };
 
 export default vi;
