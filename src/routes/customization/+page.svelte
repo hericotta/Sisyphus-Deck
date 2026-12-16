@@ -32,7 +32,7 @@
   }
 </script>
 
-<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} {title} description={t(locale, 'cust.subtitle')} />
 

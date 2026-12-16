@@ -19,7 +19,7 @@
   ]);
 </script>
 
-<svelte:head><title>{t(locale, 'recipes.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'recipes.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 {#snippet tabs()}
   <a href="/recipes" class="tab-link" aria-current={!composeTab ? 'page' : undefined}>{t(locale, 'recipes.tab.recipes')}</a>

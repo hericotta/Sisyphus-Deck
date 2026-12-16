@@ -29,7 +29,7 @@
   const lines = (value: any) => (text(value) ?? '').split(/\n|\\n/).map((line) => line.replace(/^·\s*/, '').trim()).filter(Boolean);
 </script>
 
-<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} {title} description={t(locale, 'expedition.subtitle')} />
 

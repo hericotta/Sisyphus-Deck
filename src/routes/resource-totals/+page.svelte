@@ -46,7 +46,7 @@
   let title = $derived(t(locale, 'nav.resourceTotals'));
 </script>
 
-<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} {title} description={t(locale, 'rt.subtitle')} />
 

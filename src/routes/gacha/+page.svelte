@@ -37,7 +37,7 @@
   });
 </script>
 
-<svelte:head><title>{t(locale, 'gacha.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'gacha.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 

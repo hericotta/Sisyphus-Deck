@@ -12,7 +12,7 @@
   let locale: Locale = $derived(data.locale);
 </script>
 
-<svelte:head><title>{t(locale, 'enemies.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'enemies.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader
   domain="voyage"

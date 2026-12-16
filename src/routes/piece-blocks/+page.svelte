@@ -12,7 +12,7 @@
   let title = $derived(text(game.name) ?? t(locale, 'nav.blockGame'));
 </script>
 
-<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} {title} description={t(locale, 'bg.subtitle')} />
 

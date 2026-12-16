@@ -16,7 +16,7 @@
   let locale: Locale = $derived(data.locale);
 </script>
 
-<svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 {#snippet tabs()}<EquipmentTabs {locale} current="sets" />{/snippet}
 <PageHeader

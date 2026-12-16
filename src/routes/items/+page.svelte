@@ -18,7 +18,7 @@
   }
 </script>
 
-<svelte:head><title>{t(locale, 'items.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'items.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 {#snippet tabs()}
   <a href="/items" class="tab-link" aria-current={!sourceTab ? 'page' : undefined}>{t(locale, 'items.tab.itemdb')}</a>

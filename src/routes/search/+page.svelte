@@ -13,7 +13,7 @@
 
 </script>
 
-<svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader
   domain="codex"

@@ -20,7 +20,7 @@
   const BOND_WAYS = ['chat', 'gift', 'letter', 'date', 'theater', 'touch'] as const;
 </script>
 
-<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="comms" microLabel={t(locale, 'domain.comms.micro')} {title} description={t(locale, 'phone.subtitle')} />
 

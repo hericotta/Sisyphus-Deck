@@ -58,7 +58,7 @@
   let onWatch = $derived(live.nightWatch?.heroes?.includes(heroId) ?? false);
 </script>
 
-<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="comms" microLabel={t(locale, 'domain.comms.micro')} {title} description={t(locale, 'cl.subtitle')} />
 

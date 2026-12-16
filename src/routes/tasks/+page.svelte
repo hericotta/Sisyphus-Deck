@@ -36,7 +36,7 @@
   let navItems = $derived(kinds.map((kind) => ({ id: `tasks-${kind.id}`, label: t(locale, kind.label), count: filtered[kind.id].length })));
 </script>
 
-<svelte:head><title>{t(locale, 'tasks.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'tasks.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'tasks.title')} description={t(locale, 'tasks.subtitle')} />
 

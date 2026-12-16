@@ -55,7 +55,7 @@
   ]);
 </script>
 
-<svelte:head><title>{t(locale, 'equipment.systemTitle')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'equipment.systemTitle')} · {t(locale, 'site.title')}</title></svelte:head>
 
 {#snippet tabs()}<EquipmentTabs {locale} current="system" />{/snippet}
 <PageHeader domain="crew" microLabel={t(locale, 'domain.crew.micro')} title={t(locale, 'equipment.systemTitle')} description={t(locale, 'equipment.systemDesc')} {tabs} />

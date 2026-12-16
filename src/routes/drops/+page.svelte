@@ -19,7 +19,7 @@
   ]);
 </script>
 
-<svelte:head><title>{t(locale, 'drops.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'drops.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader
   domain="cargo"

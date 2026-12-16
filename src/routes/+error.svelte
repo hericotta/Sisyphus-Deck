@@ -6,7 +6,7 @@
   let locale = $derived((page.data.locale ?? 'en') as Locale);
 </script>
 
-<svelte:head><title>{page.status === 404 ? t(locale, 'error.notFound') : `Error ${page.status}`} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{page.status === 404 ? t(locale, 'error.notFound') : `Error ${page.status}`} · {t(locale, 'site.title')}</title></svelte:head>
 
 <div class="mx-auto flex max-w-2xl flex-col items-center px-4 py-16 text-center">
   <div class="relative w-full overflow-hidden rounded-md border border-hull-600/60 bg-hull-850/60 px-5 py-10">

@@ -44,7 +44,7 @@
   const fmt = (field: string, value: number) => formatAttributeField(field, value, locale).value;
 </script>
 
-<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="crew" microLabel={t(locale, 'domain.crew.micro')} {title} description={t(locale, 'cmp.subtitle')} />
 
