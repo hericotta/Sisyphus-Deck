@@ -7,32 +7,67 @@
   import { rarityLevels, suitEffects, suitName } from '#lib/equipment-display';
   import DetailBreadcrumb from '#lib/components/DetailBreadcrumb.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
-  import RarityStars from '#lib/components/RarityStars.svelte';
+  import RarityStrip from '#lib/components/RarityStrip.svelte';
+  import { page } from '$app/state';
   import Icon from '#lib/components/Icon.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let setPieces: any[] = $derived(data.setPieces ?? []);
-  let selectedId = $state<string | number | null>(null);
-  let selected = $derived(setPieces.find((piece) => piece.id === selectedId) ?? data.equipment);
-  let name = $derived(displayName(selected, locale));
   let suit = $derived(data.suit);
   let setName = $derived(suitName(suit, locale, t(locale, 'equipment.suit')));
   let setLevels = $derived(rarityLevels(setPieces));
   let effects = $derived(suitEffects(suit, locale));
-  // Each piece exists once per quality tier: the tier picker narrows the six slots.
-  let tierPieces = $derived(setPieces.filter((piece) => piece.star === selected.star));
-  let tiers = $derived([...setLevels].sort((a, b) => b - a));
 
+  // Piece filters: position and rarity. The list page passes its own filters
+  // in the query (?position=&rare=); a value the set lacks falls back to "all".
+  let positions = $derived([...new Set(setPieces.map((piece) => piece.position).filter((v) => v != null))].sort((a, b) => a - b));
+  let rarities = $derived([...setLevels].map(Number).sort((a, b) => b - a));
+  const queryValue = (key: string, allowed: number[]) => {
+    const value = Number(page.url.searchParams.get(key));
+    return allowed.includes(value) ? String(value) : '';
+  };
+  // Writable deriveds: a click overrides them; opening another set resets them.
+  let positionFilter = $derived(queryValue('position', positions));
+  let rareFilter = $derived(queryValue('rare', rarities));
+  let selectedId = $derived<string | number | null>(data.equipment?.id ?? null);
+  let visiblePieces = $derived(
+    setPieces
+      .filter((piece) => (!positionFilter || String(piece.position) === positionFilter) && (!rareFilter || String(piece.star) === rareFilter))
+      .sort((a, b) => (a.position ?? 0) - (b.position ?? 0) || (b.star ?? 0) - (a.star ?? 0))
+  );
+  // The detail panel shows a listed piece; with nothing listed it keeps the last one.
+  let selected = $derived.by(() => {
+    const base = setPieces.find((piece) => piece.id === selectedId) ?? data.equipment;
+    if (!visiblePieces.length || visiblePieces.some((piece) => piece.id === base.id)) return base;
+    return visiblePieces[0];
+  });
+
+  function syncUrl(piece: any) {
+    // Keep the URL shareable without a full navigation.
+    if (typeof history === 'undefined') return;
+    const query = new URLSearchParams();
+    if (positionFilter) query.set('position', positionFilter);
+    if (rareFilter) query.set('rare', rareFilter);
+    const qs = query.toString();
+    history.replaceState(history.state, '', qs ? `${piece.path}?${qs}` : piece.path);
+  }
   function select(piece: any) {
     selectedId = piece.id;
-    // Keep the URL shareable without a full navigation.
-    if (typeof history !== 'undefined') history.replaceState(null, '', piece.path);
+    syncUrl(piece);
   }
-  function selectTier(star: number) {
-    const next = setPieces.find((piece) => piece.star === star && piece.position === selected.position) ?? setPieces.find((piece) => piece.star === star);
-    if (next) select(next);
+  /** After a filter change stay on the same piece, else the same position, else the first listed. */
+  function setFilter(kind: 'position' | 'rare', value: string) {
+    const previous = selected;
+    if (kind === 'position') positionFilter = value;
+    else rareFilter = value;
+    const next =
+      visiblePieces.find((piece) => piece.id === previous.id) ??
+      visiblePieces.find((piece) => piece.position === previous.position) ??
+      visiblePieces[0];
+    select(next ?? previous);
   }
+  let name = $derived(displayName(selected, locale));
   const stat = (type: number, value: number) => formatAttributeType(type, Math.round(value), locale);
 </script>
 
@@ -80,50 +115,64 @@
   </section>
 
   <section class="mt-5">
-    <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
       <h2 class="section-title">{t(locale, 'equipment.parts')}</h2>
-      {#if tiers.length > 1}
-        <div class="flex flex-wrap gap-1" role="tablist" aria-label={t(locale, 'equipment.quality')}>
-          {#each tiers as star (star)}
-            <button
-              type="button"
-              role="tab"
-              aria-selected={star === selected.star}
-              data-equip-tier={star}
-              class="rounded-md border px-2.5 py-1 text-xs transition {star === selected.star ? 'border-crimson-400/70 bg-crimson-500/10' : 'border-hull-600/70 hover:border-hull-400'}"
-              onclick={() => selectTier(star)}
-            ><span class="chip-rarity-text" style={rarityStyle(star)}>{rarityLabel(star)}</span></button>
-          {/each}
-        </div>
-      {/if}
+      <span class="text-2xs tabular-nums text-foam-500">{visiblePieces.length}/{setPieces.length}</span>
     </div>
-    <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')}>
-      {#each tierPieces as piece (piece.id)}
-        {@const pieceName = displayName(piece, locale)}
-        <button
-          type="button"
-          role="option"
-          aria-selected={piece.id === selected.id}
-          data-equip-part={piece.id}
-          class="flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg border p-2 text-left transition {piece.id === selected.id
-            ? 'border-crimson-400/70 bg-crimson-500/10'
-            : 'border-hull-600/70 bg-hull-900/40 hover:border-hull-400'}"
-          onclick={() => select(piece)}
-        >
-          <EntityPlaceholder category="equipment" compact className="h-7 w-7 shrink-0" />
-          <span class="min-w-0 flex-1">
-            <span class="block text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
-            <span class="mt-0.5 block truncate text-xs text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
-          </span>
-        </button>
-      {/each}
-    </div>
+    {#if setPieces.length > 1}
+      <div class="mb-3 space-y-2" data-equip-filters>
+        <fieldset class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <legend class="float-left mr-1 w-20 shrink-0 pt-1 text-2xs font-semibold uppercase tracking-wide text-foam-400">{t(locale, 'equipment.position')}</legend>
+          <div class="chip-row">
+            <label class="chip-option"><input type="radio" name="equip-position" value="" checked={positionFilter === ''} onchange={() => setFilter('position', '')} /><span>{t(locale, 'common.all')}</span></label>
+            {#each positions as position (position)}
+              <label class="chip-option"><input type="radio" name="equip-position" value={String(position)} checked={positionFilter === String(position)} onchange={() => setFilter('position', String(position))} /><span>{equipmentPositionLabel(locale, position)}</span></label>
+            {/each}
+          </div>
+        </fieldset>
+        <fieldset class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <legend class="float-left mr-1 w-20 shrink-0 pt-1 text-2xs font-semibold uppercase tracking-wide text-foam-400">{t(locale, 'equipment.rare')}</legend>
+          <div class="chip-row">
+            <label class="chip-option"><input type="radio" name="equip-rare" value="" checked={rareFilter === ''} onchange={() => setFilter('rare', '')} /><span>{t(locale, 'common.all')}</span></label>
+            {#each rarities as star (star)}
+              <label class="chip-option"><input type="radio" name="equip-rare" value={String(star)} checked={rareFilter === String(star)} onchange={() => setFilter('rare', String(star))} /><span class="chip-rarity-text" style={rarityStyle(star)}>{rarityLabel(star)}</span></label>
+            {/each}
+          </div>
+        </fieldset>
+      </div>
+    {/if}
+    {#if visiblePieces.length}
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')}>
+        {#each visiblePieces as piece (piece.id)}
+          {@const pieceName = displayName(piece, locale)}
+          <button
+            type="button"
+            role="option"
+            aria-selected={piece.id === selected.id}
+            data-equip-part={piece.id}
+            class="relative flex min-h-11 w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg border p-2 pb-2.5 text-left transition {piece.id === selected.id
+              ? 'border-crimson-400/70 bg-crimson-500/10'
+              : 'border-hull-600/70 bg-hull-900/40 hover:border-hull-400'}"
+            onclick={() => select(piece)}
+          >
+            <EntityPlaceholder category="equipment" compact className="h-7 w-7 shrink-0" />
+            <span class="min-w-0 flex-1">
+              <span class="block text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
+              <span class="mt-0.5 block truncate text-xs text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
+            </span>
+            <RarityStrip levels={piece.star} thin />
+          </button>
+        {/each}
+      </div>
+    {:else}
+      <p class="text-xs text-foam-500">{t(locale, 'common.noMatch')}</p>
+    {/if}
 
     <div class="mt-3 grid gap-4 rounded-lg border border-hull-600/70 bg-hull-900/40 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" data-equip-selected>
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <h3 class="min-w-0 break-words text-sm font-medium text-foam-100">{name.text ?? t(locale, 'equipment.title')}</h3>
-          <RarityStars levels={[selected.star]} />
+          <span class="chip chip-rarity" style={rarityStyle(selected.star)}>{rarityLabel(selected.star)}</span>
         </div>
         <div class="mt-2 flex flex-wrap gap-1.5">
           <span class="chip">{t(locale, 'equipment.position')}: {equipmentPositionLabel(locale, selected.position)}</span>

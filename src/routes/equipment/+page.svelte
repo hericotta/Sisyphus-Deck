@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
+  import { display, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
   import { equipmentPositionLabel } from '#lib/enum-display';
   import { suitEffects } from '#lib/equipment-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -14,6 +14,15 @@
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
+
+  /** Set page link carrying the list's position / rarity filters into its piece filters. */
+  function setHref(set: any): string {
+    const query = new URLSearchParams();
+    if (data.filters.position) query.set('position', data.filters.position);
+    if (data.filters.rare) query.set('rare', data.filters.rare);
+    const qs = query.toString();
+    return qs ? `${set.path}?${qs}` : set.path;
+  }
 </script>
 
 <svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -75,11 +84,11 @@
           <EntityPlaceholder category="equipment" compact className="h-12 w-12 shrink-0" />
           <div class="min-w-0 flex-1">
             <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-semibold text-foam-100">
-              <span class="min-w-0 break-words">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</span>
+              <a href={setHref(set)} class="min-w-0 break-words hover:text-crimson-300">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</a>
             </h2>
             <p class="mt-0.5 text-[11px] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
-          <a href={set.path} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
+          <a href={setHref(set)} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
         </div>
 
         {#if effects.length}
@@ -97,21 +106,6 @@
           <p class="mt-3 text-[11px] text-foam-500">{t(locale, 'common.noData')}</p>
         {/if}
 
-        <div class="mt-3 flex flex-wrap gap-1.5">
-          {#each set.pieces as piece}
-            {@const pieceName = displayName(piece, locale)}
-            <a
-              href={piece.path}
-              data-equip-piece
-              class="chip relative inline-flex items-center gap-1.5 overflow-hidden hover:border-brass-500/50 hover:text-foam-100"
-              title={`${pieceName.text ?? ''} · ${equipmentPositionLabel(locale, piece.position)}`}
-            >
-              <span class="text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
-              <span class="max-w-40 truncate">{pieceName.text ?? t(locale, 'equipment.title')}</span>
-              <RarityStrip levels={piece.star} thin />
-            </a>
-          {/each}
-        </div>
         <RarityStrip levels={set.rarityLevels} />
       </article>
     {/each}
