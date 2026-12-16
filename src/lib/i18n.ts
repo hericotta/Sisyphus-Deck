@@ -1035,6 +1035,20 @@ const vi = {
   "cmp.empty": "Chọn ít nhất một nhân vật để xem chỉ số.",
   "cmp.breaks": "Mốc Đột Phá đang áp dụng",
   "cmp.note": "Chỉ số = chỉ số theo cấp + phần cộng của mốc Đột Phá đang áp dụng ở cấp đó (số trong ngoặc), giống bảng chỉ số trên trang nhân vật. Chưa tính Vết Triều, trang bị, Thiên Phú và Cộng Hưởng. Giá trị cao nhất mỗi dòng được tô đậm.",
+  "gcalc.title": "Máy tính xác suất",
+  "gcalc.desc": "Tính chính xác khả năng nhận được nhân vật/Vết Triều 5 sao trong số lượt bạn định quay, theo đúng tỷ lệ và bảo hiểm của từng kênh.",
+  "gcalc.banner": "Kênh",
+  "gcalc.pity": "Số lượt đã quay từ 5★ gần nhất (0–{max})",
+  "gcalc.target": "Số 5★ muốn có",
+  "gcalc.targetUp": "Số bản UP muốn có",
+  "gcalc.pulls": "Số lượt sẽ quay",
+  "gcalc.guaranteed": "Lần 5★ trước không phải UP (lần 5★ tới chắc chắn là UP)",
+  "gcalc.chanceIn": "Khả năng đạt trong {n} lượt",
+  "gcalc.expected": "Số lượt trung bình",
+  "gcalc.for": "Số lượt để đạt {p}",
+  "gcalc.worst": "Tối đa (chắc chắn đạt)",
+  "gcalc.note": "Chỉ đếm 5★ bất kỳ của kênh. Tính đúng theo tỷ lệ trong bảng game (cả tăng dần lẫn bảo hiểm cứng), không mô phỏng ngẫu nhiên.",
+  "gcalc.noteUp": "Đếm bản UP đã chọn: mỗi lần ra 5★ có 50% là UP, trượt thì 5★ kế tiếp chắc chắn là UP (theo mô tả kênh và bảng game). Tính chính xác, không mô phỏng ngẫu nhiên. Đổi nhân vật UP không làm mất tiến độ.",
 };
 
 export type TranslationKey = keyof typeof vi;
@@ -2069,6 +2083,20 @@ const en: typeof vi = {
   "cmp.empty": "Choose at least one character to see stats.",
   "cmp.breaks": "Breakthrough tier applied",
   "cmp.note": "Stat = the level stat + the bonus of the Breakthrough tier active at that level (in brackets), as on the character page. Tidemarks, equipment, talents and Resonance are not included. The highest value in each row is bold.",
+  "gcalc.title": "Wish calculator",
+  "gcalc.desc": "Works out the exact chance of getting 5★ characters or Tidemarks within the pulls you plan, using each banner's rates and pity.",
+  "gcalc.banner": "Banner",
+  "gcalc.pity": "Pulls since your last 5★ (0–{max})",
+  "gcalc.target": "5★ wanted",
+  "gcalc.targetUp": "UP copies wanted",
+  "gcalc.pulls": "Pulls you will make",
+  "gcalc.guaranteed": "Your last 5★ was not the UP (the next 5★ is guaranteed UP)",
+  "gcalc.chanceIn": "Chance within {n} pulls",
+  "gcalc.expected": "Average pulls",
+  "gcalc.for": "Pulls for {p}",
+  "gcalc.worst": "At most (certain)",
+  "gcalc.note": "Counts any 5★ from the banner. Exact maths from the game tables' rates (soft and hard pity), not a random simulation.",
+  "gcalc.noteUp": "Counts the chosen UP: each 5★ is the UP with a 50% chance, and after a miss the next 5★ is guaranteed UP (per the banner text and tables). Exact maths, not a random simulation. Switching the UP keeps your progress.",
 };
 
 const zh: typeof vi = {
@@ -3101,6 +3129,20 @@ const zh: typeof vi = {
   "cmp.empty": "至少选择一名角色以查看属性。",
   "cmp.breaks": "生效的突破阶段",
   "cmp.note": "属性 = 等级属性 + 该等级生效突破阶段的加成（括号内），与角色页一致。不含汐痕、装备、天赋与共鸣。每行最高值加粗。",
+  "gcalc.title": "抽卡概率计算",
+  "gcalc.desc": "按各频段的概率与保底，精确计算在计划抽数内获得 5 星的概率。",
+  "gcalc.banner": "频段",
+  "gcalc.pity": "距上次 5 星已抽（0–{max}）",
+  "gcalc.target": "想要的 5 星数",
+  "gcalc.targetUp": "想要的 UP 数",
+  "gcalc.pulls": "计划抽数",
+  "gcalc.guaranteed": "上次 5 星不是 UP（下次 5 星必为 UP）",
+  "gcalc.chanceIn": "{n} 抽内达成概率",
+  "gcalc.expected": "平均抽数",
+  "gcalc.for": "达到 {p} 所需抽数",
+  "gcalc.worst": "最多（必定达成）",
+  "gcalc.note": "计算频段内任意 5 星。按游戏表中的概率（含递增与保底）精确计算，并非随机模拟。",
+  "gcalc.noteUp": "计算所选 UP：每次 5 星有 50% 为 UP，歪了则下次 5 星必为 UP（依频段说明与游戏表）。精确计算，并非随机模拟。更换 UP 不影响进度。",
 };
 
 export const messages: Record<string, Partial<typeof vi>> = { vi, en, zh };

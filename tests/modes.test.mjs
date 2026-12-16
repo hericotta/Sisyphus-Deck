@@ -148,3 +148,11 @@ test('phone reaction messages are translated and keep their placeholder', () => 
     assert.equal(count(text.en), count(text.zh), `${text.key} en placeholder`);
   }
 });
+
+test('limited banners carry their featured 5★ rate for the wish calculator', () => {
+  const byId = new Map(systems.gacha.map((banner) => [banner.id, banner]));
+  assert.equal(byId.get(11).upRate, 0.5);
+  assert.equal(byId.get(12).upRate, 0.5);
+  assert.equal(byId.get(2).upRate, null);
+  assert.equal(byId.get(4).upRate, null);
+});
