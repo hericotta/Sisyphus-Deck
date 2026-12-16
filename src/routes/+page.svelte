@@ -41,7 +41,7 @@
 </script>
 
 <svelte:head>
-  <title>{t(locale, 'home.title')} · {t(locale, 'site.title')}</title>
+  <title>{t(locale, 'site.title')} · {t(locale, 'site.subtitle')}</title>
 </svelte:head>
 
 <section class="zr-hero zr-enter p-[var(--hero-pad)]">

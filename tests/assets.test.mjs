@@ -96,9 +96,11 @@ test('the repository ships no game images except the card crops', () => {
     const m = /^static\/cards\/(tm\/)?([A-Za-z0-9_-]+)\.webp$/.exec(file);
     return Boolean(m && framed[m[1] ?? ''].has(m[2]));
   };
-  const images = files.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file) && !isCard(file));
+  // static/og.jpg is the link-preview image built from card crops by scripts/assets/og-image.mjs.
+  const isShare = (file) => file === 'static/og.jpg';
+  const images = files.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file) && !isCard(file) && !isShare(file));
   assert.deepEqual(images, [], `local images found: ${images.join(', ')}`);
-  const unexpected = files.filter((file) => !isCard(file) && !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file));
+  const unexpected = files.filter((file) => !isCard(file) && !isShare(file) && !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file));
   assert.deepEqual(unexpected, [], 'static/ should only hold the favicon and UI placeholders');
 });
 

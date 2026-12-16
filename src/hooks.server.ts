@@ -13,7 +13,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   event.locals.locale = isAvailableLocale(cookie) ? (cookie as string) : defaultLocale();
 
   const response = await resolve(event, {
-    transformPageChunk: ({ html }) => html.replace('%lang%', htmlLangForLocale(event.locals.locale))
+    transformPageChunk: ({ html }) => withShareTitle(html.replace('%lang%', htmlLangForLocale(event.locals.locale)))
   });
 
   response.headers.set('x-content-type-options', 'nosniff');
@@ -34,3 +34,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   return response;
 };
+
+/** Mirror the page's final <title> into og:title / twitter:title so link previews show the page name. */
+function withShareTitle(html: string): string {
+  if (html.includes('property="og:title"')) return html;
+  const match = /<title>([^<]*)<\/title>/.exec(html);
+  if (!match) return html;
+  const title = match[1].replace(/"/g, '&quot;');
+  const tags = `<meta property="og:title" content="${title}"><meta name="twitter:title" content="${title}">`;
+  return html.slice(0, match.index + match[0].length) + tags + html.slice(match.index + match[0].length);
+}
