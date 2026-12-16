@@ -86,13 +86,23 @@ test('image headers are parsed, and all-zero uploads are rejected', () => {
   assert.equal(imageInfo(Buffer.alloc(1024)).format, 'unknown');
 });
 
-test('the repository ships no game images except the card crops', () => {
+test('the repository ships no game images except the card and avatar crops', () => {
   // static/cards/{Base}.webp (characters) and static/cards/tm/{Base}.webp (Tidemarks) are crops
   // of R2 art (scripts/assets/card-thumbs.py), one per entry in data/assets/card-framing.json.
   const framing = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'card-framing.json'), 'utf8'));
   const framed = { '': new Set(Object.keys(framing.heroes)), 'tm/': new Set(Object.keys(framing.tidemarks ?? {})) };
   const files = walk(path.join(ROOT, 'static')).map((file) => path.relative(ROOT, file));
+  // static/cards/avatar/{group}-{Base}.webp are round-avatar crops of R2 art
+  // (scripts/assets/avatar-crops.py), one per avatarFaces entry in card-focus.json with a src.
+  const focus = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'card-focus.json'), 'utf8'));
+  const baked = new Set(
+    Object.entries(focus.avatarFaces ?? {}).flatMap(([group, entries]) =>
+      typeof entries === 'object' ? Object.entries(entries).filter(([, box]) => box?.src).map(([base]) => `${group}-${base}`) : []
+    )
+  );
   const isCard = (file) => {
+    const avatar = /^static\/cards\/avatar\/([A-Za-z0-9_-]+)\.webp$/.exec(file);
+    if (avatar) return baked.has(avatar[1]);
     const m = /^static\/cards\/(tm\/)?([A-Za-z0-9_-]+)\.webp$/.exec(file);
     return Boolean(m && framed[m[1] ?? ''].has(m[2]));
   };
