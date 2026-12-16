@@ -1013,6 +1013,18 @@ const vi = {
   "react.eventDesc.3": "Sau mỗi lần Đột Phá.",
   "react.eventDesc.4": "Khi mặc trang phục mới (đổi về trang phục mặc định thì không gửi).",
   "react.eventDesc.5": "Nhân vật của Vết Triều vừa nhận nhắn tin.",
+  "nav.planner": "Kế hoạch nuôi",
+  "mplan.subtitle": "Chọn nhiều nhân vật, đặt mục tiêu cấp, kỹ năng và thiên phú cho từng người, xem tổng nguyên liệu cần chuẩn bị.",
+  "mplan.pick": "Chọn nhân vật",
+  "mplan.pickDesc": "Bấm để thêm hoặc bỏ. Mỗi nhân vật mới thêm mặc định nuôi từ đầu đến tối đa; chỉnh mốc bên dưới.",
+  "mplan.total": "Tổng nguyên liệu",
+  "mplan.summary": "Tổng cho {n} nhân vật.",
+  "mplan.empty": "Chưa chọn nhân vật nào.",
+  "mplan.clear": "Xóa hết",
+  "mplan.each": "Mục tiêu từng nhân vật",
+  "mplan.profile": "Hồ sơ",
+  "mplan.remove": "Bỏ {name} khỏi kế hoạch",
+  "mplan.note": "Kế hoạch được lưu trên trình duyệt này. EXP của mọi nhân vật được cộng chung rồi mới quy ra Hồ Sơ Lưu Trữ (lớn trước, phần dư làm tròn lên bằng loại nhỏ nhất), nên tổng có thể ít hơn cộng từng trang nhân vật. Không tính nguyên liệu Vết Triều và trang bị.",
 };
 
 export type TranslationKey = keyof typeof vi;
@@ -2025,6 +2037,18 @@ const en: typeof vi = {
   "react.eventDesc.3": "After each Breakthrough.",
   "react.eventDesc.4": "On putting on a new outfit (not when switching back to the default).",
   "react.eventDesc.5": "The character of the newly obtained Tidemark messages you.",
+  "nav.planner": "Upgrade planner",
+  "mplan.subtitle": "Pick several characters, set level, skill and talent targets for each, and see the total materials you need.",
+  "mplan.pick": "Choose characters",
+  "mplan.pickDesc": "Tap to add or remove. A new entry defaults to everything from scratch to max; adjust it below.",
+  "mplan.total": "Total materials",
+  "mplan.summary": "Total for {n} characters.",
+  "mplan.empty": "No characters chosen yet.",
+  "mplan.clear": "Clear all",
+  "mplan.each": "Targets per character",
+  "mplan.profile": "Profile",
+  "mplan.remove": "Remove {name} from the plan",
+  "mplan.note": "Your plan is saved in this browser. EXP from all characters is pooled before it is converted into archive items (largest first, remainder rounded up with the smallest), so the total can be lower than adding up each character page. Tidemark and equipment materials are not included.",
 };
 
 const zh: typeof vi = {
@@ -3035,6 +3059,18 @@ const zh: typeof vi = {
   "react.eventDesc.3": "每次突破后发送。",
   "react.eventDesc.4": "换上新时装时发送（换回默认时装不发）。",
   "react.eventDesc.5": "由新汐痕对应的角色发送。",
+  "nav.planner": "培养规划",
+  "mplan.subtitle": "选择多名角色，分别设定等级、技能与天赋目标，查看所需材料总量。",
+  "mplan.pick": "选择角色",
+  "mplan.pickDesc": "点击添加或移除。新加入的角色默认从零培养到满，可在下方调整。",
+  "mplan.total": "材料总计",
+  "mplan.summary": "{n} 名角色合计。",
+  "mplan.empty": "尚未选择角色。",
+  "mplan.clear": "全部清除",
+  "mplan.each": "各角色目标",
+  "mplan.profile": "档案",
+  "mplan.remove": "将{name}移出规划",
+  "mplan.note": "规划保存在本浏览器中。所有角色的经验先合计再折算为档案道具（从大到小，余数用最小的向上取整），因此总量可能少于各角色页相加。不含汐痕与装备材料。",
 };
 
 export const messages: Record<string, Partial<typeof vi>> = { vi, en, zh };

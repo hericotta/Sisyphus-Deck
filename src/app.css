@@ -341,6 +341,27 @@
 }
 
 @layer components {
+  /* Material tiles and range grids of the upgrade planners. */
+  .mat-tile {
+    display: flex;
+    min-height: 4.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--rarity, #6b7280) 70%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, #6b7280) 16%, transparent), transparent 70%);
+    padding: 0.5rem 0.625rem;
+    transition: border-color 0.15s;
+  }
+  .planner-grid {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  a.mat-tile:hover {
+    border-color: var(--rarity, #9ca3af);
+  }
+
   .detail-section {
     @apply min-w-0;
   }
