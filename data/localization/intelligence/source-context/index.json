@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7648,
+  "keyCount": 8092,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -1669,6 +1669,1056 @@
         "file": "systems",
         "category": "systems",
         "trail": "guides[1].groups[0].items[1].title"
+      }
+    ],
+    "CabinLine.Text.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[0].text"
+      }
+    ],
+    "CabinLine.Text.10": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[9].text"
+      }
+    ],
+    "CabinLine.Text.11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[10].text"
+      }
+    ],
+    "CabinLine.Text.12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[11].text"
+      }
+    ],
+    "CabinLine.Text.13": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[12].text"
+      }
+    ],
+    "CabinLine.Text.14": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[13].text"
+      }
+    ],
+    "CabinLine.Text.15": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[14].text"
+      }
+    ],
+    "CabinLine.Text.16": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[15].text"
+      }
+    ],
+    "CabinLine.Text.17": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[16].text"
+      }
+    ],
+    "CabinLine.Text.18": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[17].text"
+      }
+    ],
+    "CabinLine.Text.19": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[18].text"
+      }
+    ],
+    "CabinLine.Text.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[1].text"
+      }
+    ],
+    "CabinLine.Text.20": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[19].text"
+      }
+    ],
+    "CabinLine.Text.21": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[20].text"
+      }
+    ],
+    "CabinLine.Text.22": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[21].text"
+      }
+    ],
+    "CabinLine.Text.23": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[22].text"
+      }
+    ],
+    "CabinLine.Text.24": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[23].text"
+      }
+    ],
+    "CabinLine.Text.25": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[24].text"
+      }
+    ],
+    "CabinLine.Text.26": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[25].text"
+      }
+    ],
+    "CabinLine.Text.27": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[26].text"
+      }
+    ],
+    "CabinLine.Text.28": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[27].text"
+      }
+    ],
+    "CabinLine.Text.29": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[28].text"
+      }
+    ],
+    "CabinLine.Text.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[2].text"
+      }
+    ],
+    "CabinLine.Text.30": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[29].text"
+      }
+    ],
+    "CabinLine.Text.3003001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[60].text"
+      }
+    ],
+    "CabinLine.Text.3003002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[61].text"
+      }
+    ],
+    "CabinLine.Text.3003003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[62].text"
+      }
+    ],
+    "CabinLine.Text.3003004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[63].text"
+      }
+    ],
+    "CabinLine.Text.3003005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[64].text"
+      }
+    ],
+    "CabinLine.Text.3003006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[65].text"
+      }
+    ],
+    "CabinLine.Text.3003007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[66].text"
+      }
+    ],
+    "CabinLine.Text.3003008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[67].text"
+      }
+    ],
+    "CabinLine.Text.3003009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[68].text"
+      }
+    ],
+    "CabinLine.Text.3003010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[69].text"
+      }
+    ],
+    "CabinLine.Text.3004001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[70].text"
+      }
+    ],
+    "CabinLine.Text.3004002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[71].text"
+      }
+    ],
+    "CabinLine.Text.3004003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[72].text"
+      }
+    ],
+    "CabinLine.Text.3004004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[73].text"
+      }
+    ],
+    "CabinLine.Text.3004005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[74].text"
+      }
+    ],
+    "CabinLine.Text.3004006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[75].text"
+      }
+    ],
+    "CabinLine.Text.3004007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[76].text"
+      }
+    ],
+    "CabinLine.Text.3004008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[77].text"
+      }
+    ],
+    "CabinLine.Text.3004009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[78].text"
+      }
+    ],
+    "CabinLine.Text.3004010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[79].text"
+      }
+    ],
+    "CabinLine.Text.3004011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[80].text"
+      }
+    ],
+    "CabinLine.Text.31": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[30].text"
+      }
+    ],
+    "CabinLine.Text.32": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[31].text"
+      }
+    ],
+    "CabinLine.Text.33": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[32].text"
+      }
+    ],
+    "CabinLine.Text.34": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[33].text"
+      }
+    ],
+    "CabinLine.Text.35": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[34].text"
+      }
+    ],
+    "CabinLine.Text.36": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[35].text"
+      }
+    ],
+    "CabinLine.Text.37": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[36].text"
+      }
+    ],
+    "CabinLine.Text.38": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[37].text"
+      }
+    ],
+    "CabinLine.Text.39": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[38].text"
+      }
+    ],
+    "CabinLine.Text.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[3].text"
+      }
+    ],
+    "CabinLine.Text.40": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[39].text"
+      }
+    ],
+    "CabinLine.Text.4002001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[81].text"
+      }
+    ],
+    "CabinLine.Text.4002002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[82].text"
+      }
+    ],
+    "CabinLine.Text.4002003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[83].text"
+      }
+    ],
+    "CabinLine.Text.4002004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[84].text"
+      }
+    ],
+    "CabinLine.Text.4002005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[85].text"
+      }
+    ],
+    "CabinLine.Text.4002006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[86].text"
+      }
+    ],
+    "CabinLine.Text.4002007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[87].text"
+      }
+    ],
+    "CabinLine.Text.4002008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[88].text"
+      }
+    ],
+    "CabinLine.Text.4002009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[89].text"
+      }
+    ],
+    "CabinLine.Text.4002010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[90].text"
+      }
+    ],
+    "CabinLine.Text.4002011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[91].text"
+      }
+    ],
+    "CabinLine.Text.4002012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[92].text"
+      }
+    ],
+    "CabinLine.Text.4003001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[93].text"
+      }
+    ],
+    "CabinLine.Text.4003002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[94].text"
+      }
+    ],
+    "CabinLine.Text.4003003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[95].text"
+      }
+    ],
+    "CabinLine.Text.4003004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[96].text"
+      }
+    ],
+    "CabinLine.Text.4003005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[97].text"
+      }
+    ],
+    "CabinLine.Text.4003006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[98].text"
+      }
+    ],
+    "CabinLine.Text.4003007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[99].text"
+      }
+    ],
+    "CabinLine.Text.4003008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[100].text"
+      }
+    ],
+    "CabinLine.Text.4003009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[101].text"
+      }
+    ],
+    "CabinLine.Text.4003010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[102].text"
+      }
+    ],
+    "CabinLine.Text.4003011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[103].text"
+      }
+    ],
+    "CabinLine.Text.4003012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[104].text"
+      }
+    ],
+    "CabinLine.Text.41": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[40].text"
+      }
+    ],
+    "CabinLine.Text.42": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[41].text"
+      }
+    ],
+    "CabinLine.Text.43": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[42].text"
+      }
+    ],
+    "CabinLine.Text.44": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[43].text"
+      }
+    ],
+    "CabinLine.Text.45": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[44].text"
+      }
+    ],
+    "CabinLine.Text.46": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[45].text"
+      }
+    ],
+    "CabinLine.Text.47": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[46].text"
+      }
+    ],
+    "CabinLine.Text.48": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[47].text"
+      }
+    ],
+    "CabinLine.Text.49": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[48].text"
+      }
+    ],
+    "CabinLine.Text.5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[4].text"
+      }
+    ],
+    "CabinLine.Text.50": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[49].text"
+      }
+    ],
+    "CabinLine.Text.5001001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[105].text"
+      }
+    ],
+    "CabinLine.Text.5001002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[106].text"
+      }
+    ],
+    "CabinLine.Text.5001003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[107].text"
+      }
+    ],
+    "CabinLine.Text.5001004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[108].text"
+      }
+    ],
+    "CabinLine.Text.5001005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[109].text"
+      }
+    ],
+    "CabinLine.Text.5001006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[110].text"
+      }
+    ],
+    "CabinLine.Text.5001007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[111].text"
+      }
+    ],
+    "CabinLine.Text.5001008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[112].text"
+      }
+    ],
+    "CabinLine.Text.5001009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[113].text"
+      }
+    ],
+    "CabinLine.Text.5001010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[114].text"
+      }
+    ],
+    "CabinLine.Text.5001011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[115].text"
+      }
+    ],
+    "CabinLine.Text.5001012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[116].text"
+      }
+    ],
+    "CabinLine.Text.5002001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[117].text"
+      }
+    ],
+    "CabinLine.Text.5002002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[118].text"
+      }
+    ],
+    "CabinLine.Text.5002003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[119].text"
+      }
+    ],
+    "CabinLine.Text.5002004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[120].text"
+      }
+    ],
+    "CabinLine.Text.5002005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[121].text"
+      }
+    ],
+    "CabinLine.Text.5002006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[122].text"
+      }
+    ],
+    "CabinLine.Text.5002007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[123].text"
+      }
+    ],
+    "CabinLine.Text.5002008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[124].text"
+      }
+    ],
+    "CabinLine.Text.5002009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[125].text"
+      }
+    ],
+    "CabinLine.Text.5002010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[126].text"
+      }
+    ],
+    "CabinLine.Text.5002011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[127].text"
+      }
+    ],
+    "CabinLine.Text.5004001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[128].text"
+      }
+    ],
+    "CabinLine.Text.5004002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[129].text"
+      }
+    ],
+    "CabinLine.Text.5004003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[130].text"
+      }
+    ],
+    "CabinLine.Text.5004004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[131].text"
+      }
+    ],
+    "CabinLine.Text.5004005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[132].text"
+      }
+    ],
+    "CabinLine.Text.5004006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[133].text"
+      }
+    ],
+    "CabinLine.Text.5004007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[134].text"
+      }
+    ],
+    "CabinLine.Text.5004008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[135].text"
+      }
+    ],
+    "CabinLine.Text.5004009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[136].text"
+      }
+    ],
+    "CabinLine.Text.5004010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[137].text"
+      }
+    ],
+    "CabinLine.Text.5004011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[138].text"
+      }
+    ],
+    "CabinLine.Text.5007001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[139].text"
+      }
+    ],
+    "CabinLine.Text.5007002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[140].text"
+      }
+    ],
+    "CabinLine.Text.5007003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[141].text"
+      }
+    ],
+    "CabinLine.Text.5007004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[142].text"
+      }
+    ],
+    "CabinLine.Text.5007005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[143].text"
+      }
+    ],
+    "CabinLine.Text.5007006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[144].text"
+      }
+    ],
+    "CabinLine.Text.5007007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[145].text"
+      }
+    ],
+    "CabinLine.Text.5007008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[146].text"
+      }
+    ],
+    "CabinLine.Text.5007009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[147].text"
+      }
+    ],
+    "CabinLine.Text.5007010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[148].text"
+      }
+    ],
+    "CabinLine.Text.5007011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[149].text"
+      }
+    ],
+    "CabinLine.Text.51": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[50].text"
+      }
+    ],
+    "CabinLine.Text.52": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[51].text"
+      }
+    ],
+    "CabinLine.Text.53": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[52].text"
+      }
+    ],
+    "CabinLine.Text.54": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[53].text"
+      }
+    ],
+    "CabinLine.Text.55": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[54].text"
+      }
+    ],
+    "CabinLine.Text.56": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[55].text"
+      }
+    ],
+    "CabinLine.Text.57": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[56].text"
+      }
+    ],
+    "CabinLine.Text.58": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[57].text"
+      }
+    ],
+    "CabinLine.Text.59": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[58].text"
+      }
+    ],
+    "CabinLine.Text.6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[5].text"
+      }
+    ],
+    "CabinLine.Text.60": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[59].text"
+      }
+    ],
+    "CabinLine.Text.7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[6].text"
+      }
+    ],
+    "CabinLine.Text.8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[7].text"
+      }
+    ],
+    "CabinLine.Text.9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.lines[8].text"
       }
     ],
     "character:3001": [
@@ -17124,6 +18174,1931 @@
         "file": "story",
         "category": "story",
         "trail": "[1130].heroes[0].name"
+      }
+    ],
+    "HeroState.Doing.1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[5].doing"
+      }
+    ],
+    "HeroState.Doing.1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[6].doing"
+      }
+    ],
+    "HeroState.Doing.1003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[7].doing"
+      }
+    ],
+    "HeroState.Doing.1004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[8].doing"
+      }
+    ],
+    "HeroState.Doing.1005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[9].doing"
+      }
+    ],
+    "HeroState.Doing.1006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[10].doing"
+      }
+    ],
+    "HeroState.Doing.1007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[11].doing"
+      }
+    ],
+    "HeroState.Doing.1008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[12].doing"
+      }
+    ],
+    "HeroState.Doing.1009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[13].doing"
+      }
+    ],
+    "HeroState.Doing.1010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[14].doing"
+      }
+    ],
+    "HeroState.Doing.1011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[15].doing"
+      }
+    ],
+    "HeroState.Doing.1012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[16].doing"
+      }
+    ],
+    "HeroState.Doing.1013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[17].doing"
+      }
+    ],
+    "HeroState.Doing.1014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[18].doing"
+      }
+    ],
+    "HeroState.Doing.1015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[19].doing"
+      }
+    ],
+    "HeroState.Doing.1016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[20].doing"
+      }
+    ],
+    "HeroState.Doing.1017": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[21].doing"
+      }
+    ],
+    "HeroState.Doing.1018": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[22].doing"
+      }
+    ],
+    "HeroState.Doing.1019": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[23].doing"
+      }
+    ],
+    "HeroState.Doing.1020": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[24].doing"
+      }
+    ],
+    "HeroState.Doing.1021": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[25].doing"
+      }
+    ],
+    "HeroState.Doing.1022": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[26].doing"
+      }
+    ],
+    "HeroState.Doing.1023": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[27].doing"
+      }
+    ],
+    "HeroState.Doing.1024": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[28].doing"
+      }
+    ],
+    "HeroState.Doing.1025": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[29].doing"
+      }
+    ],
+    "HeroState.Doing.1026": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[30].doing"
+      }
+    ],
+    "HeroState.Doing.1027": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[31].doing"
+      }
+    ],
+    "HeroState.Doing.1028": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[32].doing"
+      }
+    ],
+    "HeroState.Doing.1029": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[33].doing"
+      }
+    ],
+    "HeroState.Doing.1030": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[34].doing"
+      }
+    ],
+    "HeroState.Doing.1031": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[35].doing"
+      }
+    ],
+    "HeroState.Doing.1032": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[36].doing"
+      }
+    ],
+    "HeroState.Doing.1033": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[37].doing"
+      }
+    ],
+    "HeroState.Doing.1034": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[38].doing"
+      }
+    ],
+    "HeroState.Doing.1035": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[39].doing"
+      }
+    ],
+    "HeroState.Doing.1036": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[40].doing"
+      }
+    ],
+    "HeroState.Doing.1037": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[41].doing"
+      }
+    ],
+    "HeroState.Doing.1038": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[42].doing"
+      }
+    ],
+    "HeroState.Doing.1039": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[43].doing"
+      }
+    ],
+    "HeroState.Doing.1040": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[44].doing"
+      }
+    ],
+    "HeroState.Doing.1041": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[45].doing"
+      }
+    ],
+    "HeroState.Doing.1042": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[46].doing"
+      }
+    ],
+    "HeroState.Doing.1043": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[47].doing"
+      }
+    ],
+    "HeroState.Doing.1044": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[48].doing"
+      }
+    ],
+    "HeroState.Doing.1045": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[49].doing"
+      }
+    ],
+    "HeroState.Doing.1046": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[50].doing"
+      }
+    ],
+    "HeroState.Doing.1047": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[51].doing"
+      }
+    ],
+    "HeroState.Doing.1048": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[52].doing"
+      }
+    ],
+    "HeroState.Doing.1049": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[53].doing"
+      }
+    ],
+    "HeroState.Doing.1050": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[54].doing"
+      }
+    ],
+    "HeroState.Doing.1051": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[55].doing"
+      }
+    ],
+    "HeroState.Doing.1052": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[56].doing"
+      }
+    ],
+    "HeroState.Doing.1053": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[57].doing"
+      }
+    ],
+    "HeroState.Doing.1054": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[58].doing"
+      }
+    ],
+    "HeroState.Doing.1055": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[59].doing"
+      }
+    ],
+    "HeroState.Doing.1056": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[60].doing"
+      }
+    ],
+    "HeroState.Doing.1057": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[61].doing"
+      }
+    ],
+    "HeroState.Doing.1058": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[62].doing"
+      }
+    ],
+    "HeroState.Doing.1201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.nightWatch.doing"
+      }
+    ],
+    "HeroState.Doing.14": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[0].doing"
+      }
+    ],
+    "HeroState.Doing.15": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[1].doing"
+      }
+    ],
+    "HeroState.Doing.16": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[2].doing"
+      }
+    ],
+    "HeroState.Doing.17": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[3].doing"
+      }
+    ],
+    "HeroState.Doing.18": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[4].doing"
+      }
+    ],
+    "HeroState.Doing.300307": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[63].doing"
+      }
+    ],
+    "HeroState.Doing.300308": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[64].doing"
+      }
+    ],
+    "HeroState.Doing.300309": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[65].doing"
+      }
+    ],
+    "HeroState.Doing.300310": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[66].doing"
+      }
+    ],
+    "HeroState.Doing.300311": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[67].doing"
+      }
+    ],
+    "HeroState.Doing.300312": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[68].doing"
+      }
+    ],
+    "HeroState.Doing.300313": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[69].doing"
+      }
+    ],
+    "HeroState.Doing.300314": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[70].doing"
+      }
+    ],
+    "HeroState.Doing.300315": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[71].doing"
+      }
+    ],
+    "HeroState.Doing.300316": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[72].doing"
+      }
+    ],
+    "HeroState.Doing.300407": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[73].doing"
+      }
+    ],
+    "HeroState.Doing.300408": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[74].doing"
+      }
+    ],
+    "HeroState.Doing.300409": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[75].doing"
+      }
+    ],
+    "HeroState.Doing.300410": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[76].doing"
+      }
+    ],
+    "HeroState.Doing.300411": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[77].doing"
+      }
+    ],
+    "HeroState.Doing.300412": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[78].doing"
+      }
+    ],
+    "HeroState.Doing.300413": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[79].doing"
+      }
+    ],
+    "HeroState.Doing.300414": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[80].doing"
+      }
+    ],
+    "HeroState.Doing.300415": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[81].doing"
+      }
+    ],
+    "HeroState.Doing.300416": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[82].doing"
+      }
+    ],
+    "HeroState.Doing.400207": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[83].doing"
+      }
+    ],
+    "HeroState.Doing.400208": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[84].doing"
+      }
+    ],
+    "HeroState.Doing.400209": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[85].doing"
+      }
+    ],
+    "HeroState.Doing.400210": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[86].doing"
+      }
+    ],
+    "HeroState.Doing.400211": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[87].doing"
+      }
+    ],
+    "HeroState.Doing.400212": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[88].doing"
+      }
+    ],
+    "HeroState.Doing.400307": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[89].doing"
+      }
+    ],
+    "HeroState.Doing.400308": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[90].doing"
+      }
+    ],
+    "HeroState.Doing.400309": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[91].doing"
+      }
+    ],
+    "HeroState.Doing.400310": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[92].doing"
+      }
+    ],
+    "HeroState.Doing.400311": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[93].doing"
+      }
+    ],
+    "HeroState.Doing.400312": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[94].doing"
+      }
+    ],
+    "HeroState.Doing.500101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[95].doing"
+      }
+    ],
+    "HeroState.Doing.500102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[96].doing"
+      }
+    ],
+    "HeroState.Doing.500103": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[97].doing"
+      }
+    ],
+    "HeroState.Doing.500104": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[98].doing"
+      }
+    ],
+    "HeroState.Doing.500107": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[99].doing"
+      }
+    ],
+    "HeroState.Doing.500108": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[100].doing"
+      }
+    ],
+    "HeroState.Doing.500109": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[101].doing"
+      }
+    ],
+    "HeroState.Doing.500207": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[102].doing"
+      }
+    ],
+    "HeroState.Doing.500208": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[103].doing"
+      }
+    ],
+    "HeroState.Doing.500209": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[104].doing"
+      }
+    ],
+    "HeroState.Doing.500210": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[105].doing"
+      }
+    ],
+    "HeroState.Doing.500211": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[106].doing"
+      }
+    ],
+    "HeroState.Doing.500212": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[107].doing"
+      }
+    ],
+    "HeroState.Doing.500407": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[108].doing"
+      }
+    ],
+    "HeroState.Doing.500408": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[109].doing"
+      }
+    ],
+    "HeroState.Doing.500409": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[110].doing"
+      }
+    ],
+    "HeroState.Doing.500410": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[111].doing"
+      }
+    ],
+    "HeroState.Doing.500411": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[112].doing"
+      }
+    ],
+    "HeroState.Doing.500412": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[113].doing"
+      }
+    ],
+    "HeroState.Doing.500507": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[114].doing"
+      }
+    ],
+    "HeroState.Doing.500508": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[115].doing"
+      }
+    ],
+    "HeroState.Doing.500509": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[116].doing"
+      }
+    ],
+    "HeroState.Doing.500510": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[117].doing"
+      }
+    ],
+    "HeroState.Doing.500511": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[118].doing"
+      }
+    ],
+    "HeroState.Doing.500512": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[119].doing"
+      }
+    ],
+    "HeroState.Doing.500513": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[120].doing"
+      }
+    ],
+    "HeroState.Doing.500607": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[121].doing"
+      }
+    ],
+    "HeroState.Doing.500608": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[122].doing"
+      }
+    ],
+    "HeroState.Doing.500609": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[123].doing"
+      }
+    ],
+    "HeroState.Doing.500610": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[124].doing"
+      }
+    ],
+    "HeroState.Doing.500611": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[125].doing"
+      }
+    ],
+    "HeroState.Doing.500707": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[126].doing"
+      }
+    ],
+    "HeroState.Doing.500708": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[127].doing"
+      }
+    ],
+    "HeroState.Doing.500709": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[128].doing"
+      }
+    ],
+    "HeroState.Doing.500710": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[129].doing"
+      }
+    ],
+    "HeroState.Doing.500711": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[130].doing"
+      }
+    ],
+    "HeroState.Doing.500712": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[131].doing"
+      }
+    ],
+    "HeroState.Doing.501007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[132].doing"
+      }
+    ],
+    "HeroState.Doing.501008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[133].doing"
+      }
+    ],
+    "HeroState.Doing.501009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[134].doing"
+      }
+    ],
+    "HeroState.Doing.501010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[135].doing"
+      }
+    ],
+    "HeroState.Doing.501011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[136].doing"
+      }
+    ],
+    "HeroState.Place.1001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[5].place"
+      }
+    ],
+    "HeroState.Place.1002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[6].place"
+      }
+    ],
+    "HeroState.Place.1003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[7].place"
+      }
+    ],
+    "HeroState.Place.1004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[8].place"
+      }
+    ],
+    "HeroState.Place.1005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[9].place"
+      }
+    ],
+    "HeroState.Place.1006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[10].place"
+      }
+    ],
+    "HeroState.Place.1007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[11].place"
+      }
+    ],
+    "HeroState.Place.1008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[12].place"
+      }
+    ],
+    "HeroState.Place.1009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[13].place"
+      }
+    ],
+    "HeroState.Place.1010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[14].place"
+      }
+    ],
+    "HeroState.Place.1011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[15].place"
+      }
+    ],
+    "HeroState.Place.1012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[16].place"
+      }
+    ],
+    "HeroState.Place.1013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[17].place"
+      }
+    ],
+    "HeroState.Place.1014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[18].place"
+      }
+    ],
+    "HeroState.Place.1015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[19].place"
+      }
+    ],
+    "HeroState.Place.1016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[20].place"
+      }
+    ],
+    "HeroState.Place.1017": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[21].place"
+      }
+    ],
+    "HeroState.Place.1018": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[22].place"
+      }
+    ],
+    "HeroState.Place.1019": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[23].place"
+      }
+    ],
+    "HeroState.Place.1020": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[24].place"
+      }
+    ],
+    "HeroState.Place.1021": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[25].place"
+      }
+    ],
+    "HeroState.Place.1022": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[26].place"
+      }
+    ],
+    "HeroState.Place.1023": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[27].place"
+      }
+    ],
+    "HeroState.Place.1024": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[28].place"
+      }
+    ],
+    "HeroState.Place.1025": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[29].place"
+      }
+    ],
+    "HeroState.Place.1026": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[30].place"
+      }
+    ],
+    "HeroState.Place.1027": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[31].place"
+      }
+    ],
+    "HeroState.Place.1028": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[32].place"
+      }
+    ],
+    "HeroState.Place.1029": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[33].place"
+      }
+    ],
+    "HeroState.Place.1030": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[34].place"
+      }
+    ],
+    "HeroState.Place.1031": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[35].place"
+      }
+    ],
+    "HeroState.Place.1032": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[36].place"
+      }
+    ],
+    "HeroState.Place.1033": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[37].place"
+      }
+    ],
+    "HeroState.Place.1034": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[38].place"
+      }
+    ],
+    "HeroState.Place.1035": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[39].place"
+      }
+    ],
+    "HeroState.Place.1036": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[40].place"
+      }
+    ],
+    "HeroState.Place.1037": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[41].place"
+      }
+    ],
+    "HeroState.Place.1038": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[42].place"
+      }
+    ],
+    "HeroState.Place.1039": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[43].place"
+      }
+    ],
+    "HeroState.Place.1040": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[44].place"
+      }
+    ],
+    "HeroState.Place.1041": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[45].place"
+      }
+    ],
+    "HeroState.Place.1042": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[46].place"
+      }
+    ],
+    "HeroState.Place.1043": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[47].place"
+      }
+    ],
+    "HeroState.Place.1044": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[48].place"
+      }
+    ],
+    "HeroState.Place.1045": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[49].place"
+      }
+    ],
+    "HeroState.Place.1046": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[50].place"
+      }
+    ],
+    "HeroState.Place.1047": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[51].place"
+      }
+    ],
+    "HeroState.Place.1048": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[52].place"
+      }
+    ],
+    "HeroState.Place.1049": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[53].place"
+      }
+    ],
+    "HeroState.Place.1050": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[54].place"
+      }
+    ],
+    "HeroState.Place.1051": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[55].place"
+      }
+    ],
+    "HeroState.Place.1052": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[56].place"
+      }
+    ],
+    "HeroState.Place.1053": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[57].place"
+      }
+    ],
+    "HeroState.Place.1054": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[58].place"
+      }
+    ],
+    "HeroState.Place.1055": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[59].place"
+      }
+    ],
+    "HeroState.Place.1056": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[60].place"
+      }
+    ],
+    "HeroState.Place.1057": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[61].place"
+      }
+    ],
+    "HeroState.Place.1058": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[62].place"
+      }
+    ],
+    "HeroState.Place.14": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[0].place"
+      }
+    ],
+    "HeroState.Place.15": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[1].place"
+      }
+    ],
+    "HeroState.Place.16": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[2].place"
+      }
+    ],
+    "HeroState.Place.17": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[3].place"
+      }
+    ],
+    "HeroState.Place.18": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[4].place"
+      }
+    ],
+    "HeroState.Place.300307": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[63].place"
+      }
+    ],
+    "HeroState.Place.300308": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[64].place"
+      }
+    ],
+    "HeroState.Place.300309": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[65].place"
+      }
+    ],
+    "HeroState.Place.300310": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[66].place"
+      }
+    ],
+    "HeroState.Place.300311": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[67].place"
+      }
+    ],
+    "HeroState.Place.300312": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[68].place"
+      }
+    ],
+    "HeroState.Place.300313": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[69].place"
+      }
+    ],
+    "HeroState.Place.300314": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[70].place"
+      }
+    ],
+    "HeroState.Place.300315": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[71].place"
+      }
+    ],
+    "HeroState.Place.300316": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[72].place"
+      }
+    ],
+    "HeroState.Place.300407": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[73].place"
+      }
+    ],
+    "HeroState.Place.300408": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[74].place"
+      }
+    ],
+    "HeroState.Place.300409": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[75].place"
+      }
+    ],
+    "HeroState.Place.300410": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[76].place"
+      }
+    ],
+    "HeroState.Place.300411": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[77].place"
+      }
+    ],
+    "HeroState.Place.300412": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[78].place"
+      }
+    ],
+    "HeroState.Place.300413": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[79].place"
+      }
+    ],
+    "HeroState.Place.300414": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[80].place"
+      }
+    ],
+    "HeroState.Place.300415": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[81].place"
+      }
+    ],
+    "HeroState.Place.300416": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[82].place"
+      }
+    ],
+    "HeroState.Place.400207": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[83].place"
+      }
+    ],
+    "HeroState.Place.400208": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[84].place"
+      }
+    ],
+    "HeroState.Place.400209": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[85].place"
+      }
+    ],
+    "HeroState.Place.400210": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[86].place"
+      }
+    ],
+    "HeroState.Place.400211": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[87].place"
+      }
+    ],
+    "HeroState.Place.400212": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[88].place"
+      }
+    ],
+    "HeroState.Place.400307": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[89].place"
+      }
+    ],
+    "HeroState.Place.400308": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[90].place"
+      }
+    ],
+    "HeroState.Place.400309": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[91].place"
+      }
+    ],
+    "HeroState.Place.400310": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[92].place"
+      }
+    ],
+    "HeroState.Place.400311": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[93].place"
+      }
+    ],
+    "HeroState.Place.400312": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[94].place"
+      }
+    ],
+    "HeroState.Place.500101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[95].place"
+      }
+    ],
+    "HeroState.Place.500102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[96].place"
+      }
+    ],
+    "HeroState.Place.500103": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[97].place"
+      }
+    ],
+    "HeroState.Place.500104": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[98].place"
+      }
+    ],
+    "HeroState.Place.500107": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[99].place"
+      }
+    ],
+    "HeroState.Place.500108": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[100].place"
+      }
+    ],
+    "HeroState.Place.500109": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[101].place"
+      }
+    ],
+    "HeroState.Place.500207": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[102].place"
+      }
+    ],
+    "HeroState.Place.500208": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[103].place"
+      }
+    ],
+    "HeroState.Place.500209": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[104].place"
+      }
+    ],
+    "HeroState.Place.500210": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[105].place"
+      }
+    ],
+    "HeroState.Place.500211": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[106].place"
+      }
+    ],
+    "HeroState.Place.500212": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[107].place"
+      }
+    ],
+    "HeroState.Place.500407": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[108].place"
+      }
+    ],
+    "HeroState.Place.500408": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[109].place"
+      }
+    ],
+    "HeroState.Place.500409": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[110].place"
+      }
+    ],
+    "HeroState.Place.500410": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[111].place"
+      }
+    ],
+    "HeroState.Place.500411": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[112].place"
+      }
+    ],
+    "HeroState.Place.500412": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[113].place"
+      }
+    ],
+    "HeroState.Place.500507": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[114].place"
+      }
+    ],
+    "HeroState.Place.500508": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[115].place"
+      }
+    ],
+    "HeroState.Place.500509": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[116].place"
+      }
+    ],
+    "HeroState.Place.500510": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[117].place"
+      }
+    ],
+    "HeroState.Place.500511": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[118].place"
+      }
+    ],
+    "HeroState.Place.500512": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[119].place"
+      }
+    ],
+    "HeroState.Place.500513": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[120].place"
+      }
+    ],
+    "HeroState.Place.500607": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[121].place"
+      }
+    ],
+    "HeroState.Place.500608": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[122].place"
+      }
+    ],
+    "HeroState.Place.500609": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[123].place"
+      }
+    ],
+    "HeroState.Place.500610": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[124].place"
+      }
+    ],
+    "HeroState.Place.500611": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[125].place"
+      }
+    ],
+    "HeroState.Place.500707": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[126].place"
+      }
+    ],
+    "HeroState.Place.500708": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[127].place"
+      }
+    ],
+    "HeroState.Place.500709": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[128].place"
+      }
+    ],
+    "HeroState.Place.500710": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[129].place"
+      }
+    ],
+    "HeroState.Place.500711": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[130].place"
+      }
+    ],
+    "HeroState.Place.500712": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[131].place"
+      }
+    ],
+    "HeroState.Place.501007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[132].place"
+      }
+    ],
+    "HeroState.Place.501008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[133].place"
+      }
+    ],
+    "HeroState.Place.501009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[134].place"
+      }
+    ],
+    "HeroState.Place.501010": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[135].place"
+      }
+    ],
+    "HeroState.Place.501011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.states[136].place"
       }
     ],
     "HeroStory.3001": [
@@ -38662,6 +41637,55 @@
         "file": "meta",
         "category": "meta",
         "trail": "modules[9]"
+      }
+    ],
+    "ShipCabin.Name.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[0].name"
+      }
+    ],
+    "ShipCabin.Name.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[1].name"
+      }
+    ],
+    "ShipCabin.Name.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[2].name"
+      }
+    ],
+    "ShipCabin.Name.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[3].name"
+      }
+    ],
+    "ShipCabin.Name.5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[4].name"
+      }
+    ],
+    "ShipCabin.Name.6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[5].name"
+      }
+    ],
+    "ShipCabin.Name.7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[6].name"
       }
     ],
     "skill:1": [
@@ -62589,6 +65613,41 @@
         "trail": "tasks.weekly[5].title"
       }
     ],
+    "TheaterScene.Desc.9001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[3].description"
+      }
+    ],
+    "TheaterScene.Desc.9002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[0].description"
+      }
+    ],
+    "TheaterScene.Desc.9003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[2].description"
+      }
+    ],
+    "TheaterScene.Desc.9004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[4].description"
+      }
+    ],
+    "TheaterScene.Desc.9006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[1].description"
+      }
+    ],
     "tidemark:300101": [
       {
         "file": "search-index",
@@ -67225,6 +70284,75 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.title"
+      }
+    ],
+    "UI.ShipCabin.Crew.OffShip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.labels.offShip"
+      }
+    ],
+    "UI.ShipCabin.Deck.Lower": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[5].deck"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[6].deck"
+      }
+    ],
+    "UI.ShipCabin.Deck.Middle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[2].deck"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[3].deck"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[4].deck"
+      }
+    ],
+    "UI.ShipCabin.Deck.Upper": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[0].deck"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.cabins[1].deck"
+      }
+    ],
+    "UI.ShipCabin.Period.Evening": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.labels.night"
+      }
+    ],
+    "UI.ShipCabin.Period.Morning": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.labels.day"
+      }
+    ],
+    "UI.ShipCabin.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "cabinLive.title"
       }
     ],
     "UI.Shop.FurnitureNotOpen": [

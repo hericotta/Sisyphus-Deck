@@ -1,0 +1,162 @@
+<script lang="ts">
+  import { t, tf, type Locale } from '#lib/i18n';
+  import { display } from '#lib/format';
+  import PageHeader from '#lib/components/PageHeader.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
+  import Icon from '#lib/components/Icon.svelte';
+
+  let { data }: { data: any } = $props();
+  let locale: Locale = $derived(data.locale);
+  let live = $derived(data.live ?? { cabins: [], states: [], lines: [], heroes: [] });
+  const text = (value: any) => display(value, locale).text;
+  let title = $derived(text(live.title) ?? t(locale, 'nav.cabinLive'));
+  let cabinById = $derived(new Map(live.cabins.map((cabin: any) => [cabin.id, cabin])));
+  const heroName = (hero: any) => text(hero?.name) ?? `#${hero?.id}`;
+
+  let selected = $state<number | null>(null);
+  let heroId = $derived(selected ?? live.heroes[0]?.id ?? null);
+  let hero = $derived(live.heroes.find((entry: any) => entry.id === heroId) ?? null);
+
+  // A row covers hour h of [from, to), wrapping past midnight; 0–0 is an all-day fallback.
+  const allDay = (row: any) => row.from === row.to;
+  const covers = (row: any, h: number) => (row.from < row.to ? h >= row.from && h < row.to : h >= row.from || h < row.to);
+  // Own rows for the hour win over the shared schedule; all-day rows are only a fallback.
+  function candidates(id: number, h: number) {
+    const pick = (owner: number, whole: boolean) => live.states.filter((row: any) => row.hero === owner && allDay(row) === whole && (whole || covers(row, h)));
+    for (const [owner, whole] of [[id, false], [0, false], [id, true], [0, true]] as const) {
+      const rows = pick(owner, whole);
+      if (rows.length) return rows;
+    }
+    return [];
+  }
+  // Consecutive hours with the same candidates become one block.
+  let blocks = $derived.by(() => {
+    if (heroId == null) return [];
+    const out: { from: number; to: number; rows: any[] }[] = [];
+    for (let h = 0; h < 24; h++) {
+      const rows = candidates(heroId, h);
+      const key = rows.map((row: any) => row.id).join(',');
+      const last = out.at(-1);
+      if (last && last.rows.map((row: any) => row.id).join(',') === key) last.to = h + 1;
+      else out.push({ from: h, to: h + 1, rows });
+    }
+    return out;
+  });
+  const hh = (h: number) => `${String(h % 24).padStart(2, '0')}:00`;
+  const share = (row: any, rows: any[]) => Math.round((row.weight / rows.reduce((sum, other) => sum + other.weight, 0)) * 100);
+  const where = (row: any) => (row.cabin ? text((cabinById.get(row.cabin) as any)?.name) : null) ?? text(row.place) ?? '';
+
+  let nowHour = $state<number | null>(null);
+  $effect(() => {
+    nowHour = new Date().getHours();
+  });
+
+  let ownLines = $derived(live.lines.filter((line: any) => line.hero === heroId));
+  let sharedLines = $derived(live.lines.filter((line: any) => line.hero === 0));
+  const periodLabel = (period: number) => (period === 1 ? t(locale, 'cl.period.day') : period === 2 ? t(locale, 'cl.period.night') : t(locale, 'cl.period.any'));
+  const lineWhere = (line: any) => (line.cabin ? text((cabinById.get(line.cabin) as any)?.name) : t(locale, 'cl.anyCabin'));
+  let onWatch = $derived(live.nightWatch?.heroes?.includes(heroId) ?? false);
+</script>
+
+<svelte:head><title>{title} · {t(locale, 'site.subtitle')}</title></svelte:head>
+
+<PageHeader domain="comms" microLabel={t(locale, 'domain.comms.micro')} {title} description={t(locale, 'cl.subtitle')} />
+
+<SectionNav
+  items={[
+    { id: 'cl-cabins', label: t(locale, 'cl.cabins') },
+    { id: 'cl-schedule', label: t(locale, 'cl.schedule') },
+    { id: 'cl-lines', label: t(locale, 'cl.lines') }
+  ]}
+  label={t(locale, 'common.onThisPage')}
+/>
+
+<div class="space-y-6">
+  <section id="cl-cabins" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'cl.cabins')}</h2>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {#each live.cabins as cabin (cabin.id)}
+        <div class="panel p-4">
+          <p class="flex items-center justify-between gap-2 text-2xs font-semibold tracking-widest text-brass-400">
+            <span>{cabin.plate}</span>
+            {#if text(cabin.deck)}<span class="chip text-2xs font-normal tracking-normal">{text(cabin.deck)}</span>{/if}
+          </p>
+          <p class="mt-1 font-display text-base text-foam-100">{text(cabin.name)}</p>
+          {#if text(cabin.description)}<p class="mt-1 text-xs leading-5 text-foam-400">{text(cabin.description)}</p>{/if}
+        </div>
+      {/each}
+    </div>
+  </section>
+
+  <section id="cl-schedule" class="anchor-target">
+    <h2 class="section-title mb-1">{t(locale, 'cl.schedule')}</h2>
+    <p class="mb-3 text-xs text-foam-400">{t(locale, 'cl.scheduleDesc')}</p>
+    <div class="mb-3 flex flex-wrap gap-1.5" role="group" aria-label={t(locale, 'cl.pickHero')}>
+      {#each live.heroes as entry (entry.id)}
+        <button type="button" class="chip {entry.id === heroId ? 'chip-gold' : ''}" aria-pressed={entry.id === heroId} onclick={() => (selected = entry.id)}>
+          {heroName(entry)}{#if entry.own}<span class="ml-1 text-brass-400" aria-hidden="true">•</span>{/if}
+        </button>
+      {/each}
+    </div>
+    {#if hero}
+      <div class="panel p-0">
+        <div class="flex flex-wrap items-center gap-2 border-b border-hull-600/60 p-3">
+          <a href={hero.path} class="font-display text-base text-foam-100 hover:text-brass-300">{heroName(hero)}</a>
+          <span class="text-xs text-foam-500">{hero.own ? t(locale, 'cl.ownSchedule') : t(locale, 'cl.sharedSchedule')}</span>
+        </div>
+        <ol>
+          {#each blocks as block (block.from)}
+            {@const isNow = nowHour != null && nowHour >= block.from && nowHour < block.to}
+            <li class="grid gap-2 border-b border-hull-700/40 p-3 last:border-0 sm:grid-cols-[8rem_1fr] {isNow ? 'bg-brass-500/10' : ''}">
+              <p class="text-sm tabular-nums text-foam-200">
+                {hh(block.from)}–{hh(block.to)}
+                {#if isNow}<span class="chip chip-gold ml-1 text-2xs">{t(locale, 'cl.now')}</span>{/if}
+              </p>
+              <ul class="space-y-1">
+                {#each block.rows as row (row.id)}
+                  <li class="flex flex-wrap items-baseline gap-x-2 text-sm">
+                    <span class="text-foam-100">{text(row.doing)}</span>
+                    <span class="text-xs text-foam-400">· {where(row) || t(locale, 'cl.offShip')}</span>
+                    {#if block.rows.length > 1}<span class="text-2xs tabular-nums text-foam-500">{share(row, block.rows)}%</span>{/if}
+                  </li>
+                {/each}
+              </ul>
+            </li>
+          {/each}
+        </ol>
+      </div>
+      {#if onWatch && live.nightWatch}
+        <p class="mt-2 flex items-center gap-1.5 text-xs text-foam-400">
+          <Icon name="clock" size={12} />
+          {tf(locale, 'cl.nightWatch', { from: hh(live.nightWatch.from), to: hh(live.nightWatch.to), place: text((cabinById.get(live.nightWatch.cabin) as any)?.name) ?? '', doing: text(live.nightWatch.doing) ?? '' })}
+        </p>
+      {/if}
+    {/if}
+    <p class="mt-2 text-xs text-foam-500">{t(locale, 'cl.scheduleNote')}</p>
+  </section>
+
+  <section id="cl-lines" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'cl.lines')}{#if hero}{' · '}{heroName(hero)}{/if}</h2>
+    {#snippet lineList(lines: any[])}
+      <ul class="divide-y divide-hull-700/40">
+        {#each lines as line (line.id)}
+          <li class="grid gap-1 p-3 sm:grid-cols-[11rem_1fr]">
+            <p class="text-2xs text-foam-500">{lineWhere(line)} · {periodLabel(line.period)}</p>
+            <p class="text-sm leading-6 text-foam-200">{text(line.text)}</p>
+          </li>
+        {/each}
+      </ul>
+    {/snippet}
+    {#if ownLines.length}
+      <div class="panel p-0">{@render lineList(ownLines)}</div>
+    {:else}
+      <p class="panel p-4 text-sm text-foam-400">{t(locale, 'cl.noOwnLines')}</p>
+    {/if}
+    {#if sharedLines.length}
+      <details class="panel mt-3 p-0">
+        <summary class="cursor-pointer p-3 text-sm text-foam-200">{tf(locale, 'cl.sharedLines', { n: sharedLines.length })}</summary>
+        <div class="border-t border-hull-600/60">{@render lineList(sharedLines)}</div>
+      </details>
+    {/if}
+  </section>
+</div>

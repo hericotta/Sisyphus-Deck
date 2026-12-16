@@ -120,7 +120,8 @@ export const domains: Domain[] = [
     tone: 'brass',
     links: [
       { href: '/story', labelKey: 'nav.story', icon: 'scroll' },
-      { href: '/life', labelKey: 'nav.life', icon: 'home' }
+      { href: '/life', labelKey: 'nav.life', icon: 'home' },
+      { href: '/cabin-live', labelKey: 'nav.cabinLive', icon: 'ship' }
     ]
   },
   {
