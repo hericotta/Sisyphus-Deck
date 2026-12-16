@@ -42,10 +42,28 @@
     localStorage.setItem('st-sidebar-collapsed', collapsed ? '1' : '0');
   }
   import BuiltWith from '#lib/components/BuiltWith.svelte';
+
+  const ogLocale: Record<string, string> = { vi: 'vi_VN', en: 'en_US', zh: 'zh_CN' };
+  let shareDesc = $derived(`${t(data.locale, 'site.subtitle')} — ${t(data.locale, 'home.desc')}`);
 </script>
 
 <svelte:head>
   <title>{t(data.locale, 'site.title')} · {t(data.locale, 'site.subtitle')}</title>
+  <!-- Link previews (Discord, Facebook, X…). og:title is copied from <title> in hooks.server.ts. -->
+  <meta name="description" content={shareDesc} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={t(data.locale, 'site.title')} />
+  <meta property="og:url" content={page.url.origin + page.url.pathname} />
+  <meta property="og:description" content={shareDesc} />
+  <meta property="og:locale" content={ogLocale[data.locale] ?? 'en_US'} />
+  <meta property="og:image" content={page.url.origin + '/og.jpg'} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${t(data.locale, 'site.title')} · ${t(data.locale, 'site.subtitle')}`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:description" content={shareDesc} />
+  <meta name="twitter:image" content={page.url.origin + '/og.jpg'} />
 </svelte:head>
 
 <a
