@@ -3156,6 +3156,53 @@ function main() {
       .filter(Boolean)
   };
 
+
+  // ---- Customization: player avatars (HeadIcon) and home-screen backgrounds (BoardBg) ----
+  // HeadIcon.EventType: 0 owned by default, 11 own the character (Cond1 = hero),
+  // 1016 own the outfit (Cond1 = skin), 4 affinity level Num with hero Cond1,
+  // 5 own item Cond1. Rows the textmap cannot name (outfits and items with no
+  // string yet) are left out; affinity avatars are named after their hero.
+  const heroByBase = new Map(characters.filter((hero) => hero.dataName).map((hero) => [splashBase(hero.dataName), hero]));
+  const skinRowById = new Map((tableData.Skin || []).map((row) => [row.ID, row]));
+  const heroBrief = (hero) => (hero ? { id: hero.id, name: hero.name, path: hero.path, card: hero.assets?.cardSrc ?? null } : null);
+  const avatarKinds = { 0: 'default', 11: 'character', 1016: 'outfit', 4: 'affinity', 5: 'item' };
+  const avatars = (tableData.HeadIcon || [])
+    .map((row) => {
+      const kind = avatarKinds[row.EventType];
+      if (!kind) return null;
+      const iconBase = /^Role_List2_([A-Za-z0-9-]+?)(?:Sub1|Favor)?_1$/.exec(row.Icon || '')?.[1] ?? null;
+      const favorBase = /^Role_List2_Favor([A-Za-z0-9-]+)_1$/.exec(row.Icon || '')?.[1] ?? null;
+      let hero = null;
+      let skin = null;
+      if (kind === 'character' || kind === 'affinity') hero = characterById.get(row.Cond1) ?? null;
+      if (kind === 'outfit') {
+        const skinRow = skinRowById.get(row.Cond1);
+        skin = skinRow ? textOrNull(skinRow.SkinName) : null;
+        hero = skinRow ? characterById.get(skinRow.HeroID) ?? null : null;
+      }
+      if (kind === 'default') hero = heroByBase.get(favorBase ?? iconBase) ?? null;
+      const name = textOrNull(row.Name);
+      if (!name && kind !== 'affinity' && !(kind === 'default' && hero)) return null;
+      if (kind === 'outfit' && !skin) return null;
+      if (kind === 'item') return null;
+      return { id: row.ID, kind, name, hero: heroBrief(hero), skin, level: kind === 'affinity' ? row.Num ?? null : null };
+    })
+    .filter(Boolean);
+  const customization = {
+    avatars,
+    backgrounds: (tableData.BoardBg || [])
+      .slice()
+      .sort((a, b) => (a.Sort ?? 0) - (b.Sort ?? 0))
+      .map((row) => ({
+        id: row.ID,
+        name: textOrNull(row.Name),
+        description: textOrNull(row.Des),
+        music: textOrNull(row.BgmName),
+        animated: Boolean(row.Spine || row.Video),
+        unlock: row.UnlockType ? { type: row.UnlockType, param: row.UnlockParam ?? null } : null
+      }))
+  };
+
   // ---- Equipment system: qualities, sub-attribute pool, enhancement, recommendations ----
   // Equip* tables. Attribute ids follow EquipSubAttr (1 ATK, 2 DEF, 3 HP, 4 hit, …,
   // 16 ATK%, 17 DEF%, 18 HP%, 19 healing, 20 healing received); 14/15 have no name source.
@@ -3315,7 +3362,7 @@ function main() {
     }
   ].map((category) => ({ ...category, groups: category.groups.filter((entry) => entry.items.length) }));
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, equipment: equipSystem, guides };
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, equipment: equipSystem, guides };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

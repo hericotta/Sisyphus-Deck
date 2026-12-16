@@ -105,6 +105,7 @@ try {
     '/top-up',
     '/shops',
     '/player-level',
+    '/customization',
     '/cabin-live',
     '/phone',
     '/piece-blocks',

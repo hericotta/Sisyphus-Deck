@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8172,
+  "keyCount": 8212,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -16723,6 +16723,244 @@
         "file": "source-items",
         "category": "source-items",
         "trail": "[265].description"
+      }
+    ],
+    "HeadString_1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[0].name"
+      }
+    ],
+    "HeadString_10": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[9].name"
+      }
+    ],
+    "HeadString_11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[10].name"
+      }
+    ],
+    "HeadString_14": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[11].name"
+      }
+    ],
+    "HeadString_15": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[12].name"
+      }
+    ],
+    "HeadString_16": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[13].name"
+      }
+    ],
+    "HeadString_17": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[14].name"
+      }
+    ],
+    "HeadString_18": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[15].name"
+      }
+    ],
+    "HeadString_19": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[16].name"
+      }
+    ],
+    "HeadString_2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[1].name"
+      }
+    ],
+    "HeadString_20": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[17].name"
+      }
+    ],
+    "HeadString_23": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[18].name"
+      }
+    ],
+    "HeadString_24": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[19].name"
+      }
+    ],
+    "HeadString_25": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[20].name"
+      }
+    ],
+    "HeadString_26": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[21].name"
+      }
+    ],
+    "HeadString_3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[2].name"
+      }
+    ],
+    "HeadString_300102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[22].name"
+      }
+    ],
+    "HeadString_300302": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[33].name"
+      }
+    ],
+    "HeadString_300702": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[23].name"
+      }
+    ],
+    "HeadString_4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[3].name"
+      }
+    ],
+    "HeadString_400102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[29].name"
+      }
+    ],
+    "HeadString_400302": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[27].name"
+      }
+    ],
+    "HeadString_400402": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[28].name"
+      }
+    ],
+    "HeadString_400502": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[30].name"
+      }
+    ],
+    "HeadString_5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[4].name"
+      }
+    ],
+    "HeadString_500202": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[24].name"
+      }
+    ],
+    "HeadString_500302": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[25].name"
+      }
+    ],
+    "HeadString_500402": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[31].name"
+      }
+    ],
+    "HeadString_500502": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[26].name"
+      }
+    ],
+    "HeadString_500602": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[32].name"
+      }
+    ],
+    "HeadString_6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[5].name"
+      }
+    ],
+    "HeadString_7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[6].name"
+      }
+    ],
+    "HeadString_8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[7].name"
+      }
+    ],
+    "HeadString_9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[8].name"
       }
     ],
     "HeroDes.3001": [
@@ -44210,6 +44448,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[3].items[4].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[22].skin"
       }
     ],
     "SkinName.300201": [
@@ -44231,6 +44474,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[2].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[33].skin"
       }
     ],
     "SkinName.300401": [
@@ -44257,6 +44505,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[3].items[7].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[23].skin"
       }
     ],
     "SkinName.400101": [
@@ -44276,6 +44529,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[3].items[1].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[29].skin"
       }
     ],
     "SkinName.400201": [
@@ -44297,6 +44555,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[9].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[27].skin"
       }
     ],
     "SkinName.400401": [
@@ -44311,6 +44574,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[10].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[28].skin"
       }
     ],
     "SkinName.400501": [
@@ -44330,6 +44598,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[3].items[0].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[30].skin"
       }
     ],
     "SkinName.400601": [
@@ -44363,6 +44636,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[3].items[6].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[24].skin"
       }
     ],
     "SkinName.500301": [
@@ -44382,6 +44660,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[3].items[2].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[25].skin"
       }
     ],
     "SkinName.500401": [
@@ -44396,6 +44679,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[16].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[31].skin"
       }
     ],
     "SkinName.500501": [
@@ -44410,6 +44698,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[17].outfits[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[26].skin"
       }
     ],
     "SkinName.500601": [
@@ -44429,6 +44722,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[3].items[3].reward.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.avatars[32].skin"
       }
     ],
     "SkinName.500701": [
@@ -67336,6 +67634,48 @@
         "file": "systems",
         "category": "systems",
         "trail": "achievements[3].name"
+      }
+    ],
+    "UI.BoardBg.BgmName.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.backgrounds[0].music"
+      }
+    ],
+    "UI.BoardBg.BgmName.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.backgrounds[1].music"
+      }
+    ],
+    "UI.BoardBg.Des.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.backgrounds[0].description"
+      }
+    ],
+    "UI.BoardBg.Des.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.backgrounds[1].description"
+      }
+    ],
+    "UI.BoardBg.Name.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.backgrounds[0].name"
+      }
+    ],
+    "UI.BoardBg.Name.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "customization.backgrounds[1].name"
       }
     ],
     "UI.Dorm.Cat3": [

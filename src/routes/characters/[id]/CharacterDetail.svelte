@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, tf, type Locale } from '#lib/i18n';
+  import { messages, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle, rangeFill } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
@@ -47,9 +47,15 @@
     }
   }
   let hasStory = $derived(chapters.length > 0 || Boolean(story.text));
+  // Voice IDs end in the VoiceRule type (e.g. 300121 -> 21, Ultimate); the
+  // trigger text comes from VoiceRule, rewritten as voice.trigger.<type>.
+  function voiceTrigger(id: number): string | null {
+    const key = `voice.trigger.${id % 100}` as TranslationKey;
+    return key in messages.vi ? t(locale, key) : null;
+  }
   let voices = $derived(
     character.voices
-      .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text }))
+      .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text, when: voiceTrigger(voice.ID) }))
       .filter((voice: any) => voice.line)
   );
   let outfits = $derived(
@@ -402,6 +408,7 @@
         <li class="panel-flat min-w-0 p-3">
           <p class="text-2xs font-semibold uppercase tracking-wide text-crimson-400">{voice.label}</p>
           <p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200">{voice.line}</p>
+          {#if voice.when}<p class="mt-1.5 flex gap-1.5 text-2xs leading-5 text-foam-500"><span class="shrink-0 font-semibold text-foam-400">{t(locale, 'characters.voiceWhen')}:</span><span>{voice.when}</span></p>{/if}
         </li>
       {/each}
     </ul>
