@@ -981,7 +981,7 @@ const zh: typeof vi = {
   "cust.unlock.outfit": "拥有时装「{outfit}」",
   "cust.unlock.affinity": "{hero}好感度达到 {level} 级",
   "cust.affinityNote": "回忆头像取自角色好感 CG。表中尚无正式名称，此处按表注「<角色名>回忆」命名。",
-  "cust.thumbNote": "缩略图为本站角色卡图，并非游戏内头像原图。表中有但文本中无名称的头像未列出。",
+  "cust.thumbNote": "缩略图取自角色卡图、汐痕原画（时装）与好感 CG（回忆）的面部裁切，并非游戏内头像原图。表中有但文本中无名称的头像未列出。",
   "cust.backgrounds": "主界面背景",
   "cust.backgroundsDesc": "主界面的场景与音乐，可在「切换背景」中更换。",
   "cust.bg.locked": "需解锁",
