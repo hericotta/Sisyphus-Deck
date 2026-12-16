@@ -105,6 +105,7 @@ try {
     '/top-up',
     '/shops',
     '/player-level',
+    '/cabin-live',
     '/piece-blocks',
     '/abyss',
     '/abyss/shallow-survey',

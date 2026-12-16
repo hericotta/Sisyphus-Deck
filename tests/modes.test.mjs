@@ -98,3 +98,13 @@ test('player level table covers levels 1-100', () => {
   assert.equal(pl.levels.at(-1).exp, null);
   assert.ok(pl.totalExp > 0);
 });
+
+test('cabin live keeps only the everyday schedule and translated lines', () => {
+  const live = systems.cabinLive;
+  assert.equal(live.cabins.length, 7);
+  assert.ok(live.states.length > 100);
+  assert.ok(live.nightWatch.heroes.length > 0);
+  for (const value of [...live.cabins.map((c) => c.name), ...live.states.map((s) => s.doing), ...live.lines.map((l) => l.text)]) {
+    assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
+  }
+});
