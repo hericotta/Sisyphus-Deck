@@ -1,0 +1,127 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { BGM_TRACKS, bgm, readStoredBgm, storeBgm } from '#lib/bgm.svelte';
+
+  const VOLUME = 0.5;
+  const FADE_MS = 700;
+
+  let audio: HTMLAudioElement | undefined = $state();
+  let ready = $state(false);
+  let resumeAt = 0;
+  let fadeTimer: ReturnType<typeof setInterval> | undefined;
+  let removeGestureListeners: (() => void) | null = null;
+
+  /** Volume ramp on a timer (not rAF, which stops in background tabs). iOS ignores volume. */
+  function fade(to: number, done?: () => void) {
+    clearInterval(fadeTimer);
+    const el = audio;
+    if (!el) return;
+    const from = el.volume;
+    const start = performance.now();
+    fadeTimer = setInterval(() => {
+      const k = Math.min(1, (performance.now() - start) / FADE_MS);
+      el.volume = Math.min(1, Math.max(0, from + (to - from) * k));
+      if (k >= 1) {
+        clearInterval(fadeTimer);
+        done?.();
+      }
+    }, 30);
+  }
+
+  function setMediaSession() {
+    if (!('mediaSession' in navigator)) return;
+    navigator.mediaSession.metadata = new MediaMetadata({ title: bgm.track.title, artist: 'Scarlet Tide: ZeroERA', album: 'OST' });
+    navigator.mediaSession.setActionHandler('play', () => {
+      bgm.enabled = true;
+      void start();
+    });
+    navigator.mediaSession.setActionHandler('pause', () => (bgm.enabled = false));
+  }
+
+  async function start() {
+    const el = audio;
+    if (!el) return;
+    const track = bgm.track;
+    if (el.dataset.track !== track.id) {
+      if (el.dataset.track) resumeAt = 0;
+      el.dataset.track = track.id;
+      // Media fragment: resume where the last page left off (first start only).
+      el.src = resumeAt > 0 && resumeAt < track.duration ? `${track.src}#t=${resumeAt}` : track.src;
+      el.volume = 0;
+    }
+    try {
+      await el.play();
+      resumeAt = 0;
+      bgm.blocked = false;
+      setMediaSession();
+      fade(VOLUME);
+    } catch (error) {
+      if ((error as DOMException)?.name === 'NotAllowedError') {
+        bgm.blocked = true;
+        waitForGesture();
+      }
+    }
+  }
+
+  function stop() {
+    removeGestureListeners?.();
+    bgm.blocked = false;
+    const el = audio;
+    if (!el || el.paused) return;
+    fade(0, () => {
+      if (!bgm.enabled) el.pause();
+    });
+  }
+
+  /** Autoplay was refused: start on the first click, tap or key press anywhere. */
+  function waitForGesture() {
+    if (removeGestureListeners) return;
+    const events = ['pointerup', 'keydown', 'touchend'] as const;
+    const go = () => {
+      removeGestureListeners?.();
+      if (bgm.enabled) void start();
+    };
+    for (const name of events) window.addEventListener(name, go, { capture: true });
+    removeGestureListeners = () => {
+      for (const name of events) window.removeEventListener(name, go, { capture: true });
+      removeGestureListeners = null;
+    };
+  }
+
+  onMount(() => {
+    const stored = readStoredBgm();
+    if (BGM_TRACKS.some((track) => track.id === stored.track)) bgm.trackId = stored.track!;
+    resumeAt = typeof stored.time === 'number' ? stored.time : 0;
+    bgm.enabled = stored.enabled === true;
+    ready = true;
+
+    const save = () => storeBgm(audio?.currentTime || resumeAt);
+    const onVisibility = () => document.visibilityState === 'hidden' && save();
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('pagehide', save);
+      document.removeEventListener('visibilitychange', onVisibility);
+      removeGestureListeners?.();
+      clearInterval(fadeTimer);
+    };
+  });
+
+  $effect(() => {
+    const enabled = bgm.enabled;
+    void bgm.trackId;
+    if (!ready) return;
+    if (enabled) void start();
+    else stop();
+    // Before the first start the element is empty: keep the saved position.
+    storeBgm(audio?.currentTime || resumeAt);
+  });
+</script>
+
+<audio
+  bind:this={audio}
+  loop
+  preload="none"
+  onplay={() => (bgm.playing = true)}
+  onpause={() => (bgm.playing = false)}
+></audio>

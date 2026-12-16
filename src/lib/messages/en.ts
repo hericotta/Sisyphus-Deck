@@ -1046,6 +1046,16 @@ const en: typeof vi = {
   "characters.damageType": "Damage type",
   "abyss.unlockLevel": "Unlocks at Navigator level 18.",
   "home.searchLabel": "Quick search from the home page",
+  "settings.title": "Settings",
+  "settings.language": "Language",
+  "settings.theme": "Appearance",
+  "settings.light": "Light",
+  "settings.dark": "Dark",
+  "settings.music": "Background music",
+  "settings.on": "On",
+  "settings.off": "Off",
+  "settings.track": "Choose a track",
+  "settings.musicBlocked": "Your browser blocked autoplay. Click or tap anywhere on the page to start.",
 };
 
 export default en;
