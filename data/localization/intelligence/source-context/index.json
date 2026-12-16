@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8212,
+  "keyCount": 8350,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -40294,6 +40294,972 @@
         "file": "skills",
         "category": "skills",
         "trail": "[175].name"
+      }
+    ],
+    "PlayEventLine.1011": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.reactionGeneric[0].text"
+      }
+    ],
+    "PlayEventLine.1012": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.reactionGeneric[1].text"
+      }
+    ],
+    "PlayEventLine.1013": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.reactionGeneric[2].text"
+      }
+    ],
+    "PlayEventLine.1014": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.reactionGeneric[3].text"
+      }
+    ],
+    "PlayEventLine.1015": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.reactionGeneric[4].text"
+      }
+    ],
+    "PlayEventLine.1016": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.reactionGeneric[5].text"
+      }
+    ],
+    "PlayEventLine.300111": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.300112": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.300113": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.300114": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.300115": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.300116": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.300211": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.300212": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.300213": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.300214": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.300215": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.300216": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.300311": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.300312": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.300313": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.300314": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.300315": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.300316": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.300411": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.300412": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.300413": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.300414": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.300415": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.300416": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.300511": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.300512": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.300513": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.300514": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.300515": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.300516": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.300611": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.300612": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.300613": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.300614": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.300615": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.300616": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.300711": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.300712": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.300713": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.300714": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.300715": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.300716": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.400111": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.400112": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.400113": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.400114": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.400115": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.400116": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.400211": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.400212": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.400213": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.400214": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.400215": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.400216": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.400311": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.400312": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.400313": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.400314": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.400315": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.400316": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.400411": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.400412": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.400413": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.400414": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.400415": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.400416": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.400511": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.400512": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.400513": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.400514": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.400515": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.400516": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.400611": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.400612": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.400613": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.400614": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.400615": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.400616": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.500111": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.500112": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.500113": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.500114": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.500115": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.500116": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.500211": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.500212": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.500213": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.500214": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.500215": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.500216": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.500311": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.500312": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.500313": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.500314": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.500315": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.500316": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.500411": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.500412": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.500413": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.500414": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.500415": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.500416": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.500511": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.500512": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.500513": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.500514": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.500515": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.500516": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.500611": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.500612": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.500613": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.500614": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.500615": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.500616": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.500711": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.500712": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.500713": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.500714": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.500715": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.500716": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.501011": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.501012": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.501013": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.501014": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.501015": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.501016": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].reactions[5].text"
+      }
+    ],
+    "PlayEventLine.501111": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].reactions[0].text"
+      }
+    ],
+    "PlayEventLine.501112": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].reactions[1].text"
+      }
+    ],
+    "PlayEventLine.501113": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].reactions[2].text"
+      }
+    ],
+    "PlayEventLine.501114": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].reactions[3].text"
+      }
+    ],
+    "PlayEventLine.501115": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].reactions[4].text"
+      }
+    ],
+    "PlayEventLine.501116": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].reactions[5].text"
       }
     ],
     "Recipe:60001": [

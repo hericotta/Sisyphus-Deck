@@ -53,6 +53,13 @@
     const key = `voice.trigger.${id % 100}` as TranslationKey;
     return key in messages.vi ? t(locale, key) : null;
   }
+  // Phone reaction messages; {0} is the stage (event 1) or the level (event 2).
+  let reactions = $derived(
+    (character.reactions ?? [])
+      .map((row: any, index: number) => ({ index, event: row.event, line: display(row.text, locale).text }))
+      .filter((row: any) => row.line)
+      .map((row: any) => ({ ...row, line: row.line.replaceAll('{0}', t(locale, row.event === 2 ? 'react.ph.level' : 'react.ph.stage')) }))
+  );
   let voices = $derived(
     character.voices
       .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text, when: voiceTrigger(voice.ID) }))
@@ -139,6 +146,7 @@
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
     ...(favorCg ? [{ id: 'affinity-cg', label: t(locale, 'characters.favorCg') }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
+    ...(reactions.length ? [{ id: 'reactions', label: t(locale, 'react.title'), count: reactions.length }] : []),
     ...(outfits.length ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
     { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
   ]);
@@ -421,6 +429,22 @@
     {/if}
   </section>
   {/if}
+
+  {#if reactions.length}
+  <section id="reactions" class="detail-section">
+    <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>
+    <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="text-brass-300 hover:text-brass-200">{t(locale, 'nav.phone')}</a></p>
+    <ul class="grid gap-2 md:grid-cols-2">
+      {#each reactions as row (row.index)}
+        <li class="panel-flat min-w-0 p-3">
+          <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400">{t(locale, `react.event.${row.event}` as any)}</p>
+          <p class="mt-1 break-words text-sm leading-6 text-foam-200">{row.line}</p>
+        </li>
+      {/each}
+    </ul>
+  </section>
+  {/if}
+
 
   {#if outfits.length}
   <section id="outfits" class="detail-section">

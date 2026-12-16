@@ -7,7 +7,8 @@
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-  let phone = $derived(data.phone ?? { items: [], gifts: [], heroes: [], letterDays: [], tidemarks: [] });
+  let phone = $derived(data.phone ?? { items: [], gifts: [], heroes: [], letterDays: [], tidemarks: [], reactionEvents: [], reactionGeneric: [] });
+  const reactionLine = (row: any) => (text(row.text) ?? '').replaceAll('{0}', t(locale, row.event === 2 ? 'react.ph.level' : 'react.ph.stage'));
   const text = (value: any) => display(value, locale).text;
   let title = $derived(t(locale, 'nav.phone'));
   let heroById = $derived(new Map(phone.heroes.map((hero: any) => [hero.id, hero])));
@@ -29,7 +30,8 @@
     { id: 'ph-gifts', label: t(locale, 'phone.gifts') },
     { id: 'ph-heroes', label: t(locale, 'phone.heroes') },
     { id: 'ph-items', label: t(locale, 'phone.items') },
-    { id: 'ph-tidemarks', label: t(locale, 'phone.tidemarks') }
+    { id: 'ph-tidemarks', label: t(locale, 'phone.tidemarks') },
+    { id: 'ph-reactions', label: t(locale, 'react.title') }
   ]}
   label={t(locale, 'common.onThisPage')}
 />
@@ -155,5 +157,26 @@
         </article>
       {/each}
     </div>
+  </section>
+  <section id="ph-reactions" class="anchor-target">
+    <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>
+    <p class="mb-3 text-xs text-foam-400">{t(locale, 'react.phoneDesc')}</p>
+    <ul class="space-y-2">
+      {#each phone.reactionEvents ?? [] as ev (ev.id)}
+        <li class="panel-flat p-3 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-4">
+          <div>
+            <p class="text-sm font-semibold text-foam-100">{t(locale, `react.event.${ev.id}` as any)}</p>
+            <p class="mt-0.5 text-xs text-foam-400">{tf(locale, `react.eventDesc.${ev.id}` as any, { n: ev.param ?? '' })}</p>
+          </div>
+          <div class="mt-2 space-y-1 border-t border-hull-700/50 pt-2 sm:mt-0 sm:border-0 sm:pt-0">
+            <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'react.generic')}</p>
+            {#each (phone.reactionGeneric ?? []).filter((row: any) => row.event === ev.id) as row, index (index)}
+              <p class="text-sm leading-6 text-foam-200">「{reactionLine(row)}」</p>
+            {/each}
+          </div>
+        </li>
+      {/each}
+    </ul>
+    <p class="mt-2 text-xs text-foam-500">{t(locale, 'react.note')}</p>
   </section>
 </div>

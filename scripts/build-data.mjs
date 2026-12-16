@@ -1216,6 +1216,11 @@ function main() {
       title: localized(row.ArchiveTitle, zhMap, viMap, enMap),
       text: localized(row.Archive, zhMap, viMap, enMap)
     }));
+    // Phone reaction messages (PlayEventLine, Review 2 = retired). Hero lines
+    // carry the hero in their ID (300111 -> 3001); {0} is the stage or level.
+    const reactions = (tableData.PlayEventLine || [])
+      .filter((row) => row.Review !== 2 && (row.HeroId ?? Math.floor(row.ID / 100)) === hero.ID && zhMap.has(row.TextKey))
+      .map((row) => ({ event: row.Event, text: localized(row.TextKey, zhMap, viMap, enMap) }));
     const voices = voiceRows
       .filter((row) => row.HeroID === hero.ID)
       .map((row) => ({
@@ -1232,6 +1237,7 @@ function main() {
       description,
       story,
       storyChapters,
+      reactions,
       baseinfo,
       cv,
       cvPinyin: cvLatin,
@@ -3138,6 +3144,10 @@ function main() {
       const hero = characterById.get(row.ID);
       return { id: row.ID, name: hero.name, path: hero.path, birthday: parseBirthday(row.Birthday), liked: row.GiftPreference || [] };
     }),
+    reactionEvents: (tableData.PlayEvent || []).filter((row) => row.Enabled).map((row) => ({ id: row.ID, param: row.Param ?? null })),
+    reactionGeneric: (tableData.PlayEventLine || [])
+      .filter((row) => row.Review !== 2 && row.ID < 10000 && zhMap.has(row.TextKey))
+      .map((row) => ({ event: row.Event, text: textOrNull(row.TextKey) })),
     letterDays: [...new Set((tableData.LetterTemplate || []).map((row) => row.Day).filter((day) => day > 0))].sort((a, b) => a - b),
     tidemarks: tidemarks
       .map((card) => {
