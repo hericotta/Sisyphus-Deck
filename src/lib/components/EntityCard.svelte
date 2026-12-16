@@ -48,13 +48,17 @@
   // Portrait crop like the card WebPs (scripts/assets/card-thumbs.py): the face box
   // (centre cx, cy and width s, in source pixels) is 36% of the card width, centred
   // across and 42% down the 3:4 box.
+  // Roster tiles frame a bust like the HSR list portraits: face box 38% of the
+  // tile width, centred 32% down, the body fading out towards the foot.
+  const BUST_W = 0.38;
+  const BUST_Y = 32;
   let frameStyle = $derived.by(() => {
     const f = imageFrame;
     if (!f || !(f.s > 0)) return null;
-    const k = 0.36 / f.s; // card widths per source pixel
+    const k = BUST_W / f.s; // card widths per source pixel
     const width = f.w * k * 100;
     const left = 50 - f.cx * k * 100;
-    const top = 42 - f.cy * k * 0.75 * 100;
+    const top = BUST_Y - f.cy * k * 0.75 * 100;
     return `position:absolute;max-width:none;width:${width.toFixed(2)}%;height:auto;left:${left.toFixed(2)}%;top:${top.toFixed(2)}%`;
   });
 
@@ -87,6 +91,8 @@
   let broken = $state(false);
   let resolvedSrc = $derived(broken ? null : cardSrc(imageSrc));
   let showImage = $derived(Boolean(resolvedSrc));
+  // Card WebPs (scripts/assets/card-thumbs.py) put the face box at 36% of the width, 42% down.
+  let isCardCrop = $derived(category === 'character' && /\/cards\//.test(resolvedSrc ?? ''));
   let rarityLevel = $derived(rarity !== null && rarity !== undefined ? Math.min(Math.max(Number(rarity) || 1, 1), 6) : null);
   let mediaAspect = $derived(
     variant === 'portrait' ? 'aspect-[3/4]' : variant === 'compact' ? 'aspect-[4/3]' : 'aspect-square'
@@ -130,7 +136,7 @@
             height={640}
             loading="lazy"
             decoding="async"
-            class="h-full w-full object-cover object-top"
+            class={isCardCrop ? 'roster-card-art roster-card-bust' : 'h-full w-full object-cover object-top'}
             onerror={() => (broken = true)}
           />
         {/if}
