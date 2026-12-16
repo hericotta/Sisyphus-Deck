@@ -2946,6 +2946,108 @@ function main() {
     pass: { name: textOrNull('UI.Main.Passport') }
   };
 
+  // ---- Gacha odds curves (GachaOddsHero / GachaOddsSubCard) ----
+  // Each row is one pull since the last 5★: the 5★ weight (‰) for that pull.
+  // A banner uses the table whose length equals its 5★ hard pity (70 / 50);
+  // the consolidated rates this gives (2.14% / 3.15%) match the in-game text.
+  const oddsCurve = (rows) => {
+    const chances = rows.slice().sort((a, b) => a.ID - b.ID).map((row) => ((row.WeightList || []).find((w) => w.Rare === 5)?.Weight ?? 0) / 1000);
+    if (!chances.length) return null;
+    let survive = 1;
+    let expected = 0;
+    const pulls = chances.map((chance, index) => {
+      const atThis = survive * chance;
+      expected += (index + 1) * atThis;
+      survive *= 1 - chance;
+      return { pull: index + 1, chance, cumulative: 1 - survive };
+    });
+    const base = chances[0];
+    const softStart = pulls.find((row) => row.chance > base && row.pull < pulls.length)?.pull ?? null;
+    return {
+      hard: pulls.length,
+      base,
+      softStart,
+      step: softStart && softStart > 1 ? chances[softStart] - chances[softStart - 1] : null,
+      expected,
+      rate: expected ? 1 / expected : null,
+      median: pulls.find((row) => row.cumulative >= 0.5)?.pull ?? null,
+      pulls
+    };
+  };
+  const gachaOdds = [
+    { id: 'character', curve: oddsCurve(tableData.GachaOddsHero || []) },
+    { id: 'tidemark', curve: oddsCurve(tableData.GachaOddsSubCard || []) }
+  ]
+    .filter((entry) => entry.curve)
+    .map((entry) => ({ ...entry.curve, id: entry.id, banners: gachaBanners.filter((banner) => banner.pity5 === entry.curve.hard).map((banner) => ({ id: banner.id, name: banner.name })) }));
+
+  // ---- Shops (Shop / ShopSlot / ShopRefreshPool) ----
+  // Only pools reachable from a ShopSlot are on sale. RefreshCycle: 1 daily,
+  // 2 weekly, 3 monthly, none = lifetime limit (matches the 每周限购 label of the
+  // special shop and the "refreshes on the 1st" comment of the exchange shop).
+  // The guild shop (no guild in the Function table) and the two hidden mini-game
+  // shops (not shown as shop tabs) are left out.
+  const skinById = new Map((tableData.Skin || []).map((row) => [row.ID, row]));
+  function shopRewardRef(reward) {
+    if (reward?.Type === 10) {
+      const skin = skinById.get(reward.ID);
+      const hero = skin ? characterById.get(skin.HeroID) : null;
+      const card = skin && !hero ? tidemarks.find((tidemark) => tidemark.id === skin.HeroID) : null;
+      return { num: reward.Num ?? 1, name: skin ? textOrNull(skin.SkinName) : null, path: hero?.path ?? card?.path ?? null, owner: hero?.name ?? card?.name ?? null, skin: true, id: reward.ID };
+    }
+    return rewardRef(reward);
+  }
+  const shopNames = {
+    1: literal('赤晶商店', 'Cửa hàng Tinh Thể Đỏ', 'Scarlet Crystal Shop'),
+    3: textOrNull('UI.Shop.Tab.Goods'),
+    4: textOrNull('UI.Shop.Tab.Special'),
+    7: textOrNull('UI.Shop.Tab.Skin'),
+    11: textOrNull('UI.Shop.Tab.Furniture'),
+    14: literal('兑换商店', 'Cửa hàng đổi', 'Exchange Shop')
+  };
+  const shopNotes = {
+    11: textOrNull('UI.Shop.FurnitureNotOpen')
+  };
+  const shopPoolById = new Map((tableData.ShopRefreshPool || []).map((row) => [row.ID, row]));
+  const shops = (tableData.Shop || [])
+    .filter((shop) => shopNames[shop.ID])
+    .map((shop) => {
+      const slots = (tableData.ShopSlot || []).filter((slot) => slot.ShopID === shop.ID);
+      const seen = new Set();
+      // A shop without slots (the skin shop) sells every pool row that names it.
+      const entries = slots.length
+        ? slots.flatMap((slot) => (slot.Pool || []).map((poolId) => ({ slot, row: shopPoolById.get(poolId) })))
+        : (tableData.ShopRefreshPool || []).filter((row) => row.ShopID === shop.ID).map((row) => ({ slot: {}, row }));
+      const items = entries
+        .filter(({ row }) => row && !seen.has(row.ID) && seen.add(row.ID))
+        .map(({ slot, row }) => ({
+          id: row.ID,
+          reward: shopRewardRef(row.Reward),
+          cost: rewardRef(row.Deduct),
+          // Escalating prices per purchase (only the stamina row has them).
+          prices: Array.isArray(row.Param) && row.Param.length > 1 && row.Param[0] === row.Deduct?.Num ? row.Param : null,
+          limit: row.PurchaseLimit > 0 ? row.PurchaseLimit : null,
+          unlockLevel: slot.UnlockLevel ?? null,
+          test: /测试/.test(row.Comment || '')
+        }));
+      return {
+        id: shop.ID,
+        name: shopNames[shop.ID],
+        note: shopNotes[shop.ID] ?? null,
+        cycle: { 1: 'day', 2: 'week', 3: 'month' }[shop.RefreshCycle] ?? 'total',
+        items
+      };
+    });
+
+  // ---- Player (Navigator) level (PlayerLevel) ----
+  // MaxWood / MaxMonster belong to the removed base-building mode and are left out.
+  const playerLevelRows = (tableData.PlayerLevel || []).slice().sort((a, b) => a.ID - b.ID);
+  const playerLevel = {
+    stamina: textOrNull('Resource.1008'),
+    levels: playerLevelRows.map((row) => ({ level: row.ID, exp: row.UpgradeExperience > 0 ? row.UpgradeExperience : null, maxStamina: row.MaxStamina ?? null, staminaReward: row.AwardStamina ?? null })),
+    totalExp: playerLevelRows.reduce((sum, row) => sum + (row.UpgradeExperience > 0 ? row.UpgradeExperience : 0), 0)
+  };
+
   // ---- Equipment system: qualities, sub-attribute pool, enhancement, recommendations ----
   // Equip* tables. Attribute ids follow EquipSubAttr (1 ATK, 2 DEF, 3 HP, 4 hit, …,
   // 16 ATK%, 17 DEF%, 18 HP%, 19 healing, 20 healing received); 14/15 have no name source.
@@ -3105,7 +3207,7 @@ function main() {
     }
   ].map((category) => ({ ...category, groups: category.groups.filter((entry) => entry.items.length) }));
 
-  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, equipment: equipSystem, guides };
+  const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, equipment: equipSystem, guides };
 
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {

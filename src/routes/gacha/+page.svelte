@@ -9,6 +9,12 @@
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   const RARES = ['5', '4', '3'] as const;
+  const pct = (value: number, digits = 1) => `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value * 100)}%`;
+  // Pull number by which the chance of having hit a 5★ first reaches each mark.
+  const MARKS = [0.25, 0.5, 0.75, 0.9];
+  const reachBy = (curve: any, mark: number) => curve.pulls.find((row: any) => row.cumulative >= mark)?.pull ?? curve.hard;
+  // Rows worth listing: the flat stretch as one row, then every pull where the rate changes.
+  const curveRows = (curve: any) => curve.pulls.filter((row: any, index: number) => index === 0 || row.chance !== curve.pulls[index - 1].chance);
 
   // Limited banners repeat the standard pools. When a banner's pool is exactly
   // the union of earlier banners' pools, its list is folded and names them.
@@ -35,7 +41,7 @@
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 
 <SectionNav
-  items={data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` }))}
+  items={[...data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` })), ...(data.odds.length ? [{ id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
   label={t(locale, 'common.onThisPage')}
 />
 
@@ -95,4 +101,47 @@
       {/if}
     </section>
   {/each}
+
+  {#if data.odds.length}
+    <section id="gacha-odds" class="anchor-target">
+      <h2 class="section-title mb-1">{t(locale, 'gacha.odds.title')}</h2>
+      <p class="mb-3 text-xs text-foam-400">{t(locale, 'gacha.odds.desc')}</p>
+      <div class="grid gap-4 lg:grid-cols-2">
+        {#each data.odds as curve (curve.id)}
+          <div class="panel p-4">
+            <p class="font-display text-base text-foam-100">{curve.id === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</p>
+            <p class="mt-0.5 text-2xs text-foam-500">{curve.banners.map((banner: any) => display(banner.name, locale).text).filter(Boolean).join(' · ')}</p>
+            <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-3">
+              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.base')}</dt><dd class="text-foam-100 tabular-nums">{pct(curve.base)}</dd></div>
+              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.soft')}</dt><dd class="text-foam-100 tabular-nums">{curve.softStart ? tf(locale, 'gacha.odds.softValue', { n: curve.softStart, step: pct(curve.step) }) : t(locale, 'gacha.odds.none')}</dd></div>
+              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.hard')}</dt><dd class="text-foam-100 tabular-nums">{curve.hard}</dd></div>
+              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.expected')}</dt><dd class="text-brass-300 tabular-nums">{curve.expected.toFixed(1)}</dd></div>
+              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.rate')}</dt><dd class="text-foam-100 tabular-nums">{pct(curve.rate, 2)}</dd></div>
+              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.median')}</dt><dd class="text-foam-100 tabular-nums">{curve.median}</dd></div>
+            </dl>
+            <p class="mt-3 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'gacha.odds.reach')}</p>
+            <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
+              {#each MARKS as mark (mark)}<li class="chip">{pct(mark, 0)} · {tf(locale, 'gacha.odds.byPull', { n: reachBy(curve, mark) })}</li>{/each}
+            </ul>
+            <div class="mt-3 max-h-72 overflow-y-auto rounded border border-hull-600/50">
+              <table class="w-full text-xs tabular-nums">
+                <thead class="sticky top-0 bg-hull-850 text-2xs uppercase tracking-wide text-foam-500">
+                  <tr><th class="p-2 text-left">{t(locale, 'gacha.odds.pull')}</th><th class="p-2 text-right">{t(locale, 'gacha.odds.chance')}</th><th class="p-2 text-right">{t(locale, 'gacha.odds.cumulative')}</th></tr>
+                </thead>
+                <tbody>
+                  {#each curveRows(curve) as row (row.pull)}
+                    <tr class="border-t border-hull-700/40">
+                      <td class="p-2 text-foam-200">{row.pull === 1 && curve.softStart ? `1–${curve.softStart - 1}` : row.pull === 1 ? `1–${curve.hard - 1}` : row.pull}</td>
+                      <td class="p-2 text-right text-foam-100">{pct(row.chance)}</td>
+                      <td class="p-2 text-right text-foam-400">{pct(row.pull === 1 ? (curve.pulls[(curve.softStart ?? curve.hard) - 2]?.cumulative ?? row.cumulative) : row.cumulative)}</td>
+                    </tr>
+                  {/each}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        {/each}
+      </div>
+    </section>
+  {/if}
 </div>

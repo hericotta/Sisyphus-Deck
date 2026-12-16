@@ -103,6 +103,8 @@ try {
     '/laimont-kitchen',
     '/resource-totals',
     '/top-up',
+    '/shops',
+    '/player-level',
     '/piece-blocks',
     '/abyss',
     '/abyss/shallow-survey',
