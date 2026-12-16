@@ -175,6 +175,21 @@ test('hero class, position and damage type match the beta character screen', () 
   }
 });
 
+test('hero class follows Unit.Occupation (FormationBonus: 1 guard, 2 damage, 3 support)', () => {
+  const characters = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'characters.json'), 'utf8'));
+  const units = new Map(
+    JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'Unit.json'), 'utf8')).map((row) => [row.ID, row])
+  );
+  const byOccupation = { 1: 'defense', 2: 'attack', 3: 'support' };
+  for (const hero of characters) {
+    assert.equal(hero.role?.key, byOccupation[units.get(hero.unitId)?.Occupation], `${hero.id} role`);
+  }
+  const heroes = new Map(characters.map((hero) => [hero.id, hero]));
+  // Damage type follows the skill text where Unit.DamageType is stale.
+  assert.equal(heroes.get(3003).damage?.key, 'physical');
+  assert.equal(heroes.get(3004).damage?.key, 'physical');
+});
+
 test('shops and achievements match the beta screens', () => {
   const shops = new Map(systems.shops.map((shop) => [shop.id, shop]));
   const daily = new Map(shops.get(3).items.map((item) => [item.id, item]));
