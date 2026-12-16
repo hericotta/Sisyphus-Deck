@@ -3474,6 +3474,24 @@ function main() {
   sizes['upcoming.json'] = writeJson('upcoming.json', upcoming);
   sizes['skills.json'] = writeJson('skills.json', skills);
   sizes['equipment.json'] = writeJson('equipment.json', equipment);
+  // Phone items (Goods/Useable) name the chatting character at runtime through {0};
+  // outside the game there is no character, so show a generic noun instead.
+  const fillCharacterSlot = (text, lang) => {
+    const noun = lang === 'zh' ? '角色' : lang === 'vi' ? 'nhân vật' : 'the character';
+    return text.replace(/^\{0\}/, noun[0].toUpperCase() + noun.slice(1)).replaceAll('{0}', noun);
+  };
+  const fillSlots = (value, lang) => {
+    if (typeof value === 'string') return value.includes('{0}') ? fillCharacterSlot(value, /[\u4e00-\u9fff]/.test(value) ? 'zh' : lang) : value;
+    if (Array.isArray(value)) return value.map((entry) => fillSlots(entry, lang));
+    if (!value || typeof value !== 'object') return value;
+    for (const [field, child] of Object.entries(value)) {
+      if (field === 'raw' || field === 'provenance') continue;
+      value[field] = fillSlots(child, /^vi|Vi$/.test(field) ? 'vi' : /^en|En$/.test(field) ? 'en' : lang);
+    }
+    return value;
+  };
+  for (const item of items) if (item.type === 'Useable') fillSlots(item, 'en');
+  for (const item of sourceItems) if (String(item.description?.key ?? '').startsWith('UseableDes.')) fillSlots(item, 'en');
   sizes['items.json'] = writeJson('items.json', items);
   sizes['source-items.json'] = writeJson('source-items.json', sourceItems);
   sizes['enemies.json'] = writeJson('enemies.json', enemies);
