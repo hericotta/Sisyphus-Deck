@@ -32,7 +32,7 @@
 
 <svelte:head><title>{t(locale, 'gacha.title')} · {t(locale, 'site.subtitle')}</title></svelte:head>
 
-<PageHeader domain="crew" microLabel={t(locale, 'domain.crew.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
+<PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 
 <SectionNav
   items={data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` }))}

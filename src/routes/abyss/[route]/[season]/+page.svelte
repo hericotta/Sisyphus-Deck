@@ -20,7 +20,7 @@
 <svelte:head><title>{title} · {routeName}</title></svelte:head>
 
 <DetailBreadcrumb items={[{ label: t(locale, 'nav.abyss'), href: '/abyss' }, { label: routeName, href: data.route.path }, { label: title }]} />
-<PageHeader domain="modes" microLabel={routeName} {title} description={text(season.description) ?? ''}>
+<PageHeader domain={data.route.kind === 'permanent' ? 'voyage' : 'modes'} microLabel={routeName} {title} description={text(season.description) ?? ''}>
   <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
     {#if status}<span class="chip {SEASON_STATUS_TONE[status]}">{t(locale, SEASON_STATUS_KEY[status])}</span>{/if}
     {#if span}<span class="text-foam-400">{span}</span>{/if}

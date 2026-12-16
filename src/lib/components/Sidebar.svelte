@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import { formatTimestamp } from '#lib/format';
-  import { activeDomain, navDomains, type DomainId } from '#lib/domain';
+  import { activeDomain, activeDomainLink, navDomains, type DomainId, type DomainLink } from '#lib/domain';
   import Icon from './Icon.svelte';
 
   let {
@@ -27,6 +27,9 @@
   let primaryDomains = navDomains;
   let openGroups = $state<Record<string, boolean>>({});
 
+  // Only the deepest matching link is marked current, so a parent page
+  // (e.g. /abyss) is not highlighted together with its sub-page.
+  let currentHref = $derived(activeDomainLink(page.url.pathname)?.href ?? null);
   const isActive = (href: string) => (href === '/' ? page.url.pathname === '/' : page.url.pathname === href || page.url.pathname.startsWith(`${href}/`));
   const groupOpen = (id: DomainId) => openGroups[id] ?? active === id;
 
@@ -71,6 +74,33 @@
     }
   }
 </script>
+
+{#snippet navLink(link: DomainLink, depth: number)}
+  <a
+    href={link.href}
+    onclick={onclose}
+    class="rail-link py-1.5 pl-2 {depth > 2 ? 'text-2xs' : 'text-xs'}"
+    aria-current={currentHref === link.href ? 'page' : undefined}
+  >
+    <Icon name={link.icon} size={depth > 2 ? 12 : 14} />
+    <span class="truncate">{t(locale, link.labelKey)}</span>
+  </a>
+{/snippet}
+
+{#snippet navNode(link: DomainLink, depth: number)}
+  {#if link.href}
+    {@render navLink(link, depth)}
+  {:else}
+    <p class="mt-2 px-2 pb-0.5 text-2xs font-medium tracking-wide text-foam-500">{t(locale, link.labelKey)}</p>
+  {/if}
+  {#if link.children?.length}
+    <ul class="space-y-0.5 {link.href ? 'ml-3 border-l border-hull-600/40 pl-2' : ''}">
+      {#each link.children as child}
+        <li>{@render navNode(child, depth + 1)}</li>
+      {/each}
+    </ul>
+  {/if}
+{/snippet}
 
 {#if mobileOpen}
   <button
@@ -154,17 +184,7 @@
                 : ''}"
             >
               {#each domain.links as link}
-                <li>
-                  <a
-                    href={link.href}
-                    onclick={onclose}
-                    class="rail-link py-1.5 pl-2 text-xs"
-                    aria-current={isActive(link.href) ? 'page' : undefined}
-                  >
-                    <Icon name={link.icon} size={14} />
-                    <span class="truncate">{t(locale, link.labelKey)}</span>
-                  </a>
-                </li>
+                <li>{@render navNode(link, 2)}</li>
               {/each}
             </ul>
           {:else}

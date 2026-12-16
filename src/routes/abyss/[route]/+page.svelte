@@ -23,7 +23,7 @@
 <svelte:head><title>{title} · {t(locale, 'nav.abyss')}</title></svelte:head>
 
 <DetailBreadcrumb items={[{ label: t(locale, 'nav.abyss'), href: '/abyss' }, { label: title }]} />
-<PageHeader domain="modes" microLabel={text(route.typeLabel) ?? t(locale, 'nav.abyss')} {title} description={text(route.description) ?? ''} />
+<PageHeader domain={route.kind === 'permanent' ? 'voyage' : 'modes'} microLabel={text(route.typeLabel) ?? t(locale, 'nav.abyss')} {title} description={text(route.description) ?? ''} />
 
 {#if text(route.detail)}<p class="mb-5 max-w-3xl text-sm leading-6 text-foam-400">{text(route.detail)}</p>{/if}
 
