@@ -129,11 +129,28 @@
             <a href={card.path} class="font-display text-sm text-foam-100 hover:text-brass-300">{text(card.name)}</a>
             {#if card.hero}<a href={card.hero.path} class="text-foam-500 hover:text-brass-300">{heroName(card.hero)}</a>{/if}
           </p>
-          <blockquote class="mt-2 border-l-2 border-brass-500/50 pl-3 text-sm leading-6 text-foam-200">{text(card.open)}</blockquote>
+          <!-- Opening message as an incoming chat bubble, replies as a numbered choice list. -->
+          <div class="mt-3 flex gap-2">
+            <span class="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-hull-600/70 bg-hull-900/60 text-brass-300" aria-hidden="true"><Icon name="users" size={13} /></span>
+            <div class="min-w-0">
+              {#if card.hero}<p class="mb-1 text-2xs text-foam-500">{heroName(card.hero)}</p>{/if}
+              <p class="rounded-2xl rounded-tl-sm border border-hull-600/60 bg-hull-900/50 px-3 py-2 text-sm leading-6 text-foam-100">{text(card.open)}</p>
+            </div>
+          </div>
           {#if card.topics.length}
-            <ul class="mt-3 flex flex-wrap gap-1.5">
-              {#each card.topics as topic, index (index)}<li class="chip text-2xs">{text(topic)}</li>{/each}
-            </ul>
+            <div class="mt-3 border-t border-dashed border-hull-600/60 pt-3">
+              <p class="mb-2 flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-brass-400">
+                <Icon name="arrow-right" size={11} />{t(locale, 'phone.replyChoices')}
+              </p>
+              <ol class="space-y-1.5">
+                {#each card.topics as topic, index (index)}
+                  <li class="flex items-center gap-2.5 rounded-lg border border-brass-500/30 bg-brass-500/5 px-3 py-2 text-sm text-foam-100">
+                    <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brass-500/20 text-2xs font-semibold tabular-nums text-brass-300">{index + 1}</span>
+                    <span>{text(topic)}</span>
+                  </li>
+                {/each}
+              </ol>
+            </div>
           {/if}
         </article>
       {/each}
