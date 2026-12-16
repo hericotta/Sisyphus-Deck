@@ -135,3 +135,16 @@ test('customization lists named avatars with their unlock source and the home ba
   assert.deepEqual(backgrounds.map((bg) => bg.id), [1, 4]);
   for (const bg of backgrounds) assert.ok(bg.name.vi && bg.name.en);
 });
+
+test('phone reaction messages are translated and keep their placeholder', () => {
+  const characters = JSON.parse(fs.readFileSync(new URL('../data/normalized/characters.json', import.meta.url), 'utf8'));
+  const lines = [...systems.phone.reactionGeneric, ...characters.flatMap((hero) => hero.reactions ?? [])];
+  assert.ok(lines.length >= 138);
+  for (const { text } of lines) {
+    assert.ok(text.vi && text.en, `${text.key} lacks vi/en`);
+    assert.doesNotMatch(text.vi + text.en, /[一-鿿]/, `${text.key} has untranslated Chinese`);
+    const count = (value) => (value.match(/\{0\}/g) ?? []).length;
+    assert.equal(count(text.vi), count(text.zh), `${text.key} vi placeholder`);
+    assert.equal(count(text.en), count(text.zh), `${text.key} en placeholder`);
+  }
+});
