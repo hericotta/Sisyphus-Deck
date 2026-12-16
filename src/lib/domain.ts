@@ -44,7 +44,8 @@ export const domains: Domain[] = [
         icon: 'sword',
         children: [{ href: '/equipment/system', labelKey: 'equipment.systemTitle', icon: 'gauge' }]
       },
-      { href: '/planner', labelKey: 'nav.planner', icon: 'list-check' }
+      { href: '/planner', labelKey: 'nav.planner', icon: 'list-check' },
+      { href: '/compare', labelKey: 'nav.compare', icon: 'table' }
     ]
   },
   {

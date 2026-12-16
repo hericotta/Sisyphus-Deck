@@ -11,10 +11,18 @@
   let locale: Locale = $derived(data.locale);
   const text = (value: any) => display(value, locale).text;
   let title = $derived(t(locale, 'nav.planner'));
-  let heroById = $derived(new Map<number, any>(data.heroes.map((hero: any) => [hero.id, hero])));
+  type Kind = 'hero' | 'tidemark';
+  // Entries are keyed "hero:3001" / "tidemark:300101".
+  let byKey = $derived(
+    new Map<string, any>([
+      ...data.heroes.map((hero: any) => [`hero:${hero.id}`, { ...hero, kind: 'hero' }] as [string, any]),
+      ...(data.tidemarks ?? []).map((card: any) => [`tidemark:${card.id}`, { ...card, kind: 'tidemark' }] as [string, any])
+    ])
+  );
 
-  type Entry = { id: number; open: boolean; plan: PlanState };
+  type Entry = { key: string; open: boolean; plan: PlanState };
   const STORAGE_KEY = 'planner.v1';
+  let tab = $state<Kind>('hero');
 
   // Clamp a stored plan to the character's current data (tables can change).
   function sanitize(upgrade: any, plan: any): PlanState {
@@ -40,8 +48,10 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
       return (Array.isArray(saved) ? saved : [])
-        .filter((entry: any) => heroById.has(entry?.id))
-        .map((entry: any) => ({ id: entry.id, open: false, plan: sanitize(heroById.get(entry.id).upgrade, entry.plan) }));
+        // Older saves stored only character ids.
+        .map((entry: any) => ({ key: typeof entry?.key === 'string' ? entry.key : `hero:${entry?.id}`, plan: entry?.plan }))
+        .filter((entry: any) => byKey.has(entry.key))
+        .map((entry: any) => ({ key: entry.key, open: false, plan: sanitize(byKey.get(entry.key).upgrade, entry.plan) }));
     } catch {
       return [];
     }
@@ -57,7 +67,7 @@
   });
   $effect(() => {
     if (!loaded) return;
-    const snapshot = JSON.stringify(entries.map((entry) => ({ id: entry.id, plan: entry.plan })));
+    const snapshot = JSON.stringify(entries.map((entry) => ({ key: entry.key, plan: entry.plan })));
     try {
       localStorage.setItem(STORAGE_KEY, snapshot);
     } catch {
@@ -65,21 +75,22 @@
     }
   });
 
-  let chosen = $derived(new Set(entries.map((entry) => entry.id)));
-  function toggle(id: number) {
-    if (chosen.has(id)) entries = entries.filter((entry) => entry.id !== id);
-    else entries = [...entries, { id, open: true, plan: fullPlan(heroById.get(id).upgrade) }];
+  let chosen = $derived(new Set(entries.map((entry) => entry.key)));
+  function toggle(key: string) {
+    if (chosen.has(key)) entries = entries.filter((entry) => entry.key !== key);
+    else entries = [...entries, { key, open: true, plan: fullPlan(byKey.get(key).upgrade) }];
   }
+  let pickList = $derived(tab === 'hero' ? data.heroes.map((hero: any) => `hero:${hero.id}`) : (data.tidemarks ?? []).map((card: any) => `tidemark:${card.id}`));
 
   // Totals: EXP is pooled per EXP-item set before it is converted, so leftover
   // EXP from one character is not rounded up separately for each.
   function costOf(entry: Entry) {
-    const upgrade = heroById.get(entry.id).upgrade;
+    const upgrade = byKey.get(entry.key).upgrade;
     const level = levelCosts(upgrade, entry.plan.levelFrom, entry.plan.levelTo);
     const sum = addCosts(new Map(level.sum), [...skillCosts(upgrade, entry.plan)]);
     return { sum, exp: level.exp, breaks: level.breaks, expItems: upgrade.expItems ?? [] };
   }
-  let costs = $derived(entries.map((entry) => ({ id: entry.id, ...costOf(entry) })));
+  let costs = $derived(entries.map((entry) => ({ key: entry.key, ...costOf(entry) })));
   let total = $derived.by(() => {
     const sum = new Map<string, number>();
     const expPools = new Map<string, { items: any; exp: number }>();
@@ -93,7 +104,8 @@
     for (const pool of expPools.values()) addCosts(sum, [...expToItems(pool.exp, pool.items)]);
     return sum;
   });
-  let expItems = $derived(costs[0]?.expItems ?? []);
+  // Every EXP-item set ranks ahead of other items (character records first).
+  let expItems = $derived([...new Map(costs.flatMap((cost) => cost.expItems).map((item: any) => [item[0], item])).values()]);
   function list(sum: Map<string, number>) {
     return sortedEntries(sum, expItems, data.materials).map(([key, num]) => {
       const ref = data.materials[key];
@@ -113,22 +125,28 @@
   <section aria-labelledby="mp-pick">
     <h2 id="mp-pick" class="section-title mb-1">{t(locale, 'mplan.pick')}</h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.pickDesc')}</p>
+    <div class="mb-3 flex gap-2" role="tablist">
+      {#each [['hero', 'nav.characters'], ['tidemark', 'nav.tidemarks']] as [id, label] (id)}
+        <button type="button" role="tab" aria-selected={tab === id} class="chip-option" onclick={() => (tab = id as Kind)}>{t(locale, label as any)}</button>
+      {/each}
+    </div>
     <ul class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
-      {#each data.heroes as hero (hero.id)}
-        {@const src = cardSrc(hero.card)}
-        {@const on = chosen.has(hero.id)}
+      {#each pickList as key (key)}
+        {@const item = byKey.get(key)}
+        {@const src = cardSrc(item.card)}
+        {@const on = chosen.has(key)}
         <li>
           <button
             type="button"
             aria-pressed={on}
-            onclick={() => toggle(hero.id)}
+            onclick={() => toggle(key)}
             class="flex w-full flex-col items-center gap-1 rounded-lg border p-2 text-center transition {on ? 'border-brass-400 bg-brass-500/15' : 'border-hull-600/60 bg-hull-900/40 hover:border-hull-500'}"
           >
-            <span class="relative grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-hull-600/70 bg-hull-900/60 text-foam-500" style={rarityStyle(hero.rare)}>
-              {#if src}<img {src} alt="" loading="lazy" class="h-full w-full object-cover object-top" />{:else}<Icon name="users" size={16} />{/if}
+            <span class="relative grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-hull-600/70 bg-hull-900/60 text-foam-500" style={rarityStyle(item.rare)}>
+              {#if src}<img {src} alt="" loading="lazy" class="h-full w-full object-cover object-top" />{:else}<Icon name={item.kind === 'hero' ? 'users' : 'layers'} size={16} />{/if}
               {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-brass-200"><Icon name="check" size={18} /></span>{/if}
             </span>
-            <span class="line-clamp-1 text-xs text-foam-100">{text(hero.name)}</span>
+            <span class="line-clamp-2 text-xs leading-4 text-foam-100">{text(item.name)}</span>
           </button>
         </li>
       {/each}
@@ -168,8 +186,8 @@
   {#if entries.length}
     <section aria-labelledby="mp-each" class="space-y-2">
       <h2 id="mp-each" class="section-title mb-1">{t(locale, 'mplan.each')}</h2>
-      {#each entries as entry, index (entry.id)}
-        {@const hero = heroById.get(entry.id)}
+      {#each entries as entry, index (entry.key)}
+        {@const hero = byKey.get(entry.key)}
         {@const upgrade = hero.upgrade}
         {@const cost = costs[index]}
         <article class="panel p-0">
@@ -177,17 +195,18 @@
             <button type="button" class="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={entry.open} onclick={() => (entry.open = !entry.open)}>
               <Icon name="chevron-down" size={14} className="shrink-0 text-foam-400 transition {entry.open ? '' : '-rotate-90'}" />
               <span class="truncate font-semibold text-foam-100">{text(hero.name)}</span>
+              {#if hero.kind === 'tidemark'}<span class="chip shrink-0">{t(locale, 'mplan.tidemark')}</span>{/if}
               <span class="shrink-0 text-2xs text-foam-400">Lv.{entry.plan.levelFrom} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>
             </button>
-            <a href={hero.path} class="shrink-0 text-xs text-brass-300 hover:text-brass-200">{t(locale, 'mplan.profile')}</a>
-            <button type="button" class="shrink-0 rounded p-1 text-foam-400 hover:text-crimson-300" aria-label={tf(locale, 'mplan.remove', { name: text(hero.name) ?? '' })} onclick={() => toggle(entry.id)}><Icon name="x" size={14} /></button>
+            <a href={hero.path} class="shrink-0 text-xs text-brass-300 hover:text-brass-200">{t(locale, 'mplan.detail')}</a>
+            <button type="button" class="shrink-0 rounded p-1 text-foam-400 hover:text-crimson-300" aria-label={tf(locale, 'mplan.remove', { name: text(hero.name) ?? '' })} onclick={() => toggle(entry.key)}><Icon name="x" size={14} /></button>
           </div>
           {#if entry.open}
             <div class="planner-grid border-t border-hull-700/50 p-3">
-              <RangePair id="mp-{entry.id}-level" label={t(locale, 'common.level')} min={1} max={upgrade.maxLevel} bind:from={entry.plan.levelFrom} bind:to={entry.plan.levelTo} {...fromTo} />
+              <RangePair id="mp-{entry.key.replace(':', '-')}-level" label={t(locale, 'common.level')} min={1} max={upgrade.maxLevel} bind:from={entry.plan.levelFrom} bind:to={entry.plan.levelTo} {...fromTo} />
               {#each upgrade.skills as skill, i (skill.slot)}
                 <RangePair
-                  id="mp-{entry.id}-skill-{skill.slot}"
+                  id="mp-{entry.key.replace(':', '-')}-skill-{skill.slot}"
                   label={SKILL_LABEL[skill.slot] ? t(locale, SKILL_LABEL[skill.slot]) : `#${skill.slot}`}
                   min={1}
                   max={skill.max}
@@ -197,10 +216,10 @@
                 />
               {/each}
               {#if upgrade.major.length}
-                <RangePair id="mp-{entry.id}-major" label={t(locale, 'planner.major')} min={0} max={upgrade.major.length} bind:from={entry.plan.majorFrom} bind:to={entry.plan.majorTo} {...fromTo} />
+                <RangePair id="mp-{entry.key.replace(':', '-')}-major" label={t(locale, 'planner.major')} min={0} max={upgrade.major.length} bind:from={entry.plan.majorFrom} bind:to={entry.plan.majorTo} {...fromTo} />
               {/if}
               {#if upgrade.minor.length}
-                <RangePair id="mp-{entry.id}-minor" label={t(locale, 'planner.minor')} min={0} max={upgrade.minor.length} bind:from={entry.plan.minorFrom} bind:to={entry.plan.minorTo} {...fromTo} />
+                <RangePair id="mp-{entry.key.replace(':', '-')}-minor" label={t(locale, 'planner.minor')} min={0} max={upgrade.minor.length} bind:from={entry.plan.minorFrom} bind:to={entry.plan.minorTo} {...fromTo} />
               {/if}
             </div>
           {/if}

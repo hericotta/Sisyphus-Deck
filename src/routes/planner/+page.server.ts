@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getCharacters } from '#lib/server/data';
+import { getCharacters, getTidemarks } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 // Every character's upgrade costs; the material refs are merged into one map
@@ -21,5 +21,20 @@ export const load: PageServerLoad = localizedLoad(() => {
         upgrade
       };
     });
-  return { heroes, materials };
+  const tidemarks = (getTidemarks() as any[])
+    .filter((card) => card.upgrade?.levels?.length)
+    .sort((a, b) => (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || b.id - a.id)
+    .map((card) => {
+      const { materials: own, ...upgrade } = card.upgrade;
+      Object.assign(materials, own);
+      return {
+        id: card.id,
+        name: card.name,
+        path: card.path,
+        rare: card.rareLevel ?? null,
+        card: card.assets?.subCardSrc ?? card.assets?.cardSrc ?? null,
+        upgrade
+      };
+    });
+  return { heroes, tidemarks, materials };
 });

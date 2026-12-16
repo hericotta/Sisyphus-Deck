@@ -107,6 +107,7 @@ try {
     '/player-level',
     '/customization',
     '/planner',
+    '/compare?ids=5002,5004&level=80',
     '/cabin-live',
     '/phone',
     '/piece-blocks',
