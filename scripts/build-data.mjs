@@ -1009,20 +1009,31 @@ function main() {
 
   console.log('Building characters...');
   const unitById = new Map(unitRows.map((row) => [row.ID, row]));
-  // Unit.BattleRole -> Attack / Defense / Support (descriptions from
-  // HeroWarehouse.ClassDesc.Career1-4). Damage sub-types (2/3/4/7) collapse into Attack.
+  // Hero class = Unit.Occupation. FormationBonus.json names its values (守护 1,
+  // 输出 2, 辅助 3, 治疗 4), the formation screen shows three classes
+  // (UI.Formation.Career.Guard/Damage/Support), and Occupation matches every
+  // class the beta character screen showed (2026-12: 零, 利齿, 萨卡多, 西维林, 蝎).
+  // Unit.BattleRole is a finer combat-AI tag (6 covers both Severin, a damage
+  // dealer, and Opray, a buffer), so it is not the class.
   const HERO_ROLE = {
     1: { key: 'defense', name: 'Enum.CareerWarrior', desc: 'HeroWarehouse.ClassDesc.Career1' },
     2: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    3: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    4: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    7: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' },
-    // The formation screen has three classes (UI.Formation.Career.Damage/Guard/Support):
-    // healers sit under Support; their description stays the healing one.
-    5: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career4' },
-    // BattleRole 6 (buff/debuff) shows the Damage class in game: the beta character
-    // screen (2026-12) tags Severin (5004, role 6) with 湮灭, the Damage class.
-    6: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' }
+    3: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career3' },
+    4: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career4' }
+  };
+  // Supports whose kit heals (a SkillTypeHeal skill in Skill.json; BattleRole 5
+  // when the skills are not found) get the healing description.
+  const skillPrefix = (row) => String(row.DataName).split('_')[0].toLowerCase();
+  const skillPrefixes = new Set((tableData.Skill || []).filter((row) => row.Type).map(skillPrefix));
+  const healSkillPrefixes = new Set(
+    (tableData.Skill || []).filter((row) => row.Type === 'SkillTypeHeal').map(skillPrefix)
+  );
+  const heroRole = (hero, unit) => {
+    if (!unit) return null;
+    const prefix = String(hero.DataName || '').split('_')[0].toLowerCase();
+    const heals = skillPrefixes.has(prefix) ? healSkillPrefixes.has(prefix) : unit.BattleRole === 5;
+    const entry = classEntry(HERO_ROLE, unit.Occupation === 3 && heals ? 4 : unit.Occupation);
+    return entry ? { ...entry, id: unit.Occupation } : null;
   };
   // Unit.DamageType: 1 physical, 2 magic (HeroWarehouse.Damage*; descriptions from
   // UI.HeroWarehouse.ClassDesc.Damage1/2). Matches the beta character screen.
@@ -1030,6 +1041,10 @@ function main() {
     1: { key: 'physical', name: 'HeroWarehouse.DamagePhysical', desc: 'UI.HeroWarehouse.ClassDesc.Damage1' },
     2: { key: 'magic', name: 'HeroWarehouse.DamageMagic', desc: 'UI.HeroWarehouse.ClassDesc.Damage2' }
   };
+  // Unit.DamageType still says magic for two heroes whose only damage, the
+  // normal attack rewritten on 11-19 (Skill.json comments), is physical in the
+  // skill text: 皮皮 (猫猫拳) and RTW-5 (扫描针). Follow the skill text.
+  const HERO_DAMAGE_FIX = { 3003: 1, 3004: 1 };
   const HERO_POSITION = {
     1: { key: 'front', name: 'Enum.PositionFront', desc: 'HeroWarehouse.ClassDesc.Position1' },
     2: { key: 'middle', name: 'Enum.PositionMiddle', desc: 'HeroWarehouse.ClassDesc.Position2' },
@@ -1299,9 +1314,9 @@ function main() {
       rareLevel: hero.RareLevel ?? null,
       power: hero.Power ?? null,
       unitId: hero.UnitID ?? null,
-      role: classEntry(HERO_ROLE, unitById.get(hero.UnitID)?.BattleRole),
+      role: heroRole(hero, unitById.get(hero.UnitID)),
       formation: classEntry(HERO_POSITION, unitById.get(hero.UnitID)?.Position),
-      damage: classEntry(HERO_DAMAGE, unitById.get(hero.UnitID)?.DamageType),
+      damage: classEntry(HERO_DAMAGE, HERO_DAMAGE_FIX[hero.ID] ?? unitById.get(hero.UnitID)?.DamageType),
       assets: splashForBase(splashBase(hero.DataName)),
       skillUnlocks: skillEntries,
       skills: [...uniqueSkills.values()],
