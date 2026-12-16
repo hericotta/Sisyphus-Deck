@@ -975,7 +975,15 @@ function main() {
     // The formation screen has three classes (UI.Formation.Career.Damage/Guard/Support):
     // healers sit under Support; their description stays the healing one.
     5: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career4' },
-    6: { key: 'support', name: 'Enum.CareerSupport', desc: 'HeroWarehouse.ClassDesc.Career3' }
+    // BattleRole 6 (buff/debuff) shows the Damage class in game: the beta character
+    // screen (2026-12) tags Severin (5004, role 6) with 湮灭, the Damage class.
+    6: { key: 'attack', name: 'Enum.CareerDamage', desc: 'HeroWarehouse.ClassDesc.Career2' }
+  };
+  // Unit.DamageType: 1 physical, 2 magic (HeroWarehouse.Damage*; descriptions from
+  // UI.HeroWarehouse.ClassDesc.Damage1/2). Matches the beta character screen.
+  const HERO_DAMAGE = {
+    1: { key: 'physical', name: 'HeroWarehouse.DamagePhysical', desc: 'UI.HeroWarehouse.ClassDesc.Damage1' },
+    2: { key: 'magic', name: 'HeroWarehouse.DamageMagic', desc: 'UI.HeroWarehouse.ClassDesc.Damage2' }
   };
   const HERO_POSITION = {
     1: { key: 'front', name: 'Enum.PositionFront', desc: 'HeroWarehouse.ClassDesc.Position1' },
@@ -1248,6 +1256,7 @@ function main() {
       unitId: hero.UnitID ?? null,
       role: classEntry(HERO_ROLE, unitById.get(hero.UnitID)?.BattleRole),
       formation: classEntry(HERO_POSITION, unitById.get(hero.UnitID)?.Position),
+      damage: classEntry(HERO_DAMAGE, unitById.get(hero.UnitID)?.DamageType),
       assets: splashForBase(splashBase(hero.DataName)),
       skillUnlocks: skillEntries,
       skills: [...uniqueSkills.values()],

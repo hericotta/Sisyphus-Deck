@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8350,
+  "keyCount": 8355,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -400,6 +400,12 @@
       {
         "file": "characters",
         "category": "characters",
+        "id": 6,
+        "trail": "[0].role"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
         "id": 4,
         "trail": "[1].role"
       },
@@ -412,8 +418,20 @@
       {
         "file": "characters",
         "category": "characters",
+        "id": 6,
+        "trail": "[6].role"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
         "id": 2,
         "trail": "[7].role"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 6,
+        "trail": "[8].role"
       },
       {
         "file": "characters",
@@ -436,26 +454,8 @@
       {
         "file": "characters",
         "category": "characters",
-        "id": 2,
-        "trail": "[17].role"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "id": 2,
-        "trail": "[18].role"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "id": 2,
-        "trail": "[19].role"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "id": 2,
-        "trail": "[20].role"
+        "id": 6,
+        "trail": "[16].role"
       }
     ],
     "AvgSummary.1001ps": [
@@ -12352,6 +12352,11 @@
       {
         "file": "characters",
         "category": "characters",
+        "trail": "[0].role.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
         "trail": "[1].role.name"
       },
       {
@@ -12362,7 +12367,17 @@
       {
         "file": "characters",
         "category": "characters",
+        "trail": "[6].role.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
         "trail": "[7].role.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].role.name"
       },
       {
         "file": "characters",
@@ -12382,44 +12397,14 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[17].role.name"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[18].role.name"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[19].role.name"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[20].role.name"
+        "trail": "[16].role.name"
       }
     ],
     "Enum.CareerSupport": [
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[0].role.name"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
         "trail": "[3].role.name"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[6].role.name"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[8].role.name"
       },
       {
         "file": "characters",
@@ -12435,11 +12420,6 @@
         "file": "characters",
         "category": "characters",
         "trail": "[15].role.name"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[16].role.name"
       },
       {
         "file": "characters",
@@ -22101,6 +22081,11 @@
       {
         "file": "characters",
         "category": "characters",
+        "trail": "[0].role.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
         "trail": "[1].role.description"
       },
       {
@@ -22111,7 +22096,17 @@
       {
         "file": "characters",
         "category": "characters",
+        "trail": "[6].role.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
         "trail": "[7].role.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].role.description"
       },
       {
         "file": "characters",
@@ -22127,43 +22122,6 @@
         "file": "characters",
         "category": "characters",
         "trail": "[13].role.description"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[17].role.description"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[18].role.description"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[19].role.description"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[20].role.description"
-      }
-    ],
-    "HeroWarehouse.ClassDesc.Career3": [
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[0].role.description"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[6].role.description"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "trail": "[8].role.description"
       },
       {
         "file": "characters",
@@ -22312,6 +22270,105 @@
         "file": "characters",
         "category": "characters",
         "trail": "[21].formation.description"
+      }
+    ],
+    "HeroWarehouse.DamageMagic": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].damage.name"
+      }
+    ],
+    "HeroWarehouse.DamagePhysical": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].damage.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].damage.name"
       }
     ],
     "HobbyStoryDes.400101": [
@@ -29501,6 +29558,68 @@
         "file": "story",
         "category": "story",
         "trail": "[643].textValue"
+      }
+    ],
+    "magic": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[0].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[1].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[2].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[3].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[6].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[8].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[9].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[11].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[12].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 2,
+        "trail": "[13].damage"
       }
     ],
     "Material.213001": [
@@ -40294,6 +40413,62 @@
         "file": "skills",
         "category": "skills",
         "trail": "[175].name"
+      }
+    ],
+    "physical": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[4].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[5].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[7].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[10].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[14].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[17].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[18].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[19].damage"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "id": 1,
+        "trail": "[20].damage"
       }
     ],
     "PlayEventLine.1011": [
@@ -65414,26 +65589,8 @@
       {
         "file": "characters",
         "category": "characters",
-        "id": 6,
-        "trail": "[0].role"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
         "id": 5,
         "trail": "[3].role"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "id": 6,
-        "trail": "[6].role"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "id": 6,
-        "trail": "[8].role"
       },
       {
         "file": "characters",
@@ -65452,12 +65609,6 @@
         "category": "characters",
         "id": 5,
         "trail": "[15].role"
-      },
-      {
-        "file": "characters",
-        "category": "characters",
-        "id": 6,
-        "trail": "[16].role"
       },
       {
         "file": "characters",
@@ -69030,6 +69181,105 @@
         "file": "systems",
         "category": "systems",
         "trail": "guides[2].groups[5].items[2].text"
+      }
+    ],
+    "UI.HeroWarehouse.ClassDesc.Damage1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].damage.description"
+      }
+    ],
+    "UI.HeroWarehouse.ClassDesc.Damage2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].damage.description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].damage.description"
       }
     ],
     "UI.HeroWarehouse.Growth.CapHint": [

@@ -101,7 +101,7 @@
               {#each data.compared as hero (hero.id)}
                 <th class="p-3 text-left font-normal">
                   <a href={hero.path} class="block font-semibold text-foam-100 hover:text-brass-300" style={rarityStyle(hero.rare)}>{text(hero.name)}</a>
-                  <span class="mt-0.5 block text-2xs text-foam-400">{[text(hero.role), text(hero.formation)].filter(Boolean).join(' · ')}</span>
+                  <span class="mt-0.5 block text-2xs text-foam-400">{[text(hero.role), text(hero.formation), text(hero.damage)].filter(Boolean).join(' · ')}</span>
                 </th>
               {/each}
             </tr>

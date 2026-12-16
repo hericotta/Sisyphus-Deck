@@ -156,3 +156,21 @@ test('limited banners carry their featured 5★ rate for the wish calculator', (
   assert.equal(byId.get(2).upRate, null);
   assert.equal(byId.get(4).upRate, null);
 });
+
+test('hero class, position and damage type match the beta character screen', () => {
+  const characters = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'characters.json'), 'utf8'));
+  const heroes = new Map(characters.map((hero) => [hero.id, hero]));
+  // [id, class, position, damage] as tagged in the beta (2026-12): 零, 利齿, 萨卡多, 西维林, 蝎.
+  for (const [id, role, formation, damage] of [
+    [5001, 'attack', 'back', 'magic'],
+    [5002, 'defense', 'front', 'physical'],
+    [5003, 'support', 'back', 'magic'],
+    [5004, 'attack', 'middle', 'magic'],
+    [5005, 'attack', 'middle', 'physical']
+  ]) {
+    const hero = heroes.get(id);
+    assert.equal(hero.role?.key, role, `${id} role`);
+    assert.equal(hero.formation?.key, formation, `${id} formation`);
+    assert.equal(hero.damage?.key, damage, `${id} damage`);
+  }
+});
