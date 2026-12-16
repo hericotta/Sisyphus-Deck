@@ -5,7 +5,7 @@
   import { t, type Locale } from '#lib/i18n';
   import type { LanguageOption } from '#lib/languages';
   import { applyTheme, currentTheme, type Theme } from '#lib/theme';
-  import { BGM_TRACKS, bgm, formatDuration } from '#lib/bgm.svelte';
+  import { BGM_TRACKS, bgm, formatDuration, trackTitle } from '#lib/bgm.svelte';
   import Icon from './Icon.svelte';
 
   let { locale, languages = [] }: { locale: Locale; languages?: LanguageOption[] } = $props();
@@ -181,6 +181,7 @@
         <div class="settings-list mt-2" role="radiogroup" aria-label={t(locale, 'settings.track')} tabindex="-1" onkeydown={onRadioKeydown}>
           {#each BGM_TRACKS as track (track.id)}
             {@const active = track.id === bgm.trackId}
+            {@const title = trackTitle(track, locale)}
             <button
               type="button"
               role="radio"
@@ -196,7 +197,7 @@
                   <Icon name="music" size={13} />
                 {/if}
               </span>
-              <span class="min-w-0 flex-1 truncate" lang="en">{track.title}</span>
+              <span class="min-w-0 flex-1 truncate" lang={title.lang}>{title.text}</span>
               <span class="font-num text-2xs text-foam-300">{formatDuration(track.duration)}</span>
             </button>
           {/each}
