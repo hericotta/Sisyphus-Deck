@@ -1514,6 +1514,13 @@ html[data-theme='light'] ::selection {
   font-variant-numeric: tabular-nums;
   color: var(--color-brass-300);
 }
+.reward-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  margin-left: -0.25rem;
+  object-fit: contain;
+}
 
 /* ---- Responsive ergonomics -------------------------------------------- */
 /* Touch screens: give small inline controls a hit area of at least 28px

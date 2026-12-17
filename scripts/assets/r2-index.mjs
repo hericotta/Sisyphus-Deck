@@ -130,6 +130,45 @@ function matchSplash(key) {
   return null;
 }
 
+// Folders indexed by file name into data/assets/media-registry.json (see
+// buildLibrary): icons, audio and art taken over from the game client. Keys
+// are matched case- and separator-insensitively (stemKey).
+export const LIBRARY_PREFIXES = ['icons', 'voice', 'bgm', 'scenes', 'cg', 'skins', 'tachie'];
+const AUDIO_EXT = /\.(?:mp3|m4a|ogg)$/i;
+
+export function libraryPrefix(key) {
+  const top = key.split('/')[0];
+  return key.includes('/') && LIBRARY_PREFIXES.includes(top) ? top : null;
+}
+
+/** "BUFF_ DamageUP.webp" and "buff-damageup" both read as "buff_damageup". */
+export function stemKey(name) {
+  return String(name)
+    .replace(/\.[a-z0-9]+$/i, '')
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+export function buildLibrary(snapshot) {
+  const sections = Object.fromEntries(LIBRARY_PREFIXES.map((prefix) => [prefix, {}]));
+  for (const object of snapshot.objects) {
+    const prefix = libraryPrefix(object.key);
+    if (!prefix || object.size === 0 || object.key.endsWith('/')) continue;
+    const audio = AUDIO_EXT.test(object.key);
+    if (!audio && !['PNG', 'WebP', 'Animated WebP'].includes(object.format)) continue;
+    const rel = object.key.slice(prefix.length + 1);
+    const entry = { path: publicUrl(object.key), bytes: object.size };
+    if (!audio) Object.assign(entry, { width: object.width, height: object.height });
+    // Sub-folders stay in the key ("voice/zero/zero_greet_day") only where names would collide.
+    sections[prefix][stemKey(rel.includes('/') ? rel.split('/').pop() : rel)] = entry;
+  }
+  for (const prefix of LIBRARY_PREFIXES) {
+    sections[prefix] = Object.fromEntries(Object.entries(sections[prefix]).sort(([a], [b]) => a.localeCompare(b)));
+  }
+  return { schemaVersion: 1, generatedAt: snapshot.listedAt, generatedBy: 'scripts/assets/r2-index.mjs', bucket: snapshot.bucket, publicBaseUrl: snapshot.publicBaseUrl, sections };
+}
+
 export function buildRegistries(snapshot, { heroes, subCards, skills }) {
   const heroByBase = new Map(heroes.map((hero) => [String(hero.DataName || '').replace(/_Data$/i, ''), hero]));
   const firstSubCardByHero = new Map();
@@ -144,6 +183,7 @@ export function buildRegistries(snapshot, { heroes, subCards, skills }) {
   const unmapped = [];
   for (const object of snapshot.objects) {
     if (object.key.endsWith('/') || object.size === 0) continue;
+    if (libraryPrefix(object.key)) continue; // indexed by buildLibrary()
     if (!['PNG', 'WebP', 'Animated WebP'].includes(object.format)) {
       // e.g. an upload that stored only zero bytes: never link a broken file.
       unmapped.push({ objectKey: object.key, reason: `not a readable PNG/WebP (format: ${object.format ?? 'unknown'})` });
@@ -228,6 +268,7 @@ function main() {
       if (object.size === 0 || object.key.endsWith('/')) return out;
       const old = previous.get(object.key);
       if (old && old.etag === object.etag && old.format) return { ...out, width: old.width, height: old.height, format: old.format };
+      if (AUDIO_EXT.test(object.key)) return { ...out, format: 'audio' };
       const head = curl(publicUrl(object.key), ['-r', '0-1023']);
       const info = imageInfo(head);
       return { ...out, width: info.width, height: info.height, format: info.format };
@@ -239,8 +280,11 @@ function main() {
   const { splashRegistry, skillIconRegistry } = buildRegistries(snapshot, { heroes: load('Hero'), subCards: load('SubCard'), skills: load('Skill') });
   writeJson(path.join(ASSETS_DIR, 'splash-registry.json'), splashRegistry);
   writeJson(path.join(ASSETS_DIR, 'skill-icon-registry.json'), skillIconRegistry);
+  const library = buildLibrary(snapshot);
+  writeJson(path.join(ASSETS_DIR, 'media-registry.json'), library);
   const files = snapshot.objects.filter((o) => o.size > 0);
   console.log(`R2 objects: ${files.length} | splash slots: ${splashRegistry.assets.length} | skill icons: ${skillIconRegistry.icons.length} | unmapped: ${splashRegistry.unmapped.length}`);
+  console.log(`library: ${LIBRARY_PREFIXES.map((prefix) => `${prefix} ${Object.keys(library.sections[prefix]).length}`).join(' | ')}`);
   for (const entry of splashRegistry.unmapped) console.log(`  unmapped ${entry.objectKey} (${entry.reason})`);
 }
 

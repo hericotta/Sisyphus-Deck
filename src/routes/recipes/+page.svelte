@@ -8,6 +8,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import DataTable from '#lib/components/DataTable.svelte';
+  import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -72,7 +73,10 @@
 {#snippet cell(recipe: any, column: { key: string })}
   {#if column.key === 'name'}
     {@const name = displayName(recipe, locale)}
-    <a href={recipe.path} class="link font-medium">{name.text ?? recipe.comment ?? t(locale, 'recipes.title')}</a>
+    <a href={recipe.path} class="link inline-flex items-center gap-2 font-medium">
+      {#if r2Src(recipe.iconSrc)}<img src={r2Src(recipe.iconSrc)} alt="" loading="lazy" decoding="async" class="h-7 w-7 shrink-0 object-contain" />{/if}
+      <span>{name.text ?? recipe.comment ?? t(locale, 'recipes.title')}</span>
+    </a>
 
   {:else if column.key === 'kind'}
     <span class:chip-ember={recipe.kind === 'recipe'} class:chip-gold={recipe.kind === 'compose'} class="chip">
@@ -93,7 +97,10 @@
     <div class="flex items-center justify-between gap-2">
       <span class="chip {recipe.kind === 'recipe' ? 'chip-ember' : 'chip-gold'}">{recipeKindLabel(locale, recipe.kind)}</span>
     </div>
-    <p class="mt-1 truncate text-sm font-medium text-foam-100">{name.text ?? recipe.comment ?? t(locale, 'recipes.title')}</p>
+    <p class="mt-1 flex min-w-0 items-center gap-2 text-sm font-medium text-foam-100">
+      {#if r2Src(recipe.iconSrc)}<img src={r2Src(recipe.iconSrc)} alt="" loading="lazy" decoding="async" class="h-7 w-7 shrink-0 object-contain" />{/if}
+      <span class="truncate">{name.text ?? recipe.comment ?? t(locale, 'recipes.title')}</span>
+    </p>
     {#if description.text}<p class="mt-1 line-clamp-2 text-xs leading-4 text-foam-400">{description.text}</p>{/if}
     <RarityStrip levels={recipe.rareLevel} />
   </a>

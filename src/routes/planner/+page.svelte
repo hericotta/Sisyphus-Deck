@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
-  import { cardSrc } from '#lib/assets';
+  import { cardSrc, r2Src } from '#lib/assets';
   import { addCosts, expToItems, fullPlan, levelCosts, skillCosts, sortedEntries, type PlanState } from '#lib/planner';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RangePair from '#lib/components/RangePair.svelte';
@@ -109,7 +109,7 @@
   function list(sum: Map<string, number>) {
     return sortedEntries(sum, expItems, data.materials).map(([key, num]) => {
       const ref = data.materials[key];
-      return { key, num, name: text(ref?.name) ?? (key === 'cree' ? 'Cree' : `#${key}`), path: ref?.path ?? null, rare: ref?.rare ?? null };
+      return { key, num, name: text(ref?.name) ?? (key === 'cree' ? 'Cree' : `#${key}`), path: ref?.path ?? null, rare: ref?.rare ?? null, icon: r2Src(ref?.iconSrc) };
     });
   }
   let totalList = $derived(list(total));
@@ -170,7 +170,7 @@
             {#each totalList as mat (mat.key)}
               <li>
                 <svelte:element this={mat.path ? 'a' : 'div'} href={mat.path ?? undefined} class="mat-tile" style={rarityStyle(mat.rare)}>
-                  <span class="line-clamp-2 text-xs leading-4 text-foam-200">{mat.name}</span>
+                  <span class="flex items-start gap-1.5">{#if mat.icon}<img src={mat.icon} alt="" loading="lazy" decoding="async" class="-ml-0.5 h-8 w-8 shrink-0 object-contain" />{/if}<span class="line-clamp-2 text-xs leading-4 text-foam-200">{mat.name}</span></span>
                   <span class="mt-auto font-display text-base tabular-nums text-foam-50">×{formatNumber(mat.num, locale)}</span>
                 </svelte:element>
               </li>

@@ -13,6 +13,7 @@ const TABLES_DIR = path.join(SOURCE_DIR, 'game-tables', 'ScarletTide-ZeroEra-Gam
 const SPLASH_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'splash-registry.json');
 const CARD_FRAMING_PATH = path.join(ROOT, 'data', 'assets', 'card-framing.json');
 const SKILL_ICON_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'skill-icon-registry.json');
+const MEDIA_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'media-registry.json');
 const OUT_DIR = path.join(ROOT, 'data', 'normalized');
 
 const TABLES = [
@@ -768,6 +769,22 @@ function main() {
   const skillIconById = new Map(
     skillIconRegistry.icons.filter((icon) => String(icon.path).startsWith(R2_PREFIX)).map((icon) => [icon.skillId, icon.path])
   );
+  // Item / equipment / recipe icons on R2 (icons/<game Icon name>.webp), indexed by
+  // scripts/assets/r2-index.mjs. Keys are matched case- and separator-insensitively.
+  const mediaRegistry = fs.existsSync(MEDIA_REGISTRY_PATH)
+    ? JSON.parse(fs.readFileSync(MEDIA_REGISTRY_PATH, 'utf8'))
+    : { sections: {} };
+  const mediaStem = (name) => String(name)
+    .replace(/\.[a-z0-9]+$/i, '')
+    .toLowerCase()
+    .replace(/[\s_-]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+  const mediaSection = (section) => mediaRegistry.sections?.[section] ?? {};
+  const iconSrc = (name) => {
+    if (!name) return null;
+    const entry = mediaSection('icons')[mediaStem(name)];
+    return entry && String(entry.path).startsWith(R2_PREFIX) ? entry.path : null;
+  };
 
   const talentLevelsByGroup = new Map();
   for (const row of heroTalentLevelRows) {
@@ -821,6 +838,7 @@ function main() {
           poolId,
           weight: entry.Weight ?? null,
           icon: talent.Icon || null,
+          iconSrc: iconSrc(talent.Icon),
           type: talent.Type ?? null,
           name: localized(talent.Name, zhMap, viMap, enMap),
           description: localized(talent.Des, zhMap, viMap, enMap),
@@ -905,6 +923,7 @@ function main() {
         description,
         comment: row.Comment || null,
         icon: row.Icon || null,
+        iconSrc: iconSrc(row.Icon),
         rareLevel: row.RareLevel ?? null,
         itemType: row.ItemType ?? null,
         hasLocalizedName: Boolean(name.zh),
@@ -964,6 +983,8 @@ function main() {
       id: row.id,
       type: row.type,
       name: { zh: row.name || null, vi: nameVi, en: nameEn, key: null, viSource: nameViSource, enSource: textmapNameEn ? 'crowdin' : nameEn ? 'secondary' : null },
+      // Icon of the matching game-table row (exact id+name match first).
+      iconSrc: [...exact, ...candidates].map((candidate) => candidate.iconSrc).find(Boolean) ?? null,
       description: {
         zh: row.description || null,
         vi: descriptionVi,
@@ -1060,16 +1081,18 @@ function main() {
       description: localized(def.desc, zhMap, viMap, enMap)
     };
   };
-  // Name / link / rarity of an upgrade material (items have no icons on R2).
+  // Name / link / rarity / R2 icon of an upgrade material.
   const itemDbById = new Map(items.map((item) => [String(item.id), item]));
   const materialRef = (id) => {
     const item = itemDbById.get(String(id));
-    const rare = (sourceItemsById.get(String(id)) || []).map((row) => row.rareLevel).find((value) => value != null) ?? null;
-    return { name: item?.name ?? null, path: item?.path ?? null, rare };
+    const rows = sourceItemsById.get(String(id)) || [];
+    const rare = rows.map((row) => row.rareLevel).find((value) => value != null) ?? null;
+    const icon = item?.iconSrc ?? rows.map((row) => row.iconSrc).find(Boolean) ?? null;
+    return { name: item?.name ?? null, path: item?.path ?? null, rare, iconSrc: icon };
   };
   // Currency 5 (Res table) is 贝里 / Cree: the coin every upgrade spends.
   const creeRow = (tableData.Res || []).find((row) => row.ID === 5);
-  const creeRef = { name: localized(creeRow?.StringID ?? 'Resource.1005', zhMap, viMap, enMap), path: null, rare: creeRow?.RareLevel ?? 3 };
+  const creeRef = { name: localized(creeRow?.StringID ?? 'Resource.1005', zhMap, viMap, enMap), path: null, rare: creeRow?.RareLevel ?? 3, iconSrc: iconSrc(creeRow?.Icon) };
   // Character EXP items (Goods ItemType 3), largest first: [itemKey, exp].
   const heroExpItems = (tableData.Goods || [])
     .filter((row) => row.ItemType === 3 && row.RestoreNum > 0)
@@ -1148,7 +1171,7 @@ function main() {
           resonanceLevel: ultimateMatch ? Number(ultimateMatch[1] ?? 0) : null,
           skillId: skill.ID,
           skillPath: entityPath('skills', skill.ID),
-          iconSrc: skillIconById.get(skill.ID) ?? null,
+          iconSrc: skillIconById.get(skill.ID) ?? iconSrc(skill.Icon),
           dataName,
           name: localized(skill.Name, zhMap, viMap, enMap),
           description: localized(skill.Description, zhMap, viMap, enMap)
@@ -1420,7 +1443,7 @@ function main() {
     isUltimate: Boolean(skill.IsUltimate),
     icon: skill.Icon || null,
     icon2: skill.Icon2 || null,
-    iconSrc: skillIconById.get(skill.ID) ?? null,
+    iconSrc: skillIconById.get(skill.ID) ?? iconSrc(skill.Icon),
     heroes: [...(skillHeroes.get(skill.ID)?.values() || [])].map((hero) => ({
       id: hero.ID,
       path: entityPath('characters', hero.ID),
@@ -1442,6 +1465,7 @@ function main() {
       name: localized(equip.StringID, zhMap, viMap, enMap),
       description: { zh: null, vi: null, en: null, key: null },
       icon: equip.Icon || null,
+      iconSrc: iconSrc(equip.Icon),
       rare: equip.Rare ?? null,
       star: equip.Star ?? null,
       position: equip.Position ?? null,
@@ -1469,6 +1493,7 @@ function main() {
             id: suit.ID,
             name: localized(suit.Name, zhMap, viMap, enMap),
             icon: suit.Icon || null,
+            iconSrc: iconSrc(suit.Icon),
             attr2: suit.Attr2 || [],
             attr4: suit.Attr4 || [],
             raw: suit
@@ -1709,10 +1734,10 @@ function main() {
     const key = String(id);
     const refs = [];
     for (const item of itemByNumericId.get(key) || []) {
-      refs.push({ kind: 'itemdb', id: item.id, type: item.type, path: item.path, name: item.name });
+      refs.push({ kind: 'itemdb', id: item.id, type: item.type, path: item.path, name: item.name, iconSrc: item.iconSrc ?? null });
     }
     for (const item of sourceByNumericId.get(key) || []) {
-      refs.push({ kind: 'source-item', table: item.sourceTable, id: item.sourceId, path: item.path, name: item.names?.zh ? item.names : devLocalized(item.name) });
+      refs.push({ kind: 'source-item', table: item.sourceTable, id: item.sourceId, path: item.path, name: item.names?.zh ? item.names : devLocalized(item.name), iconSrc: item.iconSrc ?? null });
     }
     return refs.slice(0, 6);
   }
@@ -1781,6 +1806,7 @@ function main() {
     description: localized(recipe.DesStringID, zhMap, viMap, enMap),
     comment: recipe.Comment || null,
     icon: recipe.Icon || null,
+    iconSrc: iconSrc(recipe.Icon),
     rareLevel: recipe.RareLevel ?? null,
     lifeSkillType: recipe.LifeSkillType ?? null,
     building: recipe.Building ?? null,
@@ -1820,6 +1846,7 @@ function main() {
       description: devLocalized(compose.Comment) ?? { zh: null, vi: null, en: null, key: null },
       comment: compose.Comment || null,
       icon: null,
+      iconSrc: target.map((ref) => ref.iconSrc).find(Boolean) ?? null,
       rareLevel: null,
       category: compose.Category ?? null,
       mode: compose.Mode ?? null,
@@ -2381,7 +2408,7 @@ function main() {
     const candidates = sourceItemsById.get(String(id)) || [];
     const order = reward.Type === 1 ? ['Res'] : ['Goods', 'Equip', 'SubCard', 'Box', 'EquipMaterial', 'SubCardMaterial', 'UnionGoods'];
     const match = order.map((table) => candidates.find((item) => item.sourceTable === table)).find(Boolean) || candidates[0];
-    return { num: reward.Num ?? 1, name: match ? match.names : null, path: match ? match.path : null, id };
+    return { num: reward.Num ?? 1, name: match ? match.names : null, path: match ? match.path : null, id, iconSrc: match?.iconSrc ?? null };
   }
   const rewardsOf = (list) => (Array.isArray(list) ? list.map(rewardRef).filter(Boolean) : []);
   function taskEntry(row, extra = {}) {
