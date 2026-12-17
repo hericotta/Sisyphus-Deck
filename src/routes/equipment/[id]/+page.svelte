@@ -6,7 +6,7 @@
   import { equipmentPositionLabel } from '#lib/enum-display';
   import { rarityLevels, suitEffects, suitName } from '#lib/equipment-display';
   import DetailBreadcrumb from '#lib/components/DetailBreadcrumb.svelte';
-  import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
+  import ItemIcon from '#lib/components/ItemIcon.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { page } from '$app/state';
   import Icon from '#lib/components/Icon.svelte';
@@ -83,7 +83,7 @@
 
 <section class="panel p-4 sm:p-5" data-equipment-set-detail={suit?.id ?? ''}>
   <div class="flex items-start gap-3 border-b border-hull-600/60 pb-4">
-    <EntityPlaceholder category="equipment" compact className="h-14 w-14 shrink-0" />
+    <ItemIcon src={suit?.iconSrc} category="equipment" compact className="h-14 w-14 shrink-0" />
     <DetailHeader
       className="min-w-0 flex-1"
       title={setName}
@@ -155,7 +155,7 @@
               : 'border-hull-600/70 bg-hull-900/40 hover:border-hull-400'}"
             onclick={() => select(piece)}
           >
-            <EntityPlaceholder category="equipment" compact className="h-7 w-7 shrink-0" />
+            <ItemIcon src={piece.iconSrc} category="equipment" compact className="h-9 w-9 shrink-0" />
             <span class="min-w-0 flex-1">
               <span class="block text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
               <span class="mt-0.5 block truncate text-xs text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
@@ -170,9 +170,12 @@
 
     <div class="mt-3 grid gap-4 rounded-lg border border-hull-600/70 bg-hull-900/40 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" data-equip-selected>
       <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <h3 class="min-w-0 break-words text-sm font-medium text-foam-100">{name.text ?? t(locale, 'equipment.title')}</h3>
-          <span class="chip chip-rarity" style={rarityStyle(selected.star)}>{rarityLabel(selected.star)}</span>
+        <div class="flex items-center gap-3">
+          <ItemIcon src={selected.iconSrc} category="equipment" className="h-16 w-16 shrink-0" />
+          <div class="flex min-w-0 flex-wrap items-center gap-2">
+            <h3 class="min-w-0 break-words text-sm font-medium text-foam-100">{name.text ?? t(locale, 'equipment.title')}</h3>
+            <span class="chip chip-rarity" style={rarityStyle(selected.star)}>{rarityLabel(selected.star)}</span>
+          </div>
         </div>
         <div class="mt-2 flex flex-wrap gap-1.5">
           <span class="chip">{t(locale, 'equipment.position')}: {equipmentPositionLabel(locale, selected.position)}</span>

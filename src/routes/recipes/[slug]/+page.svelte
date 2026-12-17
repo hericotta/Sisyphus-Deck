@@ -2,6 +2,8 @@
   import { t, type Locale } from '#lib/i18n';
   import { display, displayName, formatNumber, rarityLabel, rarityStyle, recipeKindLabel } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
+  import ItemIcon from '#lib/components/ItemIcon.svelte';
+  import { r2Src } from '#lib/assets';
   import CandidateLinks from '#lib/components/CandidateLinks.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
 
@@ -36,14 +38,18 @@
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">
     <h2 class="section-title mb-2">{t(locale, 'detail.tab.overview')}</h2>
-    <p class="max-w-3xl text-sm leading-5 text-foam-300">
-      {#if description.text}
-        {description.text}
-
-      {:else}
-        <span class="text-foam-500">{t(locale, 'common.noData')}</span>
+    <div class="flex items-start gap-4">
+      {#if r2Src(recipe.iconSrc)}
+        <ItemIcon src={recipe.iconSrc} className="h-20 w-20 shrink-0" />
       {/if}
-    </p>
+      <p class="min-w-0 max-w-3xl flex-1 text-sm leading-5 text-foam-300">
+        {#if description.text}
+          {description.text}
+        {:else}
+          <span class="text-foam-500">{t(locale, 'common.noData')}</span>
+        {/if}
+      </p>
+    </div>
 
     <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
       {#if recipe.kind === 'recipe'}

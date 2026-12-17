@@ -1,5 +1,6 @@
 <script lang="ts">
   import EntityPlaceholder from './EntityPlaceholder.svelte';
+  import ItemIcon from './ItemIcon.svelte';
   import type { EntityCategory } from '#lib/entity-display';
   import Icon from './Icon.svelte';
   import RarityStrip from './RarityStrip.svelte';
@@ -22,6 +23,7 @@
     variant = 'dossier',
     rarity = null,
     imageFrame = null,
+    iconSrc = undefined,
     role = null,
     formation = null,
     eager = false
@@ -38,6 +40,8 @@
     variant?: 'portrait' | 'dossier' | 'compact' | 'roster';
     rarity?: number | null;
     imageFrame?: ImageFrame | null;
+    /** Small game icon left of the title (dossier/compact). Pass null to show the category placeholder instead. */
+    iconSrc?: string | null;
     /** Roster corner badges: combat role (top right) and formation row (bottom right). */
     role?: { key: string; label: string } | null;
     formation?: { key: string; label: string } | null;
@@ -205,7 +209,11 @@
   </div>
   {/if}
 
-  <div class="flex min-h-0 flex-1 flex-col {variant === 'compact' ? 'p-2.5' : 'p-3'}">
+  <div class="flex min-h-0 flex-1 {iconSrc !== undefined ? 'items-start gap-2.5' : 'flex-col'} {variant === 'compact' ? 'p-2.5' : 'p-3'}">
+    {#if iconSrc !== undefined}
+      <ItemIcon src={iconSrc} {category} compact className="h-10 w-10 shrink-0" />
+    {/if}
+    <div class="flex min-h-0 min-w-0 flex-1 flex-col">
     {#if !showImage && badge}
       <span class="mb-1 flex gap-1">
         <span class="chip chip-gold px-1.5 py-0 text-2xs">{badge}</span>
@@ -228,6 +236,7 @@
         {/each}
       </div>
     {/if}
+    </div>
   </div>
   <RarityStrip levels={rarityLevel} />
 </a>

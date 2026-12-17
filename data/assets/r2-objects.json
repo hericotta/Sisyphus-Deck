@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-15T05:18:18.372Z",
+  "listedAt": "2026-12-17T10:12:01.755Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "objects": [
@@ -664,6 +664,146 @@
       "format": "PNG"
     },
     {
+      "key": "Opray_Affinity_Up_01.wav",
+      "size": 897494,
+      "etag": "7d441cec926dd356554ed2a72486449d",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:53:29.928Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Affinity_Up_02.wav",
+      "size": 896992,
+      "etag": "2d9941116b774e6d8cd5119ffc3688a0",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:53:30.844Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Affinity_Up_03.wav",
+      "size": 1828404,
+      "etag": "817c3564f51f48e89ee3a232f655787b",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:54:26.323Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Affinity_Up_04.wav",
+      "size": 1858310,
+      "etag": "dd63498844632bb83369eb5da26829e4",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:54:28.969Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Affinity_Up_05.wav",
+      "size": 1353608,
+      "etag": "510666f3a508e27c53e585793d1427db",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:53:57.414Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Affinity_Up_06.wav",
+      "size": 1217706,
+      "etag": "d912de62e442ce027bc2b23364a6cbe9",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:54:59.051Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Ascend_01.wav",
+      "size": 265516,
+      "etag": "19e29f092be9f5c6c1edef14bf2b6b57",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:53:49.449Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Ascend_02.wav",
+      "size": 408756,
+      "etag": "0370c30c2b72cecea1b6a1e821d7a139",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:54:18.364Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Birthday.wav",
+      "size": 2017896,
+      "etag": "cb56ff1f36eb85434ff5d8571d66a5e6",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:56:14.549Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Combat_NearDeath.wav",
+      "size": 202782,
+      "etag": "c3e9e646291e316666ac987e5d28cde1",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:54:36.819Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Combat_Victory.wav",
+      "size": 377300,
+      "etag": "256774e02f8ea59d95e481b36ea15a40",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:15.549Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Dispatch_Battle.wav",
+      "size": 366574,
+      "etag": "65857eecffef038a48986af719addfd3",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:16.752Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Dispatch_Work.wav",
+      "size": 420862,
+      "etag": "094f05aae9858b24a90459baf8bc52ef",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:24.577Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Encounter.wav",
+      "size": 180592,
+      "etag": "47dae7513e2dc06ba0d1571db12f5b33",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:22.190Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
       "key": "Opray_FullArt-T.png",
       "size": 869803,
       "etag": "df69ab238532a2dd683e51f7d2ca9112",
@@ -672,6 +812,86 @@
       "width": 624,
       "height": 1416,
       "format": "PNG"
+    },
+    {
+      "key": "Opray_Gift_Thanks_01.wav",
+      "size": 484706,
+      "etag": "c054a4f4942b1e23fdf09359df4bade6",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:44.834Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Gift_Thanks_02.wav",
+      "size": 370284,
+      "etag": "51e29d5d1b63b605cfc5a5758dd07ad2",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:41.773Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Gift_Thanks_03.wav",
+      "size": 316040,
+      "etag": "2c1bbb453da95dfc33a2541b801c461c",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:43.328Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Greet_Day.wav",
+      "size": 219992,
+      "etag": "f7667c1d27eae86d1820308559e0498c",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:41.083Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Greet_Midnight.wav",
+      "size": 801668,
+      "etag": "bb43df07febef1ee7b289bc5b39851d4",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:56:17.936Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Greet_Night.wav",
+      "size": 266908,
+      "etag": "a87b9ed9027b2c3cd6ccac0b0b05ad5d",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:59.945Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Profile_Interaction.wav",
+      "size": 944480,
+      "etag": "06a37429ea1eb50d660ee3a061b06e8e",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:56:19.597Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "Opray_Ultimate_Cast.wav",
+      "size": 72798,
+      "etag": "e32cc64daaf3b150c54ba484835b2ce6",
+      "contentType": "audio/wav",
+      "lastModified": "2026-12-16T22:55:53.028Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
     },
     {
       "key": "Opray_idle.webp",
@@ -902,6 +1122,1856 @@
       "width": 624,
       "height": 597,
       "format": "Animated WebP"
+    },
+    {
+      "key": "icons/Joshua.webp",
+      "size": 15036,
+      "etag": "6fd38b3007be69844cdd78366e67c8a2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:49.861Z",
+      "width": 143,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Andoni_Attack_1.webp",
+      "size": 5250,
+      "etag": "ecf81a8aa20481c5d8661979ed3be38c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:49.858Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Andoni_Attack_2.webp",
+      "size": 4604,
+      "etag": "eff316303393c3bc52781fbb010ba237",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:49.940Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Axe_Attack_1.webp",
+      "size": 5704,
+      "etag": "66cfe17202a8945a6e80fa50b6f4d0a5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:49.826Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Axe_Attack_2.webp",
+      "size": 6772,
+      "etag": "99b1a7c1f22ec7170e92be50b6cc493a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:49.941Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Axe_Ultimate.webp",
+      "size": 5734,
+      "etag": "02bdaf000a69b9f4bae82681322c2302",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:49.963Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Axe_Ultimate_1.webp",
+      "size": 6590,
+      "etag": "90722093a8230246fc98e1c7bf489f19",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:51.237Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Coviello_Attack_1.webp",
+      "size": 5658,
+      "etag": "9f382a45fecce9641273fdc1612a0b89",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:50.879Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Coviello_Attack_2.webp",
+      "size": 6694,
+      "etag": "60f3fb06718f7736c211cf08fc8dfbec",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:50.669Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Coviello_Ultimate_1.webp",
+      "size": 5712,
+      "etag": "23c3b34b9deb85652bf4e634b7ac4443",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:50.756Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Fang_Attack_1.webp",
+      "size": 5760,
+      "etag": "11c1c7292dbe2323428be0b32969de87",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:51.476Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Fang_Attack_2.webp",
+      "size": 4778,
+      "etag": "8d1e89f0229c6ebef31916c4a68299c9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:50.869Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Fang_Ultimate.webp",
+      "size": 5344,
+      "etag": "caaa9f67684de639d79bede760ac8948",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:51.671Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Fang_Ultimate_1.webp",
+      "size": 6308,
+      "etag": "799b467bca178c05c8e62f5a336f3847",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:51.545Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Heming_Attack_1.webp",
+      "size": 6158,
+      "etag": "980a2fef23ec8125f1ae198c6e4636b1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:51.760Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Heming_Attack_2.webp",
+      "size": 5586,
+      "etag": "117ea0b88adce774a12c77faac595b2e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:52.427Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Heming_Ultimate.webp",
+      "size": 5338,
+      "etag": "14c4b50ba38d0a8deca2afa30fed947a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:52.154Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Heming_Ultimate_1.webp",
+      "size": 6150,
+      "etag": "0a86483a7fd3df631186ec68e1c81692",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:52.412Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Igna_Attack_1.webp",
+      "size": 5448,
+      "etag": "73b07a51fa53a3de4c5823575033f7be",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:52.446Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Igna_Attack_2.webp",
+      "size": 5922,
+      "etag": "3788bb03d9bbc9d564bb5a509e1f111f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:52.495Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Joshua_Attack_1.webp",
+      "size": 6198,
+      "etag": "41dc1a99943ede97a0e7d1a1ee418b2b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:52.734Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Joshua_Attack_2.webp",
+      "size": 7234,
+      "etag": "e26013faf713ee767df9cd070a7b5b86",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:53.099Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Joshua_Ultimate.webp",
+      "size": 6568,
+      "etag": "b4b74a1b5902c35fa028d61d715aac89",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:53.229Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Joshua_Ultimate_1.webp",
+      "size": 7344,
+      "etag": "5d7b9201bd613d45c7765c52ff0e8689",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:53.445Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_KPW-3_Attack_1.webp",
+      "size": 6476,
+      "etag": "dbe72f72c6a8d0749f20b96d713c6707",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:53.510Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Laimont_Attack_1.webp",
+      "size": 4920,
+      "etag": "e16ad0767c0f36c2e84d5d7e2f638d67",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:53.296Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Laimont_Attack_2.webp",
+      "size": 5106,
+      "etag": "60603009b2d2041fb1c19b530dbb98de",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:53.576Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Laimont_Ultimate.webp",
+      "size": 5668,
+      "etag": "90d2bb8fd01f950e0247f8c5f99a8316",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:53.921Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Laimont_Ultimate_1.webp",
+      "size": 6448,
+      "etag": "8d1623ceda42d323b44683ff59c5eb64",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:54.066Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Liufeng_Attack_1.webp",
+      "size": 5364,
+      "etag": "138461cb63e6fcd2a2be566486b99cdc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:54.226Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Liufeng_Attack_2.webp",
+      "size": 5394,
+      "etag": "ef43e8ece04f69f6b1a82af8bce6ac69",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:54.395Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Liufeng_Ultimate.webp",
+      "size": 6668,
+      "etag": "ce8511a20244d5f8ec89d76401d7a275",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:54.340Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Liufeng_Ultimate_1.webp",
+      "size": 5168,
+      "etag": "5588282022af90c4b0e6a916cc2ba9d8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:54.457Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Oday_Attack_1.webp",
+      "size": 5370,
+      "etag": "6e6e7f4ddb9c36f431a50ca52b491aaf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:54.811Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Oday_Attack_2.webp",
+      "size": 5418,
+      "etag": "7b3d1ded2d246c2ab414749a8608f748",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.043Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Opray_Attack_1.webp",
+      "size": 5728,
+      "etag": "144e9a2605029ca4b88db5a662eb3ab7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.153Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Opray_Attack_2.webp",
+      "size": 5998,
+      "etag": "dfec8f9e1134b3abc3afe5bdfcebfced",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.166Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Opray_Ultimate.webp",
+      "size": 5620,
+      "etag": "21536ba2503624326a83463844d98771",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.473Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Opray_Ultimate_1.webp",
+      "size": 6220,
+      "etag": "f43b6ecf69ec9e51d6069f5da300dbde",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.362Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Piece_Attack_1.webp",
+      "size": 5932,
+      "etag": "d7c3545cf6180cd478c79010f3d6eb61",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.930Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_RTW-5_Attack_1.webp",
+      "size": 6130,
+      "etag": "4343747b14513c2d771fb7692aaf627f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:57.354Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Ricochet_Attack_1.webp",
+      "size": 5516,
+      "etag": "6933369222f4875b505eeac3e7c6c517",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.946Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Ricochet_Attack_2.webp",
+      "size": 6770,
+      "etag": "e3a05002cfd537ba171db1c54e8eaa86",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:55.985Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Ricochet_Ultimate.webp",
+      "size": 6506,
+      "etag": "6e2c0e04d75d3274b25f04969972c32d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:56.510Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Ricochet_Ultimate_1.webp",
+      "size": 6892,
+      "etag": "97f402f47dfbab47c0d14ebffd89b2ca",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:56.352Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Rydon_Attack_1.webp",
+      "size": 5250,
+      "etag": "819d9d0faaca630ced8415a5b25bd29c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:56.746Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Rydon_Attack_2.webp",
+      "size": 5474,
+      "etag": "286e87d3e132653ce9e7a302fba59b6d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:56.896Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Sacador_Attack_1.webp",
+      "size": 4458,
+      "etag": "2a5bc043c1922db7c09ae7f327682655",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:57.234Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Sacador_Attack_2.webp",
+      "size": 4138,
+      "etag": "6c57c01e98a714e0fa855579da8ec7ce",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:57.171Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Sacador_Ultimate.webp",
+      "size": 6420,
+      "etag": "5946033a4862f81777cf22f0cde2759f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:57.272Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Sacador_Ultimate_1.webp",
+      "size": 6170,
+      "etag": "849eb27f5d715322a423da84e270ff05",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:57.524Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Scorpion_Attack_1.webp",
+      "size": 5356,
+      "etag": "8c46dc03ed969ffa76adf3fa97e25c45",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:57.911Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Scorpion_Attack_2.webp",
+      "size": 5808,
+      "etag": "8f6b8ec85153106976f218dc6bfcc47e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.135Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Scorpion_Ultimate.webp",
+      "size": 4188,
+      "etag": "89f2ee060176b39da0bb75dbdf4f1792",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.037Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Scorpion_Ultimate_1.webp",
+      "size": 5440,
+      "etag": "e99f18c704824c1c70261b8da92113d3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.225Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Serval_Attack_1.webp",
+      "size": 6056,
+      "etag": "7f79f8d50e1fc44c33c743715c472911",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.327Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Serval_Attack_2.webp",
+      "size": 6806,
+      "etag": "9e4900ac2e337a6455a7c1b73880f5b6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.440Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Serval_Ultimate.webp",
+      "size": 6128,
+      "etag": "cfd1c4d7f02242656a0612e473ee7693",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.715Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Serval_Ultimate_1.webp",
+      "size": 7458,
+      "etag": "4a4fc8b812cda2ac3675f054efa5a194",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.855Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Severin_Attack_1.webp",
+      "size": 4774,
+      "etag": "891252ce972f7514dfafd3b2bae1f094",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:58.991Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Severin_Attack_2.webp",
+      "size": 4998,
+      "etag": "7c02f65eac3f17053186ee64fb0dcd13",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:59.056Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Severin_Ultimate.webp",
+      "size": 4840,
+      "etag": "0675da41c7749dec96e5a520f683b8a2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:59.462Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Severin_Ultimate_1.webp",
+      "size": 4932,
+      "etag": "ddc4454dd55caa9a410a663b5554b7f2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:59.396Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Zero_Attack_1.webp",
+      "size": 4252,
+      "etag": "4dddc968707caa6dd4bc4b3d086ed421",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:59.451Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Zero_Attack_2.webp",
+      "size": 6152,
+      "etag": "e5f92fa9bb6f1e897afaa176c96d78ae",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:59.635Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Zero_Ultimate.webp",
+      "size": 6840,
+      "etag": "0f2026f4b0ccd7faf11b1b9b9cfb8317",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:59.866Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIcon_Zero_Ultimate_1.webp",
+      "size": 7072,
+      "etag": "8610f761093ebf9bd2f0990413dd88e7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:08:59.980Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_Dark_1.webp",
+      "size": 2676,
+      "etag": "32bdab11a36929f12a18ec594cc4882e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:00.243Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_Electric_1.webp",
+      "size": 3258,
+      "etag": "a3247d72f7bd9f8f79f7b17b408fa4c8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:00.340Z",
+      "width": 197,
+      "height": 211,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_EvaCharge_1.webp",
+      "size": 4254,
+      "etag": "ca925a5a525c484a69b9daac6e912348",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:00.669Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_EvaHeal_1.webp",
+      "size": 3162,
+      "etag": "81599f75b1007e8ae8c3fb1ac645d65c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:00.711Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_Fire_1.webp",
+      "size": 2438,
+      "etag": "9f0fa6bf538f6e54a4f465472d6f64d1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:00.690Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_Frost_1.webp",
+      "size": 1898,
+      "etag": "5eb9613ae86f13eea46db4ff299718f1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:01.077Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_Genki.webp",
+      "size": 4766,
+      "etag": "621801e5a6eb8d573ef6a0ac1dd3a7d8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:01.245Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_HealUp.webp",
+      "size": 3256,
+      "etag": "40507e7b12582b6cdd3c182a4458086a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:01.275Z",
+      "width": 241,
+      "height": 224,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_Nature_1.webp",
+      "size": 3500,
+      "etag": "0ab63b8b3c75d0655a650213f28a1ced",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:01.585Z",
+      "width": 229,
+      "height": 198,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_Pierce_1.webp",
+      "size": 3454,
+      "etag": "99937674dcb250fab00c06d884ad1f3a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:01.689Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_SkillDmg_1.webp",
+      "size": 4874,
+      "etag": "219361832d5afbb94b9a10baf30b3e29",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:02.000Z",
+      "width": 201,
+      "height": 222,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_UltDmg_1.webp",
+      "size": 1974,
+      "etag": "0b052ff6e375ef7565967417db37b54a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:02.225Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SubTalent_UltLifesteal_1.webp",
+      "size": 2982,
+      "etag": "3ad2f89ce1839c3dffd1861344a881bb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:02.003Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Zero.webp",
+      "size": 15238,
+      "etag": "386cdb2fe3413b5455b11289e9884749",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:02.222Z",
+      "width": 130,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/achievement_icon_armament.webp",
+      "size": 17348,
+      "etag": "78d642f20cc8da43789f5377bbe409ea",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:03.275Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/achievement_icon_trophy.webp",
+      "size": 4032,
+      "etag": "12629477b128a287b21d182df5cc0cfa",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:02.766Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/achievement_icon_voyage.webp",
+      "size": 15220,
+      "etag": "d06d04436f7ae69bf2717a1d391a6f0e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:02.985Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/advanced_attacker_badge.webp",
+      "size": 4756,
+      "etag": "54adf90790b5dbe5916826a82c001809",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:03.033Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/advanced_defender_badge.webp",
+      "size": 13560,
+      "etag": "b0f1346acd43c3d9316079afd96b8199",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:03.121Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/advanced_healer_badge.webp",
+      "size": 13576,
+      "etag": "950039bafca84a70ce0018905d0d215e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:03.385Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/advanced_supporter_badge.webp",
+      "size": 13828,
+      "etag": "16d836ecd23be518d7576b60e516719b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:03.946Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/basic_attacker_badge.webp",
+      "size": 5868,
+      "etag": "f563708b84d9be052fcca959955229fd",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:04.720Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/basic_defender_badge.webp",
+      "size": 6040,
+      "etag": "22405df87e814dc936a1640f41657b48",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:04.071Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/basic_healer_badge.webp",
+      "size": 5992,
+      "etag": "c298ceb813ab8bbc6814a1e600e51082",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:04.187Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/basic_supporter_badge.webp",
+      "size": 6084,
+      "etag": "da7f78367dcf2f99181d6ed1f72dc554",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:04.162Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_bread.webp",
+      "size": 14052,
+      "etag": "9a7233a80b93052ddd900d2b84a6ac61",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:04.671Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_cafe_latte.webp",
+      "size": 9196,
+      "etag": "c2823d833b73b786a27b1fe2309f1374",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:05.383Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_cake.webp",
+      "size": 10856,
+      "etag": "8a600a93e3f3112f4ff12fc0ca223a7d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:05.401Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_coffee.webp",
+      "size": 7628,
+      "etag": "4ecf8e374fbee1369b9f7837c71ec007",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:05.458Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_corn_chowder.webp",
+      "size": 12312,
+      "etag": "92862769ba266fd448edfdbeec4355df",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:05.711Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_corn_pancake.webp",
+      "size": 14172,
+      "etag": "c7717bf1dd3481971b8de08920b121a0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:05.685Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_cream_of_mushroom_soup.webp",
+      "size": 10764,
+      "etag": "5874dd548917d73d7572966c8221ffb1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:06.017Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_fruit_panna_cotta.webp",
+      "size": 12744,
+      "etag": "109a12cad1b75b813a452cccac59e595",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:06.201Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_fruitpie.webp",
+      "size": 14226,
+      "etag": "3437a674624358ff9467aba372b44a3a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:06.409Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_juice.webp",
+      "size": 10854,
+      "etag": "ab2799cc80a03391927edbb0e701ec75",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:06.328Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_milk_tea.webp",
+      "size": 8858,
+      "etag": "f85837c53166cdc3bbf962c93c782e69",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:06.665Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_panfried_mushrooms.webp",
+      "size": 12016,
+      "etag": "54395eba18639da3ef21876fbbc4f298",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:06.623Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_pot_roast.webp",
+      "size": 11448,
+      "etag": "93b4e85f9d3cf7b50c016cdc3c07d216",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:06.942Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_ratatouille.webp",
+      "size": 14306,
+      "etag": "23fa9ebbfe15bf80477c98989ebd4d4c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:07.003Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_refined_juice.webp",
+      "size": 7570,
+      "etag": "047a9bcae24e982631a7927e876e8787",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:07.254Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_refined_wheat_juice.webp",
+      "size": 7736,
+      "etag": "1f1be906aa711750d4a862b9c65447fc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:07.242Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_sandwich.webp",
+      "size": 11540,
+      "etag": "7150afba67b6e7bbad9f9ab8976c7d2c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:07.465Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_steak_with_vegetables.webp",
+      "size": 13566,
+      "etag": "732744d76da88ac8afeb27ab98c0c002",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:07.406Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_tea.webp",
+      "size": 11774,
+      "etag": "b8064acbbe421b331b2a102b7f938d27",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:07.847Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_vegetarians_salad.webp",
+      "size": 15984,
+      "etag": "13210cb7186ec1709b1bfcd6227cb590",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:08.042Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/cook_wheat_juice.webp",
+      "size": 9430,
+      "etag": "c0c84db56b8059a2c37c49c62ddca29e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:08.439Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_cl_cap.webp",
+      "size": 23002,
+      "etag": "15622af6091aaa02456fa67017bf963b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:08.111Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_cl_choker.webp",
+      "size": 15786,
+      "etag": "8ef745bdd4fcf24ed97a3bd3f307685b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:08.558Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_cl_shoes.webp",
+      "size": 18132,
+      "etag": "31fd0dcabe58bd8feba513ba60a6b4a8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:08.310Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_cl_shorts.webp",
+      "size": 18596,
+      "etag": "a964cb17ae5e32fccb82414d0f22bb06",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:08.966Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_cl_socks.webp",
+      "size": 19854,
+      "etag": "582960d5077bbe0d70d3a742a2ade43e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:08.999Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_cl_top.webp",
+      "size": 19072,
+      "etag": "cfef976edc214fba00b60f1b2d500023",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:09.044Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_dawn_cap.webp",
+      "size": 10426,
+      "etag": "1a25f193c866baa371a02e9c7c11c8c4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:09.163Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_dawn_choker.webp",
+      "size": 14102,
+      "etag": "68e98f7deec76b4446a27f94280de9c7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:09.222Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_dawn_shoes.webp",
+      "size": 24404,
+      "etag": "9b2a104769785018216dcf90d6c89348",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:09.434Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_dawn_shorts.webp",
+      "size": 15030,
+      "etag": "6e61bb2456e7f528a85b14fa00a11b69",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:09.750Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_dawn_socks.webp",
+      "size": 10378,
+      "etag": "a40e3306cfb39044063b16ce7a994563",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:10.163Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_dawn_top.webp",
+      "size": 13804,
+      "etag": "e1b4a8808bedb4d9e1541fb188fb7a90",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:10.277Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_royal_cap.webp",
+      "size": 12502,
+      "etag": "bf34d9c67ead464fac6c719de010e6df",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:09.998Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_royal_choker.webp",
+      "size": 18070,
+      "etag": "82a059f22dd219ea37c78b86677dae63",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:10.078Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_royal_shoes.webp",
+      "size": 19980,
+      "etag": "cf363129bfd69beac90690a04b04a249",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:10.401Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_royal_shorts.webp",
+      "size": 16362,
+      "etag": "fa8fccbecbe75c5cc0cf305fa15102a3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:10.545Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_royal_socks.webp",
+      "size": 21032,
+      "etag": "98fe173c3df0f7b1f396ce019d8ffa43",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:10.892Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/equip_royal_top.webp",
+      "size": 17954,
+      "etag": "41a3eb5c4bfe6fffb85862c466631240",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.077Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_cabbage.webp",
+      "size": 13062,
+      "etag": "c7ed0eb43dc3cf6031576aecbe2788a0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.081Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_carrot.webp",
+      "size": 7512,
+      "etag": "8805391c2396466e9dc76e4ee43a158e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.184Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_coffee_bean.webp",
+      "size": 13652,
+      "etag": "dfeef3672d1c3ee2167429e3b8da40a5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.244Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_corn.webp",
+      "size": 11536,
+      "etag": "253503f71fc9bad7ba59ab7d87023a90",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.368Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_grain.webp",
+      "size": 13792,
+      "etag": "670acb87a669310f2fa986a70b005aa5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.664Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_potato.webp",
+      "size": 9918,
+      "etag": "71a4101796df9bdc6a4364b1b7280593",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.842Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_spice.webp",
+      "size": 17070,
+      "etag": "04f162ca389bd65915c4564800f0860f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:11.881Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_tea.webp",
+      "size": 16232,
+      "etag": "b1007235a00789bee08ed5a51c3f0ba6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:12.226Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/farm_tomato.webp",
+      "size": 10142,
+      "etag": "ee19e5be785038f78ed57f838cd11914",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:12.151Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_ancient_fruit.webp",
+      "size": 10748,
+      "etag": "988a9d4570be53d9533270d9b8506494",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:12.175Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_blueberry.webp",
+      "size": 12672,
+      "etag": "376745fe3e8322266bca067da18da2d1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:12.642Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_butterfly.webp",
+      "size": 15346,
+      "etag": "cc50a9f712314770695cff600ef4f69e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:12.656Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_crab.webp",
+      "size": 15790,
+      "etag": "2373fea0d22030c77a3f4676e6a364c3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:12.638Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_cranberry.webp",
+      "size": 9128,
+      "etag": "4460a4c871fe6ea5c399d0548d3374f4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.148Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_crawling_shrimp.webp",
+      "size": 15602,
+      "etag": "863dc71a3a03822bb519a5af117e73e9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.194Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_dragonfly.webp",
+      "size": 12072,
+      "etag": "74f7a357fda905eaf385facca4e55ab0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.137Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_firefly.webp",
+      "size": 13454,
+      "etag": "285bbbc35fef2875bb509025d8b79996",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.586Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_gluttony_worm.webp",
+      "size": 7524,
+      "etag": "b4a1af62430d5222f079b2b8923d7c0e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.514Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_mushroom.webp",
+      "size": 14622,
+      "etag": "e920a6f03548385793674d5a3814d59e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.802Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_redthorn.webp",
+      "size": 6438,
+      "etag": "ef1bea6d4aa21dbf8a2c01e83ed13090",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.891Z",
+      "width": 128,
+      "height": 118,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_snail.webp",
+      "size": 9728,
+      "etag": "ea08a248fa87a80c3c6d7f1d363dbe8f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:14.231Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/gather_strawberry.webp",
+      "size": 12872,
+      "etag": "22a56cdf81d24e3896549f7b133f65d7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:13.957Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_archives_10k.webp",
+      "size": 46376,
+      "etag": "39f3f9f5f10850ee2843817e066e2f31",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:14.466Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_gacha_point.webp",
+      "size": 34484,
+      "etag": "4b63842924bd5a35e4810bf5dadb5dcd",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:14.560Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_gacha_point_high.webp",
+      "size": 35110,
+      "etag": "09734b9b0ab3c959c6b4970d9c1e812e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:14.958Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_home_coin.webp",
+      "size": 49834,
+      "etag": "c7767e956a64b00ab74d3d4bd4bb5d0e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:14.987Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220025.webp",
+      "size": 62742,
+      "etag": "88fab33915c884a3e817f5ec90fedd70",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:14.784Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220026.webp",
+      "size": 44980,
+      "etag": "bf447223554f65fc83fd33d76252ee15",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:15.446Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220027.webp",
+      "size": 27374,
+      "etag": "4cc954ba80f1c4c89c89ae46e8dcf110",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:15.724Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220028.webp",
+      "size": 63482,
+      "etag": "5f36d70247d6f36ce8aee7d48e18a73a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:15.616Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220029.webp",
+      "size": 54272,
+      "etag": "4125b646cbc12622dab59463186cbdaa",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:15.815Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220030.webp",
+      "size": 60168,
+      "etag": "73390c08216a7ddbd7865ac599eb4549",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:16.202Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220031.webp",
+      "size": 64410,
+      "etag": "fe50c50f24129e2605627120f9f3b58d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:15.775Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220032.webp",
+      "size": 43136,
+      "etag": "3f7a7a71a3e3f19f2ae5d8e827f9a6c7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:16.429Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_mid_220033.webp",
+      "size": 57748,
+      "etag": "446960a4a25accbe9216a01790521254",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:16.643Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_seed_10k.webp",
+      "size": 60848,
+      "etag": "6e3ccdead7d1425e335398d56ce2119f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:16.561Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_seed_green.webp",
+      "size": 49384,
+      "etag": "acabc8ffa88978d1ae556e0bbab166b8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:16.730Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_11.webp",
+      "size": 30798,
+      "etag": "5679b95987fbe6bbc1fcff3f20269295",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:16.753Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_12.webp",
+      "size": 59338,
+      "etag": "fd08f7cca9e5d596ab55de444eb2b79d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:16.994Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_13.webp",
+      "size": 43586,
+      "etag": "f7ed3a406f50759df8ee093cdcc6b60b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:17.488Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_21.webp",
+      "size": 30202,
+      "etag": "5a08ccade5309060b58a7ce7ce5721aa",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:17.439Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_22.webp",
+      "size": 57638,
+      "etag": "0a93c5189e6a099052f66f1da8f2c62d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:17.854Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_23.webp",
+      "size": 42610,
+      "etag": "7b6760f12844d579e472f002ec6f190c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:17.541Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_31.webp",
+      "size": 29554,
+      "etag": "64328c23afdf055ab49e549d6724d362",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:17.554Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_32.webp",
+      "size": 56908,
+      "etag": "9efe5ef025a839bc55611642b0dd8505",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:17.806Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/ie_talent_33.webp",
+      "size": 41364,
+      "etag": "dc89ab987dd7ed9e636ed31b79fe9195",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:18.210Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_attribute_icon_fire.webp",
+      "size": 756,
+      "etag": "b1bf49905036eb22eeb1663e6397b1c2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:18.433Z",
+      "width": 45,
+      "height": 45,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_attribute_icon_nature.webp",
+      "size": 780,
+      "etag": "4409ed42db878e8e9c8eb8fdf7a34cd7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:18.322Z",
+      "width": 45,
+      "height": 45,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_attribute_icon_normal.webp",
+      "size": 450,
+      "etag": "e585f42450dc1ec0814f9d81bdc46abc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:18.480Z",
+      "width": 45,
+      "height": 45,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_attribute_icon_thunder.webp",
+      "size": 448,
+      "etag": "f7add7011a17b322e9f0621890dd6b3f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:18.604Z",
+      "width": 45,
+      "height": 45,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_class_icon_1.webp",
+      "size": 922,
+      "etag": "46289b8bdab5002419991ae707110990",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:18.690Z",
+      "width": 56,
+      "height": 60,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_class_icon_2.webp",
+      "size": 1268,
+      "etag": "f1ac22c1ef16844ebfcf9cf5e41126a2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:19.299Z",
+      "width": 54,
+      "height": 54,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_class_icon_3.webp",
+      "size": 1166,
+      "etag": "4cadba836b4a4a9f17aeb618654001e9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:19.216Z",
+      "width": 60,
+      "height": 58,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_class_icon_4.webp",
+      "size": 1102,
+      "etag": "67778198bbf5a82f0649c0f6990cb6ef",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:09:19.291Z",
+      "width": 58,
+      "height": 58,
+      "format": "WebP"
     }
   ]
 }

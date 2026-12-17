@@ -5,7 +5,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
+  import ItemIcon from '#lib/components/ItemIcon.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import EquipmentTabs from '#lib/components/EquipmentTabs.svelte';
@@ -32,7 +32,7 @@
       {@const effects = suitEffects(set.suit, locale)}
       <article class="panel relative overflow-hidden p-4" data-equipment-set={set.id}>
         <div class="flex flex-wrap items-start gap-3">
-          <EntityPlaceholder category="equipment" compact className="h-12 w-12 shrink-0" />
+          <ItemIcon src={set.suit?.iconSrc} category="equipment" compact className="h-12 w-12 shrink-0" />
           <div class="min-w-0 flex-1">
             <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-semibold text-foam-100">
               <a href={set.path} class="min-w-0 break-words hover:text-crimson-300">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</a>

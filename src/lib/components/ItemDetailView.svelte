@@ -4,6 +4,8 @@
   import { itemTypeLabel } from '#lib/enum-display';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import ItemIcon from '#lib/components/ItemIcon.svelte';
+  import { r2Src } from '#lib/assets';
 
   let {
     item,
@@ -43,13 +45,18 @@
   {backLabel}
 >
   <section class="panel p-4 sm:p-5">
-    <p class="whitespace-pre-wrap text-sm leading-6 text-foam-300">
-      {#if description.text}
-        {description.text}
-      {:else}
-        <span class="text-foam-500">{t(locale, 'common.noData')}</span>
+    <div class="flex items-start gap-4">
+      {#if r2Src(item.iconSrc)}
+        <ItemIcon src={item.iconSrc} className="h-20 w-20 shrink-0" />
       {/if}
-    </p>
+      <p class="min-w-0 flex-1 whitespace-pre-wrap text-sm leading-6 text-foam-300">
+        {#if description.text}
+          {description.text}
+        {:else}
+          <span class="text-foam-500">{t(locale, 'common.noData')}</span>
+        {/if}
+      </p>
+    </div>
 
     <div class="mt-4 grid grid-cols-2 gap-2 sm:max-w-md">
       <div class="readout"><p class="readout-label">{t(locale, 'items.itemType')}</p><p class="readout-value text-base">{isSource ? itemTypeLabel(locale, item.itemType ? String(item.itemType) : null) : itemTypeLabel(locale, item.type)}</p></div>

@@ -92,6 +92,7 @@
           href={item.path}
           title={display(item.names, locale).text ?? item.name}
           subtitle={knownType(item.itemType ? String(item.itemType) : null)}
+          iconSrc={item.iconSrc ?? null}
           category="item"
           variant="compact"
           rarity={item.rareLevel || null}
@@ -103,6 +104,7 @@
           href={item.path}
           title={name.text ?? t(locale, 'items.title')}
           subtitle={knownType(item.type)}
+          iconSrc={item.iconSrc ?? null}
           category="item"
           variant="compact"
         />

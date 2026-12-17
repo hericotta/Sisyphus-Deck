@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T05:18:18.372Z",
+  "generatedAt": "2026-12-17T10:12:01.755Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -839,5 +839,94 @@
       "format": "PNG"
     }
   ],
-  "unmapped": []
+  "unmapped": [
+    {
+      "objectKey": "Opray_Affinity_Up_01.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Affinity_Up_02.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Affinity_Up_03.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Affinity_Up_04.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Affinity_Up_05.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Affinity_Up_06.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Ascend_01.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Ascend_02.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Birthday.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Combat_NearDeath.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Combat_Victory.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Dispatch_Battle.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Dispatch_Work.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Encounter.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Gift_Thanks_01.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Gift_Thanks_02.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Gift_Thanks_03.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Greet_Day.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Greet_Midnight.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Greet_Night.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Profile_Interaction.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "Opray_Ultimate_Cast.wav",
+      "reason": "not a readable PNG/WebP (format: unknown)"
+    }
+  ]
 }
