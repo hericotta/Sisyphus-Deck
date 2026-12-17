@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-17T14:48:01.410Z",
+  "listedAt": "2026-12-17T15:23:33.988Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "objects": [
@@ -2324,11 +2324,2507 @@
       "format": "WebP"
     },
     {
+      "key": "ambient/Amb_Home_Building.mp3",
+      "size": 308812,
+      "etag": "c446cd86e88be2854aa16b32cea6b796",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:03.467Z",
+      "format": "audio"
+    },
+    {
+      "key": "ambient/Amb_Home_Forest.mp3",
+      "size": 360621,
+      "etag": "f6743955007fcce2f914d985c028377d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:13.185Z",
+      "format": "audio"
+    },
+    {
+      "key": "ambient/Amb_Home_Land.mp3",
+      "size": 360621,
+      "etag": "5afa30b747493d80e52f4495ea4b2408",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:18.414Z",
+      "format": "audio"
+    },
+    {
+      "key": "ambient/Amb_Home_Sea.mp3",
+      "size": 288621,
+      "etag": "6f133b845d57e11238d29db95b0d3fd6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:25.315Z",
+      "format": "audio"
+    },
+    {
+      "key": "ambient/footsteps_left.mp3",
+      "size": 5229,
+      "etag": "c8a73afbdf7c6ca1817fa94370479070",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:27.487Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Avg_Alarm_Long.mp3",
+      "size": 111213,
+      "etag": "460555ff4e94fdb5d82960b1fecd723c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:22.620Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Avg_Alarm_Short.mp3",
+      "size": 40365,
+      "etag": "7fd979c03c6d2a609538d31fd0732006",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:24.723Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Avg_Character_growl.mp3",
+      "size": 18477,
+      "etag": "c6a1014db260c520dd39afaba7e594fc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:26.739Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Avg_Communicator_Ring.mp3",
+      "size": 15885,
+      "etag": "8261e6ab4b6f37bb67ddea4ff7263a93",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:28.767Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Avg_Door_Metal_Knock.mp3",
+      "size": 15021,
+      "etag": "c45392974cd5e2a3cfcaab1507b0975f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:30.929Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Avg_Firework_Spin.mp3",
+      "size": 52173,
+      "etag": "c388f7ab520f988abb23745cb84a9c1d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:33.235Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Avg_Mic_Hit.mp3",
+      "size": 23373,
+      "etag": "99432eedcb5583943a451081513e18da",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:36.371Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_A.mp3",
+      "size": 5228,
+      "etag": "edee8749bdc9e3fcb3ff68c9a93f5491",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:38.864Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_A_Hit.mp3",
+      "size": 6668,
+      "etag": "c6b24280acd372531ea23927fe92e809",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:44.607Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_B.mp3",
+      "size": 4076,
+      "etag": "f0a9d6ce86c1d1a58059d3a066fd29b5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:46.896Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_B_Hit.mp3",
+      "size": 8108,
+      "etag": "1c95eb8c5f1a865b0c087febfcea9f9c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:49.316Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_C_1.mp3",
+      "size": 16172,
+      "etag": "f69e8484334bdf46a0c9274249429ed5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:52.815Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_C_2.mp3",
+      "size": 7244,
+      "etag": "4c1797dae80902ef10190e7810cc1157",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:54.931Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_01.mp3",
+      "size": 17324,
+      "etag": "319a9199b832a931e4a0f44477e98c40",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:58.592Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_02.mp3",
+      "size": 16460,
+      "etag": "f82766bc7f9031f9f6b2910810a4ffc5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:01.006Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_03.mp3",
+      "size": 17036,
+      "etag": "e0248befb3e1a3ef27142f521aa2d8f2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:04.049Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_04.mp3",
+      "size": 17036,
+      "etag": "6ec9d56408618ca962e9b7d0e2d3e4f1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:06.422Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_05.mp3",
+      "size": 17612,
+      "etag": "af4d50911ec9288e282e0e37710c0d6b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:08.706Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_A.mp3",
+      "size": 12716,
+      "etag": "1b90cbdc6c0522244c836fdc8ed8a96b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:10.965Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_A_Hit_01.mp3",
+      "size": 13580,
+      "etag": "966735b5e4d0f77d4da9711148189cc6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:13.542Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_A_Hit_02.mp3",
+      "size": 7244,
+      "etag": "e1d7d45bc3045f17a858ff9a8dd43b42",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:16.333Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1.mp3",
+      "size": 51596,
+      "etag": "6bd58cda29e8d16f24f0018d540e80e4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:19.774Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_01.mp3",
+      "size": 1772,
+      "etag": "e086fcf3e2091cba9f6e984bb98720dc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:22.453Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_02.mp3",
+      "size": 1772,
+      "etag": "f39b6ed73221f9eb601e624e361a6b76",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:25.146Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_03.mp3",
+      "size": 2060,
+      "etag": "78752fe3900f47600121752a01c92b59",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:27.706Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_04.mp3",
+      "size": 1772,
+      "etag": "1a121a236160f57ca240fd46a9f5278e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:29.832Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_05.mp3",
+      "size": 1772,
+      "etag": "7b5d88f1f77a97c2a3856ed207fb4fa4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:31.755Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_06.mp3",
+      "size": 1772,
+      "etag": "a8e759e5566b76520ce32ad4719b4f4f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:33.858Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_07.mp3",
+      "size": 1772,
+      "etag": "3a259a1e93f27e455f2c83ff94e92188",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:36.068Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_08.mp3",
+      "size": 1772,
+      "etag": "3da04136c1c681fd415a001c7f921f36",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:38.257Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_09.mp3",
+      "size": 1772,
+      "etag": "16c78745a33c2422ed6bc59c91d200b9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:40.038Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_1_10.mp3",
+      "size": 1772,
+      "etag": "48a816d2a542c64df61ad06e9b60d763",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:41.974Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_2.mp3",
+      "size": 13292,
+      "etag": "60c1d556d85f1579d442713d38934c7f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:44.205Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_3.mp3",
+      "size": 16748,
+      "etag": "9c78bcfc594e438493ed44af3d0d0766",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:46.211Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_1.mp3",
+      "size": 9260,
+      "etag": "1fca0550c65fdfd33bc723835d26acff",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:48.451Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_1_Hit.mp3",
+      "size": 6092,
+      "etag": "e8a761d80d8e751e1232b55d212471ec",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:50.425Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_2.mp3",
+      "size": 13868,
+      "etag": "fce4fe0d19852e2dc0beb9ba17040a57",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:52.752Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_2_Boom.mp3",
+      "size": 8972,
+      "etag": "fd60687ccb321f005f9496c6db662f84",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:55.067Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_1.mp3",
+      "size": 8972,
+      "etag": "49f67c257ea603eec7718e13db17d4f9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:57.370Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_2.mp3",
+      "size": 10988,
+      "etag": "222d102c1c14d452afcaf16ae2a5aed1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:58:59.225Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_2_Hit.mp3",
+      "size": 9836,
+      "etag": "88713452440427dacf0ea3147c892d89",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:01.093Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_3.mp3",
+      "size": 7244,
+      "etag": "fb37657f2d7ce89c97867583718564cf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:03.937Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_3_Boom.mp3",
+      "size": 10700,
+      "etag": "f0b9542709eda805017a73d4ac6d86d1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:06.294Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_C_1.mp3",
+      "size": 20780,
+      "etag": "eef2acba130e876b96c6a27fef6708f8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:08.354Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_C_2.mp3",
+      "size": 7820,
+      "etag": "e809b359f6cb52570e12ef11c054a99d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:11.154Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Coviello_Skill_C_Hit.mp3",
+      "size": 17036,
+      "etag": "999246e25f01569a61d376ba71350f8b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:13.099Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Fang_Skill_A.mp3",
+      "size": 9261,
+      "etag": "e18ff54b7f0a09d8b229333cee726537",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:15.024Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Fang_Skill_A_Hit.mp3",
+      "size": 5805,
+      "etag": "046f08c270189245cbfa0ad21fec3a1f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:17.519Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Fang_Skill_B_1.mp3",
+      "size": 12141,
+      "etag": "81610b10c4685ea646269f375e192fb7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:19.415Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Fang_Skill_B_2.mp3",
+      "size": 7821,
+      "etag": "d2d2097e62e749ee8d33f4752e316c4c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:21.739Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Fang_Skill_B_Hit.mp3",
+      "size": 7533,
+      "etag": "8b13ba274fb8e555f6137e4956215a44",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:24.734Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Fang_Skill_C.mp3",
+      "size": 33165,
+      "etag": "4b68759f3e14cfd42a2639b14b57d60b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:26.684Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Fang_Skill_C_Buff.mp3",
+      "size": 133677,
+      "etag": "5dc543622de8481a7516ac1dd5c5ebbf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:29.022Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_A_Buff.mp3",
+      "size": 36621,
+      "etag": "5ae3341395a8340d6d7ca48d70815756",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:31.578Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_A_Hit.mp3",
+      "size": 5805,
+      "etag": "5d5fa2537be1e327712cbf0caaeef6fd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:33.767Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_A_Shot.mp3",
+      "size": 4077,
+      "etag": "5c23a2cbb6476d6ae11b88f78aa42524",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:35.747Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_B_1.mp3",
+      "size": 4653,
+      "etag": "22b635c4c6f706df0f8530e6434946d0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:38.539Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_B_2.mp3",
+      "size": 4653,
+      "etag": "4984ebb944e61c5d81293eeb51b04943",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:40.448Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_B_3.mp3",
+      "size": 19053,
+      "etag": "fa4abef90087e665e24eca2e5871d6a2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:42.712Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_C.mp3",
+      "size": 12429,
+      "etag": "1979e3e6b3e1f0cd53917a753b591d9e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:45.847Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_C_Buff.mp3",
+      "size": 122445,
+      "etag": "dc5e6bc10643ed651be768adc0f041be",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:48.056Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Heming_Skill_C_Drone.mp3",
+      "size": 117261,
+      "etag": "6eeb1fa0536a11fd3b257c603a5480b5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:51.708Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Joshua_Skill_A.mp3",
+      "size": 10124,
+      "etag": "1cc4695293e3df8f75de0d6a0b7fa140",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:53.744Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Joshua_Skill_A_Hit.mp3",
+      "size": 8972,
+      "etag": "3dd7677e56f5a067cd0951c30cbdeb91",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:55.534Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Joshua_Skill_B_1.mp3",
+      "size": 9260,
+      "etag": "7f67d8e4f0ef4f808a316d6cffa654e2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:59:58.039Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Joshua_Skill_B_2.mp3",
+      "size": 20780,
+      "etag": "0bb93e92dab4ec8e052cb86ed960639d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:01.751Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Joshua_Skill_B_3.mp3",
+      "size": 8972,
+      "etag": "a0a952530a446eac24c7d07923eaa331",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:06.401Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Joshua_Skill_B_Hit.mp3",
+      "size": 7820,
+      "etag": "9a1a3223e9c96952b6ef3a671eea1573",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:09.944Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Joshua_Skill_C.mp3",
+      "size": 39212,
+      "etag": "d515005c46b6ebe7a15b87cd66201b2a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:12.872Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_KPW-3_Skill_A.mp3",
+      "size": 8973,
+      "etag": "193b9e7d529200d4a5b0bd014a0b114e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:16.727Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_KPW-3_Skill_A_Hit.mp3",
+      "size": 8685,
+      "etag": "b95d14c3c4d871289af463815fab067d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:21.885Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Laimont_Skill_A.mp3",
+      "size": 10989,
+      "etag": "a4c95be611ecb6cd10423e380dc4a203",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:25.674Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Laimont_Skill_A_Hit.mp3",
+      "size": 10989,
+      "etag": "69402eef2aee18d83fa940f4b2c8802a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:28.931Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Laimont_Skill_B.mp3",
+      "size": 19341,
+      "etag": "6a1938a21e413d436b027d5114ab9d3c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:31.662Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Laimont_Skill_B_Hit.mp3",
+      "size": 8973,
+      "etag": "40a11ae20839503502325ce4ca7b4f2a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:35.807Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Laimont_Skill_C.mp3",
+      "size": 28269,
+      "etag": "3ff4126b74d88ccf13557979855e8b14",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:38.913Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_A_01.mp3",
+      "size": 5517,
+      "etag": "8545df71bf55ace59cf75adbc80ee523",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:41.514Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_A_02.mp3",
+      "size": 5805,
+      "etag": "d1a8180ba548feb3407721ebc10ed3fb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:44.555Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_A_03.mp3",
+      "size": 5805,
+      "etag": "55e7441a8fc28d815cc048211499300a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:47.603Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_A_Hit_01.mp3",
+      "size": 6381,
+      "etag": "9a24b7919ed4f6890fe98d42ffda5255",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:50.419Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_A_Hit_02.mp3",
+      "size": 6957,
+      "etag": "9dcc4640fb459c7b19c05b11630a4556",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:52.617Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_B_1.mp3",
+      "size": 7533,
+      "etag": "d1c690fd371827c6621b75ab08767955",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:54.891Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_B_2.mp3",
+      "size": 12717,
+      "etag": "949ef7459d3ea9338cb7c8e5e76f6cf4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:00:57.449Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_B_Hit.mp3",
+      "size": 2637,
+      "etag": "1e52cc58248216d0c51fe26c317f8a98",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:00.402Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_C_1.mp3",
+      "size": 8973,
+      "etag": "5164cbd907f9ff1739e7dfb24bb52e51",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:03.314Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_C_2_01.mp3",
+      "size": 9549,
+      "etag": "accbd4d1bbe14dbb38f66c7c61e03347",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:06.511Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_C_2_02.mp3",
+      "size": 10125,
+      "etag": "0c8cf64d132aa021c126987a4f0f51c4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:08.606Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_C_2_03.mp3",
+      "size": 9837,
+      "etag": "984452c876be38fa4377bd0fc249000c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:11.793Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Liufeng_Skill_C_3.mp3",
+      "size": 8109,
+      "etag": "a12ca5a99d71b272067c8069c9bb8a1c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:13.707Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_A.mp3",
+      "size": 6381,
+      "etag": "bdadde73baed30f0a039d61f7475fa77",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:16.519Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_A_Hit.mp3",
+      "size": 3501,
+      "etag": "31e9b876161dcecf6982be44e16d1c94",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:19.057Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_01.mp3",
+      "size": 4077,
+      "etag": "471658626bd132e5e5d7eacc2762b9df",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:21.286Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_02.mp3",
+      "size": 4077,
+      "etag": "c52a908fb6b1ded05fb0040fc548919c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:23.604Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_03.mp3",
+      "size": 4365,
+      "etag": "ca92fcd46ca80d6e3eef8e8cc6a4780a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:25.474Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_04.mp3",
+      "size": 4077,
+      "etag": "dec1feef745cfb8b60f0a565585f7975",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:28.865Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_05.mp3",
+      "size": 4077,
+      "etag": "d78227fd8ea388e4eb9c1a5949ed8cb3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:31.043Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_B_2.mp3",
+      "size": 8973,
+      "etag": "8e924b5b162f5f15eb449934fded2a86",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:33.563Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_B_Dust.mp3",
+      "size": 17325,
+      "etag": "224ac6ce0dc5aaccce39856b55dc58a4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:37.073Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_C_1.mp3",
+      "size": 20493,
+      "etag": "4916152f600dbd14ec9ca775a66545d2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:39.467Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Mikololo_Skill_C_2.mp3",
+      "size": 15597,
+      "etag": "187ce03a0bdbead3942515a36566d368",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:42.722Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Oday_Skill_A.mp3",
+      "size": 6956,
+      "etag": "cfba5b6fad6b3e625215e81548246579",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:45.760Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Oday_Skill_A_Hit.mp3",
+      "size": 7820,
+      "etag": "0b949447f0338876aac9e2da18662ecd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:48.122Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Oday_Skill_B.mp3",
+      "size": 18188,
+      "etag": "9c901e3cd52ebb33e9264080fb6ef60b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:51.353Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Oday_Skill_C.mp3",
+      "size": 27116,
+      "etag": "27401b3c75436db02cc2aa440eb2f04b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:54.026Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Opray_Skill_A.mp3",
+      "size": 10413,
+      "etag": "22b1b6432d0031bc81c6ddf54ca5c708",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:56.757Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Opray_Skill_A_Hit.mp3",
+      "size": 4941,
+      "etag": "b1eb2bf9d7d1fe3d1896df9785c0da93",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:01:59.324Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Opray_Skill_B.mp3",
+      "size": 13293,
+      "etag": "732600018e137f2429dc6d627cd09641",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:02.218Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Opray_Skill_B_Buff.mp3",
+      "size": 43533,
+      "etag": "f4b8326588ae770a3856f8566e7895d4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:05.521Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Opray_Skill_C.mp3",
+      "size": 27405,
+      "etag": "c50ca7a81cba1497368fa147c0761884",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:08.352Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Opray_Skill_C_Buff.mp3",
+      "size": 119853,
+      "etag": "981c6dfad7dec9e4d5b68cf9ddd3bdf4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:11.284Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Piece_Skill_A.mp3",
+      "size": 4077,
+      "etag": "36725deb16017a0924a3087786053817",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:14.419Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Piece_Skill_A_Hit.mp3",
+      "size": 6093,
+      "etag": "23698913858d52985484e810d4e2cfe8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:16.575Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_RTW-5_Skill_A.mp3",
+      "size": 7821,
+      "etag": "76d37dfb908cb4613215226e2cd5ea73",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:19.062Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_RTW-5_Skill_A_Hit.mp3",
+      "size": 8973,
+      "etag": "78f42e4b34970bdafbefb100c30d2252",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:21.909Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Ricochet_Skill_A.mp3",
+      "size": 8397,
+      "etag": "8457038228d36315613267cf584d3934",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:23.825Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Ricochet_Skill_A_Hit.mp3",
+      "size": 5517,
+      "etag": "a15cb01f26eb8a7ce948a6c97b7266c6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:27.000Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Ricochet_Skill_B_1.mp3",
+      "size": 4077,
+      "etag": "783ffabae5e22427386c4f7c3c9beb77",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:29.779Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Ricochet_Skill_B_2.mp3",
+      "size": 4365,
+      "etag": "eaa5d9007f212366744f54a580e3cda3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:32.960Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Ricochet_Skill_B_Hit_1.mp3",
+      "size": 4653,
+      "etag": "7a8745a6c07788f32928464bafd9455b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:35.450Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Ricochet_Skill_B_Hit_2.mp3",
+      "size": 4653,
+      "etag": "bd6786876a470e59c8e8e3a188ab9e70",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:37.668Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Ricochet_Skill_C.mp3",
+      "size": 39501,
+      "etag": "82f627ec3ae07fbb9739906cc48b9b96",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:40.010Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Sacador_Skill_A.mp3",
+      "size": 14444,
+      "etag": "c29fd43f425d902e10f24bcc8c540157",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:42.112Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Sacador_Skill_A_Hit_01.mp3",
+      "size": 11276,
+      "etag": "0074c96c21de6a487f4cec6a435852d6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:44.205Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Sacador_Skill_A_Hit_02.mp3",
+      "size": 11276,
+      "etag": "0e85f18264462769ad40015cc2d9dca8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:47.771Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Sacador_Skill_B.mp3",
+      "size": 35756,
+      "etag": "5d61ece56e321532bb31808a9ef9767f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:49.924Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Sacador_Skill_C.mp3",
+      "size": 47564,
+      "etag": "a28570e80958c7066c8d8aedf23fac03",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:52.001Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Scorpion_Skill_A.mp3",
+      "size": 10125,
+      "etag": "89661c86ff72639880ec62b1e87ad113",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:54.231Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Scorpion_Skill_A_Hit.mp3",
+      "size": 7245,
+      "etag": "8289775bccc9f7eae42f9d936216d93e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:56.620Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Scorpion_Skill_B.mp3",
+      "size": 11853,
+      "etag": "914642714f5969a98f8784d05513a2d2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:02:58.778Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Scorpion_Skill_B_Hit.mp3",
+      "size": 10125,
+      "etag": "b81343e7d7c31ee082d0b7812154f336",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:01.087Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Scorpion_Skill_C.mp3",
+      "size": 22221,
+      "etag": "79e291c465eba8d765925b0d59e5eaad",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:03.211Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Serval_Skill_A.mp3",
+      "size": 15309,
+      "etag": "42bc5fb419f69161823264f52cc389cb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:06.463Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Serval_Skill_A_Hit_01.mp3",
+      "size": 4365,
+      "etag": "c79220d831e175d609c5f4f669e19cdc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:08.927Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Serval_Skill_B.mp3",
+      "size": 17325,
+      "etag": "1436b487cfc74fe92e036fa5fe56e820",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:11.177Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Serval_Skill_C.mp3",
+      "size": 24525,
+      "etag": "5d251bb9d374332c77b9144df96bb514",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:13.310Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Severin_Skill_A.mp3",
+      "size": 4365,
+      "etag": "2108b383fb67e0c8ee2ba47208fb68ab",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:15.349Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Severin_Skill_B.mp3",
+      "size": 22221,
+      "etag": "c5c87c4ec06763b4683d3dc7ff5d4ef4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:17.593Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Severin_Skill_B_Hit.mp3",
+      "size": 9837,
+      "etag": "ed0e6d8df8c178ba10601cd3029c4d6c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:20.197Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Severin_Skill_B_Star.mp3",
+      "size": 29421,
+      "etag": "e7c4acae701e3b2a784cd4235570ffb9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:22.499Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Severin_Skill_B_Star_Hit.mp3",
+      "size": 17037,
+      "etag": "5cbd83eb62abb3b37dd37ccc78c2b636",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:26.066Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Severin_Skill_C.mp3",
+      "size": 49581,
+      "etag": "dbbb874cbacb27ac249feb388c8b211c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:28.221Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_A.mp3",
+      "size": 3213,
+      "etag": "c0367d86ffa05e042d4d76d0e56ea02e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:30.706Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_A_Hit.mp3",
+      "size": 4365,
+      "etag": "4121cca0f6a727db69ec83b8c02e3a35",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:32.649Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_B_01.mp3",
+      "size": 5229,
+      "etag": "2008b04dbed9448b22b4dc1e8524bf50",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:34.676Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_B_02.mp3",
+      "size": 5805,
+      "etag": "84edd27a8303918a31187a3a0c513413",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:36.686Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_B_03.mp3",
+      "size": 5805,
+      "etag": "c65d4437272ddcc7d07b1551af19dbbb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:38.928Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_B_Hit.mp3",
+      "size": 2925,
+      "etag": "32754a1feb625e7219e7300ca305cfa1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:40.965Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_C_Explosion.mp3",
+      "size": 55629,
+      "etag": "1f27513593cb1a1776025cfce941f485",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:43.628Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_C_Jump.mp3",
+      "size": 13293,
+      "etag": "29a5f3c135fb60a374e89599d551645c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:45.586Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Hero_Zero_Skill_C_Star.mp3",
+      "size": 50157,
+      "etag": "f9b213fe224f2a3f18b6ed56848f4a81",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:48.397Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Buildcomplete.mp3",
+      "size": 27003,
+      "etag": "ec310bc120dedb64b31fce28d8d4cba7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:50.898Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_1.mp3",
+      "size": 21987,
+      "etag": "e6606e9e8d0747d999b36aa770307d99",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:53.281Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_10.mp3",
+      "size": 27630,
+      "etag": "ac8c4957a6871359130231d4b102e37b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:55.355Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_2.mp3",
+      "size": 21987,
+      "etag": "6681d7790e976ba6992870e251ade12f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:03:58.070Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_3.mp3",
+      "size": 21674,
+      "etag": "902ba0649ff0b4940d5f8f87e9901eb4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:00.293Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_4.mp3",
+      "size": 22928,
+      "etag": "facae762d9f4eb4032598cf3d5b74cb7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:02.761Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_5.mp3",
+      "size": 24809,
+      "etag": "5e77b4abbc584d9b192f85757b6b232f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:05.324Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_6.mp3",
+      "size": 24809,
+      "etag": "da6b81f8ea4fa945f1062359b0808cf5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:08.691Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_7.mp3",
+      "size": 25122,
+      "etag": "407d8c6cbb2b0a976f1cd16fd69b730e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:11.201Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_8.mp3",
+      "size": 27630,
+      "etag": "13878129e5ebeeecb548e831c1591db6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:13.942Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Hit_9.mp3",
+      "size": 27003,
+      "etag": "c4cfb9039476d2fcc27c053c7d73ae4b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:15.848Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Building_Upgrade.mp3",
+      "size": 35467,
+      "etag": "8605bc752409060a6088015d1c77b7d4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:18.446Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Cook1.mp3",
+      "size": 174647,
+      "etag": "b85fc06388e8badd5274a4f1f696ad47",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:21.635Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Cook2.mp3",
+      "size": 168691,
+      "etag": "b1bed6b73a6b41903408a1ae86d365a6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:24.748Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Cook3.mp3",
+      "size": 174647,
+      "etag": "03058f99cc26239255b94e4539f291b9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:27.280Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Cookcomplete.mp3",
+      "size": 10076,
+      "etag": "231d3d710a6c671011fb3e2b43c4b3f9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:29.621Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Harvest_All.mp3",
+      "size": 6381,
+      "etag": "96f916092837fe614dbe96f9d692529a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:31.696Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Harvest_Single_01.mp3",
+      "size": 7533,
+      "etag": "2b8fc7317193599677b205cd54b7573d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:33.659Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Harvest_Single_02.mp3",
+      "size": 6381,
+      "etag": "44cb3c7c075b308113c0eca418315278",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:40.213Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Harvest_Single_03.mp3",
+      "size": 6381,
+      "etag": "e94446ae611f9ee0c7ca201b8a6b1f70",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:42.193Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Plant_01.mp3",
+      "size": 11277,
+      "etag": "c0171fe9c721f593499e2d8b7c2276cc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:45.180Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Plant_02.mp3",
+      "size": 12141,
+      "etag": "8d44e24614439843785e5dc3a8f075b3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:23:08.562Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Plant_03.mp3",
+      "size": 11853,
+      "etag": "4ee557dc99d9a2602fbb7c3d233fde20",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:22:33.887Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Farm_Plant_04.mp3",
+      "size": 14445,
+      "etag": "87cbcd07699a614a87b93a9c22b8f523",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:22:37.187Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Itemget_01.mp3",
+      "size": 13581,
+      "etag": "816cb7dcf8c4a52330373d5c039128e4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:22:42.715Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Itemget_02.mp3",
+      "size": 13869,
+      "etag": "2e1309b571811ddef4a98dead52277b9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:54.542Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Home_Itemget_03.mp3",
+      "size": 13581,
+      "etag": "ab92f4534657d1b989d036410fae1be5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:04:57.776Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Armorman_Skill_A.mp3",
+      "size": 6093,
+      "etag": "92ce144f0bdb8d4264f93d0ea3bb03dd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:00.353Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Armorman_Skill_A_Hit.mp3",
+      "size": 10989,
+      "etag": "13358f711aeafd27181a3a6bae753811",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:06.079Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Cutterfish_Skill_A.mp3",
+      "size": 9261,
+      "etag": "be94df7c16cd0ca29ab160fb6398cffa",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:08.841Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Cutterfish_Skill_A_Hit.mp3",
+      "size": 3789,
+      "etag": "19f629aeff4f9d33726816b020fd48f2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:11.676Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Doggimairay_Skill_A.mp3",
+      "size": 14157,
+      "etag": "8edc176d0b26577519d15c61a5cff044",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:14.840Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Doggimairay_Skill_A_Hit.mp3",
+      "size": 10989,
+      "etag": "9652e00b169e695a4920b59612d7d92f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:17.115Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Fireman_Skill_A_Hit.mp3",
+      "size": 19629,
+      "etag": "1ea83a619420f778cee102510e3c56cf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:19.720Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Flamethrower_Skill_A.mp3",
+      "size": 78957,
+      "etag": "ec59914e0ad5456dbdf742926b1dc16f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:22.216Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Flamethrower_Skill_A_Hit.mp3",
+      "size": 4941,
+      "etag": "6dc07c830576be4a9eb359cc74fa83c6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:24.294Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Fluffybead_Fuzzyorb_Skill_A_Hit.mp3",
+      "size": 5805,
+      "etag": "c54e9623959126226989cb1cb48fb805",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:26.540Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Garbage_Skill_A.mp3",
+      "size": 8109,
+      "etag": "83e610777400f513d154288d76c626d2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:28.795Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Garbage_Skill_A_Hit.mp3",
+      "size": 4653,
+      "etag": "1f281335d1cb8095b4a9af2187058e29",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:31.012Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Mercenary_Skill_A_1.mp3",
+      "size": 4077,
+      "etag": "1a0e8da47cda7b26190aa2037fe01620",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:34.190Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Mercenary_Skill_A_2.mp3",
+      "size": 4941,
+      "etag": "9fe0a3b878f0cb5ce39b1928153b02b8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:36.169Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Mercenary_Skill_A_Hit_1.mp3",
+      "size": 3213,
+      "etag": "7b9e2cf8fd51b83bbf8ef2de4e9e325d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:38.835Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Mercenary_Skill_A_Hit_2.mp3",
+      "size": 3213,
+      "etag": "cae1231e06f91d57323bc54b71140d4e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:43.548Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Mimirockhermit_Skill_A.mp3",
+      "size": 19341,
+      "etag": "3fcfefaa6559b6a3e451f8508dc876bb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:47.652Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Mimirockhermit_Skill_A_Hit.mp3",
+      "size": 17037,
+      "etag": "ef8f5d3766132565cf82d36639b5ffa4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:50.811Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Octako_Skill_A.mp3",
+      "size": 8397,
+      "etag": "ad65014728a54ffd50e4519e6de58b80",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:53.267Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Octako_Skill_A_Hit.mp3",
+      "size": 6381,
+      "etag": "05fe8815cf7d0028abdccd9edf70b941",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:56.189Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Rifer_Skill_A.mp3",
+      "size": 4653,
+      "etag": "7adace384d1bf3774c2eb70f54acd629",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:05:58.713Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Rifer_Skill_A_Hit.mp3",
+      "size": 5805,
+      "etag": "c7e3a9c4b80fa8374ea00caa777cb7ba",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:01.128Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Runppini_Skill_A.mp3",
+      "size": 10413,
+      "etag": "da4f9c1dd483ee4e4196d0625f97c068",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:03.913Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Runppini_Skill_A_Hit.mp3",
+      "size": 7533,
+      "etag": "d8b525f2f50170d704dc002a86fdd9b6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:07.588Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Scientist_Skill_A.mp3",
+      "size": 6669,
+      "etag": "014c05844efedf454f025156fbb0fe4b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:11.422Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Scientist_Skill_A_Hit.mp3",
+      "size": 7533,
+      "etag": "532f81e2efb33d95c88e2d53bc1b24b9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:14.462Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Seamosque_Skill_A_Hit.mp3",
+      "size": 3213,
+      "etag": "d399c7c8cb82780c5f7223a5db008975",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:17.102Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Tenpusnail_Skill_A_Hit.mp3",
+      "size": 5229,
+      "etag": "ca26bb08c76f38bb53b4835cb5f73629",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:20.523Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_A.mp3",
+      "size": 14733,
+      "etag": "e58cdacdfeccc4c1d7b4e72a971a3472",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:23.691Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_A_Hit.mp3",
+      "size": 8397,
+      "etag": "435d233dcd8a48bbebb6e087077f1965",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:26.682Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_01.mp3",
+      "size": 8109,
+      "etag": "9571eb2d8e082fd1d4865c33135780a9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:29.555Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_02.mp3",
+      "size": 6669,
+      "etag": "7a07ad60196897477eff101d3f7620bc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:32.353Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_03.mp3",
+      "size": 6669,
+      "etag": "62a7c940e937972552346ac5d076e6dc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:34.458Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_04.mp3",
+      "size": 6669,
+      "etag": "516ce6f06d784cfef363bf0b44211541",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:38.008Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_01.mp3",
+      "size": 6669,
+      "etag": "4d31a0f5e53dfad74715ab6c08452676",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:40.541Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_02.mp3",
+      "size": 8109,
+      "etag": "2a856880d659519e5590c26c223d2fe9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:43.196Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_03.mp3",
+      "size": 7533,
+      "etag": "b7ab682a2d00e67b547bf26c31c8c584",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:46.160Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_04.mp3",
+      "size": 6669,
+      "etag": "b9723bfde7e41b834962f6c309ad0ed9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:49.144Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/coins.mp3",
+      "size": 32600,
+      "etag": "2d8b63fd2ea7eda384b5d6f39459fa07",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:52.100Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/drumroll.mp3",
+      "size": 26331,
+      "etag": "5c57cfc510b373a63516f321afa7e7b5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:57.385Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/heartbeat.mp3",
+      "size": 11702,
+      "etag": "ccb0eaa77bff5055d3fa920e0a0d7b40",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:06:59.426Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/pop.mp3",
+      "size": 2925,
+      "etag": "ebe9d6c84f4b6a4d537c33a20bb86f55",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:01.586Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_bounty.mp3",
+      "size": 8508,
+      "etag": "1862efdb0f7db7645f22574d6b03ce5d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:05.141Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_burst.mp3",
+      "size": 13524,
+      "etag": "e979469eb3150835d0dc6a2dc5c3b652",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:08.386Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_card_select.mp3",
+      "size": 2866,
+      "etag": "310bcb198743aa02b49178096b2382ce",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:11.034Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_cart_hit.mp3",
+      "size": 7881,
+      "etag": "747239dc8dd83db69d68a33c317da028",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:14.544Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_cart_start.mp3",
+      "size": 12583,
+      "etag": "ff05cc69c097448c1cf9429beade879b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:17.793Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_count_go.mp3",
+      "size": 8822,
+      "etag": "421bd302e32d076c40577d5d0c2062d9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:20.832Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_count_tick.mp3",
+      "size": 5687,
+      "etag": "a19e31997e535490c57fada1193bfc2e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:22.992Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_death.mp3",
+      "size": 8508,
+      "etag": "69a553b5abd49c15d2d6805786b97383",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:25.521Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_defeat.mp3",
+      "size": 27630,
+      "etag": "34bc56ea154b28060fb03a60273d391d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:28.024Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_energy.mp3",
+      "size": 9135,
+      "etag": "6bd28be175c3b26713a95e063ac97b75",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:31.089Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_final_alarm.mp3",
+      "size": 20734,
+      "etag": "a92bb95e8ef99258c88ddff9f9b1238c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:33.330Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_final_tick.mp3",
+      "size": 3806,
+      "etag": "e8805fc510cb36ca4c621af3983cc5ed",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:35.508Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_heal.mp3",
+      "size": 13210,
+      "etag": "9b582b96295696d046a4c68f01612811",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:38.608Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_hit_magic.mp3",
+      "size": 5374,
+      "etag": "3784a277418819d273983d5793dbc21f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:42.012Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_hit_phys.mp3",
+      "size": 3806,
+      "etag": "b8d0742e5522960effae868f2fe542b5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:44.386Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_invaded.mp3",
+      "size": 32959,
+      "etag": "6c7f442225543f6fe00cf9c2f3689b7d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:47.278Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_invalid.mp3",
+      "size": 3806,
+      "etag": "af9d6c34866e6d3ecdab90cd03f940bf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:50.790Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_match_found.mp3",
+      "size": 11956,
+      "etag": "b65b43e941484ae4cec1b9d720baf0d4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:53.618Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_place.mp3",
+      "size": 5687,
+      "etag": "9168a66b2c895e33a9e2f6905cfb21c1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:55.732Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_shield.mp3",
+      "size": 10389,
+      "etag": "ab0da9e45e22537b9d74e0de259c60b0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:07:58.815Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_shoot.mp3",
+      "size": 4433,
+      "etag": "3a532577129ccbf5c7dba634a451f465",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:01.894Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_skill.mp3",
+      "size": 8508,
+      "etag": "e7a8db4d4ec49049263ed284e21f59d0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:05.344Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_slash.mp3",
+      "size": 6314,
+      "etag": "d6b8330c500f767fa9fbf0df4467792b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:08.206Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_spawn.mp3",
+      "size": 12583,
+      "etag": "04c61eb858021608c14b572327eaf9dc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:15.463Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_throw.mp3",
+      "size": 5374,
+      "etag": "104590bf1c1fd335781feb443a09b6ce",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:18.137Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_victory.mp3",
+      "size": 32332,
+      "etag": "4e759998c2c97efd8ad558f67ffaf216",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:20.700Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sd_zap.mp3",
+      "size": 5687,
+      "etag": "7948a26b9a519a3018ebed1f4a42a467",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:25.725Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sigh.mp3",
+      "size": 29257,
+      "etag": "6a8959962ce74e5222f6f79936bf6f96",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:28.091Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/sting.mp3",
+      "size": 19644,
+      "etag": "a64134af759a3fe723daba9ad6c2b926",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:30.167Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/thud.mp3",
+      "size": 10031,
+      "etag": "c33c9243992d6c55b6a341ae67d90081",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:32.606Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/whoosh.mp3",
+      "size": 8777,
+      "etag": "9530ffd2d7966b542dec0c28ab46ed06",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:35.126Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/sfx/win.mp3",
+      "size": 15046,
+      "etag": "3673c8e3c1c546e4aefdcf6f76f8fad5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:37.354Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Avg_Option_Select.mp3",
+      "size": 5229,
+      "etag": "85de912f8c466c16fada37576b7ff89b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:40.091Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Back.mp3",
+      "size": 5517,
+      "etag": "ee57f8c768c2a9dbf7f06a6205ecd69f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:42.242Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Battle_Start.mp3",
+      "size": 19917,
+      "etag": "171a6423f6674a5e23f5d4a476780654",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:44.412Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Book_Click.mp3",
+      "size": 3213,
+      "etag": "cdbd490fcf65086a0d66af977f8a7f36",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:46.991Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Confirm.mp3",
+      "size": 4077,
+      "etag": "e85ecd43ff4b8b4fee3ecfdee88e835c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:49.606Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Gacha_Pen_Slide.mp3",
+      "size": 46125,
+      "etag": "a9730b14dc290d790e54c18082d76712",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:51.881Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Gacha_Result_Blue.mp3",
+      "size": 63405,
+      "etag": "1ff2c1a9b63d6c244062ca28abcc693a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:55.691Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Gacha_Result_Gold.mp3",
+      "size": 63405,
+      "etag": "08b554d4b34b58929cdee6dd03b40889",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:08:58.414Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Gacha_Result_Red.mp3",
+      "size": 63405,
+      "etag": "6b0ded46379841b9130162f11b71d6f6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:01.117Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Gacha_Sequence_Blue.mp3",
+      "size": 4077,
+      "etag": "ac3108b998349ae6b040df7469d37f79",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:04.459Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Gacha_Sequence_Gold.mp3",
+      "size": 14445,
+      "etag": "6ae73579b0449093e10cbeb7d9b2adf4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:07.525Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Gacha_Sequence_Red.mp3",
+      "size": 26253,
+      "etag": "335d9170a1d6129d455c342d531ffbcb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:10.684Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Hero_Level_Slider_Tick.mp3",
+      "size": 4941,
+      "etag": "de72912ab7a232ca6bae379c6ffcde40",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:12.829Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Hero_Levelup.mp3",
+      "size": 21933,
+      "etag": "2e656852942e55d8b92b000ef182ab01",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:15.714Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Hero_Levelup_Star.mp3",
+      "size": 31437,
+      "etag": "edcd7efca772271b7a732715271a3c5b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:18.017Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Hero_List_Click.mp3",
+      "size": 6381,
+      "etag": "3e0b2bfd99efc70f97623db0d451534b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:21.189Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Hero_Tab_Switch.mp3",
+      "size": 4077,
+      "etag": "7e56c763b428ddc1c9bbd459b8c92884",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:23.145Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Home_Depart.mp3",
+      "size": 45261,
+      "etag": "3bf338e3bb5319f7c28e0da408a8c4c6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:25.697Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Home_Summon.mp3",
+      "size": 42093,
+      "etag": "38b5b57ac34c84d65add932d14a6e6ac",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:28.095Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Material_Decrease.mp3",
+      "size": 2637,
+      "etag": "e84203119bf98860af64dda5e884b998",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:30.612Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Material_Increase_Loop.mp3",
+      "size": 1197,
+      "etag": "8af1384769076510e342e5600c0f333b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:32.813Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Popup_Appear.mp3",
+      "size": 14733,
+      "etag": "b2f970c90dea640a40eab95eabe8eabe",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:35.637Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Popup_Close.mp3",
+      "size": 4941,
+      "etag": "e7f8d74d3150847ecc1f2b27b016a9b1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:38.308Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_ProfileMenu_Close_01.mp3",
+      "size": 7821,
+      "etag": "a5b1ac7f723f198155faf7b47d0e06e8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:42.707Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_ProfileMenu_Close_02.mp3",
+      "size": 8397,
+      "etag": "18d08e082c95c18cb861be2d645b6efd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:45.099Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_ProfileMenu_Close_03.mp3",
+      "size": 7245,
+      "etag": "f7803f30f9818453ff6af098336080c1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:47.596Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_ProfileMenu_Open_01.mp3",
+      "size": 8109,
+      "etag": "cf585aa64cb4f10c9c3625f5fc5d9009",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:50.132Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_ProfileMenu_Open_02.mp3",
+      "size": 8685,
+      "etag": "f89c23fe0cc48cb65cc2277ce351b4a9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:52.931Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_ProfileMenu_Open_03.mp3",
+      "size": 8109,
+      "etag": "f5e21c133c8ebf527f57808e56490e13",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:55.031Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_Reward_Show.mp3",
+      "size": 17325,
+      "etag": "665ac75866f68a980f1c537b546da4e1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:09:57.972Z",
+      "format": "audio"
+    },
+    {
+      "key": "audio/ui/Sfx_Ui_SubCard_Pop.mp3",
+      "size": 10125,
+      "etag": "0cc52be81affe6b6d068ec76d1f30148",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T15:10:00.232Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Comedy.mp3",
+      "size": 1929261,
+      "etag": "ca928040944895728231d74163ea880f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:37.562Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Daily.mp3",
+      "size": 1422381,
+      "etag": "4c1cab18f4964e689744e69abed63e44",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:43.303Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Daily_2.mp3",
+      "size": 1537581,
+      "etag": "69b4facd44bd86c238673d724e21790a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:50.547Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Intrigue.mp3",
+      "size": 1801773,
+      "etag": "7a4db4e4602023d6c09f6f2e8eb3fed4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:53:58.950Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Prebattle.mp3",
+      "size": 1487661,
+      "etag": "bdb2f01556c25e6c281ca21ad491e68b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:54:10.088Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Sad_Full.mp3",
+      "size": 2178093,
+      "etag": "e6dbadf361182ca18cacd5f45fee10cb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:54:23.134Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Sad_Simple.mp3",
+      "size": 2178093,
+      "etag": "7e7855b6c767364851d96e2799ca7ed8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:54:30.037Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Sentimental_Temp.mp3",
+      "size": 3747117,
+      "etag": "457c3bf9b57f9ef9b20e805e111079cb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:54:45.021Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Avg_Warm.mp3",
+      "size": 2264877,
+      "etag": "c6122b149a2f27d733679574caf208e7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:54:53.953Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Battle_Result_Defeat.mp3",
+      "size": 1560237,
+      "etag": "7251ac26053c6e9ef8752d83874a9e70",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:54:59.281Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Battle_Result_Victory.mp3",
+      "size": 1533741,
+      "etag": "f5d0995edc27400b7be637ad59033625",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:08.521Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Battle_Victoria_01.mp3",
+      "size": 2409645,
+      "etag": "4b18bb15686a27bf101f3a7fe84f7320",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:17.066Z",
+      "format": "audio"
+    },
+    {
       "key": "bgm/Bgm_Character.mp3",
       "size": 2005293,
       "etag": "23f88166cfdb3f7e8fe4d1445356e4ea",
       "contentType": "audio/mpeg",
       "lastModified": "2026-12-17T10:22:17.947Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Gacha.mp3",
+      "size": 504621,
+      "etag": "8d82adfaea88cee4bf73c99b698049a8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:21.764Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Gacha_Result.mp3",
+      "size": 504621,
+      "etag": "e296843194749c170003970bbb88b648",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:25.245Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Gacha_Sequence_01.mp3",
+      "size": 504621,
+      "etag": "cef6ec39d804568d65dadaee3419da95",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:29.605Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Gacha_Sequence_02.mp3",
+      "size": 282285,
+      "etag": "1d73319d22d003aa4921f126681afd6c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:32.298Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Nova_Chapter_Select.mp3",
+      "size": 1352877,
+      "etag": "b5913ab552b78a55500a87088d1d6290",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:38.990Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Nova_Fight.mp3",
+      "size": 2144301,
+      "etag": "88aacf421f83a0a51d2e361a701b182b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:55:55.925Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Prologue_Boss_Phase1.mp3",
+      "size": 1164717,
+      "etag": "854cc6394843b422ba0ae603decee11c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:56:08.705Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Prologue_Boss_Phase2.mp3",
+      "size": 1540653,
+      "etag": "1b9a1bf35051056926226d8cdbeb0d22",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:56:21.596Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Purchase.mp3",
+      "size": 1599021,
+      "etag": "ea5c322f94253ec06ce3f0d12352e5ee",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:56:35.712Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Sisyphus_Top_Home.mp3",
+      "size": 2049069,
+      "etag": "81c78132e8f00a3e8eb61b38d388364b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:56:45.967Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Ui_Abyss_01.mp3",
+      "size": 4320812,
+      "etag": "6456d515ba9c342801164e49a8c903fe",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:02.699Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Ui_Login_01.mp3",
+      "size": 1802157,
+      "etag": "ff98789abecee4441ff674e899fd2063",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:09.281Z",
+      "format": "audio"
+    },
+    {
+      "key": "bgm/Bgm_Ui_Main_01.mp3",
+      "size": 1899309,
+      "etag": "365c1db78f33adaac3b4e87f51f83432",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T14:57:18.710Z",
       "format": "audio"
     },
     {
