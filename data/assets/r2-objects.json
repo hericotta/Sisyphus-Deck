@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-17T10:12:01.755Z",
+  "listedAt": "2026-12-17T10:23:51.656Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "objects": [
@@ -1122,6 +1122,14 @@
       "width": 624,
       "height": 597,
       "format": "Animated WebP"
+    },
+    {
+      "key": "bgm/Bgm_Character.mp3",
+      "size": 2005293,
+      "etag": "23f88166cfdb3f7e8fe4d1445356e4ea",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:17.947Z",
+      "format": "audio"
     },
     {
       "key": "icons/Joshua.webp",
@@ -2972,6 +2980,4366 @@
       "width": 58,
       "height": 58,
       "format": "WebP"
+    },
+    {
+      "key": "voice/AXE_Affinity_Up_01.mp3",
+      "size": 115437,
+      "etag": "6a57c67496bb3c4a8e13f5ebcb3c9ae2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:19.983Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Affinity_Up_02.mp3",
+      "size": 127149,
+      "etag": "79a701951a2a1f3c06103fc503101e86",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:19.486Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Affinity_Up_03.mp3",
+      "size": 70893,
+      "etag": "8722b4b155c7dfce3625c9f809b63d84",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:19.693Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Affinity_Up_04.mp3",
+      "size": 81069,
+      "etag": "6e88ac98c97882a8f11e00fcfad97ff9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:19.843Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Affinity_Up_05.mp3",
+      "size": 173613,
+      "etag": "7c025411628e03528726331a14a9f478",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:19.897Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Affinity_Up_06.mp3",
+      "size": 111789,
+      "etag": "8b457ea771596f709fbef0a2c0683b85",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:19.784Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Ascend_01.mp3",
+      "size": 11949,
+      "etag": "6e0bee6b0dc81f0ea983587b5b0e4382",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:20.276Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Ascend_02.mp3",
+      "size": 120429,
+      "etag": "b1c3ccd7815e602c5159943241f6b5ef",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:20.523Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Birthday.mp3",
+      "size": 130029,
+      "etag": "42b5876f0a7adacce1e9743d4ee316f1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:21.122Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Chat_Interaction.mp3",
+      "size": 48429,
+      "etag": "9f5043283161a1daa09a41615decb3eb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:20.686Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Combat_NearDeath.mp3",
+      "size": 37869,
+      "etag": "d321e93c388f273c9e17f0b534363ec6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:20.755Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Combat_Victory.mp3",
+      "size": 59565,
+      "etag": "12601ddb5f54e247f6a4b374455b5daf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:20.906Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Dispatch_Battle.mp3",
+      "size": 17709,
+      "etag": "6bb0aa66538a62045f12973e6cbd66aa",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:21.135Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Dispatch_Work.mp3",
+      "size": 13869,
+      "etag": "3712bae1552b43e697dc40c62c863517",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:21.353Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Encounter.mp3",
+      "size": 20013,
+      "etag": "8cd1614905e42672875ba57eb108be2e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:21.579Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Gift_Interaction.mp3",
+      "size": 41325,
+      "etag": "fd4c9b4280942bab3da061f9bc28250f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:21.932Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Gift_Thanks_01.mp3",
+      "size": 43437,
+      "etag": "9c0435341488db37b61fe524fe9e253e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:21.705Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Gift_Thanks_02.mp3",
+      "size": 117549,
+      "etag": "eb2923f52f12712f0f130306f659ad00",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.011Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Gift_Thanks_03.mp3",
+      "size": 98157,
+      "etag": "20d1faf2a94ffc03f54fe853f8ea6493",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.053Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Greet_Day.mp3",
+      "size": 117741,
+      "etag": "a6002fed78fadc44aa47f3b036f6b5fa",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.311Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Greet_Midnight.mp3",
+      "size": 82413,
+      "etag": "1ed71176778d4f05bc65bf578540cc24",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.350Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Greet_Night.mp3",
+      "size": 111405,
+      "etag": "23481ec1416e0ce50af9397fb6f7770a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.718Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Profile_Interaction.mp3",
+      "size": 57837,
+      "etag": "c185022b647c21700b6cb95384c4e55e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.757Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/AXE_Ultimate_Cast.mp3",
+      "size": 9645,
+      "etag": "144794a5a51cc06a7e0037e73b3a3f09",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.795Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Affinity_Up_01.mp3",
+      "size": 61485,
+      "etag": "20f718be63c23175c66926a82b69cb34",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:22.930Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Affinity_Up_02.mp3",
+      "size": 67629,
+      "etag": "d81c862334f6b8156f2d3fa2b24aed70",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:23.150Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Affinity_Up_03.mp3",
+      "size": 125613,
+      "etag": "0bb8008d71ca56d8544c92696e0e9f2d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:23.318Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Affinity_Up_04.mp3",
+      "size": 107757,
+      "etag": "eba871ee9884b9712c3aab6ebb66e141",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:23.860Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Affinity_Up_05.mp3",
+      "size": 130029,
+      "etag": "9c50c4ae58fdd3da6b984947ceba7c23",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:23.683Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Affinity_Up_06.mp3",
+      "size": 127149,
+      "etag": "56f00e2509c043224f68ee172ac5a6dd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:23.980Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Ascend_01.mp3",
+      "size": 58989,
+      "etag": "16af23615798b69a61e49ef7b2b972f4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:23.774Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Ascend_02.mp3",
+      "size": 54573,
+      "etag": "a599d68781009d0318aa1c6b45a0011f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:24.008Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Birthday.mp3",
+      "size": 200301,
+      "etag": "c40f73dd815f793c153d5ee72d95e785",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:24.319Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Chat_Interaction.mp3",
+      "size": 68397,
+      "etag": "c317f97850e770a7edc8de58dd552df2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:24.568Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Combat_NearDeath.mp3",
+      "size": 45357,
+      "etag": "513e230c607b9816e71702a30a4f92e3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:24.650Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Combat_Victory.mp3",
+      "size": 22125,
+      "etag": "7207fa8e0b8e9a4853e1d03f01eb2e12",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:26.838Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Dispatch_Battle.mp3",
+      "size": 38061,
+      "etag": "2ee3d3ba127df7d61ee90830f6dde65b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:25.121Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Dispatch_Work.mp3",
+      "size": 23277,
+      "etag": "058f7329cfd6ff456fcfab40320dc60f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:24.842Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Encounter.mp3",
+      "size": 121965,
+      "etag": "0f776f71d9439e938103c20693408126",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:25.260Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Gift_Interaction.mp3",
+      "size": 44205,
+      "etag": "4ede4d16f73bd0ffad57528738c2215f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:25.513Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Gift_Thanks_01.mp3",
+      "size": 70701,
+      "etag": "72afd3e443d5ee71479244315bfddcd7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:25.818Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Gift_Thanks_02.mp3",
+      "size": 92781,
+      "etag": "2f048dee092b779c5c486d9f50fc5d8c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:25.765Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Gift_Thanks_03.mp3",
+      "size": 102573,
+      "etag": "4c2b85b1a93c8363bcb0e90104c0270d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:25.910Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Greet_Day.mp3",
+      "size": 96045,
+      "etag": "fdcb6745655ff5e6c77eb4cd320b0916",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:26.437Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Greet_Midnight.mp3",
+      "size": 72237,
+      "etag": "bcc7d20bb18d4ecb7a7b3fbf13d073d3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:26.446Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Greet_Night.mp3",
+      "size": 97005,
+      "etag": "cb0cd907dbceabcffbde51faec6f0690",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:26.716Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Profile_Interaction.mp3",
+      "size": 52269,
+      "etag": "e4f0dddb7efbe52118169805b6466216",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:26.665Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Andoni_Ultimate_Cast.mp3",
+      "size": 29805,
+      "etag": "bc072b9a4cd2c9190ba35ad461a60981",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:26.758Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Affinity_Up_01.mp3",
+      "size": 188973,
+      "etag": "52b76ffe944645375373c586be6930b9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:27.393Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Affinity_Up_02.mp3",
+      "size": 197613,
+      "etag": "b6732b2374f7937eaf1ee8012978d417",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:27.436Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Affinity_Up_03.mp3",
+      "size": 173229,
+      "etag": "10e413816d075e336c7f59392cb519c2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:27.736Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Affinity_Up_04.mp3",
+      "size": 191085,
+      "etag": "b8720a509b1c30033442d8f4630c7201",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:27.709Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Affinity_Up_05.mp3",
+      "size": 176109,
+      "etag": "fbabd102c1f813ab08f79578a3e1d6ad",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:27.657Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Affinity_Up_06.mp3",
+      "size": 174765,
+      "etag": "8f38ebc59dfc08dc6be8a3d7576ec167",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:27.869Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Ascend_01.mp3",
+      "size": 42669,
+      "etag": "01787223ae267fa8c96990d16d73fd1f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:28.345Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Ascend_02.mp3",
+      "size": 64557,
+      "etag": "edaee65ca88faba44caf1228931b9702",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:28.352Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Birthday.mp3",
+      "size": 245421,
+      "etag": "25773fe0328d7cf931d95b18fc360a46",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:28.862Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Combat_Enter.mp3",
+      "size": 60333,
+      "etag": "9229d14fab7a8172c4b1576c85f1e94a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:28.712Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Combat_NearDeath.mp3",
+      "size": 36909,
+      "etag": "ae3028f48dcc40d19ae97005aaacbe5f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:28.752Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Combat_Victory.mp3",
+      "size": 14637,
+      "etag": "67f2ca527d392ec82e93647908bb8f99",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:28.739Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Encounter.mp3",
+      "size": 122349,
+      "etag": "24c4a2c29e2e31889069b2cdc66933b5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:29.199Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Gift_Thanks_01.mp3",
+      "size": 64365,
+      "etag": "812403eaff8ad44ccfaec887d8d40d0d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:29.578Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Gift_Thanks_02.mp3",
+      "size": 74157,
+      "etag": "babe22e66d5fe5a0c1fcb2d00fc97514",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:29.626Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Gift_Thanks_03.mp3",
+      "size": 143853,
+      "etag": "442df0b3126bd5cf7e5710d8a121b2fc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:29.616Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Greet_Day.mp3",
+      "size": 128493,
+      "etag": "cb925a8a803477e914366d88396d3bde",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:29.520Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Greet_Midnight.mp3",
+      "size": 95469,
+      "etag": "8550ae9e1eb109e11024351acd5a329a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:29.699Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Greet_Night.mp3",
+      "size": 124845,
+      "etag": "869a96fb3327f9785c3bab3210526b60",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:30.126Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Interaction_01.mp3",
+      "size": 127341,
+      "etag": "bdafadd9649f2e92d4c1ace76adabff5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:30.490Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Interaction_02.mp3",
+      "size": 118701,
+      "etag": "52cc47884ae65fabead406b58e353505",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:30.499Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Interaction_03.mp3",
+      "size": 91629,
+      "etag": "d778c53c8044e842b0e8143968fe1268",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:30.376Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Coviello_Ultimate_Cast.mp3",
+      "size": 18669,
+      "etag": "eaa2d572a684368215e0e4b59045517d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:30.476Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Affinity_Up_01.mp3",
+      "size": 100461,
+      "etag": "8946e54961b8da99ecc7a757fc0c0d11",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:30.558Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Affinity_Up_02.mp3",
+      "size": 160365,
+      "etag": "95deb40540591fe8e4634719673a9ba8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:30.947Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Affinity_Up_03.mp3",
+      "size": 173805,
+      "etag": "8b7eb9e4ac3d588e6ad319b186ea8b0b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:31.202Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Affinity_Up_04.mp3",
+      "size": 215085,
+      "etag": "a5ad20303d137be0bc33084733ed84e3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:31.350Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Affinity_Up_05.mp3",
+      "size": 95085,
+      "etag": "27d655c7f14a2f9caa3eb2a961775ac8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:31.384Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Affinity_Up_06.mp3",
+      "size": 166317,
+      "etag": "4cfa94f3e9777ca7fdf0fccf132325b8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:31.380Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Ascend_01.mp3",
+      "size": 30957,
+      "etag": "e9859b3532279eeb24f942b2705ca17e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:31.422Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Ascend_02.mp3",
+      "size": 40941,
+      "etag": "0930662ce21c6e095d7458f9e56972d9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:31.919Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Birthday.mp3",
+      "size": 263277,
+      "etag": "58c2f3ca2be9f342dbd75190d756178e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:32.251Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Chat_Interaction.mp3",
+      "size": 53037,
+      "etag": "8838ed09178b9f40d6e9ffe3865e8d7c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:32.147Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Combat_NearDeath.mp3",
+      "size": 29229,
+      "etag": "4c54d9639d6f1756c6e7bc0014fe1bd7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:32.214Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Combat_Victory.mp3",
+      "size": 16941,
+      "etag": "80de606f7fcc169fd24bbc7988f281b9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:32.528Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Dispatch_Battle.mp3",
+      "size": 19821,
+      "etag": "4db02edef852850c21ec0273ac731063",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:32.266Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Dispatch_Work.mp3",
+      "size": 11949,
+      "etag": "a175de96437cc052b2746f72bff01f1d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:32.967Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Encounter.mp3",
+      "size": 69357,
+      "etag": "670b1d1230be98ced989b01f5b89ea86",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:33.153Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Gift_Interaction.mp3",
+      "size": 37101,
+      "etag": "143d19b4aed99bdc08f925869980232c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:33.222Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Gift_Thanks_01.mp3",
+      "size": 91437,
+      "etag": "fe6d0bc3a04e9f25d39894801217e6ea",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:33.144Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Gift_Thanks_02.mp3",
+      "size": 74925,
+      "etag": "6c202cf6d03b280e13a9be4385f606c7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:33.228Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Gift_Thanks_03.mp3",
+      "size": 77229,
+      "etag": "dd7ccf6333e9c61d20bb5160f584d512",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:33.358Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Greet_Day.mp3",
+      "size": 145965,
+      "etag": "a5bb6cf009194b8f77e04ef6c51049bb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:33.898Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Greet_Midnight.mp3",
+      "size": 49005,
+      "etag": "6cc643177949fde2850e30b34ffa1aa5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:33.909Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Greet_Night.mp3",
+      "size": 113325,
+      "etag": "6423dbb87707bf72d5b578506d85a228",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.142Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_GuMingShi_Encounter.mp3",
+      "size": 27309,
+      "etag": "fd8c12ec1aac051fd39de82c7beed9ad",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.043Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_GuMingShi_Interaction_Neck.mp3",
+      "size": 54381,
+      "etag": "68324b45296867f1e607361987b34f6f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.024Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_GuMingShi_Interaction_TailBase_Alt1.mp3",
+      "size": 101613,
+      "etag": "4749b52021f416ccead05ebbaf63f7de",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.174Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_GuMingShi_Interaction_TailBase_Alt2.mp3",
+      "size": 97005,
+      "etag": "f6f7dc4e82383d0fb136f651602b494c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.733Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_GuMingShi_Interaction_Wrist.mp3",
+      "size": 119661,
+      "etag": "cb897236a9a013e34e9dd05f26ab60c1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.710Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_GuMingShi_Talk_01.mp3",
+      "size": 51309,
+      "etag": "f0af9e348825fe95bf680a5fc205bfec",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.927Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Profile_Interaction.mp3",
+      "size": 79533,
+      "etag": "b8a1d0864107abd2ee96deff96c9f4f4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:34.823Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Talk_02.mp3",
+      "size": 160365,
+      "etag": "0ca27e20126c608220bf73b4cff17a5f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:35.050Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Fang_Ultimate_Cast.mp3",
+      "size": 12525,
+      "etag": "3b42718a59a1dd5ca2ac8c6f592288ee",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:35.198Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Affinity_Up_01.mp3",
+      "size": 45933,
+      "etag": "3cce833b26df701f9a14805311c6b379",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:35.721Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Affinity_Up_02.mp3",
+      "size": 201837,
+      "etag": "fa7ebb7de33a80712d9395280eadf07c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:35.635Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Affinity_Up_03.mp3",
+      "size": 103533,
+      "etag": "8a90562aa2e4a7df5561c8786894490f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:35.858Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Affinity_Up_04.mp3",
+      "size": 97773,
+      "etag": "209c4ed19aa13d2c7cc1c2f140e5af42",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:35.775Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Affinity_Up_05.mp3",
+      "size": 97197,
+      "etag": "ff9daa46dc84267e9e402dbba2e64555",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:36.335Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Affinity_Up_06.mp3",
+      "size": 228909,
+      "etag": "ed9c697a9d0b5afc5a53e929a7362d9b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:36.013Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Ascend_01.mp3",
+      "size": 69741,
+      "etag": "0ee40ba743f93b4e8f36d37f02fd9c57",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:36.497Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Ascend_02.mp3",
+      "size": 48237,
+      "etag": "126bba3dcd941240de8a6135dba2c32c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:37.138Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Birthday.mp3",
+      "size": 207789,
+      "etag": "a2c8833f526ab31650761fb23f8691f6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:36.813Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Chat_Interaction.mp3",
+      "size": 73389,
+      "etag": "a082df662f403dcd1db88c23372dd682",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:36.918Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Combat_NearDeath.mp3",
+      "size": 30765,
+      "etag": "b2eb556b4ef4f93fef5aadfbd69f29c1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:36.838Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Combat_Victory.mp3",
+      "size": 28461,
+      "etag": "4cc3558068d865b0695159dece33cbcd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:37.375Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Dispatch_Battle.mp3",
+      "size": 12717,
+      "etag": "c0946ecc82df0db68b09660fffd2e993",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:37.348Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Dispatch_Work.mp3",
+      "size": 16557,
+      "etag": "fba5b1bfe1b42899949077d8ea108c10",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:37.822Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Encounter.mp3",
+      "size": 62445,
+      "etag": "6e3add03e26c4253e5848e2498544cb9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:37.699Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Gift_Interaction.mp3",
+      "size": 70701,
+      "etag": "13701ae76e694b536b883eb9f0b18c55",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:37.837Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Gift_Thanks_01.mp3",
+      "size": 43821,
+      "etag": "f3e41376580ae2dc0f95396b5744e6f1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:37.916Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Gift_Thanks_02.mp3",
+      "size": 19629,
+      "etag": "966a46d57a56bc9df5b9a0e75cf364ee",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:38.239Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Gift_Thanks_03.mp3",
+      "size": 101421,
+      "etag": "8616cb2de008ecaee91ba20a3376736d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:38.138Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Greet_Day.mp3",
+      "size": 54189,
+      "etag": "09b91c7bcdd671bf6e4d6b86729767bf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:38.614Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Greet_Midnight.mp3",
+      "size": 43245,
+      "etag": "0db1d2e99cf3abe3091d5af71e9fdac8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.121Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Greet_Night.mp3",
+      "size": 114477,
+      "etag": "be3198280d0467b650b63188295785e7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:38.632Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Profile_Interaction.mp3",
+      "size": 42477,
+      "etag": "330bb0ec418a0b272553819b1784e89a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.009Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Heming_Ultimate_Cast.mp3",
+      "size": 4653,
+      "etag": "7bea6de0a62c46d77cb8e6806ac97653",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.083Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Affinity_Up_01.mp3",
+      "size": 65709,
+      "etag": "70ef40a6304f6f8eeccaa5cc0eb4e11a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.043Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Affinity_Up_02.mp3",
+      "size": 143085,
+      "etag": "0d891bf690a2b8610c0f4bb75ebe230f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:40.242Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Affinity_Up_03.mp3",
+      "size": 143277,
+      "etag": "4a120f270a508f4741a07c1b834b370c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.479Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Affinity_Up_04.mp3",
+      "size": 128877,
+      "etag": "c1f05244ec03e797fc1e14566783da34",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.793Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Affinity_Up_05.mp3",
+      "size": 96045,
+      "etag": "2d31dc1f10deac8b9560285507325815",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.914Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Affinity_Up_06.mp3",
+      "size": 143661,
+      "etag": "1e9429c290b6c0f512de97523de18518",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.941Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Ascend_01.mp3",
+      "size": 93357,
+      "etag": "c23de4de12d71b9978ab3846e149e715",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:39.888Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Ascend_02.mp3",
+      "size": 80685,
+      "etag": "ca8ce72eca5f22554b97a6cdbecd6bdd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:40.769Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Birthday.mp3",
+      "size": 113709,
+      "etag": "025b3d86de572578425b375bb659f438",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:40.932Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Chat_Interaction.mp3",
+      "size": 100461,
+      "etag": "7c17104ea61e0f48dfce07436e0ec137",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:41.091Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Combat_NearDeath.mp3",
+      "size": 17325,
+      "etag": "b42b6082123885842bebf516c0ec80dd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:41.417Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Combat_Victory.mp3",
+      "size": 13293,
+      "etag": "3f89924870f7bc4e7649c8d3b9ab9e3b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:40.886Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Dispatch_Battle.mp3",
+      "size": 12909,
+      "etag": "179dbbbf9e005f76697c9ab6c9409f2e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:41.123Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Dispatch_Work.mp3",
+      "size": 19053,
+      "etag": "55e0a1cf6d127cb185026faef6562c0d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:41.586Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Encounter.mp3",
+      "size": 63021,
+      "etag": "35896f5e909130d5f20f416a4bb6cc05",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:41.786Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Gift_Interaction.mp3",
+      "size": 79149,
+      "etag": "115564955acfa33af5fb07e6d3b06bf9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:41.837Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Gift_Thanks_01.mp3",
+      "size": 32109,
+      "etag": "7e4695f44cd59556713825d43edc81fe",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:41.912Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Gift_Thanks_02.mp3",
+      "size": 83373,
+      "etag": "ec35f474fd1ac3bf51a4ad1c5f6eca53",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:42.004Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Gift_Thanks_03.mp3",
+      "size": 43629,
+      "etag": "7eedfb078997ea9e35465c54c693ba94",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:43.082Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Greet_Day.mp3",
+      "size": 83181,
+      "etag": "0bf587aa6d9e27dc5202fb23614f7838",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:42.462Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Greet_Midnight.mp3",
+      "size": 157677,
+      "etag": "26bebb508907febcb0c8cee59c11e494",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:42.559Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Greet_Night.mp3",
+      "size": 108333,
+      "etag": "9383ac70eee70f1908e1037152700c8d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:42.889Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Profile_Interaction.mp3",
+      "size": 62061,
+      "etag": "8d165e281e45192fe2dda96cbdb16043",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:42.987Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Ultimate_Cast.mp3",
+      "size": 10797,
+      "etag": "6d3b2b39e44245c0a612408218d9aefb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:42.882Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Igna_Ultimate_Cast_Alt2.mp3",
+      "size": 7533,
+      "etag": "757809eb816a618880c3fa1d783b4c96",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:43.466Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Affinity_Up_01.mp3",
+      "size": 127149,
+      "etag": "c69542bde0fa60c0fb7aed7e85427a45",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:43.635Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Affinity_Up_02.mp3",
+      "size": 169005,
+      "etag": "81a8f8dbb7871cc5da2abd83a0cd42fc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:43.720Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Affinity_Up_03.mp3",
+      "size": 156141,
+      "etag": "158bd21d08214a77d0b9d14059f6341b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:43.847Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Affinity_Up_04.mp3",
+      "size": 182829,
+      "etag": "73e7fbd153d5c7cfbd1d6bc0f406e1b0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:43.840Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Affinity_Up_05.mp3",
+      "size": 120813,
+      "etag": "3f6e28248ec76829d27f6d0d84ef55ff",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:44.108Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Affinity_Up_06.mp3",
+      "size": 153837,
+      "etag": "cc52c783c50bbadbbc2bd39c08dfc68c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:44.222Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Ascend_01.mp3",
+      "size": 73773,
+      "etag": "67f7ef9a5137e55a8b7c7b5f8ce2543c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:44.423Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Ascend_02.mp3",
+      "size": 24621,
+      "etag": "68526c5531d5faf321f2ba322a88eeda",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:44.734Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Birthday.mp3",
+      "size": 125997,
+      "etag": "f8d752295b2e79a3cf5210b914509c8a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:44.798Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Chat_Interaction.mp3",
+      "size": 32301,
+      "etag": "c659023a0aff55ea8cbc4835c64a9ad5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:44.862Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Combat_NearDeath.mp3",
+      "size": 28845,
+      "etag": "0738e5da709889f50f79d5a45418be90",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.004Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Combat_Victory.mp3",
+      "size": 24237,
+      "etag": "e643544fcae73442097cab97a91b06ea",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.143Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Dispatch_Battle.mp3",
+      "size": 25197,
+      "etag": "f95bf4a633eafdb770d111c5133e3381",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.309Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Dispatch_Work.mp3",
+      "size": 34989,
+      "etag": "2799248ecec06fc63dc9610f65bfecbc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.577Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Encounter.mp3",
+      "size": 102957,
+      "etag": "ebeee44755502a3286cc2e7bcea17ade",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.639Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Gift_Interaction.mp3",
+      "size": 100269,
+      "etag": "ce26e78d43558adf355a84cd0868e3d4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.973Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Gift_Thanks_01.mp3",
+      "size": 43821,
+      "etag": "9b670182be060c040c4541a77eca7c4f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.977Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Gift_Thanks_02.mp3",
+      "size": 14637,
+      "etag": "f3a7714816361f74de6b7da547ac08ad",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:45.977Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Gift_Thanks_03.mp3",
+      "size": 33453,
+      "etag": "9b39df2ae00c7eb70a9f671b72c8d797",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:46.137Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Greet_Day.mp3",
+      "size": 101229,
+      "etag": "935db3c4105f9dcc13288357e68c0e33",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:46.371Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Greet_Midnight.mp3",
+      "size": 104685,
+      "etag": "2e0930d02f5b954a411374b35c456f2f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:47.307Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Greet_Night.mp3",
+      "size": 140973,
+      "etag": "10ef744cd4bd6de08769820bec2556e5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:46.832Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Profile_Interaction.mp3",
+      "size": 63405,
+      "etag": "689e742adf0b29d2b1fa6ffe208d295e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:46.729Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Joshua_Ultimate_Cast.mp3",
+      "size": 26733,
+      "etag": "3a5710cde27036d5274d922eb980e9a1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:46.782Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Affinity_Up_01.mp3",
+      "size": 87213,
+      "etag": "45268787e110b9b2613a5fab28cf7c66",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:46.917Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Affinity_Up_02.mp3",
+      "size": 110061,
+      "etag": "d82fa77bc4d02033e9db6aba94300b0b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:47.510Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Affinity_Up_03.mp3",
+      "size": 215085,
+      "etag": "716ba9a5e866b3e29a383d56611ccddb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.097Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Affinity_Up_04.mp3",
+      "size": 60525,
+      "etag": "a84432dd6189c8b420da89c4069e9612",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:47.745Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Affinity_Up_05.mp3",
+      "size": 159597,
+      "etag": "019582cbaa8eda391b6da16a6d3a930d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:47.601Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Affinity_Up_06.mp3",
+      "size": 70317,
+      "etag": "94221984ef366f1b1dc02cf01be77a9c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:47.857Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Ascend_01.mp3",
+      "size": 31149,
+      "etag": "9a1a9ad3b2214148074a1a4a03a4c19b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.082Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Ascend_02.mp3",
+      "size": 39405,
+      "etag": "aad4f51bf0f35b8f826d4e921ef4c9c2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.323Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Birthday.mp3",
+      "size": 108525,
+      "etag": "299b1dbd27025739240a2d0531856417",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.367Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Chat_Interaction.mp3",
+      "size": 124653,
+      "etag": "cf4f6952aae61d8c4d3717e5f005f155",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.529Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Combat_NearDeath.mp3",
+      "size": 23853,
+      "etag": "8bc982839b1c63ab963c3f6acde038f8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.926Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Combat_Victory.mp3",
+      "size": 22893,
+      "etag": "8e09f9c29fd76b8914ef75aec46ea5d2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.939Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Dispatch_Battle.mp3",
+      "size": 15597,
+      "etag": "432a3842c7ed9fa334afb1fee55195b2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:48.858Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Dispatch_Work.mp3",
+      "size": 8109,
+      "etag": "9777da82980c48ebe9c8a1dcade58533",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:49.231Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Encounter.mp3",
+      "size": 53421,
+      "etag": "0e05454476d80c776b4dede8289aac32",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:49.237Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Gift_Interaction.mp3",
+      "size": 32493,
+      "etag": "9c9b6d2aa0034567d7beac814f765779",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:49.581Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Gift_Thanks_01.mp3",
+      "size": 40941,
+      "etag": "bddcca0ea65fddfd3d6c49257c48b4ed",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:49.927Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Gift_Thanks_02.mp3",
+      "size": 80685,
+      "etag": "e140ec46d0e480c88704d8a87df144ca",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:49.954Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Gift_Thanks_03.mp3",
+      "size": 101421,
+      "etag": "154ba6962bf35f17c4ab36f464d6b80b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:49.978Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Greet_Day.mp3",
+      "size": 24237,
+      "etag": "50a140f3fed0392a13679a1eaa9636f0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:50.327Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Greet_Midnight.mp3",
+      "size": 28653,
+      "etag": "d27f3880d8c68076ab61bee41fd7513c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:50.215Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Greet_Night.mp3",
+      "size": 30573,
+      "etag": "64bda024697f3ab4db358aefc2ebd96c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:50.488Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Profile_Interaction.mp3",
+      "size": 16173,
+      "etag": "3af45d36af47cfeea3c7cd3fe704098f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:50.799Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/KPW-3_Ultimate_Cast.mp3",
+      "size": 13677,
+      "etag": "492ec9d54a41a7215e5793b0daae5cac",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:50.988Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Affinity_Up_01.mp3",
+      "size": 160557,
+      "etag": "f82f63f23b558ee2da447be1300f3c41",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:50.897Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Affinity_Up_02.mp3",
+      "size": 121581,
+      "etag": "b6430e984322eeddc9962d172bab5a93",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:51.351Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Affinity_Up_03.mp3",
+      "size": 118125,
+      "etag": "85f4afd29a01a250c68687cfacf31b72",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:51.283Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Affinity_Up_04.mp3",
+      "size": 50349,
+      "etag": "3d49c3903e2b15dc5a812a8e98c51958",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:51.484Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Affinity_Up_05.mp3",
+      "size": 132717,
+      "etag": "ff3fc035da734a11be0dbe2e5e7687d8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:51.658Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Affinity_Up_06.mp3",
+      "size": 161133,
+      "etag": "0c72ee48a81253c01cafabba7a1f38a0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:51.794Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Ascend_01.mp3",
+      "size": 74541,
+      "etag": "5a54b5f682ca801ef92a354d4b0ae091",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:51.741Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Ascend_02.mp3",
+      "size": 48621,
+      "etag": "38fc9c14bffa7dec1acf1fd6aa32ce4a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:52.148Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Birthday.mp3",
+      "size": 238701,
+      "etag": "9eb509c1eced7468b20fbf42d532fcd6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:52.229Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Chat_Interaction.mp3",
+      "size": 50349,
+      "etag": "9d70ce720e00b71f8229ea63b75f70b6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:52.270Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Combat_NearDeath.mp3",
+      "size": 44781,
+      "etag": "0dab7b461fc4b89279e01b2ca9514086",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:52.536Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Combat_Victory.mp3",
+      "size": 33837,
+      "etag": "ec0b0504220ecb4dcfae7912655a6a78",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:52.704Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Dispatch_Battle.mp3",
+      "size": 21549,
+      "etag": "40aadd99e4e051a5e8853cf1beb878ee",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:52.726Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Dispatch_Work.mp3",
+      "size": 63789,
+      "etag": "dee95534041cf2d98ea3d0774cafe4a3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:53.049Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Encounter.mp3",
+      "size": 81069,
+      "etag": "86838ad159a724e4ff7137a51b813b6e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:53.086Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Gift_Interaction.mp3",
+      "size": 54381,
+      "etag": "cac77027871673cac47f8b2fac61eb48",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:53.228Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Gift_Thanks_01.mp3",
+      "size": 34989,
+      "etag": "9a6b3ab0e7edabad68c89c80a7fbe246",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:53.414Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Gift_Thanks_02.mp3",
+      "size": 47853,
+      "etag": "8d297ba2d1ace516ab78107724a6e352",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:53.532Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Gift_Thanks_03.mp3",
+      "size": 134637,
+      "etag": "867136be75a4a490cd9b3a3caaf00e2e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:53.588Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Greet_Day.mp3",
+      "size": 52653,
+      "etag": "1b958c47870d9f818c90c74e4c76f20e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:54.614Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Greet_Midnight.mp3",
+      "size": 84525,
+      "etag": "aeaea80bc0bd87bf91f2eb49a3c5d9cd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:53.938Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Greet_Night.mp3",
+      "size": 184365,
+      "etag": "497c8417ee17efc4997becd9cc28bb90",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:54.960Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Profile_Interaction.mp3",
+      "size": 111405,
+      "etag": "eb20283fdd7eeb46fb5212411575ed89",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:54.609Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Laimont_Ultimate_Cast.mp3",
+      "size": 17901,
+      "etag": "d9bcdb3e619e169979bf776f4ec434c2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:54.360Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Affinity_Up_01.mp3",
+      "size": 143853,
+      "etag": "3d140fcc2b5da4ac5266509e89971efd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:54.312Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Affinity_Up_02.mp3",
+      "size": 106797,
+      "etag": "733e4eb83ce453c9e9240d89213d8ca6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:54.706Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Affinity_Up_03.mp3",
+      "size": 96429,
+      "etag": "c0eb7af6d1ba48ed37b3e2ba3d304ee7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:55.152Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Affinity_Up_04.mp3",
+      "size": 106797,
+      "etag": "7714abc5cecaa179d3b2d1313cc62fd7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:55.331Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Affinity_Up_05.mp3",
+      "size": 140397,
+      "etag": "7d9a3d3f7fc2a3a61d3522d2a9bc2e51",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:55.431Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Affinity_Up_06.mp3",
+      "size": 213357,
+      "etag": "99d04eac113419ecfdbeb1818f1f104b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:55.508Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Ascend_01.mp3",
+      "size": 13869,
+      "etag": "1a48cf1ba81e75851223e77a7e171aa9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:55.569Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Ascend_02.mp3",
+      "size": 119853,
+      "etag": "1058f3524c01c21f1d68ff451684c42e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:55.862Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Birthday.mp3",
+      "size": 175533,
+      "etag": "79e631e1c79b35899ff11750787ea418",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.132Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Chat_Interaction.mp3",
+      "size": 49773,
+      "etag": "f90205abbd2b4e8c4823d4e65931b8de",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.129Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Combat_NearDeath.mp3",
+      "size": 22317,
+      "etag": "1117cf52f3e0d516a693742af6c4f87a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.360Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Combat_Victory.mp3",
+      "size": 7341,
+      "etag": "41fc5b65a39fe0e184a6e126eedbfd61",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.865Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Dispatch_Battle.mp3",
+      "size": 7341,
+      "etag": "9b0aaf073701a4bddc8a7eff4d8d6fa7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.927Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Dispatch_Work.mp3",
+      "size": 25389,
+      "etag": "570cef00e20f7867ec96279f0835587d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.734Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Encounter.mp3",
+      "size": 37869,
+      "etag": "3a26aff66a13ac953b8bd8bb06041d41",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.983Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Gift_Interaction.mp3",
+      "size": 97197,
+      "etag": "d3e80236875689e9f96959c388398f90",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:56.949Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Gift_Thanks_01.mp3",
+      "size": 82413,
+      "etag": "97c0c0302c3e313e4b7d65abf4e1829d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:57.170Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Gift_Thanks_02.mp3",
+      "size": 54957,
+      "etag": "0d9491ab9e12daea8a1906b2b8261dfa",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:57.534Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Gift_Thanks_03.mp3",
+      "size": 87213,
+      "etag": "310899bdba7849f3327f4e56c97207c6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:57.738Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Greet_Day.mp3",
+      "size": 46509,
+      "etag": "eb527c8556f502ae71bbd66c653702bd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:57.780Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Greet_Midnight.mp3",
+      "size": 104685,
+      "etag": "eba63949f3c242b9498a176df1d8e91d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:57.829Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Greet_Night.mp3",
+      "size": 53613,
+      "etag": "8ee881cab4a7215b02af1538a1e475b3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:57.813Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Profile_Interaction.mp3",
+      "size": 90093,
+      "etag": "4e189b4322d03d7315df6f8672816f75",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:58.212Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Liufeng_Ultimate_Cast.mp3",
+      "size": 8301,
+      "etag": "1646151724b7accb18794528cca66e1f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:58.531Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Affinity_Up_01.mp3",
+      "size": 70893,
+      "etag": "56adb3bd0cb89d090410d520b34bff68",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:58.548Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Affinity_Up_02.mp3",
+      "size": 127725,
+      "etag": "71fdea446b03ee75119b54ed1270b12e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:58.546Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Affinity_Up_03.mp3",
+      "size": 269997,
+      "etag": "16acfb80ce65b8e7cf99a1bd008d2f15",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:58.603Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Affinity_Up_04.mp3",
+      "size": 210477,
+      "etag": "21ee32b043f7e41dd76e4632c3fb1469",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:58.694Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Affinity_Up_05.mp3",
+      "size": 174957,
+      "etag": "207a180c6248c37a8cc6bab8b2e4fad5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:59.030Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Affinity_Up_06.mp3",
+      "size": 184749,
+      "etag": "03322a141d8977e16c18f9851ba2df60",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:59.427Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Ascend_01.mp3",
+      "size": 54765,
+      "etag": "dd7293ef926f333f55ffb7a5a0aed40b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:59.492Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Ascend_02.mp3",
+      "size": 75885,
+      "etag": "8c1d6613c5c1477696ec8196dd166809",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:59.485Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Birthday.mp3",
+      "size": 223149,
+      "etag": "c17b4ebcfe42e335a6b0cf8ca1942798",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:59.351Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Chat_Interaction.mp3",
+      "size": 86829,
+      "etag": "5f866892f12c2bec19a0d8712760c852",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:59.800Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Combat_NearDeath.mp3",
+      "size": 25773,
+      "etag": "dc3bf0aa6596a107cd51b0540a5ae2a4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:22:59.867Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Combat_Victory.mp3",
+      "size": 33645,
+      "etag": "eb77302cd829752735f68ce7a257a104",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:00.172Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Dispatch_Battle.mp3",
+      "size": 33645,
+      "etag": "af868ad2174ef9a1ef587ef1257fe8c9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:00.335Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Dispatch_Work.mp3",
+      "size": 28845,
+      "etag": "2f17ad3cba947adfb65c031c4e877618",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:00.282Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Encounter.mp3",
+      "size": 72045,
+      "etag": "39a9014dfd94b588aab0bc06711beb21",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:00.269Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Gift_Interaction.mp3",
+      "size": 86061,
+      "etag": "aa258232dc56b68c964866ee6b464454",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:00.731Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Gift_Thanks_01.mp3",
+      "size": 36717,
+      "etag": "ff7e10f991674c32587738dd1cef3b73",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:00.837Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Gift_Thanks_02.mp3",
+      "size": 73197,
+      "etag": "70a24f40eaaae8bfd19d695053410e1d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:01.032Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Gift_Thanks_03.mp3",
+      "size": 83181,
+      "etag": "60bec79874f945817c5f9c9aa7580503",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:01.159Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Greet_Day.mp3",
+      "size": 107565,
+      "etag": "8057b91d2800b5fa57c78dd05fb032d6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:01.358Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Greet_Midnight.mp3",
+      "size": 87213,
+      "etag": "5fa6cd6f6f42c886cd9fdbb0e8316832",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:01.480Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Greet_Night.mp3",
+      "size": 150957,
+      "etag": "6ad7edc256aa407258dcf87409ec1588",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:01.546Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Profile_Interaction.mp3",
+      "size": 114477,
+      "etag": "473fbaf5981ac4f34b4003d9d94a95a2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:01.718Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Interaction_01.mp3",
+      "size": 25005,
+      "etag": "072eaa2a27e7641a711f8e855ab0e0a7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.059Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Interaction_02.mp3",
+      "size": 68205,
+      "etag": "72431294fbe58c37e73568a966f77479",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.083Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Interaction_03.mp3",
+      "size": 121965,
+      "etag": "9576461be128c87d04b12f9af7d6dde0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.193Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Thanks_01.mp3",
+      "size": 20781,
+      "etag": "9ed9092b07d987e755dd44a4d3010bfa",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.468Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Thanks_02.mp3",
+      "size": 26157,
+      "etag": "7299a14a48c337c5103bc98cb25e5b82",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.398Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Thanks_03.mp3",
+      "size": 28269,
+      "etag": "365730047fa053b55aedff237c8f303a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.598Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Welcome_01.mp3",
+      "size": 42669,
+      "etag": "a2d1afb39e600ce11a9e6b20af60a7dc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.962Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Welcome_02.mp3",
+      "size": 29421,
+      "etag": "6ab57564f0a6782c6856d30c0f68530b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:02.993Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Shop_Welcome_03.mp3",
+      "size": 63213,
+      "etag": "d4095a7c7190086cbb08f6d60b44d941",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:03.118Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Ultimate_Cast.mp3",
+      "size": 23661,
+      "etag": "f70f58550d36799757b53cbc6885343d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:03.195Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Mikololo_Ultimate_Cast_Alt1.mp3",
+      "size": 22317,
+      "etag": "dc04f4ecd6def334cf5351cf0a532b39",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:03.549Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Affinity_Up_01.mp3",
+      "size": 115437,
+      "etag": "7fd53f342590859a059522e01ee3dbff",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:03.578Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Affinity_Up_02.mp3",
+      "size": 94317,
+      "etag": "bf6c54ed04f40ebedf2dc075a43327af",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:03.864Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Affinity_Up_03.mp3",
+      "size": 164973,
+      "etag": "54c883c0a1020276c1d21357d9774c7c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:04.089Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Affinity_Up_04.mp3",
+      "size": 111981,
+      "etag": "d31ed31360c61d9b0f5024d7b1b5bf3b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:04.242Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Affinity_Up_05.mp3",
+      "size": 98541,
+      "etag": "b5abd9b0876275195cd43c758b09d201",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:04.067Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Affinity_Up_06.mp3",
+      "size": 132333,
+      "etag": "b46ff8b01589ea13d8b776af476ebd28",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:04.315Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Ascend_01.mp3",
+      "size": 20973,
+      "etag": "22f9a4b53750fc4ee8c48fc98c017d6b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:04.882Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Ascend_02.mp3",
+      "size": 40365,
+      "etag": "202cc87b0e4aaa99d88d4eba87e23422",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:04.876Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Birthday.mp3",
+      "size": 147501,
+      "etag": "c1eb1083991c13b292a7f3006dabbb13",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:04.868Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Chat_Interaction.mp3",
+      "size": 102573,
+      "etag": "20b33aece23596b72da44ab81ce676dc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:05.128Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Combat_NearDeath.mp3",
+      "size": 25965,
+      "etag": "64302f05944e684e1305ce2a5a51983b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:05.354Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Combat_Victory.mp3",
+      "size": 26733,
+      "etag": "1f5d42caa138f2bab7407df9a1b163bd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:05.579Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Dispatch_Battle.mp3",
+      "size": 8301,
+      "etag": "bd07d73fc9d0f3a89bcbc95469da2ec2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:05.667Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Dispatch_Work.mp3",
+      "size": 42861,
+      "etag": "ebd8cd9097d2683cd8b587562fe1ce68",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:05.907Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Encounter.mp3",
+      "size": 25197,
+      "etag": "0e694c182517cc8bd54e5648cf22601e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:05.811Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Gift_Interaction.mp3",
+      "size": 81453,
+      "etag": "2b3a07fe7296ca243b650a297d334465",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:06.099Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Gift_Thanks_01.mp3",
+      "size": 43821,
+      "etag": "7916af38f1f02c33a4d552c774431455",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:06.150Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Gift_Thanks_02.mp3",
+      "size": 62637,
+      "etag": "31932c09d2b7a439d387b66afe2813d7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:06.438Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Gift_Thanks_03.mp3",
+      "size": 66477,
+      "etag": "affe115fd0b19456d39ff66661b2a58b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:06.504Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Greet_Day.mp3",
+      "size": 19245,
+      "etag": "e3caa629e1edbd41d74400ea698be488",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:06.630Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Greet_Midnight.mp3",
+      "size": 92205,
+      "etag": "428cc084295dd36d8df3a1abf8d11116",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:06.662Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Greet_Night.mp3",
+      "size": 35757,
+      "etag": "1f98dc8931d0e02dfd27f32bfe21a3a4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:06.914Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Profile_Interaction.mp3",
+      "size": 55341,
+      "etag": "1a0b9109c08811c2880f06bfea0807ec",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:07.079Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Oday_Ultimate_Cast.mp3",
+      "size": 11565,
+      "etag": "1c428d1b5a5c5ace7d653ffce9ce5d36",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:07.612Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Affinity_Up_01.mp3",
+      "size": 75309,
+      "etag": "7c702251018d6317d79bbab80d00d379",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:07.277Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Affinity_Up_02.mp3",
+      "size": 75309,
+      "etag": "cba56041aa743793d475eb1575a5875a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:07.557Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Affinity_Up_03.mp3",
+      "size": 152877,
+      "etag": "02c21e5a2f694fbd0e8a29a9deb5f43a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:07.493Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Affinity_Up_04.mp3",
+      "size": 155373,
+      "etag": "20cd989bbc5f38b6c47614bdd1d4e3c0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:07.716Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Affinity_Up_05.mp3",
+      "size": 113325,
+      "etag": "f638f766c1dc7092bc8c9cbf07940be5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:08.136Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Affinity_Up_06.mp3",
+      "size": 101997,
+      "etag": "5c64d9ec4c8233b261d004e8ba987be0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:08.087Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Ascend_01.mp3",
+      "size": 22701,
+      "etag": "a9f909028a41f387a2f8607dd0d945cc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:08.239Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Ascend_02.mp3",
+      "size": 34605,
+      "etag": "21c633dcb9599365d1bb3b0453206f18",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:08.364Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Birthday.mp3",
+      "size": 168621,
+      "etag": "c26594a119d806c7005dc73cbdeaa643",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:08.407Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Chat_Interaction.mp3",
+      "size": 66669,
+      "etag": "f3e61b83c19d3f76a263d59cc3982456",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:08.480Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Combat_NearDeath.mp3",
+      "size": 17325,
+      "etag": "2d0a310df3432af20dc23b9b2f7a5b94",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:09.462Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Combat_Victory.mp3",
+      "size": 31917,
+      "etag": "50b3009034f38458b5d1348437f4d7a2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:09.194Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Dispatch_Battle.mp3",
+      "size": 31149,
+      "etag": "0fb6d8c4b9338f6f93446d0c4d7af4df",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:09.351Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Dispatch_Work.mp3",
+      "size": 35565,
+      "etag": "d82c212d8ff3edcd9262ccb784565227",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:09.312Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Encounter.mp3",
+      "size": 15597,
+      "etag": "fff04fe587936b671d0e8615cbc6e013",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:09.387Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Gift_Interaction.mp3",
+      "size": 57645,
+      "etag": "a2d7d2be7f44bc435ff1bb2c9af7ae0d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:09.365Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Gift_Thanks_01.mp3",
+      "size": 40941,
+      "etag": "d63427c3012beed3e005bf9cd611f893",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:10.403Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Gift_Thanks_02.mp3",
+      "size": 31341,
+      "etag": "316ac8e8378f1452b457d227f51a907e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:10.157Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Gift_Thanks_03.mp3",
+      "size": 26925,
+      "etag": "5507bf79e1e88d42a16f020a99f2c90c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:10.246Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Greet_Day.mp3",
+      "size": 18861,
+      "etag": "4088fbde5642199505fbc1a2982c3ebd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:10.300Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Greet_Midnight.mp3",
+      "size": 67245,
+      "etag": "efbf466da7bc26a123938360b6e8d235",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:10.354Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Greet_Night.mp3",
+      "size": 22701,
+      "etag": "2bc97e91f7f0394090abd52312a32391",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:10.332Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Profile_Interaction.mp3",
+      "size": 79149,
+      "etag": "b0d46242eaaf7bb82c86c48d3b71bd60",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:11.093Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Opray_Ultimate_Cast.mp3",
+      "size": 6573,
+      "etag": "86841af291c2f8a281e0b7b3867d6755",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:11.087Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Affinity_Up_01.mp3",
+      "size": 285932,
+      "etag": "63fc5d88ed587c6044474c371c974371",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:11.133Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Affinity_Up_02.mp3",
+      "size": 149804,
+      "etag": "ddd538fc1a2604257da9182ccdfe5f41",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:11.257Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Affinity_Up_03.mp3",
+      "size": 15020,
+      "etag": "86fb00e0dd66e114905c20543dcc92e0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:11.253Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Affinity_Up_04.mp3",
+      "size": 49580,
+      "etag": "8a002b50090e32af3714b1f2fa80b226",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:11.337Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Affinity_Up_05.mp3",
+      "size": 20972,
+      "etag": "1657524b99083c61e92c1993af4ab3b6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:11.890Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Affinity_Up_06.mp3",
+      "size": 58220,
+      "etag": "bdae6690e219b3bdc56156880a9a86d5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.025Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Ascend_01.mp3",
+      "size": 5805,
+      "etag": "2fdc3ac37595cdfd11559eeffd28c8c4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.196Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Ascend_02.mp3",
+      "size": 5805,
+      "etag": "8c0551ef9945b68df4264f1b1de71a98",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.284Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Birthday.mp3",
+      "size": 5805,
+      "etag": "85a15bfe903aa09df46629f9bf372f32",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.197Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Chat_Interaction.mp3",
+      "size": 8877,
+      "etag": "4dafeadc19265c05374a28923a7e0733",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.223Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Combat_NearDeath.mp3",
+      "size": 8109,
+      "etag": "e6a25bf4e47aaf160afcd69f01a423e0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.840Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Combat_Victory.mp3",
+      "size": 5613,
+      "etag": "b46989948e3ad8d70cce5fc6a7cfcc7e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.758Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Dispatch_Battle.mp3",
+      "size": 3501,
+      "etag": "3772732dc6b0b90af3ef2b7d0b1eb1c0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.014Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Dispatch_Work.mp3",
+      "size": 7725,
+      "etag": "38c725681803bd8e365768fb9ac3ccf5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:12.978Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Encounter.mp3",
+      "size": 5613,
+      "etag": "560616ec6110490d7406d29f75dd2973",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.132Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Gift_Interaction.mp3",
+      "size": 6573,
+      "etag": "cc0548038b4359a39e38721d094d0ec2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.110Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Gift_Thanks_01.mp3",
+      "size": 8109,
+      "etag": "79d93d07c285950d3fc019872480c140",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.719Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Gift_Thanks_02.mp3",
+      "size": 8109,
+      "etag": "833fd7e4610e8739a72d361274dd5dfd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.584Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Gift_Thanks_03.mp3",
+      "size": 8109,
+      "etag": "eb25cff1ae73a6ba42894a3131a070a2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.765Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Greet_Day.mp3",
+      "size": 7725,
+      "etag": "24055e1d87583aad57af69454b2eef80",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.734Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Greet_Midnight.mp3",
+      "size": 8109,
+      "etag": "3fe3de64bda8a7a36f671facb6404dcc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:14.040Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Greet_Night.mp3",
+      "size": 6573,
+      "etag": "fed229546fefac5d71f9f9afd6cced58",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:13.958Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Profile_Interaction.mp3",
+      "size": 8877,
+      "etag": "39d87786fa60e164749118a662a22169",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:14.481Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Piece_Ultimate_Cast.mp3",
+      "size": 6189,
+      "etag": "d3fc5a33a8be4eb080cf9c42d886044d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:14.557Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Affinity_Up_01.mp3",
+      "size": 44397,
+      "etag": "443458c0306afe3da0a2213441a32b07",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:14.680Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Affinity_Up_02.mp3",
+      "size": 83373,
+      "etag": "79d158a4cf3a1716d440733ceb26ccc3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:14.632Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Affinity_Up_03.mp3",
+      "size": 109293,
+      "etag": "d57ef26a1ca54d85a4f53c4c6c4c76db",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:14.818Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Affinity_Up_04.mp3",
+      "size": 116013,
+      "etag": "66fca4a8cdb5d0f00e03e907d4a4b71a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:15.072Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Affinity_Up_05.mp3",
+      "size": 139437,
+      "etag": "11b9a799896f9394a5fb7022102abfd3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:15.306Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Affinity_Up_06.mp3",
+      "size": 245997,
+      "etag": "ef0927ec003c3982fcb6b4f637eefb13",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:15.364Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Ascend_01.mp3",
+      "size": 113325,
+      "etag": "42e19a4bab58c32304b64ac9eeb47cb3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:15.537Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Ascend_02.mp3",
+      "size": 27117,
+      "etag": "8f0ee32a6dc150127b981c1c80ca755a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:15.652Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Birthday.mp3",
+      "size": 177453,
+      "etag": "bfeff6ff8280b25fd13660505fb302ee",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:15.632Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Chat_Interaction.mp3",
+      "size": 42285,
+      "etag": "5d18c9793185863ec2af230b67b51a68",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:16.362Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Combat_NearDeath.mp3",
+      "size": 40941,
+      "etag": "f07fbf078ad4aaf45ccc0ac7240ed567",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:16.381Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Combat_Victory.mp3",
+      "size": 21549,
+      "etag": "52a57ad119e2505d4d3b50794c717f78",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:16.218Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Dispatch_Battle.mp3",
+      "size": 15981,
+      "etag": "37283248721ff768fa6311910f3f83f1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:16.391Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Dispatch_Work.mp3",
+      "size": 8877,
+      "etag": "e209b4f223033806e83ff96019abce32",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:16.439Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Encounter.mp3",
+      "size": 146349,
+      "etag": "880be063e4403ec691238e2d4da04531",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:16.483Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Gift_Interaction.mp3",
+      "size": 61869,
+      "etag": "1b352e12a07922636dda054533b589e3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:17.159Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Gift_Thanks_01.mp3",
+      "size": 91629,
+      "etag": "e8d40a038c927c5f1fd7317a28956b43",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:17.217Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Gift_Thanks_02.mp3",
+      "size": 76845,
+      "etag": "cabd7a56095281a4f0cda15a236026a2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:17.272Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Gift_Thanks_03.mp3",
+      "size": 134445,
+      "etag": "a09874d314ffc459fb3ccc2fcfd164af",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:17.311Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Greet_Day.mp3",
+      "size": 73389,
+      "etag": "ea385a9d4e60b765977b586e1c254487",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:17.446Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Greet_Midnight.mp3",
+      "size": 20973,
+      "etag": "bf241306bc6b8b386cf119ab783cafa5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:17.308Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Greet_Night.mp3",
+      "size": 73965,
+      "etag": "6e478cdcebf7a9a9ee9260ad893d79ca",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:18.082Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Profile_Interaction.mp3",
+      "size": 3501,
+      "etag": "2c1cafcf3dbf24db05dae5f5450ae5c3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:18.383Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/RTW-5_Ultimate_Cast.mp3",
+      "size": 8109,
+      "etag": "9100615783ce42485f7e0f898c1f8d34",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:18.301Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Affinity_Up_01.mp3",
+      "size": 44973,
+      "etag": "cf5e7f249f6bff6b8e8453ae2105bd07",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:18.174Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Affinity_Up_02.mp3",
+      "size": 105837,
+      "etag": "9bfd34cfa01d5d83c216afc4f9e804e6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:18.324Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Affinity_Up_03.mp3",
+      "size": 140205,
+      "etag": "6cd7cd2d4f68dd920d208492707b7110",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:18.314Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Affinity_Up_04.mp3",
+      "size": 71661,
+      "etag": "6d9c496d09b219ecf9c30d18d49c971c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:18.873Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Affinity_Up_05.mp3",
+      "size": 168045,
+      "etag": "b2cfabe62d909156a1086822cd4ee1bb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:19.041Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Affinity_Up_06.mp3",
+      "size": 102957,
+      "etag": "32a1c5ad1cf474a6624f5f59518de7d5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:19.307Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Ascend_01.mp3",
+      "size": 57837,
+      "etag": "41a44ee7abf94615bcebd7e74ddbaba1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:19.250Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Ascend_02.mp3",
+      "size": 63789,
+      "etag": "c4aecefb40df3c9d6395ba61c85f0231",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:19.199Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Birthday.mp3",
+      "size": 82989,
+      "etag": "a47bf53c91df08d2c19952dbf1e71de0",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:19.429Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Chat_Interaction.mp3",
+      "size": 15981,
+      "etag": "fb38ce1800af9ad574e2c1bcc51a107c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:19.701Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Combat_NearDeath.mp3",
+      "size": 34029,
+      "etag": "a24e673a612dc1b40f4b963a13946f04",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:20.124Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Combat_Victory.mp3",
+      "size": 29037,
+      "etag": "f231f5a88231ba7058f89d3c495fc7d1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:20.172Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Dispatch_Battle.mp3",
+      "size": 43053,
+      "etag": "eef0d1b6b2d85acd0d26c20aa420d95f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:20.425Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Dispatch_Work.mp3",
+      "size": 39405,
+      "etag": "03e2ab49163927468a04193df59cccb4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:20.502Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Encounter.mp3",
+      "size": 84141,
+      "etag": "35bd308227fc9e7ea6665e8ddb8e73a4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:20.309Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Gift_Interaction.mp3",
+      "size": 26925,
+      "etag": "a402bc7af03b53330efb41a0caf40cce",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:20.478Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Gift_Thanks_01.mp3",
+      "size": 29805,
+      "etag": "c7bcf13cd2b6ba86e3bc55c9ffe916d9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:20.922Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Gift_Thanks_02.mp3",
+      "size": 20781,
+      "etag": "a2442e9398ab1917ae1640e0f7e307b7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:21.481Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Gift_Thanks_03.mp3",
+      "size": 86253,
+      "etag": "4b15a1f3f4933b9c6cc9342497b5a50d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:21.068Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Greet_Day.mp3",
+      "size": 130413,
+      "etag": "5c80a36fe2b6baf9b4604ad6d794dcd4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:21.453Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Greet_Midnight.mp3",
+      "size": 95277,
+      "etag": "50f1d93ae143145559f7e32f44e6a019",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:21.889Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Greet_Night.mp3",
+      "size": 52653,
+      "etag": "96f0efdf8e2bbceda6909236017778f1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:21.579Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Profile_Interaction.mp3",
+      "size": 71277,
+      "etag": "589f22a6217db1a15277e5e271430f73",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:21.716Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Ricochet_Ultimate_Cast.mp3",
+      "size": 22701,
+      "etag": "fe1c53c7a5d1f0abc64508c7d9684783",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:21.935Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Affinity_Up_01.mp3",
+      "size": 243693,
+      "etag": "16936917143b81fd20ea07a9ff5cba47",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:22.444Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Affinity_Up_02.mp3",
+      "size": 140205,
+      "etag": "88044ac5aab795829c07cbe7bd5f3cd9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:22.174Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Affinity_Up_03.mp3",
+      "size": 188781,
+      "etag": "1f24552f2023d75dc668825879123cee",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:22.567Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Affinity_Up_04.mp3",
+      "size": 176301,
+      "etag": "0a49f562871c958b346b7e529329c21e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:22.764Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Affinity_Up_05.mp3",
+      "size": 152301,
+      "etag": "c747183fe929238412374226dad87089",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:22.720Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Affinity_Up_06.mp3",
+      "size": 106605,
+      "etag": "25406ce772f3d7b78e04225aab8beba7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:23.109Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Ascend_01.mp3",
+      "size": 84909,
+      "etag": "d7950d23886f2a546f2812582c7e869a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:22.949Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Ascend_02.mp3",
+      "size": 65517,
+      "etag": "2ba8acfd7e2054e1fbeba35f3dbff4f4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:23.397Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Birthday.mp3",
+      "size": 91629,
+      "etag": "26bdbe7519b19d95599d239f8067840d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:23.464Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Chat_Interaction.mp3",
+      "size": 125997,
+      "etag": "fdbd894187f4bc8b232ad93b100c59b1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:23.621Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Combat_NearDeath.mp3",
+      "size": 17517,
+      "etag": "baad22561c46168ccc60bb4be9f857f2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:23.503Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Combat_Victory.mp3",
+      "size": 20781,
+      "etag": "e018ac26830ab2261479e57411febb69",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:23.814Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Dispatch_Battle.mp3",
+      "size": 42669,
+      "etag": "36806ab2f4b0df3c77eab8247c3b7ad8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:24.105Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Dispatch_Work.mp3",
+      "size": 33069,
+      "etag": "843986d7362bde06c77a215635b8b1ae",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:24.287Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Encounter.mp3",
+      "size": 117549,
+      "etag": "facd844ec72d73d04dcbd01829cd47c6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:24.372Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Gift_Interaction.mp3",
+      "size": 58221,
+      "etag": "e5c74abdd3b70074517f779234019a62",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:24.310Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Gift_Thanks_01.mp3",
+      "size": 25773,
+      "etag": "e77ddb5e1570d6166b10b435920f8553",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:24.406Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Gift_Thanks_02.mp3",
+      "size": 84333,
+      "etag": "70ad1a8a539b2f715d6b755a116ebda2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:24.613Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Gift_Thanks_03.mp3",
+      "size": 74349,
+      "etag": "b986712fb5f0605ec4640b1d3bb90f9a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:25.307Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Greet_Day.mp3",
+      "size": 52077,
+      "etag": "1839004b7f422fbaa253fd04482ddcf4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:25.061Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Greet_Midnight.mp3",
+      "size": 83373,
+      "etag": "b91af69711aae509893c958ef09b73d2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:25.263Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Greet_Night.mp3",
+      "size": 83565,
+      "etag": "9a221d58a4114205fe7ac71e37a17a91",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:25.661Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Profile_Interaction.mp3",
+      "size": 110829,
+      "etag": "e4ca8ea3f420ba1cbfeefcf4606e344a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:25.410Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Rydon_Ultimate_Cast.mp3",
+      "size": 30381,
+      "etag": "fec351642c804c527937bfafb4dc7b38",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:25.403Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Affinity_Up_01.mp3",
+      "size": 216813,
+      "etag": "1c755368492fdfad504c7d488891ee7e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:25.947Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Affinity_Up_02.mp3",
+      "size": 191661,
+      "etag": "9af409cd01cdbdd6dc764630105726a3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:26.193Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Affinity_Up_03.mp3",
+      "size": 103341,
+      "etag": "d8fbc834fdf941310fbabfd5bdbe7b76",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:26.235Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Affinity_Up_04.mp3",
+      "size": 172077,
+      "etag": "296003274aef15734eb73c69dc9f05d5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:26.469Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Affinity_Up_05.mp3",
+      "size": 232557,
+      "etag": "dcb668c15a564451d0931169a482a1f6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:26.345Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Affinity_Up_06.mp3",
+      "size": 279597,
+      "etag": "96e2bfd9a1d8b678722a9333136e4e60",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:26.518Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Ascend_01.mp3",
+      "size": 29037,
+      "etag": "5677ed88b009f402e9af0bfef645c262",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:26.866Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Ascend_02.mp3",
+      "size": 48621,
+      "etag": "226977828471085778af540f6ba5776e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:27.081Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Birthday.mp3",
+      "size": 314733,
+      "etag": "2849e18e1aae1c918961cd1867262772",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:27.221Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Chat_Interaction.mp3",
+      "size": 211437,
+      "etag": "8f0db99d4a1b7d71864583f7bbe0b612",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:27.257Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Combat_NearDeath.mp3",
+      "size": 41901,
+      "etag": "d28989fd7824718bed345a96193afd8b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:27.317Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Combat_Victory.mp3",
+      "size": 55533,
+      "etag": "5b188d16d2697543d7fa2a4576dcae2e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:27.330Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Dispatch_Battle.mp3",
+      "size": 48621,
+      "etag": "48ec5c56d37e247252e966dd66530f76",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:27.836Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Dispatch_Work.mp3",
+      "size": 50541,
+      "etag": "8d987676ba83e46cb8e078b92d17f554",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:27.849Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Encounter.mp3",
+      "size": 53229,
+      "etag": "867b1457b64582148777be40df4eba6d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:28.084Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Gift_Interaction.mp3",
+      "size": 82413,
+      "etag": "22ab5bf73f2bc6cc9dfd0ee64276e073",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:28.145Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Gift_Thanks_01.mp3",
+      "size": 36909,
+      "etag": "6be63eea47972f0bedcb810a47fbb9ac",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:28.179Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Gift_Thanks_02.mp3",
+      "size": 21165,
+      "etag": "0f3ae4b722609f07863dcc596d5134ee",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:28.299Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Gift_Thanks_03.mp3",
+      "size": 47469,
+      "etag": "8211af001bb779816b08cec57d28abe3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:28.702Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Greet_Day.mp3",
+      "size": 134445,
+      "etag": "483b92f23137ef31ae789eb18d71c903",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:28.908Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Greet_Midnight.mp3",
+      "size": 89901,
+      "etag": "0ea4f137800d1ae778dea303a386a99e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:28.911Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Greet_Night.mp3",
+      "size": 84141,
+      "etag": "7652714a49a0f063aba3c09043f05c06",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:29.207Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Profile_Interaction.mp3",
+      "size": 112365,
+      "etag": "d61d268c56488b9fcbcc7cf5559eb6e6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:29.088Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Sacador_Ultimate_Cast.mp3",
+      "size": 24045,
+      "etag": "6e65798401cc1649a0f8c1360b432611",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:29.135Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Affinity_Up_01.mp3",
+      "size": 74733,
+      "etag": "c4affd181c92cb73a4aa0f81aa09be96",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:29.532Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Affinity_Up_02.mp3",
+      "size": 68973,
+      "etag": "cc65b37df1ab1fccc83411aac73fe002",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:29.788Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Affinity_Up_03.mp3",
+      "size": 163053,
+      "etag": "a0b87ed02ed35119c7ff6b94c75bb364",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:29.814Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Affinity_Up_04.mp3",
+      "size": 199149,
+      "etag": "c6e0a1a1f4e2d1ff091ead7d18b4ac64",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:30.141Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Affinity_Up_05.mp3",
+      "size": 144045,
+      "etag": "3f094cd6ca1b5669add17257b4d741ea",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:29.950Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Affinity_Up_06.mp3",
+      "size": 109293,
+      "etag": "1bc6bf8584aa448e564a01a29e2fa3f6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:30.165Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Ascend_01.mp3",
+      "size": 26541,
+      "etag": "7bf3157ba110fbdd4eb51cbc5312e08c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:30.312Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Ascend_02.mp3",
+      "size": 75885,
+      "etag": "243b3af66224323ea90ca6d24d004b8d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:30.751Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Birthday.mp3",
+      "size": 165165,
+      "etag": "ddb6e8423bb9c6c7f63fcba094ac7ac2",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:30.595Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Chat_Interaction.mp3",
+      "size": 41517,
+      "etag": "20a00aaa6a50ae97f6f9f65749199c57",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:30.832Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Combat_NearDeath.mp3",
+      "size": 25197,
+      "etag": "bf6403b471d48901b5f9391f02839764",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:31.022Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Combat_Victory.mp3",
+      "size": 14445,
+      "etag": "badb653b9a41823517ab752a5861ee54",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:30.909Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Dispatch_Battle.mp3",
+      "size": 30765,
+      "etag": "d271dc8be52e5bd313391193feebcfa6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:31.856Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Dispatch_Work.mp3",
+      "size": 44781,
+      "etag": "a45fbfb52d6301703d61e0484cc8b7ea",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:31.506Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Encounter.mp3",
+      "size": 79725,
+      "etag": "686155daaadf455f089394e3c4dd113b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:31.594Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Gift_Interaction.mp3",
+      "size": 78573,
+      "etag": "9ad4281793c69d79d2a3ebaf46c920cd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:31.621Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Gift_Thanks_01.mp3",
+      "size": 100269,
+      "etag": "bdc455e7d187ba1df8638547bb721a86",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:31.693Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Gift_Thanks_02.mp3",
+      "size": 55725,
+      "etag": "0e3ac6bf3d2ee7bafe3d4c98472ad597",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:31.943Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Gift_Thanks_03.mp3",
+      "size": 98733,
+      "etag": "9630b858dc7ce4653222d78065b14130",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:32.477Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Greet_Day.mp3",
+      "size": 89517,
+      "etag": "051306c48b2b1906a543cab3328e33de",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:32.455Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Greet_Midnight.mp3",
+      "size": 111021,
+      "etag": "c0dbd30c32e4245432c1301e14bbfe6d",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:32.424Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Greet_Night.mp3",
+      "size": 61869,
+      "etag": "2a591453986bc4b4d3fe0b02c7ac7368",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:32.494Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Profile_Interaction.mp3",
+      "size": 56301,
+      "etag": "2cb673352222e8f63919539cc5f3fd8e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:32.703Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Scorpion_Ultimate_Cast.mp3",
+      "size": 18285,
+      "etag": "e4759d3852892b02c0c58b00e48e037a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:32.772Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Affinity_Up_01.mp3",
+      "size": 118125,
+      "etag": "2f5599f22608ea5fcb2ffa1a267d5266",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:33.241Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Affinity_Up_02.mp3",
+      "size": 80685,
+      "etag": "9910dbf9a0a308bd161f6f664d32fa39",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:33.310Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Affinity_Up_03.mp3",
+      "size": 70893,
+      "etag": "aaaed1ebed6ad129b9b3abf45ec069e4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:33.355Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Affinity_Up_04.mp3",
+      "size": 68589,
+      "etag": "95ba2711e21c3ee1b543ccd16911b911",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:33.342Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Affinity_Up_05.mp3",
+      "size": 126381,
+      "etag": "03f2f4a15e2523102a7dab3b7dcd531f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:33.460Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Affinity_Up_06.mp3",
+      "size": 124077,
+      "etag": "908308f2afce231f47f70c6491967dba",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:33.608Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Ascend_01.mp3",
+      "size": 42669,
+      "etag": "92ef5a3a4e5e274b43b6414932df34fd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.010Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Ascend_02.mp3",
+      "size": 46893,
+      "etag": "806fd2e064071f204b324376ea0615ce",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.224Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Birthday.mp3",
+      "size": 174573,
+      "etag": "111d016ecd62a284b6bc6a41d373fbd7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.119Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Chat_Interaction.mp3",
+      "size": 53805,
+      "etag": "312bc059f768457aba2c0caac8a4e479",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.150Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Combat_NearDeath.mp3",
+      "size": 23469,
+      "etag": "f117b9e5c24f903474ff0537be57207a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.286Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Combat_Victory.mp3",
+      "size": 31917,
+      "etag": "25f97d0f575aa2ab125590b5a9a9102b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.514Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Dispatch_Battle.mp3",
+      "size": 14253,
+      "etag": "31e5894c3dcb78c7c3f98f6b00e87cea",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.977Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Dispatch_Work.mp3",
+      "size": 13293,
+      "etag": "5c4499fad1248228e37a36aac08bc154",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.919Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Encounter.mp3",
+      "size": 81453,
+      "etag": "7d5c025a1a4ea8c37d6843c4b5075e61",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:34.963Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Gift_Interaction.mp3",
+      "size": 67821,
+      "etag": "d7f2a71eb17f08e11352bf9aa96f006b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:35.042Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Gift_Thanks_01.mp3",
+      "size": 30957,
+      "etag": "a3941d5a992dfb6124ebef634f73a327",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:35.663Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Gift_Thanks_02.mp3",
+      "size": 94893,
+      "etag": "e3cfc33cd5df72d918538301585be0e3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:35.361Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Gift_Thanks_03.mp3",
+      "size": 130989,
+      "etag": "6f369fc71602c1090112018c7553c09f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:35.783Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Greet_Day.mp3",
+      "size": 60525,
+      "etag": "34d3fda523785347e509e205a7234702",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:35.934Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Greet_Midnight.mp3",
+      "size": 33069,
+      "etag": "2834b587ed63e87d80a6341afc57dc9f",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:35.853Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Greet_Night.mp3",
+      "size": 43245,
+      "etag": "069f5e9d7837361fcac2af3470384562",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:36.119Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Profile_Interaction.mp3",
+      "size": 45549,
+      "etag": "5560be1d6c12d74d5a89435b55a1e4cc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:36.155Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Serval_Ultimate_Cast.mp3",
+      "size": 21357,
+      "etag": "19f67e3afd9fd92071eee52026e46edf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:36.578Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Affinity_Up_01.mp3",
+      "size": 289389,
+      "etag": "e19de06a894646e600fb7e8affb2bc4b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:36.611Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Affinity_Up_02.mp3",
+      "size": 255597,
+      "etag": "d5d64ecc4adca5b5378f8b650c64bea8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:36.881Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Affinity_Up_03.mp3",
+      "size": 128877,
+      "etag": "ff03033ab4b946b5b879f36bab8e6521",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:36.787Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Affinity_Up_04.mp3",
+      "size": 96813,
+      "etag": "c88090eeea30dc92474a2e499fab370e",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:36.929Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Affinity_Up_05.mp3",
+      "size": 149421,
+      "etag": "1701a96bf83bc138371b5f458b521aaf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:37.119Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Affinity_Up_06.mp3",
+      "size": 132909,
+      "etag": "2ad18ff2533b441af9f6c195519fd599",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:37.427Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Ascend_01.mp3",
+      "size": 66477,
+      "etag": "b172eb6f0af3c3792a54785cc61af3ca",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:37.501Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Ascend_02.mp3",
+      "size": 33069,
+      "etag": "92335942e5e697ea23fb9cfe8e121902",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:37.643Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Birthday.mp3",
+      "size": 180525,
+      "etag": "94d6234f2aada878576ccaef9cd5413b",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:37.857Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Chat_Interaction.mp3",
+      "size": 92205,
+      "etag": "f65493b8bcec0350243315ba71826a27",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:37.943Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Combat_NearDeath.mp3",
+      "size": 35949,
+      "etag": "28395c3ed70bcf07b4c5ac38a9a5dbff",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:37.983Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Combat_Victory.mp3",
+      "size": 36909,
+      "etag": "861c7de5e304d56e007f3e0644465dc1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:38.338Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Dispatch_Battle.mp3",
+      "size": 30957,
+      "etag": "eb576229000175c550169d1a994951ef",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:38.618Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Dispatch_Work.mp3",
+      "size": 49005,
+      "etag": "d9ec39a24e064ba91085f18c88465fea",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:38.434Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Encounter.mp3",
+      "size": 45741,
+      "etag": "2e7b4cfeec4973a6e83a10d2780ec6a1",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:38.732Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Gift_Interaction.mp3",
+      "size": 112749,
+      "etag": "e7b7ef43a4f52ff7253ee76f17f16bb8",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:39.249Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Gift_Thanks_01.mp3",
+      "size": 29997,
+      "etag": "ea1b6c911df68fffcf64c0ecd54aa9dc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:38.837Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Gift_Thanks_02.mp3",
+      "size": 97197,
+      "etag": "458ba9a5ead54aa0445dd6da01aab2b6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:39.173Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Gift_Thanks_03.mp3",
+      "size": 123501,
+      "etag": "ae2f22e7716dae853b69ca152324576a",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:39.393Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Greet_Day.mp3",
+      "size": 120237,
+      "etag": "9828e0fc523891bc30fe2ab4294aa203",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:39.438Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Greet_Midnight.mp3",
+      "size": 118893,
+      "etag": "91e5783e6e87d35b665cdb0d9d8cd9ef",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:39.527Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Greet_Night.mp3",
+      "size": 88365,
+      "etag": "2f3d199dbea7b72c26c997eddd1c7460",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:39.718Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Profile_Interaction.mp3",
+      "size": 124461,
+      "etag": "42be5cb026b6b0053fc054722ac1f376",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:40.122Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Severin_Ultimate_Cast.mp3",
+      "size": 14061,
+      "etag": "fe08807a1146a1f30e0b3e5241613443",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:40.408Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Affinity_Up_01.mp3",
+      "size": 31149,
+      "etag": "36c7f5d0beed003af9c9911be3047f10",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:40.194Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Affinity_Up_02.mp3",
+      "size": 55917,
+      "etag": "a58176c27f7ac22e1aa2dd3b1f5418cb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:40.213Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Affinity_Up_03.mp3",
+      "size": 55725,
+      "etag": "3fd15c77c9c923bf3bf30bacea1cff81",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:40.287Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Affinity_Up_04.mp3",
+      "size": 90861,
+      "etag": "5ab576a2400f221f6c1cd0260eadedc5",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:40.752Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Affinity_Up_05.mp3",
+      "size": 70893,
+      "etag": "aad321462a881922cada5033b341e83c",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:40.916Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Affinity_Up_06.mp3",
+      "size": 88557,
+      "etag": "da949a2c619e7fb7b97060b69ed8e893",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.042Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Ascend_01.mp3",
+      "size": 26541,
+      "etag": "f62a1d24741dbf5bd992c5228f54febf",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.025Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Ascend_02.mp3",
+      "size": 82029,
+      "etag": "474c10c6b63bd4996469e6309c30daf4",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.096Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Birthday.mp3",
+      "size": 178797,
+      "etag": "ba8c759cfaab51000542d89be88ed1cd",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.204Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Chat_Interaction.mp3",
+      "size": 31149,
+      "etag": "3eebd3283b72638cfdfb61454ef58fe9",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.639Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Combat_NearDeath.mp3",
+      "size": 42285,
+      "etag": "8eee511f99c285397d5eede106da98cb",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.956Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Combat_Victory.mp3",
+      "size": 30957,
+      "etag": "76989b1944f31923662b378450550331",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.873Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Dispatch_Battle.mp3",
+      "size": 43053,
+      "etag": "c54ac170f9d8874755250297b69899ad",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.958Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Dispatch_Work.mp3",
+      "size": 12717,
+      "etag": "2b6c8b768908e49b8ba8933a9d746fbc",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:41.998Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Encounter.mp3",
+      "size": 64365,
+      "etag": "1142fa2acf69f38830f73a54d272b0d6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:42.157Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Gift_Interaction.mp3",
+      "size": 61677,
+      "etag": "77996936fdac22c2415f0c37c4e7dce3",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:42.437Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Gift_Thanks_01.mp3",
+      "size": 27501,
+      "etag": "3f8499e4a94e65b19f9f0168e6a1ce83",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:42.693Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Gift_Thanks_02.mp3",
+      "size": 50157,
+      "etag": "6adb087d483f605c6474e597b067b1f6",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:42.825Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Gift_Thanks_03.mp3",
+      "size": 111981,
+      "etag": "5837b7f553231d7e66491869b5cf0dad",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:43.065Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Greet_Day.mp3",
+      "size": 43629,
+      "etag": "f69ae2611396b6de8ae0bb26a0869598",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:42.867Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Greet_Midnight.mp3",
+      "size": 158061,
+      "etag": "25e7d43be5123c7a795bfea9d67a0f30",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:42.992Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Greet_Night.mp3",
+      "size": 57453,
+      "etag": "1c1ee80c81df768cfa24e2461830a3f7",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:43.607Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Profile_Interaction.mp3",
+      "size": 36141,
+      "etag": "b52e87bd7f44ac87cdbad8190fac4739",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:43.635Z",
+      "format": "audio"
+    },
+    {
+      "key": "voice/Zero_Ultimate_Cast.mp3",
+      "size": 8301,
+      "etag": "d96d27f86056ddd27359bf66f4626814",
+      "contentType": "audio/mpeg",
+      "lastModified": "2026-12-17T10:23:43.743Z",
+      "format": "audio"
     }
   ]
 }

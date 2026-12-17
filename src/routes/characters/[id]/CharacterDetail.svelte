@@ -15,6 +15,8 @@
   import TalentPanel from '#lib/components/TalentPanel.svelte';
   import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
   import { attributeForType } from '#lib/attribute-registry';
+  import { r2Src } from '#lib/assets';
+  import { bgm } from '#lib/bgm.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -63,12 +65,33 @@
   );
   let voices = $derived(
     character.voices
-      .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text, when: voiceTrigger(voice.ID) }))
+      .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text, when: voiceTrigger(voice.ID), audio: r2Src(voice.audioSrc) }))
       .filter((voice: any) => voice.line)
   );
   let outfits = $derived(
     (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text }))
   );
+  // One clip at a time; the background music is lowered while a clip plays.
+  let voiceAudio: HTMLAudioElement | null = null;
+  let playingVoice = $state<number | null>(null);
+  let hasVoiceAudio = $derived(voices.some((voice: any) => voice.audio));
+  function stopVoice() {
+    voiceAudio?.pause();
+    playingVoice = null;
+    bgm.ducked = false;
+  }
+  function toggleVoice(voice: { id: number; audio: string | null }) {
+    if (!voice.audio) return;
+    if (playingVoice === voice.id) return stopVoice();
+    voiceAudio ??= new Audio();
+    voiceAudio.onended = stopVoice;
+    voiceAudio.onerror = stopVoice;
+    voiceAudio.src = voice.audio;
+    playingVoice = voice.id;
+    bgm.ducked = true;
+    voiceAudio.play().catch(stopVoice);
+  }
+  $effect(() => () => stopVoice());
   const VOICE_PREVIEW = 8;
   let showAllVoices = $state(false);
   let visibleVoices = $derived(showAllVoices ? voices : voices.slice(0, VOICE_PREVIEW));
@@ -416,10 +439,25 @@
   {#if voices.length}
   <section id="voices" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.voices')}</h2>
+    {#if hasVoiceAudio}<p class="-mt-1 mb-2 text-2xs text-foam-500">{t(locale, 'characters.voiceAudioNote')}</p>{/if}
     <ul class="grid gap-2 md:grid-cols-2">
       {#each visibleVoices as voice (voice.id)}
         <li class="panel-flat min-w-0 p-3">
-          <p class="text-2xs font-semibold uppercase tracking-wide text-crimson-400">{voice.label}</p>
+          <div class="flex items-center justify-between gap-2">
+            <p class="min-w-0 text-2xs font-semibold uppercase tracking-wide text-crimson-400">{voice.label}</p>
+            {#if voice.audio}
+              <button
+                type="button"
+                class="voice-play"
+                aria-pressed={playingVoice === voice.id}
+                aria-label={`${playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}: ${voice.label}`}
+                title={playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}
+                onclick={() => toggleVoice(voice)}
+              >
+                <Icon name={playingVoice === voice.id ? 'stop' : 'play'} size={12} strokeWidth={2.2} />
+              </button>
+            {/if}
+          </div>
           <p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200">{voice.line}</p>
           {#if voice.when}<p class="mt-1.5 flex gap-1.5 text-2xs leading-5 text-foam-500"><span class="shrink-0 font-semibold text-foam-400">{t(locale, 'characters.voiceWhen')}:</span><span>{voice.when}</span></p>{/if}
         </li>

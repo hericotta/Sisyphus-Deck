@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T10:12:01.755Z",
+  "generatedAt": "2026-12-17T10:23:51.656Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -1117,8 +1117,2194 @@
         "height": 256
       }
     },
-    "voice": {},
-    "bgm": {},
+    "voice": {
+      "andoni_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Affinity_Up_01.mp3",
+        "bytes": 61485
+      },
+      "andoni_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Affinity_Up_02.mp3",
+        "bytes": 67629
+      },
+      "andoni_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Affinity_Up_03.mp3",
+        "bytes": 125613
+      },
+      "andoni_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Affinity_Up_04.mp3",
+        "bytes": 107757
+      },
+      "andoni_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Affinity_Up_05.mp3",
+        "bytes": 130029
+      },
+      "andoni_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Affinity_Up_06.mp3",
+        "bytes": 127149
+      },
+      "andoni_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Ascend_01.mp3",
+        "bytes": 58989
+      },
+      "andoni_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Ascend_02.mp3",
+        "bytes": 54573
+      },
+      "andoni_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Birthday.mp3",
+        "bytes": 200301
+      },
+      "andoni_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Chat_Interaction.mp3",
+        "bytes": 68397
+      },
+      "andoni_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Combat_NearDeath.mp3",
+        "bytes": 45357
+      },
+      "andoni_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Combat_Victory.mp3",
+        "bytes": 22125
+      },
+      "andoni_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Dispatch_Battle.mp3",
+        "bytes": 38061
+      },
+      "andoni_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Dispatch_Work.mp3",
+        "bytes": 23277
+      },
+      "andoni_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Encounter.mp3",
+        "bytes": 121965
+      },
+      "andoni_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Gift_Interaction.mp3",
+        "bytes": 44205
+      },
+      "andoni_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Gift_Thanks_01.mp3",
+        "bytes": 70701
+      },
+      "andoni_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Gift_Thanks_02.mp3",
+        "bytes": 92781
+      },
+      "andoni_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Gift_Thanks_03.mp3",
+        "bytes": 102573
+      },
+      "andoni_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Greet_Day.mp3",
+        "bytes": 96045
+      },
+      "andoni_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Greet_Midnight.mp3",
+        "bytes": 72237
+      },
+      "andoni_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Greet_Night.mp3",
+        "bytes": 97005
+      },
+      "andoni_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Profile_Interaction.mp3",
+        "bytes": 52269
+      },
+      "andoni_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Andoni_Ultimate_Cast.mp3",
+        "bytes": 29805
+      },
+      "axe_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Affinity_Up_01.mp3",
+        "bytes": 115437
+      },
+      "axe_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Affinity_Up_02.mp3",
+        "bytes": 127149
+      },
+      "axe_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Affinity_Up_03.mp3",
+        "bytes": 70893
+      },
+      "axe_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Affinity_Up_04.mp3",
+        "bytes": 81069
+      },
+      "axe_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Affinity_Up_05.mp3",
+        "bytes": 173613
+      },
+      "axe_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Affinity_Up_06.mp3",
+        "bytes": 111789
+      },
+      "axe_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Ascend_01.mp3",
+        "bytes": 11949
+      },
+      "axe_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Ascend_02.mp3",
+        "bytes": 120429
+      },
+      "axe_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Birthday.mp3",
+        "bytes": 130029
+      },
+      "axe_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Chat_Interaction.mp3",
+        "bytes": 48429
+      },
+      "axe_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Combat_NearDeath.mp3",
+        "bytes": 37869
+      },
+      "axe_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Combat_Victory.mp3",
+        "bytes": 59565
+      },
+      "axe_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Dispatch_Battle.mp3",
+        "bytes": 17709
+      },
+      "axe_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Dispatch_Work.mp3",
+        "bytes": 13869
+      },
+      "axe_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Encounter.mp3",
+        "bytes": 20013
+      },
+      "axe_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Gift_Interaction.mp3",
+        "bytes": 41325
+      },
+      "axe_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Gift_Thanks_01.mp3",
+        "bytes": 43437
+      },
+      "axe_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Gift_Thanks_02.mp3",
+        "bytes": 117549
+      },
+      "axe_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Gift_Thanks_03.mp3",
+        "bytes": 98157
+      },
+      "axe_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Greet_Day.mp3",
+        "bytes": 117741
+      },
+      "axe_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Greet_Midnight.mp3",
+        "bytes": 82413
+      },
+      "axe_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Greet_Night.mp3",
+        "bytes": 111405
+      },
+      "axe_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Profile_Interaction.mp3",
+        "bytes": 57837
+      },
+      "axe_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/AXE_Ultimate_Cast.mp3",
+        "bytes": 9645
+      },
+      "coviello_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Affinity_Up_01.mp3",
+        "bytes": 188973
+      },
+      "coviello_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Affinity_Up_02.mp3",
+        "bytes": 197613
+      },
+      "coviello_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Affinity_Up_03.mp3",
+        "bytes": 173229
+      },
+      "coviello_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Affinity_Up_04.mp3",
+        "bytes": 191085
+      },
+      "coviello_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Affinity_Up_05.mp3",
+        "bytes": 176109
+      },
+      "coviello_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Affinity_Up_06.mp3",
+        "bytes": 174765
+      },
+      "coviello_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Ascend_01.mp3",
+        "bytes": 42669
+      },
+      "coviello_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Ascend_02.mp3",
+        "bytes": 64557
+      },
+      "coviello_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Birthday.mp3",
+        "bytes": 245421
+      },
+      "coviello_combat_enter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Combat_Enter.mp3",
+        "bytes": 60333
+      },
+      "coviello_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Combat_NearDeath.mp3",
+        "bytes": 36909
+      },
+      "coviello_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Combat_Victory.mp3",
+        "bytes": 14637
+      },
+      "coviello_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Encounter.mp3",
+        "bytes": 122349
+      },
+      "coviello_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Gift_Thanks_01.mp3",
+        "bytes": 64365
+      },
+      "coviello_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Gift_Thanks_02.mp3",
+        "bytes": 74157
+      },
+      "coviello_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Gift_Thanks_03.mp3",
+        "bytes": 143853
+      },
+      "coviello_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Greet_Day.mp3",
+        "bytes": 128493
+      },
+      "coviello_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Greet_Midnight.mp3",
+        "bytes": 95469
+      },
+      "coviello_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Greet_Night.mp3",
+        "bytes": 124845
+      },
+      "coviello_interaction_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Interaction_01.mp3",
+        "bytes": 127341
+      },
+      "coviello_interaction_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Interaction_02.mp3",
+        "bytes": 118701
+      },
+      "coviello_interaction_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Interaction_03.mp3",
+        "bytes": 91629
+      },
+      "coviello_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Coviello_Ultimate_Cast.mp3",
+        "bytes": 18669
+      },
+      "fang_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Affinity_Up_01.mp3",
+        "bytes": 100461
+      },
+      "fang_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Affinity_Up_02.mp3",
+        "bytes": 160365
+      },
+      "fang_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Affinity_Up_03.mp3",
+        "bytes": 173805
+      },
+      "fang_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Affinity_Up_04.mp3",
+        "bytes": 215085
+      },
+      "fang_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Affinity_Up_05.mp3",
+        "bytes": 95085
+      },
+      "fang_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Affinity_Up_06.mp3",
+        "bytes": 166317
+      },
+      "fang_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Ascend_01.mp3",
+        "bytes": 30957
+      },
+      "fang_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Ascend_02.mp3",
+        "bytes": 40941
+      },
+      "fang_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Birthday.mp3",
+        "bytes": 263277
+      },
+      "fang_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Chat_Interaction.mp3",
+        "bytes": 53037
+      },
+      "fang_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Combat_NearDeath.mp3",
+        "bytes": 29229
+      },
+      "fang_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Combat_Victory.mp3",
+        "bytes": 16941
+      },
+      "fang_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Dispatch_Battle.mp3",
+        "bytes": 19821
+      },
+      "fang_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Dispatch_Work.mp3",
+        "bytes": 11949
+      },
+      "fang_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Encounter.mp3",
+        "bytes": 69357
+      },
+      "fang_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Gift_Interaction.mp3",
+        "bytes": 37101
+      },
+      "fang_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Gift_Thanks_01.mp3",
+        "bytes": 91437
+      },
+      "fang_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Gift_Thanks_02.mp3",
+        "bytes": 74925
+      },
+      "fang_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Gift_Thanks_03.mp3",
+        "bytes": 77229
+      },
+      "fang_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Greet_Day.mp3",
+        "bytes": 145965
+      },
+      "fang_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Greet_Midnight.mp3",
+        "bytes": 49005
+      },
+      "fang_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Greet_Night.mp3",
+        "bytes": 113325
+      },
+      "fang_gumingshi_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_GuMingShi_Encounter.mp3",
+        "bytes": 27309
+      },
+      "fang_gumingshi_interaction_neck": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_GuMingShi_Interaction_Neck.mp3",
+        "bytes": 54381
+      },
+      "fang_gumingshi_interaction_tailbase_alt1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_GuMingShi_Interaction_TailBase_Alt1.mp3",
+        "bytes": 101613
+      },
+      "fang_gumingshi_interaction_tailbase_alt2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_GuMingShi_Interaction_TailBase_Alt2.mp3",
+        "bytes": 97005
+      },
+      "fang_gumingshi_interaction_wrist": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_GuMingShi_Interaction_Wrist.mp3",
+        "bytes": 119661
+      },
+      "fang_gumingshi_talk_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_GuMingShi_Talk_01.mp3",
+        "bytes": 51309
+      },
+      "fang_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Profile_Interaction.mp3",
+        "bytes": 79533
+      },
+      "fang_talk_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Talk_02.mp3",
+        "bytes": 160365
+      },
+      "fang_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Fang_Ultimate_Cast.mp3",
+        "bytes": 12525
+      },
+      "heming_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Affinity_Up_01.mp3",
+        "bytes": 45933
+      },
+      "heming_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Affinity_Up_02.mp3",
+        "bytes": 201837
+      },
+      "heming_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Affinity_Up_03.mp3",
+        "bytes": 103533
+      },
+      "heming_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Affinity_Up_04.mp3",
+        "bytes": 97773
+      },
+      "heming_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Affinity_Up_05.mp3",
+        "bytes": 97197
+      },
+      "heming_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Affinity_Up_06.mp3",
+        "bytes": 228909
+      },
+      "heming_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Ascend_01.mp3",
+        "bytes": 69741
+      },
+      "heming_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Ascend_02.mp3",
+        "bytes": 48237
+      },
+      "heming_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Birthday.mp3",
+        "bytes": 207789
+      },
+      "heming_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Chat_Interaction.mp3",
+        "bytes": 73389
+      },
+      "heming_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Combat_NearDeath.mp3",
+        "bytes": 30765
+      },
+      "heming_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Combat_Victory.mp3",
+        "bytes": 28461
+      },
+      "heming_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Dispatch_Battle.mp3",
+        "bytes": 12717
+      },
+      "heming_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Dispatch_Work.mp3",
+        "bytes": 16557
+      },
+      "heming_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Encounter.mp3",
+        "bytes": 62445
+      },
+      "heming_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Gift_Interaction.mp3",
+        "bytes": 70701
+      },
+      "heming_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Gift_Thanks_01.mp3",
+        "bytes": 43821
+      },
+      "heming_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Gift_Thanks_02.mp3",
+        "bytes": 19629
+      },
+      "heming_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Gift_Thanks_03.mp3",
+        "bytes": 101421
+      },
+      "heming_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Greet_Day.mp3",
+        "bytes": 54189
+      },
+      "heming_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Greet_Midnight.mp3",
+        "bytes": 43245
+      },
+      "heming_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Greet_Night.mp3",
+        "bytes": 114477
+      },
+      "heming_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Profile_Interaction.mp3",
+        "bytes": 42477
+      },
+      "heming_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Heming_Ultimate_Cast.mp3",
+        "bytes": 4653
+      },
+      "igna_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Affinity_Up_01.mp3",
+        "bytes": 65709
+      },
+      "igna_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Affinity_Up_02.mp3",
+        "bytes": 143085
+      },
+      "igna_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Affinity_Up_03.mp3",
+        "bytes": 143277
+      },
+      "igna_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Affinity_Up_04.mp3",
+        "bytes": 128877
+      },
+      "igna_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Affinity_Up_05.mp3",
+        "bytes": 96045
+      },
+      "igna_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Affinity_Up_06.mp3",
+        "bytes": 143661
+      },
+      "igna_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Ascend_01.mp3",
+        "bytes": 93357
+      },
+      "igna_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Ascend_02.mp3",
+        "bytes": 80685
+      },
+      "igna_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Birthday.mp3",
+        "bytes": 113709
+      },
+      "igna_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Chat_Interaction.mp3",
+        "bytes": 100461
+      },
+      "igna_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Combat_NearDeath.mp3",
+        "bytes": 17325
+      },
+      "igna_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Combat_Victory.mp3",
+        "bytes": 13293
+      },
+      "igna_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Dispatch_Battle.mp3",
+        "bytes": 12909
+      },
+      "igna_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Dispatch_Work.mp3",
+        "bytes": 19053
+      },
+      "igna_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Encounter.mp3",
+        "bytes": 63021
+      },
+      "igna_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Gift_Interaction.mp3",
+        "bytes": 79149
+      },
+      "igna_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Gift_Thanks_01.mp3",
+        "bytes": 32109
+      },
+      "igna_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Gift_Thanks_02.mp3",
+        "bytes": 83373
+      },
+      "igna_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Gift_Thanks_03.mp3",
+        "bytes": 43629
+      },
+      "igna_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Greet_Day.mp3",
+        "bytes": 83181
+      },
+      "igna_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Greet_Midnight.mp3",
+        "bytes": 157677
+      },
+      "igna_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Greet_Night.mp3",
+        "bytes": 108333
+      },
+      "igna_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Profile_Interaction.mp3",
+        "bytes": 62061
+      },
+      "igna_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Ultimate_Cast.mp3",
+        "bytes": 10797
+      },
+      "igna_ultimate_cast_alt2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Igna_Ultimate_Cast_Alt2.mp3",
+        "bytes": 7533
+      },
+      "joshua_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Affinity_Up_01.mp3",
+        "bytes": 127149
+      },
+      "joshua_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Affinity_Up_02.mp3",
+        "bytes": 169005
+      },
+      "joshua_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Affinity_Up_03.mp3",
+        "bytes": 156141
+      },
+      "joshua_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Affinity_Up_04.mp3",
+        "bytes": 182829
+      },
+      "joshua_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Affinity_Up_05.mp3",
+        "bytes": 120813
+      },
+      "joshua_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Affinity_Up_06.mp3",
+        "bytes": 153837
+      },
+      "joshua_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Ascend_01.mp3",
+        "bytes": 73773
+      },
+      "joshua_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Ascend_02.mp3",
+        "bytes": 24621
+      },
+      "joshua_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Birthday.mp3",
+        "bytes": 125997
+      },
+      "joshua_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Chat_Interaction.mp3",
+        "bytes": 32301
+      },
+      "joshua_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Combat_NearDeath.mp3",
+        "bytes": 28845
+      },
+      "joshua_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Combat_Victory.mp3",
+        "bytes": 24237
+      },
+      "joshua_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Dispatch_Battle.mp3",
+        "bytes": 25197
+      },
+      "joshua_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Dispatch_Work.mp3",
+        "bytes": 34989
+      },
+      "joshua_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Encounter.mp3",
+        "bytes": 102957
+      },
+      "joshua_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Gift_Interaction.mp3",
+        "bytes": 100269
+      },
+      "joshua_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Gift_Thanks_01.mp3",
+        "bytes": 43821
+      },
+      "joshua_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Gift_Thanks_02.mp3",
+        "bytes": 14637
+      },
+      "joshua_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Gift_Thanks_03.mp3",
+        "bytes": 33453
+      },
+      "joshua_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Greet_Day.mp3",
+        "bytes": 101229
+      },
+      "joshua_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Greet_Midnight.mp3",
+        "bytes": 104685
+      },
+      "joshua_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Greet_Night.mp3",
+        "bytes": 140973
+      },
+      "joshua_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Profile_Interaction.mp3",
+        "bytes": 63405
+      },
+      "joshua_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Joshua_Ultimate_Cast.mp3",
+        "bytes": 26733
+      },
+      "kpw_3_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Affinity_Up_01.mp3",
+        "bytes": 87213
+      },
+      "kpw_3_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Affinity_Up_02.mp3",
+        "bytes": 110061
+      },
+      "kpw_3_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Affinity_Up_03.mp3",
+        "bytes": 215085
+      },
+      "kpw_3_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Affinity_Up_04.mp3",
+        "bytes": 60525
+      },
+      "kpw_3_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Affinity_Up_05.mp3",
+        "bytes": 159597
+      },
+      "kpw_3_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Affinity_Up_06.mp3",
+        "bytes": 70317
+      },
+      "kpw_3_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Ascend_01.mp3",
+        "bytes": 31149
+      },
+      "kpw_3_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Ascend_02.mp3",
+        "bytes": 39405
+      },
+      "kpw_3_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Birthday.mp3",
+        "bytes": 108525
+      },
+      "kpw_3_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Chat_Interaction.mp3",
+        "bytes": 124653
+      },
+      "kpw_3_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Combat_NearDeath.mp3",
+        "bytes": 23853
+      },
+      "kpw_3_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Combat_Victory.mp3",
+        "bytes": 22893
+      },
+      "kpw_3_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Dispatch_Battle.mp3",
+        "bytes": 15597
+      },
+      "kpw_3_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Dispatch_Work.mp3",
+        "bytes": 8109
+      },
+      "kpw_3_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Encounter.mp3",
+        "bytes": 53421
+      },
+      "kpw_3_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Gift_Interaction.mp3",
+        "bytes": 32493
+      },
+      "kpw_3_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Gift_Thanks_01.mp3",
+        "bytes": 40941
+      },
+      "kpw_3_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Gift_Thanks_02.mp3",
+        "bytes": 80685
+      },
+      "kpw_3_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Gift_Thanks_03.mp3",
+        "bytes": 101421
+      },
+      "kpw_3_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Greet_Day.mp3",
+        "bytes": 24237
+      },
+      "kpw_3_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Greet_Midnight.mp3",
+        "bytes": 28653
+      },
+      "kpw_3_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Greet_Night.mp3",
+        "bytes": 30573
+      },
+      "kpw_3_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Profile_Interaction.mp3",
+        "bytes": 16173
+      },
+      "kpw_3_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/KPW-3_Ultimate_Cast.mp3",
+        "bytes": 13677
+      },
+      "laimont_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Affinity_Up_01.mp3",
+        "bytes": 160557
+      },
+      "laimont_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Affinity_Up_02.mp3",
+        "bytes": 121581
+      },
+      "laimont_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Affinity_Up_03.mp3",
+        "bytes": 118125
+      },
+      "laimont_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Affinity_Up_04.mp3",
+        "bytes": 50349
+      },
+      "laimont_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Affinity_Up_05.mp3",
+        "bytes": 132717
+      },
+      "laimont_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Affinity_Up_06.mp3",
+        "bytes": 161133
+      },
+      "laimont_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Ascend_01.mp3",
+        "bytes": 74541
+      },
+      "laimont_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Ascend_02.mp3",
+        "bytes": 48621
+      },
+      "laimont_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Birthday.mp3",
+        "bytes": 238701
+      },
+      "laimont_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Chat_Interaction.mp3",
+        "bytes": 50349
+      },
+      "laimont_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Combat_NearDeath.mp3",
+        "bytes": 44781
+      },
+      "laimont_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Combat_Victory.mp3",
+        "bytes": 33837
+      },
+      "laimont_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Dispatch_Battle.mp3",
+        "bytes": 21549
+      },
+      "laimont_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Dispatch_Work.mp3",
+        "bytes": 63789
+      },
+      "laimont_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Encounter.mp3",
+        "bytes": 81069
+      },
+      "laimont_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Gift_Interaction.mp3",
+        "bytes": 54381
+      },
+      "laimont_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Gift_Thanks_01.mp3",
+        "bytes": 34989
+      },
+      "laimont_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Gift_Thanks_02.mp3",
+        "bytes": 47853
+      },
+      "laimont_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Gift_Thanks_03.mp3",
+        "bytes": 134637
+      },
+      "laimont_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Greet_Day.mp3",
+        "bytes": 52653
+      },
+      "laimont_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Greet_Midnight.mp3",
+        "bytes": 84525
+      },
+      "laimont_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Greet_Night.mp3",
+        "bytes": 184365
+      },
+      "laimont_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Profile_Interaction.mp3",
+        "bytes": 111405
+      },
+      "laimont_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Laimont_Ultimate_Cast.mp3",
+        "bytes": 17901
+      },
+      "liufeng_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Affinity_Up_01.mp3",
+        "bytes": 143853
+      },
+      "liufeng_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Affinity_Up_02.mp3",
+        "bytes": 106797
+      },
+      "liufeng_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Affinity_Up_03.mp3",
+        "bytes": 96429
+      },
+      "liufeng_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Affinity_Up_04.mp3",
+        "bytes": 106797
+      },
+      "liufeng_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Affinity_Up_05.mp3",
+        "bytes": 140397
+      },
+      "liufeng_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Affinity_Up_06.mp3",
+        "bytes": 213357
+      },
+      "liufeng_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Ascend_01.mp3",
+        "bytes": 13869
+      },
+      "liufeng_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Ascend_02.mp3",
+        "bytes": 119853
+      },
+      "liufeng_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Birthday.mp3",
+        "bytes": 175533
+      },
+      "liufeng_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Chat_Interaction.mp3",
+        "bytes": 49773
+      },
+      "liufeng_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Combat_NearDeath.mp3",
+        "bytes": 22317
+      },
+      "liufeng_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Combat_Victory.mp3",
+        "bytes": 7341
+      },
+      "liufeng_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Dispatch_Battle.mp3",
+        "bytes": 7341
+      },
+      "liufeng_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Dispatch_Work.mp3",
+        "bytes": 25389
+      },
+      "liufeng_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Encounter.mp3",
+        "bytes": 37869
+      },
+      "liufeng_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Gift_Interaction.mp3",
+        "bytes": 97197
+      },
+      "liufeng_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Gift_Thanks_01.mp3",
+        "bytes": 82413
+      },
+      "liufeng_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Gift_Thanks_02.mp3",
+        "bytes": 54957
+      },
+      "liufeng_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Gift_Thanks_03.mp3",
+        "bytes": 87213
+      },
+      "liufeng_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Greet_Day.mp3",
+        "bytes": 46509
+      },
+      "liufeng_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Greet_Midnight.mp3",
+        "bytes": 104685
+      },
+      "liufeng_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Greet_Night.mp3",
+        "bytes": 53613
+      },
+      "liufeng_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Profile_Interaction.mp3",
+        "bytes": 90093
+      },
+      "liufeng_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Liufeng_Ultimate_Cast.mp3",
+        "bytes": 8301
+      },
+      "mikololo_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Affinity_Up_01.mp3",
+        "bytes": 70893
+      },
+      "mikololo_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Affinity_Up_02.mp3",
+        "bytes": 127725
+      },
+      "mikololo_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Affinity_Up_03.mp3",
+        "bytes": 269997
+      },
+      "mikololo_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Affinity_Up_04.mp3",
+        "bytes": 210477
+      },
+      "mikololo_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Affinity_Up_05.mp3",
+        "bytes": 174957
+      },
+      "mikololo_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Affinity_Up_06.mp3",
+        "bytes": 184749
+      },
+      "mikololo_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Ascend_01.mp3",
+        "bytes": 54765
+      },
+      "mikololo_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Ascend_02.mp3",
+        "bytes": 75885
+      },
+      "mikololo_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Birthday.mp3",
+        "bytes": 223149
+      },
+      "mikololo_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Chat_Interaction.mp3",
+        "bytes": 86829
+      },
+      "mikololo_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Combat_NearDeath.mp3",
+        "bytes": 25773
+      },
+      "mikololo_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Combat_Victory.mp3",
+        "bytes": 33645
+      },
+      "mikololo_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Dispatch_Battle.mp3",
+        "bytes": 33645
+      },
+      "mikololo_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Dispatch_Work.mp3",
+        "bytes": 28845
+      },
+      "mikololo_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Encounter.mp3",
+        "bytes": 72045
+      },
+      "mikololo_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Gift_Interaction.mp3",
+        "bytes": 86061
+      },
+      "mikololo_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Gift_Thanks_01.mp3",
+        "bytes": 36717
+      },
+      "mikololo_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Gift_Thanks_02.mp3",
+        "bytes": 73197
+      },
+      "mikololo_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Gift_Thanks_03.mp3",
+        "bytes": 83181
+      },
+      "mikololo_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Greet_Day.mp3",
+        "bytes": 107565
+      },
+      "mikololo_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Greet_Midnight.mp3",
+        "bytes": 87213
+      },
+      "mikololo_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Greet_Night.mp3",
+        "bytes": 150957
+      },
+      "mikololo_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Profile_Interaction.mp3",
+        "bytes": 114477
+      },
+      "mikololo_shop_interaction_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Interaction_01.mp3",
+        "bytes": 25005
+      },
+      "mikololo_shop_interaction_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Interaction_02.mp3",
+        "bytes": 68205
+      },
+      "mikololo_shop_interaction_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Interaction_03.mp3",
+        "bytes": 121965
+      },
+      "mikololo_shop_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Thanks_01.mp3",
+        "bytes": 20781
+      },
+      "mikololo_shop_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Thanks_02.mp3",
+        "bytes": 26157
+      },
+      "mikololo_shop_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Thanks_03.mp3",
+        "bytes": 28269
+      },
+      "mikololo_shop_welcome_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Welcome_01.mp3",
+        "bytes": 42669
+      },
+      "mikololo_shop_welcome_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Welcome_02.mp3",
+        "bytes": 29421
+      },
+      "mikololo_shop_welcome_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Shop_Welcome_03.mp3",
+        "bytes": 63213
+      },
+      "mikololo_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Ultimate_Cast.mp3",
+        "bytes": 23661
+      },
+      "mikololo_ultimate_cast_alt1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Mikololo_Ultimate_Cast_Alt1.mp3",
+        "bytes": 22317
+      },
+      "oday_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Affinity_Up_01.mp3",
+        "bytes": 115437
+      },
+      "oday_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Affinity_Up_02.mp3",
+        "bytes": 94317
+      },
+      "oday_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Affinity_Up_03.mp3",
+        "bytes": 164973
+      },
+      "oday_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Affinity_Up_04.mp3",
+        "bytes": 111981
+      },
+      "oday_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Affinity_Up_05.mp3",
+        "bytes": 98541
+      },
+      "oday_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Affinity_Up_06.mp3",
+        "bytes": 132333
+      },
+      "oday_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Ascend_01.mp3",
+        "bytes": 20973
+      },
+      "oday_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Ascend_02.mp3",
+        "bytes": 40365
+      },
+      "oday_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Birthday.mp3",
+        "bytes": 147501
+      },
+      "oday_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Chat_Interaction.mp3",
+        "bytes": 102573
+      },
+      "oday_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Combat_NearDeath.mp3",
+        "bytes": 25965
+      },
+      "oday_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Combat_Victory.mp3",
+        "bytes": 26733
+      },
+      "oday_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Dispatch_Battle.mp3",
+        "bytes": 8301
+      },
+      "oday_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Dispatch_Work.mp3",
+        "bytes": 42861
+      },
+      "oday_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Encounter.mp3",
+        "bytes": 25197
+      },
+      "oday_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Gift_Interaction.mp3",
+        "bytes": 81453
+      },
+      "oday_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Gift_Thanks_01.mp3",
+        "bytes": 43821
+      },
+      "oday_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Gift_Thanks_02.mp3",
+        "bytes": 62637
+      },
+      "oday_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Gift_Thanks_03.mp3",
+        "bytes": 66477
+      },
+      "oday_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Greet_Day.mp3",
+        "bytes": 19245
+      },
+      "oday_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Greet_Midnight.mp3",
+        "bytes": 92205
+      },
+      "oday_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Greet_Night.mp3",
+        "bytes": 35757
+      },
+      "oday_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Profile_Interaction.mp3",
+        "bytes": 55341
+      },
+      "oday_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Oday_Ultimate_Cast.mp3",
+        "bytes": 11565
+      },
+      "opray_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Affinity_Up_01.mp3",
+        "bytes": 75309
+      },
+      "opray_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Affinity_Up_02.mp3",
+        "bytes": 75309
+      },
+      "opray_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Affinity_Up_03.mp3",
+        "bytes": 152877
+      },
+      "opray_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Affinity_Up_04.mp3",
+        "bytes": 155373
+      },
+      "opray_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Affinity_Up_05.mp3",
+        "bytes": 113325
+      },
+      "opray_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Affinity_Up_06.mp3",
+        "bytes": 101997
+      },
+      "opray_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Ascend_01.mp3",
+        "bytes": 22701
+      },
+      "opray_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Ascend_02.mp3",
+        "bytes": 34605
+      },
+      "opray_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Birthday.mp3",
+        "bytes": 168621
+      },
+      "opray_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Chat_Interaction.mp3",
+        "bytes": 66669
+      },
+      "opray_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Combat_NearDeath.mp3",
+        "bytes": 17325
+      },
+      "opray_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Combat_Victory.mp3",
+        "bytes": 31917
+      },
+      "opray_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Dispatch_Battle.mp3",
+        "bytes": 31149
+      },
+      "opray_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Dispatch_Work.mp3",
+        "bytes": 35565
+      },
+      "opray_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Encounter.mp3",
+        "bytes": 15597
+      },
+      "opray_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Gift_Interaction.mp3",
+        "bytes": 57645
+      },
+      "opray_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Gift_Thanks_01.mp3",
+        "bytes": 40941
+      },
+      "opray_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Gift_Thanks_02.mp3",
+        "bytes": 31341
+      },
+      "opray_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Gift_Thanks_03.mp3",
+        "bytes": 26925
+      },
+      "opray_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Greet_Day.mp3",
+        "bytes": 18861
+      },
+      "opray_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Greet_Midnight.mp3",
+        "bytes": 67245
+      },
+      "opray_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Greet_Night.mp3",
+        "bytes": 22701
+      },
+      "opray_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Profile_Interaction.mp3",
+        "bytes": 79149
+      },
+      "opray_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Opray_Ultimate_Cast.mp3",
+        "bytes": 6573
+      },
+      "piece_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Affinity_Up_01.mp3",
+        "bytes": 285932
+      },
+      "piece_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Affinity_Up_02.mp3",
+        "bytes": 149804
+      },
+      "piece_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Affinity_Up_03.mp3",
+        "bytes": 15020
+      },
+      "piece_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Affinity_Up_04.mp3",
+        "bytes": 49580
+      },
+      "piece_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Affinity_Up_05.mp3",
+        "bytes": 20972
+      },
+      "piece_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Affinity_Up_06.mp3",
+        "bytes": 58220
+      },
+      "piece_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Ascend_01.mp3",
+        "bytes": 5805
+      },
+      "piece_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Ascend_02.mp3",
+        "bytes": 5805
+      },
+      "piece_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Birthday.mp3",
+        "bytes": 5805
+      },
+      "piece_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Chat_Interaction.mp3",
+        "bytes": 8877
+      },
+      "piece_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Combat_NearDeath.mp3",
+        "bytes": 8109
+      },
+      "piece_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Combat_Victory.mp3",
+        "bytes": 5613
+      },
+      "piece_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Dispatch_Battle.mp3",
+        "bytes": 3501
+      },
+      "piece_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Dispatch_Work.mp3",
+        "bytes": 7725
+      },
+      "piece_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Encounter.mp3",
+        "bytes": 5613
+      },
+      "piece_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Gift_Interaction.mp3",
+        "bytes": 6573
+      },
+      "piece_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Gift_Thanks_01.mp3",
+        "bytes": 8109
+      },
+      "piece_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Gift_Thanks_02.mp3",
+        "bytes": 8109
+      },
+      "piece_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Gift_Thanks_03.mp3",
+        "bytes": 8109
+      },
+      "piece_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Greet_Day.mp3",
+        "bytes": 7725
+      },
+      "piece_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Greet_Midnight.mp3",
+        "bytes": 8109
+      },
+      "piece_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Greet_Night.mp3",
+        "bytes": 6573
+      },
+      "piece_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Profile_Interaction.mp3",
+        "bytes": 8877
+      },
+      "piece_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Piece_Ultimate_Cast.mp3",
+        "bytes": 6189
+      },
+      "ricochet_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Affinity_Up_01.mp3",
+        "bytes": 44973
+      },
+      "ricochet_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Affinity_Up_02.mp3",
+        "bytes": 105837
+      },
+      "ricochet_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Affinity_Up_03.mp3",
+        "bytes": 140205
+      },
+      "ricochet_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Affinity_Up_04.mp3",
+        "bytes": 71661
+      },
+      "ricochet_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Affinity_Up_05.mp3",
+        "bytes": 168045
+      },
+      "ricochet_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Affinity_Up_06.mp3",
+        "bytes": 102957
+      },
+      "ricochet_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Ascend_01.mp3",
+        "bytes": 57837
+      },
+      "ricochet_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Ascend_02.mp3",
+        "bytes": 63789
+      },
+      "ricochet_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Birthday.mp3",
+        "bytes": 82989
+      },
+      "ricochet_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Chat_Interaction.mp3",
+        "bytes": 15981
+      },
+      "ricochet_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Combat_NearDeath.mp3",
+        "bytes": 34029
+      },
+      "ricochet_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Combat_Victory.mp3",
+        "bytes": 29037
+      },
+      "ricochet_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Dispatch_Battle.mp3",
+        "bytes": 43053
+      },
+      "ricochet_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Dispatch_Work.mp3",
+        "bytes": 39405
+      },
+      "ricochet_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Encounter.mp3",
+        "bytes": 84141
+      },
+      "ricochet_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Gift_Interaction.mp3",
+        "bytes": 26925
+      },
+      "ricochet_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Gift_Thanks_01.mp3",
+        "bytes": 29805
+      },
+      "ricochet_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Gift_Thanks_02.mp3",
+        "bytes": 20781
+      },
+      "ricochet_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Gift_Thanks_03.mp3",
+        "bytes": 86253
+      },
+      "ricochet_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Greet_Day.mp3",
+        "bytes": 130413
+      },
+      "ricochet_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Greet_Midnight.mp3",
+        "bytes": 95277
+      },
+      "ricochet_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Greet_Night.mp3",
+        "bytes": 52653
+      },
+      "ricochet_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Profile_Interaction.mp3",
+        "bytes": 71277
+      },
+      "ricochet_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Ricochet_Ultimate_Cast.mp3",
+        "bytes": 22701
+      },
+      "rtw_5_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Affinity_Up_01.mp3",
+        "bytes": 44397
+      },
+      "rtw_5_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Affinity_Up_02.mp3",
+        "bytes": 83373
+      },
+      "rtw_5_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Affinity_Up_03.mp3",
+        "bytes": 109293
+      },
+      "rtw_5_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Affinity_Up_04.mp3",
+        "bytes": 116013
+      },
+      "rtw_5_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Affinity_Up_05.mp3",
+        "bytes": 139437
+      },
+      "rtw_5_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Affinity_Up_06.mp3",
+        "bytes": 245997
+      },
+      "rtw_5_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Ascend_01.mp3",
+        "bytes": 113325
+      },
+      "rtw_5_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Ascend_02.mp3",
+        "bytes": 27117
+      },
+      "rtw_5_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Birthday.mp3",
+        "bytes": 177453
+      },
+      "rtw_5_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Chat_Interaction.mp3",
+        "bytes": 42285
+      },
+      "rtw_5_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Combat_NearDeath.mp3",
+        "bytes": 40941
+      },
+      "rtw_5_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Combat_Victory.mp3",
+        "bytes": 21549
+      },
+      "rtw_5_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Dispatch_Battle.mp3",
+        "bytes": 15981
+      },
+      "rtw_5_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Dispatch_Work.mp3",
+        "bytes": 8877
+      },
+      "rtw_5_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Encounter.mp3",
+        "bytes": 146349
+      },
+      "rtw_5_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Gift_Interaction.mp3",
+        "bytes": 61869
+      },
+      "rtw_5_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Gift_Thanks_01.mp3",
+        "bytes": 91629
+      },
+      "rtw_5_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Gift_Thanks_02.mp3",
+        "bytes": 76845
+      },
+      "rtw_5_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Gift_Thanks_03.mp3",
+        "bytes": 134445
+      },
+      "rtw_5_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Greet_Day.mp3",
+        "bytes": 73389
+      },
+      "rtw_5_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Greet_Midnight.mp3",
+        "bytes": 20973
+      },
+      "rtw_5_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Greet_Night.mp3",
+        "bytes": 73965
+      },
+      "rtw_5_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Profile_Interaction.mp3",
+        "bytes": 3501
+      },
+      "rtw_5_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/RTW-5_Ultimate_Cast.mp3",
+        "bytes": 8109
+      },
+      "rydon_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Affinity_Up_01.mp3",
+        "bytes": 243693
+      },
+      "rydon_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Affinity_Up_02.mp3",
+        "bytes": 140205
+      },
+      "rydon_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Affinity_Up_03.mp3",
+        "bytes": 188781
+      },
+      "rydon_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Affinity_Up_04.mp3",
+        "bytes": 176301
+      },
+      "rydon_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Affinity_Up_05.mp3",
+        "bytes": 152301
+      },
+      "rydon_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Affinity_Up_06.mp3",
+        "bytes": 106605
+      },
+      "rydon_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Ascend_01.mp3",
+        "bytes": 84909
+      },
+      "rydon_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Ascend_02.mp3",
+        "bytes": 65517
+      },
+      "rydon_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Birthday.mp3",
+        "bytes": 91629
+      },
+      "rydon_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Chat_Interaction.mp3",
+        "bytes": 125997
+      },
+      "rydon_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Combat_NearDeath.mp3",
+        "bytes": 17517
+      },
+      "rydon_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Combat_Victory.mp3",
+        "bytes": 20781
+      },
+      "rydon_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Dispatch_Battle.mp3",
+        "bytes": 42669
+      },
+      "rydon_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Dispatch_Work.mp3",
+        "bytes": 33069
+      },
+      "rydon_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Encounter.mp3",
+        "bytes": 117549
+      },
+      "rydon_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Gift_Interaction.mp3",
+        "bytes": 58221
+      },
+      "rydon_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Gift_Thanks_01.mp3",
+        "bytes": 25773
+      },
+      "rydon_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Gift_Thanks_02.mp3",
+        "bytes": 84333
+      },
+      "rydon_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Gift_Thanks_03.mp3",
+        "bytes": 74349
+      },
+      "rydon_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Greet_Day.mp3",
+        "bytes": 52077
+      },
+      "rydon_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Greet_Midnight.mp3",
+        "bytes": 83373
+      },
+      "rydon_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Greet_Night.mp3",
+        "bytes": 83565
+      },
+      "rydon_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Profile_Interaction.mp3",
+        "bytes": 110829
+      },
+      "rydon_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Rydon_Ultimate_Cast.mp3",
+        "bytes": 30381
+      },
+      "sacador_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Affinity_Up_01.mp3",
+        "bytes": 216813
+      },
+      "sacador_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Affinity_Up_02.mp3",
+        "bytes": 191661
+      },
+      "sacador_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Affinity_Up_03.mp3",
+        "bytes": 103341
+      },
+      "sacador_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Affinity_Up_04.mp3",
+        "bytes": 172077
+      },
+      "sacador_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Affinity_Up_05.mp3",
+        "bytes": 232557
+      },
+      "sacador_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Affinity_Up_06.mp3",
+        "bytes": 279597
+      },
+      "sacador_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Ascend_01.mp3",
+        "bytes": 29037
+      },
+      "sacador_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Ascend_02.mp3",
+        "bytes": 48621
+      },
+      "sacador_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Birthday.mp3",
+        "bytes": 314733
+      },
+      "sacador_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Chat_Interaction.mp3",
+        "bytes": 211437
+      },
+      "sacador_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Combat_NearDeath.mp3",
+        "bytes": 41901
+      },
+      "sacador_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Combat_Victory.mp3",
+        "bytes": 55533
+      },
+      "sacador_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Dispatch_Battle.mp3",
+        "bytes": 48621
+      },
+      "sacador_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Dispatch_Work.mp3",
+        "bytes": 50541
+      },
+      "sacador_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Encounter.mp3",
+        "bytes": 53229
+      },
+      "sacador_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Gift_Interaction.mp3",
+        "bytes": 82413
+      },
+      "sacador_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Gift_Thanks_01.mp3",
+        "bytes": 36909
+      },
+      "sacador_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Gift_Thanks_02.mp3",
+        "bytes": 21165
+      },
+      "sacador_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Gift_Thanks_03.mp3",
+        "bytes": 47469
+      },
+      "sacador_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Greet_Day.mp3",
+        "bytes": 134445
+      },
+      "sacador_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Greet_Midnight.mp3",
+        "bytes": 89901
+      },
+      "sacador_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Greet_Night.mp3",
+        "bytes": 84141
+      },
+      "sacador_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Profile_Interaction.mp3",
+        "bytes": 112365
+      },
+      "sacador_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Sacador_Ultimate_Cast.mp3",
+        "bytes": 24045
+      },
+      "scorpion_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Affinity_Up_01.mp3",
+        "bytes": 74733
+      },
+      "scorpion_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Affinity_Up_02.mp3",
+        "bytes": 68973
+      },
+      "scorpion_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Affinity_Up_03.mp3",
+        "bytes": 163053
+      },
+      "scorpion_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Affinity_Up_04.mp3",
+        "bytes": 199149
+      },
+      "scorpion_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Affinity_Up_05.mp3",
+        "bytes": 144045
+      },
+      "scorpion_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Affinity_Up_06.mp3",
+        "bytes": 109293
+      },
+      "scorpion_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Ascend_01.mp3",
+        "bytes": 26541
+      },
+      "scorpion_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Ascend_02.mp3",
+        "bytes": 75885
+      },
+      "scorpion_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Birthday.mp3",
+        "bytes": 165165
+      },
+      "scorpion_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Chat_Interaction.mp3",
+        "bytes": 41517
+      },
+      "scorpion_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Combat_NearDeath.mp3",
+        "bytes": 25197
+      },
+      "scorpion_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Combat_Victory.mp3",
+        "bytes": 14445
+      },
+      "scorpion_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Dispatch_Battle.mp3",
+        "bytes": 30765
+      },
+      "scorpion_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Dispatch_Work.mp3",
+        "bytes": 44781
+      },
+      "scorpion_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Encounter.mp3",
+        "bytes": 79725
+      },
+      "scorpion_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Gift_Interaction.mp3",
+        "bytes": 78573
+      },
+      "scorpion_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Gift_Thanks_01.mp3",
+        "bytes": 100269
+      },
+      "scorpion_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Gift_Thanks_02.mp3",
+        "bytes": 55725
+      },
+      "scorpion_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Gift_Thanks_03.mp3",
+        "bytes": 98733
+      },
+      "scorpion_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Greet_Day.mp3",
+        "bytes": 89517
+      },
+      "scorpion_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Greet_Midnight.mp3",
+        "bytes": 111021
+      },
+      "scorpion_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Greet_Night.mp3",
+        "bytes": 61869
+      },
+      "scorpion_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Profile_Interaction.mp3",
+        "bytes": 56301
+      },
+      "scorpion_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Scorpion_Ultimate_Cast.mp3",
+        "bytes": 18285
+      },
+      "serval_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Affinity_Up_01.mp3",
+        "bytes": 118125
+      },
+      "serval_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Affinity_Up_02.mp3",
+        "bytes": 80685
+      },
+      "serval_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Affinity_Up_03.mp3",
+        "bytes": 70893
+      },
+      "serval_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Affinity_Up_04.mp3",
+        "bytes": 68589
+      },
+      "serval_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Affinity_Up_05.mp3",
+        "bytes": 126381
+      },
+      "serval_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Affinity_Up_06.mp3",
+        "bytes": 124077
+      },
+      "serval_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Ascend_01.mp3",
+        "bytes": 42669
+      },
+      "serval_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Ascend_02.mp3",
+        "bytes": 46893
+      },
+      "serval_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Birthday.mp3",
+        "bytes": 174573
+      },
+      "serval_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Chat_Interaction.mp3",
+        "bytes": 53805
+      },
+      "serval_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Combat_NearDeath.mp3",
+        "bytes": 23469
+      },
+      "serval_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Combat_Victory.mp3",
+        "bytes": 31917
+      },
+      "serval_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Dispatch_Battle.mp3",
+        "bytes": 14253
+      },
+      "serval_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Dispatch_Work.mp3",
+        "bytes": 13293
+      },
+      "serval_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Encounter.mp3",
+        "bytes": 81453
+      },
+      "serval_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Gift_Interaction.mp3",
+        "bytes": 67821
+      },
+      "serval_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Gift_Thanks_01.mp3",
+        "bytes": 30957
+      },
+      "serval_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Gift_Thanks_02.mp3",
+        "bytes": 94893
+      },
+      "serval_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Gift_Thanks_03.mp3",
+        "bytes": 130989
+      },
+      "serval_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Greet_Day.mp3",
+        "bytes": 60525
+      },
+      "serval_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Greet_Midnight.mp3",
+        "bytes": 33069
+      },
+      "serval_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Greet_Night.mp3",
+        "bytes": 43245
+      },
+      "serval_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Profile_Interaction.mp3",
+        "bytes": 45549
+      },
+      "serval_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Serval_Ultimate_Cast.mp3",
+        "bytes": 21357
+      },
+      "severin_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Affinity_Up_01.mp3",
+        "bytes": 289389
+      },
+      "severin_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Affinity_Up_02.mp3",
+        "bytes": 255597
+      },
+      "severin_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Affinity_Up_03.mp3",
+        "bytes": 128877
+      },
+      "severin_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Affinity_Up_04.mp3",
+        "bytes": 96813
+      },
+      "severin_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Affinity_Up_05.mp3",
+        "bytes": 149421
+      },
+      "severin_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Affinity_Up_06.mp3",
+        "bytes": 132909
+      },
+      "severin_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Ascend_01.mp3",
+        "bytes": 66477
+      },
+      "severin_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Ascend_02.mp3",
+        "bytes": 33069
+      },
+      "severin_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Birthday.mp3",
+        "bytes": 180525
+      },
+      "severin_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Chat_Interaction.mp3",
+        "bytes": 92205
+      },
+      "severin_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Combat_NearDeath.mp3",
+        "bytes": 35949
+      },
+      "severin_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Combat_Victory.mp3",
+        "bytes": 36909
+      },
+      "severin_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Dispatch_Battle.mp3",
+        "bytes": 30957
+      },
+      "severin_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Dispatch_Work.mp3",
+        "bytes": 49005
+      },
+      "severin_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Encounter.mp3",
+        "bytes": 45741
+      },
+      "severin_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Gift_Interaction.mp3",
+        "bytes": 112749
+      },
+      "severin_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Gift_Thanks_01.mp3",
+        "bytes": 29997
+      },
+      "severin_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Gift_Thanks_02.mp3",
+        "bytes": 97197
+      },
+      "severin_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Gift_Thanks_03.mp3",
+        "bytes": 123501
+      },
+      "severin_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Greet_Day.mp3",
+        "bytes": 120237
+      },
+      "severin_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Greet_Midnight.mp3",
+        "bytes": 118893
+      },
+      "severin_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Greet_Night.mp3",
+        "bytes": 88365
+      },
+      "severin_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Profile_Interaction.mp3",
+        "bytes": 124461
+      },
+      "severin_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Severin_Ultimate_Cast.mp3",
+        "bytes": 14061
+      },
+      "zero_affinity_up_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Affinity_Up_01.mp3",
+        "bytes": 31149
+      },
+      "zero_affinity_up_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Affinity_Up_02.mp3",
+        "bytes": 55917
+      },
+      "zero_affinity_up_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Affinity_Up_03.mp3",
+        "bytes": 55725
+      },
+      "zero_affinity_up_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Affinity_Up_04.mp3",
+        "bytes": 90861
+      },
+      "zero_affinity_up_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Affinity_Up_05.mp3",
+        "bytes": 70893
+      },
+      "zero_affinity_up_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Affinity_Up_06.mp3",
+        "bytes": 88557
+      },
+      "zero_ascend_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Ascend_01.mp3",
+        "bytes": 26541
+      },
+      "zero_ascend_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Ascend_02.mp3",
+        "bytes": 82029
+      },
+      "zero_birthday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Birthday.mp3",
+        "bytes": 178797
+      },
+      "zero_chat_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Chat_Interaction.mp3",
+        "bytes": 31149
+      },
+      "zero_combat_neardeath": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Combat_NearDeath.mp3",
+        "bytes": 42285
+      },
+      "zero_combat_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Combat_Victory.mp3",
+        "bytes": 30957
+      },
+      "zero_dispatch_battle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Dispatch_Battle.mp3",
+        "bytes": 43053
+      },
+      "zero_dispatch_work": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Dispatch_Work.mp3",
+        "bytes": 12717
+      },
+      "zero_encounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Encounter.mp3",
+        "bytes": 64365
+      },
+      "zero_gift_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Gift_Interaction.mp3",
+        "bytes": 61677
+      },
+      "zero_gift_thanks_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Gift_Thanks_01.mp3",
+        "bytes": 27501
+      },
+      "zero_gift_thanks_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Gift_Thanks_02.mp3",
+        "bytes": 50157
+      },
+      "zero_gift_thanks_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Gift_Thanks_03.mp3",
+        "bytes": 111981
+      },
+      "zero_greet_day": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Greet_Day.mp3",
+        "bytes": 43629
+      },
+      "zero_greet_midnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Greet_Midnight.mp3",
+        "bytes": 158061
+      },
+      "zero_greet_night": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Greet_Night.mp3",
+        "bytes": 57453
+      },
+      "zero_profile_interaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Profile_Interaction.mp3",
+        "bytes": 36141
+      },
+      "zero_ultimate_cast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/voice/Zero_Ultimate_Cast.mp3",
+        "bytes": 8301
+      }
+    },
+    "bgm": {
+      "bgm_character": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Character.mp3",
+        "bytes": 2005293
+      }
+    },
     "scenes": {},
     "cg": {},
     "skins": {},

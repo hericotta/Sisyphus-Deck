@@ -5,6 +5,9 @@
   let { locale = 'en' }: { locale?: string } = $props();
 
   const VOLUME = 0.5;
+  /** Volume while a voice clip plays (bgm.ducked). */
+  const DUCKED = 0.1;
+  const level = () => (bgm.ducked ? DUCKED : VOLUME);
   const FADE_MS = 700;
 
   let audio: HTMLAudioElement | undefined = $state();
@@ -60,7 +63,7 @@
       resumeAt = 0;
       bgm.blocked = false;
       setMediaSession();
-      fade(VOLUME);
+      fade(level());
     } catch (error) {
       if ((error as DOMException)?.name === 'NotAllowedError') {
         bgm.blocked = true;
@@ -111,6 +114,11 @@
       removeGestureListeners?.();
       clearInterval(fadeTimer);
     };
+  });
+
+  $effect(() => {
+    void bgm.ducked;
+    if (audio && bgm.enabled && !audio.paused) fade(level());
   });
 
   $effect(() => {
