@@ -739,7 +739,8 @@ function main() {
     const entries = splashByBase.get(base) ?? [];
     const find = (scope, mode) => entries.find((entry) => entry.scope === scope && entry.mode === mode)?.path ?? null;
     const animatedSrc = find('character', 'dynamic');
-    const staticSrc = find('character', 'static');
+    // No splash yet: the character photo (farewell_photo_{Base}, a scene) stands in.
+    const staticSrc = find('character', 'static') ?? find('character', 'photo');
     // List-card framing of the splash the card would otherwise show (still first).
     const frame = cardFraming[base];
     const cardFrame = frame && (frame.src === staticSrc || (!staticSrc && frame.src === animatedSrc))
@@ -2539,7 +2540,15 @@ function main() {
   const outfits = (tableData.Skin || [])
     .map((row) => ({ id: row.ID, heroId: row.HeroID, name: textOrNull(row.SkinName), description: textOrNull(row.SkinDes) }))
     .filter((row) => row.name);
-  for (const hero of characters) hero.outfits = outfits.filter((outfit) => outfit.heroId === hero.id);
+  // Outfit art on R2 (skins/Skin_List_{Base}_{n}.webp, n = the outfit's number:
+  // 300101 -> 1) and the character's full-body art (tachie/{Base}.webp).
+  for (const hero of characters) {
+    const base = hero.assets?.base;
+    hero.outfits = outfits
+      .filter((outfit) => outfit.heroId === hero.id)
+      .map((outfit) => ({ ...outfit, imageSrc: base ? mediaSrc('skins', `Skin_List_${base}_${outfit.id % 100}`) : null }));
+    if (hero.assets) hero.assets.fullBodySrc = base ? mediaSrc('tachie', base) : null;
+  }
   // ---- Abyss (深渊秘境): Tower + TowerStage + ProgressBox + Buff ----
   // Replace {0} in every language of a localized string.
   function fillLocalized(loc, value) {

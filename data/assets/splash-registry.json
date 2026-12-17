@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T10:23:51.656Z",
+  "generatedAt": "2026-12-17T10:39:21.894Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -279,6 +279,22 @@
       "format": "PNG"
     },
     {
+      "base": "Igna",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 3002,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_Igna.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Igna.webp",
+      "md5": "1f8e7b72abec7fffaf05028c2865d940",
+      "bytes": 95986,
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
       "base": "Joshua",
       "scope": "character",
       "mode": "dynamic",
@@ -324,6 +340,38 @@
       "bytes": 382236,
       "width": 939,
       "height": 1050,
+      "format": "WebP"
+    },
+    {
+      "base": "KPW-3",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 3005,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_KPW-3.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_KPW-3.webp",
+      "md5": "85a1daac6b14f0686cc9e63344dd5ef5",
+      "bytes": 60882,
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "base": "Laimont",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 4005,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_Laimont.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Laimont.webp",
+      "md5": "ed0116560923a32b1f24ab6c20484ea1",
+      "bytes": 95930,
+      "width": 600,
+      "height": 600,
       "format": "WebP"
     },
     {
@@ -373,6 +421,22 @@
       "width": 957,
       "height": 1050,
       "format": "PNG"
+    },
+    {
+      "base": "Mikololo",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 5011,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_Mikololo.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Mikololo.webp",
+      "md5": "3c111aee669c805cdaed84b0e81dfcbc",
+      "bytes": 76652,
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
     },
     {
       "base": "Oday",
@@ -487,6 +551,22 @@
       "format": "PNG"
     },
     {
+      "base": "Piece",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 3003,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_Piece.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Piece.webp",
+      "md5": "da11178081eae9c1dee5d69b7f9c6719",
+      "bytes": 58422,
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
       "base": "Ricochet",
       "scope": "character",
       "mode": "dynamic",
@@ -549,6 +629,38 @@
       "width": 978,
       "height": 1050,
       "format": "PNG"
+    },
+    {
+      "base": "RTW-5",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 3004,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_RTW-5.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_RTW-5.webp",
+      "md5": "18946414aea1302c88e6e517fa9f39c0",
+      "bytes": 60096,
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "base": "Rydon",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 3001,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_Rydon.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Rydon.webp",
+      "md5": "eae74715e818e7d26e043c8f450a74c1",
+      "bytes": 116498,
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
     },
     {
       "base": "Sacador",
@@ -837,6 +949,22 @@
       "width": 624,
       "height": 324,
       "format": "PNG"
+    },
+    {
+      "base": "Zero",
+      "scope": "character",
+      "mode": "photo",
+      "entityType": "character",
+      "entityId": 5001,
+      "assetRole": "character-photo-splash",
+      "source": "r2",
+      "objectKey": "photos/farewell_photo_Zero.webp",
+      "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Zero.webp",
+      "md5": "32f1e8cd34f9ebc2fefd5bb573c0db2a",
+      "bytes": 71354,
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
     }
   ],
   "unmapped": [

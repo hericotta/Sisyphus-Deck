@@ -157,6 +157,7 @@ const zh: typeof vi = {
   "life.gold": "金币",
   "common.rewards": "奖励",
   "characters.outfits": "服装",
+  "characters.fullBody": "立绘",
   "characters.favorCg": "好感CG",
   "characters.favorCgNote": "{name}的好感度奖励，可设为主界面看板背景。",
   "characters.favorCgOpen": "全屏查看",

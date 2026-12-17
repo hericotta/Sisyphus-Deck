@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-17T10:23:51.656Z",
+  "listedAt": "2026-12-17T10:39:21.894Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "objects": [
@@ -2979,6 +2979,636 @@
       "lastModified": "2026-12-17T10:09:19.291Z",
       "width": 58,
       "height": 58,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_Igna.webp",
+      "size": 95986,
+      "etag": "1f8e7b72abec7fffaf05028c2865d940",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:53.112Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_KPW-3.webp",
+      "size": 60882,
+      "etag": "85a1daac6b14f0686cc9e63344dd5ef5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:53.286Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_Laimont.webp",
+      "size": 95930,
+      "etag": "ed0116560923a32b1f24ab6c20484ea1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:53.371Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_Mikololo.webp",
+      "size": 76652,
+      "etag": "3c111aee669c805cdaed84b0e81dfcbc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:53.325Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_Piece.webp",
+      "size": 58422,
+      "etag": "da11178081eae9c1dee5d69b7f9c6719",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:53.277Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_RTW-5.webp",
+      "size": 60096,
+      "etag": "18946414aea1302c88e6e517fa9f39c0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:54.085Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_Rydon.webp",
+      "size": 116498,
+      "etag": "eae74715e818e7d26e043c8f450a74c1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:54.543Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "photos/farewell_photo_Zero.webp",
+      "size": 71354,
+      "etag": "32f1e8cd34f9ebc2fefd5bb573c0db2a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:33:54.664Z",
+      "width": 600,
+      "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_AXESub1_1.webp",
+      "size": 28436,
+      "etag": "6588e3dec2ded951c3ba20709aa0acaa",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:27.209Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_AXE_1.webp",
+      "size": 29778,
+      "etag": "16f95f56ec927c11d6bd4e0295038f3d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:27.966Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_AndoniSub1_1.webp",
+      "size": 18418,
+      "etag": "3228204d6a681d871f2858bb4ce55cb0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:27.353Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Andoni_1.webp",
+      "size": 19380,
+      "etag": "eb61bf7c40dc4e71867643ca8b22054b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:27.512Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Coviello_1.webp",
+      "size": 24770,
+      "etag": "89229433f76cb13446e7f9ff039e3cfc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:27.330Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_FangSub1_1.webp",
+      "size": 21788,
+      "etag": "56ab855d9ab3de7ba45a079ab4af2302",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:27.438Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Fang_1.webp",
+      "size": 20790,
+      "etag": "9b3d8c0e3cacb897838a39a31d205865",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:28.325Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_HemingSub1_1.webp",
+      "size": 24152,
+      "etag": "43ad17f7f529fa86f02210c4e0ef311e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:28.203Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Heming_1.webp",
+      "size": 25598,
+      "etag": "8c5eb84b7a119b36391dcd1d4b168e27",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:28.166Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_IgnaSub1_1.webp",
+      "size": 22470,
+      "etag": "345c5fb4e05172d88c845a6c6af229df",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:28.792Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Igna_1.webp",
+      "size": 21744,
+      "etag": "7a7a163c6a6cbef38838a09f48e32612",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:28.326Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_JoshuaSub1_1.webp",
+      "size": 20354,
+      "etag": "e60dedf713cfa56192f6c6715619820d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:28.859Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Joshua_1.webp",
+      "size": 21658,
+      "etag": "31de7171fc08f823d0fca8c9d6ad3e20",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:28.959Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_KPW-3_1.webp",
+      "size": 15776,
+      "etag": "d8ace97ca80197c6084a9842c2d83840",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:29.018Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_LaimontSub1_1.webp",
+      "size": 22004,
+      "etag": "c2effd6220b6f98d2a345870312240f1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:29.198Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Laimont_1.webp",
+      "size": 25884,
+      "etag": "1c1bf59a163361273385c81580507a15",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:29.564Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_LiufengSub1_1.webp",
+      "size": 22628,
+      "etag": "2232f1a2dc8d2b86b5d14e5a60c74ff9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:30.011Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Liufeng_1.webp",
+      "size": 23138,
+      "etag": "98829e4f5b343862b9058659df68c3cf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:29.831Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Mikololo_1.webp",
+      "size": 21318,
+      "etag": "0961b2f6dfa40cd8a79b3a12830e058d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:29.736Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_OdaySub1_1.webp",
+      "size": 26996,
+      "etag": "70ae7f08cacff56aee5f1caa3781c178",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:29.854Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Oday_1.webp",
+      "size": 21644,
+      "etag": "8ec8f169c0066f87d3ab681632c2de33",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:30.093Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_OpraySub1_1.webp",
+      "size": 23190,
+      "etag": "a11c3d1233ab1898e8b58ac173f75782",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:30.455Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Opray_1.webp",
+      "size": 25248,
+      "etag": "212ab917893d4c953dbc96f3a42acece",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:30.556Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_PieceSub1_1.webp",
+      "size": 21128,
+      "etag": "83b0c102e65142a1054839dbab7428a4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:30.646Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Piece_1.webp",
+      "size": 21094,
+      "etag": "e8dfd8e2c8b19f084d58682f7c32ef61",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:30.698Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_RTW-5_1.webp",
+      "size": 13866,
+      "etag": "b2d24e339d483d9a9390d3017a99c223",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:31.025Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Ricochet_1.webp",
+      "size": 26474,
+      "etag": "dfb5ed17c1f99fbd9e90a2ef5aa74e87",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:30.823Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_RydonSub1_1.webp",
+      "size": 25542,
+      "etag": "2afb764ea3c81abe42a94efa99659c0e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:31.787Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Rydon_1.webp",
+      "size": 20422,
+      "etag": "c1a0936cb1b5642db1f60fddaccacf90",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:31.453Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_SacadorSub1_1.webp",
+      "size": 25898,
+      "etag": "54131eaa2f271c907d4193fb56be4fd2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:31.618Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Sacador_1.webp",
+      "size": 33430,
+      "etag": "5842012a5b62e747f26207538a18841c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:31.824Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_ScorpionSub1_1.webp",
+      "size": 24854,
+      "etag": "b5e6bfad45a273294a5b96d49daead70",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:31.670Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Scorpion_1.webp",
+      "size": 22174,
+      "etag": "2cfb6393904d77acd14633db3bfcbbae",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:32.125Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_ServalSub1_1.webp",
+      "size": 26074,
+      "etag": "dd72358010e0cd629b70919f5ef8bd13",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:32.362Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Serval_1.webp",
+      "size": 25334,
+      "etag": "02bea6f98e532dbbf4c2d0cf826144ed",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:32.369Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_SeverinSub1_1.webp",
+      "size": 21142,
+      "etag": "f88356ff4e5c9980828ee8315d14fa4b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:32.537Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Severin_1.webp",
+      "size": 27540,
+      "etag": "64344c21fbb2d5f5108ba28ba76e19fb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:32.602Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_ZeroSub1_1.webp",
+      "size": 27352,
+      "etag": "c579c4f33b56c8b269d8cc535f5b6164",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:32.795Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_List_Zero_1.webp",
+      "size": 21460,
+      "etag": "34f3d686ec2427fc8019fbf38a61e22e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:32.920Z",
+      "width": 243,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/AXE.webp",
+      "size": 27386,
+      "etag": "5516a950f4eff04a88d78a5f29c7032e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:34.230Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Fang.webp",
+      "size": 38614,
+      "etag": "eb916fcb10775ca5a6b84f155202bc06",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:34.342Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Heming.webp",
+      "size": 27942,
+      "etag": "05645a00146b261c99c2a76c6ab6a372",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:34.333Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/KPW-3.webp",
+      "size": 8918,
+      "etag": "349a6ab3aea717b48e678870b0c59c8e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:34.291Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Laimont.webp",
+      "size": 16042,
+      "etag": "c003c00469affc1d62a8cbed9cd5d34a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:34.569Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Liufeng.webp",
+      "size": 27934,
+      "etag": "a5bfcfc9f7575fecebd2488b28b40fcb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:34.226Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Mikololo.webp",
+      "size": 11264,
+      "etag": "af07ea7ce4b74ad2bb17a8243e7b7dff",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:35.080Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Opray.webp",
+      "size": 252490,
+      "etag": "c787bfd4dd89d876696a8c04862eba44",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:35.290Z",
+      "width": 896,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Piece.webp",
+      "size": 8658,
+      "etag": "5b6922bdb0ec902146ccdc9dae996629",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:35.266Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/RTW-5.webp",
+      "size": 8656,
+      "etag": "dc9ee09c8f4ed3c1f7b95ce9a252d92d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:35.192Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Ricochet.webp",
+      "size": 45866,
+      "etag": "a5ee8c595e86cc8b592e50f894ac0c38",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:35.461Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Rydon.webp",
+      "size": 14214,
+      "etag": "d600010c36ee8469d3b0e8cd82138acb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:35.349Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Scorpion.webp",
+      "size": 33962,
+      "etag": "f4f3d1f5fa9148fefe4af2d69051258f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:36.505Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Serval.webp",
+      "size": 22900,
+      "etag": "50feb9cf590024a41e76a0f09efb57d3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:36.019Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Severin.webp",
+      "size": 34504,
+      "etag": "f6df0a47a6b292329226d055b94e3db4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:36.065Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "tachie/Zero.webp",
+      "size": 16884,
+      "etag": "5756de48d94fe8b6e73b8f8f125b5dde",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:38:36.268Z",
+      "width": 512,
+      "height": 512,
       "format": "WebP"
     },
     {
