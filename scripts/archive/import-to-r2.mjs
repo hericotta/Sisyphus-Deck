@@ -64,6 +64,12 @@ const TYPES = {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Child-process errors can embed the curl command line, including the bearer
+// token: always redact before storing or printing.
+const redact = (value) => String(value ?? '')
+  .replace(/cfut_[A-Za-z0-9]+/g, '[REDACTED]')
+  .replace(/Bearer\s+[^\s'"]+/g, 'Bearer [REDACTED]');
+
 function readJson(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -207,8 +213,8 @@ async function main() {
         manifest.files[url] = { key: targetKey(url), status: 'staged', stagedAt: new Date().toISOString(), ...result };
         done += 1;
       } catch (error) {
-        manifest.files[url] = { key: targetKey(url), status: 'failed', error: String(error.message || error).slice(0, 300) };
-        console.error(`FAIL ${url}: ${String(error.message || error).slice(0, 150)}`);
+        manifest.files[url] = { key: targetKey(url), status: 'failed', error: redact(error.message || error).slice(0, 300) };
+        console.error(`FAIL ${url}: ${redact(error.message || error).slice(0, 150)}`);
       }
       if ((done + skipped) % 25 === 0) {
         fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
@@ -249,7 +255,7 @@ async function main() {
         done += 1;
       } catch (error) {
         record.status = 'upload-failed';
-        record.error = String(error.message || error).slice(0, 300);
+        record.error = redact(error.message || error).slice(0, 300);
         console.error(`FAIL ${record.key}: ${record.error.slice(0, 150)}`);
       }
       if (done % 10 === 0 && done) {
