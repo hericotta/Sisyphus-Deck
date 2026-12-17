@@ -58,7 +58,9 @@ Bucket `zeroera-assets` via public `https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc
 | --- | --- |
 | `3c3e482` | Regenerated stale localization intelligence artifacts after the language-registry revert (`3b07af8`): `coverage.json`, `translation-memory/index.json`, `generatedAt`-only in 4 files. Both intelligence `--check` scripts pass |
 | `15de128` | Fixed stale QA production probe: `/database` → `/tidemarks`, removed dead `/api/raw` probe (`qa/src/production/probe.mjs`, `qa/run-qa.mjs`). Production probe verified 10/10 PASS |
-| (docs commit) | `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/ASSET_R2_PIPELINE.md` (rewritten), `docs/DEVELOPMENT_STATUS.md`, `docs/AGENT_HANDOFF.md`, root `AGENTS.md` |
+| `0835812` | Onboarding docs: `PROJECT_CONTEXT`, `ARCHITECTURE`, `DATA_DICTIONARY`, `ASSET_R2_PIPELINE` (rewritten), `DEVELOPMENT_STATUS`, `AGENT_HANDOFF`, root `AGENTS.md`, README banner |
+| `e9eb265` | `docs/CLAUDE_WORK_REVIEW.md` + AGENTS/handoff sections adopting the seven localization skills |
+| (domain update commit) | Set current product domain `https://sisyphus-zeroera-5986.vercel.app` in QA workflow, deployment doc, context, status and handoff; legacy Vercel URL documented as stale (not product) |
 
 Base: `origin/main` `51f5201`. Push/deploy requires owner approval.
 
@@ -81,17 +83,19 @@ Base: `origin/main` `51f5201`. Push/deploy requires owner approval.
   (18/18). Intelligence drift tests pass.
 - **NOT TESTED**: Rust tool checks locally (CI passes).
 
-### Key finding: public Vercel production is STALE
+### Production domain (updated 2026-12-17)
 
-`https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` serves a pre-Dec-15 build:
-404 on `/guide`, `/compare`, `/planner`; old title `Tra cứu Scarlet Tide · ZeroERA
-Database`; `lang="vi"`; no `skins/`, `tachie/`, `voice/`, `photos/` URLs; entry
-`start.IXgmNm5w.js` vs local `start.fZtrBAfm.js`. Git alias
-`sisyphus-deck-git-main-nguyenducanh7208-5986.vercel.app` is also stale. Yet GitHub
-status for `51f5201` says Vercel `success`. `sisyphus.vercel.app` is a different
-project. **Needs owner action in the Vercel dashboard** (promote/redeploy/check
-project linkage). Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318)
-is current.
+The current product domain is **`https://sisyphus-zeroera-5986.vercel.app`** (confirmed
+by the owner). Verified from this host: `/guide`, `/compare`, `/planner`, `/tidemarks`,
+`/characters`, `/characters/5006` all 200; title `Sisyphus · ZeroERA Database`;
+`lang="en"`; entry `start.fZtrBAfm.js` (matches local `51f5201` build); character page
+has `skins/`, `tachie/`, `voice/`; QA production probe **10/10 PASS**.
+
+The old URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` (and git-main alias)
+is a legacy project serving a pre-Dec-15 build (`/guide` 404, old title, `lang="vi"`,
+entry `start.IXgmNm5w.js`). It is not the product domain; optional cleanup is to redirect
+or retire it in the Vercel dashboard. `sisyphus.vercel.app` is a different project.
+Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `51f5201`.
 
 ## 5b. Claude-era work and localization skills (see `docs/CLAUDE_WORK_REVIEW.md`)
 
@@ -112,9 +116,12 @@ is current.
 
 ## 6. Open items & owner decisions needed
 
-1. **Approve pushing** `docs/onboarding-20261217` (3 commits) and opening a PR.
-2. **Vercel**: confirm which project/alias should serve production and redeploy
-   from `main`; decide Vercel vs Railway vs Netlify as source of truth.
+1. **Approve pushing** `docs/onboarding-20261217` (the commits listed in §4) and
+   opening a PR.
+2. **Vercel (resolved)**: current product domain is
+   `https://sisyphus-zeroera-5986.vercel.app` (owner-confirmed, verified current).
+   Optional cleanup: redirect/retire legacy `sisyphus-deck-…` URL; Vercel remains the
+   documented production host.
 3. **QA functional suite refresh**: update stale selectors/flows
    (`qa/src/functional/{search,navigation,api,lists,details}.mjs`,
    `qa/src/discovery/ui-discovery.mjs`) to the Ship's Bridge UI; re-run against

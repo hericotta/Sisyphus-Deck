@@ -16,10 +16,10 @@
 | Intelligence `--check` after `3c3e482` | **PASS** | `build-intelligence.mjs --check` and `build-multilingual-intelligence.mjs --check` exit 0 |
 | `npm test` after fixes | **PASS (1 transient flake, re-run PASS)** | 163 tests: 162 pass, 1 fail — `tests/crowdin-autonomous-pipeline.test.mjs:388` `crowdin agent: fetch failed` (network/latency flake under load). Re-ran the file in isolation → 18/18 PASS. All intelligence drift tests pass after `3c3e482` |
 | `npm run check` (svelte-check) | **BLOCKED** | 60 errors `Cannot find module './$types'` caused by symlinked `node_modules` in this worktree + tsconfig extends `$app/tsconfig`; CI type check passes on GitHub. Needs a real local install to confirm |
-| QA production probe (`--suite=production --target=production`) | **PASS** | 10/10 PASS vs `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` after `15de128` |
+| QA production probe (`--suite=production --target=production`) | **PASS** | 10/10 PASS vs current product domain `https://sisyphus-zeroera-5986.vercel.app` (re-verified 2026-12-17; same result previously vs the legacy Vercel URL after `15de128`) |
 | QA local suite (`--suite=all --no-production` vs `http://127.0.0.1:3001`) | **FAIL (stale suite)** | Killed by the outer `timeout 900` (exit 124) mid-suite at CHAR-004: 6 PASS, 15 FAIL before cut-off; many functional tests target an older UI — details in §4 |
 | Rust tool checks (`tools/zeroera`) | **NOT TESTED** locally | CI "Rust checks" PASS on GitHub |
-| Production pages/HTML probe (public URL) | **FAIL (stale deploy)** | Public Vercel URL serves an older build — see §3 |
+| Production pages/HTML probe (current product domain) | **PASS** | `https://sisyphus-zeroera-5986.vercel.app`: `/guide` `/compare` `/planner` `/tidemarks` `/characters` `/characters/5006` all 200, `/api/locale/vi` 303; title `Sisyphus · ZeroERA Database`, `lang="en"`, entry `start.fZtrBAfm.js`; `skins/`, `tachie/`, `voice/` on `/characters/5006` — matches local `51f5201` build |
 | Local Termux production server (`127.0.0.1:3001`) | **PASS** | serves `51f5201`: title `Sisyphus · ZeroERA Database`, `lang="en"`, `/planner` `/guide` `/compare` 200, character page has `skins/`, `tachie/`, `voice/` URLs |
 
 ## 2. Fixes made during onboarding (local branch `docs/onboarding-20261217`, NOT pushed)
@@ -36,20 +36,25 @@ multilingual back to en+vi) left generated intelligence artifacts stale. `ci.yml
 Root cause of `15de128`: production probe still probed `/database` and `/api/raw`,
 routes removed from the site; failure `BUG-0001 P1 /database 404`.
 
-## 3. Deployment state (key finding: production is stale)
+## 3. Deployment state
 
-- **Public Vercel production** `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app`
-  serves a build older than 2026-12-15 15:34 UTC:
-  - `/guide`, `/compare`, `/planner` return 404 (local: 200);
-  - HTML `<title>Tra cứu Scarlet Tide · ZeroERA Database</title>` (pre-rename,
-    before `4c2821d` on Dec 16 10:29Z), `lang="vi"`;
-  - `/characters/5006` has no `skins/`, `tachie/`, `voice/`, `photos/` URLs;
-  - JS entry hash `start.IXgmNm5w.js` vs local `start.fZtrBAfm.js`.
-- `sisyphus-deck-git-main-nguyenducanh7208-5986.vercel.app` serves the same stale build.
-- GitHub status for `51f5201` reports Vercel `success` (10:44:23Z, target
-  `https://vercel.com/nguyenducanh7208-5986/sisyphus/FvCJK4pqyr61GKrHcfuesSUUwjCH`),
-  so the dashboard build status and the public alias disagree.
+- **Current product domain (owner-confirmed 2026-12-17)**:
+  `https://sisyphus-zeroera-5986.vercel.app` — serves the current `51f5201` build.
+  Verified from this host: HTTP 200 on `/`, `/guide`, `/compare`, `/planner`,
+  `/tidemarks`, `/characters`, `/characters/5006` (`/api/locale/vi` → 303); HTML title
+  `Sisyphus · ZeroERA Database`, `lang="en"`, JS entry `start.fZtrBAfm.js` (same as
+  local build); `/characters/5006` references `skins/Skin_List`, `tachie/`, `voice/`;
+  QA production probe 10/10 PASS (SCOPED).
+- **Legacy Vercel URL (not the product domain)**:
+  `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` and its
+  `sisyphus-deck-git-main-nguyenducanh7208-5986.vercel.app` alias still serve a
+  pre-Dec-15 build (404 on `/guide`, `/compare`, `/planner`; title
+  `Tra cứu Scarlet Tide · ZeroERA Database`; `lang="vi"`; no `skins/`, `tachie/`,
+  `voice/`, `photos/` URLs; entry `start.IXgmNm5w.js`). Owner may redirect or retire
+  it in the Vercel dashboard.
 - `sisyphus.vercel.app` is an unrelated different project.
+- GitHub status for `51f5201` reports Vercel `success` (10:44:23Z, target
+  `https://vercel.com/nguyenducanh7208-5986/sisyphus/FvCJK4pqyr61GKrHcfuesSUUwjCH`).
 - GitHub deployment records list `railway-app[bot]` "Deployed to Railway"
   (`magnificent-hope / production`), plus Vercel success and Netlify previews
   (site `sisyphusdeck`). No Railway/Vercel/Netlify CLI or tokens exist on this host —
@@ -145,8 +150,9 @@ npm test
 node scripts/build-intelligence.mjs --check
 node scripts/build-multilingual-intelligence.mjs --check
 
-# QA production probe (read-only)
-cd qa && node run-qa.mjs --suite=production --target=production
+# QA production probe (read-only; current product domain)
+cd qa && QA_PRODUCTION_URL=https://sisyphus-zeroera-5986.vercel.app \
+  node run-qa.mjs --suite=production --target=production
 ```
 
 `npm test` result on 2026-12-17: 163 tests, 162 pass, 1 transient failure in

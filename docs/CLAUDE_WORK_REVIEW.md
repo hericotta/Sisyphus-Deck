@@ -92,9 +92,10 @@ Approximate commit reach (non-merge commits touching each area):
   QA production target moved to the Vercel URL (`3223d3a`), local deploy keeps old
   build assets and polls for new versions (`04d9eb2`), pruned historical docs
   (`c90dce4`), `Makefile`-style self-contained Railway changes earlier (`43260f7`).
-- Known consequence: the Vercel deployment served publicly is stale (see
-  `docs/DEVELOPMENT_STATUS.md` §3), even though Claude moved the config and statuses
-  report `success`.
+- Note: the old `sisyphus-deck-…` Vercel URL turned out to be a legacy stale project;
+  the current owner-confirmed product domain `https://sisyphus-zeroera-5986.vercel.app`
+  serves the current `main` build (verified 2026-12-17). See
+  `docs/DEVELOPMENT_STATUS.md` §3.
 
 ### 2.6 Quality practices Claude used (PASS evidence in PR bodies)
 - Per-PR checks reported: `data:build`, `data:validate`, `npm test`, `npm run check`,

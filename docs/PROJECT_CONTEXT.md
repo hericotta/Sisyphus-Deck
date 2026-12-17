@@ -58,7 +58,7 @@ These principles are the project's identity and must be preserved:
 | Component | Location | Access verified this onboarding |
 | --- | --- | --- |
 | GitHub | `hericotta/Sisyphus-Deck` | **PASS** — `gh` authenticated as `hericotta`; PRs, runs, deploy statuses read |
-| Vercel | scope `nguyenducanh7208-5986`, project `sisyphus`; public URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` | **PARTIAL** — public HTTP reachable; dashboard, build logs, env vars, domains **BLOCKED** (no Vercel CLI/token on this host) |
+| Vercel | current product domain `https://sisyphus-zeroera-5986.vercel.app` (confirmed by owner 2026-12-17); legacy stale URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` | **PASS** — public HTTP serves current `51f5201` build (routes, title, `lang="en"`, entry hash match; QA probe 10/10); dashboard, build logs, env vars, domains **BLOCKED** (no Vercel CLI/token on this host) |
 | Railway | GitHub integration `railway-app[bot]` ("Deployed to Railway", env `magnificent-hope / production`) | **NOT VERIFIED** — deployment records visible through GitHub; public URL unknown/not documented |
 | Netlify | site `sisyphusdeck` (PR deploy previews appear on PR checks; `netlify.toml` is in repo) | **NOT VERIFIED** — URL/credentials not confirmed |
 | Cloudflare R2 | bucket `zeroera-assets`, account `3478f2ed71c91d9101439bc17afe0315`; public base `https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev` | **PASS (read-only)** — SigV4 keys in `~/.config/zeroera/r2.env`; live ListObjectsV2 works (965 objects, 287.7 MB). No writes performed. |
@@ -67,17 +67,21 @@ These principles are the project's identity and must be preserved:
 
 > Never print or commit credential values from `~/.config/zeroera*` or `.env` files.
 
-### Deployment finding (needs owner action)
+### Deployment state (updated 2026-12-17)
 
-The public Vercel production URL is **stale**: it serves a build older than 2026-12-15
-15:34 UTC (missing routes `/guide`, `/compare`, `/planner`; HTML title
-"Tra cứu Scarlet Tide · ZeroERA Database" from before the Dec 16 `4c2821d` rename; default
-locale `vi`; no `skins/`, `tachie/`, `voice/`, `photos/` asset URLs in character pages),
-even though the Vercel commit status reports `success` for `51f5201` (10:44Z on Dec 17).
-Because the Vercel dashboard is not reachable from this host, the cause (production alias
-promotion, failed production build, plan/build limits) is **not determined**. The owner
-should inspect Vercel Deployments → production, build logs, and promote the latest
-successful build if necessary. See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+The current product domain is **`https://sisyphus-zeroera-5986.vercel.app`** (confirmed
+by the owner). Verified from this host on 2026-12-17: HTTP 200 on `/`, `/guide`,
+`/compare`, `/planner`, `/tidemarks`, `/characters`, `/characters/5006`; title
+`Sisyphus · ZeroERA Database`; `lang="en"`; JS entry `start.fZtrBAfm.js` (same as the
+local `51f5201` build); character page references `skins/Skin_List`, `tachie/`, `voice/`;
+QA production probe **10/10 PASS**.
+
+The old URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` (and its
+`git-main` alias) belongs to a legacy project and serves a pre-Dec-15 build (404 on
+`/guide`, `/compare`, `/planner`; old title; `lang="vi"`; entry `start.IXgmNm5w.js`).
+It is **not** the product domain; the owner may redirect or disable it in the Vercel
+dashboard. Vercel dashboard/logs/env/domains remain unreachable from this host
+(no CLI/token). See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ## 5. Decisions that must not change without approval
 

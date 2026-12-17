@@ -162,7 +162,7 @@ jobs:
       - name: Probe public production (read-only)
         working-directory: qa
         env:
-          QA_PRODUCTION_URL: ${{ vars.QA_PRODUCTION_URL || 'https://sisyphus-deck-nguyenducanh7208-5986.vercel.app' }}
+          QA_PRODUCTION_URL: ${{ vars.QA_PRODUCTION_URL || 'https://sisyphus-zeroera-5986.vercel.app' }}
           QA_HTTP_TIMEOUT_MS: '30000'
         run: node run-qa.mjs --suite=production --target=production
 
