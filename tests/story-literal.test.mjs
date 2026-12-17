@@ -10,7 +10,11 @@ const entries = JSON.parse(fs.readFileSync('data/localization/story-literal-tran
 
 const HAN = /\p{Script=Han}/u;
 const placeholders = (text) => [...text.matchAll(/\{[^}]*\}|%[sd@]|<[^>]+>/g)].map((match) => match[0]).sort();
-const numbers = (text) => [...text.matchAll(/\d+(?:\.\d+)?/g)].map((match) => match[0]).sort();
+// The game's proper noun "0能量" is officially translated as "Zero Energy"
+// (VI "Năng Lượng Zero"): its numeral is spelled out, so normalize it before
+// comparing numeric literals. Nothing else is exempt.
+const spellOut = (text) => text.replace(/\bZero Energy\b/gi, '0').replace(/\bNăng Lượng Zero\b/gi, '0');
+const numbers = (text) => [...spellOut(text).matchAll(/\d+(?:\.\d+)?/g)].map((match) => match[0]).sort();
 
 test('every story literal translation keeps placeholders, numbers and script', () => {
   const problems = [];
