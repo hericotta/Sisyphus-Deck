@@ -1,4 +1,14 @@
-# Scarlet Tide · ZeroERA Database
+# Sisyphus · ZeroERA Database
+
+> **Onboarding note (2026-12-17):** this README predates the Dec 15–17 expansion
+> (Ship's Bridge UI, new routes, default locale `en`, asset/voice/BGM expansion) and
+> several counts/coverage numbers below are outdated. The current, verified reference
+> is in [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md),
+> [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+> [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md),
+> [`docs/ASSET_R2_PIPELINE.md`](docs/ASSET_R2_PIPELINE.md),
+> [`docs/DEVELOPMENT_STATUS.md`](docs/DEVELOPMENT_STATUS.md) and
+> [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md).
 
 A database/wiki for **Thủy Triều Đỏ: ZeroERA**, built from the supplied game tables, Chinese TextMap, item catalog, Crowdin XLIFF, and clearly-labelled secondary translation files.
 
