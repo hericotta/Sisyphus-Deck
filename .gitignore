@@ -21,3 +21,6 @@ data/imports
 # Temporary generated asset derivatives (installed copies live under static/)
 .asset-cache
 .vercel
+
+# 612346.xyz archive crawl cache, staged imports and manifests (generated)
+data/archive/

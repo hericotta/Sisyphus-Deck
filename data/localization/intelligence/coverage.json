@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T18:43:41.222Z",
+  "generatedAt": "2026-12-17T11:13:09.696Z",
   "description": "Coverage evidence from the API registry, the committed XLIFF export and the pruned repository locale exports. Exports are not a live API read.",
   "inputs": {
     "languages": "data/localization/languages.json",
-    "languagesSha256": "fdbfb95d92be8452bd52d0350b16bddaffbda97e45887869b16da981b2bf4e03",
+    "languagesSha256": "ba55339bd604bc62a6b47943d40fe674e345d193d53b844408483898de312368",
     "xliff": "data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff",
     "xliffSha256": "0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef",
     "textmap": "data/source/StringCn_zh-Hans.textmap.json",
@@ -13,29 +13,8 @@
   "api": {
     "projectId": 950551,
     "slug": "sca-tid-zeroera",
-    "apiVerifiedAt": "2026-12-13T07:57:11.566Z",
+    "apiVerifiedAt": "2026-12-14T01:15:03.029Z",
     "targetLanguages": [
-      {
-        "id": "de",
-        "englishName": "German",
-        "nativeName": "Deutsch",
-        "translationProgress": 26,
-        "approvalProgress": 26,
-        "words": {
-          "total": 214407,
-          "translated": 56160,
-          "preTranslateAppliedTo": 0,
-          "approved": 56121
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 1901,
-          "preTranslateAppliedTo": 0,
-          "approved": 1893
-        },
-        "translationReady": true,
-        "translationComplete": true
-      },
       {
         "id": "en",
         "englishName": "English",
@@ -58,190 +37,22 @@
         "translationComplete": true
       },
       {
-        "id": "fr",
-        "englishName": "French",
-        "nativeName": "français",
-        "translationProgress": 23,
-        "approvalProgress": 23,
-        "words": {
-          "total": 214407,
-          "translated": 49461,
-          "preTranslateAppliedTo": 0,
-          "approved": 49461
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 743,
-          "preTranslateAppliedTo": 0,
-          "approved": 743
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
-        "id": "id",
-        "englishName": "Indonesian",
-        "nativeName": "Indonesia",
-        "translationProgress": 22,
-        "approvalProgress": 22,
-        "words": {
-          "total": 214407,
-          "translated": 48672,
-          "preTranslateAppliedTo": 0,
-          "approved": 48665
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 732,
-          "preTranslateAppliedTo": 0,
-          "approved": 731
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
-        "id": "it",
-        "englishName": "Italian",
-        "nativeName": "italiano",
-        "translationProgress": 23,
-        "approvalProgress": 23,
-        "words": {
-          "total": 214407,
-          "translated": 49472,
-          "preTranslateAppliedTo": 0,
-          "approved": 49472
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 742,
-          "preTranslateAppliedTo": 0,
-          "approved": 742
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
-        "id": "ja",
-        "englishName": "Japanese",
-        "nativeName": "日本語",
-        "translationProgress": 22,
-        "approvalProgress": 22,
-        "words": {
-          "total": 214407,
-          "translated": 48665,
-          "preTranslateAppliedTo": 0,
-          "approved": 48663
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 730,
-          "preTranslateAppliedTo": 0,
-          "approved": 729
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
-        "id": "ko",
-        "englishName": "Korean",
-        "nativeName": "한국어",
-        "translationProgress": 22,
-        "approvalProgress": 22,
-        "words": {
-          "total": 214407,
-          "translated": 48665,
-          "preTranslateAppliedTo": 0,
-          "approved": 48665
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 730,
-          "preTranslateAppliedTo": 0,
-          "approved": 730
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
-        "id": "pt-PT",
-        "englishName": "European Portuguese",
-        "nativeName": "português europeu",
-        "translationProgress": 22,
-        "approvalProgress": 22,
-        "words": {
-          "total": 214407,
-          "translated": 48672,
-          "preTranslateAppliedTo": 0,
-          "approved": 48665
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 732,
-          "preTranslateAppliedTo": 0,
-          "approved": 731
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
-        "id": "ru",
-        "englishName": "Russian",
-        "nativeName": "русский",
-        "translationProgress": 1,
-        "approvalProgress": 1,
-        "words": {
-          "total": 214407,
-          "translated": 2910,
-          "preTranslateAppliedTo": 0,
-          "approved": 2910
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 303,
-          "preTranslateAppliedTo": 0,
-          "approved": 303
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
-        "id": "th",
-        "englishName": "Thai",
-        "nativeName": "ไทย",
-        "translationProgress": 1,
-        "approvalProgress": 1,
-        "words": {
-          "total": 214407,
-          "translated": 2889,
-          "preTranslateAppliedTo": 0,
-          "approved": 2887
-        },
-        "phrases": {
-          "total": 13228,
-          "translated": 300,
-          "preTranslateAppliedTo": 0,
-          "approved": 299
-        },
-        "translationReady": true,
-        "translationComplete": false
-      },
-      {
         "id": "vi",
         "englishName": "Vietnamese",
         "nativeName": "Tiếng Việt",
         "translationProgress": 100,
-        "approvalProgress": 100,
+        "approvalProgress": 99,
         "words": {
           "total": 214407,
           "translated": 214407,
           "preTranslateAppliedTo": 0,
-          "approved": 214407
+          "approved": 214342
         },
         "phrases": {
           "total": 13228,
           "translated": 13228,
           "preTranslateAppliedTo": 0,
-          "approved": 13228
+          "approved": 13227
         },
         "translationReady": true,
         "translationComplete": true
@@ -321,7 +132,7 @@
       "textmap": {
         "keys": 10396,
         "nonEmpty": 10396,
-        "sha256": "dddb293d4e3362e1e13ddbf902228c6ef8be235d6dcb6d2d2fd3b0cf1abadbb9"
+        "sha256": "cf3bfd6875ed314c39f1321e7dfc7959d7cca37f75de9d58f48268fc70389556"
       },
       "gameTables": {
         "files": [
@@ -361,7 +172,7 @@
       "textmap": {
         "keys": 10396,
         "nonEmpty": 10396,
-        "sha256": "521cd9ceaaa4447a200f82a200c093980f2f8cf42471f0702d40e9a2c24b482b"
+        "sha256": "ddbbeb50284329de450656c3e30a4f5e24350a453d9c451d61a828cc7b59a16e"
       },
       "gameTables": {
         "files": [
@@ -401,7 +212,7 @@
       "textmap": {
         "keys": 10395,
         "nonEmpty": 10395,
-        "sha256": "ff9f85b8342e026965d7ad46a2a426e51b7e13fa928a76a4763bc206cf6956d6"
+        "sha256": "496d096b04bb5c9a96e8eabf9d1d2b740da150555b30e9a87ab6273254b54296"
       },
       "gameTables": {
         "files": [
@@ -441,7 +252,7 @@
       "textmap": {
         "keys": 10396,
         "nonEmpty": 10396,
-        "sha256": "8a13984c08166c2c88f560600ac03bda413116fee33e91a5c8ef34581e9622ea"
+        "sha256": "359ba7b76342678ccf3f355fcec66dd4eb3876db0e736974941b5d689d677459"
       },
       "gameTables": {
         "files": [

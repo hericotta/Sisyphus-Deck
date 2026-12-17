@@ -1,0 +1,253 @@
+# Architecture — Sisyphus · ZeroERA Database
+
+Verified against `origin/main` `51f5201` (2026-12-17).
+
+## 1. Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | SvelteKit `^3.5.0` (no `svelte.config.js`; adapters configured in `vite.config.ts`) |
+| UI | Svelte `^5.60.2`, Tailwind CSS `^4.3.5` (`@tailwindcss/vite`, tokens in `src/app.css`) |
+| Language | TypeScript `^6.0.3`, `node:test` for tests |
+| Build | Vite `^8.4.1` |
+| Adapters | `@sveltejs/adapter-node` (default), `adapter-vercel` (`VERCEL=1`), `adapter-netlify` (`DEPLOY_TARGET=netlify`) |
+| Runtime | Node >= 22 (CI and hosts use 24) |
+| Data | Generated JSON read model in `data/normalized/` (git-ignored) |
+| Assets | Public Cloudflare R2 bucket `zeroera-assets` + small derived crops in `static/` |
+| Fonts | `@fontsource-variable/noto-sans`, `@fontsource/archivo-black` |
+| Other deps | `pinyin-pro` (character CV pinyin) |
+| Rust tool | `tools/zeroera` (edition 2024, read-only audit/validation CLI) |
+
+`package.json` `imports` maps `#lib` → `./src/lib` and `#lib/*` → `./src/lib/*`; all code
+imports `#lib/...` (not `$lib`).
+
+## 2. Directory map
+
+```text
+src/
+  app.html, app.css, hooks.server.ts, app.d.ts
+  lib/
+    components/ (~54 Svelte components: Shell, Sidebar, Topbar, SearchPalette, SplashArt,
+                 ItemIcon, BgmPlayer, SettingsMenu, Detail*, Entity*, Filter*, Pagination…)
+    messages/{vi,en,zh}.ts        UI catalogues (~1,050 keys each, identical key sets)
+    server/{data,locale-projection,abyss,messages}.ts
+    *.ts                         format, i18n, languages, language-availability, assets,
+                                 search-text, pagination, domain, entity/enum/equipment-display,
+                                 attribute-registry, ascension, gacha-calc, planner, abyss,
+                                 theme, bgm.svelte.ts
+  routes/**                     44 pages (see §4)
+scripts/
+  build-data.mjs                 normalization pipeline (3,758 lines)
+  validate-data.mjs              read-model validator (hard-coded counts + invariants)
+  validate-skill-descriptions.mjs
+  smoke-test.mjs                 built-server HTTP smoke test (`npm run test:e2e`)
+  localization/*                 intelligence, crowdsin translation resolver, registry, dev comments
+  crowdin/*                      preflight, validate, sync-languages, prune, autonomous pipeline
+  assets/*                       r2-index, r2-upload, card-thumbs/card-sizes/avatar-crops, og-image
+  operations/*                   Termux supervisor, boot, watchdog, ops-status
+  production-auto-deploy.sh      Termux deploy watcher
+  zeroera-local-hosting.sh, zeroera-zrok-tunnel.sh, dns/tunnel adapters, checks
+data/
+  source/                        immutable primary inputs (hash-pinned)
+  secondary/                     immutable secondary translations (hash-pinned)
+  crowdin/                       downloaded Crowdin exports + sync status
+  localization/                  language registry, intelligence, candidates, story literals
+  assets/                        R2 listings + registries
+  normalized/                    generated read model (git-ignored, 18 files)
+  reference/                     reference archive only
+tests/                           24 node:test files
+qa/                              autonomous Playwright QA harness (separate package)
+tools/zeroera/                   Rust CLI (contracts/v1 JSON output)
+contracts/v1/                    JSON Schemas for the Rust tool
+docs/                            engineering docs (this file among them)
+.agents/skills/                  localization/writing skills for agents
+.github/workflows/               ci.yml, qa.yml, crowdin-sync.yml, crowdin-autonomous.yml, crowdin-agent.yml
+```
+
+## 3. Request and data flow
+
+```text
+data/source + data/secondary + data/crowdin + data/localization + data/assets
+        │
+        ▼  node scripts/build-data.mjs
+data/normalized/*.json (18 files, ~27 MB)
+        │  readJson() at runtime: DATA_DIR or ./data/normalized (module-level Map cache)
+        ▼
+src/lib/server/data.ts ──► +page.server.ts ──► localizedLoad() / forLocale()
+        │                                          │
+        │  slimLocalized() strips viSource/enSource from payloads before SSR serialization
+        ▼
+src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, paginate…)
+        │
+        └─ browser loads images/audio from https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/...
+           and local derived crops under /cards/**
+```
+
+- Every route is SSR on demand (`ssr`/`prerender` are not customized).
+- `src/hooks.server.ts`: resolves `locals.locale` from the `locale` cookie (validated against
+  `languages.json`, fallback `defaultLocale()` → `en` if available), rewrites `%lang%` and
+  injects `og:title`/`twitter:title`, sets security headers (`nosniff`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `CSP
+  frame-ancestors 'none'; base-uri 'self'; object-src 'none'`, HSTS) and
+  `cache-control: private, no-cache, must-revalidate` + `vary: cookie`; 301s `/tide-scars*`
+  to `/tidemarks*`.
+- `src/lib/server/locale-projection.ts`: `forLocale(value, locale)` projects localized
+  `{key, zh, translations:{…}, vi, en}` shapes to the active locale (memoized WeakMap) and
+  `localizedLoad(fn)` feeds page loads with `locals.locale`.
+- `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
+  index, systems, characters, tidemarks, upcoming, equipment, items, source items, enemies,
+  buffs, drops, recipes, stages, story, search index, localization, raw tables (unused
+  legacy exports remain). `search()` scores title (+14/+12), subtitle (+5), text (+1), exact
+  title (+30); `getSearchIndex()` hides `type === "skill"` docs (2,580 on disk → 2,302 public).
+- No database, no ORM, no server session store, no client data fetching.
+
+## 4. Routes (all under `src/routes`)
+
+| Area | Routes |
+| --- | --- |
+| Home | `/` |
+| Characters | `/characters`, `/characters/[id]`, API `GET /characters/[id]/story` (localized story chapters, `private, max-age=300`) |
+| Tidemarks | `/tidemarks`, `/tidemarks/[id]` |
+| Equipment | `/equipment`, `/equipment/[id]`, `/equipment/system` |
+| Items | `/items` (tabs `itemdb` 382 / `source` 296), `/items/[slug]`, `/source-items/[slug]` |
+| Enemies / combat | `/enemies`, `/enemies/[id]` |
+| Drops / recipes | `/drops`, `/drops/[id]`, `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
+| Stages / story | `/stages`, `/stages/[id]`, `/story`, `/story/[slug]` |
+| Search | `/search` |
+| Planning | `/compare` (≤4 ids + level), `/planner` (localStorage plan) |
+| Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |
+| Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
+| Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/tide-scars*` → `/tidemarks*` (hooks) |
+| Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |
+
+Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`.
+There is no `/skills` route although `skills.json` exists and search docs contain skills
+(hidden at runtime) — unresolved inconsistency, see `docs/DEVELOPMENT_STATUS.md`.
+
+## 5. Data build pipeline (summary)
+
+`scripts/build-data.mjs`:
+
+1. Verifies `data/source/SHA256SUMS` (5 files) and `data/secondary/SHA256SUMS` (3 files).
+2. Loads zh TextMap (10,396 keys), item catalog (382), Crowdin exports, language registry
+   (`data/localization/languages.json`), and asset registries (`data/assets/*`).
+3. Resolves VI/EN translations in `scripts/localization/crowdin-translations.mjs` with
+   precedence Crowdin → secondary → exact-text reuse → legacy-dist-v30 → zh fallback,
+   tracking per-key provenance and the 4 excluded conflict keys. Deterministic name
+   corrections (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) are applied and counted.
+4. Builds entities: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 382 items,
+   296 source items, 59 enemies, 8 buffs, 168 drops, 72 recipes, 108 stages, 1,214 story,
+   `upcoming.json`, `systems.json` (20 system keys), `search-index.json` (2,580 docs),
+   `tables-index.json` (156 tables / 14,286 records), `localization.json`, `meta.json`.
+5. Writes 18 JSON files to `data/normalized/`.
+
+Details, schemas, counts and gaps: `docs/DATA_DICTIONARY.md`. Validation:
+`scripts/validate-data.mjs` (exact counts, unique keys, link targets, localization
+provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
+
+## 6. Localization (i18n)
+
+- Content locales: `zh` source + `en`, `vi` (only two configured in `languages.json`, both
+  ready/selectable). UI catalogues exist only for `vi`, `en`, `zh`; `loadMessages()` falls
+  back to `en`, `t()` falls back locale → en → vi → `"Unverified"`/`"Chưa xác minh"` → `—`.
+- Locale state lives in a `locale` cookie (not in the URL), set by `SettingsMenu.svelte` or
+  `/api/locale/[locale]`. `defaultLocale()` prefers `en`.
+- `data/localization/intelligence/*` holds observation-layer artifacts (VI corpus 1,370
+  segments, style metrics, terminology observations, coverage, translation-memory, quality
+  rules, 12 locale profiles) generated by `scripts/localization/build-intelligence.mjs` and
+  `build-multilingual-intelligence.mjs`; both support `--check` (used by tests/CI).
+- Crowdin sync: `.github/workflows/crowdin-sync.yml` (dispatch only, gated by repo var
+  `CROWDIN_SYNC_ENABLED`), `crowdin-autonomous.yml` / `crowdin-agent.yml` (dispatch only,
+  main-only, write gates). Local credentials never enter the repo.
+- Because locale is cookie-only, pages are not per-locale addressable and there is no
+  `hreflang`.
+
+## 7. Search, filtering, navigation
+
+- Global search: topbar GET form to `/search` (`?q=&type=&page=`), plus `SearchPalette`
+  modal (Ctrl/Cmd+K, Esc, focus trap, scroll lock) that only submits the same GET form and
+  lists domain jump links — no live results, no JSON API.
+- List pages filter server-side through query params and `paginate(items, page, size)` (sizes
+  12–40) using `searchText()`/`foldText()` haystacks; components `FilterBar`,
+  `ActiveFilterChips`, `Pagination` (5-page window, `aria-current`), `ListFilter`.
+- Navigation domains (`src/lib/domain.ts`): `bridge`, `crew`, `recruit`, `voyage`, `modes`,
+  `comms`, `cargo`, `systems`, plus hidden `codex` (`/search`). Sidebar counts come from
+  `meta.json`.
+
+## 8. Assets at runtime
+
+- `src/lib/assets.ts`: `R2_PUBLIC_BASE` + `r2Src()` (accepts only bucket URLs), `cardSrc()`
+  (R2 URL or repo-local `/cards/...`), `cardSrcset()` (adds `/cards/sm/` 300w).
+- `SplashArt.svelte` (still by default, optional toggle to animated WebP, placeholder
+  fallback), `ItemIcon.svelte` (icons + placeholders), `BgmPlayer.svelte` +
+  `src/lib/bgm.svelte.ts` (3 tracks: two local `static/audio/*.m4a`, one R2
+  `bgm/Bgm_Character.mp3`; voice ducking, MediaSession, localStorage).
+- `app.html` preconnects to the R2 public host. Full inventory and naming rules:
+  `docs/ASSET_R2_PIPELINE.md`.
+
+## 9. Security posture
+
+- Public read-only app: no auth, no sessions, no mutation endpoints. The only cookie is the
+  non-HttpOnly `locale`.
+- Security headers from `hooks.server.ts` (see §3). No full CSP (`default-src` etc.), no rate
+  limiting. HSTS header is sent regardless of scheme.
+- `/api/locale/[locale]` sanitizes the redirect target (must start with `/`, rejects `//`,
+  `/\`, `/api/locale*`).
+- `.github/workflows`: actions pinned by SHA, `contents: read`, Crowdin tokens only via
+  secrets and environment protection; CODEOWNERS on workflows.
+- Secrets live outside the repo (`.env`, `~/.config/zeroera*/…`).
+
+## 10. Build, CI/CD and deployment
+
+- Local build: `npm run build` → adapter-node output `build/`. `DEPLOY_TARGET=vercel` or
+  `VERCEL=1` selects adapter-vercel (runtime `nodejs22.x`); `build:netlify` selects
+  adapter-netlify (`netlify.toml` includes normalized data + tables in the function bundle).
+- `vercel.json`: framework `sveltekit`, build command `npm run data:build && npm run build`.
+- GitHub Actions:
+  - `ci.yml` — on PRs to `main`/`dev/zeroera-hosting` and pushes to `dev/zeroera-hosting`:
+    Node checks (`npm ci`, `npm run check`, `npm run test:crowdin`, 11 self-contained test
+    files, `npm run build`) and Rust checks (`cargo test` with 3 documented skips).
+  - `qa.yml` — on PRs, pushes to `main`, daily cron, dispatch: `local-qa` (data:build,
+    validate, `npm test`, build, Playwright, preview on :3000, `run-qa.mjs --suite=all
+    --no-production`) and `production-probe` (non-PR: `run-qa.mjs --suite=production
+    --target=production` against `QA_PRODUCTION_URL`, default the Vercel URL).
+  - Crowdin workflows (above).
+- Hosting (see `docs/PROJECT_CONTEXT.md` §4 for status): Vercel (public URL, stale build as
+  of 2026-12-17), Railway auto-deploy via GitHub integration, Netlify site `sisyphusdeck`
+  (PR previews), and **Termux self-hosting**: `scripts/production-auto-deploy.sh` watches
+  `origin/main`, builds a candidate, health-checks it, swaps `.runtime/production/build`
+  with rollback (`build.previous-*`), supervised by `scripts/operations/zeroera-supervisor.sh`
+  (`127.0.0.1:3001`, `ORIGIN=https://sisyphus.share.zrok.io`, zrok tunnel). Runtime state
+  files are JSON without secrets.
+- `vercel.json`, `netlify.toml` and Termux runtime all rely on `npm run data:build` running
+  before build (normalized JSON and secondary sources are in the repo except
+  `data/normalized/`).
+
+## 11. Rust tool and QA harness
+
+- `tools/zeroera` (`#![forbid(unsafe_code)]`): subcommands `source verify|validate`,
+  `inventory`, `schema detect`, `normalize tables`, `version diff`, `assets inventory`,
+  `localization audit`; emits `contracts/v1` JSON. `npm run rust:parity` compares Rust
+  inventory to JS-generated data. TS pipeline remains the producer of normalized data.
+- `qa/`: standalone Node package (Playwright) with `run-qa.mjs` suites `discovery`,
+  `functional`, `regression`, `production`; config in `qa/config/qa.config.mjs` (5 viewports,
+  locales vi/en), reports in `qa/reports/` (git-ignored). See `qa/README.md`.
+  Several functional tests still target removed UI — see `docs/DEVELOPMENT_STATUS.md`.
+
+## 12. Architecture-level debt
+
+- Stale docs: `README.md` routes/counts, `docs/TRANSLATION_POLICY.md`,
+  `docs/SELF_HOSTING.md`, `docs/localization/operational-status.md`,
+  `data/crowdin/sync-status.json` (11 locales vs 2 in `languages.json`).
+- Orphaned admin-era strings in messages (`admin.*`, `database.*`, `nav.dock*`) and
+  `.env.example` (`ADMIN_*`, `npm run admin:hash`); no code uses them.
+- `/skills` links exist in `meta.modules`, skill records and `search-index.json` but no
+  route exists; skills are filtered out of public search at runtime.
+- `validate-data.mjs` hard-codes counts; it warns about `meta.verifiedAssets === 0` which the
+  builder never sets (permanent warning); `systems.json` and `upcoming.json` are not validated.
+- Duplicated `activeBreak()` logic in `routes/compare/+page.server.ts`; unreachable code in
+  `routes/tidemarks/+page.server.ts`; unused exports in `src/lib/server/data.ts`.
+- `search/+page.server.ts` bypasses `localizedLoad` and mixes raw search-index fields.
+- No sitemap/robots/canonical/JSON-LD; cookie-only locale; HTML is `private, no-cache`.
+- No linter script. `tsconfig.json` extends `$app/tsconfig`, so `npm run check` needs the
+  worktree's own installed `node_modules` + synced `.svelte-kit`.
