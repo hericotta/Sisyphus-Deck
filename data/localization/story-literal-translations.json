@@ -649,6 +649,10 @@
    "vi": "Chưa kịp để ta tỏ ra bối rối, Opray đã theo thói quen giải thích cho ta.",
    "en": "Before I could even look confused, Opray had already started explaining out of habit."
   },
+  "不管发生了什么，先把人捞上来再说吧。": {
+   "vi": "Dù đã xảy ra chuyện gì, trước tiên kéo người lên đã.",
+   "en": "Whatever happened, let's get him aboard first."
+  },
   "不行。只有你和我。": {
    "vi": "Không được. Chỉ ngươi và ta.",
    "en": "No. Just you and me."
@@ -776,6 +780,10 @@
   "不，该说对不起的是我，是我自作多情了……": {
    "vi": "Không, người phải xin lỗi là ta, là ta tự đa tình……",
    "en": "No, I'm the one who should apologize - I assumed too much…"
+  },
+  "不，还死不了……不过这到底是怎么回事？没听说在海上还要和人类武装势力对战啊？": {
+   "vi": "Không, chưa chết được…… nhưng rốt cuộc chuyện này là sao? Ta đâu nghe nói ra biển còn phải đánh với lực lượng vũ trang của con người?",
+   "en": "No, I won't die yet… but what's going on? I never heard we'd be fighting armed human forces at sea?"
   },
   "与你无关。": {
    "vi": "Không liên quan đến ngươi.",
@@ -1024,6 +1032,10 @@
   "休想逃！": {
    "vi": "Đừng hòng chạy!",
    "en": "You won't escape!"
+  },
+  "会不会是其他国家的人？": {
+   "vi": "Không lẽ là người của nước khác?",
+   "en": "Could it be people from another country?"
   },
   "伟大呢。": {
    "vi": "vĩ đại nhỉ.",
@@ -1825,6 +1837,10 @@
    "vi": "Ban đầu thấy nó thoi thóp nên mới để ý tới, ai ngờ cho nó miếng ăn xong là nó sung sức hẳn lên……",
    "en": "I only paid it any mind because it looked half-dead, but one bite of food and it was bouncing off the walls……"
   },
+  "原来你也不清楚原因么……我还以为是海盗之类的。": {
+   "vi": "Thì ra ngươi cũng không rõ nguyên nhân…… ta còn tưởng là hải tặc chứ.",
+   "en": "So you don't know the reason either… I thought it was pirates."
+  },
   "原来你还兼职做快递小哥吗？": {
    "vi": "Hóa ra cậu còn làm thêm nghề giao hàng à?",
    "en": "So you moonlight as a delivery boy too?"
@@ -2172,6 +2188,10 @@
   "哇！你还在啊……你不用去忙吗？": {
    "vi": "Oa! Ngươi vẫn ở đây à…… Ngươi không phải đi làm việc sao?",
    "en": "Whoa! You're still here… Don't you have work?"
+  },
+  "哈……累、累死我了……": {
+   "vi": "Ha…… mệt, mệt chết ta rồi……",
+   "en": "Hah… I'm, I'm exhausted…"
   },
   "哈、哈哈哈……我才，我才不告诉你！": {
    "vi": "Ha, haha…… ta, ta không nói cho ngươi đâu!",
@@ -2637,6 +2657,10 @@
    "vi": "Hm? Sao lại nhìn ta thế? Không nhận ra ta à?",
    "en": "Hm? Why are you looking at me like that? Don't you recognize me?"
   },
+  "嗯？那是……": {
+   "vi": "Ưm? Đó là……",
+   "en": "Hm? That's……"
+  },
   "嗯？！": {
    "vi": "Hả?!",
    "en": "Huh?!"
@@ -2749,6 +2773,10 @@
    "vi": "Dưới sự dẫn dắt của Paracel, chúng ta đến bến cảng.",
    "en": "Led by Paracel, we arrived at the harbor."
   },
+  "在西西弗斯号到访过的国家中，诺瓦帝国的科技是最发达的，刚刚那种火力……不太像是其他国家的。": {
+   "vi": "Trong số các nước tàu Sisyphus từng đến, Đế quốc Nova có khoa học kỹ thuật phát triển nhất, hỏa lực vừa rồi…… không giống của nước khác lắm.",
+   "en": "Among the countries the Sisyphus has visited, the Nova Empire has the most advanced technology. That firepower just now… doesn't seem like another country's."
+  },
   "在说什么悄悄话呢？不会是关于我的坏话吧？": {
    "vi": "Đang thì thầm gì thế? Không phải nói xấu ta đấy chứ?",
    "en": "What are you whispering about? Not saying bad things about me, I hope?"
@@ -2836,6 +2864,10 @@
   "奥普雷猛地将我们分开，挡在我身前红着脸大叫道。": {
    "vi": "Opray đột ngột tách chúng ta ra, chắn trước mặt ta, mặt đỏ bừng hét lên.",
    "en": "Opray abruptly pulled us apart, stood in front of me, his face red, and shouted."
+  },
+  "奥普雷的呼吸频率，好快……需要、需要氧气瓶吗？": {
+   "vi": "Tần suất hô hấp của Opray, nhanh quá…… cần, cần bình oxy không?",
+   "en": "Opray's breathing rate is so fast… do you, do you need an oxygen tank?"
   },
   "奥普雷看起来好辛苦的样子诶，可是，我都还没玩够呢。": {
    "vi": "Opray trông vất vả quá nhỉ, nhưng mà ta vẫn chưa chơi đủ đâu.",
@@ -4665,6 +4697,14 @@
    "vi": "Bây giờ mới nhận ra à? Đã muộn rồi.",
    "en": "Only noticed now? It's too late."
   },
+  "现在能长期在海上航行的只有西西弗斯号，海盗除了在游乐园和电影院里，早就没生意了。": {
+   "vi": "Bây giờ chỉ có tàu Sisyphus mới có thể đi biển lâu dài, hải tặc ngoài công viên giải trí và rạp phim ra, từ lâu đã hết đất làm ăn rồi.",
+   "en": "Only the Sisyphus can sail the sea for long periods now. Apart from amusement parks and movie theaters, pirates have been out of business for ages."
+  },
+  "现在距离蝎发的定位，就只有1海里了……难道……": {
+   "vi": "Bây giờ cách vị trí Paracel gửi chỉ còn 1 hải lý…… không lẽ……",
+   "en": "We're only 1 nautical mile from the coordinates Paracel sent… don't tell me……"
+  },
   "现在跳槽也不迟。": {
    "vi": "Bây giờ nhảy việc cũng chưa muộn.",
    "en": "It's not too late to switch jobs now."
@@ -5173,6 +5213,10 @@
    "vi": "Sacador?",
    "en": "Sacador?"
   },
+  "蓝海卫队和齐零科技真的全灭了？只留下来这么一个幸存者？": {
+   "vi": "Đội Cận Vệ Biển Xanh và Tập đoàn Công nghệ Zero-Alignment thật sự toàn quân bị diệt? Chỉ còn lại một người sống sót này?",
+   "en": "Did the Blue Sea Guard and Zero-Alignment Technologies really get wiped out? Only one survivor left?"
+  },
   "虽然之前也看过照片，但果然还是不如亲眼所见来的震撼……": {
    "vi": "Tuy trước đây đã xem ảnh, nhưng quả nhiên vẫn không bằng tận mắt thấy……",
    "en": "I've seen photos before, but seeing it in person is truly stunning…"
@@ -5216,6 +5260,10 @@
   "虽然领航者当时说了，欢迎我来参观，不过……": {
    "vi": "Tuy Người Dẫn Lối có nói hoan nghênh ta đến tham quan, nhưng……",
    "en": "The Navigator did say I was welcome to visit, but…"
+  },
+  "虽说蓝海卫队和齐零科技也都有船队在巨神海……可他们为什么要攻击西西弗斯号？没理由啊。": {
+   "vi": "Tuy Đội Cận Vệ Biển Xanh và Tập đoàn Công nghệ Zero-Alignment cũng có hạm đội ở Biển Titans…… nhưng sao họ lại tấn công tàu Sisyphus? Không có lý do mà.",
+   "en": "The Blue Sea Guard and Zero-Alignment Technologies do have fleets in the Titans Sea too… but why would they attack the Sisyphus? There's no reason."
   },
   "蝎": {
    "vi": "Paracel",
@@ -5325,6 +5373,10 @@
    "vi": "Tùy khối lượng công việc, việc thường ngày thì ban ngày là làm xong thôi.",
    "en": "Depends on the workload. Routine stuff usually gets done during the day."
   },
+  "视野之内，少年正以一种不合常理的状态漂浮于海上，在海浪的簇拥下一点点向西西弗斯号靠近，直到我看清他的脸……": {
+   "vi": "Trong tầm nhìn, thiếu niên đang nổi trên mặt biển trong trạng thái bất thường, dưới sự vây quanh của những con sóng dần tiến lại gần tàu Sisyphus, cho đến khi ta nhìn rõ mặt cậu ấy……",
+   "en": "Within view, a boy floated on the sea in an impossible posture, drifting little by little toward the Sisyphus amid the waves, until I could see his face clearly…"
+  },
   "视野之内，少年正以一种不合常理的状态漂浮于海上，安然自得，仿佛睡得十分香甜。": {
    "vi": "Trong tầm nhìn, một thiếu niên đang nổi trên mặt biển trong trạng thái bất thường, thản nhiên tự tại, như thể đang ngủ rất ngon.",
    "en": "Within view, a boy was floating on the sea in an impossible posture, perfectly at ease, as if fast asleep."
@@ -5425,9 +5477,17 @@
    "vi": "Nhắc mới nhớ, nhớ đồ vật nhanh, đó có phải năng lực Dị Biệt của ta không?",
    "en": "Speaking of which - is fast memorization my Outlier ability?"
   },
+  "说的也是……我去叫人来一起帮忙！": {
+   "vi": "Cũng đúng…… ta đi gọi người đến giúp!",
+   "en": "Right…… I'll go call someone to help!"
+  },
   "说的也是，现在国家和国家之间都隔得十万八千里，以后在路上……哦不，在海上的时间可多了去了。": {
    "vi": "Cũng đúng, bây giờ các nước cách nhau xa tít tắp, sau này thời gian ở trên đường…… à không, trên biển sẽ nhiều lắm.",
    "en": "True. Nations are worlds apart now, and we'll spend so much time on the road… no, on the sea, from now on."
+  },
+  "说话间，一幅奇异的景象吸引了我的目光。": {
+   "vi": "Trong lúc nói, một cảnh tượng kỳ lạ thu hút ánh mắt ta.",
+   "en": "As we spoke, a strange sight caught my eye."
   },
   "说话间，他将那张轻飘飘的纸悬在桌角的酒精灯上，烛焰沿着细腻纹路燎开一条火舌，映出双明明灭灭、不冷不热的眼。": {
    "vi": "Trong lúc nói, hắn treo tờ giấy nhẹ tênh ấy lên ngọn đèn cồn ở góc bàn, ngọn lửa men theo những đường vân mảnh mai liếm thành một lưỡi lửa, phản chiếu đôi mắt lúc sáng lúc tối, không nóng không lạnh.",
@@ -5685,6 +5745,10 @@
    "vi": "Cả báo cáo thực thi của Người Dẫn Lối nữa…… ta có lý do tin rằng, với Người Dẫn Lối, tàu Sisyphus không chỉ là công việc, mà còn là sứ mệnh.",
    "en": "And the Navigator's report as well… I have reason to believe that for the Navigator, the Sisyphus is not just a job, but a mission."
   },
+  "还有，防卫3号之前不是说了什么不明生命体吗，那又是什么东西？外星人？": {
+   "vi": "Hơn nữa, chẳng phải Phòng Vệ 3 vừa nói gì đó về sinh mệnh thể không rõ sao, đó lại là thứ gì? Người ngoài hành tinh?",
+   "en": "Also, didn't Defense Unit 3 mention unidentified life forms? What were those? Aliens?"
+  },
   "还没，怎么了吗？": {
    "vi": "Chưa, có chuyện gì sao?",
    "en": "Not yet. What's up?"
@@ -5704,6 +5768,10 @@
   "这、这不是道德绑架吗！哪有上任第一天就奔着殉职去的啊！": {
    "vi": "Đây, đây chẳng phải ràng buộc đạo đức sao! Làm gì có ai ngày đầu nhậm chức đã lao vào chỗ chết chứ!",
    "en": "Th-this is moral kidnapping! Who rushes toward dying in the line of duty on their first day!"
+  },
+  "这、这从哪儿漂过来的？！": {
+   "vi": "Cái, cái này trôi từ đâu đến thế?!",
+   "en": "Wh-where did he drift in from?!"
   },
   "这、这是要把手册收回去？！蝎教授……！": {
    "vi": "Cái, cái này là thu hồi sổ tay lại?! Giáo sư Paracel……!",
@@ -5896,6 +5964,10 @@
   "连自己名字都不知道？": {
    "vi": "Đến tên mình cũng không biết?",
    "en": "You don't even know your own name?"
+  },
+  "连齐零科技的技术都无法检测出的物种……究竟会是什么？": {
+   "vi": "Loài mà ngay cả kỹ thuật Tập đoàn Công nghệ Zero-Alignment cũng không phát hiện được…… rốt cuộc là gì?",
+   "en": "A species even Zero-Alignment Technologies' technology can't detect… what could it be?"
   },
   "迷茫、纠结、不安，以及暗藏其中的蠢蠢欲动，在多种复杂情绪的裹挟下，我不觉攥紧了手中的册子，没想到——": {
    "vi": "Mơ hồ, giằng xé, bất an, cùng sự rục rịch ẩn chứa trong đó, dưới sự cuốn theo của bao cảm xúc phức tạp, ta không tự chủ nắm chặt cuốn sổ trong tay, không ngờ——",
