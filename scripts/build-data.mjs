@@ -2084,13 +2084,15 @@ function main() {
       subtitle: row.FileName || null,
       text: storyLocalized(row.SummaryKey),
       section: 'Average / summary',
-      // Untranslated archive script text: only zh exists, so no vi/en keys are
-      // claimed (the UI falls back to Chinese and shows its fallback marker).
-      lines: (storyOverlayLines.get(row.FileName) ?? []).map((line) => ({
-        label: line.label || null,
-        text: line.text,
-        textValue: { key: null, zh: line.text }
-      }))
+      // Archive script text goes through the normal story localization path:
+      // TextMap/Crowdin first, then in-repo literal translations
+      // (data/localization/story-literal-translations.json), then Chinese fallback.
+      // An untranslated line claims no vi/en field at all.
+      lines: (storyOverlayLines.get(row.FileName) ?? []).map((line) => {
+        const localized = storyLocalized(line.text);
+        const textValue = localized?.vi || localized?.en ? localized : { key: null, zh: line.text };
+        return { label: line.label || null, text: line.text, textValue };
+      })
     });
   }
   for (let i = 0; i < chapterRows.length; i += 1) {

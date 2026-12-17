@@ -25,13 +25,33 @@
    "vi": "×",
    "en": "×"
   },
+  "——1": {
+   "vi": "——1",
+   "en": "——1"
+  },
+  "——2": {
+   "vi": "——2",
+   "en": "——2"
+  },
+  "——3": {
+   "vi": "——3",
+   "en": "——3"
+  },
   "————————^^。": {
    "vi": "————————^^。",
    "en": "————————^^."
   },
+  "……": {
+   "vi": "……",
+   "en": "……"
+  },
   "……10分钟内再不来我就跟你拼了！": {
    "vi": "……Trong 10 phút nữa mà không đến thì tôi liều mạng với cậu!",
    "en": "……If you're not here in 10 minutes, you're dead to me!"
+  },
+  "…………": {
+   "vi": "…………",
+   "en": "…………"
   },
   "……真奇怪。": {
    "vi": "……Lạ thật.",
@@ -48,6 +68,10 @@
   "、、、、、、、、、、、、、": {
    "vi": "、、、、、、、、、、、、、",
    "en": "、、、、、、、、、、、、、"
+  },
+  "「领航者」。": {
+   "vi": "「Người Dẫn Lối」.",
+   "en": "\"The Navigator.\""
   },
   "「风与土之歌」出新本了。": {
    "vi": "「Khúc Ca Gió Và Đất」 ra tập mới rồi.",
@@ -200,6 +224,10 @@
   "什么事？": {
    "vi": "Chuyện gì?",
    "en": "What is it?"
+  },
+  "什么情况……刚才的人呢？": {
+   "vi": "Chuyện gì thế này…… những người lúc nãy đâu rồi?",
+   "en": "What's going on… where did those people go?"
   },
   "什么时候": {
    "vi": "Khi nào",
@@ -384,6 +412,10 @@
   "你醒得真早，休息够了吗？": {
    "vi": "Cậu dậy sớm thật, nghỉ ngơi đủ chưa?",
    "en": "You're up early. Did you get enough rest?"
+  },
+  "保护好自己。": {
+   "vi": "Bảo vệ bản thân cho tốt.",
+   "en": "Keep yourself safe."
   },
   "做梦都想。": {
    "vi": "Mơ cũng muốn.",
@@ -589,6 +621,10 @@
    "vi": "Thích.",
    "en": "I do."
   },
+  "嗡——": {
+   "vi": "Ong——",
+   "en": "Whirr—"
+  },
   "嗯，但你能快点吗？": {
    "vi": "Ừ, nhưng cậu nhanh lên được không?",
    "en": "Okay, but can you hurry?"
@@ -644,6 +680,10 @@
   "因为我是这场大会的主讲人。": {
    "vi": "Vì tôi là diễn giả chính của hội nghị này.",
    "en": "Because I'm the keynote speaker."
+  },
+  "在此建议广大市民，于各部门各基层工作人员的引导下，有序撤离。": {
+   "vi": "Đề nghị người dân, dưới sự hướng dẫn của các bộ ngành và nhân viên cơ sở, sơ tán một cách trật tự.",
+   "en": "Citizens are advised to evacuate in an orderly manner under the guidance of their departments and frontline staff."
   },
   "在领航者的就任仪式上，观众们议论起「老师」的「丑闻」，困惑迷茫、好友支持，共同鼓舞着领航者许下任职誓言。": {
    "vi": "Tại lễ nhậm chức của Người Dẫn Lối, khán giả bàn tán về 「bê bối」 của 「người thầy」. Giữa hoang mang bối rối và sự ủng hộ của bạn bè, Người Dẫn Lối được tiếp thêm sức mạnh để đọc lời tuyên thệ nhậm chức.",
@@ -817,6 +857,14 @@
    "vi": "Tôi muốn đến tiệm hoa xem tình hình trước đã.",
    "en": "I'd like to go and see the flower shop first."
   },
+  "意识清醒，支持继续。": {
+   "vi": "Ý thức tỉnh táo, cho phép tiếp tục.",
+   "en": "Consciousness clear. Continue."
+  },
+  "意识程度测试。请问您的名字是？": {
+   "vi": "Kiểm tra mức độ ý thức. Xin hỏi tên của bạn là?",
+   "en": "Consciousness level test. What is your name?"
+  },
   "感觉在餐厅里，大家都更关心吃饭。": {
    "vi": "Có cảm giác ở nhà hàng, mọi người quan tâm chuyện ăn hơn.",
    "en": "I feel like at a restaurant, everyone cares more about the food."
@@ -836,6 +884,10 @@
   "我们餐厅见？": {
    "vi": "Chúng ta gặp ở nhà hàng nhé?",
    "en": "Meet at the restaurant?"
+  },
+  "我会在未来，与你重逢。": {
+   "vi": "Ta sẽ gặp lại ngươi trong tương lai.",
+   "en": "I will meet you again in the future."
   },
   "我准备要来给啾咪送饭，想着如果你还没吃的话，我们就能一起了。": {
    "vi": "Tôi định mang đồ ăn cho Jiumi, nghĩ là nếu cậu chưa ăn thì chúng ta có thể ăn cùng nhau.",
@@ -933,6 +985,10 @@
    "vi": "Vậy là cậu tò mò về việc trở thành vật thí nghiệm?",
    "en": "So you're curious about becoming one?"
   },
+  "所有人，立即撤离！！！": {
+   "vi": "Mọi người, lập tức sơ tán!!!",
+   "en": "Everyone, evacuate immediately!!!"
+  },
   "手误": {
    "vi": "Lỡ tay",
    "en": "Typo"
@@ -953,6 +1009,10 @@
    "vi": "thẻ bị từ chối ngân hàng phát hành haha hồng hồng hỏa hỏa hoảng hoảng hốt hốt",
    "en": "card declined by issuer haha redredhothot dazeddazedhazyhazy"
   },
+  "拿好这个。虽然不能抵御伤害，但能让你的身体机能免于「赤潮因子」的攻击。": {
+   "vi": "Cầm lấy cái này. Tuy không chống được sát thương, nhưng giúp cơ thể ngươi tránh khỏi đòn tấn công của「Nhân Tố Thủy Triều Đỏ」.",
+   "en": "Take this. It won't stop damage, but it will shield your body from the \"Scarlet Tide Factor\"."
+  },
   "按时行动。": {
    "vi": "Hành động đúng giờ.",
    "en": "Move on schedule."
@@ -968,6 +1028,14 @@
   "据我所知，没有。": {
    "vi": "Theo tôi biết thì chưa.",
    "en": "Not as far as I know."
+  },
+  "摇晃着起身……目之所及空无一人，不管怎么说，都太奇怪了……": {
+   "vi": "Loạng choạng đứng dậy…… xung quanh không một bóng người, dù thế nào cũng quá kỳ lạ……",
+   "en": "I stagger to my feet… not a soul in sight. No matter how I look at it, this is too strange…"
+  },
+  "撞击声、警报声、爆裂声、哭嚎声……一应在耳边轰鸣炸响，仿佛要就此侵入大脑，然而不久后又如坠入深海，一切凝滞、虚浮着，化作声声软语流过——": {
+   "vi": "Tiếng va đập, tiếng còi báo động, tiếng nổ, tiếng khóc than…… tất cả cùng dội vào tai, như muốn xâm nhập vào tận não bộ, thế nhưng chẳng bao lâu sau lại như chìm vào đáy biển sâu, mọi thứ đông cứng, chơi vơi, hóa thành những lời nhẹ nhàng trôi qua——",
+   "en": "Impact, sirens, explosions, wailing… everything roared in my ears as if about to invade my mind - yet soon it was like sinking into the deep sea: everything frozen, drifting, dissolving into soft murmurs flowing past—"
   },
   "放心吧，我已经把话术都背下来了。": {
    "vi": "Yên tâm đi, tôi thuộc lòng hết lời thoại rồi.",
@@ -1081,6 +1149,14 @@
    "vi": "Không ngờ lại thấy qua cái đó……",
    "en": "Of all the ways to see me……"
   },
+  "海洋生物变异，极有可能是大量工业废料流入海洋的缘故……": {
+   "vi": "Sinh vật biển biến dị, rất có thể là do lượng lớn phế liệu công nghiệp đổ vào biển……",
+   "en": "The mutation of marine life is most likely caused by the huge amount of industrial waste flowing into the ocean…"
+  },
+  "温度26，适宜。电磁干扰I级，优。同步性良好，系统运行稳定，可操作……": {
+   "vi": "Nhiệt độ 26, thích hợp. Nhiễu điện từ cấp I, ưu. Độ đồng bộ tốt, hệ thống vận hành ổn định, có thể thao tác……",
+   "en": "Temperature 26 - suitable. Electromagnetic interference level I - excellent. Synchronization good, system stable, operable…"
+  },
   "点一下之前我和你说的按钮，就可以开启语音功能了。": {
    "vi": "Nhấn vào cái nút tôi chỉ lần trước là bật được chức năng giọng nói đấy.",
    "en": "Press the button I showed you before and you can turn on voice input."
@@ -1092,6 +1168,10 @@
   "玩？": {
    "vi": "Chơi?",
    "en": "Play?"
+  },
+  "环境测试——": {
+   "vi": "Kiểm tra môi trường——",
+   "en": "Environment test—"
   },
   "瑞冬说你已经23个小时没有休息了？！你真的还好吗？！": {
    "vi": "Rydon nói cậu đã 23 tiếng không nghỉ ngơi rồi?! Cậu thật sự ổn chứ?!",
@@ -1128,6 +1208,10 @@
   "确定不会被揍得更惨？": {
    "vi": "Chắc là không bị đánh thảm hơn chứ?",
    "en": "You sure that won't get me beaten up even worse?"
+  },
+  "确认无误。将于三秒后开始——": {
+   "vi": "Xác nhận không có sai sót. Sẽ bắt đầu sau ba giây——",
+   "en": "Confirmed. Starting in three seconds—"
   },
   "神殿的图书室……应该会有很多神秘不能轻易为外人知晓的记载吧。": {
    "vi": "Phòng đọc của thần điện…… chắc có nhiều ghi chép bí ẩn không thể tùy tiện cho người ngoài biết nhỉ.",
@@ -1249,6 +1333,10 @@
    "vi": "Tùy khối lượng công việc, việc thường ngày thì ban ngày là làm xong thôi.",
    "en": "Depends on the workload. Routine stuff usually gets done during the day."
   },
+  "警报声蓦然砸下，被麻醉压轧在地的身体尚未完全复苏，便几乎要被这响声一举掀翻。": {
+   "vi": "Tiếng còi báo động bỗng chốc dội xuống, cơ thể đang bị thuốc mê ép chặt dưới đất chưa kịp hồi phục đã suýt bị âm thanh ấy hất tung.",
+   "en": "The alarm crashed down. My body, still pinned to the ground by anesthesia, had barely recovered - it was almost thrown off by the sound."
+  },
   "让你见识见识谁才是游戏的King，就在今天！": {
    "vi": "Để cậu biết ai mới là King của game, ngay hôm nay!",
    "en": "I'll show you who the real King of games is, today!"
@@ -1268,6 +1356,10 @@
   "诶？那个时候利齿也在吗？": {
    "vi": "Hả? Lúc đó Fang cũng ở đó à?",
    "en": "Huh? You were there too, Fang?"
+  },
+  "请问您的名字是？": {
+   "vi": "Xin hỏi tên của bạn là?",
+   "en": "What is your name?"
   },
   "谜语人？": {
    "vi": "Chơi đố chữ à?",
@@ -1301,6 +1393,10 @@
    "vi": "Trên đường qua đây, cậu mua giúp ít trứng được không?",
    "en": "Could you pick up some eggs on your way over?"
   },
+  "近日，多个沿海城市都爆发了特大规模海啸，中央城区北部营救……": {
+   "vi": "Gần đây, nhiều thành phố ven biển đã xảy ra sóng thần quy mô đặc biệt lớn, khu vực phía bắc trung tâm thành phố đang tiến hành cứu hộ……",
+   "en": "Recently, a massive tsunami struck several coastal cities. Rescue work in the northern central district is underway…"
+  },
   "还是有点紧张……": {
    "vi": "Vẫn hơi căng thẳng……",
    "en": "I'm still a little nervous……"
@@ -1328,6 +1424,10 @@
   "这是又打错字了？": {
    "vi": "Lại gõ nhầm à?",
    "en": "Another typo?"
+  },
+  "这是战场。我没法一直保护你。": {
+   "vi": "Đây là chiến trường. Ta không thể lúc nào cũng bảo vệ ngươi.",
+   "en": "This is a battlefield. I can't protect you forever."
   },
   "这破东西真难用……": {
    "vi": "Cái thứ chết tiệt này khó dùng thật……",
@@ -1461,6 +1561,10 @@
    "vi": "Thảo nào dạo này cứ thấy hơi choáng váng.",
    "en": "No wonder I've been feeling a bit dizzy lately."
   },
+  "集中精神。别发呆。": {
+   "vi": "Tập trung tinh thần. Đừng ngẩn ngơ.",
+   "en": "Focus. Don't space out."
+  },
   "领航者也该小心。厨房这个地方，可比看上去危险多了。": {
    "vi": "Người Dẫn Lối cũng nên cẩn thận. Cái bếp nguy hiểm hơn vẻ ngoài nhiều đấy.",
    "en": "You should be careful too, Navigator. Kitchens are far more dangerous than they look."
@@ -1582,8 +1686,8 @@
    "en": "There are too many unknowns in the black market."
   },
   "？": {
-   "vi": "?",
-   "en": "?"
+   "vi": "？",
+   "en": "？"
   }
  }
 }
