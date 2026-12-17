@@ -389,8 +389,7 @@ async function main() {
       try {
         productionProbe = await runProductionProbe({
           baseUrl: options.baseUrl && options.target === 'production' ? baseUrl : config.productionBaseUrl,
-          logger: logger.child('production'),
-          tableName: fixtures.table?.name ?? ''
+          logger: logger.child('production')
         });
         results.push(...productionProbe.results);
         logger.info('Production probe finished', {

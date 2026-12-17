@@ -176,7 +176,7 @@ function recordFor({ path, kind, probeResult, attempts, extra = {} }) {
   };
 }
 
-export async function runProductionProbe({ baseUrl = config.productionBaseUrl, logger, tableName = '' } = {}) {
+export async function runProductionProbe({ baseUrl = config.productionBaseUrl, logger } = {}) {
   const startedMs = Date.now();
   const startedAt = new Date().toISOString();
   const probes = [];
@@ -295,18 +295,8 @@ export async function runProductionProbe({ baseUrl = config.productionBaseUrl, l
     { id: 'PROD-004', name: 'Public production equipment list is reachable', path: '/equipment', kind: 'html' },
     { id: 'PROD-005', name: 'Public production enemy list is reachable', path: '/enemies', kind: 'html' },
     { id: 'PROD-006', name: 'Public production story list is reachable', path: '/story', kind: 'html' },
-    { id: 'PROD-007', name: 'Public production database index is reachable', path: '/database', kind: 'html' },
-    { id: 'PROD-008', name: 'Public production search is reachable', path: '/search?q=a', kind: 'html' },
-    ...(tableName
-      ? [
-          {
-            id: 'PROD-009',
-            name: 'Public production raw-table API is reachable',
-            path: `/api/raw/${encodeURIComponent(tableName)}`,
-            kind: 'json'
-          }
-        ]
-      : [])
+    { id: 'PROD-007', name: 'Public production tidemark list is reachable', path: '/tidemarks', kind: 'html' },
+    { id: 'PROD-008', name: 'Public production search is reachable', path: '/search?q=a', kind: 'html' }
   ];
 
   const assetChecks = [
