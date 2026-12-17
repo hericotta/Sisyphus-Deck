@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8362,
+  "keyCount": 8364,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -69099,6 +69099,13 @@
         "trail": "equipment.recommend.title"
       }
     ],
+    "UI.Friend.Agree": [
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[15].textValue"
+      }
+    ],
     "UI.Function.MonthCard": [
       {
         "file": "systems",
@@ -70957,6 +70964,13 @@
         "file": "systems",
         "category": "systems",
         "trail": "topUp.pass.name"
+      }
+    ],
+    "UI.PhoneChat.LetterAccept": [
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[33].lines[6].textValue"
       }
     ],
     "UI.PhoneChat.SubCardOpen.300101": [
@@ -76094,6 +76108,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[3].voices[4].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[79].lines[25].textValue"
       },
       {
         "file": "story",
