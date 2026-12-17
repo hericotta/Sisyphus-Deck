@@ -163,3 +163,7 @@ Other asset scripts:
 4. **Stale docs**: older layout paths (`characters/static_splashart/…`,
    `tidemarks/static_splashart_tm/…`, `skills/{basic_attack,skill,ultimate}/…`) no
    longer match the bucket; the live bucket is flat-key (see §Live bucket inventory).
+5. **612346.xyz fan archive**: a further 1,871 game files (Spine rigs, Live2D
+   models, SFX/BGM, scene backgrounds, head avatars, role icons, UI textures) are
+   available there and not yet in the bucket. Tooling, gap table and additive-only
+   import rules: [ARCHIVE_612346_INTEGRATION.md](ARCHIVE_612346_INTEGRATION.md).

@@ -15,6 +15,8 @@
     "skills:validate": "node scripts/validate-skill-descriptions.mjs",
     "assets:placeholders": "node scripts/assets/generate-placeholders.mjs",
     "assets:r2-index": "node scripts/assets/r2-index.mjs",
+    "archive:crawl": "node scripts/archive/crawl-612346.mjs",
+    "archive:import": "node scripts/archive/import-to-r2.mjs",
     "rust:build": "cargo build --release --manifest-path tools/zeroera/Cargo.toml",
     "rust:test": "cargo test --manifest-path tools/zeroera/Cargo.toml",
     "rust:source-verify": "cargo run --quiet --manifest-path tools/zeroera/Cargo.toml -- source verify",
