@@ -49,6 +49,7 @@ const CACHE = path.resolve(option('--cache', path.join(OUT, 'cache')));
 const DELAY = Number(option('--delay', '120'));
 const REFRESH = has('--refresh');
 const WITH_STORY = has('--story');
+const WITH_SCRIPTS = has('--scripts');
 
 fs.mkdirSync(CACHE, { recursive: true });
 
@@ -191,6 +192,46 @@ async function main() {
   };
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'inventory.json'), `${JSON.stringify(inventory, null, 2)}\n`);
+
+  if (WITH_SCRIPTS) {
+    // The archive serves one JSON per game script: /zeroera/story/<AvgConfig.FileName>.json
+    const avgConfigFile = path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'AvgConfig.json');
+    const avgNames = fs.existsSync(avgConfigFile)
+      ? JSON.parse(fs.readFileSync(avgConfigFile, 'utf8')).map((row) => row.FileName).filter(Boolean)
+      : [];
+    const readerNames = [...sectionHtml.story.matchAll(/data-chapter="([^"]+)"/g)].map((match) => match[1].replace(/\.csv$/, ''));
+    const names = [...new Set([...avgNames, ...readerNames])].sort();
+    const scripts = {};
+    for (const name of names) {
+      const text = await fetchText(`${BASE}/zeroera/story/${encodeURIComponent(name)}.json`, 'story-script');
+      if (!text) continue;
+      try {
+        const json = JSON.parse(text);
+        scripts[name] = {
+          file: json.file ?? null,
+          code: json.code ?? null,
+          title: json.title ?? null,
+          bg: json.bg ?? null,
+          bgFile: json.bgFile ?? null,
+          bgm: json.bgm ?? null,
+          lineCount: (json.lines ?? []).length,
+          lines: (json.lines ?? []).map((line) => ({ type: line.type ?? null, speaker: line.speaker ?? '', text: line.text ?? '' }))
+        };
+      } catch {
+        failures.push({ url: `/zeroera/story/${name}.json`, kind: 'story-script', error: 'invalid JSON' });
+      }
+    }
+    const out = {
+      schemaVersion: 1,
+      source: `${BASE}/zeroera/story/`,
+      fetchedAt: new Date().toISOString(),
+      attribution: inventory.attribution,
+      scriptCount: Object.keys(scripts).length,
+      scripts
+    };
+    fs.writeFileSync(path.join(OUT, 'story-scripts.json'), `${JSON.stringify(out, null, 2)}\n`);
+    console.log(`story scripts: ${Object.keys(scripts).length} of ${names.length} names`);
+  }
 
   if (WITH_STORY) {
     const chapters = [];

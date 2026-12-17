@@ -80,8 +80,9 @@ well inside the R2 free tier.
   numbers to `AvgConfig` IDs is not 1:1 (local IDs are sparse: 1…40213). The archive
   reader does expose the exact game file name per chapter (`data-chapter="01before.csv"`),
   so a match is possible only when that name equals `AvgConfig.FileName` exactly.
-  Implemented (see §5a): **49 chapters / 3,246 lines** matched exactly; the remaining
-  chapters stay unmerged rather than guessed.
+  The archive also serves one JSON per script at `/zeroera/story/<FileName>.json`.
+  Implemented (see §5a): **all 83 local AVG records / 4,785 lines** matched exactly
+  by file name; nothing is guessed.
 - **Character profile extras**: the archive shows birthplace, faction, ability rating,
   identity, blood type, specialty, likes, dislikes (`baseinfo` locally only has
   name/race/age/height/birthday from `Heroinfo.*`).
@@ -105,16 +106,20 @@ npm scripts: `archive:crawl`, `archive:import`.
 
 ## 5a. Story-lines overlay (implemented, PASS)
 
-- `scripts/archive/build-story-overlay.mjs` reads the archive reader index, the crawled
-  `story-lines.json` and `AvgConfig.json`, keeps only exact `FileName` matches, and writes
-  `data/archive-overlay/story-lines.json` (committed; 49 chapters, 3,246 lines).
+- `crawl-612346.mjs --scripts` fetches `/zeroera/story/<AvgConfig.FileName>.json` for the
+  union of the 83 local AvgConfig names and the 86 reader chapters (119 of 120 fetched;
+  one reader-only Chinese-named test script is 404). Each JSON has
+  `{file, slug, code, title, bg, bgFile, bgm, lines:[{type, speaker, text}]}`.
+- `scripts/archive/build-story-overlay.mjs` keeps only exact `FileName` matches against
+  `AvgConfig.json` and writes `data/archive-overlay/story-lines.json`
+  (committed; **83 chapters, 4,785 lines**, plus `bg`/`bgFile`/`bgm` references).
 - `scripts/build-data.mjs` merges those lines into the matching AVG story records as
   `{ label: speaker, text, textValue: { key: null, zh, vi: null, en: null } }`.
   No translation is invented: VI/EN render the Chinese fallback, as the policy requires.
 - The merge is optional and reversible: delete the overlay file (or don't commit it) and
   the build output is unchanged.
 - `node scripts/archive/build-story-overlay.mjs --check` fails on drift.
-- Verified: `data:build` PASS (story 1,214; 49 AVG records now carry 3,246 lines),
+- Verified: `data:build` PASS (all 83 AVG records now carry 4,785 lines),
   `data:validate` PASS with the same 2 warnings, 28/28 targeted tests PASS.
 
 ## 6. Safety rules for this import
