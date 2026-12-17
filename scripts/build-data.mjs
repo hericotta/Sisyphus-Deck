@@ -2084,10 +2084,12 @@ function main() {
       subtitle: row.FileName || null,
       text: storyLocalized(row.SummaryKey),
       section: 'Average / summary',
+      // Untranslated archive script text: only zh exists, so no vi/en keys are
+      // claimed (the UI falls back to Chinese and shows its fallback marker).
       lines: (storyOverlayLines.get(row.FileName) ?? []).map((line) => ({
         label: line.label || null,
         text: line.text,
-        textValue: { key: null, zh: line.text, vi: null, en: null }
+        textValue: { key: null, zh: line.text }
       }))
     });
   }
