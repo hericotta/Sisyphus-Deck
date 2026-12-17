@@ -77,8 +77,11 @@ well inside the R2 free tier.
 
 - **Story scripts**: local `story.json` has 83 AVG summary records with empty `lines`;
   the archive has 128 chapters with 7,629 speaker-tagged lines. Mapping archive chapter
-  numbers to `AvgConfig` IDs is not 1:1 (local IDs are sparse: 1…40213), so a match must
-  be evidence-based (title/summary text), not assumed.
+  numbers to `AvgConfig` IDs is not 1:1 (local IDs are sparse: 1…40213). The archive
+  reader does expose the exact game file name per chapter (`data-chapter="01before.csv"`),
+  so a match is possible only when that name equals `AvgConfig.FileName` exactly.
+  Implemented (see §5a): **49 chapters / 3,246 lines** matched exactly; the remaining
+  chapters stay unmerged rather than guessed.
 - **Character profile extras**: the archive shows birthplace, faction, ability rating,
   identity, blood type, specialty, likes, dislikes (`baseinfo` locally only has
   name/race/age/height/birthday from `Heroinfo.*`).
@@ -99,6 +102,20 @@ well inside the R2 free tier.
 | `tests/archive-612346.test.mjs` | 8 offline tests of the parsers and key mapping |
 
 npm scripts: `archive:crawl`, `archive:import`.
+
+## 5a. Story-lines overlay (implemented, PASS)
+
+- `scripts/archive/build-story-overlay.mjs` reads the archive reader index, the crawled
+  `story-lines.json` and `AvgConfig.json`, keeps only exact `FileName` matches, and writes
+  `data/archive-overlay/story-lines.json` (committed; 49 chapters, 3,246 lines).
+- `scripts/build-data.mjs` merges those lines into the matching AVG story records as
+  `{ label: speaker, text, textValue: { key: null, zh, vi: null, en: null } }`.
+  No translation is invented: VI/EN render the Chinese fallback, as the policy requires.
+- The merge is optional and reversible: delete the overlay file (or don't commit it) and
+  the build output is unchanged.
+- `node scripts/archive/build-story-overlay.mjs --check` fails on drift.
+- Verified: `data:build` PASS (story 1,214; 49 AVG records now carry 3,246 lines),
+  `data:validate` PASS with the same 2 warnings, 28/28 targeted tests PASS.
 
 ## 6. Safety rules for this import
 
@@ -145,7 +162,11 @@ CLOUDFLARE_API_TOKEN=… npm run archive:import -- --upload --confirm I_UNDERSTA
 
 - Crawl: **PASS** (343 pages, 0 failures, 2,620 files, 128 chapters / 7,629 lines).
 - Gap report: **PASS** (1,871 missing vs the live bucket).
-- Staging: **PASS (demo batch)** - see the onboarding report; full set pending scope.
-- Upload to R2: **BLOCKED** - no R2 edit token in this environment yet.
-- Story/data merge into the site: **NOT TESTED** - mapping and UI integration not started.
-- Spine/Live2D: **NOT TESTED** - no viewer, scope decision pending.
+- Staging: **PASS** - first batch 112 files staged with sha256.
+- Upload to R2: **PASS (first batch)** - 112 objects added (scenes 46, icons 57,
+  skins 7, fx 2); bucket grew 965 → 1,077 objects; registries refreshed
+  (`icons 242`, `scenes 86`, `skins 46`); `data:build` PASS.
+- Remaining families (1,759 files: spine, live2d, audio, head, roles, activity,
+  other, textures3d, ui): in progress / pending scope.
+- Story-lines overlay: **PASS** - 49 chapters, 3,246 lines, exact FileName matches.
+- Spine/Live2D consumption in the UI: **NOT TESTED** - no viewer yet.
