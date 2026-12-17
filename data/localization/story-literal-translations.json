@@ -197,6 +197,10 @@
    "vi": "……được không?",
    "en": "…okay?"
   },
+  "……好吧，我明白了。接下来就由我来指导你。": {
+   "vi": "……Được thôi, ta hiểu rồi. Tiếp theo để ta hướng dẫn ngươi.",
+   "en": "…All right, I understand. I'll guide you from here."
+  },
   "……好安静啊。": {
    "vi": "……Yên tĩnh quá.",
    "en": "…It's so quiet."
@@ -505,6 +509,10 @@
    "vi": "Không phải tôi không phải tôi, là một chú chim mũm mĩm.",
    "en": "Not me, not me! It's a chubby little bird."
   },
+  "不是那方面的恶劣啦。是他太爱捉弄人了，当然，他也不会在大众面前这样。": {
+   "vi": "Không phải tệ hại kiểu đó. Là vì ông ấy quá thích trêu người, đương nhiên, trước đám đông ông ấy sẽ không làm vậy.",
+   "en": "Not that kind of wicked. He just loves teasing people - though of course he wouldn't do that in public."
+  },
   "不是问我？那是……": {
    "vi": "Không phải hỏi tôi? Vậy là……",
    "en": "Not asking me? Then……"
@@ -637,6 +645,10 @@
    "vi": "Không trả là bị thu phí làm thẻ đấy.",
    "en": "If you don't return it, they'll charge you a replacement fee."
   },
+  "不错，这样你的身份与使命就正式生效了，{player}。": {
+   "vi": "Không tệ, như vậy thân phận và sứ mệnh của ngươi chính thức có hiệu lực rồi, {player}.",
+   "en": "Not bad - with this, your identity and mission are officially in effect, {player}."
+  },
   "不领情就算了，先关在医疗室吧，反正在海上他们也无处可逃。其他的等身体恢复了再说。": {
    "vi": "Không nhận thì thôi, cứ nhốt ở phòng y tế trước, dù sao trên biển họ cũng không trốn được. Chuyện khác đợi hồi phục rồi tính.",
    "en": "If they won't accept it, fine - keep them locked in the medical bay for now. They can't escape at sea anyway. We'll deal with the rest after they recover."
@@ -717,6 +729,10 @@
    "vi": "Cũng đúng…… ta, không có quyền lựa chọn.",
    "en": "Right… I have no choice."
   },
+  "也就是说处理灾祸，算是领航者的工作之一了……": {
+   "vi": "Tức là xử lý Tai Họa, được coi là một trong những công việc của Người Dẫn Lối……",
+   "en": "So dealing with Calamities counts as part of the Navigator's work…"
+  },
   "于是，西西弗斯号也再度起航，目的是让「孤岛重聚」，集结一切能够集结的力量，阻止灾难再次发生。": {
    "vi": "Thế là, tàu Sisyphus lại ra khơi, mục đích là để「tái hợp những hòn đảo cô lập」, tập hợp mọi sức mạnh có thể tập hợp, ngăn chặn thảm họa tái diễn.",
    "en": "So the Sisyphus set sail once more, to \"reunite the islands\", gather every strength that can be gathered, and prevent the disaster from happening again."
@@ -752,6 +768,10 @@
   "人还在，就在你刚才突然跑开的地方。": {
    "vi": "Vẫn ở đây, ngay chỗ cậu vừa đột nhiên chạy đi đấy.",
    "en": "Still here, right where you suddenly ran off."
+  },
+  "什么……": {
+   "vi": "Gì……",
+   "en": "What…"
   },
   "什么事？": {
    "vi": "Chuyện gì?",
@@ -876,6 +896,10 @@
   "伤得重不重？": {
    "vi": "Bị thương có nặng không?",
    "en": "How bad is it?"
+  },
+  "但恐惧只是一种负面情绪，在转化为行动之前，解决不了任何问题。": {
+   "vi": "Nhưng sợ hãi chỉ là một cảm xúc tiêu cực, trước khi chuyển thành hành động, nó không giải quyết được vấn đề gì.",
+   "en": "But fear is just a negative emotion - before it turns into action, it solves nothing."
   },
   "但若历史的轨迹并非一条无限延长的曲线，而是，一个圆呢？": {
    "vi": "Nhưng nếu quỹ đạo của lịch sử không phải một đường cong kéo dài vô tận, mà là một vòng tròn thì sao?",
@@ -1033,6 +1057,10 @@
    "vi": "Xin chào! Cho hỏi ngài là thuyền viên phải không? Sao trên tàu tự nhiên mất điện vậy……",
    "en": "Hello! Are you a crew member, sir? Why did the ship suddenly lose power…"
   },
+  "你就这样放任它们攻击齐零科技大楼？": {
+   "vi": "Ngài cứ để mặc chúng tấn công toà nhà Tập đoàn Công nghệ Zero-Alignment như vậy?",
+   "en": "You're just letting them attack the building?"
+  },
   "你居然王乐": {
    "vi": "Cậu lại quyen",
    "en": "You actually forgto"
@@ -1052,6 +1080,10 @@
   "你怎么知道的？": {
    "vi": "Sao cậu biết?",
    "en": "How do you know?"
+  },
+  "你怎么突然演上舞台剧了？": {
+   "vi": "Sao ngươi tự nhiên diễn kịch sân khấu thế?",
+   "en": "Why are you suddenly performing in a stage play?"
   },
   "你怎么能不汇报行程擅自行动！这样一来，要取消多少日程！付多少违约金啊！": {
    "vi": "Sao ngươi có thể không báo cáo lịch trình mà tự ý hành động! Như vậy, phải hủy bao nhiêu lịch trình! Trả bao nhiêu tiền phạt vi phạm hợp đồng đây!",
@@ -1172,6 +1204,10 @@
   "你能有什么法子……": {
    "vi": "Ngươi thì có cách gì……",
    "en": "What way could you possibly have…"
+  },
+  "你要去清除灾祸？你不害怕吗？": {
+   "vi": "Ngươi muốn đi dẹp Tai Họa? Ngươi không sợ sao?",
+   "en": "You're going to clear out the Calamities? Aren't you afraid?"
   },
   "你要是喜欢，以后我也每天过来给你讲故事吧，虽然……现在都是工作的事了，应该会很无聊。": {
    "vi": "Nếu ngươi thích, sau này ngày nào ta cũng đến kể chuyện cho ngươi nhé, tuy là…… bây giờ toàn chuyện công việc, chắc sẽ chán lắm.",
@@ -1417,6 +1453,10 @@
    "vi": "Đừng vội, tôi hiểu rồi, cậu muốn học gõ chữ phải không?",
    "en": "Easy, I get it. You want to learn to type, right?"
   },
+  "别担心{player}，让我们一起赢下这场「考验」吧！": {
+   "vi": "Đừng lo {player}, chúng ta cùng thắng trận「thử thách」này đi!",
+   "en": "Don't worry, {player} - let's win this \"test\" together!"
+  },
   "别担心，不过是会忘掉过去一些鸡毛蒜皮的小事罢了。反正有这么个靠谱的「副官」在身边，想来也不会出什么乱子。": {
    "vi": "Đừng lo, chẳng qua là sẽ quên đi vài chuyện vặt vãnh trong quá khứ thôi. Dù sao có một「phó quan」đáng tin như thế này ở bên cạnh, chắc cũng không xảy ra rối loạn gì đâu.",
    "en": "Don't worry - you'll just forget some trivial things from the past. With such a reliable \"adjutant\" at your side, I doubt anything will go wrong."
@@ -1424,6 +1464,10 @@
   "别担心，就算没有那个能力，记忆恢复也是迟早的事。": {
    "vi": "Đừng lo, dù không có năng lực đó, việc hồi phục ký ức cũng chỉ là chuyện sớm muộn.",
    "en": "Don't worry - even without that ability, memory recovery is only a matter of time."
+  },
+  "别管我了……诶？不对啊，诺瓦帝国有「赤晶防护墙」保护，按理说是不会出现灾祸的啊。": {
+   "vi": "Đừng để ý ta…… ơ? Không đúng, Đế quốc Nova có「tường phòng hộ Tinh Thể Đỏ」bảo vệ, đáng lý không thể xuất hiện Tai Họa chứ.",
+   "en": "Never mind me… eh? Wait - the Nova Empire has the \"Scarlet Crystal Barrier\" for protection. By all rights, Calamities shouldn't appear."
   },
   "别装傻，你们费这么大功夫取到的样本，总不会不小心弄丢了吧？": {
    "vi": "Đừng giả ngốc, mẫu vật mà các ngươi vất vả lắm mới lấy được, chẳng lẽ lại vô tình làm mất?",
@@ -1544,6 +1588,10 @@
   "原来是这样……": {
    "vi": "Ra là vậy……",
    "en": "I see……"
+  },
+  "原来是这样……怪不得你说是被我骗上「贼船」的。": {
+   "vi": "Thì ra là vậy…… hèn gì ngươi nói bị ta lừa lên「thuyền giặc」.",
+   "en": "I see… no wonder you said I tricked you onto a \"pirate ship\"."
   },
   "原来西西弗斯号还要负责这些工作，真了不起……": {
    "vi": "Thì ra tàu Sisyphus còn phụ trách những công việc này, giỏi thật……",
@@ -1745,6 +1793,10 @@
    "vi": "Haha, mới chỉ là khởi đầu thôi, hơn nữa như vậy chẳng phải càng tiện để ngươi hoàn thành nhiệm vụ sao.",
    "en": "Heh, it's only just begun - and this makes it easier for you to complete your mission, doesn't it."
   },
+  "呵，如果连这点灾祸都处理不了，等之后到了海上，在完全孤立无援、同时还要守护住西西弗斯号的情况下，你们又该怎么办？": {
+   "vi": "Hừ, nếu ngay cả chút Tai Họa này cũng không xử lý nổi, thì sau này ra biển, trong hoàn cảnh hoàn toàn cô lập không viện trợ, đồng thời còn phải bảo vệ tàu Sisyphus, các ngươi sẽ làm thế nào?",
+   "en": "Heh, if you can't handle even this much, what will you do out at sea, completely cut off with no support, while also having to protect the Sisyphus?"
+  },
   "呵，就算你想，齐零科技也想不出什么能考你的了。": {
    "vi": "Hừ, dù ngươi muốn, Tập đoàn Công nghệ Zero-Alignment cũng nghĩ không ra thứ gì để khảo hạch ngươi nữa.",
    "en": "Heh, even if you wanted it, Zero-Alignment Technologies couldn't think of anything left to test you on."
@@ -1792,6 +1844,10 @@
   "咦？这是什么……": {
    "vi": "Ơ? Cái gì đây……",
    "en": "Huh? What's this…"
+  },
+  "咳……灾祸，这群自赤潮爆发后就莫名其妙涌现出来的，无差别攻击人类的怪物！": {
+   "vi": "Khụ…… Tai Họa, lũ quái vật từ khi Thủy Triều Đỏ bùng phát đã xuất hiện một cách khó hiểu, tấn công con người vô phân biệt!",
+   "en": "Ahem… Calamities - these monsters that appeared out of nowhere after the Scarlet Tide broke out, attacking humans indiscriminately!"
   },
   "咳咳！": {
    "vi": "Khụ khụ!",
@@ -1889,9 +1945,17 @@
    "vi": "Ồ~! Không hổ là tàu Sisyphus, êm ái chẳng khác gì trên đất liền!",
    "en": "Ooh~! As expected of the Sisyphus - it's as steady as being on land!"
   },
+  "哦好，等我组织下语言……": {
+   "vi": "Ờ được, đợi ta sắp xếp lời nói đã……",
+   "en": "Oh, okay, let me get my words together…"
+  },
   "哦，原来是这个。": {
    "vi": "Ồ, thì ra là chuyện này.",
    "en": "Oh, that."
+  },
+  "哦，对了，我突然想起来，找你们还有另外一件事……": {
+   "vi": "À, đúng rồi, ta chợt nhớ ra, tìm các ngươi còn một việc khác……",
+   "en": "Oh, right - it just occurred to me, I called you here for one more thing…"
   },
   "哦，看来不是。": {
    "vi": "Ồ, xem ra không phải.",
@@ -2045,6 +2109,10 @@
    "vi": "À, còn một chuyện muốn phiền Người Dẫn Lối……",
    "en": "Oh, there's one more thing I'd like to ask of you……"
   },
+  "啊？": {
+   "vi": "Hả?",
+   "en": "Huh?"
+  },
   "啊？你有说什么吗？": {
    "vi": "Hả? Ngươi vừa nói gì à?",
    "en": "Huh? Did you say something?"
@@ -2116,6 +2184,10 @@
   "嗯……真是令人怀念的称呼。": {
    "vi": "Ừm…… thật là một cách gọi hoài niệm.",
    "en": "Mm… what a nostalgic title."
+  },
+  "嗯。诺瓦帝国民众对齐零科技特别信任，所以不仅是领航者的考核，之后西西弗斯号的工作，也会在一定程度上受齐零科技监督指引。": {
+   "vi": "Ừm. Người dân Đế quốc Nova đặc biệt tin tưởng Tập đoàn Công nghệ Zero-Alignment, nên không chỉ khảo hạch Người Dẫn Lối, mà công việc của tàu Sisyphus sau này cũng sẽ phần nào chịu sự giám sát và chỉ dẫn của họ.",
+   "en": "Yeah. The people of the Nova Empire trust Zero-Alignment Technologies deeply, so not only the Navigator's assessment, but the Sisyphus's future work will also be supervised and guided by them to some extent."
   },
   "嗯嗯……哇！好好吃！": {
    "vi": "Ừm ừm…… oa! Ngon quá!",
@@ -2272,6 +2344,10 @@
   "在海浪的簇拥下，他一点点向西西弗斯号靠近，直到我足以看清他的脸。": {
    "vi": "Dưới sự vây quanh của những con sóng, cậu ấy dần dần tiến lại gần tàu Sisyphus, cho đến khi ta đủ nhìn rõ mặt cậu ấy.",
    "en": "Cradled by the waves, he drifted little by little toward the Sisyphus, until I could see his face clearly."
+  },
+  "在说什么悄悄话呢？不会是关于我的坏话吧？": {
+   "vi": "Đang thì thầm gì thế? Không phải nói xấu ta đấy chứ?",
+   "en": "What are you whispering about? Not saying bad things about me, I hope?"
   },
   "在领航者的就任仪式上，观众们议论起「老师」的「丑闻」，困惑迷茫、好友支持，共同鼓舞着领航者许下任职誓言。": {
    "vi": "Tại lễ nhậm chức của Người Dẫn Lối, khán giả bàn tán về 「bê bối」 của 「người thầy」. Giữa hoang mang bối rối và sự ủng hộ của bạn bè, Người Dẫn Lối được tiếp thêm sức mạnh để đọc lời tuyên thệ nhậm chức.",
@@ -2465,6 +2541,10 @@
    "vi": "Được, vậy chờ cậu đến lấy.",
    "en": "Okay, I'll wait for you to pick it up."
   },
+  "如你们所见，齐零科技大楼正在遭受古海洋「灾祸」的袭击。": {
+   "vi": "Như các ngươi thấy, toà nhà Tập đoàn Công nghệ Zero-Alignment đang bị「Tai Họa」của biển cổ đại tấn công.",
+   "en": "As you can see, the Zero-Alignment Technologies building is under attack by \"Calamities\" from the ancient ocean."
+  },
   "如果你迷茫、纠结、不安……那就接受它。": {
    "vi": "Nếu ngươi mơ hồ, giằng xé, bất an…… thì hãy chấp nhận nó.",
    "en": "If you're confused, conflicted, uneasy… then accept it."
@@ -2621,6 +2701,10 @@
    "vi": "Chính là hắn!",
    "en": "That's the one!"
   },
+  "就是这件事。": {
+   "vi": "Chính là việc này.",
+   "en": "That's the thing."
+  },
   "就是这样才有趣啊。": {
    "vi": "Chính vì thế mới thú vị chứ.",
    "en": "That's exactly what makes it interesting."
@@ -2648,6 +2732,10 @@
   "就该这样嘛！能成为西西弗斯号的一员，谁会想当流浪汉啊。": {
    "vi": "Phải thế chứ! Được làm thành viên tàu Sisyphus, ai lại muốn làm kẻ lang thang chứ.",
    "en": "That's the way! Who'd want to be a vagrant when they can be part of the Sisyphus?"
+  },
+  "居然这么顺利……": {
+   "vi": "Vậy mà lại thuận lợi thế……",
+   "en": "It went so smoothly…"
   },
   "已就位。": {
    "vi": "Đã vào vị trí.",
@@ -2696,6 +2784,10 @@
   "应急电源已停用，西西弗斯号将于三秒内彻底断电，三……": {
    "vi": "Nguồn điện khẩn cấp đã ngừng, tàu Sisyphus sẽ mất điện hoàn toàn trong ba giây, ba……",
    "en": "Emergency power disabled. The Sisyphus will lose all power in three seconds. Three…"
+  },
+  "应该……也就是普通熟人吧。其实我也不太了解。": {
+   "vi": "Chắc là…… chỉ là người quen bình thường thôi. Thật ra ta cũng không hiểu rõ lắm.",
+   "en": "Probably… just ordinary acquaintances. Honestly, I don't know him well either."
   },
   "应该……吧？": {
    "vi": "Chắc…… là vậy?",
@@ -2756,6 +2848,10 @@
   "当然。": {
    "vi": "Tất nhiên.",
    "en": "Of course."
+  },
+  "当然不是，所以才来找你们啊。": {
+   "vi": "Đương nhiên không phải, chính vì thế mới tìm các ngươi.",
+   "en": "Of course not - that's why I called you."
   },
   "当然可以！": {
    "vi": "Tất nhiên rồi!",
@@ -2825,6 +2921,10 @@
    "vi": "Sao thế Serval?",
    "en": "What is it, Serval?"
   },
+  "怎么了？！感觉楼都晃了一下！": {
+   "vi": "Sao thế?! Cả toà nhà như rung lên!",
+   "en": "What was that?! The whole building shook!"
+  },
   "怎么会在那种地方……": {
    "vi": "Sao lại để ở chỗ đó……",
    "en": "Why would it be there……"
@@ -2873,6 +2973,10 @@
    "vi": "Sao? Lại bị người ta bám lấy à?",
    "en": "What? Got cornered by someone again?"
   },
+  "怕。": {
+   "vi": "Sợ.",
+   "en": "Afraid."
+  },
   "怪不得，大家看起来都是小孩子呢。所以……": {
    "vi": "Hèn gì, ai trông cũng như trẻ con vậy. Vậy thì……",
    "en": "No wonder everyone looks like a kid. So…"
@@ -2912,6 +3016,10 @@
   "想。": {
    "vi": "Muốn.",
    "en": "I do."
+  },
+  "想什么呢，当然得用武器了，而且是齐零科技特殊制造的、植入了赤晶技术的武器。": {
+   "vi": "Nghĩ gì thế, đương nhiên phải dùng vũ khí rồi, mà là vũ khí do Tập đoàn Công nghệ Zero-Alignment chế tạo đặc biệt, cấy ghép kỹ thuật Tinh Thể Đỏ.",
+   "en": "What are you thinking - weapons, of course. Weapons specially made by Zero-Alignment Technologies with Scarlet Crystal tech embedded."
   },
   "想先去花店看看情况。": {
    "vi": "Tôi muốn đến tiệm hoa xem tình hình trước đã.",
@@ -2992,6 +3100,14 @@
   "我以为你们已经拿走了。": {
    "vi": "Ta tưởng các ngươi đã lấy đi rồi.",
    "en": "I thought you already took it."
+  },
+  "我们不是发小吗？": {
+   "vi": "Chúng ta chẳng phải bạn thân từ nhỏ sao?",
+   "en": "Aren't we childhood friends?"
+  },
+  "我们关系怎么样？": {
+   "vi": "Quan hệ của chúng ta thế nào?",
+   "en": "What's our relationship like?"
   },
   "我们可以达成合作。": {
    "vi": "Chúng ta có thể hợp tác.",
@@ -3268,6 +3384,10 @@
   "我，{Player}在此宣誓。": {
    "vi": "Ta, {Player}, xin thề tại đây.",
    "en": "I, {Player}, do hereby swear."
+  },
+  "我？齐零科技只有我一个官方发言人，我的命可是很宝贵的。": {
+   "vi": "Ta? Tập đoàn Công nghệ Zero-Alignment chỉ có mình ta là người phát ngôn chính thức, mạng của ta quý giá lắm.",
+   "en": "Me? Zero-Alignment Technologies has only me as official spokesperson - my life is precious."
   },
   "所以{Player}必须靠自己醒过来，才算完成了测试，也即通过领航者的最终考核。": {
    "vi": "Vì vậy {Player} phải tự mình tỉnh lại, mới được coi là hoàn thành bài kiểm tra, tức là vượt qua kỳ khảo hạch cuối cùng của Người Dẫn Lối.",
@@ -3609,6 +3729,10 @@
    "vi": "Hơn nữa, ngươi cũng không đảm bảo được đứa trẻ dưới đất kia thật sự an toàn đâu nhỉ.",
    "en": "Besides, you can't guarantee that child on the floor is really unharmed."
   },
+  "更奇怪的是，这些灾祸对齐零科技的攻击欲望，似乎格外强烈。": {
+   "vi": "Kỳ lạ hơn là, ham muốn tấn công Tập đoàn Công nghệ Zero-Alignment của những Tai Họa này, hình như đặc biệt mạnh mẽ.",
+   "en": "Stranger still, these Calamities seem especially eager to attack Zero-Alignment Technologies."
+  },
   "最近的工作差不多都处理好了，这几天刚好比较清闲。": {
    "vi": "Việc gần đây cũng xử lý gần xong rồi, mấy hôm nay vừa hay khá rảnh.",
    "en": "I've wrapped up most of my recent work, so I happen to be fairly free these few days."
@@ -3701,6 +3825,10 @@
    "vi": "Hoan nghênh mọi người đến dự lễ nhậm chức Người Dẫn Lối mới của tàu Sisyphus…… ta là người phát ngôn chính của Tập đoàn Công nghệ Zero-Alignment, Paracel.",
    "en": "Welcome, everyone, to the inauguration of the Sisyphus's new Navigator… I am Paracel, chief spokesperson of Zero-Alignment Technologies."
   },
+  "正常来说要怎么处理灾祸？不会是赤手空拳和它们对打吧？": {
+   "vi": "Bình thường thì xử lý Tai Họa thế nào? Không lẽ tay không đánh nhau với chúng?",
+   "en": "How does one normally deal with Calamities? It's not bare-handed fighting, is it?"
+  },
   "正式任职后，领航者要带领西西弗斯号前往世界各地，没有外援支持，完全依靠自己的判断与能力，去独立解决各种当下无法预测的问题。": {
    "vi": "Sau khi chính thức nhậm chức, Người Dẫn Lối phải dẫn tàu Sisyphus đến khắp nơi trên thế giới, không có viện trợ bên ngoài, hoàn toàn dựa vào phán đoán và năng lực của bản thân để độc lập giải quyết đủ loại vấn đề không thể dự đoán trước.",
    "en": "Once officially in service, the Navigator must lead the Sisyphus all over the world, with no external support, relying entirely on their own judgment and ability to independently solve every unpredictable problem."
@@ -3777,6 +3905,10 @@
    "vi": "Đúng vậy, nghe mô tả vừa nãy của các ngươi, là phát hiện Ricochet trong khoang tàu trước, giằng co với cậu ta một lúc, rồi thông tin liên lạc và nguồn điện mới bị Fang cắt.",
    "en": "Exactly. From what you just described, you found Ricochet in the cabin first and tangled with him for a while, and only then did Fang cut the communications and power."
   },
+  "没错，这就是问题所在。": {
+   "vi": "Đúng vậy, vấn đề chính là ở đó.",
+   "en": "Exactly - that's the problem."
+  },
   "没问题？刚才人都那样了，怎么这么快就……": {
    "vi": "Không vấn đề? Vừa nãy người ta còn như thế, sao nhanh vậy đã……",
    "en": "No problems? Just now they were in that state, how could it be so quick…"
@@ -3796,6 +3928,14 @@
   "温度26，适宜。电磁干扰I级，优。同步性良好，系统运行稳定，可操作……": {
    "vi": "Nhiệt độ 26, thích hợp. Nhiễu điện từ cấp I, ưu. Độ đồng bộ tốt, hệ thống vận hành ổn định, có thể thao tác……",
    "en": "Temperature 26 - suitable. Electromagnetic interference level I - excellent. Synchronization good, system stable, operable…"
+  },
+  "灾祸……": {
+   "vi": "Tai Họa……",
+   "en": "Calamities…"
+  },
+  "灾祸最怕赤晶了，诺瓦帝国的大楼还有西西弗斯号船体，也都使用了这种赤晶技术。": {
+   "vi": "Tai Họa sợ Tinh Thể Đỏ nhất, toà nhà của Đế quốc Nova và thân tàu Sisyphus cũng đều dùng kỹ thuật Tinh Thể Đỏ này.",
+   "en": "Calamities fear Scarlet Crystal most - the Nova Empire's buildings and the Sisyphus's hull all use this Scarlet Crystal technology."
   },
   "点一下之前我和你说的按钮，就可以开启语音功能了。": {
    "vi": "Nhấn vào cái nút tôi chỉ lần trước là bật được chức năng giọng nói đấy.",
@@ -3817,9 +3957,17 @@
    "vi": "Kiểm tra môi trường——",
    "en": "Environment test—"
   },
+  "现在人手不足，需要你们帮忙处理掉这些灾祸，就当是，作为领航者的实战演习了。": {
+   "vi": "Hiện giờ thiếu người, cần các ngươi giúp xử lý đám Tai Họa này, coi như, là diễn tập thực chiến của Người Dẫn Lối.",
+   "en": "We're short-handed right now, so I need you to help deal with these Calamities - consider it a live combat exercise for the Navigator."
+  },
   "现在你可以理解为，齐零科技本就会进行一些，不太合规的实验研究……我在那实习过。": {
    "vi": "Bây giờ ngươi có thể hiểu rằng, Tập đoàn Công nghệ Zero-Alignment vốn có tiến hành một số nghiên cứu thí nghiệm không hợp quy…… ta từng thực tập ở đó.",
    "en": "For now, you can understand it as Zero-Alignment Technologies already conducting some non-compliant experimental research… I interned there."
+  },
+  "现在好歹出了事我还能给你们做急救，但如果连这点考验都没通过就放你们出海，那才是真的让你们去送死。": {
+   "vi": "Bây giờ ít ra có chuyện ta còn có thể sơ cứu cho các ngươi, nhưng nếu ngay cả thử thách này cũng không qua mà đã thả các ngươi ra biển, thì mới thật sự là đưa các ngươi đi chết.",
+   "en": "At least right now I can give you first aid if something happens - but if I let you set sail without passing even this test, that would truly be sending you to your deaths."
   },
   "现在才发现么？已经晚了。": {
    "vi": "Bây giờ mới nhận ra à? Đã muộn rồi.",
@@ -3908,6 +4056,10 @@
   "直接在餐厅见就好！": {
    "vi": "Cứ gặp thẳng ở nhà hàng là được!",
    "en": "Let's just meet at the restaurant!"
+  },
+  "相当恶劣。": {
+   "vi": "Cực kỳ tệ hại.",
+   "en": "Utterly wicked."
   },
   "看你们这样子，恐怕也只能想到绑人这一个办法了，真是没用。": {
    "vi": "Nhìn các ngươi thế này, e là chỉ nghĩ ra được mỗi cách trói người, đúng là vô dụng.",
@@ -4237,6 +4389,10 @@
    "vi": "Còn về mẫu vật……",
    "en": "As for the sample…"
   },
+  "至于蝎教授，他是齐零科技有史以来最年轻的教授，你之前考核的时候，他也是考官之一。": {
+   "vi": "Còn Giáo sư Paracel, ông ấy là giáo sư trẻ nhất trong lịch sử Tập đoàn Công nghệ Zero-Alignment, lúc ngươi khảo hạch trước đây, ông ấy cũng là một trong những giám khảo.",
+   "en": "As for Professor Paracel, he's the youngest professor in Zero-Alignment Technologies' history - and he was one of the examiners during your assessment."
+  },
   "船内广播": {
    "vi": "Loa trong tàu",
    "en": "Ship broadcast"
@@ -4433,6 +4589,10 @@
    "vi": "Để người khác biết chuyện này thì tôi cũng liều mạng với cậu!",
    "en": "And if anyone else finds out about this, you're dead to me too!"
   },
+  "让我们来？这点数量的灾祸，你一个人不就能解决了吗？": {
+   "vi": "Để chúng ta làm? Số Tai Họa ít thế này, một mình ngài chẳng phải giải quyết được sao?",
+   "en": "Us? With this few Calamities, couldn't you handle them alone?"
+  },
   "记住，「领航者」并非你唯一的身份，你必须成为你自己，做你自己的选择，决定你自己的方向。": {
    "vi": "Hãy nhớ,「Người Dẫn Lối」không phải thân phận duy nhất của ngươi. Ngươi phải trở thành chính mình, đưa ra lựa chọn của chính mình, quyết định phương hướng của chính mình.",
    "en": "Remember, \"Navigator\" is not your only identity. You must become yourself, make your own choices, decide your own direction."
@@ -4444,6 +4604,10 @@
   "话是这么说没错……": {
    "vi": "Nói thì đúng là vậy……",
    "en": "That's true, but…"
+  },
+  "话是这么说，但之前你突然转学，我们其实已经好多年没联系了。": {
+   "vi": "Nói thì nói vậy, nhưng trước đây ngươi đột nhiên chuyển trường, chúng ta thật ra đã nhiều năm không liên lạc rồi.",
+   "en": "That's true, but you suddenly transferred schools, and we've actually been out of touch for years."
   },
   "话音落下，台下响起礼貌的掌声，然而事情并没有那么简单，掺杂其中的噪音变得越发明显——": {
    "vi": "Lời vừa dứt, khán đài vang lên tràng vỗ tay lịch sự, thế nhưng mọi chuyện không đơn giản như vậy, tiếng ồn lẫn trong đó ngày càng rõ rệt——",
@@ -4561,6 +4725,10 @@
    "vi": "Xin hỏi tên của bạn là?",
    "en": "What is your name?"
   },
+  "诺瓦帝国……是我们的国家？": {
+   "vi": "Đế quốc Nova…… là đất nước của chúng ta?",
+   "en": "The Nova Empire… is our country?"
+  },
   "谁有时间陪你玩，防卫3号，调监控！": {
    "vi": "Ai có thời gian đùa với ngươi, KPW-3, trích xuất camera giám sát!",
    "en": "Who has time to play with you - KPW-3, pull the surveillance footage!"
@@ -4593,6 +4761,10 @@
    "vi": "Cảm ơn đã nhắc…… A, đúng là ở đây thật.",
    "en": "Thanks for the tip…… Oh, it really is here."
   },
+  "赤晶这种天然形成的特殊晶体，近千年以来都在保护我们免遭灾祸的侵袭，现在却不知道为什么，形同虚设……": {
+   "vi": "Tinh Thể Đỏ - loại tinh thể đặc biệt hình thành tự nhiên này - gần ngàn năm nay luôn bảo vệ chúng ta khỏi sự xâm hại của Tai Họa, vậy mà bây giờ không hiểu vì sao, lại chỉ còn là hình thức……",
+   "en": "Scarlet Crystal, this naturally formed special crystal, has protected us from Calamities for nearly a thousand years - yet now, for some reason, it's as good as nothing…"
+  },
   "赤潮退去后，西西弗斯号曾一度闲置搁浅，直到「齐零科技」发现，那场对人类的灭顶之灾，或将卷土重来。": {
    "vi": "Sau khi Thủy Triều Đỏ rút đi, tàu Sisyphus từng bị bỏ xó mắc cạn một thời gian, cho đến khi「Tập đoàn Công nghệ Zero-Alignment」phát hiện, thảm họa diệt vong của nhân loại năm đó, có thể sẽ quay lại.",
    "en": "After the Scarlet Tide receded, the Sisyphus sat idle and grounded for a time - until \"Zero-Alignment Technologies\" discovered that the catastrophe that nearly ended humanity might return."
@@ -4613,6 +4785,10 @@
    "vi": "Chạy nhanh thật…… nhưng mà……",
    "en": "He runs fast… but…"
   },
+  "跟着蝎来到窗边，顺着他手指的方向看去——": {
+   "vi": "Theo Paracel đến bên cửa sổ, nhìn theo hướng ông ấy chỉ——",
+   "en": "Following Paracel to the window, I looked where he pointed—"
+  },
   "躲开！": {
    "vi": "Tránh ra!",
    "en": "Dodge!"
@@ -4621,6 +4797,10 @@
    "vi": "Rẽ một cái là tới, còn cậu?",
    "en": "Just around the corner. You?"
   },
+  "轰隆——": {
+   "vi": "Ầm——",
+   "en": "Boom—"
+  },
   "辛苦了海冥……利齿先生，你是想自己回答我们的问题，还是要我直接去联系齐零科技？": {
    "vi": "Vất vả rồi Heming…… ngài Fang, ngươi muốn tự trả lời câu hỏi của chúng ta, hay muốn ta trực tiếp liên lạc Tập đoàn Công nghệ Zero-Alignment?",
    "en": "Thanks for your hard work, Heming… Mr. Fang, do you want to answer our questions yourself, or should I contact Zero-Alignment Technologies directly?"
@@ -4628,6 +4808,10 @@
   "过来的路上，可以捎点鸡蛋吗？": {
    "vi": "Trên đường qua đây, cậu mua giúp ít trứng được không?",
    "en": "Could you pick up some eggs on your way over?"
+  },
+  "过来，这里看得清楚些。": {
+   "vi": "Lại đây, ở đây nhìn rõ hơn.",
+   "en": "Come here, you can see better from here."
   },
   "近日，多个沿海城市都爆发了特大规模海啸，中央城区北部营救……": {
    "vi": "Gần đây, nhiều thành phố ven biển đã xảy ra sóng thần quy mô đặc biệt lớn, khu vực phía bắc trung tâm thành phố đang tiến hành cứu hộ……",
@@ -4640,6 +4824,10 @@
   "还可以这样？！那……": {
    "vi": "Còn có thể như vậy?! Vậy thì……",
    "en": "That's a thing?! Then…"
+  },
+  "还好记起来了……趁现在「补补课」吧，齐零科技，还有这个蝎教授是什么来头？": {
+   "vi": "May là nhớ ra rồi…… tranh thủ lúc này「bù bài」đi, Tập đoàn Công nghệ Zero-Alignment, và Giáo sư Paracel này có lai lịch thế nào?",
+   "en": "Good thing I remembered… let's \"catch up\" while we can - what's the story with Zero-Alignment Technologies, and this Professor Paracel?"
   },
   "还好，习惯了。": {
    "vi": "Cũng ổn, quen rồi.",
@@ -4676,6 +4864,10 @@
   "这、这种事情，不好麻烦客人……": {
    "vi": "Chuyện, chuyện này, không tiện làm phiền khách……",
    "en": "Th-this kind of thing, it's not right to trouble a guest…"
+  },
+  "这不是有你帮我吗。你说过，只要我们好好配合，就绝对没问题。": {
+   "vi": "Chẳng phải có ngươi giúp ta sao. Ngươi đã nói, chỉ cần chúng ta phối hợp tốt, tuyệt đối không vấn đề.",
+   "en": "Don't I have you to help me? You said that as long as we work together, it'll definitely be fine."
   },
   "这个游戏我们已经玩三天了，你都没赢我。": {
    "vi": "Trò này chúng ta chơi ba ngày rồi, cậu chưa thắng tôi lần nào.",
@@ -4765,6 +4957,10 @@
    "vi": "Vậy à, ta thấy các ngươi vừa nãy cười vui thế, còn tưởng đang thích hợp để đùa vài câu chứ.",
    "en": "Is that so? You were laughing so happily just now, I thought it was the right time for a few jokes."
   },
+  "这样啊……那我们抓紧时间吧。": {
+   "vi": "Vậy à…… vậy chúng ta tranh thủ thời gian đi.",
+   "en": "I see… then let's hurry."
+  },
   "这样啊，没关系，反正我的内推资格也早就到期了。": {
    "vi": "Vậy à, không sao, dù sao suất giới thiệu nội bộ của ta cũng hết hạn từ lâu rồi.",
    "en": "I see. Never mind - my referral slot expired long ago anyway."
@@ -4776,6 +4972,10 @@
   "这样，对我们不利。": {
    "vi": "Như vậy, bất lợi cho chúng ta.",
    "en": "That would be bad for us."
+  },
+  "这次也是你邀请我来当你的助手，我们才久别重逢的……可谁知道，邀请别人来当助手的人，居然自己都还没通过考核呢。": {
+   "vi": "Lần này cũng là ngươi mời ta làm trợ lý, chúng ta mới lâu ngày gặp lại…… ai ngờ, người mời người khác làm trợ lý, vậy mà bản thân còn chưa qua khảo hạch.",
+   "en": "This time it was you inviting me to be your assistant that reunited us after so long… but who'd have thought the one inviting others to be his assistant hadn't even passed the assessment himself."
   },
   "这破东西真难用……": {
    "vi": "Cái thứ chết tiệt này khó dùng thật……",
@@ -4985,6 +5185,10 @@
    "vi": "Vậy có cần giải quyết họ ngay bây giờ không?",
    "en": "Then shall we deal with them now?"
   },
+  "那齐零科技还选他当发言人？": {
+   "vi": "Vậy mà Tập đoàn Công nghệ Zero-Alignment còn chọn ông ấy làm người phát ngôn?",
+   "en": "And Zero-Alignment Technologies still chose him as spokesperson?"
+  },
   "那，等领航者工作结束之后，可以跟我说一声吗？": {
    "vi": "Vậy, đợi Người Dẫn Lối xong việc rồi, có thể báo tôi một tiếng không?",
    "en": "Then, once you've finished work, Navigator, could you let me know?"
@@ -5056,6 +5260,10 @@
   "难道就这样算了？": {
    "vi": "Lẽ nào cứ bỏ qua như vậy?",
    "en": "Are we just letting it go?"
+  },
+  "难道我们的命就不值钱了吗？！": {
+   "vi": "Lẽ nào mạng chúng ta không đáng giá sao?!",
+   "en": "And our lives aren't worth anything?!"
   },
   "集中精神。别发呆。": {
    "vi": "Tập trung tinh thần. Đừng ngẩn ngơ.",
@@ -5329,6 +5537,10 @@
    "vi": "Mọi thí nghiệm của Tập đoàn Công nghệ Zero-Alignment đều được tiến hành trong phạm vi an toàn, lo lắng của ngài hoàn toàn là dư thừa.",
    "en": "All experiments at Zero-Alignment Technologies are conducted within safe limits. Your worry is entirely unnecessary."
   },
+  "齐零科技是「诺瓦帝国」最大的科研机构，同时涉猎生物医疗、能源开发领域，也是西西弗斯号最大赞助商和唯一的技术支持来源。": {
+   "vi": "Tập đoàn Công nghệ Zero-Alignment là cơ quan nghiên cứu khoa học lớn nhất của「Đế quốc Nova」, đồng thời tham gia lĩnh vực y sinh và phát triển năng lượng, cũng là nhà tài trợ lớn nhất và nguồn hỗ trợ kỹ thuật duy nhất của tàu Sisyphus.",
+   "en": "Zero-Alignment Technologies is the largest research institution in the \"Nova Empire\", also involved in biomedicine and energy development - and the Sisyphus's biggest sponsor and only source of technical support."
+  },
   "齐零科技禁止打人！": {
    "vi": "Tập đoàn Công nghệ Zero-Alignment cấm đánh người!",
    "en": "Zero-Alignment Technologies prohibits violence!"
@@ -5341,6 +5553,10 @@
    "vi": "！！",
    "en": "！！"
   },
+  "！！！没、没有！！！": {
+   "vi": "!!! Không, không có!!!",
+   "en": "!!! N-no!!!"
+  },
   "（……也只能赌一把了。）": {
    "vi": "(……Cũng chỉ còn cách liều một phen.)",
    "en": "(…All I can do is take a gamble.)"
@@ -5352,6 +5568,18 @@
   "（小声）他是现在人气最高的动作演员，因为银幕上的「英雄」形象，几乎成了「和平」的象征。是这次的特邀嘉宾。": {
    "vi": "(Nói nhỏ) Anh ta là diễn viên hành động nổi tiếng nhất hiện nay, nhờ hình tượng「người hùng」trên màn ảnh mà gần như trở thành biểu tượng của「hòa bình」. Là khách mời đặc biệt lần này.",
    "en": "(Whispering) He's the most popular action actor right now. His on-screen \"hero\" image has made him almost a symbol of \"peace\". He's the special guest this time."
+  },
+  "（小声）在赤晶防护墙之外，尤其是海上，几乎可以说是灾祸的天下，所以西西弗斯号领航者的考核，才会格外严格。": {
+   "vi": "(Nói nhỏ) Ngoài tường phòng hộ Tinh Thể Đỏ, đặc biệt là trên biển, gần như có thể nói là thiên hạ của Tai Họa, nên khảo hạch Người Dẫn Lối của tàu Sisyphus mới đặc biệt nghiêm ngặt.",
+   "en": "(Whispering) Beyond the Scarlet Crystal Barrier, especially at sea, it's practically the Calamities' domain - that's why the Sisyphus Navigator's assessment is so strict."
+  },
+  "（小声）我以为你连自己的名字都忘了，还想着该怎么给你提示呢。": {
+   "vi": "(Nói nhỏ) Ta còn tưởng ngươi quên cả tên mình, đang nghĩ xem nên gợi ý thế nào.",
+   "en": "(Whispering) I thought you'd forgotten even your own name and was wondering how to prompt you."
+  },
+  "（小声）灾祸这种怪物，到处都有吗？": {
+   "vi": "(Nói nhỏ) Tai Họa loại quái vật này, ở đâu cũng có à?",
+   "en": "(Whispering) Are these Calamity monsters everywhere?"
   },
   "（那个人，又是谁……）": {
    "vi": "(Người đó, lại là ai……)",
