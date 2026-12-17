@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8363,
+  "keyCount": 8362,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -70957,13 +70957,6 @@
         "file": "systems",
         "category": "systems",
         "trail": "topUp.pass.name"
-      }
-    ],
-    "UI.PhoneChat.LetterAccept": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[33].lines[6].textValue"
       }
     ],
     "UI.PhoneChat.SubCardOpen.300101": [
