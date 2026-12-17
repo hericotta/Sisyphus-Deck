@@ -20,7 +20,11 @@
   class={className}
   aria-hidden="true"
 >
-  {#if name === 'trophy'}
+  {#if name === 'play'}
+    <path d="M7 4.5v15l12-7.5Z" />
+  {:else if name === 'stop'}
+    <rect x="6" y="6" width="12" height="12" rx="1.5" />
+  {:else if name === 'trophy'}
     <path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0Z" /><path d="M17 5h3v2a3 3 0 0 1-3 3" /><path d="M7 5H4v2a3 3 0 0 0 3 3" />
   {:else if name === 'list-check'}
     <path d="M11 6h10" /><path d="M11 12h10" /><path d="M11 18h10" /><path d="m3 6 1.5 1.5L7 5" /><path d="m3 12 1.5 1.5L7 11" /><path d="m3 18 1.5 1.5L7 17" />

@@ -3,15 +3,26 @@
  * single <audio> element in the root layout (BgmPlayer), which survives client
  * navigation. Off by default; the choice is kept in localStorage.
  */
+import { R2_PUBLIC_BASE } from '#lib/assets';
+
 /** title: official English title (shown in VI and EN); titleZh: official Chinese title. */
 export type BgmTrack = { id: string; title: string; titleZh: string; src: string; duration: number };
 
-// Game OST supplied by the site owner (static/audio, AAC remuxed without re-encoding).
+// Game OST. The first two were supplied by the site owner (static/audio, AAC
+// remuxed without re-encoding); the third is on R2 (bgm/, game file Bgm_Character).
 // Official titles: the game's Bilibili channel (赤潮零纪元) posts 「RED TIDE-赤红潮汐」;
-// 无尽航程 is the Bridge background music (UI.BoardBg.BgmName.1).
+// 无尽航程 is the Bridge background music (UI.BoardBg.BgmName.1) and 悠闲午后 the
+// Crew Quarters one (UI.BoardBg.BgmName.4, BoardBg.Bgm = Bgm_Character).
 export const BGM_TRACKS: BgmTrack[] = [
   { id: 'red-tide', title: 'RED TIDE', titleZh: '赤红潮汐', src: '/audio/bgm-red-tide.m4a', duration: 117 },
-  { id: 'endless-voyage', title: 'The Endless Voyage', titleZh: '无尽航程', src: '/audio/bgm-endless-voyage.m4a', duration: 180 }
+  { id: 'endless-voyage', title: 'The Endless Voyage', titleZh: '无尽航程', src: '/audio/bgm-endless-voyage.m4a', duration: 180 },
+  {
+    id: 'leisurely-afternoon',
+    title: 'Leisurely Afternoon',
+    titleZh: '悠闲午后',
+    src: `${R2_PUBLIC_BASE}/bgm/Bgm_Character.mp3`,
+    duration: 125
+  }
 ];
 
 /** Chinese pages use the Chinese title; Vietnamese and English pages use the official English one. */
@@ -29,6 +40,8 @@ class BgmState {
   playing = $state(false);
   /** Enabled, but the browser blocked autoplay until the next user gesture. */
   blocked = $state(false);
+  /** A voice clip is playing: the music is lowered (BgmPlayer). */
+  ducked = $state(false);
 
   get track(): BgmTrack {
     return BGM_TRACKS.find((track) => track.id === this.trackId) ?? BGM_TRACKS[0];

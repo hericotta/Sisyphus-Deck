@@ -780,6 +780,13 @@ function main() {
     .replace(/[\s_-]+/g, '_')
     .replace(/^_+|_+$/g, '');
   const mediaSection = (section) => mediaRegistry.sections?.[section] ?? {};
+  const mediaSrc = (section, name) => {
+    if (!name) return null;
+    const entry = mediaSection(section)[mediaStem(name)];
+    return entry && String(entry.path).startsWith(R2_PREFIX) ? entry.path : null;
+  };
+  // Voice FileName is "(HeroVoices_X)File"; the clip is voice/File.mp3 on R2.
+  const voiceSrc = (fileName) => mediaSrc('voice', String(fileName || '').replace(/^\([^)]*\)/, ''));
   const iconSrc = (name) => {
     if (!name) return null;
     const entry = mediaSection('icons')[mediaStem(name)];
@@ -1317,7 +1324,9 @@ function main() {
       .map((row) => ({
         ...row,
         name: localized(row.VoiceName, zhMap, viMap, enMap),
-        description: localized(row.VoiceDes, zhMap, viMap, enMap)
+        description: localized(row.VoiceDes, zhMap, viMap, enMap),
+        // Chinese voice clip on R2 (voice/{File}.mp3; FileName is "(HeroVoices_X)File").
+        audioSrc: voiceSrc(row.FileName)
       }));
 
     const card = {
@@ -2052,6 +2061,7 @@ function main() {
       lines: (data.lines || []).map(localizeLine),
       heroes: data.heroes || [],
       section: data.section || null,
+      audioSrc: data.audioSrc ?? null,
       comment: row.Comment || null,
       provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: data.table, row: index, originalId: row.ID },
       raw: row
@@ -2189,6 +2199,7 @@ function main() {
       subtitle: row.FileName || null,
       text: storyLocalized(row.VoiceDes),
       heroes: heroRefs([row.HeroID]),
+      audioSrc: voiceSrc(row.FileName),
       section: 'Voices'
     });
   }

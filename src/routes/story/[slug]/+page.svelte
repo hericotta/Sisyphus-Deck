@@ -4,6 +4,7 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import DetailHeader from '#lib/components/DetailHeader.svelte';
+  import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -38,6 +39,10 @@
       <div class="surface-light rounded-md border p-5">
         <h2 class="section-title mb-3">{t(locale, 'common.description')}</h2>
         <div class="story-body">{body.text}</div>
+        {#if r2Src(entry.audioSrc)}
+          <audio class="mt-4 w-full max-w-md" controls preload="none" src={r2Src(entry.audioSrc)} aria-label={t(locale, 'characters.voicePlay')}></audio>
+          <p class="surface-muted mt-1 text-2xs">{t(locale, 'characters.voiceAudioNote')}</p>
+        {/if}
       </div>
     {:else}
       <p class="text-xs text-foam-500">{t(locale, 'common.noData')}</p>

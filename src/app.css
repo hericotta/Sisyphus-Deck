@@ -1476,6 +1476,13 @@ html[data-theme='light'] ::selection {
   line-height: 1.85;
   color: var(--color-foam-200, inherit);
 }
+/* Story text and notes on the always-light paper panel (both themes). */
+.surface-light .story-body {
+  color: var(--color-zr-text-dark);
+}
+.surface-light .surface-muted {
+  color: color-mix(in oklab, var(--color-zr-text-dark) 72%, var(--color-zr-bg-light));
+}
 
 /* Round face crop from a 3:4 list card (face box ~36% wide, centred, 42% down). */
 .avatar-dot {
@@ -1513,6 +1520,29 @@ html[data-theme='light'] ::selection {
 .reward-num {
   font-variant-numeric: tabular-nums;
   color: var(--color-brass-300);
+}
+.voice-play {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--color-crimson-400) 45%, transparent);
+  color: var(--color-crimson-300);
+  transition: background-color 120ms, color 120ms, border-color 120ms;
+}
+.voice-play:hover {
+  border-color: var(--color-crimson-400);
+}
+.voice-play[aria-pressed='true'] {
+  background: var(--color-crimson-500);
+  border-color: var(--color-crimson-500);
+  color: #fff;
+}
+.voice-play:focus-visible {
+  outline: 2px solid var(--color-crimson-400);
+  outline-offset: 2px;
 }
 .reward-icon {
   width: 1.25rem;
