@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T12:49:29.166Z",
+  "generatedAt": "2026-12-17T14:48:01.410Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -969,11 +969,1375 @@
   ],
   "unmapped": [
     {
+      "objectKey": "activity/Andoni.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/auto_gear.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/auto_robot.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/AXE.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/banana tree.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Bast.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Boos Door.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/boss5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/bubble.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/burst.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/candy_tile_mint.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/candy_tile_used.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/candy_tile.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cangqi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/car.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/card_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/card_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/card_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/card_4.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/card_5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/card.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/chair.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/chip.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Chonglan.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_flower1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_flower2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_Grass1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_Grass2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_Grass3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_Mushroom_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_tree.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Cliff_tree2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Acid.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Aegis.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Bulwark.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Carapace.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Chain.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Cleanse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Decoy.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Deploy.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Emp.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Freeze.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Frenzy.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Funds.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Guard.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Haste.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Hasten.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Inspire.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Mark.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Medkit.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Pulse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Radar.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Rally.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_RedMoon.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Reinforce.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Repair.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Salvo.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Smoke.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Stasis.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Strike.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Surge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cmd_Warp.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_car.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_farm flower.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_farm grass.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_farm tree_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_Grass.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_sand_sculpture.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_stone_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_stone_5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_stone.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_tree_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Coconut_tree.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/code_plate.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/coin_big.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/coin.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/combat_img_biaotidi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Composition_Goods_01.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Composition_Goods_03.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Composition_Stall_13.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/confetti.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cook3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cookie_orange.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/cookie_red.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/core_base_metal.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/core_base_stone.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/core_crack.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/core_orb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/core_orbit.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/core_shield.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/CrestSplash_AlbedoAlpha.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/CrestSplash_Normals.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/crown_empty.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/crown.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/deck_panel.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/deckbg.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/edge_glow.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/elite_helmet.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/elite_shield.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/elite_sword.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_4.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_6.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_7.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/emote_8.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/entry_tab.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_airdrop.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_blackout.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_crate.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_medbay.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_redfog.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_searchlight.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_thunder.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_tide.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/evt_wave.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Fang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "activity/Fence_2.webp",
+      "reason": "no naming rule"
+    },
+    {
       "objectKey": "fx/Ring_0061.webp",
       "reason": "no naming rule"
     },
     {
       "objectKey": "fx/Smoke_0046.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Andoni.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Avg_Role_Head_KPW-3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/AXE.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Coviello.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Andoni_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_AndoniSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_AXE_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_AXESub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Cangqi_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Chonglan_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Coviello_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Fang_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_FangSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Heming_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_HemingSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Igna_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_IgnaSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Joshua_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_JoshuaSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_KPW-3_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_KPW-3Sub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Laimont_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_LaimontSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Liufeng_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_LiufengSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_LuWuyuan_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Mikololo_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Oday_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_OdaySub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Opray_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_OpraySub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Piece_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_PieceSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Ricochet_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_RicochetSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_RTW-5_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_RTW-5Sub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Rydon_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_RydonSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Sacador_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_SacadorSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Scorpion_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_ScorpionSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Serval_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_ServalSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Severin_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_SeverinSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Trophy_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Tyr_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Vesperoth_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_Zero_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Fight_Role_Head_ZeroSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Heming.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Igna.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Joshua.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/KPW-3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Laimont.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Liufeng.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Mikololo.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Round_Head_ BossRicochet.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Round_Head_BossFang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Round_Head_Pathfinder.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Armorman.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_BlackKnife.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Bluerabbit.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_BossFang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_BossRicochet.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_BYMerchant_AI.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Coffin_AI.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Cutterfish.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_DB.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_DK.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Doggimairay.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Fireman.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Flamethrower.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Gangster.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Garbage.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Guiyi_AI.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_HunterDuck_AI.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_IllegalGuns.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Mercenary.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_MimirockHermit.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Octako.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Redrabbit.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Rifer.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Rifler.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Runppini.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Scarecrow_AI.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_Scientist.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_ScorpionElite.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Monster_Square_Head_WraithKit.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_1001.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_1002.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_1003.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_1004.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_1005.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_1006.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_2001.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_2002.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_2003.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_2004.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_2005.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_3001.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/MosterHead_3002.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/NPCOld.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/NPCResercher.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/NPCSailor.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/NPCTeacher.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/NPCWorker.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/NPCYoung.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Oday.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Opray.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Piece.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Player.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Ricochet.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Andoni_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Andoni_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Andoni_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_AndoniSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_AXE_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_AXE_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_AXE_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_AXESub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Cangqi_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Cangqi_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Cangqi_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Coviello_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Coviello_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Coviello_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Fang_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Fang_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Fang_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_FangSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Heming_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Heming_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Heming_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_HemingSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Igna_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Igna_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Igna_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_IgnaSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Joshua_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Joshua_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Joshua_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_JoshuaSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_KPW-3_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_KPW-3_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_KPW-3_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Laimont_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Laimont_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Laimont_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_LaimontSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Liufeng_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Liufeng_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Liufeng_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_LiufengSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_LuWuyuan_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_LuWuyuan_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_LuWuyuan_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Mikololo_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Mikololo_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Mikololo_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Oday_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Oday_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Oday_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_OdaySub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Opray_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Opray_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Opray_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_OpraySub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Piece_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Piece_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Piece_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_PieceSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Ricochet_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Ricochet_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Ricochet_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_RTW-5_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_RTW-5_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_RTW-5_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Rydon_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Rydon_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Rydon_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_RydonSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Sacador_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Sacador_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Sacador_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_SacadorSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Scorpion_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Scorpion_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Scorpion_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_ScorpionSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Serval_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Serval_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Serval_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_ServalSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Severin_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Severin_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Severin_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_SeverinSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Zero_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Zero_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_Zero_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Round_Role_Head_ZeroSub1_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/RTW-5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Rydon.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Sacador.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Scorpion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_Elite.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_Fluffybead.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_GiantFluffyball.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_Igna.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_Lieya.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_Liufeng.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_Reagent.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/SDeckHead_Scarecrow.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Serval.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Severin.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Yuri.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "head/Zero.webp",
       "reason": "no naming rule"
     },
     {
@@ -1063,6 +2427,2082 @@
     {
       "objectKey": "Opray_Ultimate_Cast.wav",
       "reason": "not a readable PNG/WebP (format: unknown)"
+    },
+    {
+      "objectKey": "other/achievement_card_done.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/achievement_card.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/achievement_ring_base.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/achievement_ring_cap.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/achievement_ring_fill.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/achievement_ring_full.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/advanced_attacker_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/advanced_defender_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/advanced_healer_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/advanced_supporter_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/badge_num_bg.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/basic_attacker_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/basic_defender_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/basic_healer_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/basic_supporter_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_armorstore.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_benchtop.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_cooktop.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_enhancestore.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_farmland.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_hall.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_hospital.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_ornamentstore.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/building_sawmill.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_airdrop.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_blackout.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_crate.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_medbay.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_redfog.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_searchlight.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_thunder.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_tide.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/evt_wave.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_cabbage.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_carrot.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_coffee_bean.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_corn.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_grain.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_potato.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_spice.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_tea.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/farm_tomato.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_btn_honganniu.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_ewaihuode.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_heidi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_huidi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_qqrendikuang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_shizhuangmingcheng_zhuangshi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_shizhuangmingcheng.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_touxiang_kuang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_touxiang_xuanzhong.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_xuanzhong02.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/fashion_img_yichuandai.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_ancient_fruit.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_blueberry.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_butterfly.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_crab.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_cranberry.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_crawling_shrimp.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_dragonfly.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_firefly.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_gluttony_worm.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_mushroom.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_redthorn.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_snail.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/gather_strawberry.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_0.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_10.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_4.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_6.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_7.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_8.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkAi_9.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_0.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0146.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0147.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0148.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0156.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0158.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0159.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0169.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/LkBaked_lk0172.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_btn_hong.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_btn_hui.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_btn_lingqu_hui.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_btn_lingqu.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_img_tiao_xuanzhong.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_img_tiao.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_img_xinzhi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/mail_img_zuolan.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/primary_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/senior_badge.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Dark_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Dark_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Dark_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_DeathBlast_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_DeathBlast_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Dmg.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_DmgTaken.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Electric_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Electric_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Electric_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_EvaCharge_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_EvaCharge_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_EvaHeal_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_EvaHeal_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Fire_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Fire_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Fire_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Frost_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Frost_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Frost_3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_Genki.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "other/SubTalent_HealUp.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Andoni.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/AXE.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Coviello.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Fang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Heming.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Igna.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Joshua.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/KPW-3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Laimont.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Liufeng.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Mikololo.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Oday.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Opray.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Piece.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Ricochet.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/RTW-5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Rydon.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Sacador.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Scorpion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Serval.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Severin.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "role/Zero.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Andoni_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Andoni_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_AndoniSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_AndoniSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_AXE_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_AXE_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_AXESub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_AXESub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Coviello_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Coviello_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Fang_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Fang_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_FangSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_FangSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Heming_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Heming_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_HemingSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_HemingSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Igna_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Igna_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_IgnaSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_IgnaSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Joshua_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Joshua_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_JoshuaSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_JoshuaSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_KPW-3_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_KPW-3_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_KPW-3Sub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_KPW-3Sub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Laimont_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Laimont_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_LaimontSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_LaimontSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Liufeng_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Liufeng_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_LiufengSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_LiufengSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Mikololo_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Mikololo_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Oday_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Oday_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_OdaySub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_OdaySub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Opray_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Opray_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_OpraySub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_OpraySub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Piece_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Piece_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_PieceSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_PieceSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Placeholder_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Ricochet_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Ricochet_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RicochetSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RicochetSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RTW-5_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RTW-5_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RTW-5Sub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RTW-5Sub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Rydon_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Rydon_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RydonSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_RydonSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Sacador_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Sacador_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_SacadorSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_SacadorSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Scorpion_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Scorpion_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_ScorpionSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_ScorpionSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Serval_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Serval_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_ServalSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_ServalSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Severin_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Severin_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_SeverinSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_SeverinSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Zero_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_Zero_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_ZeroSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List_ZeroSub1_2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Andoni_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_AndoniSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_AXE_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_AXESub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Cangqi_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Chonglan_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Coviello_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Fang_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_FangSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_FavorFang_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_FavorRicochet_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_FavorSacador_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_FavorScorpion_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_FavorSeverin_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_FavorZero_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Flamethrower_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Heming_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_HemingSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Igna_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_IgnaSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Joshua_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_JoshuaSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_KPW-3_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Laimont_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_LaimontSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Liufeng_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_LiufengSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_LuWuyuan_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Mikololo_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Oday_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_OdaySub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Opray_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_OpraySub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Piece_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_PieceSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Ricochet_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_RTW-5_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Rydon_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_RydonSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Sacador_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_SacadorSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Scorpion_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_ScorpionSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Serval_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_ServalSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Severin_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_SeverinSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Trophy_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Tyr_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Vesperoth_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_Zero_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "roles/Role_List2_ZeroSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/BattleTerrain_001_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/BattleTerrain_002_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/Chuancang_01_D.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/Chuancang_02_D.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/Chuancang_03_D.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_10_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_10_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_9_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_10_y_9_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_10_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_10_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_9_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_2_y_9_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_10_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_10_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_9_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_3_y_9_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_4_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_4_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_9_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_4_y_9_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_10_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_10_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_4_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_4_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_9_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_5_y_9_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_4_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_4_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_6_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_4_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_4_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_7_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_10_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_10_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_4_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_4_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_9_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_8_y_9_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_10_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_10_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_4_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_4_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_5_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_5_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_6_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_6_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_7_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_7_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_8_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_8_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_9_Basemap_Diffuse.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/HomeTerrain_x_9_y_9_Basemap_Occlusion.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/T_BeachSand_03_D.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/T_BeachSand01_D.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/T_BeechBark_BaseColor.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/T_Branches_D.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "textures3d/T_Chouka_Down01_D.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/abyss_bg_tower_dock.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/abyss_bg_tower_kv_leftshade.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/abyss_bg_tower_shade.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/abyss_bg_tower_wall.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/checkin_30d_board_diban.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/checkin_30d_board_diban02.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/checkin_7d_bg_qrqd_blur.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_bg_choukahei1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_bg_choukahei2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_bg_chuancangwenli.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_bg_di.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_bg_wenlil.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_caihongguang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_caiseguangyun.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_changriao1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_changriao2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_daguangshu.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_dibuguang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_dingbuguang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_duanbowen.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_guangdian.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_gudingchang_ten.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_gudingchang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_guzhang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_heisetiaodi1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_hongdai.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_hongguang1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_hongguang2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_hongguang3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_hongsetiao1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_huangguang1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_huangguang2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_huangguang3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_huangguangdian.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_juesedi_02.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_juesedi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_kukuxian.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_languang1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_languang2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_languang3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_languangdian.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_liangdianfang.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_liangdianfang2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_lvguang1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_lvguang2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_lvguang3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_quan1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_quan2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_quan3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_silhouette_placeholder.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_wenlimailuo.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_xiaogguangdian.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_xingdian1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_xingdian2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zhuangshifang1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zhuangshixian1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zhuangshixian2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_ziguang1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_ziguang2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_ziguang3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zuibaiguangdi1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zuibaiguangdi2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zuibaiguangdi3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zuibaiguangdi4.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_img_zuibaiguangdi5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_mask_beijingwen.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_mask_guangzhao.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/gacha_mask_guzhangwenli.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_banner03.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_banner05.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_bggdb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_card_dark.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_card_inner_stroke.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_card_light.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_cream.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_ddk.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_ddka.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_djlmb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_djltmb01.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_djltmb02.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_djmb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_djxmb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dk01.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dkt01.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dkt02.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dkt03.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dkt04.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dtcb_ce1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dtcb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dxtc.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_dxtck.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/Panel_FangSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_fkdp.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_fkdpc.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_fkdpl.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_fkdpq.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_fkdpz.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_ggdb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_gktkd01.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_gktkd02.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_rwdb.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/Panel_SacadorSub1_1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_sxtc.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_zm.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/panel_zxxd.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/role_img_gezi.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/role_img_juesezhantai.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_keyart_l4.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_keyart.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_kr_bg_l1.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_kr_bg_l2.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_kr_bg_l3.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_kr_bg_l4.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_kr_bg_l5.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_kr_bg_l6.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/td_kr_bg_l7.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/xihen_bg_guangdian.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/xihen_bg_xitong.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/xihen_img_guangyun.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "ui/xihen_mask_zuoce.webp",
+      "reason": "no naming rule"
     }
   ]
 }
