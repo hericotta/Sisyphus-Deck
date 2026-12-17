@@ -48,20 +48,38 @@ The repository ships no game images. `static/` holds only:
 
 ## Live bucket inventory
 
-Snapshot 2026-12-17T11:12Z (read-only listing): **965 objects, 287,743,192 bytes,
-0 zero-byte objects**.
+Snapshot after the 612346.xyz import (2026-12-17T22:35Z, read-only listing):
+**2,835 objects, 500,082,068 bytes (~500 MB), 0 zero-byte objects.**
 
 | Prefix | Objects | Contents |
-| --- | --- | --- |
+| --- | ---: | --- |
 | `voice/` | 545 | `voice/{Hero}_{Line}.mp3` |
-| `icons/` | 185 | `icons/{Icon}.webp` (UI/item icons) |
+| `spine/` | 507 | 168 Spine rigs (atlas + skeleton + texture page) — no viewer yet |
+| `audio/` | 282 | SFX (`Sfx_*`) imported from the archive — unused |
+| `icons/` | 242 | `icons/{Icon}.webp` (UI/item/skill icons) |
+| `head/` | 221 | character head avatars — unused |
+| `roles/` | 137 | class/role icons (large) — unused |
+| `activity/` | 120 | event illustrations — unused |
+| `other/` | 120 | badges, rings, misc UI art — unused |
+| `textures3d/` | 120 | 3D/UI textures — unused |
+| `ui/` | 120 | UI panels and backgrounds — unused |
 | root (flat) | 112 | splashes, skill icons, etc. (see naming below) |
-| `scenes/` | 40 | `scenes/AVG_SCENE_001..038`, `scenes/Chatroom`, `scenes/CityStreet` — **unused** |
-| `skins/` | 39 | `skins/Skin_List_{Base}_{n}.webp` → `hero.outfits[].imageSrc` |
-| `cg/` | 19 | `cg/avg_cg_001..010`, `013..019`, `avg_cg_mikololo_01`, `avg_cg_ricochet_01` — **unused** |
+| `scenes/` | 86 | `scenes/AVG_SCENE_*` and named backgrounds → story chapter backgrounds |
+| `live2d/` | 79 | 16 Live2D models (moc3, textures, motions) — no viewer yet |
+| `skins/` | 46 | `skins/Skin_List_{Base}_{n}.webp` → `hero.outfits[].imageSrc` |
+| `bgm/` | 26 | archive BGM tracks (only `Bgm_Character.mp3` is wired into the player) |
+| `role/` | 22 | role icons (small) — unused |
+| `cg/` | 19 | `cg/avg_cg_*` — unused |
 | `tachie/` | 16 | `tachie/{Base}.webp` → `hero.assets.fullBodySrc` |
 | `photos/` | 8 | `photos/farewell_photo_{Base}.webp` |
-| `bgm/` | 1 | `bgm/Bgm_Character.mp3` |
+| `ambient/` | 5 | ambient loops — unused |
+| `fx/` | 2 | effect images — unused |
+
+Placeholder coverage (2026-12-18): characters and Tidemarks have 100% image
+coverage, so their SVG placeholders are no longer reached. The remaining
+placeholders are 112/278 skills and 351/382 item-DB entries: no R2 object exists
+for those icon names (verified against `media-registry.json` and
+`skill-icon-registry.json`), so they cannot be filled from the current bucket.
 
 The committed snapshot `data/assets/r2-objects.json` lists **906 objects** (listedAt
 `2026-12-17T10:39:21.894Z`). The 59-object delta was uploaded 10:50:30–10:50:40Z on
@@ -154,16 +172,17 @@ Other asset scripts:
 
 ## Known gaps / follow-ups
 
-1. **Re-index stale**: 59 live-only objects (`cg/` 19, `scenes/` 40) are not in the
-   committed snapshot or registries.
-2. **Unused asset families**: `cg/` and `scenes/` have no UI or data wiring;
-   `media-registry.json` keeps those sections empty; `cabinLive` drops scene IDs.
-3. **`unmapped` 22**: all `Opray_*.wav` audio files — format unsupported by the image
-   header probe; needs an audio-specific handling decision if they are to be used.
-4. **Stale docs**: older layout paths (`characters/static_splashart/…`,
+1. **Unused asset families**: `spine/`, `live2d/`, `audio/`, `ambient/`, `head/`,
+   `roles/`, `role/`, `activity/`, `other/`, `textures3d/`, `ui/`, `fx/` and the 25
+   extra `bgm/` tracks have no UI wiring yet (no viewer, gallery or audio browser);
+   `cg/` has no page either. `scenes/` is used for story chapter backgrounds.
+2. **`unmapped` 1,757**: most are "no naming rule" entries from the imported
+   families above; 22 are `Opray_*.wav` audio files the image header probe cannot
+   read. Needs an audio-aware index if they are to be used.
+3. **Stale docs**: older layout paths (`characters/static_splashart/…`,
    `tidemarks/static_splashart_tm/…`, `skills/{basic_attack,skill,ultimate}/…`) no
    longer match the bucket; the live bucket is flat-key (see §Live bucket inventory).
-5. **612346.xyz fan archive**: a further 1,871 game files (Spine rigs, Live2D
-   models, SFX/BGM, scene backgrounds, head avatars, role icons, UI textures) are
-   available there and not yet in the bucket. Tooling, gap table and additive-only
-   import rules: [ARCHIVE_612346_INTEGRATION.md](ARCHIVE_612346_INTEGRATION.md).
+4. **612346.xyz fan archive**: the import is complete (2,620 files inventoried,
+   1,871 imported into R2, 1 source file 404s, archive branding excluded).
+   Tooling and additive-only rules:
+   [ARCHIVE_612346_INTEGRATION.md](ARCHIVE_612346_INTEGRATION.md).
