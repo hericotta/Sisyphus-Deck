@@ -51,6 +51,16 @@
    "s": 115.0,
    "cover": false
   },
+  "Igna": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Igna.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 296.0,
+   "cy": 224.0,
+   "s": 138.0,
+   "cover": true
+  },
   "Joshua": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Joshua_FullArt-T.webp",
    "animated": false,
@@ -61,6 +71,26 @@
    "s": 187.0,
    "cover": false
   },
+  "KPW-3": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_KPW-3.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 300.0,
+   "cy": 300.0,
+   "s": 300.0,
+   "cover": true
+  },
+  "Laimont": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Laimont.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 313.0,
+   "cy": 172.0,
+   "s": 162.0,
+   "cover": true
+  },
   "Liufeng": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Liufeng_FullArt-T.png",
    "animated": false,
@@ -70,6 +100,16 @@
    "cy": 124.2,
    "s": 136.0,
    "cover": false
+  },
+  "Mikololo": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Mikololo.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 328.0,
+   "cy": 230.0,
+   "s": 118.0,
+   "cover": true
   },
   "Oday": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Oday_FullArt-T.webp",
@@ -91,6 +131,26 @@
    "s": 206.0,
    "cover": false
   },
+  "Piece": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Piece.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 372.0,
+   "cy": 240.0,
+   "s": 180.0,
+   "cover": true
+  },
+  "RTW-5": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_RTW-5.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 330.0,
+   "cy": 330.0,
+   "s": 300.0,
+   "cover": true
+  },
   "Ricochet": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Ricochet_FullArt-T.png",
    "animated": false,
@@ -100,6 +160,16 @@
    "cy": 88.2,
    "s": 73.0,
    "cover": false
+  },
+  "Rydon": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Rydon.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 314.5,
+   "cy": 236.5,
+   "s": 143.0,
+   "cover": true
   },
   "Sacador": {
    "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Sacador_FullArt-T.png",
@@ -140,6 +210,16 @@
    "cy": 117.6,
    "s": 91.0,
    "cover": false
+  },
+  "Zero": {
+   "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Zero.webp",
+   "animated": false,
+   "w": 600,
+   "h": 600,
+   "cx": 317.0,
+   "cy": 193.0,
+   "s": 130.0,
+   "cover": true
   }
  },
  "tidemarks": {

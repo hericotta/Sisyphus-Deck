@@ -2,8 +2,9 @@
 """Build the portrait list cards for characters and Tidemarks.
 
 Sources (all from the R2 bucket, via data/assets/splash-registry.json): the
-still art, else the first frame of the animated idle. A still that does not
-decode falls back to the WebP of the same name, then to the animated idle.
+still art, else the first frame of the animated idle, else the character photo
+(farewell_photo_{Base}). A still that does not decode falls back to the WebP of
+the same name, then to the animated idle.
 
 Every card is 600x800 and framed on the face: data/assets/card-focus.json holds
 one face box per art (centre cx, cy and width s, as fractions of the source).
@@ -24,6 +25,8 @@ Outputs:
         # prefer DIR/{hero|tm}/{Base}.{png|webp} when it is the same art (same aspect
         # ratio) at a higher resolution, e.g. an earlier full-size download from R2
     python3 -I scripts/assets/card-thumbs.py OUT_DIR --upload   # + PUT to R2 (needs an R2 write token)
+    python3 -I scripts/assets/card-thumbs.py static/cards --only Zero,Rydon
+        # write only these cards (the framing JSON still covers every art)
 """
 import glob
 import io
@@ -62,7 +65,7 @@ def sources(scope):
     for entry in reg['assets']:
         if entry.get('scope') == scope:
             by_base.setdefault(entry['base'], {})[entry['mode']] = entry['path']
-    return {base: [u for u in (m.get('static'), m.get('dynamic')) if u] for base, m in by_base.items()}
+    return {base: [u for u in (m.get('static'), m.get('dynamic'), m.get('photo')) if u] for base, m in by_base.items()}
 
 
 def first_frame(im):
@@ -141,7 +144,8 @@ def upload(key, body):
 def main():
     argv = sys.argv[1:]
     hq = argv[argv.index('--hq') + 1] if '--hq' in argv else None
-    args = [a for i, a in enumerate(argv) if not a.startswith('--') and (i == 0 or argv[i - 1] != '--hq')]
+    only = set(argv[argv.index('--only') + 1].split(',')) if '--only' in argv else None
+    args = [a for i, a in enumerate(argv) if not a.startswith('--') and (i == 0 or argv[i - 1] not in ('--hq', '--only'))]
     out_dir = args[0] if args else None
     do_upload = '--upload' in argv
     framing = {'generatedBy': 'scripts/assets/card-thumbs.py'}
@@ -164,7 +168,7 @@ def main():
                                   'cx': round(cx / k, 1), 'cy': round(cy / k, 1), 's': round(s / k, 1), 'cover': cover}
             print(f'{scope} {base}: face ({cx:.0f}, {cy:.0f}) w {s:.0f} of {im.width}x{im.height}'
                   f'{" cover" if cover else ""} upscale {scale:.2f}')
-            if target:
+            if target and (only is None or base in only):
                 with open(os.path.join(target, f'{base}.webp'), 'wb') as fh:
                     fh.write(body)
                 if do_upload:

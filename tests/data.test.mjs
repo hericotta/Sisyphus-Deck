@@ -62,7 +62,10 @@ test('splash assets are public R2 URLs from the registry, with placeholder fallb
   assert.equal(serval.assets.staticSrc, slot('Serval', 'character', 'static'));
   const rydon = characters.find((row) => row.id === 3001);
   assert.equal(rydon.assets.animatedSrc, null);
-  assert.equal(rydon.assets.staticSrc, null);
+  // No splash art exists for Rydon; the farewell scene photo stands in as the static art.
+  assert.equal(slot('Rydon', 'character', 'static'), null);
+  assert.equal(rydon.assets.staticSrc, slot('Rydon', 'character', 'photo'));
+  assert.match(rydon.assets.staticSrc, /\/photos\/farewell_photo_Rydon\.webp$/);
   const andoniTide = tidemarks.find((row) => row.id === 300301);
   assert.equal(andoniTide.assets.subStaticSrc, slot('Andoni', 'tidemark', 'static'));
   assert.equal(andoniTide.assets.subAnimatedSrc, null);

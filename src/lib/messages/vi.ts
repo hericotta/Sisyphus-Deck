@@ -156,6 +156,7 @@ const vi = {
   "life.gold": "Vàng",
   "common.rewards": "Phần thưởng",
   "characters.outfits": "Trang phục",
+  "characters.fullBody": "Hình toàn thân",
   "characters.favorCg": "CG Thân Thiết",
   "characters.favorCgNote": "Phần thưởng Độ Thân Thiết của {name}. Có thể chọn làm hình nền sảnh chính.",
   "characters.favorCgOpen": "Xem toàn màn hình",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T10:23:51.656Z",
+  "generatedAt": "2026-12-17T10:39:21.894Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -3307,7 +3307,339 @@
     },
     "scenes": {},
     "cg": {},
-    "skins": {},
-    "tachie": {}
+    "skins": {
+      "skin_list_andoni_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Andoni_1.webp",
+        "bytes": 19380,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_andonisub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_AndoniSub1_1.webp",
+        "bytes": 18418,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_axe_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_AXE_1.webp",
+        "bytes": 29778,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_axesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_AXESub1_1.webp",
+        "bytes": 28436,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_coviello_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Coviello_1.webp",
+        "bytes": 24770,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_fang_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Fang_1.webp",
+        "bytes": 20790,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_fangsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_FangSub1_1.webp",
+        "bytes": 21788,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_heming_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Heming_1.webp",
+        "bytes": 25598,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_hemingsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_HemingSub1_1.webp",
+        "bytes": 24152,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_igna_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Igna_1.webp",
+        "bytes": 21744,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_ignasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_IgnaSub1_1.webp",
+        "bytes": 22470,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_joshua_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Joshua_1.webp",
+        "bytes": 21658,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_joshuasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_JoshuaSub1_1.webp",
+        "bytes": 20354,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_kpw_3_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_KPW-3_1.webp",
+        "bytes": 15776,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_laimont_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Laimont_1.webp",
+        "bytes": 25884,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_laimontsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_LaimontSub1_1.webp",
+        "bytes": 22004,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_liufeng_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Liufeng_1.webp",
+        "bytes": 23138,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_liufengsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_LiufengSub1_1.webp",
+        "bytes": 22628,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_mikololo_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Mikololo_1.webp",
+        "bytes": 21318,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_oday_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Oday_1.webp",
+        "bytes": 21644,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_odaysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_OdaySub1_1.webp",
+        "bytes": 26996,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_opray_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Opray_1.webp",
+        "bytes": 25248,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_opraysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_OpraySub1_1.webp",
+        "bytes": 23190,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_piece_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Piece_1.webp",
+        "bytes": 21094,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_piecesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_PieceSub1_1.webp",
+        "bytes": 21128,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_ricochet_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Ricochet_1.webp",
+        "bytes": 26474,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_rtw_5_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_RTW-5_1.webp",
+        "bytes": 13866,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_rydon_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Rydon_1.webp",
+        "bytes": 20422,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_rydonsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_RydonSub1_1.webp",
+        "bytes": 25542,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_sacador_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Sacador_1.webp",
+        "bytes": 33430,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_sacadorsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_SacadorSub1_1.webp",
+        "bytes": 25898,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_scorpion_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Scorpion_1.webp",
+        "bytes": 22174,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_scorpionsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_ScorpionSub1_1.webp",
+        "bytes": 24854,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_serval_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Serval_1.webp",
+        "bytes": 25334,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_servalsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_ServalSub1_1.webp",
+        "bytes": 26074,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_severin_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Severin_1.webp",
+        "bytes": 27540,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_severinsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_SeverinSub1_1.webp",
+        "bytes": 21142,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_zero_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Zero_1.webp",
+        "bytes": 21460,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_zerosub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_ZeroSub1_1.webp",
+        "bytes": 27352,
+        "width": 243,
+        "height": 512
+      }
+    },
+    "tachie": {
+      "axe": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/AXE.webp",
+        "bytes": 27386,
+        "width": 512,
+        "height": 512
+      },
+      "fang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Fang.webp",
+        "bytes": 38614,
+        "width": 512,
+        "height": 512
+      },
+      "heming": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Heming.webp",
+        "bytes": 27942,
+        "width": 512,
+        "height": 512
+      },
+      "kpw_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/KPW-3.webp",
+        "bytes": 8918,
+        "width": 512,
+        "height": 512
+      },
+      "laimont": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Laimont.webp",
+        "bytes": 16042,
+        "width": 512,
+        "height": 512
+      },
+      "liufeng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Liufeng.webp",
+        "bytes": 27934,
+        "width": 512,
+        "height": 512
+      },
+      "mikololo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Mikololo.webp",
+        "bytes": 11264,
+        "width": 512,
+        "height": 512
+      },
+      "opray": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Opray.webp",
+        "bytes": 252490,
+        "width": 896,
+        "height": 2048
+      },
+      "piece": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Piece.webp",
+        "bytes": 8658,
+        "width": 512,
+        "height": 512
+      },
+      "ricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Ricochet.webp",
+        "bytes": 45866,
+        "width": 512,
+        "height": 512
+      },
+      "rtw_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/RTW-5.webp",
+        "bytes": 8656,
+        "width": 512,
+        "height": 512
+      },
+      "rydon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Rydon.webp",
+        "bytes": 14214,
+        "width": 512,
+        "height": 512
+      },
+      "scorpion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Scorpion.webp",
+        "bytes": 33962,
+        "width": 512,
+        "height": 512
+      },
+      "serval": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Serval.webp",
+        "bytes": 22900,
+        "width": 512,
+        "height": 512
+      },
+      "severin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Severin.webp",
+        "bytes": 34504,
+        "width": 512,
+        "height": 512
+      },
+      "zero": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Zero.webp",
+        "bytes": 16884,
+        "width": 512,
+        "height": 512
+      }
+    }
   }
 }

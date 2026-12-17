@@ -16,6 +16,8 @@
  *   {Base}_idle.webp                      character, animated
  *   {Base}_FullArt-T.{png|webp}           character, still
  *   {Base}_FavorCG_HQ.{png|webp}          character Affinity CG (max-Affinity reward)
+ *   farewell_photo_{Base}.webp            character photo (scene art), the still when
+ *                                         there is no {Base}_FullArt-T
  *   {Base}_card.webp / card/{Base}.webp   character list card (scripts/assets/card-thumbs.py)
  *   {SkillID}_{Hero}_{Attack_1|Attack_2|Ultimate[_n]}__{Name}__.{png|webp}  skill icon
  * {Base} is the hero DataName without "_Data". An upcoming character or Tidemark
@@ -109,7 +111,8 @@ const SPLASH_PATTERNS = [
   { re: /^(.+)Sub1_FullArt-T\.(?:png|webp)$/, scope: 'tidemark', mode: 'static' },
   { re: /^(.+)_idle\.webp$/, scope: 'character', mode: 'dynamic' },
   { re: /^(.+)_FullArt-T\.(?:png|webp)$/, scope: 'character', mode: 'static' },
-  { re: /^(.+)_FavorCG_HQ\.(?:png|webp)$/, scope: 'character', mode: 'favor-cg' }
+  { re: /^(.+)_FavorCG_HQ\.(?:png|webp)$/, scope: 'character', mode: 'favor-cg' },
+  { re: /^farewell_photo_(.+)\.(?:png|webp)$/, scope: 'character', mode: 'photo' }
 ];
 const CARD_RE = /(?:^|\/)card\/([^/]+)\.webp$/;
 const SKILL_RE = /^(\d+)_.+?_(Attack_1|Attack_2|Ultimate(?:_\d+)?)__.*\.(?:png|webp)$/;

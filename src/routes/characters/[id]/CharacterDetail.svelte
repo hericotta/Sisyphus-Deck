@@ -69,7 +69,7 @@
       .filter((voice: any) => voice.line)
   );
   let outfits = $derived(
-    (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text }))
+    (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text, image: r2Src(outfit.imageSrc) }))
   );
   // One clip at a time; the background music is lowered while a clip plays.
   let voiceAudio: HTMLAudioElement | null = null;
@@ -108,6 +108,7 @@
   let infoEntry = $derived(openInfo ? character[openInfo] : null);
   // Affinity CG: a wide illustration shown inline, full screen on demand.
   let favorCg = $derived(character.assets?.favorCg ?? null);
+  let fullBody = $derived(r2Src(character.assets?.fullBodySrc));
   let cgDialog = $state<HTMLDialogElement | null>(null);
   let tableTabs = $derived([
     ...(character.levels.length ? [{ id: 'levels', label: t(locale, 'characters.levelTable') }] : []),
@@ -172,7 +173,7 @@
     ...(favorCg ? [{ id: 'affinity-cg', label: t(locale, 'characters.favorCg') }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
     ...(reactions.length ? [{ id: 'reactions', label: t(locale, 'react.title'), count: reactions.length }] : []),
-    ...(outfits.length ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
+    ...(outfits.length || fullBody ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
     { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
   ]);
 </script>
@@ -489,17 +490,32 @@
   {/if}
 
 
-  {#if outfits.length}
+  {#if outfits.length || fullBody}
   <section id="outfits" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.outfits')}</h2>
-    <ul class="grid gap-2 md:grid-cols-2">
-      {#each outfits as outfit (outfit.id)}
-        <li class="panel-flat min-w-0 p-3">
-          <p class="text-sm font-medium text-foam-100">{outfit.name}</p>
-          {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400">{outfit.description}</p>{/if}
-        </li>
-      {/each}
-    </ul>
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start">
+      {#if fullBody}
+        <figure class="panel-flat flex shrink-0 flex-col items-center p-2 sm:w-44" data-full-body>
+          <img src={fullBody} alt={`${t(locale, 'characters.fullBody')} · ${name.text ?? ''}`} width="512" height="512" loading="lazy" decoding="async" class="aspect-square w-40 object-contain" />
+          <figcaption class="mt-1 text-2xs text-foam-500">{t(locale, 'characters.fullBody')}</figcaption>
+        </figure>
+      {/if}
+      {#if outfits.length}
+        <ul class="grid min-w-0 flex-1 gap-2 md:grid-cols-2">
+          {#each outfits as outfit (outfit.id)}
+            <li class="panel-flat flex min-w-0 gap-3 p-3">
+              {#if outfit.image}
+                <img src={outfit.image} alt={outfit.name ?? ''} width="243" height="512" loading="lazy" decoding="async" class="h-36 w-auto shrink-0 rounded-sm object-contain" />
+              {/if}
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-foam-100">{outfit.name}</p>
+                {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400">{outfit.description}</p>{/if}
+              </div>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+    </div>
   </section>
   {/if}
 

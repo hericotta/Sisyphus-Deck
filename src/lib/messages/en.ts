@@ -157,6 +157,7 @@ const en: typeof vi = {
   "life.gold": "Gold",
   "common.rewards": "Rewards",
   "characters.outfits": "Outfits",
+  "characters.fullBody": "Full-body art",
   "characters.favorCg": "Affinity CG",
   "characters.favorCgNote": "{name}'s Affinity reward. Can be set as the main lobby background.",
   "characters.favorCgOpen": "View full screen",
