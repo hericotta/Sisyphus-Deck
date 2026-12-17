@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8364,
+  "keyCount": 8365,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -72696,6 +72696,58 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.title"
+      }
+    ],
+    "UI.ShipCabin.Crew": [
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[7].lines[32].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[35].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[37].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[39].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[41].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[43].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[44].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[45].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[47].labelValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[14].lines[49].labelValue"
       }
     ],
     "UI.ShipCabin.Crew.OffShip": [

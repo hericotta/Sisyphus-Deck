@@ -72,7 +72,7 @@
               {#if hero}
                 <a href={hero.path} class="link-muted">{display(hero.name, locale).text ?? t(locale, 'characters.title')}</a>
               {:else if line.label}
-                <span class="text-foam-400">{line.label}</span>
+                <span class="text-foam-400">{display(line.labelValue ?? { zh: line.label }, locale).text ?? line.label}</span>
               {/if}
             </div>
             <p class="whitespace-pre-line break-words text-sm leading-6 text-foam-200">{lineText.text ?? '—'}</p>
