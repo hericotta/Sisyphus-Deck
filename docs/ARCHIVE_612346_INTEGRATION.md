@@ -173,5 +173,5 @@ CLOUDFLARE_API_TOKEN=… npm run archive:import -- --upload --confirm I_UNDERSTA
   (`icons 242`, `scenes 86`, `skins 46`); `data:build` PASS.
 - Remaining families (1,759 files: spine, live2d, audio, head, roles, activity,
   other, textures3d, ui): in progress / pending scope.
-- Story-lines overlay: **PASS** - 49 chapters, 3,246 lines, exact FileName matches.
+- Story-lines overlay: **PASS** - 83 chapters, 4,785 lines, exact FileName matches.
 - Spine/Live2D consumption in the UI: **NOT TESTED** - no viewer yet.
