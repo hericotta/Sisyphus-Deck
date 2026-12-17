@@ -9,7 +9,9 @@ picking up this repository.
 2. Read `docs/DEVELOPMENT_STATUS.md` (current health, known bugs, priorities).
 3. Read `docs/AGENT_HANDOFF.md` (what the previous session did and what is next).
 4. Skim `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/ASSET_R2_PIPELINE.md`.
-5. Check `git log --oneline -10` and `git status`. Never assume docs are newer than code:
+5. For anything touching translations/UI wording, read `docs/CLAUDE_WORK_REVIEW.md` and the
+   seven skills in `.agents/skills/*/SKILL.md` first.
+6. Check `git log --oneline -10` and `git status`. Never assume docs are newer than code:
    `data/normalized/meta.json` (after `npm run data:build`) is the numeric source of truth.
 
 ## Project in one paragraph
@@ -67,6 +69,46 @@ There is no admin console, database server, or write API.
 - Preserve working features; no large refactors or dependency/framework swaps without a
   demonstrated benefit, acceptance criteria, and owner approval.
 - Do not hide failures by disabling tests or loosening validators.
+
+### Localization & agent skills
+
+The repo ships seven localization skills under `.agents/skills/`; read the relevant
+`SKILL.md` before any translation or terminology change:
+
+- `zeroera-translation-intelligence` — context brief from Chinese source only (never outputs a translation)
+- `zeroera-terminology-governance` — observation vs proposal vs Crowdin-approved glossary (749823)
+- `zeroera-game-mechanics-writing` — mechanics frame, numbers/conditions/targets/durations preserved
+- `zeroera-vietnamese-localization` — VI draft/review against corpus + style evidence
+- `zeroera-multilingual-localization` — direct zh→locale, no EN/VI pivot
+- `zeroera-localization-lqa` — independent 3-layer validation (technical → semantic → linguistic)
+- `zeroera-translation-review` — independent verdict, drift list, escalate when unsure
+
+Hard rules:
+- Source of truth is Simplified Chinese (`data/source/StringCn_zh-Hans.textmap.json`).
+  Never fabricate or approve translations; never mark an entry approved; never write to
+  Crowdin from scripts/agents. Crowdin writes go only through owner-authorized workflows
+  (`crowdin-agent.yml` / `crowdin-autonomous.yml`, both `workflow_dispatch` on `main`).
+- Machine rules: `data/localization/intelligence/quality-rules/zeroera-quality-rules.json`
+  (TECH-001…009, SEM-001…005, LING-001…004; weights 30/25/20/15/10; bands <80 reject,
+  80–89 revision, 90–94 review, ≥95 high quality; any critical failure = reject).
+- The 13 live-confirmed defective approved VI strings in
+  `docs/localization/retranslation/vi-retranslation-inventory.md` must never be reused.
+- Where text lives: locale mirrors
+  `data/crowdin/{en-US,vi-VN}/data/source/StringCn_zh-Hans.textmap.json` (read by
+  `scripts/build-data.mjs`), UI catalogues `src/lib/messages/{en,vi,zh}.ts`
+  (key-identical across en/vi/zh), story overrides
+  `data/localization/story-literal-translations.json`, candidate seeds under
+  `data/localization/candidates/` (seed only; full retranslation not done there).
+- After touching any TextMap/language data, regenerate
+  `data/localization/intelligence/*` with `scripts/localization/build-intelligence.mjs`
+  and `build-multilingual-intelligence.mjs`, verify both `--check` scripts, then `npm test`.
+- Some facts inside the skills are stale (they cite 11 enabled locales from 2026-12-10;
+  current targets are only `en` and `vi` per `data/localization/languages.json`). Verify
+  lists/counts against repo data before relying on them.
+- Claude-era conventions (PRs #97–#213, see `docs/CLAUDE_WORK_REVIEW.md`): default site
+  locale `en`, per-locale UI catalogues, Sisyphus naming, Ship's Bridge shell, R2-only
+  game art with baked crops in `static/cards/`, flat-key R2 naming, no admin/raw pages,
+  `/tidemarks` (not `/tide-scars`).
 
 ## Commands
 

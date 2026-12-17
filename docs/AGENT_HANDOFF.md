@@ -2,7 +2,9 @@
 
 > Written 2026-12-17 at the end of onboarding. Read this first, then `AGENTS.md`,
 > `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`,
-> `docs/ASSET_R2_PIPELINE.md`, `docs/DEVELOPMENT_STATUS.md`.
+> `docs/ASSET_R2_PIPELINE.md`, `docs/DEVELOPMENT_STATUS.md`,
+> `docs/CLAUDE_WORK_REVIEW.md` (what Claude did in PRs #97–#213 and the seven
+> localization skills under `.agents/skills/`).
 
 ## 1. Mission & operating principles
 
@@ -90,6 +92,23 @@ status for `51f5201` says Vercel `success`. `sisyphus.vercel.app` is a different
 project. **Needs owner action in the Vercel dashboard** (promote/redeploy/check
 project linkage). Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318)
 is current.
+
+## 5b. Claude-era work and localization skills (see `docs/CLAUDE_WORK_REVIEW.md`)
+
+- Claude authored 203 commits (116 PRs #97–#213, Dec 14–17) on
+  `claude/happy-maxwell-r01biu`: Ship's Bridge UI, ~25 new pages/planners, per-locale
+  UI catalogues (`src/lib/messages/*`), VI/EN retranslations written directly into
+  `data/crowdin/{en-US,vi-VN}/...textmap.json`, R2 flat-key resync + `static/cards`
+  crops, Vercel hosting switch, removal of admin/raw/skills pages.
+- Before any translation work, follow the 7 skills in `.agents/skills/*/SKILL.md`
+  (pipeline: translation-intelligence → terminology-governance → locale drafting /
+  game-mechanics-writing → localization-lqa → translation-review). Rules: zh source
+  only, no pivot, never fabricate/approve, never write Crowdin, protect the 13 known
+  defective VI strings, preserve placeholders/digits/markup, scoring rules in
+  `data/localization/intelligence/quality-rules/zeroera-quality-rules.json`.
+- Skills contain stale facts (11 locales vs current en+vi); verify counts/state
+  against repo data. After any TextMap/language change regenerate intelligence
+  artifacts and run both `--check` scripts + `npm test`.
 
 ## 6. Open items & owner decisions needed
 
