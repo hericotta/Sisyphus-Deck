@@ -35,6 +35,17 @@
   {tabs}
 >
   <section id="text" class="detail-section space-y-4">
+    {#if r2Src(entry.bgSrc)}
+      <figure class="overflow-hidden rounded-md border border-hull-600/60">
+        <img
+          class="aspect-[1600/675] w-full object-cover"
+          src={r2Src(entry.bgSrc)}
+          alt={title.text ?? ''}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    {/if}
     {#if body.text}
       <div class="surface-light rounded-md border p-5">
         <h2 class="section-title mb-3">{t(locale, 'common.description')}</h2>
