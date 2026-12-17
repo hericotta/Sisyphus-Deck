@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T10:39:21.894Z",
+  "generatedAt": "2026-12-17T12:49:29.166Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -968,6 +968,14 @@
     }
   ],
   "unmapped": [
+    {
+      "objectKey": "fx/Ring_0061.webp",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "fx/Smoke_0046.webp",
+      "reason": "no naming rule"
+    },
     {
       "objectKey": "Opray_Affinity_Up_01.wav",
       "reason": "not a readable PNG/WebP (format: unknown)"

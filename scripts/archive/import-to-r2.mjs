@@ -108,11 +108,28 @@ async function download(url, file) {
 
 async function objectExists(key, token) {
   const objectUrl = `${API}/${key.split('/').map(encodeURIComponent).join('/')}`;
-  const { stdout } = await run('curl', ['-sS', '-o', '/dev/null', '-w', '%{http_code}', '-I', '-H', `Authorization: Bearer ${token}`, objectUrl], { maxBuffer: 1 << 20 });
+  // HEAD is not supported by the R2 objects API (405); a one-byte range GET is.
+  const { stdout } = await run('curl', ['-sS', '-o', '/dev/null', '-w', '%{http_code}', '-r', '0-0', '-H', `Authorization: Bearer ${token}`, objectUrl], { maxBuffer: 1 << 20 });
   const status = stdout.trim();
-  if (status === '200') return true;
+  if (status === '200' || status === '206') return true;
   if (status === '404') return false;
-  throw new Error(`unexpected HEAD status ${status}`);
+  throw new Error(`unexpected range GET status ${status}`);
+}
+
+async function listBucket(token) {
+  const keys = new Set();
+  let cursor = '';
+  for (let page = 0; page < 1000; page++) {
+    const url = new URL(API);
+    url.searchParams.set('per_page', '1000');
+    if (cursor) url.searchParams.set('cursor', cursor);
+    const { stdout } = await run('curl', ['-sS', '--fail-with-body', '-m', '60', '-H', `Authorization: Bearer ${token}`, url.toString()], { maxBuffer: 64 << 20 });
+    const body = JSON.parse(stdout);
+    for (const object of body.result ?? []) keys.add(object.key);
+    cursor = body.result_info?.cursor ?? '';
+    if (!body.result_info?.is_truncated || !cursor) break;
+  }
+  return keys;
 }
 
 async function upload(file, key, token) {
@@ -204,6 +221,8 @@ async function main() {
   }
 
   if (UPLOAD) {
+    // Refresh from the live bucket first: the committed listing may be older.
+    for (const key of await listBucket(token)) existing.add(key);
     const uploaded = new Set();
     let done = 0;
     let skipped = 0;

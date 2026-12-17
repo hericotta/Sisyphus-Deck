@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-17T10:39:21.894Z",
+  "listedAt": "2026-12-17T12:49:29.166Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "objects": [
@@ -1132,6 +1132,586 @@
       "format": "audio"
     },
     {
+      "key": "cg/avg_cg_001.webp",
+      "size": 68764,
+      "etag": "8649e0d927b433483bf869628a76fcb7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:37.375Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_002.webp",
+      "size": 106718,
+      "etag": "f9cea89a99156b2d5ca34a7428ca4443",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:37.376Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_003.webp",
+      "size": 125272,
+      "etag": "eaf535016ba1fb8fddc7a8c879d11085",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:37.875Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_004.webp",
+      "size": 98028,
+      "etag": "3dfadbf754847febfce4b9e614c0f04b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:37.517Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_005.webp",
+      "size": 121466,
+      "etag": "ce6898786866872fb27d3726ed3d9db1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:37.354Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_006.webp",
+      "size": 124356,
+      "etag": "657892ca04db1fc8484ca5005dd9ff1b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:37.356Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_007.webp",
+      "size": 125784,
+      "etag": "5e52ed89627d7d47ad26f53f3bfed74d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:38.122Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_008.webp",
+      "size": 130676,
+      "etag": "762d66cd670549d4a3f87882fe7ee14c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:38.429Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_009.webp",
+      "size": 174296,
+      "etag": "faa537e1d6df6d332f625d2c2f2f27bd",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:38.297Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_010.webp",
+      "size": 147358,
+      "etag": "7e64c173a2448a44171e524c9fce020d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:38.431Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_013.webp",
+      "size": 148998,
+      "etag": "582bd0aa794477a2c6442fde64d92452",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:38.531Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_014.webp",
+      "size": 69472,
+      "etag": "690f1d230acd5276010d80f6bce25d9a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:38.817Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_015.webp",
+      "size": 80608,
+      "etag": "6532e377c2e95e53e4e014cbea41a88b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:38.965Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_016.webp",
+      "size": 129952,
+      "etag": "42f199eb64d61bb9e7d6a79ffb4383d7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:40.097Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_017.webp",
+      "size": 86554,
+      "etag": "1c92ce2f8202de5230495cfa6251f64d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:39.351Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_018.webp",
+      "size": 105882,
+      "etag": "439c7aa9fd0d75046c9b3c1bd042165c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:39.291Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_019.webp",
+      "size": 98030,
+      "etag": "75da14288fa6d5a00bf0164fba83b6c0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:39.350Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_mikololo_01.webp",
+      "size": 69160,
+      "etag": "8a5a9b1694c780a52c877e08d0e599ab",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:39.766Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "cg/avg_cg_ricochet_01.webp",
+      "size": 85946,
+      "etag": "f4862513d98806dcd13818ded82c3305",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:40.035Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "fx/Ring_0061.webp",
+      "size": 828426,
+      "etag": "1096a2c981a4051cbf02b04a995d8aea",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:23.298Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "fx/Smoke_0046.webp",
+      "size": 194110,
+      "etag": "bb80f42b0a80bc3c4cb02f8a6478a576",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:28.376Z",
+      "width": 2048,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/BUFF_ DamageUP.webp",
+      "size": 1618,
+      "etag": "85210db2cc552950468cd9e7f22ea98c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:32.488Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Buff_AttackUp.webp",
+      "size": 1364,
+      "etag": "498a730af1187391438122e434c9efb2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:35.599Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Buff_AttackUpE.webp",
+      "size": 1372,
+      "etag": "80e57b10d219e94114ee8993f0d9a268",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:37.980Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Buff_AttackUpN.webp",
+      "size": 1472,
+      "etag": "98ecba475935e1a9d87f4f5eb75dc560",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:40.232Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Buff_DefenseUP.webp",
+      "size": 1450,
+      "etag": "dd203adefb57bec826397ba132b52c9b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:42.829Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Buff_HealUP.webp",
+      "size": 1382,
+      "etag": "cd934f10bd52cde9518dc70ca9fc0cd7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:45.374Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Buff_Regeneration.webp",
+      "size": 1356,
+      "etag": "fea42621d76f265a139c2e0d6d8b3f7e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:48.037Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Common_icon_pinzhi_heihong.webp",
+      "size": 1894,
+      "etag": "fcab1947faeb14d0ae9882d571e7f223",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:50.383Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_AttackDown.webp",
+      "size": 1484,
+      "etag": "7087796dcda5c7bf7e2e1dc8e49ce724",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:52.670Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_Bomb.webp",
+      "size": 1744,
+      "etag": "ba698b8b784a2a29b24c08479c11ae7f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:55.338Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_DefenseDown.webp",
+      "size": 1584,
+      "etag": "a65180272a030f7768608b76861f7089",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:39:58.220Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_Electronic.webp",
+      "size": 1320,
+      "etag": "86b21eda9c8182745d31a9926d642408",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:00.253Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_Fire.webp",
+      "size": 1340,
+      "etag": "2d1e07dfd722d09911bbce30832649f7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:05.734Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_Poison.webp",
+      "size": 1182,
+      "etag": "1ef8d625adf88dcbeb4f26dc394d3215",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:09.446Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_Silent.webp",
+      "size": 1752,
+      "etag": "9b606a7f1e80e6f9771be4b48a1fedeb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:14.493Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Debuff_SpeedDecrease.webp",
+      "size": 1474,
+      "etag": "8447a9efb3853f0387059fab16e88ffa",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:21.909Z",
+      "width": 36,
+      "height": 36,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_1.webp",
+      "size": 18502,
+      "etag": "7eee5731712ec80f4448a7d5e74579ab",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:25.505Z",
+      "width": 256,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_AXESub1_1.webp",
+      "size": 25986,
+      "etag": "9547a60f24dddeeec498fa4a06f25b44",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:29.394Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_AndoniSub1_1.webp",
+      "size": 23024,
+      "etag": "380378be6fcb82a1fc5d938cc58c75a7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:31.951Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_FangSub1_1.webp",
+      "size": 24506,
+      "etag": "03a01019aafd63737b87f9c15dbad0c5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:35.629Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_HemingSub1_1.webp",
+      "size": 26920,
+      "etag": "e28407a22c41f52d93ea50d75457e74c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:39.117Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_IgnaSub1_1.webp",
+      "size": 24654,
+      "etag": "aaba17531dbba75457c44c50b5513fd7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:42.608Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_JoshuaSub1_1.webp",
+      "size": 25010,
+      "etag": "f9fc1a04a8551b3a8c52aaedc8138c40",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:46.291Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_KPW-3Sub1_1.webp",
+      "size": 23566,
+      "etag": "165d6ec732a5f69111452152c0e9c03e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:49.191Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_LaimontSub1_1.webp",
+      "size": 25836,
+      "etag": "8096bbce9710be6bf74292bd6f1c78da",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:52.041Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_LiufengSub1_1.webp",
+      "size": 24496,
+      "etag": "b98bcec005dc3e628b28648e1ae98858",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:55.454Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_OdaySub1_1.webp",
+      "size": 25746,
+      "etag": "68e693dc1fa8819b92541ae628d7ef3a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:40:58.751Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_OpraySub1_1.webp",
+      "size": 23970,
+      "etag": "ad3033fd975b1d76849ed5562c90fc5f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:01.936Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_PieceSub1_1.webp",
+      "size": 24058,
+      "etag": "a677d49a4190725056354973e185c34e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:04.743Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_RTW-5Sub1_1.webp",
+      "size": 24156,
+      "etag": "cfeeed7c43ce3a7c12d244a01bc87786",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:08.028Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_RicochetSub1_1.webp",
+      "size": 28476,
+      "etag": "d3be4002f98bebdb1aeebc25416a8420",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:11.222Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_RydonSub1_1.webp",
+      "size": 26938,
+      "etag": "db1b606e93a63370fa814d77cc32ba6f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:13.927Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_SacadorSub1_1.webp",
+      "size": 26924,
+      "etag": "acfc4254d8241004a53aa85b0bbf49c0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:16.536Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_ScorpionSub1_1.webp",
+      "size": 23280,
+      "etag": "185f1465c461111a7d91e1120331430e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:24.581Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_ServalSub1_1.webp",
+      "size": 25938,
+      "etag": "5244ecbc9a34133c0bf29ad518fae785",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:27.487Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_SeverinSub1_1.webp",
+      "size": 24418,
+      "etag": "4430f8c404f1f00c5506ec82dc723036",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:30.456Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/Item_ZeroSub1_1.webp",
+      "size": 25072,
+      "etag": "c7ef3fd85c2437558c17d14807c506d5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:33.067Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
       "key": "icons/Joshua.webp",
       "size": 15036,
       "etag": "6fd38b3007be69844cdd78366e67c8a2",
@@ -1139,6 +1719,36 @@
       "lastModified": "2026-12-17T10:08:49.861Z",
       "width": 143,
       "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/PH_TabIcon_Daily.webp",
+      "size": 346,
+      "etag": "584c5b42c589d733152af011abe78cdc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:35.629Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/PH_TabIcon_Daily_Select.webp",
+      "size": 364,
+      "etag": "89c69ecd2b84b274109945dc8da0eff3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:37.898Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SearchIcon_1.webp",
+      "size": 390,
+      "etag": "e59fc75b607fbcca0ccde953a1488682",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:40.212Z",
+      "width": 30,
+      "height": 31,
       "format": "WebP"
     },
     {
@@ -1797,6 +2407,146 @@
       "etag": "8610f761093ebf9bd2f0990413dd88e7",
       "contentType": "image/webp",
       "lastModified": "2026-12-17T10:08:59.980Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Andoni_Attack_1.webp",
+      "size": 6034,
+      "etag": "aa63508b932a43e28734a34c868f0227",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:42.503Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Andoni_Attack_2.webp",
+      "size": 5426,
+      "etag": "59bcbd54dd34fe6c3700b1ee202187e5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:44.621Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Axe_Attack_1.webp",
+      "size": 6288,
+      "etag": "5157ece1694e8b91a9bcfe67aa8e1b3d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:48.044Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Axe_Attack_2.webp",
+      "size": 6992,
+      "etag": "66d427bfb23480936cafeb77959a5cb7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:50.588Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Axe_Ultimate.webp",
+      "size": 6378,
+      "etag": "df1140d506eca8352a4c323b926a152c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:52.654Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Axe_Ultimate_1.webp",
+      "size": 7248,
+      "etag": "041c66a5c7d4ae0050e73391051061b9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:54.780Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Coviello_Attack_1.webp",
+      "size": 6184,
+      "etag": "d7774d213922671d6d24fbbea4f56ed9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:57.348Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Coviello_Attack_2.webp",
+      "size": 6806,
+      "etag": "298e122b7b54c9f45381586d286d4d57",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:41:59.464Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Coviello_Ultimate_1.webp",
+      "size": 6236,
+      "etag": "14d20d61d3a8377f2f82f6cd4e225008",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:02.058Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Fang_Attack_1.webp",
+      "size": 6292,
+      "etag": "70299dfd3a84ea96e89a0f12bc6c25c4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:04.431Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Fang_Attack_2.webp",
+      "size": 5374,
+      "etag": "b86ca01b34522d3d14ee4d7c265f2c7e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:07.797Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Fang_Ultimate.webp",
+      "size": 5914,
+      "etag": "9bf813bcaa52fce42624a8779ee85685",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:10.230Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Fang_Ultimate_1.webp",
+      "size": 6754,
+      "etag": "75e3d893a5d411c11a2e4820c79f4e25",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:12.281Z",
+      "width": 128,
+      "height": 128,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/SkillIconround_Heming_Attack_1.webp",
+      "size": 7066,
+      "etag": "bc31ead85c8d9b15f9debb1b233c739b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:16.131Z",
       "width": 128,
       "height": 128,
       "format": "WebP"
@@ -2902,11 +3652,31 @@
       "format": "WebP"
     },
     {
+      "key": "icons/role_attribute_icon_dark.webp",
+      "size": 888,
+      "etag": "abeadc7f62343d2899914c378879a823",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:18.105Z",
+      "width": 45,
+      "height": 45,
+      "format": "WebP"
+    },
+    {
       "key": "icons/role_attribute_icon_fire.webp",
       "size": 756,
       "etag": "b1bf49905036eb22eeb1663e6397b1c2",
       "contentType": "image/webp",
       "lastModified": "2026-12-17T10:09:18.433Z",
+      "width": 45,
+      "height": 45,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_attribute_icon_light.webp",
+      "size": 520,
+      "etag": "5da275ae34be36c748056f7695d7cc9c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:20.229Z",
       "width": 45,
       "height": 45,
       "format": "WebP"
@@ -2937,6 +3707,16 @@
       "etag": "f7add7011a17b322e9f0621890dd6b3f",
       "contentType": "image/webp",
       "lastModified": "2026-12-17T10:09:18.604Z",
+      "width": 45,
+      "height": 45,
+      "format": "WebP"
+    },
+    {
+      "key": "icons/role_attribute_icon_water.webp",
+      "size": 650,
+      "etag": "cb4db7110a7b72b4772eca4db9056d13",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:22.018Z",
       "width": 45,
       "height": 45,
       "format": "WebP"
@@ -3059,6 +3839,936 @@
       "lastModified": "2026-12-17T10:33:54.664Z",
       "width": 600,
       "height": 600,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_001.webp",
+      "size": 58884,
+      "etag": "6e927ba9f407682e02d5acebfb55619c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:30.348Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_002.webp",
+      "size": 131402,
+      "etag": "0d12a7da005445fd9a30ba523d5f63ca",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:30.360Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_003.webp",
+      "size": 87128,
+      "etag": "73fec9fdda913b413ac4f9d6a62d8849",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:30.056Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_004.webp",
+      "size": 69312,
+      "etag": "8db645fc4877499fc9d60039fe9c7264",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:30.020Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_005.webp",
+      "size": 89276,
+      "etag": "e218dd73b27f5e75a7d454af1cb1841f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:29.778Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_006.webp",
+      "size": 79940,
+      "etag": "88f7831686779e3fc54e3f410953ab7d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:29.801Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_007.webp",
+      "size": 167622,
+      "etag": "270a80dc15b31bbd832b545688ae1518",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:31.502Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_008.webp",
+      "size": 91044,
+      "etag": "4c342cddeccf643f7131567c5147909c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:30.815Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_009.webp",
+      "size": 141444,
+      "etag": "3fa9eee9a83138f8903bfe788711897d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:31.248Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_010.webp",
+      "size": 144132,
+      "etag": "316f4255e25dc30269cb091f6c9248e8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:31.214Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_011.webp",
+      "size": 112038,
+      "etag": "bd2e3fba3c93889cc2401321eac9d53e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:31.602Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_012.webp",
+      "size": 94578,
+      "etag": "4a416377cd2a6f5f86004ec37e5f2466",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:31.214Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_013.webp",
+      "size": 92546,
+      "etag": "d315557922c8133ca36a32d0296037c7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:31.630Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_014.webp",
+      "size": 201990,
+      "etag": "e8a43e549a5a50d980d8d00f07ce08da",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:32.076Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_015.webp",
+      "size": 92414,
+      "etag": "2b43f05ffa5d991c31570f02653a5980",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:32.275Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_016.webp",
+      "size": 86732,
+      "etag": "7e191a662c61205c4cf242a67fa8a305",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:32.113Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_017.webp",
+      "size": 93176,
+      "etag": "f24bfcb7feb1980816ac54d955a883ea",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:32.495Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_018.webp",
+      "size": 91454,
+      "etag": "b8df53cbb3d79829fd534ba8cc1ba335",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:32.630Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_019.webp",
+      "size": 68354,
+      "etag": "127f6f9c3e2f725af04f30a3423bb216",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:32.825Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_020.webp",
+      "size": 93402,
+      "etag": "b3d39be6d75189a640fc6e27c3183ef2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:33.364Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_021.webp",
+      "size": 2018,
+      "etag": "eda0bc59783df36852f8cb88d5d1c5de",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:33.039Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_022.webp",
+      "size": 105400,
+      "etag": "a7bcd9c5cfe2756eb74d0a34e4baf6bf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:33.115Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_023.webp",
+      "size": 68810,
+      "etag": "7ac6453b5ef29abe01a473f16263e1ec",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:33.461Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_024.webp",
+      "size": 80016,
+      "etag": "a3a9e78c26cfa05f75293858db9a615f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:34.113Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_025.webp",
+      "size": 135982,
+      "etag": "87655ff9e0c7391e02fa907e3c7c8a78",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:33.880Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_026.webp",
+      "size": 64948,
+      "etag": "d9b59a4e21c3159b113447a6790f2053",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:34.113Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_027.webp",
+      "size": 74704,
+      "etag": "7af1312963b2082da49a4b954bd3e359",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:33.940Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_028.webp",
+      "size": 126382,
+      "etag": "915337753044d14656fc50cdb0a9d737",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:34.301Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_029.webp",
+      "size": 90912,
+      "etag": "d621af238e26fa50c37d1aa32f0c1921",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:34.445Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_030.webp",
+      "size": 92280,
+      "etag": "d4e7533d5641c3bfb0bd8ea5740b9a6d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:34.843Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_031.webp",
+      "size": 79288,
+      "etag": "8004c4a05833d16a423cb1192679acae",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:34.892Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_032.webp",
+      "size": 82546,
+      "etag": "c5121518d7fdbb21fb6eb7113f12851b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:35.003Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_033.webp",
+      "size": 65372,
+      "etag": "72f7007171f8820b0dc02d6ccb1e1a8b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:34.963Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_034.webp",
+      "size": 105378,
+      "etag": "290fd0a7b676d91904d270afa8031d4f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:35.405Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_035.webp",
+      "size": 96224,
+      "etag": "ba5e0170bd5888dfbfb398a260e57582",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:35.527Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_036.webp",
+      "size": 59226,
+      "etag": "80c5bf74746d75373038bfc78dc8b294",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:36.443Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_037.webp",
+      "size": 75842,
+      "etag": "c500f9074766d43dbabb2f8ff7d4991a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:35.854Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/AVG_SCENE_038.webp",
+      "size": 108310,
+      "etag": "faa2b82ea7d6181bf1b18615c147ccbf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:35.999Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/Background.webp",
+      "size": 291286,
+      "etag": "320d7d37956ae2812e52b555de59177d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:27.289Z",
+      "width": 2048,
+      "height": 1188,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/CentralControlRoom.webp",
+      "size": 344190,
+      "etag": "9f64f98026042f8b10655f26a53d3052",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:31.617Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/Chatroom.webp",
+      "size": 83710,
+      "etag": "82eb7740d9b1d70395691dfb66c8ad8a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:35.873Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/CityStreet.webp",
+      "size": 167622,
+      "etag": "270a80dc15b31bbd832b545688ae1518",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T10:50:36.287Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/DiningRoom.webp",
+      "size": 502438,
+      "etag": "051bb1a967addd736fbb957409beabb9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:39.807Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/DiningRoomNight.webp",
+      "size": 318968,
+      "etag": "e9740160b281f73abee383cff43082c9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:45.354Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/LivingCabin.webp",
+      "size": 232766,
+      "etag": "6b4aa07ce50fb34fcbf4f89d0ed56d4a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:49.127Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/LoadingBg_SisyphusDock.webp",
+      "size": 125588,
+      "etag": "75d1a18a6d11c3a8fda831c03c26675c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:52.309Z",
+      "width": 1600,
+      "height": 670,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/Office.webp",
+      "size": 283230,
+      "etag": "9f2b5cc92d20d99298572d4376dd8bf7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:55.726Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/abyss_dock.webp",
+      "size": 157460,
+      "etag": "65ade3b1385504818eef217c5a6151c0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:42:59.200Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/abyss_tower.webp",
+      "size": 49732,
+      "etag": "f0b32586b1ae8f6c6f8097f9920c9c30",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:02.013Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_bb.webp",
+      "size": 50926,
+      "etag": "ae1013fda437fd4125f71a014d00cf84",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:04.463Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_bdjm.webp",
+      "size": 85002,
+      "etag": "bb38f3449650f4318186d786d2b527ce",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:09.114Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_bj.webp",
+      "size": 52548,
+      "etag": "63c2027668e78011e84620fa3768f0e9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:11.829Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_chapter_nova_1.webp",
+      "size": 245600,
+      "etag": "b5db2cb72ba13f4c082d7f79a7e3b3a7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:17.106Z",
+      "width": 2842,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_chapter_nova_2.webp",
+      "size": 243212,
+      "etag": "0561f2bded7da89dd9f4cd36ffe78fb6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:22.105Z",
+      "width": 2841,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_chapter_sisyphus_1.webp",
+      "size": 234710,
+      "etag": "723cdddccc14db18a08abc4eda922511",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:26.072Z",
+      "width": 2643,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_chapter_sisyphus_2.webp",
+      "size": 279262,
+      "etag": "42deec06ca03b0a35469accf3537df5d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:29.763Z",
+      "width": 2643,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_chapter_town.webp",
+      "size": 49276,
+      "etag": "d4c954918b84a927eb936cb8403c94e5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:31.852Z",
+      "width": 1600,
+      "height": 327,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_chapter_victoria_1.webp",
+      "size": 241916,
+      "etag": "f24cbb853d4ddcfa5abeac943656e175",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:34.824Z",
+      "width": 2643,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_chapter_victoria_2.webp",
+      "size": 267966,
+      "etag": "e89f05b748d96735d84f78e1f520297b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:37.698Z",
+      "width": 2643,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_ck01.webp",
+      "size": 517886,
+      "etag": "1ee239381a1984ffb30bea04d031803b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:41.813Z",
+      "width": 2400,
+      "height": 1440,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_ct01.webp",
+      "size": 140898,
+      "etag": "dbe487d58f80da916ef98da41291afd2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:44.164Z",
+      "width": 2560,
+      "height": 523,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_ct02.webp",
+      "size": 276524,
+      "etag": "219004473f171ae3189ed63d810b15eb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:47.206Z",
+      "width": 2048,
+      "height": 1036,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_dl01.webp",
+      "size": 202078,
+      "etag": "5f4ff018e40ea20036a3173bf63e0a1b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:50.493Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_dl01_1.webp",
+      "size": 67292,
+      "etag": "31e74f24a8b1201472cc7a73ece5fb70",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:52.997Z",
+      "width": 1600,
+      "height": 960,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_dl01_2.webp",
+      "size": 92146,
+      "etag": "117f031ba545ca994f01a59756450f2f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:55.137Z",
+      "width": 1600,
+      "height": 960,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_fk.webp",
+      "size": 153938,
+      "etag": "680dcdf080cd8d60e087333ca02997a4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:43:57.751Z",
+      "width": 2400,
+      "height": 1440,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_fkgs.webp",
+      "size": 189016,
+      "etag": "1cbbd04f49d883d523c5ede28d8b828b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:01.390Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_gacha_v22.webp",
+      "size": 574656,
+      "etag": "c698fdf0bc97d7e0f9e6ac5865966909",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:10.781Z",
+      "width": 2562,
+      "height": 1082,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_gkzd01.webp",
+      "size": 389646,
+      "etag": "d954b1c2cc76ec6dadfa1f395b7d77c8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:20.630Z",
+      "width": 2400,
+      "height": 1440,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_gkzd02.webp",
+      "size": 110374,
+      "etag": "2761fbadc39a8ca63ce21489100a1354",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:23.170Z",
+      "width": 2048,
+      "height": 1229,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_gx.webp",
+      "size": 388326,
+      "etag": "27fdfb2a414ae8c6606cb5bbfcc96239",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:31.401Z",
+      "width": 2400,
+      "height": 1440,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_jrlt.webp",
+      "size": 153904,
+      "etag": "2a5a2cbdb95f005c14d25194acb32bc5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:36.516Z",
+      "width": 2048,
+      "height": 1229,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_jsbg.webp",
+      "size": 528262,
+      "etag": "9b5b1fe17022bcf1590dccf7f05e921f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:45.191Z",
+      "width": 2400,
+      "height": 1440,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_jz.webp",
+      "size": 25492,
+      "etag": "6eb871a10792f326ec637550591bf9b9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:47.812Z",
+      "width": 512,
+      "height": 307,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_pq.webp",
+      "size": 185334,
+      "etag": "c77db07b0b17462703362a012a16f52e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:50.814Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_sd.webp",
+      "size": 169066,
+      "etag": "6ed7e4827004d22cabda97a58f0d9874",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:44:57.452Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_subcard.webp",
+      "size": 182260,
+      "etag": "ea04849e5d236d6a85dc52d690232819",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:01.946Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_sz01.webp",
+      "size": 41374,
+      "etag": "0f788391e85a32ff6e860c6693e90bb9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:05.595Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_zb.webp",
+      "size": 158084,
+      "etag": "140ed1cd3de10f0eed3ca6be010dffc3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:17.081Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_zdjz.webp",
+      "size": 92398,
+      "etag": "09e454b3b457a3ddbf18942ddfe1255b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:20.545Z",
+      "width": 2048,
+      "height": 864,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_zdjz01.webp",
+      "size": 225234,
+      "etag": "f76fc6bc998170c7ca1c8775751ebf15",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:27.707Z",
+      "width": 2048,
+      "height": 864,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_zdjz02.webp",
+      "size": 757794,
+      "etag": "3ec0a1dade53cf7f557cfe1eda7336d2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:40.854Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/bg_zhhd.webp",
+      "size": 217456,
+      "etag": "e461b69ce9cf50523e58af0032aa8c70",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:50.478Z",
+      "width": 2560,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/board_room.webp",
+      "size": 85384,
+      "etag": "d2322b73b7b8c48b5177e6681bc07e07",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:54.403Z",
+      "width": 1600,
+      "height": 675,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/deckbg.webp",
+      "size": 113984,
+      "etag": "ef067f2233ded32d622e3588daf41336",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:45:59.664Z",
+      "width": 1920,
+      "height": 1080,
+      "format": "WebP"
+    },
+    {
+      "key": "scenes/loading_pic.webp",
+      "size": 16122,
+      "etag": "cdc4a9e0cbf663496d99595186b653fc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:03.255Z",
+      "width": 256,
+      "height": 225,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_Display_HemingSub1_2.webp",
+      "size": 202362,
+      "etag": "d5653225836bd3361a32359dbe143edc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:08.394Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_Display_LaimontSub1_2.webp",
+      "size": 129754,
+      "etag": "551d5648f7b978298ab76301070c4c89",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:14.504Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_Display_LiufengSub1_2.webp",
+      "size": 147322,
+      "etag": "0d2ab38c0d5c15158027b4fd23c888b2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:18.490Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_Display_OdaySub1_2.webp",
+      "size": 165528,
+      "etag": "081c65308528870414a49f9802f0961d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:24.685Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_Display_RydonSub1_2.webp",
+      "size": 174926,
+      "etag": "6bd6a6944cfb53a0294d9a8759729aaf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:31.337Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_Display_ScorpionSub1_2.webp",
+      "size": 134744,
+      "etag": "c3520127de6f09f2353f0328cb96597a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:38.428Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "skins/Skin_Display_ServalSub1_2.webp",
+      "size": 220282,
+      "etag": "6be3f7925924966f4aa89850284da2ba",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T12:46:45.735Z",
+      "width": 1024,
+      "height": 1024,
       "format": "WebP"
     },
     {

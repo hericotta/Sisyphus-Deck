@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T10:39:21.894Z",
+  "generatedAt": "2026-12-17T12:49:29.166Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -69,6 +69,54 @@
       "basic_supporter_badge": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/basic_supporter_badge.webp",
         "bytes": 6084,
+        "width": 128,
+        "height": 128
+      },
+      "buff_attackup": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Buff_AttackUp.webp",
+        "bytes": 1364,
+        "width": 36,
+        "height": 36
+      },
+      "buff_attackupe": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Buff_AttackUpE.webp",
+        "bytes": 1372,
+        "width": 36,
+        "height": 36
+      },
+      "buff_attackupn": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Buff_AttackUpN.webp",
+        "bytes": 1472,
+        "width": 36,
+        "height": 36
+      },
+      "buff_damageup": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/BUFF_%20DamageUP.webp",
+        "bytes": 1618,
+        "width": 36,
+        "height": 36
+      },
+      "buff_defenseup": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Buff_DefenseUP.webp",
+        "bytes": 1450,
+        "width": 36,
+        "height": 36
+      },
+      "buff_healup": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Buff_HealUP.webp",
+        "bytes": 1382,
+        "width": 36,
+        "height": 36
+      },
+      "buff_regeneration": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Buff_Regeneration.webp",
+        "bytes": 1356,
+        "width": 36,
+        "height": 36
+      },
+      "common_icon_pinzhi_heihong": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Common_icon_pinzhi_heihong.webp",
+        "bytes": 1894,
         "width": 128,
         "height": 128
       },
@@ -197,6 +245,54 @@
         "bytes": 9430,
         "width": 256,
         "height": 256
+      },
+      "debuff_attackdown": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_AttackDown.webp",
+        "bytes": 1484,
+        "width": 36,
+        "height": 36
+      },
+      "debuff_bomb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_Bomb.webp",
+        "bytes": 1744,
+        "width": 36,
+        "height": 36
+      },
+      "debuff_defensedown": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_DefenseDown.webp",
+        "bytes": 1584,
+        "width": 36,
+        "height": 36
+      },
+      "debuff_electronic": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_Electronic.webp",
+        "bytes": 1320,
+        "width": 36,
+        "height": 36
+      },
+      "debuff_fire": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_Fire.webp",
+        "bytes": 1340,
+        "width": 36,
+        "height": 36
+      },
+      "debuff_poison": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_Poison.webp",
+        "bytes": 1182,
+        "width": 36,
+        "height": 36
+      },
+      "debuff_silent": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_Silent.webp",
+        "bytes": 1752,
+        "width": 36,
+        "height": 36
+      },
+      "debuff_speeddecrease": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_SpeedDecrease.webp",
+        "bytes": 1474,
+        "width": 36,
+        "height": 36
       },
       "equip_cl_cap": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/equip_cl_cap.webp",
@@ -582,15 +678,165 @@
         "width": 512,
         "height": 512
       },
+      "item_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_1.webp",
+        "bytes": 18502,
+        "width": 256,
+        "height": 128
+      },
+      "item_andonisub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_AndoniSub1_1.webp",
+        "bytes": 23024,
+        "width": 256,
+        "height": 256
+      },
+      "item_axesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_AXESub1_1.webp",
+        "bytes": 25986,
+        "width": 256,
+        "height": 256
+      },
+      "item_fangsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_FangSub1_1.webp",
+        "bytes": 24506,
+        "width": 256,
+        "height": 256
+      },
+      "item_hemingsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_HemingSub1_1.webp",
+        "bytes": 26920,
+        "width": 256,
+        "height": 256
+      },
+      "item_ignasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_IgnaSub1_1.webp",
+        "bytes": 24654,
+        "width": 256,
+        "height": 256
+      },
+      "item_joshuasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_JoshuaSub1_1.webp",
+        "bytes": 25010,
+        "width": 256,
+        "height": 256
+      },
+      "item_kpw_3sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_KPW-3Sub1_1.webp",
+        "bytes": 23566,
+        "width": 256,
+        "height": 256
+      },
+      "item_laimontsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_LaimontSub1_1.webp",
+        "bytes": 25836,
+        "width": 256,
+        "height": 256
+      },
+      "item_liufengsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_LiufengSub1_1.webp",
+        "bytes": 24496,
+        "width": 256,
+        "height": 256
+      },
+      "item_odaysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_OdaySub1_1.webp",
+        "bytes": 25746,
+        "width": 256,
+        "height": 256
+      },
+      "item_opraysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_OpraySub1_1.webp",
+        "bytes": 23970,
+        "width": 256,
+        "height": 256
+      },
+      "item_piecesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_PieceSub1_1.webp",
+        "bytes": 24058,
+        "width": 256,
+        "height": 256
+      },
+      "item_ricochetsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_RicochetSub1_1.webp",
+        "bytes": 28476,
+        "width": 256,
+        "height": 256
+      },
+      "item_rtw_5sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_RTW-5Sub1_1.webp",
+        "bytes": 24156,
+        "width": 256,
+        "height": 256
+      },
+      "item_rydonsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_RydonSub1_1.webp",
+        "bytes": 26938,
+        "width": 256,
+        "height": 256
+      },
+      "item_sacadorsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_SacadorSub1_1.webp",
+        "bytes": 26924,
+        "width": 256,
+        "height": 256
+      },
+      "item_scorpionsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_ScorpionSub1_1.webp",
+        "bytes": 23280,
+        "width": 256,
+        "height": 256
+      },
+      "item_servalsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_ServalSub1_1.webp",
+        "bytes": 25938,
+        "width": 256,
+        "height": 256
+      },
+      "item_severinsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_SeverinSub1_1.webp",
+        "bytes": 24418,
+        "width": 256,
+        "height": 256
+      },
+      "item_zerosub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_ZeroSub1_1.webp",
+        "bytes": 25072,
+        "width": 256,
+        "height": 256
+      },
       "joshua": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Joshua.webp",
         "bytes": 15036,
         "width": 143,
         "height": 256
       },
+      "ph_tabicon_daily": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/PH_TabIcon_Daily.webp",
+        "bytes": 346,
+        "width": 128,
+        "height": 128
+      },
+      "ph_tabicon_daily_select": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/PH_TabIcon_Daily_Select.webp",
+        "bytes": 364,
+        "width": 128,
+        "height": 128
+      },
+      "role_attribute_icon_dark": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/role_attribute_icon_dark.webp",
+        "bytes": 888,
+        "width": 45,
+        "height": 45
+      },
       "role_attribute_icon_fire": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/role_attribute_icon_fire.webp",
         "bytes": 756,
+        "width": 45,
+        "height": 45
+      },
+      "role_attribute_icon_light": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/role_attribute_icon_light.webp",
+        "bytes": 520,
         "width": 45,
         "height": 45
       },
@@ -609,6 +855,12 @@
       "role_attribute_icon_thunder": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/role_attribute_icon_thunder.webp",
         "bytes": 448,
+        "width": 45,
+        "height": 45
+      },
+      "role_attribute_icon_water": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/role_attribute_icon_water.webp",
+        "bytes": 650,
         "width": 45,
         "height": 45
       },
@@ -635,6 +887,12 @@
         "bytes": 1102,
         "width": 58,
         "height": 58
+      },
+      "searchicon_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SearchIcon_1.webp",
+        "bytes": 390,
+        "width": 30,
+        "height": 31
       },
       "skillicon_andoni_attack_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIcon_Andoni_Attack_1.webp",
@@ -1029,6 +1287,90 @@
       "skillicon_zero_ultimate_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIcon_Zero_Ultimate_1.webp",
         "bytes": 7072,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_andoni_attack_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Andoni_Attack_1.webp",
+        "bytes": 6034,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_andoni_attack_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Andoni_Attack_2.webp",
+        "bytes": 5426,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_axe_attack_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Axe_Attack_1.webp",
+        "bytes": 6288,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_axe_attack_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Axe_Attack_2.webp",
+        "bytes": 6992,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_axe_ultimate": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Axe_Ultimate.webp",
+        "bytes": 6378,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_axe_ultimate_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Axe_Ultimate_1.webp",
+        "bytes": 7248,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_coviello_attack_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Coviello_Attack_1.webp",
+        "bytes": 6184,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_coviello_attack_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Coviello_Attack_2.webp",
+        "bytes": 6806,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_coviello_ultimate_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Coviello_Ultimate_1.webp",
+        "bytes": 6236,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_fang_attack_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Fang_Attack_1.webp",
+        "bytes": 6292,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_fang_attack_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Fang_Attack_2.webp",
+        "bytes": 5374,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_fang_ultimate": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Fang_Ultimate.webp",
+        "bytes": 5914,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_fang_ultimate_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Fang_Ultimate_1.webp",
+        "bytes": 6754,
+        "width": 128,
+        "height": 128
+      },
+      "skilliconround_heming_attack_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/SkillIconround_Heming_Attack_1.webp",
+        "bytes": 7066,
         "width": 128,
         "height": 128
       },
@@ -3305,9 +3647,683 @@
         "bytes": 2005293
       }
     },
-    "scenes": {},
-    "cg": {},
+    "scenes": {
+      "abyss_dock": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/abyss_dock.webp",
+        "bytes": 157460,
+        "width": 1600,
+        "height": 675
+      },
+      "abyss_tower": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/abyss_tower.webp",
+        "bytes": 49732,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_001.webp",
+        "bytes": 58884,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_002.webp",
+        "bytes": 131402,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_003": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_003.webp",
+        "bytes": 87128,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_004": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_004.webp",
+        "bytes": 69312,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_005": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_005.webp",
+        "bytes": 89276,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_006": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_006.webp",
+        "bytes": 79940,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_007": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_007.webp",
+        "bytes": 167622,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_008": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_008.webp",
+        "bytes": 91044,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_009": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_009.webp",
+        "bytes": 141444,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_010": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_010.webp",
+        "bytes": 144132,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_011": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_011.webp",
+        "bytes": 112038,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_012": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_012.webp",
+        "bytes": 94578,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_013": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_013.webp",
+        "bytes": 92546,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_014": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_014.webp",
+        "bytes": 201990,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_015": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_015.webp",
+        "bytes": 92414,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_016": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_016.webp",
+        "bytes": 86732,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_017": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_017.webp",
+        "bytes": 93176,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_018": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_018.webp",
+        "bytes": 91454,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_019": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_019.webp",
+        "bytes": 68354,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_020": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_020.webp",
+        "bytes": 93402,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_021": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_021.webp",
+        "bytes": 2018,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_022": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_022.webp",
+        "bytes": 105400,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_023": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_023.webp",
+        "bytes": 68810,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_024": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_024.webp",
+        "bytes": 80016,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_025": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_025.webp",
+        "bytes": 135982,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_026": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_026.webp",
+        "bytes": 64948,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_027": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_027.webp",
+        "bytes": 74704,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_028": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_028.webp",
+        "bytes": 126382,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_029": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_029.webp",
+        "bytes": 90912,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_030": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_030.webp",
+        "bytes": 92280,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_031": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_031.webp",
+        "bytes": 79288,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_032": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_032.webp",
+        "bytes": 82546,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_033": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_033.webp",
+        "bytes": 65372,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_034": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_034.webp",
+        "bytes": 105378,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_035": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_035.webp",
+        "bytes": 96224,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_036": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_036.webp",
+        "bytes": 59226,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_037": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_037.webp",
+        "bytes": 75842,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_scene_038": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_038.webp",
+        "bytes": 108310,
+        "width": 1600,
+        "height": 675
+      },
+      "background": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/Background.webp",
+        "bytes": 291286,
+        "width": 2048,
+        "height": 1188
+      },
+      "bg_bb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_bb.webp",
+        "bytes": 50926,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_bdjm": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_bdjm.webp",
+        "bytes": 85002,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_bj": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_bj.webp",
+        "bytes": 52548,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_chapter_nova_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_chapter_nova_1.webp",
+        "bytes": 245600,
+        "width": 2842,
+        "height": 1080
+      },
+      "bg_chapter_nova_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_chapter_nova_2.webp",
+        "bytes": 243212,
+        "width": 2841,
+        "height": 1080
+      },
+      "bg_chapter_sisyphus_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_chapter_sisyphus_1.webp",
+        "bytes": 234710,
+        "width": 2643,
+        "height": 1080
+      },
+      "bg_chapter_sisyphus_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_chapter_sisyphus_2.webp",
+        "bytes": 279262,
+        "width": 2643,
+        "height": 1080
+      },
+      "bg_chapter_town": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_chapter_town.webp",
+        "bytes": 49276,
+        "width": 1600,
+        "height": 327
+      },
+      "bg_chapter_victoria_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_chapter_victoria_1.webp",
+        "bytes": 241916,
+        "width": 2643,
+        "height": 1080
+      },
+      "bg_chapter_victoria_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_chapter_victoria_2.webp",
+        "bytes": 267966,
+        "width": 2643,
+        "height": 1080
+      },
+      "bg_ck01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_ck01.webp",
+        "bytes": 517886,
+        "width": 2400,
+        "height": 1440
+      },
+      "bg_ct01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_ct01.webp",
+        "bytes": 140898,
+        "width": 2560,
+        "height": 523
+      },
+      "bg_ct02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_ct02.webp",
+        "bytes": 276524,
+        "width": 2048,
+        "height": 1036
+      },
+      "bg_dl01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_dl01.webp",
+        "bytes": 202078,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_dl01_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_dl01_1.webp",
+        "bytes": 67292,
+        "width": 1600,
+        "height": 960
+      },
+      "bg_dl01_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_dl01_2.webp",
+        "bytes": 92146,
+        "width": 1600,
+        "height": 960
+      },
+      "bg_fk": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_fk.webp",
+        "bytes": 153938,
+        "width": 2400,
+        "height": 1440
+      },
+      "bg_fkgs": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_fkgs.webp",
+        "bytes": 189016,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_gacha_v22": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_gacha_v22.webp",
+        "bytes": 574656,
+        "width": 2562,
+        "height": 1082
+      },
+      "bg_gkzd01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_gkzd01.webp",
+        "bytes": 389646,
+        "width": 2400,
+        "height": 1440
+      },
+      "bg_gkzd02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_gkzd02.webp",
+        "bytes": 110374,
+        "width": 2048,
+        "height": 1229
+      },
+      "bg_gx": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_gx.webp",
+        "bytes": 388326,
+        "width": 2400,
+        "height": 1440
+      },
+      "bg_jrlt": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_jrlt.webp",
+        "bytes": 153904,
+        "width": 2048,
+        "height": 1229
+      },
+      "bg_jsbg": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_jsbg.webp",
+        "bytes": 528262,
+        "width": 2400,
+        "height": 1440
+      },
+      "bg_jz": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_jz.webp",
+        "bytes": 25492,
+        "width": 512,
+        "height": 307
+      },
+      "bg_pq": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_pq.webp",
+        "bytes": 185334,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_sd": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_sd.webp",
+        "bytes": 169066,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_subcard": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_subcard.webp",
+        "bytes": 182260,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_sz01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_sz01.webp",
+        "bytes": 41374,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_zb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_zb.webp",
+        "bytes": 158084,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_zdjz": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_zdjz.webp",
+        "bytes": 92398,
+        "width": 2048,
+        "height": 864
+      },
+      "bg_zdjz01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_zdjz01.webp",
+        "bytes": 225234,
+        "width": 2048,
+        "height": 864
+      },
+      "bg_zdjz02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_zdjz02.webp",
+        "bytes": 757794,
+        "width": 2560,
+        "height": 1080
+      },
+      "bg_zhhd": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/bg_zhhd.webp",
+        "bytes": 217456,
+        "width": 2560,
+        "height": 1080
+      },
+      "board_room": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/board_room.webp",
+        "bytes": 85384,
+        "width": 1600,
+        "height": 675
+      },
+      "centralcontrolroom": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/CentralControlRoom.webp",
+        "bytes": 344190,
+        "width": 2560,
+        "height": 1080
+      },
+      "chatroom": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/Chatroom.webp",
+        "bytes": 83710,
+        "width": 1600,
+        "height": 675
+      },
+      "citystreet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/CityStreet.webp",
+        "bytes": 167622,
+        "width": 1600,
+        "height": 675
+      },
+      "deckbg": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/deckbg.webp",
+        "bytes": 113984,
+        "width": 1920,
+        "height": 1080
+      },
+      "diningroom": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/DiningRoom.webp",
+        "bytes": 502438,
+        "width": 2560,
+        "height": 1080
+      },
+      "diningroomnight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/DiningRoomNight.webp",
+        "bytes": 318968,
+        "width": 2560,
+        "height": 1080
+      },
+      "livingcabin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/LivingCabin.webp",
+        "bytes": 232766,
+        "width": 2560,
+        "height": 1080
+      },
+      "loading_pic": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/loading_pic.webp",
+        "bytes": 16122,
+        "width": 256,
+        "height": 225
+      },
+      "loadingbg_sisyphusdock": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/LoadingBg_SisyphusDock.webp",
+        "bytes": 125588,
+        "width": 1600,
+        "height": 670
+      },
+      "office": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/Office.webp",
+        "bytes": 283230,
+        "width": 2560,
+        "height": 1080
+      }
+    },
+    "cg": {
+      "avg_cg_001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_001.webp",
+        "bytes": 68764,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_002.webp",
+        "bytes": 106718,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_003": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_003.webp",
+        "bytes": 125272,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_004": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_004.webp",
+        "bytes": 98028,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_005": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_005.webp",
+        "bytes": 121466,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_006": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_006.webp",
+        "bytes": 124356,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_007": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_007.webp",
+        "bytes": 125784,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_008": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_008.webp",
+        "bytes": 130676,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_009": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_009.webp",
+        "bytes": 174296,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_010": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_010.webp",
+        "bytes": 147358,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_013": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_013.webp",
+        "bytes": 148998,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_014": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_014.webp",
+        "bytes": 69472,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_015": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_015.webp",
+        "bytes": 80608,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_016": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_016.webp",
+        "bytes": 129952,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_017": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_017.webp",
+        "bytes": 86554,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_018": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_018.webp",
+        "bytes": 105882,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_019": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_019.webp",
+        "bytes": 98030,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_mikololo_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_mikololo_01.webp",
+        "bytes": 69160,
+        "width": 1600,
+        "height": 675
+      },
+      "avg_cg_ricochet_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/cg/avg_cg_ricochet_01.webp",
+        "bytes": 85946,
+        "width": 1600,
+        "height": 675
+      }
+    },
     "skins": {
+      "skin_display_hemingsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_Display_HemingSub1_2.webp",
+        "bytes": 202362,
+        "width": 1024,
+        "height": 1024
+      },
+      "skin_display_laimontsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_Display_LaimontSub1_2.webp",
+        "bytes": 129754,
+        "width": 1024,
+        "height": 1024
+      },
+      "skin_display_liufengsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_Display_LiufengSub1_2.webp",
+        "bytes": 147322,
+        "width": 1024,
+        "height": 1024
+      },
+      "skin_display_odaysub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_Display_OdaySub1_2.webp",
+        "bytes": 165528,
+        "width": 1024,
+        "height": 1024
+      },
+      "skin_display_rydonsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_Display_RydonSub1_2.webp",
+        "bytes": 174926,
+        "width": 1024,
+        "height": 1024
+      },
+      "skin_display_scorpionsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_Display_ScorpionSub1_2.webp",
+        "bytes": 134744,
+        "width": 1024,
+        "height": 1024
+      },
+      "skin_display_servalsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_Display_ServalSub1_2.webp",
+        "bytes": 220282,
+        "width": 1024,
+        "height": 1024
+      },
       "skin_list_andoni_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Andoni_1.webp",
         "bytes": 19380,
