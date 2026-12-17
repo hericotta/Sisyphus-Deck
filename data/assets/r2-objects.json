@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-17T15:23:33.988Z",
+  "listedAt": "2026-12-17T22:35:58.288Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "objects": [
@@ -9668,6 +9668,796 @@
       "format": "WebP"
     },
     {
+      "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.1024/texture_00.png",
+      "size": 6700351,
+      "etag": "4ce1637fad64c42a1647d7e07f0b1a14",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T22:02:47.769Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.cdi3.json",
+      "size": 3484,
+      "etag": "5b6631efb1a39bd222423ba55e18a888",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:24:31.396Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.model3.json",
+      "size": 600,
+      "etag": "a23697bca69f966a4e318c79fd0c8889",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:24:39.259Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.motion3.json",
+      "size": 6912,
+      "etag": "8a8ccb7bb03f0a0c505b5798633c3407",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:24:44.266Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.physics3.json",
+      "size": 2023,
+      "etag": "e489e86f4e0e6b2ab8d1287568359993",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:24:48.013Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Sacador/Tachie_Sacador.1024/texture_00.png",
+      "size": 2920122,
+      "etag": "0b7776dc7ab20101878392fe3ef94213",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:26:04.164Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachie_Sacador/Tachie_Sacador.cdi3.json",
+      "size": 2451,
+      "etag": "a1cc32ed96b88d9d0a63908145e1e085",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:26:04.892Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Sacador/Tachie_Sacador.model3.json",
+      "size": 580,
+      "etag": "630fb6d689fe7f5463761c4c8131d563",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:26:09.380Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Sacador/Tachie_Sacador.motion3.json",
+      "size": 7953,
+      "etag": "b8d88f49f9875467c468af9dd7a9f18f",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:26:13.913Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Sacador/Tachie_Sacador.physics3.json",
+      "size": 2021,
+      "etag": "fae7a886be0a660e96b41a54bf5dfa84",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:26:16.691Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.1024/texture_00.png",
+      "size": 8268521,
+      "etag": "2a877c847e5e8a450358e1d9eb96e7e8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:29:50.853Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.cdi3.json",
+      "size": 13040,
+      "etag": "ba43edef420a93759830c65b6b069053",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:29:51.140Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.model3.json",
+      "size": 567,
+      "etag": "e7e76eeb2975b5c6889d7337d93ca293",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:29:54.930Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.motion3.json",
+      "size": 65680,
+      "etag": "699dbfa8dd073c911851745be91aca60",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:30:00.658Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.physics3.json",
+      "size": 23319,
+      "etag": "c0d99c92abbbc1bd4fd923bf497c89bc",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:30:05.346Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Yuri/Tachie_Yuri.1024/texture_00.png",
+      "size": 862154,
+      "etag": "66a0a00320a4ea359856ad8cfb5a0d5e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:30:30.388Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachie_Yuri/Tachie_Yuri.cdi3.json",
+      "size": 31722,
+      "etag": "2a5489a379672674a6b0c283a93ea76c",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:30:30.018Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Yuri/Tachie_Yuri.model3.json",
+      "size": 526,
+      "etag": "9d677038ae897e0bb0fcf023b1462fb8",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:30:35.934Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Yuri/Tachie_Yuri.motion3.json",
+      "size": 167792,
+      "etag": "28d0ee8b91a4e65b0b0792b33dbfc290",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:30:43.188Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachie_Yuri/Tachie_Yuri.physics3.json",
+      "size": 51004,
+      "etag": "c2e845a946d89deaf1ce787b1a855d80",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:30:46.775Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.1024/texture_00.png",
+      "size": 686837,
+      "etag": "09b5940b266e5f099cbf72fe0f439268",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:31:07.946Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.cdi3.json",
+      "size": 3466,
+      "etag": "f86a32f4a5a8dcc8b21c66b079e7ee68",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:31:07.162Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.model3.json",
+      "size": 546,
+      "etag": "a74a653eaf28673f5b5fadee12988306",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:31:14.130Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.motion3.json",
+      "size": 15515,
+      "etag": "681988d8fe08b9959acb07e5658c3782",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:31:20.242Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.physics3.json",
+      "size": 4353,
+      "etag": "9fd33326390f6f069ecd2a05462505fe",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:31:23.277Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.1024/texture_00.png",
+      "size": 571896,
+      "etag": "8b79fb82b8db3f1df8c884aeadc322ea",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:32:00.012Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.cdi3.json",
+      "size": 3565,
+      "etag": "713b2a5ee342da18ba8d73e174a5b2e8",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:32:07.168Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.model3.json",
+      "size": 551,
+      "etag": "35692841cf625b71ef3a75822391a394",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:32:08.107Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.motion3.json",
+      "size": 11032,
+      "etag": "48696b6670a17170c0f70a1e6f4047bb",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:32:11.648Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.physics3.json",
+      "size": 5148,
+      "etag": "5da8aa4c77841a381b0d310cd0bb0da7",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:32:14.771Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.1024/texture_00.png",
+      "size": 835107,
+      "etag": "cd60a13869ed8073e5a16b7f2a9650d3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:32:37.485Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.cdi3.json",
+      "size": 3992,
+      "etag": "e7e588049c8890376c6a5f7704562758",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:32:42.140Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.model3.json",
+      "size": 581,
+      "etag": "3da6af180c9886a542c8cd8a48d81eed",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:32:48.176Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.motion3.json",
+      "size": 9676,
+      "etag": "0d5e4587e2e956e80c83a5b590c0c3c2",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:32:55.110Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.physics3.json",
+      "size": 4353,
+      "etag": "04b023edc359f3c139c3dc0eecf6b813",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:33:00.579Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.1024/texture_00.png",
+      "size": 579013,
+      "etag": "8829690dbfbd1db896276cab1831fe8e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:33:24.972Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.1024/texture_01.png",
+      "size": 135905,
+      "etag": "f4f3cd4e99231414b3b362d76e6c816c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:33:35.550Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.cdi3.json",
+      "size": 2805,
+      "etag": "df0982705014c66d4b9075b975a820dc",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:33:43.519Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.model3.json",
+      "size": 585,
+      "etag": "6c4c9618d76386b86906fab095e49f96",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:33:49.025Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.motion3.json",
+      "size": 8855,
+      "etag": "291a89150cde5b7b095656ac56208205",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:33:54.300Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.physics3.json",
+      "size": 4356,
+      "etag": "f470bff518498362961df0a3ac70c88f",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:03:03.934Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCResercher/Tachine_NPCResercher.1024/texture_00.png",
+      "size": 700135,
+      "etag": "07822808fc5ed89a936c3a52faba7c1d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:34:43.097Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCResercher/Tachine_NPCResercher.cdi3.json",
+      "size": 1467,
+      "etag": "505006704ed6fd61268046d662ddc169",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:34:47.859Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCResercher/Tachine_NPCResercher.model3.json",
+      "size": 518,
+      "etag": "af2bf0fda9177bd4212c0a8fa2e95176",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:03:13.961Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCResercher/Tachine_NPCResercher.motion3.json",
+      "size": 4149,
+      "etag": "47cd668195e6d91da073f50ad32d46dd",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:35:30.880Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.1024/texture_00.png",
+      "size": 782471,
+      "etag": "6a674abf979fcfadea28ba7ad2775211",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:35:54.143Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.cdi3.json",
+      "size": 3289,
+      "etag": "afa5bf12e3bfb2d6d4a0b82f45263a8e",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:35:56.652Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.model3.json",
+      "size": 556,
+      "etag": "0ae786caea1e3fa5190fd27d40eb764a",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:36:02.597Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.motion3.json",
+      "size": 6753,
+      "etag": "9d5d497f69d2717f169e14412fb9b735",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:36:08.762Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.physics3.json",
+      "size": 3002,
+      "etag": "47118c4d8fe6736b1032f82d74a395a2",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:36:14.231Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.1024/texture_00.png",
+      "size": 702290,
+      "etag": "e02a847facda803153a2bcf821ad6437",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:36:38.184Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.cdi3.json",
+      "size": 3530,
+      "etag": "4933e5d10e9bcf101d9b2a61420b243d",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:36:44.424Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.model3.json",
+      "size": 556,
+      "etag": "5ccac9dbc04cfdce0cb60e9538a92ac3",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:36:49.820Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.motion3.json",
+      "size": 8509,
+      "etag": "a34f561119788f5b0e94fac52f5e6dfa",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:36:58.206Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.physics3.json",
+      "size": 4355,
+      "etag": "1a1d7c6173e2e1e95e944d76c2513a5c",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:02.328Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.1024/texture_00.png",
+      "size": 773292,
+      "etag": "c8a5a558343ba4ea2b92a87c655e0ca5",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:37:21.609Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.cdi3.json",
+      "size": 4017,
+      "etag": "0d9d12fd2b2a0ea7b5cd5e2e5d2bca94",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:22.559Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.model3.json",
+      "size": 556,
+      "etag": "67fa9b5a39ac8096e863a458066666bb",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:26.102Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.motion3.json",
+      "size": 15242,
+      "etag": "1552cad73ccb0576da408decba2df84d",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:29.119Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.physics3.json",
+      "size": 5403,
+      "etag": "4028754098e37341fb3533d52117d149",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:30.029Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.1024/texture_00.png",
+      "size": 705897,
+      "etag": "96c66c7f19076ca97e4982b2582dca2f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:37:47.820Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.cdi3.json",
+      "size": 4713,
+      "etag": "289309afb92702b6df47585baf347022",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:49.066Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.model3.json",
+      "size": 561,
+      "etag": "c706f635a7c55bb490c281e4e29d11f3",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:53.130Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.motion3.json",
+      "size": 14888,
+      "etag": "7adbfdc8b0d76f2f34a1ccb230be231c",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:54.281Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.physics3.json",
+      "size": 8177,
+      "etag": "4519328f796328fe50a43bb6a42fbd05",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:37:57.472Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.1024/texture_00.png",
+      "size": 745895,
+      "etag": "81faf094f5792ae3cc1e8d3034b745bc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:38:16.042Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.cdi3.json",
+      "size": 4224,
+      "etag": "3300cca6e1aaf84d34907308f0114982",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:16.944Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.model3.json",
+      "size": 561,
+      "etag": "af614527b3bafaaa1d98225144d79877",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:20.546Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.motion3.json",
+      "size": 12986,
+      "etag": "7331aec9d686e78d5fa150f258659615",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:24.100Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.physics3.json",
+      "size": 6507,
+      "etag": "cd5ee2e2b5d68fb5b148584bfcf30151",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:29.080Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.1024/texture_00.png",
+      "size": 468023,
+      "etag": "d3727abbd18ddfcc2c637fdd63450494",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:38:42.538Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.cdi3.json",
+      "size": 2858,
+      "etag": "8962f1f2e1bdadbcb6040df5050a2b12",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:44.929Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.model3.json",
+      "size": 556,
+      "etag": "cb508000560678349f8a3ced94ae9309",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:47.252Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.motion3.json",
+      "size": 7746,
+      "etag": "f0f5ffbda1573582802ea4ecf8c374de",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:50.568Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.physics3.json",
+      "size": 3063,
+      "etag": "efcefe3c14cb65865a0c0e442853a79f",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:38:55.118Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.1024/texture_00.png",
+      "size": 549955,
+      "etag": "43b8ccdad344567897fb4fb3114a252b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-17T18:39:08.289Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.cdi3.json",
+      "size": 808,
+      "etag": "28194ed681c80203bd0f975d233b6f72",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:39:10.939Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.model3.json",
+      "size": 502,
+      "etag": "7f3877393df0dd19590272fb4cd19648",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:39:13.671Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.motion3.json",
+      "size": 3045,
+      "etag": "e8cec939badc973fa0974b44b255374e",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:39:15.997Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
       "key": "other/LkAi_0.webp",
       "size": 471812,
       "etag": "dcf3739de365afb01639f88fa8657996",
@@ -13855,6 +14645,5076 @@
       "lastModified": "2026-12-17T10:38:32.920Z",
       "width": 243,
       "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/AXE/AXE.atlas",
+      "size": 7731,
+      "etag": "e2b6bef845986b2a3b0ce9f0f291b283",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:39:18.750Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/AXE/AXE.json",
+      "size": 681544,
+      "etag": "43e68b3fa0e6fc9d378ed03e308ea6db",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:39:37.315Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/AXE/AXE.webp",
+      "size": 420178,
+      "etag": "6af444505cd8ab788e826826f25fce2c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:39:50.342Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Andoni/Andoni.atlas",
+      "size": 7911,
+      "etag": "a098a6a89ff86cb3f80a9a37bab9a1c0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:39:51.503Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Andoni/Andoni.skel",
+      "size": 283650,
+      "etag": "d6e366fb0998ac3de811d80a1addad43",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:40:14.079Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Andoni/Andoni.webp",
+      "size": 355662,
+      "etag": "a813e095996c29f236cadb09c2f0d0ba",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:40:25.621Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Armorman/Armorman.atlas",
+      "size": 973,
+      "etag": "fd081f3364ac86fec708217eeabb0d52",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:40:26.533Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Armorman/Armorman.skel",
+      "size": 20754,
+      "etag": "02105136c642e1a343cfb95189f2d7b3",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:40:30.095Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Armorman/Armorman.webp",
+      "size": 53002,
+      "etag": "b58ec0fe84a62801c633d1dfcb87f73f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:40:34.379Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Bast/Bast.atlas",
+      "size": 5273,
+      "etag": "6bbe946e07d8f63dece35b7ff9d02e4a",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:40:43.806Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Bast/Bast.json",
+      "size": 1263327,
+      "etag": "e6ffdb6baa6fc06b3e5d46d2a8714caa",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:41:25.922Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Bast/Bast.webp",
+      "size": 388120,
+      "etag": "8f3fc3eee7788cfa26e5e30cb247a8ed",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:42:02.354Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Cangqi/Cangqi.atlas",
+      "size": 5596,
+      "etag": "bb1588c5c2d87b10b03ef6b51c8acb34",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:42:14.704Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Cangqi/Cangqi.skel",
+      "size": 293848,
+      "etag": "47679ee23861f5029b1e99a3f321ab8d",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:03:33.603Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Cangqi/Cangqi.webp",
+      "size": 596036,
+      "etag": "532e4c34ae2e42d7eba2c607608d151e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:43:07.125Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Chonglan/Chonglan.atlas",
+      "size": 5374,
+      "etag": "04112522a35c0d633fcd8f3f0fe5231b",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:03:36.752Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Chonglan/Chonglan.skel",
+      "size": 280555,
+      "etag": "cb635be27c05a660bc0797a8e0622f4a",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:44:06.932Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Chonglan/Chonglan.webp",
+      "size": 257374,
+      "etag": "b1406b9b6f8a1ffb8fc5050f13131042",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:03:47.437Z",
+      "width": 2048,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Cockpit/Cockpit.atlas",
+      "size": 1839,
+      "etag": "c30fac532f94034fd698ee08f1527021",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:03:51.440Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Cockpit/Cockpit.json",
+      "size": 153261,
+      "etag": "edcb7c32f074133521e50b1faa95d3c6",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:03:56.335Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Cockpit/Cockpit.webp",
+      "size": 390658,
+      "etag": "851b928766284421e17e35d41cde75a6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:04:07.294Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Coviello/Coviello.atlas",
+      "size": 4878,
+      "etag": "2d8dd322528b5f7f014a37cc33c9ecdc",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:04:10.829Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Coviello/Coviello.skel",
+      "size": 283839,
+      "etag": "839dc616c5cb2300d550f1ae5fadce9a",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:04:17.407Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Coviello/Coviello.webp",
+      "size": 192278,
+      "etag": "1535ced9eb4cbb1431ba59728687fb1b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:04:38.338Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Cutterfish/Cutterfish.atlas",
+      "size": 1094,
+      "etag": "9745ed93de79e7daafd446b3107858a3",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:04:51.453Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Cutterfish/Cutterfish.json",
+      "size": 180188,
+      "etag": "59b5c1775c743d849643b8c316602f72",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:05:02.081Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Cutterfish/Cutterfish.webp",
+      "size": 105956,
+      "etag": "c0f0b74c204b3e6ec2e94fa9dffa597a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:05:09.251Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Daocaoren/Daocaoren.atlas",
+      "size": 1209,
+      "etag": "99d771dccf63c15bd6f323f6feb537dd",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:05:12.593Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Daocaoren/Daocaoren.skel",
+      "size": 64233,
+      "etag": "41e056d82b05f1f34e6f1ae37897766b",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:05:17.519Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Daocaoren/Daocaoren.webp",
+      "size": 86882,
+      "etag": "c5a192c384a330679e06dc94f32ce3b9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:05:21.959Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Doggimairay/Doggimairay.atlas",
+      "size": 1380,
+      "etag": "a2c7384dedd6a840993bfdf90c85c8b0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:05:25.987Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Doggimairay/Doggimairay.skel",
+      "size": 81428,
+      "etag": "f9e525801c3451f99c35dd3ba6ed74c3",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:05:30.246Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Doggimairay/Doggimairay.webp",
+      "size": 58578,
+      "etag": "20f9896e709ee056635073f75b01bd5e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:05:34.024Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Falcon/Falcon.atlas",
+      "size": 872,
+      "etag": "8d1599b71a5cae825324b64916c880d4",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:05:37.231Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Falcon/Falcon.json",
+      "size": 196844,
+      "etag": "4e20372f9801ca8af1603cb9b5f5ec38",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:05:42.674Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Falcon/Falcon.webp",
+      "size": 104784,
+      "etag": "c228620843df13c727565ab8e59c0745",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:05:46.437Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/FavorCG_AXE_01/FavorCG_AXE_01.atlas",
+      "size": 126,
+      "etag": "51028a058dc58bd8c06cae0ffc993d74",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:05:49.670Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_AXE_01/FavorCG_AXE_01.json",
+      "size": 620,
+      "etag": "f07fff097ba74a526084ace2d4684ebc",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:05:52.889Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_AXE_01/FavorCG_AXE_01.webp",
+      "size": 304100,
+      "etag": "612e939721a78c4322ebf3b53bbca65a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:06:02.461Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/FavorCG_Fang_01/FavorCG_Fang_01.atlas",
+      "size": 126,
+      "etag": "388a27fc54db236e548ce91fbd7ee297",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:06:06.725Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Fang_01/FavorCG_Fang_01.json",
+      "size": 624,
+      "etag": "87e95eeacb09fda37c703408d5533996",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:06:09.604Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Fang_01/FavorCG_Fang_01.webp",
+      "size": 295648,
+      "etag": "634c85217c66e24e0e1e3346894c8f45",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:06:17.318Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.atlas",
+      "size": 4863,
+      "etag": "0e6ba592096501081fa6d1d287527311",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:06:20.662Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.json",
+      "size": 214729,
+      "etag": "cab41782ce799a1d51622074c7fce0ce",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:06:27.510Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.atlas",
+      "size": 106,
+      "etag": "caddc3efd6b448bb523b841104cd65ef",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:06:31.436Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.json",
+      "size": 509,
+      "etag": "ef0d5858ab46b03fae20e66d710384ba",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:06:34.476Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.webp",
+      "size": 245488,
+      "etag": "7fb00c697b907d1032eda2483d0636f3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:06:41.006Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/FavorCG_Sacador_01/FavorCG_Sacador_01.atlas",
+      "size": 130,
+      "etag": "d42f6196caaef863ca4c3996766272ef",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:06:44.632Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Sacador_01/FavorCG_Sacador_01.json",
+      "size": 632,
+      "etag": "bfc4038a1b641d3859c58a432a2c9e76",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:06:47.996Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Sacador_01/FavorCG_Sacador_01.webp",
+      "size": 280166,
+      "etag": "3ef80b3ec2d53d90c67cc8a4c4e1fc6e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:06:54.249Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/FavorCG_Scorpion_01/FavorCG_Scorpion_01.atlas",
+      "size": 132,
+      "etag": "504c9c746fc8ba0b2b5b73c1f82d6a09",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:06:58.429Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Scorpion_01/FavorCG_Scorpion_01.json",
+      "size": 634,
+      "etag": "d3baba04ba06839eeedbaecd25ac0033",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:07:02.018Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Scorpion_01/FavorCG_Scorpion_01.webp",
+      "size": 362196,
+      "etag": "3ddf99865d9b92695d27a415f447ecf6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:07:16.078Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/FavorCG_Severin_01/FavorCG_Severin_01.atlas",
+      "size": 105,
+      "etag": "1e9223e0bb8521237e85632583124898",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:07:18.787Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Severin_01/FavorCG_Severin_01.json",
+      "size": 568,
+      "etag": "6ebc598fc25a7d58680b25087a7b2020",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:07:20.987Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Severin_01/FavorCG_Severin_01.webp",
+      "size": 313938,
+      "etag": "6dede529676aa0ab18877a4ce80640cf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:07:28.321Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/FavorCG_Zero_01/FavorCG_Zero_01.atlas",
+      "size": 123,
+      "etag": "7719a4b222fd061a5b2db90471b0a7e5",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:07:35.696Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Zero_01/FavorCG_Zero_01.json",
+      "size": 616,
+      "etag": "e8d96660aa29b621fe3c609e1fab73cf",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:07:47.259Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/FavorCG_Zero_01/FavorCG_Zero_01.webp",
+      "size": 300934,
+      "etag": "c99406187c1f30c413da9c1082d71df1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:08:11.627Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Flamethrower/Flamethrower.atlas",
+      "size": 1041,
+      "etag": "1635c4023c3ed49256a9d1a239e4f797",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:08:19.846Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Flamethrower/Flamethrower.skel",
+      "size": 38787,
+      "etag": "b58c225c9b7e9cd3de3f101eb1296927",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:08:23.961Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Flamethrower/Flamethrower.webp",
+      "size": 114840,
+      "etag": "f7423a1650e7ceb0f304b9a97d46b1eb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:08:32.952Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Fluffybead/Fluffybead.atlas",
+      "size": 315,
+      "etag": "0de4f6ad36bc21679ffc0061901319a4",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:08:46.348Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Fluffybead/Fluffybead.skel",
+      "size": 11476,
+      "etag": "9c1f31514ce9affaa0fcf66742665d45",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:08:59.792Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Fluffybead/Fluffybead.webp",
+      "size": 26236,
+      "etag": "d1c463474c5dbf379be0698f0e6e4e32",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:09:15.035Z",
+      "width": 1024,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Fuzzyorb/Fuzzyorb.atlas",
+      "size": 313,
+      "etag": "d9f7f4b87d6483f985ee40c510517a5d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:09:20.024Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Fuzzyorb/Fuzzyorb.skel",
+      "size": 11476,
+      "etag": "b91378fa485fa01a148a9f331a8b837e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:09:24.790Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Fuzzyorb/Fuzzyorb.webp",
+      "size": 29612,
+      "etag": "8db4d919f281af70b6ebfcc95ba61420",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:09:28.766Z",
+      "width": 1024,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/GiantFluffyball/GiantFluffyball.atlas",
+      "size": 960,
+      "etag": "fb1a1bc982687854bdd53ee9a0230e12",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:09:32.381Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/GiantFluffyball/GiantFluffyball.skel",
+      "size": 41315,
+      "etag": "a1fade4ac6b6d2ea7ba94f4a6ee6e827",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:09:37.078Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/GiantFluffyball/GiantFluffyball.webp",
+      "size": 106424,
+      "etag": "b426aeb1c43c88aa82db3566bb30186f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:09:55.052Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/GiantFuzzysphere/GiantFuzzysphere.atlas",
+      "size": 1006,
+      "etag": "0db437f8502829641710064261eb038c",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:10:05.516Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/GiantFuzzysphere/GiantFuzzysphere.skel",
+      "size": 41315,
+      "etag": "e91d7e25ff74f86c2be62c1f8d1d6258",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:10:20.199Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/GiantFuzzysphere/GiantFuzzysphere.webp",
+      "size": 68794,
+      "etag": "ac82e2c695c8c03630de60a011c3c951",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:10:24.152Z",
+      "width": 1024,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Guiyi/Guiyi.atlas",
+      "size": 2204,
+      "etag": "04f640ccfc51268cdc762c0ca4cf4e41",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:10:27.973Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Guiyi/Guiyi.json",
+      "size": 727022,
+      "etag": "bda3b7c6a7473914b1dbb4157eaa48fa",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:10:39.458Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Guiyi/Guiyi.webp",
+      "size": 157582,
+      "etag": "25e26ea8be508619e764769c96e78df8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:10:44.710Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Igna/Igna.atlas",
+      "size": 4138,
+      "etag": "2ca38715dff242fc82b8ed6d9b03a105",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:10:55.186Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Igna/Igna.json",
+      "size": 974652,
+      "etag": "0ecf36b73dd51bb11d066be99454121f",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:11:24.707Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Igna/Igna.webp",
+      "size": 149582,
+      "etag": "88cba69f4db20c9371954cea425dd3e7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:11:30.585Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Joshua/Joshua.atlas",
+      "size": 3465,
+      "etag": "266acf7bb5d80b360ba502537d2e2760",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:11:33.409Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Joshua/Joshua.json",
+      "size": 585056,
+      "etag": "e219de73fd483d8a7ecca5c9c29bff51",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:11:52.667Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Joshua/Joshua.webp",
+      "size": 165030,
+      "etag": "3f9e6675b43e4cb58230abd7b4a6e1b4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:12:08.664Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/KPW-3/KPW-3.atlas",
+      "size": 476,
+      "etag": "879f00c364a40cdb7b0b2089deb3b4dc",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:12:16.253Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/KPW-3/KPW-3.json",
+      "size": 57908,
+      "etag": "213c90c6c649d983299ab6c8da8c6b41",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:12:20.411Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/KPW-3/KPW-3.webp",
+      "size": 31830,
+      "etag": "635709649e47528b7777fdebbbe5b073",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:12:23.948Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Laimont/Laimont.atlas",
+      "size": 5676,
+      "etag": "6331477f0fef63da4e858ffb15248fec",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:12:30.877Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Laimont/Laimont.skel",
+      "size": 239827,
+      "etag": "04787b5477c0a1564f29917b02f883f8",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:12:48.743Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Laimont/Laimont.webp",
+      "size": 83610,
+      "etag": "776bd9d526e8c6429e5cee715e8ccdf3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:13:01.695Z",
+      "width": 256,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Liufeng/Liufeng.atlas",
+      "size": 5420,
+      "etag": "e8445da766a273445dc5312787b85903",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:13:04.998Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Liufeng/Liufeng.skel",
+      "size": 449191,
+      "etag": "aa78e60cdae3a2a885e03bb312f402cd",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:13:21.853Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Liufeng/Liufeng.webp",
+      "size": 97936,
+      "etag": "34dc4edb70849c5c6426ede2186aa5c0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:13:36.244Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/LuWuyuan/LuWuyuan.atlas",
+      "size": 6631,
+      "etag": "02105784c6588af95ed77e2c84ecb98d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:13:45.157Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/LuWuyuan/LuWuyuan.skel",
+      "size": 248327,
+      "etag": "04dc40746675b5cde122e66c23f8ef7c",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:13:53.520Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/LuWuyuan/LuWuyuan.webp",
+      "size": 216374,
+      "etag": "cb460b095323c3037fd759607deabefc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:13:59.515Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Mikololo/Mikololo.atlas",
+      "size": 3914,
+      "etag": "9a18138ecea7b7efd5b5a683ff09b716",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:14:03.199Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Mikololo/Mikololo.json",
+      "size": 1201582,
+      "etag": "d13672da858c6e4f7628fec29264c325",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:14:20.076Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Mikololo/Mikololo.webp",
+      "size": 39752,
+      "etag": "b70a33c8360015e148bda00ce3fda9c6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:14:24.751Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/MimirockHermit/MimirockHermit.atlas",
+      "size": 2930,
+      "etag": "0b971451cf76d7940b6bd5cbd5016353",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:14:27.873Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/MimirockHermit/MimirockHermit.skel",
+      "size": 63980,
+      "etag": "288b609ead08a5983b4e13ec784ff7da",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:14:31.213Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/MimirockHermit/MimirockHermit.webp",
+      "size": 68722,
+      "etag": "930c192293e3d5b1d0e2191b960aea57",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:14:35.293Z",
+      "width": 1024,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Octopus/Octopus.atlas",
+      "size": 870,
+      "etag": "42567642c5a9107da788bbb44db94571",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:14:38.470Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Octopus/Octopus.skel",
+      "size": 28914,
+      "etag": "2dd71f47792c602c6f4fc0c9073d7ad3",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:14:42.055Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Octopus/Octopus.webp",
+      "size": 73454,
+      "etag": "dba317a68a6c8394a2cb6f3d7d76c88e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:14:47.249Z",
+      "width": 512,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Oday/Oday.atlas",
+      "size": 4224,
+      "etag": "81b8539aa360860fc82b635615e6cbfb",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:14:50.259Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Oday/Oday.json",
+      "size": 2009234,
+      "etag": "3e7f68e37e7cfb59f74d32618c006644",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:15:18.881Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Oday/Oday.webp",
+      "size": 59266,
+      "etag": "7d8ebe9f711909fcc676f5bcc6dca56d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:15:26.960Z",
+      "width": 1024,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/RTW-5/RTW-5.atlas",
+      "size": 774,
+      "etag": "1dcbb2d0c9ed776076e1fd9ec7aa1495",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:15:43.387Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/RTW-5/RTW-5.json",
+      "size": 188076,
+      "etag": "985901c9a894938e3f28cdba2fb85b64",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:15:58.593Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/RTW-5/RTW-5.webp",
+      "size": 30408,
+      "etag": "c4b161f933c6ab93199f7b1ce08d0ca4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:16:03.235Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Runppini/Runppini.atlas",
+      "size": 844,
+      "etag": "ec63de65e0706115cc899c1dde40ffc6",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:16:07.769Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Runppini/Runppini.skel",
+      "size": 27678,
+      "etag": "e32c47e8ed6cc5432f5d2b255308bd0a",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T22:16:11.110Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Runppini/Runppini.webp",
+      "size": 82244,
+      "etag": "58d8e275a31736e00ccb4a7304a35e9d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:16:23.746Z",
+      "width": 512,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Rydon/Rydon.atlas",
+      "size": 8723,
+      "etag": "338f661d85a4a817d83da8863e5aa40f",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:16:33.892Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Rydon/Rydon.json",
+      "size": 720243,
+      "etag": "f2ecc0d89545980c02314ef55e24c726",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T22:16:53.767Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Rydon/Rydon.webp",
+      "size": 373876,
+      "etag": "f0e537ea7c996085ad40b648e4e4ffd3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T22:17:03.494Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Sacador/Sacador.atlas",
+      "size": 8943,
+      "etag": "aa5bd640b854d3f02eb4b6ad7872d357",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T22:17:16.299Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Sacador/Sacador.json",
+      "size": 1410877,
+      "etag": "615ff33f3dc348f23b95bb3f0f2ddad0",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:48:54.196Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Sacador/Sacador.webp",
+      "size": 158664,
+      "etag": "1eb9a7f10154afbea80a46cbf004c9c9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:49:01.838Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Sandhidder/Sandhidder.atlas",
+      "size": 1179,
+      "etag": "8b452602bab00cd7bd6e91f2b418ed45",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:49:08.676Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Sandhidder/Sandhidder.json",
+      "size": 45481,
+      "etag": "c04f2b3c63933aba94306c2bb750cc0a",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:49:21.804Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Sandhidder/Sandhidder.webp",
+      "size": 39948,
+      "etag": "de42af29809e216905635a9efe597d34",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:49:30.797Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Seamosque/Seamosque.atlas",
+      "size": 285,
+      "etag": "78c3d92f3a7346586170d73bf95e2dea",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:49:36.198Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Seamosque/Seamosque.skel",
+      "size": 27392,
+      "etag": "935b2399efc3420f78048b9104f4a300",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:49:44.075Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Seamosque/Seamosque.webp",
+      "size": 43232,
+      "etag": "52e59b75992e95903aae7ba3ee52fd39",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:49:51.576Z",
+      "width": 1024,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Serval/Serval.atlas",
+      "size": 6802,
+      "etag": "8695d9e432802f6f1d032082c01136c5",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:49:55.304Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Serval/Serval.skel",
+      "size": 251489,
+      "etag": "3247df98f555e4d3261bca3bc83e97fd",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:50:02.832Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Serval/Serval.webp",
+      "size": 105718,
+      "etag": "68ef412b76b207b1fb62182e35defc38",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:50:10.766Z",
+      "width": 1024,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie2_Zero/Tachie2_Zero.atlas",
+      "size": 113,
+      "etag": "90a78993ff26d9fff557b659529308d5",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:50:14.055Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie2_Zero/Tachie2_Zero.skel",
+      "size": 151,
+      "etag": "6cf771cd34a430f15a45704c3515f53a",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:50:18.438Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie2_Zero/Tachie2_Zero.webp",
+      "size": 772764,
+      "etag": "83a34ba1d8a7864fee38a5a8976be930",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:50:33.490Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_AXE/Tachie_AXE.atlas",
+      "size": 4157,
+      "etag": "b8cf0e54a20d2afff582f86c1521ab37",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:50:37.709Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_AXE/Tachie_AXE.json",
+      "size": 295059,
+      "etag": "4d197f1ed3a047ffced3914874ff04c7",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:50:49.359Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_AXE/Tachie_AXE.webp",
+      "size": 492476,
+      "etag": "ad18cda2b9451e4d2783737a1f13cd92",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:48:37.032Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_AXESub1/Tachie_AXESub1.atlas",
+      "size": 6746,
+      "etag": "50f14f95faace1e1b5e006117f9c0ca8",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:48:48.622Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_AXESub1/Tachie_AXESub1.json",
+      "size": 341491,
+      "etag": "f808275614789e1253e77061b96eff5b",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:48:59.088Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_AXESub1/Tachie_AXESub1.webp",
+      "size": 1948860,
+      "etag": "8951bfdefe420f80054240914f856ff6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:49:28.955Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Andoni/Tachie_Andoni.atlas",
+      "size": 4256,
+      "etag": "32ef8640230f5271f8687f6c5098c0cb",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:49:34.031Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Andoni/Tachie_Andoni.json",
+      "size": 297253,
+      "etag": "8b06cc3f25f71b3754c26d8c7fed4553",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:49:42.522Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Andoni/Tachie_Andoni.webp",
+      "size": 414050,
+      "etag": "22e4a3ff4ad832f623d50312c97500b7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:49:51.990Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_AndoniSub1/Tachie_AndoniSub1.atlas",
+      "size": 125,
+      "etag": "518a71cf5e39ec277f207483373434ba",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:49:55.391Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_AndoniSub1/Tachie_AndoniSub1.json",
+      "size": 517,
+      "etag": "7ace510b00b82068c4ef1964357d3b29",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:49:58.971Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_AndoniSub1/Tachie_AndoniSub1.webp",
+      "size": 302378,
+      "etag": "3cc2b2834488fad3715a16faa4611f7c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:50:09.915Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Cangqi/Tachie_Cangqi.atlas",
+      "size": 118,
+      "etag": "d136069a2b4458155ff522d93ebb0c19",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:50:12.834Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Cangqi/Tachie_Cangqi.skel",
+      "size": 161,
+      "etag": "c3d47b5d4518a13da587d05e7231ec88",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:50:16.026Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Cangqi/Tachie_Cangqi.webp",
+      "size": 335510,
+      "etag": "4fe08eb43cd198ff8458430eebdbb685",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:50:24.943Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Chonglan/Tachie_Chonglan.atlas",
+      "size": 6067,
+      "etag": "087090ae2a62ef0839ed4d3407c6463a",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:50:33.825Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chonglan/Tachie_Chonglan.json",
+      "size": 598134,
+      "etag": "bc39e131a671f025c0b296c02603d9d1",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:50:44.786Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chonglan/Tachie_Chonglan.webp",
+      "size": 238440,
+      "etag": "de8da0f3b4acbb26226d6246cc781f87",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:50:54.727Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fa/Tachie_Chorus_fa.atlas",
+      "size": 236,
+      "etag": "1c29153a3e0c697afc281b78d6df4c8d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:50:59.671Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fa/Tachie_Chorus_fa.skel",
+      "size": 298,
+      "etag": "2896c217a0e43ed89872150dd874fd7b",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:51:03.499Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fa/Tachie_Chorus_fa.webp",
+      "size": 268276,
+      "etag": "4d67c9566eb308740836ebd5041ba550",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:51:13.178Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fb/Tachie_Chorus_fb.atlas",
+      "size": 215,
+      "etag": "52dace885eb82ee24747fda75728eaea",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:51:18.475Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fb/Tachie_Chorus_fb.skel",
+      "size": 298,
+      "etag": "070d40f23ed8b530b2dbf9f97ed888ee",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:51:22.567Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fb/Tachie_Chorus_fb.webp",
+      "size": 168458,
+      "etag": "98297700151a79ee9afbe810437a14c6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:51:29.618Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fc/Tachie_Chorus_fc.atlas",
+      "size": 218,
+      "etag": "ff6ae7f9148cb76b3b3dd4cd0cf80bb7",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:51:34.737Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fc/Tachie_Chorus_fc.skel",
+      "size": 298,
+      "etag": "c75b8d368cf060c4338e45d40bf6c984",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:51:39.417Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fc/Tachie_Chorus_fc.webp",
+      "size": 153768,
+      "etag": "bd8a44d4173e2db44154d639ae6136d6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:51:45.163Z",
+      "width": 2048,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fd/Tachie_Chorus_fd.atlas",
+      "size": 210,
+      "etag": "14818b3b2ddd56557233358a47a15204",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:51:48.409Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fd/Tachie_Chorus_fd.skel",
+      "size": 298,
+      "etag": "f86cf09bd22530f470dc0701d34d98c2",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:51:52.398Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_fd/Tachie_Chorus_fd.webp",
+      "size": 174036,
+      "etag": "19233768e1b69f1bc58bb80fe8712787",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:51:58.583Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Chorus_m/Tachie_Chorus_m.atlas",
+      "size": 198,
+      "etag": "658e4c84d8bd8e4710c3b9ba6e5ce968",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:52:02.429Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_m/Tachie_Chorus_m.skel",
+      "size": 220,
+      "etag": "93deea85fc1ff8fce44f452ddc62f32c",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:52:07.046Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Chorus_m/Tachie_Chorus_m.webp",
+      "size": 167384,
+      "etag": "a600cbe27243fbb9d270c0f8e7201b91",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:52:14.651Z",
+      "width": 2048,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Coviello/Tachie_Coviello.atlas",
+      "size": 10742,
+      "etag": "6dc0f7684d01a7b9750e4ea072055048",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:52:21.065Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Coviello/Tachie_Coviello.json",
+      "size": 596169,
+      "etag": "e9556f2bd91db57f7e3063a3f956543b",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:52:48.402Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Coviello/Tachie_Coviello.webp",
+      "size": 504748,
+      "etag": "0afc722118c96c12c4dd0ca0891e4e08",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:53:10.867Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Fang/Tachie_Fang.atlas",
+      "size": 5145,
+      "etag": "1c44106559c9ffc4665a7615a2814903",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:53:10.675Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Fang/Tachie_Fang.json",
+      "size": 241695,
+      "etag": "09b8572e5cd7f085b71b7be1e85e5a75",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:53:27.310Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Fang/Tachie_Fang.webp",
+      "size": 1037498,
+      "etag": "2424d6d8c024e068986c03f573e22b94",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:53:52.193Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_FangSub1/Tachie_FangSub1.atlas",
+      "size": 11877,
+      "etag": "ba48a5c5ce73a6be7807b85b5df355cb",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:53:52.061Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_FangSub1/Tachie_FangSub1.json",
+      "size": 971353,
+      "etag": "260066adb02970c4af225a34bf4c697c",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:54:19.231Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_FangSub1/Tachie_FangSub1.webp",
+      "size": 1802766,
+      "etag": "631b3026976636743ae43684202f9ba2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:55:46.368Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Guard_a/Tachie_Guard_a.atlas",
+      "size": 176,
+      "etag": "27f7451d50a9d50118fb9d8fe49ec3bf",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:55:38.282Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Guard_a/Tachie_Guard_a.skel",
+      "size": 218,
+      "etag": "515d82237eae94808498b39b83dffc4f",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:55:48.212Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Guard_a/Tachie_Guard_a.webp",
+      "size": 321322,
+      "etag": "671b42af6d9956d9a956843d06e91ae3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:56:01.672Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Guard_b/Tachie_Guard_b.atlas",
+      "size": 115,
+      "etag": "2a523df301b29098dd4fb576fd87653d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:56:04.779Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Guard_b/Tachie_Guard_b.skel",
+      "size": 161,
+      "etag": "02d4b75112a256cdb3ca53ee59d14eca",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:56:07.452Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Guard_b/Tachie_Guard_b.webp",
+      "size": 139974,
+      "etag": "346528893a75172ece703dc11fb5a0f0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:56:13.141Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Guard_c/Tachie_Guard_c.atlas",
+      "size": 115,
+      "etag": "da2bce8c2d7cb54baa880140de251766",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:56:14.374Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Guard_c/Tachie_Guard_c.skel",
+      "size": 161,
+      "etag": "679f2ecb0f5521320782974edad4c624",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:56:17.227Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Guard_c/Tachie_Guard_c.webp",
+      "size": 101284,
+      "etag": "6a5d29fff83d07cbcf7159004a769a4d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:56:23.934Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Heming/Tachie_Heming.atlas",
+      "size": 7048,
+      "etag": "4b6c07e2b12ed6024605eaf0ed3a7277",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:56:27.460Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Heming/Tachie_Heming.json",
+      "size": 597460,
+      "etag": "78ea3a7a74f5a5ddd36859db83894edc",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:56:51.493Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Heming/Tachie_Heming.webp",
+      "size": 446540,
+      "etag": "84497b381168472a86b81c48031d80d5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:57:03.154Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_HemingSub1/Tachie_HemingSub1.atlas",
+      "size": 128,
+      "etag": "436dd4a26c86f1061942c44391a2bde3",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:57:05.567Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_HemingSub1/Tachie_HemingSub1.json",
+      "size": 374,
+      "etag": "80e6aadea4c2360cf89518f926a7472d",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:57:08.928Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_HemingSub1/Tachie_HemingSub1.webp",
+      "size": 430088,
+      "etag": "0ebcf0b41e8b7a3207c2b5e563d995c5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:57:22.384Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Hurricane/Tachie_Hurricane.atlas",
+      "size": 120,
+      "etag": "bfbe78c4ea73695275f11d3a17ce0cf6",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:57:23.483Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Hurricane/Tachie_Hurricane.skel",
+      "size": 161,
+      "etag": "8c7538595b5fbdd5b93bcee7d47fc187",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:57:26.178Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Hurricane/Tachie_Hurricane.webp",
+      "size": 181106,
+      "etag": "6775c3023ad6edc89630af65f7a97007",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:57:33.272Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Igna/Tachie_Igna.atlas",
+      "size": 3633,
+      "etag": "b9d7b1e5d932d178e4a08aeffc0460ef",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:57:35.701Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Igna/Tachie_Igna.json",
+      "size": 294508,
+      "etag": "e89b8fd2fb07e949978ead53ff0f3863",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:57:43.716Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Igna/Tachie_Igna.webp",
+      "size": 355902,
+      "etag": "824600682ef45a0bc99dfd148b4da797",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:57:53.696Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_IgnaSub1/Tachie_IgnaSub1.atlas",
+      "size": 123,
+      "etag": "4ef8100b43275d6b4fa12f5c96b8735f",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:57:56.177Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_IgnaSub1/Tachie_IgnaSub1.json",
+      "size": 523,
+      "etag": "36d6aa431599db9eb02d3f217ac53c75",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:58:00.490Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_IgnaSub1/Tachie_IgnaSub1.webp",
+      "size": 262632,
+      "etag": "1f949e24f16ab9394769e0e8b3534f80",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:58:16.084Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Joshua/Tachie_Joshua.atlas",
+      "size": 97,
+      "etag": "d79a202dbb9232b1a16f20ce659e71e0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:58:18.886Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Joshua/Tachie_Joshua.json",
+      "size": 668,
+      "etag": "5d21120705fd3baafc01b936287c4827",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:58:21.532Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Joshua/Tachie_Joshua.webp",
+      "size": 237602,
+      "etag": "b561d9c2cd463038f2f3ad55b45a625f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:58:30.059Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_JoshuaSub1/Tachie_JoshuaSub1.atlas",
+      "size": 124,
+      "etag": "6bdeb80e0020aeed8a2c2e6e0e27d8cd",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:58:30.616Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_JoshuaSub1/Tachie_JoshuaSub1.json",
+      "size": 514,
+      "etag": "50e7a5098ba79af8eaab4c97160ddb4a",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:58:35.108Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_JoshuaSub1/Tachie_JoshuaSub1.webp",
+      "size": 282660,
+      "etag": "783590d26869916a106adea3eebe54d3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:58:46.147Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_KPW-3/Tachie_KPW-3.atlas",
+      "size": 1110,
+      "etag": "9cc5cf98377779158334dfd8c5f8f4d9",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:58:47.810Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_KPW-3/Tachie_KPW-3.json",
+      "size": 36611,
+      "etag": "a90c18ea9448af5144197ac5a6feb6e8",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:58:53.454Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_KPW-3/Tachie_KPW-3.webp",
+      "size": 310992,
+      "etag": "a9ed5e96b31fa401a709d3fcf1020811",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:59:10.558Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_KPW-3Sub1/Tachie_KPW-3Sub1.atlas",
+      "size": 119,
+      "etag": "c9bd0d6ab62bdb33694310ba1c04eb7d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:59:15.732Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_KPW-3Sub1/Tachie_KPW-3Sub1.json",
+      "size": 501,
+      "etag": "0b22b28504465b7ab97ac3883865412c",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:59:18.404Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_KPW-3Sub1/Tachie_KPW-3Sub1.webp",
+      "size": 65360,
+      "etag": "d66426185b6b468f9481274692e6505e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:59:23.296Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Katharsis/Tachie_Katharsis.atlas",
+      "size": 117,
+      "etag": "c28ef73b4dad55a00c07768858273dc5",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:59:25.711Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Katharsis/Tachie_Katharsis.skel",
+      "size": 161,
+      "etag": "56fd35adbbe3795cb7b22001285109a3",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T18:59:28.013Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Katharsis/Tachie_Katharsis.webp",
+      "size": 59232,
+      "etag": "c5621c00681e88cd624b745f95748317",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T18:59:31.644Z",
+      "width": 512,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Laimont/Tachie_Laimont.atlas",
+      "size": 4650,
+      "etag": "05e01614134c79e77a6c9ecfb6fa93fb",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T18:59:34.272Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Laimont/Tachie_Laimont.json",
+      "size": 354392,
+      "etag": "14c5a34aa4e96400340c11c4f3d2261b",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T18:59:47.837Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Laimont/Tachie_Laimont.webp",
+      "size": 425696,
+      "etag": "8da9a3e99ddbde5a614982872e824a3b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:00:05.166Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_LaimontSub1/Tachie_LaimontSub1.atlas",
+      "size": 147,
+      "etag": "f536fe14a98c8837b1a615f143255856",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:00:05.459Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_LaimontSub1/Tachie_LaimontSub1.skel",
+      "size": 238,
+      "etag": "3a02301a2d368f46142708cfb50a9bcd",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:00:11.654Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_LaimontSub1/Tachie_LaimontSub1.webp",
+      "size": 477552,
+      "etag": "c6b25dc54a3ac78177bd5486aad1c576",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:00:35.239Z",
+      "width": 2034,
+      "height": 1826,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Liufeng/Tachie_Liufeng.atlas",
+      "size": 6702,
+      "etag": "59cb5e266a9eabf670759cc05ce8995f",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:00:37.278Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Liufeng/Tachie_Liufeng.json",
+      "size": 356884,
+      "etag": "8374a26305871816ab3cc73619a3c2b2",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:00:51.702Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Liufeng/Tachie_Liufeng.webp",
+      "size": 498146,
+      "etag": "58d8ee778bda065bcd2d9f6b9a547299",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:01:08.154Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_LiufengSub1/Tachie_LiufengSub1.atlas",
+      "size": 129,
+      "etag": "12b3c644f478ddcc62b6d0bce323c6a0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:01:08.801Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_LiufengSub1/Tachie_LiufengSub1.json",
+      "size": 375,
+      "etag": "ece3bccf6cbcdfa8d8b89fb0278e6b48",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:01:12.831Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_LiufengSub1/Tachie_LiufengSub1.webp",
+      "size": 391164,
+      "etag": "daccf033ef792d6cf554f86acf1c76b5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:01:29.011Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_LuWuyuan/Tachie_LuWuyuan.atlas",
+      "size": 184,
+      "etag": "848310b28dc436e55667b4c2d7f51d3a",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:01:33.814Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_LuWuyuan/Tachie_LuWuyuan.skel",
+      "size": 210,
+      "etag": "e6c780edf1cd607d33652813de77272f",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:01:36.429Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_LuWuyuan/Tachie_LuWuyuan.webp",
+      "size": 166292,
+      "etag": "71ec771ca479cc935ff2da8f44525a9e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:01:44.072Z",
+      "width": 2048,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Mechanic/Tachie_Mechanic.atlas",
+      "size": 115,
+      "etag": "c044edfbc9b310d22d21f6b4ee965c73",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:01:47.572Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Mechanic/Tachie_Mechanic.skel",
+      "size": 157,
+      "etag": "11bbd6068545f4c3cd629253f647c43f",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:01:50.654Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Mechanic/Tachie_Mechanic.webp",
+      "size": 201642,
+      "etag": "45b4130b31e4b453fe49434e72c90259",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:01:58.949Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Merchant/Tachie_Merchant.atlas",
+      "size": 197,
+      "etag": "05aa7bbb086dd95830ea9372951434ab",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:01:59.893Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Merchant/Tachie_Merchant.skel",
+      "size": 218,
+      "etag": "f6c59871a0802cf428a8ae1c57639188",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:02:04.384Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Merchant/Tachie_Merchant.webp",
+      "size": 372960,
+      "etag": "63c1741cac30d6afd5c0cdf5c0c1c492",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:02:23.114Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Mikololo/Tachie_Mikololo.atlas",
+      "size": 5724,
+      "etag": "7a7f709293fc19bdc75bbd5fd571b5eb",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:02:26.853Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Mikololo/Tachie_Mikololo.json",
+      "size": 429377,
+      "etag": "70377b69582857c7f9f8217de83b33bc",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:02:40.540Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Mikololo/Tachie_Mikololo.webp",
+      "size": 382372,
+      "etag": "3df60b9e2b5fb11b758841a5b70407a0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:02:57.708Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Mikololo/Tachie_Mikololo_Cloth.webp",
+      "size": 41496,
+      "etag": "217c707a0679c5a5beaf9ec41d64f229",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:03:01.675Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_MikololoShop/Tachie_MikololoShop.atlas",
+      "size": 5249,
+      "etag": "fa0cdc3ed65d37372819b42d5db47095",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:03:04.033Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_MikololoShop/Tachie_MikololoShop.json",
+      "size": 272412,
+      "etag": "59ee7536e57bc6326096ae6a04e9c89e",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:03:16.944Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_MikololoShop/Tachie_MikololoShop.webp",
+      "size": 312054,
+      "etag": "00ba40908ad78928537a7cd4cb256d5b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:03:31.285Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Mysterious/Tachie_Mysterious.atlas",
+      "size": 118,
+      "etag": "a7f6d2a0a7e36fa4357ed89c7c71a4a2",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:03:31.654Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Mysterious/Tachie_Mysterious.json",
+      "size": 524,
+      "etag": "fafddac6db8559b9cac3ee91a7e0e53f",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:03:35.306Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Mysterious/Tachie_Mysterious.webp",
+      "size": 14982,
+      "etag": "caacae4aa797e219e4645b552c64f0c7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:03:38.595Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Npcatlas/Tachie_Npcatlas.atlas",
+      "size": 114,
+      "etag": "bfdf63e8436db02e76f06e6d989af39d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:03:39.672Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Npcatlas/Tachie_Npcatlas.skel",
+      "size": 151,
+      "etag": "76f8d2acf02b7f038870cd217619927d",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:03:42.335Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Npcatlas/Tachie_Npcatlas.webp",
+      "size": 113330,
+      "etag": "dbc7a29401abf138c2e46eb1d0278753",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:03:48.284Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Npcsailor/Tachie_Npcsailor.atlas",
+      "size": 118,
+      "etag": "2a490335a3e4589cd52963143ad9d4f6",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:03:50.798Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Npcsailor/Tachie_Npcsailor.skel",
+      "size": 161,
+      "etag": "38cc8346f025882dbbf8279812af51da",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:03:53.574Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Npcsailor/Tachie_Npcsailor.webp",
+      "size": 113440,
+      "etag": "b0a55113a3240dd4552d3d8f45a0686c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:03:58.297Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Oday/Tachie_Oday.atlas",
+      "size": 3117,
+      "etag": "70b80e6024ba85c9d7f2ddc75b56464e",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:04:00.997Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Oday/Tachie_Oday.json",
+      "size": 251821,
+      "etag": "e3f7c6a42b6bbf33c11032fc94ef5a22",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:04:08.375Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Oday/Tachie_Oday.webp",
+      "size": 244692,
+      "etag": "d6a6797222941d3144aed0255e12862c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:04:18.974Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_OdaySub1/Tachie_OdaySub1.atlas",
+      "size": 7303,
+      "etag": "737f41360d812ca13fb108536326bead",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:04:20.123Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_OdaySub1/Tachie_OdaySub1.json",
+      "size": 521287,
+      "etag": "c6353884584303e299685977662a88ad",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:04:39.426Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_OdaySub1/Tachie_OdaySub1.webp",
+      "size": 649128,
+      "etag": "757c26696ef42262b6a7d22d21cedc50",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:04:56.005Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Opray/Tachie_Opray.atlas",
+      "size": 3877,
+      "etag": "78ed8c70930454e359e712b536fa1f6c",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:04:57.660Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Opray/Tachie_Opray.json",
+      "size": 776031,
+      "etag": "af9fedc27bff8ded719bbee6abf314f2",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:05:24.966Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Opray/Tachie_Opray.webp",
+      "size": 234916,
+      "etag": "09464c4b225d059f94a8a9441c040153",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:05:33.608Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_OpraySub1/Tachie_OpraySub1.atlas",
+      "size": 128,
+      "etag": "bc7b39dc55512f734d0f4410d3c0f584",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:05:36.839Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_OpraySub1/Tachie_OpraySub1.json",
+      "size": 729,
+      "etag": "669c0197e8aeb028c8131a558de510c7",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:05:39.560Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_OpraySub1/Tachie_OpraySub1.webp",
+      "size": 228232,
+      "etag": "ae4e513a56f33b2371d92910253b3be1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:05:46.058Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Pathfinder/Tachie_Pathfinder.atlas",
+      "size": 3674,
+      "etag": "53b1fd8956812b7851b61c74d3eab235",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:05:48.975Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Pathfinder/Tachie_Pathfinder.json",
+      "size": 288346,
+      "etag": "888402eae5c8fbcb33cb2c0dab0d84a2",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:05:56.919Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Pathfinder/Tachie_Pathfinder.webp",
+      "size": 328624,
+      "etag": "3121c121fea57a9db9708ae9f8110953",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:06:09.576Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Piece/Tachie_Piece.atlas",
+      "size": 1418,
+      "etag": "2c4700c4266fd1a63a716791cbd62cc0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:06:10.377Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Piece/Tachie_Piece.json",
+      "size": 89797,
+      "etag": "842326d8d0f250dfcadb286365719858",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:06:17.560Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Piece/Tachie_Piece.webp",
+      "size": 172320,
+      "etag": "c0785c2a2e2f4eca4adb20507b29eaef",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:06:26.729Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_PieceSub1/Tachie_PieceSub1.atlas",
+      "size": 107,
+      "etag": "d120985881ccf32ed3317ef8adbaf3e1",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:06:33.407Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_PieceSub1/Tachie_PieceSub1.json",
+      "size": 373,
+      "etag": "af8952689e043764c5ec625e3b4bd9fa",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:06:38.110Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_PieceSub1/Tachie_PieceSub1.webp",
+      "size": 450534,
+      "etag": "f98bf399912cdacf3b2eb390d24a514e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:07:00.128Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Placeholder/Tachie_Placeholder.atlas",
+      "size": 95,
+      "etag": "c6ad11f8806cffc28edfcbac90a1f489",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:07:03.030Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Placeholder/Tachie_Placeholder.json",
+      "size": 369,
+      "etag": "d3aab38a0935e3ba9814dd542aaf1bb9",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:07:06.047Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Placeholder/Tachie_Placeholder.webp",
+      "size": 7318,
+      "etag": "e7d11010324e21ed9f34a184f428b690",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:07:10.296Z",
+      "width": 512,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Player/Tachie_Player.atlas",
+      "size": 110,
+      "etag": "fc5d5a335b7926437c7ca59f7ffae214",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:07:13.761Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Player/Tachie_Player.skel",
+      "size": 151,
+      "etag": "f2a757999dc749381ceb5afeda1a927e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:07:17.917Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Player/Tachie_Player.webp",
+      "size": 67596,
+      "etag": "4419a7dd5534a01b7e0c4d514f5d67e2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:07:27.618Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_RTW-5/Tachie_RTW-5.atlas",
+      "size": 2101,
+      "etag": "85f7ad7428c091049241eef7b363b4e4",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:07:30.343Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RTW-5/Tachie_RTW-5.json",
+      "size": 92968,
+      "etag": "a3d7b9a2a7cda98337dc474936fbbec0",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:07:39.925Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RTW-5/Tachie_RTW-5.webp",
+      "size": 237848,
+      "etag": "a24571bca80a41c110307f6723c50f5f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:07:48.652Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_RTW-5Sub1/Tachie_RTW-5Sub1.atlas",
+      "size": 101,
+      "etag": "9927b1129d9df95473f5d517d4557da0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:07:49.850Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RTW-5Sub1/Tachie_RTW-5Sub1.json",
+      "size": 521,
+      "etag": "9da18468cb7601ab1731fc25835c9059",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:07:53.683Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RTW-5Sub1/Tachie_RTW-5Sub1.webp",
+      "size": 69606,
+      "etag": "15747d74e1d797c069368caae6ce6f1b",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:08:02.473Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Ricochet/Tachie_Ricochet.atlas",
+      "size": 6074,
+      "etag": "727ba67ff14a3595b0bc564fec4ecdad",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:08:06.783Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Ricochet/Tachie_Ricochet.json",
+      "size": 405992,
+      "etag": "0985c247a93807367020d939c7bf07fe",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:08:24.494Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Ricochet/Tachie_Ricochet.webp",
+      "size": 618940,
+      "etag": "f6bfc7c8d615f7196c661f165c7a5893",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:08:52.261Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_RicochetSub1/Tachie_RicochetSub1.atlas",
+      "size": 122,
+      "etag": "b145a2e2f63f94bcdf4d58c1202029b3",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:08:52.557Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RicochetSub1/Tachie_RicochetSub1.json",
+      "size": 499,
+      "etag": "a4ed05fc1a561fb691a5275e932a9b6d",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:09:03.061Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RicochetSub1/Tachie_RicochetSub1.webp",
+      "size": 143156,
+      "etag": "fdcef879fbfc67485ba3c8c904fc9079",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:09:10.083Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Rydon/Tachie_Rydon.atlas",
+      "size": 3997,
+      "etag": "a5839b2791cdaf1b27147923e1f7fda4",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:09:13.837Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Rydon/Tachie_Rydon.json",
+      "size": 296006,
+      "etag": "ff3d283a5c8ac44dc7f7e563aef25771",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:09:24.885Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Rydon/Tachie_Rydon.webp",
+      "size": 375340,
+      "etag": "5fd1a714a91c3946d45e3fed5361dd9f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:09:38.274Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_RydonSub1/Tachie_RydonSub1.atlas",
+      "size": 8137,
+      "etag": "0f9d0b8d62f149e36daa578791153694",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:09:41.509Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RydonSub1/Tachie_RydonSub1.json",
+      "size": 1043463,
+      "etag": "e0bae43ec16a9fe14ae9b555767b2e73",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:10:06.371Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_RydonSub1/Tachie_RydonSub1.webp",
+      "size": 957634,
+      "etag": "6b9d0e4c65da32d7e6f4545f321ade04",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:10:28.105Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Sacador/Tachie_Sacador.atlas",
+      "size": 213,
+      "etag": "c076d119ca743c65dcb5bad1ef947d46",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:10:28.940Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sacador/Tachie_Sacador.skel",
+      "size": 298,
+      "etag": "2a08a986b3fcac9034fb161059c16810",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:10:34.993Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sacador/Tachie_Sacador.webp",
+      "size": 740532,
+      "etag": "fa445c01a0d1b5ae8c6a5930e354565d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:10:58.246Z",
+      "width": 3026,
+      "height": 1912,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_SacadorSub1/Tachie_SacadorSub1.atlas",
+      "size": 12897,
+      "etag": "cd270432f5fe4861a92230bb16b9d2fb",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:11:02.094Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_SacadorSub1/Tachie_SacadorSub1.json",
+      "size": 703498,
+      "etag": "a992cd4f1aee24c3b2d293a462d6365a",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:11:19.953Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_SacadorSub1/Tachie_SacadorSub1.webp",
+      "size": 916826,
+      "etag": "8cdcfe0e869d4f1465284fab81bb2996",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:11:43.314Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Sailor_a/Tachie_Sailor_a.atlas",
+      "size": 230,
+      "etag": "39e70033d2d632ec40681c2b0d06f31e",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:11:42.358Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_a/Tachie_Sailor_a.skel",
+      "size": 298,
+      "etag": "042f9f3bc182a217b664214e34d92283",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:11:45.628Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_a/Tachie_Sailor_a.webp",
+      "size": 328564,
+      "etag": "12464f14141488f778963a4793917a13",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:11:55.954Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Sailor_b/Tachie_Sailor_b.atlas",
+      "size": 209,
+      "etag": "e3de01a871fe0c64bbf23a122f23aca1",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:11:59.521Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_b/Tachie_Sailor_b.skel",
+      "size": 298,
+      "etag": "090b99e25830a8ab4ed7ca1d75911751",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:12:02.240Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_b/Tachie_Sailor_b.webp",
+      "size": 260042,
+      "etag": "63b20c33720e750e08c9f4b4851457a8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:12:10.407Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Sailor_c/Tachie_Sailor_c.atlas",
+      "size": 211,
+      "etag": "9ba18c9cff3e24c9569c40d161868c63",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:12:13.164Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_c/Tachie_Sailor_c.skel",
+      "size": 298,
+      "etag": "7455a5b4a18c625ecd3f7f35b9ae3768",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:12:15.613Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_c/Tachie_Sailor_c.webp",
+      "size": 353432,
+      "etag": "39f05397cb6537444d956875d4b633d1",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:12:26.518Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Sailor_d/Tachie_Sailor_d.atlas",
+      "size": 214,
+      "etag": "9fe9c29d4db5dd82f761719710c29463",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:12:28.890Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_d/Tachie_Sailor_d.skel",
+      "size": 298,
+      "etag": "229823fca514e5ca6ec9896d1fe3f381",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:12:30.340Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Sailor_d/Tachie_Sailor_d.webp",
+      "size": 255170,
+      "etag": "8e0197e24d2aeab51817e43aa7500612",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:12:39.235Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Scorpion/Tachie_Scorpion.atlas",
+      "size": 8543,
+      "etag": "c00c70771e8a348bcc97d476fe7c40d5",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:12:40.845Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Scorpion/Tachie_Scorpion.json",
+      "size": 495954,
+      "etag": "5b45e09187f7da702e9396c0cf206e20",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:12:57.120Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Scorpion/Tachie_Scorpion.webp",
+      "size": 355938,
+      "etag": "14afa089c2083ae06bdfef56739f5594",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:13:09.788Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_ScorpionSub1/Tachie_ScorpionSub1.atlas",
+      "size": 148,
+      "etag": "c4ccc42f694d1f0b5cae2b3928b6f590",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:13:10.810Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_ScorpionSub1/Tachie_ScorpionSub1.skel",
+      "size": 240,
+      "etag": "553330ba9801a3c046e8c7b9ab78378b",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:13:14.435Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_ScorpionSub1/Tachie_ScorpionSub1.webp",
+      "size": 532588,
+      "etag": "674b1d91fa303dc01c781c5a6e3d4fef",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:13:29.011Z",
+      "width": 2028,
+      "height": 1956,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Serval/Tachie_Serval.atlas",
+      "size": 5913,
+      "etag": "12fd45f9f792da66a1aa91c99c6c79a7",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:13:31.960Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Serval/Tachie_Serval.json",
+      "size": 408519,
+      "etag": "078c59594645c65f338d5cd89ccace42",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:13:44.137Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Serval/Tachie_Serval.webp",
+      "size": 516734,
+      "etag": "a13b62cc17dc846209b8252523ab065f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:14:02.945Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_ServalSub1/Tachie_ServalSub1.atlas",
+      "size": 7554,
+      "etag": "f36088e048fb0f2c3239c975defb4d45",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:14:02.442Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_ServalSub1/Tachie_ServalSub1.json",
+      "size": 346619,
+      "etag": "6c6507595f933b09932d808f7bc32cbc",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:14:14.769Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_ServalSub1/Tachie_ServalSub1.webp",
+      "size": 922066,
+      "etag": "777025cd1ae40df1aeef76e7ba95e349",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:14:40.124Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Severin/Tachie_Severin.atlas",
+      "size": 5351,
+      "etag": "bffc4802b6b87a4431890ef14c58ac49",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:14:40.241Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Severin/Tachie_Severin.json",
+      "size": 409374,
+      "etag": "d0b242aa30dba4f3c5430c847ffd9e9d",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:14:51.295Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Severin/Tachie_Severin.webp",
+      "size": 577214,
+      "etag": "5c922033300716b06e0990dd59023c0f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:15:06.679Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_SeverinSub1/Tachie_SeverinSub1.atlas",
+      "size": 6145,
+      "etag": "27f7061c4422cdd93d2794a8661abdc8",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:15:10.551Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_SeverinSub1/Tachie_SeverinSub1.json",
+      "size": 263366,
+      "etag": "4d7b6fbc376dd0f9a3854648326d23c1",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:15:20.128Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_SeverinSub1/Tachie_SeverinSub1.webp",
+      "size": 587634,
+      "etag": "0849b5916302d529f2f9a3717d5e0235",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:15:37.524Z",
+      "width": 4096,
+      "height": 4096,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_SeverinSub1/Tachie_SeverinSub1_Cloth.webp",
+      "size": 21068,
+      "etag": "7c8fc47681fae3f951625e02ac1c0c31",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:15:37.576Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Trophy/Tachie_Trophy.atlas",
+      "size": 112,
+      "etag": "1029eabf055b91788a47a93f44e6b529",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:15:42.646Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Trophy/Tachie_Trophy.skel",
+      "size": 151,
+      "etag": "ba98fea5f099bd7e07d2c5597fe55c06",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:15:46.361Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Trophy/Tachie_Trophy.webp",
+      "size": 230844,
+      "etag": "66ebb91f9eae2a25a2f7706ddaede78c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:15:56.023Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Tyr/Tachie_Tyr.atlas",
+      "size": 109,
+      "etag": "638c0e388cdfd4286f6ca904e8cd6ec6",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:16:01.653Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Tyr/Tachie_Tyr.skel",
+      "size": 151,
+      "etag": "b0ae15badd13eab3a7bc42eacca39f47",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:16:08.876Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Tyr/Tachie_Tyr.webp",
+      "size": 297168,
+      "etag": "e00d2c62a3ad9109fbe3b1a8b9635165",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:16:26.241Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Ululare_a/Tachie_Ululare_a.atlas",
+      "size": 117,
+      "etag": "080d68b0659dd6546f515aab90c15f03",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:16:30.148Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Ululare_a/Tachie_Ululare_a.skel",
+      "size": 205,
+      "etag": "9a983f6fb652f825322c283e78e454a5",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:16:32.417Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Ululare_a/Tachie_Ululare_a.webp",
+      "size": 96328,
+      "etag": "630dc0894e0c220de6672f71badb5721",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:16:36.553Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Vendor_fa/Tachie_Vendor_fa.atlas",
+      "size": 194,
+      "etag": "9322b8045d4a3a4b6404e3c7540b0b2d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:16:39.588Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_fa/Tachie_Vendor_fa.skel",
+      "size": 220,
+      "etag": "55fcad7494e1d63446e2e1fb6f795231",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:16:42.356Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_fa/Tachie_Vendor_fa.webp",
+      "size": 374006,
+      "etag": "50ad3ff03592a1b531c90b166d6d5574",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:16:54.961Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Vendor_fb/Tachie_Vendor_fb.atlas",
+      "size": 117,
+      "etag": "1d2ae405338462f3643b104570998dcd",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:16:57.724Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_fb/Tachie_Vendor_fb.skel",
+      "size": 161,
+      "etag": "577ac96bdcf3e7a4c0ffab035f7df6eb",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:17:01.267Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_fb/Tachie_Vendor_fb.webp",
+      "size": 101666,
+      "etag": "3b7a8f846162560edb42d1ce5d608b2d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:17:05.950Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Vendor_ma/Tachie_Vendor_ma.atlas",
+      "size": 117,
+      "etag": "e4723e1192a9fe83551c5eab8d6aa31f",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:17:09.473Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_ma/Tachie_Vendor_ma.skel",
+      "size": 161,
+      "etag": "3ea9325e6f9176505b8b972f333609ad",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:17:12.075Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_ma/Tachie_Vendor_ma.webp",
+      "size": 88000,
+      "etag": "4523045a82b4543f64722f477c5091a0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:17:15.428Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Vendor_mb/Tachie_Vendor_mb.atlas",
+      "size": 117,
+      "etag": "d5c01512644f623b10c1523e419c52d7",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:17:18.600Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_mb/Tachie_Vendor_mb.skel",
+      "size": 161,
+      "etag": "41413a926bdb8c13c3ed48cf908966ef",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:17:22.249Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vendor_mb/Tachie_Vendor_mb.webp",
+      "size": 103044,
+      "etag": "257ae097b1853ca9e498d37b70466ca6",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:17:26.437Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Vesperoth/Tachie_Vesperoth.atlas",
+      "size": 215,
+      "etag": "639b0ea49698dcccf9fa7e89c840c8c3",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:17:29.790Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vesperoth/Tachie_Vesperoth.skel",
+      "size": 300,
+      "etag": "5228877bafb6db3d106ca991128c1f40",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:17:32.118Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Vesperoth/Tachie_Vesperoth.webp",
+      "size": 379918,
+      "etag": "dbec901c1b79cedece97d17bb4b9fb21",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:17:40.732Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Yphalos/Tachie_Yphalos.atlas",
+      "size": 282,
+      "etag": "f3b56a478d9be61f0e84c57ad38a6eed",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:17:43.382Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Yphalos/Tachie_Yphalos.skel",
+      "size": 345,
+      "etag": "6f900e554a0a554a2b189a2483fa6402",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:17:45.904Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Yphalos/Tachie_Yphalos.webp",
+      "size": 383432,
+      "etag": "e1bed8a907a91ae059c9e74196094a16",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:17:52.485Z",
+      "width": 2048,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_Zero/Tachie_Zero.atlas",
+      "size": 6613,
+      "etag": "5e3935cb88c8d5d3bb1e629d60cd50ed",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:17:55.516Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Zero/Tachie_Zero.json",
+      "size": 403541,
+      "etag": "3113377220a3a807a4afff3d70304946",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:18:05.951Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_Zero/Tachie_Zero.webp",
+      "size": 419372,
+      "etag": "aa2256628511bd56b24745998326d55e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:18:14.965Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie_ZeroSub1/Tachie_ZeroSub1.atlas",
+      "size": 125,
+      "etag": "857c349f2fa1218aca39c9567eeb532b",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:18:17.637Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_ZeroSub1/Tachie_ZeroSub1.json",
+      "size": 728,
+      "etag": "d2205209c11738e7e70d0bf2e093eaa3",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:18:24.226Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie_ZeroSub1/Tachie_ZeroSub1.webp",
+      "size": 271786,
+      "etag": "cb57bef074a7e43f8c297efefd7f70c4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:18:30.122Z",
+      "width": 4096,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachie__NPCYoung/Tachie__NPCYoung.atlas",
+      "size": 143,
+      "etag": "6e41d681522954ddc512123ad6001667",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:18:33.215Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie__NPCYoung/Tachie__NPCYoung.skel",
+      "size": 234,
+      "etag": "e3d5146142140c2ced43af92d3b99830",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:18:36.910Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachie__NPCYoung/Tachie__NPCYoung.webp",
+      "size": 90068,
+      "etag": "a44113b7b61017ee6a197cec590e4c36",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:18:42.272Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachine_NPCOld/Tachine_NPCOld.atlas",
+      "size": 138,
+      "etag": "4621615aa0e6f1f5806618ef0d767f36",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:18:50.641Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCOld/Tachine_NPCOld.skel",
+      "size": 230,
+      "etag": "a5e6e1a0e49d7097f751e0206b55e28a",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:18:57.494Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCOld/Tachine_NPCOld.webp",
+      "size": 179188,
+      "etag": "cd3e3a00db1bbcce5d29d16467474dd4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:19:03.594Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachine_NPCResercher/Tachine_NPCResercher.atlas",
+      "size": 151,
+      "etag": "bf1af3c3d68fa9dee168c7414076db7f",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:19:07.510Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCResercher/Tachine_NPCResercher.skel",
+      "size": 242,
+      "etag": "b11c4b61c717d33ecfc1d23f41132af1",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:19:13.425Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCResercher/Tachine_NPCResercher.webp",
+      "size": 187934,
+      "etag": "de1f05b3313eab966a9df304fb1129a7",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:19:18.375Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachine_NPCSailor/Tachine_NPCSailor.atlas",
+      "size": 145,
+      "etag": "a0de538b28c24d4a56be4c8ab5bcbe79",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:19:21.509Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCSailor/Tachine_NPCSailor.skel",
+      "size": 236,
+      "etag": "79a8a5a5b41ea2b835af842126e01e13",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:19:24.545Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCSailor/Tachine_NPCSailor.webp",
+      "size": 53858,
+      "etag": "cfd6465c3bc8ee88db5221d9ad7601ff",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:19:28.146Z",
+      "width": 256,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachine_NPCTeacher/Tachine_NPCTeacher.atlas",
+      "size": 147,
+      "etag": "3791219cbc0764df4a3f6d9b85e2018e",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:19:30.871Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCTeacher/Tachine_NPCTeacher.skel",
+      "size": 238,
+      "etag": "3fe32249f17be511eeb9f002a10a80e7",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:19:33.926Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCTeacher/Tachine_NPCTeacher.webp",
+      "size": 197164,
+      "etag": "5255b62b135dacda88fc754f9bdf0957",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:19:40.503Z",
+      "width": 1024,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tachine_NPCWorker/Tachine_NPCWorker.atlas",
+      "size": 144,
+      "etag": "96b48fce9598ceb16562cd5eec95045b",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:19:43.870Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCWorker/Tachine_NPCWorker.skel",
+      "size": 236,
+      "etag": "8a07d18b12fee596905451a3971b654f",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:19:48.449Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tachine_NPCWorker/Tachine_NPCWorker.webp",
+      "size": 83422,
+      "etag": "68ab96adb92102e246614b0bf6299ba0",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:19:53.481Z",
+      "width": 512,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tenpusnail/Tenpusnail.atlas",
+      "size": 766,
+      "etag": "7f1294fb23c0572844a315ce29076f6d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:19:55.753Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tenpusnail/Tenpusnail.skel",
+      "size": 8094,
+      "etag": "52df28942ead8b3f12b1f204c75cabe6",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:19:58.773Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tenpusnail/Tenpusnail.webp",
+      "size": 20720,
+      "etag": "679830a0b02f3220923c726a73f910de",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:20:03.499Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tortoise/Tortoise.atlas",
+      "size": 1206,
+      "etag": "9f04b56ffeeb6bc7da7ea677ff3170d1",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:20:08.977Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tortoise/Tortoise.skel",
+      "size": 25944,
+      "etag": "58e92c3cdb8568c4f1dd1e3a8b0e9ea9",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:20:13.095Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tortoise/Tortoise.webp",
+      "size": 69994,
+      "etag": "c643807f26031cbbfb88be85c6c42b3a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:20:20.151Z",
+      "width": 1024,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Trophy/Trophy.atlas",
+      "size": 4874,
+      "etag": "b4bc293876dde440044c70dbb427327e",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:20:27.295Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Trophy/Trophy.skel",
+      "size": 198438,
+      "etag": "ddb8cdb829ab177ed05ee00572a8457a",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:20:32.925Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Trophy/Trophy.webp",
+      "size": 85874,
+      "etag": "3da19433b712fcbeed5b95cb4efff1d2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:20:38.352Z",
+      "width": 256,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Tyr/Tyr.atlas",
+      "size": 5835,
+      "etag": "bd3dbbdb377f65e893ac2b9bec460c20",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:20:41.505Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tyr/Tyr.skel",
+      "size": 271688,
+      "etag": "2df45af8170e27b0675bce9cb7829caa",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:20:50.065Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Tyr/Tyr.webp",
+      "size": 305736,
+      "etag": "e4878f89bd63eaafde6e48a0b6359b16",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:20:57.304Z",
+      "width": 2048,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/Vesperoth/Vesperoth.atlas",
+      "size": 5621,
+      "etag": "91b510c8cd30c8313777d79454455d55",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:21:02.221Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Vesperoth/Vesperoth.skel",
+      "size": 604937,
+      "etag": "62dfe6fc87acf5a2977c6ea32453e1cd",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:21:14.871Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/Vesperoth/Vesperoth.webp",
+      "size": 120058,
+      "etag": "7e591b4aac5d43e9f0fb9a5dbc2b663a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:21:20.133Z",
+      "width": 512,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/WraithKit/WraithKit.atlas",
+      "size": 1335,
+      "etag": "5ee2fa78df0a6ee517d8336b31265931",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:21:24.090Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/WraithKit/WraithKit.skel",
+      "size": 73996,
+      "etag": "8c4c0babd4e73eae28def03772cc13f4",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:21:30.289Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/WraithKit/WraithKit.webp",
+      "size": 89492,
+      "etag": "5f1a5506d4e489b109b74019ed0fe2bd",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:21:34.930Z",
+      "width": 1024,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/annanjue/annanjue.atlas",
+      "size": 1446,
+      "etag": "054930695f29eda94340fa6172f2820e",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:21:37.787Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/annanjue/annanjue.json",
+      "size": 365503,
+      "etag": "38f1e604cea05d06577d83f4fca618ed",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:21:45.902Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/annanjue/annanjue.webp",
+      "size": 26576,
+      "etag": "207003de604bee11350307227fcd7b0a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:21:51.022Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/aopulei/aopulei.atlas",
+      "size": 9810,
+      "etag": "09edf58944617d2706d2d719187cf416",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:21:54.343Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/aopulei/aopulei.json",
+      "size": 762825,
+      "etag": "afd88ae2b0d00a9b6edf1184a7b80951",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:22:05.849Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/aopulei/aopulei.webp",
+      "size": 472612,
+      "etag": "e5f4496b58cd2deaeeca1bced7b81ef8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:22:16.428Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/butterfly/butterfly.atlas",
+      "size": 163,
+      "etag": "a925e06167e8f1be67d0340b01023be3",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:22:19.585Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/butterfly/butterfly.json",
+      "size": 29918,
+      "etag": "3267cb310b8dcf3f91c7e1502cefc17a",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:22:24.500Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/butterfly/butterfly.webp",
+      "size": 9158,
+      "etag": "35a5a08f0e611c38afbe1c2d4b4a2300",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:22:28.211Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/butterfly2/butterfly2.atlas",
+      "size": 164,
+      "etag": "12f3bc663801c64ae596c9f7c6e73eb6",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:22:30.625Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/butterfly2/butterfly2.json",
+      "size": 29918,
+      "etag": "57be0160409e6a2cc46a55267764d717",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:22:34.515Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/butterfly2/butterfly2.webp",
+      "size": 9060,
+      "etag": "ebe751aa5f83075625c027b58e3e152a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:22:37.936Z",
+      "width": 256,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/danhen/danhen.atlas",
+      "size": 10392,
+      "etag": "6725d442d19a2f985dc86865feaaa9c5",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:22:41.060Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/danhen/danhen.skel",
+      "size": 544333,
+      "etag": "75841e3c752ba5f641a28e9d0ff7a56d",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:22:50.771Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/danhen/danhen.webp",
+      "size": 490912,
+      "etag": "8e682d6bd4d4a801e6d2a0840dac0beb",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:23:00.314Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/guancaiguai/guancaiguai.atlas",
+      "size": 661,
+      "etag": "b3e62f4d848c8b01a7488ab4b2a47dee",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:23:02.906Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/guancaiguai/guancaiguai.json",
+      "size": 66288,
+      "etag": "8c64fc639ef4ba1ecf4ed7380d414ba0",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:23:06.741Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/guancaiguai/guancaiguai.webp",
+      "size": 85884,
+      "etag": "f12aaca34edd99598b56fe70f761c924",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:23:10.286Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/guyongbing/guyongbing.atlas",
+      "size": 1157,
+      "etag": "e7f68c92a03fc7aaf149808b1110676f",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:23:13.021Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/guyongbing/guyongbing.skel",
+      "size": 51141,
+      "etag": "90b85e9fe7f20790d646ed13332fce88",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:23:16.109Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/guyongbing/guyongbing.webp",
+      "size": 124274,
+      "etag": "eb6eeb729721221e1296570aeb99cd60",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:23:19.657Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/haiming/haiming.atlas",
+      "size": 6991,
+      "etag": "d38e9e5a808ed31e290becc498631246",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:23:22.634Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/haiming/haiming.json",
+      "size": 751031,
+      "etag": "350fb45b5aebca65f50c383f816b310a",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:23:32.473Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/haiming/haiming.webp",
+      "size": 311608,
+      "etag": "f8b9c9aec0a322eca9e93f995e71a082",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:23:39.036Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/haiming_medical/haiming_medical.atlas",
+      "size": 389,
+      "etag": "b801d7a9907fff876a4c20339e361a7b",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:23:41.675Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/haiming_medical/haiming_medical.json",
+      "size": 5822,
+      "etag": "cf22cbd4008429821fa0c2dd66be113f",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:23:44.236Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/haiming_medical/haiming_medical.webp",
+      "size": 20892,
+      "etag": "d4796d6897eb31fe02e106fadc5b7ea8",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:23:47.191Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/heibangdashou/heibangdashou.atlas",
+      "size": 1357,
+      "etag": "07d7baf88f272ca12f1c6bf1fc313be0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:23:49.700Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heibangdashou/heibangdashou.json",
+      "size": 146649,
+      "etag": "c1fc0a3bb958d3b9c7d6a293be805429",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:23:53.679Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heibangdashou/heibangdashou.webp",
+      "size": 79894,
+      "etag": "f7cad48e5c383e10504cbe9a40d7ec8d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:23:59.222Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/heibanglaoda/heibanglaoda.atlas",
+      "size": 2091,
+      "etag": "029d60c61b1cafc1e900feb89cf68be9",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:24:02.582Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heibanglaoda/heibanglaoda.json",
+      "size": 923712,
+      "etag": "3a5aa76f86ec567317e0a8838a8d4668",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:24:17.150Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heibanglaoda/heibanglaoda.webp",
+      "size": 35282,
+      "etag": "ee6fc9c25a9ae836ad09f2732f8fec2e",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:24:21.525Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/heidao/heidao.atlas",
+      "size": 1369,
+      "etag": "abf7dd103a96470dac1db2698783431d",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:24:25.978Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heidao/heidao.json",
+      "size": 109783,
+      "etag": "3a56db2dcb8a1b4a93306441fa763bae",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:24:30.774Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heidao/heidao.webp",
+      "size": 71988,
+      "etag": "79f91c41ac006b8b84688e8df9359948",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:24:34.099Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/heiqishi/heiqishi.atlas",
+      "size": 1099,
+      "etag": "256ac1592ed727470a597d4279e5adc4",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:24:37.422Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heiqishi/heiqishi.json",
+      "size": 768534,
+      "etag": "e49998e8c4318bf7441fd4ee8822ee82",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:24:52.186Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/heiqishi/heiqishi.webp",
+      "size": 26326,
+      "etag": "c56120db96ff04de5e74c56c23d525e9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:24:55.692Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/huoyanren/huoyanren.atlas",
+      "size": 1054,
+      "etag": "0d177beda81ecea0c58ce24309a8e5e8",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:24:58.195Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/huoyanren/huoyanren.json",
+      "size": 76910,
+      "etag": "9559dff8a44264e00acfe5b8ace111fc",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:25:03.468Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/huoyanren/huoyanren.webp",
+      "size": 38574,
+      "etag": "7b3a7cc1054fda688999a68442353f2a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:25:08.755Z",
+      "width": 128,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/jingyingtuzi/jingyingtuzi.atlas",
+      "size": 1250,
+      "etag": "2a8ed4312c99e20e5755d55af0449e7e",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:25:11.919Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/jingyingtuzi/jingyingtuzi.json",
+      "size": 456130,
+      "etag": "f22e7366597ef57d1e630bd598acf927",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:25:19.876Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/jingyingtuzi/jingyingtuzi.webp",
+      "size": 29604,
+      "etag": "20d116151db9cc692370e41d9e757318",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:25:22.942Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/kexueguairen/kexueguairen.atlas",
+      "size": 1310,
+      "etag": "1f317c69f2f2a5d7feae97e0b8ede7a1",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:25:26.400Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/kexueguairen/kexueguairen.skel",
+      "size": 77212,
+      "etag": "a7b215b6f20c13e695f88f892941652f",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:25:30.789Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/kexueguairen/kexueguairen.webp",
+      "size": 83442,
+      "etag": "46da73808f16a09241da1bd3fcf87f2c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:25:35.324Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/laimeng/laimeng.atlas",
+      "size": 9455,
+      "etag": "658a6665409eecd470c5d0851086e6ff",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:25:38.282Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/laimeng/laimeng.json",
+      "size": 951715,
+      "etag": "66c77df81e881e6692663a3caf53f86b",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:25:51.928Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/laimeng/laimeng.webp",
+      "size": 446644,
+      "etag": "06f2537f68703a05d20be3665ec1dd2d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:26:00.727Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/lajitongguai/lajitongguai.atlas",
+      "size": 877,
+      "etag": "9d742f5abc24fd33890cb7f412421394",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:26:03.729Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lajitongguai/lajitongguai.json",
+      "size": 38360,
+      "etag": "cc592dc1a2cbfda001cfccf300c99841",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:26:08.027Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lajitongguai/lajitongguai.webp",
+      "size": 24310,
+      "etag": "83c831f458c9318af3afc5dae7d79727",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:26:10.753Z",
+      "width": 256,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/lazhuguai/lazhuguai.atlas",
+      "size": 627,
+      "etag": "00cecea59b165c518e51ff6213fa7d90",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:26:13.416Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lazhuguai/lazhuguai.json",
+      "size": 91324,
+      "etag": "8f724f02cf0036463f35c246440b0c72",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:26:16.986Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lazhuguai/lazhuguai.webp",
+      "size": 47858,
+      "etag": "4b5ec03229335fd71a64d9dfeff3b8ad",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:26:20.077Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/lichi/lichi.atlas",
+      "size": 8269,
+      "etag": "2429c2a9beed8e6d0571603cd62c4a24",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:26:23.022Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lichi/lichi.json",
+      "size": 768393,
+      "etag": "c38d45824c3315fe8201c2db48d257ee",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:26:33.892Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lichi/lichi.webp",
+      "size": 437550,
+      "etag": "cf13aee9fef6c6f2b0319f517b470373",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:26:41.874Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/lieya/lieya.atlas",
+      "size": 1442,
+      "etag": "39fb872b009ef99f79de451260bbd008",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:26:45.120Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lieya/lieya.json",
+      "size": 93855,
+      "etag": "f0f5e5cb822b338f25cded4f5fd849e0",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:26:49.311Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/lieya/lieya.webp",
+      "size": 69590,
+      "etag": "dd2b8e084054031a7d415e7f186cde80",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:26:52.867Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/nanguaguai/nanguaguai.atlas",
+      "size": 869,
+      "etag": "782795c33582b5f773a4ba301000f7fc",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:26:56.392Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/nanguaguai/nanguaguai.json",
+      "size": 66992,
+      "etag": "33e2530e3b56e2714f12ad5f09dd77e1",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:26:59.660Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/nanguaguai/nanguaguai.webp",
+      "size": 69466,
+      "etag": "d398462fb1e80246ea7343954440be12",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:27:03.004Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/piece/piece.atlas",
+      "size": 1117,
+      "etag": "10cd60042c4a7bcec0783843e6b167a0",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:27:06.323Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/piece/piece.json",
+      "size": 80928,
+      "etag": "09e1e55b2d39abe847efe03a6ee7b697",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:27:11.256Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/piece/piece.webp",
+      "size": 42932,
+      "etag": "e09e09a3e8f6b34042e0390e6d997c32",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:27:14.147Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/qiangshou/qiangshou.atlas",
+      "size": 1623,
+      "etag": "97e69aee29590d93e8d2e98db60748b5",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:27:17.445Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/qiangshou/qiangshou.skel",
+      "size": 51799,
+      "etag": "f5b7c9d0848609926674079337ced745",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:27:20.778Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/qiangshou/qiangshou.webp",
+      "size": 135008,
+      "etag": "e733188b28396762ff6c734aa3be9152",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:27:25.881Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/qiangshou/qiangshou_2.webp",
+      "size": 15508,
+      "etag": "db3df08ddb7b02a9be80ab0924c30565",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:27:29.442Z",
+      "width": 512,
+      "height": 256,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/se/se.atlas",
+      "size": 2488,
+      "etag": "20290e2d0b5b73072b9ce4e957dd1cdd",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:27:32.514Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/se/se.skel",
+      "size": 115597,
+      "etag": "0d88102678f3ae0f5e2d7b30b8969d68",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:27:37.955Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/se/se.webp",
+      "size": 469334,
+      "etag": "bc8891ed90795e2ed678f964bfd8cac5",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:27:47.403Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/se/se_2.webp",
+      "size": 254010,
+      "etag": "979232ef175b8c0bd446291718a8c903",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:27:56.231Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/sewaer/sewaer.atlas",
+      "size": 6227,
+      "etag": "6645e2a67c5d4a236b42cc8f8df9c2c4",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:27:59.513Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/sewaer/sewaer.json",
+      "size": 1613504,
+      "etag": "088ead5d3994cd7345cd40afdfc5390e",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:28:20.991Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/sewaer/sewaer.webp",
+      "size": 351950,
+      "etag": "1ab1a52ffe8be508c0c3cdc1019bc6fc",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:28:27.879Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/tree/tree.atlas",
+      "size": 172,
+      "etag": "440ac76c7df139b89a6d246a7041dd81",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:28:30.404Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/tree/tree.json",
+      "size": 10429,
+      "etag": "5ee7199f4383106418735e27bed8ff3e",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:28:34.241Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/tree/tree.webp",
+      "size": 74032,
+      "etag": "b38e3a720729b190abdcebc6e9aadbb9",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:28:37.981Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/wajueji/wajueji.atlas",
+      "size": 2936,
+      "etag": "6e0c514bd279a6f0a2d6639493109fb6",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:28:40.498Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/wajueji/wajueji.json",
+      "size": 850755,
+      "etag": "e2aa7c45786a34efcca26dcf7ed855fe",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:28:54.756Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/wajueji/wajueji.webp",
+      "size": 192054,
+      "etag": "ee0b623fd6e4bd0b8ad6d9cfd42dc62c",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:29:00.417Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/xiaoguaituzi/xiaoguaituzi.atlas",
+      "size": 835,
+      "etag": "fe578ba5e636d72906f4252164e192b8",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:29:03.679Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/xiaoguaituzi/xiaoguaituzi.json",
+      "size": 403105,
+      "etag": "d8cf49177e1db1e724ae781c4d71961b",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:29:10.704Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/xiaoguaituzi/xiaoguaituzi.webp",
+      "size": 20892,
+      "etag": "a7f99ca004289e6e2b1c8993a91db559",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:29:13.202Z",
+      "width": 512,
+      "height": 512,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/xie/xie.atlas",
+      "size": 9115,
+      "etag": "d4f76b706368631745d91da4222185e2",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:29:16.349Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/xie/xie.skel",
+      "size": 355121,
+      "etag": "e2a9f6b00c951e14970cd57779f9c605",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:29:23.498Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/xie/xie.webp",
+      "size": 459004,
+      "etag": "24ede7132497bfa51663bb7e317a1da2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:29:31.081Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/xiweilin/xiweilin.atlas",
+      "size": 10016,
+      "etag": "84b52f91471a69faa96cff473ab7d992",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:29:33.854Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/xiweilin/xiweilin.json",
+      "size": 1604030,
+      "etag": "896876465fc1492eb3aa708e9dfe5a08",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:30:00.937Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/xiweilin/xiweilin.webp",
+      "size": 553376,
+      "etag": "e031d2fe3e16c18d118c08f2a03babe2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:30:12.086Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/zero/zero.atlas",
+      "size": 6686,
+      "etag": "ab7d2d39bdaf3d6b0e52940cf05d748f",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:30:15.175Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zero/zero.json",
+      "size": 1096719,
+      "etag": "24d1b1c0ba58b2cde973b000a61aeb5d",
+      "contentType": "application/json",
+      "lastModified": "2026-12-17T19:30:35.894Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zero/zero.webp",
+      "size": 404474,
+      "etag": "21e303b9973dd8eb83e4766a4c265c63",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:30:44.999Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/zhuangxiu_1/zhuangxiu_1.atlas",
+      "size": 1009,
+      "etag": "9d195c45f32aacc1d63dfd016e484397",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:30:48.114Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zhuangxiu_1/zhuangxiu_1.skel",
+      "size": 13331,
+      "etag": "fb47728e939cd10915adec1d2f821e3e",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:30:51.663Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zhuangxiu_1/zhuangxiu_1.webp",
+      "size": 119556,
+      "etag": "7b0b870dc56a0fdc2dfa238c5166fe13",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:30:56.716Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/zhuangxiu_2/zhuangxiu_2.atlas",
+      "size": 1030,
+      "etag": "2e171051189c34153a60c65fdffb4fdf",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:31:00.391Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zhuangxiu_2/zhuangxiu_2.skel",
+      "size": 14104,
+      "etag": "e49eefe5d15ed33d7401f363f331b1e5",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:31:03.629Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zhuangxiu_2/zhuangxiu_2.webp",
+      "size": 121130,
+      "etag": "6b4cffd0e9cd203257defa6d399aa123",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:31:07.951Z",
+      "width": 1024,
+      "height": 1024,
+      "format": "WebP"
+    },
+    {
+      "key": "spine/zhuangxiu_3/zhuangxiu_3.atlas",
+      "size": 1270,
+      "etag": "1f1abe19ae40bf38a621c394674d7569",
+      "contentType": "text/plain",
+      "lastModified": "2026-12-17T19:31:11.102Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zhuangxiu_3/zhuangxiu_3.skel",
+      "size": 17141,
+      "etag": "e6102e586a9bb801e2c90607ea20b7ac",
+      "contentType": "application/octet-stream",
+      "lastModified": "2026-12-17T19:31:13.994Z",
+      "width": null,
+      "height": null,
+      "format": "unknown"
+    },
+    {
+      "key": "spine/zhuangxiu_3/zhuangxiu_3.webp",
+      "size": 128582,
+      "etag": "c46e7ec6df539a591a5d142923fca667",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-17T19:31:20.975Z",
+      "width": 1024,
+      "height": 1024,
       "format": "WebP"
     },
     {
