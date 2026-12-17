@@ -48,3 +48,11 @@ Activate for skill descriptions, buff/debuff effects, talent text, enemy skills,
 ## Dependencies
 
 Requires `zeroera-translation-intelligence`; pairs with `zeroera-vietnamese-localization` / `zeroera-multilingual-localization`; validated by `zeroera-localization-lqa`.
+
+## Repository state (2026-12-17)
+
+- Website locales enabled: `en`, `vi` (source `zh`). Verify with `data/localization/languages.json`; never trust a remembered list.
+- In-repo translations: `data/localization/story-literal-translations.json` (story text), `src/lib/messages/{en,vi,zh}.ts` (UI), Crowdin mirrors `data/crowdin/{en-US,vi-VN}/`.
+- Deterministic LQA for story text: `tests/story-literal.test.mjs` (`npm test`).
+- Never write or approve in Crowdin from an agent session; the owner-authorized workflows are `crowdin-agent.yml` / `crowdin-autonomous.yml`.
+
