@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T14:48:01.410Z",
+  "generatedAt": "2026-12-17T15:23:33.988Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -3642,9 +3642,109 @@
       }
     },
     "bgm": {
+      "bgm_avg_comedy": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Comedy.mp3",
+        "bytes": 1929261
+      },
+      "bgm_avg_daily": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Daily.mp3",
+        "bytes": 1422381
+      },
+      "bgm_avg_daily_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Daily_2.mp3",
+        "bytes": 1537581
+      },
+      "bgm_avg_intrigue": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Intrigue.mp3",
+        "bytes": 1801773
+      },
+      "bgm_avg_prebattle": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Prebattle.mp3",
+        "bytes": 1487661
+      },
+      "bgm_avg_sad_full": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Sad_Full.mp3",
+        "bytes": 2178093
+      },
+      "bgm_avg_sad_simple": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Sad_Simple.mp3",
+        "bytes": 2178093
+      },
+      "bgm_avg_sentimental_temp": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Sentimental_Temp.mp3",
+        "bytes": 3747117
+      },
+      "bgm_avg_warm": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Avg_Warm.mp3",
+        "bytes": 2264877
+      },
+      "bgm_battle_result_defeat": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Battle_Result_Defeat.mp3",
+        "bytes": 1560237
+      },
+      "bgm_battle_result_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Battle_Result_Victory.mp3",
+        "bytes": 1533741
+      },
+      "bgm_battle_victoria_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Battle_Victoria_01.mp3",
+        "bytes": 2409645
+      },
       "bgm_character": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Character.mp3",
         "bytes": 2005293
+      },
+      "bgm_gacha": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Gacha.mp3",
+        "bytes": 504621
+      },
+      "bgm_gacha_result": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Gacha_Result.mp3",
+        "bytes": 504621
+      },
+      "bgm_gacha_sequence_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Gacha_Sequence_01.mp3",
+        "bytes": 504621
+      },
+      "bgm_gacha_sequence_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Gacha_Sequence_02.mp3",
+        "bytes": 282285
+      },
+      "bgm_nova_chapter_select": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Nova_Chapter_Select.mp3",
+        "bytes": 1352877
+      },
+      "bgm_nova_fight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Nova_Fight.mp3",
+        "bytes": 2144301
+      },
+      "bgm_prologue_boss_phase1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Prologue_Boss_Phase1.mp3",
+        "bytes": 1164717
+      },
+      "bgm_prologue_boss_phase2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Prologue_Boss_Phase2.mp3",
+        "bytes": 1540653
+      },
+      "bgm_purchase": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Purchase.mp3",
+        "bytes": 1599021
+      },
+      "bgm_sisyphus_top_home": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Sisyphus_Top_Home.mp3",
+        "bytes": 2049069
+      },
+      "bgm_ui_abyss_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Ui_Abyss_01.mp3",
+        "bytes": 4320812
+      },
+      "bgm_ui_login_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Ui_Login_01.mp3",
+        "bytes": 1802157
+      },
+      "bgm_ui_main_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Ui_Main_01.mp3",
+        "bytes": 1899309
       }
     },
     "scenes": {

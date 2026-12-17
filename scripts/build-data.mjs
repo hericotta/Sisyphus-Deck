@@ -2093,7 +2093,9 @@ function main() {
       lines: (overlay?.lines ?? []).map((line) => {
         const localized = storyLocalized(line.text);
         const textValue = localized?.vi || localized?.en ? localized : { key: null, zh: line.text };
-        return { label: line.label || null, text: line.text, textValue };
+        const localizedLabel = line.label ? storyLocalized(line.label) : null;
+        const labelValue = localizedLabel?.vi || localizedLabel?.en ? localizedLabel : null;
+        return { label: line.label || null, labelValue, text: line.text, textValue };
       }),
       // Chapter background (scenes/… on R2), resolved only when the object is registered.
       bgSrc: overlay?.bg ? mediaSrc('scenes', overlay.bg) : null
