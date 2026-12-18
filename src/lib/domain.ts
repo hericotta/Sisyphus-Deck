@@ -151,6 +151,7 @@ export const domains: Domain[] = [
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
       { href: '/customization', labelKey: 'nav.customization', icon: 'image' },
       { href: '/audio', labelKey: 'nav.audio', icon: 'music' },
+      { href: '/gallery', labelKey: 'nav.gallery', icon: 'image' },
       { href: '/guide', labelKey: 'nav.guide', icon: 'info' }
     ]
   },

@@ -19,6 +19,7 @@
     "archive:import": "node scripts/archive/import-to-r2.mjs",
     "archive:story-overlay": "node scripts/archive/build-story-overlay.mjs",
     "audio:build": "node scripts/build-audio-library.mjs",
+    "image:build": "node scripts/build-image-library.mjs",
     "rust:build": "cargo build --release --manifest-path tools/zeroera/Cargo.toml",
     "rust:test": "cargo test --manifest-path tools/zeroera/Cargo.toml",
     "rust:source-verify": "cargo run --quiet --manifest-path tools/zeroera/Cargo.toml -- source verify",

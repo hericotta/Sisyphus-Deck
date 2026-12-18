@@ -128,6 +128,7 @@ try {
     '/story',
     '/story/avg-1',
     '/audio',
+    '/gallery',
     '/stages/1001',
     '/search?q=Zero'
   ];
