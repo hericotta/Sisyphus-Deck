@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T22:35:58.288Z",
+  "generatedAt": "2026-12-18T15:44:14.588Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -3745,6 +3745,1158 @@
       "bgm_ui_main_01": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/bgm/Bgm_Ui_Main_01.mp3",
         "bytes": 1899309
+      }
+    },
+    "ambient": {
+      "amb_home_building": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ambient/Amb_Home_Building.mp3",
+        "bytes": 308812
+      },
+      "amb_home_forest": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ambient/Amb_Home_Forest.mp3",
+        "bytes": 360621
+      },
+      "amb_home_land": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ambient/Amb_Home_Land.mp3",
+        "bytes": 360621
+      },
+      "amb_home_sea": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ambient/Amb_Home_Sea.mp3",
+        "bytes": 288621
+      },
+      "footsteps_left": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ambient/footsteps_left.mp3",
+        "bytes": 5229
+      }
+    },
+    "audio": {
+      "coins": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/coins.mp3",
+        "bytes": 32600
+      },
+      "drumroll": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/drumroll.mp3",
+        "bytes": 26331
+      },
+      "heartbeat": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/heartbeat.mp3",
+        "bytes": 11702
+      },
+      "pop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/pop.mp3",
+        "bytes": 2925
+      },
+      "sd_bounty": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_bounty.mp3",
+        "bytes": 8508
+      },
+      "sd_burst": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_burst.mp3",
+        "bytes": 13524
+      },
+      "sd_card_select": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_card_select.mp3",
+        "bytes": 2866
+      },
+      "sd_cart_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_cart_hit.mp3",
+        "bytes": 7881
+      },
+      "sd_cart_start": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_cart_start.mp3",
+        "bytes": 12583
+      },
+      "sd_count_go": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_count_go.mp3",
+        "bytes": 8822
+      },
+      "sd_count_tick": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_count_tick.mp3",
+        "bytes": 5687
+      },
+      "sd_death": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_death.mp3",
+        "bytes": 8508
+      },
+      "sd_defeat": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_defeat.mp3",
+        "bytes": 27630
+      },
+      "sd_energy": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_energy.mp3",
+        "bytes": 9135
+      },
+      "sd_final_alarm": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_final_alarm.mp3",
+        "bytes": 20734
+      },
+      "sd_final_tick": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_final_tick.mp3",
+        "bytes": 3806
+      },
+      "sd_heal": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_heal.mp3",
+        "bytes": 13210
+      },
+      "sd_hit_magic": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_hit_magic.mp3",
+        "bytes": 5374
+      },
+      "sd_hit_phys": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_hit_phys.mp3",
+        "bytes": 3806
+      },
+      "sd_invaded": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_invaded.mp3",
+        "bytes": 32959
+      },
+      "sd_invalid": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_invalid.mp3",
+        "bytes": 3806
+      },
+      "sd_match_found": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_match_found.mp3",
+        "bytes": 11956
+      },
+      "sd_place": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_place.mp3",
+        "bytes": 5687
+      },
+      "sd_shield": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_shield.mp3",
+        "bytes": 10389
+      },
+      "sd_shoot": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_shoot.mp3",
+        "bytes": 4433
+      },
+      "sd_skill": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_skill.mp3",
+        "bytes": 8508
+      },
+      "sd_slash": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_slash.mp3",
+        "bytes": 6314
+      },
+      "sd_spawn": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_spawn.mp3",
+        "bytes": 12583
+      },
+      "sd_throw": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_throw.mp3",
+        "bytes": 5374
+      },
+      "sd_victory": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_victory.mp3",
+        "bytes": 32332
+      },
+      "sd_zap": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sd_zap.mp3",
+        "bytes": 5687
+      },
+      "sfx_avg_alarm_long": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Avg_Alarm_Long.mp3",
+        "bytes": 111213
+      },
+      "sfx_avg_alarm_short": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Avg_Alarm_Short.mp3",
+        "bytes": 40365
+      },
+      "sfx_avg_character_growl": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Avg_Character_growl.mp3",
+        "bytes": 18477
+      },
+      "sfx_avg_communicator_ring": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Avg_Communicator_Ring.mp3",
+        "bytes": 15885
+      },
+      "sfx_avg_door_metal_knock": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Avg_Door_Metal_Knock.mp3",
+        "bytes": 15021
+      },
+      "sfx_avg_firework_spin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Avg_Firework_Spin.mp3",
+        "bytes": 52173
+      },
+      "sfx_avg_mic_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Avg_Mic_Hit.mp3",
+        "bytes": 23373
+      },
+      "sfx_hero_axe_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_A.mp3",
+        "bytes": 5228
+      },
+      "sfx_hero_axe_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_A_Hit.mp3",
+        "bytes": 6668
+      },
+      "sfx_hero_axe_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_B.mp3",
+        "bytes": 4076
+      },
+      "sfx_hero_axe_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_B_Hit.mp3",
+        "bytes": 8108
+      },
+      "sfx_hero_axe_skill_c_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_C_1.mp3",
+        "bytes": 16172
+      },
+      "sfx_hero_axe_skill_c_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_C_2.mp3",
+        "bytes": 7244
+      },
+      "sfx_hero_axe_skill_c_hit_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_01.mp3",
+        "bytes": 17324
+      },
+      "sfx_hero_axe_skill_c_hit_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_02.mp3",
+        "bytes": 16460
+      },
+      "sfx_hero_axe_skill_c_hit_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_03.mp3",
+        "bytes": 17036
+      },
+      "sfx_hero_axe_skill_c_hit_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_04.mp3",
+        "bytes": 17036
+      },
+      "sfx_hero_axe_skill_c_hit_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_AXE_Skill_C_Hit_05.mp3",
+        "bytes": 17612
+      },
+      "sfx_hero_coviello_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_A.mp3",
+        "bytes": 12716
+      },
+      "sfx_hero_coviello_skill_a_hit_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_A_Hit_01.mp3",
+        "bytes": 13580
+      },
+      "sfx_hero_coviello_skill_a_hit_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_A_Hit_02.mp3",
+        "bytes": 7244
+      },
+      "sfx_hero_coviello_skill_b_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1.mp3",
+        "bytes": 51596
+      },
+      "sfx_hero_coviello_skill_b_1_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_01.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_02.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_03.mp3",
+        "bytes": 2060
+      },
+      "sfx_hero_coviello_skill_b_1_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_04.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_05.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_06": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_06.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_07": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_07.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_08": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_08.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_09": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_09.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_1_10": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_1_10.mp3",
+        "bytes": 1772
+      },
+      "sfx_hero_coviello_skill_b_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_2.mp3",
+        "bytes": 13292
+      },
+      "sfx_hero_coviello_skill_b_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_3.mp3",
+        "bytes": 16748
+      },
+      "sfx_hero_coviello_skill_b_bb_1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_1.mp3",
+        "bytes": 9260
+      },
+      "sfx_hero_coviello_skill_b_bb_1_1_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_1_Hit.mp3",
+        "bytes": 6092
+      },
+      "sfx_hero_coviello_skill_b_bb_1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_2.mp3",
+        "bytes": 13868
+      },
+      "sfx_hero_coviello_skill_b_bb_1_2_boom": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_1_2_Boom.mp3",
+        "bytes": 8972
+      },
+      "sfx_hero_coviello_skill_b_bb_2_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_1.mp3",
+        "bytes": 8972
+      },
+      "sfx_hero_coviello_skill_b_bb_2_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_2.mp3",
+        "bytes": 10988
+      },
+      "sfx_hero_coviello_skill_b_bb_2_2_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_2_Hit.mp3",
+        "bytes": 9836
+      },
+      "sfx_hero_coviello_skill_b_bb_2_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_3.mp3",
+        "bytes": 7244
+      },
+      "sfx_hero_coviello_skill_b_bb_2_3_boom": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_B_BB_2_3_Boom.mp3",
+        "bytes": 10700
+      },
+      "sfx_hero_coviello_skill_c_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_C_1.mp3",
+        "bytes": 20780
+      },
+      "sfx_hero_coviello_skill_c_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_C_2.mp3",
+        "bytes": 7820
+      },
+      "sfx_hero_coviello_skill_c_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Coviello_Skill_C_Hit.mp3",
+        "bytes": 17036
+      },
+      "sfx_hero_fang_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Fang_Skill_A.mp3",
+        "bytes": 9261
+      },
+      "sfx_hero_fang_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Fang_Skill_A_Hit.mp3",
+        "bytes": 5805
+      },
+      "sfx_hero_fang_skill_b_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Fang_Skill_B_1.mp3",
+        "bytes": 12141
+      },
+      "sfx_hero_fang_skill_b_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Fang_Skill_B_2.mp3",
+        "bytes": 7821
+      },
+      "sfx_hero_fang_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Fang_Skill_B_Hit.mp3",
+        "bytes": 7533
+      },
+      "sfx_hero_fang_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Fang_Skill_C.mp3",
+        "bytes": 33165
+      },
+      "sfx_hero_fang_skill_c_buff": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Fang_Skill_C_Buff.mp3",
+        "bytes": 133677
+      },
+      "sfx_hero_heming_skill_a_buff": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_A_Buff.mp3",
+        "bytes": 36621
+      },
+      "sfx_hero_heming_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_A_Hit.mp3",
+        "bytes": 5805
+      },
+      "sfx_hero_heming_skill_a_shot": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_A_Shot.mp3",
+        "bytes": 4077
+      },
+      "sfx_hero_heming_skill_b_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_B_1.mp3",
+        "bytes": 4653
+      },
+      "sfx_hero_heming_skill_b_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_B_2.mp3",
+        "bytes": 4653
+      },
+      "sfx_hero_heming_skill_b_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_B_3.mp3",
+        "bytes": 19053
+      },
+      "sfx_hero_heming_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_C.mp3",
+        "bytes": 12429
+      },
+      "sfx_hero_heming_skill_c_buff": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_C_Buff.mp3",
+        "bytes": 122445
+      },
+      "sfx_hero_heming_skill_c_drone": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Heming_Skill_C_Drone.mp3",
+        "bytes": 117261
+      },
+      "sfx_hero_joshua_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Joshua_Skill_A.mp3",
+        "bytes": 10124
+      },
+      "sfx_hero_joshua_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Joshua_Skill_A_Hit.mp3",
+        "bytes": 8972
+      },
+      "sfx_hero_joshua_skill_b_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Joshua_Skill_B_1.mp3",
+        "bytes": 9260
+      },
+      "sfx_hero_joshua_skill_b_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Joshua_Skill_B_2.mp3",
+        "bytes": 20780
+      },
+      "sfx_hero_joshua_skill_b_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Joshua_Skill_B_3.mp3",
+        "bytes": 8972
+      },
+      "sfx_hero_joshua_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Joshua_Skill_B_Hit.mp3",
+        "bytes": 7820
+      },
+      "sfx_hero_joshua_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Joshua_Skill_C.mp3",
+        "bytes": 39212
+      },
+      "sfx_hero_kpw_3_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_KPW-3_Skill_A.mp3",
+        "bytes": 8973
+      },
+      "sfx_hero_kpw_3_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_KPW-3_Skill_A_Hit.mp3",
+        "bytes": 8685
+      },
+      "sfx_hero_laimont_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Laimont_Skill_A.mp3",
+        "bytes": 10989
+      },
+      "sfx_hero_laimont_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Laimont_Skill_A_Hit.mp3",
+        "bytes": 10989
+      },
+      "sfx_hero_laimont_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Laimont_Skill_B.mp3",
+        "bytes": 19341
+      },
+      "sfx_hero_laimont_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Laimont_Skill_B_Hit.mp3",
+        "bytes": 8973
+      },
+      "sfx_hero_laimont_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Laimont_Skill_C.mp3",
+        "bytes": 28269
+      },
+      "sfx_hero_liufeng_skill_a_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_A_01.mp3",
+        "bytes": 5517
+      },
+      "sfx_hero_liufeng_skill_a_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_A_02.mp3",
+        "bytes": 5805
+      },
+      "sfx_hero_liufeng_skill_a_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_A_03.mp3",
+        "bytes": 5805
+      },
+      "sfx_hero_liufeng_skill_a_hit_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_A_Hit_01.mp3",
+        "bytes": 6381
+      },
+      "sfx_hero_liufeng_skill_a_hit_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_A_Hit_02.mp3",
+        "bytes": 6957
+      },
+      "sfx_hero_liufeng_skill_b_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_B_1.mp3",
+        "bytes": 7533
+      },
+      "sfx_hero_liufeng_skill_b_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_B_2.mp3",
+        "bytes": 12717
+      },
+      "sfx_hero_liufeng_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_B_Hit.mp3",
+        "bytes": 2637
+      },
+      "sfx_hero_liufeng_skill_c_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_C_1.mp3",
+        "bytes": 8973
+      },
+      "sfx_hero_liufeng_skill_c_2_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_C_2_01.mp3",
+        "bytes": 9549
+      },
+      "sfx_hero_liufeng_skill_c_2_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_C_2_02.mp3",
+        "bytes": 10125
+      },
+      "sfx_hero_liufeng_skill_c_2_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_C_2_03.mp3",
+        "bytes": 9837
+      },
+      "sfx_hero_liufeng_skill_c_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Liufeng_Skill_C_3.mp3",
+        "bytes": 8109
+      },
+      "sfx_hero_mikololo_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_A.mp3",
+        "bytes": 6381
+      },
+      "sfx_hero_mikololo_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_A_Hit.mp3",
+        "bytes": 3501
+      },
+      "sfx_hero_mikololo_skill_b_1_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_01.mp3",
+        "bytes": 4077
+      },
+      "sfx_hero_mikololo_skill_b_1_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_02.mp3",
+        "bytes": 4077
+      },
+      "sfx_hero_mikololo_skill_b_1_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_03.mp3",
+        "bytes": 4365
+      },
+      "sfx_hero_mikololo_skill_b_1_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_04.mp3",
+        "bytes": 4077
+      },
+      "sfx_hero_mikololo_skill_b_1_05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_B_1_05.mp3",
+        "bytes": 4077
+      },
+      "sfx_hero_mikololo_skill_b_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_B_2.mp3",
+        "bytes": 8973
+      },
+      "sfx_hero_mikololo_skill_b_dust": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_B_Dust.mp3",
+        "bytes": 17325
+      },
+      "sfx_hero_mikololo_skill_c_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_C_1.mp3",
+        "bytes": 20493
+      },
+      "sfx_hero_mikololo_skill_c_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Mikololo_Skill_C_2.mp3",
+        "bytes": 15597
+      },
+      "sfx_hero_oday_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Oday_Skill_A.mp3",
+        "bytes": 6956
+      },
+      "sfx_hero_oday_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Oday_Skill_A_Hit.mp3",
+        "bytes": 7820
+      },
+      "sfx_hero_oday_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Oday_Skill_B.mp3",
+        "bytes": 18188
+      },
+      "sfx_hero_oday_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Oday_Skill_C.mp3",
+        "bytes": 27116
+      },
+      "sfx_hero_opray_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Opray_Skill_A.mp3",
+        "bytes": 10413
+      },
+      "sfx_hero_opray_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Opray_Skill_A_Hit.mp3",
+        "bytes": 4941
+      },
+      "sfx_hero_opray_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Opray_Skill_B.mp3",
+        "bytes": 13293
+      },
+      "sfx_hero_opray_skill_b_buff": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Opray_Skill_B_Buff.mp3",
+        "bytes": 43533
+      },
+      "sfx_hero_opray_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Opray_Skill_C.mp3",
+        "bytes": 27405
+      },
+      "sfx_hero_opray_skill_c_buff": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Opray_Skill_C_Buff.mp3",
+        "bytes": 119853
+      },
+      "sfx_hero_piece_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Piece_Skill_A.mp3",
+        "bytes": 4077
+      },
+      "sfx_hero_piece_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Piece_Skill_A_Hit.mp3",
+        "bytes": 6093
+      },
+      "sfx_hero_ricochet_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Ricochet_Skill_A.mp3",
+        "bytes": 8397
+      },
+      "sfx_hero_ricochet_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Ricochet_Skill_A_Hit.mp3",
+        "bytes": 5517
+      },
+      "sfx_hero_ricochet_skill_b_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Ricochet_Skill_B_1.mp3",
+        "bytes": 4077
+      },
+      "sfx_hero_ricochet_skill_b_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Ricochet_Skill_B_2.mp3",
+        "bytes": 4365
+      },
+      "sfx_hero_ricochet_skill_b_hit_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Ricochet_Skill_B_Hit_1.mp3",
+        "bytes": 4653
+      },
+      "sfx_hero_ricochet_skill_b_hit_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Ricochet_Skill_B_Hit_2.mp3",
+        "bytes": 4653
+      },
+      "sfx_hero_ricochet_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Ricochet_Skill_C.mp3",
+        "bytes": 39501
+      },
+      "sfx_hero_rtw_5_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_RTW-5_Skill_A.mp3",
+        "bytes": 7821
+      },
+      "sfx_hero_rtw_5_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_RTW-5_Skill_A_Hit.mp3",
+        "bytes": 8973
+      },
+      "sfx_hero_sacador_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Sacador_Skill_A.mp3",
+        "bytes": 14444
+      },
+      "sfx_hero_sacador_skill_a_hit_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Sacador_Skill_A_Hit_01.mp3",
+        "bytes": 11276
+      },
+      "sfx_hero_sacador_skill_a_hit_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Sacador_Skill_A_Hit_02.mp3",
+        "bytes": 11276
+      },
+      "sfx_hero_sacador_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Sacador_Skill_B.mp3",
+        "bytes": 35756
+      },
+      "sfx_hero_sacador_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Sacador_Skill_C.mp3",
+        "bytes": 47564
+      },
+      "sfx_hero_scorpion_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Scorpion_Skill_A.mp3",
+        "bytes": 10125
+      },
+      "sfx_hero_scorpion_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Scorpion_Skill_A_Hit.mp3",
+        "bytes": 7245
+      },
+      "sfx_hero_scorpion_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Scorpion_Skill_B.mp3",
+        "bytes": 11853
+      },
+      "sfx_hero_scorpion_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Scorpion_Skill_B_Hit.mp3",
+        "bytes": 10125
+      },
+      "sfx_hero_scorpion_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Scorpion_Skill_C.mp3",
+        "bytes": 22221
+      },
+      "sfx_hero_serval_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Serval_Skill_A.mp3",
+        "bytes": 15309
+      },
+      "sfx_hero_serval_skill_a_hit_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Serval_Skill_A_Hit_01.mp3",
+        "bytes": 4365
+      },
+      "sfx_hero_serval_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Serval_Skill_B.mp3",
+        "bytes": 17325
+      },
+      "sfx_hero_serval_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Serval_Skill_C.mp3",
+        "bytes": 24525
+      },
+      "sfx_hero_severin_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Severin_Skill_A.mp3",
+        "bytes": 4365
+      },
+      "sfx_hero_severin_skill_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Severin_Skill_B.mp3",
+        "bytes": 22221
+      },
+      "sfx_hero_severin_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Severin_Skill_B_Hit.mp3",
+        "bytes": 9837
+      },
+      "sfx_hero_severin_skill_b_star": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Severin_Skill_B_Star.mp3",
+        "bytes": 29421
+      },
+      "sfx_hero_severin_skill_b_star_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Severin_Skill_B_Star_Hit.mp3",
+        "bytes": 17037
+      },
+      "sfx_hero_severin_skill_c": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Severin_Skill_C.mp3",
+        "bytes": 49581
+      },
+      "sfx_hero_zero_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_A.mp3",
+        "bytes": 3213
+      },
+      "sfx_hero_zero_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_A_Hit.mp3",
+        "bytes": 4365
+      },
+      "sfx_hero_zero_skill_b_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_B_01.mp3",
+        "bytes": 5229
+      },
+      "sfx_hero_zero_skill_b_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_B_02.mp3",
+        "bytes": 5805
+      },
+      "sfx_hero_zero_skill_b_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_B_03.mp3",
+        "bytes": 5805
+      },
+      "sfx_hero_zero_skill_b_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_B_Hit.mp3",
+        "bytes": 2925
+      },
+      "sfx_hero_zero_skill_c_explosion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_C_Explosion.mp3",
+        "bytes": 55629
+      },
+      "sfx_hero_zero_skill_c_jump": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_C_Jump.mp3",
+        "bytes": 13293
+      },
+      "sfx_hero_zero_skill_c_star": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Hero_Zero_Skill_C_Star.mp3",
+        "bytes": 50157
+      },
+      "sfx_home_buildcomplete": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Buildcomplete.mp3",
+        "bytes": 27003
+      },
+      "sfx_home_building_hit_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_1.mp3",
+        "bytes": 21987
+      },
+      "sfx_home_building_hit_10": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_10.mp3",
+        "bytes": 27630
+      },
+      "sfx_home_building_hit_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_2.mp3",
+        "bytes": 21987
+      },
+      "sfx_home_building_hit_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_3.mp3",
+        "bytes": 21674
+      },
+      "sfx_home_building_hit_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_4.mp3",
+        "bytes": 22928
+      },
+      "sfx_home_building_hit_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_5.mp3",
+        "bytes": 24809
+      },
+      "sfx_home_building_hit_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_6.mp3",
+        "bytes": 24809
+      },
+      "sfx_home_building_hit_7": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_7.mp3",
+        "bytes": 25122
+      },
+      "sfx_home_building_hit_8": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_8.mp3",
+        "bytes": 27630
+      },
+      "sfx_home_building_hit_9": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Hit_9.mp3",
+        "bytes": 27003
+      },
+      "sfx_home_building_upgrade": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Building_Upgrade.mp3",
+        "bytes": 35467
+      },
+      "sfx_home_cook1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Cook1.mp3",
+        "bytes": 174647
+      },
+      "sfx_home_cook2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Cook2.mp3",
+        "bytes": 168691
+      },
+      "sfx_home_cook3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Cook3.mp3",
+        "bytes": 174647
+      },
+      "sfx_home_cookcomplete": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Cookcomplete.mp3",
+        "bytes": 10076
+      },
+      "sfx_home_farm_harvest_all": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Harvest_All.mp3",
+        "bytes": 6381
+      },
+      "sfx_home_farm_harvest_single_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Harvest_Single_01.mp3",
+        "bytes": 7533
+      },
+      "sfx_home_farm_harvest_single_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Harvest_Single_02.mp3",
+        "bytes": 6381
+      },
+      "sfx_home_farm_harvest_single_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Harvest_Single_03.mp3",
+        "bytes": 6381
+      },
+      "sfx_home_farm_plant_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Plant_01.mp3",
+        "bytes": 11277
+      },
+      "sfx_home_farm_plant_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Plant_02.mp3",
+        "bytes": 12141
+      },
+      "sfx_home_farm_plant_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Plant_03.mp3",
+        "bytes": 11853
+      },
+      "sfx_home_farm_plant_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Farm_Plant_04.mp3",
+        "bytes": 14445
+      },
+      "sfx_home_itemget_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Itemget_01.mp3",
+        "bytes": 13581
+      },
+      "sfx_home_itemget_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Itemget_02.mp3",
+        "bytes": 13869
+      },
+      "sfx_home_itemget_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Home_Itemget_03.mp3",
+        "bytes": 13581
+      },
+      "sfx_monster_armorman_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Armorman_Skill_A.mp3",
+        "bytes": 6093
+      },
+      "sfx_monster_armorman_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Armorman_Skill_A_Hit.mp3",
+        "bytes": 10989
+      },
+      "sfx_monster_cutterfish_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Cutterfish_Skill_A.mp3",
+        "bytes": 9261
+      },
+      "sfx_monster_cutterfish_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Cutterfish_Skill_A_Hit.mp3",
+        "bytes": 3789
+      },
+      "sfx_monster_doggimairay_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Doggimairay_Skill_A.mp3",
+        "bytes": 14157
+      },
+      "sfx_monster_doggimairay_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Doggimairay_Skill_A_Hit.mp3",
+        "bytes": 10989
+      },
+      "sfx_monster_fireman_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Fireman_Skill_A_Hit.mp3",
+        "bytes": 19629
+      },
+      "sfx_monster_flamethrower_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Flamethrower_Skill_A.mp3",
+        "bytes": 78957
+      },
+      "sfx_monster_flamethrower_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Flamethrower_Skill_A_Hit.mp3",
+        "bytes": 4941
+      },
+      "sfx_monster_fluffybead_fuzzyorb_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Fluffybead_Fuzzyorb_Skill_A_Hit.mp3",
+        "bytes": 5805
+      },
+      "sfx_monster_garbage_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Garbage_Skill_A.mp3",
+        "bytes": 8109
+      },
+      "sfx_monster_garbage_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Garbage_Skill_A_Hit.mp3",
+        "bytes": 4653
+      },
+      "sfx_monster_mercenary_skill_a_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Mercenary_Skill_A_1.mp3",
+        "bytes": 4077
+      },
+      "sfx_monster_mercenary_skill_a_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Mercenary_Skill_A_2.mp3",
+        "bytes": 4941
+      },
+      "sfx_monster_mercenary_skill_a_hit_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Mercenary_Skill_A_Hit_1.mp3",
+        "bytes": 3213
+      },
+      "sfx_monster_mercenary_skill_a_hit_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Mercenary_Skill_A_Hit_2.mp3",
+        "bytes": 3213
+      },
+      "sfx_monster_mimirockhermit_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Mimirockhermit_Skill_A.mp3",
+        "bytes": 19341
+      },
+      "sfx_monster_mimirockhermit_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Mimirockhermit_Skill_A_Hit.mp3",
+        "bytes": 17037
+      },
+      "sfx_monster_octako_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Octako_Skill_A.mp3",
+        "bytes": 8397
+      },
+      "sfx_monster_octako_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Octako_Skill_A_Hit.mp3",
+        "bytes": 6381
+      },
+      "sfx_monster_rifer_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Rifer_Skill_A.mp3",
+        "bytes": 4653
+      },
+      "sfx_monster_rifer_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Rifer_Skill_A_Hit.mp3",
+        "bytes": 5805
+      },
+      "sfx_monster_runppini_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Runppini_Skill_A.mp3",
+        "bytes": 10413
+      },
+      "sfx_monster_runppini_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Runppini_Skill_A_Hit.mp3",
+        "bytes": 7533
+      },
+      "sfx_monster_scientist_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Scientist_Skill_A.mp3",
+        "bytes": 6669
+      },
+      "sfx_monster_scientist_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Scientist_Skill_A_Hit.mp3",
+        "bytes": 7533
+      },
+      "sfx_monster_seamosque_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Seamosque_Skill_A_Hit.mp3",
+        "bytes": 3213
+      },
+      "sfx_monster_tenpusnail_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Tenpusnail_Skill_A_Hit.mp3",
+        "bytes": 5229
+      },
+      "sfx_monster_wraithkit_skill_a": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_A.mp3",
+        "bytes": 14733
+      },
+      "sfx_monster_wraithkit_skill_a_hit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_A_Hit.mp3",
+        "bytes": 8397
+      },
+      "sfx_monster_wraithkit_skill_b_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_01.mp3",
+        "bytes": 8109
+      },
+      "sfx_monster_wraithkit_skill_b_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_02.mp3",
+        "bytes": 6669
+      },
+      "sfx_monster_wraithkit_skill_b_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_03.mp3",
+        "bytes": 6669
+      },
+      "sfx_monster_wraithkit_skill_b_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_04.mp3",
+        "bytes": 6669
+      },
+      "sfx_monster_wraithkit_skill_b_hit_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_01.mp3",
+        "bytes": 6669
+      },
+      "sfx_monster_wraithkit_skill_b_hit_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_02.mp3",
+        "bytes": 8109
+      },
+      "sfx_monster_wraithkit_skill_b_hit_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_03.mp3",
+        "bytes": 7533
+      },
+      "sfx_monster_wraithkit_skill_b_hit_04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/Sfx_Monster_Wraithkit_Skill_B_Hit_04.mp3",
+        "bytes": 6669
+      },
+      "sfx_ui_avg_option_select": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Avg_Option_Select.mp3",
+        "bytes": 5229
+      },
+      "sfx_ui_back": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Back.mp3",
+        "bytes": 5517
+      },
+      "sfx_ui_battle_start": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Battle_Start.mp3",
+        "bytes": 19917
+      },
+      "sfx_ui_book_click": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Book_Click.mp3",
+        "bytes": 3213
+      },
+      "sfx_ui_confirm": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Confirm.mp3",
+        "bytes": 4077
+      },
+      "sfx_ui_gacha_pen_slide": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Gacha_Pen_Slide.mp3",
+        "bytes": 46125
+      },
+      "sfx_ui_gacha_result_blue": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Gacha_Result_Blue.mp3",
+        "bytes": 63405
+      },
+      "sfx_ui_gacha_result_gold": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Gacha_Result_Gold.mp3",
+        "bytes": 63405
+      },
+      "sfx_ui_gacha_result_red": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Gacha_Result_Red.mp3",
+        "bytes": 63405
+      },
+      "sfx_ui_gacha_sequence_blue": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Gacha_Sequence_Blue.mp3",
+        "bytes": 4077
+      },
+      "sfx_ui_gacha_sequence_gold": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Gacha_Sequence_Gold.mp3",
+        "bytes": 14445
+      },
+      "sfx_ui_gacha_sequence_red": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Gacha_Sequence_Red.mp3",
+        "bytes": 26253
+      },
+      "sfx_ui_hero_level_slider_tick": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Hero_Level_Slider_Tick.mp3",
+        "bytes": 4941
+      },
+      "sfx_ui_hero_levelup": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Hero_Levelup.mp3",
+        "bytes": 21933
+      },
+      "sfx_ui_hero_levelup_star": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Hero_Levelup_Star.mp3",
+        "bytes": 31437
+      },
+      "sfx_ui_hero_list_click": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Hero_List_Click.mp3",
+        "bytes": 6381
+      },
+      "sfx_ui_hero_tab_switch": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Hero_Tab_Switch.mp3",
+        "bytes": 4077
+      },
+      "sfx_ui_home_depart": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Home_Depart.mp3",
+        "bytes": 45261
+      },
+      "sfx_ui_home_summon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Home_Summon.mp3",
+        "bytes": 42093
+      },
+      "sfx_ui_material_decrease": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Material_Decrease.mp3",
+        "bytes": 2637
+      },
+      "sfx_ui_material_increase_loop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Material_Increase_Loop.mp3",
+        "bytes": 1197
+      },
+      "sfx_ui_popup_appear": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Popup_Appear.mp3",
+        "bytes": 14733
+      },
+      "sfx_ui_popup_close": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Popup_Close.mp3",
+        "bytes": 4941
+      },
+      "sfx_ui_profilemenu_close_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_ProfileMenu_Close_01.mp3",
+        "bytes": 7821
+      },
+      "sfx_ui_profilemenu_close_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_ProfileMenu_Close_02.mp3",
+        "bytes": 8397
+      },
+      "sfx_ui_profilemenu_close_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_ProfileMenu_Close_03.mp3",
+        "bytes": 7245
+      },
+      "sfx_ui_profilemenu_open_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_ProfileMenu_Open_01.mp3",
+        "bytes": 8109
+      },
+      "sfx_ui_profilemenu_open_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_ProfileMenu_Open_02.mp3",
+        "bytes": 8685
+      },
+      "sfx_ui_profilemenu_open_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_ProfileMenu_Open_03.mp3",
+        "bytes": 8109
+      },
+      "sfx_ui_reward_show": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_Reward_Show.mp3",
+        "bytes": 17325
+      },
+      "sfx_ui_subcard_pop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/ui/Sfx_Ui_SubCard_Pop.mp3",
+        "bytes": 10125
+      },
+      "sigh": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sigh.mp3",
+        "bytes": 29257
+      },
+      "sting": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/sting.mp3",
+        "bytes": 19644
+      },
+      "thud": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/thud.mp3",
+        "bytes": 10031
+      },
+      "whoosh": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/whoosh.mp3",
+        "bytes": 8777
+      },
+      "win": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/audio/sfx/win.mp3",
+        "bytes": 15046
       }
     },
     "scenes": {
