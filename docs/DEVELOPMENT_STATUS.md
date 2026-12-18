@@ -16,10 +16,10 @@
 | Intelligence `--check` after `3c3e482` | **PASS** | `build-intelligence.mjs --check` and `build-multilingual-intelligence.mjs --check` exit 0 |
 | `npm test` after fixes | **PASS (1 transient flake, re-run PASS)** | 163 tests: 162 pass, 1 fail — `tests/crowdin-autonomous-pipeline.test.mjs:388` `crowdin agent: fetch failed` (network/latency flake under load). Re-ran the file in isolation → 18/18 PASS. All intelligence drift tests pass after `3c3e482` |
 | `npm run check` (svelte-check) | **BLOCKED** | 60 errors `Cannot find module './$types'` caused by symlinked `node_modules` in this worktree + tsconfig extends `$app/tsconfig`; CI type check passes on GitHub. Needs a real local install to confirm |
-| QA production probe (`--suite=production --target=production`) | **PASS** | 10/10 PASS vs current product domain `https://sisyphus-zeroera-5986.vercel.app` (re-verified 2026-12-17; same result previously vs the legacy Vercel URL after `15de128`) |
+| QA production probe (`--suite=production --target=production`) | **PASS** | 10/10 PASS vs current product domain `https://sisyphus-ze.vercel.app` (re-verified 2026-12-17; same result previously vs the legacy Vercel URL after `15de128`) |
 | QA local suite (`--suite=all --no-production` vs `http://127.0.0.1:3001`) | **FAIL (stale suite)** | Killed by the outer `timeout 900` (exit 124) mid-suite at CHAR-004: 6 PASS, 15 FAIL before cut-off; many functional tests target an older UI — details in §4 |
 | Rust tool checks (`tools/zeroera`) | **NOT TESTED** locally | CI "Rust checks" PASS on GitHub |
-| Production pages/HTML probe (current product domain) | **PASS** | `https://sisyphus-zeroera-5986.vercel.app`: `/guide` `/compare` `/planner` `/tidemarks` `/characters` `/characters/5006` all 200, `/api/locale/vi` 303; title `Sisyphus · ZeroERA Database`, `lang="en"`, entry `start.fZtrBAfm.js`; `skins/`, `tachie/`, `voice/` on `/characters/5006` — matches local `51f5201` build |
+| Production pages/HTML probe (current product domain) | **PASS** | `https://sisyphus-ze.vercel.app`: `/guide` `/compare` `/planner` `/tidemarks` `/characters` `/characters/5006` all 200, `/api/locale/vi` 303; title `Sisyphus · ZeroERA Database`, `lang="en"`, entry `start.fZtrBAfm.js`; `skins/`, `tachie/`, `voice/` on `/characters/5006` — matches local `51f5201` build |
 | Local Termux production server (`127.0.0.1:3001`) | **PASS** | serves `51f5201`: title `Sisyphus · ZeroERA Database`, `lang="en"`, `/planner` `/guide` `/compare` 200, character page has `skins/`, `tachie/`, `voice/` URLs |
 
 ## 2. Fixes made during onboarding (local branch `docs/onboarding-20261217`, NOT pushed)
@@ -39,7 +39,7 @@ routes removed from the site; failure `BUG-0001 P1 /database 404`.
 ## 3. Deployment state
 
 - **Current product domain (owner-confirmed 2026-12-17)**:
-  `https://sisyphus-zeroera-5986.vercel.app` — serves the current `51f5201` build.
+  `https://sisyphus-ze.vercel.app` — serves the current `51f5201` build.
   Verified from this host: HTTP 200 on `/`, `/guide`, `/compare`, `/planner`,
   `/tidemarks`, `/characters`, `/characters/5006` (`/api/locale/vi` → 303); HTML title
   `Sisyphus · ZeroERA Database`, `lang="en"`, JS entry `start.fZtrBAfm.js` (same as
@@ -151,7 +151,7 @@ node scripts/build-intelligence.mjs --check
 node scripts/build-multilingual-intelligence.mjs --check
 
 # QA production probe (read-only; current product domain)
-cd qa && QA_PRODUCTION_URL=https://sisyphus-zeroera-5986.vercel.app \
+cd qa && QA_PRODUCTION_URL=https://sisyphus-ze.vercel.app \
   node run-qa.mjs --suite=production --target=production
 ```
 

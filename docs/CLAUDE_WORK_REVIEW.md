@@ -93,7 +93,7 @@ Approximate commit reach (non-merge commits touching each area):
   build assets and polls for new versions (`04d9eb2`), pruned historical docs
   (`c90dce4`), `Makefile`-style self-contained Railway changes earlier (`43260f7`).
 - Note: the old `sisyphus-deck-…` Vercel URL turned out to be a legacy stale project;
-  the current owner-confirmed product domain `https://sisyphus-zeroera-5986.vercel.app`
+  the current owner-confirmed product domain `https://sisyphus-ze.vercel.app`
   serves the current `main` build (verified 2026-12-17). See
   `docs/DEVELOPMENT_STATUS.md` §3.
 
