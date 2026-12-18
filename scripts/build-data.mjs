@@ -2233,6 +2233,7 @@ function main() {
       title: storyLocalized(row.VoiceName),
       subtitle: row.FileName || null,
       text: storyLocalized(row.VoiceDes),
+      audioSrc: voiceSrc(row.FileName),
       section: 'Voices'
     });
   }
