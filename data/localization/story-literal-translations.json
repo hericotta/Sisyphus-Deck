@@ -29,6 +29,10 @@
    "vi": "Cách 3 hải lý, phát hiện sinh mệnh thể không rõ.",
    "en": "3 nautical miles away, unidentified life forms detected."
   },
+  "55分钟，37分钟和16分钟前，也就是你在看这份资料的第7、13和18页的时候。": {
+   "vi": "55 phút, 37 phút và 16 phút trước, tức là lúc ngươi đang xem trang 7, 13 và 18 của tài liệu này.",
+   "en": "55 minutes, 37 minutes and 16 minutes ago - that is, when you were on pages 7, 13 and 18 of this document."
+  },
   "90海里每小时……那不是连10分钟都不到了吗？！": {
    "vi": "90 hải lý mỗi giờ…… vậy chẳng phải chưa đến 10 phút sao?!",
    "en": "90 knots… that's less than 10 minutes?!"
@@ -60,6 +64,10 @@
   "{Player}做的……好像感觉，味道更好了。": {
    "vi": "Do {Player} làm…… hình như cảm thấy, vị ngon hơn.",
    "en": "Made by {Player}…… it seems to taste even better."
+  },
+  "{Player}呢？休息过后，现在，有感到暖和与蓬松吗？": {
+   "vi": "{Player} thì sao? Sau khi nghỉ, bây giờ, có thấy ấm áp và nhẹ nhõm không?",
+   "en": "{Player}? After resting, do you now feel warm and buoyant?"
   },
   "{Player}，打起精神来，灾祸对人类是无差别攻击的，在它们面前发呆，和自杀没区别！": {
    "vi": "{Player}, tỉnh táo lên! Tai Họa tấn công con người vô phân biệt, ngẩn người trước mặt chúng chẳng khác nào tự sát!",
@@ -185,6 +193,10 @@
    "vi": "……Vạn vật trên thế gian đều vận hành trong「Trật Tự」, mặt trời mọc mặt trăng lặn, sinh lão bệnh tử, đều là như vậy.",
    "en": "…All things in the world run within \"Order\": the sun rises and the moon sets, birth, aging, sickness and death - all of it."
   },
+  "……也许你的朋友说得没错。但就是不许说！": {
+   "vi": "……Có lẽ bạn ngươi nói đúng. Nhưng vẫn không được nói!",
+   "en": "……Maybe your friend was right. But you still can't tell anyone!"
+  },
   "……今天的实验结束了？": {
    "vi": "……Thí nghiệm hôm nay kết thúc rồi?",
    "en": "…Are today's experiments over?"
@@ -192,6 +204,10 @@
   "……他家里只有弟弟妹妹了，他们都在等哥哥回去……如果有消息了，请一定……": {
    "vi": "……Nhà anh ấy chỉ còn em trai em gái, họ đang đợi anh về…… nếu có tin, xin nhất định……",
    "en": "…He only has his younger siblings left, and they're waiting for their brother to return…… if there's any news, please……"
+  },
+  "……你不是说过，不需要用别人来做实验吗？": {
+   "vi": "……Chẳng phải ngươi nói không cần dùng người khác làm thí nghiệm sao?",
+   "en": "……Didn't you say you didn't need others for experiments?"
   },
   "……你叫什么名字？怎么会独自漂在海上？": {
    "vi": "……Ngươi tên gì? Sao lại trôi một mình trên biển?",
@@ -220,6 +236,10 @@
   "……你是在关心我吗。即便我对你做了那种事？": {
    "vi": "……Ngươi đang quan tâm ta sao? Dù ta đã làm chuyện đó với ngươi?",
    "en": "…Are you worried about me? Even after what I did to you?"
+  },
+  "……你果然就像「海鸥」一样。": {
+   "vi": "……Quả nhiên ngươi giống như「Hải Âu」.",
+   "en": "……As expected, you're just like the \"Seagull\"."
   },
   "……你要是真叫这个名字，立马给我下船。": {
    "vi": "……Nếu ngươi thật sự lấy cái tên này, lập tức xuống tàu cho ta.",
@@ -285,6 +305,10 @@
    "vi": "……Hừ, coi như ngươi có gu. Ngươi gọi gì?",
    "en": "……Hmph, so you have taste. What did you order?"
   },
+  "……嗯？好像被领航者小看了。虽然确实身体不适，但这种程度我还是能感知到的。": {
+   "vi": "……Hửm? Hình như bị Người Dẫn Lối xem thường rồi. Tuy đúng là cơ thể không khỏe, nhưng mức này ta vẫn cảm nhận được.",
+   "en": "…Hm? I feel slightly underestimated by the Navigator. It's true I'm unwell, but I can sense this much."
+  },
   "……嘘，有人来了。": {
    "vi": "……Suỵt, có người đến.",
    "en": "…Shh, someone's coming."
@@ -329,6 +353,10 @@
    "vi": "……Được, vậy chặng đường tiếp theo, nhờ ngươi rồi.",
    "en": "…Okay, then the rest of the way - I'll leave it to you."
   },
+  "……如果运气真的守恒，我都开始担心自己明天会遇到什么飞来横祸了。": {
+   "vi": "……Nếu vận may thật sự bảo toàn, ta bắt đầu lo ngày mai mình sẽ gặp tai bay vạ gió gì rồi.",
+   "en": "…If luck is really conserved, I'm starting to worry what disaster will befall me tomorrow."
+  },
   "……小声点。": {
    "vi": "……Nhỏ tiếng thôi.",
    "en": "…Keep your voice down."
@@ -357,6 +385,14 @@
    "vi": "……Sao thế? Có phải ta ngủ quá lâu rồi không……",
    "en": "…What's wrong? Did I sleep too long…"
   },
+  "……总之，我已经请好未来一周的假了。领航者就当刚才那一幕没发生吧。": {
+   "vi": "……Tóm lại, ta đã xin nghỉ cả tuần tới. Cứ coi như màn vừa rồi chưa từng xảy ra.",
+   "en": "…Anyway, I've taken a week off. Just pretend what just happened didn't."
+  },
+  "……我之前好像听人说过，「一日一苹果，医生远离我」。不过这种话要是真的，世界上的医生就都该转行去种苹果了，你说是吗？": {
+   "vi": "……Trước đây ta hình như nghe ai nói,「một quả táo mỗi ngày, bác sĩ tránh xa ta」. Nhưng nếu điều đó là thật, bác sĩ trên đời này nên chuyển nghề trồng táo hết, ngươi thấy không?",
+   "en": "…I think I heard someone say, \"an apple a day keeps the doctor away\". But if that were true, all the world's doctors should switch to growing apples, don't you think?"
+  },
   "……我明白了，那我们就再试试看吧。": {
    "vi": "……Ta hiểu rồi, vậy chúng ta thử lại xem.",
    "en": "…I understand. Then let's try again."
@@ -373,9 +409,17 @@
    "vi": "……Quản lý của ta, có lẽ đã phát điên rồi……",
    "en": "…My manager has probably gone insane…"
   },
+  "……我睡着的时候，你一直这么看着我吗？": {
+   "vi": "……Lúc ta ngủ, ngươi cứ nhìn ta thế sao?",
+   "en": "…While I slept, you kept looking at me like that?"
+  },
   "……我说，真的不用向齐零科技多申请一份员工经费吗？": {
    "vi": "……Ta nói này, thật sự không cần xin thêm kinh phí nhân viên từ Tập đoàn Công nghệ Zero-Alignment sao?",
    "en": "…I say, shouldn't we really apply for one more staff budget from Zero-Alignment Technologies?"
+  },
+  "……所以大半夜找我有什么急事？": {
+   "vi": "……Vậy nửa đêm tìm ta có việc gấp gì?",
+   "en": "……So what's the urgency, calling me at midnight?"
   },
   "……所以，「反叛军」就是反对「西西弗斯号」向外寻求合作，只希望维持住现状的「激进派」。": {
    "vi": "……Vậy nên,「Quân Phản Loạn」chính là「phe cấp tiến」phản đối việc tàu Sisyphus ra ngoài tìm kiếm hợp tác, chỉ mong duy trì hiện trạng.",
@@ -441,6 +485,10 @@
    "vi": "……sớm thật đấy, may mà ta đang ở văn phòng, không thì lại bị hệ thống bắt lỗi không mang theo máy liên lạc rồi.",
    "en": "…So early. Good thing I'm in the office, or the system would catch me without my communicator again."
   },
+  "……眼肌活跃，呼吸频率变快……": {
+   "vi": "……Cơ mắt hoạt động, tần số hô hấp tăng nhanh……",
+   "en": "…Eye muscles active, breathing rate accelerating……"
+  },
   "……研究员？": {
    "vi": "……Nhà nghiên cứu?",
    "en": "…Researcher?"
@@ -449,9 +497,17 @@
    "vi": "……Đúng thật, đến nước này rồi, không có lý do gì để rút lui nữa. Ta gật đầu với Opray, rồi mới mỉm cười nhìn về phía AXE.",
    "en": "…True. At this point there's no reason to back down. I nodded at Opray, then smiled toward AXE."
   },
+  "……确认一下，你说的休息，该不会就是指……看我休息吧？": {
+   "vi": "……Xác nhận chút, cái ngươi gọi là nghỉ, không lẽ chính là…… nhìn ta nghỉ?",
+   "en": "…Let me confirm: the rest you mean is…… watching me rest?"
+  },
   "……算是吧。虽然我也不确定这是不是真的有帮到「那个声音」。": {
    "vi": "……Coi như vậy. Tuy ta cũng không chắc điều này có thật sự giúp được「giọng nói đó」không.",
    "en": "……Something like that. Though I'm not sure it really helped \"that voice\"."
+  },
+  "……萨卡多？": {
+   "vi": "……Sacador?",
+   "en": "…Sacador?"
   },
   "……虽然不清楚西西弗斯号的具体重量，但这么大一艘船，按理说是不会因为这点风浪就摇晃的，就算是灾祸也……": {
    "vi": "……Tuy không rõ trọng lượng cụ thể của tàu Sisyphus, nhưng một con tàu lớn thế này, đáng lý sẽ không vì chút sóng gió này mà lắc lư, dù là Tai Họa cũng……",
@@ -464,6 +520,10 @@
   "……蝎教授也就算了，一个保安还这么拽……": {
    "vi": "……Giáo sư Paracel thì thôi, một bảo vệ mà còn ra vẻ thế……",
    "en": "…Professor Paracel aside, even a guard is this cocky…"
+  },
+  "……行，就按你说的来。": {
+   "vi": "……Được, làm theo ngươi nói.",
+   "en": "……Fine, as you say."
   },
   "……西西弗斯号是为数不多经历过「赤潮」，并完整遗存至今的「古迹」。": {
    "vi": "……Tàu Sisyphus là một trong số ít「di tích cổ」đã trải qua「Thủy Triều Đỏ」và lưu tồn nguyên vẹn đến nay.",
@@ -517,6 +577,10 @@
    "vi": "……Lỡ thật sự ngã thì chúng ta là châu chấu trên cùng một cọng rơm rồi.",
    "en": "……If we really fall, we're two grasshoppers on the same straw."
   },
+  "……这个话题到此为止。除了味道，还有什么别的感受吗？": {
+   "vi": "……Chủ đề này dừng ở đây. Ngoài vị giác, còn cảm giác nào khác không?",
+   "en": "……This topic ends here. Besides taste, any other sensations?"
+  },
   "……这些话，还真是只有你能说得出口的，也不害臊……": {
    "vi": "……Những lời này, đúng là chỉ có ngươi mới nói ra được, không biết ngượng……",
    "en": "…Only you could say something like that without shame…"
@@ -556,6 +620,10 @@
   "……顺便说一下，有时间多调教调教你养的那两个小鬼吧，第一次和西西弗斯打交道就被抓个正着，笨得要命。": {
    "vi": "……Tiện nhắc luôn, có thời gian thì dạy dỗ hai đứa nhóc của ngươi đi, lần đầu giao thiệp với Sisyphus đã bị bắt quả tang, ngốc hết chỗ nói.",
    "en": "…By the way, spend some time training those two brats of yours - caught red-handed on their first dealings with the Sisyphus. Utterly hopeless."
+  },
+  "……领、「海鸥」，没有开玩笑的时间了。": {
+   "vi": "……Người,「Hải Âu」, không có thời gian đùa đâu.",
+   "en": "…Nav, \"Seagull\", there's no time to joke."
   },
   "……领航者的话，非常有哲理。": {
    "vi": "Tuy vậy, ta thấy…… tên gọi, vẫn quan trọng.",
@@ -725,6 +793,10 @@
    "vi": "Lỡ một ngày ngươi kiệt sức gục ngã, ai sẽ dẫn dắt Thần Điện, dẫn dắt mọi người Atlas đây?",
    "en": "If one day you collapse from exhaustion, who will lead the temple, lead everyone in Atlas?"
   },
+  "万一有心存歹念的人进来了，现在地上可能已经多了一具尸体。处理起来可是很麻烦的啊……": {
+   "vi": "Lỡ có người mang ý xấu bước vào, bây giờ trên đất có lẽ đã thêm một cái xác. Xử lý thì phiền phức lắm……",
+   "en": "If someone with ill intent had come in, there might be one more corpse on the floor now. And cleaning that up is such a hassle……"
+  },
   "万一，万一他们能听出来第三个人的呼吸声呢？就算是捉迷藏，也要拼尽全力认真对待！": {
    "vi": "Lỡ, lỡ họ nghe ra tiếng thở của người thứ ba thì sao? Dù là trốn tìm, cũng phải cố hết sức làm nghiêm túc!",
    "en": "What if, what if they could hear a third person breathing? Even hide-and-seek deserves full effort!"
@@ -761,6 +833,10 @@
    "vi": "Không……",
    "en": "No…"
   },
+  "不……倒也不是这个意思。": {
+   "vi": "Không…… không phải ý đó.",
+   "en": "No…… that's not what I meant."
+  },
   "不……少爷……救……少爷……": {
    "vi": "Không…… thiếu gia…… cứu…… thiếu gia……",
    "en": "No…… the young master…… save…… the young master……"
@@ -768,6 +844,10 @@
   "不……说不定，世界上就是有奇迹的呢？": {
    "vi": "Không…… biết đâu, trên đời thật sự có phép màu thì sao?",
    "en": "No…… maybe miracles really do exist in this world?"
+  },
+  "不、不了！没什么事的话，我就先回去了！": {
+   "vi": "Không, không đâu! Nếu không có việc gì, ta về trước đây!",
+   "en": "N-no! If there's nothing else, I'll head back first!"
   },
   "不、不介意的话……请用这个！": {
    "vi": "Nếu, nếu không phiền…… xin hãy dùng cái này!",
@@ -800,6 +880,10 @@
   "不不，我不是那个意思！只是觉得……那项研究结果，可能没法适用在你身上？毕竟比起普通人类，你已经算是超人了！": {
    "vi": "Không không, ta không có ý đó! Chỉ là thấy…… kết quả nghiên cứu đó có lẽ không áp dụng được cho ngươi? Dù sao so với người thường, ngươi đã được coi là siêu nhân rồi!",
    "en": "No no, that's not what I meant! I just thought… maybe those research results don't apply to you? Compared to ordinary humans, you're already superhuman!"
+  },
+  "不仅会带你来，也会带你平安离开。我保证。": {
+   "vi": "Không chỉ dẫn ngươi đến, mà còn đưa ngươi rời đi an toàn. Ta đảm bảo.",
+   "en": "I'll not only bring you here, but take you away safely. I promise."
   },
   "不介意的话……请用、请用这个！": {
    "vi": "Nếu không phiền…… xin, xin hãy dùng cái này!",
@@ -877,6 +961,10 @@
    "vi": "Không đúng…… sao gần đây lại bỗng dưng rộ lên tin đồn này?",
    "en": "Wait…… why did this rumor suddenly flare up again?"
   },
+  "不对劲，他们怎么会……": {
+   "vi": "Không ổn, sao chúng lại……",
+   "en": "Something's wrong - how did they……"
+  },
   "不对，你不是西西弗斯号的人！": {
    "vi": "Không đúng, ngươi không phải người của tàu Sisyphus!",
    "en": "Wait - you're not from the Sisyphus!"
@@ -941,17 +1029,33 @@
    "vi": "Không phải bỏ lại……",
    "en": "I'm not leaving you……"
   },
+  "不是你的错，本来就是我缠着你带我来的。不过，他们消息怎么这么快。": {
+   "vi": "Không phải lỗi ngươi - vốn là ta cứ bám lấy ngươi đòi dẫn đi. Nhưng sao tin tức của chúng nhanh thế.",
+   "en": "It's not your fault - I was the one pestering you to bring me. But how did they get word so fast."
+  },
   "不是啊……今天真的不来了吗？": {
    "vi": "Không phải chứ…… hôm nay thật sự không đến sao?",
    "en": "No way…… isn't he coming today either?"
+  },
+  "不是安慰，是事实。你睡着时的呼吸声，轻而绵长，让我很放松。": {
+   "vi": "Không phải an ủi, là sự thật. Tiếng thở của ngươi khi ngủ, nhẹ và dài, khiến ta rất thư giãn.",
+   "en": "It's not comfort, it's fact. Your breathing as you slept, light and long, relaxed me greatly."
   },
   "不是我不是我，是一只小胖鸟。": {
    "vi": "Không phải tôi không phải tôi, là một chú chim mũm mĩm.",
    "en": "Not me, not me! It's a chubby little bird."
   },
+  "不是苹果派，我要说的是实验的事。": {
+   "vi": "Không phải bánh táo, ta muốn nói chuyện thí nghiệm.",
+   "en": "It's not the apple pie - I mean the experiment."
+  },
   "不是说他们国防实力挺不错的吗？这一点也不安全啊。": {
    "vi": "Chẳng phải nói thực lực quốc phòng của họ khá tốt sao? Thế này chẳng an toàn chút nào.",
    "en": "Didn't they say their national defense is quite good? This doesn't feel safe at all."
+  },
+  "不是还有你在吗。": {
+   "vi": "Chẳng phải còn có ngươi sao.",
+   "en": "Aren't you here too."
   },
   "不是这个意思……是，我怕保护不好你。": {
    "vi": "Không phải ý đó…… là, ta sợ không bảo vệ tốt được ngươi.",
@@ -997,6 +1101,10 @@
    "vi": "Chắc không cần đâu.",
    "en": "I don't think so."
   },
+  "不用太担心，这些天已经好多了。而且我本来痛觉就比较迟钝。": {
+   "vi": "Không cần lo quá, mấy ngày nay đỡ nhiều rồi. Hơn nữa vốn dĩ cảm giác đau của ta khá chậm chạp.",
+   "en": "Don't worry too much - it's much better these days. Besides, my pain perception is naturally dull."
+  },
   "不用怕，虽然搞不清楚的事太多了，起航后具体会遇到什么，也都是未知，但是……": {
    "vi": "Đừng sợ, tuy có quá nhiều chuyện không rõ, cụ thể sau khi khởi hành sẽ gặp gì, đều là chưa biết, nhưng……",
    "en": "Don't be afraid. There's so much we don't understand, and what we'll meet after setting sail is all unknown, but…"
@@ -1016,6 +1124,10 @@
   "不用这么见外，就当是我送你的礼物吧。": {
    "vi": "Không cần khách sáo vậy, coi như quà ta tặng ngươi.",
    "en": "No need to be so distant - consider it a gift from me."
+  },
+  "不用道歉，如果不是{Player}说，想看看阿特拉斯这边的资料，我也不会让你来受累。": {
+   "vi": "Không cần xin lỗi, nếu không phải {Player} nói muốn xem tài liệu bên Atlas, ta cũng sẽ không để ngươi đến vất vả.",
+   "en": "No need to apologize - if {Player} hadn't said he wanted to see the Atlas documents, I wouldn't have let you come and strain yourself."
   },
   "不知道。": {
    "vi": "Không biết.",
@@ -1065,6 +1177,10 @@
    "vi": "Không.",
    "en": "No."
   },
+  "不要小瞧黑市的信息网。": {
+   "vi": "Đừng coi thường mạng thông tin của chợ đen.",
+   "en": "Don't underestimate the black market's information network."
+  },
   "不要怕。": {
    "vi": "Đừng sợ.",
    "en": "Don't be afraid."
@@ -1076,6 +1192,10 @@
   "不要相信他们。": {
    "vi": "Đừng tin bọn họ.",
    "en": "Don't trust them."
+  },
+  "不认识，但也不能放着不管吧。": {
+   "vi": "Không biết, nhưng cũng không thể mặc kệ nhỉ.",
+   "en": "Don't know, but we can't just ignore it."
   },
   "不记得了……": {
    "vi": "Không nhớ nữa……",
@@ -1161,6 +1281,14 @@
    "vi": "Nhưng chắc ngươi đau hơn ta nhiều? Máu chảy nhiều lắm.",
    "en": "But you must be in more pain than me, right? You bled so much."
   },
+  "不过，你的反应倒是比想象的更有意思。今晚要不干脆留下来？我还想多观察你一会儿呢，领航者。": {
+   "vi": "Tuy nhiên, phản ứng của ngươi thú vị hơn ta tưởng. Hay là tối nay ở lại luôn? Ta muốn quan sát ngươi thêm một lúc nữa, Người Dẫn Lối.",
+   "en": "Still, your reaction is more interesting than I imagined. Why not stay tonight? I'd like to observe you a while longer, Navigator."
+  },
+  "不过，你能收到我的求救信号，就说明你也「多管闲事」。我们谁都没有去说对方的立场。": {
+   "vi": "Nhưng mà, ngươi nhận được tín hiệu cầu cứu của ta, chứng tỏ ngươi cũng「lo chuyện bao đồng」. Chúng ta ai cũng chẳng nói ai.",
+   "en": "But you received my distress signal, which shows you also \"stick your nose into others' business\". Neither of us gets to judge the other."
+  },
   "不过，在人多的地方还是……": {
    "vi": "Có điều, ở chỗ đông người thì vẫn……",
    "en": "Although, in crowded places I still……"
@@ -1196,6 +1324,10 @@
   "不错，看来我们越来越有默契了~": {
    "vi": "Không tệ, xem ra chúng ta ngày càng ăn ý~",
    "en": "Not bad - it seems we're getting more in sync~"
+  },
+  "不错，还是挺聪明的嘛。": {
+   "vi": "Không tệ, vẫn khá thông minh.",
+   "en": "Not bad - still quite clever."
   },
   "不错，这样你的身份与使命就正式生效了，{player}。": {
    "vi": "Không tệ, như vậy thân phận và sứ mệnh của ngươi chính thức có hiệu lực rồi, {player}.",
@@ -1321,6 +1453,14 @@
    "vi": "Sao lại xin lỗi, ngầu lắm đấy!",
    "en": "Why apologize? That was so cool!"
   },
+  "之前……啊，去吃苹果派的事？你终于有空闲的时候了？": {
+   "vi": "Trước đây…… à, chuyện đi ăn bánh táo? Cuối cùng ngươi cũng có lúc rảnh rồi?",
+   "en": "Before…… ah, the apple pie? You finally have free time?"
+  },
+  "之前你说过的话，还算数吧？": {
+   "vi": "Những lời ngươi nói trước đây, còn tính chứ?",
+   "en": "What you said before - does it still count?"
+  },
   "之前出于安全考虑，不得不紧急派人对你进行了一些基础检测，如果让你感到不舒服，我代表齐零科技向你道歉。": {
    "vi": "Trước đây vì cân nhắc an toàn, buộc phải khẩn cấp cử người kiểm tra cơ bản cho ngươi, nếu khiến ngươi khó chịu, ta thay mặt Tập đoàn Công nghệ Zero-Alignment xin lỗi.",
    "en": "Earlier, for safety reasons, we had to urgently send someone to run some basic tests on you. If that made you uncomfortable, I apologize on behalf of Zero-Alignment Technologies."
@@ -1328,6 +1468,10 @@
   "之前在模拟舱训练的时候我也没太留心，还以为他的武器是从库房取来的，既然是齐零科技特制的武器，也就不奇怪……": {
    "vi": "Trước đây lúc huấn luyện trong khoang mô phỏng ta cũng không để ý lắm, còn tưởng vũ khí của cậu ấy lấy từ kho, vì là vũ khí chế tạo riêng của Tập đoàn Công nghệ Zero-Alignment, nên cũng không lạ……",
    "en": "I didn't pay much attention during training in the simulation pod either. I thought his weapon came from the armory - and since it's a weapon custom-made by Zero-Alignment Technologies, that wasn't strange…"
+  },
+  "之前有人跟我说过——越是要面子，就越容易发生丢脸的事。": {
+   "vi": "Trước đây có người nói với ta—— càng sĩ diện, càng dễ gặp chuyện mất mặt.",
+   "en": "Someone once told me - the more you care about face, the more likely you are to lose it."
   },
   "之前海冥说，零也是失序者……这会是他的失序能力吗？": {
    "vi": "Trước đây Heming nói, Zero cũng là Kẻ Dị Biệt…… đây có thể là năng lực Dị Biệt của cậu ấy không?",
@@ -1385,6 +1529,10 @@
    "vi": "Cũng phải…… ngươi thế nào? Vết thương trên người hình như lại nhiều thêm.",
    "en": "Right…… how are you? The wounds on you seem to have increased."
   },
+  "也是。他们会是什么关系呢。": {
+   "vi": "Cũng phải. Họ là quan hệ gì nhỉ.",
+   "en": "True. What relationship would they have."
+  },
   "也是哦，领航者这么一说的话……": {
    "vi": "Cũng đúng ha, Người Dẫn Lối nói vậy thì……",
    "en": "That's true, now that you mention it……"
@@ -1405,6 +1553,10 @@
    "vi": "Có lẽ là khoai tây? Ngươi xem chỗ này, nó cùng hành tây, và loại thịt không nhìn ra là gì, được cho vào nồi hầm chung đúng không?",
    "en": "Maybe potato? Look here - it's stewed in a pot together with onion and some unidentifiable meat, right?"
   },
+  "也许是当初离开得太急，才留下了这么仓促的信息。也正因如此，才说明她是真的很想让对方知道、去联系她。": {
+   "vi": "Có lẽ lúc đó rời đi quá vội, mới để lại thông tin gấp gáp thế này. Cũng chính vì vậy, mới chứng tỏ cô ấy thật sự muốn đối phương biết và liên lạc với mình.",
+   "en": "Maybe she left in such a hurry that only this rushed message remained. And that's exactly why it shows she really wanted the other to know and reach her."
+  },
   "事到如今，无路可退。": {
    "vi": "Đến nước này, không còn đường lùi.",
    "en": "At this point, there is no turning back."
@@ -1424,6 +1576,10 @@
   "于是，西西弗斯号也再度起航，目的是让「孤岛重聚」，集结一切能够集结的力量，阻止灾难再次发生。": {
    "vi": "Thế là, tàu Sisyphus lại ra khơi, mục đích là để「tái hợp những hòn đảo cô lập」, tập hợp mọi sức mạnh có thể tập hợp, ngăn chặn thảm họa tái diễn.",
    "en": "So the Sisyphus set sail once more, to \"reunite the islands\", gather every strength that can be gathered, and prevent the disaster from happening again."
+  },
+  "人与人之间的联系可是千丝百缕的，说不定不是陌生人。": {
+   "vi": "Mối liên hệ giữa người với người chằng chịt muôn sợi, biết đâu không phải người lạ.",
+   "en": "Connections between people are tangled in thousands of threads - maybe not strangers."
   },
   "人们的「偏见」，可没那么容易就改变。哪怕质疑的声音少了，也不过是被人藏在心里没说出口罢了。": {
    "vi": "「Định kiến」của con người đâu dễ thay đổi như vậy. Cho dù tiếng nghi ngờ ít đi, cũng chỉ là bị người ta giấu trong lòng không nói ra mà thôi.",
@@ -1485,6 +1641,10 @@
    "vi": "Chuyện gì?",
    "en": "What is it?"
   },
+  "什么什么？可以再说一遍吗？刚才我没听清。": {
+   "vi": "Gì đó gì đó? Nói lại lần nữa được không? Vừa nãy ta không nghe rõ.",
+   "en": "What what? Could you say that again? I didn't catch it."
+  },
   "什么保安，本大爷是安保！是安保科！！": {
    "vi": "Bảo vệ cái gì, bổn đại gia là an ninh! Là Phòng An ninh!!",
    "en": "Security? I'm Security! The Security Department!!"
@@ -1533,6 +1693,10 @@
    "vi": "Khách từ phương xa nào?",
    "en": "Guests from afar?"
   },
+  "什么都不用做，把自己交给我就好。": {
+   "vi": "Không cần làm gì, cứ giao bản thân cho ta.",
+   "en": "Nothing. Just entrust yourself to me."
+  },
   "什么都没有……怎么回事，怪瘆人的……": {
    "vi": "Không có gì cả…… sao thế, rùng rợn thật……",
    "en": "Nothing… what's going on, that's creepy…"
@@ -1572,6 +1736,10 @@
   "今日限定的套餐，运气真好，让我赶上了最后一份。": {
    "vi": "Set giới hạn hôm nay, may quá, ta kịp phần cuối cùng.",
    "en": "Today's limited set - lucky me, I got the last one."
+  },
+  "从一开始，我就是这样相信的。": {
+   "vi": "Ngay từ đầu, ta đã tin như vậy.",
+   "en": "From the start, that's what I believed."
   },
   "从今天开始，这里就不是我一个人的秘密基地，而是「我们」的了。": {
    "vi": "Từ hôm nay, đây không còn là căn cứ bí mật của riêng ta, mà là của「chúng ta」.",
@@ -1621,6 +1789,10 @@
    "vi": "Cậu ấy không nói không rằng dúi cuốn sách đang mở vào mũi ta. Ngoài mùi ẩm mốc đặc trưng của sách cũ, đúng là còn một mùi hương quen thuộc nhạt đến mức giây sau là tan biến.",
    "en": "Without a word, he pushed the open book to my nose. Besides the musty smell of old books, there really was a familiar fragrance so faint it might vanish the next second."
   },
+  "他了怔。脸上的表情虽一动未动，却又蒙上了一层淡淡的绯色……": {
+   "vi": "Cậu ấy sững lại. Biểu cảm trên mặt tuy không động đậy, nhưng lại phủ lên một lớp ửng hồng nhạt……",
+   "en": "He froze. His expression didn't move, yet a faint flush spread over it……"
+  },
   "他们不会拿我怎么样的，但你不一样……别管我！": {
    "vi": "Họ sẽ không làm gì ta đâu, nhưng ngươi thì khác…… đừng quản ta!",
    "en": "They won't do anything to me, but you're different… leave me!"
@@ -1641,6 +1813,14 @@
    "vi": "Cậu ấy phấn khích quá, trông còn giống người mới hơn cả chúng ta…… cứ để cậu ấy vui thêm chút nữa đi.",
    "en": "He's so excited - looks more like a rookie than us… let's leave him to enjoy it a while longer."
   },
+  "他将手盖上我的眼睛。看似柔软的指节上长着粗糙的茧，在皮肤上留下痒痒的触感……": {
+   "vi": "Ông ấy đặt tay lên che mắt ta. Những đốt ngón tay trông mềm mại lại có vết chai thô ráp, để lại cảm giác ngưa ngứa trên da……",
+   "en": "He covered my eyes with his hand. The knuckles that looked soft bore rough calluses, leaving a ticklish sensation on my skin……"
+  },
+  "他并没有接受我的狡辩，反而将我往密道推。": {
+   "vi": "Cậu ấy không chấp nhận lý lẽ ngụy biện của ta, ngược lại đẩy ta về phía mật đạo.",
+   "en": "He didn't accept my sophistry - instead he pushed me toward the secret passage."
+  },
   "他怎么突然跑掉了呀？我都还没和他打招呼呢……": {
    "vi": "Sao tự nhiên cậu ấy chạy mất vậy? Ta còn chưa chào hỏi cậu ấy mà……",
    "en": "Why did he suddenly run off? I hadn't even greeted him yet…"
@@ -1648,6 +1828,10 @@
   "他轻轻嚅动嘴唇，声音微弱，却清晰地传到了我的耳朵里……": {
    "vi": "Cậu ấy khẽ mấp máy môi, giọng yếu ớt, nhưng lại truyền rõ ràng đến tai ta……",
    "en": "His lips moved faintly. His voice was weak, yet it reached my ears clearly…"
+  },
+  "他边说边将竖起食指和中指比划在头顶两侧，模拟出兔子的模样，却又马上露出吃痛的表情。": {
+   "vi": "Cậu ấy vừa nói vừa dựng ngón trỏ và ngón giữa hai bên đầu, mô phỏng hình con thỏ, nhưng ngay lập tức lộ vẻ đau đớn.",
+   "en": "As he spoke he raised his index and middle fingers on both sides of his head, mimicking a rabbit - then immediately winced in pain."
   },
   "他都还不确定能不能算是正式员工呢，你就惦记上人家的工资了？": {
    "vi": "Nó còn chưa chắc có được tính là nhân viên chính thức không, ngươi đã nhòm ngó lương người ta rồi?",
@@ -1701,6 +1885,10 @@
    "vi": "Igna, câu này thì không cần ghi chép đâu……",
    "en": "Igna, you don't need to take notes on that……"
   },
+  "休息了，现在也是。": {
+   "vi": "Có nghỉ, bây giờ cũng đang nghỉ.",
+   "en": "I did, and I am now."
+  },
   "休息，有……感觉？": {
    "vi": "Nghỉ ngơi, có…… cảm giác sao?",
    "en": "Rest has… a feeling?"
@@ -1745,6 +1933,10 @@
    "vi": "Nhưng, ta quả nhiên vẫn thấy mình làm còn xa mới đủ……",
    "en": "But I still feel I'm far from enough……"
   },
+  "但之前我在医院，偶然见到过有位母亲，把苹果变成了兔子，她的小孩一直在说「好吃好吃」。自此之后，我就很好奇兔子形状的苹果，究竟是有多好吃。": {
+   "vi": "Nhưng trước đây ở bệnh viện, ta tình cờ thấy một người mẹ biến quả táo thành con thỏ, đứa con cô ấy cứ nói「ngon quá ngon quá」. Từ đó, ta rất tò mò không biết táo hình thỏ ngon đến mức nào.",
+   "en": "But once in a hospital, I happened to see a mother turn an apple into a rabbit, while her child kept saying \"yummy, yummy\". Since then I've wondered how tasty a rabbit-shaped apple could be."
+  },
   "但也有奥普雷才能做到的事啊。": {
    "vi": "Nhưng cũng có những việc chỉ Opray mới làm được mà.",
    "en": "But there are things only Opray can do."
@@ -1756,6 +1948,10 @@
   "但伊格那不是特别讨厌仗势欺人的人吗？你如果这么做，就变得跟那些人一样了。": {
    "vi": "Nhưng Igna chẳng phải đặc biệt ghét kẻ ỷ thế bắt nạt người khác sao? Nếu ngươi làm vậy, sẽ trở nên giống họ đấy.",
    "en": "But don't you especially hate people who bully others with power? If you do that, you'll become just like them."
+  },
+  "但你对他们就像蜂蜜之于蚂蚁……是我大意了。": {
+   "vi": "Nhưng ngươi với chúng như mật ong với kiến…… Là ta sơ suất.",
+   "en": "But you're like honey to ants to them…… That was my carelessness."
   },
   "但只要势头不对，我还是会立即送你离开。": {
    "vi": "Nhưng chỉ cần tình thế không ổn, ta vẫn sẽ lập tức đưa ngươi rời đi.",
@@ -1772,6 +1968,10 @@
   "但恐惧只是一种负面情绪，在转化为行动之前，解决不了任何问题。": {
    "vi": "Nhưng sợ hãi chỉ là một cảm xúc tiêu cực, trước khi chuyển thành hành động, nó không giải quyết được vấn đề gì.",
    "en": "But fear is just a negative emotion - before it turns into action, it solves nothing."
+  },
+  "但我之前明明见过你——": {
+   "vi": "Nhưng trước đây ta rõ ràng đã thấy ngươi——",
+   "en": "But I clearly saw you before——"
   },
   "但我今天还有任务。": {
    "vi": "Nhưng hôm nay ta còn nhiệm vụ.",
@@ -1817,6 +2017,10 @@
    "vi": "Nhưng hồi đó, ta rất vui.",
    "en": "But back then, I was happy."
   },
+  "但，万一他已经……": {
+   "vi": "Nhưng, lỡ anh ta đã……",
+   "en": "But what if he's already……"
+  },
   "但，我现在还是，只敢对领航者您一个人，说这么多话……": {
    "vi": "Nhưng, ta bây giờ vẫn chỉ dám nói nhiều như vậy, với một mình ngài thôi……",
    "en": "But right now I still only dare say so much to you alone……"
@@ -1828,6 +2032,10 @@
   "住餐厅？你是一口饭都不想给我们留吗？": {
    "vi": "Ở nhà ăn? Ngươi không muốn để chúng ta miếng cơm nào à?",
    "en": "Live in the dining hall? Do you want to leave us not a single bite?"
+  },
+  "何况你昨天又特意提醒了一遍，说今天下午四点会来。我还特意记在袖口上了。看，现在就正好是四点整。": {
+   "vi": "Huống chi hôm qua ngươi còn đặc biệt nhắc lại, nói hôm nay bốn giờ chiều sẽ đến. Ta còn đặc biệt ghi lên cổ tay áo. Xem, bây giờ đúng là bốn giờ đúng.",
+   "en": "Besides, yesterday you reminded me again that you'd come at four this afternoon. I even wrote it on my cuff. See - it's exactly four now."
   },
   "何况，嘴上说说的担心谁不会呢？": {
    "vi": "Huống chi, lo lắng chỉ nói ngoài miệng thì ai chẳng làm được?",
@@ -1952,6 +2160,10 @@
   "你也说了是「未来的」，能不能成为真正的领航者，还要看考核结果。": {
    "vi": "Ngươi cũng nói là「tương lai」rồi, có trở thành Người Dẫn Lối thật hay không còn phải xem kết quả khảo hạch.",
    "en": "You said it yourself - \"future\". Whether they become the real Navigator depends on the assessment results."
+  },
+  "你什么时候忍过了，每次要说我都是张嘴就来。": {
+   "vi": "Ngươi chịu đựng hồi nào, lần nào nói ta đều há miệng là ra.",
+   "en": "When did you ever hold it in? Every time you talk about me, it just pours out."
   },
   "你以为我们是出来旅游的吗？这是工作，船上都是公职人员，不是什么人都能上船的。": {
    "vi": "Ngươi tưởng chúng ta đi du lịch chắc? Đây là công việc, trên tàu đều là công chức, đâu phải ai cũng lên tàu được.",
@@ -2097,6 +2309,10 @@
    "vi": "Cậu cứ ở yên đó đừng đi lung tung, tôi đến ngay.",
    "en": "Stay put and don't wander off. I'm coming."
   },
+  "你在我这的信用值，暂时还不至于这么低。": {
+   "vi": "Điểm tín nhiệm của ngươi với ta, tạm thời chưa thấp đến thế.",
+   "en": "Your credibility with me isn't that low - for now."
+  },
   "你在说什么傻话啊，现在可不是胡闹的时候！": {
    "vi": "Ngươi nói cái gì ngớ ngẩn thế, bây giờ đâu phải lúc đùa!",
    "en": "What nonsense are you saying? This is no time to joke around!"
@@ -2133,6 +2349,10 @@
    "vi": "Xin chào, Mikololo, rất vui được cùng làm việc với ngươi.",
    "en": "Hello, Mikololo. I'm glad to be working with you."
   },
+  "你对谁的事都这么上心，哪怕是陌生人的。": {
+   "vi": "Ngươi quan tâm chuyện của ai cũng vậy, kể cả người lạ.",
+   "en": "You care about everyone's business, even strangers."
+  },
   "你就不好奇，灾祸为什么突然能够突破赤晶防护，踏入诺瓦帝国境内了么？": {
    "vi": "Ngươi không tò mò, vì sao Tai Họa đột nhiên có thể phá vỡ phòng hộ Tinh Thể Đỏ, bước vào lãnh thổ Đế quốc Nova sao?",
    "en": "Aren't you curious why Calamities could suddenly break through the Scarlet Crystal Barrier and enter the Nova Empire?"
@@ -2140,6 +2360,10 @@
   "你就不怕自己走错吗……": {
    "vi": "Ngươi không sợ mình giẫm sai sao……",
    "en": "Aren't you afraid of stepping wrong yourself……"
+  },
+  "你就别安慰我了……": {
+   "vi": "Ngươi đừng an ủi ta nữa……",
+   "en": "Stop comforting me……"
   },
   "你就这样放任它们攻击齐零科技大楼？": {
    "vi": "Ngài cứ để mặc chúng tấn công toà nhà Tập đoàn Công nghệ Zero-Alignment như vậy?",
@@ -2171,6 +2395,10 @@
   },
   "你怎么知道的？": {
    "vi": "Sao cậu biết?",
+   "en": "How do you know?"
+  },
+  "你怎么知道？": {
+   "vi": "Sao ngươi biết?",
    "en": "How do you know?"
   },
   "你怎么突然演上舞台剧了？": {
@@ -2289,6 +2517,10 @@
    "vi": "Ngươi dùng ngục tối đó giam giữ những nạn nhân, rồi để những nạn nhân đó, trở thành「vật tế」cho dục vọng tà ác của ngươi……",
    "en": "You imprisoned those victims in that dungeon, and made them \"offerings\" to your wicked desires……"
   },
+  "你的「利齿」，从来不比他们的弱。": {
+   "vi": "「Nanh vuốt」của ngươi, chưa bao giờ yếu hơn chúng.",
+   "en": "Your \"fangs\" have never been weaker than theirs."
+  },
   "你的命可贵着呢，你也不想就交待在这种地方吧？": {
    "vi": "Mạng ngươi quý lắm đấy, chắc ngươi cũng không muốn bỏ xác ở cái nơi này đâu nhỉ?",
    "en": "Your life is precious - you don't want to throw it away in a place like this, do you?"
@@ -2333,6 +2565,10 @@
    "vi": "Cái năng lực Dị Biệt của ngươi, có thể thử lại một lần nữa không?",
    "en": "Could you try that Outlier ability of yours once more?"
   },
+  "你看我现在像很闲？": {
+   "vi": "Ngươi thấy ta bây giờ như rảnh lắm à?",
+   "en": "Do I look very free to you now?"
+  },
   "你看起来也没有。": {
    "vi": "Ngươi trông cũng không có.",
    "en": "You don't seem to have one either."
@@ -2361,9 +2597,21 @@
    "vi": "Ngươi thật sự định để thằng nhóc này ở lại trên tàu à?",
    "en": "Are you really going to keep this kid on the ship?"
   },
+  "你知道上面在进行什么交易吗？": {
+   "vi": "Ngươi biết ở trên đang giao dịch gì không?",
+   "en": "Do you know what deal is going on up there?"
+  },
+  "你确定不要再多叫一两个人来帮忙？就我们俩估计得收拾半天。": {
+   "vi": "Ngươi chắc không cần gọi thêm một hai người đến giúp? Chỉ hai chúng ta chắc phải dọn cả buổi.",
+   "en": "Are you sure you don't need one or two more people? With just us two it'll take half a day."
+  },
   "你能有什么法子……": {
    "vi": "Ngươi thì có cách gì……",
    "en": "What way could you possibly have…"
+  },
+  "你装摄像头了？还是有什么魔法道具？我都还没来得及敲门。": {
+   "vi": "Ngươi gắn camera à? Hay có đạo cụ ma pháp gì? Ta còn chưa kịp gõ cửa.",
+   "en": "Did you install cameras? Or some magic prop? I hadn't even knocked."
   },
   "你要去清除灾祸？你不害怕吗？": {
    "vi": "Ngươi muốn đi dẹp Tai Họa? Ngươi không sợ sao?",
@@ -2372,6 +2620,14 @@
   "你要是喜欢，以后我也每天过来给你讲故事吧，虽然……现在都是工作的事了，应该会很无聊。": {
    "vi": "Nếu ngươi thích, sau này ngày nào ta cũng đến kể chuyện cho ngươi nhé, tuy là…… bây giờ toàn chuyện công việc, chắc sẽ chán lắm.",
    "en": "If you like, I'll come tell you stories every day from now on too - though… now it's all work matters, probably very boring."
+  },
+  "你要是这么忙，就下次再说吧。": {
+   "vi": "Ngươi bận vậy thì để lần sau đi.",
+   "en": "If you're this busy, let's do it next time."
+  },
+  "你要有事就先回去，我自己一个人也可以。但绝对不许叫人来，也不许跟别人提起刚刚的事！": {
+   "vi": "Ngươi có việc thì về trước, một mình ta cũng được. Nhưng tuyệt đối không được gọi người, cũng không được nhắc chuyện vừa nãy với ai!",
+   "en": "If you have things to do, go back first - I can manage alone. But absolutely no calling anyone, and no mentioning what just happened to anyone!"
   },
   "你要来找我吗瑟瓦尔？": {
    "vi": "Cậu muốn đến tìm tôi à, Serval?",
@@ -2388,6 +2644,10 @@
   "你觉得自己的话有可信度吗？": {
    "vi": "Ngươi nghĩ lời mình có độ tin cậy sao?",
    "en": "Do you think your word is trustworthy?"
+  },
+  "你该庆幸，自己刚才吃下去的，只是我带回来的伴手礼。味道还不错吧？": {
+   "vi": "Ngươi nên mừng đi, thứ ngươi vừa ăn chỉ là quà ta mang về. Vị cũng không tệ nhỉ?",
+   "en": "You should be glad what you just took was only a souvenir I brought back. Tasted pretty good, didn't it?"
   },
   "你该收拾一下了。": {
    "vi": "Cậu nên dọn dẹp lại đi.",
@@ -2449,6 +2709,10 @@
    "vi": "Ngươi giỏi thật? Vậy mà nhanh vậy đã nắm được……",
    "en": "You really can do it? Mastering it this fast…"
   },
+  "你还真是好骗。": {
+   "vi": "Ngươi đúng là dễ lừa thật.",
+   "en": "You really are easy to fool."
+  },
   "你还要在这闲聊多久": {
    "vi": "Cậu còn định tán gẫu ở đây bao lâu nữa",
    "en": "How long are you going to chat over there"
@@ -2505,6 +2769,10 @@
    "vi": "Cậu đang tự mắng mình không phải người à?",
    "en": "Are you calling yourself not human?"
   },
+  "你这样一说，又好像有道理……是我疏忽了。": {
+   "vi": "Ngươi nói vậy, hình như cũng có lý…… là ta sơ suất.",
+   "en": "Now that you say it… it does make sense…… my oversight."
+  },
   "你这样子我也不放心你一个人啊……还是一起吧。": {
    "vi": "Ngươi thế này ta cũng không yên tâm để ngươi đi một mình…… cùng đi vậy.",
    "en": "With you like this, I wouldn't feel safe letting you go alone…… let's go together."
@@ -2520,6 +2788,10 @@
   "你那个同伙，也是齐零科技的人吗？": {
    "vi": "Đồng bọn của ngươi, cũng là người của Tập đoàn Công nghệ Zero-Alignment à?",
    "en": "Is your accomplice also from Zero-Alignment Technologies?"
+  },
+  "你醒了。正好，从生理学上来说，再睡下去可能就会感到不舒服了，不过……": {
+   "vi": "Ngươi tỉnh rồi. Đúng lúc, theo sinh lý học mà nói, ngủ thêm có lẽ sẽ thấy khó chịu, nhưng……",
+   "en": "You're awake. Good timing - physiologically speaking, sleeping longer might become uncomfortable, however……"
   },
   "你醒了？我马上过来。": {
    "vi": "Cậu tỉnh rồi à? Tôi qua ngay.",
@@ -2577,9 +2849,21 @@
    "vi": "Cũng là đối thủ không tồi, nhưng cũng chỉ đến thế……",
    "en": "A decent opponent, but nothing more…"
   },
+  "倒是你，不会在那之后一直都没休息吧？": {
+   "vi": "Mà ngươi, không lẽ từ đó đến giờ chưa nghỉ chút nào?",
+   "en": "But you - don't tell me you haven't rested at all since then?"
+  },
   "倒是你，刚刚好像还有什么话没说完吧？": {
    "vi": "Còn ngươi, vừa nãy hỏi có vẻ còn chưa nói hết?",
    "en": "But you - it seemed you had more to say?"
+  },
+  "倒是你，该休息了吧？": {
+   "vi": "Còn ngươi, phải nghỉ ngơi rồi nhỉ?",
+   "en": "As for you, shouldn't you be resting?"
+  },
+  "倒腾了好一阵子，我才终于把奥普雷从倒塌的书堆里救了出来……": {
+   "vi": "Loay hoay một hồi, cuối cùng ta cũng cứu được Opray ra khỏi đống sách đổ……",
+   "en": "After a good while of struggling, I finally rescued Opray from the collapsed pile of books……"
   },
   "做事真干脆，是个靠谱的船员……不过齐零科技做的系统也太灵敏了，刚说完医疗部那边就收到消息了……": {
    "vi": "Làm việc thật dứt khoát, là một thuyền viên đáng tin…… nhưng hệ thống Tập đoàn Công nghệ Zero-Alignment làm cũng quá nhạy, vừa nói xong bên y tế đã nhận được tin……",
@@ -2600,6 +2884,10 @@
   "像我们这样，没有「失序能力」的普通人，只能一辈子被困在由「赤晶」搭建的堡垒之中，对于这片大陆之外的一切，都一无所知……": {
    "vi": "Những người thường như chúng ta, không có「năng lực Dị Biệt」, chỉ có thể bị giam cả đời trong pháo đài dựng bằng「Tinh Thể Đỏ」, không biết gì về mọi thứ ngoài đại lục này……",
    "en": "Ordinary people like us, without \"Outlier ability\", are trapped for life inside a fortress built of \"Scarlet Crystal\", knowing nothing of anything beyond this continent…"
+  },
+  "像是想要确认什么一般，萨卡多缓缓伸手，不一会儿，指间传来柔软的触感。": {
+   "vi": "Như muốn xác nhận điều gì đó, Sacador chậm rãi đưa tay ra, chẳng mấy chốc, đầu ngón tay truyền đến cảm giác mềm mại.",
+   "en": "As if wanting to confirm something, Sacador slowly reached out, and soon a soft touch came between his fingers."
   },
   "像是生怕会失去这个机会似的，米可洛洛略显急切地说道，表情也像是准备上战场般严肃。": {
    "vi": "Như sợ mất đi cơ hội này, Mikololo nói hơi gấp gáp, biểu cảm cũng nghiêm túc như chuẩn bị ra chiến trường.",
@@ -2705,6 +2993,10 @@
    "vi": "Thật ra Sở An Ninh vô dụng, với Mafia chúng ta lại là chuyện tốt, nhưng vấn đề là……",
    "en": "Actually the Security Bureau being useless is good for us Mafia, but the problem is…"
   },
+  "其实，他们是在非法交易合成的赤晶。": {
+   "vi": "Thật ra, chúng đang giao dịch Tinh Thể Đỏ tổng hợp trái phép.",
+   "en": "Actually, they're illegally trading synthetic Scarlet Crystal."
+  },
   "其实，就是我们国家的研究发展快到瓶颈了，需要出海交流，寻求更多路径……呃，好像确实有点抽象……": {
    "vi": "Thật ra, là nghiên cứu phát triển của đất nước ta sắp đến giới hạn, cần ra biển giao lưu, tìm thêm nhiều con đường…… ờ, đúng là hơi trừu tượng thật……",
    "en": "Basically, our country's research has hit a bottleneck, so we need to sail out and connect, seek more paths… uh, yeah, it is a bit abstract…"
@@ -2752,6 +3044,10 @@
   "再说，要不是我真正喜欢，真正想做的事，我才不会去做呢……": {
    "vi": "Hơn nữa, nếu không phải việc ta thực sự thích, thực sự muốn làm thì ta mới không thèm làm đâu……",
    "en": "Besides, if it weren't something I truly like and truly want to do, I wouldn't even bother…"
+  },
+  "再这样待一会儿吧。": {
+   "vi": "Cứ nằm thêm chút nữa đi.",
+   "en": "Stay like this a while longer."
   },
   "冠以兰卡斯特名号的人……全都该死！": {
    "vi": "Những kẻ mang danh Lancaster…… đều đáng chết!",
@@ -2849,6 +3145,10 @@
    "vi": "Mới quen.",
    "en": "We just met."
   },
+  "刚还说我的信任值没有这么低！": {
+   "vi": "Vừa nãy còn nói điểm tín nhiệm của ta không thấp đến thế!",
+   "en": "You just said my credibility wasn't that low!"
+  },
   "利齿": {
    "vi": "Fang",
    "en": "Fang"
@@ -2876,6 +3176,14 @@
   "别动，你就站在原地。": {
    "vi": "Đừng đi đâu, cứ đứng yên tại chỗ.",
    "en": "Don't move, stay right where you are."
+  },
+  "别吞，这是含片。接下来，你需要及时跟我分享自己的一切感受：听觉、嗅觉、触觉、味觉……我得了解你方方面面的变化。": {
+   "vi": "Đừng nuốt, đây là viên ngậm. Tiếp theo, ngươi cần kịp thời chia sẻ với ta mọi cảm giác của mình: thính giác, khứu giác, xúc giác, vị giác…… ta cần hiểu những thay đổi mọi mặt của ngươi.",
+   "en": "Don't swallow - it's a lozenge. Next, you need to promptly share every sensation with me: hearing, smell, touch, taste…… I need to understand your changes in every aspect."
+  },
+  "别太担心，我也有我的武器。": {
+   "vi": "Đừng lo quá, ta cũng có vũ khí của mình.",
+   "en": "Don't worry too much - I have my own weapons."
   },
   "别客气啊领航者，多吃点。": {
    "vi": "Đừng khách sáo, Người Dẫn Lối, ăn nhiều vào.",
@@ -2948,6 +3256,10 @@
   "别高兴得太早，在考试之前，还得先教会你生活常识才行……领航者，是你来还是我来？": {
    "vi": "Đừng vội mừng, trước kỳ thi, còn phải dạy ngươi kiến thức thường ngày trước đã…… Người Dẫn Lối, ngươi làm hay ta làm?",
    "en": "Don't celebrate too early - before the exam, we still have to teach you basic life skills… Navigator, you or me?"
+  },
+  "到下面去。7……不、5分钟后，我来接你。": {
+   "vi": "Xuống dưới đi. 7…… không, 5 phút sau, ta đến đón ngươi.",
+   "en": "Get down there. 7…… no, 5 minutes, then I'll come for you."
   },
   "到了你就知道了。": {
    "vi": "Đến nơi ngươi sẽ biết.",
@@ -3137,6 +3449,10 @@
    "vi": "Thì ra ta cũng có! Ừm…… thứ quan trọng thế này, làm mất không được đâu!",
    "en": "So I have one too! Hmm… something this important - I can't lose it!"
   },
+  "原来是蝎，吓我一跳。": {
+   "vi": "Thì ra là Paracel, làm ta hết hồn.",
+   "en": "So it was Paracel - you scared me."
+  },
   "原来是这样……": {
    "vi": "Ra là vậy……",
    "en": "I see……"
@@ -3225,6 +3541,10 @@
    "vi": "Chỉ là…… ta thật sự quá muốn trở thành người như Người Dẫn Lối……",
    "en": "It's just…… I want so badly to become someone like you……"
   },
+  "只是一个苹果而已。": {
+   "vi": "Chỉ là một quả táo thôi mà.",
+   "en": "It's just an apple."
+  },
   "只是什么？": {
    "vi": "Chỉ là gì?",
    "en": "Just what?"
@@ -3256,6 +3576,10 @@
   "只是没想到，他们会激进到直接来礼堂攻击我们……": {
    "vi": "Chỉ là không ngờ họ lại cấp tiến đến mức trực tiếp tấn công chúng ta ở hội trường……",
    "en": "I just didn't expect them to be radical enough to attack us directly in the hall…"
+  },
+  "只是这样更高效率，你也不想真的在这收拾到半夜吧。": {
+   "vi": "Chỉ là làm vậy hiệu quả hơn, ngươi cũng đâu muốn dọn đến nửa đêm thật.",
+   "en": "It's just more efficient this way - you don't really want to clean till midnight either."
   },
   "只是，你本身就已经很好了，不需要变成任何人。": {
    "vi": "Chỉ là, bản thân ngươi đã rất tốt rồi, không cần trở thành bất kỳ ai.",
@@ -3345,6 +3669,10 @@
    "vi": "Được, hôm nay nhất định không thua cậu nữa.",
    "en": "Fine. Today I'm definitely not losing to you again."
   },
+  "可以，我需要做些什么准备？": {
+   "vi": "Được, ta cần chuẩn bị gì?",
+   "en": "Okay - what do I need to prepare?"
+  },
   "可在那之前，他就已经派人来采集你的基因样本了。": {
    "vi": "Nhưng trước đó, ông ấy đã cử người đến lấy mẫu gen của ngươi rồi.",
    "en": "But before that, he had already sent someone to collect your genetic sample."
@@ -3393,6 +3721,10 @@
    "vi": "Nhưng dự báo thời tiết nói ba ngày nữa có thể trời sẽ tạnh.",
    "en": "But the forecast says it may clear up in three days."
   },
+  "可是，确实感觉有点热……": {
+   "vi": "Nhưng, đúng là hơi nóng thật……",
+   "en": "But it really does feel hot……"
+  },
   "可是，这样还远远不够……": {
    "vi": "Nhưng, như vậy còn xa mới đủ……",
    "en": "But that's still far from enough……"
@@ -3420,6 +3752,10 @@
   "吃过了，你呢？": {
    "vi": "Ăn rồi, còn cậu?",
    "en": "I have. What about you?"
+  },
+  "吃进去。": {
+   "vi": "Nuốt đi.",
+   "en": "Take it."
   },
   "吃饭吃得开心最重要，多吃一份甜品不会让我开心，但是帮助有需要的人会。": {
    "vi": "Ăn ngon vui vẻ mới là quan trọng nhất. Ăn thêm một phần tráng miệng không khiến ta vui, nhưng giúp người cần giúp thì có.",
@@ -3629,6 +3965,10 @@
    "vi": "Hừ, mấy thứ đồng phục ấy, Tập đoàn Công nghệ Zero-Alignment có đăng ký bản quyền đâu, muốn làm giả thì dễ ợt.",
    "en": "Heh - as for uniforms, Zero-Alignment Technologies never patented them. Anyone can counterfeit them easily."
   },
+  "呵，现在才问已经迟了。": {
+   "vi": "Hừ, giờ mới hỏi thì muộn rồi.",
+   "en": "Heh - too late to ask now."
+  },
   "呵，虽然你们带了帮手，不过就这点人，未免也太瞧不起西西弗斯号了！": {
    "vi": "Hừ, tuy các ngươi có mang theo viện trợ, nhưng chỉ chút người này, xem thường tàu Sisyphus quá rồi!",
    "en": "Heh - you brought help, but with this few, you're really underestimating the Sisyphus!"
@@ -3652,6 +3992,10 @@
   "呸呸，是西维林少爷~": {
    "vi": "Phỉ phỉ, là thiếu gia Severin~",
    "en": "Pah, I mean young master Severin~"
+  },
+  "呸呸，那是对濒死的人的说法，你这不是生龙活虎的。": {
+   "vi": "Phỉ phỉ, đó là nói về người sắp chết, ngươi đây sống nhăn răng mà.",
+   "en": "Pah, pah - that's for the dying. You're perfectly alive."
   },
   "呸！真比「胡子酒馆」隔了夜的泔水还叫人恶心！": {
    "vi": "Phỉ! Đúng là còn ghê tởm hơn cả nước cốt cơm thừa qua đêm ở「Quán Rượu Râu」!",
@@ -3716,6 +4060,10 @@
   "咦，什么？": {
    "vi": "Ơ, cái gì cơ?",
    "en": "Huh, what?"
+  },
+  "咦？不是在做新药的测试吗？": {
+   "vi": "Ơ? Không phải đang thử thuốc mới sao?",
+   "en": "Eh? Weren't we testing the new drug?"
   },
   "咦？我还以为会被你狠狠追责。": {
    "vi": "Ơ? Ta còn tưởng sẽ bị ngươi truy cứu thật nặng.",
@@ -3905,6 +4253,10 @@
    "vi": "Ha, không ngờ nhanh vậy đã phải làm việc rồi.",
    "en": "Ha, didn't expect work to start this soon."
   },
+  "哈？你是看不起我吗！": {
+   "vi": "Hả? Ngươi xem thường ta à!",
+   "en": "Huh? Are you looking down on me!"
+  },
   "哈？哪里聪明了？夸得也太过了吧……": {
    "vi": "Hả? Giỏi chỗ nào? Khen quá lố rồi đấy……",
    "en": "Huh? How is that smart? That's way too much praise…"
@@ -3989,6 +4341,10 @@
    "vi": "Anh!!",
    "en": "Brother!!"
   },
+  "哦~原来你是想借机翘班。": {
+   "vi": "Ồ~ thì ra ngươi muốn nhân cơ hội trốn việc.",
+   "en": "Oh~ so you're using this chance to skip work."
+  },
   "哦~！不愧是西西弗斯号，平稳得和在陆地上没什么区别嘛！": {
    "vi": "Ồ~! Không hổ là tàu Sisyphus, êm ái chẳng khác gì trên đất liền!",
    "en": "Ooh~! As expected of the Sisyphus - it's as steady as being on land!"
@@ -4012,6 +4368,10 @@
   "哦，对了，我突然想起来，找你们还有另外一件事……": {
    "vi": "À, đúng rồi, ta chợt nhớ ra, tìm các ngươi còn một việc khác……",
    "en": "Oh, right - it just occurred to me, I called you here for one more thing…"
+  },
+  "哦，新药已经做好了？": {
+   "vi": "Ồ, thuốc mới làm xong rồi?",
+   "en": "Oh, the new drug is ready?"
   },
   "哦，看来不是。": {
    "vi": "Ồ, xem ra không phải.",
@@ -4165,6 +4525,14 @@
    "vi": "Ư…… kéo rèm…… lại……",
    "en": "Mm… close the curtains…"
   },
+  "唔……是领航者在外面吗？我不太方便起来，你直接进来吧。": {
+   "vi": "Ư…… là Người Dẫn Lối ở ngoài à? Ta không tiện đứng dậy, ngươi vào luôn đi.",
+   "en": "Hm…… is that the Navigator outside? It's inconvenient for me to get up - just come in."
+  },
+  "唔……有吧。": {
+   "vi": "Ư…… Có chứ.",
+   "en": "Hmm…… I suppose."
+  },
   "唔……疼……": {
    "vi": "Ư…… đau……",
    "en": "Mm… it hurts…"
@@ -4224,6 +4592,10 @@
   "唔，可以把手伸出来吗？就像这样！": {
    "vi": "Ư, có thể đưa tay ra không? Như thế này này!",
    "en": "Hm, could you hold out your hand? Like this!"
+  },
+  "唔，好像没有。": {
+   "vi": "Ư, hình như không có.",
+   "en": "Hmm, I don't think so."
   },
   "唔，好复杂，听不懂……": {
    "vi": "Ư, phức tạp quá, nghe không hiểu……",
@@ -4597,6 +4969,10 @@
    "vi": "Ừm.",
    "en": "Mm."
   },
+  "嗯。{Player}也帮了我大忙。": {
+   "vi": "Ừm. {Player} cũng giúp ta rất nhiều.",
+   "en": "Mm. {Player} helped me a great deal too."
+  },
   "嗯。从三个月前开始，每周都会有一具无名尸倒在偏僻的巷口，死者的面部和身体特征都被人为毁坏，无法辨识身份……": {
    "vi": "Ừm. Từ ba tháng trước, mỗi tuần đều có một xác không tên nằm ở ngõ hẻm vắng vẻ, đặc điểm khuôn mặt và cơ thể người chết đều bị hủy hoại nhân tạo, không thể nhận dạng……",
    "en": "Yes. Since three months ago, every week an unidentified body is found in a remote alley - the faces and body features deliberately destroyed, making identification impossible…"
@@ -4612,6 +4988,10 @@
   "嗯。诺瓦帝国民众对齐零科技特别信任，所以不仅是领航者的考核，之后西西弗斯号的工作，也会在一定程度上受齐零科技监督指引。": {
    "vi": "Ừm. Người dân Đế quốc Nova đặc biệt tin tưởng Tập đoàn Công nghệ Zero-Alignment, nên không chỉ khảo hạch Người Dẫn Lối, mà công việc của tàu Sisyphus sau này cũng sẽ phần nào chịu sự giám sát và chỉ dẫn của họ.",
    "en": "Yeah. The people of the Nova Empire trust Zero-Alignment Technologies deeply, so not only the Navigator's assessment, but the Sisyphus's future work will also be supervised and guided by them to some extent."
+  },
+  "嗯。身体和心情都暖和蓬松起来，不再忧愁……只要看着你，我就会有那样的感觉。": {
+   "vi": "Ừm. Cơ thể và tâm trạng đều ấm áp phồng lên, không còn buồn phiền…… Chỉ cần nhìn ngươi, ta đã có cảm giác đó.",
+   "en": "Mm. Body and mood both feel warm and buoyant, no longer troubled…… Just looking at you gives me that feeling."
   },
   "嗯。那之后还能再找您练习吗？": {
    "vi": "Ừm. Vậy sau này ta còn có thể tìm ngài luyện tập không?",
@@ -4665,9 +5045,17 @@
    "vi": "Ừm, cũng chỉ có thể vậy.",
    "en": "Yeah, that's all we can do."
   },
+  "嗯，也是想，多贪图一点领航者的照顾。": {
+   "vi": "Ừm, cũng muốn tranh thủ được Người Dẫn Lối chăm sóc thêm chút.",
+   "en": "Mm, and I also want to enjoy a little more of the Navigator's care."
+  },
   "嗯，但你能快点吗？": {
    "vi": "Ừ, nhưng cậu nhanh lên được không?",
    "en": "Okay, but can you hurry?"
+  },
+  "嗯，先是蜂蜜的甜味……然后是柑橘？不对，是柚子的酸味……中间居然还有流心夹心，软软弹弹的，还挺好吃的。": {
+   "vi": "Ừm, trước tiên là vị ngọt của mật ong…… rồi là cam? Không đúng, là vị chua của bưởi…… ở giữa lại có nhân lỏng, mềm mại đàn hồi, cũng khá ngon đấy.",
+   "en": "Mm, first the sweetness of honey…… then orange? No, the sourness of pomelo…… and there's a liquid filling in the middle, soft and bouncy - actually quite tasty."
   },
   "嗯，到图书室来就好， 谢谢你，领航者。": {
    "vi": "Ừm, cứ mang đến phòng đọc là được, cảm ơn cậu, Người Dẫn Lối.",
@@ -4765,6 +5153,10 @@
    "vi": "Ừm, cảm ơn người Dẫn Lối.",
    "en": "Mm, thank you, Navigator."
   },
+  "嗯，起码还得休息个把月。刚才只是因为担心领航者会受伤，才回光返照的。": {
+   "vi": "Ừm, ít nhất còn phải nghỉ thêm cả tháng nữa. Vừa nãy chỉ vì lo Người Dẫn Lối bị thương nên mới hồi quang phản chiếu thôi.",
+   "en": "Yes - at least another month of rest. Just now I only snapped back to alertness because I worried you'd get hurt."
+  },
   "嗯，这倒也是……我下次会注意的！": {
    "vi": "Ừm, cũng đúng…… lần sau ta sẽ chú ý!",
    "en": "Mm, that's true…… I'll be careful next time!"
@@ -4784,6 +5176,10 @@
   "嗯，那我就在床上好好等你了。": {
    "vi": "Ừm, vậy tôi sẽ nằm trên giường ngoan ngoãn đợi cậu.",
    "en": "Mm, then I'll wait for you in bed like a good boy."
+  },
+  "嗯，那记得明天下午8点，「X会所」见。": {
+   "vi": "Ừm, vậy nhớ 8 giờ tối mai, gặp ở「X hội quán」.",
+   "en": "Mm. Then remember: 8 tomorrow evening, at the \"X Club\"."
   },
   "嗯，领航者也一起吧！": {
    "vi": "Ừm, Người Dẫn Lối đi cùng nhé!",
@@ -4836,6 +5232,10 @@
   "嘟——嘟——": {
    "vi": "Tu—— tu——",
    "en": "Beep— beep—"
+  },
+  "嘶……": {
+   "vi": "Suýt……",
+   "en": "Hiss……"
   },
   "嘶……奥普雷！？奥普雷你到哪去了？还好吗？": {
    "vi": "Á…… Opray?! Opray ngươi đi đâu rồi? Không sao chứ?",
@@ -4961,9 +5361,17 @@
    "vi": "Vì chúng ta mong nhân loại có thể giao cái chết cho thời gian, dù là tự chuốc lấy diệt vong…… Sinh tử của chúng ta, không nên phụ thuộc vào thứ tồn tại dùng sức mạnh áp đảo bắt nạt toàn nhân loại.",
    "en": "Because we want humanity to leave death to time - even self-destruction… Our lives and deaths shouldn't depend on a being that bullies all humanity with overwhelming power."
   },
+  "因为我惊人的忍耐力？": {
+   "vi": "Nhờ sức chịu đựng kinh người của ta?",
+   "en": "Because of my amazing tolerance?"
+  },
   "因为我是这场大会的主讲人。": {
    "vi": "Vì tôi là diễn giả chính của hội nghị này.",
    "en": "Because I'm the keynote speaker."
+  },
+  "因为我身上有赤晶探测器，现在探测器上显示数据异常——无限接近天然赤晶，但并不符合使用标准。": {
+   "vi": "Vì trên người ta có máy dò Tinh Thể Đỏ, bây giờ dữ liệu trên máy bất thường—— vô cùng gần với Tinh Thể Đỏ tự nhiên, nhưng không đạt tiêu chuẩn sử dụng.",
+   "en": "Because I carry a Scarlet Crystal detector, and its readings are abnormal now - infinitely close to natural Scarlet Crystal, but not up to usable standard."
   },
   "因为无法精准预估每次靠岸的时间，齐零科技为西西弗斯号研制了特殊生态舱，可以定期培育出各类蔬菜、肉类、主食甚至饮品。": {
    "vi": "Vì không thể dự đoán chính xác thời gian mỗi lần cập bến, Tập đoàn Công nghệ Zero-Alignment đã phát triển cho tàu Sisyphus khoang sinh thái đặc biệt, có thể định kỳ nuôi trồng rau củ, thịt, lương thực chính thậm chí đồ uống.",
@@ -5021,6 +5429,10 @@
    "vi": "Khoai tây nghiền.",
    "en": "Mashed potatoes."
   },
+  "在他平静的仿佛从未泛起波澜的眼眸中，竟有一刹，似是燃起了名为「醋意」的火花——": {
+   "vi": "Trong đôi mắt bình lặng như chưa từng gợn sóng ấy, lại có một thoáng, như bùng lên tia lửa mang tên「ghen tuông」——",
+   "en": "In those eyes, calm as if never stirred, for a moment something like a spark named \"jealousy\" seemed to ignite——"
+  },
   "在休假前的晚上，我终于处理好了全部的工作，伴着夜色匆匆赶去一家我期待已久的特色餐厅。": {
    "vi": "Đêm trước kỳ nghỉ, cuối cùng ta đã xử lý xong toàn bộ công việc, trong ánh đêm vội vã đến một nhà hàng đặc sắc ta mong đợi bấy lâu.",
    "en": "The night before my vacation, I finally finished all my work and hurried through the night to a specialty restaurant I'd long looked forward to."
@@ -5036,6 +5448,10 @@
   "在千年前的旧世纪，曾经爆发过一场「赤潮天灾」，各类自然灾难频发，尤以海啸最为严重，大陆纷纷被海水吞没、分割成一座座孤岛。": {
    "vi": "Vào thế kỷ cũ cách đây ngàn năm, đã từng bùng phát một trận「Thảm họa Thủy Triều Đỏ」, đủ loại thiên tai xảy ra liên miên, nghiêm trọng nhất là sóng thần, đại lục lần lượt bị nước biển nhấn chìm, chia cắt thành từng hòn đảo cô lập.",
    "en": "A thousand years ago, in the old century, a \"Scarlet Tide Disaster\" broke out - all kinds of natural catastrophes struck frequently, worst of all tsunamis. The continents were swallowed by the sea, split into isolated islands."
+  },
+  "在外面，他们不敢动手。但进了这里，就没有任何规则能约束他们了。": {
+   "vi": "Bên ngoài, chúng không dám ra tay. Nhưng vào đây rồi, chẳng quy tắc nào ràng buộc được chúng.",
+   "en": "Outside, they wouldn't dare act. But once in here, no rules restrain them."
   },
   "在它伤好之前，就先住在我房间里吧。": {
    "vi": "Trước khi nó khỏi thương, cứ ở trong phòng của ta.",
@@ -5092,6 +5508,10 @@
   "在维多利亚，没有人的权势能大过兰卡斯特家，所以……": {
    "vi": "Ở Victoria, không ai có thế lực lớn hơn nhà Lancaster, nên……",
    "en": "In Victoria, no one is more powerful than the Lancasters, so…"
+  },
+  "在荒弃的楼宇内，一切动静都变得清晰可闻。一群饥渴的豺狼窃窃私语，等着他们的「猎物」，却不知道要被咬断喉咙的，是他们自己——": {
+   "vi": "Trong toà nhà hoang, mọi động tĩnh đều trở nên rõ ràng. Một bầy chó rừng đói khát xì xào, chờ「con mồi」của chúng, mà không biết kẻ sắp bị cắn đứt cổ lại chính là chúng——",
+   "en": "In the abandoned building, every sound became clear. A pack of hungry jackals whispered, waiting for their \"prey\", not knowing whose throats would be torn out - their own——"
   },
   "在获得了调查原始森林的许可之后，我在入口处等待着指派给我的向导。凉爽的微风自林中拂面而来，深处的黑暗仿佛要把人吞噬一般。": {
    "vi": "Sau khi nhận được giấy phép khảo sát khu rừng nguyên sinh, ta chờ người hướng dẫn được cử cho mình ở lối vào. Làn gió mát từ trong rừng thổi tới, bóng tối nơi sâu thẳm như muốn nuốt chửng người ta.",
@@ -5208,6 +5628,10 @@
   "太、太不好意思了！这不还是夸奖吗？": {
    "vi": "Ngượng, ngượng quá đi! Đây chẳng phải vẫn là khen sao?",
    "en": "Th-that's so embarrassing! Isn't this still praise?"
+  },
+  "太冒险了。「贪」也能让他们成为无所畏惧的野兽。": {
+   "vi": "Quá mạo hiểm.「Tham」cũng có thể khiến chúng thành dã thú không biết sợ.",
+   "en": "Too risky. Greed can also turn them into fearless beasts."
   },
   "太好了……药效怎么样？": {
    "vi": "Tốt quá rồi…… thuốc có hiệu quả không?",
@@ -5361,6 +5785,10 @@
    "vi": "Được rồi Ricochet, Phòng An ninh gọi ngươi đến để giải quyết vấn đề, chứ không phải để khuếch đại tiếng ồn đâu.",
    "en": "That's enough, Ricochet. Security called you here to solve the problem, not to make more noise."
   },
+  "好了，你先别乱动了。嘶！": {
+   "vi": "Được rồi, ngươi đừng cử động nữa. Suýt!",
+   "en": "Okay, stop moving around. Hiss!"
+  },
   "好了，别在这傻站着了，该回中控室……": {
    "vi": "Được rồi, đừng đứng ngốc ở đây nữa, phải về phòng điều khiển trung tâm……",
    "en": "All right, stop standing around - back to the central control room…"
@@ -5413,6 +5841,10 @@
    "vi": "Được rồi, không phải Tai Họa là được. Đúng rồi, nhắc đến Kẻ Dị Biệt……",
    "en": "All right, as long as he's not a Calamity. Right - speaking of Outliers…"
   },
+  "好吧，就当做是伤员福利……我想想兔子得怎么切……": {
+   "vi": "Được rồi, coi như phúc lợi cho người bị thương…… để ta nghĩ xem cắt thỏ thế nào……",
+   "en": "Fine, consider it a wounded man's perk… let me think how to carve a rabbit……"
+  },
   "好吧，至少能保障领航者的人身安全，我也就放心了。": {
    "vi": "Được rồi, ít nhất có thể bảo đảm an toàn thân thể cho Người Dẫn Lối, ta cũng yên tâm.",
    "en": "Fine - at least the Navigator's safety is guaranteed. That's a relief."
@@ -5440,6 +5872,14 @@
   "好哲学……但我多少也能理解你的想法，不过劳逸结合也很重要！": {
    "vi": "Triết lý thật…… nhưng ta cũng hiểu phần nào suy nghĩ của ngươi, tuy vậy cân bằng làm việc và nghỉ ngơi cũng quan trọng lắm!",
    "en": "So philosophical…… but I can understand your thinking somewhat. Still, balancing work and rest is important too!"
+  },
+  "好啦。再说这种沉重的话，苹果都要变得不好吃了。": {
+   "vi": "Được rồi. Nói nữa mấy lời nặng nề này, táo sẽ hết ngon mất.",
+   "en": "Enough. Say more such heavy things and the apple will lose its taste."
+  },
+  "好啦，不说。要跟你拉勾才放心吗？": {
+   "vi": "Được rồi, không nói. Có cần móc tay thề không?",
+   "en": "Okay, I won't. Do you need a pinky swear?"
   },
   "好啦，别说这么无情的话。手给我，我拉你一把。": {
    "vi": "Được rồi, đừng nói vô tình vậy. Đưa tay đây, ta kéo ngươi một cái.",
@@ -5793,6 +6233,10 @@
    "vi": "Đúng rồi, tiện thể đồng bộ một thông tin quan trọng.",
    "en": "Oh right - one important piece of news while we're at it."
   },
+  "对了，领航者一直抱着果篮不重吗？": {
+   "vi": "À đúng rồi, Người Dẫn Lối ôm giỏ trái cây mãi không nặng à?",
+   "en": "Oh right - isn't it heavy carrying that fruit basket all this time?"
+  },
   "对了，领航者接下来有时间吗？我想跟你一起去找救凯瑟琳的方法。": {
    "vi": "Đúng rồi, Người Dẫn Lối tiếp theo có thời gian không? Ta muốn cùng ngươi tìm cách cứu Catherine.",
    "en": "Oh right, do you have time now, Navigator? I'd like to look for a way to save Catherine with you."
@@ -5933,9 +6377,17 @@
    "vi": "Chỉ vì vụ án đều xảy ra ở Khu Bắc, mà đám thượng đẳng sống ở Khu Đông, Nam lại giả vờ không liên quan, tránh xa……",
    "en": "Just because the cases all happen in North District, those upper-class folk living in the East and South Districts pretend it's none of their concern and keep their distance…"
   },
+  "就在几天前，约书亚帮我挡下了暗处射来的子弹，虽然他始终强忍着不曾喊痛，但卧床了这么久，想也知道伤得很重。": {
+   "vi": "Mới vài ngày trước, Joshua đã đỡ viên đạn bắn từ trong bóng tối cho ta, tuy cậu ấy luôn cố chịu không kêu đau, nhưng nằm liệt giường lâu như vậy, nghĩ cũng biết vết thương rất nặng.",
+   "en": "Just a few days ago, Joshua took a bullet from the shadows for me. Though he always endured without crying out, bedridden this long - one can imagine the wound is severe."
+  },
   "就当是报答我们的救命之恩，也该把你的同伙交待出来了吧。我们又不会真把你们怎么样。": {
    "vi": "Coi như báo đáp ơn cứu mạng của chúng ta, cũng nên khai ra đồng bọn của ngươi rồi nhỉ. Chúng ta cũng đâu có thật sự làm gì các ngươi.",
    "en": "Consider it repaying us for saving your life - you should tell us about your accomplice. We won't really harm you."
+  },
+  "就当是陪我当一次共犯，不可以吗？": {
+   "vi": "Coi như làm đồng phạm với ta một lần, không được sao?",
+   "en": "Consider it being my accomplice once - is that not allowed?"
   },
   "就是为了庆祝西西弗斯号船员集结完毕，成功起航，大家聚在一起玩游戏，吃好吃的！": {
    "vi": "Là để mừng việc thuyền viên tàu Sisyphus đã tập hợp đủ, khởi hành thành công, mọi người tụ tập chơi trò chơi, ăn đồ ngon!",
@@ -5968,6 +6420,10 @@
   "就是，我喜欢葡萄的事……不愧是领航者。": {
    "vi": "Là, chuyện ta thích nho…… không hổ là Người Dẫn Lối.",
    "en": "That I like grapes…… as expected of the Navigator."
+  },
+  "就算不是特意给我准备的，也可以先放到那边的桌子上。你离开时再带走就好。": {
+   "vi": "Dù không phải chuyên chuẩn bị cho ta, cứ đặt lên bàn kia trước đi. Lúc rời đi mang theo là được.",
+   "en": "Even if it wasn't prepared for me, just put it on that table for now. Take it when you leave."
   },
   "就算他们两个默契得离谱，但偏偏这时候零落了单，还精准地被利齿找到，未免太过巧合了。": {
    "vi": "Dù hai người họ ăn ý đến khó tin, nhưng đúng lúc này Zero lại tách nhóm, còn bị Fang tìm thấy chính xác, khó tránh khỏi quá trùng hợp.",
@@ -6025,6 +6481,10 @@
    "vi": "Cứ thế đoán mò nửa đoán nửa thử như ngày mua nguyên liệu, cuối cùng chúng ta cũng phục dựng được món trong sách.",
    "en": "And so, half guessing like on the shopping day, we finally recreated the dish from the cookbook."
   },
+  "就这样趴着吗？我知道了……": {
+   "vi": "Nằm thế này á? Ta hiểu rồi……",
+   "en": "Just lying here? I see……"
+  },
   "居然是用写信这么古老的方式来传递消息……还真有蓝海卫队的风格。": {
    "vi": "Lại dùng cách truyền tin cổ xưa là viết thư…… đúng là phong cách của Đội Cận Vệ Biển Xanh.",
    "en": "Sending word by letter - such an ancient method… that's so like the Blue Sea Guard."
@@ -6040,6 +6500,10 @@
   "已就位。": {
    "vi": "Đã vào vị trí.",
    "en": "In position."
+  },
+  "已经80分钟了，需要休息一会吗？": {
+   "vi": "Đã 80 phút rồi, có cần nghỉ một lát không?",
+   "en": "It's been 80 minutes - do you need a break?"
   },
   "已经到了好一会儿，今天真热啊。": {
    "vi": "Tới được một lúc rồi, hôm nay nóng thật.",
@@ -6060,6 +6524,10 @@
   "已进入节能模式，连接电源后恢复普通模式。": {
    "vi": "Đã vào chế độ tiết kiệm điện, kết nối nguồn điện để trở lại chế độ thường.",
    "en": "Entering power-saving mode. Connect to power to return to normal mode."
+  },
+  "希尔。如果你听见了——请再次回到——那个地方——": {
+   "vi": "Hill. Nếu ngươi nghe thấy—— xin hãy trở lại—— nơi đó——",
+   "en": "Hill. If you can hear this - please return - to that place -"
   },
   "帮助零": {
    "vi": "Giúp Zero",
@@ -6357,6 +6825,10 @@
    "vi": "Xin lỗi thiếu gia, ta chỉ biết làm khoai tây nghiền. Trà đen còn là trà pha hôm qua.",
    "en": "I'm sorry, young master - I only know how to make mashed potatoes. And the black tea is from yesterday."
   },
+  "很抱歉领航者，他们和「新序军团」不一样，你的理由，说服不了我。": {
+   "vi": "Xin lỗi Người Dẫn Lối, chúng không giống「Quân đoàn Trật Tự Mới」, lý do của ngươi không thuyết phục được ta.",
+   "en": "Sorry, Navigator - they're not like the \"New Order Legion\"; your reasoning doesn't convince me."
+  },
   "很抱歉领航者，初次见面便是在这样紧急的情况下——": {
    "vi": "Xin lỗi Người Dẫn Lối, lần đầu gặp mặt lại trong tình huống khẩn cấp thế này——",
    "en": "Apologies, Navigator - meeting you first in such an emergency—"
@@ -6533,6 +7005,10 @@
    "vi": "Sao tự nhiên lại muốn tặng ta đồ?",
    "en": "Why did you suddenly think of giving me something?"
   },
+  "怎么能不担心……果篮当然是给你准备的，不然我情商也太低了。": {
+   "vi": "Sao mà không lo được…… Giỏ trái cây đương nhiên là chuẩn bị cho ngươi, không thì EQ của ta thấp quá rồi.",
+   "en": "How could I not worry…… Of course the fruit basket is for you - otherwise my EQ would be far too low."
+  },
   "怎么说的我像小朋友一样。": {
    "vi": "Sao nói như ta là trẻ con ấy.",
    "en": "Why are you talking to me like I'm a child?"
@@ -6593,6 +7069,10 @@
    "vi": "Tóm lại là chỗ tốt mà. Ngươi nghĩ ta sẽ lừa ngươi à.",
    "en": "It's a good place, anyway. Do you think I'd lie to you?"
   },
+  "总之，伤者只需要负责好好养伤，别的交给我。": {
+   "vi": "Tóm lại, người bị thương chỉ cần an tâm dưỡng thương, còn lại cứ giao cho ta.",
+   "en": "In short, the injured just need to rest and recover - leave the rest to me."
+  },
   "总之，你给我老老实实待着，我会叫专业搜救队去接你，千万，千万不能受伤！明白了吗！": {
    "vi": "Tóm lại, ngươi cứ ngoan ngoãn ở yên đó, ta sẽ gọi đội tìm kiếm cứu hộ chuyên nghiệp đến đón ngươi, nhất định, nhất định không được bị thương! Hiểu chưa!",
    "en": "In short, stay put obediently. I'll send a professional search-and-rescue team to pick you up. Whatever you do, do not get hurt! Understand!"
@@ -6608,6 +7088,10 @@
   "总之，即便本少爷从不在乎旁人如何评价，但事到如今，已经不是有损名誉那么简单了。": {
    "vi": "Tóm lại, dù bổn thiếu gia chưa từng để tâm người khác đánh giá thế nào, nhưng đến nước này, đã không còn chỉ là chuyện tổn hại danh dự.",
    "en": "In short - I never cared how others judged me, but at this point it's more than just a damaged reputation."
+  },
+  "总之，我有放松到。": {
+   "vi": "Tóm lại, ta có thư giãn.",
+   "en": "In short, I did relax."
   },
   "总之，有问题的是他们，对吧？": {
    "vi": "Tóm lại, người có vấn đề là họ, đúng không?",
@@ -6660,6 +7144,10 @@
   "情况复杂，超出KPW-3型号计算能力……请领航者立刻到中控室指挥西西弗斯号工作！": {
    "vi": "Tình hình phức tạp, vượt quá năng lực tính toán của dòng KPW-3…… xin Người Dẫn Lối lập tức đến phòng điều khiển trung tâm chỉ huy công việc của tàu Sisyphus!",
    "en": "The situation is complex, beyond the KPW-3 model's computing capacity… Navigator, please come to the central control room at once to command the Sisyphus!"
+  },
+  "情况有变。怎么样，你还愿意奉陪么？": {
+   "vi": "Tình thế thay đổi. Sao, ngươi còn bằng lòng tham gia chứ?",
+   "en": "Circumstances changed. Well - are you still willing?"
   },
   "情况紧急，也就省去剪彩那些不必要的环节了，快上船吧。": {
    "vi": "Tình hình khẩn cấp, nên bỏ qua mấy công đoạn cắt băng khánh thành không cần thiết, mau lên tàu đi.",
@@ -6773,6 +7261,10 @@
    "vi": "Ta khác chứ, Opray nói thẻ của ta đang được làm, sắp có rồi.",
    "en": "I'm different - Opray said my badge is being made and I'll have it soon."
   },
+  "我不会变魔法哦。": {
+   "vi": "Ta không biết phép thuật đâu nhé.",
+   "en": "I don't know any magic."
+  },
   "我不喜欢，风险。": {
    "vi": "Ta không thích, rủi ro.",
    "en": "I don't like risks."
@@ -6796,6 +7288,10 @@
   "我不认识你，你也不告诉我要去哪里，感觉不太好。": {
    "vi": "Ta không quen ngươi, ngươi cũng không nói sẽ đi đâu, cảm giác không ổn lắm.",
    "en": "I don't know you, and you won't say where we're going - that doesn't feel right."
+  },
+  "我不需要知道，我只要记住任务的内容——": {
+   "vi": "Ta không cần biết, ta chỉ cần nhớ nội dung nhiệm vụ——",
+   "en": "I don't need to know. I just need to remember the mission——"
   },
   "我之后会努力接工作，尽量补回损失的……": {
    "vi": "Sau này ta sẽ cố gắng nhận việc, cố bù đắp tổn thất……",
@@ -6881,6 +7377,10 @@
    "vi": "Chúng ta có thể hợp tác.",
    "en": "We can come to an agreement."
   },
+  "我们就这么默默收拾起来，唯有书架深处，不时传来一两句意味不明的声音。断断续续的语句难以拼凑出完整的信息，只能听出对方似乎是在找一个人。": {
+   "vi": "Chúng ta cứ thế lặng lẽ dọn dẹp, chỉ nơi sâu trong kệ sách, thỉnh thoảng vọng ra một hai câu khó hiểu. Những câu đứt quãng khó ghép thành thông tin hoàn chỉnh, chỉ nghe ra đối phương hình như đang tìm một người.",
+   "en": "We cleaned in silence, only from deep in the shelves came occasional unintelligible phrases. The fragments couldn't make complete sense - one could only tell the speaker seemed to be looking for someone."
+  },
   "我们已经做得够多了……再等等……": {
    "vi": "Chúng ta đã làm đủ nhiều rồi…… đợi thêm chút……",
    "en": "We've done enough… wait a little longer…"
@@ -6896,6 +7396,10 @@
   "我们要去的也不是那种位于市中心，谁都能进的地方。": {
    "vi": "Nơi chúng ta đến cũng không phải chỗ ở trung tâm thành phố mà ai cũng vào được.",
    "en": "Where we're going isn't some place downtown that just anyone can walk into."
+  },
+  "我们说好了，只要势头不对就听我的。": {
+   "vi": "Chúng ta đã hứa, hễ tình thế không ổn là nghe ta.",
+   "en": "We agreed: if things go bad, you listen to me."
   },
   "我们还没说什么呢，你就给自己定义成「入侵者」了？这是故意要给齐零科技形象抹黑？还是认定齐零科技会为你的一切行为买单？": {
    "vi": "Chúng ta còn chưa nói gì, ngươi đã tự định nghĩa mình là「kẻ xâm nhập」rồi? Đây là cố ý bôi nhọ hình ảnh Tập đoàn Công nghệ Zero-Alignment? Hay cho rằng Tập đoàn sẽ trả giá cho mọi hành vi của ngươi?",
@@ -6941,6 +7445,10 @@
    "vi": "Ta thì lại không mong vậy.",
    "en": "I don't wish for that."
   },
+  "我倒是希望，你下次再找我的时候能更普通地出现。": {
+   "vi": "Ta thì mong lần sau ngươi tìm ta có thể xuất hiện bình thường hơn.",
+   "en": "I'd rather you appear more normally next time you look for me."
+  },
   "我再次握住零的手，这次以防万一，干脆连手臂也贴到一起，不过……": {
    "vi": "Ta lại nắm tay Zero, lần này để phòng bất trắc, dứt khoát áp cả cánh tay vào nhau, nhưng……",
    "en": "I took Zero's hand again, and this time just to be safe pressed our arms together too, however…"
@@ -6948,6 +7456,10 @@
   "我准备要来给啾咪送饭，想着如果你还没吃的话，我们就能一起了。": {
    "vi": "Tôi định mang đồ ăn cho Jiumi, nghĩ là nếu cậu chưa ăn thì chúng ta có thể ăn cùng nhau.",
    "en": "I'm about to bring Jiumi its food, and I thought if you haven't eaten yet, we could eat together."
+  },
+  "我凑到他的耳边，全盘托出了自己的计划——": {
+   "vi": "Ta ghé sát tai cậu ấy, nói hết kế hoạch của mình——",
+   "en": "I leaned close to his ear and laid out my whole plan——"
   },
   "我原本可是要去「蓝海卫队」做一番大事业的，呃，我可没说做你的「通讯官」不好啊！": {
    "vi": "Vốn dĩ ta định vào「Đội Cận Vệ Biển Xanh」làm nên sự nghiệp lớn cơ, ờ, ta đâu có nói làm「Sĩ quan Liên lạc」của ngươi là không tốt đâu nhé!",
@@ -6980,6 +7492,10 @@
   "我只是……": {
    "vi": "Ta chỉ là……",
    "en": "I just…"
+  },
+  "我只是在想，苹果会从什么时候变成兔子。": {
+   "vi": "Ta chỉ đang nghĩ, bao giờ quả táo sẽ biến thành con thỏ.",
+   "en": "I was just wondering when the apple would turn into a rabbit."
   },
   "我只是有点醉了又不是瞎了……不对！我才没醉，真的没有哦！刚刚只是说错了！": {
    "vi": "Ta chỉ hơi say thôi chứ có mù đâu…… không đúng! Ta không say, thật sự không say đâu! Vừa nãy chỉ nói nhầm thôi!",
@@ -7097,6 +7613,10 @@
    "vi": "Ta đã lấy hết tiền tiết kiệm ra giúp ngươi chuẩn bị khảo hạch rồi…… ta không muốn lang thang ngoài đường như vậy đâu.",
    "en": "I've already spent all my savings helping you prepare for the assessment… I don't want to end up homeless because of this."
   },
+  "我并非在质疑利齿的实力，只是知道上面的人都是亡命徒。虽然我没有像他一样的速度和枪法，但至少，我还有别的方法，阻止他独自面对险境——": {
+   "vi": "Ta không nghi ngờ thực lực của Fang, chỉ là biết người bên trên đều là dân liều mạng. Tuy ta không có tốc độ và tay súng như cậu ấy, nhưng ít nhất, ta còn cách khác để ngăn cậu ấy một mình đối mặt hiểm cảnh——",
+   "en": "I don't doubt Fang's strength - I just know those up there are desperadoes. Though I lack his speed and marksmanship, at least I have another way to stop him facing danger alone——"
+  },
   "我当初，怎么就没报考西西弗斯号呢？": {
    "vi": "Hồi đó, sao ta lại không đăng ký thi vào tàu Sisyphus nhỉ?",
    "en": "Why didn't I apply to the Sisyphus back then?"
@@ -7137,9 +7657,17 @@
    "vi": "Ta vừa mở miệng, cậu nhóc đó đã sốt ruột cắt lời, đồng vàng cũng chớp mắt đã vào tay hắn.",
    "en": "I'd barely spoken when the kid cut in eagerly, and the gold coin was in his hand in a flash."
   },
+  "我才是没想到，说自己没恢复的人身手竟如此敏捷……": {
+   "vi": "Ta mới là người không ngờ, kẻ nói mình chưa hồi phục lại thân thủ nhanh nhẹn thế……",
+   "en": "I'm the one who didn't expect that someone claiming not to have recovered moves so nimbly……"
+  },
   "我才没哭！你这个笨蛋！都说了让你走，为什么不听我的！": {
    "vi": "Ta có khóc đâu! Đồ ngốc này! Đã bảo ngươi đi, sao không nghe lời ta!",
    "en": "I'm not crying! You idiot! I told you to leave - why didn't you listen to me!"
+  },
+  "我才没有偷藏那种东西。": {
+   "vi": "Ta không hề giấu thứ đó.",
+   "en": "I don't hoard such things."
   },
   "我找了你很久。我以为你会在西西弗斯号的，新任领航者那里。": {
    "vi": "Ta đã tìm ngươi rất lâu. Ta tưởng ngươi sẽ ở chỗ Người Dẫn Lối mới trên tàu Sisyphus.",
@@ -7209,6 +7737,10 @@
    "vi": "Tôi có vài chuyện muốn nhờ ngài giúp……",
    "en": "There's something I'd like to ask your help with……"
   },
+  "我有休息。": {
+   "vi": "Ta có nghỉ.",
+   "en": "I have rested."
+  },
   "我有很好的预感，今天一定能跟领航者成功复刻出这一页的菜式！": {
    "vi": "Ta có linh cảm rất tốt, hôm nay nhất định cùng Người Dẫn Lối làm lại thành công món ăn trang này!",
    "en": "I have a good feeling - today we'll definitely recreate this page's dish together, Navigator!"
@@ -7240,6 +7772,10 @@
   "我没有太多时间。过来。": {
    "vi": "Ta không có nhiều thời gian. Lại đây.",
    "en": "I don't have much time. Come."
+  },
+  "我洗好了苹果坐到床边开始削，约书亚却像是第一次看人削苹果一般，全程直直地盯着看。": {
+   "vi": "Ta rửa táo xong ngồi xuống mép giường bắt đầu gọt, nhưng Joshua cứ như lần đầu thấy người gọt táo, nhìn chằm chằm suốt.",
+   "en": "After washing the apple I sat by the bed and started peeling, but Joshua watched fixedly the whole time, as if seeing someone peel an apple for the first time."
   },
   "我现在想想都还有气……": {
    "vi": "Bây giờ nghĩ lại ta vẫn còn tức……",
@@ -7312,6 +7848,10 @@
   "我警告你，你不要过来啊！这不是吃的东西！": {
    "vi": "Ta cảnh cáo ngươi, đừng lại đây! Đây không phải đồ ăn!",
    "en": "I'm warning you - stay back! This isn't food!"
+  },
+  "我认真端详起他的脸来。黑眼圈好像比先前更重了……": {
+   "vi": "Ta nghiêm túc nhìn kỹ mặt ông ấy. Quầng mắt hình như còn đậm hơn trước……",
+   "en": "I studied his face. The dark circles seemed even heavier than before……"
   },
   "我记得，就在衣架旁边的柜子里，最上面一层。": {
    "vi": "Tôi nhớ là ở trong tủ cạnh giá treo đồ, ngăn trên cùng.",
@@ -7397,6 +7937,10 @@
    "vi": "Vậy…… Paracel có phải đã sớm nhận ra ta mất trí nhớ rồi không?",
    "en": "So… had Paracel already figured out I lost my memory?"
   },
+  "所以你就特意敞着门等我？下次别这样了，怪危险的。": {
+   "vi": "Nên ngươi đặc biệt mở cửa đợi ta? Lần sau đừng vậy, nguy hiểm lắm.",
+   "en": "So you left the door open just to wait for me? Don't do that next time - it's dangerous."
+  },
   "所以你才这样急着送我礼物啊……谢谢，我感受到了。": {
    "vi": "Vậy nên ngươi mới sốt ruột tặng quà cho ta thế…… Cảm ơn, ta cảm nhận được rồi.",
    "en": "So that's why you were so eager to give me a gift… Thank you, I felt it."
@@ -7420,6 +7964,10 @@
   "所以在我看来，那套说辞只是为了收买人心，让我们毫无保留地将所有情报交给他而已。不过……": {
    "vi": "Nên theo ta thấy, lời lẽ đó chỉ để mua chuộc lòng người, khiến chúng ta không giữ lại gì mà giao hết thông tin cho ông ấy thôi. Nhưng……",
    "en": "So to me, that speech was just to win hearts, so we'd hand over all our intelligence without reserve. However…"
+  },
+  "所以在我睡着之前，你所说的休息，也是指看我的脸？": {
+   "vi": "Vậy trước khi ta ngủ, cái ngươi gọi là nghỉ, cũng là nhìn mặt ta?",
+   "en": "So before I fell asleep, your \"rest\" was also looking at my face?"
   },
   "所以弹痕才说，他们带走的本就是不属于西西弗斯号的东西……可他们怎么会知道零的存在，还要大费周章地来采集样本……": {
    "vi": "Vậy nên Ricochet mới nói, thứ họ mang đi vốn không thuộc về tàu Sisyphus…… nhưng sao họ biết Zero tồn tại, còn vất vả đến lấy mẫu……",
@@ -7469,6 +8017,14 @@
    "vi": "Vậy rốt cuộc, ngươi đến làm gì?",
    "en": "So what exactly are you here for?"
   },
+  "所以，你的「武器」和作战计划是什么？我来配合。": {
+   "vi": "Vậy, 「vũ khí」và kế hoạch tác chiến của ngươi là gì? Ta phối hợp.",
+   "en": "So what's your \"weapon\" and battle plan? I'll cooperate."
+  },
+  "所以，你经常和其他人也这样，凭靠信任合作……": {
+   "vi": "Vậy là, ngươi thường cùng người khác cũng hợp tác dựa trên tin tưởng như vậy……",
+   "en": "So you often cooperate with others on trust like this too……"
+  },
   "所以，就是你们两个小毛贼把我吵醒的？": {
    "vi": "Vậy, chính hai tên trộm nhỏ các ngươi đánh thức ta?",
    "en": "So it's you two little thieves who woke me up?"
@@ -7512,6 +8068,10 @@
   "所有人，立即撤离！！！": {
    "vi": "Mọi người, lập tức sơ tán!!!",
    "en": "Everyone, evacuate immediately!!!"
+  },
+  "手上打滑落下的水果刀稳稳地被约书亚接住，再若无其事地放到了床头柜上。不等我反应过来，手上还没削好的苹果也被他拿走咬了一口。": {
+   "vi": "Con dao gọt trái cây tuột khỏi tay ta được Joshua đỡ gọn, rồi như không có chuyện gì đặt lên tủ đầu giường. Chưa kịp để ta phản ứng, quả táo chưa gọt xong cũng bị cậu ấy lấy đi cắn một miếng.",
+   "en": "The paring knife that slipped from my hand was caught neatly by Joshua, who set it on the nightstand as if nothing happened. Before I could react, he'd taken the half-peeled apple and bitten into it."
   },
   "手帕……？": {
    "vi": "Khăn tay……?",
@@ -7597,6 +8157,10 @@
    "vi": "Xin lỗi! Vậy phiền cậu đợi tôi thêm chút nữa……",
    "en": "Sorry! Then I'll have to ask you to wait a bit longer……"
   },
+  "抱歉，原本是来帮忙的，没想到睡了这么久，都到傍晚了……": {
+   "vi": "Xin lỗi, vốn đến để giúp, không ngờ lại ngủ lâu vậy, đã đến chiều tối rồi……",
+   "en": "Sorry - I came to help, but slept so long it's evening already……"
+  },
   "抱歉，在这时打断你们的对话。": {
    "vi": "Xin lỗi vì đã ngắt lời các ngươi lúc này.",
    "en": "Sorry to interrupt your conversation."
@@ -7608,6 +8172,10 @@
   "抱歉，要让你们失望了。": {
    "vi": "Xin lỗi, phải để các ngươi thất vọng rồi.",
    "en": "Sorry to disappoint you."
+  },
+  "抱歉，让你感到不舒服了吗？": {
+   "vi": "Xin lỗi, khiến ngươi thấy khó chịu à?",
+   "en": "Sorry - did it make you uncomfortable?"
   },
   "抱歉，该人员暂未开启外部连线权限，无法为您进行该服务。": {
    "vi": "Xin lỗi, nhân viên này hiện chưa mở quyền kết nối bên ngoài, không thể thực hiện dịch vụ này.",
@@ -7652,6 +8220,10 @@
   "拿这种事开玩笑么，看来我在你这里的信用分不高。": {
    "vi": "Đem chuyện này ra đùa sao, xem ra tín nhiệm của ta với ngươi không cao lắm.",
    "en": "Would I joke about something like that? Apparently my credibility with you isn't very high."
+  },
+  "按你这么说，逃出去并不比在这安全。起码，这里有你在。": {
+   "vi": "Ngươi nói vậy, thì trốn ra ngoài chưa chắc an toàn hơn ở đây. Ít nhất, ở đây có ngươi.",
+   "en": "If you put it that way, escaping might not be safer than staying. At least you're here."
   },
   "按我们之前猜的，就是先把这个看着像肉一样的东西拿去焯水。": {
    "vi": "Theo như chúng ta đoán trước, là cho cái trông như thịt này vào chần nước trước.",
@@ -7733,6 +8305,10 @@
    "vi": "Thay đổi, quyết định trước đó của ta.",
    "en": "Changing my earlier decision."
   },
+  "放回架子上就交给我吧，你先把底下这些分门别类？": {
+   "vi": "Đặt lại lên kệ giao cho ta, ngươi phân loại đống dưới này trước đi?",
+   "en": "Putting them back on the shelf is mine - you sort the pile below first?"
+  },
   "放开。": {
    "vi": "Buông ra.",
    "en": "Let go."
@@ -7789,6 +8365,10 @@
    "vi": "Yên tâm, có tôi ở đây, không cần lo lắng thừa thãi.",
    "en": "Relax. With me there, there's no need for unnecessary worry."
   },
+  "放心，没人会在意我。我还有任务。": {
+   "vi": "Yên tâm, chẳng ai để ý ta. Ta còn nhiệm vụ.",
+   "en": "Don't worry - no one cares about me. I have a mission."
+  },
   "放心，约书亚那小子虽然够倒霉，但命大着呢，每次都是虚惊一场，你怂什么？": {
    "vi": "Yên tâm, thằng nhóc Joshua tuy đen đủi, nhưng mạng lớn lắm, lần nào cũng chỉ hơi hoảng thôi, ngươi sợ gì?",
    "en": "Relax - that Joshua kid is unlucky, but he's tough. Every time it's a false alarm. What are you scared of?"
@@ -7825,6 +8405,10 @@
    "vi": "Tàn dư Quân đoàn Trật Tự Mới đã bị bắt toàn bộ, tàu Sisyphus có thể trở lại tuyến hành trình bình thường, tiếp tục thực hiện sứ mệnh của mình.",
    "en": "All remnants of the New Order Legion have been captured. The Sisyphus can return to its normal route and continue its mission."
   },
+  "新药的测试。这次是真的，别迟到了。": {
+   "vi": "Thử thuốc mới. Lần này là thật, đừng muộn.",
+   "en": "The new drug test. This time it's real - don't be late."
+  },
   "旁白": {
    "vi": "Người kể chuyện",
    "en": "Narrator"
@@ -7852,6 +8436,10 @@
   "既然如此，不如换个地方练习？": {
    "vi": "Nếu vậy, hay đổi chỗ luyện tập đi?",
    "en": "In that case, why not practice somewhere else?"
+  },
+  "既然已经被发现了，何不干脆——": {
+   "vi": "Đã bị phát hiện rồi, chi bằng cứ——",
+   "en": "Since we've been found out, why not just——"
   },
   "既然我答应了会陪你练习，就不会中途放弃。": {
    "vi": "Đã hứa sẽ luyện tập cùng ngươi, ta sẽ không bỏ dở giữa chừng.",
@@ -7884,6 +8472,10 @@
   "明天要我去接你吗？": {
    "vi": "Mai có cần tôi đến đón cậu không?",
    "en": "Do you want me to pick you up tomorrow?"
+  },
+  "明明就听见了吧！真烦！": {
+   "vi": "Rõ ràng nghe thấy rồi còn gì! Phiền thật!",
+   "en": "You clearly heard it! So annoying!"
   },
   "明明就是你故意的吧。": {
    "vi": "Rõ ràng là cậu cố ý mà.",
@@ -7961,6 +8553,14 @@
    "vi": "Rõ. Phòng điều khiển trung tâm, không bất thường…… phòng ngủ Người Dẫn Lối, không bất thường…… nhà ăn, phát hiện người khả nghi không có trong danh sách đăng tàu! Hai người!",
    "en": "Yes. Central control room, no anomaly… Navigator's quarters, no anomaly… dining hall, suspicious individuals not on the boarding roster detected! Two of them!"
   },
+  "是不低，但也没多高。": {
+   "vi": "Không thấp, nhưng cũng chẳng cao.",
+   "en": "Not low, but not high either."
+  },
+  "是不是真的，试试不就知道了？我给你削一个。": {
+   "vi": "Thật hay không, thử là biết. Ta gọt cho ngươi một quả.",
+   "en": "Whether it's true, we'll find out. I'll peel one for you."
+  },
   "是么……": {
    "vi": "Vậy sao……",
    "en": "Is that so…"
@@ -8033,6 +8633,10 @@
    "vi": "Là vì ta thêm phô mai vụn đấy, sao, có quen không?",
    "en": "It's because I added extra shredded cheese. How is it, do you like it?"
   },
+  "是因为酒心吧。只是酒精的作用。": {
+   "vi": "Vì có nhân rượu đấy. Chỉ là tác dụng của cồn thôi.",
+   "en": "Because it has a liqueur filling. Just the alcohol's effect."
+  },
   "是安多尼啊，吓我一跳……": {
    "vi": "Là Anthony à, làm ta hết hồn……",
    "en": "It's Anthony - you scared me…"
@@ -8044,6 +8648,10 @@
   "是很重要的东西吗？我怎么没有呢？": {
    "vi": "Là thứ quan trọng lắm à? Sao ta lại không có?",
    "en": "Is it really important? Why don't I have one?"
+  },
+  "是快速眼动期，第一次亲眼见到……": {
+   "vi": "Là giai đoạn chuyển động mắt nhanh, lần đầu được tận mắt thấy……",
+   "en": "It's the REM phase - first time seeing it with my own eyes……"
   },
   "是感到寂寞了吗？": {
    "vi": "Thấy cô đơn à?",
@@ -8064,6 +8672,10 @@
   "是找我有什么事？": {
    "vi": "Tìm tôi có việc gì à?",
    "en": "Did you need something from me?"
+  },
+  "是有点累，不过这篇快整理完了，我做完再歇。": {
+   "vi": "Có hơi mệt, nhưng bài này sắp xong rồi, ta làm xong rồi nghỉ.",
+   "en": "A bit tired, but this one is almost done - I'll rest when I finish."
   },
   "是洛洛吗？还是厨师大叔？": {
    "vi": "Là Lolo à? Hay là chú đầu bếp?",
@@ -8121,6 +8733,10 @@
    "vi": "Người trưởng thành bình thường một khi bị Nhân Tố Thủy Triều Đỏ chiếu xạ, các cơ quan sẽ suy kiệt cực nhanh, dẫn đến tử vong. Chỉ có trẻ vị thành niên may mắn thoát nạn, nhưng cũng sẽ mãi mãi bị giam trong cơ thể yếu ớt này……",
    "en": "Once an ordinary adult is irradiated by the Scarlet Tide Factor, their organs fail rapidly until death. Only minors survive - but they remain forever trapped in these frail bodies…"
   },
+  "普通？这个词和我有什么关系么？": {
+   "vi": "Bình thường? Từ đó có liên quan gì đến ta sao?",
+   "en": "Normally? What does that word have to do with me?"
+  },
   "暴力？你也太小瞧我了。": {
    "vi": "Bạo lực? Ngươi xem thường ta quá rồi.",
    "en": "Violence? You underestimate me."
@@ -8173,6 +8789,10 @@
    "vi": "Có gì thì nói thẳng.",
    "en": "Then say what it is."
   },
+  "有些微妙的，萨卡多率先挪开了视线，似乎有些……不好意思？": {
+   "vi": "Hơi tế nhị, Sacador là người đầu tiên quay mắt đi, hình như hơi…… ngượng?",
+   "en": "Somewhat subtly, Sacador was the first to look away, seeming a little…… embarrassed?"
+  },
   "有些谜团，说不定等西维林醒了，他就能帮我们解答了。": {
    "vi": "Có vài mê đoàn, biết đâu khi Severin tỉnh dậy, cậu ấy có thể giúp chúng ta giải đáp.",
    "en": "Some mysteries - perhaps once Severin wakes, he can help us answer them."
@@ -8184,6 +8804,10 @@
   "有什么区别，不都是一个意思。": {
    "vi": "Khác gì nhau, chẳng phải cùng một nghĩa sao.",
    "en": "What's the difference? It means the same thing."
+  },
+  "有你在就不算鲁莽。我的作战计划，都是因人而异的。": {
+   "vi": "Có ngươi thì không tính là liều lĩnh. Kế hoạch tác chiến của ta, đều tùy người mà khác.",
+   "en": "With you here, it's not reckless. My plans always vary by person."
   },
   "有你在的话，说不定会找到我先前没想过的新方向。": {
    "vi": "Có ngươi ở đây, biết đâu sẽ tìm ra hướng đi mới mà trước đây ta chưa từng nghĩ đến.",
@@ -8272,6 +8896,10 @@
   "本大爷可是好心想给你省点贝里才这样做的，哼，抹着泪感谢我都不为过。": {
    "vi": "Ông đây có lòng tốt muốn giúp cậu tiết kiệm chút Cree mới làm thế đấy, hừ, cậu có rơm rớm nước mắt mà cảm ơn cũng không quá đâu.",
    "en": "I'm only doing this out of the kindness of my heart to save you some Cree. Hmph, you should be thanking me with tears in your eyes."
+  },
+  "本想也抓紧看完这篇休息，可眼皮却率先不听话地打起架来，头也越来越重……": {
+   "vi": "Ta cũng định đọc nốt bài này rồi nghỉ, nhưng mí mắt đã không nghe lời, đánh nhau, đầu cũng ngày càng nặng……",
+   "en": "I meant to finish this article before resting too, but my eyelids disobeyed first and started fighting, and my head grew heavier……"
   },
   "机械女声": {
    "vi": "Giọng nữ máy móc",
@@ -8457,6 +9085,10 @@
    "vi": "Không sao đâu Opray, chỉ là một con mèo thôi.",
    "en": "It's fine, Opray - it's just a cat."
   },
+  "没事吧？伤口还在痛？": {
+   "vi": "Không sao chứ? Vết thương còn đau?",
+   "en": "Are you okay? Does the wound still hurt?"
+  },
   "没事吧？要帮忙吗？": {
    "vi": "Không sao chứ? Cần giúp không?",
    "en": "Everything okay? Need a hand?"
@@ -8516,6 +9148,10 @@
   "没关系，领航者不需要道歉啦，至少我们尝试过了，而且……": {
    "vi": "Không sao, Người Dẫn Lối không cần xin lỗi đâu, ít nhất chúng ta đã thử rồi, hơn nữa……",
    "en": "It's fine, the Navigator doesn't need to apologize - at least we tried, and…"
+  },
+  "没开玩笑，虽然我不知道他们是谁，但既然他们是对「领航者」的身份感兴趣……那我就知道该怎么做了。": {
+   "vi": "Không đùa đâu, tuy ta không biết chúng là ai, nhưng đã hứng thú với thân phận「Người Dẫn Lối」…… thì ta biết nên làm gì.",
+   "en": "No joke - I don't know who they are, but if they're interested in the \"Navigator\" identity…… then I know what to do."
   },
   "没必要偷偷摸摸地藏起来，只要让他装作是普通船员就好。": {
    "vi": "Không cần lén lút giấu đi, chỉ cần để cậu ấy giả làm thuyền viên bình thường là được.",
@@ -8661,6 +9297,10 @@
    "vi": "Kiểm tra môi trường——",
    "en": "Environment test—"
   },
+  "现在一切假设，都不过是我们的想象。我们不该让这份切实存在的情感，因为我们的疏忽而扑空。": {
+   "vi": "Bây giờ mọi giả định, đều chỉ là tưởng tượng của chúng ta. Chúng ta không nên để tình cảm thật sự tồn tại này, vì sơ suất của chúng ta mà tan thành mây khói.",
+   "en": "Right now all assumptions are just our imagination. We shouldn't let this feeling that truly exists come to nothing because of our negligence."
+  },
   "现在也没别的办法，总不能把他扔回海里吧？": {
    "vi": "Bây giờ cũng không có cách nào khác, chẳng lẽ ném nó lại xuống biển?",
    "en": "There's no other way now - we can't exactly throw him back into the sea."
@@ -8684,6 +9324,10 @@
   "现在才发现么？已经晚了。": {
    "vi": "Bây giờ mới nhận ra à? Đã muộn rồi.",
    "en": "Only noticed now? It's too late."
+  },
+  "现在的我应该和{Player}有着同样的感受……这真是，太好了。": {
+   "vi": "Hiện giờ ta có lẽ có cảm nhận giống {Player}…… Thật là, tốt quá.",
+   "en": "Now I probably feel the same as {Player}…… That's really good."
   },
   "现在的话，是烤箱里的苹果派即将烤糊的、焦躁的味道。": {
    "vi": "Bây giờ, là mùi sốt ruột của chiếc bánh táo trong lò sắp bị cháy khét.",
@@ -8845,6 +9489,18 @@
    "vi": "Thấy ngươi ướt sũng cả người, lau trước đi.",
    "en": "You're soaked through - dry off first."
   },
+  "看够了没？我的出场费可是按秒结算的。": {
+   "vi": "Nhìn đủ chưa? Phí xuất hiện của ta tính theo giây đấy.",
+   "en": "Done looking? My appearance fee is charged by the second."
+  },
+  "看我，领航者。就是这样啊。嘶……": {
+   "vi": "Nhìn ta này, Người Dẫn Lối. Là thế này này. Suýt……",
+   "en": "Look at me, Navigator. Like this. Hiss……"
+  },
+  "看来他们还是发现你了。我先掩护你出去。": {
+   "vi": "Xem ra chúng vẫn phát hiện ra ngươi. Ta yểm trợ ngươi ra ngoài trước.",
+   "en": "Seems they found you after all. I'll cover you while you get out."
+  },
   "看来以后真要和流烽一起多健健身了……": {
    "vi": "Xem ra sau này phải cùng Liufeng tập thể hình nhiều hơn rồi……",
    "en": "Looks like I'll really have to work out more with Liufeng from now on…"
@@ -8897,6 +9553,10 @@
    "vi": "Nhìn này! Ngay cả quá trình chế biến cũng kèm minh họa tinh xảo nữa, hiếm lắm đấy?",
    "en": "Look! Even the cooking process comes with exquisite illustrations - rare, isn't it?"
   },
+  "看，就说了不是毫不相关的陌生人吧。": {
+   "vi": "Thấy chưa, đã nói không phải người lạ hoàn toàn không quen biết mà.",
+   "en": "See? I told you they're not complete strangers."
+  },
   "真凶？所以兰卡斯特你……是被冤枉的？": {
    "vi": "Hung thủ thật? Vậy Lancaster ngươi…… bị oan sao?",
    "en": "The real culprit? So you, Lancaster… were wrongly accused?"
@@ -8904,6 +9564,10 @@
   "真奇怪，怎么到处都变得黑漆漆的了？": {
    "vi": "Kỳ lạ thật, sao xung quanh tự nhiên tối om thế này?",
    "en": "How strange - why has everything gone pitch black?"
+  },
+  "真希望，能快点帮他们联系上彼此。": {
+   "vi": "Ước gì mau giúp họ liên lạc được với nhau.",
+   "en": "I hope we can help them reach each other soon."
   },
   "真拿你没办法……出去散散步吧，要是积食就不好了。": {
    "vi": "Hết cách với ngươi…… ra ngoài đi dạo đi, kẻo bị đầy bụng.",
@@ -8937,6 +9601,10 @@
    "vi": "Thật sao? Tuyệt quá!",
    "en": "Really? That's great!"
   },
+  "真的？闭上眼睛，再好好感受一下。": {
+   "vi": "Thật sao? Nhắm mắt lại, cảm nhận kỹ lần nữa.",
+   "en": "Really? Close your eyes and feel carefully again."
+  },
   "真的？！我要我要！": {
    "vi": "Thật sao?! Ta muốn ta muốn!",
    "en": "Really?! I want to, I want to!"
@@ -8944,6 +9612,10 @@
   "真羡慕你，这么吵都睡得着……简直是婴儿般的睡眠。": {
    "vi": "Ý gì vậy…… không lẽ tàu Sisyphus nửa đêm bị Tai Họa tấn công?",
    "en": "What do you mean… did the Sisyphus get attacked by Calamities in the middle of the night?"
+  },
+  "真要这么说，害你受伤的我才更没用。": {
+   "vi": "Nói vậy thì, người khiến ngươi bị thương như ta còn vô dụng hơn.",
+   "en": "If you put it that way, I who got you hurt am even more useless."
   },
   "真让我意外……": {
    "vi": "Thật khiến ta bất ngờ……",
@@ -9009,6 +9681,10 @@
    "vi": "Nhà nghiên cứu",
    "en": "Researcher"
   },
+  "硬碰硬不是唯一的方法，我们也许只需要放下诱饵。": {
+   "vi": "Đối đầu trực diện không phải cách duy nhất, có lẽ chúng ta chỉ cần thả mồi.",
+   "en": "Head-on clash isn't the only way - maybe we just need to drop some bait."
+  },
   "确定不会被揍得更惨？": {
    "vi": "Chắc là không bị đánh thảm hơn chứ?",
    "en": "You sure that won't get me beaten up even worse?"
@@ -9016,6 +9692,10 @@
   "确实……": {
    "vi": "Đúng thật……",
    "en": "True…"
+  },
+  "确实。很暖。": {
+   "vi": "Đúng là. Rất ấm.",
+   "en": "Indeed. Very warm."
   },
   "确实也没有其他办法了……要是真和齐零科技撕破脸，还没等靠岸，西西弗斯号就变成一艘废船了。": {
    "vi": "Đúng là không còn cách nào khác…… nếu thật sự trở mặt với Tập đoàn Công nghệ Zero-Alignment, chưa kịp cập bến, tàu Sisyphus đã thành một con tàu phế rồi.",
@@ -9056,6 +9736,10 @@
   "礼堂入口遭到武力破坏，是「反叛军」！": {
    "vi": "Cửa hội trường bị phá hoại bằng vũ lực, là「Quân Phản Loạn」!",
    "en": "The hall entrance has been breached by force - it's the \"Rebel Army\"!"
+  },
+  "神奇的是，原本断断续续的电波竟像是接上了我们的话，但等到我们再屏气凝神、侧耳倾听时，又没有下文了……": {
+   "vi": "Kỳ diệu là, đoạn sóng vốn đứt quãng lại như nối được vào câu chuyện của chúng ta, nhưng khi chúng ta nín thở lắng tai nghe lại, thì không có gì tiếp theo nữa……",
+   "en": "Strangely, the fragmented signal seemed to connect to our conversation, but when we held our breath and listened again, there was nothing more……"
   },
   "神明……？世上，还有这种存在么？": {
    "vi": "Thần linh……? Trên đời, còn tồn tại thứ đó sao?",
@@ -9149,6 +9833,10 @@
    "vi": "Khoan khoan khoan! Người Dẫn Lối vừa làm xong một đống hạng mục kiểm tra ở Tập đoàn Công nghệ Zero-Alignment, kiểm tra nữa là thiếu máu mất!",
    "en": "Wait wait wait! The Navigator just finished a whole pile of tests at Zero-Alignment Technologies - another round and they'll be anemic!"
   },
+  "等等！这个新药的药效究竟是什么？": {
+   "vi": "Khoan! Hiệu lực của thuốc mới này rốt cuộc là gì?",
+   "en": "Wait! What exactly is this new drug's effect?"
+  },
   "等等，怎么还吃哭了！纸巾纸巾——": {
    "vi": "Khoan, sao lại khóc khi ăn! Giấy ăn giấy ăn——",
    "en": "Wait, why are you crying while eating! Tissues, tissues——"
@@ -9185,6 +9873,10 @@
    "vi": "Đơn giản? Không ngờ ngươi lại có tinh thần thử thách thế, đã trải qua bao nhiêu khảo hạch rồi, còn muốn thêm một trận nữa?",
    "en": "Simple? I didn't expect such a challenger spirit - after all these assessments, you want another round?"
   },
+  "算了。按计划行事吧。": {
+   "vi": "Thôi được. Làm theo kế hoạch đi.",
+   "en": "Never mind. Let's follow the plan."
+  },
   "算了。早餐是什么？": {
    "vi": "Thôi được. Bữa sáng có gì?",
    "en": "Never mind. What's for breakfast?"
@@ -9220,6 +9912,14 @@
   "算了，果然还是不该麻烦领航者您的。": {
    "vi": "Thôi, quả nhiên không nên làm phiền Người Dẫn Lối.",
    "en": "Never mind. I really shouldn't trouble you, Navigator."
+  },
+  "算了，这样也很甜。没想到，看领航者削个苹果会这么惊险。": {
+   "vi": "Thôi, thế này cũng ngọt. Không ngờ, xem Người Dẫn Lối gọt táo lại ly kỳ đến vậy.",
+   "en": "Never mind - it's sweet like this too. I didn't expect watching you peel an apple to be so thrilling."
+  },
+  "算是吧。目前还在调试阶段，还远不到公开的时候。": {
+   "vi": "Coi như vậy. Hiện vẫn đang trong giai đoạn điều chỉnh, còn lâu mới đến lúc công bố.",
+   "en": "More or less. It's still in the tuning stage - far from public."
   },
   "算是启蒙吧。当然，最大的老师还是生活本身。知识永远都得通过学以致用，才能真正成为属于自己的武器。": {
    "vi": "Coi như là khai sáng đi. Đương nhiên, người thầy lớn nhất vẫn là cuộc sống. Kiến thức mãi mãi phải qua học đi đôi với hành, mới thật sự trở thành vũ khí của chính mình.",
@@ -9261,6 +9961,10 @@
    "vi": "Hồng trà được không",
    "en": "Is black tea okay"
   },
+  "约书亚懒洋洋的声音从屋内传来。明明都没看到他的身影，也不知道他是怎么知道我来了。": {
+   "vi": "Giọng lười biếng của Joshua vọng ra từ trong nhà. Rõ ràng chưa thấy bóng dáng cậu ấy, không hiểu sao cậu ấy biết ta đến.",
+   "en": "Joshua's lazy voice came from inside. I hadn't even seen him - how did he know I was here?"
+  },
   "约书亚！你小子居然还活着！那怎么不……唉，算了，懒得说你。": {
    "vi": "Joshua! Thằng nhóc ngươi vậy mà còn sống! Thế sao không…… haiz, thôi, chẳng buồn nói ngươi.",
    "en": "Joshua! You kid, you're actually alive! Then why didn't you…… sigh, forget it, can't be bothered."
@@ -9284,6 +9988,10 @@
   "给它丢了个小破纸团就玩得发了狠忘了情，倒是好打发。": {
    "vi": "Ném cho nó một cục giấy vụn là nó chơi say sưa quên trời đất, dỗ cũng dễ.",
    "en": "I tossed it a scrap of paper and it went wild playing with it. Easy to keep busy, at least."
+  },
+  "绝对不能让他们活着离开。": {
+   "vi": "Tuyệt đối không để chúng sống rời đi.",
+   "en": "Absolutely not let them leave alive."
   },
   "绝对要保护它的安全！": {
    "vi": "Nhất định phải bảo vệ nó an toàn!",
@@ -9384,6 +10092,10 @@
   "而且，即便领航者由齐零科技负责选拔考核，但如今你才是西西弗斯号的主人，你是想招募新船员上船，还是把老员工赶走，决定权都在你手里。": {
    "vi": "Hơn nữa, dù Người Dẫn Lối do Tập đoàn Công nghệ Zero-Alignment phụ trách tuyển chọn khảo hạch, nhưng nay ngươi mới là chủ nhân tàu Sisyphus, ngươi muốn tuyển thuyền viên mới lên tàu, hay đuổi nhân viên cũ đi, quyền quyết định đều trong tay ngươi.",
    "en": "Moreover, even though Zero-Alignment Technologies handles the Navigator's selection and assessment, you are now the master of the Sisyphus - whether to recruit new crew or dismiss old staff, the decision is yours."
+  },
+  "而且，就算真的素不相识，举手之劳又何乐而不为。": {
+   "vi": "Hơn nữa, dù thật sự không quen biết, giơ tay một cái có gì mà không làm.",
+   "en": "Besides, even if truly unacquainted, why not lend a hand."
   },
   "而且，我喝的不是酒，是好好保管了30年的葡萄果汁，地窖里还有很多——": {
    "vi": "Hơn nữa, ta uống không phải rượu, mà là nước ép nho được bảo quản cẩn thận 30 năm, trong hầm còn rất nhiều——",
@@ -9497,6 +10209,10 @@
    "vi": "Từ sau trận hỏa hoạn đó, ta đã thề……",
    "en": "Since that fire, I made a vow…"
   },
+  "至于他们，只需借用他们的贪婪，即可让他们自取灭亡。": {
+   "vi": "Còn chúng, chỉ cần mượn lòng tham của chúng, là có thể khiến chúng tự diệt vong.",
+   "en": "As for them - we need only borrow their greed to bring about their own destruction."
+  },
   "至于样本……": {
    "vi": "Còn về mẫu vật……",
    "en": "As for the sample…"
@@ -9516,6 +10232,10 @@
   "至少我们现在能肯定的是……": {
    "vi": "Ít nhất bây giờ chúng ta có thể chắc chắn là……",
    "en": "At least what we can be sure of now is…"
+  },
+  "至少，找到那个叫「希尔」的人，告诉他有人一直在等他。": {
+   "vi": "Ít nhất, tìm được người tên「Hill」, nói cho anh ta biết có người luôn đợi anh ta.",
+   "en": "At least find the person called \"Hill\" and tell him someone has been waiting for him."
   },
   "船内广播": {
    "vi": "Loa trong tàu",
@@ -9641,6 +10361,10 @@
    "vi": "Tuy Opray cố ý làm vẻ mặt bất lực, nhưng nụ cười không giấu nổi nơi khóe môi cho thấy, thật ra cậu ấy cũng đang vui trong đó.",
    "en": "Though Opray deliberately put on a helpless expression, the smile he couldn't hide at the corner of his mouth showed he was enjoying it too."
   },
+  "虽然感觉你误解了什么，但……算了，只要你别再出现那么夸张的黑眼圈，这种程度的休息能让你感到放松也好。": {
+   "vi": "Tuy thấy ngươi hiểu lầm gì đó, nhưng…… thôi, miễn ngươi không còn quầng mắt khoa trương thế kia, và mức nghỉ này khiến ngươi thấy thoải mái là được.",
+   "en": "I feel you misunderstood something, but…… whatever - as long as your dark circles don't get that exaggerated again, and this level of rest relaxes you, fine."
+  },
   "虽然我不喜欢分别，但它的家人一定更担心它、也更需要它吧。所以它得早日养好伤，回到家人身边才行……": {
    "vi": "Tuy ta không thích chia ly, nhưng gia đình nó nhất định lo cho nó hơn, và cần nó hơn. Nên nó phải mau khỏi thương, trở về bên gia đình mới được……",
    "en": "I don't like partings, but its family must worry about it more, and need it more. So it has to heal soon and return to them……"
@@ -9664,6 +10388,10 @@
   "虽然明白你的意思，但听你这么说还是怪恐怖的……": {
    "vi": "Nhưng mà, đó đúng là phong cách của Heming nhỉ. Không vấn đề, khi nào ngươi rảnh, cứ tìm ta.",
    "en": "But that really is your style, Heming. No problem - come find me whenever you're free."
+  },
+  "虽然是主动要求帮萨卡多整理资料的，但没想到这项工作这么消耗脑力，而且好像根本干不完……": {
+   "vi": "Tuy là ta tự nguyện xin giúp Sacador sắp xếp tài liệu, nhưng không ngờ việc này hao tổn trí lực thế, hơn nữa hình như không bao giờ hết……",
+   "en": "Though I volunteered to help Sacador organize the documents, I didn't expect it to drain so much brainpower - and it seems endless……"
   },
   "虽然是受大家所托来看看他，但……希望不会打扰到他工作。": {
    "vi": "Tuy là được mọi người nhờ đến xem cậu ấy, nhưng…… mong là không làm phiền công việc của cậu ấy.",
@@ -9728,6 +10456,10 @@
   "虽说蓝海卫队和齐零科技也都有船队在巨神海……可他们为什么要攻击西西弗斯号？没理由啊。": {
    "vi": "Tuy Đội Cận Vệ Biển Xanh và Tập đoàn Công nghệ Zero-Alignment cũng có hạm đội ở Biển Titans…… nhưng sao họ lại tấn công tàu Sisyphus? Không có lý do mà.",
    "en": "The Blue Sea Guard and Zero-Alignment Technologies do have fleets in the Titans Sea too… but why would they attack the Sisyphus? There's no reason."
+  },
+  "虽说，今天还是……谢谢你来了。": {
+   "vi": "Tuy vậy, hôm nay vẫn là…… cảm ơn ngươi đã đến.",
+   "en": "Still, today…… thank you for coming."
   },
   "蝎": {
    "vi": "Paracel",
@@ -9997,13 +10729,25 @@
    "vi": "Hãy nhớ,「Người Dẫn Lối」không phải thân phận duy nhất của ngươi. Ngươi phải trở thành chính mình, đưa ra lựa chọn của chính mình, quyết định phương hướng của chính mình.",
    "en": "Remember, \"Navigator\" is not your only identity. You must become yourself, make your own choices, decide your own direction."
   },
+  "记得别说多余的话。": {
+   "vi": "Nhớ đừng nói thừa.",
+   "en": "Remember not to say too much."
+  },
   "证明你已经做到「坦诚接受别人的夸奖」了。": {
    "vi": "Chứng minh ngươi đã làm được「thẳng thắn đón nhận lời khen」.",
    "en": "Proof that you've achieved \"openly accepting praise\"."
   },
+  "证明你的心理承受能力还得好好锻炼。": {
+   "vi": "Chứng tỏ khả năng chịu đựng tâm lý của ngươi cần rèn luyện thêm.",
+   "en": "Proves your mental resilience needs more training."
+  },
   "评价一份工作不能，不能只看简历投递率和危险性的！": {
    "vi": "Đánh giá một công việc không thể, không thể chỉ nhìn tỷ lệ nộp hồ sơ và mức độ nguy hiểm được!",
    "en": "You can't, can't judge a job only by application rates and danger!"
+  },
+  "评判能否为人的标准，是人心。你的善良从未缺席。": {
+   "vi": "Tiêu chuẩn để phán xét có là người hay không là lòng người. Lòng tốt của ngươi chưa từng vắng mặt.",
+   "en": "The standard for being human is the human heart. Your kindness has never been absent."
   },
   "诅咒？": {
    "vi": "Lời nguyền?",
@@ -10029,9 +10773,17 @@
    "vi": "Nói thì nói vậy, nhưng trước đây ngươi đột nhiên chuyển trường, chúng ta thật ra đã nhiều năm không liên lạc rồi.",
    "en": "That's true, but you suddenly transferred schools, and we've actually been out of touch for years."
   },
+  "话毕，萨卡多低头继续看书。": {
+   "vi": "Nói xong, Sacador cúi đầu tiếp tục đọc sách.",
+   "en": "With that, Sacador lowered his head and kept reading."
+  },
   "话没说完，零便紧张兮兮地捂上了我的嘴。": {
    "vi": "Chưa nói hết, Zero đã hốt hoảng bịt miệng ta lại.",
    "en": "Before I could finish, Zero nervously covered my mouth."
+  },
+  "话说回来，你一直坐在这，都没动过地方吧，真的有休息？": {
+   "vi": "Nói mới nhớ, ngươi ngồi đây mãi không nhúc nhích, thật sự có nghỉ sao?",
+   "en": "By the way, you've been sitting here without moving - did you really rest?"
   },
   "话音未落，路过的小猫就踢翻了藏在残垣断壁上的水桶，险些浇了伊格那一头一身。": {
    "vi": "Lời chưa dứt, một con mèo đi ngang đã hất đổ xô nước giấu trên tường đổ nát, suýt nữa tưới ướt đầu và người Igna.",
@@ -10085,6 +10837,10 @@
    "vi": "Nói ngược rồi - là vì chính Người Dẫn Lối thú vị, nên ta cũng dạo rất vui.",
    "en": "It's the opposite - it's because you're interesting that I enjoyed it too."
   },
+  "说是受累，我也才整理了不到20页资料……其他你都整理好了？": {
+   "vi": "Nói là vất vả, ta cũng mới sắp xếp chưa đến 20 trang…… Còn lại ngươi làm xong hết rồi à?",
+   "en": "Strain - I only organized less than 20 pages… You finished all the rest?"
+  },
   "说来也真是可笑，现在整个维多利亚，就只有咱们马菲亚在查案办正事，比起黑手党，咱们更像是侠客组织呢~": {
    "vi": "Nói ra cũng buồn cười, giờ cả Victoria chỉ có Mafia chúng ta là đang điều tra, làm việc chính đáng, so với xã hội đen, chúng ta giống tổ chức hiệp khách hơn đấy~",
    "en": "Funny, really - in all of Victoria, only us Mafia are investigating and doing real work. We're more like a chivalrous order than a mob~"
@@ -10100,6 +10856,14 @@
   "说的是，大家一起搭把手吧，小心别扎到玻璃了。": {
    "vi": "Đúng vậy, mọi người cùng giúp một tay đi, cẩn thận đừng bị mảnh kính đâm.",
    "en": "Right - everyone lend a hand, careful not to cut yourself on the glass."
+  },
+  "说着，他将我坐着的扶椅完全放平，将一枚晶莹剔透的胶囊抵到我的唇边。": {
+   "vi": "Nói rồi, ông ấy hạ hẳn chiếc ghế ta đang ngồi xuống phẳng, đưa một viên nang trong suốt long lanh đến môi ta.",
+   "en": "With that he lowered the chair I sat in fully flat and pressed a crystalline capsule to my lips."
+  },
+  "说着，他就埋头开始了收拾。小小一个在庞大的书堆里来回穿梭，让人总担心他一不小心又会陷进哪里去。": {
+   "vi": "Nói rồi cậu ấy cúi đầu dọn dẹp. Một thân ảnh nhỏ xíu luồn lách trong đống sách khổng lồ, khiến người ta lo lỡ sơ sẩy lại lún vào chỗ nào đó.",
+   "en": "With that he bent to the cleanup. Such a small figure weaving through the huge pile, one can't help worrying he'll sink in somewhere again."
   },
   "说话时，零手上的动作一刻都没有停下。小鸟大概也知道他在帮自己，虽然颤得厉害，但由始至终都没挣扎，只是任由自己被缠成一团逐渐饱满的「棉花糖」——": {
    "vi": "Trong lúc nói, tay Zero không ngừng động đậy. Con chim nhỏ chắc cũng biết cậu ấy đang giúp mình, tuy run dữ dội, nhưng từ đầu đến cuối không vùng vẫy, chỉ mặc kệ mình bị quấn thành một cục「kẹo bông」dần đầy lên——",
@@ -10132,6 +10896,10 @@
   "说起来，肚子也有点饿了呢……": {
    "vi": "Nói mới nhớ, bụng cũng hơi đói rồi……",
    "en": "Come to think of it, I'm a little hungry…"
+  },
+  "说起来，这个该怎么处理啊？她说的人和地方你认识吗？": {
+   "vi": "Nói mới nhớ, cái này phải xử lý thế nào? Người và nơi cô ấy nói, ngươi có biết không?",
+   "en": "By the way, what do we do with this? The person and place she mentions - do you know them?"
   },
   "诶~维多利亚是「光明与荣耀常驻之地」，哪来的什么吸血鬼。": {
    "vi": "Ơ~ Victoria là「Nơi Ánh Sáng và Vinh Quang thường trú」, ma cà rồng ở đâu ra.",
@@ -10181,6 +10949,10 @@
    "vi": "Ơ, thật sự là muốn chia sẻ đồ tốt với ngươi mà! Không đến thì thôi, ta tự đi——",
    "en": "Hey, I really wanted to share something good with you! If you won't come, fine, I'll go myself——"
   },
+  "诶，还没削好。你不是要吃兔子形状的吗？": {
+   "vi": "Ơ, chưa gọt xong mà. Chẳng phải ngươi muốn ăn táo hình thỏ sao?",
+   "en": "Hey, it's not even peeled. Didn't you want a rabbit-shaped apple?"
+  },
   "诶？不、不是那个意思！": {
    "vi": "Ơ? Không, không phải ý đó!",
    "en": "Eh? N-no, that's not what I meant!"
@@ -10196,6 +10968,10 @@
   "诶？之前我受伤时，大家就是这么给我包扎的啊……": {
    "vi": "Ơ? Trước đây khi ta bị thương, mọi người cũng băng bó cho ta như vậy mà……",
    "en": "Eh? When I got hurt before, that's how everyone bandaged me……"
+  },
+  "诶？什么时候？": {
+   "vi": "Ơ? Khi nào?",
+   "en": "Eh? When?"
   },
   "诶？你怎么不带工牌？": {
    "vi": "Ơ? Sao ngươi không đeo thẻ nhân viên?",
@@ -10349,6 +11125,10 @@
    "vi": "Lễ tạ……gì cũng được à?",
    "en": "Rewards… anything?"
   },
+  "谢谢。": {
+   "vi": "Cảm ơn.",
+   "en": "Thank you."
+  },
   "谢谢。我也，需要你。": {
    "vi": "Cảm ơn. Ta cũng, cần ngươi.",
    "en": "Thank you. I need you too."
@@ -10400,6 +11180,10 @@
   "谢谢领航者！啾咪呢？": {
    "vi": "Cảm ơn Người Dẫn Lối! Jiumi đâu?",
    "en": "Thanks, Navigator! Where's Jiumi?"
+  },
+  "赤晶文化……背景……（哈欠）": {
+   "vi": "Văn hóa Tinh Thể Đỏ…… bối cảnh…… (Ngáp)",
+   "en": "Scarlet Crystal culture…… background…… (Yawn)"
   },
   "赤晶这种天然形成的特殊晶体，近千年以来都在保护我们免遭灾祸的侵袭，现在却不知道为什么，形同虚设……": {
    "vi": "Tinh Thể Đỏ - loại tinh thể đặc biệt hình thành tự nhiên này - gần ngàn năm nay luôn bảo vệ chúng ta khỏi sự xâm hại của Tai Họa, vậy mà bây giờ không hiểu vì sao, lại chỉ còn là hình thức……",
@@ -10565,6 +11349,10 @@
    "vi": "Còn có trà đen.",
    "en": "There's also black tea."
   },
+  "还有领航者的关心。": {
+   "vi": "Còn có sự quan tâm của Người Dẫn Lối.",
+   "en": "And the Navigator's care."
+  },
   "还有领航者的述职报告……我有理由相信，西西弗斯号对于领航者来说，不只是工作，更是使命。": {
    "vi": "Cả báo cáo thực thi của Người Dẫn Lối nữa…… ta có lý do tin rằng, với Người Dẫn Lối, tàu Sisyphus không chỉ là công việc, mà còn là sứ mệnh.",
    "en": "And the Navigator's report as well… I have reason to believe that for the Navigator, the Sisyphus is not just a job, but a mission."
@@ -10673,6 +11461,10 @@
    "vi": "Quân đoàn Trật Tự Mới này rốt cuộc muốn gì…… cuộc chiến với Thủy Triều Đỏ và Tai Họa đã đủ khiến người ta xoay không kịp rồi, giờ còn phải đấu đá nội bộ với người mình sao?",
    "en": "What on earth does this New Order Legion want… fighting the Scarlet Tide and Calamities is already overwhelming enough - now we have to infight among ourselves?"
   },
+  "这个是——": {
+   "vi": "Cái này là——",
+   "en": "This is——"
+  },
   "这个比喻恰当吗？": {
    "vi": "Ví dụ đó có hợp không?",
    "en": "Is that analogy even apt?"
@@ -10688,6 +11480,14 @@
   "这个，这个！": {
    "vi": "Cái này, cái này!",
    "en": "This, this!"
+  },
+  "这么一说，好像确实有点热。": {
+   "vi": "Nói vậy, hình như đúng là hơi nóng.",
+   "en": "Now that you mention it, it does feel a bit hot."
+  },
+  "这么丢人的事被你一个人知道就够了。": {
+   "vi": "Chuyện mất mặt thế này, một mình ngươi biết là đủ rồi.",
+   "en": "Something this embarrassing is enough for you alone to know."
   },
   "这么厉害？可怎么好多年都没听说过西西弗斯号的消息？": {
    "vi": "Lợi hại vậy sao? Nhưng sao bao nhiêu năm rồi không nghe tin tức gì về tàu Sisyphus?",
@@ -10757,6 +11557,10 @@
    "vi": "Đây là ngươi nói đấy. Tiện nhắc luôn, có thời gian thì dạy dỗ hai đứa nhóc của ngươi đi, lần đầu giao thiệp với Sisyphus đã bị bắt quả tang, ngốc hết chỗ nói.",
    "en": "You said it. By the way, spend some time training those two brats of yours - caught red-handed on their first dealings with the Sisyphus. Utterly hopeless."
   },
+  "这天，我因公造访齐零科技，工作结束时已入了夜，我急匆匆地往外赶，却在走廊的转角被谁带走了！": {
+   "vi": "Hôm đó, ta đến Tập đoàn Công nghệ Zero-Alignment vì công việc, xong việc đã vào đêm, ta vội vã đi ra, nhưng ở góc hành lang bị ai đó kéo đi!",
+   "en": "That day I visited Zero-Alignment Technologies for work. By the time I finished it was night; I hurried out, but at a corridor corner someone pulled me away!"
+  },
   "这对别人的心意是不是不太好。": {
    "vi": "Làm vậy có phụ lòng người ta không.",
    "en": "Isn't that a bit unfair to the person who gave them to you."
@@ -10793,9 +11597,17 @@
    "vi": "Đây chính là mấu chốt! Nhưng hiện tại đều là phỏng đoán, chưa có mê đoàn nào được gỡ……",
    "en": "That's the key! But right now it's all speculation - no mystery has been solved……"
   },
+  "这就是新药？闻起来甜甜的……": {
+   "vi": "Đây là thuốc mới? Ngửi thấy ngọt ngọt……",
+   "en": "Is this the new drug? It smells sweet……"
+  },
   "这就是齐零科技。": {
    "vi": "Đây chính là Tập đoàn Công nghệ Zero-Alignment.",
    "en": "That is Zero-Alignment Technologies."
+  },
+  "这就生气了？好吧……": {
+   "vi": "Vậy là giận rồi? Được rồi……",
+   "en": "So you're angry? Fine……"
   },
   "这就要从三个小时前说起了……": {
    "vi": "Chuyện này phải kể từ ba tiếng trước……",
@@ -10917,6 +11729,10 @@
    "vi": "Con mèo này sao còn đeo thẻ nhân viên tàu Sisyphus? Đây cũng là thuyền viên à? Nó hiểu được gì chứ……",
    "en": "Why is this cat wearing a Sisyphus staff badge? Is it crew too? What could it possibly understand…"
   },
+  "这真的是新药吗？你确定没有跟你偷藏的糖果弄混？": {
+   "vi": "Đây thật sự là thuốc mới sao? Ngươi chắc không nhầm với kẹo ngươi lén giấu chứ?",
+   "en": "Is this really the new drug? You're sure you didn't mix it up with candy you've been secretly hoarding?"
+  },
   "这破东西真难用……": {
    "vi": "Cái thứ chết tiệt này khó dùng thật……",
    "en": "This stupid thing is impossible to use……"
@@ -10965,13 +11781,25 @@
    "vi": "Đây là Heming bộ phận y tế, hệ thống nhận diện được các từ khóa「mất trí nhớ」,「điên」, xin hỏi Người Dẫn Lối có cần hỗ trợ không?",
    "en": "This is Heming, Medical Department. The system detected keywords such as \"amnesia\" and \"madman\" - does the Navigator require assistance?"
   },
+  "这里的桌椅符合人体工学设计，不会损伤肩颈，你想休息的时候，可以趴一会儿。": {
+   "vi": "Bàn ghế ở đây thiết kế theo công thái học, không tổn hại vai cổ, khi ngươi muốn nghỉ, có thể nằm một lát.",
+   "en": "The furniture here is ergonomically designed and won't hurt your shoulders and neck - when you want to rest, you can lie down a while."
+  },
   "这里空空的？不舒服……": {
    "vi": "Chỗ này trống trống? Khó chịu……",
    "en": "Empty here? Uncomfortable…"
   },
+  "这里，这里……还有这里，真的没有变化？有没有感觉到，自己的身体里有一团火苗被点燃了——": {
+   "vi": "Chỗ này, chỗ này…… còn chỗ này nữa, thật sự không thay đổi? Ngươi không cảm thấy, trong cơ thể mình có một ngọn lửa đã được đốt lên sao——",
+   "en": "Here, here…… and here, really no change? Don't you feel a flame has been lit inside your body——"
+  },
   "这黑眼圈……唉，看来上次还没能让你真正体会到「休息」的意义啊。": {
    "vi": "Quầng mắt này…… haiz, xem ra lần trước vẫn chưa khiến ngươi thật sự hiểu được ý nghĩa của「nghỉ ngơi」.",
    "en": "Those dark circles…… sigh, it seems last time still didn't make you truly understand the meaning of \"rest\"."
+  },
+  "这，太鲁莽了！": {
+   "vi": "Cái này, quá liều lĩnh!",
+   "en": "This is too reckless!"
   },
   "进步很快，真聪明。": {
    "vi": "Tiến bộ nhanh ghê, giỏi lắm.",
@@ -10988,6 +11816,10 @@
   "连自己名字都不知道？失忆最近是成了什么流行病吗？": {
    "vi": "Đến tên mình cũng không biết? Mất trí nhớ dạo này thành bệnh dịch gì rồi à?",
    "en": "You don't even know your own name? Has amnesia become some kind of epidemic lately?"
+  },
+  "连这种生意都沾，已经算不上是「人」了。虽然我也……已经不是了。": {
+   "vi": "Dính vào cả loại buôn bán này, đã chẳng còn tính là「người」. Tuy ta cũng…… không còn là nữa.",
+   "en": "Engaging in this kind of business - they can hardly count as \"human\". Though I…… am not one anymore either."
   },
   "连齐零科技的技术都无法检测出的物种……究竟会是什么？": {
    "vi": "Loài mà ngay cả kỹ thuật Tập đoàn Công nghệ Zero-Alignment cũng không phát hiện được…… rốt cuộc là gì?",
@@ -11093,9 +11925,17 @@
    "vi": "Vậy, rút kinh nghiệm lần thất bại trước, Người Dẫn Lối tháo găng tay ra trước đi! Ta cũng cởi áo khoác……",
    "en": "Then, learning from last time's failure, Navigator, take off your gloves first! I'll take off my jacket too…"
   },
+  "那之后，我都有按时睡觉。": {
+   "vi": "Sau đó, ta đều ngủ đúng giờ.",
+   "en": "After that, I've slept on time."
+  },
   "那也不能就这么自由自在地放在西西弗斯号上啊！": {
    "vi": "Nhưng cũng không thể cứ thế thả nó tự do trên tàu Sisyphus được!",
    "en": "But we can't just let him roam free on the Sisyphus!"
+  },
+  "那也得先试着去找了才知道。": {
+   "vi": "Thì cũng phải thử đi tìm mới biết.",
+   "en": "Then we have to try finding him to know."
   },
   "那他们两个呢？": {
    "vi": "Còn hai người họ thì sao?",
@@ -11117,13 +11957,25 @@
    "vi": "Vậy cậu phải cất đồ quý giá đi trước đã.",
    "en": "Then you'd better put your valuables away first."
   },
+  "那你呢？": {
+   "vi": "Còn ngươi thì sao?",
+   "en": "And you?"
+  },
   "那你好好带路。你知道怎么走的吧，还能认清路吗？": {
    "vi": "Vậy ngươi dẫn đường cho tử tế. Ngươi biết đường đi chứ, còn nhận ra đường không?",
    "en": "Then lead the way properly. You know the way, right? Can you still recognize it?"
   },
+  "那你就是将我托起的风。没有你，我是到不了这里的。": {
+   "vi": "Vậy ngươi là ngọn gió nâng ta lên. Không có ngươi, ta không thể đến đây được.",
+   "en": "Then you're the wind that lifts me. Without you, I couldn't have gotten here."
+  },
   "那你想要什么实际行动吗？": {
    "vi": "Vậy ngài muốn hành động thực tế gì?",
    "en": "Then what real action do you want?"
+  },
+  "那你是不是该检讨一下，我怎么老说你……": {
+   "vi": "Vậy ngươi có phải nên tự kiểm điểm, sao ta cứ nói mãi về ngươi……",
+   "en": "Then shouldn't you reflect on why I keep talking about you……"
   },
   "那你约时间吧。": {
    "vi": "Vậy cậu hẹn giờ đi.",
@@ -11152,6 +12004,10 @@
   "那可是我和领航者……哦还有啾咪，一起合作的成果呢！": {
    "vi": "Đó là thành quả hợp tác của tôi và Người Dẫn Lối…… à cả Jiumi nữa!",
    "en": "It's what I made together with you, Navigator…… oh, and Jiumi too!"
+  },
+  "那告诉我没关系吗？啊，因为我是实验体？": {
+   "vi": "Vậy nói cho ta biết có ổn không? À, vì ta là vật thí nghiệm?",
+   "en": "Is it okay to tell me then? Ah, because I'm the test subject?"
   },
   "那太好了，申请表马上提交！": {
    "vi": "Tốt quá, đơn xin gửi ngay!",
@@ -11245,6 +12101,10 @@
    "vi": "Vậy là lấy thịt trước——",
    "en": "Then meat first——"
   },
+  "那就是别人的私事了，没必要去窥探。我只是想要帮忙将这段声波复原出来。": {
+   "vi": "Đó là chuyện riêng của người khác, không cần dò xét. Ta chỉ muốn giúp phục hồi đoạn sóng âm này.",
+   "en": "That's someone else's private business - no need to pry. I just want to help restore this audio."
+  },
   "那就是很期待今天的购物？找领航者跟我一起来果然是找对人了！": {
    "vi": "Vậy là rất mong chờ buổi mua sắm hôm nay? Tìm Người Dẫn Lối đi cùng quả nhiên là đúng rồi!",
    "en": "Then you're excited about today's shopping? Asking the Navigator to come with me was the right call!"
@@ -11256,6 +12116,10 @@
   "那就祝你好运咯。一个人到北区这种地方来，难保不会发生什么事——": {
    "vi": "Vậy chúc ngươi may mắn nhé. Một mình đến nơi như Khu Bắc, khó tránh xảy ra chuyện gì——",
    "en": "Good luck then. Coming alone to a place like North District, who knows what might happen——"
+  },
+  "那就约好了。": {
+   "vi": "Vậy hẹn nhé.",
+   "en": "Then it's settled."
   },
   "那就赶紧回来吧，我已经等困了。……要是再晚些，我就zzzzzzzzzzz": {
    "vi": "Vậy mau về đi, tôi chờ đến buồn ngủ rồi. ……Mà muộn thêm chút nữa là tôi zzzzzzzzzzz",
@@ -11280,6 +12144,10 @@
   "那就静候你的要求了……我可是相当期待呢。": {
    "vi": "Vậy ta chờ yêu cầu của ngươi…… ta khá mong đợi đấy.",
    "en": "Then I await your request… I'm quite looking forward to it."
+  },
+  "那就麻烦领航者了。要不是我的手疼得抬不起来……这样的我很没用吧？": {
+   "vi": "Vậy phiền Người Dẫn Lối. Giá mà tay ta không đau đến mức không giơ lên nổi…… ta thế này thật vô dụng nhỉ?",
+   "en": "Then I'll trouble you, Navigator. If only my hand didn't hurt too much to lift…… useless as I am, huh?"
   },
   "那并非我本意。不过，哪怕你不原谅我，我也可以理解……": {
    "vi": "Đó không phải ý ta. Nhưng, dù ngươi không tha thứ cho ta, ta cũng hiểu được……",
@@ -11312,6 +12180,10 @@
   "那我先把厨房收拾出来，领航者慢慢过来就行。": {
    "vi": "Vậy tôi dọn bếp trước, Người Dẫn Lối cứ thong thả qua.",
    "en": "Then I'll tidy up the kitchen first. Take your time, Navigator."
+  },
+  "那我回去之后也问问大家吧。": {
+   "vi": "Vậy khi về ta cũng hỏi mọi người xem.",
+   "en": "Then when I get back I'll ask everyone too."
   },
   "那我就在房间等你，快过来吧。": {
    "vi": "Vậy tôi đợi cậu ở phòng, mau qua đây nhé.",
@@ -11401,6 +12273,10 @@
    "vi": "Vậy xem ra sau này chúng ta sẽ cùng lang thang ngoài đường mất.",
    "en": "Then it looks like we'll be homeless together."
   },
+  "那确实。不然你以为我们是怎么当上发小的。": {
+   "vi": "Đúng thật. Không thì ngươi nghĩ sao chúng ta thành bạn thân từ nhỏ.",
+   "en": "True. Otherwise how do you think we became childhood friends."
+  },
   "那种不速之客才不作数！我亲自邀请来的客人，除了你以外，还没有过别人。": {
    "vi": "Loại khách không mời mà đến đó không tính! Khách do ta đích thân mời, ngoài ngươi ra chưa từng có ai khác.",
    "en": "Uninvited guests like that don't count! Guests I personally invited - there's never been anyone but you."
@@ -11480,6 +12356,10 @@
   "那，你的家人不介意吗？": {
    "vi": "Vậy, gia đình ngươi không để ý sao?",
    "en": "Then, doesn't your family mind?"
+  },
+  "那，就更不能放他们回去了。": {
+   "vi": "Vậy, càng không thể thả chúng về.",
+   "en": "Then we definitely can't let them return."
   },
   "那，橱柜里还有葡萄饼干，书柜里的书都可以随便看。": {
    "vi": "Vậy trong tủ còn bánh quy nho, sách trong kệ ngươi cứ xem tùy ý.",
@@ -12233,9 +13113,17 @@
    "vi": "(Dù năng lực của Zero là gì, sau khi mất trí nhớ cậu ấy không biết gì, chỉ có thể tin người đầu tiên mình gặp là ta…… Ta cũng từng trải qua chuyện như vậy, không muốn phụ lòng tin này.)",
    "en": "(Whatever Zero's ability is, having lost his memory he knows nothing and can only trust the first person he saw - me… Having been through the same, I don't want to betray that trust.)"
   },
+  "（举手之劳吗……明明就费了老大劲，差点都把自己搭进去了。）": {
+   "vi": "(Giơ tay một cái sao…… rõ ràng vất vả muốn chết, suýt nữa lôi cả bản thân vào.)",
+   "en": "(Lend a hand…… he clearly went through hell, almost got himself stuck in it.)"
+  },
   "（也许是同类相吸吧，伊格那自己完全没发现。）": {
    "vi": "(Có lẽ đồng loại hút nhau, Igna hoàn toàn không nhận ra.)",
    "en": "(Maybe like attracts like - Igna doesn't even notice.)"
+  },
+  "（今天也面无表情地说着可怕的话……真不愧是约书亚。）": {
+   "vi": "(Hôm nay cũng mặt không cảm xúc mà nói mấy lời đáng sợ…… đúng là Joshua.)",
+   "en": "(Saying horrifying things with a deadpan face today too…… as expected of Joshua.)"
   },
   "（他只是在担心我？）": {
    "vi": "(Cậu ấy chỉ đang lo cho ta?)",
@@ -12349,6 +13237,10 @@
    "vi": "(Suýt thì hiểu lầm hắn rồi……)",
    "en": "(I almost misjudged him……)"
   },
+  "（应该不会变好吃吧。但看约书亚这么期待，根本说不出这种话啊……）": {
+   "vi": "(Chắc không ngon hơn đâu. Nhưng thấy Joshua mong chờ thế, không thốt ra được câu đó……)",
+   "en": "(Probably not tastier. But seeing Joshua so hopeful, I can't bring myself to say it……)"
+  },
   "（怕不是要把我当肥羊宰……）": {
    "vi": "(Sợ là định coi ta là con cừu béo để thịt……)",
    "en": "(He probably wants to fleece me like a fat sheep……)"
@@ -12364,6 +13256,10 @@
   "（有点羞耻啊……不过，看零那么期待的样子……）": {
    "vi": "(Hơi ngượng thật…… nhưng, thấy Zero mong chờ vậy……)",
    "en": "(A bit embarrassing…… but seeing Zero so hopeful……)"
+  },
+  "（每次他一生气，就真的很像火爆小松鼠啊。）": {
+   "vi": "(Mỗi lần cậu ấy nổi giận, đúng là rất giống chú sóc nhỏ bốc lửa.)",
+   "en": "(Every time he gets angry, he really is like a fiery little squirrel.)"
   },
   "（比起大祭司，这小嘴一张就要变成土匪头子了。）": {
    "vi": "(So với Đại Tế Tư, cái miệng này mở ra là sắp thành đầu đảng thổ phỉ mất.)",
@@ -12393,6 +13289,14 @@
    "vi": "(Cái người thật sự dễ lừa, chưa chắc là ai đâu.)",
    "en": "(The one who's really easy to fool - who can say.)"
   },
+  "（说着这种话却一直在看……难道约书亚喜欢苹果？那可真是买对了。）": {
+   "vi": "(Nói mấy lời đó mà mắt thì cứ nhìn chằm chằm…… không lẽ Joshua thích táo? Vậy thì mua đúng rồi.)",
+   "en": "(Saying all that yet staring…… does Joshua like apples? Then I bought right.)"
+  },
+  "（这也太精准了！而且这么看来，我的注意力还真是在逐步下降……）": {
+   "vi": "(Chính xác quá! Mà như vậy thì, sự tập trung của ta đúng là đang giảm dần……)",
+   "en": "(That's so precise! And looking at it that way, my focus really is declining……)"
+  },
   "（这也算不上精美吧。这个扁扁的圆形就完全看不出来是番茄？还是土豆？还是别的什么东西……）": {
    "vi": "(Cái này cũng đâu gọi là tinh xảo. Cái hình tròn dẹt này hoàn toàn không nhìn ra là cà chua? Hay khoai tây? Hay cái gì khác……)",
    "en": "(Exquisite is a stretch. This flat circle - is it tomato? Potato? Something else……)"
@@ -12400,6 +13304,10 @@
   "（这是……恩佐的记忆？是我的失序能力吗……那个青年又是谁？）": {
    "vi": "(Đây là…… ký ức của Enzo? Là năng lực Dị Biệt của ta sao…… thanh niên đó lại là ai?)",
    "en": "(Is this…… Enzo's memory? My Outlier ability…… and who was that young man?)"
+  },
+  "（这是我之前说的，休息的意义……）": {
+   "vi": "(Đây là điều ta nói trước đây, ý nghĩa của nghỉ ngơi……)",
+   "en": "(This is what I said before, the meaning of rest……)"
   },
   "（那个人，又是谁……）": {
    "vi": "(Người đó, lại là ai……)",
