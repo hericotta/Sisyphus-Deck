@@ -675,6 +675,12 @@ function main() {
   const recipeRows = tableData.Recipe || [];
   const composeRows = tableData.ItemCompose || [];
 
+  // Profile fields the official tables leave empty, filled from 612346.xyz
+  // (data/archive-overlay/character-profile.json keeps the provenance).
+  const archiveProfilePath = path.join(ROOT, 'data', 'archive-overlay', 'character-profile.json');
+  const archiveProfile = fs.existsSync(archiveProfilePath) ? readJson(archiveProfilePath) : {};
+  const archivedBirthday = (heroId) => archiveProfile.birthdays?.[String(heroId)] ?? null;
+
   const downloadedEn = localeSources.get('en');
   const enMap = new Map(downloadedEn?.byKey ?? []);
   enSourceByKey = new Map([...enMap.keys()].map((key) => [key, 'crowdin']));
@@ -1342,7 +1348,7 @@ function main() {
       baseinfo,
       cv,
       cvPinyin: cvLatin,
-      birthday: hero.Birthday || null,
+      birthday: hero.Birthday || archivedBirthday(hero.ID) || null,
       dataName: hero.DataName || null,
       rareLevel: hero.RareLevel ?? null,
       power: hero.Power ?? null,
@@ -3329,7 +3335,7 @@ function main() {
     })),
     heroes: heroRowsForPhone.map((row) => {
       const hero = characterById.get(row.ID);
-      return { id: row.ID, name: hero.name, path: hero.path, birthday: parseBirthday(row.Birthday), liked: row.GiftPreference || [] };
+      return { id: row.ID, name: hero.name, path: hero.path, birthday: parseBirthday(row.Birthday) || archivedBirthday(row.ID), liked: row.GiftPreference || [] };
     }),
     reactionEvents: (tableData.PlayEvent || []).filter((row) => row.Enabled).map((row) => ({ id: row.ID, param: row.Param ?? null })),
     reactionGeneric: (tableData.PlayEventLine || [])
