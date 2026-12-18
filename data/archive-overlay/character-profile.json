@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source": "https://612346.xyz/zeroera/characters/",
+  "note": "Character profile fields the official game tables leave empty, read from the public fan archive profile cards (Chinese source only; no translation is invented). Consumers: scripts/build-data.mjs (character card and phone birthdays).",
+  "fetchedAt": "2026-12-18",
+  "birthdays": {
+    "3006": "5.18",
+    "3007": "2.3"
+  }
+}
