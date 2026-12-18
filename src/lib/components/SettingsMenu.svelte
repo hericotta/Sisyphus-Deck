@@ -200,7 +200,9 @@
                 {/if}
               </span>
               <span class="min-w-0 flex-1 truncate" lang={title.lang}>{title.text}</span>
-              <span class="font-num text-2xs text-foam-300">{formatDuration(track.duration)}</span>
+              {#if track.duration > 0}
+                <span class="font-num text-2xs text-foam-300">{formatDuration(track.duration)}</span>
+              {/if}
             </button>
           {/each}
         </div>
