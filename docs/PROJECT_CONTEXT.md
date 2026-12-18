@@ -58,7 +58,7 @@ These principles are the project's identity and must be preserved:
 | Component | Location | Access verified this onboarding |
 | --- | --- | --- |
 | GitHub | `hericotta/Sisyphus-Deck` | **PASS** — `gh` authenticated as `hericotta`; PRs, runs, deploy statuses read |
-| Vercel | current product domain `https://sisyphus-zeroera-5986.vercel.app` (confirmed by owner 2026-12-17); legacy stale URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` | **PASS** — public HTTP serves current `51f5201` build (routes, title, `lang="en"`, entry hash match; QA probe 10/10); dashboard, build logs, env vars, domains **BLOCKED** (no Vercel CLI/token on this host) |
+| Vercel | current product domain `https://sisyphus-ze.vercel.app` (confirmed by owner 2026-12-17); legacy stale URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` | **PASS** — public HTTP serves current `51f5201` build (routes, title, `lang="en"`, entry hash match; QA probe 10/10); dashboard, build logs, env vars, domains **BLOCKED** (no Vercel CLI/token on this host) |
 | Railway | GitHub integration `railway-app[bot]` ("Deployed to Railway", env `magnificent-hope / production`) | **NOT VERIFIED** — deployment records visible through GitHub; public URL unknown/not documented |
 | Netlify | site `sisyphusdeck` (PR deploy previews appear on PR checks; `netlify.toml` is in repo) | **NOT VERIFIED** — URL/credentials not confirmed |
 | Cloudflare R2 | bucket `zeroera-assets`, account `3478f2ed71c91d9101439bc17afe0315`; public base `https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev` | **PASS (read-only)** — SigV4 keys in `~/.config/zeroera/r2.env`; live ListObjectsV2 works (965 objects, 287.7 MB). No writes performed. |
@@ -69,7 +69,7 @@ These principles are the project's identity and must be preserved:
 
 ### Deployment state (updated 2026-12-17)
 
-The current product domain is **`https://sisyphus-zeroera-5986.vercel.app`** (confirmed
+The current product domain is **`https://sisyphus-ze.vercel.app`** (confirmed
 by the owner). Verified from this host on 2026-12-17: HTTP 200 on `/`, `/guide`,
 `/compare`, `/planner`, `/tidemarks`, `/characters`, `/characters/5006`; title
 `Sisyphus · ZeroERA Database`; `lang="en"`; JS entry `start.fZtrBAfm.js` (same as the

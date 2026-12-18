@@ -40,7 +40,7 @@ other branches get preview URLs.
 - The server function bundles `data/normalized` and the raw game tables
   (traced automatically from `src/lib/server/data.ts`).
 - Public URL (current product domain, confirmed by owner 2026-12-17):
-  https://sisyphus-zeroera-5986.vercel.app. Deployment Protection is set to previews
+  https://sisyphus-ze.vercel.app. Deployment Protection is set to previews
   only, so production is public while preview URLs require a Vercel login.
   The old URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` (project
   `sisyphus-deck`) serves a legacy pre-Dec-15 build and is not the product domain.

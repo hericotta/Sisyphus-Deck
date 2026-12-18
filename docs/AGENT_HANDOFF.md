@@ -60,7 +60,7 @@ Bucket `zeroera-assets` via public `https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc
 | `15de128` | Fixed stale QA production probe: `/database` → `/tidemarks`, removed dead `/api/raw` probe (`qa/src/production/probe.mjs`, `qa/run-qa.mjs`). Production probe verified 10/10 PASS |
 | `0835812` | Onboarding docs: `PROJECT_CONTEXT`, `ARCHITECTURE`, `DATA_DICTIONARY`, `ASSET_R2_PIPELINE` (rewritten), `DEVELOPMENT_STATUS`, `AGENT_HANDOFF`, root `AGENTS.md`, README banner |
 | `e9eb265` | `docs/CLAUDE_WORK_REVIEW.md` + AGENTS/handoff sections adopting the seven localization skills |
-| `ce7f208` | Set current product domain `https://sisyphus-zeroera-5986.vercel.app` in QA workflow, deployment doc, context, status and handoff; legacy Vercel URL documented as stale (not product) |
+| `ce7f208` | Set current product domain `https://sisyphus-ze.vercel.app` in QA workflow, deployment doc, context, status and handoff; legacy Vercel URL documented as stale (not product) |
 | `fe083a9` | `scripts/archive/*` tooling + tests: read-only crawl of 612346.xyz, gap report, additive-only R2 importer, `docs/ARCHIVE_612346_INTEGRATION.md` |
 | `adf5438` | Importer existence check via range GET (R2 objects API rejects HEAD); refreshed R2 registries after the first import (bucket 965 → 1,077 objects) |
 | `5fd55f9` | Story-lines overlay: 49 AVG chapters / 3,246 lines merged from the archive by exact `AvgConfig.FileName`, with `--check` drift guard |
@@ -88,7 +88,7 @@ Base: `origin/main` `51f5201`. Push/deploy requires owner approval.
 
 ### Production domain (updated 2026-12-17)
 
-The current product domain is **`https://sisyphus-zeroera-5986.vercel.app`** (confirmed
+The current product domain is **`https://sisyphus-ze.vercel.app`** (confirmed
 by the owner). Verified from this host: `/guide`, `/compare`, `/planner`, `/tidemarks`,
 `/characters`, `/characters/5006` all 200; title `Sisyphus · ZeroERA Database`;
 `lang="en"`; entry `start.fZtrBAfm.js` (matches local `51f5201` build); character page
@@ -122,7 +122,7 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
 1. **Approve pushing** `docs/onboarding-20261217` (the commits listed in §4) and
    opening a PR.
 2. **Vercel (resolved)**: current product domain is
-   `https://sisyphus-zeroera-5986.vercel.app` (owner-confirmed, verified current).
+   `https://sisyphus-ze.vercel.app` (owner-confirmed, verified current).
    Optional cleanup: redirect/retire legacy `sisyphus-deck-…` URL; Vercel remains the
    documented production host.
 3. **QA functional suite refresh**: update stale selectors/flows

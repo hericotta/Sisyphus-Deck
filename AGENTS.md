@@ -154,7 +154,7 @@ first. UI changes need a before/after check at desktop and mobile viewports when
   `/api/search`, `/api/raw`). The production probe was fixed on this branch.
 - `data/localization/intelligence/*` derived artifacts must be regenerated whenever
   `languages.json`, the XLIFF or Crowdin exports change (two scripts, both have `--check`).
-- Current product domain is `https://sisyphus-zeroera-5986.vercel.app` (verified serving
+- Current product domain is `https://sisyphus-ze.vercel.app` (verified serving
   the current `main` build). The old `sisyphus-deck-nguyenducanh7208-5986.vercel.app`
   URL is a legacy stale project — do not use it. Vercel dashboard is still unreachable
   from this host (no CLI/token).
