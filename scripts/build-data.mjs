@@ -684,6 +684,9 @@ function main() {
   // official tables (Chinese source only, provenance kept per chapter).
   const archiveStoryPath = path.join(ROOT, 'data', 'archive-overlay', 'character-story.json');
   const archiveStory = fs.existsSync(archiveStoryPath) ? readJson(archiveStoryPath) : {};
+  // In-repo VI/EN for those chapters, keyed by "heroId:level" (never invented at build time).
+  const archiveStoryTranslationsPath = path.join(ROOT, 'data', 'archive-overlay', 'character-story-translations.json');
+  const archiveStoryTranslations = fs.existsSync(archiveStoryTranslationsPath) ? readJson(archiveStoryTranslationsPath) : {};
 
   const downloadedEn = localeSources.get('en');
   const enMap = new Map(downloadedEn?.byKey ?? []);
@@ -1326,12 +1329,15 @@ function main() {
           title: localized(row.ArchiveTitle, zhMap, viMap, enMap),
           text: localized(row.Archive, zhMap, viMap, enMap)
         }))
-      : (archiveStory.chapters?.[String(hero.ID)] ?? []).map((chapter) => ({
-          level: chapter.level,
-          title: { key: null, zh: chapter.title, vi: null, en: null },
-          text: { key: null, zh: chapter.text, vi: null, en: null },
-          source: '612346.xyz'
-        }));
+      : (archiveStory.chapters?.[String(hero.ID)] ?? []).map((chapter) => {
+          const translated = archiveStoryTranslations.chapters?.[`${hero.ID}:${chapter.level}`];
+          return {
+            level: chapter.level,
+            title: { key: null, zh: chapter.title, vi: null, en: null },
+            text: { key: null, zh: chapter.text, vi: translated?.vi ?? null, en: translated?.en ?? null },
+            source: '612346.xyz'
+          };
+        });
     // Phone reaction messages (PlayEventLine, Review 2 = retired). Hero lines
     // carry the hero in their ID (300111 -> 3001); {0} is the stage or level.
     const reactions = (tableData.PlayEventLine || [])
