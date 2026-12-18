@@ -127,6 +127,7 @@ try {
     '/recipes/recipe-70001',
     '/story',
     '/story/avg-1',
+    '/audio',
     '/stages/1001',
     '/search?q=Zero'
   ];

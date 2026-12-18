@@ -136,7 +136,7 @@ function matchSplash(key) {
 // Folders indexed by file name into data/assets/media-registry.json (see
 // buildLibrary): icons, audio and art taken over from the game client. Keys
 // are matched case- and separator-insensitively (stemKey).
-export const LIBRARY_PREFIXES = ['icons', 'voice', 'bgm', 'scenes', 'cg', 'skins', 'tachie'];
+export const LIBRARY_PREFIXES = ['icons', 'voice', 'bgm', 'ambient', 'audio', 'scenes', 'cg', 'skins', 'tachie'];
 const AUDIO_EXT = /\.(?:mp3|m4a|ogg)$/i;
 
 export function libraryPrefix(key) {
