@@ -680,6 +680,10 @@ function main() {
   const archiveProfilePath = path.join(ROOT, 'data', 'archive-overlay', 'character-profile.json');
   const archiveProfile = fs.existsSync(archiveProfilePath) ? readJson(archiveProfilePath) : {};
   const archivedBirthday = (heroId) => archiveProfile.birthdays?.[String(heroId)] ?? null;
+  // Archive chapters for heroes whose HobbyLevel rows are absent from the
+  // official tables (Chinese source only, provenance kept per chapter).
+  const archiveStoryPath = path.join(ROOT, 'data', 'archive-overlay', 'character-story.json');
+  const archiveStory = fs.existsSync(archiveStoryPath) ? readJson(archiveStoryPath) : {};
 
   const downloadedEn = localeSources.get('en');
   const enMap = new Map(downloadedEn?.byKey ?? []);
@@ -1316,11 +1320,18 @@ function main() {
     const chapterRows = hobbyLevelRows
       .filter((row) => row.HeroID === hero.ID && row.Archive && zhMap.has(row.Archive))
       .sort((a, b) => a.Level - b.Level);
-    const storyChapters = chapterRows.map((row) => ({
-      level: row.Level,
-      title: localized(row.ArchiveTitle, zhMap, viMap, enMap),
-      text: localized(row.Archive, zhMap, viMap, enMap)
-    }));
+    const storyChapters = chapterRows.length
+      ? chapterRows.map((row) => ({
+          level: row.Level,
+          title: localized(row.ArchiveTitle, zhMap, viMap, enMap),
+          text: localized(row.Archive, zhMap, viMap, enMap)
+        }))
+      : (archiveStory.chapters?.[String(hero.ID)] ?? []).map((chapter) => ({
+          level: chapter.level,
+          title: { key: null, zh: chapter.title, vi: null, en: null },
+          text: { key: null, zh: chapter.text, vi: null, en: null },
+          source: '612346.xyz'
+        }));
     // Phone reaction messages (PlayEventLine, Review 2 = retired). Hero lines
     // carry the hero in their ID (300111 -> 3001); {0} is the stage or level.
     const reactions = (tableData.PlayEventLine || [])
