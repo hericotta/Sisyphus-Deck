@@ -3746,20 +3746,6 @@ function main() {
   const sizes = {};
   sizes['meta.json'] = writeJson('meta.json', meta);
   sizes['tables-index.json'] = writeJson('tables-index.json', tableIndex);
-  // A character's Tidemark thumbnail comes from its first SubCard. When that
-  // splash isn't registered under the hero base, reuse the linked Tidemark's
-  // own registered art instead of showing a placeholder.
-  const tidemarkAssetById = new Map(tidemarks.map((tidemark) => [tidemark.id, tidemark]));
-  for (const character of characters) {
-    if (!character.assets) continue;
-    const linked = (character.subcards ?? [])
-      .map((sub) => tidemarkAssetById.get(sub.id))
-      .find((tidemark) => tidemark?.assets?.staticSrc);
-    if (!linked) continue;
-    character.assets.subStaticSrc ??= linked.assets.staticSrc;
-    character.assets.subCardSrc ??= linked.assets.cardSrc;
-    character.assets.subAnimatedSrc ??= linked.assets.animatedSrc;
-  }
   sizes['characters.json'] = writeJson('characters.json', characters);
   sizes['tidemarks.json'] = writeJson('tidemarks.json', tidemarks);
   sizes['upcoming.json'] = writeJson('upcoming.json', upcoming);
