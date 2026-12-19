@@ -27,7 +27,10 @@ function firstPublicUrl() {
       // Ignore malformed local runtime state.
     }
   }
-  return 'https://sisyphus.share.zrok.io';
+  // The zrok tunnel domain (sisyphus.share.zrok.io) is long gone; the current
+  // production domain is sisyphus-ze.vercel.app (verified serving the current
+  // main build, 2026-12-19).
+  return 'https://sisyphus-ze.vercel.app';
 }
 
 const envNumber = (name, fallback) => {
