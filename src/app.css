@@ -537,6 +537,15 @@
     background: #1b1b1d;
     color: #a9a6a2;
     border-top: 3px solid var(--color-crimson-500);
+    padding-bottom: 1rem;
+  }
+
+  /* The floating section bar sits over the page bottom on phones: keep the
+     footer content (incl. the built-with logos) clear of it. */
+  @media (max-width: 1023.98px) {
+    body:has(.detail-tabs) footer.site-footer {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
   }
   .site-footer .text-hull-500 {
     color: #4a4950;
@@ -1031,7 +1040,7 @@
   /* Detail section pills (after hsr.nanoka.cc): centred and sticky on wide
      screens, a floating bar at the bottom of the viewport on phones. */
   .detail-tabs {
-    @apply fixed inset-x-3 bottom-3 z-20 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] gap-1 overflow-x-auto rounded-xl border border-hull-600/70 bg-hull-900/90 p-1 shadow-(--shadow-nav) backdrop-blur-md [scrollbar-width:none] pointer-events-auto lg:static lg:mx-0 [&::-webkit-scrollbar]:hidden;
+    @apply fixed inset-x-3 bottom-3 z-20 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] gap-1 overflow-x-auto rounded-xl border border-hull-600/70 bg-hull-900 p-1 shadow-(--shadow-nav) [scrollbar-width:none] pointer-events-auto lg:static lg:mx-0 [&::-webkit-scrollbar]:hidden;
   }
 
   .detail-tab {
