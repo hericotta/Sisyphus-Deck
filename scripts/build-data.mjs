@@ -2621,13 +2621,24 @@ function main() {
   const outfits = (tableData.Skin || [])
     .map((row) => ({ id: row.ID, heroId: row.HeroID, name: textOrNull(row.SkinName), description: textOrNull(row.SkinDes) }))
     .filter((row) => row.name);
-  // Outfit art on R2 (skins/Skin_List_{Base}_{n}.webp, n = the outfit's number:
-  // 300101 -> 1) and the character's full-body art (tachie/{Base}.webp).
+  // Outfit art on R2: the default form is skins/Skin_List_{Base}_{n}.webp
+  // (n = the outfit's number: 300101 -> 1). A hero's single alternate outfit is
+  // stored as the "Sub1" skin family instead (Skin_List_{Base}Sub1_1 /
+  // Skin_Display_{Base}Sub1_2), so those are the fallback for the second outfit.
+  // The character's full-body art is tachie/{Base}.webp.
+  const outfitArt = (base, outfitId, index) => {
+    if (!base) return null;
+    const direct = mediaSrc('skins', `Skin_List_${base}_${outfitId % 100}`);
+    if (direct) return direct;
+    // A lone outfit whose id doesn't end in 1 still uses the base skin.
+    if (index === 0) return mediaSrc('skins', `Skin_List_${base}_1`);
+    return mediaSrc('skins', `Skin_List_${base}Sub1_1`) ?? mediaSrc('skins', `Skin_Display_${base}Sub1_2`) ?? null;
+  };
   for (const hero of characters) {
     const base = hero.assets?.base;
     hero.outfits = outfits
       .filter((outfit) => outfit.heroId === hero.id)
-      .map((outfit) => ({ ...outfit, imageSrc: base ? mediaSrc('skins', `Skin_List_${base}_${outfit.id % 100}`) : null }));
+      .map((outfit, index) => ({ ...outfit, imageSrc: outfitArt(base, outfit.id, index) }));
     if (hero.assets) hero.assets.fullBodySrc = base ? mediaSrc('tachie', base) : null;
   }
   // ---- Abyss (深渊秘境): Tower + TowerStage + ProgressBox + Buff ----
