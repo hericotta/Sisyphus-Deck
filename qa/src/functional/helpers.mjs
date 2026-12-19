@@ -5,13 +5,15 @@ export function cards(page, prefix) {
 }
 
 export function resultLinks(page) {
-  return page.locator('main a.panel-flat[href]');
+  // List/search entries render as "transmission" cards (was "panel-flat").
+  return page.locator('main a.transmission[href]');
 }
 
 export async function submitForm(page, form) {
   const before = page.url();
-  const submit = form.locator('button[type="submit"]').first();
-  await submit.click();
+  // The visible submit control is often sr-only and covered by a label, so
+  // clicking it times out. requestSubmit() fires the same submit/navigation.
+  await form.evaluate((element) => element.requestSubmit());
   await page
     .waitForURL((url) => url.toString() !== before, { timeout: 15000 })
     .catch(() => {});

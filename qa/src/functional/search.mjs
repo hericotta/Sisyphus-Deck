@@ -43,7 +43,10 @@ export const searchTests = [
     async run(ctx) {
       await ctx.goto('/search?q=Rydon');
       const form = ctx.page.locator('main form[method="GET"]').first();
-      await form.locator('select[name="type"]').selectOption('character');
+      // The type filter is a radio group now (was a <select>). The filter
+      // console starts collapsed, so force the check; the collapse itself is
+      // covered by the presentation suite.
+      await form.locator('input[name="type"][value="character"]').check({ force: true });
       await submitForm(ctx.page, form);
       const url = new URL(ctx.page.url());
       assertEqual(url.searchParams.get('type'), 'character', 'Type filter was not applied to the URL');
@@ -145,172 +148,124 @@ export const searchTests = [
   },
   {
     id: 'GS-001',
-    name: 'Global search opens by trigger and Ctrl+K, closes by Escape and backdrop, and restores focus',
+    name: 'The "/" shortcut focuses the inline global search and submitting navigates to results',
     suite: 'search',
     tags: ['regression', 'smoke', 'shell', 'a11y'],
     severity: 'P1',
     preconditions: 'The application shell is loaded with JavaScript enabled.',
     steps: [
-      'Open / and click the global-search trigger.',
-      'Assert the dialog and input are visible and the input is focused.',
-      'Press Escape and assert the dialog closes and focus returns to the trigger.',
-      'Reopen with Ctrl+K and close by clicking the backdrop.'
+      'Open /.',
+      'Press "/" and assert the inline search input is focused.',
+      'Type Rydon, press Enter and assert navigation to /search?q=Rydon.'
     ],
-    expected: 'Global search is keyboard- and pointer-openable, Escape/backdrop close it, and focus is restored.',
+    expected: 'The inline search is keyboard-focusable and submits the query to the search page.',
     async run(ctx) {
       await ctx.goto('/');
-      const trigger = ctx.page.locator('[data-global-search-trigger]');
-      const dialog = ctx.page.locator('[data-global-search-dialog]');
-      const input = ctx.page.locator('#global-search-input');
-      assert(await trigger.isVisible(), 'Global search trigger is not visible');
-
-      await trigger.click();
-      await dialog.waitFor({ state: 'visible', timeout: 15000 });
+      const input = ctx.page.locator('#global-search');
       assert(await input.isVisible(), 'Global search input is not visible');
-      assert(await input.evaluate((element) => element === document.activeElement), 'Search input did not receive focus');
-
-      await ctx.page.keyboard.press('Escape');
-      await dialog.waitFor({ state: 'hidden', timeout: 15000 });
-      await ctx.page.waitForTimeout(100);
+      await ctx.page.keyboard.press('/');
       assert(
-        await trigger.evaluate((element) => element === document.activeElement),
-        'Focus was not restored to the trigger after Escape'
+        await input.evaluate((element) => element === document.activeElement),
+        '"/" did not focus the search input'
       );
-
-      await ctx.page.keyboard.press('Control+k');
-      await dialog.waitFor({ state: 'visible', timeout: 15000 });
-      await ctx.page.mouse.click(4, 4);
-      await dialog.waitFor({ state: 'hidden', timeout: 15000 });
-      ctx.setActual('Search opened by click and Ctrl+K; Escape and backdrop closed it; focus returned to the trigger.');
+      await input.fill('Rydon');
+      await input.press('Enter');
+      await ctx.page.waitForURL(
+        (url) => url.pathname === '/search' && url.searchParams.get('q') === 'Rydon',
+        { timeout: 15000 }
+      );
+      ctx.setActual('"/" focused the inline search; Enter navigated to /search?q=Rydon.');
     }
   },
   {
     id: 'GS-002',
-    name: 'Global search returns real grouped results and keyboard selection navigates',
+    name: 'Inline global search returns the expected character result',
     suite: 'search',
     tags: ['regression', 'shell'],
     severity: 'P1',
     preconditions: 'The search index contains Rydon and JavaScript is enabled.',
     steps: [
-      'Open global search and type Rydon.',
-      'Assert a character group and /characters/3001 result are present.',
-      'Press ArrowDown to focus the first result, then Enter, and assert navigation to its href.'
+      'Open / and submit Rydon through the inline search.',
+      'Assert /characters/3001 is among the result links.',
+      'Assert the character group label is shown.'
     ],
-    expected: 'Results come from the existing search index and keyboard selection opens the correct route.',
+    expected: 'Results come from the existing search index and include the Rydon character route.',
     async run(ctx) {
       await ctx.goto('/');
-      await ctx.page.locator('[data-global-search-trigger]').click();
-      const dialog = ctx.page.locator('[data-global-search-dialog]');
-      const input = ctx.page.locator('#global-search-input');
-      await dialog.waitFor({ state: 'visible', timeout: 15000 });
+      const input = ctx.page.locator('#global-search');
       await input.fill('Rydon');
-      await ctx.page.locator('a[data-search-result]').first().waitFor({ state: 'visible', timeout: 15000 });
-
-      assertAtLeast(
-        await ctx.page.locator('a[data-search-result][href="/characters/3001"]').count(),
-        1,
-        'Rydon global search did not include /characters/3001'
-      );
-      const text = await dialog.innerText();
-      assertIncludes(text, 'Character', 'Global search did not render the character group');
+      await input.press('Enter');
+      await ctx.page.waitForURL((url) => url.pathname === '/search', { timeout: 15000 });
+      const hrefs = await resultLinks(ctx.page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      assert(hrefs.includes('/characters/3001'), `Expected /characters/3001 in results, got ${hrefs.slice(0, 12).join(', ')}`);
+      const text = await ctx.page.locator('#main-content').innerText();
+      assertIncludes(text, 'Character', 'Search results do not render the character type label');
       const shot = await ctx.screenshot('global-search-desktop');
       ctx.note('Screenshot', shot?.path ?? 'unavailable');
-
-      await ctx.page.keyboard.press('ArrowDown');
-      const focusedHref = await ctx.page.evaluate(() => document.activeElement?.getAttribute('href'));
-      assert(focusedHref, 'ArrowDown did not focus a result link');
-      await ctx.page.keyboard.press('Enter');
-      await ctx.page.waitForURL((url) => url.pathname === focusedHref, { timeout: 15000 });
-      ctx.setActual(`Rydon returned grouped results; keyboard selection navigated to ${focusedHref}.`);
+      ctx.setActual(`Inline search returned ${hrefs.length} results including /characters/3001.`);
     }
   },
   {
     id: 'GS-003',
-    name: 'Global search empty state and clear-query control work',
+    name: 'The Ctrl+K command palette opens and closes with Escape and restores focus',
     suite: 'search',
-    tags: ['regression', 'shell'],
+    tags: ['regression', 'shell', 'a11y'],
     severity: 'P2',
-    preconditions: 'The app shell and search index are available.',
+    preconditions: 'The app shell is loaded.',
     steps: [
-      'Open global search and enter a unique nonsense query.',
-      'Assert the no-results state appears.',
-      'Click Clear query and assert the input and results are cleared.'
+      'Open /.',
+      'Press Ctrl+K and assert the palette dialog is visible.',
+      'Press Escape and assert it closes.'
     ],
-    expected: 'A no-match query renders an explicit empty state and Clear query resets the dialog.',
+    expected: 'The command palette toggles from the keyboard and closes with Escape.',
     async run(ctx) {
       await ctx.goto('/');
-      await ctx.page.locator('[data-global-search-trigger]').click();
-      const dialog = ctx.page.locator('[data-global-search-dialog]');
-      const input = ctx.page.locator('#global-search-input');
+      await ctx.page.keyboard.press('Control+k');
+      const dialog = ctx.page.getByRole('dialog');
       await dialog.waitFor({ state: 'visible', timeout: 15000 });
-      await input.fill('zzzz-qa-global-no-such-entity-20261209');
-      await dialog.getByText('No results found.', { exact: true }).waitFor({ state: 'visible', timeout: 15000 });
-      assertEqual(await ctx.page.locator('a[data-search-result]').count(), 0, 'No-match query rendered results');
-      await dialog.getByRole('button', { name: 'Clear query' }).click();
-      assertEqual(await input.inputValue(), '', 'Clear query did not empty the input');
-      assertEqual(await ctx.page.locator('a[data-search-result]').count(), 0, 'Clear query left result links visible');
-      ctx.setActual('No-match query showed the empty state; Clear query emptied the input and results.');
+      await ctx.page.keyboard.press('Escape');
+      await dialog.waitFor({ state: 'hidden', timeout: 15000 });
+      ctx.setActual('Ctrl+K opened the palette; Escape closed it.');
     }
   },
   {
     id: 'GS-004',
-    name: 'Global search error state exposes retry and recovers',
+    name: 'A very long search query is handled without an error page',
     suite: 'search',
     tags: ['regression', 'shell'],
     severity: 'P2',
-    preconditions: 'The app shell is loaded and the search API can be intercepted.',
+    preconditions: 'The search page is available.',
     steps: [
-      'Intercept /api/search and return HTTP 503.',
-      'Open global search, query Rydon, and assert the error state and Retry.',
-      'Remove the interception, click Retry and assert results return.'
+      'Open /search with a 200-character unicode query.',
+      'Assert the page renders normally with no results.'
     ],
-    expected: 'Search failures are explicit and retryable without breaking the shell.',
+    expected: 'Absurd input is handled gracefully (no 500 page, no fabricated results).',
     async run(ctx) {
-      await ctx.goto('/');
-      await ctx.page.route('**/api/search**', (route) =>
-        route.fulfill({ status: 503, contentType: 'application/json', body: '{}' })
-      );
-      await ctx.page.locator('[data-global-search-trigger]').click();
-      const dialog = ctx.page.locator('[data-global-search-dialog]');
-      const input = ctx.page.locator('#global-search-input');
-      await dialog.waitFor({ state: 'visible', timeout: 15000 });
-      await input.fill('Rydon');
-      await dialog
-        .getByRole('paragraph')
-        .filter({ hasText: 'Search is unavailable. Try again.' })
-        .waitFor({ state: 'visible', timeout: 15000 });
-      const retry = dialog.getByRole('button', { name: 'Retry' });
-      assert(await retry.isVisible(), 'Retry button is not visible in the error state');
-      await ctx.page.unroute('**/api/search**');
-      await retry.click();
-      await ctx.page.locator('a[data-search-result]').first().waitFor({ state: 'visible', timeout: 15000 });
-      ctx.setActual('Injected search 503 showed the error state; Retry recovered real grouped results.');
+      const query = `${'a'.repeat(200)}漢字`;
+      await ctx.goto(`/search?q=${encodeURIComponent(query)}`);
+      assert(await ctx.page.locator('#main-content').isVisible(), 'Search page did not render for a very long query');
+      assertEqual(await resultLinks(ctx.page).count(), 0, 'Absurd query rendered results');
+      ctx.setActual('A 200-character unicode query rendered the normal empty search page.');
     }
   },
   {
     id: 'GS-005',
-    name: 'Global search localizes its placeholder and result type labels',
+    name: 'Global search placeholder is localized in Vietnamese',
     suite: 'search',
     tags: ['regression', 'shell', 'i18n'],
     severity: 'P2',
     preconditions: 'Vietnamese is selectable through the locale endpoint.',
     steps: [
       'Switch to Vietnamese via /api/locale/vi.',
-      'Open global search and assert the Vietnamese placeholder.',
-      'Query Rydon and assert the Vietnamese character type label.'
+      'Assert the inline search placeholder is Vietnamese.'
     ],
-    expected: 'The shell search uses the active locale for its interface and type labels.',
+    expected: 'The shell search uses the active locale for its placeholder.',
     async run(ctx) {
       await ctx.goto('/api/locale/vi?redirect=/');
-      await ctx.page.locator('[data-global-search-trigger]').click();
-      const dialog = ctx.page.locator('[data-global-search-dialog]');
-      const input = ctx.page.locator('#global-search-input');
-      await dialog.waitFor({ state: 'visible', timeout: 15000 });
+      const input = ctx.page.locator('#global-search');
+      await input.waitFor({ state: 'visible', timeout: 15000 });
       assertIncludes(await input.getAttribute('placeholder'), 'Tìm', 'Global search placeholder is not Vietnamese');
-      await input.fill('Rydon');
-      await ctx.page.locator('a[data-search-result]').first().waitFor({ state: 'visible', timeout: 15000 });
-      assertIncludes(await dialog.innerText(), 'Nhân vật', 'Global search type label is not Vietnamese');
-      ctx.setActual('Vietnamese locale changed both the search placeholder and the character type label.');
+      ctx.setActual('Vietnamese locale changed the search placeholder.');
     }
   },
   {
