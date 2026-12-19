@@ -84,7 +84,7 @@
 
 {#if heroSide}
   <div class="zr-enter grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-    <header class="detail-hero detail-hero-overlay" data-archetype={archetype}>
+    <header class="detail-hero detail-hero-overlay" data-detail-header data-archetype={archetype}>
       {#if media}
         <div class="detail-hero-art">{@render media()}</div>
         <div class="detail-hero-scrim"></div>
@@ -98,6 +98,7 @@
 {:else}
   <header
     class="detail-hero zr-enter {split && media ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]' : ''}"
+    data-detail-header
     data-archetype={archetype}
   >
     {#if media}

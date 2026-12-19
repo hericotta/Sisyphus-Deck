@@ -61,7 +61,7 @@
 
     <nav
       class="hidden min-w-0 shrink-0 items-center gap-1.5 text-xs font-medium lg:flex"
-      aria-label={t(locale, 'nav.breadcrumb')}
+      aria-label={t(locale, 'nav.location')}
     >
       <a
         href={domain.href}

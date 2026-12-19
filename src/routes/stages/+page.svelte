@@ -70,7 +70,7 @@
           </span>
           <span class="min-w-0">
             <span class="block truncate text-sm font-medium text-foam-100 transition-colors group-hover:text-tide-300">
-              {name.text ?? `Stage #${stage.id}`}
+              {name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}
             </span>
             <span class="block truncate text-2xs text-foam-500">
               {description.text ?? textOf(stage.commentLabel, locale) ?? stage.comment ?? '—'}
