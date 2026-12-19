@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import { display, storyKindLabel } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import DetailHeader from '#lib/components/DetailHeader.svelte';
+  import JsonLd from '#lib/components/JsonLd.svelte';
   import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
@@ -25,6 +27,21 @@
 </script>
 
 <svelte:head><title>{title.text ?? storyKindLabel(locale, entry.kind)} · {t(locale, 'story.title')}</title></svelte:head>
+
+<JsonLd
+  data={{
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: title.text ?? storyKindLabel(locale, entry.kind),
+    description: body.text?.replace(/\s+/g, ' ').trim().slice(0, 240) || undefined,
+    genre: storyKindLabel(locale, entry.kind),
+    image: r2Src(entry.bgSrc) ?? undefined,
+    ...(r2Src(entry.audioSrc)
+      ? { audio: { '@type': 'AudioObject', contentUrl: r2Src(entry.audioSrc) } }
+      : {}),
+    url: page.url.origin + page.url.pathname
+  }}
+/>
 
 <EntityDetailLayout
   archetype="document"
