@@ -11,8 +11,8 @@
   GitHub Actions workflow. Crowdin writes them using `%locale%`, so a language
   can appear as `en-US` or `vi-VN`; the registry records which directory is
   authoritative. Legacy `en/` and `vi/` directories remain readable.
-- `sync-status.json` is written only when a validated translation branch is
-  pushed. It derives its language list from the registry.
+  Automatic sync was removed by owner decision (2026-12-19): these mirrors are
+  the final corpus and only the owner updates them by hand.
 - A language removed or disabled in Crowdin disappears from the registry and
   therefore from the selector. Its old files are **archived, not deleted**:
   removing translation history requires an explicit, separate decision.

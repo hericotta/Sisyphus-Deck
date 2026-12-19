@@ -120,22 +120,26 @@ specific old DOM contracts. Neither validates the newest interactive UX end-to-e
 
 1. **Drops unresolved** — all 168 drop pools are `found:false` with 0 rewards.
 2. **Stages** — 9 unresolved `Stage.MonsterPreview` references.
-3. **Story VI** — 33 records lack VI text.
+3. **Story VI** — 0 records with zh text and no VI; 55 records (88 fields) carry
+   TextMap keys absent from the shipped source (game-side gap, neutral labels
+   rendered). Fixed classification on branch `fix/review-214-264-20261219`.
 4. **Assets unused** — live R2 `cg/` (19) and `scenes/` (40) not indexed in the repo
    snapshot/registries and not consumed by code; `cabinLive` drops scene IDs;
    `media-registry.json` `cg`/`scenes` sections empty; 22 `Opray_*.wav` unmapped.
 5. **Stale R2 snapshot** — 906 committed objects vs 965 live (59 live-only).
-6. **Localization** — 127 keys missing VI (zh fallback); stale `sync-status.json`
-   (11 targets vs 2 languages); Crowdin PR #64 unmerged.
-7. **Routes** — `/skills` route missing while skill docs/paths exist; orphan admin
-   strings in message files.
+6. **Localization** — 127 keys missing VI (zh fallback; proper nouns excluded by
+   policy); Crowdin auto-sync removed by owner decision (2026-12-19); `sync-status.json`
+   deleted; Crowdin PR #64 unmerged.
+7. **Routes** — `/skills` route missing while skill docs/paths exist. Admin strings
+   removed from message files on branch `fix/review-214-264-20261219`.
 8. **i18n** — search page bypasses `localizedLoad`; UI message files
    `src/lib/messages/{en,vi,zh}.ts` must stay key-identical.
-9. **SEO** — no sitemap, robots, canonical, or JSON-LD.
+9. **SEO** — fixed on branch `fix/review-214-264-20261219` (`robots.txt`, sitemap,
+   canonical). JSON-LD still missing.
 10. **Validation** — hardcoded expected counts in `validate-data.mjs`; permanent
     `verifiedAssets` warning; `systems.json` and `upcoming.json` unvalidated.
-11. **Stale docs** — `README.md`, `TRANSLATION_POLICY.md`, `SELF_HOSTING.md`,
-    operational-status and sync-status docs have outdated counts/routes/coverage.
+11. **Stale docs** — `TRANSLATION_POLICY.md`, `SELF_HOSTING.md`,
+    operational-status have outdated counts/routes/coverage.
 12. **No linter** configured.
 13. **QA** — functional suite stale (see §4); `qa/ai-qa-agent` branch unmerged.
 

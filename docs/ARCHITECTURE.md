@@ -236,9 +236,9 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
 
 ## 12. Architecture-level debt
 
-- Stale docs: `README.md` routes/counts, `docs/TRANSLATION_POLICY.md`,
-  `docs/SELF_HOSTING.md`, `docs/localization/operational-status.md`,
-  `data/crowdin/sync-status.json` (11 locales vs 2 in `languages.json`).
+- Stale docs: `docs/TRANSLATION_POLICY.md`,
+  `docs/SELF_HOSTING.md`, `docs/localization/operational-status.md`
+  (outdated counts/routes).
 - Orphaned admin-era strings in messages (`admin.*`, `database.*`, `nav.dock*`) and
   `.env.example` (`ADMIN_*`, `npm run admin:hash`); no code uses them.
 - `/skills` links exist in `meta.modules`, skill records and `search-index.json` but no

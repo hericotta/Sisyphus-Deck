@@ -48,78 +48,16 @@ other branches get preview URLs.
   domain, then create the DNS record it shows (CNAME `cname.vercel-dns.com`
   for a subdomain, or the A record for an apex domain). HTTPS is automatic.
 
-## Option A — Netlify (free option, no card expected)
+## Option A — Netlify (dormant)
 
-Netlify supports this project with `@sveltejs/adapter-netlify` and provides a
-free `*.netlify.app` subdomain. A custom domain is optional.
-
-The repository already contains:
-
-- `netlify.toml` with:
-  ```toml
-  [build]
-    command = "npm run data:build && npm run build:netlify"
-    publish = "build"
-
-  [functions]
-    included_files = ["data/normalized/**", "data/source/game-tables/**", "data/source/StringCn_zh-Hans.textmap.json"]
-  ```
-- a `build:netlify` script that sets `DEPLOY_TARGET=netlify` for the build
-- adapter selection in `vite.config.ts`: Netlify only when
-  `DEPLOY_TARGET=netlify`, otherwise adapter-node
-
-`included_files` is required: the SvelteKit function reads normalized JSON and
-raw source tables at runtime.
-
-### Deploy from GitHub (easiest)
-
-1. Push the project to GitHub.
-2. Sign in to Netlify with GitHub.
-3. **Add new site → Import an existing project → GitHub**.
-4. Pick the repository. Netlify should read `netlify.toml`; confirm:
-   - Build command: `npm run data:build && npm run build:netlify`
-   - Publish directory: `build`
-5. Set environment variables (Site configuration → Environment variables):
-   ```env
-   NODE_VERSION=24
-   ```
-6. Deploy. Open the `*.netlify.app` URL.
-
-No `ORIGIN` is needed for Netlify deployments: the request URL is the public
-URL, so SvelteKit's origin check matches. Set it only if you later put the site
-behind a proxy that rewrites the origin.
-
-### Deploy from Termux with the Netlify CLI
-
-```bash
-npm run data:build
-npm run build:netlify
-npx netlify-cli@latest login
-npx netlify-cli@latest link
-npx netlify-cli@latest deploy --prod --dir build
-```
-
-`netlify login` opens a browser for authorization. The CLI may require Deno for
-local edge-function emulation, which does not run on Termux; that affects
-`netlify dev` locally, not the deployed site. The generated Netlify function can
-be tested directly with Node from the project root:
-
-```bash
-node --input-type=module -e "
-import fn from './.netlify/v1/functions/sveltekit-render.mjs';
-const res = await fn(new Request('http://localhost/'), { ip: '127.0.0.1' });
-console.log(res.status, (await res.text()).length);
-"
-```
-
-Netlify's free tier has monthly build/bandwidth limits and serverless function
-invocations. Confirm current limits and whether a card is requested on the
-sign-up page; the free plan has historically not required one.
+Dormant by owner decision (2026-12-19): `https://sisyphus-ze.vercel.app` is the
+only production domain. `netlify.toml` and the `build:netlify` script remain in
+the repo for reference but are never deployed or probed.
 
 ## Option B — Render / Railway / Fly.io
 
 Render is a good managed Node host, but it may ask for card verification. Use
-this option only if Netlify is unavailable.
+this option only if Vercel is unavailable.
 
 Use a Node or Docker service, not a static site.
 
