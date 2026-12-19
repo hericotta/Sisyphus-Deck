@@ -343,8 +343,35 @@ assert((localization.corrections?.total ?? 0) > 0, 'Expected documented VI name 
 assert(items.filter((row) => row.name?.vi).length === 382, 'Not all item-DB names have a Vietnamese source');
 assert(items.filter((row) => row.description?.vi).length === 356, 'Unexpected item-DB VI description coverage');
 
-const untranslatedStories = story.filter((row) => !row.titleValue?.vi && !row.textValue?.vi && !row.lines.some((line) => line.textValue?.vi)).length;
-if (untranslatedStories) warn(`${untranslatedStories} story records have no Vietnamese text in any supplied source; Chinese is shown.`);
+// Story coverage classification (2026-12-19 review of PRs #214-#264, D-2):
+// 1. Dangling source key: the build marked the title/text as a TextMap key the
+//    shipped StringCn_zh-Hans.textmap.json does not contain (VoiceName.*,
+//    VoiceDes.*, HobbyStoryDes.*, AvgSummary.4001ps+). The game never shipped
+//    the text for these keys, so no translation can exist without game-side
+//    source. Reported per record and per field instead of a blanket gap count.
+// 2. Translation gap: the zh text is real Chinese and no VI came from any source.
+// 3. Null title/text (chapters, crew topics) and synthetic labels (letters)
+//    are by design and are not counted.
+const HAN_TEXT = /\p{Script=Han}/u;
+const danglingKeyFields = (row) => {
+  const fields = [];
+  if (row.titleValue?.dangling) fields.push(row.titleValue.key);
+  if (row.textValue?.dangling) fields.push(row.textValue.key);
+  for (const line of row.lines) if (line.textValue?.dangling) fields.push(line.textValue.key);
+  return fields;
+};
+const danglingKeyRecords = story.filter((row) => danglingKeyFields(row).length > 0);
+if (danglingKeyRecords.length) {
+  const fieldCount = danglingKeyRecords.reduce((sum, row) => sum + danglingKeyFields(row).length, 0);
+  const distinctKeys = [...new Set(danglingKeyRecords.flatMap(danglingKeyFields))];
+  warn(`${danglingKeyRecords.length} story records (${fieldCount} title/text/line fields, ${distinctKeys.length} distinct keys) carry TextMap keys absent from the shipped source; the game never shipped this text, so no translation exists. Needs game-side source, not translation.`);
+  warn(`dangling-key story slugs: ${danglingKeyRecords.map((row) => row.slug).join(', ')}`);
+}
+const isRealZhGap = (value) => value?.zh && HAN_TEXT.test(value.zh) && !value.vi && !value.dangling;
+const realZhNoVi = story.filter((row) =>
+  isRealZhGap(row.titleValue) || isRealZhGap(row.textValue) || row.lines.some((line) => isRealZhGap(line.textValue))
+);
+if (realZhNoVi.length) warn(`${realZhNoVi.length} story records have real Chinese text with no Vietnamese in any supplied source; Chinese is shown.`);
 const unresolvedMonsterRefs = stages.reduce((sum, stage) => sum + (stage.counts?.unresolvedMonsters ?? 0), 0);
 if (unresolvedMonsterRefs) warn(`${unresolvedMonsterRefs} Stage.MonsterPreview references are unresolved.`);
 if (meta.verifiedAssets === 0) warn('No verified media/entity mapping exists; media remains placeholder-only.');
