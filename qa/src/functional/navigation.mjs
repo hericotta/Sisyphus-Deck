@@ -26,11 +26,15 @@ export const navigationTests = [
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Home H1 is empty');
       const title = await ctx.page.title();
-      assertIncludes(title, 'Scarlet Tide', `Unexpected document title: ${title}`);
+      assertIncludes(title, 'Sisyphus', `Unexpected document title: ${title}`);
       assert(await ctx.page.locator('#main-content').isVisible(), 'Main content is not visible');
-      const searchTrigger = ctx.page.locator('[data-global-search-trigger]');
-      assert(await searchTrigger.isVisible(), 'Global search trigger is not visible');
-      assertEqual(await searchTrigger.getAttribute('href'), '/search', 'Global search trigger must keep the /search no-JS fallback');
+      const searchInput = ctx.page.locator('#global-search');
+      assert(await searchInput.isVisible(), 'Global search input is not visible');
+      assertEqual(
+        await searchInput.evaluate((element) => element.closest('form')?.getAttribute('action')),
+        '/search',
+        'Global search form must keep the /search no-JS fallback'
+      );
       assert(await ctx.page.locator('#app-sidebar').isVisible(), 'Desktop sidebar is not visible');
       assert(await ctx.page.locator('a[href="#main-content"]').count() === 1, 'Skip link is missing');
       assert(await ctx.page.locator('footer').isVisible(), 'Footer is not visible');
@@ -53,6 +57,9 @@ export const navigationTests = [
     expected: 'Clicking Characters navigates to /characters and marks that link as the current page.',
     async run(ctx) {
       await ctx.goto('/');
+      // Domain groups start collapsed: expand the Crew group first.
+      const group = ctx.page.locator('#app-sidebar button[aria-controls="rail-group-crew"]');
+      if ((await group.getAttribute('aria-expanded')) !== 'true') await group.click();
       const link = ctx.page.locator('#app-sidebar a[href="/characters"]').first();
       assert(await link.isVisible(), 'Characters sidebar link is not visible');
       await link.click();
@@ -196,15 +203,14 @@ export const navigationTests = [
     async run(ctx) {
       await ctx.goto('/');
       await ctx.page.keyboard.press('/');
-      await ctx.page.locator('[data-global-search-dialog]').waitFor({ state: 'visible', timeout: 15000 });
       const focusedId = await ctx.page.evaluate(() => document.activeElement?.id ?? '');
-      assertEqual(focusedId, 'global-search-input', `Slash shortcut focused "${focusedId}" instead of global-search-input`);
+      assertEqual(focusedId, 'global-search', `Slash shortcut focused "${focusedId}" instead of the inline search`);
       await ctx.page.keyboard.type('Rydon');
       await ctx.page.keyboard.press('Enter');
       await ctx.page.waitForURL((url) => url.pathname === '/search' && url.searchParams.get('q') === 'Rydon', {
         timeout: 15000
       });
-      const links = await ctx.page.locator('main a.panel-flat[href^="/characters/3001"]').count();
+      const links = await ctx.page.locator('main a.transmission[href^="/characters/3001"]').count();
       assert(links >= 1, 'Search results did not contain the expected character detail link');
       ctx.setActual(`Slash focused search; Rydon query reached ${ctx.page.url()} with the expected character link.`);
     }
