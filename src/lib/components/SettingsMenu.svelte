@@ -181,19 +181,27 @@
           </button>
         </div>
         <label class="settings-label mt-2 block" for="settings-track">{t(locale, 'settings.track')}</label>
-        <select
-          id="settings-track"
-          class="input mt-1 w-full"
-          value={bgm.trackId}
-          onchange={(event) => chooseTrack(event.currentTarget.value)}
-        >
-          {#each BGM_TRACKS as track (track.id)}
-            {@const title = trackTitle(track, locale)}
-            <option value={track.id} lang={title.lang}>
-              {title.text}{track.duration > 0 ? ` · ${formatDuration(track.duration)}` : ''}
-            </option>
-          {/each}
-        </select>
+        <div class="relative mt-1">
+          <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foam-500">
+            <Icon name="music" size={14} />
+          </span>
+          <select
+            id="settings-track"
+            class="input w-full appearance-none pl-9 pr-9"
+            value={bgm.trackId}
+            onchange={(event) => chooseTrack(event.currentTarget.value)}
+          >
+            {#each BGM_TRACKS as track (track.id)}
+              {@const title = trackTitle(track, locale)}
+              <option value={track.id} lang={title.lang}>
+                {title.text}{track.duration > 0 ? ` · ${formatDuration(track.duration)}` : ''}
+              </option>
+            {/each}
+          </select>
+          <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-foam-500">
+            <Icon name="chevron-down" size={14} />
+          </span>
+        </div>
         {#if bgm.playing}
           <p class="mt-1 flex items-center gap-2 text-2xs text-foam-400" aria-live="polite">
             <span class="settings-eq settings-eq-inline" aria-hidden="true"><i></i><i></i><i></i></span>
