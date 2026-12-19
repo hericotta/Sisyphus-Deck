@@ -180,32 +180,26 @@
             <span class="settings-switch-track" aria-hidden="true"><span></span></span>
           </button>
         </div>
-        <div class="settings-list mt-2" role="radiogroup" aria-label={t(locale, 'settings.track')} tabindex="-1" onkeydown={onRadioKeydown}>
+        <label class="settings-label mt-2 block" for="settings-track">{t(locale, 'settings.track')}</label>
+        <select
+          id="settings-track"
+          class="input mt-1 w-full"
+          value={bgm.trackId}
+          onchange={(event) => chooseTrack(event.currentTarget.value)}
+        >
           {#each BGM_TRACKS as track (track.id)}
-            {@const active = track.id === bgm.trackId}
             {@const title = trackTitle(track, locale)}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={active}
-              tabindex={active ? 0 : -1}
-              class="settings-option"
-              onclick={() => chooseTrack(track.id)}
-            >
-              <span class="settings-code" aria-hidden="true">
-                {#if active && bgm.playing}
-                  <span class="settings-eq settings-eq-inline"><i></i><i></i><i></i></span>
-                {:else}
-                  <Icon name="music" size={13} />
-                {/if}
-              </span>
-              <span class="min-w-0 flex-1 truncate" lang={title.lang}>{title.text}</span>
-              {#if track.duration > 0}
-                <span class="font-num text-2xs text-foam-300">{formatDuration(track.duration)}</span>
-              {/if}
-            </button>
+            <option value={track.id} lang={title.lang}>
+              {title.text}{track.duration > 0 ? ` · ${formatDuration(track.duration)}` : ''}
+            </option>
           {/each}
-        </div>
+        </select>
+        {#if bgm.playing}
+          <p class="mt-1 flex items-center gap-2 text-2xs text-foam-400" aria-live="polite">
+            <span class="settings-eq settings-eq-inline" aria-hidden="true"><i></i><i></i><i></i></span>
+            {trackTitle(bgm.track, locale).text}
+          </p>
+        {/if}
         {#if bgm.blocked}
           <p class="mt-2 text-2xs leading-4 text-foam-400" role="status">{t(locale, 'settings.musicBlocked')}</p>
         {/if}
