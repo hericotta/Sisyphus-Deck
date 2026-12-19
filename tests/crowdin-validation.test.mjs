@@ -45,7 +45,7 @@ test('rejects unknown keys, placeholder changes, empty strings, and secrets', ()
     {
       known: 'Xin chào {other}',
       empty: '   ',
-      secret: 'ghp_abcdefghijklmnopqrstuvwxyz0123456789',
+      secret: 'ghp_abcdefghijklmnopqrstuvwxyz0123456789', // gitleaks:allow - fake fixture, not a credential
       unknown: 'value'
     }
   );

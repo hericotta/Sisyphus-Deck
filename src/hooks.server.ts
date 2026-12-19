@@ -23,7 +23,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
   response.headers.set(
     'content-security-policy',
-    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
   );
   response.headers.set('strict-transport-security', 'max-age=31536000');
 

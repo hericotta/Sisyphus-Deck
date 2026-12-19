@@ -58,9 +58,15 @@ test('documented VI name corrections replace non-canonical hero names', () => {
     Object.values(localization.corrections.byPair).reduce((sum, count) => sum + count, 0)
   );
   assert.equal(localization.corrections.total > 0, true);
-  assert.deepEqual(Object.keys(localization.corrections.byPair).length, 2);
+  assert.deepEqual(
+    Object.keys(localization.corrections.byPair).sort(),
+    ['Lưu Phong → Liufeng', 'Yongzhou → Oday', '万景墨 → Vạn Cảnh Đình', '闫么么 → Diêm Yêu Yêu', '魔暗 → Lộc Âm'].sort()
+  );
   assert.ok(localization.corrections.byPair['Yongzhou → Oday'] > 0);
   assert.ok(localization.corrections.byPair['Lưu Phong → Liufeng'] > 0);
+  assert.equal(vi['CV.3005'], 'Vạn Cảnh Đình');
+  assert.equal(vi['CV.5004'], 'Diêm Yêu Yêu');
+  assert.equal(vi['CV.5005'], 'Lộc Âm');
   for (const value of Object.values(vi)) {
     assert.ok(!String(value).includes('Yongzhou'), 'Yongzhou remains in VI text');
     assert.ok(!String(value).includes('Lưu Phong'), 'Lưu Phong remains in VI text');

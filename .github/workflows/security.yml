@@ -1,0 +1,56 @@
+name: Security
+
+# Permanent security regression gate: secret scan, dependency audit,
+# security unit tests and the full test suite on every PR and main push.
+on:
+  pull_request:
+    branches: [main, dev, zeroera-hosting]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    name: Security checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Secret scan (working tree)
+        run: node scripts/security/secret-scan.mjs
+
+      - name: Dependency audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Security unit tests
+        run: node --test tests/security.test.mjs
+
+      - name: Build the data read model
+        run: npm run data:build
+
+      - name: Full test suite
+        run: npm test
+
+      - name: Production build
+        run: npm run build

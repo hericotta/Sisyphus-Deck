@@ -1,0 +1,53 @@
+# Security Hardening - Sisyphus · ZeroERA Database
+
+Implemented in this audit (see `SECURITY_AUDIT.md` for findings).
+
+## Code changes
+
+| Change | File | Purpose |
+| --- | --- | --- |
+| Extracted `safeRedirectTarget()` | `src/lib/server/safe-redirect.ts` (new) | Re-validate the locale `redirect` parameter *after* URL normalisation; reject `//host`, backslashes and cross-origin results |
+| Locale endpoint uses it | `src/routes/api/locale/[locale]/+server.ts` | Removes the open-redirect bypass (`/..//evil.example`) |
+| CSP `form-action 'self'` | `src/hooks.server.ts` | Forms can only post to the app itself |
+| Fake-token fixture annotated | `tests/crowdin-validation.test.mjs` | Keeps secret scanning signal clean without changing the test |
+
+## Automated security gates
+
+- `scripts/security/secret-scan.mjs` (`npm run security:scan`): scans every tracked
+  file for Cloudflare/GitHub/AWS-style tokens, R2 key assignments, private-key headers
+  and long bearer literals; `--history` also scans all Git history. It never prints the
+  matched value, and honours `gitleaks:allow` / `security:allow-secret` markers.
+- `tests/security.test.mjs`:
+  - 12 open-redirect payloads against the real sanitiser;
+  - no raw-HTML/code-execution sinks in `src` (reviewed allow-list: `JsonLd.svelte`);
+  - zero credential-shaped strings in the working tree;
+  - the six security headers and the CSP directives exist in the shell.
+- `.github/workflows/security.yml` (PR to main/dev/zeroera-hosting, push main,
+  dispatch, `contents: read`): `npm ci` → secret scan → `npm audit --omit=dev
+  --audit-level=high` → security tests → `data:build` → full suite → production build.
+
+## Existing architecture (verified, unchanged)
+
+- Read-only SSR application: no authentication, sessions, roles, admin console, write
+  API or database - so the classic authz/IDOR/CSRF/JWT classes have no surface. The
+  removed admin/raw routes stay 404 (regression-tested).
+- Security headers are set centrally in `hooks.server.ts` and checked live by the QA
+  API suite.
+- Game art is served from a public R2 bucket by design; the application has no upload
+  route, and R2 credentials are never exposed to the browser.
+- Workflows use `permissions: contents: read`, no `pull_request_target`/`workflow_run`,
+  and actions pinned to commit SHAs.
+
+## Operational recommendations (owner action)
+
+1. Rotate the R2 API token used during the asset import (it appeared in a chat
+   transcript). See `SECURITY_RESPONSE_PLAYBOOK.md`.
+2. Confirm no real GitHub token ever matched the historical test fixtures; rotate if
+   in doubt.
+3. Keep Vercel "Deployment Protection" to preview deployments only; production stays
+   public (owner decision).
+4. Enable GitHub secret scanning + push protection for the repository, and branch
+   protection requiring the `Security` and `CI` checks before merge.
+5. Consider adding `script-src`/`style-src` to the CSP once a nonce-based policy can be
+   tested against SvelteKit's inlined bootstrap.
+6. Keep `actions/upload-artifact` updated (it is tag-pinned, unlike the other actions).
