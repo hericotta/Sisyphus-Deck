@@ -46,7 +46,13 @@ const TABLES_WITHOUT_LOCALIZED_NAME = new Set(['ItemCompose', 'EquipMaterial', '
 
 const VI_CORRECTIONS = [
   { from: 'Lưu Phong', to: 'Liufeng', reason: 'Canonical hero identifier Liufeng (Hero.DataName).' },
-  { from: 'Yongzhou', to: 'Oday', reason: 'Canonical hero identifier Oday (Hero.DataName).' }
+  { from: 'Yongzhou', to: 'Oday', reason: 'Canonical hero identifier Oday (Hero.DataName).' },
+  // CV names: the VI export kept Han characters (some a wrong variant of the
+  // source). Use the Hán-Việt reading of the source name, as the rest of the
+  // VI cast list does. Each string occurs exactly once in the VI map.
+  { from: '万景墨', to: 'Vạn Cảnh Đình', reason: 'CV.3005: Hán-Việt reading of source 万景霆.' },
+  { from: '闫么么', to: 'Diêm Yêu Yêu', reason: 'CV.5004: Hán-Việt reading of source 阎么么.' },
+  { from: '魔暗', to: 'Lộc Âm', reason: 'CV.5005: Hán-Việt reading of source 鹿喑.' }
 ];
 const viCorrectionCounts = new Map();
 
@@ -3740,6 +3746,20 @@ function main() {
   const sizes = {};
   sizes['meta.json'] = writeJson('meta.json', meta);
   sizes['tables-index.json'] = writeJson('tables-index.json', tableIndex);
+  // A character's Tidemark thumbnail comes from its first SubCard. When that
+  // splash isn't registered under the hero base, reuse the linked Tidemark's
+  // own registered art instead of showing a placeholder.
+  const tidemarkAssetById = new Map(tidemarks.map((tidemark) => [tidemark.id, tidemark]));
+  for (const character of characters) {
+    if (!character.assets) continue;
+    const linked = (character.subcards ?? [])
+      .map((sub) => tidemarkAssetById.get(sub.id))
+      .find((tidemark) => tidemark?.assets?.staticSrc);
+    if (!linked) continue;
+    character.assets.subStaticSrc ??= linked.assets.staticSrc;
+    character.assets.subCardSrc ??= linked.assets.cardSrc;
+    character.assets.subAnimatedSrc ??= linked.assets.animatedSrc;
+  }
   sizes['characters.json'] = writeJson('characters.json', characters);
   sizes['tidemarks.json'] = writeJson('tidemarks.json', tidemarks);
   sizes['upcoming.json'] = writeJson('upcoming.json', upcoming);
