@@ -115,7 +115,7 @@
     >
       {@render children()}
     </main>
-    <footer class="site-footer mt-8 px-[var(--page-x)] py-4 text-2xs">
+    <footer class="site-footer mt-8 px-[var(--page-x)] pt-4 text-2xs">
       <div
         class="mx-auto flex max-w-[var(--content-max)] flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
       >
