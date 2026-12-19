@@ -121,6 +121,8 @@ try {
     '/source-items/goods-100001',
     '/enemies',
     '/enemies/1001',
+    '/skills',
+    '/skills/1',
     '/drops',
     '/drops/1',
     '/recipes',
