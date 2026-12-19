@@ -119,8 +119,12 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
 
 ## 6. Open items & owner decisions needed
 
-1. **Approve pushing** `docs/onboarding-20261217` (the commits listed in §4) and
-   opening a PR.
+1. **Push + merge `fix/review-214-264-20261219`** (9 commits, PR #214–#264 review
+   fixes — see `docs/project-knowledge/PR_REVIEW_214_264.md`). Owner approved push/deploy
+   2026-12-19, but this host has no GitHub credential/`gh`/netrc: push is
+   `fatal: could not read Username for 'https://github.com'`. Owner must provide a PAT
+   (then: push → open PR → merge; merge deploys Vercel and triggers the Termux watcher),
+   or push from another machine.
 2. **Vercel (resolved)**: current product domain is
    `https://sisyphus-ze.vercel.app` (owner-confirmed, verified current).
    Optional cleanup: redirect/retire legacy `sisyphus-deck-…` URL; Vercel remains the
@@ -130,28 +134,33 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
    `qa/src/discovery/ui-discovery.mjs`) to the Ship's Bridge UI; re-run against
    `127.0.0.1:3001`. Also decide whether to merge local `qa/ai-qa-agent` branch.
 4. **Open PRs**: #64 Crowdin VI import, #63 R2 asset intelligence, #40 draft —
-   review/merge decision.
+   review/merge decision. #63/#64 overlap the 9 chapters translated on the fix branch;
+   review against them before merging.
 5. **Asset gap**: re-run `npm run assets:r2-index` (read-only) to pick up `cg/` +
    `scenes/`, then decide whether to wire them (and `cabinLive` scene IDs) into UI;
    handle 22 `Opray_*.wav` unmapped entries.
 6. **Data gaps**: drops join (168 pools `found:false`), 9 stage `MonsterPreview`,
-   33 story VI strings, 127 missing VI keys.
+   55 dangling-key story records (88 fields — game-side source gap, not translation),
+   127 missing VI keys (zh fallback; proper nouns excluded by policy).
 7. **Product/SEO debt**: `/skills` route vs skill docs, search page `localizedLoad`,
-   sitemap/robots/canonical/JSON-LD, linter, hardcoded counts in `validate-data.mjs`,
-   stale README/TRANSLATION_POLICY/SELF_HOSTING/status docs, `systems.json` and
-   `upcoming.json` validation, orphan admin message strings.
+   JSON-LD (robots/sitemap/canonical done on the fix branch), linter, hardcoded counts
+   in `validate-data.mjs`, `systems.json` / `upcoming.json` validation. Native-reviewer
+   pass on the 5 drafted chapter translations per translation-review skill.
 
 ## 7. Suggested next session order
 
-1. Wait for/confirm owner decisions on push + Vercel.
+1. Provide the owner with a push path (PAT or another machine) for
+   `fix/review-214-264-20261219`; after merge, watch the Termux watcher deploy and
+   run the QA production probe.
 2. If touching data/localization, re-run `npm test` (fresh worktrees need symlinked
    `node_modules` and `qa/node_modules` as noted above).
 3. Refresh QA functional tests to current UI (reproduce each failure by reading current
    Svelte markup first; change tests only, not product behavior) and re-run the suite
    with a per-suite approach (avoid a single 15-min timeout).
 4. Safe data/asset follow-ups: re-index R2 snapshot (read-only); document/wire `cg/` &
-   `scenes/`; investigate drops join and MonsterPreview; fix 33 story VI gaps using
-   existing translations only.
+   `scenes/`; investigate drops join and MonsterPreview; story VI gaps are now classified
+   by `data:validate` (dangling TextMap keys need game-side source, not translation;
+   real-zh gaps are the only ones translatable — using existing translations only).
 5. Clean stale docs/counts and add validation for `systems.json` / `upcoming.json`.
 6. Always verify with commands and cite evidence labels in status updates.
 
@@ -160,8 +169,8 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
 ```bash
 cd ~/.zeroera-worktrees/onboarding
 npm run data:build && npm run data:validate && npm run skills:validate
-node scripts/build-intelligence.mjs --check
-node scripts/build-multilingual-intelligence.mjs --check
+node scripts/localization/build-intelligence.mjs --check
+node scripts/localization/build-multilingual-intelligence.mjs --check
 npm test
 
 # QA production probe (read-only, against public prod)

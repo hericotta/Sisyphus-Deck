@@ -55,7 +55,9 @@ function slimLocalized(value: unknown): unknown {
   return out;
 }
 
-// localization.json feeds the admin dashboard, which reports translation sources.
+// Keep full source fields (translation provenance) for these files instead of
+// slimming them. The admin dashboard that once consumed localization.json was
+// removed in the 2026-12-17 wave; the entry is kept for payload parity.
 const KEEP_SOURCES = new Set(['localization.json', 'meta.json', 'tables-index.json', 'search-index.json']);
 const slimCache = new Map<string, unknown>();
 

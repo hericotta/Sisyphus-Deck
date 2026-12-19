@@ -81,7 +81,7 @@ Production runs on Vercel (free Hobby plan, auto-deploy from `main`). Other depl
 | `/search` | Global search across normalized entities |
 | `/api/locale/[locale]` | Locale cookie switch |
 
-Locales: Vietnamese (`vi`, default), Simplified Chinese (`zh`), English (`en`). The locale is stored in the `locale` cookie and resolved in `hooks.server.ts`.
+Locales: English (`en`, default), Vietnamese (`vi`), Simplified Chinese (`zh`). The locale is stored in the `locale` cookie and resolved in `hooks.server.ts`.
 
 ## UI, accessibility, and performance
 
@@ -90,9 +90,7 @@ Locales: Vietnamese (`vi`, default), Simplified Chinese (`zh`), English (`en`). 
 - Mobile drawer closes with `Escape`, locks background scrolling, leaves the tab order when closed, and exposes `aria-expanded` / `aria-controls`.
 - Skip-to-content link, visible focus outlines, `aria-current` pagination, reduced-motion support, and horizontally scrollable data tables.
 - Sidebar counts and status labels come from normalized metadata and the active locale instead of hardcoded English text.
-- Search index text is lowercased once and cached; raw-table filtering caches per-row haystacks.
-- `/api/raw/[table]` returns an ETag and supports `If-None-Match` / `304`, with a one-day cache and stale-while-revalidate.
-- Raw-table file paths are resolved and checked against the source-table directory boundary.
+- Search index text is lowercased once and cached.
 - Character pages group skills into Normal Attack, Skill, Ultimate, and Resonance (1–5), with level sliders for character levels and skill scaling where `HeroTalentLevel` data exists.
 - Tidemark pages expose level, breakthrough, talent, and tiered-effect sliders from `SubCard*` tables.
 - Enemy pages show Unit combat stats, resolved combat skills, and a MonsterGrowth stat slider.
@@ -134,7 +132,7 @@ Normalized files:
 | `recipes.json` | 42 recipes + 30 ItemCompose records |
 | `stages.json` | 108 stages |
 | `story.json` | 1,214 story/lore records |
-| `search-index.json` | 2,573 search documents |
+| `search-index.json` | 2,580 search documents |
 | `localization.json` | resolved VI map, translation-source map, stats |
 
 Latest verified counts:
@@ -144,7 +142,7 @@ Latest verified counts:
 - 382 item catalog records, 296 source item records
 - 59 enemies, 8 buffs, 168 drops
 - 72 recipes, 108 stages, 1,214 story records
-- 2,573 search documents
+- 2,580 search documents
 
 ## Localization policy
 
@@ -159,13 +157,11 @@ The translation pipeline is deterministic and does not invent machine translatio
 
 Latest coverage:
 
-- 10,237 of 10,396 TextMap keys have a Vietnamese value
-- 1,164 direct Crowdin keys
-- 669 secondary-source keys
-- 203 exact-text reuse keys
+- 10,269 of 10,396 TextMap keys have a Vietnamese value
+- 10,221 direct Crowdin keys, 47 legacy-dist-v30 keys, 1 exact-text reuse key
 - 382 item names and 356 item descriptions have secondary VI translations
-- 60 VI name occurrences corrected (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) without modifying source files
-- 528 story records still have no Vietnamese text in any supplied source and remain Chinese with a fallback marker
+- 4 VI name occurrences corrected (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) without modifying source files
+- 55 story records (88 fields) carry TextMap keys the shipped game source never contained (`VoiceName.*`, `VoiceDes.*`, `HobbyStoryDes.*`, `AvgSummary.4001ps+`). No translation can exist without game-side source; the site shows neutral `voice #id`-style labels instead of raw keys, and `data:validate` lists the exact keys. No story record with real Chinese text lacks Vietnamese.
 
 Translation provenance is exposed in fallback badges, detail-page provenance panels, and `localization.json`.
 
@@ -188,21 +184,18 @@ Latest local checks:
 
 | Command | Result |
 |---|---|
-| `npm run data:build` | passed; 16 files, 15.90 MB |
-| `npm run data:validate` | passed; 2 warnings |
+| `npm run data:build` | passed; 18 files, 31.68 MB |
+| `npm run data:validate` | passed; 2 warnings (55 dangling-key records carry TextMap keys absent from shipped source — game-side gap, not translation) |
 | `npm run check` | 0 errors, 0 warnings |
-| `npm test` | 34 passed, 0 failed, 1 skipped by default; 35/35 with `ZEROERA_ASSET_DIR` set |
+| `npm test` | 133 tests: 117 passed, 16 failed — all 16 in the production-watcher suite and only under this Android/Termux host, whose `bash` shim lacks `${BASH_SOURCE[0]}`; they pass on CI (ubuntu) |
 | `npm run build` | passed; no asset exceeds 25 MB |
-| `npm run test:e2e` | 39 HTTP checks passed against the built adapter-node server, including served animation bytes/loop/MIME |
-| `npm run build:netlify` | passed; Netlify function generated; no asset exceeds 25 MB |
-| Netlify function direct test | home, character, story, 404 behaved correctly |
+| `npm run test:e2e` | 59 HTTP checks passed against the built adapter-node server, including served animation bytes/loop/MIME |
 | production smoke test | all major routes returned 200; unknown route returned 404 |
 
 Documentation:
 
 - `docs/DEPLOYMENT.md` — production hosting on Vercel (`vercel.json`) and other options
 - `docs/SELF_HOSTING.md` — Termux supervisor, auto-deploy watcher, tunnels, DNS/TLS
-- `docs/CROWDIN.md` — translation sync with Crowdin
 - `docs/DESIGN_SYSTEM.md` — palette, typography, layout patterns
 - `docs/ASSET_R2_PIPELINE.md` — asset inventory and R2 pipeline
 - `docs/SOURCE_INVENTORY.md`, `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md` — game data sources

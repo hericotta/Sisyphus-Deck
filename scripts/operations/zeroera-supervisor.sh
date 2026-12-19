@@ -142,7 +142,7 @@ stop_one() {
 
 write_state() {
   local overall=$1
-  local deployed remote local_code public_code local_ttfb public_ttfb registry_at sync_at
+  local deployed remote local_code public_code local_ttfb public_ttfb registry_at
   deployed=$(cat "$STATE/deployed-sha" 2>/dev/null || true)
   remote=$(git -C "$ROOT" rev-parse origin/main 2>/dev/null || true)
   local_code=$(http_code "http://127.0.0.1:$LOCAL_PORT/")
@@ -150,7 +150,6 @@ write_state() {
   local_ttfb=$(http_ttfb "http://127.0.0.1:$LOCAL_PORT/")
   public_ttfb=$(http_ttfb "$PUBLIC_URL/" 20)
   registry_at=$(jq -r '.generatedAt // empty' "$ROOT/data/localization/languages.json" 2>/dev/null || true)
-  sync_at=$(jq -r '.lastSyncAt // empty' "$ROOT/data/crowdin/sync-status.json" 2>/dev/null || true)
   jq -n \
     --arg generatedAt "$(now)" \
     --arg overall "$overall" \
@@ -167,7 +166,6 @@ write_state() {
     --arg localTtfb "$local_ttfb" \
     --arg publicTtfb "$public_ttfb" \
     --arg registryUpdatedAt "$registry_at" \
-    --arg translationSyncAt "$sync_at" \
     --argjson watcherStatus "$(bash "$ROOT/scripts/production-auto-deploy.sh" status 2>/dev/null || printf '{}')" \
     '{
       schemaVersion: 1,
@@ -194,7 +192,6 @@ write_state() {
       },
       crowdin: {
         registryUpdatedAt: (if $registryUpdatedAt == "" then null else $registryUpdatedAt end),
-        translationSyncAt: (if $translationSyncAt == "" then null else $translationSyncAt end)
       },
       watcher: $watcherStatus
     }' >"$HEALTH_STATE.tmp.$$" && mv "$HEALTH_STATE.tmp.$$" "$HEALTH_STATE"
@@ -323,13 +320,6 @@ run_cmd() {
     if ensure_all; then
       failures=0
       write_state "$(overall_state)"
-      # Bounded Crowdin schedule recovery: dispatch at most once per dedupe
-      # window, only when ZEROERA_ALLOW_AUTO_DISPATCH=1 (set by start_cmd).
-      if [ -f "$ROOT/scripts/operations/crowdin-schedule-watchdog.mjs" ]; then
-        timeout 120 node "$ROOT/scripts/operations/crowdin-schedule-watchdog.mjs" --dispatch-if-stale >/dev/null 2>&1 \
-          && log "crowdin watchdog: recent sync OK" \
-          || log "crowdin watchdog: stale-sync recovery checked (see ops:watchdog)"
-      fi
     else
       failures=$((failures + 1))
       log "ensure_all failed (count=$failures)"

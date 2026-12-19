@@ -2,9 +2,10 @@
 /**
  * Unified ZeroERA operational status.
  *
- * Reads the watcher state, PID files, Crowdin registry/sync status and the
- * schedule watchdog verdict, then prints one JSON document. It never prints
- * secrets. Exit code is non-zero when a critical service is down.
+ * Reads the watcher state, PID files and the language registry, then prints
+ * one JSON document. It never prints secrets. Exit code is non-zero when a
+ * critical service is down. Crowdin auto-sync was removed by owner decision
+ * (2026-12-19), so there is no schedule-watchdog or sync status anymore.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,7 +51,6 @@ const deployedSha = (() => {
 const originMainSha = run('git', ['rev-parse', 'origin/main']).stdout.trim();
 const headSha = run('git', ['rev-parse', 'HEAD']).stdout.trim();
 const registry = readJson(path.join(ROOT, 'data', 'localization', 'languages.json'), {});
-const syncStatus = readJson(path.join(ROOT, 'data', 'crowdin', 'sync-status.json'), {});
 const watcherState = readJson(path.join(STATE_DIR, 'auto-deploy-state.json'), {});
 const healthState = readJson(path.join(OPS_DIR, 'health-state.json'), {});
 
@@ -63,18 +63,10 @@ const services = {
   zrokShare: pidAlive(path.join(STATE_DIR, 'zrok-share.pid'), 'zrok share reserved')
 };
 
-const PUBLIC_URL = (process.env.PUBLIC_BASE_URL || 'https://sisyphus.share.zrok.io').replace(/\/+$/, '');
+const PUBLIC_URL = (process.env.PUBLIC_BASE_URL || 'https://sisyphus-ze.vercel.app').replace(/\/+$/, '');
 
 const local = httpProbe('http://127.0.0.1:3001/');
 const publicProbe = httpProbe(`${PUBLIC_URL}/`, 20000);
-
-const watchdogRun = run(process.execPath, [
-  path.join(ROOT, 'scripts/operations/crowdin-schedule-watchdog.mjs'),
-  '--repo',
-  'hericotta/Sisyphus-Deck'
-]);
-let watchdog = null;
-try { watchdog = JSON.parse(watchdogRun.stdout); } catch { watchdog = null; }
 
 const criticalDown =
   !services.applicationChild ||
@@ -84,8 +76,7 @@ const degraded =
   !services.deploymentWatcher ||
   !services.zrokSupervisor ||
   !services.zrokShare ||
-  publicProbe.code !== '200' ||
-  !!(watchdog && watchdog.stale);
+  publicProbe.code !== '200';
 
 const report = {
   schemaVersion: 1,
@@ -105,9 +96,7 @@ const report = {
   crowdin: {
     registryUpdatedAt: registry.generatedAt ?? null,
     registrySource: registry.source ?? null,
-    counts: registry.project?.counts ?? null,
-    lastSyncAt: syncStatus.lastSyncAt ?? null,
-    targetLanguages: syncStatus.targetLanguages ?? null
+    counts: registry.project?.counts ?? null
   },
   watcher: {
     lastBuildResult: watcherState.lastBuildResult ?? healthState.watcher?.lastBuildResult ?? null,
@@ -117,11 +106,7 @@ const report = {
     lastResult: watcherState.lastResult ?? healthState.watcher?.lastResult ?? null,
     lastError: watcherState.lastError ?? healthState.watcher?.lastError ?? null
   },
-  scheduleWatchdog: watchdog,
   ownerActionRequired: [
-    ...(watchdog && watchdog.stale
-      ? ['Authorize an external scheduler (or wait for GitHub native schedule) to dispatch crowdin-sync.yml every 30 minutes']
-      : []),
     ...(!services.zrokSupervisor || !services.zrokShare
       ? ['Restart the existing zrok public supervisor (zeroera-supervisor.sh recover does this automatically)']
       : [])

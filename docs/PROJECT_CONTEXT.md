@@ -60,9 +60,9 @@ These principles are the project's identity and must be preserved:
 | GitHub | `hericotta/Sisyphus-Deck` | **PASS** — `gh` authenticated as `hericotta`; PRs, runs, deploy statuses read |
 | Vercel | current product domain `https://sisyphus-ze.vercel.app` (confirmed by owner 2026-12-17); legacy stale URL `https://sisyphus-deck-nguyenducanh7208-5986.vercel.app` | **PASS** — public HTTP serves current `51f5201` build (routes, title, `lang="en"`, entry hash match; QA probe 10/10); dashboard, build logs, env vars, domains **BLOCKED** (no Vercel CLI/token on this host) |
 | Railway | GitHub integration `railway-app[bot]` ("Deployed to Railway", env `magnificent-hope / production`) | **NOT VERIFIED** — deployment records visible through GitHub; public URL unknown/not documented |
-| Netlify | site `sisyphusdeck` (PR deploy previews appear on PR checks; `netlify.toml` is in repo) | **NOT VERIFIED** — URL/credentials not confirmed |
+| Netlify | site `sisyphusdeck` (`netlify.toml` in repo) | **DORMANT** — owner decision 2026-12-19: `sisyphus-ze.vercel.app` is the only production domain; Netlify is ignored, never deploy or probe |
 | Cloudflare R2 | bucket `zeroera-assets`, account `3478f2ed71c91d9101439bc17afe0315`; public base `https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev` | **PASS (read-only)** — SigV4 keys in `~/.config/zeroera/r2.env`; live ListObjectsV2 works (965 objects, 287.7 MB). No writes performed. |
-| Crowdin | project `sca-tid-zeroera`, id `950551`; local agent credential in `~/.config/zeroera-crowdin/agent.env` | **NOT USED** — credentials exist; not exercised in this onboarding |
+| Crowdin | project `sca-tid-zeroera`, id `950551` | **NOT USED** — auto-sync removed by owner decision 2026-12-19; checked-in mirrors are the final corpus, owner updates by hand |
 | Local Termux production | auto-deploy watcher + supervisor, `127.0.0.1:3001` | **PASS** — running; local deploy state `origin/main` `51f5201` at 11:11Z; public tunnel `https://sisyphus.share.zrok.io` is the configured `ORIGIN` |
 
 > Never print or commit credential values from `~/.config/zeroera*` or `.env` files.

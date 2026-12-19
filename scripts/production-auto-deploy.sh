@@ -484,14 +484,13 @@ stop() {
 }
 
 status() {
-  local pid='' running=false deployed remote registry sync local_health state='{}'
+  local pid='' running=false deployed remote registry local_health state='{}'
   local watcher_head
   watcher_head=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || printf unknown)
   deployed=$(deployed_sha)
   remote=$(git -C "$ROOT" rev-parse origin/main 2>/dev/null || true)
   if watcher_running; then pid=$(cat "$WATCH_PID"); running=true; fi
   registry=$(jq -r '.generatedAt // empty' "$ROOT/data/localization/languages.json" 2>/dev/null || true)
-  sync=$(jq -r '.lastSyncAt // empty' "$ROOT/data/crowdin/sync-status.json" 2>/dev/null || true)
   local_health=$(curl -sS --max-time 2 -o /dev/null -w '%{http_code}' "http://127.0.0.1:$PRODUCTION_PORT/" 2>/dev/null || true)
   [ -f "$STATE_JSON" ] && state=$(cat "$STATE_JSON")
   jq -n \
@@ -502,7 +501,6 @@ status() {
     --arg interval "$INTERVAL" \
     --arg localHealth "$local_health" \
     --arg registryUpdatedAt "$registry" \
-    --arg translationSyncAt "$sync" \
     --arg publicUrl "$PUBLIC_URL" \
     --arg watcherRoot "$ROOT" \
     --arg watcherHeadSha "$watcher_head" \
@@ -520,7 +518,6 @@ status() {
       localProductionHttp: $localHealth,
       publicUrl: $publicUrl,
       registryUpdatedAt: (if $registryUpdatedAt == "" then null else $registryUpdatedAt end),
-      translationSyncAt: (if $translationSyncAt == "" then null else $translationSyncAt end),
       lastBuildResult: ($state.lastBuildResult // null),
       lastHealthCheck: ($state.lastHealthCheck // null),
       lastDeployAt: ($state.lastDeployAt // null),

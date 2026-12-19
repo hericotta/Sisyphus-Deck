@@ -48,7 +48,7 @@ There is no admin console, database server, or write API.
 
 ### Secrets
 - Credentials live outside the repo: `~/.config/zeroera/r2.env` (R2 S3 keys),
-  `~/.config/zeroera-crowdin/agent.env` (Crowdin), `.env` (local runtime).
+  `.env` (local runtime).
   Never print, log, commit, or paste values; refer to variable **names** only.
 - No tokens or private keys in source, docs, tests, fixtures, or commit messages.
 
@@ -86,8 +86,9 @@ The repo ships seven localization skills under `.agents/skills/`; read the relev
 Hard rules:
 - Source of truth is Simplified Chinese (`data/source/StringCn_zh-Hans.textmap.json`).
   Never fabricate or approve translations; never mark an entry approved; never write to
-  Crowdin from scripts/agents. Crowdin writes go only through owner-authorized workflows
-  (`crowdin-agent.yml` / `crowdin-autonomous.yml`, both `workflow_dispatch` on `main`).
+  Crowdin from scripts/agents. Automatic Crowdin sync was removed by owner decision
+  (2026-12-19); the checked-in `data/crowdin/*` mirrors are the final corpus and only the
+  owner updates them by hand.
 - Machine rules: `data/localization/intelligence/quality-rules/zeroera-quality-rules.json`
   (TECH-001…009, SEM-001…005, LING-001…004; weights 30/25/20/15/10; bands <80 reject,
   80–89 revision, 90–94 review, ≥95 high quality; any critical failure = reject).
@@ -146,18 +147,20 @@ first. UI changes need a before/after check at desktop and mobile viewports when
 
 ## Current known traps (update this list when fixed)
 
-- `README.md`, `docs/TRANSLATION_POLICY.md`, `docs/SELF_HOSTING.md`,
-  `docs/localization/operational-status.md`, `data/crowdin/sync-status.json` contain stale
+- `docs/TRANSLATION_POLICY.md`, `docs/SELF_HOSTING.md`,
+  `docs/localization/operational-status.md` contain stale
   numbers/routes (see `docs/DEVELOPMENT_STATUS.md`).
 - The QA harness (`qa/src/functional/search.mjs`, `navigation.mjs`, `api.mjs`,
   `ui-discovery.mjs`) still targets removed UI (old search dialog selectors, `/database`,
   `/api/search`, `/api/raw`). The production probe was fixed on this branch.
 - `data/localization/intelligence/*` derived artifacts must be regenerated whenever
   `languages.json`, the XLIFF or Crowdin exports change (two scripts, both have `--check`).
-- Current product domain is `https://sisyphus-ze.vercel.app` (verified serving
-  the current `main` build). The old `sisyphus-deck-nguyenducanh7208-5986.vercel.app`
-  URL is a legacy stale project — do not use it. Vercel dashboard is still unreachable
-  from this host (no CLI/token).
+- **Only production domain is `https://sisyphus-ze.vercel.app`** (owner decision
+  2026-12-19). All other domains are ignored: the old
+  `sisyphus-deck-nguyenducanh7208-5986.vercel.app` Vercel project is legacy and the
+  Netlify config is dormant — never deploy or probe them. Canonical URLs in code
+  (`static/robots.txt`, `src/routes/sitemap.xml/+server.ts`) use this domain.
+  Vercel dashboard is still unreachable from this host (no CLI/token).
 
 ## Where things live
 
@@ -171,7 +174,7 @@ first. UI changes need a before/after check at desktop and mobile viewports when
 | Localization | `scripts/localization/*`, `scripts/crowdin/*`, `data/localization/*`, `data/crowdin/*` |
 | Assets | `scripts/assets/*`, `data/assets/*`, `src/lib/assets.ts`, `docs/ASSET_R2_PIPELINE.md` |
 | Tests | `tests/*.test.mjs`, `scripts/smoke-test.mjs`, `qa/` |
-| CI/CD | `.github/workflows/{ci,qa,crowdin-*}.yml`, `vercel.json`, `netlify.toml` |
+| CI/CD | `.github/workflows/{ci,qa}.yml`, `vercel.json`, `netlify.toml` |
 | Self-hosting | `scripts/production-auto-deploy.sh`, `scripts/operations/*`, `docs/SELF_HOSTING.md` |
 | Rust audit tool | `tools/zeroera/` (`cargo test`, `npm run rust:parity`) |
 | Agent skills | `.agents/skills/*/SKILL.md` |

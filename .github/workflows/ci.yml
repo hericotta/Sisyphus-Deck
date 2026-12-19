@@ -41,24 +41,18 @@ jobs:
       - name: Crowdin validation tests
         run: npm run test:crowdin
 
-      # The full npm test/data:validate/skills:validate suite needs the
-      # normalized data directory. That directory is generated and not tracked;
-      # generating it also requires an untracked secondary localization file.
-      # Run the self-contained test files here instead.
-      - name: Self-contained Node tests
-        run: |
-          node --test \
-            tests/crowdin-agent-workflow.test.mjs \
-            tests/crowdin-autonomous-pipeline.test.mjs \
-            tests/crowdin-translations.test.mjs \
-            tests/crowdin-prune.test.mjs \
-            tests/crowdin-validation.test.mjs \
-            tests/dev-comments.test.mjs \
-            tests/entity-display.test.mjs \
-            tests/hashes.test.mjs \
-            tests/language-registry.test.mjs \
-            tests/localization-intelligence.test.mjs \
-            tests/pagination.test.mjs
+      # Build the normalized data and run the full validation + test suite.
+      # All inputs are tracked (data/source/, data/secondary/ — hash-pinned
+      # since PR #214), so a clean checkout can generate data/normalized/
+      # exactly as the daily qa.yml workflow does.
+      - name: Build normalized data
+        run: npm run data:build
+
+      - name: Validate normalized data
+        run: npm run data:validate
+
+      - name: Full Node test suite
+        run: npm test
 
       - name: Production build
         run: npm run build

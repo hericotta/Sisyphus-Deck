@@ -119,9 +119,15 @@ test('the repository ships no game images except the card and avatar crops', () 
   for (const track of tracks) assert.ok(fs.existsSync(path.join(ROOT, track)), `${track} missing`);
   const isTrack = (file) => tracks.has(file);
   const unexpected = files.filter(
-    (file) => !isCard(file) && !isShare(file) && !isTrack(file) && !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file)
+    (file) =>
+      !isCard(file) &&
+      !isShare(file) &&
+      !isTrack(file) &&
+      // robots.txt is a plain-text SEO file, not a game image or asset.
+      file !== 'static/robots.txt' &&
+      !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file)
   );
-  assert.deepEqual(unexpected, [], 'static/ should only hold the favicon, UI placeholders, card crops and bgm tracks');
+  assert.deepEqual(unexpected, [], 'static/ should only hold the favicon, UI placeholders, card crops, bgm tracks and robots.txt');
 });
 
 test('entity asset fields hold R2 URLs or null', () => {

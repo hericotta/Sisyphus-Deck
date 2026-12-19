@@ -2044,6 +2044,24 @@ function main() {
     if (matchingKeys?.size === 1) {
       return localized([...matchingKeys][0], zhMap, viMap, enMap);
     }
+    // Dangling source key (2026-12-19 review of PRs #214-#264, D-3): the game
+    // tables reference TextMap keys (VoiceName.*, VoiceDes.*, HobbyStoryDes.*,
+    // AvgSummary.4001ps+) that the shipped StringCn_zh-Hans.textmap.json does
+    // not contain. Keep the key for provenance but expose no text, so pages
+    // fall back to "voice #id" style labels instead of rendering raw key names.
+    if (/^[A-Za-z][A-Za-z0-9_.-]*\.[0-9][0-9A-Za-z]*$/.test(keyOrText) && !/\p{Script=Han}/u.test(keyOrText)) {
+      return {
+        key: keyOrText,
+        zh: null,
+        vi: null,
+        en: null,
+        viSource: null,
+        enSource: null,
+        dangling: true,
+        translations: {},
+        translationSources: {}
+      };
+    }
     const vi = pickTextTranslation(keyOrText, crowdinViText.byText, secondaryViText.byText);
     // Same zh text under several keys: use their English when it agrees.
     const sameTextEn = [...new Set([...(matchingKeys || [])].map((key) => enMap.get(key)).filter(Boolean))];
@@ -2066,6 +2084,9 @@ function main() {
     if (!line || typeof line !== 'object') return line;
     const textValue = line.textValue
       ?? (line.text && typeof line.text === 'object' ? line.text : storyLocalized(line.text));
+    // Dangling keys expose no text (see storyLocalized); drop the raw key so it
+    // neither renders nor leaks into the search index.
+    if (textValue?.dangling) return { ...line, text: null, textValue };
     return { ...line, text: textValue?.zh ?? line.text ?? null, textValue };
   }
   function addStory(kind, row, index, data) {
