@@ -48,8 +48,8 @@ const VI_CORRECTIONS = [
   { from: 'Lưu Phong', to: 'Liufeng', reason: 'Canonical hero identifier Liufeng (Hero.DataName).' },
   { from: 'Yongzhou', to: 'Oday', reason: 'Canonical hero identifier Oday (Hero.DataName).' },
   // CV names: the VI export kept Han characters (some a wrong variant of the
-  // source). Use the Hán-Việt reading of the source name, as the rest of the
-  // VI cast list does. Each string occurs exactly once in the VI map.
+  // source). The map keeps the Hán-Việt reading; the character page shows the
+  // original Chinese name for Vietnamese (owner decision 2026-12-20).
   { from: '万景墨', to: 'Vạn Cảnh Đình', reason: 'CV.3005: Hán-Việt reading of source 万景霆.' },
   { from: '闫么么', to: 'Diêm Yêu Yêu', reason: 'CV.5004: Hán-Việt reading of source 阎么么.' },
   { from: '魔暗', to: 'Lộc Âm', reason: 'CV.5005: Hán-Việt reading of source 鹿喑.' }
@@ -1172,6 +1172,12 @@ function main() {
     const story = localized(hero.Cstory, zhMap, viMap, enMap);
     const baseinfo = localized(hero.Baseinfo, zhMap, viMap, enMap);
     const cv = localized(hero.CV, zhMap, viMap, enMap);
+    // The Vietnamese page shows the original Chinese cast name (owner decision).
+    // display() prefers translations[locale], so both fields must carry it.
+    if (cv.key && zhMap.has(cv.key)) {
+      cv.vi = zhMap.get(cv.key);
+      if (cv.translations?.vi) cv.translations.vi = cv.vi;
+    }
     const cvLatin = cvPinyin(hero.CV, zhMap);
     const stars = heroStarRows
       .filter((row) => row.HeroID === hero.ID)
