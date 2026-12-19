@@ -104,7 +104,15 @@ export async function accessibilitySnapshot(page) {
     const visible = (element) => {
       const style = getComputedStyle(element);
       const rect = element.getBoundingClientRect();
-      return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+      // A11Y checks target *visible* interactive controls. Visually clipped helpers
+      // (the 1x1 sr-only keep-Enter-working submit buttons) have no clickable center
+      // a sighted user can aim at, so they are not visible controls by definition.
+      return (
+        style.display !== 'none' &&
+        style.visibility !== 'hidden' &&
+        rect.width > 1 &&
+        rect.height > 1
+      );
     };
 
     const selectorFor = (element) => {

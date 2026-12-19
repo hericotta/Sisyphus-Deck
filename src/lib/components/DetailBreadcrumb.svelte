@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/state';
+  import { t, type Locale } from '#lib/i18n';
   import Icon from './Icon.svelte';
 
   let {
@@ -6,9 +8,11 @@
   }: {
     items: Array<{ label: string; href?: string }>;
   } = $props();
+
+  let locale: Locale = $derived(page.data.locale ?? 'en');
 </script>
 
-<nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-[11px] text-ink-500">
+<nav aria-label={t(locale, 'nav.breadcrumb')} class="mb-3 flex items-center gap-1.5 text-[11px] text-ink-500">
   {#each items as item, index (index)}
     {#if index > 0}<Icon name="chevron-right" size={11} />{/if}
     {#if item.href}

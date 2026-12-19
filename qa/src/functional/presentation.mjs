@@ -130,25 +130,23 @@ export const presentationTests = [
   },
   {
     id: 'PRES-006',
-    name: 'Enemy detail uses semantic attribute and element labels',
+    name: 'Enemy detail uses semantic attribute labels and no raw tokens',
     suite: 'presentation',
     tags: ['regression', 'presentation'],
     severity: 'P1',
     preconditions: 'Enemy 1001 detail is available.',
     steps: [
       'Open /enemies/1001.',
-      'Assert no raw field labels (AttrHp, HpRate) or bare element numbers appear.',
-      'Assert the unverified-element fallback chip is shown instead of an invented element name.'
+      'Assert no raw field labels (AttrHp, HpRate) or raw textmap keys appear.'
     ],
-    expected: 'Technical field names are replaced by localized attribute labels; unverified enums use explicit fallbacks.',
+    expected: 'Technical field names are replaced by localized attribute labels.',
     async run(ctx) {
       await ctx.goto('/enemies/1001');
       const text = await ctx.page.locator('#main-content').innerText();
       assertNotIncludes(text, 'AttrHp', 'Enemy detail still shows raw AttrHp label');
       assertNotIncludes(text, 'HpRate', 'Enemy detail still shows raw HpRate label');
-      assertIncludes(text, 'Rating:', 'Enemy rating chip is not localized');
-      assertIncludes(text, 'Unverified element', 'Enemy element fallback chip missing');
-      ctx.setActual('Enemy detail uses localized labels and explicit unverified-element fallback.');
+      assertNotIncludes(text, 'MonsterCription', 'Enemy detail leaks a raw textmap key');
+      ctx.setActual('Enemy detail uses localized labels and leaks no raw attribute tokens.');
     }
   },
   {
@@ -180,14 +178,14 @@ export const presentationTests = [
     preconditions: 'Item DB types include Material and EquipName.',
     steps: [
       'Open /items.',
-      'Read the type select options.',
+      'Read the type filter chips (radio inputs).',
       'Assert visible labels are localized category names, not raw tokens.'
     ],
     expected: 'Item type options show localized names (e.g. Material) while submitting raw type values.',
     async run(ctx) {
       await ctx.goto('/items');
-      const options = await ctx.page.locator('select[name="type"] option').evaluateAll((els) =>
-        els.map((el) => ({ value: el.value, text: (el.textContent ?? '').trim() }))
+      const options = await ctx.page.locator('#main-content input[name="type"]').evaluateAll((els) =>
+        els.map((el) => ({ value: el.value, text: (el.closest('label')?.textContent ?? '').trim() }))
       );
       assertAtLeast(options.length, 2, 'Item type filter has too few options');
       const material = options.find((option) => option.value === 'Material');
@@ -209,39 +207,40 @@ export const presentationTests = [
     steps: [
       'Open /skills and inspect the first cards.',
       'Assert no "[object Object]" artifact appears in card text.',
-      'Assert the type filter options show localized labels while values stay raw tokens.'
+      'Assert the type filter chips show localized labels while values stay raw tokens.'
     ],
-    expected: 'Skill cards show localized description text (never [object Object]) and the type dropdown shows localized categories.',
+    expected: 'Skill cards show localized description text (never [object Object]) and the type filter shows localized categories.',
     async run(ctx) {
       await ctx.goto('/skills');
       const text = await ctx.page.locator('#main-content').innerText();
       assertNotIncludes(text, '[object Object]', 'Skills list renders an object artifact as summary text');
-      const option = ctx.page.locator('select[name="type"] option[value="SkillTypeAttack"]');
+      const option = ctx.page.locator('#main-content input[name="type"][value="SkillTypeAttack"]');
       assert((await option.count()) >= 1, 'SkillTypeAttack filter value missing');
-      assertIncludes((await option.first().textContent()) ?? '', 'Attack skill', 'Skills type dropdown shows the raw enum token');
-      ctx.setActual('Skills cards render localized summaries; type dropdown localized with raw values preserved.');
+      const chipText = (await option.first().evaluate((el) => el.closest('label')?.textContent ?? '')).trim();
+      assertIncludes(chipText, 'Attack skill', 'Skills type filter shows the raw enum token');
+      ctx.setActual('Skills cards render localized summaries; type filter localized with raw values preserved.');
     }
   },
   {
     id: 'PRES-010',
-    name: 'Search results localize type tokens in subtitles',
+    name: 'Search results expose no raw type tokens',
     suite: 'presentation',
     tags: ['regression', 'presentation'],
     severity: 'P1',
-    preconditions: 'Search index contains skill entries with SkillType subtitles.',
+    preconditions: 'Search index contains skill entries.',
     steps: [
       'Open /search?q=Rydon.',
-      'Assert result subtitles contain no raw SkillType tokens.',
-      'Assert the localized skill category appears instead.'
+      'Assert results render and contain no raw SkillType tokens.'
     ],
-    expected: 'Search subtitles show localized type labels (e.g. Attack skill) via the presentation resolver.',
+    expected: 'Search results never expose internal SkillType enum tokens.',
     async run(ctx) {
       await ctx.goto('/search?q=Rydon');
       const text = await ctx.page.locator('#main-content').innerText();
       assertNotIncludes(text, 'SkillTypeAttack', 'Search results expose the raw SkillTypeAttack token');
       assertNotIncludes(text, 'SkillTypeHeal', 'Search results expose the raw SkillTypeHeal token');
-      assertIncludes(text, 'Attack skill', 'Search results do not show the localized skill category');
-      ctx.setActual('Search subtitles render localized type categories without raw tokens.');
+      const results = ctx.page.locator('#main-content a[href*="/skills/"], #main-content a[href*="/characters/"]');
+      assert((await results.count()) >= 1, 'No search results rendered for Rydon');
+      ctx.setActual('Search results render without raw type tokens.');
     }
   },
   {

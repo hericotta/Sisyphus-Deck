@@ -130,12 +130,17 @@ specific old DOM contracts. Neither validates the newest interactive UX end-to-e
 6. **Localization** — 127 keys missing VI (zh fallback; proper nouns excluded by
    policy); Crowdin auto-sync removed by owner decision (2026-12-19); `sync-status.json`
    deleted; Crowdin PR #64 unmerged.
-7. **Routes** — `/skills` route missing while skill docs/paths exist. Admin strings
-   removed from message files on branch `fix/review-214-264-20261219`.
+7. **Routes** — `/skills` route restored on branch `feat/ui-l10n-complement-20261219`
+   (list + detail + nav + search visibility); remaining admin strings removed from
+   message files on `fix/review-214-264-20261219`.
 8. **i18n** — search page bypasses `localizedLoad`; UI message files
-   `src/lib/messages/{en,vi,zh}.ts` must stay key-identical.
+   `src/lib/messages/{en,vi,zh}.ts` must stay key-identical. Search composite
+   titles still fall back to English for 156 docs (44 story + 12 enemy +
+   100 placeholder skills) awaiting an owner-approved fallback format; 2 VI
+   snippets fall back to English.
 9. **SEO** — fixed on branch `fix/review-214-264-20261219` (`robots.txt`, sitemap,
-   canonical). JSON-LD still missing.
+   canonical). JSON-LD added on `feat/ui-l10n-complement-20261219`
+   (Person/Product/CreativeWork on entity detail pages).
 10. **Validation** — hardcoded expected counts in `validate-data.mjs`; permanent
     `verifiedAssets` warning; `systems.json` and `upcoming.json` unvalidated.
 11. **Stale docs** — `TRANSLATION_POLICY.md`, `SELF_HOSTING.md`,

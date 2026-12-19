@@ -164,7 +164,19 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
 5. Clean stale docs/counts and add validation for `systems.json` / `upcoming.json`.
 6. Always verify with commands and cite evidence labels in status updates.
 
-## 8. Useful commands
+## 9. Handoff from `feat/ui-l10n-complement-20261219` (2026-12-19)
+
+Branch `feat/ui-l10n-complement-20261219` (from `origin/main` = `abec9a2`):
+public `/skills` section restored (list + detail + nav + search), JSON-LD on
+entity details, splash mode persistence (`st-splash-mode`), CG background
+fallback for story overlays, single breadcrumb landmark + localized labels,
+QA expectations aligned with the current UI. Owner-pending decisions recorded
+in the i18n triage: enemy career 1–4 and recipe category/mode mappings,
+Coin currency wording, `recipes.*`/`tu.pass` VI wording, composite search-title
+fallback format (156 English titles), 27 unnamed-stage fallback format,
+`/search` localizedLoad adoption (naive wrapping breaks 1,679 snippets).
+
+## 10. Useful commands
 
 ```bash
 cd ~/.zeroera-worktrees/onboarding

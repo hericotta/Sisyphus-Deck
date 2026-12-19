@@ -1,8 +1,12 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { t, type Locale } from '#lib/i18n';
   import { r2Src } from '#lib/assets';
   import Icon from './Icon.svelte';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
+
+  /** Per-device splash art mode preference (QA contract key; see qa/src/functional/details.mjs DET-001). */
+  const STORAGE_KEY = 'st-splash-mode';
 
   let {
     assets,
@@ -41,9 +45,18 @@
   let stillSrc = $derived(r2Src(kind === 'tidemark' ? assets?.subStaticSrc : assets?.staticSrc));
   let broken = $state<Record<string, boolean>>({});
   // Still art is always the default; the animated version is shown only when
-  // the visitor asks for it with the toggle (the choice is not persisted).
+  // the visitor asks for it with the toggle. The explicit choice is persisted
+  // per device so returning visitors keep their preferred mode.
   let wantAnimated = $state(false);
   let hasBoth = $derived(Boolean(animatedSrc && stillSrc && !broken[animatedSrc] && !broken[stillSrc]));
+
+  onMount(() => {
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === 'animated') wantAnimated = true;
+    } catch {
+      // Storage can be unavailable (privacy mode); the still default remains.
+    }
+  });
 
   let liveSrc = $derived(
     wantAnimated && animatedSrc && !broken[animatedSrc]
@@ -65,6 +78,11 @@
 
   function toggleMode() {
     wantAnimated = !isAnimated;
+    try {
+      localStorage.setItem(STORAGE_KEY, wantAnimated ? 'animated' : 'still');
+    } catch {
+      // Ignore: toggling still works for this visit without persistence.
+    }
     // Warm the other file once the visitor shows interest in switching.
     const other = isAnimated ? stillSrc : animatedSrc;
     if (other) new Image().src = other;

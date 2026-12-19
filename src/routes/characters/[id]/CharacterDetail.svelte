@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { isTranslationKey, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle, rangeFill } from '#lib/format';
@@ -9,6 +10,7 @@
   import StatTables from '#lib/components/StatTables.svelte';
   import StatTable from '#lib/components/StatTable.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
+  import JsonLd from '#lib/components/JsonLd.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
   import StatList from '#lib/components/StatList.svelte';
   import SkillPanel from '#lib/components/SkillPanel.svelte';
@@ -179,6 +181,17 @@
 </script>
 
 <svelte:head><title>{name.text ?? t(locale, 'characters.title')} · {t(locale, 'characters.title')}</title></svelte:head>
+
+<JsonLd
+  data={{
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: name.text ?? t(locale, 'characters.title'),
+    description: description.text ?? undefined,
+    image: r2Src(character.assets?.staticSrc) ?? undefined,
+    url: page.url.origin + page.url.pathname
+  }}
+/>
 
 <EntityDetailLayout
   archetype="dossier"

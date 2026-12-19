@@ -10,6 +10,8 @@
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { page } from '$app/state';
   import Icon from '#lib/components/Icon.svelte';
+  import JsonLd from '#lib/components/JsonLd.svelte';
+  import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -72,6 +74,17 @@
 </script>
 
 <svelte:head><title>{setName} · {t(locale, 'equipment.title')}</title></svelte:head>
+
+<JsonLd
+  data={{
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: setName,
+    image: r2Src(suit?.iconSrc) ?? undefined,
+    url: page.url.origin + page.url.pathname,
+    category: t(locale, 'equipment.title')
+  }}
+/>
 
 <DetailBreadcrumb
   items={[

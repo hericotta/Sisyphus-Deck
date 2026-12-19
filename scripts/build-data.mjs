@@ -2142,7 +2142,9 @@ function main() {
         return { label: line.label || null, labelValue, text: line.text, textValue };
       }),
       // Chapter background (scenes/… on R2), resolved only when the object is registered.
-      bgSrc: overlay?.bg ? mediaSrc('scenes', overlay.bg) : null
+      // The fan-archive overlay occasionally points a chapter at a CG still
+      // (avg_cg_*); those live in the cg/ section, so fall back to it.
+      bgSrc: overlay?.bg ? (mediaSrc('scenes', overlay.bg) ?? mediaSrc('cg', overlay.bg)) : null
     });
   }
   for (let i = 0; i < chapterRows.length; i += 1) {

@@ -322,27 +322,23 @@ export const searchTests = [
     severity: 'P2',
     preconditions: 'The app shell is loaded at 360×800.',
     steps: [
-      'Open the shell and global search.',
-      'Assert the dialog fits the viewport and the input is visible.',
+      'Open the shell with the inline global search form.',
+      'Assert the input is visible.',
       'Assert document width does not exceed the viewport.'
     ],
-    expected: 'The search dialog is usable at 360×800 with no horizontal page overflow.',
+    expected: 'The search input is usable at 360×800 with no horizontal page overflow.',
     async run(ctx) {
       await ctx.goto('/characters');
-      const trigger = ctx.page.locator('[data-global-search-trigger]');
-      assert(await trigger.isVisible(), 'Global search trigger is not visible at 360px');
-      await trigger.click();
-      const dialog = ctx.page.locator('[data-global-search-dialog]');
-      await dialog.waitFor({ state: 'visible', timeout: 15000 });
-      const box = await dialog.boundingBox();
-      assert(box, 'Global search dialog has no bounding box');
-      assert(box.width <= 360, `Search dialog is ${box.width}px wide at a 360px viewport`);
-      assert(await ctx.page.locator('#global-search-input').isVisible(), 'Search input is not visible at 360px');
+      const input = ctx.page.locator('#global-search');
+      assert(await input.isVisible(), 'Global search input is not visible at 360px');
+      const box = await input.boundingBox();
+      assert(box, 'Global search input has no bounding box');
+      assert(box.width <= 360, `Search input is ${box.width}px wide at a 360px viewport`);
       const widths = await ctx.page.evaluate(() => ({ inner: window.innerWidth, scroll: document.documentElement.scrollWidth }));
       assert(widths.scroll <= widths.inner + 1, `Horizontal overflow at 360px: ${widths.scroll} > ${widths.inner}`);
       const shot = await ctx.screenshot('global-search-mobile-360');
       ctx.note('Screenshot', shot?.path ?? 'unavailable');
-      ctx.setActual(`Search dialog is ${Math.round(box.width)}px wide at 360px with no horizontal overflow.`);
+      ctx.setActual(`Inline global search is ${Math.round(box.width)}px wide at 360px with no horizontal overflow.`);
     }
   }
 ];
