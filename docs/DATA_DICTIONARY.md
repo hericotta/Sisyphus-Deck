@@ -17,7 +17,7 @@ Raw inputs live under `data/source/` (immutable; never edited by scripts) and
 | `ZeroERA_Items_Original_zh-Hans.json` | — | **382 rows** (source items). IDs 1001–1005 are duplicated with different types; 26 rows have empty descriptions |
 | Crowdin XLIFF export | — | **13,229 units**: 1,353 translated, 17 final, 11,859 needs-translation (not all used at runtime) |
 | Secondary VI sources | — | `game_items_vi.json` (382 rows), `game_items.json` (382 rows), `legacy-dist-v30/StringVi_Master.json` |
-| Crowdin exports | `data/crowdin/` | `en`, `en-US`, `vi`, `vi-VN` TextMap + 5 table JSONs; `file-map.json` (project `950551`, 6 files). Auto-sync removed by owner decision (2026-12-19): mirrors are the final corpus, updated by hand |
+| Crowdin exports | `data/crowdin/` | `en-US`, `vi-VN` TextMap + 5 table JSONs; `file-map.json` (project `950551`, 6 files). Auto-sync removed by owner decision (2026-12-19): mirrors are the final corpus, updated by hand |
 
 ## 2. Output files (`data/normalized/`, 17 files, 17.8 MB)
 

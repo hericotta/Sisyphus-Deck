@@ -13,7 +13,7 @@ Activate before drafting any translation, or when asked "what does this string a
 
 - Source TextMap: `data/source/StringCn_zh-Hans.textmap.json` (source of truth, never modified).
 - Context index: `data/localization/intelligence/source-context/index.json` (key → normalized entity, file, id, path).
-- Existing TM: `data/localization/intelligence/translation-memory/{en,vi}.jsonl` (origin labels: `crowdin-export-*`, `crowdin-xliff-vi`).
+- Existing TM: `data/localization/intelligence/translation-memory/{en,vi}.jsonl` (origin labels: `repository-textmap-*`, `crowdin-xliff-vi`).
 - Terminology observations: `data/localization/intelligence/terminology/zeroera-terms.json`.
 - Related records: `data/normalized/*.json` (characters, skills, items, buffs, enemies, stages, recipes, story).
 
@@ -25,7 +25,7 @@ A context brief for the target key(s), JSON-compatible:
 { "sourceKey": "DesRydon_Attack_1", "source": "…", "meaning": "…",
   "entity": { "category": "skills", "id": 1, "path": "/skills/1" },
   "relatedKeys": ["NameRydon_Attack_1"], "ambiguities": ["…"],
-  "existing": { "en": "…", "vi": "…", "viOrigin": "crowdin-export-vi" },
+  "existing": { "en": "…", "vi": "…", "viOrigin": "repository-textmap-vi" },
   "intentNotes": "…", "confidence": "high|medium|low" }
 ```
 

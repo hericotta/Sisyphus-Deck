@@ -56,6 +56,9 @@ The game-table mismatch is retained, not reconciled. The committed repository ex
 
 ## Repository exports
 
+State of the snapshot. `data/crowdin/en` and `data/crowdin/vi` were removed on 2026-12-22; the
+corrected text maps are `data/crowdin/en-US` and `data/crowdin/vi-VN`.
+
 | Directory | TextMap non-empty | Game-table non-empty | Duplicate of |
 |-----------|------------------:|---------------------:|--------------|
 | `data/crowdin/en` | 10,098 | 459 | `en-US` |
