@@ -1802,7 +1802,7 @@
    "en": "But I believe that with effort, one day you'll earn everyone's recognition. Navigator, you can do it too!"
   },
   "不过是一点「私事」，让我感到些许惊讶……": {
-   "vi": "Chỉ là một chút「việc riêng」, khiến ta hơi ngạc nhiên…",
+   "vi": "Chỉ là một chút \"chuyện riêng\" khiến tôi hơi ngạc nhiên thôi…",
    "en": "It's just a bit of \"personal business\" that surprised me somewhat…"
   },
   "不过现在还不能放松啊，接下来还有得忙呢。": {
@@ -2766,7 +2766,7 @@
    "en": "Is it? This is safer - otherwise the bandage falls off after two steps."
   },
   "伟大呢。": {
-   "vi": "vĩ đại nhỉ.",
+   "vi": "vĩ đại thật đấy.",
    "en": "magnificent."
   },
   "传说……是说，兰卡斯特家是，吸血鬼家族吗？": {
@@ -4898,7 +4898,7 @@
    "en": "Compressed biscuit"
   },
   "原本是的，不过……出了点小插曲。": {
-   "vi": "Vốn là thế, nhưng… có chút chuyện nhỏ chen ngang.",
+   "vi": "Vốn là vậy, nhưng… lại xảy ra chút chuyện nhỏ.",
    "en": "That was the plan, but… there was a little detour."
   },
   "原本是这样的，但母亲是个与众不同的人，她不喜欢孤单，可惜成为兰卡斯特家的人，就注定孤单……": {
@@ -5686,7 +5686,7 @@
    "en": "Heh - just catching up with an old friend, and doing a little \"settling of accounts\" along the way. Though really, Captain, you shouldn't have visited at this moment…"
   },
   "呵呵，放心，那种程度的损耗，还不至于上报到我这里来。": {
-   "vi": "Hì hì, yên tâm, mức độ hao tổn đó còn chưa đến mức phải báo lên ta.",
+   "vi": "Hơ hơ, yên tâm, hao tổn cỡ đó chưa đến mức phải báo lên chỗ tôi.",
    "en": "Heh - rest assured, damage of that level wouldn't be reported to me."
   },
   "呵呵，毕竟那孩子还小，尚且不至于做出那般出格的事。": {
@@ -6850,7 +6850,7 @@
    "en": "Ah, you're right…"
   },
   "啊，辛苦了，干得不错。": {
-   "vi": "À, vất vả rồi, làm tốt lắm.",
+   "vi": "À, vất vả cho cậu rồi, làm tốt lắm.",
    "en": "Ah, good work - well done."
   },
   "啊，辛苦你了，莱蒙先生。": {
@@ -7150,7 +7150,7 @@
    "en": "Hmm… do you hate that person just now?"
   },
   "嗯……你在看什么？": {
-   "vi": "Ừm… ngươi đang xem gì thế?",
+   "vi": "Ừm… anh đang xem gì vậy?",
    "en": "Hmm… what are you looking at?"
   },
   "嗯……你还不动手吗？": {
@@ -11282,7 +11282,7 @@
    "en": "I don't hoard such things."
   },
   "我找了你很久。我以为你会在西西弗斯号的，新任领航者那里。": {
-   "vi": "Ta đã tìm ngươi rất lâu. Ta tưởng ngươi sẽ ở chỗ Người Dẫn Lối mới trên tàu Sisyphus.",
+   "vi": "Tôi tìm anh lâu lắm. Tôi cứ tưởng anh đang ở trên tàu Sisyphus, chỗ Người Dẫn Lối mới.",
    "en": "I looked for you for a long time. I thought you'd be with the new Navigator on the Sisyphus."
   },
   "我找你。": {
@@ -12550,7 +12550,7 @@
    "en": "Understood - as the Navigator's assistant, I'll make sure this order is relayed to everyone accurately!"
   },
   "明知是蚍蜉撼树，螳臂当车，也要苦苦挣扎，还真是……": {
-   "vi": "Biết rõ là kiến bò cây hay bọ ngựa chặn xe, vẫn phải gắng gượng vùng vẫy, đúng là…",
+   "vi": "Biết rõ là kiến lay cổ thụ, châu chấu đá xe mà vẫn cố vùng vẫy khổ sở, đúng là…",
    "en": "Knowing it's an ant trying to shake a tree, a mantis blocking a chariot, yet still struggling stubbornly - truly…"
   },
   "昨天你还在纠结要不要当这个领航者，今天，就这么有领导者的派头了……": {
@@ -13430,8 +13430,8 @@
    "en": "No more problems - take all these devices off. Don't waste medical resources."
   },
   "没什么，一张普通的损耗清单而已。": {
-   "vi": "Không có gì, chỉ là một bảng kê hao tổn bình thường thôi.",
-   "en": "Nothing - just an ordinary attrition report."
+   "vi": "Không có gì, chỉ là một bản kê hao tổn bình thường thôi.",
+   "en": "Nothing - just an ordinary damage report."
   },
   "没什么，只是觉得要是大家都能知道，你也有这样亲切的一面就好了。": {
    "vi": "Không có gì, chỉ là thấy giá mà mọi người đều biết cậu cũng có một mặt gần gũi thế này thì tốt.",
@@ -16082,7 +16082,7 @@
    "en": "As he spoke, a group in similar garb and unfriendly faces emerged behind the young man, glaring at the lone officer like predators."
   },
   "说话间，他将那张轻飘飘的纸悬在桌角的酒精灯上，烛焰沿着细腻纹路燎开一条火舌，映出双明明灭灭、不冷不热的眼。": {
-   "vi": "Trong lúc nói, hắn treo tờ giấy nhẹ tênh ấy lên ngọn đèn cồn ở góc bàn, ngọn lửa men theo những đường vân mảnh mai liếm thành một lưỡi lửa, phản chiếu đôi mắt lúc sáng lúc tối, không nóng không lạnh.",
+   "vi": "Vừa nói, anh ta vừa hơ tờ giấy mỏng nhẹ ấy trên ngọn đèn cồn ở góc bàn. Ngọn lửa men theo thớ giấy mịn, liếm lên thành một lưỡi lửa, soi đôi mắt lúc tỏ lúc mờ, chẳng lạnh cũng chẳng ấm.",
    "en": "As he spoke, he held that flimsy sheet over the alcohol lamp at the corner of the desk. The flame licked along its fine grain, revealing a pair of eyes that flickered, neither warm nor cold."
   },
   "说说吧，如果你不是凶手，这时候跑到地牢里来，是想做什么？": {
