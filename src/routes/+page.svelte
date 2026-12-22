@@ -1,10 +1,14 @@
 <script lang="ts">
-  import { t, type Locale, type TranslationKey } from '#lib/i18n';
+  import { onMount } from 'svelte';
+  import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { displayName, formatNumber } from '#lib/format';
   import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
+  import SiteMark from '#lib/components/SiteMark.svelte';
+  import { localDay, nextBirthdays } from '#lib/birthdays';
   import { cardSrcset } from '#lib/assets';
 
   let { data }: { data: any } = $props();
@@ -44,8 +48,12 @@
     brokenImages = { ...brokenImages, [id]: true };
   }
 
-
-  import SiteMark from '#lib/components/SiteMark.svelte';
+  let localToday = $state<string | null>(null);
+  onMount(() => {
+    localToday = localDay(new Date());
+  });
+  let birthdays = $derived(nextBirthdays<any>(data.birthdays, localToday ?? data.today, 6));
+  const countdown = (days: number) => (days === 0 ? t(locale, 'home.birthdayToday') : tf(locale, days === 1 ? 'home.birthdayTomorrow' : 'home.birthdayIn', { n: days }));
 </script>
 
 <svelte:head>
@@ -137,6 +145,22 @@
           </a>
         {/each}
       </div>
+    </section>
+
+    <section aria-labelledby="home-birthdays">
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <h2 id="home-birthdays" class="section-title">{t(locale, 'home.birthdays')}</h2>
+        <a href="/phone#ph-heroes" class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-brass-300">
+          {t(locale, 'home.birthdayGifts')}
+          <Icon name="arrow-right" size={12} />
+        </a>
+      </div>
+      <!-- one column on phones: the next three are enough there -->
+      <ul class="grid gap-2.5 max-sm:[&>li:nth-child(n+4)]:hidden sm:grid-cols-2 lg:grid-cols-3">
+        {#each birthdays as person (person.id)}
+          <li><LinkTile href={person.path} title={displayName(person, locale).text ?? ''} subtitle={`${person.date} · ${countdown(person.days)}`} src={person.src} icon="users" rarity={person.rareLevel} /></li>
+        {/each}
+      </ul>
     </section>
 
     {#each [{ id: 'home-crew', title: t(locale, 'home.featuredCharacters'), href: '/characters', items: data.characters, icon: 'users' }, { id: 'home-tidemarks', title: t(locale, 'home.featuredTidemarks'), href: '/tidemarks', items: data.tidemarks, icon: 'layers' }] as strip (strip.id)}

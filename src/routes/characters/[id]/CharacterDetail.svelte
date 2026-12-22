@@ -435,7 +435,7 @@
       aria-label={t(locale, 'characters.favorCg')}
       onclick={() => cgDialog?.close()}
     >
-      <img src={favorCg.src} alt="" loading="lazy" class="max-h-[92vh] max-w-[96vw] object-contain" />
+      <img src={favorCg.src} alt="" width={favorCg.w} height={favorCg.h} loading="lazy" class="max-h-[92vh] max-w-[96vw] object-contain" />
       <button type="button" class="cg-close" aria-label={t(locale, 'common.close')} onclick={() => cgDialog?.close()}>
         <Icon name="x" className="h-5 w-5" />
       </button>
