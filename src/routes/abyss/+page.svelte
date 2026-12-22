@@ -24,7 +24,7 @@
     <article class="panel flex flex-col p-4 sm:p-5">
       <div class="flex flex-wrap items-center gap-2">
         <Icon name={route.kind === 'seasonal' ? 'activity' : 'skull'} size={18} className="text-brass-300" />
-        <h3 class="font-display text-lg text-foam-100"><a href={route.path} class="hover:text-brass-300">{text(route.name)}</a></h3>
+        <h3 class="font-display text-lg text-foam-100"><a href={route.path} class="hover:text-crimson-300">{text(route.name)}</a></h3>
         {#if route.typeLabel}<span class="chip text-2xs {route.kind === 'seasonal' ? 'chip-gold' : ''}">{text(route.typeLabel)}</span>{/if}
       </div>
       {#if text(route.description)}<p class="mt-1.5 text-sm text-foam-300">{text(route.description)}</p>{/if}

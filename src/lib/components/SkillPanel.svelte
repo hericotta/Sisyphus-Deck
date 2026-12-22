@@ -38,7 +38,7 @@
       {#if r2Src(skill?.iconSrc)}
         <img src={r2Src(skill.iconSrc)} alt="" width="44" height="44" loading="lazy" decoding="async" class="h-full w-full object-contain" />
       {:else}
-        <EntityPlaceholder category="skill" compact className="h-full w-full rounded-none border-0" />
+        <EntityPlaceholder category="skill" />
       {/if}
     </span>
     <span class="chip {tone}">{title}</span>

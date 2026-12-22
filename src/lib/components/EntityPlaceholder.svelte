@@ -1,34 +1,12 @@
 <script lang="ts">
-  import { placeholderFor, type EntityCategory } from '#lib/entity-display';
+  /** Stands in for a picture the game data does not have. It fills its parent and follows the theme. */
+  import Icon from './Icon.svelte';
 
-  let {
-    category = 'item',
-    label = '',
-    compact = false,
-    className = ''
-  }: {
-    category?: EntityCategory;
-    label?: string;
-    compact?: boolean;
-    className?: string;
-  } = $props();
+  let { category, label = '' }: { category: 'character' | 'tidemark' | 'skill'; label?: string } = $props();
 
-  let config = $derived(placeholderFor(category));
-  let accessibleLabel = $derived(label || config.label);
+  const ICON = { character: 'users', tidemark: 'layers', skill: 'sparkles' };
 </script>
 
-<div
-  class="relative aspect-square overflow-hidden rounded-lg border border-ink-700/80 bg-ink-950 {compact ? 'p-1' : 'p-2'} {className}"
-  role="img"
-  aria-label={accessibleLabel}
->
-  <img
-    src={config.placeholderPath}
-    alt=""
-    width="64"
-    height="64"
-    loading="lazy"
-    decoding="async"
-    class="h-full w-full object-contain"
-  />
-</div>
+<span class="entity-placeholder" role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
+  <Icon name={ICON[category]} size={48} strokeWidth={1.5} />
+</span>

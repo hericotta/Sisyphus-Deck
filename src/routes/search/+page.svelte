@@ -73,7 +73,7 @@
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap items-center gap-2">
             <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
-            <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">{display(doc.name, locale).text ?? typeLabel(locale, doc.type)}</span>
+            <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{display(doc.name, locale).text ?? typeLabel(locale, doc.type)}</span>
           </span>
           {#if excerpt}<span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{excerpt}</span>{/if}
         </span>

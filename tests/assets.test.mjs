@@ -115,9 +115,9 @@ test('the repository ships no game images except the card crops', () => {
       !isTrack(file) &&
       // robots.txt is a plain-text SEO file, not a game image or asset.
       file !== 'static/robots.txt' &&
-      !/^static\/(placeholders\/[a-z]+\.svg|favicon\.svg)$/.test(file)
+      !/^static\/favicon\.svg$/.test(file)
   );
-  assert.deepEqual(unexpected, [], 'static/ should only hold the favicon, UI placeholders, card crops, bgm tracks and robots.txt');
+  assert.deepEqual(unexpected, [], 'static/ should only hold the favicon, card crops, bgm tracks and robots.txt');
 });
 
 test('entity asset fields hold R2 URLs or null', () => {
@@ -175,4 +175,10 @@ test('every page banner scene exists on R2', () => {
   const keys = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'r2-objects.json'), 'utf8')).objects.map((object) => object.key));
   assert.ok(scenes.length > 20, `${scenes.length} scenes found in page-art.ts`);
   assert.deepEqual(scenes.filter((scene) => !keys.has(scene)), []);
+});
+
+test('the class emblems and stickers used by components exist on R2', () => {
+  const keys = new Set(readAssetJson('r2-objects.json').objects.map((object) => object.key));
+  const wanted = [...[1, 2, 3].map((n) => `icons/role_class_icon_${n}.webp`), ...[5, 7].map((n) => `activity/emote_${n}.webp`)];
+  assert.deepEqual(wanted.filter((key) => !keys.has(key)), []);
 });

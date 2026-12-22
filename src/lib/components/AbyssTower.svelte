@@ -29,7 +29,7 @@
     <li class="tile">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         {#if stage.path}
-          <a href={stage.path} class="font-medium text-foam-100 hover:text-brass-300">{display(stage.name, locale).text ?? `#${stage.index}`}</a>
+          <a href={stage.path} class="font-medium text-foam-100 hover:text-crimson-300">{display(stage.name, locale).text ?? `#${stage.index}`}</a>
         {:else}
           <span class="font-medium text-foam-100">{display(stage.name, locale).text ?? `#${stage.index}`}</span>
         {/if}

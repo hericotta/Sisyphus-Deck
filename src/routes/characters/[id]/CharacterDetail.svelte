@@ -22,6 +22,7 @@
   import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
   import { attributeForType } from '#lib/attribute-registry';
   import { r2Src } from '#lib/assets';
+  import RoleIcon from '#lib/components/RoleIcon.svelte';
   import { bgm } from '#lib/bgm.svelte';
 
   let { data }: { data: any } = $props();
@@ -271,7 +272,7 @@
         >
           <span>{t(locale, chip.label)}</span>
           <span class="inline-flex items-center gap-1">
-            {display(chip.entry.name, locale).text}
+            {#if chip.id === 'role'}<RoleIcon role={chip.entry.key} size={14} />{/if}{display(chip.entry.name, locale).text}
             <Icon name="chevron-down" className="h-3 w-3 transition-transform {openInfo === chip.id ? 'rotate-180' : ''}" />
           </span>
         </button>
@@ -504,7 +505,7 @@
   {#if reactions.length}
   <section id="reactions" class="detail-section">
     <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>
-    <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="text-brass-300 hover:text-brass-200">{t(locale, 'nav.phone')}</a></p>
+    <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="link">{t(locale, 'nav.phone')}</a></p>
     <ul class="grid gap-2 md:grid-cols-2">
       {#each reactions as row (row.index)}
         <li class="panel-flat min-w-0 p-3">

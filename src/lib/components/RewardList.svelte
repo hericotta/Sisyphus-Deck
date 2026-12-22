@@ -11,7 +11,11 @@
 
   const FOLD = 8;
   const alike = (reward: any) => (reward.chance ? `${reward.chance}|${reward.num}|${reward.max ?? ''}` : null);
-  let groups = $derived(Map.groupBy(rewards, alike));
+  let groups = $derived.by(() => {
+    const found = new Map<string | null, any[]>();
+    for (const reward of rewards) found.set(alike(reward), [...(found.get(alike(reward)) ?? []), reward]);
+    return found;
+  });
   const folded = (reward: any) => alike(reward) !== null && groups.get(alike(reward))!.length >= FOLD;
   let single = $derived(rewards.filter((reward) => !folded(reward)));
   let pools = $derived([...groups.values()].filter((group) => folded(group[0])));
@@ -23,7 +27,7 @@
     <svelte:element
       this={reward.path ? 'a' : 'span'}
       href={reward.path ?? undefined}
-      class="reward-chip {reward.rareLevel ? 'reward-chip-rarity' : ''} {reward.path ? 'hover:border-brass-500/50 hover:text-brass-300' : ''}"
+      class="reward-chip {reward.rareLevel ? 'reward-chip-rarity' : ''} {reward.path ? 'hover:border-crimson-500/50 hover:text-crimson-300' : ''}"
       style={rarityStyle(reward.rareLevel)}
     >
       {#if icon}<img src={icon} alt="" width="24" height="24" loading="lazy" decoding="async" class="reward-icon" />{/if}
@@ -47,7 +51,7 @@
     {/if}
     {#each pools as pool (pool[0].id)}
       <details class="group">
-        <summary class="reward-chip w-fit cursor-pointer list-none hover:border-brass-500/50 hover:text-brass-300 [&::-webkit-details-marker]:hidden">
+        <summary class="reward-chip w-fit cursor-pointer list-none hover:border-crimson-500/50 hover:text-crimson-300 [&::-webkit-details-marker]:hidden">
           <span class="transition-transform group-open:rotate-90" aria-hidden="true">›</span>
           <span>{tf(locale, 'drops.anyOf', { n: pool.length })}</span>
           {@render amounts(pool[0])}

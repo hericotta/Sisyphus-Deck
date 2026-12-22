@@ -70,7 +70,7 @@
     >
       <a
         href={domain.href}
-        class="truncate text-[var(--domain-accent)] transition-colors duration-[var(--duration-fast)] hover:text-foam-100"
+        class="truncate text-crimson-300 transition-colors duration-[var(--duration-fast)] hover:text-foam-100"
       >{domainLabel}</a>
       {#if leafLabel}
         <span class="text-hull-500" aria-hidden="true">/</span>

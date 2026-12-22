@@ -28,7 +28,7 @@ src/
   app.html, app.css, hooks.server.ts, hooks.client.ts, app.d.ts
   lib/
     components/ (~54 Svelte components: Shell, Sidebar, Topbar, SearchPalette, SplashArt,
-                 ItemIcon, BgmPlayer, SettingsMenu, Detail*, Entity*, Filter*, Pagination…)
+                 Portrait, RoleIcon, BgmPlayer, SettingsMenu, Detail*, Entity*, Filter*, Pagination…)
     messages/{vi,en,zh}.ts        UI catalogues (~1,050 keys each, identical key sets)
     server/{data,locale-projection,abyss,story,messages}.ts
     *.ts                         format, i18n, languages, language-availability, assets,
@@ -197,7 +197,7 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
 - `src/lib/assets.ts`: `R2_PUBLIC_BASE` + `r2Src()` (accepts only bucket URLs), `cardSrc()`
   (R2 URL or repo-local `/cards/...`), `cardSrcset()` (adds `/cards/sm/` 300w).
 - `SplashArt.svelte` (still by default, optional toggle to animated WebP, placeholder
-  fallback), `ItemIcon.svelte` (icons + placeholders), `BgmPlayer.svelte` +
+  fallback), `Portrait.svelte` (icons and heads in one frame), `RoleIcon.svelte` (class emblems), `BgmPlayer.svelte` +
   `src/lib/bgm.svelte.ts` (3 tracks: two local `static/audio/*.m4a`, one R2
   `bgm/Bgm_Character.mp3`; voice ducking, MediaSession, localStorage).
 - `app.html` preconnects to the R2 public host. Full inventory and naming rules:

@@ -140,11 +140,11 @@
             type="button"
             aria-pressed={on}
             onclick={() => toggle(key)}
-            class="flex w-full flex-col items-center gap-1 rounded-lg border p-2 text-center transition {on ? 'border-brass-400 bg-brass-500/15' : 'border-hull-600/60 bg-hull-900/40 hover:border-hull-500'}"
+            class="pick-tile w-full p-2 text-center"
           >
             <span class="relative inline-grid overflow-hidden rounded-md">
               <Portrait src={item.image} size={56} rarity={item.rare} icon={item.kind === 'hero' ? 'users' : 'layers'} />
-              {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-brass-200"><Icon name="check" size={18} /></span>{/if}
+              {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-foam-100"><Icon name="check" size={18} /></span>{/if}
             </span>
             <span class="line-clamp-2 text-xs leading-4 text-foam-100">{text(item.name)}</span>
           </button>
@@ -198,7 +198,7 @@
               {#if hero.kind === 'tidemark'}<span class="chip shrink-0">{t(locale, 'mplan.tidemark')}</span>{/if}
               <span class="shrink-0 text-2xs text-foam-400">Lv.{entry.plan.levelFrom} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>
             </button>
-            <a href={hero.path} class="shrink-0 text-xs text-brass-300 hover:text-brass-200">{t(locale, 'mplan.detail')}</a>
+            <a href={hero.path} class="shrink-0 text-xs link">{t(locale, 'mplan.detail')}</a>
             <button type="button" class="shrink-0 rounded p-1 text-foam-400 hover:text-crimson-300" aria-label={tf(locale, 'mplan.remove', { name: text(hero.name) ?? '' })} onclick={() => toggle(entry.key)}><Icon name="x" size={14} /></button>
           </div>
           {#if entry.open}

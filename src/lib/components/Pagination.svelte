@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
+  import { pageHref } from '#lib/pagination';
   import Icon from './Icon.svelte';
 
   let {
@@ -14,11 +15,7 @@
     locale: Locale;
   } = $props();
 
-  function href(target: number): string {
-    const url = new URL(baseUrl, 'https://local.invalid');
-    url.searchParams.set('page', String(target));
-    return `${url.pathname}?${url.searchParams.toString()}`;
-  }
+  const href = (target: number) => pageHref(new URL(baseUrl, 'https://local.invalid'), target);
 
   let windowStart = $derived(Math.max(1, Math.min(page - 2, totalPages - 4)));
   let pages = $derived(Array.from({ length: Math.min(5, totalPages) }, (_, index) => windowStart + index));

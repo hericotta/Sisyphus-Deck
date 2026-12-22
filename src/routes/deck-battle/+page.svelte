@@ -111,7 +111,7 @@
           type="button"
           role="tab"
           aria-selected={activeMode === m.id}
-          class="rounded-md border px-3 py-1.5 text-left text-sm transition {activeMode === m.id ? 'border-brass-500/60 bg-brass-500/10 text-brass-300' : 'border-hull-600/60 text-foam-300 hover:border-brass-500/40'}"
+          class="rounded-md border px-3 py-1.5 text-left text-sm transition {activeMode === m.id ? 'border-crimson-500/60 bg-crimson-500/15 text-crimson-300' : 'border-hull-600/60 text-foam-300 hover:border-crimson-500/40'}"
           onclick={() => (activeMode = m.id)}
         >
           <span class="block font-medium">{txt(m.name)}</span>
@@ -148,7 +148,7 @@
             <button
               type="button"
               aria-pressed={cardSide === id}
-              class="rounded px-2.5 py-1 text-xs {cardSide === id ? 'bg-brass-500/15 text-brass-300' : 'text-foam-400 hover:text-foam-100'}"
+              class="rounded px-2.5 py-1 text-xs {cardSide === id ? 'bg-crimson-500/15 text-crimson-300' : 'text-foam-400 hover:text-foam-100'}"
               onclick={() => (cardSide = id as typeof cardSide)}>{label}</button
             >
           {/each}
@@ -173,7 +173,7 @@
                 <p class="flex items-center gap-1.5">
                   <span class="size-2 shrink-0 rounded-full {unit.side === 'def' ? 'bg-brass-400' : 'bg-crimson-400'}" title={txt(deck.sides?.[unit.side]?.name)}></span>
                   {#if unit.path}
-                    <a href={unit.path} class="font-medium text-foam-100 hover:text-brass-300">{txt(unit.name)}</a>
+                    <a href={unit.path} class="font-medium text-foam-100 hover:text-crimson-300">{txt(unit.name)}</a>
                   {:else}
                     <span class="font-medium text-foam-100">{txt(unit.name)}</span>
                   {/if}
@@ -274,7 +274,7 @@
               <ul class="mt-1 flex flex-wrap gap-1.5">
                 {#each preset.units as unit (unit.id)}
                   <li>
-                    <svelte:element this={unit.path ? 'a' : 'span'} href={unit.path ?? undefined} class="reward-chip py-1 pl-1 {unit.path ? 'hover:text-brass-300' : ''}"><Portrait src={unit.iconSrc} size={26} />{txt(unit.name)}</svelte:element>
+                    <svelte:element this={unit.path ? 'a' : 'span'} href={unit.path ?? undefined} class="reward-chip py-1 pl-1 {unit.path ? 'hover:text-crimson-300' : ''}"><Portrait src={unit.iconSrc} size={26} />{txt(unit.name)}</svelte:element>
                   </li>
                 {/each}
               </ul>

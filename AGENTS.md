@@ -48,7 +48,7 @@ There is no admin console, database server, or write API.
 - Import direction is R2 → website registries → normalized data. Never upload website files
   back to R2.
 - Do not add game images under `static/`; only derived UI crops are allowed
-  (`static/cards/**`, `static/og.jpg`, `static/placeholders/*.svg`, `static/favicon.svg`,
+  (`static/cards/**`, `static/og.jpg`, `static/favicon.svg`,
   `static/audio/bgm-*.m4a` listed in `src/lib/bgm.svelte.ts`). `tests/assets.test.mjs` enforces it.
 - Any asset reference change must be reversible and verified against the live object.
 

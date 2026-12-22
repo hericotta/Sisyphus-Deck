@@ -105,10 +105,6 @@ export function loadDomainConfig(env = process.env) {
   };
 }
 
-export function isBrandedTunnelHostname(hostname) {
-  return /(^|\.)zrok\.io$/.test(hostname) || /(^|\.)trycloudflare\.com$/.test(hostname);
-}
-
 /** Parse a simple KEY=value env file (no shell expansion, comments allowed). */
 export function parseEnvFile(text) {
   const out = {};

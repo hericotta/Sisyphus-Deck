@@ -150,7 +150,7 @@
     <section aria-labelledby="home-birthdays">
       <div class="mb-3 flex items-center justify-between gap-2">
         <h2 id="home-birthdays" class="section-title">{t(locale, 'home.birthdays')}</h2>
-        <a href="/phone#ph-heroes" class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-brass-300">
+        <a href="/phone#ph-heroes" class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-crimson-300">
           {t(locale, 'home.birthdayGifts')}
           <Icon name="arrow-right" size={12} />
         </a>
@@ -168,7 +168,7 @@
     <section aria-labelledby={strip.id}>
       <div class="mb-3 flex items-center justify-between gap-2">
         <h2 id={strip.id} class="section-title">{strip.title}</h2>
-        <a href={strip.href} class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-brass-300">
+        <a href={strip.href} class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-crimson-300">
           {t(locale, 'common.viewAll')}
           <Icon name="arrow-right" size={12} />
         </a>
@@ -199,7 +199,7 @@
                     onerror={() => markBroken(`${strip.id}-${entry.id}`)}
                   />
                 {:else}
-                  <EntityPlaceholder category={strip.id === 'home-crew' ? 'character' : 'tidemark'} label={name.text ?? ''} className="h-full w-full rounded-none border-0" />
+                  <EntityPlaceholder category={strip.id === 'home-crew' ? 'character' : 'tidemark'} label={name.text ?? ''} />
                 {/if}
               </span>
               <span class="block p-2.5">

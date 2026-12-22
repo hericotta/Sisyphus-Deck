@@ -7,6 +7,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
+  import RoleIcon from '#lib/components/RoleIcon.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
 
   let { data }: { data: any } = $props();
@@ -41,10 +42,10 @@
     </div>
   </fieldset>
   <fieldset class="chip-group">
-    <legend>{t(locale, 'enemies.career')}</legend>
+    <legend>{t(locale, 'characters.role')}</legend>
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="role" value="" checked={!data.filters.role} /><span>{t(locale, 'common.all')}</span></label>
-      {#each data.facets.roles as role (role.key)}<label class="chip-option"><input type="radio" name="role" value={role.key} checked={role.key === data.filters.role} /><span>{display(role.name, locale).text}</span></label>{/each}
+      {#each data.facets.roles as role (role.key)}<label class="chip-option"><input type="radio" name="role" value={role.key} checked={role.key === data.filters.role} /><span><RoleIcon role={role.key} className="mr-1.5" />{display(role.name, locale).text}</span></label>{/each}
     </div>
   </fieldset>
   <fieldset class="chip-group">
