@@ -445,7 +445,6 @@ const vi = {
   "characters.skillLevel": "Cấp Kỹ Năng",
   "characters.levelPicker": "Chọn cấp nhân vật",
   "characters.profile": "Hồ sơ nhân vật",
-  "characters.profileArchive": "Game chưa điền dòng này; lấy từ kho tư liệu cộng đồng 612346.xyz.",
   "characters.tidemarkSection": "Vết Triều liên kết",
   "characters.talentCore": "Thiên Phú Kỹ Năng",
   "characters.talentMinor": "Thiên Phú Nhỏ",
