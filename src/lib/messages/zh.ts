@@ -446,7 +446,6 @@ const zh: typeof vi = {
   "characters.skillLevel": "技能等级",
   "characters.levelPicker": "选择角色等级",
   "characters.profile": "角色档案",
-  "characters.profileArchive": "游戏数据暂缺，取自社区资料站 612346.xyz。",
   "characters.tidemarkSection": "关联汐痕",
   "characters.talentCore": "技能天赋",
   "characters.talentMinor": "小天赋",

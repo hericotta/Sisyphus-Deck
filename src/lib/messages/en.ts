@@ -446,7 +446,6 @@ const en: typeof vi = {
   "characters.skillLevel": "Skill Level",
   "characters.levelPicker": "Choose character level",
   "characters.profile": "Character profile",
-  "characters.profileArchive": "Not filled in by the game yet; taken from the 612346.xyz fan archive.",
   "characters.tidemarkSection": "Linked Tidemarks",
   "characters.talentCore": "Skill Talent",
   "characters.talentMinor": "Minor Talent",
