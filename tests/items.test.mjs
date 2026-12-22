@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'node:module';
-import { plainQuotes } from '../scripts/lib/localized.mjs';
+import { plainText } from '../scripts/lib/localized.mjs';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
@@ -27,7 +27,7 @@ test('items use the names of the text map, in every language', () => {
       if (!item.name.key) continue;
       const text = textmaps[locale][item.name.key].trim();
       // The site shows "…" where the map has 「…」.
-      assert.equal(item.name[locale], plainQuotes(text), `${item.id} ${locale}`);
+      assert.equal(item.name[locale], plainText(text, locale), `${item.id} ${locale}`);
     }
   }
   assert.equal(inGame.get(220004).name.vi, 'Huy Chương Thành Lũy Cao Cấp');

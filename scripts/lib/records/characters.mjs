@@ -149,8 +149,8 @@ export function buildCharacters({
     const cv = gameText(hero.CV);
     // The Vietnamese page shows the original Chinese cast name (owner decision).
     // display() prefers translations[locale], so both fields must carry it.
-    if (cv.key && zhMap.has(cv.key)) {
-      cv.vi = zhMap.get(cv.key);
+    if (cv.zh) {
+      cv.vi = cv.zh;
       if (cv.translations?.vi) cv.translations.vi = cv.vi;
     }
     const cvLatin = cvPinyin(hero.CV, zhMap);

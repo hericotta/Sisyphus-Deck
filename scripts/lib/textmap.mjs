@@ -90,11 +90,30 @@ export function genericTranslations(sourceText, zhMap, key) {
  */
 export function cvPinyin(rawKey, zhMap) {
   const zh = rawKey ? zhMap.get(rawKey) : null;
-  if (!zh || !/[\u4e00-\u9fff]/.test(zh)) return null;
+  if (!zh || UNFILLED.test(zh) || !/[\u4e00-\u9fff]/.test(zh)) return null;
   const syllables = pinyin(zh, { toneType: 'none', type: 'array' });
   return syllables
     .map((syllable) => (/^[a-z]/.test(syllable) ? syllable.charAt(0).toUpperCase() + syllable.slice(1) : syllable))
     .join(' ');
+}
+
+/** What the designers wrote where a text is still missing: there is no text to show. */
+const UNFILLED = /^(?:（待策划填写）|待补)$/;
+/** Their note behind a finished text: "深渊浅层的第一道关口。（占位）", "(Tạm thời)", "(Placeholder)". */
+const DESIGN_NOTE = /（(?:占位|待策划)[^）]*）/;
+
+/** A text of the game without the designers' notes. */
+function withoutDesignNotes(text) {
+  if (UNFILLED.test(text.zh ?? '')) return { ...text, zh: null, vi: null, en: null, viSource: null, enSource: null, translations: {}, translationSources: {} };
+  if (!DESIGN_NOTE.test(text.zh ?? '')) return text;
+  const cut = (part) => (typeof part === 'string' ? part.replace(/\s*\([^()]*\)/, '') : part);
+  return {
+    ...text,
+    zh: text.zh.replace(DESIGN_NOTE, ''),
+    vi: cut(text.vi),
+    en: cut(text.en),
+    translations: Object.fromEntries(Object.entries(text.translations).map(([language, part]) => [language, cut(part)]))
+  };
 }
 
 export function localized(key, zhMap, viMap, enMap = new Map()) {
@@ -114,7 +133,7 @@ export function localized(key, zhMap, viMap, enMap = new Map()) {
   const vi = viMap.get(clean) ?? null;
   const en = enMap.get(clean) ?? null;
   const { translations, translationSources } = genericTranslations(null, zhMap, clean);
-  return {
+  return withoutDesignNotes({
     key: clean,
     zh: zhMap.get(clean) ?? null,
     vi,
@@ -123,7 +142,7 @@ export function localized(key, zhMap, viMap, enMap = new Map()) {
     enSource: en ? enSourceByKey.get(clean) ?? null : null,
     translations,
     translationSources
-  };
+  });
 }
 
 /** The same text with {0} filled in, in every language. */

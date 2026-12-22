@@ -124,8 +124,13 @@ npm scripts: `archive:crawl`, `archive:import`.
 - `extraChapters` in the same file holds seven character stories (AXE 1-3, Mikololo 1-2,
   Oday 1-2) that `AvgConfig` does not list. They are named one by one in the script, get the
   id `heroId * 100 + level` and are marked `script.unopened` in the data. Their pages show no note.
-  Not used: `3002ab`, `3010ab`, `3015ab` (the same lines as `3004ab`, `3012ab`, `3016ab`),
-  the copies and test scripts, and the longer prologue and chapter 1 (`01001…`, `01002…`).
+- It also holds the 27 scripts `01001001bb` … `01002009ps` (797 lines): another version of
+  the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.mjs` gives them
+  ids, places (`1-1` … `2-9`) and titles; the titles are this site's own. The builder takes
+  out their colour tags and unifies `{{Player}}` and `领航者`. Only the scenes on deck have a
+  picture and none of their music is on the bucket.
+- Not used: `3002ab`, `3010ab`, `3015ab` (the same lines as `3004ab`, `3012ab`, `3016ab`),
+  the copies and the test scripts.
 - `scripts/lib/story-scripts.mjs` turns them into the lines, cast, scenes, music and place
   (stage or affinity level) of the matching AVG records; see `story.json` in
   `DATA_DICTIONARY.md`. A name keeps the portrait of the sprite lit most often for it, a

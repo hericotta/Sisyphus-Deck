@@ -43,7 +43,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
       counts.set(sprite, (counts.get(sprite) ?? 0) + 1);
     }
   }
-  const portraitOf = (sprite) => (sprite ? heroByArt.get(sprite)?.assets?.avatarSrc ?? art.mediaSrc('head', sprite) : null);
+  const portraitOf = (sprite) => (sprite ? heroByArt.get(sprite)?.assets?.avatarSrc ?? art.mediaSrc('head', sprite) ?? art.avatarSrc(sprite) : null);
   const sceneOf = (name) => art.mediaSrc('scenes', name) ?? art.mediaSrc('cg', name);
 
   const stageOf = new Map();
@@ -94,9 +94,8 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
       };
     });
     const stage = stageOf.get(fileName);
-    // A script of the archive that the game tables do not open names its character itself.
-    const extra = Boolean(chapter?.heroId);
-    const affinity = extra ? { HeroID: chapter.heroId, Level: chapter.level } : affinityOf.get(fileName);
+    // A script that only the archive has names its place itself.
+    const affinity = chapter?.heroId ? { HeroID: chapter.heroId, Level: chapter.level } : affinityOf.get(fileName);
     const people = [...cast.values()];
     return {
       lines,
@@ -109,7 +108,8 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
         part: partOf(fileName),
         stage: stage ? { id: stage.id, path: stage.path, index: stage.stageIndex, name: stage.name, chapterId: stage.chapter?.id ?? null } : null,
         affinity: affinity ? { heroId: affinity.HeroID, level: affinity.Level } : null,
-        ...(extra ? { unopened: true } : {})
+        ...(chapter?.arc ? { arc: chapter.arc } : {}),
+        ...(chapter?.heroId || chapter?.arc ? { unopened: true } : {})
       }
     };
   };

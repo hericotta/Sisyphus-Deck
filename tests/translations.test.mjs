@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { plainQuotes } from '../scripts/lib/localized.mjs';
+import { plainQuotes, plainText } from '../scripts/lib/localized.mjs';
+import { cvPinyin, localized } from '../scripts/lib/textmap.mjs';
 
 const ROOT = process.cwd();
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -147,4 +148,42 @@ test('Vietnamese and English texts use straight quotation marks', () => {
   for (const name of fs.readdirSync(path.join(ROOT, 'data/normalized'))) walk(read(`data/normalized/${name}`), name);
   assert.deepEqual(left, []);
   for (const locale of ['vi', 'en']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, `src/lib/messages/${locale}.ts`), 'utf8'), /[「」『』]/);
+});
+
+test('translations use the punctuation of their own language', () => {
+  for (const [text, locale, expected] of [
+    ['Activity Time：Permanent Mission', 'en', 'Activity Time: Permanent Mission'],
+    ['Cửa、mở。', 'vi', 'Cửa, mở.'],
+    ['Mở lúc 12：30，nhé', 'vi', 'Mở lúc 12:30, nhé'],
+    ['gồm cả【Tứ Đại Gia】Liên Chúng', 'vi', 'gồm cả [Tứ Đại Gia] Liên Chúng'],
+    ['——《Thần Sáng Ký》 Chương mở đầu', 'vi', '— "Thần Sáng Ký" Chương mở đầu'],
+    ['trong máy gắp thú——đúng', 'vi', 'trong máy gắp thú — đúng'],
+    ['Watch this——how about it', 'en', 'Watch this—how about it'],
+    ['"Hơn nữa——" Tiền bối nhìn quanh', 'vi', '"Hơn nữa—" Tiền bối nhìn quanh'],
+    ['Món đặc trưng là ——"Món ngon"', 'vi', 'Món đặc trưng là — "Món ngon"'],
+    ['"After『Basic Magic』, read this one. They\'re『people』and more."', 'en', '"After \'Basic Magic\', read this one. They\'re \'people\' and more."'],
+    ['(formerly『Lighthouse』)', 'en', '(formerly "Lighthouse")'],
+    ['Meo——! ————————^^', 'vi', 'Meo—! ————————^^'],
+    ['Ừm…… để xem', 'vi', 'Ừm… để xem']
+  ]) assert.equal(plainText(text, locale), expected);
+  const marks = /[「」『』【】《》，、。；：！？（）＋％]/;
+  for (const file of ['characters', 'tidemarks', 'items', 'stages', 'story', 'systems', 'search-index']) {
+    (function walk(value) {
+      if (!value || typeof value !== 'object') return;
+      // The names of the voice actors stay Chinese in Vietnamese.
+      if ('zh' in value) for (const locale of ['vi', 'en']) if (value[locale] && value[locale] !== value.zh) assert.doesNotMatch(value[locale], marks, `${file} ${locale}`);
+      Object.values(value).forEach(walk);
+    })(read(`data/normalized/${file}.json`));
+  }
+});
+
+test('notes the designers left in the texts are not part of them', () => {
+  const zhMap = new Map([['a', '（待策划填写）'], ['b', '第一道关口。（占位）'], ['c', '（小声）好的（待机）'], ['d', '待补']]);
+  const viMap = new Map([['a', '(Đang cập nhật)'], ['b', 'Ải thứ 1. (Tạm thời)'], ['c', '(Nói nhỏ) Được (chờ)']]);
+  const texts = (key) => { const { zh, vi } = localized(key, zhMap, viMap); return [zh, vi]; };
+  assert.deepEqual(texts('a'), [null, null]);
+  assert.deepEqual(texts('b'), ['第一道关口。', 'Ải thứ 1.']);
+  assert.deepEqual(texts('c'), ['（小声）好的（待机）', '(Nói nhỏ) Được (chờ)']);
+  assert.deepEqual(texts('d'), [null, null]);
+  assert.equal(cvPinyin('a', zhMap), null);
 });

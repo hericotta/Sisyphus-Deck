@@ -28164,9 +28164,9 @@
   ],
   "extraChapters": [
     {
-      "id": 500601,
       "fileName": "AXEHobbyLevel0",
       "url": "/zeroera/story/AXEHobbyLevel0",
+      "id": 500601,
       "heroId": 5006,
       "level": 1,
       "bg": "AVG_SCENE_013",
@@ -28374,9 +28374,9 @@
       ]
     },
     {
-      "id": 500602,
       "fileName": "AXEHobbyLevel1",
       "url": "/zeroera/story/AXEHobbyLevel1",
+      "id": 500602,
       "heroId": 5006,
       "level": 2,
       "bg": "AVG_SCENE_013",
@@ -28631,9 +28631,9 @@
       ]
     },
     {
-      "id": 500603,
       "fileName": "AXEHobbyLevel2",
       "url": "/zeroera/story/AXEHobbyLevel2",
+      "id": 500603,
       "heroId": 5006,
       "level": 3,
       "bg": "AVG_SCENE_013",
@@ -28903,9 +28903,9 @@
       ]
     },
     {
-      "id": 501101,
       "fileName": "MikololoHobbyLevel0",
       "url": "/zeroera/story/MikololoHobbyLevel0",
+      "id": 501101,
       "heroId": 5011,
       "level": 1,
       "bg": "AVG_SCENE_002",
@@ -29109,9 +29109,9 @@
       ]
     },
     {
-      "id": 501102,
       "fileName": "MikololoHobbyLevel1",
       "url": "/zeroera/story/MikololoHobbyLevel1",
+      "id": 501102,
       "heroId": 5011,
       "level": 2,
       "bg": "AVG_SCENE_038",
@@ -29668,9 +29668,9 @@
       ]
     },
     {
-      "id": 300701,
       "fileName": "OdayHobbyLevel0",
       "url": "/zeroera/story/OdayHobbyLevel0",
+      "id": 300701,
       "heroId": 3007,
       "level": 1,
       "bg": "AVG_SCENE_004",
@@ -29940,9 +29940,9 @@
       ]
     },
     {
-      "id": 300702,
       "fileName": "OdayHobbyLevel1",
       "url": "/zeroera/story/OdayHobbyLevel1",
+      "id": 300702,
       "heroId": 3007,
       "level": 2,
       "bg": "AVG_SCENE_025",
@@ -30210,11 +30210,4796 @@
           "type": "DI"
         }
       ]
+    },
+    {
+      "fileName": "01001001bb",
+      "url": "/zeroera/story/01001001bb",
+      "id": 10010010,
+      "arc": "1-1",
+      "bg": "deckbg",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 16,
+      "lines": [
+        {
+          "label": null,
+          "text": "孩子，过来。",
+          "type": "DI",
+          "bg": "bg_deck2"
+        },
+        {
+          "label": null,
+          "text": "楼梯该修了，小心些。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "逼仄的视线随着视线的上升豁然开朗。天空、海洋、隐约可见的山林与城池，整个世界猝不及防地在眼前铺开，世界的浩瀚与人的渺小一瞬间有了鲜明的注脚。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "很壮观，不是吗？千百年来，人类就是不断在这样的宽阔的世界里锚定方向、驶向未来。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "总有一天，你会从我的手中接过这台六分仪，承担起为全体船员和承载其上的文明领航的重任。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "别害怕，你一定能做好。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "——毕竟未来是属于你们的。我相信你。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……所以到底是谁说这个方向绝对没问题的啊！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "六分仪、牵星板都显示是这个方向啊！",
+          "type": "OP"
+        },
+        {
+          "label": "奥普雷",
+          "text": "那你告诉我这是什么！反正肯定不会是飓风，更不可能是带赤潮的飓风，对吧！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "现在抱怨也没意义了好嘛！当务之急是先把船保住！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "那我可有好消息带给你了——飞行机关快毁完了！船体也损失惨重！掏空钱包重建去吧你！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "一定要说这么伤人的话吗！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "还有更伤人的呢！灾祸兽已经上船了！再不组织作战就等着它们把船拆了吧！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "知道了知道了！拉斯，苏利文，协助奥普雷，准备迎战！",
+          "type": "DI"
+        },
+        {
+          "label": "拉斯&苏利文",
+          "text": "收到！",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01001001ab",
+      "url": "/zeroera/story/01001001ab",
+      "id": 10010012,
+      "arc": "1-1",
+      "bg": "deckbg",
+      "bgm": "Conflict.mp3",
+      "lineCount": 37,
+      "lines": [
+        {
+          "label": "奥普雷",
+          "text": "干得漂亮！刚刚的操作起效了，船体在往外转向！再加把力，我们就能冲出去了！",
+          "type": "DI",
+          "bg": "bg_deck2",
+          "art": "Opray"
+        },
+        {
+          "label": "听筒中的声音",
+          "text": "船长室！风太大了，反应堆舱的比尔和比利被吹出去了！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "该死！拉斯，苏利文你们俩去把他们的位置补上！反应堆舱绝对不能出事！",
+          "type": "DI"
+        },
+        {
+          "label": "拉斯&苏利文",
+          "text": "是！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "不是！你出去干嘛！不要命了！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "救人！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "那倒是把防护绳给我绑上啊！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": null,
+          "text": "甲板已经毁掉大半，后续维修怕是要花上一大笔钱。天空被黑云撕开一个狰狞的裂口，千丝风刃从中倾泄而出，卷着腥咸的气息，不要命地直往鼻腔里灌。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "顶着不断砸下的雨水艰难在左摇右晃的船上稳住身形，越过数十米高浪墙向半空中望去。借着红色的电光，隐约能看见有人在风雨中时隐时现。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "啧……难办了。试试吧。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "三段法术构成的钩锁随着按钮的一声令下朝着空中的人影飞去，劈开令人窒息的空气，将生死边缘抢回的人泄愤般狠狠摔在残存的甲板上。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "这法术钩锁还挺智能。当时在纳维诺买的时候嫌贵，关键时刻它是真顶用啊。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "哎，都跟你俩说了绑好防护绳——",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "等等。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "怎么多了一个人？",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "比利和比尔的身边躺着一个陌生男孩。他衣着单薄，尽管刚刚被风暴卷到了半空中，但全身上下却神奇地没有任何明显伤痕。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "喂喂？还活着吗？活着的话趁早滚进来！仪器刚测到飓风强度骤增！再多磨蹭会儿，防护绳也救不了你！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "人救到了！你帮忙喊人把他们抬医务室去！",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "是错觉么？似有目光自风暴的最深处投来，躲不开，甩不掉。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "他们说多了个人是怎么回事？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "先不管这个。船怎么样了？",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "在尽量让船贴边走。但看新一轮风暴的状况……",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "我们可能走不掉。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "要是能有一艘在风力范围外的船在东北方向给个拉力……",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "那还是写遗书吧。呼了仨小时救援了，没一条船应。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "别那么悲观嘛！咱先把能做的都做了。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "唉，行。格雷戈！东北方向的拖缆点去准备一下！收到请回答！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "听筒中的声音",
+          "text": "格雷戈收到！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……咦？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "有船应了！你是什么品种的幸运星！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "快把他们通讯接进来！",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "奥普雷一番操作，听筒中的声音中传出一个沉稳的声音。",
+          "type": "DI"
+        },
+        {
+          "label": "听筒中的声音",
+          "text": "这里是云梦宝船，我是船长崇兰。我船观测到你船遭遇风暴，是否需要救援？收到请回答！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "这里是西西弗斯号，我是通讯员奥普雷。云梦宝船，我船需紧急拖带援助，请求你船在我船左舷60度方向施加外向拉力。拖缆点已就位，可随时对接，请从东北方向接近！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "听筒中的声音",
+          "text": "收到，我船将立即前往提供外向拉力援助。请保持通讯畅通，预计到达时间10分钟。如遇紧急情况立即鸣笛三短声。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "握紧船舵的手已然沁出汗水，却固执地不肯松开。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "有了助力的西西弗斯号在风暴之中奋力挣扎，终是逃出了死亡的螺旋，驶向光明的前路。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01001002bb",
+      "url": "/zeroera/story/01001002bb",
+      "id": 10010020,
+      "arc": "1-2",
+      "bg": "deckbg",
+      "bgm": "",
+      "lineCount": 23,
+      "lines": [
+        {
+          "label": "奥普雷",
+          "text": "来点恐怖故事？",
+          "type": "DI",
+          "bg": "bg_deck2",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "有什么事直说不行吗？我受得住。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "报损单，签字。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "不是，损坏这么严重吗？",
+          "type": "OP"
+        },
+        {
+          "label": "奥普雷",
+          "text": "别失魂落魄了。待会儿还要见云梦宝船的崇兰船长呢，别丢咱们西西弗斯号的脸。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "这得花多少钱啊！",
+          "type": "OP"
+        },
+        {
+          "label": "奥普雷",
+          "text": "别想了。云梦宝船到了。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": null,
+          "text": "阳光之下，云梦宝船在水面上闪闪放光。身着东方服饰的少年伫立船头，微笑着向大家挥手致意。",
+          "type": "DI"
+        },
+        {
+          "label": "崇兰",
+          "text": "你们好。刚刚在通讯里交流过了。在下崇兰，云梦宝船船长，幸会幸会。",
+          "type": "DI",
+          "art": "Chonglan"
+        },
+        {
+          "label": "{Player}",
+          "text": "你好你好。我是西西弗斯号领航者{Player}，这位是我船通讯员奥普雷。我代表全体船员感谢你们的出手相助！",
+          "type": "DI"
+        },
+        {
+          "label": "崇兰",
+          "text": "海上状况复杂，都是跑船人，互相照应是应该的。只是我看贵船损毁严重，不知接下来作何打算？云梦宝船或许可以为贵船提供协助。",
+          "type": "DI",
+          "art": "Chonglan"
+        },
+        {
+          "label": "{Player}",
+          "text": "船体损坏严重，我们打算先就近修理。希望西西弗斯号能撑得到云梦吧。",
+          "type": "DI"
+        },
+        {
+          "label": "崇兰",
+          "text": "依我之见，如果打算就近修整，与其去云梦，不如去更近的阿特拉斯。",
+          "type": "DI",
+          "art": "Chonglan"
+        },
+        {
+          "label": "奥普雷",
+          "text": "阿特拉斯？我记得这是个云梦附近的小岛国。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "崇兰",
+          "text": "也是距离这里最近的陆地国家。",
+          "type": "DI",
+          "art": "Chonglan"
+        },
+        {
+          "label": null,
+          "text": "崇兰递出一张名柬。",
+          "type": "DI"
+        },
+        {
+          "label": "崇兰",
+          "text": "这是我的名柬。若是贵船日后有需，云梦宝船愿效绵薄之力。山高水长，咱们后会有期。",
+          "type": "DI",
+          "art": "Chonglan"
+        },
+        {
+          "label": "{Player}",
+          "text": "后，后会有期。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "在阳光与水汽折射出的彩虹光晕中，崇兰翩然离去。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "这人，是哪路神明？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "不知道。你赶快把他名柬归档，我怕它下一秒就变成蝴蝶飞走了。",
+          "type": "DI"
+        },
+        {
+          "label": "船员",
+          "text": "奥普雷、{Player}，那个孩子醒了！",
+          "type": "DI",
+          "art": "Sailor_c"
+        },
+        {
+          "label": "奥普雷",
+          "text": "走，看看去。",
+          "type": "DI",
+          "art": "Opray"
+        }
+      ]
+    },
+    {
+      "fileName": "01001003ps",
+      "url": "/zeroera/story/01001003ps",
+      "id": 10010031,
+      "arc": "1-3",
+      "bg": "deckbg",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 25,
+      "lines": [
+        {
+          "label": null,
+          "text": "白发的少年茫然看着眼前的场景。药水的气息轻柔地在空气中蔓延、舒展，衣着统一的人们有条不紊地进进出出，莫名令人安心。",
+          "type": "DI",
+          "bg": "bg_deck2"
+        },
+        {
+          "label": null,
+          "text": "他看见两人从门外向自己走来，衣着与这里的人都不相同。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "你醒了？",
+          "type": "OP"
+        },
+        {
+          "label": "？？？",
+          "text": "……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "你从哪里来？",
+          "type": "OP"
+        },
+        {
+          "label": "？？？",
+          "text": "……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "你要到哪里去？",
+          "type": "OP"
+        },
+        {
+          "label": "？？？",
+          "text": "……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "奥普雷",
+          "text": "他不会是个哑巴吧？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "那就麻烦了。",
+          "type": "OP"
+        },
+        {
+          "label": "奥普雷",
+          "text": "我本来以为你是有良心的，没想到有倒是有，但不多。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "？？？",
+          "text": "……我，我想不起来了。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "奥普雷",
+          "text": "啊？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "零",
+          "text": "零……我的名字好像是零。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "除此之外呢？还想起了什么其他的吗？",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "自称为零的少年迷茫地摇了摇头。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "那就麻烦了……",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "比利胳膊伤了不能动，反应堆舱少一个人。要雇一个维多利亚高级工程师来替代的话，按市价起码三万克里一个月，还得花至少一个月跨体系培训。留下零，还是花大价钱雇人，你自己定。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "零",
+          "text": "可我——",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "奥普雷",
+          "text": "不想被赶走的话就把嘴闭上。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "我在你心目中到底是个什么形象啊！我是那种为了省钱不惜把我亲自救上船的孩子随手抛弃的人吗？",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "鉴于你在报损单上签字时的表现，难说。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "……总之，这里是西西弗斯号，我是领航者{Player}，这个讨厌鬼是船上的联络员奥普雷。船上不缺你一个床位，你先安心住下来吧。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "零看着这个自称“领航者”的人说完就气鼓鼓地冲出门去。始作俑者奥普雷完全没有追出去的意思，只是耸耸肩解释{Player}要去调整航向，接着便仿佛无事发生一般偏过头问零有没有兴趣在船上四处看看。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "貌似是可以好好相处的……吧？",
+          "type": "DI",
+          "art": "Zero"
+        }
+      ]
+    },
+    {
+      "fileName": "01001004ps",
+      "url": "/zeroera/story/01001004ps",
+      "id": 10010041,
+      "arc": "1-4",
+      "bg": "deckbg",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 24,
+      "lines": [
+        {
+          "label": null,
+          "text": "号角声响，船只靠岸。",
+          "type": "DI",
+          "bg": "bg_deck2"
+        },
+        {
+          "label": "奥普雷",
+          "text": "岸上我已经联络过了。跟阿特拉斯神殿说明情况后，他们准许我们靠岸维修。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "……",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "阿特拉斯有防护赤潮的碑阵覆盖全境，进岛需通过特定的闸口以免来往人员夹带灾祸兽进岛。这些被赤潮因子感染的生物极具攻击性，碑阵会识别出它们，并将它们拒绝在岛外。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "不过，问题不大，你们应该没那个闲情逸致养灾祸兽玩。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "……",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "采购单带了吧？钱包也带了吧？听说他们最近正在举行祭典，你们采购完原料刚好可以顺道逛逛。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "……",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……我真诚向你道歉，我不该质疑你的道德水准。你是我的好领导，是西西弗斯号全体船员的好领航，是世界文明无二的记录者与传承人。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "所以可以给我个回音吗，亲？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "……你不去吗？",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "给加班费吗？不给的话我还不如在船上多睡会，累死我了这几天。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "那为什么要带零去啊！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "人孩子大病初愈跟你到陆地上逛逛怎么了？你买那么多东西不需要个拎包的？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "之前不都是你帮——",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "我要去睡觉了。晚安我的朋友。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": null,
+          "text": "在海岛明媚的阳光里，奥普雷果断转身进船，留下{Player}和守在舱门口的船员大眼瞪小眼。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "没，没事的！我很有力气的！你们不也说了嘛，我从那么高的地方摔到地上一点事都没有！所以我一定能拎很多东西的！相信我！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "别听他瞎说！一天天的就知道编排我。包让你拎我成什么了？",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "诶？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "不过话说在前头，船损坏得厉害，要用钱的地方有很多。进了阿特拉斯，除了维修用品和原料，我·们·尽·量·不·买·东·西。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "好的！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "……这么容易就答应了吗？",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "嗯嗯！走吧！船上的大家都还等着我们呢！",
+          "type": "DI",
+          "art": "Zero"
+        }
+      ]
+    },
+    {
+      "fileName": "01001005ps",
+      "url": "/zeroera/story/01001005ps",
+      "id": 10010051,
+      "arc": "1-5",
+      "bg": "bg_beach",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 36,
+      "lines": [
+        {
+          "label": "瑟瓦尔",
+          "text": "哇，这船好高啊！",
+          "type": "DI",
+          "bg": "bg_beach",
+          "art": "Serval"
+        },
+        {
+          "label": "卫队队员",
+          "text": "这得比神殿还高了吧？诶，你说得是什么人才能开这种船啊？",
+          "type": "DI",
+          "art": "Guard_a"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "队长没和我详细说啊。不过队长说船上的人会进岛采购维修材料，一会儿就能知道了吧？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "卫队队员",
+          "text": "你说的是不是他们？",
+          "type": "DI",
+          "art": "Guard_a"
+        },
+        {
+          "label": null,
+          "text": "自大船处走来一黑一白两个身影，衣着看上去与常人截然不同。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "您好，我们是西西弗斯号的船员。西西弗斯号遭遇海上风暴，受损严重，需要在此停泊维修。我们是来采购维修材料的。本船的通讯员应该已经与你们联系过了。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "是的，队长和我说过了！欢迎来到阿特拉斯！我是当值的阿特拉斯卫队队员瑟瓦尔。两位请从这边进！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "{Player}与零一前一后进门。{Player}顺利通过，刚想松口气，却听见身后传来“梆”的一声脆响。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "{Player}疑惑回头，只见零正吃痛地捂着额头，伫立在两侧的卫队队员们脸上一扫方才的亲切，无一不神情严肃地望向零。",
+          "type": "DI"
+        },
+        {
+          "label": "卫队队员A",
+          "text": "这是怎么回事？",
+          "type": "DI",
+          "art": "Guard_a"
+        },
+        {
+          "label": "卫队队员B",
+          "text": "他身上夹带灾祸兽了吗？",
+          "type": "DI",
+          "art": "Guard_b"
+        },
+        {
+          "label": "卫队队员C",
+          "text": "难不成是碑阵出问题了？",
+          "type": "DI",
+          "art": "Guard_c"
+        },
+        {
+          "label": "{Player}",
+          "text": "出什么事了这是？",
+          "type": "OP"
+        },
+        {
+          "label": "零",
+          "text": "唔……好痛，像是撞在什么上面了……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "这门上什么都没有啊？",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "是碑阵。碑阵拒绝了他。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "少年脸上热情的笑容早已消失不见，严肃的神情让西西弗斯号的两人都不由得紧张起来。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "那这该怎么办？需要我做些什么吗？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "先检查一下吧。你身上有夹带灾祸兽吗？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "没有。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "谁会把那玩意儿带身上啊！",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "那赤晶呢？赤晶核和赤晶相关制品也有可能被误判。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "没有。我身上没带任何赤晶制品。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "钱包在我身上呢。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "那就奇怪了。这种情况我也是第一次见。稍等，我去问问队长该怎处理。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "话音未落，瑟瓦尔便抬脚向远处跑去。不一会儿，瑟瓦尔与一个冷面少年一前一后赶来。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "卫队长提尔。人进不去？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": null,
+          "text": "零向着门洞伸出手，指尖却在半空中忽然停下。某种看不见的屏障横亘在空气中，坚定地将零拒绝在外。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "身上都检查过了？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "没有灾祸兽，也没有赤晶制品。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "他们从海上来，刚遭遇了赤潮飓风。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": null,
+          "text": "水滴从礁石上滑落，发出“咕叽”一声。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "对哦！估计是飓风里的赤潮因子附着在他们身上，让碑阵误判了！哎呀，我之前怎么就没想到呢？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "放行吧。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": null,
+          "text": "瑟瓦尔点点头，边道歉边从身上摸出了一块小牌子。他刚想将通行牌递出门去，一只手却不知从何处伸出，牢牢擒住了他的手腕。",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "不能给。这人有问题。",
+          "type": "DI",
+          "art": "Yphalos"
+        }
+      ]
+    },
+    {
+      "fileName": "01001006bb",
+      "url": "/zeroera/story/01001006bb",
+      "id": 10010060,
+      "arc": "1-6",
+      "bg": "bg_beach",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 32,
+      "lines": [
+        {
+          "label": "瑟瓦尔",
+          "text": "疼疼疼疼手要断掉啦！……咦？守碑人你怎么在这里？",
+          "type": "DI",
+          "bg": "bg_beach",
+          "art": "Serval"
+        },
+        {
+          "label": "守碑人",
+          "text": "我怎么在这里？要不是我收到消息及时赶到，你们怕是要将天灾化身放进来了！",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "啊？谁？…………我吗？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "天灾化身？西西弗斯号自起航以来的资料库里都没有这样的记录。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "就是赤潮塑造的很厉害的人形生物。据说他们挥挥手就能引发各类天灾。据记载，碑阵的确曾将天灾化身飓风拒之门外。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "{Player}",
+          "text": "你是说，",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "我亲手救下来的人，",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "其实是制造那张来自深渊的报修单的罪魁祸首？",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "是……是吗？我什么都不记得了，真的。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "……这看着也不像啊！哪有天灾化身会蠢到自己掀起阵飓风把自己玩失忆了的！",
+          "type": "DI"
+        },
+        {
+          "label": "守碑人",
+          "text": "碑阵的判断不会有错。保险起见，不能放他进来。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "碑阵的效力在减弱，身为守碑人你应该清楚。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "守碑人",
+          "text": "我只晓得碑阵的判断迄今为止没出过错。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "（小声）……这气氛不对吧。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "（小声）我劝你少说两句，免得一会儿他们吵起来波及到你。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "以碑阵现在的状态，出现错判再正常不过。以前没有不代表现在不会有。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "守碑人",
+          "text": "真是可笑。阿特拉斯从前真实遭遇过的飓风袭击卫队长大人熟视无睹，从未发生过的碑阵错判卫队长大人倒是笃信无疑。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "当年飓风侵袭是你率领大家反击。飓风是长这个样吗？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "守碑人",
+          "text": "……我和飓风交过手，所以我知道他不是什么好对付的家伙。伪装外貌，或是将自己一部分拆成因子附着在他人身上暗度陈仓，这些对他来说都不是难事。正因如此，卫队进行入境排查时更需谨慎，不是么？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "西西弗斯号在靠岸前曾与神殿联络过。神殿准许了他们的通行。卫队相信神殿的判断。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "守碑人",
+          "text": "呵，神殿……神殿大祭司都想用赤金机械去修复碑阵了，你还这么信它。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "我看过大祭司的修复方案和机械工件图纸。我觉得这个方案可行。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "守碑人",
+          "text": "可这个方案目前没有经过任何可行性验证！碑阵如今经不起太多折腾，一旦修复失败，整个阿特拉斯将毫无防备地暴露在灾祸兽的威胁之下。你难道要拿全阿特拉斯失败的安危开玩笑么？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "既然有成功的可能，为什么不去试？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "守碑人",
+          "text": "明明我有更稳妥的、经过验证的方案！",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "你的修复方案就那么万无一失么？若身为守碑人的你尽到维护碑阵、守护阿特拉斯的职责，碑阵会衰落至此么！",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "守碑人",
+          "text": "……",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "……把你那刚出土的脑子放到海水里好好洗洗吧。现在的碑阵早就不是百年前的碑阵，世界也早就不是百年前的世界了。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "零",
+          "text": "（小声）瑟，瑟瓦尔，你不去劝劝你队——瑟瓦尔呢？刚刚还在这儿的！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "现在的重点不是这个吧！零，小心身后！",
+          "type": "DI"
+        },
+        {
+          "label": "灾祸兽",
+          "text": "*尖锐的鸣叫*",
+          "type": "DI",
+          "art": "Ululare_a"
+        },
+        {
+          "label": "守碑人&提尔",
+          "text": "后边待着去！/到我身后！",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01001006ab",
+      "url": "/zeroera/story/01001006ab",
+      "id": 10010062,
+      "arc": "1-6",
+      "bg": "bg_beach",
+      "bgm": "Conflict.mp3",
+      "lineCount": 15,
+      "lines": [
+        {
+          "label": "瑟瓦尔",
+          "text": "我说你们先停一停，大祭司来——什么情况这是！",
+          "type": "DI",
+          "bg": "bg_beach",
+          "art": "Serval"
+        },
+        {
+          "label": "？？？",
+          "text": "看来我来的正是时候。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "头戴羽冠的少年催动咒语，法术化作飞鸟，纯白的羽翼从众人的身边轻轻略过，温柔的光芒中伤口渐次愈合。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "大祭司。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "萨卡多",
+          "text": "先向来自远方的朋友自我介绍一下吧。我叫萨卡多，是阿特拉斯神殿的大祭司。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "情况路上我都听瑟瓦尔说过，方才的场景我也远远目睹。若这孩子真的是天灾化身，想必这些灾祸兽也就不会攻击他了。让他进来吧，外头不安全。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "守碑人",
+          "text": "可碑阵——",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "萨卡多",
+          "text": "碑阵年久失修，有所纰漏在所难免。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "守碑人",
+          "text": "……这是神殿的决定吗？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "萨卡多",
+          "text": "神殿认可，神殿准许。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "守碑人",
+          "text": "……随你们便吧。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": null,
+          "text": "瑟瓦尔的目光在提尔、萨卡多和守碑人脸上小心翼翼地来回移动。在萨卡多冲他微笑点头后，瑟瓦尔才释然地呼出一口气，将牌子递给零。当零终于顺利过关，才发现守碑人早已不见踪影。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "别看啦，快跟上。你这样很容易丢诶。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "来啦！",
+          "type": "DI",
+          "art": "Zero"
+        }
+      ]
+    },
+    {
+      "fileName": "01001007bb",
+      "url": "/zeroera/story/01001007bb",
+      "id": 10010070,
+      "arc": "1-7",
+      "bg": "bg_town",
+      "bgm": "AtlasHappyLife.mp3",
+      "lineCount": 18,
+      "lines": [
+        {
+          "label": "零",
+          "text": "陪我们买东西真的没关系吗？感觉有点太麻烦你了。",
+          "type": "DI",
+          "bg": "bg_town",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "没事儿！“友善、互助”可是我们阿特拉斯引以为傲的传统美德。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "而且刚好到我换班时间了。闲着也是闲着，还不如带你们到处逛逛。况且最近岛上在办祭典，很多店铺都关门把摊子支到祭典现场去了，没人带路还真不好找。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "祭典？之前好像听奥普雷说过，没想到规模这么大！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "那当然！这可是纪念阿特拉斯带领族人登岛的祭典，全岛人有钱的出钱有力的出力，都要参与进来的！待会儿还有一年一度的戏剧竞演呢，你们算是来着了！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "阿特拉斯不是你们的国家名吗？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "也是几百年前带领我们的祖先逃离赤潮定居这里的大英雄！他的力量至今还庇佑着我们呢！碑阵就是依靠他遗留下来的力量建成的。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "喏，看到那座雕像了吗？那就是阿特拉斯像，碑阵就是以它为核心张开赤潮抵御屏障庇护全岛的。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "据说阿特拉斯当年为保护这片来之不易的新家园，在与灾祸兽的搏斗中壮烈牺牲。他的队友继承了他的遗志，建立了首任阿特拉斯卫队。历任卫队长接过先辈头上的桂冠，代代守护此地，他们都是阿特拉斯的大英雄！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "那个“守碑人”就是碑阵的守护者喽？看起来你们队长和他关系并不是很好。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "这个……我也不知道是怎么回事。听说他们关系之前挺好的，队长还总称守碑人为“老师”。后来不知道怎么的，关系就变差了。我进队太晚，就没见他们给过彼此什么好脸色。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "幸亏你请那位大祭司来了，不然还真不知道该如何收场。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "这种时候全岛估计也只有萨卡多能劝住他们了吧……",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "说的也是！诶，这里距离会场还有多远啊？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "不远的，咱们马上就到！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "零",
+          "text": "但是那边好像有什么东西在动……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "灾祸兽",
+          "text": "*尖锐的鸣叫*",
+          "type": "DI",
+          "art": "Ululare_a"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "我了个光明之主，还是你眼尖！退后退后，我来解决！",
+          "type": "DI",
+          "art": "Serval"
+        }
+      ]
+    },
+    {
+      "fileName": "01001007ab",
+      "url": "/zeroera/story/01001007ab",
+      "id": 10010072,
+      "arc": "1-7",
+      "bg": "bg_beach",
+      "bgm": "AtlasHappyLife.mp3",
+      "lineCount": 9,
+      "lines": [
+        {
+          "label": "{Player}",
+          "text": "呜哇还真有啊！刚刚进岛审查那么严，我还以为岛上不会有灾祸兽了。",
+          "type": "DI",
+          "bg": "bg_beach"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "人们在进岛的时候身上或多或少会夹带赤潮因子。赤潮因子会自己报团，富集到一定程度就会感染岛上生物，将它们变成灾祸兽。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "碑阵效力减弱，虽然仍能检测出灾祸兽，但已经没了从前消灭赤潮因子的能力。所以就只能靠我们卫队勤快巡逻、及时发现喽。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "啊！前面就是祭典现场了！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "金色的天空之下，祭典摊位前的灯光一个个亮起，各色灯光在地面交相辉映，织出一片星河。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "哇！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "很厉害吧！嘿嘿，我告诉你啊，布莱克家的橘子糖可是阿特拉斯一绝，欧姆家的面具都可好看了，还有艾诺姆家的排箫、瓦西里奥家的银饰……",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "{Player}",
+          "text": "我们！尽量！不买！其！他！东！西！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "对！我们要买维修材料来着。走吧走吧，那边好热闹，咱们去看看！",
+          "type": "DI",
+          "art": "Zero"
+        }
+      ]
+    },
+    {
+      "fileName": "01001008bb",
+      "url": "/zeroera/story/01001008bb",
+      "id": 10010080,
+      "arc": "1-8",
+      "bg": "bg_town",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 36,
+      "lines": [
+        {
+          "label": "{Player}",
+          "text": "……我记得刚刚有看见有陨铁出售来着？哪儿去了？",
+          "type": "DI",
+          "bg": "bg_town"
+        },
+        {
+          "label": "？？？",
+          "text": "你右手边第三个就是。牌子被挤到一边去了。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "谢了。啧，要是稍微小一点就好了。用不了这么多，有点浪费。",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "我记得陨铁多是用来锻造装饰剑的。修船也用得上么？",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "动力放大装置坏了，得用精炼过的陨铁来补——嘶，松脂这里有吗？",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "松脂在上头那格。这个也可以用于修船么？",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "填缝用——啊，这里居然有这种松脂！这种和陨铁相性不错，维修动力放大装置刚好可以用上。",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "如果是用在动力放大装置上，旁边那格的红松脂法术承载力比你手里的那种要好得多。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "还真是。刚才没看到。谢啦！",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "能帮上忙就好。哎，那么大的船，是用什么驱动的啊？难不成也是法术？那得用多大的法术核心啊？",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "赤晶啊。还能是什么。老板，松脂能再便宜点不？",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "啊，那就是说，这个动力放大装置是用来放大赤晶能量喽？法术能量呢？该不会也可以放大吧？",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "没试过，但法术不也是赤晶激发的么？原理大差不差——答应得还挺干脆嘛！老板爽快人！说好了啊，就七折！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "……不对。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "松脂没问题，那为什么还价这么顺——吓，你怎么在这里！",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "我作为阿特拉斯大祭司，出现在祭典里，不是很合理嘛。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "再跟我多说说那个动力放大装置呗。用陨铁做出的法术聚集工件效果会比用普通铁做的要好么？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "大祭司大人，听起来您也是懂技术的。这个动力放大装置的制作技艺，我敢说全世界就只有我们西西弗斯号掌握。想要学习这种级别的独门秘技，没点表示您觉得合适吗？",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "哎。是有点不合适哦。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "我来找你是为什么来着？哦，对了。神殿差遣我来向贵船收取船只停泊费和水道占用费。由于贵船体量庞大，神殿决定收您五万一天。不知您意下如何？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "抢钱呢！",
+          "type": "OP"
+        },
+        {
+          "label": "萨卡多",
+          "text": "您要是有所疑问，我可以带您去神殿看看。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "……我可以明确告诉你，技术出让费肯定会比阿特拉斯向我们收取的这些费用高。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "那么，出于阿特拉斯“友善、互助”的优良美德，神殿怜悯海上落难之人，愿意提供人员协助您对西西弗斯号进行维修，助您早日扬帆起航。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "再加上报销修船材料的百分之五十。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "光明之主不会顾怜贪婪之人。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "百分之三十。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "我可以以个人名义为你报销在这个摊位上的所有消费。再加上神殿提供的人员支援，这是我能为你提供的最好条件了。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "啧。行吧，成交。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "咔滋蜂蜜球来喽！别担心，这是队长让我买的，他报销！这可是咱阿特拉斯特色，你可得好好——哎呀！萨卡多也在啊！那我就买少了，咱合着吃一份？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "萨卡多",
+          "text": "没事儿。待会儿我会和大家一道来向您请教机械技艺，辛苦您了。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "远处传来骚动声。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "……怎么回事？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "灾祸兽，又是灾祸兽！怎么今天碑阵内灾祸兽出现得这么频繁？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "萨卡多",
+          "text": "看来还不能休息啊……西西弗斯的领航者，要用一场战斗来庆祝我们的协议达成么？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "悉听尊便。",
+          "type": "OP"
+        }
+      ]
+    },
+    {
+      "fileName": "01001008ab",
+      "url": "/zeroera/story/01001008ab",
+      "id": 10010082,
+      "arc": "1-8",
+      "bg": "bg_town",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 10,
+      "lines": [
+        {
+          "label": "萨卡多",
+          "text": "……不能再拖了。我之前一直在研究法术放大装置，也有在尝试做出原型机。但目前遭遇瓶颈，一直不知道问题出在哪儿。",
+          "type": "DI",
+          "bg": "bg_town",
+          "art": "Sacador"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "你还在研究这个！神殿那么忙，你哪儿来的时间啊？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "萨卡多",
+          "text": "晚上对着书自学呗，一天睡两个小时足够了。瑟瓦尔，你替我去神殿通报一声，就说我带了机械技师前来指导，让瑞冬把器材都准备好，让伊格那去通知愿意来的匠人们到神殿集合。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "收到！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "{Player}",
+          "text": "现在吗？这么急？那我这采购怎么办？",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "你待会儿把采购单交给伊格那。这小子脑袋活络，保证能给你最低价拿货。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "你总得告诉我这是干什么用的吧？先说好，我可不掺和你们神殿内部那些事的啊！",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "你有你的航船要修，我有我的碑阵要补。不快点的话，我怕那家伙会想不开拿自己填阵！总之，事急从权，先跟我去神殿。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "总觉得好像忘了什么。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "不管了，先跟过去再说。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01001009ps",
+      "url": "/zeroera/story/01001009ps",
+      "id": 10010091,
+      "arc": "1-9",
+      "bg": "bg_town",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 44,
+      "lines": [
+        {
+          "label": "歌队",
+          "text": "月亮啊，永远俯瞰世间万物的天幕的眼睛啊，请向这艘在汪洋上飘荡的航船投去你温柔的目光。",
+          "type": "DI",
+          "bg": "bg_town"
+        },
+        {
+          "label": "歌队长",
+          "text": "你会看到，那伟大的阿特拉斯正立于甲板之上，他的伙伴围绕在他的身旁。正是这群少年，将光明的未来留给族人，自己却挺身将不幸的命运阻挡。",
+          "type": "DI",
+          "art": "Chorus_m"
+        },
+        {
+          "label": "歌队",
+          "text": "医术精湛的祭司，为驱散族人病痛却忽视了自己的健康;法力高强的术士，在净化每一寸土壤后安详进入永恒的梦乡;英勇无畏的剑士，不惜牺牲自己也要将妄图毁灭新家园的邪恶巨兽埋葬;诗韵璀璨的歌颂者，沉默着收殓起伙伴的力量，筑起令狂暴的赤潮从此无法逾越的碑阵，最后伴着挽歌消失在长路茫茫。",
+          "type": "DI"
+        },
+        {
+          "label": "歌队长",
+          "text": "此时意气风发的少年们不曾去想，他们的故事结局会迎来怎样。黑夜漫长，他们掌灯为这航船指明新家园的方向，随后将荒野变为村庄，沼泽化为碧塘。从此这个岛屿被冠以阿特拉斯的名讳，他们的故事在千百年来代代传唱。",
+          "type": "DI",
+          "art": "Chorus_m"
+        },
+        {
+          "label": "歌队",
+          "text": "我们在这片冠以英雄姓名的土地上，将英雄的故事再次唱响。所以，月亮啊，最慈悲、最温柔的天幕的眼睛啊，请让海风轻些吹拂他们的面庞，也不要吝惜照亮他们前路的光。看啊，我们的英雄就要乘着月色来到这座岛上。握紧武器，坚韧的战士们，等待你们的还有前方无数的风浪！",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "金光闪闪的舞台，华丽的面具与服饰，演员们或悲或喜的语调编织出一段段传奇故事。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "故事里，那个叫阿特拉斯的俊美少年在赤潮中造起船只，带领族人劈开死亡之海，寻找新的家园。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "他带领先遣队员登上岛屿，斩杀灾祸兽、开辟山林与荒野;又在新家园遭到巨型灾祸兽时身先士卒地上前抗敌，终与灾祸兽同归于尽。他残存的法术化作守护阿特拉斯的碑阵，以一个英雄的方式为他的传奇人生写下终章。",
+          "type": "DI"
+        },
+        {
+          "label": "守碑人",
+          "text": "……吹得也太过了。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "守碑人",
+          "text": "别逗卡塔西斯了。这葡萄汁我是给你买的，你倒好，给我的使魔喝了一大半。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "那好吧。对不起喽，卡塔西斯。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "卡塔西斯",
+          "text": "*不满的咕叽声*",
+          "type": "DI",
+          "art": "Katharsis"
+        },
+        {
+          "label": "守碑人",
+          "text": "刚刚我就想问了，你怎么一个人在这里？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "我吗？嘿嘿，刚刚人太多了，我和{Player}被冲散了。有个好心的哥哥把我带到这里，说等台上的剧目演完，就帮我用喇叭找人。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "守碑人",
+          "text": "这种情况下还笑得出来，真不知道你是乐观还是缺心眼。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "总会找到的嘛。而且我也想看看瑟瓦尔说的“戏剧竞演”到底是什么样的。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "守碑人",
+          "text": "全岛海选，逐轮淘汰，进入决赛的六支队伍在祭典期间轮番展演，依照传统由观众投票选出优胜剧团。年年如此，没什么稀奇的。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "他们的故事不好吗？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "守碑人",
+          "text": "艺术创作嘛。他们的故事挺好的，只是和阿特拉斯本人没什么关系罢了。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "可故事的主角的确是阿特拉斯啊。瑟瓦尔说阿特拉斯是真实存在过的人，这些故事都是根据他的真实故事改编的吧？怎么和他没有关系呢？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "守碑人",
+          "text": "我说的是曾经真实存在过的那个“阿特拉斯”。他说话可没那么温和，总是咋咋呼呼的，逼急了还常常大喊大叫。墨兰波斯——啊，就是队里的祭司，当年为此可没少教训他。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "守碑人",
+          "text": "他还恐高呢。做战前动员的时候，他站在演讲台上装得大义凛然，实际上腿抖得跟筛子一样。多亏我们可靠的术士大人珀伽索斯在台下悄悄施法，驱使风上去扶了他一把，不然他怕是连演讲台都下不来。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "守碑人",
+          "text": "喜欢伤春悲秋倒是真的，时不时念两句酸诗、发两声感慨。到后来我烦了，他一犯病我就拿琴给他配乐，然后我俩就被墨兰波斯一人脑袋上给一棍子。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "阿特拉斯……不是几百年前的人了么？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "守碑人",
+          "text": "对啊，都是几百年前的事了。这么长的时间，足以把他的痕迹从世界上抹去，再用大家对英雄的期许与渴望赋予这个名字新的形象。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "守碑人",
+          "text": "人们敬仰它，赞美它，不断为它增添美好的、神圣的品质，在一次又一次的舞台演绎中确认、巩固，直至变成大家的共识。至于真正的阿特拉斯究竟是什么样，恐怕现在没几个人知道，也没什么人愿意去了解了。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "……即便他留下那么多事迹，人们还是不知道他究竟是谁吗？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "守碑人",
+          "text": "要知道一个人究竟是“谁”，可是件很难、很难的事情。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "（小声）……我还以为只有像我这样什么都不记得的人才会这样。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "舞台的灯光照亮坐在阴影中二人的面庞，嘹亮的歌声唱响英雄们的壮烈牺牲。小队里的四人一个个被命运的巨浪冲散，最终徒留一人化作时间的长河中的一块礁石，不断向着过去回望。",
+          "type": "DI"
+        },
+        {
+          "label": "守碑人",
+          "text": "过去的事情就让它过去吧。现在还有很多重要的事要去做。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "守碑人",
+          "text": "天色不早了，我该回去了。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "你叫什么名字？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "守碑人",
+          "text": "嗯？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "他们都叫你“守碑人”，可我好像从来没听过你的名字。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "守碑人",
+          "text": "……",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "守碑人",
+          "text": "伊法洛斯。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "伊法洛斯？那不是——",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "舞台上的故事接近尾声，唯一幸存的阿特拉斯小队队员将阿特拉斯遗留的法术注入雕像内，张开碑阵守护这来之不易的家园。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "他的手中抱着米拉琴，头上戴着象征着阿特拉斯卫队队长的月桂头冠。他的队员正大声呼唤着他的名字——伊法洛斯。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "……又不见了。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "零",
+          "text": "“现在还有许多重要的事情要做”么……唔……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "正在零沉思之时，一只手拍了拍零的肩膀。",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "找到你了。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01001010bb",
+      "url": "/zeroera/story/01001010bb",
+      "id": 10010100,
+      "arc": "1-10",
+      "bg": "bg_town",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 59,
+      "lines": [
+        {
+          "label": "提尔",
+          "text": "给工匠们上课，感觉如何？",
+          "type": "DI",
+          "bg": "bg_town",
+          "art": "Tyr"
+        },
+        {
+          "label": "{Player}",
+          "text": "别提了。我真不知道他们到底是冲着学技术来，还是冲着大祭司来的。我在那儿对着工图讲得唾沫横飞，他们倒好，一个二个眼睛就差没黏在萨卡多身上了。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "这都不管管啊？换我我可忍不了。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "{Player}",
+          "text": "给多少钱办多少事。我该讲的都讲了，至于他们能听多少、做出怎样的成品，那就不是我该管的事了。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "一直跟在你身边的那个孩子呢？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "对啊，零哪儿去了？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "{Player}",
+          "text": "……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "完了。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "那么大个人不见了这么久你都没发现么！居然等到把那些工匠都教完了你才意识到！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "{Player}",
+          "text": "平时都是奥普雷和我一起下船采购的啊！突然换人了我意识不到也很正常吧！",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "先找人。你们之前和零提到过祭典上的哪些地方？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "我想想，说过布莱克家的橘子糖、欧姆家的面具，还有……哎呀我想不起来了！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "{Player}",
+          "text": "还有戏剧竞演。零当时对这个特别感兴趣。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "那就先往舞台那边找。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "舞台那边好像有点不对。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "今年这些参赛的戏剧，有带演讲桥段的吗？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "舞台之下的空地上，人群围出一个全新的“舞台”。愤怒的“英雄”指着被打翻在地的“魔王”，向着四周的观众慷慨陈词。",
+          "type": "DI"
+        },
+        {
+          "label": "进口商人",
+          "text": "难道大家没有发现近期岛上的灾祸兽突然变多了吗？碑阵的防护万无一失，这些灾祸兽只可能来自外界！",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "疑惑的祭典摊主",
+          "text": "可平时也有见到卫队队员们在处理灾祸兽啊？这也不是什么异常情况吧。",
+          "type": "DI",
+          "art": "Vendor_mb"
+        },
+        {
+          "label": "进口商人",
+          "text": "而那艘大船，据说是刚刚在海上遭遇过飓风后才来到我们这里避难的！要说谁最有可能将灾祸兽带进阿特拉斯，那只能是这艘船上的船员！",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "犹豫的祭典摊主",
+          "text": "的确，飓风里指不定有什么脏东西呢！",
+          "type": "DI",
+          "art": "Vendor_fb"
+        },
+        {
+          "label": "进口商人",
+          "text": "更别提这个人在进阿特拉斯的时候还被碑阵拒绝了！",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "愤怒的祭典摊主",
+          "text": "被碑阵拒绝了还放他进来！卫队都是干什么吃的！",
+          "type": "DI",
+          "art": "Vendor_ma"
+        },
+        {
+          "label": "进口商人",
+          "text": "把大船那帮人赶出去，阿特拉斯就太平了！把大船那帮人赶出去，阿斯特拉的安宁就有了！",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "疑惑的祭典摊主",
+          "text": "为了这么一个虚无缥缈的破理由，就这么当着这么多人的面欺负一个孩子吗？你们是忘了我们阿特拉斯“友善、互助”的美德了吗？",
+          "type": "DI",
+          "art": "Vendor_mb"
+        },
+        {
+          "label": "害怕的祭典摊主",
+          "text": "那也不能拿大伙儿的安全开玩笑啊！",
+          "type": "DI",
+          "art": "Vendor_fa"
+        },
+        {
+          "label": "{Player}",
+          "text": "零！你在那儿吗！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "啊！{Player}！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "{Player}费力地挤到人群中央，一把将零扶起护在身后。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "没伤着吧？",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "我没事。但处境好像不太妙……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "西西弗斯号的领航者是我，有什么冲我来！",
+          "type": "OP"
+        },
+        {
+          "label": "提尔",
+          "text": "大家冷静。目前没有任何证据证明岛上的状况和他们有关系。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "就是啊！况且他们的入境是我们请示过神殿的结果！是经过大祭司点头了的！卫队的操作合法合规，没什么可质疑的！我们不怕查！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "犹豫的祭典摊主",
+          "text": "如果神殿认可，那就应该没什么问题吧？",
+          "type": "DI",
+          "art": "Vendor_fb"
+        },
+        {
+          "label": "疑惑的祭典摊主",
+          "text": "可真像他所说，他竟然被碑阵拒绝了，那按理来说就不应该进来啊……",
+          "type": "DI",
+          "art": "Vendor_mb"
+        },
+        {
+          "label": "害怕的祭典摊主",
+          "text": "还是让他们出去最保险吧？",
+          "type": "DI",
+          "art": "Vendor_fa"
+        },
+        {
+          "label": "愤怒的祭典摊主",
+          "text": "让他滚出去！让他滚出去！",
+          "type": "DI",
+          "art": "Vendor_ma"
+        },
+        {
+          "label": null,
+          "text": "不知是谁第一个向零掷出石块，接着是废纸团、烂番茄和臭鸡蛋。人群迅速乱作一团，愤怒的叫喊与恐惧的尖叫相互交织，纵提尔和瑟瓦尔尽力想要维持秩序，仍抵不住混沌的人潮一浪接着一浪。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "不对。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "不对啊。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "为什么方才和颜悦色带我去舞台找人的居民，一旦滴入人潮，便迅速融入这场无序的狂欢？",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "为什么没有任何缘由，没有任何预兆，我突然成了众矢之的？",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "那些怒吼着要让我们滚出去的，",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "那些尖叫着指责他们欺负孩子不要脸的，",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "那些哭喊着想要结束这场混乱的，",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "都是阿特拉斯人。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "不同的阿特拉斯人。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "好复杂。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "太复杂了。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "头好痛。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "我想……离开这里。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "爆裂的法术将众人掀翻在地。烟尘散去，只剩零手足无措地站在原地，惊慌的眼神不停在人群中寻找玩家的身影。",
+          "type": "DI"
+        },
+        {
+          "label": "进口商人",
+          "text": "灾……灾祸兽！他是人形灾祸兽！快把他赶出去！",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "零",
+          "text": "不是……我，我不是啊！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "灾祸兽哪有人形的！你少在那儿制造恐慌！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "进口商人",
+          "text": "都这种时候了，你们还护着他！阿特拉斯卫队到底是守护阿特拉斯的还是守护灾祸兽的！",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "害怕的祭典摊主",
+          "text": "那是什么？好像一大片一大片往这边来了！",
+          "type": "DI",
+          "art": "Vendor_fa"
+        },
+        {
+          "label": "提尔",
+          "text": "是灾祸兽！大家快躲开！",
+          "type": "DI",
+          "art": "Tyr"
+        }
+      ]
+    },
+    {
+      "fileName": "01001010ab",
+      "url": "/zeroera/story/01001010ab",
+      "id": 10010102,
+      "arc": "1-10",
+      "bg": "bg_town",
+      "bgm": "Combat.mp3",
+      "lineCount": 32,
+      "lines": [
+        {
+          "label": "瑟瓦尔",
+          "text": "怎么越来越多了！打不过就玩人海战术，耍赖啊这是！",
+          "type": "DI",
+          "bg": "bg_town",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "啧。有人受伤吗？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "让大家先去摊位上避险了，来支援的队员们正在合力抵抗，目前没人受伤。可这样耗下去不是办法啊！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "能撑多久撑多久，绝不能让它们伤害居民！",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": null,
+          "text": "话音未落，纯白的光柱霸道地撕裂灾祸兽的重重包围，所到之处灾祸兽尽数灰飞烟灭。",
+          "type": "DI"
+        },
+        {
+          "label": "伊格那",
+          "text": "吼，这玩意儿效果这么好？",
+          "type": "DI",
+          "art": "Igna"
+        },
+        {
+          "label": "瑞冬",
+          "text": "伊格那！下次法术别对着人放！",
+          "type": "DI",
+          "art": "Rydon"
+        },
+        {
+          "label": "伊格那",
+          "text": "“下次”？还来？这不都消灭完了？再来不只能对着人了么？瑞冬～你有时候比我想得更邪恶哦～",
+          "type": "DI",
+          "art": "Igna"
+        },
+        {
+          "label": "瑞冬",
+          "text": "你！老师你看他！",
+          "type": "DI",
+          "art": "Rydon"
+        },
+        {
+          "label": "萨卡多",
+          "text": "伊格那，回去罚抄《神典》第八章二十遍。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "伊格那",
+          "text": "好嘞！等我再来一下就回去抄！诶？这玩意儿貌似坏掉了。",
+          "type": "DI",
+          "art": "Igna"
+        },
+        {
+          "label": "{Player}",
+          "text": "……",
+          "type": "DI"
+        },
+        {
+          "label": "瑞冬",
+          "text": "真的唉。这可是大家做了好久的法术放大器原型机啊……",
+          "type": "DI",
+          "art": "Rydon"
+        },
+        {
+          "label": "{Player}",
+          "text": "我教你们搓这玩意儿出来是为了对着人用的吗！",
+          "type": "OP"
+        },
+        {
+          "label": "萨卡多",
+          "text": "诸位。近年来碑阵中心雕像内的法术衰退，碑阵效力减弱，神殿一直在寻求修缮碑阵的良方。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "幸而如今，在来自西西弗斯号的机械大师玩家和他的助手零的无私指导下，神殿研制出了这台法术放大器。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "效果大家也看见了，神殿学徒的法术经过放大也能有如此威力。有了它的加持，神殿有信心能将碑阵修复如初，重新把灾祸兽完全抵御在碑阵之外，还大家一个安宁！",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "进口商人",
+          "text": "可刚刚零他……",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "伊格那",
+          "text": "不好好学习，法术失控了呗。哈，瑞冬，这儿有个《法术基础》比我学得更差的！你以后可不许再说我了！",
+          "type": "DI",
+          "art": "Igna"
+        },
+        {
+          "label": "瑞冬",
+          "text": "伊格那！快别说了！",
+          "type": "DI",
+          "art": "Rydon"
+        },
+        {
+          "label": "疑惑的祭典摊主",
+          "text": "原来是神殿请来助力修缮碑阵的机械大师！哎呀，误会一场，刚刚多有得罪。",
+          "type": "DI",
+          "art": "Vendor_mb"
+        },
+        {
+          "label": "害怕的祭典摊主",
+          "text": "小朋友还是要好好学习啊！这法术失控可太可怕了……",
+          "type": "DI",
+          "art": "Vendor_fa"
+        },
+        {
+          "label": "愤怒的祭典摊主",
+          "text": "刚刚那个天杀的去哪儿了？情况都没搞清楚就在这儿瞎造谣！",
+          "type": "DI",
+          "art": "Vendor_ma"
+        },
+        {
+          "label": "犹豫的祭典摊主",
+          "text": "哎呀，这下可好了。碑阵修复了，咱们阿特拉斯就彻底安全了！",
+          "type": "DI",
+          "art": "Vendor_fb"
+        },
+        {
+          "label": "萨卡多",
+          "text": "呼，可算赶上了。刚刚的战斗已经证明法术放大器可以正常使用。现在带着它去找伊法洛斯，应该还来得及阻止他。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "零",
+          "text": "阻止他？他要干什么？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "……萨卡多，天上，那是什么？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "天空突兀地碎裂了。金色的光华如同干涸的鱼鳞般一片片剥落、下坠，似是绽放的烟花，又像独属于阿特拉斯人的一场流火。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "碑阵在崩溃！不对，伊法洛斯之前还和我说过他已经将雕像主体修复完全——",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "？？？",
+          "text": "还在想着你们的大英雄么？我想，他不会有机会再和你见上一面了。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": null,
+          "text": "与海上飓风中如出一辙的凝视让{Player}遍体生寒。没等{Player}弄清这究竟是怎么回事，周围的空气突然变得无比稀薄，不祥的灰白色风墙在阿特拉斯周边海域拔地而起，狂风凝结成的子弹啸叫着直向远处的橡树林与阿特拉斯雕像扑去，方圆数百里顷刻之间被夷为平地。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "那是老师的住所！",
+          "type": "DI",
+          "art": "Tyr"
+        }
+      ]
+    },
+    {
+      "fileName": "01002001bb",
+      "url": "/zeroera/story/01002001bb",
+      "id": 10020010,
+      "arc": "2-1",
+      "bg": "bg_town",
+      "bgm": "Conflict.mp3",
+      "lineCount": 59,
+      "lines": [
+        {
+          "label": "？？？",
+          "text": "“老师”？那老东西不是安心当他的隐士去了么？怎么还有心思养了条狗崽子解闷？",
+          "type": "DI",
+          "bg": "bg_town",
+          "art": "Hurricane"
+        },
+        {
+          "label": "提尔",
+          "text": "……你就是飓风。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "飓风",
+          "text": "噢哟哟，能在小狗狗的睡前故事里占有一席之地，在下真是倍感荣幸呀。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "提尔",
+          "text": "你杀了他。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "飓风",
+          "text": "这误会可就大喽。我的小宝贝儿们要去哪儿，那是我能拦得住吗？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "飓风",
+          "text": "好久不见啊我的大老板～咱约定好的货在哪儿呢？你知道的，我嘛，性子急。你不交货，我就只好自己进来拿了。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "进口商人",
+          "text": "你，你别瞎说！我——",
+          "type": "DI",
+          "art": "Merchant"
+        },
+        {
+          "label": "飓风",
+          "text": "我哪里瞎说了？看看，我要的东西不就在这儿么？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "零",
+          "text": "诶？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "飓风",
+          "text": "大老板压着不交货，是嫌我开的价不合适吧？我想想，既然用零一个人换你家里两个人不合适，那用他换这阿特拉斯全岛人，怎么样？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "飓风",
+          "text": "不知这个价码，大老板接不接受啊？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "愤怒的祭典摊主",
+          "text": "嘀嘀咕咕说的都是些什么东西！我们阿特拉斯之前能赶跑你一次，就能赶跑你第二次！",
+          "type": "DI",
+          "art": "Vendor_ma"
+        },
+        {
+          "label": "疑惑的祭典摊主",
+          "text": "我说你怎么玩了命的煽动大伙儿欺负一个孩子呢！原来是你跟天灾化身做了交易！",
+          "type": "DI",
+          "art": "Vendor_mb"
+        },
+        {
+          "label": "害怕的祭典摊主",
+          "text": "那就把这小孩儿交出去！交出去我们就安全了！",
+          "type": "DI",
+          "art": "Vendor_fa"
+        },
+        {
+          "label": "犹豫的祭典摊主",
+          "text": "你这说的是什么话！别忘了他从前干过什么事，真把这孩子交出去了，谁能保证他真的会信守承诺制不去攻击阿特拉斯！",
+          "type": "DI",
+          "art": "Vendor_fb"
+        },
+        {
+          "label": "飓风",
+          "text": "停一停，停一停。看大家讨论得这么热烈，我都有点不忍心打断了。但是我得提醒一下，我的耐心有限哦～你们最好尽快给我一个答复。不然，就算我脾气好等得了，我的宝贝儿们可不见得等得了哦。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "萨卡多",
+          "text": "碑阵怎么会提前崩溃？飓风提前潜入损毁了雕像么？按照屏障残存法力耗尽崩裂的时间来算，雕像被毁至少是在一刻钟前！",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "提尔",
+          "text": "……也就是我们刚找到零那会儿。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "那个商人那会儿正在舞台前演讲呢！碑阵肯定能把他挡在阿特拉斯之外，他是怎么进来毁坏雕像的？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "“将自己一部分拆成因子附着在他人身上暗度陈仓”……老师是对的。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "萨卡多",
+          "text": "伊格那，你赶快回去通知全体祭司出动，做好战斗准备的同时尽可能维护岛上秩序。瑞冬，你去神殿工坊通知工匠们按照刚才的方法再做一个法术放大器出来！务必要快！",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "得了吧。技术没问题，材料强度也够，你有没有想过为什么做出来的法术放大器用一次就坏了？",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "第一次做难免不熟——",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "这帮人就没认真做。机械工件从不骗人，花多少钱出多少效果，用多少心就出多好的成品。刚刚那是上课么？那是你的粉丝见面会！他们真的有意识到自己做出的东西会直接影响到自己的生死存亡么？",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "没经过风浪的洗礼，面对这样涉及生死的选择，是轻易把人交出去万事大吉，还是重新拿起兵刃法杖，誓死捍卫自己的家园，你觉得他们会怎么选？",
+          "type": "DI"
+        },
+        {
+          "label": "愤怒的祭典摊主",
+          "text": "实在不行就投票！刚好大祭司也在这儿，就让我们阿特拉斯人在光明之主见证之下投出的神圣选票来决定自己的命运吧！",
+          "type": "DI",
+          "art": "Vendor_ma"
+        },
+        {
+          "label": "疑惑的祭典摊主",
+          "text": "对啊，神殿绝对公正，就让大祭司见证我们的选择吧！",
+          "type": "DI",
+          "art": "Vendor_mb"
+        },
+        {
+          "label": "犹豫的祭典摊主",
+          "text": "我这里有陶罐！支持不把那孩子交出去的投到我这里来！",
+          "type": "DI",
+          "art": "Vendor_fa"
+        },
+        {
+          "label": "害怕的祭典摊主",
+          "text": "那支持把他交出去换安生日子的投到这里来！",
+          "type": "DI",
+          "art": "Vendor_fb"
+        },
+        {
+          "label": "萨卡多",
+          "text": "等等，这——",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "看来，我的尾款你是没法付了。啧，这么看下来亏的是我啊。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "{Player}，我们该怎么办？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "凉拌呗。回去那艘破船上一起对抗天灾化身，然后等着挨愤怒四眼仔的骂。西西弗斯号不会抛弃任何一个船员，要死咱一起死。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "{Player}……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "啧，就是不知道这一趟要是撑下来了，医药费又是个什么天文数字。真到那时候，咱可得靠个岸在码头扛一阵大包挣点钱了。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "……？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "人群逐渐被撕裂成两派，两只罐子渐渐被选票填满。萨卡多独自一人站在两派中央。在奔走努力了如此之久后，如今的他除了见证阿特拉斯的居民做出自己的选择外，什么都做不了。",
+          "type": "DI"
+        },
+        {
+          "label": "飓风",
+          "text": "真是的～早知道这场大戏这么精彩，就应该带点小零食来边吃边看。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "？？？",
+          "text": "那尝尝这个？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": null,
+          "text": "裹着咸腥味的水刃自遥远的山头劈风而来，直指飓风面门。飓风躲闪不及，竟被这水刃逼得连连后退。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "萧瑟的琴声响起，天色随之生变。漫天黑云降下天穹，与海洋卷起的最高的白色浪花在半空深情相拥。隆隆声中，诞生自海天交汇的巨人拨开狂躁的风幕，攥起拳头向飓风的方向猛砸而去。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "散落在地面的无数水滴化作无数星子向它飞去，不断上升，不断凝结，不断附着在它的拳上，汇聚为一副冰做的铠甲，带着满腔的愤怒结结实实刺入飓风的身体，一记重拳将他打翻在空中。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "那是！",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "？？？",
+          "text": "（快乐的咕叽声）",
+          "type": "DI",
+          "art": "Katharsis"
+        },
+        {
+          "label": "零",
+          "text": "卡塔西斯！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "先是专门安排人在戏剧竞演区域附近转移注意，再是风弹轰击阿特拉斯雕像和我的住所，还特意在雕像废墟那儿安排了分身亲自埋伏我。我是不是该感谢你对我的特殊照顾？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "飓风",
+          "text": "切，没死啊。怎么，又来当大英雄拯救世界了？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "我算不得什么英雄，也没能力拯救世界。但让你的罪恶到此为止还是绰绰有余的。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "飓风",
+          "text": "就这么把全阿特拉斯绑架到你的战车上，你的脑子还真是一如既往地不会转弯啊。有没有问问你的阿特拉斯人愿不愿意呢？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "随你怎么说。替代雕像的新碑阵核心我早就做好了，法术注入方式上废了点功夫，倒被你钻了空子。择日不如撞日，就让你的陨落，为新碑阵的落成献上祝贺吧！",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "飓风",
+          "text": "……口气不小啊。当年碑阵尚在、阿特拉斯上下一心时你都没能打败我，如今碑阵崩解，阿特拉斯人心惶惶，你又凭什么笃定你会赢？凭你那把破琴么？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "你错了。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "飓风",
+          "text": "哦？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "我的学生已经足以担当起卫队长桂冠的重量;新一代的大祭司早已拥有不可使羽冠蒙羞的觉悟;阿特拉斯人亦有秉持着传承百年的美德相互帮扶保卫家园的决心。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "能够拯救阿特拉斯的英雄从来不是我，而是自登上这座岛屿以来一代一代筚路蓝缕将文明星火相传的阿特拉斯人。未来，是属于他们的。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "现在，是时候先替他们将横亘在通向未来之路上的不和谐音符清理干净了。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": null,
+          "text": "雕像残骸附近的山巅之上，金色的光芒直插云霄，在最高处化作温柔的波浪，轻柔地覆盖在阿特拉斯上空。灾祸兽的哀嚎声、崩裂声顿时不绝于耳。",
+          "type": "DI"
+        },
+        {
+          "label": "飓风",
+          "text": "本事见长啊。看来不得不认真起来了！我的宝贝们，统统给我精神起来！",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": null,
+          "text": "灰白色的风暴混杂着狂乱的魔力，从天而降注入灾祸兽的体内。它们的体型瞬间膨大数倍，眼神中透露出癫狂的气息，枉顾它们在金光中逐渐解离的躯体，直直向人群扑去。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002001ab",
+      "url": "/zeroera/story/01002001ab",
+      "id": 10020012,
+      "arc": "2-1",
+      "bg": "bg_town",
+      "bgm": "Conflict.mp3",
+      "lineCount": 16,
+      "lines": [
+        {
+          "label": "萨卡多",
+          "text": "他疯了吗？复原原来的碑阵魔力消耗已经很大了，他还改造了阵法，让净化法术充盈阿特拉斯全境！这对魔力要求太高了，就算他因为天灾获得了长生，要想强行铸成这个新碑阵他也会——",
+          "type": "DI",
+          "bg": "bg_town",
+          "art": "Sacador"
+        },
+        {
+          "label": "提尔",
+          "text": "他会死。他知道。我们就是因为这件事闹翻的。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "萨卡多",
+          "text": "这个老顽固！法术放大器已经完成，现在只要把它装到碑阵核心上，就可以达到同样的效果！",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "队长……",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "瑟瓦尔，卫队指挥权暂时交给你。我得处理点私事。归队后我会按规定去神殿领罚。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "啊？我吗？不是，队长，我不行的！我——",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "接着，队长令牌。月桂冠不方便摘，就不交给你了。你可以的。我相信你。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "……收到！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "提尔向瑟瓦尔郑重行礼，随后转身向燃烧着金色火焰的山头跑去。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "我回神殿去。工坊里还有之前我自己做的半成品，按照玩家的方式改造一下应该能达到理想效果。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "我也去。我还等着你的人修船呢。尾款收不回来我会很头疼的。零，走啦！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "抱歉，{Player}。我得去找伊法洛斯。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "你朋友？",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "……就是守碑人！他的故事不该以这样方式结束。这是我……现在需要去做的“重要的事情”。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "那就去呗。",
+          "type": "OP"
+        },
+        {
+          "label": "零",
+          "text": "嗯！我先走啦！",
+          "type": "DI",
+          "art": "Zero"
+        }
+      ]
+    },
+    {
+      "fileName": "01002002ab",
+      "url": "/zeroera/story/01002002ab",
+      "id": 10020022,
+      "arc": "2-2",
+      "bg": "bg_beach",
+      "bgm": "Combat.mp3",
+      "lineCount": 8,
+      "lines": [
+        {
+          "label": "瑟瓦尔",
+          "text": "扬尼斯！你那边怎么样了！",
+          "type": "DI",
+          "bg": "bg_beach",
+          "art": "Serval"
+        },
+        {
+          "label": "卫队队员",
+          "text": "这边攻势减弱了！瑟瓦尔，你这个用地形坑杀的法子真好使！",
+          "type": "DI",
+          "art": "Guard_a"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "那就把你们组匀两个人去米阿里斯那儿！他那儿缺人！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "卫队队员",
+          "text": "好嘞，这就去！",
+          "type": "DI",
+          "art": "Guard_a"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "大家千万顶住！不能让这些畜生伤害我们的阿特拉斯！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "祭典摊主",
+          "text": "我也来！我也有把子力气，能出多少力就出多少力！",
+          "type": "DI",
+          "art": "Vendor_ma"
+        },
+        {
+          "label": "祭典摊主",
+          "text": "我也想为阿特拉斯出把力！",
+          "type": "DI",
+          "art": "Vendor_mb"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "行！扬尼斯！来接人！有人来支援啦！",
+          "type": "DI",
+          "art": "Serval"
+        }
+      ]
+    },
+    {
+      "fileName": "01002003ab",
+      "url": "/zeroera/story/01002003ab",
+      "id": 10020032,
+      "arc": "2-3",
+      "bg": "bg_temple",
+      "bgm": "Combat.mp3",
+      "lineCount": 8,
+      "lines": [
+        {
+          "label": "机械工匠",
+          "text": "大祭司！您看看这个工件！",
+          "type": "DI",
+          "bg": "bg_temple",
+          "art": "Mechanic"
+        },
+        {
+          "label": "萨卡多",
+          "text": "合格了，安装吧。注意千万安到指定位置！偏一寸都可能导致工件解体！",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "机械工匠",
+          "text": "是！",
+          "type": "DI",
+          "art": "Mechanic"
+        },
+        {
+          "label": "瑞冬",
+          "text": "老师！祭司们都按照您的吩咐前往界碑加固法术了！",
+          "type": "DI",
+          "art": "Rydon"
+        },
+        {
+          "label": "伊格那",
+          "text": "放大器主体基本搭建完毕，就等着最后对接了。",
+          "type": "DI",
+          "art": "Igna"
+        },
+        {
+          "label": "萨卡多",
+          "text": "在座的各位——",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "哪儿那么多废话！对接失败大家一起完蛋！不想死就好好干！",
+          "type": "DI"
+        },
+        {
+          "label": "众机械工匠",
+          "text": "好！",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002004ab",
+      "url": "/zeroera/story/01002004ab",
+      "id": 10020042,
+      "arc": "2-4",
+      "bg": "bg_mountain",
+      "bgm": "Conflict.mp3",
+      "lineCount": 51,
+      "lines": [
+        {
+          "label": null,
+          "text": "提尔终于赶到山巅之上。新落成的碑阵核心默然伫立，温润的水幕筑起坚实的屏障，消解着飓风一次强过一次的攻击。伊法洛斯脸色苍白，无力地靠坐在核心旁，颤抖的手依然倔强地搭在碑阵核心之上。",
+          "type": "DI",
+          "bg": "bg_mountain"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "我的好学生怎么有空跑到这荒郊野岭的地方来？卫队不管了？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "……队内指挥权移交了。不巧，我也有个很优秀的后辈。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……不去前线杀敌，专程请假来看我笑话？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "我本想着，要阻止你，多少是要打一架的。但现在看来好像没那个必要，徒手就行了。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "你大可以靠近试试。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": null,
+          "text": "琴声响起，一团闪着虹彩的水泡出现在伊法洛斯身前。看清来人，它眨了眨眼睛，转身看向身后的主人。",
+          "type": "DI"
+        },
+        {
+          "label": "卡塔西斯",
+          "text": "*疑惑的咕叽声*",
+          "type": "DI",
+          "art": "Katharsis"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "卡塔西斯，去。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": null,
+          "text": "自水而生的使魔迟疑半晌，最终还是朝着提尔的方向直扑而去。提尔提枪应战，水刃反射着金枪的寒光，坚定的身影在细雨般的攻击中艰难地辗转腾挪，却一步步朝着伊法洛斯的方向前进。",
+          "type": "DI"
+        },
+        {
+          "label": "提尔",
+          "text": "大祭司的法术放大器已经完成，原型机已经通过实战检验，他正在带领工匠赶制可以用在碑阵核心上的成品。明明只要稍微等一等，你就能活下来。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "你还年轻，而我已经活够了。与其放任他拿全阿特拉斯人的性命去赌他的机器，不如我直接依照我的方式来——反正这个方法也护了你们几百年了，不是么？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "你这次献祭后铸成的新碑阵又能用几百年？几百年后，又得牺牲谁的性命来填满下一座碑阵核心？那一任的卫队长么？",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "提尔……",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "提尔",
+          "text": "你说你信任我，你说未来是我们新一代的。为什么现在我们新一代用我们的方式守护阿特拉斯，你反倒要尽力阻止呢？那个没有灾祸兽侵扰的未来，那个由我们一手创造的未来，我也想让你好好看看啊！老师！",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……卡塔西斯，回来。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": null,
+          "text": "卡塔西斯眨了眨眼，像是终于松了口气，“啵”的一声消失在空气中。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "一阵急促的脚步声，白发的少年终于爬上了山，不由分说往伊法洛斯的方向飞奔而去。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "伊法洛斯！你在干什么！拿你的命换全岛人的安宁吗！你这么做，和那个要拿我换全阿特拉斯和平的飓风有什么区别！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……看来时候快到了。连小孩子跑来教训我的幻觉都出来了。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "你别装看不到！我就在这里！我一个什么都不记得的人都想要活下去，你难道要抱着你的那些珍贵的回忆去死吗？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "提尔",
+          "text": "零，你怎么——",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "你死了，谁去告诉大家阿特拉斯到底是个怎样的人？你死了，谁去告诉大家你的那些队友曾经度过了怎样的人生？你就甘心看他们沦为和我一样，成为没有人记得也不会有人愿意去了解的幽灵吗！快给我想起来你作为歌颂者的职责啊！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "我——",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "“重要的事”居然是去送死！这种事情，我可没听说过！你给我起来！离开那里啊！讨厌鬼！恐怖四眼仔！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "提尔",
+          "text": "……你是在跟谁说话呢？",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "咦？我看{Player}平时都是这么骂人的。这样骂不对么？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "萨卡多",
+          "text": "……的确是骂人的词啦，就是用错了人。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "白衣的祭司缓缓出现在山崖之上，身后背着的法术放大器明显比之前的原型机精致许多。西西弗斯号的{Player}紧随其后，适时托了把机体底部让它避开尖锐的山石。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "呼，伊法洛斯，你可真是选了个好位置，光爬上山都废了我半条命。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "说实在的，你每天就睡俩小时，还能在高强度手搓工件后背着这么大个铁坨子爬上山，我觉得你的神已经在全力保你了。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "诶？提尔你怎么忍心让零一个人去搬你老师？两个人一起搬更快啊！刚好把位置腾出来，我来安装置。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "提尔这才从方才的一片混乱中回过神来，连忙上前和零一左一右将伊法洛斯拖离碑阵核心。",
+          "type": "DI"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "放开我！法术注入不完全，碑阵还没正式结成，你们知道这样做的后果吗！",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "萨卡多",
+          "text": "嗯，至少比你清楚。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "无视身后的纷纷扰扰，头戴羽冠的祭司将法术放大装置安放到碑阵核心之上。绿色的法术能量中，钢铁铸就的机械缓缓与碑阵核心融为一体。一阵耀眼的金光过后，新碑阵已然固若金汤。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "豁，效果最好的一次。",
+          "type": "OP"
+        },
+        {
+          "label": "萨卡多",
+          "text": "我说过，我会用属于这个时代的方式守护阿特拉斯。法术放大装置能大幅减少碑阵的魔力需求，后面只需定期注入少量魔力便可维持运作。如你所见，它运行得不错。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "这回，是我赢了。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "旧时代的守碑人怔怔地看着新落成的碑阵出神。诞生于新一代的探索的工业造物在金色的光华中熠熠生辉。他释怀一笑，像是终于耗尽所有心力一般，颓然靠坐在山石之上。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "漂亮吧？",
+          "type": "DI"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……很漂亮。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "{Player}",
+          "text": "那是，也不看看是谁出品的！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "看看这金属外壳！优质合金，防赤潮蒙皮，辅以极致的镜面抛光工艺，带您感受机械独特的魅力！听听这魔力锤强而有力的敲击音！陨铁锻造，78%纯度赤晶核心驱动，只此一家的魔力增幅技术，超强增幅效果，维护操作简单，为您的未来保驾护航！",
+          "type": "DI"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……未来么？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "{Player}",
+          "text": "对，未来。在新碑阵的守护之下，一代代阿特拉斯人怀揣他们的文明行至下一个百年的未来。不想看看么？",
+          "type": "DI"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……听起来还不错。没想到你不仅在机械领域技艺高超，安慰起人来也挺有一套。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "萨卡多",
+          "text": "恭维的话等等再说吧。还能动么？能动的话就起来，我们一起去把飓风赶出我们的家园。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……扶我一把。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "{Player}",
+          "text": "早这样把话说通不就完事了嘛。零，过来搭把手！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "来啦！",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002005bb",
+      "url": "/zeroera/story/01002005bb",
+      "id": 10020050,
+      "arc": "2-5",
+      "bg": "bg_mountain",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 27,
+      "lines": [
+        {
+          "label": null,
+          "text": "零和{Player}一左一右将伊法洛斯扶起，顺着山坡慢慢向下走去。",
+          "type": "DI",
+          "bg": "bg_mountain"
+        },
+        {
+          "label": null,
+          "text": "伊法洛斯的步伐很急，恨不得下一秒就能抵达战场，将那个再次入侵阿特拉斯的天灾化身撵出这片他守护百年的土地。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "提尔提枪在前开道，萨卡多挥动法杖随手点掉漏网之鱼，嘴里还碎碎念着叮嘱伊法洛斯现在魔力亏损切忌召唤使魔出来。{Player}不时狐假虎威地附和萨卡多两句，默默将伊法洛斯往自己那边斜了斜。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "闪耀着金色光华的碑阵核心逐渐消失在视线范围内，战场上呼啸的风声逐渐清晰。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "不过没关系，现在大家都在身边不是吗？误会都解决了，新碑阵也成功张开了。接下来只要齐心协力，就能把那个飓风赶出去，赶得远远的，让他永远不能伤害任何人。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "戏剧里不都是这么演的吗？主人公历尽艰难险阻，最终帅气地打败敌人，获得幸福。一切都会好起来的。",
+          "type": "DI"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……当心！",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": null,
+          "text": "巨大的力量将零和{Player}一同甩了出去。还未等零反应过来，灰白的法术能量自遥远的天际直冲伊法洛斯的方向砸下来，飞溅起的砂石划破零的脸颊。耳边响起尖锐的啸叫声，依稀能够听见提尔的怒吼和萨卡多颤抖着念诵咒文的声响。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "零艰难地从地上爬起，呆呆地看着眼前混乱的局面。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "发生了什么？",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "破碎的片段在脑内迅速闪过，那般模糊，如此清晰。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "这些猩红的，在地面蜿蜒流淌的，是什么？",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "他看见{Player}拿着什么朝伊法洛斯倒下的方向冲去，神情是他前所未见的严肃。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "得去帮忙，{Player}一定有办法，他总是有办法。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "可为什么，为什么明明按{Player}的指导一步一步去做了，那些白布条还是一次又一次染红？",
+          "type": "DI"
+        },
+        {
+          "label": "飓风",
+          "text": "啧。可惜啊。明明瞄得挺准的，打晕带回去就能交差。不过这一击好歹把老东西处理掉了，左右不亏。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "飓风",
+          "text": "好了，我的宝贝儿，和外头不三不四的朋友说拜拜吧~天黑啦，刮大风啦，是时候乖乖跟哥哥回家啦~",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": null,
+          "text": "明明都赶上了。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "明明误会都解决了。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "明明法术放大器都顺利安装上去了，新碑阵也顺利展开了。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "他看见伊法洛斯泛白的嘴唇费力地一张一翕，似乎是想说些什么。但沙哑的喉咙一个字都挤不出来，苍白的手只是用力握了握他的手腕，随后便无力松开，彻底没了生机。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "明明……明明都救下他了。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "我不会走的。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "黑雾逐渐在零周身聚拢，构成一片似有似无的土壤。红光游走其间，蜻蜓点水一般播下种子，锐利的晶体荆棘般破土而出，围绕白发的少年疯长出赤色的牢笼。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "少年睁开眼睛，空洞的神情令黑雾望风而逃、赤色牢笼土崩瓦解。他抬了抬手，黑色的雾气与赤色的碎片不由自主地向他的手心飞去，下一秒便融化成红黑两色的混沌，闪烁着诡异的荧光。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "在给伊法洛斯报完仇之前，我是不会走的。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "他无视身后众人的惊呼，飞身向飓风的方向扑去。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002005ab",
+      "url": "/zeroera/story/01002005ab",
+      "id": 10020052,
+      "arc": "2-5",
+      "bg": "bg_mountain",
+      "bgm": "Combat.mp3",
+      "lineCount": 11,
+      "lines": [
+        {
+          "label": "{Player}",
+          "text": "这到底是什么东西啊……",
+          "type": "OP",
+          "bg": "bg_mountain"
+        },
+        {
+          "label": null,
+          "text": "漆黑的天幕之上，红白两色的魔力光束正激烈地缠斗厮杀，一座座民房在飞溅而出光刃中灰飞烟灭，神殿亦在激烈的魔力对撞中被削去一角。漫天烟尘之中，依稀可见哭泣着的黑色身影和放肆狂笑着的白色化身。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "这个级别的晶能已经不是碑阵净化得了的了。先回神殿。伊法洛斯的遗骸需要安葬，我也需要集合神殿合议庭的力量布阵，或许还能抵挡一阵！",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "提尔",
+          "text": "……我得回前线去。卫队的大家都在拼死奋战，我不能丢下他们不管。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "提尔",
+          "text": "若是还能活着回来……请一定告诉我老师葬在何处。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "萨卡多",
+          "text": "……好。光明之主护佑阿特拉斯勇猛的战士。刀剑无眼，请务必小心。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "年轻的卫队长向大祭司深深行礼，随后便消失在战场的烟尘之中。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "……我突然想起个事儿。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "奥普雷，也就是我船通讯员，在我船靠岸前曾与你们神殿联络过。这个联络点在哪儿？现在还能用么？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "神殿三层有对外的联络处，但不知道现在还能不能用。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "那我跟你去神殿。事情还不算太糟糕，办法还是有的。就是免不了要挨顿骂喽。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002006bb",
+      "url": "/zeroera/story/01002006bb",
+      "id": 10020060,
+      "arc": "2-6",
+      "bg": "deckbg",
+      "bgm": "Combat.mp3",
+      "lineCount": 37,
+      "lines": [
+        {
+          "label": null,
+          "text": "西西弗斯号。",
+          "type": "DI",
+          "bg": "bg_deck2"
+        },
+        {
+          "label": "奥普雷",
+          "text": "“埃癸斯”晶能防护壁成功展开！火控室！报告“豪猪”近防炮情况！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "（听筒）",
+          "text": "火控室收到！“豪猪”运作良好，剩余弹药量30%，预计可拦截时间20秒，请求补充弹药或调整防御策略！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "通讯室收到！“豪猪”近防炮停止射击！全船随时警戒可能的敌袭！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": null,
+          "text": "面前的屏幕突然亮起，提示有外部通讯申请接入。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "阿特拉斯神殿么……他们不会出什么事了吧……",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": null,
+          "text": "奥普雷默默咽了咽口水，按下按键接入通讯。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "这里是西西弗斯号通讯室，我是通讯员奥——",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "知道了知道了！船上情况怎么样？",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "终于想起来还有一船人被你扔海滩上了？承蒙您的关照，正在被灾祸兽围攻！目前船上无人伤亡。“豪猪”弹药量还剩30%，好在“埃癸斯”已经顺利展开，勉强能够抵挡晶能污染。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "只剩30%！不是，我记得我下船的时候弹药量还有80%啊！你是怎么直接打掉总弹药量的一半的！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "“埃癸斯”的展开时有点小状况，防护壁合拢前敌方攻势太猛，就只能拿“豪猪”顶上了。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "那可以用两侧的法术拦截装置——哎，算了。等回去我一项一项跟你算账。无人机群现在还能用么？",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "能用。船靠岸后我一直在船上主持无人机的维修，现在至少恢复了90%的战斗力。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "那好。我现在需要火力支援——",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "火控室！高收束晶能炮准备！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "给我住手啊祖宗！",
+          "type": "OP"
+        },
+        {
+          "label": "奥普雷",
+          "text": "指令撤回！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "不是你说的要火力支援么？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "我是说无人机！无人机群！那玩意儿开一炮半个阿特拉斯都没了！去医务室好好治治你那火力不足恐惧症吧！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "无人机群我现在可以直接给你调用。要几个单位？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "四个单位的战斗机群。让它们护送一架带法术模块的RTW-5到神殿联络点来。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……你们受伤了？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "有点小插曲。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "我得提醒你。工件坏了可以修，炮弹没了可以上岸补充。但无人机长期暴露在外头这种超高晶能环境下只有报废一个结局。到时候拆换无人机晶能核心、甚至大量新造无人机时，肯定耗时耗力又耗钱。你想清楚。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "……咱俩上学那会儿机工课谁分高？",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……你。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "那不就结了！后续耗多少力花多少钱我门儿清的。赶紧的，我急用。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……到时候你别乱叫就行。无人机群朝指定坐标飞过去了。尽量保持联络。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "好嘞！谢啦！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……我最近不是很想换领导。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "放心，我会注意安全的。",
+          "type": "OP"
+        },
+        {
+          "label": null,
+          "text": "船舱开启，轰鸣的无人机群随指令奔赴风暴中央。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "……你说的那个方法，能有用么？",
+          "type": "DI",
+          "bg": "bg_temple",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "说实话，我心里也没底。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "但，先把能做的都做了呗。坐以待毙可不是我的风格。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "三点钟方向有敌袭，做好战斗准备！",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002007ps",
+      "url": "/zeroera/story/01002007ps",
+      "id": 10020071,
+      "arc": "2-7",
+      "bg": "bg_mountain",
+      "bgm": "Suspence.mp3",
+      "lineCount": 30,
+      "lines": [
+        {
+          "label": null,
+          "text": "风声。",
+          "type": "DI",
+          "bg": "bg_mountain"
+        },
+        {
+          "label": null,
+          "text": "令人讨厌的风声。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "耳边除了一浪高过一浪的风声，什么都没有。潮湿的腥味裹挟着粗粝的冰晶无从拒绝地灌入鼻腔，堵在喉头叫他发不出声音。他伸出手去想要抓住些什么，回应他的却只有不断钻入指尖的、酷烈的猩红荆棘。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "痛。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "像是无数把利刃顺着经络浑身乱窜，细小的伤口还未来得及愈合又撕裂成新伤。这置身于赤潮飓风中心的感觉熟悉得叫他恶心，只是昏沉的头脑本能地被悲伤与愤怒驱动，满眼模糊的灰白之中，为唯有一切的始作俑者最为清晰。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "伊法洛斯倒在这家伙的手下。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "陌生的片段不合时宜地在他的脑内时隐时现，挑动着他已被逼至极限的神经。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "守护这片土地百余年的英雄，落幕得却如此草率。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "瞄准，发射。瞄准，发射。只要投身于战斗之中，就不用去想这些惨剧，就不用面对那些令人害怕的现实。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "红黑双色的混沌顺着指尖攀上手臂，缓缓蔓延至面庞。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "就这么被这股愤怒的炽焰吞噬殆尽，貌似……也不错。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "腰间的阻滞拨开混沌为零挣得半刻清醒。他茫然回头望去，西西弗斯号的领航者半跪在半毁的神殿屋顶上，源自一旁古怪机器的清凉水柱顺着法术钩锁疾走而上，温柔地将他身上的红黑混沌仔细洗去。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "他看到{Player}在疾风之中按住帽子笑得阳光明媚。他不自觉向{Player}的方向迈出步伐，想要去握住{Player}努力伸出的手。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "然而疼痛自背后猛然爆发，随即黑红两色的荆棘再次将他包裹。光芒消失的前一刻，他看见暗红的光刃直直劈向{Player}落脚的那片屋顶。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "他觉得自己在努力向那个方向挣扎，他觉得自己的哭喊声应该已然沙哑。然而他的眼前只有漆黑一片。希望的门，彻底向他关上了。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "疼疼疼疼疼！",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "忍忍吧。但凡你在向下落的时候把那个法术钩锁和医疗机械扔一个下去，手臂也不至于受这么重的伤。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "那能扔吗？都好贵的！",
+          "type": "OP"
+        },
+        {
+          "label": "萨卡多",
+          "text": "……",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "总之，情况如何？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "方法是有用啦，但RTW-5内置的晶能解毒剂应付不了这么严重的晶能中毒。刚刚解毒剂抵达的时候，零明显从暴走状态中清醒过来一阵，但很快就又被毒素侵蚀，一切白干。",
+          "type": "DI"
+        },
+        {
+          "label": "萨卡多",
+          "text": "可惜了。要是能让那孩子从晶能中毒中恢复过来，至少前线压力会小很多。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "RTW-5放平时其实够用了。在保证患者安全的情况下，这已经是晶能解毒剂能做到的极限了。但凡刚刚的效果再强上那么一点，我就有信心把他从狂暴中拉回来。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "啊，可以活动了。谢啦。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "喂，那边那位，能停止对RTW-5的动手动脚吗？一把年纪还这么老不正经，你什么时候对机械造物这么感兴趣了？",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "如果是强过这种程度的晶能中和法术，我或许可以做到。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "萨卡多",
+          "text": "晶能中和法术？那不是失传了几百年的高阶法术么？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "{Player}",
+          "text": "你还会这个？没看出来啊。",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "几百年没用了。万幸还记得如何施展。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "？？？",
+          "text": "*斗志昂扬的咕叽声*",
+          "type": "DI",
+          "art": "Katharsis"
+        }
+      ]
+    },
+    {
+      "fileName": "01002008bb",
+      "url": "/zeroera/story/01002008bb",
+      "id": 10020080,
+      "arc": "2-8",
+      "bg": "bg_beach",
+      "bgm": "Suspence.mp3",
+      "lineCount": 29,
+      "lines": [
+        {
+          "label": null,
+          "text": "黑色的空间密不透风，白发的少年颓坐在角落里，将脸埋在双臂之间，身体缩成小小的一团，止不住地微微颤抖。四周安静得出奇，唯有低低的啜泣声依稀可闻。",
+          "type": "DI",
+          "bg": "bg_beach"
+        },
+        {
+          "label": "？？？",
+          "text": "*担忧的咕叽声*",
+          "type": "DI",
+          "art": "Katharsis"
+        },
+        {
+          "label": "零",
+          "text": "嗯？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "少年猛然抬头。泪眼蒙眬间，晶莹的水泡变得越来越大，一双豆豆眼无辜地看向他脸上的泪水。它眨了眨眼睛，似乎在思考些什么。紧接着，少年脸上传来冰凉的触感。水泡苦着脸咂了咂嘴，小狗甩水一般甩了甩身子，溅起一片水花。",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "*不满的咕叽声*",
+          "type": "DI",
+          "art": "Katharsis"
+        },
+        {
+          "label": null,
+          "text": "水泡背过身去，回头冲少年眨了眨眼睛示意他跟上。见少年依旧愣在原地，它咂了咂嘴，回身将脸贴在少年手背上，眼神亮晶晶的，不断示意少年向外走。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "可是，可是你的主人他……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "他看到面前的小水泡人一样叹了口气，扭头看向前路，又回头看向自己。尘世的声音骤然涌入，他听见狂暴的风声，巨兽的怒吼，以及微弱却清晰的，{Player}呼唤他名字的声音。",
+          "type": "DI"
+        },
+        {
+          "label": "卡塔西斯？",
+          "text": "过去的事情就让它过去吧。回去吧，现在大家都在等你。",
+          "type": "DI",
+          "art": "Katharsis"
+        },
+        {
+          "label": null,
+          "text": "水泡的豆豆眼中闪烁着坚定的光芒，歪了歪头，再次示意他跟上。少年抿了抿嘴，胡乱抹了把眼泪，终于站起身来，跟上了水泡的步伐。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "……醒……",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "……醒醒……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "零你给我醒醒！法术钩锁要坏了！",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "零猛然睁开眼睛。却见自己悬在半空之中，身前是正在与飓风焦灼苦战的卡塔西斯，腰间缠绕的法术钩锁拽得他生疼。他顺着钩锁望去，却见神殿断壁残垣的之上，头戴羽冠的祭司挥动着法杖奋力维护着白鸟铸成的防御结界，西西弗斯号的{Player}半蹲着维持着平衡， 手中死死握住法术钩锁发射器。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "在他们身后，来自百年之前的诗人手执米拉琴，吹奏出的乐章唱和着鸟鸣婉转，纵是暴虐的狂风也不得不在乐声中收敛嚣张的气息。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "玩家！伊法洛斯！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "醒了！零你坐稳扶好！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "啊？什么坐稳扶啊啊啊啊啊啊啊啊！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "腰间的法术钩锁猛然启动，毫不客气地将零重重摔到{Player}身上。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "玩家你没事吧！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "告诉奥普雷，他恐怕要换个领导了……",
+          "type": "OP"
+        },
+        {
+          "label": "零",
+          "text": "玩家你醒醒啊啊啊啊！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "没事，我躺一会儿。",
+          "type": "DI"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "你的船员救回来了，我的学生和后辈还在前线拼命，阿特拉斯也还处于危险之中。快起来，之前不是说好接下来由你指挥么？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "伊法洛斯，你还活着！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "对啊，我还挺难杀的。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "{Player}",
+          "text": "萨卡多的法术和RTW-5的药物不要钱似的往你身上招呼你是提都不提啊……",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "西西弗斯号的领航者艰难坐起，嘴角勾起兴奋的笑意。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "现在，是时候算个总账了。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002008ab",
+      "url": "/zeroera/story/01002008ab",
+      "id": 10020082,
+      "arc": "2-8",
+      "bg": "bg_beach",
+      "bgm": "Conflict.mp3",
+      "lineCount": 22,
+      "lines": [
+        {
+          "label": "飓风",
+          "text": "呵，还真是上下一心，配合默契啊！",
+          "type": "DI",
+          "bg": "bg_beach",
+          "art": "Hurricane"
+        },
+        {
+          "label": "零",
+          "text": "你已经败了，飓风。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "飓风",
+          "text": "那么凶干什么嘛。你以前可不是这样的。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "零",
+          "text": "……你说什么？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "萨卡多",
+          "text": "零，不要听信敌人的蛊惑！",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "飓风",
+          "text": "要我说，这件事你最不应该掺和啊。我们跟他们又不一样。我们生于赤潮，一奶同胞。就算你愿意和人类混在一起，那也得问问他们人类愿不愿意接纳你啊。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "孩子，别信他的话！",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "飓风",
+          "text": "心虚了？要不要去看看那两只投票用的陶罐，究竟哪只装得多，哪只装的少？",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "零",
+          "text": "……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "一张纸被巨大的愤怒驱使着狠狠拍在飓风的脸上。飓风狼狈地拿开，发现那是一张损失惨重的船只报损单复印件。一低头，却见远处谧所废墟之上，{Player}正被刚刚赶到的提尔与萨卡多拦住。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "飓风是吧！天灾化身是吧！我就说仪器航向都没问题哪儿来的海上飓风啊！原来是你这家伙在捣鬼！知道修这么多部件需要花多少钱吗你！还我钱来！赔钱！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "对哦！赔钱啊你！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "飓风",
+          "text": "……",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "飓风",
+          "text": "居然用这种话来侮辱我。看来我还是太仁慈了。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": null,
+          "text": "平静的海面翻涌起猩红的波涛，无数赤潮因子在空气中明明灭灭。愤怒的天灾化身面色扭曲，灰白的法术能量汇聚到他的手中，似是铁了心重燃战火。",
+          "type": "DI"
+        },
+        {
+          "label": "？？？",
+          "text": "……哎。好难看。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "不知是谁叹了口气，神秘的声音缓缓响起。像是被什么更高维度的生物从高处向下盯上，{Player}突然感到一阵恶寒。想究其来由，却觉察敌暗我明，无处可追。",
+          "type": "DI"
+        },
+        {
+          "label": "飓风",
+          "text": "闭嘴！你懂什么！零要是真落到这人手里——",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "？？？",
+          "text": "然后？让全世界欣赏你为了和一个普通人类较劲露出如此丑态吗？",
+          "type": "DI"
+        },
+        {
+          "label": "飓风",
+          "text": "啧。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": "飓风",
+          "text": "西西弗斯号的{Player}是吧？我记住你了。",
+          "type": "DI",
+          "art": "Hurricane"
+        },
+        {
+          "label": null,
+          "text": "一阵狂风骤起，阿特拉斯附近的海域重新恢复了平静。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "fileName": "01002009ps",
+      "url": "/zeroera/story/01002009ps",
+      "id": 10020091,
+      "arc": "2-9",
+      "bg": "deckbg",
+      "bgm": "AtlasDailyLife.mp3",
+      "lineCount": 83,
+      "lines": [
+        {
+          "label": null,
+          "text": "西西弗斯号，船长室",
+          "type": "DI",
+          "bg": "bg_deck2"
+        },
+        {
+          "label": "奥普雷",
+          "text": "你俩先给我等等。我捋捋哈。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "你们是说，你们到岛上去，遭遇了天灾化身，差点被它整死，最后靠出让咱西西弗斯号上的技术外加赔了四个无人机群才活了下来？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "大致是这样。",
+          "type": "OP"
+        },
+        {
+          "label": "奥普雷",
+          "text": "……我氧气罐呢？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "零",
+          "text": "这里这里。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "奥普雷",
+          "text": "谢谢。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "（吸氧）",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "不是，你们两个脑袋里装的都是些什么啊！半边面粉半边水，摇一摇全是浆糊！怎么的？抠到储备粮都要自己随身屯啊！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "他们神殿和卫队办公室都有联络处，有什么事倒是先和船上联系一下啊！想过要是你俩交代在岛上了西西弗斯号怎么办吗！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "零什么都不知道也就算了！您又是怎么回事呢，我亲爱的敬爱的{Player}阁下！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "那不是大祭司盯得太紧了嘛。再说了，我后来不还是主动联系你了嘛！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "死到临头想起我了！我好不容易修好的无人机转眼就给你败干净了！这会儿就大方了是吧！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "不是，我还没找你算账呢！那个只剩30%弹药的“豪猪”是怎么回事？对面灾祸兽太多不知道张开两翼的法术屏障来抵挡吗？这么打多肥的猪也给你饿扁了！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "麻烦你讲点良心好不好？我是通讯员，不是领航者！指挥战斗不是{Player}你的职责吗！但凡你在出事前给船上来个联络交代几句，我至于指挥成这样吗！",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "零",
+          "text": "别吵，别吵架……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "路过船员",
+          "text": "我要是你我就不劝了。劝不动的，让他们吵吧。",
+          "type": "DI",
+          "art": "Sailor"
+        },
+        {
+          "label": null,
+          "text": "神殿大厅",
+          "type": "DI",
+          "bg": "bg_temple"
+        },
+        {
+          "label": "提尔",
+          "text": "……综上，本人在抗击飓风的战役中临阵脱逃，玩忽职守，情节十分恶劣。现在深刻认识到自己的错误，愿意接受神殿任何处罚。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "萨卡多",
+          "text": "……那你替我去港口送那些出国留学的学生吧。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "提尔",
+          "text": "大祭司阁下，这件事性质恶劣，还请严肃对待。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "萨卡多",
+          "text": "你猜，是谁晚上通宵给你写了报告文件提交神殿合议庭说明情况？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "合议庭考虑到你间接促成了新碑阵的落成，并在之后去而复返带领卫队和阿特拉斯居民战斗至飓风溃逃，将对你的处决全权交由同为事件参与者的我来负责。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "萨卡多",
+          "text": "现在，你去送学生，放我去写神殿重建计划书。我说得够明白了吗？",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": "提尔",
+          "text": "……谢谢。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "萨卡多",
+          "text": "并肩战斗这么久，还说这种话就太见外了。",
+          "type": "DI",
+          "art": "Sacador"
+        },
+        {
+          "label": null,
+          "text": "提尔神情复杂地走出神殿。阳光明媚得有些不真实。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "怎么样怎么样？大祭司他……没难为你吧？",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "没有。他让我替他去港口送出国留学的学生。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "那可太好了！刚好我换班，和你一块儿去。",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "啊，对了！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": null,
+          "text": "瑟瓦尔掏出队长令牌塞到提尔手中。",
+          "type": "DI"
+        },
+        {
+          "label": "瑟瓦尔",
+          "text": "这个还是还给你。我才不要队长让给我的令牌呢！总有一天，我会堂堂正正地戴着月桂冠，从神殿祭司手中接过这枚令牌！",
+          "type": "DI",
+          "art": "Serval"
+        },
+        {
+          "label": "提尔",
+          "text": "会有这么一天的，我相信。",
+          "type": "DI",
+          "art": "Tyr"
+        },
+        {
+          "label": null,
+          "text": "西西弗斯号外，舷梯台阶上",
+          "type": "DI",
+          "bg": "bg_deck2"
+        },
+        {
+          "label": "{Player}",
+          "text": "不是他哪儿来这么大脾气啊！做人总要讲点道理吧！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "我还以为你们关系这么好，你早就习惯他的脾气了。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "我怎么可能跟那个变态压力怪关系好……！",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "变态压力怪……又换词了……",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "晒太阳呢？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "对啊。啊，卡塔西斯！好久不见！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "卡塔西斯",
+          "text": "*开心的咕叽声*",
+          "type": "DI",
+          "art": "Katharsis"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "看样子，西西弗斯号的修复正在稳步推进。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "还要好几天呢。而且{Player}说这里缺不少零件器械，只能作临时维修，之后还要到维多利亚的船坞里去大修。那可又要花好多钱呢。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "……你们领航者这是怎么了？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "刚跟通讯员吵架了，生闷气呢。你呢？有找到现在需要去做的重要的事情么？",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "萨卡多说之前我注入核心的法术够用一千年的了。他说得对，是该睁开眼看看这个时代究竟长什么样儿了。我打算出去世界其他地方走走开拓视野。当然，也会时不时回来看看。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "{Player}",
+          "text": "留个名柬。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "通讯黄页在奥普雷那儿哦。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "{Player}骂骂咧咧地转身进了船舱。",
+          "type": "DI"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "你们这领航者还真是个……奇妙的人。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "……谁说不是呢。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "那你呢？你有想过接下来该去干些什么吗？",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "我……我不知道。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "零",
+          "text": "但现在我是西西弗斯号的一员了。所以，或许我可以慢慢去找那个我需要去做的“重要的事”。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "伊法洛斯",
+          "text": "这就足够了。加油。",
+          "type": "DI",
+          "art": "Yphalos"
+        },
+        {
+          "label": "零",
+          "text": "我会的。一定！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": null,
+          "text": "{Player}面色难看地抱着通讯黄页和笔出了船舱。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "签这页就好。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "伊法洛斯签好黄页后潇洒远去。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "哦对了。提尔之前让我告诉他你埋在哪儿来着，我把这事儿给忘了。你自己跟他说去吧。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "远去的身影明显崴了下脚，随后挥了挥手表示知道。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "呼！舒服了。我去把黄页给那个弹药库毁灭者送回去，不然待会儿他又要在那儿叨叨——",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "衣角被人小心翼翼地拽了拽。回头看去，白发的少年似是下定了什么重大的决心一般，目光灼灼地看向西西弗斯号的领航者。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "{Player}，我有好多事还没弄懂，好多事需要学。我不知道我之前究竟是个怎样的人，我也不知道之后还会不会发生和之前一样的事。或许有一天我会恢复记忆、得到答案吧。但在那之前，今后的日子……或许得要麻烦你了。",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "彼此彼此，多多关照！",
+          "type": "OP"
+        },
+        {
+          "label": "零",
+          "text": "……太好了！谢谢你，{Player}！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "不过法术暴走确实是个问题。我照着萨卡多的推荐，给你买了法术入门全套教科书。之后就照着书好好学吧！学费和这次暴走毁坏阿特拉斯建筑的赔偿金就从你工资里扣。",
+          "type": "DI"
+        },
+        {
+          "label": "零",
+          "text": "嗯！我会努力的！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "奥普雷",
+          "text": "煽情够了吗？飞行模块快炸了你有什么头绪吗{Player}？想好下一站去哪儿维修了吗？算出来要花多少钱了吗？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "都说了别说这么伤人的话啊啊啊啊啊！！！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "别嚎了。云梦或者开阳那儿有可以维修飞行模块的船坞么？",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "云梦有。不过那个船坞条件不是特别好，要进行全面维修的话肯定还是得去维多利亚。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "先去临时修修得了，总不可能真把飞行模块拖炸了再去维多利亚重建。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "黄页在这儿。既然要去云梦，那就联系下崇兰船长吧。上次事发突然，还没好好谢谢他。我一会儿去调整航向。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "好。哦还有，零，这个给你。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": null,
+          "text": "一袋晶莹的橘子糖被放到零手上。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "布莱克家的橘子糖。听那个叫瑟瓦尔的卫队队员说，这家好像在阿特拉斯很有名。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "零",
+          "text": "哇！谢谢你！",
+          "type": "DI",
+          "art": "Zero"
+        },
+        {
+          "label": "{Player}",
+          "text": "你不是说你没下船嘛！",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "刚刚去岛上溜达了一圈。用我工资买的，没花你钱，抠门铁公鸡。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "你，你你，不要欺人太甚！",
+          "type": "OP"
+        },
+        {
+          "label": "零",
+          "text": "不要吵架啊啊啊啊啊！！！",
+          "type": "DI",
+          "art": "Zero"
+        }
+      ]
     }
   ],
   "totals": {
     "chapters": 83,
     "lines": 4785,
-    "extraChapters": 7
+    "extraChapters": 34
   }
 }

@@ -78,10 +78,11 @@ test('a script is read into speakers, scenes, music and its place in the game', 
 });
 
 test('every script has lines, translated speakers and a scene', () => {
-  assert.equal(scripts.length, 90);
+  assert.equal(scripts.length, 117);
   for (const { path: at, lines, script, bgSrc } of scripts) {
     assert.ok(lines.length, `${at}: no lines`);
-    assert.ok(bgSrc, `${at}: no scene`);
+    // The other version's scenes on land have no picture on the bucket.
+    assert.ok(bgSrc || script.arc, `${at}: no scene`);
     for (const { name } of script.cast) {
       // Names in Latin letters (AXE, KPW-3) are the same in every language.
       for (const shown of [name.vi ?? name.zh, name.en ?? name.zh]) assert.ok(shown && !HAN.test(shown), `${at}: speaker ${name.zh}`);
@@ -91,18 +92,21 @@ test('every script has lines, translated speakers and a scene', () => {
 });
 
 test('the reader reaches every script once, and the main story reads on from start to end', () => {
-  const { chapters, characters, unused } = getStoryContents();
+  const { chapters, characters, arcs, unused } = getStoryContents();
   const main = chapters.flatMap((chapter) => chapter.scripts);
   const own = characters.flatMap((group) => group.scripts);
-  assert.deepEqual([chapters.length, main.length, own.length, unused.length], [4, 33, 41, 16]);
-  assert.deepEqual([...main, ...own, ...unused].map((script) => script.path).sort(), [...byPath.keys()].sort());
+  const other = arcs.flatMap((group) => group.scripts);
+  assert.deepEqual([chapters.length, main.length, own.length, other.length, unused.length], [4, 33, 41, 27, 16]);
+  assert.deepEqual([...main, ...own, ...other, ...unused].map((script) => script.path).sort(), [...byPath.keys()].sort());
 
-  const walked = [];
-  for (let at = main[0]; at; at = getScriptGroup(byPath.get(at.path)).next) {
-    assert.equal(getScriptGroup(byPath.get(at.path)).previous?.path, walked.at(-1));
-    walked.push(at.path);
+  for (const version of [main, other]) {
+    const walked = [];
+    for (let at = version[0]; at; at = getScriptGroup(byPath.get(at.path)).next) {
+      assert.equal(getScriptGroup(byPath.get(at.path)).previous?.path, walked.at(-1));
+      walked.push(at.path);
+    }
+    assert.deepEqual(walked, version.map((script) => script.path));
   }
-  assert.deepEqual(walked, main.map((script) => script.path));
   for (const { scripts: list } of characters) assert.equal(getScriptGroup(byPath.get(list.at(-1).path)).next, null);
   // Each story of a character is read after the messages that lead to it.
   for (const chat of conversations.filter((entry) => entry.chat)) {
@@ -112,7 +116,7 @@ test('the reader reaches every script once, and the main story reads on from sta
 });
 
 test('stories only the archive has are read with their character and marked', () => {
-  const extra = scripts.filter((entry) => entry.script.unopened);
+  const extra = scripts.filter((entry) => entry.script.unopened && !entry.script.arc);
   assert.deepEqual(
     extra.map((entry) => [entry.id, entry.script.affinity.heroId, entry.script.affinity.level]),
     [[500601, 5006, 1], [500602, 5006, 2], [500603, 5006, 3], [501101, 5011, 1], [501102, 5011, 2], [300701, 3007, 1], [300702, 3007, 2]]
@@ -121,6 +125,18 @@ test('stories only the archive has are read with their character and marked', ()
     assert.ok(getCharacterScripts(entry.script.affinity.heroId).own.some((script) => script.path === entry.path), entry.path);
     assert.ok(entry.heroes.some((hero) => hero.id === entry.script.affinity.heroId), `${entry.path}: the character speaks`);
     assert.doesNotMatch(`${entry.titleValue.vi}${entry.titleValue.en}`, /null|undefined/);
+  }
+});
+
+test('the other version of the opening runs from the storm to the farewell without markup', () => {
+  const { arcs } = getStoryContents();
+  assert.deepEqual(arcs.map((group) => [group.part, group.scripts.length]), [['1', 15], ['2', 12]]);
+  assert.deepEqual(arcs[0].scripts.slice(0, 3).map((script) => [script.stageIndex, script.part]), [['1-1', 'before'], ['1-1', 'after'], ['1-2', 'before']]);
+  for (const entry of scripts.filter((script) => script.script.arc)) {
+    assert.ok(entry.titleValue.vi && entry.titleValue.en, `${entry.path}: no title`);
+    for (const { textValue } of entry.lines) {
+      for (const text of [textValue.zh, textValue.vi, textValue.en]) assert.doesNotMatch(text, /<|\{/, entry.path);
+    }
   }
 });
 

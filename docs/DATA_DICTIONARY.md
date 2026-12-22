@@ -41,7 +41,7 @@ and `enSource` stay in every record.
 | `buffs.json` | 8 | Abyss buffs |
 | `recipes.json` | 72 | `group.key`: `cooking` 22, `crafting` 20 (`Recipe`), `synthesis` 15, `dismantle` 15 (`ItemCompose`) |
 | `stages.json` | 108 | Stages with `cost` (Vigor), `cree`, `playerExp` and `rewards: {first, repeat}` from their `Drop` packs (`scripts/lib/drops.mjs`); 9 have unresolved `MonsterPreview` references |
-| `story.json` | 715 | Story records across 9 kinds; the 4 chapters come from `StageChapter`. The 90 scripts (`avg`: 83 of `AvgConfig`, 7 character stories only the archive has, marked `script.unopened`) carry `script: {cast, bgmSrc, part, stage, affinity}` and `lines: [{type, who, textValue, sceneSrc?}]`, where `type` is `narration`, `speech` or `choice`, `who` an index into `cast`, and `sceneSrc` marks a new background. The 34 text message conversations (`hobby`) and 7 crew talks are one record each, with `cast` and the same `lines` (`scripts/lib/conversations.mjs`); a line with `aside` is an opening used at other hours or a line the player can cut in with |
+| `story.json` | 742 | Story records across 9 kinds; the 4 chapters come from `StageChapter`. The 117 scripts (`avg`: 83 of `AvgConfig`; only in the archive and marked `script.unopened`: 7 character stories and 27 scripts of another version of the opening, whose place is `script.arc`, `"1-10"`) carry `script: {cast, bgmSrc, part, stage, affinity, arc?}` and `lines: [{type, who, textValue, sceneSrc?}]`, where `type` is `narration`, `speech` or `choice`, `who` an index into `cast`, and `sceneSrc` marks a new background. The 34 text message conversations (`hobby`) and 7 crew talks are one record each, with `cast` and the same `lines` (`scripts/lib/conversations.mjs`); a line with `aside` is an opening used at other hours or a line the player can cut in with |
 | `systems.json` | 19 keys | `achievements`, `tasks`, `gacha`, `abyss`, `life`, `sdeck`, `expedition`, `lemonKitchen`, `blockGame`, `resDungeons`, `resourceTotals`, `topUp`, `gachaOdds`, `shops`, `playerLevel`, `cabinLive`, `phone`, `customization`, `guides` |
 | `search-index.json` | 1,351 | Search documents `{key, type, path, name, snippet, iconSrc, text}` (`scripts/lib/search-index.mjs`); developer comments are left out |
 | `localization.json` | 10,269 `vi` / 10,377 `en` | Merged localization map with per-key provenance |
@@ -78,7 +78,7 @@ Localized text is resolved from TextMap keys derived from source table fields:
 
 Additional counts: 156 tables, 14,286 records, 22 characters, 20 tidemarks, 278 skills,
 54 equipment, 357 items, 59 enemies, 8 buffs, 72 recipes,
-108 stages, 715 story, 1,358 search docs, VI usable 10,269 of 10,396 keys.
+108 stages, 742 story, 1,385 search docs, VI usable 10,269 of 10,396 keys.
 
 ## 4. Entity domains (quick reference)
 
@@ -96,7 +96,7 @@ Additional counts: 156 tables, 14,286 records, 22 characters, 20 tidemarks, 278 
   `{kind, entries}` computed from the tables that give or take the item; labels are in
   `src/lib/item-text.ts`. The item dump `ZeroERA_Items_Original_zh-Hans.json` is only read
   for the addresses of the old pages.
-- **Enemies (59), Buffs (8), Recipes (72), Stages (108), Story (715)** — see table
+- **Enemies (59), Buffs (8), Recipes (72), Stages (108), Story (742)** — see table
   above. Story spans 9 kinds; 55 story records have text keys the source never contained
   (a warning of `npm run data:validate`).
 - **Rewards and ingredients** — every `{Type, ID, Num}` list of the game names its table
@@ -138,8 +138,12 @@ Resolution order for a key:
 4. Chinese source TextMap (fallback).
 
 Vietnamese and English texts are written with straight quotation marks: `"…"` for `「…」` and
-`『…』`, `'…'` for a `『…』` inside another quotation (owner decision, 2026-12-22). `plainQuotes` in `scripts/lib/localized.mjs`
-does this when the records are written, for every layer above. The text maps in
+`『…』`, `'…'` for a `『…』` inside another quotation (owner decision, 2026-12-22).
+`plainQuotes` in `scripts/lib/localized.mjs` does this when the records are written, for
+every layer above. `plainMarks` next to it turns the other full-width marks a translation
+kept (`：`, `【】`, `《》`, `——`, `……`) into the ones Vietnamese and English use. Notes the designers left in the text map ("（待策划填写）" for a
+missing text, "（占位）" behind a finished one) are taken out by `localized` in
+`scripts/lib/textmap.mjs`, in every language. The text maps in
 `data/crowdin/` and the copy in `localization.json` keep the marks they have.
 
 ## 7. Validation (`npm run data:validate`)

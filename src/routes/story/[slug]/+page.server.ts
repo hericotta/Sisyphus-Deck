@@ -33,7 +33,7 @@ export const load: PageServerLoad = localizedLoad(({ params, locals, url }) => {
       aside: scriptBlocks(entry, locals.locale, true),
       lineCount: entry.lines.length,
       script: script
-        ? { stage: script.stage, part: script.part, level: script.affinity?.level ?? null, bgmSrc: script.bgmSrc }
+        ? { stage: script.stage, arc: script.arc ?? null, part: script.part, level: script.affinity?.level ?? null, bgmSrc: script.bgmSrc }
         : chat
           ? { stage: null, part: 'chat', level: chat.level, bgmSrc: null, action: chat.action, hours: chat.hours }
           : null

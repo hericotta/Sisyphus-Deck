@@ -7,7 +7,7 @@
  * neither: they are internal notes, and matching on them gave results nobody
  * could explain.
  */
-import { plainQuotes } from './localized.mjs';
+import { plainText } from './localized.mjs';
 
 const LOCALES = ['zh', 'vi', 'en'];
 const EXCERPT_LENGTH = 220;
@@ -22,7 +22,7 @@ function excerpt(value) {
 }
 
 function createDoc(type, key, path, { name, excerptOf = null, iconSrc = null, words = [] }) {
-  const all = [name, excerptOf, ...words].flatMap((value) => (value && typeof value === 'object' ? LOCALES.map((locale) => (locale === 'zh' ? value.zh : plainQuotes(value[locale]))) : [value]));
+  const all = [name, excerptOf, ...words].flatMap((value) => (value && typeof value === 'object' ? LOCALES.map((locale) => plainText(value[locale], locale)) : [value]));
   return {
     key: `${type}:${key}`,
     type,

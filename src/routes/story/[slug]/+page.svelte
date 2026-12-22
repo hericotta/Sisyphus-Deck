@@ -27,7 +27,7 @@
   let hasText = $derived(Boolean(bodyText || audio));
 
   let part = $derived.by(() => {
-    if (script && group.kind === 'main') return t(locale, `story.part.${script.part as 'before' | 'after' | 'story'}`);
+    if (script && (group.kind === 'main' || group.kind === 'arc')) return t(locale, `story.part.${script.part as 'before' | 'after' | 'story'}`);
     // Every character has a "Greeting": say whose it is.
     return !script && entry.heroes.length === 1 ? (display(entry.heroes[0].name, locale).text ?? '') : '';
   });
@@ -35,6 +35,7 @@
     if (data.chapter) return display(data.chapter.number, locale).text ?? '';
     if (!group || script.part === 'chat') return storyKindLabel(locale, entry.kind);
     if (group.chapter) return [display(group.chapter.number, locale).text, display(group.chapter.title, locale).text].filter(Boolean).join(' · ');
+    if (group.arc) return `${t(locale, 'story.arc')} · ${tf(locale, 'story.arcPart', { part: group.arc })}`;
     return t(locale, group.kind === 'character' ? 'story.characterStories' : 'story.unused');
   });
 
@@ -67,6 +68,9 @@
   {#if script?.stage}
     <a href={script.stage.path} class="chip chip-gold hover:border-crimson-500/60">{script.stage.index}</a>
     <span class="chip">{part}</span>
+  {:else if script?.arc}
+    <span class="chip chip-gold">{script.arc}</span>
+    <span class="chip">{part}</span>
   {:else if group.hero}
     <a href={group.hero.path} class="portrait-chip"><Portrait src={group.hero.iconSrc} size={24} />{display(group.hero.name, locale).text}</a>
     <span class="chip">{tf(locale, 'story.level', { level: script.level })}</span>
@@ -97,7 +101,7 @@
   {#if group.scripts.length > 1}
     <section class="panel p-4">
       <h2 class="section-title mb-3">
-        {t(locale, group.kind === 'main' ? 'story.inChapter' : group.kind === 'character' ? 'story.characterStories' : 'story.unused')}
+        {t(locale, group.kind === 'main' ? 'story.inChapter' : group.kind === 'character' ? 'story.characterStories' : group.kind === 'arc' ? 'story.arc' : 'story.unused')}
       </h2>
       <ScriptLinks scripts={group.scripts} {locale} current={page.url.pathname} />
     </section>

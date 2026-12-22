@@ -37,6 +37,7 @@
       ? [
           { id: 'main', label: t(locale, 'story.main'), count: count(contents.chapters) },
           { id: 'characters', label: t(locale, 'story.characterStories'), count: count(contents.characters) },
+          { id: 'arc', label: t(locale, 'story.arc'), count: count(contents.arcs) },
           { id: 'more', label: t(locale, 'story.more') },
           { id: 'unused', label: t(locale, 'story.unused'), count: contents.unused.length }
         ]
@@ -139,6 +140,15 @@
         </article>
       {/each}
     </EntityGrid>
+  </section>
+
+  <section id="arc" class="anchor-target mt-8">
+    <h2 class="section-title">{t(locale, 'story.arc')}</h2>
+    <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.arcNote')}</p>
+    {#each contents.arcs as group (group.part)}
+      <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{tf(locale, 'story.arcPart', { part: group.part })}</h3>
+      <ScriptLinks scripts={group.scripts} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+    {/each}
   </section>
 
   <section id="more" class="anchor-target mt-8">

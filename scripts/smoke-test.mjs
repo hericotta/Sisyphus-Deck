@@ -160,6 +160,11 @@ try {
   assert.match(characterHtml, /fetchpriority="high"/, 'character splash is not marked high priority');
   assert.match(characterHtml, /data-splash-toggle/, 'character page with both modes has no animated/still toggle');
   checks.push('/characters/5006 shows the R2 still by default with an animated/still toggle');
+  // Mikololo's lines have a clip but no text yet; the game's "to be filled in" is not one.
+  const untold = await (await expectStatus(origin, '/characters/5011', 200)).text();
+  assert.equal((untold.match(/class="voice-play/g) ?? []).length, 8, 'clips without a text are not listed');
+  assert.doesNotMatch(untold.replace(/<script[\s\S]*?<\/script>/g, ''), /待策划|Dai Ce Hua|Đang cập nhật/);
+  checks.push('/characters/5011 plays the clips that have no text yet and shows no designer note');
 
   const tideStill = slot('AXE', 'tidemark', 'static');
   assert.ok(tideStill && slot('AXE', 'tidemark', 'dynamic'), 'registry lacks the AXE Tidemark still/animated pair');
