@@ -22,7 +22,7 @@ export function buildResourceTotals({
     return out;
   };
   const hasAmount = (amounts) => Object.values(amounts).some((value) => value > 0);
-  const stageDropAmounts = (row) => amountsOf(packContents(row.DropID).filter(({ chance }) => chance === 1).map(({ reward }) => reward));
+  const stageDropAmounts = (row) => amountsOf(packContents(row.DropID).filter(({ chance }) => chance === 1).map(({ reward, num }) => ({ ...reward, Num: num })));
   const normalizedStageById = new Map(stages.map((stage) => [stage.id, stage]));
   const stageItems = (type) =>
     (tableData.Stage || [])
@@ -41,10 +41,9 @@ export function buildResourceTotals({
     { id: 'storyStages', items: stageItems(6) },
     {
       id: 'resDungeons',
-      placeholder: true,
       items: stageItems(7).map((item) => {
         const stageId = Number(item.id.slice(6));
-        const sub = resDungeonByStage.get(stageId)?.workingName ?? item.sub;
+        const sub = resDungeonByStage.get(stageId)?.subtitle ?? item.sub;
         // Dungeon and chapter share one name, with five to seven levels each: show the recommended level instead.
         return sub?.zh === item.name?.zh ? { ...item, sub: null, level: normalizedStageById.get(stageId)?.commentLevel ?? null } : { ...item, sub };
       })

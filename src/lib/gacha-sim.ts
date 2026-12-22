@@ -3,9 +3,8 @@
  * to its hard pity, a 4★ comes at the latest on the tenth pull, and on a limited banner a 5★
  * that is not the chosen character makes the next one that character for sure.
  *
- * The 4★ chance is a share of all pulls, and a 5★ does not start its count anew: of the ways
- * to read the rules, this one gives the consolidated 15.35% the game states (15.33%; a count
- * that starts anew gives 14.6%).
+ * The 4★ chance is a share of all pulls. Whether a 5★ also starts the 4★ count anew follows
+ * from the consolidated rate the game states for the banner (fiveRestarts4).
  */
 export type SimMember = { id: number; share?: number };
 
@@ -15,6 +14,8 @@ export type SimBanner<M extends SimMember = SimMember> = {
   rate4: number;
   /** A 4★ comes at the latest on this pull, unless it is a 5★. */
   pity4: number;
+  /** A 5★ starts the count to that 4★ anew. */
+  fiveRestarts4?: boolean;
   /** Chance that a 5★ is the chosen character; null without a choice. */
   upRate: number | null;
   /** The characters to choose from. One not chosen can still come as an ordinary 5★. */
@@ -54,7 +55,7 @@ export function pullOnce<M extends SimMember>(banner: SimBanner<M>, state: SimSt
     const chosen = banner.featured.find((member) => member.id === chosenId) ?? banner.featured[0] ?? null;
     const up = Boolean(chosen && banner.upRate && (state.guaranteed || random() < banner.upRate));
     state.since5 = 0;
-    state.since4 += 1;
+    state.since4 = banner.fiveRestarts4 ? 0 : state.since4 + 1;
     state.guaranteed = Boolean(chosen && banner.upRate) && !up;
     if (up && chosen) return { member: chosen, rare: 5, up, at };
     return { member: pick([...banner.pools[5], ...banner.featured.filter((member) => member !== chosen)], random), rare: 5, up, at };

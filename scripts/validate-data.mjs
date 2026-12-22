@@ -153,8 +153,8 @@ assert(
 );
 
 console.log('Validating source table inventory...');
-expectCount('tables', tables.length, 156);
-expectCount('source records', tables.reduce((sum, table) => sum + table.records, 0), 14286);
+expectCount('tables', tables.length, 159);
+expectCount('source records', tables.reduce((sum, table) => sum + table.records, 0), 14843);
 uniqueValues(tables, (table) => table.name, 'tables');
 assert(tables.filter((table) => table.empty).length === 5, `Expected 5 empty source tables, found ${tables.filter((table) => table.empty).length}`);
 assert(tables.every((table) => table.duplicateIds === 0), 'One or more source tables contain duplicate IDs');
@@ -162,15 +162,15 @@ assert(tables.every((table) => table.duplicateIds === 0), 'One or more source ta
 console.log('Validating normalized entity identities...');
 expectCount('characters', characters.length, 22);
 expectCount('tidemarks', tidemarks.length, 20);
-expectCount('skills', skills.length, 278);
+expectCount('skills', skills.length, 279);
 expectCount('equipment', equipment.length, 54);
-expectCount('items', items.length, 357);
-expectCount('items in the game', items.filter((row) => row.inGame).length, 162);
+expectCount('items', items.length, 360);
+expectCount('items in the game', items.filter((row) => row.inGame).length, 165);
 expectCount('enemies', enemies.length, 59);
-expectCount('buffs', buffs.length, 8);
+expectCount('buffs', buffs.length, 9);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
-expectCount('story', story.length, 742);
+expectCount('story', story.length, 975);
 expectCount('search documents', searchIndex.length, meta.counts.searchDocs);
 
 assert(meta.counts.characters === characters.length, 'meta character count mismatch');

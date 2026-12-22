@@ -2,7 +2,6 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
-  import RewardList from '#lib/components/RewardList.svelte';
   import RewardRows from '#lib/components/RewardRows.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
 
@@ -10,12 +9,10 @@
   let locale: Locale = $derived(data.locale);
   const text = (value: any) => display(value, locale).text ?? '';
 
-  // The first clear of a floor pays the same in every dungeon.
-  let floorBonus: any[] = $derived(data.dungeons[0]?.rewards.first ?? []);
   let dungeonRows = $derived(
     data.dungeons.map((dungeon: any) => ({
       from: [{ path: `/resource-dungeons#res-${dungeon.id}`, label: text(dungeon.name), iconSrc: dungeon.bossSrc }],
-      note: tf(locale, 'res.floors', { n: dungeon.floors.join('–') }),
+      note: `${text(dungeon.subtitle)} · ${tf(locale, 'res.floors', { n: dungeon.floors.join('–') })}`,
       rewards: dungeon.rewards.repeat
     }))
   );
@@ -57,10 +54,7 @@
 
   <section id="drops-dungeons" class="anchor-target">
     <h2 class="section-title">{t(locale, 'nav.resDungeons')}</h2>
-    <div class="mb-3 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs leading-5 text-foam-400">
-      <p>{t(locale, 'drops.dungeonNote')}</p>
-      <RewardList rewards={floorBonus} {locale} />
-    </div>
+    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400">{t(locale, 'drops.dungeonNote')}</p>
     <RewardRows rows={dungeonRows} {locale} />
   </section>
 

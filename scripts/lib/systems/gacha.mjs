@@ -53,9 +53,12 @@ export function buildGacha({ tableData, zhMap, tidemarks, characterById, rewardR
       upRate: row.Rare5UpOdds ? row.Rare5UpOdds / 1000 : null,
       // The characters a player can choose to feature, the default first.
       featured: (row.Rare5UpPoolList || []).flatMap(poolMembers).map((member) => ({ ...member, share })),
-      // The 4★ chance the game states. The odds table has 15%, but the stated 10% and the
-      // 10-pull guarantee give exactly the consolidated rate the game states next to it.
+      // The 4★ chance the game states: with the 10-pull guarantee it gives exactly the
+      // consolidated rate the game states next to it (tests/gacha-sim.test.mjs).
       rate4: percent(row.Gacha4StarHeroOddDes),
+      // Whether a 5★ also starts the count to the guaranteed 4★ anew. Only so do the stated
+      // 15% become the stated 18.09% (characters), and only without it 10% become 15.35% (Tidemarks).
+      fiveRestarts4: row.GachaType !== 2,
       costItem: row.GachaCostItem ? rewardRef({ ID: row.GachaCostItem, Type: 2, Num: row.GachaUniCost ?? 1 }) : null,
       pools
     };

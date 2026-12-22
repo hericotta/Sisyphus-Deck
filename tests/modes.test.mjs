@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { table } from './support/tables.mjs';
 
 const systems = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'systems.json'), 'utf8'));
 const hasText = (value) => Boolean(value && (value.zh || value.vi || value.en));
@@ -28,7 +29,8 @@ test('resource dungeons list their stages and flag locked entries', () => {
   assert.deepEqual(dungeons.map((d) => d.stages.length), [5, 5, 6, 5, 6]);
   assert.deepEqual(dungeons.filter((d) => d.locked).map((d) => d.id), [2003, 2005]);
   for (const dungeon of dungeons) {
-    assert.ok(hasText(dungeon.workingName), `${dungeon.id} has no working name`);
+    assert.ok(hasText(dungeon.name) && hasText(dungeon.subtitle), `${dungeon.id} has no name`);
+    assert.equal(dungeon.locked, dungeon.unlockLevel === null, `${dungeon.id}: closed, or open from a player level`);
     for (const stage of dungeon.stages) assert.equal(stage.path, `/stages/${stage.id}`);
   }
 });
@@ -183,7 +185,7 @@ test('hero class, position and damage type match the beta character screen', () 
 test('hero class follows Unit.Occupation (FormationBonus: 1 guard, 2 damage, 3 support)', () => {
   const characters = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'characters.json'), 'utf8'));
   const units = new Map(
-    JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'Unit.json'), 'utf8')).map((row) => [row.ID, row])
+    table('Unit').map((row) => [row.ID, row])
   );
   const byOccupation = { 1: 'defense', 2: 'attack', 3: 'support' };
   for (const hero of characters) {
@@ -230,16 +232,14 @@ test('the star-upgrade system uses the beta name 重构 / Tái Cấu Trúc / Rec
   }
 });
 
-test('deck rewards give what the game writes for each goal', () => {
-  const texts = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'StringCn_zh-Hans.textmap.json'), 'utf8'));
-  const table = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'SdReward.json'), 'utf8'));
+test('deck rewards give what the table of the game holds for each goal', () => {
+  // The lines of the text map ("赤晶×100、贝里×20000…") still name the rewards of an earlier build.
+  const goals = new Map(table('SdReward').map((row) => [row.ID, row]));
   const rewards = new Map(systems.sdeck.rewards.map((entry) => [entry.id, entry]));
   assert.deepEqual([...rewards.values()].map((entry) => entry.once), [false, false, false, false, false, false, true, true]);
   for (const entry of rewards.values()) {
     assert.ok(entry.goal?.vi && entry.goal?.en && !/\{0\}/.test(entry.goal.vi), `goal of ${entry.id}`);
     for (const reward of entry.rewards) assert.ok(reward.name?.vi && reward.name?.en && reward.path, `item ${reward.id} of ${entry.id}`);
-    // The line of the game ("赤晶×50、基础强化匣×2…") names the items of both reward levels.
-    const line = texts[table.find((row) => row.ID === entry.id).DescKey];
-    if (line) assert.deepEqual(entry.rewards.map((reward) => reward.num).sort(), [...line.matchAll(/×(\d+)/g)].map((match) => Number(match[1])).sort(), line);
+    assert.deepEqual(entry.rewards.map((reward) => [reward.id, reward.num]), goals.get(entry.id).Rewards.map((reward) => [reward.ID, reward.Num]), `goal ${entry.id}`);
   }
 });

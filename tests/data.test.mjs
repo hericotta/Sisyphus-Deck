@@ -21,8 +21,8 @@ const story = read('story.json');
 const search = read('search-index.json');
 
 test('source inventory is complete and valid', () => {
-  assert.equal(tables.length, 156);
-  assert.equal(tables.reduce((sum, table) => sum + table.records, 0), 14286);
+  assert.equal(tables.length, 159);
+  assert.equal(tables.reduce((sum, table) => sum + table.records, 0), 14843);
   assert.equal(new Set(tables.map((table) => table.name)).size, tables.length);
   assert.equal(tables.filter((table) => table.empty).length, 5);
   assert.equal(tables.reduce((sum, table) => sum + table.duplicateIds, 0), 0);
@@ -31,17 +31,17 @@ test('source inventory is complete and valid', () => {
 test('module counts match metadata', () => {
   assert.equal(characters.length, 22);
   assert.equal(tidemarks.length, 20);
-  assert.equal(skills.length, 278);
+  assert.equal(skills.length, 279);
   assert.equal(equipment.length, 54);
-  assert.equal(items.length, 357);
-  assert.equal(items.filter((item) => item.inGame).length, 162);
+  assert.equal(items.length, 360);
+  assert.equal(items.filter((item) => item.inGame).length, 165);
   assert.equal(enemies.length, 59);
-  assert.equal(buffs.length, 8);
+  assert.equal(buffs.length, 9);
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
-  assert.equal(story.length, 742);
+  assert.equal(story.length, 975);
   assert.equal(search.length, meta.counts.searchDocs);
-  assert.equal(meta.counts.tableRecords, 14286);
+  assert.equal(meta.counts.tableRecords, 14843);
   assert.equal(meta.counts.tidemarks, tidemarks.length);
   assert.equal(meta.counts.stages, stages.length);
 });

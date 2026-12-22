@@ -1,23 +1,40 @@
 /**
  * What stages and enemies give. A drop pack (`Drop`) is a list of pools (`DropPool`):
  * each pool comes up in DropRate of 1000 cases and then gives one of its rewards,
- * picked by weight.
+ * picked by weight. Several pools of a pack can hold the same item: "5, and in 85% of
+ * the runs one more" is two pools.
  */
 
-/** Pack ID → every reward in it with its chance (1 = always). */
+/**
+ * Pack ID → every item in it once, over all its pools: the smallest and largest amount one
+ * run gives, and the chance to get any at all (1 = always).
+ */
 export function dropContents({ Drop = [], DropPool = [] }) {
   const packs = new Map(Drop.map((row) => [row.ID, row]));
   const pools = new Map(DropPool.map((row) => [row.ID, row]));
-  return (packId) =>
-    (packs.get(packId)?.DropPoolIds ?? []).flatMap((poolId) => {
+  return (packId) => {
+    const found = new Map();
+    for (const poolId of packs.get(packId)?.DropPoolIds ?? []) {
       const pool = pools.get(poolId);
       const rewards = pool?.RewardPools ?? [];
       const total = rewards.reduce((sum, reward) => sum + (reward.Weight ?? 0), 0);
-      return rewards.map((reward) => ({
-        reward,
-        chance: ((pool.DropRate ?? 1000) / 1000) * (rewards.length > 1 && total ? (reward.Weight ?? 0) / total : 1)
-      }));
-    });
+      for (const options of Map.groupBy(rewards, (reward) => `${reward.Type}:${reward.ID}`).values()) {
+        // A pool that holds one item only gives it whatever the weights say.
+        const share = options.length === rewards.length || !total ? 1 : options.reduce((sum, reward) => sum + (reward.Weight ?? 0), 0) / total;
+        const chance = ((pool.DropRate ?? 1000) / 1000) * share;
+        const amounts = options.map((reward) => reward.Num);
+        const [least, most] = [Math.min(...amounts), Math.max(...amounts)];
+        const [{ Type, ID }] = options;
+        const item = found.get(`${Type}:${ID}`) ?? { reward: options[0], sure: 0, least: Infinity, max: 0, miss: 1 };
+        if (chance === 1) item.sure += least;
+        item.least = Math.min(item.least, least);
+        item.max += most;
+        item.miss *= 1 - chance;
+        found.set(`${Type}:${ID}`, item);
+      }
+    }
+    return [...found.values()].map(({ reward, sure, least, max, miss }) => ({ reward, num: sure || least, max, chance: 1 - miss }));
+  };
 }
 
 /**
@@ -26,15 +43,15 @@ export function dropContents({ Drop = [], DropPool = [] }) {
  */
 export function dropRanges(contents, packIds) {
   const found = new Map();
-  for (const { reward, chance } of [...new Set(packIds)].flatMap(contents)) {
+  for (const { reward, num, max, chance } of [...new Set(packIds)].flatMap(contents)) {
     const key = `${reward.Type}:${reward.ID}`;
     const seen = found.get(key);
     if (!seen) {
-      found.set(key, { reward, num: reward.Num, max: reward.Num, chance });
+      found.set(key, { reward, num, max, chance });
       continue;
     }
-    seen.num = Math.min(seen.num, reward.Num);
-    seen.max = Math.max(seen.max, reward.Num);
+    seen.num = Math.min(seen.num, num);
+    seen.max = Math.max(seen.max, max);
     seen.chance = Math.max(seen.chance, chance);
   }
   return [...found.values()];

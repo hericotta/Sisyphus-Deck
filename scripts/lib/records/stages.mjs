@@ -1,24 +1,12 @@
 /** Stages of the story, the Abyss and the resource dungeons. */
 
 export function buildStages({
-  tableData, zhMap, gameText, mediaSrc, devName, enemyById, rewardRef, packContents,
+  tableData, zhMap, gameText, textOrNull, mediaSrc, enemyById, rewardRef, packContents,
   dropRef
 }) {
   const { Stage: stageRows } = tableData;
   console.log('Building stages...');
-  // Resource dungeons have no TextMap name yet: working names from the comments in
-  // ResDungeon, which also name the boss of each one.
-  const RES_DUNGEON = {
-    2001: { name: devName('弹痕·金币本', 'Ricochet · Phó bản Cree', 'Ricochet · Cree Dungeon'), boss: 'Ricochet' },
-    2002: { name: devName('蝎·升级材料本', 'Paracel · Phó bản nguyên liệu nâng cấp', 'Paracel · Upgrade Material Dungeon'), boss: 'Scorpion' },
-    2003: { name: devName('懒惰·突破材料本', 'Lười Biếng · Phó bản nguyên liệu Đột Phá', 'Sloth · Breakthrough Material Dungeon'), boss: null },
-    2004: { name: devName('科维耶洛·天赋材料本', 'Coviello · Phó bản nguyên liệu Thiên Phú', 'Coviello · Talent Material Dungeon'), boss: 'Coviello' },
-    2005: { name: devName('愤怒·装备本', 'Phẫn Nộ · Phó bản trang bị', 'Wrath · Equipment Dungeon'), boss: null }
-  };
-  const resDungeonName = (id) => {
-    const row = (tableData.ResDungeon || []).find((entry) => entry.ID === id);
-    return row?.Name && zhMap.has(row.Name) ? gameText(row.Name) : RES_DUNGEON[id]?.name ?? null;
-  };
+  const resDungeonName = (id) => textOrNull((tableData.ResDungeon || []).find((entry) => entry.ID === id)?.Name);
   // Story chapters: Stage.Chapter is the ID of a StageChapter row (number, title,
   // summary). ChaperIcon names the chapter's country, whose select screens on R2
   // are numbered in chapter order.
@@ -98,5 +86,5 @@ export function buildStages({
     };
   });
 
-  return { RES_DUNGEON, storyChapterById, stages };
+  return { storyChapterById, stages };
 }

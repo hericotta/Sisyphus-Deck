@@ -9,7 +9,7 @@ import { collapse, genericTranslations, pickTextTranslation, safeText } from '..
 import { atlasTitle } from '../atlas-arc.mjs';
 
 export function buildStory({
-  tableData, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items,
+  tableData, earlierRows, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items,
   characters, characterById, heroBrief, storyChapterById, stages
 }) {
   const {
@@ -18,6 +18,14 @@ export function buildStory({
     MomentPost: momentRows, TouchLine: touchRows, Voice: voiceRows, NPCVoice: npcVoiceRows
   } = tableData;
   console.log('Building story archive...');
+  // The later build closed the second and third story of some characters and moved the first
+  // to a higher level. Theirs stay as they were, so all of them are here and in order.
+  const openStories = new Set(hobbyLevelRows.map((row) => row.Story));
+  const closed = new Set(earlierRows.HobbyLevel.filter((row) => row.Story && !openStories.has(row.Story)).map((row) => row.HeroID));
+  const affinityRows = [
+    ...hobbyLevelRows.filter((row) => !closed.has(row.HeroID)),
+    ...earlierRows.HobbyLevel.filter((row) => closed.has(row.HeroID))
+  ];
   const storyEntries = [];
   function heroRefs(ids) {
     return [...new Set(ids)].map((id) => heroBrief(characterById.get(id))).filter(Boolean);
@@ -138,7 +146,7 @@ export function buildStory({
     overlay,
     characters,
     stages,
-    affinityRows: hobbyLevelRows,
+    affinityRows,
     localize: storyLocalized,
     heroBrief,
     art: { mediaSrc, avatarSrc }
@@ -153,12 +161,11 @@ export function buildStory({
       ...readScript(row.FileName)
     });
   });
-  // Scripts that AvgConfig does not list; the character stories are titled like the ones it does.
-  for (const { id, fileName, heroId, level, arc } of overlay?.extraChapters ?? []) {
-    const name = characterById.get(heroId)?.name;
+  // Scripts that AvgConfig does not list: the other version of the opening.
+  for (const { id, fileName, arc } of overlay?.extraChapters ?? []) {
     addStory('avg', { ID: id }, null, {
       provenance: { sourceFile: 'data/archive-overlay/story-lines.json', sourceTable: null, originalId: fileName },
-      title: arc ? atlasTitle(arc) : { key: null, zh: `${name.zh}好感度${'零一二三四五'[level]}级`, vi: `Độ Thân Thiết với ${name.vi ?? name.zh} - Cấp ${level}`, en: `${name.en ?? name.zh} Affinity Lv. ${level}` },
+      title: atlasTitle(arc),
       subtitle: fileName,
       text: null,
       section: 'Average / summary',
@@ -195,7 +202,12 @@ export function buildStory({
     for (const reply of talk.replies) storyRedirects[`/story/crew-reply-${reply.ID}`] = storyEntries.at(-1).path;
   });
   const affinityStoryPath = new Map(storyEntries.filter((entry) => entry.kind === 'avg').map((entry) => [entry.subtitle, entry.path]));
-  for (const chat of readTextMessages({ rows: hobbyRows, levels: hobbyLevelRows, pushes: tableData.HobbyPush || [], ...conversationParts })) {
+  // These stories had the character and the level as their number before AvgConfig listed them.
+  for (const [id, fileName] of Object.entries({
+    300701: 'OdayHobbyLevel0', 300702: 'OdayHobbyLevel1', 500601: 'AXEHobbyLevel0', 500602: 'AXEHobbyLevel1',
+    500603: 'AXEHobbyLevel2', 501101: 'MikololoHobbyLevel0', 501102: 'MikololoHobbyLevel1'
+  })) storyRedirects[`/story/avg-${id}`] = affinityStoryPath.get(fileName);
+  for (const chat of readTextMessages({ rows: hobbyRows, levels: affinityRows, pushes: tableData.HobbyPush || [], ...conversationParts })) {
     const [{ name }] = chat.cast;
     addStory('hobby', { ID: chat.id }, hobbyRows.indexOf(chat.rows[0]), {
       table: 'HobbyDialogue',

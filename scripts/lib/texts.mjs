@@ -13,45 +13,25 @@ export function loadTexts({ tableData }) {
 
   const zhObject = readJson(zhFile);
   const zhMap = new Map(Object.entries(zhObject));
-  // Names the beta build (2026-11-28) shows that this textmap still has under
-  // their old wording. The seed renames are also recorded in the Goods / SubCardMaterial
-  // comments ("原名…，11-24 方案 B 只换名字"); the rest are read off the beta shop,
-  // upgrade and inventory screens. The 高级 handbook tier is not on screen and
-  // follows the same pattern.
-  const BETA_ZH_NAMES = {
-    'Expitem.420006': '初级希望之种',
-    'Expitem.420001': '中级希望之种',
-    'Material.310011': '初级塑炼试体',
-    'Material.310012': '中级塑炼试体',
-    'Material.310013': '高级塑炼试体',
-    'Material.310021': '初级利攻试体',
-    'Material.310022': '中级利攻试体',
-    'Material.310023': '高级利攻试体',
-    'Material.310031': '初级辅益试体',
-    'Material.310032': '中级辅益试体',
-    'Material.310033': '高级辅益试体',
-    'Useable.110001': '通讯补给',
-    'UI.Shop.Tab.Goods': '每日补给'
-  };
-  for (const [key, value] of Object.entries(BETA_ZH_NAMES)) zhMap.set(key, value);
-  // The beta names the star-upgrade system 重构 (tab, levels, 「用于提升蝎的重构等级」)
-  // where this textmap says 共鸣. Skill, talent and item names that merely use
-  // the word 共鸣 are left alone.
-  const BETA_RECONSTRUCTION_KEYS = ["Enhance.Noitem", "HeroWarehouse.SuccessTitle.Synergy", "HeroWarehouse.SynergyBtn", "HeroWarehouse.SynergyHint", "HeroWarehouse.SynergyLevel", "HeroWarehouse.Tab.Synergy", "Heroino.Star", "UI.HeroTalent.Cond.Star", "UI.HeroTalent.NeedStar", "UI.HeroTalent.NeedStarBtn", "UI.HeroWarehouse.Progress.Synergy", "UI.HeroWarehouse.Synergy.Full", "UI.HeroWarehouse.Synergy.SkillChanged", "MaterialDes.213001", "MaterialDes.213002", "MaterialDes.213003", "MaterialDes.213004", "MaterialDes.213005", "MaterialDes.213006", "MaterialDes.213007", "MaterialDes.214001", "MaterialDes.214002", "MaterialDes.214003", "MaterialDes.214004", "MaterialDes.214005", "MaterialDes.214006", "MaterialDes.214007", "MaterialDes.214008", "MaterialDes.215001", "MaterialDes.215002", "MaterialDes.215003", "MaterialDes.215004", "MaterialDes.215005", "MaterialDes.215006", "MaterialDes.215007", "MaterialDes.215008", "MaterialDes.215009", "MaterialDes.215010", "MaterialDes.215011"];
-  for (const key of BETA_RECONSTRUCTION_KEYS) {
-    if (zhMap.has(key)) zhMap.set(key, String(zhMap.get(key)).replaceAll('共鸣', '重构'));
-  }
   const zhRawKeyCount = zhMap.size;
+
+  // The later build rewrote part of the texts and added new ones. For a text the text map
+  // already has, the translations of the new wording are in data/crowdin like any other;
+  // a new text brings its own.
+  const later = Object.entries(readJson(path.join(ROOT, 'data', 'archive-overlay', 'game-texts.json')).texts);
+  for (const [key, text] of later) zhMap.set(key, text.zh);
+  // It also calls the star upgrade 重构 instead of 共鸣. These texts it no longer has, so they
+  // follow the new name here. Skills and items with 共鸣 in their own name keep it.
+  const RECONSTRUCTION = /^(?:MaterialDes\.21[345]|HeroWarehouse\.|UI\.Hero(?:Talent|Warehouse)\.|Heroino\.Star$|Enhance\.Noitem$)/;
+  for (const [key, zh] of zhMap) if (RECONSTRUCTION.test(key)) zhMap.set(key, String(zh).replaceAll('共鸣', '重构'));
+
+  // The item dump carries the old names; rename its rows so they still match their
+  // game-table rows (and so their reviewed translations).
   const itemRows = readJson(itemFile);
-  // The item dump carries the same old names; rename its rows so they still
-  // match their game-table rows (and so their reviewed translations).
+  const renamed = new Map(later.filter(([key, text]) => zhObject[key] && zhObject[key] !== text.zh).map(([key, text]) => [`${key.split('.').at(-1)}|${zhObject[key]}`, text.zh]));
   for (const row of itemRows) {
-    for (const [key, value] of Object.entries(BETA_ZH_NAMES)) {
-      if (key.endsWith(`.${row.id}`) && zhObject[key] === row.name) row.name = value;
-    }
-    if (typeof row.description === 'string' && /的共鸣等级。$/.test(row.description)) {
-      row.description = row.description.replace('共鸣等级', '重构等级');
-    }
+    row.name = renamed.get(`${row.id}|${row.name}`) ?? row.name;
+    if (typeof row.description === 'string') row.description = row.description.replace(/共鸣等级。$/, '重构等级。');
   }
 
   const crowdinFileMap = readJson(path.join(ROOT, 'data', 'crowdin', 'file-map.json'));
@@ -68,6 +48,15 @@ export function loadTexts({ tableData }) {
     sourceTextMap: zhMap
   });
   for (const [language, entry] of downloadedTranslations.byWebsiteLocale) localeSources.set(language, entry);
+  for (const [key, text] of later) {
+    for (const language of ['vi', 'en']) {
+      const { byKey } = localeSources.get(language);
+      const translation = text[language] ?? byKey.get(key);
+      // The Vietnamese pages show a voice actor's name in Chinese: that is no translation.
+      if (translation === text.zh) byKey.delete(key);
+      else if (translation) byKey.set(key, translation);
+    }
+  }
   for (const warning of downloadedTranslations.warnings) console.warn(`WARN  ${warning}`);
   console.log(
     `Downloaded Crowdin languages: ${[...localeSources.keys()].join(', ') || 'none'}`

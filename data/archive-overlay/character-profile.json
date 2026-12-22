@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "https://612346.xyz/zeroera/characters/",
-  "note": "Profile card rows the textmap (Heroinfo.*) leaves empty, read from the public fan archive's profile cards. The zh values are the card text; vi and en are in-repo translations that follow the site glossary and have not been reviewed by the owner yet. The game's own rows always win: only missing rows are added, except where replacesGame is set. Consumer: scripts/lib/profile.mjs.",
+  "note": "Profile card rows of the archive's build of the game, which is later than the textmap here (Heroinfo.*). The zh values are the card text; vi and en are in-repo translations that follow the site glossary and have not been reviewed by the owner yet. rows only fill what the textmap's card leaves empty; laterRows are facts the later card changed, so they replace the textmap's row. replacesGame drops the textmap's card altogether. Consumer: scripts/lib/profile.mjs.",
   "fetchedAt": "2026-12-21",
   "labels": {
     "birthplace": {
@@ -68,6 +68,11 @@
       "zh": "能力评级",
       "vi": "Đánh giá năng lực",
       "en": "Ability Rating"
+    },
+    "constitution": {
+      "zh": "体质",
+      "vi": "Thể chất",
+      "en": "Constitution"
     }
   },
   "heroes": {
@@ -156,6 +161,41 @@
           "zh": "B级失序者 · 顽心",
           "vi": "Kẻ Dị Biệt Cấp B · Trái Tim Bướng Bỉnh",
           "en": "Class B Outlier · Stubborn Heart"
+        }
+      },
+      "laterRows": {
+        "height": {
+          "zh": "165cm",
+          "vi": "165cm",
+          "en": "165cm"
+        }
+      }
+    },
+    "3003": {
+      "laterRows": {
+        "birthplace": {
+          "zh": "西西弗斯号",
+          "vi": "Sisyphus",
+          "en": "Sisyphus"
+        },
+        "height": {
+          "zh": "30cm",
+          "vi": "30cm",
+          "en": "30cm"
+        },
+        "likes": {
+          "zh": "彩色塑料小球、猫窝、领航者",
+          "vi": "Quả bóng nhựa nhiều màu, ổ mèo, Người Dẫn Lối",
+          "en": "Colorful plastic balls, cat bed, the Navigator"
+        }
+      }
+    },
+    "3005": {
+      "laterRows": {
+        "role": {
+          "zh": "防卫部·重要干员",
+          "vi": "Bộ phận Phòng Vệ · Cán bộ chủ chốt",
+          "en": "Defense Dept. · Key Officer"
         }
       }
     },
@@ -259,6 +299,43 @@
           "zh": "B级失序者·逐时",
           "vi": "Kẻ Dị Biệt Cấp B · Đuổi Bắt Thời Gian",
           "en": "Class B Outlier · Time Chaser"
+        }
+      }
+    },
+    "4001": {
+      "laterRows": {
+        "role": {
+          "zh": "猎手",
+          "vi": "Thợ săn",
+          "en": "Hunter"
+        }
+      }
+    },
+    "4002": {
+      "laterRows": {
+        "specialty": {
+          "zh": "破解各种密码",
+          "vi": "Giải đủ loại mật mã",
+          "en": "Cracking all kinds of codes"
+        },
+        "likes": {
+          "zh": "通讯设备",
+          "vi": "Thiết bị liên lạc",
+          "en": "Comms equipment"
+        },
+        "dislikes": {
+          "zh": "生病、打针吃药",
+          "vi": "Ốm đau, tiêm và uống thuốc",
+          "en": "Getting sick, shots and medicine"
+        }
+      }
+    },
+    "4003": {
+      "laterRows": {
+        "birthday": {
+          "zh": "9月？日",
+          "vi": "?/9",
+          "en": "September ?"
         }
       }
     },
@@ -367,6 +444,49 @@
         }
       }
     },
+    "5001": {
+      "laterRows": {
+        "birthplace": {
+          "zh": "诺瓦帝国",
+          "vi": "Đế Quốc Nova",
+          "en": "Nova Empire"
+        },
+        "role": {
+          "zh": "船员",
+          "vi": "Thuyền viên",
+          "en": "Crew member"
+        },
+        "birthday": {
+          "zh": "？？？",
+          "vi": "???",
+          "en": "???"
+        },
+        "specialty": {
+          "zh": "跑酷，吃辣",
+          "vi": "Parkour, ăn cay",
+          "en": "Parkour, eating spicy food"
+        }
+      }
+    },
+    "5002": {
+      "laterRows": {
+        "birthday": {
+          "zh": "7月4日",
+          "vi": "4/7",
+          "en": "July 4"
+        },
+        "constitution": {
+          "zh": "异常，检测为非常态失序者",
+          "vi": "Bất thường, kết quả kiểm tra: Kẻ Dị Biệt không điển hình",
+          "en": "Abnormal; tested as an atypical Outlier"
+        },
+        "important": {
+          "zh": "弟弟",
+          "vi": "Em trai",
+          "en": "Younger brother"
+        }
+      }
+    },
     "5003": {
       "rows": {
         "birthplace": {
@@ -408,6 +528,41 @@
           "zh": "S级失序者 · 愈世",
           "vi": "Kẻ Dị Biệt Cấp S · Chữa Lành Thế Gian",
           "en": "Class S Outlier · World Healer"
+        }
+      },
+      "laterRows": {
+        "birthday": {
+          "zh": "3月14日",
+          "vi": "14/3",
+          "en": "March 14"
+        }
+      }
+    },
+    "5004": {
+      "laterRows": {
+        "affiliation": {
+          "zh": "兰卡斯特家族",
+          "vi": "Gia tộc Lancaster",
+          "en": "House Lancaster"
+        },
+        "role": {
+          "zh": "兰卡斯特家现任家主",
+          "vi": "Gia chủ đương nhiệm của gia tộc Lancaster",
+          "en": "Current head of House Lancaster"
+        }
+      }
+    },
+    "5005": {
+      "laterRows": {
+        "role": {
+          "zh": "生物学教授",
+          "vi": "Giáo sư sinh học",
+          "en": "Professor of biology"
+        },
+        "height": {
+          "zh": "165cm",
+          "vi": "165cm",
+          "en": "165cm"
         }
       }
     },
@@ -462,6 +617,25 @@
           "zh": "S级失序者·音爆",
           "vi": "Kẻ Dị Biệt Cấp S · Tiếng Nổ Siêu Thanh",
           "en": "Class S Outlier · Sonic Boom"
+        }
+      }
+    },
+    "5007": {
+      "laterRows": {
+        "constitution": {
+          "zh": "异常，检测为非常态失序者",
+          "vi": "Bất thường, kết quả kiểm tra: Kẻ Dị Biệt không điển hình",
+          "en": "Abnormal; tested as an atypical Outlier"
+        },
+        "important": {
+          "zh": "哥哥",
+          "vi": "Anh trai",
+          "en": "Older brother"
+        },
+        "rating": {
+          "zh": "S级失序者·驰速",
+          "vi": "Kẻ Dị Biệt Cấp S · Phi Nước Đại",
+          "en": "Class S Outlier · Gallop"
         }
       }
     },

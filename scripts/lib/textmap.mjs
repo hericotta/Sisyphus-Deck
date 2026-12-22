@@ -130,12 +130,15 @@ export function localized(key, zhMap, viMap, enMap = new Map()) {
       translationSources: {}
     };
   }
-  const vi = viMap.get(clean) ?? null;
-  const en = enMap.get(clean) ?? null;
+  const zh = zhMap.get(clean) ?? null;
+  // A text without Chinese ("Nice to meet you~") is the same in every language.
+  const shared = zh && !/\p{Script=Han}/u.test(zh) ? zh : null;
+  const vi = viMap.get(clean) ?? shared;
+  const en = enMap.get(clean) ?? shared;
   const { translations, translationSources } = genericTranslations(null, zhMap, clean);
   return withoutDesignNotes({
     key: clean,
-    zh: zhMap.get(clean) ?? null,
+    zh,
     vi,
     en,
     viSource: vi ? viSourceByKey.get(clean) ?? null : null,

@@ -2,9 +2,9 @@
  * Character profile cards.
  *
  * The game keeps them as one text per hero (Heroinfo.*), one "【label】value"
- * line per fact. Here they become rows, so pages can lay them out, and rows
- * the game leaves empty are added from the archive overlay
- * (data/archive-overlay/character-profile.json, which records the source).
+ * line per fact. Here they become rows, so pages can lay them out. The overlay of the
+ * later build (data/archive-overlay/character-profile.json, which records the source)
+ * adds the rows this card leaves empty and replaces the facts that changed.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,6 +29,7 @@ const ROW_KEYS = new Map([
   ['生日', 'birthday'],
   ['出厂日', 'birthday'],
   ['血型', 'bloodType'],
+  ['体质', 'constitution'],
   ['重要的人', 'important'],
   ['重视的事', 'values'],
   ['特长', 'specialty'],
@@ -75,16 +76,18 @@ function birthdayOf(rows) {
 export function loadProfiles(root) {
   const overlay = JSON.parse(fs.readFileSync(path.join(root, 'data', 'archive-overlay', 'character-profile.json'), 'utf8'));
   /**
-   * Rows and birthday of one hero. The game's rows win; Hero.Birthday is only
+   * Rows and birthday of one hero. Hero.Birthday is only
    * the last resort because that column holds run-on filler dates (2.5, 2.6,
    * 2.7 …) that disagree with the cards.
    */
   return function profileOf(heroId, baseinfo, tableBirthday) {
     const entry = overlay.heroes[String(heroId)];
     const rows = entry?.replacesGame ? [] : gameProfileRows(baseinfo);
-    const known = new Set(rows.map((row) => row.key));
-    for (const [key, value] of Object.entries(entry?.rows ?? {})) {
-      if (!known.has(key)) rows.push({ key, label: overlay.labels[key], value, archive: true });
+    const known = new Map(rows.map((row) => [row.key, row]));
+    for (const [key, value] of Object.entries({ ...entry?.rows, ...entry?.laterRows })) {
+      const row = known.get(key);
+      if (!row) rows.push({ key, label: overlay.labels[key], value, archive: true });
+      else if (entry.laterRows?.[key]) Object.assign(row, { value, archive: true });
     }
     rows.sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
     const hasBirthdayRow = rows.some((row) => row.key === 'birthday');

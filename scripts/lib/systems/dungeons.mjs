@@ -2,10 +2,13 @@
 import { dropRanges } from '../drops.mjs';
 
 export function buildResourceDungeons({
-  tableData, avatarSrc, packContents, dropRef, RES_DUNGEON, stages,
-  textOrNull
+  tableData, avatarSrc, packContents, dropRef, stages, textOrNull
 }) {
-  // ---- Daily resource dungeons (ResDungeon): names/descriptions are still placeholders ----
+  // The boss is named only in the table's comments.
+  const BOSS = { 2001: 'Ricochet', 2002: 'Scorpion', 2004: 'Coviello' };
+  // Player level 999 is how the client says "not open yet".
+  const CLOSED = 999;
+  const levelOf = (row) => Number((row.UnlockList || []).find((rule) => rule.EventType === 1)?.Num) || null;
   const resStageById = new Map(stages.map((stage) => [stage.id, stage]));
   const packsOf = (row, field) => (tableData.Stage || []).filter((stage) => row.StageList?.includes(stage.ID)).map((stage) => stage[field]);
   const resDungeons = (tableData.ResDungeon || [])
@@ -14,10 +17,11 @@ export function buildResourceDungeons({
     .map((row) => ({
       id: row.ID,
       name: textOrNull(row.Name),
-      workingName: RES_DUNGEON[row.ID]?.name ?? null,
-      bossSrc: avatarSrc(RES_DUNGEON[row.ID]?.boss),
+      subtitle: textOrNull(row.SubTitle),
+      bossSrc: avatarSrc(BOSS[row.ID]),
       description: textOrNull(row.Des),
-      locked: (row.UnlockList || []).some((rule) => rule.EventType === 1 && Number(rule.Num) >= 999),
+      locked: levelOf(row) >= CLOSED,
+      unlockLevel: levelOf(row) < CLOSED ? levelOf(row) : null,
       // What all its floors give: the amounts of a run grow from floor to floor.
       rewards: {
         first: dropRanges(packContents, packsOf(row, 'DropID')).map(dropRef),
@@ -33,7 +37,7 @@ export function buildResourceDungeons({
           recommendedLevel: stage.commentLevel,
           cost: stage.cost,
           timeLimit: stage.limitTime,
-          rewards: stage.rewards.repeat
+          rewards: stage.rewards
         }))
     }));
 

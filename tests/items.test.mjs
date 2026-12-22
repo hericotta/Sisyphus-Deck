@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { laterTexts, table } from './support/tables.mjs';
 import { register } from 'node:module';
 import { plainText } from '../scripts/lib/localized.mjs';
 
@@ -12,7 +13,6 @@ const { itemCategoryLabel, itemEntryTile, itemGroupLabel } = await import('../sr
 const ROOT = process.cwd();
 const json = (...parts) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', ...parts), 'utf8'));
 const read = (name) => json('normalized', name);
-const table = (name) => json('source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', `${name}.json`);
 
 const LOCALES = ['zh', 'vi', 'en'];
 const items = read('items.json');
@@ -25,7 +25,7 @@ test('items use the names of the text map, in every language', () => {
       assert.ok(item.name[locale], `${item.id} has no ${locale} name`);
       assert.doesNotMatch(item.name[locale], /\p{Script=Han}/u, `${item.id} ${locale}`);
       if (!item.name.key) continue;
-      const text = textmaps[locale][item.name.key].trim();
+      const text = (textmaps[locale][item.name.key] ?? laterTexts[item.name.key][locale]).trim();
       // The site shows "…" where the map has 「…」.
       assert.equal(item.name[locale], plainText(text, locale), `${item.id} ${locale}`);
     }
@@ -40,6 +40,11 @@ test('every Goods, currency, box and guild supply with a name is one item', () =
     for (const row of table(name)) if (row.ItemType !== 9) assert.ok(seen.has(row[field]) || inGame.has(row.ID), `${name} ${row.ID} is missing`);
   }
   assert.equal(new Set(items.map((item) => item.name.zh)).size, items.length, 'an item is listed twice');
+  // Two items must not read the same in a translation (初级希望之种 was once named like 中级希望之种).
+  for (const locale of LOCALES) {
+    const names = [...inGame.values()].map((item) => item.name[locale]);
+    assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [], locale);
+  }
 });
 
 test('groups agree with the tables that spend the items', () => {
@@ -90,33 +95,32 @@ test('every source and use has a label, and a page when it links to one', () => 
 });
 
 test('a dungeon counts every run by floor, and the first clears of its floors added up', () => {
-  const stageById = new Map(table('Stage').map((row) => [row.ID, row]));
-  const packs = new Map(table('Drop').map((row) => [row.ID, row]));
-  const pools = new Map(table('DropPool').map((row) => [row.ID, row]));
-  const TABLES = { 1: 'Res', 2: 'Goods' };
+  const stageById = new Map(read('stages.json').map((stage) => [stage.id, stage]));
   let checked = 0;
   for (const dungeon of read('systems.json').resDungeons) {
-    for (const [kind, field] of [['dungeon', 'RepeatDropID'], ['stage', 'DropID']]) {
-      const given = new Map();
-      dungeon.stages.forEach((floor, index) => {
-        for (const poolId of packs.get(stageById.get(floor.id)[field])?.DropPoolIds ?? []) {
-          for (const reward of pools.get(poolId).RewardPools) {
-            if (!TABLES[reward.Type]) continue;
-            const key = String(reward.ID);
-            given.set(key, [...(given.get(key) ?? []), { index, num: reward.Num, floor: floor.index }]);
-          }
-        }
-      });
-      for (const [id, floors] of given) {
-        const entries = items.find((item) => item.inGame && String(item.id) === id).sources.find((group) => group.kind === kind).entries.filter((entry) => entry.path === `/resource-dungeons#res-${dungeon.id}`);
-        assert.equal(entries.length, 1, `${dungeon.id} ${id}`);
+    for (const [kind, when] of [['dungeon', 'repeat'], ['stage', 'first']]) {
+      const given = Map.groupBy(
+        dungeon.stages.flatMap((floor) => stageById.get(floor.id).rewards[when].map((reward) => ({ floor: floor.index, ...reward }))),
+        (reward) => reward.path
+      );
+      for (const [at, floors] of given) {
+        const item = items.find((entry) => entry.path === at);
+        if (!item) continue;
+        const entries = item.sources.find((group) => group.kind === kind).entries.filter((entry) => entry.path === `/resource-dungeons#res-${dungeon.id}`);
+        assert.equal(entries.length, 1, `${dungeon.id} ${at}`);
         const [entry] = entries;
-        // "01–06" must mean every floor in between.
-        assert.equal(floors.at(-1).index - floors[0].index + 1, floors.length, `${dungeon.id} ${id}: floors with a gap`);
-        assert.equal(entry.tag, floors.length > 1 ? `${floors[0].floor}–${floors.at(-1).floor}` : floors[0].floor);
-        const nums = floors.map((floor) => floor.num);
-        const total = nums.reduce((sum, num) => sum + num, 0);
-        assert.deepEqual([entry.num, entry.max], kind === 'dungeon' ? [Math.min(...nums), Math.max(...nums)] : [total, total], `${dungeon.id} ${id}`);
+        // "01–03, 05" names exactly the floors that give it.
+        const order = dungeon.stages.map((floor) => floor.index);
+        const named = entry.tag.split(', ').flatMap((run) => {
+          const [from, to = from] = run.split('–');
+          return order.slice(order.indexOf(from), order.indexOf(to) + 1);
+        });
+        assert.deepEqual(named, floors.map((floor) => floor.floor), `${dungeon.id} ${at}`);
+        const sum = (values) => values.reduce((total, value) => total + value, 0);
+        const [least, most] = [floors.map((floor) => floor.num), floors.map((floor) => floor.max ?? floor.num)];
+        assert.deepEqual([entry.num, entry.max], kind === 'dungeon' ? [Math.min(...least), Math.max(...most)] : [sum(least), sum(most)], `${dungeon.id} ${at}`);
+        const chances = floors.map((floor) => floor.chance ?? 1);
+        assert.deepEqual([entry.chance, entry.chanceMax ?? entry.chance], [Math.min(...chances), Math.max(...chances)], `${dungeon.id} ${at}`);
         checked += 1;
       }
     }

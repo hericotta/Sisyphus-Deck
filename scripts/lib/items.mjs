@@ -57,14 +57,9 @@ const REWARD_TABLE = { 1: 'Res', 2: 'Goods', 5: 'UnionGoods' };
 
 /** Things without a name in the game's text yet: what the designers' comment calls them. */
 const WORKING_NAME = {
-  'Box:211': ['四星伙伴自选箱', 'Rương tự chọn đồng đội 4★', '4★ Partner Selection Box'],
-  'Box:212': ['四星汐痕自选箱', 'Rương tự chọn Vết Triều 4★', '4★ Tidemark Selection Box'],
-  'Box:213': ['五星伙伴自选箱', 'Rương tự chọn đồng đội 5★', '5★ Partner Selection Box'],
-  'Box:214': ['五星汐痕自选箱', 'Rương tự chọn Vết Triều 5★', '5★ Tidemark Selection Box'],
   'UnionGoods:1': ['金属', 'Kim loại', 'Metal'],
   'UnionGoods:2': ['能源', 'Năng lượng', 'Energy'],
-  'UnionGoods:3': ['电解液', 'Dung dịch điện phân', 'Electrolyte'],
-  'Goods:390004': ['纪念道具「人类的幼稚结束了」', 'Vật phẩm kỷ niệm 「Sự ấu trĩ của nhân loại đã kết thúc」', 'Keepsake "The Childhood of Humanity Is Over"']
+  'UnionGoods:3': ['电解液', 'Dung dịch điện phân', 'Electrolyte']
 };
 const workingName = (rowKey) => {
   const [zh, vi, en] = WORKING_NAME[rowKey] ?? [];
@@ -187,7 +182,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc })
  * picture) or, for a part of the game without entries of its own, a `way` the item
  * page has a label for.
  */
-export function linkItems({ items, itemFor, itemOf, tables, stages, characters, tidemarks, enemies, recipes, systems }) {
+export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, characters, tidemarks, enemies, recipes, systems }) {
   const itemById = new Map(items.filter((item) => item.inGame).map((item) => [String(item.id), item]));
   const [cree, core, crystal, vigor] = [5, 6, 7, 8].map((id) => itemOf('Res', id));
   const links = new Map(items.map((item) => [item, { sources: new Map(), uses: new Map() }]));
@@ -237,24 +232,34 @@ export function linkItems({ items, itemFor, itemOf, tables, stages, characters, 
   const floorDungeon = new Map(systems.resDungeons.flatMap((dungeon) => dungeon.stages.map((floor) => [floor.id, dungeon])));
   /** One entry for all floors of a dungeon that give an item: every run on its own, first clears added up. */
   const floors = new Map();
+  /** "01–02, 04" for the floors that give an item. */
+  const floorTag = (dungeon, given) => {
+    const runs = [];
+    dungeon.stages.forEach((floor, index) => {
+      if (!given.has(floor.id)) return;
+      if (runs.at(-1)?.end === index - 1) Object.assign(runs.at(-1), { end: index, to: floor.index });
+      else runs.push({ end: index, from: floor.index, to: floor.index });
+    });
+    return runs.map(({ from, to }) => (from === to ? from : `${from}–${to}`)).join(', ');
+  };
   for (const stage of stages) {
     const dungeon = floorDungeon.get(stage.id);
     for (const [kind, given] of [['stage', stage.rewards.first], ['dungeon', stage.rewards.repeat]]) {
-      for (const { path, num, chance = 1 } of given) {
+      for (const { path, num, max = num, chance = 1 } of given) {
         const item = itemByPath.get(path);
         if (!item) continue;
         const key = `${kind}|${dungeon?.id}|${item.key}`;
         const seen = dungeon && floors.get(key);
         if (!seen) {
-          const entry = { ...page(stage), path: dungeon ? `/resource-dungeons#res-${dungeon.id}` : stage.path, tag: stage.stageIndex, num, max: num, chance };
-          if (dungeon) floors.set(key, { entry, first: stage.stageIndex });
+          const entry = { ...page(stage), path: dungeon ? `/resource-dungeons#res-${dungeon.id}` : stage.path, tag: stage.stageIndex, num, max, chance };
+          if (dungeon) floors.set(key, { entry, given: new Set([stage.id]) });
           add(item, 'sources', kind, entry);
           continue;
         }
-        const { entry, first } = seen;
-        entry.tag = `${first}–${stage.stageIndex}`;
-        if (kind === 'stage') entry.num = entry.max = entry.num + num;
-        else [entry.num, entry.max] = [Math.min(entry.num, num), Math.max(entry.max, num)];
+        const { entry, given: onFloors } = seen;
+        entry.tag = floorTag(dungeon, onFloors.add(stage.id));
+        [entry.num, entry.max] = kind === 'stage' ? [entry.num + num, entry.max + max] : [Math.min(entry.num, num), Math.max(entry.max, max)];
+        if (chance !== entry.chance) [entry.chance, entry.chanceMax] = [Math.min(entry.chance, chance), Math.max(entry.chanceMax ?? entry.chance, chance)];
       }
     }
   }
@@ -367,7 +372,7 @@ export function linkItems({ items, itemFor, itemOf, tables, stages, characters, 
     box.choices = (row.RewardList ?? []).map((reward) => {
       if (reward.Type === 3) return { ...portrait(heroById.get(reward.ID)), num: reward.Num };
       if (reward.Type === 8) return { ...portrait(cardById.get(reward.ID)), num: reward.Num };
-      return { ...page(itemFor(reward)), num: reward.Num };
+      return { ...page(rewardItem(reward)), num: reward.Num };
     });
   }
 
