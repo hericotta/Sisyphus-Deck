@@ -87,10 +87,14 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 - `src/hooks.server.ts`: resolves `locals.locale` from the `locale` cookie (validated against
   `languages.json`, fallback `defaultLocale()` → `en` if available), rewrites `%lang%` and
   injects `og:title`/`twitter:title`, sets security headers (`nosniff`, `X-Frame-Options: DENY`,
-  `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `CSP
-  frame-ancestors 'none'; base-uri 'self'; object-src 'none'`, HSTS) and
+  `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, HSTS, and a
+  basic CSP for answers that are not pages) and
   `cache-control: private, no-cache, must-revalidate` + `vary: cookie`; 301s `/tide-scars*`
   to `/tidemarks*`.
+- `vite.config.ts` holds the CSP of pages: scripts only from the site itself, inline scripts by
+  hash, images and sound also from the R2 bucket. A new outside host, or an inline script or
+  handler, has to be added there; the smoke test and the QA crawl fail when the policy blocks
+  something a page needs. Vercel preview deployments keep the basic CSP because of the toolbar.
 - `src/lib/server/locale-projection.ts`: `forLocale(value, locale)` projects localized
   `{key, zh, translations:{…}, vi, en}` shapes to the active locale (memoized WeakMap) and
   `localizedLoad(fn)` feeds page loads with `locals.locale`.

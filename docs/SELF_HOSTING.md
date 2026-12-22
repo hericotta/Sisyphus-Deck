@@ -296,8 +296,8 @@ behave correctly. Do not invent a domain or claim it is configured.
   verified to fail.
 - Responses set `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
   `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive
-  `Permissions-Policy`, a minimal `Content-Security-Policy`
-  (`frame-ancestors`, `base-uri`, `object-src`), and HSTS.
+  `Permissions-Policy`, a `Content-Security-Policy`
+  that allows only the site itself and the asset bucket, and HSTS.
 - The Rust CLI is never exposed through HTTP.
 - No source data, game assets, database, tokens, or secrets are uploaded.
 - Quick Tunnel URLs are public to anyone who knows them. Treat them as public
@@ -538,7 +538,7 @@ Resolution lives in `scripts/domain-config.mjs` (`loadDomainConfig`): PUBLIC_* f
 - Ops scripts (`zeroera-supervisor.sh`, `production-auto-deploy.sh`, `ops-status.mjs`) previously hardcoded the zrok URL; they now read `PUBLIC_BASE_URL` with the legacy default — behavior identical until the env is set.
 - SvelteKit is configured inline in `vite.config.ts` (adapter-node; dev server loopback only). No `paths.base`, so assets are relative (`./_app/...`) and host-independent.
 - **CORS:** none configured — the app is same-origin only; no cross-origin API consumers exist to re-point.
-- **CSP (hooks.server.ts):** `frame-ancestors 'none'; base-uri 'self'; object-src 'none'` — no origin allowlists to update. HSTS is emitted (meaningful on HTTPS).
+- **CSP (vite.config.ts):** the only outside origin is the asset bucket, `R2_PUBLIC_BASE` in `src/lib/assets.ts`. HSTS is emitted (meaningful on HTTPS).
 - **Cookies:** locale + admin session cookies are host-scoped by default; a hostname migration means users re-select locale/re-login once. No `Domain=` attribute pins the old host.
 - **OAuth/WebSockets:** none present. **Canonical/OG/sitemap/robots:** none emitted (no absolute URLs anywhere) — portable by construction; adding them later must use `PUBLIC_BASE_URL`.
 - `zeroera-local-hosting.sh` parses `trycloudflare.com` URLs for **ephemeral dev quick-tunnels only** — not a production path; documented, left as-is.

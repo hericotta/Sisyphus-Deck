@@ -57,6 +57,9 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Smoke test of the built site
+        run: npm run test:e2e
+
   rust-checks:
     name: Rust checks
     runs-on: ubuntu-latest

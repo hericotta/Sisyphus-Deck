@@ -73,4 +73,8 @@ test('the shell sets the core security headers', () => {
   assert.match(hooks, /object-src 'none'/);
   assert.match(hooks, /base-uri 'self'/);
   assert.match(hooks, /form-action 'self'/);
+  // The full policy of pages; scripts/smoke-test.mjs checks it on the built site.
+  const config = fs.readFileSync('vite.config.ts', 'utf8');
+  assert.match(config, /'default-src': \['self'\]/);
+  assert.doesNotMatch(config.match(/'script-src': .*/)[0], /unsafe|https?:|\*/);
 });

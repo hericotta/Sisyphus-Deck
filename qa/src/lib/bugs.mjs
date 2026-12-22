@@ -14,6 +14,7 @@ const CATEGORY_BY_TYPE = {
   'horizontal-overflow': 'layout',
   'offscreen-elements': 'layout',
   'broken-image': 'assets',
+  'blocked-by-policy': 'assets',
   'unnamed-control': 'accessibility',
   'missing-alt': 'accessibility',
   'duplicate-id': 'accessibility',
@@ -124,6 +125,8 @@ function candidateFilesFor(type) {
     case 'missing-main':
     case 'missing-skip-link':
       return ['src/routes/+layout.svelte', 'src/lib/components', 'src/routes'];
+    case 'blocked-by-policy':
+      return ['vite.config.ts', 'src/routes', 'src/lib/components'];
     case 'broken-image':
       return ['src/lib/assets.ts', 'src/lib/components/RosterCard.svelte', 'data/assets/splash-registry.json'];
     case 'bad-response':
