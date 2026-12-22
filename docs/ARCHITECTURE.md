@@ -1,6 +1,6 @@
 # Architecture — Sisyphus · ZeroERA Database
 
-Verified against `origin/main` `51f5201` (2026-12-17).
+Checked against the code on 2026-12-22 (sections 2, 3 and 5; the rest on 2026-12-17).
 
 ## 1. Stack
 
@@ -37,12 +37,17 @@ src/
                                  theme, bgm.svelte.ts
   routes/**                     44 pages (see §4)
 scripts/
-  build-data.mjs                 normalization pipeline (3,758 lines)
+  build-data.mjs                 the data build: runs the steps below in order, writes the files
+  lib/                           sources, tables, texts, textmap, xliff (loading); records/
+                                 (characters, Tidemarks, enemies, stages, story…); systems/
+                                 (mode and progression pages); items, drops, search-index, meta…
   validate-data.mjs              read-model validator (hard-coded counts + invariants)
   validate-skill-descriptions.mjs
   smoke-test.mjs                 built-server HTTP smoke test (`npm run test:e2e`)
-  localization/*                 intelligence, crowdsin translation resolver, registry, dev comments
-  crowdin/*                      preflight, validate, sync-languages, prune, autonomous pipeline
+  localization/*                 intelligence, translation layers, language registry, status report
+  crowdin/validate-translations.mjs  checks the translation files (`npm run test:crowdin`)
+  archive/*                      crawl of the fan archive, story and chapter overlays
+  security/secret-scan.mjs       secret scan of the working tree or the history
   assets/*                       r2-index, r2-upload, card-thumbs, og-image
   operations/*                   Termux supervisor, boot, watchdog, ops-status
   production-auto-deploy.sh      Termux deploy watcher
@@ -50,7 +55,8 @@ scripts/
 data/
   source/                        immutable primary inputs (hash-pinned)
   secondary/                     immutable secondary translations (hash-pinned)
-  crowdin/                       downloaded Crowdin exports + sync status
+  crowdin/                       the Vietnamese and English text maps, corrected here
+  archive-overlay/               story scripts and character chapters of the fan archive
   localization/                  language registry, intelligence, candidates, story literals
   assets/                        R2 listings + registries
   normalized/                    generated read model (git-ignored, 17 files)
@@ -61,7 +67,8 @@ tools/zeroera/                   Rust CLI (contracts/v1 JSON output)
 contracts/v1/                    JSON Schemas for the Rust tool
 docs/                            engineering docs (this file among them)
 .agents/skills/                  localization/writing skills for agents
-.github/workflows/               ci.yml, qa.yml, crowdin-sync.yml, crowdin-autonomous.yml, crowdin-agent.yml
+security/                        audit, hardening notes, testing, response playbook
+.github/workflows/               ci.yml, qa.yml, security.yml (docs/CI.md)
 ```
 
 ## 3. Request and data flow
@@ -137,17 +144,18 @@ Skills are shown inline on character and enemy pages only.
 
 ## 5. Data build pipeline (summary)
 
-`scripts/build-data.mjs`:
+`scripts/build-data.mjs` runs the steps in order and hands each one the results it needs:
 
-1. Verifies `data/source/SHA256SUMS` (5 files) and `data/secondary/SHA256SUMS` (3 files).
-2. Loads zh TextMap (10,396 keys), item catalog (382), Crowdin exports, language registry
+1. Verifies `data/source/SHA256SUMS` (5 files) and `data/secondary/SHA256SUMS` (3 files)
+   (`scripts/lib/sources.mjs`).
+2. Loads the tables (`tables.mjs`) and texts (`texts.mjs`): zh TextMap (10,396 keys), item catalog (382), Crowdin exports, language registry
    (`data/localization/languages.json`), and asset registries (`data/assets/*`).
 3. Resolves VI/EN translations in `scripts/localization/crowdin-translations.mjs` with
    precedence Crowdin → exact-text reuse → legacy-dist-v30 → zh fallback, tracking
    per-key provenance. Deterministic name corrections are applied and counted.
-4. Builds entities: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 357 items
+4. Builds the records in `scripts/lib/records/` and the modes in `scripts/lib/systems/`: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 357 items
    (`scripts/lib/items.mjs`; rewards and drops from `scripts/lib/drops.mjs`), 59 enemies, 8 buffs, 72 recipes, 108 stages,
-   708 story, `upcoming.json`, `systems.json` (20 system keys), `search-index.json`
+   708 story, `upcoming.json`, `systems.json` (19 system keys), `search-index.json`
    (1,351 docs), `redirects.json`,
    `tables-index.json` (156 tables / 14,286 records), `localization.json`, `meta.json`.
 5. Writes 17 JSON files to `data/normalized/`.
@@ -167,9 +175,8 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
   segments, style metrics, terminology observations, coverage, translation-memory, quality
   rules, 12 locale profiles) generated by `scripts/localization/build-intelligence.mjs` and
   `build-multilingual-intelligence.mjs`; both support `--check` (used by tests/CI).
-- Crowdin sync: `.github/workflows/crowdin-sync.yml` (dispatch only, gated by repo var
-  `CROWDIN_SYNC_ENABLED`), `crowdin-autonomous.yml` / `crowdin-agent.yml` (dispatch only,
-  main-only, write gates). Local credentials never enter the repo.
+- There is no Crowdin sync: it was removed on 2026-12-19, and the text maps in `data/crowdin`
+  are corrected in the repository.
 - Because locale is cookie-only, pages are not per-locale addressable and there is no
   `hreflang`.
 
@@ -204,29 +211,19 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
   rate limiting. HSTS header is sent regardless of scheme.
 - `/api/locale/[locale]` sanitizes the redirect target (must start with `/`, rejects `//`,
   `/\`, `/api/locale*`).
-- `.github/workflows`: actions pinned by SHA, `contents: read`, Crowdin tokens only via
-  secrets and environment protection; CODEOWNERS on workflows.
+- `.github/workflows`: actions pinned by SHA, `contents: read`, no secrets; CODEOWNERS on workflows.
 - Secrets live outside the repo (`.env`, `~/.config/zeroera*/…`).
 
 ## 10. Build, CI/CD and deployment
 
 - Local build: `npm run build` → adapter-node output `build/`. `DEPLOY_TARGET=vercel` or
   `VERCEL=1` selects adapter-vercel (runtime `nodejs22.x`); `build:netlify` selects
-  adapter-netlify (`netlify.toml` includes normalized data + tables in the function bundle).
+  adapter-netlify (`netlify.toml` includes the normalized data in the function bundle).
 - `vercel.json`: framework `sveltekit`, build command `npm run data:build && npm run build`.
-- GitHub Actions:
-  - `ci.yml` — on PRs to `main`/`dev/zeroera-hosting` and pushes to `dev/zeroera-hosting`:
-    Node checks (`npm ci`, `npm run check`, `npm run test:crowdin`, 11 self-contained test
-    files, `npm run build`) and Rust checks (`cargo test` with 3 documented skips).
-  - `qa.yml` — on PRs, pushes to `main`, daily cron, dispatch: `local-qa` (data:build,
-    validate, `npm test`, build, Playwright, preview on :3000, `run-qa.mjs --suite=all
-    --no-production`) and `production-probe` (non-PR: `run-qa.mjs --suite=production
-    --target=production` against `QA_PRODUCTION_URL`, default the Vercel URL).
-  - Crowdin workflows (above).
-- Hosting (see `docs/PROJECT_CONTEXT.md` §4 for status): Vercel (public URL, stale build as
-  of 2026-12-17), Railway auto-deploy via GitHub integration, Netlify site `sisyphusdeck`
-  (PR previews), and **Termux self-hosting**: `scripts/production-auto-deploy.sh` watches
-  `origin/main`, builds a candidate, health-checks it, swaps `.runtime/production/build`
+- GitHub Actions: [`CI.md`](CI.md) lists the three workflows and their checks.
+- Hosting (see `docs/PROJECT_CONTEXT.md` §4 for status): Vercel is production. Railway deploys via
+  its GitHub integration, Netlify site `sisyphusdeck` builds PR previews, and **Termux
+  self-hosting**: `scripts/production-auto-deploy.sh` watches `origin/main`, builds a candidate, health-checks it, swaps `.runtime/production/build`
   with rollback (`build.previous-*`), supervised by `scripts/operations/zeroera-supervisor.sh`
   (`127.0.0.1:3001`, `ORIGIN=https://sisyphus.share.zrok.io`, zrok tunnel). Runtime state
   files are JSON without secrets.
@@ -243,7 +240,6 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
 - `qa/`: standalone Node package (Playwright) with `run-qa.mjs` suites `discovery`,
   `functional`, `regression`, `production`; config in `qa/config/qa.config.mjs` (5 viewports,
   locales vi/en), reports in `qa/reports/` (git-ignored). See `qa/README.md`.
-  Several functional tests still target removed UI — see `docs/DEVELOPMENT_STATUS.md`.
 
 ## 12. Architecture-level debt
 

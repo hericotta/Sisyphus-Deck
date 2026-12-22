@@ -1,6 +1,6 @@
 # Translation policy
 
-Implemented in `scripts/build-data.mjs` and `scripts/localization/crowdin-translations.mjs`.
+Implemented in `scripts/lib/texts.mjs` and `scripts/localization/crowdin-translations.mjs`.
 Last verified: 2026-12-22.
 
 ## Where a text comes from
@@ -19,7 +19,7 @@ key the build takes the first translation it finds:
 Text that is not in the text map has its own files:
 
 - names of the few things the text map leaves unnamed: `WORKING_NAME` in `scripts/lib/items.mjs`
-  and `devName` in `scripts/build-data.mjs`
+  and `devName` in `scripts/lib/records/enemies.mjs`
 - lines of the story scripts: `data/localization/story-literal-translations.json`
 - character archives taken over from the archive site: `data/archive-overlay/`
 - the website's own wording: `src/lib/messages/{vi,en,zh}.ts`
@@ -41,7 +41,7 @@ on 2026-12-22: 10,269 of 10,396 keys in Vietnamese (10,221 from the text map, 47
 
 ## Name corrections
 
-`VI_CORRECTIONS` in `scripts/build-data.mjs` corrects three misread names of voice actors
+`VI_CORRECTIONS` in `scripts/lib/textmap.mjs` corrects three misread names of voice actors
 after the layers above. The rules and how often each applied are in `localization.json`
 under `corrections`. A test keeps two older misreadings of hero names (Liufeng, Oday) from
 coming back.
