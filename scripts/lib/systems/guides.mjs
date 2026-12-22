@@ -28,7 +28,7 @@ export function buildGuides({ zhMap, textOrNull }) {
         group('build', literal('建造与派遣', 'Xây dựng & phân công', 'Building & Assignments'), lines([...tipsFor([3011, 3015, 3020, 3025]), 'Tips_Mechant', 'Tips_MechantFood', 'Tips_MechanMedic'])),
         group('craft', literal('制造与收取资源', 'Chế tạo & thu tài nguyên', 'Crafting & Collecting'), lines([...tipsFor([3050, 3055, 3065]), 'Tips_Food', 'Tips_Medic'])),
         group('comms', literal('通讯器', 'Máy Liên Lạc', 'Communicator'), lines(tipsFor([3070]))),
-        group('recruit', literal('招募与编队', 'Chiêu mộ & đội hình', 'Recruitment & Team'), lines(tipsFor([4001, 4010]))),
+        group('recruit', literal('招募与编队', 'Liên Lạc & đội hình', 'Recruitment & Team'), lines(tipsFor([4001, 4010]))),
         group('shop', literal('商店与商人', 'Cửa hàng & thương nhân', 'Shop & Merchant'), lines(tipsFor([4004]))),
         group('tidemark', literal('汐痕', 'Vết Triều', 'Tidemarks'), lines(tipsFor([4005]))),
         group('farm', literal('农场', 'Nông trại', 'Farm'), lines(tipsFor([4020, 4021, 4022]))),

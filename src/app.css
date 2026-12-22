@@ -810,14 +810,18 @@
   }
 
   .chip-rarity-text {
-    color: var(--rarity);
+    color: var(--rarity-text, var(--rarity));
   }
 
   /* Rarity chip: set --rarity via rarityStyle() (green 1★ … red 5★, as EquipQuality). */
   .chip-rarity {
-    color: var(--rarity);
+    color: var(--rarity-text, var(--rarity));
     border-color: color-mix(in oklab, var(--rarity) 45%, transparent);
-    background: color-mix(in oklab, var(--rarity) 12%, transparent);
+    background: color-mix(in oklab, var(--rarity) 8%, transparent);
+  }
+  /* The fill is pale so that every level stays readable in its own colour. */
+  html[data-theme='light'] .chip-rarity {
+    background: color-mix(in oklab, var(--rarity) 5%, transparent);
   }
 
   .chip-missing {
@@ -1460,6 +1464,9 @@ html[data-theme='light'] {
   --color-rarity-4: #b07d0a;
   --color-rarity-5: #c62828;
   --color-rarity-6: #c41d3b;
+  /* Text only: green and gold are too light to read on white. Strips and borders keep the colours above. */
+  --color-rarity-1-text: #1f6429;
+  --color-rarity-4-text: #765200;
 
   --shadow-panel: 0 18px 44px rgb(49 49 51 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.6);
   --shadow-card: 0 8px 22px rgb(49 49 51 / 0.1);
