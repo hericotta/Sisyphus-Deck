@@ -453,6 +453,8 @@ const en: typeof vi = {
   "characters.resonance": "Reconstruction",
   "characters.resonanceDesc": "Each Reconstruction tier upgrades the Ultimate.",
   "characters.skillLevel": "Skill Level",
+  "characters.cooldown": "Cooldown: {n}s",
+  "characters.energy": "Energy: {n}",
   "characters.levelPicker": "Choose level",
   "characters.profile": "Character profile",
   "characters.tidemarkSection": "Linked Tidemarks",

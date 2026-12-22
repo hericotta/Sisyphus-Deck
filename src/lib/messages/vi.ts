@@ -452,6 +452,8 @@ const vi = {
   "characters.resonance": "Tái Cấu Trúc",
   "characters.resonanceDesc": "Mỗi bậc Tái Cấu Trúc nâng cấp Tuyệt Kỹ.",
   "characters.skillLevel": "Cấp Kỹ Năng",
+  "characters.cooldown": "Hồi chiêu: {n} giây",
+  "characters.energy": "Năng Lượng: {n}",
   "characters.levelPicker": "Chọn cấp",
   "characters.profile": "Hồ sơ nhân vật",
   "characters.tidemarkSection": "Vết Triều liên kết",
