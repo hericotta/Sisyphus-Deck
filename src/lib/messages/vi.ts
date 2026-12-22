@@ -394,7 +394,6 @@ const vi = {
   "story.characterStories": "Truyện nhân vật",
   "story.unused": "Kịch bản không dùng",
   "story.unusedNote": "Có trong dữ liệu game nhưng không màn chơi nào mở. Vài đoạn trùng câu với cốt truyện hiện tại, nên nhiều khả năng đây là bản cũ.",
-  "story.unopenedNote": "Kịch bản này lấy từ kho lưu trữ 612346.xyz. Dữ liệu bản beta chưa có chỗ nào mở nó, nên nội dung còn có thể thay đổi.",
   "story.more": "Hội thoại và lồng tiếng",
   "story.part.before": "Trước trận",
   "story.part.after": "Sau trận",
