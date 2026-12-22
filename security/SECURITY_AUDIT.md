@@ -86,12 +86,14 @@ session - it should be rotated.
 
 | Control | Evidence |
 | --- | --- |
-| Security headers | `nosniff`, `DENY`, referrer-policy, permissions-policy, CSP, HSTS set in `hooks.server.ts`; QA API-004 checks them live |
+| Security headers | `nosniff`, `DENY`, referrer-policy, permissions-policy, HSTS set in `hooks.server.ts`; QA API-004 checks them live |
+| Script policy (2026-12-22) | CSP of pages in `vite.config.ts`: scripts only from the site, inline ones by hash; the smoke test compares it with the built pages, the QA crawl fails on anything it blocks |
+| Page data (2026-12-22) | Pages no longer carry the list of source files and their hashes; checked by the smoke test |
 | No raw HTML sinks | Only `JsonLd.svelte`, which renders our own data with `<` escaped as `\u003c`; no `innerHTML`, `eval`, `document.write` - enforced by test |
 | Removed admin/raw surface | `/admin*`, `/database*`, `/api/raw/*`, `/api/search` return 404 (QA API-001/007) |
 | Locale cookie | `sameSite=lax`, `secure` on HTTPS, path `/`, one-year expiry |
 | R2 credentials | Never in browser code; bucket is public by design for game art; no upload endpoint |
-| Actions permissions | `contents: read` in `ci.yml`, `qa.yml`, `security.yml`; no `pull_request_target`/`workflow_run`; actions pinned by commit SHA (except `actions/upload-artifact@v4`) |
+| Actions permissions | `contents: read` in `ci.yml`, `qa.yml`, `security.yml`; no `pull_request_target`/`workflow_run`; actions pinned by commit SHA |
 | Client source maps | 0 in `build/client` |
 
 ## 5. Not tested / blocked

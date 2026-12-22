@@ -200,8 +200,8 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
 
 - Public read-only app: no auth, no sessions, no mutation endpoints. The only cookie is the
   non-HttpOnly `locale`.
-- Security headers from `hooks.server.ts` (see §3). No full CSP (`default-src` etc.), no rate
-  limiting. HSTS header is sent regardless of scheme.
+- Security headers from `hooks.server.ts`, the CSP of pages from `vite.config.ts` (see §3). No
+  rate limiting. HSTS header is sent regardless of scheme.
 - `/api/locale/[locale]` sanitizes the redirect target (must start with `/`, rejects `//`,
   `/\`, `/api/locale*`).
 - `.github/workflows`: actions pinned by SHA, `contents: read`, Crowdin tokens only via

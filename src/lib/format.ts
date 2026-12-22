@@ -56,6 +56,22 @@ export function localeTag(locale: Locale): string {
   }
 }
 
+const numberFormats = new Map<string, Intl.NumberFormat>();
+
+/**
+ * Number format of a language. Building one takes about 60 times as long as using it, and a
+ * page shows hundreds of numbers, so each is built once.
+ */
+export function numberFormat(locale: Locale, minDigits = 0, maxDigits = 3): Intl.NumberFormat {
+  const key = `${locale}/${minDigits}/${maxDigits}`;
+  let format = numberFormats.get(key);
+  if (!format) {
+    format = new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: minDigits, maximumFractionDigits: maxDigits });
+    numberFormats.set(key, format);
+  }
+  return format;
+}
+
 export function formatNumber(
   value: number | string | null | undefined,
   locale: Locale = 'en'
@@ -63,7 +79,7 @@ export function formatNumber(
   if (value === null || value === undefined || value === '') return '—';
   const numeric = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(numeric)) return String(value);
-  return new Intl.NumberFormat(localeTag(locale)).format(numeric);
+  return numberFormat(locale).format(numeric);
 }
 
 /** How many of an item: "×5", or "×17–59" where the amount varies. */

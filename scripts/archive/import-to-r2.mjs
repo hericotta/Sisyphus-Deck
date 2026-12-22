@@ -53,7 +53,7 @@ const CONFIRM = option('--confirm', '');
 const ACCOUNT_ID = process.env.R2_ACCOUNT_ID || '3478f2ed71c91d9101439bc17afe0315';
 const BUCKET = process.env.R2_BUCKET || 'zeroera-assets';
 const API = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/r2/buckets/${BUCKET}/objects`;
-const USER_AGENT = 'Sisyphus-ZeroERA-Database/0.1 (archive import; +https://github.com/hericotta/Sisyphus-Deck)';
+const USER_AGENT = 'archive-import/1.0';
 // The archive's own branding/donation art is not game material: never import it.
 const EXCLUDED = new Set(['misc/reward-qr.png', 'brand/logo.webp']);
 const TYPES = {

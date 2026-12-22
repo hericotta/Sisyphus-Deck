@@ -38,7 +38,7 @@
 
 <header class="mb-5">
   <div class="page-head zr-enter">
-    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" decoding="async" />{/if}
+    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
     <div class="page-head-copy">
       {#if domain || micro}
         <p class="tape-label mb-2 max-w-full">

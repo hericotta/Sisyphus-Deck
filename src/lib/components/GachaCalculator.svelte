@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatNumber } from '#lib/format';
+  import { display, formatNumber, numberFormat } from '#lib/format';
   import { chanceWithin, pullsFor } from '#lib/gacha-calc';
 
   let { banners, odds, locale }: { banners: any[]; odds: any[]; locale: Locale } = $props();
@@ -36,7 +36,7 @@
   let plan = $derived(current ? pullsFor(input, MARKS) : null);
 
   const pct = (value: number) =>
-    `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US', { maximumFractionDigits: value > 0.999 && value < 1 ? 2 : 1 }).format(value * 100)}%`;
+    `${numberFormat(locale, 0, value > 0.999 && value < 1 ? 2 : 1).format(value * 100)}%`;
   let keyName = $derived(display(current?.banner.costItem?.name, locale).text ?? '');
   let perPull = $derived(current?.banner.costItem?.num ?? 1);
 </script>

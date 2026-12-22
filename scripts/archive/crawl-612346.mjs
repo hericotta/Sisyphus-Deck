@@ -36,7 +36,7 @@ import {
 } from './lib.mjs';
 
 const BASE = 'https://612346.xyz';
-const USER_AGENT = 'Sisyphus-ZeroERA-Database/0.1 (read-only archive inventory; +https://github.com/hericotta/Sisyphus-Deck)';
+const USER_AGENT = 'archive-inventory/1.0 (read-only)';
 const args = process.argv.slice(2);
 const has = (flag) => args.includes(flag);
 const option = (flag, fallback) => {

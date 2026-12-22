@@ -15,6 +15,7 @@ const CATEGORY_BY_TYPE = {
   'offscreen-elements': 'layout',
   'broken-image': 'assets',
   'blocked-by-policy': 'assets',
+  'unseen-image': 'assets',
   'unnamed-control': 'accessibility',
   'missing-alt': 'accessibility',
   'duplicate-id': 'accessibility',
@@ -127,6 +128,8 @@ function candidateFilesFor(type) {
       return ['src/routes/+layout.svelte', 'src/lib/components', 'src/routes'];
     case 'blocked-by-policy':
       return ['vite.config.ts', 'src/routes', 'src/lib/components'];
+    case 'unseen-image':
+      return ['src/lib/components', 'src/routes'];
     case 'broken-image':
       return ['src/lib/assets.ts', 'src/lib/components/RosterCard.svelte', 'data/assets/splash-registry.json'];
     case 'bad-response':
@@ -167,6 +170,9 @@ function reproductionStepsFor(finding, baseUrl) {
       break;
     case 'broken-image':
       steps.push(`Inspect the image source ${finding.detail} and its network response.`);
+      break;
+    case 'unseen-image':
+      steps.push(`Give ${finding.selector || 'the reported image'} loading="lazy", or leave it out where it is hidden.`);
       break;
     case 'bad-response':
     case 'request-failure':

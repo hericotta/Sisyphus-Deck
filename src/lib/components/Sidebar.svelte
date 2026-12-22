@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { MediaQuery } from 'svelte/reactivity';
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import { formatTimestamp } from '#lib/format';
@@ -21,7 +22,11 @@
     onclose?: () => void;
   } = $props();
 
-  const updatedLabel = $derived(formatTimestamp(dataUpdatedAt, locale));
+  /** Below this width the sidebar is a drawer that stays out of sight until it is opened. */
+  const drawer = new MediaQuery('(max-width: 1023px)', false);
+
+  // The first date format of a page takes long to build on a phone: only when it is seen.
+  const updatedLabel = $derived(mobileOpen || !drawer.current ? formatTimestamp(dataUpdatedAt, locale) : null);
 
   let active = $derived(activeDomain(page.url.pathname));
   let primaryDomains = navDomains;
@@ -40,8 +45,6 @@
   let aside = $state<HTMLElement>();
   let returnFocus: HTMLElement | null = null;
 
-  const isMobileDrawer = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches;
-
   function focusableElements(): HTMLElement[] {
     if (!aside) return [];
     return [...aside.querySelectorAll<HTMLElement>(
@@ -50,7 +53,7 @@
   }
 
   $effect(() => {
-    if (mobileOpen && isMobileDrawer()) {
+    if (mobileOpen && drawer.current) {
       returnFocus = document.activeElement as HTMLElement | null;
       (aside?.querySelector<HTMLElement>('[data-autofocus]') ?? focusableElements()[0])?.focus();
     } else if (!mobileOpen && returnFocus) {
@@ -60,7 +63,7 @@
   });
 
   function trapFocus(event: KeyboardEvent) {
-    if (!mobileOpen || !isMobileDrawer() || event.key !== 'Tab') return;
+    if (!mobileOpen || !drawer.current || event.key !== 'Tab') return;
     const focusable = focusableElements();
     if (!focusable.length) return;
     const first = focusable[0];

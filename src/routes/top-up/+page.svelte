@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, numberFormat } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
 
@@ -8,8 +8,7 @@
   let locale: Locale = $derived(data.locale);
   let tu = $derived(data.topUp ?? {});
   const text = (value: any) => display(value, locale).text;
-  const nf = (digits = 0) => new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-  const fmt = (value: number, digits = 0) => nf(digits).format(value);
+  const fmt = (value: number, digits = 0) => numberFormat(locale, digits, digits).format(value);
   let first = $state(true);
   let rate = $derived(tu.coreToCrystal ? tu.coreToCrystal.gain / tu.coreToCrystal.cost : 1);
   const received = (pack: any) => pack.base + (first ? pack.firstBonus : pack.bonus);
