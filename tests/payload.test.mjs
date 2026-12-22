@@ -27,7 +27,6 @@ test('no runtime placeholder of the game text is left for the reader', () => {
   const visible = [
     ...read('story.json').map(({ titleValue, textValue, lines }) => ({ titleValue, textValue, lines })),
     ...read('items.json').map(({ name, description }) => ({ name, description })),
-    ...read('source-items.json').map(({ names, description }) => ({ names, description })),
     ...read('systems.json').phone.items,
     ...read('search-index.json')
   ];

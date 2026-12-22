@@ -13,7 +13,6 @@ const tidemarks = read('tidemarks.json');
 const skills = read('skills.json');
 const equipment = read('equipment.json');
 const items = read('items.json');
-const sourceItems = read('source-items.json');
 const enemies = read('enemies.json');
 const buffs = read('buffs.json');
 const drops = read('drops.json');
@@ -35,8 +34,8 @@ test('module counts match metadata', () => {
   assert.equal(tidemarks.length, 20);
   assert.equal(skills.length, 278);
   assert.equal(equipment.length, 54);
-  assert.equal(items.length, 382);
-  assert.equal(sourceItems.length, 296);
+  assert.equal(items.length, 357);
+  assert.equal(items.filter((item) => item.inGame).length, 162);
   assert.equal(enemies.length, 59);
   assert.equal(buffs.length, 8);
   assert.equal(drops.length, 168);
@@ -78,8 +77,7 @@ test('splash assets are public R2 URLs from the registry, with placeholder fallb
 });
 
 test('entity identities are unique', () => {
-  assert.equal(new Set(items.map((row) => `${row.id}|${row.type}`)).size, items.length);
-  assert.equal(new Set(sourceItems.map((row) => `${row.sourceTable}|${row.sourceId}`)).size, sourceItems.length);
+  assert.equal(new Set(items.map((row) => row.slug)).size, items.length);
   assert.equal(new Set(recipes.map((row) => `${row.kind}|${row.id}`)).size, recipes.length);
   assert.equal(new Set(story.map((row) => `${row.kind}|${row.id}`)).size, story.length);
   assert.equal(new Set(search.map((row) => row.key)).size, search.length);
@@ -91,7 +89,6 @@ test('records preserve provenance', () => {
     ['skills', skills],
     ['equipment', equipment],
     ['items', items],
-    ['sourceItems', sourceItems],
     ['enemies', enemies],
     ['buffs', buffs],
     ['drops', drops],

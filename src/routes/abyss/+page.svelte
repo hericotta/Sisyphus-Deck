@@ -43,7 +43,7 @@
           <span class="text-xs text-foam-500">
             {route.kind === 'seasonal' ? tf(locale, 'abyss.seasonCount', { n: route.seasonCount }) : tf(locale, 'abyss.stageCount', { n: route.stageCount })}
           </span>
-          <a href={route.path} class="btn-ghost inline-flex items-center gap-1 text-xs">{t(locale, 'abyss.openRoute')}<Icon name="arrow-right" size={13} /></a>
+          <a href={route.path} class="btn btn-ghost h-8 text-xs">{t(locale, 'abyss.openRoute')}<Icon name="arrow-right" size={13} /></a>
         </div>
       </div>
     </article>

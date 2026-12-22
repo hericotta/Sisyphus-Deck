@@ -52,7 +52,7 @@ test('every Chinese label shown on drop, recipe, item and stage pages has vi and
     check(recipe.name, `recipe ${recipe.id}`);
     if (recipe.kind === 'compose') check(recipe.description, `compose ${recipe.id}`);
   }
-  for (const item of read('source-items.json')) check(item.names, `source item ${item.key}`);
+  for (const item of read('items.json')) check(item.name, `item ${item.key}`);
   for (const stage of read('stages.json')) {
     check(stage.stageIndexLabel, `stage ${stage.id}`);
     check(stage.commentLabel, `stage ${stage.id}`);

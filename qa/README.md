@@ -17,7 +17,7 @@ Evidence-based, mostly read-only QA harness for the Sisyphus-Deck / Scarlet Tide
 - **Functional suites**:
   - `navigation` — shell, sidebar, skip link, 404, breadcrumbs, collapse persistence, `/` shortcut, section bars.
   - `search` — known result, type filter, empty state, pagination, form/reset.
-  - `modules` — characters, equipment, items, source items, enemies, story, drops, recipes, tidemarks, Abyss support buffs.
+  - `modules` — characters, equipment, items, enemies, story, drops, recipes, tidemarks, Abyss support buffs.
   - `details` — detail controls, relationships, raw fields, invalid IDs, range controls.
   - `responsive` — mobile navigation and overflow.
   - `i18n` — default English, language switch/persistence, `zh-Hans`, invalid locale, safe redirect.

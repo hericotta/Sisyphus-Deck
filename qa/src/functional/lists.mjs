@@ -204,68 +204,58 @@ export const listTests = [
   },
   {
     id: 'ITEM-001',
-    name: 'Item database and source tab load records and the source table filter works',
+    name: 'The item list shows the items of the game by group and the names it does not use yet',
     suite: 'modules',
     tags: ['regression', 'smoke'],
     severity: 'P1',
-    preconditions: 'Items and source items data are built.',
+    preconditions: 'Item data is built.',
     steps: [
-      'Open /items and assert the item database cards.',
-      'Switch to the source tab and assert source cards.',
-      'Pick the first source table and assert filtered source records.'
+      'Open /items and count the item cards.',
+      'Switch to the tab of unused names.',
+      'Assert its cards and that both tabs show different items.'
     ],
-    expected: 'Both item tabs render records, and the source table filter returns non-empty matching records.',
+    expected: 'Both tabs render items and share none.',
     async run(ctx) {
+      const paths = () => cards(ctx.page, '/items/').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       await ctx.goto('/items');
-      const itemCount = await cards(ctx.page, '/items/').count();
-      assertAtLeast(itemCount, 30, `Item database first page rendered only ${itemCount} cards`);
-      const sourceTab = ctx.page.locator('main a[href="/items?tab=source"]').first();
-      await sourceTab.click();
-      await ctx.page.waitForURL((url) => url.pathname === '/items' && url.searchParams.get('tab') === 'source', {
-        timeout: 15000
-      });
+      const inGame = await paths();
+      assertAtLeast(inGame.length, 100, `Item list rendered only ${inGame.length} cards`);
+      await ctx.page.locator('main a[href="/items?tab=names"]').first().click();
+      await ctx.page.waitForURL((url) => url.pathname === '/items' && url.searchParams.get('tab') === 'names', { timeout: 15000 });
       await ctx.page.waitForSelector('#main-content');
-      const sourceCount = await cards(ctx.page, '/source-items/').count();
-      assertAtLeast(sourceCount, 30, `Source tab rendered only ${sourceCount} cards`);
-      const { value: table } = await pickFilter(ctx.page, 'table');
-      assertEqual(new URL(ctx.page.url()).searchParams.get('tab'), 'source', 'Source tab was lost after filtering');
-      const filtered = await cards(ctx.page, '/source-items/').count();
-      assertAtLeast(filtered, 1, `Source table ${table} returned no cards`);
-      ctx.setActual(`Item tab=${itemCount} cards; source tab=${sourceCount}; table ${table} returned ${filtered}.`);
+      await ctx.page.waitForFunction((first) => !document.querySelector(`main a.link-tile[href="${first}"]`), inGame[0], { timeout: 15000 });
+      const names = await paths();
+      assertAtLeast(names.length, 100, `Names tab rendered only ${names.length} cards`);
+      assertEqual(names.filter((path) => inGame.includes(path)).length, 0, 'An item is listed in both tabs');
+      ctx.setActual(`${inGame.length} items of the game, ${names.length} names only.`);
     }
   },
   {
     id: 'ITEM-002',
-    name: 'Item type filter narrows the item database and detail links work',
+    name: 'The item group filter narrows the list and detail links work',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P2',
-    preconditions: 'Item data exposes type facets.',
-    steps: [
-      'Open /items.',
-      'Pick the first item type.',
-      'Assert matching card subtitles show the localized type label (never the raw token) and open the first item detail page.'
-    ],
-    expected: 'The type filter returns only items of that type, cards display the localized type label, and the item detail route loads.',
+    preconditions: 'Item data has more than one group.',
+    steps: ['Open /items.', 'Pick the first item group.', 'Assert only that group is left and open its first item.'],
+    expected: 'Only the chosen group is shown, under its name, and the item page loads.',
     async run(ctx) {
       await ctx.goto('/items');
-      const { value: type, label: typeLabel } = await pickFilter(ctx.page, 'type');
+      const total = await cards(ctx.page, '/items/').count();
+      const { value: group, label } = await pickFilter(ctx.page, 'category');
       const filtered = cards(ctx.page, '/items/');
       const count = await filtered.count();
-      assertAtLeast(count, 1, `Item type ${type} returned no cards`);
-      const texts = await filtered.evaluateAll((items) => items.map((item) => item.innerText));
-      const invalid = texts.filter((text) => !text.includes(typeLabel));
-      assertEqual(invalid.length, 0, `${invalid.length} item card(s) did not display localized type "${typeLabel}"`);
-      if (typeLabel !== type) {
-        const rawLeaks = texts.filter((text) => text.includes(type));
-        assertEqual(rawLeaks.length, 0, `${rawLeaks.length} item card(s) still display raw type token ${type}`);
-      }
+      assertAtLeast(count, 1, `Group ${group} returned no cards`);
+      assert(count < total, `Group ${group} did not narrow the list (${count} of ${total})`);
+      const headings = await ctx.page.locator('main section h2').allInnerTexts();
+      assertEqual(headings.length, 1, `Groups shown after picking ${group}: ${headings.join(', ')}`);
+      assert(headings[0].includes(label), `The group heading "${headings[0]}" does not name "${label}"`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
       await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Item detail H1 is empty');
-      ctx.setActual(`Type ${type} returned ${count} cards; ${href} opened with H1 "${heading}".`);
+      ctx.setActual(`Group ${group} returned ${count} of ${total} cards; ${href} opened with H1 "${heading}".`);
     }
   },
   {

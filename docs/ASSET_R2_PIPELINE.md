@@ -75,7 +75,7 @@ Snapshot after the 612346.xyz import (2026-12-17T22:35Z, read-only listing):
 
 Placeholder coverage (2026-12-18): characters and Tidemarks have 100% image
 coverage, so their SVG placeholders are no longer reached. The remaining
-placeholders are 112/278 skills and 351/382 item-DB entries: no R2 object exists
+placeholders are 112/278 skills and 66 of the 162 items of the game: no R2 object exists
 for those icon names (verified against `media-registry.json` and
 `skill-icon-registry.json`), so they cannot be filled from the current bucket.
 

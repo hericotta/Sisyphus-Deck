@@ -145,39 +145,43 @@ export const detailTests = [
   },
   {
     id: 'DET-003',
-    name: 'Item detail links its source records without raw JSON or identity metadata',
+    name: 'Item detail lists the sources and uses of the dataset without raw JSON or identity metadata',
     suite: 'details',
     tags: ['regression'],
     severity: 'P2',
-    preconditions: 'The item dataset has an item with related source records and one without.',
+    preconditions: 'The item dataset has an item with sources and uses and a name the game does not use yet.',
     steps: [
-      'Open the first item with related records and assert H1 and the public presentation.',
-      'Assert the Related section links exactly the records of the dataset, with no raw JSON.',
-      'Open the first item without related records and assert no empty Related section is shown.'
+      'Open the first item with sources and uses and assert H1 and the public presentation.',
+      'Assert that every source and use group is shown and its links are those of the dataset.',
+      'Open an unused name and assert that neither section is shown.'
     ],
-    expected: 'Item detail clearly shows its identity and its related records when it has some, without technical metadata.',
+    expected: 'Item detail shows its identity, where it comes from and what it is for, without technical metadata.',
     async run(ctx) {
       const items = loadData('items') ?? [];
-      const matches = (item) => [...(item.sourceMatches ?? []), ...(item.candidateMatches ?? [])].map((match) => match.path);
-      const linked = items.find((item) => matches(item).length > 0);
-      const plain = items.find((item) => matches(item).length === 0);
-      assert(linked && plain, 'The dataset lacks an item with or one without related records');
-      const related = ctx.page.locator('main section').filter({ has: ctx.page.getByRole('heading', { name: 'Related', exact: true }) });
+      const linked = items.find((item) => item.sources.length && item.uses.length);
+      const unused = items.find((item) => !item.inGame);
+      assert(linked && unused, 'The dataset lacks an item with sources and uses or an unused name');
 
       await ctx.goto(linked.path);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Item detail H1 is empty');
       await assertNoTechnicalExposure(ctx.page, 'Item detail');
-      assertEqual(await related.count(), 1, `${heading} has no Related section`);
-      const links = await related.locator('a[href]').evaluateAll((entries) => entries.map((entry) => entry.getAttribute('href')));
-      assertEqual(links.join(', '), matches(linked).join(', '), `${heading} links other records than the dataset`);
+      let links = 0;
+      for (const side of ['sources', 'uses']) {
+        assertEqual(await ctx.page.locator(`main #${side} h3`).count(), linked[side].length, `${heading} shows another number of ${side} groups`);
+        const shown = await ctx.page.locator(`main #${side} a.link-tile`).evaluateAll((entries) => entries.map((entry) => entry.getAttribute('href')));
+        const known = new Set(linked[side].flatMap((group) => group.entries.map((entry) => entry.path)));
+        assertEqual(shown.filter((href) => !known.has(href)).join(', '), '', `${heading} links pages that are no ${side} in the dataset`);
+        assertAtLeast(shown.length, 1, `${heading} links none of its ${side}`);
+        links += shown.length;
+      }
 
-      await ctx.goto(plain.path);
+      await ctx.goto(unused.path);
       const plainHeading = await mainHeading(ctx.page);
       assert(plainHeading.length > 0, 'Item detail H1 is empty');
       await assertNoTechnicalExposure(ctx.page, 'Item detail');
-      assertEqual(await related.count(), 0, `${plainHeading} shows an empty Related section`);
-      ctx.setActual(`Item ${heading} links ${links.length} related record(s); ${plainHeading} has none and shows no empty section; no technical metadata exposed.`);
+      assertEqual(await ctx.page.locator('main :is(#sources, #uses)').count(), 0, `${plainHeading} shows sources or uses though the game does not use it`);
+      ctx.setActual(`Item ${heading} links ${links} sources and uses; ${plainHeading} is unused and shows neither; no technical metadata exposed.`);
     }
   },
   {
@@ -361,35 +365,20 @@ export const detailTests = [
   },
   {
     id: 'DET-008',
-    name: 'Source item detail renders linked item records without source metadata',
+    name: 'Addresses of the older item lists lead to the item page',
     suite: 'details',
     tags: ['regression'],
     severity: 'P2',
-    preconditions: 'A source item detail fixture exists.',
-    steps: [
-      'Open the first source item detail page.',
-      'Assert H1 and the public presentation with no source table/ID or raw JSON.',
-      'Open a linked item record when one is present.'
-    ],
-    expected: 'Source item detail links to matching item records without exposing technical source metadata.',
+    preconditions: 'Item data is built.',
+    steps: ['Open an address of each older item list.', 'Assert the address of the item page and its H1.'],
+    expected: 'Old addresses redirect to the page that shows the item now.',
     async run(ctx) {
-      const sourceItem = ctx.fixtures.sourceItem;
-      assert(sourceItem, 'No source item fixture available');
-      await ctx.goto(sourceItem.path);
-      const heading = await mainHeading(ctx.page);
-      assert(heading.length > 0, 'Source item detail H1 is empty');
-      await assertNoTechnicalExposure(ctx.page, 'Source item detail');
-      const linked = ctx.page.locator('main a[href^="/items/"]').first();
-      if (await linked.count()) {
-        const href = await linked.getAttribute('href');
-        await linked.click();
-        await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
-        const itemHeading = await mainHeading(ctx.page);
-        assert(itemHeading.length > 0, 'Linked item detail H1 is empty');
-        ctx.setActual(`Source ${heading} rendered; linked item opened with H1 "${itemHeading}".`);
-      } else {
-        ctx.setActual(`Source ${heading} rendered without technical metadata; no linked item record was present.`);
+      for (const [from, to] of [['/source-items/goods-100001', '/items/100001'], ['/items/itemdb-200001-material', '/items/200001']]) {
+        await ctx.goto(from);
+        assertEqual(new URL(ctx.page.url()).pathname, to, `${from} led somewhere else`);
+        assert((await mainHeading(ctx.page)).length > 0, `${to} has an empty H1`);
       }
+      ctx.setActual('Both old addresses opened the item page.');
     }
   },
   {
@@ -413,8 +402,7 @@ export const detailTests = [
         ['enemy', ctx.fixtures.enemy],
         ['story', ctx.fixtures.story],
         ['tidemark', ctx.fixtures.tidemark],
-        ['stage', ctx.fixtures.stage],
-        ['source item', ctx.fixtures.sourceItem]
+        ['stage', ctx.fixtures.stage]
       ];
       const checked = [];
       for (const [label, entity] of entities) {

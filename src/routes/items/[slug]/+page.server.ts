@@ -1,11 +1,12 @@
 import type { PageServerLoad } from './$types';
-import { error } from '@sveltejs/kit';
-import { getItem } from '#lib/server/data';
+import { error, redirect } from '@sveltejs/kit';
+import { getItem, getRedirect } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
-export const load: PageServerLoad = localizedLoad(({ params }) => {
-  const full = getItem(params.slug);
-  if (!full) throw error(404, 'Item not found');
-  const { raw, provenance, ...item } = full as any;
-  return { item };
+export const load: PageServerLoad = localizedLoad(({ params, url }) => {
+  const item = getItem(params.slug);
+  if (item) return { item };
+  const moved = getRedirect(url.pathname);
+  if (moved) throw redirect(301, moved);
+  throw error(404, 'Item not found');
 });

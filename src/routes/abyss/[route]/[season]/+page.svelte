@@ -32,10 +32,10 @@
 {#if data.older || data.newer}
   <nav class="mt-5 flex flex-wrap justify-between gap-2" aria-label={t(locale, 'abyss.seasons')}>
     {#if data.older}
-      <a href={data.older.path} class="btn-ghost inline-flex items-center gap-1 text-xs"><Icon name="arrow-left" size={13} />{t(locale, 'abyss.prevSeason')} · {tf(locale, 'abyss.season', { n: data.older.no })}</a>
+      <a href={data.older.path} class="btn btn-ghost h-8 text-xs"><Icon name="arrow-left" size={13} />{t(locale, 'abyss.prevSeason')} · {tf(locale, 'abyss.season', { n: data.older.no })}</a>
     {:else}<span></span>{/if}
     {#if data.newer}
-      <a href={data.newer.path} class="btn-ghost inline-flex items-center gap-1 text-xs">{t(locale, 'abyss.nextSeason')} · {tf(locale, 'abyss.season', { n: data.newer.no })}<Icon name="arrow-right" size={13} /></a>
+      <a href={data.newer.path} class="btn btn-ghost h-8 text-xs">{t(locale, 'abyss.nextSeason')} · {tf(locale, 'abyss.season', { n: data.newer.no })}<Icon name="arrow-right" size={13} /></a>
     {/if}
   </nav>
 {/if}

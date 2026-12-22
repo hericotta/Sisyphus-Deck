@@ -7,9 +7,7 @@ import {
   getEnemies,
   getEquipment,
   getItems,
-  getMeta,
   getRecipes,
-  getSourceItems,
   getStages,
   getStory,
   getTidemarks,
@@ -31,8 +29,8 @@ function collectPaths(): string[] {
     getTidemarks(),
     upcoming.tidemarks,
     getEquipment(),
-    getItems(),
-    getSourceItems(),
+    // Names the game does not use yet say too little for a search result.
+    getItems().filter((item) => item.inGame),
     getEnemies(),
     getStages(),
     getDrops(),
@@ -44,10 +42,9 @@ function collectPaths(): string[] {
 }
 
 export const GET: RequestHandler = () => {
-  // The data only changes with a new build.
-  const lastmod = String(getMeta().generatedAt).slice(0, 10);
+  // No <lastmod>: the build date would claim that every page changed with every build.
   const urls = collectPaths()
-    .map((path) => `  <url>\n    <loc>${ORIGIN}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+    .map((path) => `  <url><loc>${ORIGIN}${path}</loc></url>`)
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   return new Response(xml, {

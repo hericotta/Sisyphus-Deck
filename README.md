@@ -70,10 +70,8 @@ Production runs on Vercel (free Hobby plan, auto-deploy from `main`). Other depl
 | `/characters`, `/characters/[id]` | Characters, stars, levels, skills, resonance, subcards, voices |
 | `/tidemarks`, `/tidemarks/[id]` | Tidemark cards (SubCard system), levels, breakthroughs, tiered effects, story |
 | `/equipment`, `/equipment/[id]` | Equipment, suits, main attribute references |
-| `/items`, `/items/[slug]` | Item catalog and source-item table browser |
-| `/source-items/[slug]` | Individual source-table item record |
+| `/items`, `/items/[slug]` | Items by group with where each comes from and what it is for; a second tab lists the names the game does not use yet |
 | `/enemies`, `/enemies/[id]` | Monsters, levels, skills, stage and drop references |
-| `/buffs`, `/buffs/[id]` | Buffs and effects |
 | `/drops`, `/drops/[id]` | Drop packs, pools, rewards, stages |
 | `/recipes`, `/recipes/[slug]` | Recipe and ItemCompose records |
 | `/stages/[id]` | Stage detail, preview monsters, drops |
@@ -124,59 +122,54 @@ Normalized files:
 | `tidemarks.json` | 20 Tidemark cards (SubCard system) with levels, breakthroughs, talents, tiered effects, story, and linked characters |
 | `skills.json` | 278 skills |
 | `equipment.json` | 54 equipment records |
-| `items.json` | 382 item-catalog records |
-| `source-items.json` | 296 source-table item records |
+| `items.json` | 357 items: 162 of the game with sources and uses, 195 names it does not use yet |
+| `redirects.json` | Old item addresses and where they lead now |
 | `enemies.json` | 59 monsters |
 | `buffs.json` | 8 buffs |
 | `drops.json` | 168 drop packs |
 | `recipes.json` | 42 recipes + 30 ItemCompose records |
 | `stages.json` | 108 stages |
 | `story.json` | 1,215 story/lore records |
-| `search-index.json` | 2,525 search documents |
+| `search-index.json` | 2,026 search documents |
 | `localization.json` | resolved VI map, translation-source map, stats |
 
 Latest verified counts:
 
 - 156 tables / 14,286 source records
 - 22 characters, 20 Tidemarks, 278 skills, 54 equipment
-- 382 item catalog records, 296 source item records
+- 357 items, 162 of them used by the game
 - 59 enemies, 8 buffs, 168 drops
 - 72 recipes, 108 stages, 1,215 story records
-- 2,525 search documents
+- 2,026 search documents
 
 ## Localization policy
 
-The translation pipeline is deterministic and does not invent machine translations.
+The translation pipeline is deterministic and does not invent machine translations (`docs/TRANSLATION_POLICY.md`).
 
-1. **Crowdin XLIFF is the primary source.** Only non-empty, non-conflicting targets whose state is `translated` or `final` and whose source text matches the Chinese TextMap are imported directly.
-2. **Secondary sources are used only where Crowdin is missing.** The hash-verified files `game_items_vi.json` and `game_items.json` provide item names, descriptions, and exact source-text matches. Vietnamese is used for VI; the existing English fields are marked as secondary.
-3. **Existing translations are reused by exact source text.** If a key has no direct translation but its Chinese text has exactly one translation under another key, that translation is reused and labelled `reuse-crowdin`.
-4. **Original Chinese is kept when context is insufficient.** Records without a safe translation show the Chinese text with a `ZH` fallback badge. No translation is fabricated.
-5. **Conflicts are not guessed.** Four conflicting TextMap keys are excluded from direct VI import:
-   `DesIgna_Attack_1`, `DesServal_Ultimate_1`, `NameIgna_Attack_1`, `NameServal_Ultimate_1`.
+1. **The text maps in `data/crowdin/vi-VN` and `data/crowdin/en-US` are the primary source,** matched by key.
+2. **Existing translations are reused by exact source text.** If a key has no translation but its Chinese text has exactly one under another key, that one is reused and labelled `reuse-crowdin`.
+3. **An older Vietnamese text map fills what is still missing** (`legacy-dist-v30`).
+4. **Original Chinese is kept when nothing safe exists.** Such text shows a `ZH` badge. No translation is fabricated.
 
 Latest coverage:
 
 - 10,269 of 10,396 TextMap keys have a Vietnamese value
 - 10,221 direct Crowdin keys, 47 legacy-dist-v30 keys, 1 exact-text reuse key
-- 382 item names and 356 item descriptions have secondary VI translations
-- 4 VI name occurrences corrected (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) without modifying source files
+- every item name comes from the text maps, in all three languages
 - 55 story records (88 fields) carry TextMap keys the shipped game source never contained (`VoiceName.*`, `VoiceDes.*`, `HobbyStoryDes.*`, `AvgSummary.4001ps+`). No translation can exist without game-side source; the site shows neutral `voice #id`-style labels instead of raw keys, and `data:validate` lists the exact keys. No story record with real Chinese text lacks Vietnamese.
 
 Translation provenance is exposed in fallback badges, detail-page provenance panels, and `localization.json`.
 
 ## Known limitations
 
-- No official English game localization exists. English is limited to `Hero.NameEng` plus clearly-labelled secondary item fields.
-- No complete canonical Vietnamese master exists. Crowdin alone covers a small fraction of TextMap keys.
+- No official English or Vietnamese localization of the game exists yet; both are this project's own translation.
 - All art is served from the public Cloudflare R2 bucket `zeroera-assets`; the repository ships none. `npm run assets:r2-index` lists the bucket and writes `data/assets/splash-registry.json` and `skill-icon-registry.json` with public R2 URLs. Slots with no readable file on R2 fall back to a placeholder. Character and Tidemark pages show the still image by default, with a toggle to the animated one when both exist.
 - R2 files that match no playable hero or naming rule (Chonglan, LuWuyuan, Preview_Cangqi/Trophy/Tyr, a test JPEG) and unreadable uploads are listed under `unmapped` in the splash registry and are not shown.
 - No verified skill/equipment/item/enemy/UI/story/video asset manifest exists because those source assets were not supplied.
 - Five source tables are empty: `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`.
 - Nine `Stage.MonsterPreview` references do not resolve to `Monster` records and are marked unresolved.
-- Item IDs are not globally unique; item identity is `(id, type)`, and source-item identity is `(table, id)`.
+- IDs are not unique across the game's tables: a reward or cost is identified by its type and ID together.
 - No formal JSON Schemas exist for all 156 tables; the validator checks the normalized read model and inventory, not every source field.
-- A local Git repository has an `origin` remote configured, but nothing has been pushed.
 
 ## Verification
 

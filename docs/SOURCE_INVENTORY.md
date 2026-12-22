@@ -91,9 +91,9 @@ The two download paths resolve to the same storage.
 - **Keys with no usable target:** 9,224.
 - **Implemented direct import after safety checks:** 1,164 keys (conflicting and source-mismatched duplicate keys are excluded).
 
-**This file is not a complete Vietnamese master.** It is the primary translation source, but it is imported as a layered candidate source rather than a full replacement for Chinese. See `docs/TRANSLATION_POLICY.md` for the implemented Crowdin → secondary → exact-reuse → Chinese fallback policy.
+**This file is not a complete Vietnamese master.** It is the primary translation source, but it is imported as a layered candidate source rather than a full replacement for Chinese. See `docs/TRANSLATION_POLICY.md` for the implemented policy.
 
-Secondary item translations are copied to `data/secondary/` and verified separately. They are used only where Crowdin is missing.
+The secondary item translations in `data/secondary/` are still verified, but the build stopped reading the two `game_items*.json` files on 2026-12-22: the text maps cover every item name, and 195 of the older names differed from them.
 
 ### 3.5 `ZEROERA_CLOUDFLARE_PAGES_DIST_v30.zip`
 

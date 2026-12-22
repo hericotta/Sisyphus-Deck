@@ -8,7 +8,7 @@ Provide repeatable, evidence-based QA for the Sisyphus-Deck / Scarlet Tide Svelt
 
 ### In scope
 
-- Every page of the site's own navigation (`src/lib/domain.ts`), and the detail pages of characters, equipment, items, source items, enemies, stories, Tidemarks, stages, drops and recipes.
+- Every page of the site's own navigation (`src/lib/domain.ts`), and the detail pages of characters, equipment, items, enemies, stories, Tidemarks, stages, drops and recipes.
 - List filtering, sorting, pagination, empty states, tabs and stable links.
 - Detail pages: relationships, level controls, no raw JSON, invalid IDs.
 - Global navigation, sidebar, skip link, 404, breadcrumbs, keyboard shortcut, collapse persistence.
@@ -58,8 +58,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 | --- | ---: | --- | --- |
 | Characters | 22 | `/characters`, `/characters/[id]` | CHAR-001..005, DET-001, DET-009, DET-011 |
 | Equipment | 54 | `/equipment`, `/equipment/[id]` | EQUIP-001..003, DET-002 |
-| Items | 382 | `/items`, `/items/[slug]` | ITEM-001/002, DET-003 |
-| Source items | 296 | `/source-items/[slug]` | ITEM-001, DET-008 |
+| Items | 357 (162 used by the game) | `/items`, `/items/[slug]` | ITEM-001/002, DET-003, DET-008 |
 | Enemies | 59 | `/enemies`, `/enemies/[id]` | ENEMY-001, DET-004 |
 | Story | 1,215 | `/story`, `/story/[id]` | STORY-001, DET-005 |
 | Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006, DET-014 |
@@ -79,8 +78,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 ### Representative fixtures
 
 - Character: `/characters/3001` (Rydon).
-- Item: `/items/itemdb-200001-material`.
-- Source item: `/source-items/goods-100001`.
+- Item: `/items/200001`; old address `/source-items/goods-100001`.
 - Enemy: `/enemies/1001`.
 - Story: `/story/avg-1`.
 - Tidemark: `/tidemarks/300101`.

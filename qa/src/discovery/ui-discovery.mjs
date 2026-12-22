@@ -42,7 +42,7 @@ export const NAV_PATHS = [...new Set(domains.flatMap((domain) => [domain.href, .
 
 function isAllowedRoute(path) {
   const pathname = path.split('?')[0];
-  return [...NAV_PATHS, '/source-items'].some((prefix) =>
+  return NAV_PATHS.some((prefix) =>
     prefix === '/' ? pathname === '/' : pathname === prefix || pathname.startsWith(`${prefix}/`)
   );
 }
@@ -50,7 +50,7 @@ function isAllowedRoute(path) {
 export function discoverySeeds(fixtures) {
   const seeds = [
     ...NAV_PATHS.map((path) => [slugFor(path), path]),
-    ['items-source-tab', '/items?tab=source'],
+    ['items-names-tab', '/items?tab=names'],
     ['recipes-compose-tab', '/recipes?tab=compose'],
     ['search-query', '/search?q=a']
   ];
@@ -63,7 +63,6 @@ export function discoverySeeds(fixtures) {
     ['story-detail', fixtures.story?.path],
     ['tidemark-detail', fixtures.tidemark?.path],
     ['stage-detail', fixtures.stage?.path],
-    ['source-item-detail', fixtures.sourceItem?.path],
     ['drop-detail', fixtures.drop?.path],
     ['recipe-detail', fixtures.recipe?.path]
   ];

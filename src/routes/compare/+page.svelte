@@ -85,7 +85,7 @@
           <select id="cmp-level" name="level" class="rounded-md border border-hull-600/70 bg-hull-900/60 px-2 py-1 text-foam-100" onchange={(event) => (event.currentTarget.form as HTMLFormElement).requestSubmit()}>
             {#each levelOptions as value (value)}<option {value} selected={value === data.level}>Lv.{value}</option>{/each}
           </select>
-          <noscript><button type="submit" class="btn-ghost text-xs">OK</button></noscript>
+          <noscript><button type="submit" class="btn btn-ghost h-8 text-xs">OK</button></noscript>
         </form>
       {/if}
     </div>

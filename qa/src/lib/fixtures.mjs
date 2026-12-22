@@ -38,7 +38,6 @@ export function getFixtures() {
   const recipes = loadData('recipes') ?? [];
   const story = loadData('story') ?? [];
   const tidemarks = loadData('tidemarks') ?? [];
-  const sourceItems = loadData('source-items') ?? [];
   const stages = loadData('stages') ?? [];
   const tables = loadData('tables-index') ?? [];
   const meta = loadData('meta') ?? {};
@@ -62,7 +61,6 @@ export function getFixtures() {
       recipes: recipes.length,
       story: story.length,
       tidemarks: tidemarks.length,
-      sourceItems: sourceItems.length,
       stages: stages.length,
       tables: tables.length,
       searchIndex: searchIndex.length
@@ -77,7 +75,6 @@ export function getFixtures() {
     recipe: firstWithPath(recipes),
     story: storyEntry,
     tidemark: firstWithPath(tidemarks),
-    sourceItem: firstWithPath(sourceItems),
     stage: firstWithPath(stages),
     table,
     searchCharacter,
