@@ -1557,6 +1557,15 @@ html[data-theme='light'] ::selection {
   color: color-mix(in oklab, var(--color-zr-text-dark) 72%, var(--color-zr-bg-light));
 }
 
+/* Posts of different height, read down each column. */
+.post-feed {
+  columns: 20rem;
+  column-gap: 0.75rem;
+}
+.post-feed > * {
+  margin-bottom: 0.75rem;
+}
+
 .reward-chip {
   display: inline-flex;
   max-width: 100%;

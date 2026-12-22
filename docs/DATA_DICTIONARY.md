@@ -29,21 +29,21 @@ and `enSource` stay in every record.
 | File | Records | Notes |
 | --- | --- | --- |
 | `meta.json` | — | Build metadata, generatedAt, source hashes, counts |
-| `tables-index.json` | 156 | Index of every source table with row count and build disposition |
+| `tables-index.json` | 159 | Index of every source table with row count and build disposition |
 | `characters.json` | 22 | Heroes (incl. unreleased ones) |
 | `tidemarks.json` | 20 | SubCard Tidemark cards |
 | `upcoming.json` | 9 | 4 characters (`5009`, `5008`, `4008`, `4007`) + 5 Tidemarks (`501001`, `500901`, `500801`, `500701`, `300701`) |
-| `skills.json` | 278 | Hero skills |
+| `skills.json` | 279 | Hero skills |
 | `equipment.json` | 54 | Equipment |
-| `items.json` | 357 | 162 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 195 names of the text map no table uses yet. Built by `scripts/lib/items.mjs` |
-| `redirects.json` | 846 | Addresses of the two older item lists and of the former drop packs (`/drops/[id]`) → page that shows the thing now |
+| `items.json` | 360 | 165 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 195 names of the text map no table uses yet. Built by `scripts/lib/items.mjs` |
+| `redirects.json` | 1,497 | Addresses of the two older item lists and of the former drop packs (`/drops/[id]`) → page that shows the thing now |
 | `enemies.json` | 59 | 28 enemies and 31 event or stage versions of them (`copyOf`, `mode`, `versions`). `drops` is filled for the 13 enemies of field battles only: every other `MonsterLevel` row names pack 1, whose pools do not exist |
-| `buffs.json` | 8 | Abyss buffs |
+| `buffs.json` | 9 | Abyss buffs |
 | `recipes.json` | 72 | `group.key`: `cooking` 22, `crafting` 20 (`Recipe`), `synthesis` 15, `dismantle` 15 (`ItemCompose`) |
 | `stages.json` | 108 | Stages with `cost` (Vigor), `cree`, `playerExp` and `rewards: {first, repeat}` from their `Drop` packs (`scripts/lib/drops.mjs`); 9 have unresolved `MonsterPreview` references |
-| `story.json` | 742 | Story records across 9 kinds; the 4 chapters come from `StageChapter`. The 117 scripts (`avg`: 83 of `AvgConfig`; only in the archive and marked `script.unopened`: 7 character stories and 27 scripts of another version of the opening, whose place is `script.arc`, `"1-10"`) carry `script: {cast, bgmSrc, part, stage, affinity, arc?}` and `lines: [{type, who, textValue, sceneSrc?}]`, where `type` is `narration`, `speech` or `choice`, `who` an index into `cast`, and `sceneSrc` marks a new background. The 34 text message conversations (`hobby`) and 7 crew talks are one record each, with `cast` and the same `lines` (`scripts/lib/conversations.mjs`); a line with `aside` is an opening used at other hours or a line the player can cut in with |
+| `story.json` | 975 | Story records across 9 kinds; the 4 chapters come from `StageChapter`. The 117 scripts (`avg`: 90 of `AvgConfig` and 27 of another version of the opening, whose place is `script.arc`, `"1-10"`) carry `script: {cast, bgmSrc, part, stage, affinity, arc?}` and `lines: [{type, who, textValue, sceneSrc?}]`, where `type` is `narration`, `speech` or `choice`, `who` an index into `cast`, and `sceneSrc` marks a new background. The 34 text message conversations (`hobby`) and 7 crew talks are one record each, with `cast` and the same `lines` (`scripts/lib/conversations.mjs`); a line with `aside` is an opening used at other hours or a line the player can cut in with A `moment` carries `post: {reason, level, chapter, private, sceneSrc, item, comments}` |
 | `systems.json` | 19 keys | `achievements`, `tasks`, `gacha`, `abyss`, `life`, `sdeck`, `expedition`, `lemonKitchen`, `blockGame`, `resDungeons`, `resourceTotals`, `topUp`, `gachaOdds`, `shops`, `playerLevel`, `cabinLive`, `phone`, `customization`, `guides` |
-| `search-index.json` | 1,351 | Search documents `{key, type, path, name, snippet, iconSrc, text}` (`scripts/lib/search-index.mjs`); developer comments are left out |
+| `search-index.json` | 1,647 | Search documents `{key, type, path, name, snippet, iconSrc, text}` (`scripts/lib/search-index.mjs`); developer comments are left out |
 | `localization.json` | 10,269 `vi` / 10,377 `en` | Merged localization map with per-key provenance |
 
 Every entity record carries `provenance` (`sourceFile`, `sourceTable`, `originalId`/row)
@@ -76,9 +76,7 @@ Localized text is resolved from TextMap keys derived from source table fields:
 | `Buff.Name` | `AbyssBuffName.*` | — |
 | `AvgConfig` | `TitleKey`, `SummaryKey`, `FileName` | — |
 
-Additional counts: 156 tables, 14,286 records, 22 characters, 20 tidemarks, 278 skills,
-54 equipment, 357 items, 59 enemies, 8 buffs, 72 recipes,
-108 stages, 742 story, 1,385 search docs, VI usable 10,269 of 10,396 keys.
+The current counts are in `data/normalized/meta.json` (`counts`); `npm run data:validate` checks them.
 
 ## 4. Entity domains (quick reference)
 
@@ -88,15 +86,15 @@ Additional counts: 156 tables, 14,286 records, 22 characters, 20 tidemarks, 278 
   from R2 `tachie/`.
 - **Tidemarks (20)** — `SubCard` records, separate static/dynamic splash slots, linked
   to the hero via `HeroID`.
-- **Skills (278)** — normalized from `Skill`; the 178 named ones are listed and searchable.
+- **Skills** — normalized from `Skill`; the 178 named ones are listed and searchable.
 - **Equipment (54)** — `Equip` + localized names (`EquipName.<n>`).
-- **Items (357)** — one record per thing the player can own. Rows of different tables that
+- **Items** — one record per thing the player can own. Rows of different tables that
   share a name key are one item (`Res` and `UnionGoods` list the same guild currencies), and
   so are names written more than once in the text map. `sources` and `uses` are lists of
   `{kind, entries}` computed from the tables that give or take the item; labels are in
   `src/lib/item-text.ts`. The item dump `ZeroERA_Items_Original_zh-Hans.json` is only read
   for the addresses of the old pages.
-- **Enemies (59), Buffs (8), Recipes (72), Stages (108), Story (742)** — see table
+- **Enemies, Buffs, Recipes, Stages, Story** — see table
   above. Story spans 9 kinds; 55 story records have text keys the source never contained
   (a warning of `npm run data:validate`).
 - **Rewards and ingredients** — every `{Type, ID, Num}` list of the game names its table

@@ -7,6 +7,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import ProfileList from '#lib/components/ProfileList.svelte';
+  import PostCard from '#lib/components/PostCard.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import LevelStats from '#lib/components/LevelStats.svelte';
@@ -101,6 +102,9 @@
   const VOICE_PREVIEW = 8;
   let showAllVoices = $state(false);
   let visibleVoices = $derived(showAllVoices ? voices : voices.slice(0, VOICE_PREVIEW));
+  const POST_PREVIEW = 4;
+  let posts = $derived(data.posts ?? []);
+  let showAllPosts = $state(false);
   let descOpen = $state(false);
   let descLong = $derived((description.text ?? '').length > 240);
   // CV: pinyin for Chinese names (from the original Chinese), Latin names kept.
@@ -171,6 +175,7 @@
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
     ...(favorCg ? [{ id: 'affinity-cg', label: t(locale, 'characters.favorCg') }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
+    ...(posts.length ? [{ id: 'posts', label: t(locale, 'story.kind.moment'), count: posts.length }] : []),
     ...(reactions.length ? [{ id: 'reactions', label: t(locale, 'react.title'), count: reactions.length }] : []),
     ...(outfits.length || fullBody ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
     ...(character.subcards.length ? [{ id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }] : [])
@@ -474,6 +479,22 @@
       <div class="mt-2 flex justify-center">
         <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllVoices} onclick={() => (showAllVoices = !showAllVoices)}>
           {showAllVoices ? t(locale, 'detail.showLess') : tf(locale, 'characters.voicesShowAll', { count: voices.length })}
+        </button>
+      </div>
+    {/if}
+  </section>
+  {/if}
+
+  {#if posts.length}
+  <section id="posts" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'story.kind.moment')}</h2>
+    <div class="post-feed">
+      {#each showAllPosts ? posts : posts.slice(0, POST_PREVIEW) as post (post.path)}<PostCard {post} {locale} link showAuthor={false} />{/each}
+    </div>
+    {#if posts.length > POST_PREVIEW}
+      <div class="flex justify-center">
+        <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllPosts} onclick={() => (showAllPosts = !showAllPosts)}>
+          {showAllPosts ? t(locale, 'detail.showLess') : tf(locale, 'story.post.all', { count: posts.length })}
         </button>
       </div>
     {/if}

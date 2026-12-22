@@ -16,6 +16,7 @@
     "assets:placeholders": "node scripts/assets/generate-placeholders.mjs",
     "assets:r2-index": "node scripts/assets/r2-index.mjs",
     "archive:crawl": "node scripts/archive/crawl-612346.mjs",
+    "archive:config": "node scripts/archive/import-config.mjs",
     "archive:import": "node scripts/archive/import-to-r2.mjs",
     "archive:story-overlay": "node scripts/archive/build-story-overlay.mjs",
     "rust:build": "cargo build --release --manifest-path tools/zeroera/Cargo.toml",

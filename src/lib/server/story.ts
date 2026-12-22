@@ -84,6 +84,20 @@ export function getCharacterScripts(heroId: number) {
   };
 }
 
+/** A post of the ship's feed as its card shows it. */
+export function postCard(entry: any) {
+  return { path: entry.path, hero: entry.heroes[0] ?? null, text: entry.textValue, ...entry.post };
+}
+
+/** Everything one crew member posted, in the order it appears: joining, by affinity, by chapter, birthday. */
+export function getCharacterPosts(heroId: number) {
+  const REASONS = ['join', 'level', 'chapter', 'birthday'];
+  return getStory()
+    .filter((entry) => entry.post && entry.heroes[0]?.id === heroId)
+    .sort((a, b) => REASONS.indexOf(a.post.reason) - REASONS.indexOf(b.post.reason) || a.id - b.id)
+    .map(postCard);
+}
+
 /** The list a script is read in: its chapter, its character's stories, its part of the other version, or the unused scripts. */
 export function getScriptGroup(entry: any) {
   const { chapters, characters, arcs, unused } = getStoryContents();

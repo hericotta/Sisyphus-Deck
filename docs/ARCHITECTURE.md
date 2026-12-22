@@ -148,16 +148,16 @@ Skills are shown inline on character and enemy pages only.
 
 1. Verifies `data/source/SHA256SUMS` (5 files) and `data/secondary/SHA256SUMS` (3 files)
    (`scripts/lib/sources.mjs`).
-2. Loads the tables (`tables.mjs`) and texts (`texts.mjs`): zh TextMap (10,396 keys), item catalog (382), Crowdin exports, language registry
+2. Loads the tables (`tables.mjs`) and texts (`texts.mjs`) with the overlays of the later build
+   (`data/archive-overlay/game-tables.json`, `game-texts.json`), the item catalog, Crowdin exports, language registry
    (`data/localization/languages.json`), and asset registries (`data/assets/*`).
 3. Resolves VI/EN translations in `scripts/localization/crowdin-translations.mjs` with
    precedence Crowdin → exact-text reuse → legacy-dist-v30 → zh fallback, tracking
    per-key provenance. Deterministic name corrections are applied and counted.
-4. Builds the records in `scripts/lib/records/` and the modes in `scripts/lib/systems/`: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 357 items
-   (`scripts/lib/items.mjs`; rewards and drops from `scripts/lib/drops.mjs`), 59 enemies, 8 buffs, 72 recipes, 108 stages,
-   742 story, `upcoming.json`, `systems.json` (19 system keys), `search-index.json`
-   (1,385 docs), `redirects.json`,
-   `tables-index.json` (156 tables / 14,286 records), `localization.json`, `meta.json`.
+4. Builds the records in `scripts/lib/records/` and the modes in `scripts/lib/systems/`
+   (items in `scripts/lib/items.mjs`, rewards and drops in `scripts/lib/drops.mjs`), then
+   `upcoming.json`, `systems.json`, `search-index.json`, `redirects.json`, `tables-index.json`,
+   `localization.json` and `meta.json`, which lists how many records each file holds.
 5. Writes 17 JSON files to `data/normalized/`.
 
 Details, schemas, counts and gaps: `docs/DATA_DICTIONARY.md`. Validation:

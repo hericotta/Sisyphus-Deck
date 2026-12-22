@@ -236,3 +236,22 @@ test('every conversation is complete and translated, and its old addresses lead 
   assert.equal(moved.length, table('HobbyDialogue').length + 35 + 21 + 7);
   for (const [from, to] of moved) assert.ok(!slugs.has(from) && slugs.has(to), `${from} -> ${to}`);
 });
+
+test('a post says when it appears and who comments under it', () => {
+  const rows = new Map(table('MomentPost').map((row) => [row.ID, row]));
+  const posts = story.filter((entry) => entry.kind === 'moment');
+  assert.equal(posts.length, rows.size);
+  for (const { id, heroes, post } of posts) {
+    const row = rows.get(id);
+    assert.equal(heroes.length, 1, `${id}: author`);
+    assert.ok(post.reason, `${id}: reason`);
+    if (post.reason === 'level') assert.ok(post.level > 0 && post.level <= 10, `${id}: level`);
+    if (post.reason === 'chapter') assert.ok(post.chapter?.vi && post.chapter?.en, `${id}: chapter`);
+    if (row.Image) assert.ok(post.sceneSrc || post.item, `${id}: picture ${row.Image}`);
+    assert.equal(post.comments.length, [row.CrewText1, row.CrewText2].filter(Boolean).length, `${id}: comments`);
+    for (const { hero, text, replyTo } of post.comments) {
+      assert.ok(hero?.name && text?.vi && text?.en, `${id}: comment`);
+      if (replyTo) assert.ok(post.comments[replyTo - 1], `${id}: answered comment`);
+    }
+  }
+});

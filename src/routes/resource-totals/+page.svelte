@@ -89,7 +89,6 @@
             <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3 pl-1.5">
               <span class="font-medium text-foam-100">{t(locale, `rt.cat.${category.id}` as TranslationKey)}</span>
               <span class="text-2xs text-foam-500 tabular-nums">{category.items.length} {t(locale, 'rt.items')}</span>
-              {#if category.placeholder}<span class="chip chip-ember text-2xs">{t(locale, 'rt.placeholder')}</span>{/if}
               <span class="ml-auto flex flex-wrap gap-1.5 text-xs">
                 {#each amountChips(categoryTotals[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>{/each}
               </span>

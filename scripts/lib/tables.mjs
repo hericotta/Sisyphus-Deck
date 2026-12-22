@@ -17,12 +17,13 @@ export function patchTable(rows, change) {
   return [...kept, ...(change.add ?? [])].sort((a, b) => a.ID - b.ID);
 }
 
-export function loadTables() {
+/** `later: false` reads the source files alone, as the Rust tools do (scripts/check-rust-parity.mjs). */
+export function loadTables({ later: withLater = true } = {}) {
   const tableData = {};
   const tableIndex = [];
   /** The rows of the changed tables as they were before the later build. */
   const earlierRows = {};
-  const later = readJson(LATER_TABLES).tables;
+  const later = withLater ? readJson(LATER_TABLES).tables : {};
   const files = fs.readdirSync(TABLES_DIR).filter((f) => f.endsWith('.json'));
   const added = Object.keys(later).map((name) => `${name}.json`).filter((file) => !files.includes(file));
   for (const file of [...files, ...added].sort()) {

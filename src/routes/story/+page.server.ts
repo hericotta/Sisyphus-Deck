@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { getStory } from '#lib/server/data';
-import { getStoryContents } from '#lib/server/story';
+import { getStoryContents, postCard } from '#lib/server/story';
 import { paginate } from '#lib/pagination';
 import { matchesQuery, searchText } from '#lib/search-text';
 import { display } from '#lib/format';
@@ -33,6 +33,7 @@ function haystack(entry: any): string {
     entry.textValue?.vi,
     entry.textValue?.en,
     ...entry.lines.flatMap((line: any) => [line.label, line.text, line.textValue?.vi, line.textValue?.en]),
+    ...(entry.post?.comments ?? []).flatMap((comment: any) => [comment.text?.zh, comment.text?.vi, comment.text?.en]),
     ...entry.heroes.flatMap((hero: any) => [hero.id, hero.name?.zh, hero.name?.vi, hero.name?.en])
   ]);
 }
@@ -75,7 +76,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
         kind: entry.kind,
         title: entry.titleValue,
         preview: preview(entry, locals.locale),
-        heroes: entry.heroes
+        heroes: entry.heroes,
+        post: entry.post ? postCard(entry) : null
       })),
       baseUrl: `${url.pathname}${url.search}`
     }

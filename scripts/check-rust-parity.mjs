@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadTables } from './lib/tables.mjs';
 
 const ROOT = process.cwd();
 const SOURCE_DIR = path.join(
@@ -117,15 +118,21 @@ function main() {
     `inventory status must be ok or warning, found ${envelope.status}`
   );
 
-  const tableIndex = readJson(path.join(NORMALIZED_DIR, 'tables-index.json'));
+  // Rust reads data/source alone; the built files also hold the rows of the later build.
+  const source = loadTables({ later: false });
+  const tableIndex = source.tableIndex;
+  const built = loadTables();
   const meta = readJson(path.join(NORMALIZED_DIR, 'meta.json'));
   const sourceFiles = listJsonFiles(SOURCE_DIR);
   const normalizedFiles = listJsonFiles(NORMALIZED_DIR);
 
-  compare('Rust source table index vs TypeScript tables-index.json', envelope.summary.source.tableIndex, tableIndex);
-  compare('source table count vs meta.json', envelope.summary.source.tables, meta.counts.tables);
-  compare('source record count vs meta.json', envelope.summary.source.records, meta.counts.tableRecords);
-  compare('empty source tables vs meta.json', envelope.summary.source.emptyTables, meta.emptyTables);
+  compare('Rust source table index vs the table loader', envelope.summary.source.tableIndex, tableIndex);
+  compare('source table count', envelope.summary.source.tables, tableIndex.length);
+  compare('source record count', envelope.summary.source.records, source.totalRecords);
+  compare('empty source tables', envelope.summary.source.emptyTables, tableIndex.filter((table) => table.empty).map((table) => table.name));
+  compare('tables-index.json is up to date', readJson(path.join(NORMALIZED_DIR, 'tables-index.json')), built.tableIndex);
+  compare('table count of meta.json', meta.counts.tables, built.tableIndex.length);
+  compare('record count of meta.json', meta.counts.tableRecords, built.totalRecords);
   compare('source table file count', sourceFiles.length, tableIndex.length);
   compare('normalized file count', envelope.summary.normalized.files, normalizedFiles.length);
 
@@ -231,15 +238,15 @@ function main() {
   );
   const schemaTables = schema.summary.tableIndex;
   const schemaByName = new Map(schemaTables.map((table) => [table.name, table]));
-  compare('schema table names vs tables-index.json', schemaTables.map((table) => table.name), tableIndex.map((table) => table.name));
-  compare('schema table count vs tables-index.json', schema.summary.tables, tableIndex.length);
-  compare('schema record count vs tables-index.json', schema.summary.records, tableIndex.reduce((sum, table) => sum + table.records, 0));
-  compare('schema source bytes vs tables-index.json', schema.summary.totalBytes, tableIndex.reduce((sum, table) => sum + table.bytes, 0));
-  compare('schema empty tables vs tables-index.json', schema.summary.emptyTables, tableIndex.filter((table) => table.empty).map((table) => table.name));
-  compare('schema duplicate-ID tables vs tables-index.json', schema.summary.duplicateIdTables, tableIndex.filter((table) => table.duplicateIds > 0).length);
-  compare('schema field entries vs tables-index.json', schema.summary.fieldEntries, tableIndex.reduce((sum, table) => sum + table.fieldNames.length, 0));
+  compare('schema table names vs the table loader', schemaTables.map((table) => table.name), tableIndex.map((table) => table.name));
+  compare('schema table count vs the table loader', schema.summary.tables, tableIndex.length);
+  compare('schema record count vs the table loader', schema.summary.records, tableIndex.reduce((sum, table) => sum + table.records, 0));
+  compare('schema source bytes vs the table loader', schema.summary.totalBytes, tableIndex.reduce((sum, table) => sum + table.bytes, 0));
+  compare('schema empty tables vs the table loader', schema.summary.emptyTables, tableIndex.filter((table) => table.empty).map((table) => table.name));
+  compare('schema duplicate-ID tables vs the table loader', schema.summary.duplicateIdTables, tableIndex.filter((table) => table.duplicateIds > 0).length);
+  compare('schema field entries vs the table loader', schema.summary.fieldEntries, tableIndex.reduce((sum, table) => sum + table.fieldNames.length, 0));
   compare(
-    'schema unique field names vs tables-index.json',
+    'schema unique field names vs the table loader',
     schema.summary.uniqueFieldNames,
     new Set(tableIndex.flatMap((table) => table.fieldNames)).size
   );

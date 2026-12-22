@@ -132,6 +132,7 @@ export function buildStory({
       ...(data.script ? { script: data.script } : {}),
       ...(data.cast ? { cast: data.cast } : {}),
       ...(data.chat ? { chat: data.chat } : {}),
+      ...(data.post ? { post: data.post } : {}),
       comment: row.Comment || null,
       provenance: data.provenance ?? { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: data.table, row: index, originalId: row.ID },
       raw: row
@@ -233,6 +234,29 @@ export function buildStory({
       section: 'Letters'
     });
   }
+  // What makes a crew member write a post, with the comments the others leave under it.
+  const POST_REASON = { 1: 'level', 2: 'join', 3: 'birthday', 4: 'chapter' };
+  const chapterOf = new Map(stages.filter((stage) => stage.chapter).map((stage) => [stage.chapter.id, stage.chapter]));
+  function postOf(row) {
+    const [kind, picture] = String(row.Image ?? '').split(':');
+    const item = kind === 'item' ? items.find((entry) => entry.id === Number(picture)) : null;
+    return {
+      reason: POST_REASON[row.Kind] ?? null,
+      level: row.Kind === 1 ? row.UnlockLevel : null,
+      chapter: row.ChapterId ? chapterOf.get(row.ChapterId)?.number ?? null : null,
+      private: row.Private === 1,
+      sceneSrc: kind === 'scene' ? mediaSrc('scenes', picture) : null,
+      item: item ? { name: item.name, path: item.path, iconSrc: item.iconSrc ?? null } : null,
+      comments: [1, 2]
+        .filter((n) => row[`CrewText${n}`])
+        .map((n) => ({
+          hero: heroRefs([row[`CrewHero${n}`]])[0] ?? null,
+          text: storyLocalized(row[`CrewText${n}`]),
+          // The number of the comment this one answers.
+          replyTo: row[`CrewReply${n}`] ?? null
+        }))
+    };
+  }
   for (let i = 0; i < momentRows.length; i += 1) {
     const row = momentRows[i];
     addStory('moment', row, i, {
@@ -241,6 +265,7 @@ export function buildStory({
       subtitle: `Moment · +${row.OffsetMinutes ?? 0} min`,
       text: storyLocalized(row.Text),
       heroes: heroRefs([row.HeroId]),
+      post: postOf(row),
       section: 'Moments'
     });
   }
