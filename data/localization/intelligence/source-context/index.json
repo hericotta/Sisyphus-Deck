@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7170,
+  "keyCount": 7156,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -3878,13 +3878,6 @@
         "category": "search-index",
         "path": "/characters/5011",
         "trail": "[21]"
-      }
-    ],
-    "characters": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[0]"
       }
     ],
     "codename": [
@@ -11418,13 +11411,6 @@
         "trail": "[61].group"
       }
     ],
-    "enemies": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[4]"
-      }
-    ],
     "enemy:1001": [
       {
         "file": "search-index",
@@ -12516,13 +12502,6 @@
         "file": "items",
         "category": "items",
         "trail": "[317].description"
-      }
-    ],
-    "equipment": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[2]"
       }
     ],
     "equipment:601012": [
@@ -14394,11 +14373,6 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[33].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.materials[1].name"
       }
     ],
     "Expitem.410003": [
@@ -14416,11 +14390,6 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[47].rewards[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.materials[2].name"
       }
     ],
     "Expitem.420001": [
@@ -26180,13 +26149,6 @@
         "category": "search-index",
         "path": "/items/810035",
         "trail": "[319]"
-      }
-    ],
-    "items": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[3]"
       }
     ],
     "LetterTemplate.1007": [
@@ -41456,13 +41418,6 @@
         "trail": "[644]"
       }
     ],
-    "recipes": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[5]"
-      }
-    ],
     "ResDungeonStageDes.2001": [
       {
         "file": "stages",
@@ -42498,13 +42453,6 @@
         "file": "characters",
         "category": "characters",
         "trail": "[9].profile[3]"
-      }
-    ],
-    "search": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[7]"
       }
     ],
     "ShipCabin.Name.1": [
@@ -49270,13 +49218,6 @@
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[19].breaks[5].starDesValue"
-      }
-    ],
-    "story": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[6]"
       }
     ],
     "story:avg:1": [
@@ -59285,13 +59226,6 @@
         "trail": "[46]"
       }
     ],
-    "tidemarks": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[1]"
-      }
-    ],
     "Tips_Food": [
       {
         "file": "systems",
@@ -60780,11 +60714,6 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "equipment.rules"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
         "trail": "guides[1].groups[3].items[0].text"
       }
     ],
@@ -60795,53 +60724,11 @@
         "trail": "guides[1].groups[3].items[1].text"
       }
     ],
-    "UI.Equip.Rare.2": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.qualities[0].color"
-      }
-    ],
-    "UI.Equip.Rare.3": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.qualities[1].color"
-      }
-    ],
-    "UI.Equip.Rare.4": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.qualities[2].color"
-      }
-    ],
-    "UI.Equip.Rare.5": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.qualities[3].color"
-      }
-    ],
-    "UI.Equip.Rare.6": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.qualities[4].color"
-      }
-    ],
     "UI.Equip.RecRule": [
       {
         "file": "systems",
         "category": "systems",
         "trail": "guides[1].groups[3].items[2].text"
-      }
-    ],
-    "UI.Equip.SystemRec": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "equipment.recommend.title"
       }
     ],
     "UI.Function.MonthCard": [
