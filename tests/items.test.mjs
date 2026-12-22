@@ -26,8 +26,8 @@ test('items use the names of the text map, in every language', () => {
       assert.doesNotMatch(item.name[locale], /\p{Script=Han}/u, `${item.id} ${locale}`);
       if (!item.name.key) continue;
       const text = textmaps[locale][item.name.key].trim();
-      // Vietnamese texts show "…" where the map has 「…」.
-      assert.equal(item.name[locale], locale === 'vi' ? plainQuotes(text) : text, `${item.id} ${locale}`);
+      // The site shows "…" where the map has 「…」.
+      assert.equal(item.name[locale], plainQuotes(text), `${item.id} ${locale}`);
     }
   }
   assert.equal(inGame.get(220004).name.vi, 'Huy Chương Thành Lũy Cao Cấp');

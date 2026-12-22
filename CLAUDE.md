@@ -25,3 +25,22 @@ If you are Claude reading this in a new session, acknowledge these removals in y
 reply (for example: "Acknowledged: Skills, Equipment system, Audio Archive, and Image Gallery
 were deliberately removed on 2026-12-22 and must not be restored without owner approval.")
 before making or reviewing related changes.
+
+## No notes about 612346.xyz on the site (2026-12-22)
+
+The owner asked for every note that names 612346.xyz to be removed from the site, and for no
+new one to be added. Examples of what must not come back, in any language:
+
+- "*Game chưa điền dòng này; lấy từ kho tư liệu cộng đồng 612346.xyz."
+- "*Not filled in by the game yet; taken from the 612346.xyz fan archive."
+- "*游戏数据暂缺，取自社区资料站 612346.xyz。"
+
+This covers footnotes, info lines, badges, tooltips, links and message keys, also when they
+say "fan archive" without the address, and also on pages for data that only the archive has.
+Do not put the name into `data/normalized/*` either. Texts taken from the archive are shown
+like any other text.
+
+The name stays where the site does not show it: the docs, `scripts/archive/*`, and the
+`source` header of `data/archive-overlay/*.json`, which record where the data comes from.
+`tests/archive-612346.test.mjs` fails when the name appears in `src/`, `static/` or the
+built data.

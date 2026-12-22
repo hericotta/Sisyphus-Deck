@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 import {
   atlasTexturePages,
@@ -108,4 +110,14 @@ test('live2d model references are collected without query strings', () => {
 test('text helpers decode the entities the archive emits', () => {
   assert.equal(decodeEntities('A&amp;B &#39;x&#x27; &hellip;'), 'A&B \'x\' …');
   assert.equal(cleanText('<b>  nhiều   khoảng trắng </b>\n&amp;'), 'nhiều khoảng trắng &');
+});
+
+test('the site never names the archive (owner decision, see CLAUDE.md)', () => {
+  const files = ['src', 'static', 'data/normalized'].flatMap((dir) =>
+    fs.readdirSync(dir, { recursive: true }).map((name) => path.join(dir, name)).filter((file) => /\.(?:svelte|ts|js|css|html|json|txt|svg)$/.test(file)));
+  assert.ok(files.length > 100);
+  assert.deepEqual(files.filter((file) => fs.readFileSync(file, 'utf8').includes('612346')), []);
+  for (const locale of ['vi', 'en', 'zh']) {
+    assert.doesNotMatch(fs.readFileSync(`src/lib/messages/${locale}.ts`, 'utf8'), /fan[- ]?archive|kho tư liệu|kho lưu trữ|资料站/i, locale);
+  }
 });

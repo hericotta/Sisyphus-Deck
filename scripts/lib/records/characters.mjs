@@ -319,8 +319,7 @@ export function buildCharacters({
           return {
             level: chapter.level,
             title: archiveStoryTitle(chapter.title),
-            text: { key: null, zh: chapter.text, vi: translated?.vi ?? null, en: translated?.en ?? null },
-            source: '612346.xyz'
+            text: { key: null, zh: chapter.text, vi: translated?.vi ?? null, en: translated?.en ?? null }
           };
         });
     // Phone reaction messages (PlayEventLine, Review 2 = retired). Hero lines
