@@ -8,8 +8,8 @@
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
   import BgmPlayer from '#lib/components/BgmPlayer.svelte';
+  import BuiltWith from '#lib/components/BuiltWith.svelte';
   import { t } from '#lib/i18n';
-  import { activeDomain } from '#lib/domain';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
   let collapsed = $state(false);
@@ -48,10 +48,12 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
     return new Promise((resolve) => {
-      document.startViewTransition(async () => {
+      const transition = document.startViewTransition(async () => {
         resolve();
         await navigation.complete;
       });
+      // The next navigation can cut the animation short; the page change itself still happens.
+      transition.ready.catch(() => {});
     });
   });
 
@@ -59,7 +61,6 @@
     collapsed = !collapsed;
     localStorage.setItem('st-sidebar-collapsed', collapsed ? '1' : '0');
   }
-  import BuiltWith from '#lib/components/BuiltWith.svelte';
 
   const ogLocale: Record<string, string> = { vi: 'vi_VN', en: 'en_US', zh: 'zh_CN' };
   let shareDesc = $derived(`${t(data.locale, 'site.subtitle')} — ${t(data.locale, 'home.desc')}`);
@@ -95,7 +96,6 @@
   class="min-h-dvh lg:grid {collapsed
     ? 'lg:grid-cols-[var(--rail-collapsed)_minmax(0,1fr)]'
     : 'lg:grid-cols-[var(--rail-width)_minmax(0,1fr)]'}"
-  data-domain={activeDomain(page.url.pathname)}
 >
   <Sidebar
     locale={data.locale}

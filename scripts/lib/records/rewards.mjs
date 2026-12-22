@@ -24,13 +24,14 @@ export function buildBuffs({ tableData, gameText }) {
 }
 
 export function buildRewards({
-  tableData, gameText, tidemarkById, itemFor, characterById, heroBrief, devName,
+  tableData, gameText, tidemarkById, equipment, itemFor, characterById, heroBrief, devName,
   enemyById
 }) {
   const { MonsterLevel: monsterLevelRows } = tableData;
+  const equipmentById = new Map(equipment.map((piece) => [Number(piece.id), piece]));
   // Reward and cost lists name an item by {Type, ID}, and Type picks the table: in
   // every such list of the game tables Type 1 is always a Res row (2466 of 2466),
-  // 2 a Goods row (3526 of 3526), 5 UnionGoods and 8 SubCard. IDs alone repeat
+  // 2 a Goods row (3526 of 3526), 5 UnionGoods, 8 SubCard and 9 Equip. IDs alone repeat
   // between tables: cooking EXP (Type 6, ID 3) is not the Electrolyte (UnionGoods 3).
   function rewardItem({ Type: type, ID: id }) {
     const plain = (name, path = null) => ({ name, path, iconSrc: null, rareLevel: null });
@@ -45,6 +46,10 @@ export function buildRewards({
     if (type === 8 && tidemarkById.has(id)) {
       const { name, path, assets, rareLevel } = tidemarkById.get(id);
       return { name, path, iconSrc: assets.subAvatarSrc, rareLevel };
+    }
+    if (type === 9 && equipmentById.has(id)) {
+      const { name, path, iconSrc, star } = equipmentById.get(id);
+      return { name, path, iconSrc, rareLevel: star };
     }
     const item = itemFor({ Type: type, ID: id });
     return item ? { name: item.name, path: item.path, iconSrc: item.iconSrc, rareLevel: item.rareLevel } : plain(null);

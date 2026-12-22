@@ -4,7 +4,6 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
-  import ItemIcon from '#lib/components/ItemIcon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
 
   let { data }: { data: any } = $props();
@@ -45,7 +44,7 @@
           <li class="flex gap-2 text-foam-200"><Icon name="sparkles" size={14} className="mt-1 shrink-0 text-brass-400" />{t(locale, `phone.way.${way}` as any)}</li>
         {/each}
       </ul>
-      <p class="mt-3 text-sm text-foam-300">{tf(locale, 'phone.letters', { days: phone.letterDays.join(', ') })} <a href="/story" class="text-brass-300 hover:text-brass-200">{t(locale, 'phone.lettersLink')}</a></p>
+      <p class="mt-3 text-sm text-foam-300">{tf(locale, 'phone.letters', { days: phone.letterDays.join(', ') })} <a href="/story" class="link">{t(locale, 'phone.lettersLink')}</a></p>
       <p class="mt-2 text-xs text-foam-500">{t(locale, 'phone.aiNote')}</p>
     </div>
   </section>
@@ -67,8 +66,8 @@
             <tr class="border-b border-hull-700/40 last:border-0">
               <td class="p-3">
                 <span class="flex items-center gap-2.5">
-                  <ItemIcon src={gift.iconSrc} compact className="h-9 w-9 shrink-0" />
-                  {#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-brass-300">{text(gift.name)}</a>{:else}{text(gift.name)}{/if}
+                  <Portrait src={gift.iconSrc} icon="gift" size={36} rarity={gift.rare} />
+                  {#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-crimson-300">{text(gift.name)}</a>{:else}{text(gift.name)}{/if}
                 </span>
               </td>
               <td class="p-3 text-right"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare) : '—'}</span></td>
@@ -103,7 +102,7 @@
         <tbody>
           {#each phone.heroes as hero (hero.id)}
             <tr class="border-b border-hull-700/40 last:border-0">
-              <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-brass-300"><Portrait src={hero.iconSrc} size={36} />{heroName(hero)}</a></td>
+              <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-crimson-300"><Portrait src={hero.iconSrc} size={36} />{heroName(hero)}</a></td>
               <td class="whitespace-nowrap p-3 tabular-nums text-foam-300">{hero.birthday}</td>
               <td class="p-3 text-foam-300">{hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'}</td>
             </tr>
@@ -119,9 +118,9 @@
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {#each phone.items as item (item.id)}
         <div class="panel flex gap-3 p-4">
-          <ItemIcon src={item.iconSrc} compact className="h-11 w-11 shrink-0" />
+          <Portrait src={item.iconSrc} icon="package" size={44} rarity={item.rareLevel} />
           <div class="min-w-0">
-            {#if item.path}<a href={item.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(item.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(item.name)}</p>{/if}
+            {#if item.path}<a href={item.path} class="font-display text-base text-foam-100 hover:text-crimson-300">{text(item.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(item.name)}</p>{/if}
             <p class="mt-1 text-xs leading-5 text-foam-400">{text(item.description)}</p>
           </div>
         </div>
@@ -136,8 +135,8 @@
       {#each phone.tidemarks as card (card.id)}
         <article class="panel p-4">
           <p class="flex flex-wrap items-baseline gap-x-2 text-xs">
-            <a href={card.path} class="font-display text-sm text-foam-100 hover:text-brass-300">{text(card.name)}</a>
-            {#if card.hero}<a href={card.hero.path} class="text-foam-500 hover:text-brass-300">{heroName(card.hero)}</a>{/if}
+            <a href={card.path} class="font-display text-sm text-foam-100 hover:text-crimson-300">{text(card.name)}</a>
+            {#if card.hero}<a href={card.hero.path} class="text-foam-500 hover:text-crimson-300">{heroName(card.hero)}</a>{/if}
           </p>
           <!-- Opening message as an incoming chat bubble, replies as a numbered choice list. -->
           <div class="mt-3 flex gap-2">

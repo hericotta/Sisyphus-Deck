@@ -1,11 +1,11 @@
 <script lang="ts">
-  /** Who gives what: stages, dungeons or enemies on the left, their rewards on the right. */
-  import type { Locale } from '#lib/i18n';
+  /** Who gives what: stages, dungeons or enemies on the left, their rewards on the right. `first` is what only the first clear gives. */
+  import { t, type Locale } from '#lib/i18n';
   import { r2Src } from '#lib/assets';
   import RewardList from './RewardList.svelte';
 
   type Giver = { path: string; label: string; title?: string; iconSrc?: string | null };
-  let { rows, locale }: { rows: { from: Giver[]; note?: string; rewards: any[] }[]; locale: Locale } = $props();
+  let { rows, locale }: { rows: { from: Giver[]; note?: string; first?: any[]; rewards: any[] }[]; locale: Locale } = $props();
 </script>
 
 <ul class="panel-flat divide-y divide-hull-600/60">
@@ -21,7 +21,16 @@
         {/each}
         {#if row.note}<span class="text-2xs text-foam-500">{row.note}</span>{/if}
       </div>
-      <RewardList rewards={row.rewards} {locale} />
+      {#if row.first}
+        <dl class="grid gap-x-3 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline">
+          {#each [[t(locale, 'drops.first'), row.first], [t(locale, 'drops.run'), row.rewards]] as const as [label, rewards] (label)}
+            <dt class="text-2xs text-foam-500">{label}</dt>
+            <dd><RewardList {rewards} {locale} /></dd>
+          {/each}
+        </dl>
+      {:else}
+        <RewardList rewards={row.rewards} {locale} />
+      {/if}
     </li>
   {/each}
 </ul>

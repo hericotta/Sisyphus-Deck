@@ -284,35 +284,6 @@
     touch-action: manipulation;
   }
 
-  /* Per-domain accent, set on the shell wrapper by +layout.svelte. */
-  [data-domain='bridge'] {
-    --domain-accent: var(--color-crimson-300);
-  }
-  [data-domain='crew'] {
-    --domain-accent: var(--color-crimson-300);
-  }
-  [data-domain='voyage'] {
-    --domain-accent: var(--color-crimson-300);
-  }
-  [data-domain='comms'] {
-    --domain-accent: var(--color-brass-400);
-  }
-  [data-domain='cargo'] {
-    --domain-accent: var(--color-brass-400);
-  }
-  [data-domain='systems'] {
-    --domain-accent: var(--color-brass-400);
-  }
-  [data-domain='modes'] {
-    --domain-accent: var(--color-tide-400);
-  }
-  [data-domain='codex'] {
-    --domain-accent: var(--color-sonar-500);
-  }
-  [data-domain='dock'] {
-    --domain-accent: var(--color-foam-400);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -824,10 +795,6 @@
     background: color-mix(in oklab, var(--rarity) 5%, transparent);
   }
 
-  .chip-missing {
-    @apply border-dashed border-hull-500 bg-transparent text-foam-400;
-  }
-
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-md border border-hull-600 bg-hull-800 px-3 py-2 text-sm font-medium text-foam-100 transition-[color,background-color,border-color,transform] duration-[var(--duration-fast)] hover:border-hull-500 hover:bg-hull-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
   }
@@ -863,10 +830,6 @@
 
   .select {
     @apply h-9 rounded-md border border-foam-500/70 bg-hull-950/70 px-2 text-sm text-foam-100 focus:border-crimson-400;
-  }
-
-  .table-wrap {
-    @apply w-full max-w-full overflow-x-auto overscroll-x-contain rounded-lg border border-hull-600/70;
   }
 
   .data-table {
@@ -990,6 +953,23 @@
     background: var(--rarity);
   }
 
+  /* Where the game data has no picture (EntityPlaceholder.svelte). */
+  .entity-placeholder {
+    background: linear-gradient(160deg, var(--color-hull-700), var(--color-hull-950));
+    @apply grid h-full w-full place-items-center text-foam-500;
+  }
+  .entity-placeholder svg {
+    @apply h-2/5 w-2/5;
+  }
+
+  /* The game's class emblems are white line art (RoleIcon.svelte). */
+  .role-icon {
+    @apply inline-block shrink-0 object-contain;
+  }
+  html[data-theme='light'] .role-icon {
+    filter: brightness(0) opacity(0.8);
+  }
+
   /* Row linking to another entry (LinkTile.svelte); sits on .panel-flat. */
   .link-tile {
     @apply flex min-w-0 items-center gap-3 p-2.5 transition-colors;
@@ -1023,11 +1003,11 @@
     @apply inline-flex items-center gap-2 rounded-md border border-hull-600/60 bg-hull-900/40 py-0.5 pl-0.5 pr-2.5 text-xs text-foam-200 transition-colors hover:border-crimson-500/50 hover:text-crimson-300;
   }
 
-  /* Portrait picker (cabin schedule): the pressed tile takes the official red. */
+  /* Portrait picker (planner, comparison, cabin schedule): the chosen tile takes the official red. */
   .pick-tile {
     @apply relative flex min-w-0 flex-col items-center gap-1 rounded-lg border border-hull-600/60 bg-hull-900/40 px-1 py-1.5 text-foam-300 transition-colors hover:border-crimson-500/50 hover:text-foam-100;
   }
-  .pick-tile[aria-pressed='true'] {
+  .pick-tile:is([aria-pressed='true'], [aria-current='true']) {
     @apply border-crimson-500 bg-crimson-500/10 text-foam-100;
   }
   .pick-tile-dot {
@@ -1047,9 +1027,7 @@
     color: var(--color-zr-text-dark);
   }
 
-  .surface-light .section-title,
-  .surface-light .prose-data,
-  .surface-light .prose-data strong {
+  .surface-light .section-title {
     color: var(--color-zr-text-dark);
   }
 
@@ -1306,11 +1284,8 @@
 
   /* No splash art: keep the placeholder as a faint backdrop so it never
      competes with the name and description layered over it. */
-  .detail-hero-art .splash-placeholder {
-    @apply bg-none bg-transparent;
-  }
-  .detail-hero-art .splash-placeholder > [role='img'] {
-    @apply bg-transparent opacity-25;
+  .detail-hero-art .entity-placeholder {
+    @apply bg-none opacity-25;
   }
 
   .detail-hero-scrim {
@@ -1356,10 +1331,10 @@
     @apply inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 bg-hull-900/60 px-2.5 py-1 text-xs text-foam-300 transition-colors;
   }
   .section-nav-link:hover {
-    @apply border-brass-500/50 text-foam-100;
+    @apply border-crimson-500/50 text-foam-100;
   }
   .section-nav-link[aria-current='location'] {
-    @apply border-brass-500/60 bg-brass-500/10 text-brass-300;
+    @apply border-crimson-500/60 bg-crimson-500/15 text-crimson-300;
   }
 
   /* Instrument readout */
@@ -1378,7 +1353,7 @@
 
   /* Transmission (story feed) */
   .transmission {
-    @apply border border-hull-600/60 bg-hull-850/60 p-3 transition-colors duration-[var(--duration-fast)] hover:border-brass-500/40;
+    @apply border border-hull-600/60 bg-hull-850/60 p-3 transition-colors duration-[var(--duration-fast)] hover:border-crimson-500/40;
     border-radius: var(--radius-md);
   }
 }
@@ -1555,6 +1530,15 @@ html[data-theme='light'] ::selection {
 }
 .surface-light .surface-muted {
   color: color-mix(in oklab, var(--color-zr-text-dark) 72%, var(--color-zr-bg-light));
+}
+
+/* Posts of different height, read down each column. */
+.post-feed {
+  columns: 20rem;
+  column-gap: 0.75rem;
+}
+.post-feed > * {
+  margin-bottom: 0.75rem;
 }
 
 .reward-chip {

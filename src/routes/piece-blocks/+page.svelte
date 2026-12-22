@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import Milestones from '#lib/components/Milestones.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
 
@@ -57,4 +58,6 @@
       {#if text(game.shake?.name)}<p class="mt-3 text-xs leading-5 text-foam-400"><span class="font-semibold text-foam-200">{text(game.shake.name)}:</span> {text(game.shake.tip)}</p>{/if}
     </section>
   </div>
+
+  <section><Milestones items={game.milestones ?? []} {locale} /></section>
 </div>

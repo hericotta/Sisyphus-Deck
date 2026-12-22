@@ -21,9 +21,10 @@ export const load: PageServerLoad = localizedLoad(() => {
       }))
     };
   });
-  const dungeons = getSystems().resDungeons.map(({ id, name, workingName, bossSrc, rewards, stages }: any) => ({
+  const dungeons = getSystems().resDungeons.map(({ id, name, subtitle, bossSrc, rewards, stages }: any) => ({
     id,
-    name: name ?? workingName,
+    name,
+    subtitle,
     bossSrc,
     floors: [stages[0].index, stages.at(-1).index],
     rewards

@@ -7,6 +7,7 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import LevelStats from '#lib/components/LevelStats.svelte';
   import { attributeColumns, attributeStats } from '#lib/components/StatTables.svelte';
+  import RoleIcon from '#lib/components/RoleIcon.svelte';
   import StatTable from '#lib/components/StatTable.svelte';
 
   let { data }: { data: any } = $props();
@@ -58,7 +59,7 @@
 >
   {#snippet chips()}
     {#if enemy.rating}<span class="chip {enemy.rating === 3 ? 'chip-ember' : enemy.rating === 2 ? 'chip-gold' : ''}">{enemyTierLabel(locale, enemy.rating)}</span>{/if}
-    {#if enemy.role}<span class="chip">{display(enemy.role.name, locale).text}</span>{/if}
+    {#if enemy.role}<span class="chip"><RoleIcon role={enemy.role.key} size={14} className="mr-1" />{display(enemy.role.name, locale).text}</span>{/if}
     {#if enemy.mode}<span class="chip chip-jade">{modeLabel(enemy.mode)}</span>{/if}
   {/snippet}
 

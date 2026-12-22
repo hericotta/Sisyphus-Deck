@@ -7,6 +7,7 @@
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import RoleIcon from '#lib/components/RoleIcon.svelte';
   import RosterCard from '#lib/components/RosterCard.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
@@ -78,7 +79,7 @@
         <div class="chip-row">
           <label class="chip-option"><input type="radio" name={group.name} value="" checked={!group.value} /><span>{t(locale, 'common.all')}</span></label>
           {#each group.options as option (option.key)}
-            <label class="chip-option"><input type="radio" name={group.name} value={option.key} checked={option.key === group.value} /><span>{display(option.name, locale).text}</span></label>
+            <label class="chip-option"><input type="radio" name={group.name} value={option.key} checked={option.key === group.value} /><span>{#if group.name === 'role'}<RoleIcon role={option.key} className="mr-1.5" />{/if}{display(option.name, locale).text}</span></label>
           {/each}
         </div>
       </fieldset>

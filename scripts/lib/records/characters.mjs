@@ -1,8 +1,5 @@
 /** Playable characters (table Hero and the tables around it). */
-import fs from 'node:fs';
-import path from 'node:path';
 import { splashBase } from '../art.mjs';
-import { ROOT, readJson } from '../sources.mjs';
 import { cvPinyin, entityPath } from '../textmap.mjs';
 
 export function buildCharacters({
@@ -21,19 +18,6 @@ export function buildCharacters({
     talentLevelsByGroup.get(row.LevelGroup).push(row);
   }
   for (const rows of talentLevelsByGroup.values()) rows.sort((a, b) => a.Level - b.Level);
-
-  // Archive chapters for heroes whose HobbyLevel rows are absent from the
-  // official tables (Chinese source only, provenance kept per chapter).
-  const archiveStoryPath = path.join(ROOT, 'data', 'archive-overlay', 'character-story.json');
-  const archiveStory = fs.existsSync(archiveStoryPath) ? readJson(archiveStoryPath) : {};
-  // In-repo VI/EN for those chapters, keyed by "heroId:level" (never invented at build time).
-  const archiveStoryTranslationsPath = path.join(ROOT, 'data', 'archive-overlay', 'character-story-translations.json');
-  const archiveStoryTranslations = fs.existsSync(archiveStoryTranslationsPath) ? readJson(archiveStoryTranslationsPath) : {};
-  // "档案三", in the words the text map uses for the other heroes.
-  const archiveStoryTitle = (zh) => {
-    const number = '一二三四五六'.indexOf(zh.replace('档案', '')) + 1;
-    return { key: null, zh, vi: number ? `Hồ sơ ${number}` : null, en: number ? `Archive ${['I', 'II', 'III', 'IV', 'V', 'VI'][number - 1]}` : null };
-  };
 
   const unitById = new Map(unitRows.map((row) => [row.ID, row]));
   // Hero class = Unit.Occupation. FormationBonus.json names its values (守护 1,
@@ -157,8 +141,7 @@ export function buildCharacters({
     const stars = heroStarRows
       .filter((row) => row.HeroID === hero.ID)
       .sort((a, b) => a.StarLevel - b.StarLevel);
-    // Only the Ultimates: for the other skills the table's cooldown is an older value than the one in the description.
-    const ultimateCost = (skill) => ({ cooldown: Number(skill?.CD) || null, energy: Number(skill?.Cost) || null });
+    const skillCost = (skill) => ({ cooldown: Number(skill?.CD) || null, energy: Number(skill?.Cost) || null });
     const skillEntries = [];
     for (const star of stars) {
       for (const field of ['SkillID1', 'SkillID2', 'SkillID3']) {
@@ -184,7 +167,7 @@ export function buildCharacters({
           dataName,
           name: gameText(skill.Name),
           description: gameText(skill.Description),
-          ...(ultimateMatch ? ultimateCost(skill) : {})
+          ...skillCost(skill)
         });
       }
     }
@@ -246,7 +229,7 @@ export function buildCharacters({
           iconSrc: skill ? skillIconSrc(skill) : null,
           name: skill ? gameText(skill.Name) : null,
           description: skill ? gameText(skill.Description) : null,
-          ...ultimateCost(skill),
+          ...skillCost(skill),
           deductList: star.DeductList || [],
           scaling: skill ? scalingForSlot(3) : { node: null, levels: [] }
         };
@@ -307,25 +290,15 @@ export function buildCharacters({
       minor: heroNodes.filter((row) => row.NodeType === 2).sort(byUnlock).map((row) => ({ at: row.UnlockList?.[0]?.Num ?? null, cost: nodeCost(row, 1) })),
       materials: upgradeMaterials
     };
-    // Story chapters unlock with affinity levels (HobbyLevel.Archive). The
-    // first chapter has no HobbyLevel row; Cstory itself is the full text.
+    // Story chapters unlock with affinity levels (HobbyLevel.Archive); Cstory is the full text.
     const chapterRows = hobbyLevelRows
       .filter((row) => row.HeroID === hero.ID && row.Archive && zhMap.has(row.Archive))
       .sort((a, b) => a.Level - b.Level);
-    const storyChapters = chapterRows.length
-      ? chapterRows.map((row) => ({
-          level: row.Level,
-          title: gameText(row.ArchiveTitle),
-          text: gameText(row.Archive)
-        }))
-      : (archiveStory.chapters?.[String(hero.ID)] ?? []).map((chapter) => {
-          const translated = archiveStoryTranslations.chapters?.[`${hero.ID}:${chapter.level}`];
-          return {
-            level: chapter.level,
-            title: archiveStoryTitle(chapter.title),
-            text: { key: null, zh: chapter.text, vi: translated?.vi ?? null, en: translated?.en ?? null }
-          };
-        });
+    const storyChapters = chapterRows.map((row) => ({
+      level: row.Level,
+      title: gameText(row.ArchiveTitle),
+      text: gameText(row.Archive)
+    }));
     // Phone reaction messages (PlayEventLine, Review 2 = retired). Hero lines
     // carry the hero in their ID (300111 -> 3001); {0} is the stage or level.
     const reactions = (tableData.PlayEventLine || [])

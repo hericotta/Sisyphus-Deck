@@ -45,7 +45,7 @@
                 <tr class="border-b border-hull-700/40 last:border-0">
                   <td class="p-3">
                     <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      {#if item.reward?.path}<a href={item.reward.path} class="text-foam-100 hover:text-brass-300">{name}</a>{:else}<span class="text-foam-100">{name}</span>{/if}
+                      {#if item.reward?.path}<a href={item.reward.path} class="text-foam-100 hover:text-crimson-300">{name}</a>{:else}<span class="text-foam-100">{name}</span>{/if}
                       {#if item.reward?.num > 1}<span class="text-foam-400">×{formatNumber(item.reward.num, locale)}</span>{/if}
                       {#if item.reward?.skin && text(item.reward.owner)}<span class="text-xs text-foam-500">· {text(item.reward.owner)}</span>{/if}
                       {#if item.test}<span class="chip chip-ember text-2xs">{t(locale, 'shop.test')}</span>{/if}
@@ -53,7 +53,7 @@
                   </td>
                   <td class="p-3 text-right whitespace-nowrap">
                     <span class="text-foam-100">{item.prices ? item.prices.map((price: number) => formatNumber(price, locale)).join(' → ') : formatNumber(item.cost?.num ?? 0, locale)}</span>
-                    {#if item.cost?.path}<a href={item.cost.path} class="ml-1 text-xs text-brass-300 hover:text-brass-200">{text(item.cost.name)}</a>{:else}<span class="ml-1 text-xs text-foam-400">{text(item.cost?.name)}</span>{/if}
+                    {#if item.cost?.path}<a href={item.cost.path} class="ml-1 text-xs link">{text(item.cost.name)}</a>{:else}<span class="ml-1 text-xs text-foam-400">{text(item.cost?.name)}</span>{/if}
                   </td>
                   <td class="p-3 text-right text-foam-300">{item.limit ? tf(locale, limitKey[shop.cycle], { n: item.limit }) : '∞'}</td>
                 </tr>

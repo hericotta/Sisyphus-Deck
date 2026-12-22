@@ -57,14 +57,14 @@ export const presentationTests = [
       'Assert the page contains no raw JSON attribute dump.',
       'Assert suit bonuses render as localized attribute label + converted percent value.'
     ],
-    expected: 'Suit bonuses show e.g. CRIT DMG 40% (400 permille converted), never [{"Type":…}] JSON.',
+    expected: 'Suit bonuses show e.g. CRIT Rate: 15% (150 permille converted), never [{"Type":…}] JSON.',
     async run(ctx) {
       await ctx.goto('/equipment/601016');
       const text = await ctx.page.locator('#main-content').innerText();
       assertNotIncludes(text, '"Type"', 'Equipment detail leaks raw suit JSON');
       assertNotIncludes(text, '"Val"', 'Equipment detail leaks raw suit values');
-      assertIncludes(text, 'CRIT DMG', 'Suit bonus attribute name missing');
-      assertIncludes(text, '40%', 'Suit CRIT DMG permille was not converted to 40%');
+      assertIncludes(text, 'ATK %: 15%', 'The 2-piece bonus is not named, or its permille value not converted');
+      assertIncludes(text, 'CRIT Rate: 15%', 'The 4-piece bonus is not named, or its permille value not converted');
       assertIncludes(text, 'Headwear', 'Position chip does not show the verified slot name');
       ctx.setActual('Suit bonuses render as named attributes with converted values; no raw JSON present.');
     }

@@ -175,3 +175,35 @@ export function live2dFileRefs(model) {
   walk(model);
   return [...refs];
 }
+
+/**
+ * What changed between two versions of a game table, matched by ID:
+ * `set` (changed fields by row ID, null for a field that is gone), `add` and `remove`.
+ * Returns null when nothing did. `skipFields` are ignored and left out of new rows;
+ * `keepRows` leaves removed rows alone.
+ */
+export function diffTable(before, after, { skipFields = new Set(), keepRows = false } = {}) {
+  const without = (row) => Object.fromEntries(Object.entries(row).filter(([field]) => !skipFields.has(field)));
+  const old = new Map(before.map((row) => [row.ID, row]));
+  const ids = new Set(after.map((row) => row.ID));
+  const set = {};
+  const add = [];
+  for (const row of after) {
+    const previous = old.get(row.ID);
+    if (!previous) {
+      add.push(without(row));
+      continue;
+    }
+    const changes = {};
+    for (const field of Object.keys({ ...previous, ...row })) {
+      if (!skipFields.has(field) && JSON.stringify(previous[field]) !== JSON.stringify(row[field])) changes[field] = row[field] ?? null;
+    }
+    if (Object.keys(changes).length) set[row.ID] = changes;
+  }
+  const remove = keepRows ? [] : before.map((row) => row.ID).filter((id) => !ids.has(id));
+  const change = {};
+  if (Object.keys(set).length) change.set = set;
+  if (add.length) change.add = add;
+  if (remove.length) change.remove = remove;
+  return Object.keys(change).length ? change : null;
+}

@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { averageReturn, profitChance, scratch } from '../src/lib/scratch.ts';
+import { table } from './support/tables.mjs';
 
 const systems = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'systems.json'), 'utf8'));
 const hasText = (value) => Boolean(value && (value.zh || value.vi || value.en));
@@ -28,7 +30,8 @@ test('resource dungeons list their stages and flag locked entries', () => {
   assert.deepEqual(dungeons.map((d) => d.stages.length), [5, 5, 6, 5, 6]);
   assert.deepEqual(dungeons.filter((d) => d.locked).map((d) => d.id), [2003, 2005]);
   for (const dungeon of dungeons) {
-    assert.ok(hasText(dungeon.workingName), `${dungeon.id} has no working name`);
+    assert.ok(hasText(dungeon.name) && hasText(dungeon.subtitle), `${dungeon.id} has no name`);
+    assert.equal(dungeon.locked, dungeon.unlockLevel === null, `${dungeon.id}: closed, or open from a player level`);
     for (const stage of dungeon.stages) assert.equal(stage.path, `/stages/${stage.id}`);
   }
 });
@@ -183,7 +186,7 @@ test('hero class, position and damage type match the beta character screen', () 
 test('hero class follows Unit.Occupation (FormationBonus: 1 guard, 2 damage, 3 support)', () => {
   const characters = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'characters.json'), 'utf8'));
   const units = new Map(
-    JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'Unit.json'), 'utf8')).map((row) => [row.ID, row])
+    table('Unit').map((row) => [row.ID, row])
   );
   const byOccupation = { 1: 'defense', 2: 'attack', 3: 'support' };
   for (const hero of characters) {
@@ -230,16 +233,51 @@ test('the star-upgrade system uses the beta name 重构 / Tái Cấu Trúc / Rec
   }
 });
 
-test('deck rewards give what the game writes for each goal', () => {
-  const texts = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'StringCn_zh-Hans.textmap.json'), 'utf8'));
-  const table = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'SdReward.json'), 'utf8'));
+test('deck rewards give what the table of the game holds for each goal', () => {
+  // The lines of the text map ("赤晶×100、贝里×20000…") still name the rewards of an earlier build.
+  const goals = new Map(table('SdReward').map((row) => [row.ID, row]));
   const rewards = new Map(systems.sdeck.rewards.map((entry) => [entry.id, entry]));
   assert.deepEqual([...rewards.values()].map((entry) => entry.once), [false, false, false, false, false, false, true, true]);
   for (const entry of rewards.values()) {
     assert.ok(entry.goal?.vi && entry.goal?.en && !/\{0\}/.test(entry.goal.vi), `goal of ${entry.id}`);
     for (const reward of entry.rewards) assert.ok(reward.name?.vi && reward.name?.en && reward.path, `item ${reward.id} of ${entry.id}`);
-    // The line of the game ("赤晶×50、基础强化匣×2…") names the items of both reward levels.
-    const line = texts[table.find((row) => row.ID === entry.id).DescKey];
-    if (line) assert.deepEqual(entry.rewards.map((reward) => reward.num).sort(), [...line.matchAll(/×(\d+)/g)].map((match) => Number(match[1])).sort(), line);
+    assert.deepEqual(entry.rewards.map((reward) => [reward.id, reward.num]), goals.get(entry.id).Rewards.map((reward) => [reward.ID, reward.Num]), `goal ${entry.id}`);
   }
+});
+
+test('mini-games list what they give in the main game', () => {
+  const rows = table('MiniGameReward');
+  const paid = (game) => rows.filter((row) => row.ActKey === game);
+  assert.equal(systems.expedition.milestones.length, paid('td').length);
+  assert.equal(systems.blockGame.milestones.length, paid('goose').length);
+  for (const { kind, need, rewards } of [...systems.expedition.milestones, ...systems.blockGame.milestones]) {
+    assert.ok(rewards.length && rewards.every((reward) => reward.name?.vi && reward.name?.en && reward.num > 0), kind);
+    assert.ok(kind === 'daily' || need > 0, kind);
+  }
+  // Every row of the kitchen shop is on the page with its own price, not the number in the good's name.
+  const sold = systems.lemonKitchen.goods.filter((good) => good.sale);
+  assert.deepEqual(new Set(sold.map((good) => good.sale.cost)), new Set(paid('lemon').map((row) => row.CostCoin)));
+  assert.equal(sold.length, paid('lemon').length);
+  for (const { id, sale } of sold) assert.ok(['week', 'month'].includes(sale.cycle) && sale.limit > 0 && sale.rewards.length, id);
+});
+
+test('scratch cards: the chances add up and a run pays what it hits', () => {
+  const { tickets, currency } = systems.scratchCards;
+  assert.equal(tickets.length, table('ScratchTicket').length);
+  assert.ok(currency.name.vi);
+  for (const ticket of tickets) {
+    assert.ok(ticket.name.vi && ticket.name.en && ticket.bonus.name.vi);
+    assert.ok(Math.abs(ticket.prizes.reduce((sum, prize) => sum + prize.chance, 0) - 1) < 1e-9);
+    assert.ok(averageReturn(ticket) > 0.5 && averageReturn(ticket) < 1.2, `${ticket.id}: ${averageReturn(ticket)}`);
+    assert.ok(profitChance(ticket) > 0 && profitChance(ticket) < 0.5);
+    // The highest roll is the card without a prize, the lowest the best prize.
+    assert.equal(scratch(ticket, 3, () => 0.999999999).won, 0);
+    assert.equal(scratch(ticket, 3, () => 0).won, 3 * ticket.prizes[0].amount);
+  }
+});
+
+test('every feature with a condition says what opens it', () => {
+  const rows = table('Function').filter((row) => row.UnlockList?.length && !row.Closed);
+  assert.equal(systems.playerLevel.unlocks.length, rows.length);
+  for (const { id, name, stage, level } of systems.playerLevel.unlocks) assert.ok(name?.vi && name?.en && (stage?.index || level), String(id));
 });

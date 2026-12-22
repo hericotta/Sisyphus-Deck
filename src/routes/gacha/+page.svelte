@@ -50,7 +50,7 @@
 />
 
 {#snippet memberLink(member: any)}
-  <a href={member.path} class="reward-chip py-1 pl-1 hover:border-brass-500/50 hover:text-brass-300">
+  <a href={member.path} class="reward-chip py-1 pl-1 hover:border-crimson-500/50 hover:text-crimson-300">
     <Portrait src={member.image} size={26} rarity={member.rare} />
     {display(member.name, locale).text ?? `#${member.id}`}
   </a>

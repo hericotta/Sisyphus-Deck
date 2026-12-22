@@ -49,9 +49,13 @@ test('the simulator keeps every guarantee of the banners', () => {
 });
 
 test('the simulator gives the consolidated rates the game states', () => {
-  for (const [id, five, four] of [[2, 0.0214, 0.1535], [4, 0.0315, 0.1535]]) {
+  for (const id of [2, 4]) {
     const rules = rulesOf(id);
-    assert.equal(rules.rate4, 0.1);
+    // "出现概率15%（包含保底综合概率18.09%）"
+    const stated = (rare) => [...rules.rates[rare].zh.matchAll(/([\d.]+)%/g)].map((match) => Number(match[1]) / 100);
+    const [[, five], [base4, four]] = [stated(5), stated(4)];
+    assert.ok(five > 0.02 && four > 0.15, `${id}: ${five} ${four}`);
+    assert.equal(rules.rate4, base4);
     const pulls = run(rules, 400_000);
     const rate = (rare) => pulls.filter((pull) => pull.rare === rare).length / pulls.length;
     assert.ok(Math.abs(rate(5) - five) < 0.0008, `${id} 5★ ${rate(5)}`);

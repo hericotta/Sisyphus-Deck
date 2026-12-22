@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
+  import { R2_PUBLIC_BASE } from '#lib/assets';
   import { t, type Locale } from '#lib/i18n';
   import Icon from '#lib/components/Icon.svelte';
 
@@ -14,10 +15,9 @@
   <div class="relative w-full overflow-hidden rounded-md border border-hull-600/60 bg-hull-850/60 px-5 py-10">
     <div class="sonar-rings pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="relative flex flex-col items-center">
-      <span class="grid h-14 w-14 place-items-center rounded-xl border border-crimson-500/30 bg-crimson-500/5 text-crimson-300">
-        <Icon name="alert" size={24} />
-      </span>
-      <p class="kicker mt-4">{page.status}</p>
+      <!-- Zero's stickers from the game: puzzled for a missing page, sweating for a failure. -->
+      <img src={`${R2_PUBLIC_BASE}/activity/emote_${missing ? 5 : 7}.webp`} alt="" width="112" height="112" decoding="async" class="h-28 w-28 object-contain" />
+      <p class="kicker mt-3">{page.status}</p>
       <h1 class="mt-1 font-display text-2xl text-foam-100">{title}</h1>
       <p class="mt-2 max-w-lg text-sm leading-5 text-foam-400">
         {t(locale, missing ? 'error.notFoundDesc' : 'error.failedDesc')}

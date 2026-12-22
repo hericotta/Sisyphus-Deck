@@ -11,7 +11,9 @@ const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')
 
 const localization = read('data/normalized/localization.json');
 const meta = read('data/normalized/meta.json');
-const zh = read('data/source/StringCn_zh-Hans.textmap.json');
+const shipped = read('data/source/StringCn_zh-Hans.textmap.json');
+const later = Object.fromEntries(Object.entries(read('data/archive-overlay/game-texts.json').texts).map(([key, text]) => [key, text.zh]));
+const zh = { ...shipped, ...later };
 
 const vi = localization.vi;
 const sources = localization.viSources;
@@ -22,9 +24,11 @@ test('Crowdin remains the primary direct translation source', () => {
   assert.ok(stats.sourceCounts.crowdin >= 1164, `Crowdin direct keys: ${stats.sourceCounts.crowdin}`);
   assert.ok(stats.crowdinUsableKeys >= 1164, `Crowdin usable keys: ${stats.crowdinUsableKeys}`);
   assert.equal(stats.conflicts, 4);
-  // 4 upstream mismatches, the 13 names renamed to their beta wording (BETA_ZH_NAMES)
-  // and the 39 共鸣 → 重构 strings (BETA_RECONSTRUCTION_KEYS).
-  assert.equal(stats.sourceMismatches, 56);
+  // The texts the later build rewrote (data/archive-overlay/game-texts.json), the 17 it no longer
+  // has where 共鸣 became 重构 (scripts/lib/texts.mjs), and 2 upstream mismatches it left alone.
+  const rewritten = Object.keys(later).filter((key) => shipped[key] !== undefined && shipped[key] !== later[key]);
+  assert.ok(rewritten.length > 800, `${rewritten.length} rewritten texts`);
+  assert.equal(stats.sourceMismatches, rewritten.length + 17 + 2);
 });
 
 test('exact-reuse and legacy layers are additive, not overwriting Crowdin', () => {

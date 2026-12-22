@@ -1,7 +1,37 @@
-/** Event modes that only the text map describes: the expedition, the kitchen, the block puzzle. */
+/** Event modes: the expedition, the kitchen, the block puzzle (told by the text map) and the scratch cards. */
 import { literal } from '../textmap.mjs';
 
-export function buildExpedition({ zhMap, mediaSrc, characterById, heroBrief, textOrNull }) {
+/** What the mini-games hand out in the main game (MiniGameReward), by the game's own key. */
+const MILESTONE = { 20: 'wave', 21: 'daily', 22: 'challenge', 30: 'clear' };
+const LIMIT_CYCLE = { 1: 'week', 2: 'month' };
+
+function milestones({ tableData, rewardsOf }, game) {
+  return tableData.MiniGameReward
+    .filter((row) => row.ActKey === game && MILESTONE[row.CondType])
+    .sort((a, b) => a.Group - b.Group || a.Sort - b.Sort)
+    .map((row) => ({ kind: MILESTONE[row.CondType], need: row.Need ?? null, rewards: rewardsOf(row.Rewards) }));
+}
+
+/** Lucky scratch cards: price, prizes and what a card gives back on average. */
+export function buildScratchCards({ tableData, rewardRef, textOrNull }) {
+  const tickets = tableData.ScratchTicket.map((row) => {
+    const prizes = tableData.ScratchPrize.filter((prize) => prize.Tier === row.ID);
+    const weight = prizes.reduce((sum, prize) => sum + prize.Weight, 0);
+    return {
+      id: row.ID,
+      name: textOrNull(row.NameKey),
+      price: row.Price,
+      dailyLimit: row.DailyLimit,
+      bonus: rewardRef({ Type: row.BonusType, ID: row.BonusID, Num: row.BonusNum }),
+      prizes: prizes
+        .map((prize) => ({ rank: prize.Level, amount: (row.Price * prize.MultPct) / 100, chance: prize.Weight / weight }))
+        .sort((a, b) => b.amount - a.amount)
+    };
+  });
+  return { name: textOrNull('UI.Function.Scratch'), currency: rewardRef({ Type: 1, ID: 5, Num: 1 }), tickets };
+}
+
+export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, heroBrief, rewardsOf, textOrNull }) {
   // ---- Tower-defense mini-game (UI.TDGame.*): defined only by TextMap strings ----
   const td = (key) => textOrNull(`UI.TDGame.${key}`);
   const tdHero = (heroId, descKey, titleKey = null) => {
@@ -30,6 +60,7 @@ export function buildExpedition({ zhMap, mediaSrc, characterById, heroBrief, tex
       { no: 3, name: td('Level10'), intro: td('Intro10'), mechanic: td('ChallengeMech3'), difficulty: td('ChallengeDiff3'), boss: { name: td('MonFactoryBoss'), phases: tdPhases('Factory') }, hints: [] }
     ],
     endless: { name: td('LevelEndless'), rules: td('EndRules'), unlock: td('EndLocked'), attempts: td('EndStarRule2'), reset: td('EndResetAt') },
+    milestones: milestones({ tableData, rewardsOf }, 'td'),
     crew: [
       tdHero(5001, 'DescZero2'),
       tdHero(5005, 'DescScorpion', 'CrewTitleScorpion'),
@@ -75,7 +106,7 @@ export function buildExpedition({ zhMap, mediaSrc, characterById, heroBrief, tex
   return expedition;
 }
 
-export function buildKitchen({ tableData, zhMap, characterById, enemyById, textOrNull }) {
+export function buildKitchen({ tableData, zhMap, characterById, enemyById, rewardsOf, textOrNull }) {
   const { Hero: heroRows } = tableData;
   // ---- Laimont's Kitchen event (UI.LemonKitchen.*): defined only by TextMap strings ----
   const lk = (key) => textOrNull(`UI.LemonKitchen.${key}`);
@@ -83,7 +114,19 @@ export function buildKitchen({ tableData, zhMap, characterById, enemyById, textO
   const lkList = (prefix) => lkKeys(prefix).map((id) => ({ id, name: lk(`${prefix}.${id}`) })).filter((entry) => entry.name);
   const heroByEngName = new Map(heroRows.filter((row) => row.NameEng).map((row) => [String(row.NameEng).toLowerCase(), row.ID]));
   heroByEngName.set('andoni', 3006);
-  const lkGoods = lkKeys('Goods').map((id) => ({ id, name: lk(`Goods.${id}`), description: lk(`Goods.${id}.Desc`), mainGame: /×\d+$/.test(zhMap.get(`UI.LemonKitchen.Goods.${id}`) || '') })).filter((good) => good.name);
+  // The goods for the main game are sold as the table says; the numbers in their names are older.
+  const sales = new Map(tableData.MiniGameReward.filter((row) => row.ActKey === 'lemon').map((row) => [row.DescKey, row]));
+  const lkGoods = lkKeys('Goods').map((id) => {
+    const key = `UI.LemonKitchen.Goods.${id}`;
+    const sale = sales.get(key);
+    return {
+      id,
+      name: lk(`Goods.${id}`),
+      description: lk(`Goods.${id}.Desc`),
+      mainGame: /×\d+$/.test(zhMap.get(key) || ''),
+      sale: sale ? { cost: sale.CostCoin, limit: sale.Limit, cycle: LIMIT_CYCLE[sale.LimitCycle], rewards: rewardsOf(sale.Rewards) } : null
+    };
+  }).filter((good) => good.name);
   // The kitchen names its monster guests by model or pinyin; these are the bestiary
   // rows of the same monster (pumpkin, gang thug and candle monster have none).
   const KITCHEN_ENEMY = Object.fromEntries(
@@ -143,7 +186,7 @@ export function buildKitchen({ tableData, zhMap, characterById, enemyById, textO
   return lemonKitchen;
 }
 
-export function buildBlockGame({ textOrNull }) {
+export function buildBlockGame({ tableData, rewardsOf, textOrNull }) {
   // ---- Piece's block puzzle event (UI.GooseGame.*): defined only by TextMap strings ----
   const gg = (key) => textOrNull(`UI.GooseGame.${key}`);
   const blockGame = {
@@ -154,6 +197,7 @@ export function buildBlockGame({ textOrNull }) {
     startTip: gg('StartTip'),
     loseTip: gg('LoseTip'),
     reward: { title: gg('ActReward'), text: gg('ActRewardDesc') },
+    milestones: milestones({ tableData, rewardsOf }, 'goose'),
     collection: { title: gg('Collection'), how: gg('CollectHow') },
     modes: { title: gg('ModeTitle'), items: ['ModeQQ', 'ModeToy'].map(gg).filter(Boolean) },
     props: ['PropGather', 'PropMoveOut', 'PropShuffle'].map(gg).filter(Boolean),

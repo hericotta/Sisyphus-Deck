@@ -62,11 +62,11 @@
             aria-current={on ? 'true' : undefined}
             aria-disabled={disabled || undefined}
             data-sveltekit-noscroll
-            class="flex w-full flex-col items-center gap-1 rounded-lg border p-2 text-center transition {on ? 'border-brass-400 bg-brass-500/15' : 'border-hull-600/60 bg-hull-900/40 hover:border-hull-500'} {disabled ? 'pointer-events-none opacity-40' : ''}"
+            class="pick-tile w-full p-2 text-center {disabled ? 'pointer-events-none opacity-40' : ''}"
           >
             <span class="relative inline-grid overflow-hidden rounded-md">
               <Portrait src={hero.image} size={56} rarity={hero.rare} />
-              {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-brass-200"><Icon name="check" size={18} /></span>{/if}
+              {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-foam-100"><Icon name="check" size={18} /></span>{/if}
             </span>
             <span class="line-clamp-1 text-xs text-foam-100">{text(hero.name)}</span>
           </a>
@@ -99,7 +99,7 @@
               <th class="sticky left-0 bg-hull-900/95 p-3 text-left text-2xs uppercase tracking-wide text-foam-500">Lv.{data.level}</th>
               {#each data.compared as hero (hero.id)}
                 <th class="p-3 text-left font-normal">
-                  <a href={hero.path} class="flex items-center gap-2.5 font-semibold text-foam-100 hover:text-brass-300">
+                  <a href={hero.path} class="flex items-center gap-2.5 font-semibold text-foam-100 hover:text-crimson-300">
                     <Portrait src={hero.image} size={44} rarity={hero.rare} />
                     {text(hero.name)}
                   </a>

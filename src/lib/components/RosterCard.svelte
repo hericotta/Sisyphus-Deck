@@ -2,8 +2,8 @@
   /** Card of a character or Tidemark in a list: 3:4 art, name over a rarity-tinted foot. */
   import { cardSrc, cardSrcset as cardSrcsetOf } from '#lib/assets';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
-  import Icon from './Icon.svelte';
   import RarityStrip from './RarityStrip.svelte';
+  import RoleIcon from './RoleIcon.svelte';
 
   type Badge = { key: string; label: string } | null;
 
@@ -29,7 +29,6 @@
     eager?: boolean;
   } = $props();
 
-  const roleIcon: Record<string, string> = { attack: 'sword', defense: 'shield', support: 'heart' };
   // Formation rows as three columns, front on the right (the enemy side).
   const formationColumn: Record<string, number> = { back: 0, middle: 1, front: 2 };
 
@@ -65,11 +64,11 @@
         onerror={() => (broken = true)}
       />
     {:else}
-      <EntityPlaceholder {category} label={title} className="h-full w-full rounded-none border-0" />
+      <EntityPlaceholder {category} label={title} />
     {/if}
     {#if role}
       <span class="roster-card-badge top-1.5" title={role.label} aria-label={role.label} role="img">
-        <Icon name={roleIcon[role.key] ?? 'circle'} size={14} strokeWidth={2} />
+        <RoleIcon role={role.key} size={18} />
       </span>
     {/if}
     {#if formation && formation.key in formationColumn}

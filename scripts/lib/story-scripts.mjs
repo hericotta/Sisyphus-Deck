@@ -94,8 +94,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
       };
     });
     const stage = stageOf.get(fileName);
-    // A script that only the archive has names its place itself.
-    const affinity = chapter?.heroId ? { HeroID: chapter.heroId, Level: chapter.level } : affinityOf.get(fileName);
+    const affinity = affinityOf.get(fileName);
     const people = [...cast.values()];
     return {
       lines,
@@ -108,8 +107,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
         part: partOf(fileName),
         stage: stage ? { id: stage.id, path: stage.path, index: stage.stageIndex, name: stage.name, chapterId: stage.chapter?.id ?? null } : null,
         affinity: affinity ? { heroId: affinity.HeroID, level: affinity.Level } : null,
-        ...(chapter?.arc ? { arc: chapter.arc } : {}),
-        ...(chapter?.heroId || chapter?.arc ? { unopened: true } : {})
+        ...(chapter?.arc ? { arc: chapter.arc } : {})
       }
     };
   };

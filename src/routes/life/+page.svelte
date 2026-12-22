@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
-  import ItemIcon from '#lib/components/ItemIcon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
@@ -88,7 +88,7 @@
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {#each cut(section.id, section.list) as entry (entry.id)}
           <li class="tile">
-            <p class="flex items-center gap-2.5 font-medium text-foam-100"><ItemIcon src={entry.iconSrc} category="item" compact className="h-12 w-12 shrink-0" />{display(entry.name, locale).text}</p>
+            <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={entry.iconSrc} icon="package" size={48} />{display(entry.name, locale).text}</p>
             {#if display(entry.description, locale).text}<ClampText text={display(entry.description, locale).text?.trim() ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs">
               {#each stats(entry, locale) as [label, value] (label)}

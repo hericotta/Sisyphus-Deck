@@ -7,6 +7,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import ProfileList from '#lib/components/ProfileList.svelte';
+  import PostCard from '#lib/components/PostCard.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import LevelStats from '#lib/components/LevelStats.svelte';
@@ -21,6 +22,7 @@
   import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
   import { attributeForType } from '#lib/attribute-registry';
   import { r2Src } from '#lib/assets';
+  import RoleIcon from '#lib/components/RoleIcon.svelte';
   import { bgm } from '#lib/bgm.svelte';
 
   let { data }: { data: any } = $props();
@@ -101,6 +103,9 @@
   const VOICE_PREVIEW = 8;
   let showAllVoices = $state(false);
   let visibleVoices = $derived(showAllVoices ? voices : voices.slice(0, VOICE_PREVIEW));
+  const POST_PREVIEW = 4;
+  let posts = $derived(data.posts ?? []);
+  let showAllPosts = $state(false);
   let descOpen = $state(false);
   let descLong = $derived((description.text ?? '').length > 240);
   // CV: pinyin for Chinese names (from the original Chinese), Latin names kept.
@@ -171,6 +176,7 @@
     ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
     ...(favorCg ? [{ id: 'affinity-cg', label: t(locale, 'characters.favorCg') }] : []),
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
+    ...(posts.length ? [{ id: 'posts', label: t(locale, 'story.kind.moment'), count: posts.length }] : []),
     ...(reactions.length ? [{ id: 'reactions', label: t(locale, 'react.title'), count: reactions.length }] : []),
     ...(outfits.length || fullBody ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
     ...(character.subcards.length ? [{ id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }] : [])
@@ -266,7 +272,7 @@
         >
           <span>{t(locale, chip.label)}</span>
           <span class="inline-flex items-center gap-1">
-            {display(chip.entry.name, locale).text}
+            {#if chip.id === 'role'}<RoleIcon role={chip.entry.key} size={14} />{/if}{display(chip.entry.name, locale).text}
             <Icon name="chevron-down" className="h-3 w-3 transition-transform {openInfo === chip.id ? 'rotate-180' : ''}" />
           </span>
         </button>
@@ -480,10 +486,26 @@
   </section>
   {/if}
 
+  {#if posts.length}
+  <section id="posts" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'story.kind.moment')}</h2>
+    <div class="post-feed">
+      {#each showAllPosts ? posts : posts.slice(0, POST_PREVIEW) as post (post.path)}<PostCard {post} {locale} link showAuthor={false} />{/each}
+    </div>
+    {#if posts.length > POST_PREVIEW}
+      <div class="flex justify-center">
+        <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllPosts} onclick={() => (showAllPosts = !showAllPosts)}>
+          {showAllPosts ? t(locale, 'detail.showLess') : tf(locale, 'story.post.all', { count: posts.length })}
+        </button>
+      </div>
+    {/if}
+  </section>
+  {/if}
+
   {#if reactions.length}
   <section id="reactions" class="detail-section">
     <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>
-    <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="text-brass-300 hover:text-brass-200">{t(locale, 'nav.phone')}</a></p>
+    <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="link">{t(locale, 'nav.phone')}</a></p>
     <ul class="grid gap-2 md:grid-cols-2">
       {#each reactions as row (row.index)}
         <li class="panel-flat min-w-0 p-3">

@@ -32,7 +32,7 @@
   function pull(times: number) {
     if (!current) return;
     const { banner, curve } = current;
-    const rules = { chances: curve.pulls.map((row: any) => row.chance), rate4: banner.rate4, pity4: banner.pity4 ?? 10, upRate: banner.upRate, featured: banner.featured, pools: banner.pools };
+    const rules = { chances: curve.pulls.map((row: any) => row.chance), rate4: banner.rate4, pity4: banner.pity4 ?? 10, fiveRestarts4: banner.fiveRestarts4, upRate: banner.upRate, featured: banner.featured, pools: banner.pools };
     const state = { ...run.state };
     const latest = Array.from({ length: times }, (_, index) => ({ ...pullOnce<any>(rules, state, chosenId), key: run.total + index + 1 }));
     runs[banner.id] = {

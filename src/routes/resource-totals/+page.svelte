@@ -89,7 +89,6 @@
             <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3 pl-1.5">
               <span class="font-medium text-foam-100">{t(locale, `rt.cat.${category.id}` as TranslationKey)}</span>
               <span class="text-2xs text-foam-500 tabular-nums">{category.items.length} {t(locale, 'rt.items')}</span>
-              {#if category.placeholder}<span class="chip chip-ember text-2xs">{t(locale, 'rt.placeholder')}</span>{/if}
               <span class="ml-auto flex flex-wrap gap-1.5 text-xs">
                 {#each amountChips(categoryTotals[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>{/each}
               </span>
@@ -98,7 +97,7 @@
               {#each category.items as item (item.id)}
                 <li class="flex items-baseline gap-2 py-1">
                   <span class="min-w-0 flex-1 break-words">
-                    {#if item.path}<a href={item.path} class="text-foam-200 hover:text-brass-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
+                    {#if item.path}<a href={item.path} class="text-foam-200 hover:text-crimson-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
                     {#if text(item.sub)}<span class="text-foam-500"> · {text(item.sub)}</span>{/if}
                     {#if item.level}<span class="text-foam-500" title={t(locale, 'stage.level')}> · Lv {item.level}</span>{/if}
                     {#if item.levels}<span class="text-foam-500"> · {tf(locale, 'rt.levels', { 0: item.levels })}</span>{/if}

@@ -13,6 +13,8 @@
   let maxLevel = $derived(pl.levels.length || 100);
   // EXP from level `from` to level `to`: the rows from..to-1 hold the EXP to reach the next level.
   let expNeeded = $derived(pl.levels.filter((row: any) => row.level >= from && row.level < to).reduce((sum: number, row: any) => sum + (row.exp ?? 0), 0));
+  // The page of a feature, by its row in the game's feature table.
+  const FEATURE_PAGE: Record<number, string> = { 1: '/cabin-live', 3: '/tasks', 5: '/shops', 7: '/phone', 10: '/expedition', 13: '/achievements', 21: '/resource-dungeons', 22: '/abyss' };
   let staminaName = $derived(text(pl.stamina) ?? '');
 </script>
 
@@ -29,6 +31,20 @@
       <p class="pb-2 text-foam-200">{t(locale, 'pl.expNeeded')}: <span class="font-display text-lg text-brass-300 tabular-nums">{formatNumber(expNeeded, locale)}</span></p>
     </div>
     <p class="mt-2 text-xs text-foam-500">{tf(locale, 'pl.total', { n: formatNumber(pl.totalExp ?? 0, locale) })}</p>
+  </section>
+
+  <section>
+    <h2 class="section-title mb-3">{t(locale, 'pl.unlocks')}</h2>
+    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      {#each pl.unlocks ?? [] as entry (entry.id)}
+        <li class="tile flex items-center justify-between gap-3 text-sm">
+          {#if FEATURE_PAGE[entry.id]}<a href={FEATURE_PAGE[entry.id]} class="min-w-0 font-medium text-foam-100 hover:text-crimson-300">{text(entry.name)}</a>
+          {:else}<span class="min-w-0 font-medium text-foam-100">{text(entry.name)}</span>{/if}
+          {#if entry.stage}<a href={entry.stage.path} class="chip chip-gold shrink-0 hover:border-crimson-500/60">{tf(locale, 'pl.afterStage', { stage: entry.stage.index })}</a>
+          {:else}<span class="chip shrink-0">{tf(locale, 'pl.atLevel', { n: entry.level })}</span>{/if}
+        </li>
+      {/each}
+    </ul>
   </section>
 
   <section>

@@ -11,6 +11,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import JsonLd from '#lib/components/JsonLd.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import PostCard from '#lib/components/PostCard.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import ScriptView from './ScriptView.svelte';
 
@@ -21,7 +22,9 @@
   let group = $derived(data.group);
   let title = $derived(display(entry.titleValue, locale));
   let body = $derived(display(entry.textValue, locale));
-  let heading = $derived(title.text ?? storyKindLabel(locale, entry.kind));
+  let author = $derived(data.post ? (display(data.post.hero?.name, locale).text ?? '') : '');
+  // A post has no title of its own.
+  let heading = $derived(data.post ? tf(locale, 'story.postBy', { name: author }) : (title.text ?? storyKindLabel(locale, entry.kind)));
 
   // The player's reply is both title and text: show it once.
   let bodyText = $derived(body.text === title.text ? null : body.text);
@@ -31,7 +34,7 @@
   let part = $derived.by(() => {
     if (script && (group.kind === 'main' || group.kind === 'arc')) return t(locale, `story.part.${script.part as 'before' | 'after' | 'story'}`);
     // Every character has a "Greeting": say whose it is.
-    return !script && entry.heroes.length === 1 ? (display(entry.heroes[0].name, locale).text ?? '') : '';
+    return !script && !data.post && entry.heroes.length === 1 ? (display(entry.heroes[0].name, locale).text ?? '') : '';
   });
   let eyebrow = $derived.by(() => {
     if (data.chapter) return display(data.chapter.number, locale).text ?? '';
@@ -133,7 +136,15 @@
   chips={script ? chips : undefined}
   aside={script ? aside : undefined}
 >
-  {#if hasText}
+  {#if data.post}
+    <div class="max-w-2xl"><PostCard post={data.post} {locale} /></div>
+    {#if data.otherPosts.length}
+      <section>
+        <h2 class="section-title mb-3">{tf(locale, 'story.postMore', { name: author })}</h2>
+        <div class="post-feed">{#each data.otherPosts as post (post.path)}<PostCard {post} {locale} link />{/each}</div>
+      </section>
+    {/if}
+  {:else if hasText}
     <section class="surface-light rounded-md border p-5">
       {#if bodyText}
         <h2 class="section-title mb-3">{t(locale, script || data.chapter ? 'story.summary' : 'common.description')}</h2>
@@ -168,7 +179,7 @@
     </section>
   {/if}
 
-  {#if entry.heroes.length}
+  {#if entry.heroes.length && !data.post}
     <section>
       <h2 class="section-title mb-2">{t(locale, 'story.heroes')}</h2>
       <div class="flex flex-wrap gap-2">
@@ -195,7 +206,7 @@
     </nav>
   {/if}
 
-  {#if !hasText && !entry.blocks.length && !data.chapter}
+  {#if !data.post && !hasText && !entry.blocks.length && !data.chapter}
     <EmptyState icon="scroll" />
   {/if}
 </EntityDetailLayout>

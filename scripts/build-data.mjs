@@ -24,7 +24,7 @@ import { addOutfits, buildCustomization } from './lib/systems/customization.mjs'
 import { buildDeckBattle } from './lib/systems/deck-battle.mjs';
 import { buildResourceDungeons } from './lib/systems/dungeons.mjs';
 import { buildResourceTotals, buildShops, buildTopUp } from './lib/systems/economy.mjs';
-import { buildBlockGame, buildExpedition, buildKitchen } from './lib/systems/events.mjs';
+import { buildBlockGame, buildExpedition, buildKitchen, buildScratchCards } from './lib/systems/events.mjs';
 import { buildGacha, buildGachaOdds } from './lib/systems/gacha.mjs';
 import { buildGuides } from './lib/systems/guides.mjs';
 import { buildLife } from './lib/systems/life.mjs';
@@ -44,7 +44,7 @@ function main() {
   console.log('Verifying immutable source hashes...');
   const verifiedSources = [...verifySources(), ...verifySecondarySources()];
 
-  const { tableData, tableIndex, totalRecords } = loadTables();
+  const { tableData, earlierRows, tableIndex, totalRecords } = loadTables();
   const {
     zhMap, viMap, enMap, itemRows, zhRawKeyCount, languageRegistry, xliff, crowdinVi, crowdinViText, viSourceCounts
   } = loadTexts({ tableData });
@@ -93,16 +93,16 @@ function main() {
   });
   const buffs = buildBuffs({ tableData, gameText });
   const { rewardItem, rewardRef, rewardsOf, packContents, dropRef } = buildRewards({
-    tableData, gameText, tidemarkById, itemFor, characterById, heroBrief, devName, enemyById
+    tableData, gameText, tidemarkById, equipment, itemFor, characterById, heroBrief, devName, enemyById
   });
   const { recipeEntities, composeEntities, recipes } = buildRecipes({
     tableData, zhMap, gameText, mediaSrc, iconSrc, itemOf, rewardItem, rewardsOf
   });
-  const { RES_DUNGEON, storyChapterById, stages } = buildStages({
-    tableData, zhMap, gameText, mediaSrc, devName, enemyById, rewardRef, packContents, dropRef
+  const { storyChapterById, stages } = buildStages({
+    tableData, zhMap, gameText, textOrNull, mediaSrc, enemyById, rewardRef, packContents, dropRef
   });
   const { storyEntries, storyRedirects } = buildStory({
-    tableData, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items, characters, characterById,
+    tableData, earlierRows, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items, characters, characterById,
     heroBrief, storyChapterById, stages
   });
 
@@ -119,11 +119,12 @@ function main() {
   const sdeck = buildDeckBattle({
     tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
   });
-  const expedition = buildExpedition({ zhMap, mediaSrc, characterById, heroBrief, textOrNull });
-  const lemonKitchen = buildKitchen({ tableData, zhMap, characterById, enemyById, textOrNull });
-  const blockGame = buildBlockGame({ textOrNull });
+  const expedition = buildExpedition({ tableData, zhMap, mediaSrc, characterById, heroBrief, rewardsOf, textOrNull });
+  const lemonKitchen = buildKitchen({ tableData, zhMap, characterById, enemyById, rewardsOf, textOrNull });
+  const blockGame = buildBlockGame({ tableData, rewardsOf, textOrNull });
+  const scratchCards = buildScratchCards({ tableData, rewardRef, textOrNull });
   const resDungeons = buildResourceDungeons({
-    tableData, avatarSrc, packContents, dropRef, RES_DUNGEON, stages, textOrNull
+    tableData, avatarSrc, packContents, dropRef, stages, textOrNull
   });
   const { keyShopRow, resourceTotals } = buildResourceTotals({
     tableData, characterById, packContents, storyChapterById, stages, textOrNull, resDungeons, achievementTypes
@@ -131,17 +132,17 @@ function main() {
   const topUp = buildTopUp({ tableData, textOrNull, keyShopRow });
   const gachaOdds = buildGachaOdds({ tableData, gachaBanners });
   const shops = buildShops({ tableData, tidemarks, characterById, rewardRef, textOrNull });
-  const playerLevel = buildPlayerLevel({ tableData, textOrNull });
+  const playerLevel = buildPlayerLevel({ tableData, stages, textOrNull });
   const cabinLive = buildCabinLive({ tableData, characters, heroBrief, textOrNull });
   const phone = buildPhone({ tableData, zhMap, tidemarks, characterById, heroBrief, rewardRef, textOrNull });
   const customization = buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull });
   const guides = buildGuides({ zhMap, textOrNull });
   const systems = {
-    achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame,
+    achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, scratchCards,
     resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides
   };
 
-  linkItems({ items, itemFor, itemOf, tables: tableData, stages, characters, tidemarks, enemies, recipes, systems });
+  linkItems({ items, itemFor, itemOf, rewardItem, tables: tableData, stages, characters, tidemarks, enemies, recipes, systems });
 
   const meta = buildMeta({
     verifiedSources, tableIndex, totalRecords, zhMap, viMap, zhRawKeyCount, languageRegistry, xliff, crowdinVi,

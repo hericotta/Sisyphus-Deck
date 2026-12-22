@@ -105,7 +105,7 @@
       <div class="panel p-0">
         <div class="flex flex-wrap items-center gap-2.5 border-b border-hull-600/60 p-3">
           <Portrait src={hero.iconSrc} size={36} />
-          <a href={hero.path} class="font-display text-base text-foam-100 hover:text-brass-300">{heroName(hero)}</a>
+          <a href={hero.path} class="font-display text-base text-foam-100 hover:text-crimson-300">{heroName(hero)}</a>
           <span class="text-xs text-foam-500">{hero.own ? t(locale, 'cl.ownSchedule') : t(locale, 'cl.sharedSchedule')}</span>
         </div>
         <ol>

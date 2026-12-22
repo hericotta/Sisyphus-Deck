@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { table } from './support/tables.mjs';
 
 const json = (...parts) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', ...parts), 'utf8'));
 const read = (name) => json('normalized', name);
-const table = (name) => json('source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', `${name}.json`);
 
 const stages = read('stages.json');
 const enemies = read('enemies.json');
@@ -16,19 +16,45 @@ const stageRows = new Map(table('Stage').map((row) => [row.ID, row]));
 const pools = new Map(table('DropPool').map((row) => [row.ID, row]));
 const packs = new Map(table('Drop').map((row) => [row.ID, (row.DropPoolIds ?? []).map((id) => pools.get(id)).filter(Boolean)]));
 
-test('a stage gives what its two packs hold, and the chances of a pool add up to how often it comes up', () => {
+/** Item → how likely each total amount of one run is, worked out pool by pool. */
+function outcomes(pack) {
+  const items = new Map();
+  for (const pool of packs.get(pack) ?? []) {
+    const weights = pool.RewardPools.map((reward) => (pool.RewardPools.length > 1 ? reward.Weight : 1));
+    const all = weights.reduce((sum, weight) => sum + weight, 0);
+    for (const id of new Set(pool.RewardPools.map((reward) => reward.ID))) {
+      const before = items.get(id) ?? new Map([[0, 1]]);
+      const after = new Map();
+      const put = (amount, chance) => chance > 1e-12 && after.set(amount, (after.get(amount) ?? 0) + chance);
+      for (const [amount, chance] of before) {
+        let none = 1;
+        pool.RewardPools.forEach((reward, index) => {
+          if (reward.ID !== id) return;
+          const share = (pool.DropRate / 1000) * (weights[index] / all);
+          none -= share;
+          put(amount + reward.Num, chance * share);
+        });
+        put(amount, chance * none);
+      }
+      items.set(id, after);
+    }
+  }
+  return items;
+}
+
+test('a stage names every item of its two packs once, with the least and most a run gives and how often it comes up', () => {
   for (const stage of stages) {
     const row = stageRows.get(stage.id);
     for (const [when, pack] of [['first', row.DropID], ['repeat', row.RepeatDropID]]) {
-      const given = [...stage.rewards[when]];
-      for (const pool of packs.get(pack) ?? []) {
-        const part = given.splice(0, pool.RewardPools.length);
-        assert.deepEqual(part.map(({ id, num }) => [id, num]), pool.RewardPools.map(({ ID, Num }) => [ID, Num]), `${stage.id} ${when}`);
-        const chance = part.reduce((sum, reward) => sum + (reward.chance ?? 1), 0);
-        assert.ok(Math.abs(chance - pool.DropRate / 1000) < 1e-9, `${stage.id} ${when}: ${chance}`);
-        for (const reward of part) assert.ok(reward.name?.vi && reward.name.en && reward.path, `${stage.id}: reward ${reward.id}`);
+      const expected = outcomes(pack);
+      assert.deepEqual(stage.rewards[when].map((reward) => reward.id), [...expected.keys()], `${stage.id} ${when}`);
+      for (const reward of stage.rewards[when]) {
+        const amounts = expected.get(reward.id);
+        const given = [...amounts.keys()].filter(Boolean);
+        assert.deepEqual([reward.num, reward.max ?? reward.num], [Math.min(...given), Math.max(...given)], `${stage.id} ${when}: item ${reward.id}`);
+        assert.ok(Math.abs((reward.chance ?? 1) - (1 - (amounts.get(0) ?? 0))) < 1e-9, `${stage.id} ${when}: item ${reward.id}`);
+        assert.ok(reward.name?.vi && reward.name.en && reward.path, `${stage.id}: reward ${reward.id}`);
       }
-      assert.deepEqual(given, [], `${stage.id} ${when} gives more than its pack`);
     }
   }
   // Story and battle stages and dungeon floors; the Abyss pays through its progress boxes.
@@ -60,18 +86,24 @@ test('the enemies of field battles are the only ones that drop something', () =>
 
 test('what the pages say once for a whole dungeon holds for each of its floors', () => {
   const byId = new Map(stages.map((stage) => [stage.id, stage]));
-  const firstClears = new Set();
   for (const dungeon of dungeons) {
     const floors = dungeon.stages.map((floor) => byId.get(floor.id));
     assert.equal(new Set(floors.map((floor) => `${floor.cost.num}|${floor.limitTime}`)).size, 1, `dungeon ${dungeon.id}`);
-    for (const floor of floors) firstClears.add(JSON.stringify(floor.rewards.first));
-    // The range on /drops covers the amount on every floor.
-    for (const reward of dungeon.rewards.repeat) {
-      const amounts = floors.map((floor) => floor.rewards.repeat.find((entry) => entry.path === reward.path).num);
-      assert.deepEqual([reward.num, reward.max ?? reward.num], [Math.min(...amounts), Math.max(...amounts)], `dungeon ${dungeon.id}`);
+    // The range on /drops covers the amount on every floor that gives the item, and misses no item.
+    for (const when of ['first', 'repeat']) {
+      const given = Map.groupBy(floors.flatMap((floor) => floor.rewards[when]), (reward) => reward.id);
+      assert.deepEqual(new Set(dungeon.rewards[when].map((reward) => reward.id)), new Set(given.keys()), `dungeon ${dungeon.id} ${when}`);
+      for (const reward of dungeon.rewards[when]) {
+        const amounts = given.get(reward.id);
+        assert.deepEqual(
+          [reward.num, reward.max ?? reward.num],
+          [Math.min(...amounts.map((entry) => entry.num)), Math.max(...amounts.map((entry) => entry.max ?? entry.num))],
+          `dungeon ${dungeon.id} ${when}: item ${reward.id}`
+        );
+      }
     }
+    for (const floor of dungeon.stages) assert.deepEqual(floor.rewards, byId.get(floor.id).rewards, `floor ${floor.id}`);
   }
-  assert.equal(firstClears.size, 1, 'the first clear pays the same on every floor of every dungeon');
 });
 
 test('a stage names its cost and coins after the items they are', () => {

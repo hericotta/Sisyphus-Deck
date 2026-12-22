@@ -14,6 +14,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import PostCard from '#lib/components/PostCard.svelte';
   import ReadingBar from '#lib/components/ReadingBar.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
@@ -172,19 +173,21 @@
     <ScriptLinks scripts={contents.unused} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
   </section>
 {:else if list.items.length}
-  <div class="grid gap-2 md:grid-cols-2">
+  <div class={list.items.every((entry: any) => entry.post) ? 'post-feed' : 'grid gap-2 md:grid-cols-2'}>
     {#each list.items as entry (entry.path)}
+      {#if entry.post}<PostCard post={entry.post} {locale} link />{:else}
       <a href={entry.path} class="transmission group block">
         <div class="flex min-h-7 items-center gap-2">
           <span class="chip chip-ember shrink-0">{storyKindLabel(locale, entry.kind)}</span>
           {#each entry.heroes as hero (hero.id)}<Portrait src={hero.iconSrc} size={28} round />{/each}
           <span class="truncate text-2xs text-foam-500">{entry.heroes.map((hero: any) => display(hero.name, locale).text).filter(Boolean).join(', ')}</span>
         </div>
-        <p class="mt-1.5 line-clamp-2 text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300">
+        <p class="mt-1.5 line-clamp-2 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300">
           {display(entry.title, locale).text || storyKindLabel(locale, entry.kind)}
         </p>
         {#if entry.preview}<p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{entry.preview}</p>{/if}
       </a>
+      {/if}
     {/each}
   </div>
   <Pagination page={list.page} totalPages={list.totalPages} baseUrl={list.baseUrl} {locale} />

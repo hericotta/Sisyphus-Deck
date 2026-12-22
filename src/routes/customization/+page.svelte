@@ -50,7 +50,7 @@
         <Portrait src={avatar.iconSrc} size={56} round />
         <div class="min-w-0">
           {#if avatar.hero}
-            <a href={avatar.hero.path} class="block truncate text-sm font-semibold text-foam-100 hover:text-brass-300">{avatarName(avatar)}</a>
+            <a href={avatar.hero.path} class="block truncate text-sm font-semibold text-foam-100 hover:text-crimson-300">{avatarName(avatar)}</a>
           {:else}
             <p class="truncate text-sm font-semibold text-foam-100">{avatarName(avatar)}</p>
           {/if}

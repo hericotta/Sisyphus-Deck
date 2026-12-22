@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { table } from './support/tables.mjs';
 import { register } from 'node:module';
 import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.mjs';
 import { storyScriptReader } from '../scripts/lib/story-scripts.mjs';
@@ -115,16 +116,17 @@ test('the reader reaches every script once, and the main story reads on from sta
   }
 });
 
-test('stories only the archive has are read with their character and marked', () => {
-  const extra = scripts.filter((entry) => entry.script.unopened && !entry.script.arc);
-  assert.deepEqual(
-    extra.map((entry) => [entry.id, entry.script.affinity.heroId, entry.script.affinity.level]),
-    [[500601, 5006, 1], [500602, 5006, 2], [500603, 5006, 3], [501101, 5011, 1], [501102, 5011, 2], [300701, 3007, 1], [300702, 3007, 2]]
-  );
-  for (const entry of extra) {
+test('the stories of a character are read with him, titled, and the old addresses lead to them', () => {
+  const own = scripts.filter((entry) => entry.script.affinity);
+  assert.equal(new Set(own.map((entry) => entry.script.affinity.heroId)).size, 17);
+  for (const entry of own) {
     assert.ok(getCharacterScripts(entry.script.affinity.heroId).own.some((script) => script.path === entry.path), entry.path);
     assert.ok(entry.heroes.some((hero) => hero.id === entry.script.affinity.heroId), `${entry.path}: the character speaks`);
     assert.doesNotMatch(`${entry.titleValue.vi}${entry.titleValue.en}`, /null|undefined/);
+  }
+  const redirects = read('redirects.json');
+  for (const [id, heroId] of [[300701, 3007], [300702, 3007], [500601, 5006], [500602, 5006], [500603, 5006], [501101, 5011], [501102, 5011]]) {
+    assert.equal(byPath.get(redirects[`/story/avg-${id}`]).script.affinity.heroId, heroId, `avg-${id}`);
   }
 });
 
@@ -220,7 +222,7 @@ test('a crew talk keeps who says what, and what the player can cut in with', () 
 test('every conversation is complete and translated, and its old addresses lead to it', () => {
   const redirects = read('redirects.json');
   const slugs = new Set(story.map((entry) => entry.path));
-  assert.deepEqual([conversations.filter((entry) => entry.chat).length, conversations.filter((entry) => !entry.chat).length], [34, 7]);
+  assert.deepEqual([conversations.filter((entry) => entry.chat).length, conversations.filter((entry) => !entry.chat).length], [41, 7]);
   for (const { path: at, lines, cast } of conversations) {
     assert.ok(lines.filter((line) => !line.aside).length > 1, `${at}: too short`);
     for (const line of lines) {
@@ -230,6 +232,26 @@ test('every conversation is complete and translated, and its old addresses lead 
   }
   assert.equal(new Set(conversations.map((entry) => entry.titleValue.vi)).size, conversations.length, 'two conversations share a name');
   const moved = Object.entries(redirects).filter(([from]) => from.startsWith('/story/'));
-  assert.equal(moved.length, 485 + 35 + 21);
+  // One for each row of the messages and the crew talks, and the seven of the stories that were numbered anew.
+  assert.equal(moved.length, table('HobbyDialogue').length + 35 + 21 + 7);
   for (const [from, to] of moved) assert.ok(!slugs.has(from) && slugs.has(to), `${from} -> ${to}`);
+});
+
+test('a post says when it appears and who comments under it', () => {
+  const rows = new Map(table('MomentPost').map((row) => [row.ID, row]));
+  const posts = story.filter((entry) => entry.kind === 'moment');
+  assert.equal(posts.length, rows.size);
+  for (const { id, heroes, post } of posts) {
+    const row = rows.get(id);
+    assert.equal(heroes.length, 1, `${id}: author`);
+    assert.ok(post.reason, `${id}: reason`);
+    if (post.reason === 'level') assert.ok(post.level > 0 && post.level <= 10, `${id}: level`);
+    if (post.reason === 'chapter') assert.ok(post.chapter?.vi && post.chapter?.en, `${id}: chapter`);
+    if (row.Image) assert.ok(post.sceneSrc || post.item, `${id}: picture ${row.Image}`);
+    assert.equal(post.comments.length, [row.CrewText1, row.CrewText2].filter(Boolean).length, `${id}: comments`);
+    for (const { hero, text, replyTo } of post.comments) {
+      assert.ok(hero?.name && text?.vi && text?.en, `${id}: comment`);
+      if (replyTo) assert.ok(post.comments[replyTo - 1], `${id}: answered comment`);
+    }
+  }
 });

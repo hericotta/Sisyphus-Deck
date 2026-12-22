@@ -5,7 +5,7 @@
   import { equipmentPositionLabel } from '#lib/enum-display';
   import { rarityLevels, suitEffects, suitName } from '#lib/equipment-display';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
-  import ItemIcon from '#lib/components/ItemIcon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { page } from '$app/state';
   import JsonLd from '#lib/components/JsonLd.svelte';
@@ -174,7 +174,7 @@
               select(piece);
             }}
           >
-            <ItemIcon src={piece.iconSrc} category="equipment" compact className="h-9 w-9 shrink-0" />
+            <Portrait src={piece.iconSrc} icon="shield" size={36} rarity={piece.star} />
             <span class="min-w-0 flex-1">
               <span class="block text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
               <span class="mt-0.5 block truncate text-xs text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
@@ -190,7 +190,7 @@
     <div class="mt-3 grid gap-4 rounded-lg border border-hull-600/70 bg-hull-900/40 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" data-equip-selected>
       <div>
         <div class="flex items-center gap-3">
-          <ItemIcon src={selected.iconSrc} category="equipment" className="h-16 w-16 shrink-0" />
+          <Portrait src={selected.iconSrc} icon="shield" size={64} rarity={selected.star} />
           <div class="flex min-w-0 flex-wrap items-center gap-2">
             <h3 class="min-w-0 break-words text-sm font-medium text-foam-100">{name.text ?? t(locale, 'equipment.title')}</h3>
             <span class="chip chip-rarity" style={rarityStyle(selected.star)}>{rarityLabel(selected.star)}</span>

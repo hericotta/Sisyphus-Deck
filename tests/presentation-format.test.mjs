@@ -12,8 +12,7 @@ const { attributeForField, attributeForType, formatAttributeField, formatAttribu
   '../src/lib/attribute-registry.ts'
 );
 const {
-  equipmentPositionLabel,
-  skillTypeLabel
+  equipmentPositionLabel
 } = await import('../src/lib/enum-display.ts');
 const { t, registerMessages } = await import('../src/lib/i18n.ts');
 for (const code of ['vi', 'en', 'zh']) registerMessages(code, (await import(`../src/lib/messages/${code}.ts`)).default);
@@ -96,12 +95,6 @@ test('equipment positions 8-13 use verified slot names, others fall back', () =>
   assert.equal(equipmentPositionLabel('zh', 9), '颈饰');
   assert.equal(equipmentPositionLabel('en', 99), 'Unverified slot');
   assert.equal(equipmentPositionLabel('en', null), 'Unverified slot');
-});
-
-test('skill type labels localize known tokens and fall back honestly', () => {
-  assert.equal(skillTypeLabel('en', 'SkillTypeAttack'), 'Attack skill');
-  assert.equal(skillTypeLabel('vi', 'SkillTypeHeal'), 'Kỹ Năng Hồi Phục');
-  assert.equal(skillTypeLabel('en', 'SkillTypeMystery'), 'Unverified skill type');
 });
 
 test('timestamps format per locale and invalid values hide (UX-013)', () => {

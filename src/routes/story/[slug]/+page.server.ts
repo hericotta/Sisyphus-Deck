@@ -3,7 +3,7 @@ import { error, redirect } from '@sveltejs/kit';
 import { display } from '#lib/format';
 import { getRedirect, getStoryEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
-import { getScriptGroup, getStoryContents, scriptBlocks } from '#lib/server/story';
+import { getCharacterPosts, getScriptGroup, getStoryContents, postCard, scriptBlocks } from '#lib/server/story';
 
 export const load: PageServerLoad = localizedLoad(({ params, locals, url }) => {
   const entry = getStoryEntry(params.slug);
@@ -39,6 +39,8 @@ export const load: PageServerLoad = localizedLoad(({ params, locals, url }) => {
           : null
     },
     group: inGroup ? getScriptGroup(entry) : null,
+    post: entry.post ? postCard(entry) : null,
+    otherPosts: entry.post ? getCharacterPosts(heroes[0]?.id).filter((post) => post.path !== entry.path) : [],
     // A chapter page lists its scripts.
     chapter: getStoryContents().chapters.find((chapter) => chapter.path === entry.path) ?? null
   };
