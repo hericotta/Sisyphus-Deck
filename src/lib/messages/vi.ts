@@ -946,6 +946,7 @@ const vi = {
   "profile.noScript": "Mã chuyển cần JavaScript.",
   "nav.report": "Báo lỗi & góp ý",
   "nav.newTab": "mở trong tab mới",
+  "footer.contact": "Liên hệ",
 };
 
 export default vi;

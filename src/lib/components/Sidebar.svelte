@@ -1,13 +1,11 @@
 <script lang="ts">
   import { MediaQuery } from 'svelte/reactivity';
   import { page } from '$app/state';
+  import { REPORT_FORM } from '#lib/contact';
   import { t, type Locale } from '#lib/i18n';
   import { formatTimestamp } from '#lib/format';
   import { activeDomain, activeDomainLink, navDomains, type DomainId, type DomainLink } from '#lib/domain';
   import Icon from './Icon.svelte';
-
-  /** The owner's form for bug reports and feedback; it asks for the language itself. */
-  const REPORT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfQpRRWVNg1w6BGneLVV1YDg7LwKPX_Y5S1lnyjb-TzVvDIaw/viewform';
 
   let {
     locale,

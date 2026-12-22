@@ -8,6 +8,7 @@
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
   import BgmPlayer from '#lib/components/BgmPlayer.svelte';
+  import { CONTACTS } from '#lib/contact';
   import BuiltWith from '#lib/components/BuiltWith.svelte';
   import { t } from '#lib/i18n';
 
@@ -117,6 +118,21 @@
       {@render children()}
     </main>
     <footer class="site-footer mt-8 px-[var(--page-x)] pt-4 text-2xs">
+      <nav class="mx-auto mb-3 flex max-w-[var(--content-max)] flex-wrap items-center gap-x-2 gap-y-1 text-xs" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="mr-1 font-bold text-white">{t(data.locale, 'footer.contact')}</h2>
+        {#each CONTACTS as contact (contact.name)}
+          <a
+            href={contact.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${contact.name} (${t(data.locale, 'nav.newTab')})`}
+            class="inline-flex h-8 items-center gap-1.5 rounded-md border border-white/15 px-2.5 transition-colors hover:border-crimson-400 hover:text-white"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d={contact.path} /></svg>
+            {contact.name}
+          </a>
+        {/each}
+      </nav>
       <div
         class="mx-auto flex max-w-[var(--content-max)] flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
       >

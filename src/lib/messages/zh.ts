@@ -947,6 +947,7 @@ const zh: typeof vi = {
   "profile.noScript": "转移码需要启用 JavaScript。",
   "nav.report": "报错与反馈",
   "nav.newTab": "在新标签页中打开",
+  "footer.contact": "联系方式",
 };
 
 export default zh;

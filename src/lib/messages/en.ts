@@ -947,6 +947,7 @@ const en: typeof vi = {
   "profile.noScript": "The transfer code needs JavaScript.",
   "nav.report": "Bugs & feedback",
   "nav.newTab": "opens in a new tab",
+  "footer.contact": "Contact",
 };
 
 export default en;
