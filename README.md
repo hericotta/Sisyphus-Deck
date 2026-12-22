@@ -1,193 +1,86 @@
 # Sisyphus · ZeroERA Database
 
-> **Onboarding note (2026-12-17):** this README predates the Dec 15–17 expansion
-> (Ship's Bridge UI, new routes, default locale `en`, asset/voice/BGM expansion) and
-> several counts/coverage numbers below are outdated. The current, verified reference
-> is in [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md),
-> [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
-> [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md),
-> [`docs/ASSET_R2_PIPELINE.md`](docs/ASSET_R2_PIPELINE.md),
-> [`docs/DEVELOPMENT_STATUS.md`](docs/DEVELOPMENT_STATUS.md) and
-> [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md).
+A community database for **Thủy Triều Đỏ: ZeroERA** in English, Vietnamese and Simplified
+Chinese: characters, Tidemarks, equipment, items, enemies, stages, story and game modes. It is
+built from the game's own tables and text map and is not an official site.
 
-A database/wiki for **Thủy Triều Đỏ: ZeroERA**, built from the supplied game tables, Chinese TextMap, item catalog, Crowdin XLIFF, and clearly-labelled secondary translation files.
-
-The project is intentionally database-first: every record keeps its source file, source table, original ID, and source row. Missing translations, unresolved links, empty source tables, and unverified media are shown as such instead of being filled with guessed content.
-
-## Stack
-
-| Layer | Version / choice |
-|---|---|
-| SvelteKit | `3.5.x` |
-| Svelte | `5.60.x` |
-| TypeScript | `6.0.x` |
-| Vite | `8.4.x` |
-| Tailwind CSS | `4.3.x` |
-| Adapter | `@sveltejs/adapter-node` |
-| Runtime | Node.js 24 |
-| Data read model | Normalized JSON under `data/normalized/` |
-
-SvelteKit 3-specific notes:
-
-- There is no `svelte.config.js`; the adapter is configured in `vite.config.ts`.
-- `$lib` is not used. The project uses `#lib` / `#lib/*` package imports and matching TypeScript paths.
+Live: <https://sisyphus-ze.vercel.app>
 
 ## Quick start
 
+Needs Node.js 22 or newer (CI uses 24).
+
 ```bash
 npm install
-npm run data:build      # verifies hashes and regenerates data/normalized/
-npm run data:validate   # validates counts, IDs, links, provenance, and hashes
-npm run check           # svelte-check
-npm test                # node:test
-npm run build           # production build via adapter-node
-npm run test:e2e        # spawn the built server and smoke-test routes
+npm run data:build      # checks the sources and writes data/normalized/ (about 2 s)
 npm run dev             # development server
 ```
 
-`data/normalized/*.json` is generated and ignored by Git. A fresh checkout must run `npm run data:build` before development or production use.
+`data/normalized/` is generated and not in Git, so build it once after every checkout, and
+again after changing the build script, the text maps or an overlay: `npm run build` does not.
 
-For an adapter-node production preview:
+Before a pull request:
 
 ```bash
-npm run build
-ORIGIN=http://127.0.0.1:4173 BODY_SIZE_LIMIT=8M PORT=4173 HOST=127.0.0.1 node build
+npm run data:validate   # counts, IDs, links, sources
+npm run check           # types
+npm test                # unit tests
+npm run build           # production build
+npm run test:e2e        # starts that build and checks its routes
 ```
 
-`ORIGIN` keeps SvelteKit's CSRF origin check aligned with the local HTTP URL. Behind a reverse proxy, configure `ORIGIN` or the adapter-node protocol/host headers instead.
+To look at the production build:
 
-The site has no admin console or raw-table browser: both were removed because readers do not use them. Source tables stay in `data/source/` and the generated read model in `data/normalized/`.
+```bash
+ORIGIN=http://127.0.0.1:4173 HOST=127.0.0.1 PORT=4173 node build
+```
 
-No production deployment is performed by this repository.
-
-Production runs on Vercel (free Hobby plan, auto-deploy from `main`). Other deployment options (Netlify free subdomain, Render/Railway/Fly.io, VPS + Docker + Caddy, or a manual Node service), environment variables, HTTPS, and the difference between a live site and real-time CMS editing are documented in `docs/DEPLOYMENT.md`.
-
-## Routes
-
-| Route | Purpose |
-|---|---|
-| `/` | Dashboard, source status, module summary, featured characters, story |
-| `/characters`, `/characters/[id]` | Characters, stars, levels, skills, resonance, subcards, voices |
-| `/tidemarks`, `/tidemarks/[id]` | Tidemark cards (SubCard system), levels, breakthroughs, tiered effects, story |
-| `/equipment`, `/equipment/[id]` | Equipment, suits, main attribute references |
-| `/items`, `/items/[slug]` | Items by group with where each comes from and what it is for; a second tab lists the names the game does not use yet |
-| `/enemies`, `/enemies/[id]` | Monsters, levels, skills, the stages they appear in and what they drop |
-| `/drops` | What story stages, resource dungeons and field enemies give |
-| `/recipes`, `/recipes/[slug]` | Recipe and ItemCompose records |
-| `/stages/[id]` | Stage detail: cost, time limit, rewards, enemies, story scenes |
-| `/story`, `/story/[slug]` | Story/lore archive |
-| `/search` | Global search across normalized entities |
-| `/api/locale/[locale]` | Locale cookie switch |
-
-Locales: English (`en`, default), Vietnamese (`vi`), Simplified Chinese (`zh`). The locale is stored in the `locale` cookie and resolved in `hooks.server.ts`.
-
-## UI, accessibility, and performance
-
-- Theme references the public ZeroERA site palette: `#0d0f14` background, crimson accents (`#c41d3b`, `#e2334f`, `#ff5a74`), neutral grays, and a warm off-white. Archivo Black is self-hosted for display headings.
-- Responsive dark shell with collapsible desktop sidebar and mobile drawer.
-- Mobile drawer closes with `Escape`, locks background scrolling, leaves the tab order when closed, and exposes `aria-expanded` / `aria-controls`.
-- Skip-to-content link, visible focus outlines, `aria-current` pagination, reduced-motion support, and horizontally scrollable data tables.
-- Sidebar counts and status labels come from normalized metadata and the active locale instead of hardcoded English text.
-- Search index text is lowercased once and cached.
-- Character pages group skills into Normal Attack, Skill, Ultimate, and Resonance (1–5), with level sliders for character levels and skill scaling where `HeroTalentLevel` data exists.
-- Tidemark pages expose level, breakthrough, talent, and tiered-effect sliders from `SubCard*` tables.
-- Enemy pages show Unit combat stats, resolved combat skills, and a MonsterGrowth stat slider.
-- Vietnamese name corrections (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) are applied deterministically during normalization and recorded in `localization.json`; source files are not modified.
-- Splash art is resolved through one manifest-backed naming convention and verified against the original `Zeroera Asset` folder. Sixteen animated WebPs preserve every frame, timing, alpha channel, and infinite-loop metadata; fourteen are display-sized derivatives capped below static-host file limits while the originals remain untouched. Character/Tidemark heroes load eagerly with reduced-motion and broken-image fallbacks.
-
-## Data model
-
-Source inputs are immutable copies. Primary sources are verified from `data/source/SHA256SUMS`; secondary translation inputs are verified from `data/secondary/SHA256SUMS`.
+## How it works
 
 ```text
-data/
-  source/                  immutable primary inputs
-    game-tables/           extracted 156 tables
-    SHA256SUMS
-  secondary/               secondary translation inputs, hash-verified
-    game_items_vi.json
-    game_items.json
-    SHA256SUMS
-  reference/               UI reference archive only
-  normalized/              generated read models (ignored by Git)
+data/source, data/secondary      the game's tables and texts, never edited (checksums)
+data/crowdin, data/archive-overlay   translations and archive chapters, edited here
+        │
+        ▼  scripts/build-data.mjs, with its steps in scripts/lib/
+data/normalized/*.json
+        │
+        ▼  src/lib/server/, one language per page
+src/routes/                      SvelteKit pages; pictures and voices come from Cloudflare R2
 ```
 
-Normalized files:
+There is no database, no login and no write API. Every page is rendered on the server.
 
-| File | Contents |
-|---|---|
-| `meta.json` | generation metadata, source verification, counts, localization stats, warnings |
-| `tables-index.json` | 156 table inventory with fields, counts, hashes |
-| `characters.json` | 22 character dossiers with grouped skills, resonance variants, level/break tables, voices, talents, and linked Tidemarks |
-| `tidemarks.json` | 20 Tidemark cards (SubCard system) with levels, breakthroughs, talents, tiered effects, story, and linked characters |
-| `skills.json` | 278 skills |
-| `equipment.json` | 54 equipment records |
-| `items.json` | 357 items: 162 of the game with sources and uses, 195 names it does not use yet |
-| `redirects.json` | Old item and drop pack addresses and where they lead now |
-| `enemies.json` | 59 monsters |
-| `buffs.json` | 8 buffs |
-| `recipes.json` | 42 recipes + 30 ItemCompose records |
-| `stages.json` | 108 stages |
-| `story.json` | 708 story/lore records |
-| `search-index.json` | 1,351 search documents |
-| `localization.json` | resolved VI map, translation-source map, stats |
+| Folder | Holds |
+| --- | --- |
+| `src/routes`, `src/lib` | Pages, components, helpers, interface texts (`src/lib/messages`) |
+| `scripts` | Data build, validation, asset lists, localization tools, hosting helpers |
+| `data` | Sources, translations, asset registries |
+| `tests` | Unit tests of the data and the helpers (`node:test`) |
+| `qa` | Browser tests of the whole site (own package, own README) |
+| `security` | Audit, hardening notes, response playbook |
+| `tools/zeroera`, `contracts` | Rust tool that audits the source tables, and its output formats |
+| `docs` | Everything below |
 
-Latest verified counts:
+## Rules worth knowing first
 
-- 156 tables / 14,286 source records
-- 22 characters, 20 Tidemarks, 278 skills, 54 equipment
-- 357 items, 162 of them used by the game
-- 59 enemies, 8 buffs
-- 72 recipes, 108 stages, 708 story records
-- 1,351 search documents
+- `AGENTS.md` is the working agreement, `CLAUDE.md` lists pages the owner removed on purpose.
+- Nothing is invented: missing data is shown as missing, and a text without a translation stays
+  Chinese and is marked. Every record keeps its source table, ID and translation source.
+- An ID is unique only within its table: a reward or cost is a type and an ID together.
+- No game pictures in the repository, except the small crops in `static/cards`.
+- Merging to `main` deploys to production (Vercel).
 
-## Localization policy
+## Documentation
 
-The translation pipeline is deterministic and does not invent machine translations (`docs/TRANSLATION_POLICY.md`).
-
-1. **The text maps in `data/crowdin/vi-VN` and `data/crowdin/en-US` are the primary source,** matched by key.
-2. **Existing translations are reused by exact source text.** If a key has no translation but its Chinese text has exactly one under another key, that one is reused and labelled `reuse-crowdin`.
-3. **An older Vietnamese text map fills what is still missing** (`legacy-dist-v30`).
-4. **Original Chinese is kept when nothing safe exists.** Such text shows a `ZH` badge. No translation is fabricated.
-
-Latest coverage:
-
-- 10,269 of 10,396 TextMap keys have a Vietnamese value
-- 10,221 direct Crowdin keys, 47 legacy-dist-v30 keys, 1 exact-text reuse key
-- every item name comes from the text maps, in all three languages
-- 55 story records (88 fields) carry TextMap keys the shipped game source never contained (`VoiceName.*`, `VoiceDes.*`, `HobbyStoryDes.*`, `AvgSummary.4001ps+`). No translation can exist without game-side source; the site shows neutral `voice #id`-style labels instead of raw keys, and `data:validate` lists the exact keys. No story record with real Chinese text lacks Vietnamese.
-
-Translation provenance is exposed in fallback badges, detail-page provenance panels, and `localization.json`.
-
-## Known limitations
-
-- No official English or Vietnamese localization of the game exists yet; both are this project's own translation.
-- All art is served from the public Cloudflare R2 bucket `zeroera-assets`; the repository ships none. `npm run assets:r2-index` lists the bucket and writes `data/assets/splash-registry.json` and `skill-icon-registry.json` with public R2 URLs. Slots with no readable file on R2 fall back to a placeholder. Character and Tidemark pages show the still image by default, with a toggle to the animated one when both exist.
-- R2 files that match no playable hero or naming rule (Chonglan, LuWuyuan, Preview_Cangqi/Trophy/Tyr, a test JPEG) and unreadable uploads are listed under `unmapped` in the splash registry and are not shown.
-- No verified skill/equipment/item/enemy/UI/story/video asset manifest exists because those source assets were not supplied.
-- Five source tables are empty: `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`.
-- Nine `Stage.MonsterPreview` references do not resolve to `Monster` records and are marked unresolved.
-- IDs are not unique across the game's tables: a reward or cost is identified by its type and ID together.
-- No formal JSON Schemas exist for all 156 tables; the validator checks the normalized read model and inventory, not every source field.
-
-## Verification
-
-Latest local checks:
-
-| Command | Result |
-|---|---|
-| `npm run data:build` | passed; 17 files, 30.80 MB |
-| `npm run data:validate` | passed; 2 warnings (55 dangling-key records carry TextMap keys absent from shipped source — game-side gap, not translation) |
-| `npm run check` | 0 errors, 0 warnings |
-| `npm test` | 133 tests: 117 passed, 16 failed — all 16 in the production-watcher suite and only under this Android/Termux host, whose `bash` shim lacks `${BASH_SOURCE[0]}`; they pass on CI (ubuntu) |
-| `npm run build` | passed; no asset exceeds 25 MB |
-| `npm run test:e2e` | 59 HTTP checks passed against the built adapter-node server, including served animation bytes/loop/MIME |
-| production smoke test | all major routes returned 200; unknown route returned 404 |
-
-Documentation:
-
-- `docs/DEPLOYMENT.md` — production hosting on Vercel (`vercel.json`) and other options
-- `docs/SELF_HOSTING.md` — Termux supervisor, auto-deploy watcher, tunnels, DNS/TLS
-- `docs/DESIGN_SYSTEM.md` — palette, typography, layout patterns
-- `docs/ASSET_R2_PIPELINE.md` — asset inventory and R2 pipeline
-- `docs/SOURCE_INVENTORY.md`, `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md` — game data sources
+| Topic | File |
+| --- | --- |
+| Structure, routes, request flow | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| Generated data, file by file, with counts and gaps | [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) |
+| Colours, type, layout patterns | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) |
+| Translation layers and their order | [`docs/TRANSLATION_POLICY.md`](docs/TRANSLATION_POLICY.md) |
+| Pictures, voices and the R2 bucket | [`docs/ASSET_R2_PIPELINE.md`](docs/ASSET_R2_PIPELINE.md) |
+| Story scripts and chapters of the fan archive | [`docs/ARCHIVE_612346_INTEGRATION.md`](docs/ARCHIVE_612346_INTEGRATION.md) |
+| Game source files and their fields | [`docs/SOURCE_INVENTORY.md`](docs/SOURCE_INVENTORY.md), [`docs/SOURCE_TABLE_SCHEMA_INVENTORY.md`](docs/SOURCE_TABLE_SCHEMA_INVENTORY.md) |
+| Hosting on Vercel and elsewhere | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md), [`docs/SELF_HOSTING.md`](docs/SELF_HOSTING.md) |
+| Continuous integration | [`docs/CI.md`](docs/CI.md) |
+| Purpose, status, handover | [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md), [`docs/DEVELOPMENT_STATUS.md`](docs/DEVELOPMENT_STATUS.md), [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) |

@@ -1,115 +1,41 @@
-# ZeroERA GitHub Actions CI
+# Continuous integration
 
-Date: 2026-12-08
-Workflow: `.github/workflows/ci.yml`
+Three workflows in `.github/workflows/`. None of them deploys: Vercel builds every push to
+`main` by itself. All have read-only repository permission, use no secrets, and pin their
+actions to a commit.
 
-## Audit
+| Workflow | Runs on | Checks |
+| --- | --- | --- |
+| `ci.yml` | pull requests | **Node checks**: types, data build and validation, unit tests, production build, smoke test. **Rust checks**: `cargo test` of `tools/zeroera` |
+| `security.yml` | pull requests, `main` | **Security checks**: secret scan of the working tree, `npm audit` of production dependencies, unit tests, production build |
+| `qa.yml` | pull requests, `main`, daily at 03:00 UTC | **Local staging QA**: builds the site and drives it with a browser (`qa/`), 6–10 minutes. **Read-only production probe**: not on pull requests |
 
-- Existing workflows:
-  - `dev/zeroera-hosting`: `.github/workflows/crowdin-sync.yml`
-  - `main`: `.github/workflows/jekyll-gh-pages.yml`
-- No general CI workflow existed.
-- `package-lock.json` uses lockfile version 3.
-- Local Node is v24; `@types/node` is v24.
-- Rust workspace: `tools/zeroera`, edition 2024, minimum Rust 1.85.
-- No lint script exists in `package.json`.
+A pull request is ready when Node, Rust, Security and QA checks and the Vercel preview are green.
 
-## Triggers
+## The same checks locally
 
-- Pull requests targeting `main`.
-- Pull requests targeting `dev/zeroera-hosting`.
-- Pushes to `dev/zeroera-hosting`.
-- Manual `workflow_dispatch`.
-
-The workflow does not deploy or publish anything.
-
-## Jobs
-
-### Node checks
-
-- `actions/checkout` v7.0.1, pinned to a full SHA.
-- `actions/setup-node` v7.2.0, Node 24, npm cache, pinned to a full SHA.
-- `npm ci`.
-- `npm run check`.
-- `npm run test:crowdin`.
-- Eight self-contained Node test files.
-- `npm run build`.
-
-### Rust checks
-
-- Rust stable via `dtolnay/rust-toolchain`, pinned to a full SHA.
-- Cargo registry and target cache via `actions/cache` v6.1.0, pinned to a full SHA.
-- `cargo test` with documented exclusions.
-
-## Checks verified in a clean checkout
-
-A clean `git archive` checkout was used, with no normalized data, `.env`, runtime
-files or `node_modules`.
-
-```text
-npm ci                 PASS
-npm run check          PASS (0 errors, 0 warnings)
-npm run test:crowdin   PASS
-self-contained tests   38 passed, 0 failed
-npm run build          PASS
-Rust safe subset       39 passed, 0 failed
+```bash
+npm ci
+npm run data:build && npm run data:validate
+npm run check
+npm test
+npm run build && npm run test:e2e
+node scripts/security/secret-scan.mjs
+npm run rust:test
 ```
 
-Rust safe subset excludes three environment-dependent tests.
+For the browser suite see [`qa/README.md`](../qa/README.md).
 
-## Excluded checks and reasons
+## Skipped on purpose
 
-| Check | Reason |
-| --- | --- |
-| `npm test` | `data.test.mjs` and `translations.test.mjs` require generated `data/normalized`, which is not tracked. |
-| `npm run data:validate` | Requires generated `data/normalized`. |
-| `npm run skills:validate` | Requires generated `data/normalized`. |
-| `npm run rust:parity` | Requires generated `data/normalized`. |
-| `rust:test` as-is | One unit test and two contract tests require an untracked secondary localization file; the asset contract test also needs an untracked manifest and currently finds CRC errors in tracked splash files. |
-| Lint | No lint script or configured linter exists. |
-| `test:e2e` / `test:auth` | Not part of the requested CI set; they need a built server and generated data. |
+- Three Rust tests need files that are not in the repository (named in `ci.yml` with the reason).
+- The visual baselines of `qa/` depend on the renderer and are not part of `--suite=all`.
+- There is no linter.
 
-These are not reported as passing. The workflow runs only the verified safe
-subsets.
+`npm test` fails when the localization artifacts no longer match the text maps. Rebuild them in
+this order, because the second script reads what the first one writes:
 
-## Security
-
-- Top-level permission: `contents: read`.
-- No secrets are referenced.
-- No Crowdin token is exposed.
-- No artifacts are uploaded.
-- No `pull_request_target` workflow is used.
-- Third-party actions are pinned to full commit SHAs.
-- Concurrency cancels superseded runs.
-- Jobs have 20-minute timeouts.
-
-## Required status checks for the `main` Ruleset
-
-The jobs are `node-checks` (display name `Node checks`) and `rust-checks`
-(display name `Rust checks`).
-
-**Exact Ruleset check names must be copied from the first successful GitHub
-Actions run.** They are not guessed here. After the workflow is pushed and has
-run once:
-
-1. Open the workflow run and copy the exact check names.
-2. Open Repository Settings → Rules → Rulesets → `main`.
-3. Enable **Require status checks to pass**.
-4. Add both exact CI check names.
-5. Keep the existing review and merge requirements.
-
-Rulesets are not changed automatically.
-
-## Remaining manual steps
-
-1. Commit the workflow on `dev/zeroera-hosting` (done locally).
-2. Push the branch (not performed).
-3. Run the workflow manually once.
-4. Confirm the exact Ruleset check names from that run.
-5. Enable the checks in the `main` Ruleset.
-
-## GitHub Actions limits
-
-Scheduled workflows are not relevant to this CI workflow. Pull-request and push
-runs consume normal Actions minutes, are queued during high demand, and can be
-cancelled by the concurrency group when a newer commit arrives.
+```bash
+node scripts/localization/build-intelligence.mjs
+node scripts/localization/build-multilingual-intelligence.mjs
+```

@@ -30,7 +30,8 @@ There is no admin console, database server, or write API.
 
 ### Data
 - Never edit `data/source/*` or `data/secondary/*`; they are hash-pinned by `SHA256SUMS`.
-  Corrections are applied in `scripts/build-data.mjs` (and documented in `localization.json`).
+  Corrections are applied by the data build (`scripts/lib/texts.mjs`, `scripts/lib/textmap.mjs`)
+  and documented in `localization.json`.
 - Never fabricate translations, names, stats, or relationships. Missing data is shown as
   missing (Chinese fallback badge). Provenance (`provenance`, `viSource`, `enSource`) stays.
 - Normalized JSON (`data/normalized/*.json`) is generated and git-ignored. Change the
@@ -169,7 +170,7 @@ first. UI changes need a before/after check at desktop and mobile viewports when
 | Shared UI | `src/lib/components/*.svelte` |
 | Formatting / helpers | `src/lib/*.ts` |
 | Server data access | `src/lib/server/data.ts`, `locale-projection.ts`, `abyss.ts`, `messages.ts` |
-| Normalization | `scripts/build-data.mjs` (3.7k lines), `scripts/validate-data.mjs` |
+| Normalization | `scripts/build-data.mjs` (order of the steps), `scripts/lib/{records,systems}/*` (the steps), `scripts/validate-data.mjs` |
 | Localization | `scripts/localization/*`, `scripts/crowdin/*`, `data/localization/*`, `data/crowdin/*` |
 | Assets | `scripts/assets/*`, `data/assets/*`, `src/lib/assets.ts`, `docs/ASSET_R2_PIPELINE.md` |
 | Tests | `tests/*.test.mjs`, `scripts/smoke-test.mjs`, `qa/` |

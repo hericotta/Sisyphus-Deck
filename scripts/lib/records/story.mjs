@@ -1,0 +1,258 @@
+/** The story archive: scripts, conversations, letters, posts and voice lines. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { readCrewTalks, readTextMessages } from '../conversations.mjs';
+import { fillCharacter } from '../placeholders.mjs';
+import { ROOT, readJson } from '../sources.mjs';
+import { storyScriptReader } from '../story-scripts.mjs';
+import { collapse, genericTranslations, pickTextTranslation, safeText } from '../textmap.mjs';
+
+export function buildStory({
+  tableData, zhMap, crowdinViText, enMap, gameText, mediaSrc, voiceSrc, items,
+  characters, characterById, heroBrief, storyChapterById, stages
+}) {
+  const {
+    HobbyLevel: hobbyLevelRows, AvgConfig: avgRows, CrewTopic: crewTopicRows, CrewLine: crewLineRows,
+    CrewReply: crewReplyRows, HobbyDialogue: hobbyRows, LetterTemplate: letterRows,
+    MomentPost: momentRows, TouchLine: touchRows, Voice: voiceRows, NPCVoice: npcVoiceRows
+  } = tableData;
+  console.log('Building story archive...');
+  const storyEntries = [];
+  function heroRefs(ids) {
+    return [...new Set(ids)].map((id) => heroBrief(characterById.get(id))).filter(Boolean);
+  }
+  const zhTextToKey = new Map();
+  for (const [key, value] of zhMap) {
+    const normalized = collapse(value);
+    if (!normalized) continue;
+    if (!zhTextToKey.has(normalized)) zhTextToKey.set(normalized, new Set());
+    zhTextToKey.get(normalized).add(key);
+  }
+  // Story text the game ships only as literal Chinese, translated in-repo.
+  const storyLiteralFile = path.join(ROOT, 'data', 'localization', 'story-literal-translations.json');
+  const storyLiteral = new Map(Object.entries(fs.existsSync(storyLiteralFile) ? readJson(storyLiteralFile).entries : {}));
+  function storyLocalized(keyOrText) {
+    if (keyOrText === null || keyOrText === undefined || keyOrText === '') return null;
+    if (typeof keyOrText === 'string' && !zhMap.has(keyOrText) && storyLiteral.has(keyOrText)) {
+      const { vi, en } = storyLiteral.get(keyOrText);
+      return { key: null, zh: keyOrText, vi, en, viSource: 'story-literal', enSource: 'story-literal', translations: {}, translationSources: {} };
+    }
+    if (typeof keyOrText !== 'string') {
+      const zh = safeText(keyOrText);
+      const { translations, translationSources } = genericTranslations(zh, zhMap, null);
+      return {
+        key: null,
+        zh,
+        vi: null,
+        en: null,
+        viSource: null,
+        enSource: null,
+        translations,
+        translationSources
+      };
+    }
+    if (zhMap.has(keyOrText)) return gameText(keyOrText);
+    const matchingKeys = zhTextToKey.get(collapse(keyOrText));
+    if (matchingKeys?.size === 1) {
+      return gameText([...matchingKeys][0]);
+    }
+    // Dangling source key (2026-12-19 review of PRs #214-#264, D-3): the game
+    // tables reference TextMap keys (VoiceName.*, VoiceDes.*, HobbyStoryDes.*,
+    // AvgSummary.4001ps+) that the shipped StringCn_zh-Hans.textmap.json does
+    // not contain. Keep the key for provenance but expose no text, so pages
+    // fall back to "voice #id" style labels instead of rendering raw key names.
+    if (/^[A-Za-z][A-Za-z0-9_.-]*\.[0-9][0-9A-Za-z]*$/.test(keyOrText) && !/\p{Script=Han}/u.test(keyOrText)) {
+      return {
+        key: keyOrText,
+        zh: null,
+        vi: null,
+        en: null,
+        viSource: null,
+        enSource: null,
+        dangling: true,
+        translations: {},
+        translationSources: {}
+      };
+    }
+    const vi = pickTextTranslation(keyOrText, crowdinViText.byText);
+    // Same zh text under several keys: use their English when it agrees.
+    const sameTextEn = [...new Set([...(matchingKeys || [])].map((key) => enMap.get(key)).filter(Boolean))];
+    const en = sameTextEn.length === 1 ? sameTextEn[0] : null;
+    const { translations, translationSources } = genericTranslations(keyOrText, zhMap, null);
+    if (vi) translations.vi = vi;
+    if (en) translations.en = en;
+    return {
+      key: null,
+      zh: keyOrText,
+      vi,
+      en,
+      viSource: vi ? 'reuse-crowdin' : null,
+      enSource: en ? 'reuse-crowdin' : null,
+      translations,
+      translationSources
+    };
+  }
+  function localizeLine(line) {
+    if (!line || typeof line !== 'object') return line;
+    const textValue = line.textValue
+      ?? (line.text && typeof line.text === 'object' ? line.text : storyLocalized(line.text));
+    // Dangling keys expose no text (see storyLocalized); drop the raw key so it
+    // neither renders nor leaks into the search index.
+    if (textValue?.dangling) return { ...line, text: null, textValue };
+    return { ...line, text: textValue?.zh ?? line.text ?? null, textValue };
+  }
+  function addStory(kind, row, index, data) {
+    const storySlug = `${kind}-${row.ID}`;
+    const titleValue = data.title && typeof data.title === 'object' ? data.title : storyLocalized(data.title) || null;
+    const textValue = data.text && typeof data.text === 'object' ? data.text : storyLocalized(data.text) || null;
+    storyEntries.push({
+      kind,
+      id: row.ID,
+      slug: storySlug,
+      path: `/story/${storySlug}`,
+      title: titleValue?.zh || `${kind} #${row.ID}`,
+      titleValue,
+      subtitle: data.subtitle || null,
+      text: textValue?.zh || null,
+      textValue,
+      lines: (data.lines || []).map(localizeLine),
+      bgSrc: data.bgSrc ?? null,
+      heroes: data.heroes || [],
+      section: data.section || null,
+      audioSrc: data.audioSrc ?? null,
+      ...(data.script ? { script: data.script } : {}),
+      ...(data.cast ? { cast: data.cast } : {}),
+      ...(data.chat ? { chat: data.chat } : {}),
+      comment: row.Comment || null,
+      provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: data.table, row: index, originalId: row.ID },
+      raw: row
+    });
+  }
+
+  // Script lines: TextMap/Crowdin first, then the in-repo literal translations
+  // (data/localization/story-literal-translations.json).
+  const storyOverlayPath = path.join(ROOT, 'data', 'archive-overlay', 'story-lines.json');
+  const readScript = storyScriptReader({
+    overlay: fs.existsSync(storyOverlayPath) ? JSON.parse(fs.readFileSync(storyOverlayPath, 'utf8')) : null,
+    characters,
+    stages,
+    affinityRows: hobbyLevelRows,
+    localize: storyLocalized,
+    heroBrief,
+    art: { mediaSrc }
+  });
+  avgRows.forEach((row, index) => {
+    addStory('avg', row, index, {
+      table: 'AvgConfig',
+      title: storyLocalized(row.TitleKey),
+      subtitle: row.FileName || null,
+      text: storyLocalized(row.SummaryKey),
+      section: 'Average / summary',
+      ...readScript(row.FileName)
+    });
+  });
+  (tableData.StageChapter || []).forEach((row, index) => {
+    const chapter = storyChapterById.get(row.ID);
+    addStory('chapter', row, index, {
+      table: 'StageChapter',
+      title: chapter.name,
+      subtitle: chapter.number.zh,
+      text: chapter.description,
+      section: 'Chapters',
+      bgSrc: chapter.artSrc
+    });
+  });
+  // Every line of a conversation used to be a page of its own.
+  const storyRedirects = {};
+  const conversationParts = { hero: (id) => heroBrief(characterById.get(id)), localize: storyLocalized, playerIcon: mediaSrc('head', 'Player') };
+  readCrewTalks({ topics: crewTopicRows, lines: crewLineRows, replies: crewReplyRows, ...conversationParts }).forEach((talk, index) => {
+    const row = crewTopicRows[index];
+    addStory('crew-topic', row, index, {
+      table: 'CrewTopic',
+      title: storyLocalized(row.Title),
+      subtitle: `Crew topic · ${row.Kind ?? ''}`,
+      text: null,
+      lines: talk.lines,
+      cast: talk.cast,
+      heroes: heroRefs(talk.heroIds),
+      section: 'Crew conversations'
+    });
+    for (const line of talk.said) storyRedirects[`/story/crew-line-${line.ID}`] = storyEntries.at(-1).path;
+    for (const reply of talk.replies) storyRedirects[`/story/crew-reply-${reply.ID}`] = storyEntries.at(-1).path;
+  });
+  const affinityStoryPath = new Map(storyEntries.filter((entry) => entry.kind === 'avg').map((entry) => [entry.subtitle, entry.path]));
+  for (const chat of readTextMessages({ rows: hobbyRows, levels: hobbyLevelRows, pushes: tableData.HobbyPush || [], ...conversationParts })) {
+    const [{ name }] = chat.cast;
+    addStory('hobby', { ID: chat.id }, hobbyRows.indexOf(chat.rows[0]), {
+      table: 'HobbyDialogue',
+      // Named like the story it leads to: "瑞冬好感度一级".
+      title: { key: null, zh: `${name.zh}短信${'零一二三四五'[chat.level]}级`, vi: `Tin nhắn với ${name.vi} - Cấp ${chat.level}`, en: `${name.en} Messages Lv. ${chat.level}` },
+      text: null,
+      lines: chat.lines,
+      cast: chat.cast,
+      chat: { heroId: chat.heroId, level: chat.level, storyPath: affinityStoryPath.get(chat.story), action: chat.action, hours: chat.hours },
+      heroes: heroRefs([chat.heroId]),
+      section: 'Text messages'
+    });
+    for (const row of chat.rows) storyRedirects[`/story/hobby-${row.ID}`] = storyEntries.at(-1).path;
+  }
+  for (let i = 0; i < letterRows.length; i += 1) {
+    const row = letterRows[i];
+    addStory('letter', row, i, {
+      table: 'LetterTemplate',
+      title: `Letter #${row.ID}`,
+      subtitle: `Day ${row.Day ?? '—'}`,
+      text: storyLocalized(row.TextKey) || storyLocalized(row.Text) || null,
+      heroes: heroRefs([row.HeroId]),
+      section: 'Letters'
+    });
+  }
+  for (let i = 0; i < momentRows.length; i += 1) {
+    const row = momentRows[i];
+    addStory('moment', row, i, {
+      table: 'MomentPost',
+      title: storyLocalized(row.Text),
+      subtitle: `Moment · +${row.OffsetMinutes ?? 0} min`,
+      text: storyLocalized(row.Text),
+      heroes: heroRefs([row.HeroId]),
+      section: 'Moments'
+    });
+  }
+  for (let i = 0; i < touchRows.length; i += 1) {
+    const row = touchRows[i];
+    addStory('touch', row, i, {
+      table: 'TouchLine',
+      title: storyLocalized(row.Text),
+      subtitle: row.ProfileKey || `Zone ${row.Zone ?? '—'}`,
+      text: storyLocalized(row.Text),
+      section: 'Touch lines'
+    });
+  }
+  for (let i = 0; i < voiceRows.length; i += 1) {
+    const row = voiceRows[i];
+    addStory('voice', row, i, {
+      table: 'Voice',
+      title: storyLocalized(row.VoiceName),
+      subtitle: row.FileName || null,
+      text: storyLocalized(row.VoiceDes),
+      heroes: heroRefs([row.HeroID]),
+      audioSrc: voiceSrc(row.FileName),
+      section: 'Voices'
+    });
+  }
+  for (let i = 0; i < npcVoiceRows.length; i += 1) {
+    const row = npcVoiceRows[i];
+    addStory('npc-voice', row, i, {
+      table: 'NPCVoice',
+      title: storyLocalized(row.VoiceName),
+      subtitle: row.FileName || null,
+      text: storyLocalized(row.VoiceDes),
+      audioSrc: voiceSrc(row.FileName),
+      section: 'Voices'
+    });
+  }
+
+  for (const item of items) if (item.category === 'usable') item.description = fillCharacter(item.description);
+
+  return { storyEntries, storyRedirects };
+}

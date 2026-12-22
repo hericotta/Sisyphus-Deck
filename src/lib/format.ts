@@ -164,13 +164,6 @@ export function formatTimestamp(value: string | number | Date | null | undefined
   return new Intl.DateTimeFormat(localeTag(locale), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
-export function formatBytes(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-  const units = ['B', 'KB', 'MB', 'GB'];
-  const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-  return `${(bytes / 1024 ** index).toFixed(index === 0 ? 0 : 1)} ${units[index]}`;
-}
-
 /** Inline style that points --rarity at the rarity colour token (1–6). */
 export function rarityStyle(value: number | string | null | undefined): string | undefined {
   const level = Math.round(Number(value));
@@ -201,17 +194,6 @@ export function rarityLevelsLabel(levels: Array<number | string | null | undefin
   }
   return unique.map((level) => rarityLabel(level)).join(' · ');
 }
-
-export function prettyJson(value: unknown): string {
-  return JSON.stringify(value, null, 2) ?? String(value);
-}
-
-export function shortJson(value: unknown, length = 160): string {
-  const text = typeof value === 'string' ? value : JSON.stringify(value);
-  if (!text) return '—';
-  return text.length > length ? `${text.slice(0, length)}…` : text;
-}
-
 const storyKindKeys = {
   avg: 'story.kind.avg',
   chapter: 'story.kind.chapter',
