@@ -126,7 +126,7 @@ function main() {
     tableData, avatarSrc, packContents, dropRef, RES_DUNGEON, stages, textOrNull
   });
   const { keyShopRow, resourceTotals } = buildResourceTotals({
-    tableData, characterById, packContents, storyChapterById, stages, textOrNull, resDungeons
+    tableData, characterById, packContents, storyChapterById, stages, textOrNull, resDungeons, achievementTypes
   });
   const topUp = buildTopUp({ tableData, textOrNull, keyShopRow });
   const gachaOdds = buildGachaOdds({ tableData, gachaBanners });

@@ -3,7 +3,7 @@ import { literal } from '../textmap.mjs';
 
 export function buildResourceTotals({
   tableData, characterById, packContents, storyChapterById, stages, textOrNull,
-  resDungeons
+  resDungeons, achievementTypes
 }) {
   // ---- Whole-game totals of the gacha currencies (Scarlet Crystal, two key items) ----
   // Only fixed rewards count: every source below gives a set amount, never a random roll.
@@ -34,13 +34,20 @@ export function buildResourceTotals({
       .filter((item) => hasAmount(item.amounts));
   const progressRows = (predicate) => (tableData.ProgressBox || []).filter(predicate).sort((a, b) => a.Type - b.Type || (a.Activity ?? 0) - (b.Activity ?? 0));
   const resDungeonByStage = new Map(resDungeons.flatMap((dungeon) => dungeon.stages.map((stage) => [stage.id, dungeon])));
+  // Some titles are only on the achievement screen, not in the text map.
+  const achievementTitle = new Map(achievementTypes.flatMap((type) => type.entries).map((entry) => [entry.id, entry.title]));
   const totalCategories = [
     { id: 'mainStages', items: stageItems(1) },
     { id: 'storyStages', items: stageItems(6) },
     {
       id: 'resDungeons',
       placeholder: true,
-      items: stageItems(7).map((item) => ({ ...item, sub: resDungeonByStage.get(Number(item.id.slice(6)))?.workingName ?? item.sub }))
+      items: stageItems(7).map((item) => {
+        const stageId = Number(item.id.slice(6));
+        const sub = resDungeonByStage.get(stageId)?.workingName ?? item.sub;
+        // Dungeon and chapter share one name, with five to seven levels each: show the recommended level instead.
+        return sub?.zh === item.name?.zh ? { ...item, sub: null, level: normalizedStageById.get(stageId)?.commentLevel ?? null } : { ...item, sub };
+      })
     },
     {
       id: 'chapterProgress',
@@ -59,7 +66,7 @@ export function buildResourceTotals({
     },
     {
       id: 'achievements',
-      items: (tableData.TaskAchievement || []).filter((row) => row.Open !== 0).map((row) => ({ id: `ta-${row.ID}`, name: textOrNull(row.TaskTitle), amounts: amountsOf(row.RewardList) }))
+      items: (tableData.TaskAchievement || []).filter((row) => row.Open !== 0).map((row) => ({ id: `ta-${row.ID}`, name: achievementTitle.get(row.ID) ?? null, amounts: amountsOf(row.RewardList) }))
     },
     {
       id: 'affinity',

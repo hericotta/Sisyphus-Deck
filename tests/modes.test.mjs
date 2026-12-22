@@ -62,6 +62,11 @@ test('whole-game resource totals add only fixed one-time rewards', () => {
   // Make-up check-in costs (LoginReward.DeductList) must never count as income.
   assert.ok(!totals.categories.some((category) => category.id === 'monthlyLogin'));
   for (const entry of totals.recurring) assert.ok(['day', 'week', 'month'].includes(entry.period));
+  const itemsOf = (id) => totals.categories.find((category) => category.id === id).items;
+  for (const item of itemsOf('achievements')) assert.ok(item.name?.vi && item.name?.en, `${item.id} has no name`);
+  // A row never shows its own name twice; the levels of a dungeon are told apart instead.
+  for (const item of totals.categories.flatMap((category) => category.items)) assert.ok(!item.sub || item.sub.zh !== item.name?.zh, `${item.id} repeats its name`);
+  for (const item of itemsOf('resDungeons').filter((entry) => !entry.sub)) assert.ok(item.level > 0, `${item.id} has no level`);
 });
 
 test('top-up page lists the nine recharge tiers and flags the unbuilt month card', () => {
