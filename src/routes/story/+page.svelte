@@ -24,8 +24,6 @@
   let groups = $derived(data.kinds.filter((kind: any) => kind.value !== 'avg' && kind.value !== 'chapter'));
   const GROUP_ICON: Record<string, string> = {
     'crew-topic': 'users',
-    'crew-line': 'users',
-    'crew-reply': 'users',
     hobby: 'heart',
     letter: 'mail',
     moment: 'image',

@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { loadArt, splashBase } from './lib/art.mjs';
 import { loadProfiles } from './lib/profile.mjs';
 import { dropContents, dropRanges, dropRedirects } from './lib/drops.mjs';
+import { readCrewTalks, readTextMessages } from './lib/conversations.mjs';
 import { buildItems, itemRedirects, linkItems } from './lib/items.mjs';
 import { slimLocalized } from './lib/localized.mjs';
 import { fillCharacter } from './lib/placeholders.mjs';
@@ -1608,16 +1609,6 @@ function main() {
   // Story text the game ships only as literal Chinese, translated in-repo.
   const storyLiteralFile = path.join(ROOT, 'data', 'localization', 'story-literal-translations.json');
   const storyLiteral = new Map(Object.entries(fs.existsSync(storyLiteralFile) ? readJson(storyLiteralFile).entries : {}));
-  // Several lines shown as one block: translate line by line, then join.
-  function storyJoined(lines) {
-    const parts = lines.map((line) => storyLocalized(line));
-    const zh = lines.join('\n\n');
-    const joinLang = (lang) => (parts.every((part) => part?.[lang]) ? parts.map((part) => part[lang]).join('\n\n') : null);
-    const vi = joinLang('vi');
-    const en = joinLang('en');
-    if (!vi && !en) return storyLocalized(zh);
-    return { key: null, zh, vi, en, viSource: vi ? 'story-literal' : null, enSource: en ? 'story-literal' : null, translations: {}, translationSources: {} };
-  }
   function storyLocalized(keyOrText) {
     if (keyOrText === null || keyOrText === undefined || keyOrText === '') return null;
     if (typeof keyOrText === 'string' && !zhMap.has(keyOrText) && storyLiteral.has(keyOrText)) {
@@ -1708,6 +1699,8 @@ function main() {
       section: data.section || null,
       audioSrc: data.audioSrc ?? null,
       ...(data.script ? { script: data.script } : {}),
+      ...(data.cast ? { cast: data.cast } : {}),
+      ...(data.chat ? { chat: data.chat } : {}),
       comment: row.Comment || null,
       provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: data.table, row: index, originalId: row.ID },
       raw: row
@@ -1747,76 +1740,39 @@ function main() {
       bgSrc: chapter.artSrc
     });
   });
-  const linesByTopic = new Map();
-  for (const row of crewLineRows) {
-    if (!linesByTopic.has(row.TopicId)) linesByTopic.set(row.TopicId, []);
-    linesByTopic.get(row.TopicId).push(row);
-  }
-  const repliesByTopic = new Map();
-  for (const row of crewReplyRows) {
-    if (!repliesByTopic.has(row.TopicId)) repliesByTopic.set(row.TopicId, []);
-    repliesByTopic.get(row.TopicId).push(row);
-  }
-  for (let i = 0; i < crewTopicRows.length; i += 1) {
-    const row = crewTopicRows[i];
-    const lines = (linesByTopic.get(row.ID) || []).map((line) => ({
-      id: line.ID,
-      heroId: line.HeroId,
-      text: storyLocalized(line.Text),
-      offset: line.Offset
-    }));
-    const replies = (repliesByTopic.get(row.ID) || []).map((reply) => ({
-      id: reply.ID,
-      heroes: [reply.Hero1, reply.Hero2].filter(Boolean),
-      text: storyLocalized(reply.Text),
-      reply1: storyLocalized(reply.Reply1),
-      reply2: storyLocalized(reply.Reply2)
-    }));
-    addStory('crew-topic', row, i, {
+  // Every line of a conversation used to be a page of its own.
+  const storyRedirects = {};
+  const conversationParts = { hero: (id) => heroBrief(characterById.get(id)), localize: storyLocalized, playerIcon: mediaSrc('head', 'Player') };
+  readCrewTalks({ topics: crewTopicRows, lines: crewLineRows, replies: crewReplyRows, ...conversationParts }).forEach((talk, index) => {
+    const row = crewTopicRows[index];
+    addStory('crew-topic', row, index, {
       table: 'CrewTopic',
       title: storyLocalized(row.Title),
       subtitle: `Crew topic · ${row.Kind ?? ''}`,
       text: null,
-      lines,
-      heroes: heroRefs(Array.isArray(row.Heroes) ? row.Heroes : []),
+      lines: talk.lines,
+      cast: talk.cast,
+      heroes: heroRefs(talk.heroIds),
       section: 'Crew conversations'
     });
-  }
-  for (let i = 0; i < crewLineRows.length; i += 1) {
-    const row = crewLineRows[i];
-    addStory('crew-line', row, i, {
-      table: 'CrewLine',
-      title: storyLocalized(row.Text),
-      subtitle: `Topic ${row.TopicId}`,
-      text: storyLocalized(row.Text),
-      heroes: heroRefs([row.HeroId]),
-      section: 'Crew conversations'
-    });
-  }
-  for (let i = 0; i < crewReplyRows.length; i += 1) {
-    const row = crewReplyRows[i];
-    addStory('crew-reply', row, i, {
-      table: 'CrewReply',
-      title: storyLocalized(row.Text),
-      subtitle: `Topic ${row.TopicId}`,
-      text: storyLocalized(row.Text),
-      lines: [
-        { heroId: row.Hero1, text: storyLocalized(row.Reply1) },
-        { heroId: row.Hero2, text: storyLocalized(row.Reply2) }
-      ].filter((line) => line.text),
-      heroes: heroRefs([row.Hero1, row.Hero2]),
-      section: 'Crew conversations'
-    });
-  }
-  for (let i = 0; i < hobbyRows.length; i += 1) {
-    const row = hobbyRows[i];
-    addStory('hobby', row, i, {
+    for (const line of talk.said) storyRedirects[`/story/crew-line-${line.ID}`] = storyEntries.at(-1).path;
+    for (const reply of talk.replies) storyRedirects[`/story/crew-reply-${reply.ID}`] = storyEntries.at(-1).path;
+  });
+  const affinityStoryPath = new Map(storyEntries.filter((entry) => entry.kind === 'avg').map((entry) => [entry.subtitle, entry.path]));
+  for (const chat of readTextMessages({ rows: hobbyRows, levels: hobbyLevelRows, pushes: tableData.HobbyPush || [], ...conversationParts })) {
+    const [{ name }] = chat.cast;
+    addStory('hobby', { ID: chat.id }, hobbyRows.indexOf(chat.rows[0]), {
       table: 'HobbyDialogue',
-      title: storyLocalized(Array.isArray(row.Text) ? row.Text[0] : row.Text),
-      subtitle: `Hobby dialogue · ${row.Comment || ''}`,
-      text: Array.isArray(row.Text) ? storyJoined(row.Text) : storyLocalized(row.Text),
-      section: 'Hobby dialogue'
+      // Named like the story it leads to: "瑞冬好感度一级".
+      title: { key: null, zh: `${name.zh}短信${'零一二三四五'[chat.level]}级`, vi: `Tin nhắn với ${name.vi} - Cấp ${chat.level}`, en: `${name.en} Messages Lv. ${chat.level}` },
+      text: null,
+      lines: chat.lines,
+      cast: chat.cast,
+      chat: { heroId: chat.heroId, level: chat.level, storyPath: affinityStoryPath.get(chat.story), action: chat.action, hours: chat.hours },
+      heroes: heroRefs([chat.heroId]),
+      section: 'Text messages'
     });
+    for (const row of chat.rows) storyRedirects[`/story/hobby-${row.ID}`] = storyEntries.at(-1).path;
   }
   for (let i = 0; i < letterRows.length; i += 1) {
     const row = letterRows[i];
@@ -3124,7 +3080,8 @@ function main() {
   sizes['items.json'] = writeJson('items.json', items);
   sizes['redirects.json'] = writeJson('redirects.json', {
     ...itemRedirects({ tables: tableData, dump: itemRows, itemOf, itemNamed, upcomingTidemarks: upcoming.tidemarks }),
-    ...dropRedirects(tableData)
+    ...dropRedirects(tableData),
+    ...storyRedirects
   });
   sizes['enemies.json'] = writeJson('enemies.json', enemies);
   sizes['buffs.json'] = writeJson('buffs.json', buffs);
@@ -3167,6 +3124,8 @@ function main() {
       rules: VI_CORRECTIONS
     }
   });
+  // Files that only an earlier version of this script wrote.
+  for (const name of fs.readdirSync(OUT_DIR)) if (name.endsWith('.json') && !(name in sizes)) fs.rmSync(path.join(OUT_DIR, name));
 
   console.log('\nBuild complete.');
   console.log(`Tables: ${meta.counts.tables} | records: ${meta.counts.tableRecords}`);

@@ -128,8 +128,8 @@ Normalized files:
 | `buffs.json` | 8 buffs |
 | `recipes.json` | 42 recipes + 30 ItemCompose records |
 | `stages.json` | 108 stages |
-| `story.json` | 1,215 story/lore records |
-| `search-index.json` | 1,858 search documents |
+| `story.json` | 708 story/lore records |
+| `search-index.json` | 1,351 search documents |
 | `localization.json` | resolved VI map, translation-source map, stats |
 
 Latest verified counts:
@@ -138,8 +138,8 @@ Latest verified counts:
 - 22 characters, 20 Tidemarks, 278 skills, 54 equipment
 - 357 items, 162 of them used by the game
 - 59 enemies, 8 buffs
-- 72 recipes, 108 stages, 1,215 story records
-- 1,858 search documents
+- 72 recipes, 108 stages, 708 story records
+- 1,351 search documents
 
 ## Localization policy
 
