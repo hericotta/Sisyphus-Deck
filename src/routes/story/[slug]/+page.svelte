@@ -184,7 +184,7 @@
       {#each [{ item: group.previous, rel: 'prev', key: 'story.previous' }, { item: group.next, rel: 'next', key: 'story.next' }] as const as step (step.rel)}
         {#if step.item}
           <a href={step.item.path} rel={step.rel} class="panel-flat link-tile {step.rel === 'next' ? 'flex-row-reverse text-right sm:col-start-2' : ''}">
-            <Icon name={step.rel === 'next' ? 'arrow-right' : 'arrow-left'} size={16} className="shrink-0 text-crimson-400" />
+            <Icon name={step.rel === 'next' ? 'arrow-right' : 'arrow-left'} size={16} className="shrink-0 text-crimson-300" />
             <span class="min-w-0 flex-1">
               <span class="block text-2xs text-foam-500">{(step.rel === 'next' && display(script?.action, locale).text) || t(locale, step.key)}{step.item.stageIndex ? ` · ${step.item.stageIndex}` : ''}</span>
               <span class="link-tile-title">{display(step.item.title, locale).text}</span>

@@ -71,6 +71,8 @@
       title={name.text ?? ''}
       {locale}
       fit="contain"
+      width={card.assets.subStaticSize?.w}
+      height={card.assets.subStaticSize?.h}
       showBadge={false}
       loading="eager"
       allowModeToggle

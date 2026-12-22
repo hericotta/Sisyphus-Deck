@@ -139,7 +139,7 @@
             >
               <span class="settings-code">{option.short}</span>
               <span class="min-w-0 flex-1 truncate">{option.label}</span>
-              {#if active}<Icon name="check" size={15} className="text-crimson-400" />{/if}
+              {#if active}<Icon name="check" size={15} className="text-crimson-300" />{/if}
             </a>
           {/each}
         </div>

@@ -43,7 +43,8 @@ regression cases for F-01.
 ### Headers
 `x-content-type-options: nosniff`, `x-frame-options: DENY`, `referrer-policy:
 strict-origin-when-cross-origin`, `permissions-policy: camera=(), microphone=(),
-geolocation=()`, `content-security-policy: frame-ancestors 'none'; base-uri 'self';
+geolocation=(), payment=(), usb=()`, `cross-origin-opener-policy: same-origin`,
+`cross-origin-resource-policy: same-origin`, `content-security-policy: frame-ancestors 'none'; base-uri 'self';
 object-src 'none'; form-action 'self'`, `strict-transport-security: max-age=31536000`.
 Verified by the QA API suite against a running build.
 Since 2026-12-22 pages carry a full policy with `script-src` (`vite.config.ts`); the short one

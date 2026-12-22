@@ -30,7 +30,7 @@
 <div class={className}>
   <p bind:this={el} class="whitespace-pre-line" style={open ? '' : `display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${lines};overflow:hidden`}>{text}</p>
   {#if overflows || open}
-    <button type="button" class="mt-1 text-xs font-medium text-crimson-400 hover:text-crimson-300" aria-expanded={open} onclick={() => (open = !open)}>
+    <button type="button" class="mt-1 text-xs font-medium text-crimson-300 hover:text-crimson-300" aria-expanded={open} onclick={() => (open = !open)}>
       {open ? t(locale, 'detail.showLess') : t(locale, 'detail.showMore')}
     </button>
   {/if}

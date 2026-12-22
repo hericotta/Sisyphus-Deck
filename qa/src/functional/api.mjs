@@ -43,6 +43,8 @@ export const apiTests = [
         assertEqual(response.headers['x-frame-options'], 'DENY', `${path} is missing frame denial`);
         assertIncludes(response.headers['referrer-policy'] ?? '', 'strict-origin', `${path} referrer policy is missing`);
         assertIncludes(response.headers['permissions-policy'] ?? '', 'camera=()', `${path} permissions policy is missing`);
+        assertEqual(response.headers['cross-origin-opener-policy'], 'same-origin', `${path} can be controlled by the page that opened it`);
+        assertEqual(response.headers['cross-origin-resource-policy'], 'same-origin', `${path} can be loaded by other sites`);
         assertIncludes(response.headers['content-security-policy'] ?? '', "frame-ancestors 'none'", `${path} CSP is missing frame-ancestors`);
         assertIncludes(response.headers['content-security-policy'] ?? '', "object-src 'none'", `${path} CSP is missing object-src`);
         assertMatch(response.headers['content-security-policy'] ?? '', /script-src 'self'( 'sha256-[^']+')+;/, `${path} CSP allows scripts from elsewhere`);

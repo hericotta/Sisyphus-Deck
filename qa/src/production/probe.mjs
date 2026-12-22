@@ -16,6 +16,7 @@ const SAFE_HEADERS = [
   'x-frame-options',
   'referrer-policy',
   'permissions-policy',
+  'cross-origin-opener-policy',
   'content-security-policy'
 ];
 

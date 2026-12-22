@@ -23,6 +23,7 @@ const EMPTY_SPLASH = {
   avatarSrc: null,
   subAnimatedSrc: null,
   subStaticSrc: null,
+  subStaticSize: null,
   subCardSrc: null,
   subAvatarSrc: null,
   favorCg: null
@@ -60,6 +61,12 @@ export function loadArt(root) {
     const entry = library[section]?.[stem(name)];
     return onR2(entry) ? entry.path : null;
   }
+  /** Size of a picture of the bucket, for its box in the layout. */
+  const sizes = new Map(read('r2-objects.json', { objects: [] }).objects.map((object) => [`${R2_PREFIX}${object.key}`, object]));
+  const sizeOf = (src) => {
+    const { width, height } = sizes.get(src) ?? {};
+    return width && height ? { w: width, h: height } : null;
+  };
   /** Icon field of an item, equipment, recipe, Tidemark talent... */
   function iconSrc(name) {
     if (!name) return null;
@@ -81,7 +88,9 @@ export function loadArt(root) {
     // Affinity CG ({Base}_FavorCG_HQ): wide illustration, with its size for the layout box.
     const cg = entries.find((entry) => entry.scope === 'character' && entry.mode === 'favor-cg');
     const subAnimatedSrc = find('tidemark', 'dynamic');
-    const subSplash = find('tidemark', 'static');
+    // Without splash art: the scene of the outfit screen (1024x1024), else the list card (393x512).
+    // Never none next to an animation: the page would load that instead, up to 46 MB.
+    const subStaticSrc = find('tidemark', 'static') ?? mediaSrc('skins', `Skin_Display_${base}Sub1_2`) ?? mediaSrc('roles', `Role_List_${base}Sub1_2`);
     return {
       base,
       animatedSrc,
@@ -89,9 +98,8 @@ export function loadArt(root) {
       cardSrc: inRepo(`cards/${base}.webp`) ? `/cards/${base}.webp` : find('character', 'card'),
       avatarSrc: avatarSrc(base),
       subAnimatedSrc,
-      // Without splash art: the scene of the outfit screen (1024x1024), else the list card (393x512).
-      // Never none next to an animation: the page would load that instead, up to 46 MB.
-      subStaticSrc: subSplash ?? mediaSrc('skins', `Skin_Display_${base}Sub1_2`) ?? mediaSrc('roles', `Role_List_${base}Sub1_2`),
+      subStaticSrc,
+      subStaticSize: sizeOf(subStaticSrc),
       subCardSrc: inRepo(`cards/tm/${base}.webp`) ? `/cards/tm/${base}.webp` : null,
       subAvatarSrc: subAvatarSrc(base),
       favorCg: cg ? { src: cg.path, w: cg.width ?? null, h: cg.height ?? null } : null

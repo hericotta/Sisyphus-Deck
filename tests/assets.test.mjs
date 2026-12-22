@@ -148,6 +148,17 @@ test('nothing opens with an animation: a still picture stands next to each one',
   }
 });
 
+test('the still picture of a Tidemark comes with its real size', () => {
+  const byUrl = new Map(readAssetJson('r2-objects.json').objects.map((object) => [R2 + object.key, object]));
+  const cards = Object.values(readNormalized('tidemarks.json')).filter((card) => card.assets.subStaticSrc);
+  assert.ok(cards.length > 0);
+  for (const { id, assets } of cards) {
+    const object = byUrl.get(assets.subStaticSrc);
+    assert.ok(object?.width && object?.height, `Tidemark ${id} has a picture without a known size`);
+    assert.deepEqual(assets.subStaticSize, { w: object.width, h: object.height }, `Tidemark ${id}`);
+  }
+});
+
 test('source code never references repository-local game assets', () => {
   const offenders = [];
   for (const file of walk(path.join(ROOT, 'src'))) {
