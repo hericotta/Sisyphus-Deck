@@ -22,7 +22,7 @@ function excerpt(value) {
 }
 
 function createDoc(type, key, path, { name, excerptOf = null, iconSrc = null, words = [] }) {
-  const all = [name, excerptOf, ...words].flatMap((value) => (value && typeof value === 'object' ? LOCALES.map((locale) => (locale === 'vi' ? plainQuotes(value.vi) : value[locale])) : [value]));
+  const all = [name, excerptOf, ...words].flatMap((value) => (value && typeof value === 'object' ? LOCALES.map((locale) => (locale === 'zh' ? value.zh : plainQuotes(value[locale]))) : [value]));
   return {
     key: `${type}:${key}`,
     type,
