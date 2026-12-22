@@ -215,7 +215,8 @@ try {
   const totalsHtml = await (await expectStatus(origin, '/resource-totals', 200)).text();
   const dungeonRow = (id) => totalsHtml.match(new RegExp(`href="/stages/${id}"[^>]*>(.*?)</li>`, 's'))?.[1].replace(/<[^>]*>/g, '');
   if (!dungeonRow(200101) || dungeonRow(200101) === dungeonRow(200102)) throw new Error(`/resource-totals repeats a dungeon row: ${dungeonRow(200101)}`);
-  checks.push('/resource-totals tells dungeon levels apart');
+  if (!/Setting Off!|Lên Đường!|出发了/.test(totalsHtml)) throw new Error('/resource-totals lacks the title of an achievement');
+  checks.push('/resource-totals names its rows');
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');
