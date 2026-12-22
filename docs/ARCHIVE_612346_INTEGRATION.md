@@ -83,9 +83,11 @@ well inside the R2 free tier.
   The archive also serves one JSON per script at `/zeroera/story/<FileName>.json`.
   Implemented (see §5a): **all 83 local AVG records / 4,785 lines** matched exactly
   by file name; nothing is guessed.
-- **Character profile extras**: the archive shows birthplace, faction, ability rating,
-  identity, blood type, specialty, likes, dislikes (`baseinfo` locally only has
-  name/race/age/height/birthday from `Heroinfo.*`).
+- **Character profile extras**: 10 of the 22 characters had no (or a nearly empty)
+  profile card in this build's TextMap. `data/archive-overlay/character-profile.json`
+  fills their 90 rows (birthplace, faction, ability, identity, likes…) from the archive,
+  with VI/EN translations. The game's own card always wins, and a row the archive leaves
+  unknown stays unknown (`scripts/lib/profile.mjs`, `tests/profile.test.mjs`).
 - **Config viewer**: 155 tables / 15,272 rows claimed vs 156 tables / 14,286 rows locally
   (different dump version). The local `data/source/` stays authoritative and immutable;
   the archive is never used to overwrite it.

@@ -33,7 +33,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const ASSETS_DIR = path.join(ROOT, 'data', 'assets');
@@ -42,6 +43,8 @@ const ACCOUNT_ID = process.env.R2_ACCOUNT_ID || '3478f2ed71c91d9101439bc17afe031
 const BUCKET = process.env.R2_BUCKET || 'zeroera-assets';
 const PUBLIC_BASE = (process.env.R2_PUBLIC_BASE_URL || 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev').replace(/\/$/, '');
 const OFFLINE = process.argv.includes('--offline');
+/** Image headers read at the same time (each is one 1 KB range request). */
+const HEADER_READS = 16;
 
 function curl(url, extra = []) {
   const args = ['-sS', '--fail-with-body', '-m', '60', ...extra];
@@ -49,6 +52,26 @@ function curl(url, extra = []) {
     args.push('-H', `Authorization: Bearer ${process.env.CLOUDFLARE_API_TOKEN}`);
   }
   return execFileSync('curl', [...args, url], { maxBuffer: 64 * 1024 * 1024 });
+}
+
+const execFileAsync = promisify(execFile);
+async function readHeader(key) {
+  const args = ['-sS', '--fail', '-m', '60', '--retry', '2', '-r', '0-1023', publicUrl(key)];
+  const { stdout } = await execFileAsync('curl', args, { encoding: 'buffer', maxBuffer: 1024 * 1024 });
+  return imageInfo(stdout);
+}
+
+/** Array.map with at most `limit` promises in flight; keeps the order. */
+async function mapLimit(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const index = next++;
+      out[index] = await fn(items[index]);
+    }
+  }));
+  return out;
 }
 
 export function publicUrl(key) {
@@ -136,8 +159,14 @@ function matchSplash(key) {
 // Folders indexed by file name into data/assets/media-registry.json (see
 // buildLibrary): icons, audio and art taken over from the game client. Keys
 // are matched case- and separator-insensitively (stemKey).
-export const LIBRARY_PREFIXES = ['icons', 'voice', 'bgm', 'ambient', 'audio', 'scenes', 'cg', 'skins', 'tachie'];
-const AUDIO_EXT = /\.(?:mp3|m4a|ogg)$/i;
+export const LIBRARY_PREFIXES = [
+  'icons', 'voice', 'bgm', 'ambient', 'audio', 'scenes', 'cg', 'skins', 'tachie',
+  // Portraits (head: AVG, battle and monster heads; roles/role: list cards) and
+  // the art of the game's own menus and events.
+  'head', 'roles', 'role', 'other', 'activity', 'ui'
+];
+const AUDIO_EXT = /\.(?:mp3|m4a|ogg|wav)$/i;
+const IMAGE_EXT = /\.(?:png|webp|jpe?g)$/i;
 
 export function libraryPrefix(key) {
   const top = key.split('/')[0];
@@ -257,7 +286,7 @@ export function buildRegistries(snapshot, { heroes, subCards, skills }) {
   };
 }
 
-function main() {
+async function main() {
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
   const snapshotFile = path.join(ASSETS_DIR, 'r2-objects.json');
   let snapshot;
@@ -266,14 +295,15 @@ function main() {
     if (!snapshot) throw new Error('No snapshot; run without --offline first.');
   } else {
     const previous = new Map((readJson(snapshotFile, { objects: [] }).objects ?? []).map((o) => [o.key, o]));
-    const objects = listBucket().map((object) => {
+    const objects = await mapLimit(listBucket(), HEADER_READS, async (object) => {
       const out = { key: object.key, size: object.size, etag: object.etag, contentType: object.http_metadata?.contentType ?? null, lastModified: object.last_modified };
       if (object.size === 0 || object.key.endsWith('/')) return out;
+      if (AUDIO_EXT.test(object.key)) return { ...out, format: 'audio' };
+      // Rig and model files (.skel, .atlas, .json): listed, never read as images.
+      if (!IMAGE_EXT.test(object.key)) return { ...out, format: 'data' };
       const old = previous.get(object.key);
       if (old && old.etag === object.etag && old.format) return { ...out, width: old.width, height: old.height, format: old.format };
-      if (AUDIO_EXT.test(object.key)) return { ...out, format: 'audio' };
-      const head = curl(publicUrl(object.key), ['-r', '0-1023']);
-      const info = imageInfo(head);
+      const info = await readHeader(object.key);
       return { ...out, width: info.width, height: info.height, format: info.format };
     });
     snapshot = { listedAt: new Date().toISOString(), bucket: BUCKET, publicBaseUrl: PUBLIC_BASE, objects };
@@ -291,4 +321,4 @@ function main() {
   for (const entry of splashRegistry.unmapped) console.log(`  unmapped ${entry.objectKey} (${entry.reason})`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (import.meta.url === `file://${process.argv[1]}`) await main();

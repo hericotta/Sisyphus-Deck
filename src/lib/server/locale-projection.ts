@@ -4,12 +4,17 @@
  * keeping zh as the fallback `display()` already uses. Switching language
  * reloads the page (/api/locale redirect), so nothing else is needed client-side.
  *
+ * Fields that only describe the source stay on the server: the raw table row,
+ * where it came from, and the designers' comments (internal notes that name
+ * people and documents). No page shows them.
+ *
  * Results are memoized per source object and locale, so the shared cached
  * data is projected once, not on every request.
  */
 import type { ServerLoadEvent } from '@sveltejs/kit';
 
 const LOCALIZED_FIELDS = new Set(['key', 'zh', 'vi', 'en', 'translations', 'viSource', 'enSource', 'translationSources']);
+const SERVER_ONLY_FIELDS = new Set(['raw', 'provenance', 'comment', 'Comment']);
 const memo = new Map<string, WeakMap<object, unknown>>();
 
 function isLocalized(value: Record<string, unknown>): boolean {
@@ -43,12 +48,14 @@ export function forLocale<T>(value: T, locale: string): T {
         slim.en = record.en ?? null;
       }
       for (const [key, child] of Object.entries(record)) {
-        if (!LOCALIZED_FIELDS.has(key)) slim[key] = forLocale(child, locale);
+        if (!LOCALIZED_FIELDS.has(key) && !SERVER_ONLY_FIELDS.has(key)) slim[key] = forLocale(child, locale);
       }
       out = slim;
     } else {
       const copy: Record<string, unknown> = {};
-      for (const [key, child] of Object.entries(record)) copy[key] = forLocale(child, locale);
+      for (const [key, child] of Object.entries(record)) {
+        if (!SERVER_ONLY_FIELDS.has(key)) copy[key] = forLocale(child, locale);
+      }
       out = copy;
     }
   }

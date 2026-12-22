@@ -1,13 +1,12 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber, formatPermilleAsPercent, rarityLabel, rarityStyle, rangeFill } from '#lib/format';
-  import { attributeForField, attributeLabel } from '#lib/attribute-registry';
+  import { display, rarityLabel, rarityStyle } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
-  import StatList from '#lib/components/StatList.svelte';
-  import StatTables, { attributeColumns } from '#lib/components/StatTables.svelte';
+  import LevelStats from '#lib/components/LevelStats.svelte';
+  import { attributeColumns, attributeStats } from '#lib/components/StatTables.svelte';
   import StatTable from '#lib/components/StatTable.svelte';
   import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
 
@@ -17,7 +16,6 @@
   let name = $derived(display(card.name, locale));
   let description = $derived(display(card.description, locale));
   let story = $derived(display(card.story, locale));
-  let baseinfo = $derived(display(card.baseinfo, locale));
   let heroName = $derived(display(card.hero?.name, locale));
 
   let maxLevel = $derived(Math.max(1, card.levels.length));
@@ -42,34 +40,6 @@
     ...(card.levels.length ? [{ id: 'levels', label: t(locale, 'tidemarks.levels'), count: card.levels.length }] : []),
     ...(card.breaks.length ? [{ id: 'breaks', label: t(locale, 'tidemarks.breaks'), count: card.breaks.length }] : [])
   ]);
-
-  // Base stats at the selected level.
-  let baseStats = $derived([
-    { label: t(locale, 'attr.hp'), value: formatNumber(selectedLevel?.AttrTypeHp, locale) },
-    { label: t(locale, 'attr.atk'), value: formatNumber(selectedLevel?.AttrTypeAtt, locale) },
-    { label: t(locale, 'attr.def'), value: formatNumber(selectedLevel?.AttrTypeDef, locale) }
-  ]);
-
-  // Percentage attributes are discovered from the Tidemark's own level rows -
-  // never hardcoded to one attribute. Different Tidemarks carry HP%, ATK% or
-  // CRIT% (some carry none), so the columns/labels follow the source data.
-  function percentLabel(field: string): string {
-    const def = attributeForField(field);
-    return def ? attributeLabel(def, locale) : t(locale, 'attr.unknown');
-  }
-  let percentFields = $derived(
-    card.levels.length
-      ? Object.keys(card.levels[0]).filter(
-          (field) => /^AttrType.*Mil$/.test(field) && card.levels.some((row: any) => Number(row[field]) !== 0)
-        )
-      : []
-  );
-  let levelPercentStats = $derived(
-    percentFields
-      .map((field) => ({ field, label: percentLabel(field), raw: Number(selectedLevel?.[field]) || 0 }))
-      .filter((entry) => entry.raw !== 0)
-      .map((entry) => ({ label: entry.label, value: formatPermilleAsPercent(entry.raw, locale) }))
-  );
 
   let maxTier = $derived(Math.max(0, card.equipDesc.length - 1));
   let tier = $state(0);
@@ -126,35 +96,18 @@
   {/snippet}
 
   {#snippet heroSide()}
-    <div class="flex items-center justify-between gap-2 border-b border-hull-600/50 pb-2">
-      <h2 class="font-display text-lg text-foam-100">{t(locale, 'common.level')}</h2>
-      <div class="flex items-center gap-1.5">
-        <span class="chip chip-ember tabular-nums">{level}</span>
-        <StatTables tabs={tableTabs} label={t(locale, 'characters.statTables')} {locale}>
-          {#snippet content(tab)}
-            {#if tab === 'levels'}
-              <StatTable rows={card.levels} columns={levelColumns} caption={t(locale, 'tidemarks.levels')} {locale} highlight={(row) => row.Level === level} />
-            {:else}
-              <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'tidemarks.breaks')} {locale} />
-            {/if}
-          {/snippet}
-        </StatTables>
-      </div>
-    </div>
     {#if card.levels.length}
-      <input
-        type="range"
-        class="range mt-4"
-        min={1}
-        max={maxLevel}
-        style:--fill={rangeFill(level, 1, maxLevel)}
-        bind:value={level}
-        aria-label={t(locale, 'common.level')}
-      />
-      <div class="range-scale mb-3 mt-1"><span>1</span><span>{maxLevel}</span></div>
-      <StatList items={[...baseStats, ...levelPercentStats]} />
+      <LevelStats bind:level max={maxLevel} items={attributeStats(card.levels, selectedLevel, locale)} tabs={tableTabs} {locale}>
+        {#snippet table(tab)}
+          {#if tab === 'levels'}
+            <StatTable rows={card.levels} columns={levelColumns} caption={t(locale, 'tidemarks.levels')} {locale} highlight={(row) => row.Level === level} />
+          {:else}
+            <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'tidemarks.breaks')} {locale} />
+          {/if}
+        {/snippet}
+      </LevelStats>
     {:else}
-      <p class="mt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
+      <p class="text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
     {/if}
   {/snippet}
 
@@ -207,13 +160,4 @@
     <div class="panel-flat px-4 py-4 sm:px-6"><div class="story-body">{story.text}</div></div>
   </section>
   {/if}
-
-  {#snippet aside()}
-    {#if baseinfo.text}
-      <section class="panel-flat p-4">
-        <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'tidemarks.baseinfo')}</h3>
-        <p class="whitespace-pre-line text-xs leading-6 text-foam-300">{baseinfo.text}</p>
-      </section>
-    {/if}
-  {/snippet}
 </EntityDetailLayout>

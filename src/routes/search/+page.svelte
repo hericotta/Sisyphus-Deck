@@ -1,16 +1,32 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
-  import { typeLabel, typeTone } from '#lib/format';
+  import { display, typeLabel, typeTone } from '#lib/format';
   import { buildQuery } from '#lib/pagination';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
 
+  /** Shown for a result without a picture. */
+  const TYPE_ICON: Record<string, string> = {
+    character: 'users',
+    tidemark: 'layers',
+    skill: 'sparkles',
+    equipment: 'shield',
+    item: 'package',
+    'source-item': 'package',
+    enemy: 'skull',
+    stage: 'map',
+    buff: 'gauge',
+    drop: 'gift',
+    recipe: 'flask',
+    story: 'scroll'
+  };
 </script>
 
 <svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -54,14 +70,16 @@
   </p>
   <div class="space-y-2">
     {#each data.items as doc}
-      {@const excerpt = doc.snippet?.[locale] ?? doc.snippet?.en ?? doc.snippet?.vi ?? null}
-      {@const docTitle = locale === 'en' ? (doc.titleEn || doc.title) : locale === 'vi' ? (doc.titleVi || doc.title) : doc.title}
-      <a href={doc.path} class="transmission group block">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
-          <p class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">{docTitle ?? typeLabel(locale, doc.type)}</p>
-        </div>
-        {#if excerpt}<p class="mt-1.5 line-clamp-2 text-xs leading-5 text-foam-400">{excerpt}</p>{/if}
+      {@const excerpt = display(doc.snippet, locale).text}
+      <a href={doc.path} class="transmission group flex gap-3">
+        <Portrait src={doc.iconSrc} size={48} icon={TYPE_ICON[doc.type]} />
+        <span class="min-w-0 flex-1">
+          <span class="flex flex-wrap items-center gap-2">
+            <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
+            <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300" translate="no">{display(doc.name, locale).text ?? typeLabel(locale, doc.type)}</span>
+          </span>
+          {#if excerpt}<span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{excerpt}</span>{/if}
+        </span>
       </a>
     {/each}
   </div>

@@ -1,24 +1,16 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName } from '#lib/format';
+  import { display } from '#lib/format';
   import { skillTypeLabel } from '#lib/enum-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import EntityCard from '#lib/components/EntityCard.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-
-  function cardMeta(skill: any): { label: string; tone?: 'default' | 'gold' }[] {
-    const meta: { label: string; tone?: 'default' | 'gold' }[] = [
-      { label: skillTypeLabel(locale, skill.type), tone: skill.isUltimate ? 'gold' : 'default' },
-      { label: skill.cd ? `${t(locale, 'skills.cooldown')} ${skill.cd}s` : '' }
-    ];
-    return meta.filter((entry) => entry.label);
-  }
 </script>
 
 <svelte:head><title>{t(locale, 'skills.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -68,17 +60,14 @@
 {#if data.items.length}
   <EntityGrid>
     {#each data.items as skill (skill.id)}
-      {@const name = displayName(skill, locale)}
-      {@const summary = display(skill.description, locale)}
-      {@const fallbackName = `${t(locale, 'skills.title')} #${skill.id}`}
-      <EntityCard
+      <LinkTile
         href={skill.path}
-        title={name.text ?? fallbackName}
-        summary={summary.text ?? ''}
-        imageAlt={name.text ?? fallbackName}
-        category="skill"
-        iconSrc={skill.iconSrc}
-        meta={cardMeta(skill)}
+        title={display(skill.name, locale).text ?? `${t(locale, 'skills.title')} #${skill.id}`}
+        subtitle={[skillTypeLabel(locale, skill.type), skill.cd ? `${t(locale, 'skills.cooldown')} ${skill.cd}s` : ''].filter(Boolean).join(' · ')}
+        summary={display(skill.description, locale).text ?? ''}
+        src={skill.iconSrc}
+        icon="sparkles"
+        size={52}
       />
     {/each}
   </EntityGrid>

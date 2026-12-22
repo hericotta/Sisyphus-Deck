@@ -1,9 +1,11 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, rarityLabel, rarityStyle } from '#lib/format';
+  import { display, formatBirthday, rarityLabel, rarityStyle } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import ItemIcon from '#lib/components/ItemIcon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -16,7 +18,6 @@
   const heroName = (hero: any) => text(hero?.name) ?? `#${hero?.id}`;
   // Item descriptions name the character as {0}.
   const fill = (value: any) => (text(value) ?? '').replaceAll('{0}', t(locale, 'phone.theCharacter'));
-  const birthday = (value: any) => (value ? (locale === 'en' ? `${value.month}/${value.day}` : locale === 'zh' ? `${value.month}月${value.day}日` : `${value.day}/${value.month}`) : '—');
   const BOND_WAYS = ['chat', 'gift', 'letter', 'date', 'theater', 'touch'] as const;
 </script>
 
@@ -65,14 +66,19 @@
         <tbody>
           {#each phone.gifts as gift (gift.id)}
             <tr class="border-b border-hull-700/40 last:border-0">
-              <td class="p-3">{#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-brass-300">{text(gift.name)}</a>{:else}{text(gift.name)}{/if}</td>
+              <td class="p-3">
+                <span class="flex items-center gap-2.5">
+                  <ItemIcon src={gift.iconSrc} compact className="h-9 w-9 shrink-0" />
+                  {#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-brass-300">{text(gift.name)}</a>{:else}{text(gift.name)}{/if}
+                </span>
+              </td>
               <td class="p-3 text-right"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare) : '—'}</span></td>
               <td class="p-3 text-right tabular-nums text-foam-200">+{gift.bond}<span class="ml-1 text-xs text-foam-500">/ +{gift.bond * 2}</span></td>
               <td class="p-3">
                 <span class="flex flex-wrap gap-1">
                   {#each gift.likedBy as id (id)}
                     {@const hero = heroById.get(id) as any}
-                    {#if hero}<a href={hero.path} class="chip text-2xs hover:text-brass-300">{heroName(hero)}</a>{/if}
+                    {#if hero}<a href={hero.path} class="transition-opacity hover:opacity-80" title={heroName(hero)}><Portrait src={hero.iconSrc} label={heroName(hero)} size={32} /></a>{/if}
                   {/each}
                 </span>
               </td>
@@ -98,8 +104,8 @@
         <tbody>
           {#each phone.heroes as hero (hero.id)}
             <tr class="border-b border-hull-700/40 last:border-0">
-              <td class="p-3"><a href={hero.path} class="text-foam-100 hover:text-brass-300">{heroName(hero)}</a></td>
-              <td class="p-3 tabular-nums text-foam-300">{birthday(hero.birthday)}</td>
+              <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-brass-300"><Portrait src={hero.iconSrc} size={36} />{heroName(hero)}</a></td>
+              <td class="whitespace-nowrap p-3 tabular-nums text-foam-300">{formatBirthday(hero.birthday, locale)}</td>
               <td class="p-3 text-foam-300">{hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'}</td>
             </tr>
           {/each}
@@ -113,9 +119,12 @@
     <h2 class="section-title mb-3">{t(locale, 'phone.items')}</h2>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {#each phone.items as item (item.id)}
-        <div class="panel p-4">
-          {#if item.path}<a href={item.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(item.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(item.name)}</p>{/if}
-          <p class="mt-1 text-xs leading-5 text-foam-400">{fill(item.description)}</p>
+        <div class="panel flex gap-3 p-4">
+          <ItemIcon src={item.iconSrc} compact className="h-11 w-11 shrink-0" />
+          <div class="min-w-0">
+            {#if item.path}<a href={item.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(item.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(item.name)}</p>{/if}
+            <p class="mt-1 text-xs leading-5 text-foam-400">{fill(item.description)}</p>
+          </div>
         </div>
       {/each}
     </div>
@@ -133,7 +142,7 @@
           </p>
           <!-- Opening message as an incoming chat bubble, replies as a numbered choice list. -->
           <div class="mt-3 flex gap-2">
-            <span class="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-hull-600/70 bg-hull-900/60 text-brass-300" aria-hidden="true"><Icon name="users" size={13} /></span>
+            <Portrait src={card.iconSrc ?? card.hero?.iconSrc} size={36} round className="mt-1" />
             <div class="min-w-0">
               {#if card.hero}<p class="mb-1 text-2xs text-foam-500">{heroName(card.hero)}</p>{/if}
               <p class="rounded-2xl rounded-tl-sm border border-hull-600/60 bg-hull-900/50 px-3 py-2 text-sm leading-6 text-foam-100">{text(card.open)}</p>

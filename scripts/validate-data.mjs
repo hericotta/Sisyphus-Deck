@@ -174,7 +174,7 @@ expectCount('buffs', buffs.length, 8);
 expectCount('drops', drops.length, 168);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
-expectCount('story', story.length, 1214);
+expectCount('story', story.length, 1215);
 expectCount('search documents', searchIndex.length, meta.counts.searchDocs);
 
 assert(meta.counts.characters === characters.length, 'meta character count mismatch');
@@ -220,7 +220,7 @@ requireFields(drops, 'drops', ['id', 'path', 'provenance']);
 requireFields(recipes, 'recipes', ['id', 'slug', 'path', 'name', 'provenance']);
 requireFields(stages, 'stages', ['id', 'path', 'name', 'provenance']);
 requireFields(story, 'story', ['id', 'slug', 'path', 'title', 'titleValue', 'provenance']);
-requireFields(searchIndex, 'search documents', ['key', 'type', 'path', 'title']);
+requireFields(searchIndex, 'search documents', ['key', 'type', 'path', 'name', 'text']);
 
 for (const [label, rows] of [
   ['characters', characters],

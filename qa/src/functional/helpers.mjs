@@ -1,7 +1,7 @@
 import { assert, assertEqual } from '../lib/assert.mjs';
 
 export function cards(page, prefix) {
-  return page.locator(`main a.zr-card[href^="${prefix}"]`);
+  return page.locator(`main a:is(.roster-card, .link-tile)[href^="${prefix}"]`);
 }
 
 export function resultLinks(page) {

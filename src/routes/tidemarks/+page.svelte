@@ -4,8 +4,9 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import EntityCard from '#lib/components/EntityCard.svelte';
+  import RosterCard from '#lib/components/RosterCard.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
 
   let { data }: { data: any } = $props();
@@ -62,18 +63,14 @@
 </FilterBar>
 
 {#if data.items.length}
-  <EntityGrid columns="roster" density="compact">
+  <EntityGrid columns="roster">
     {#each data.items as card, index (card.id)}
       {@const name = display(card.name, locale)}
-      {@const description = display(card.description, locale)}
-      <EntityCard
+      <RosterCard
         href={card.path}
         title={name.text ?? t(locale, 'tidemarks.title')}
-        summary={description.text ?? t(locale, 'common.noData')}
-        imageSrc={card.assets?.subCardSrc ?? card.assets?.subStaticSrc ?? card.assets?.subAnimatedSrc ?? null}
-        imageAlt={name.text ?? ''}
+        imageSrc={card.imageSrc}
         category="tidemark"
-        variant="roster"
         rarity={card.rareLevel}
         eager={index < 3}
       />
@@ -88,18 +85,15 @@
   <section class="mt-8" aria-labelledby="upcoming-title" data-upcoming-list>
     <h2 id="upcoming-title" class="section-title mb-1">{t(locale, 'upcoming.title')}</h2>
     <p class="mb-3 text-xs text-foam-500">{t(locale, 'upcoming.desc')}</p>
-    <EntityGrid columns="roster" density="compact">
+    <EntityGrid>
       {#each data.upcoming as entry (entry.id)}
-        {@const entryName = display(entry.name, locale).text ?? `#${entry.id}`}
-        <EntityCard
+        <LinkTile
           href={entry.path}
-          title={entryName}
-          summary={t(locale, 'upcoming.badge')}
-          imageSrc={entry.src}
-          imageAlt={entryName}
-          category="tidemark"
-          variant="roster"
-          badge={t(locale, 'upcoming.badge')}
+          title={display(entry.name, locale).text ?? `#${entry.id}`}
+          subtitle={t(locale, 'upcoming.badge')}
+          src={entry.iconSrc}
+          icon="layers"
+          size={60}
         />
       {/each}
     </EntityGrid>

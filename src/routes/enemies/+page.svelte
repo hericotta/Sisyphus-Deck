@@ -1,10 +1,11 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { displayName } from '#lib/format';
+  import { display, displayName } from '#lib/format';
+  import { enemyTierLabel } from '#lib/enum-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import EntityCard from '#lib/components/EntityCard.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
 
@@ -36,14 +37,14 @@
     <legend>{t(locale, 'enemies.rating')}</legend>
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="rating" value="" checked={!data.filters.rating} /><span>{t(locale, 'common.all')}</span></label>
-      {#each data.facets.ratings as rating}<label class="chip-option"><input type="radio" name="rating" value={rating} checked={String(rating) === data.filters.rating} /><span>{rating}</span></label>{/each}
+      {#each data.facets.ratings as rating}<label class="chip-option"><input type="radio" name="rating" value={rating} checked={String(rating) === data.filters.rating} /><span>{enemyTierLabel(locale, rating)}</span></label>{/each}
     </div>
   </fieldset>
   <fieldset class="chip-group">
     <legend>{t(locale, 'enemies.career')}</legend>
     <div class="chip-row">
-      <label class="chip-option"><input type="radio" name="career" value="" checked={!data.filters.career} /><span>{t(locale, 'common.all')}</span></label>
-      {#each data.facets.careers as career}<label class="chip-option"><input type="radio" name="career" value={career} checked={String(career) === data.filters.career} /><span>{career}</span></label>{/each}
+      <label class="chip-option"><input type="radio" name="role" value="" checked={!data.filters.role} /><span>{t(locale, 'common.all')}</span></label>
+      {#each data.facets.roles as role (role.key)}<label class="chip-option"><input type="radio" name="role" value={role.key} checked={role.key === data.filters.role} /><span>{display(role.name, locale).text}</span></label>{/each}
     </div>
   </fieldset>
   <fieldset class="chip-group">
@@ -59,13 +60,13 @@
 {#if data.items.length}
   <EntityGrid>
     {#each data.items as enemy (enemy.id)}
-      {@const name = displayName(enemy, locale)}
-      <EntityCard
+      <LinkTile
         href={enemy.path}
-        title={name.text ?? t(locale, 'enemies.title')}
-        subtitle={enemy.rating ? `${t(locale, 'enemies.rating')} ${enemy.rating}` : ''}
-        imageAlt={name.text ?? ''}
-        category="enemy"
+        title={displayName(enemy, locale).text ?? t(locale, 'enemies.title')}
+        subtitle={[enemyTierLabel(locale, enemy.rating), display(enemy.role, locale).text].filter(Boolean).join(' · ')}
+        src={enemy.iconSrc}
+        icon="skull"
+        size={60}
       />
     {/each}
   </EntityGrid>

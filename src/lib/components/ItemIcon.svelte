@@ -28,7 +28,7 @@
     role={label ? 'img' : undefined}
     aria-label={label || undefined}
   >
-    <img src={icon} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
+    <img src={icon} alt="" width="128" height="128" loading="lazy" decoding="async" class="h-full w-full object-contain" />
   </div>
 {:else}
   <EntityPlaceholder {category} {label} {compact} {className} />

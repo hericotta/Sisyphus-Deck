@@ -126,7 +126,7 @@ function candidateFilesFor(type) {
     case 'missing-skip-link':
       return ['src/routes/+layout.svelte', 'src/lib/components', 'src/routes'];
     case 'broken-image':
-      return ['src/lib/assets.ts', 'src/lib/components/EntityCard.svelte', 'data/assets/splash-registry.json'];
+      return ['src/lib/assets.ts', 'src/lib/components/RosterCard.svelte', 'data/assets/splash-registry.json'];
     case 'bad-response':
     case 'request-failure':
       return ['src/routes', 'src/hooks.server.ts', 'static'];

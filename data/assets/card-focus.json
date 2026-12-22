@@ -27,9 +27,9 @@
       "s": 0.1843
     },
     "Igna": {
-      "cx": 0.4933,
-      "cy": 0.3733,
-      "s": 0.23
+      "cx": 0.5384,
+      "cy": 0.1539,
+      "s": 0.2423
     },
     "Joshua": {
       "cx": 0.4086,
@@ -43,9 +43,9 @@
       "manual": true
     },
     "Laimont": {
-      "cx": 0.5217,
-      "cy": 0.2867,
-      "s": 0.27
+      "cx": 0.4663,
+      "cy": 0.1914,
+      "s": 0.2577
     },
     "Liufeng": {
       "cx": 0.4776,
@@ -53,9 +53,9 @@
       "s": 0.2179
     },
     "Mikololo": {
-      "cx": 0.5467,
-      "cy": 0.3833,
-      "s": 0.1967
+      "cx": 0.4059,
+      "cy": 0.1882,
+      "s": 0.29
     },
     "Oday": {
       "cx": 0.4377,
@@ -85,9 +85,9 @@
       "s": 0.117
     },
     "Rydon": {
-      "cx": 0.5242,
-      "cy": 0.3942,
-      "s": 0.2383
+      "cx": 0.4731,
+      "cy": 0.18,
+      "s": 0.3195
     },
     "Sacador": {
       "cx": 0.48,
@@ -111,9 +111,9 @@
       "s": 0.1458
     },
     "Zero": {
-      "cx": 0.5283,
-      "cy": 0.3217,
-      "s": 0.2167
+      "cx": 0.5284,
+      "cy": 0.1618,
+      "s": 0.3003
     }
   },
   "tidemarks": {
@@ -138,6 +138,11 @@
       "cx": 0.5,
       "cy": 0.2995,
       "s": 0.0836
+    },
+    "Igna": {
+      "cx": 0.5809,
+      "cy": 0.1495,
+      "s": 0.1912
     },
     "Joshua": {
       "cx": 0.5213,
@@ -164,6 +169,11 @@
       "cy": 0.1563,
       "s": 0.1575
     },
+    "Rydon": {
+      "cx": 0.4731,
+      "cy": 0.3711,
+      "s": 0.0673
+    },
     "Sacador": {
       "cx": 0.5026,
       "cy": 0.3411,
@@ -185,241 +195,11 @@
       "cy": 0.6,
       "s": 0.072,
       "manual": true
-    }
-  },
-  "avatarFaces": {
-    "_comment": "Face box (cx, cy, s as fractions of the image width/height/width) on each image the avatar thumbnails crop: character cards (static/cards), tidemark cards (static/cards/tm) and Affinity CGs. Measured 2026-12-16 with lbpcascade_animeface on the image itself, corrected by hand where it missed, so every avatar can zoom to the same face size.",
-    "card": {
-      "AXE": {
-        "cx": 0.5033,
-        "cy": 0.4162,
-        "s": 0.2574
-      },
-      "Andoni": {
-        "cx": 0.4992,
-        "cy": 0.4206,
-        "s": 0.3483
-      },
-      "Coviello": {
-        "cx": 0.5,
-        "cy": 0.425,
-        "s": 0.3333
-      },
-      "Fang": {
-        "cx": 0.4867,
-        "cy": 0.42,
-        "s": 0.35
-      },
-      "Heming": {
-        "cx": 0.4942,
-        "cy": 0.4194,
-        "s": 0.3317
-      },
-      "Igna": {
-        "cx": 0.5,
-        "cy": 0.42,
-        "s": 0.36
-      },
-      "Joshua": {
-        "cx": 0.5033,
-        "cy": 0.4188,
-        "s": 0.3767
-      },
-      "KPW-3": {
-        "cx": 0.5,
-        "cy": 0.5,
-        "s": 0.6667
-      },
-      "Laimont": {
-        "cx": 0.5,
-        "cy": 0.2867,
-        "s": 0.36
-      },
-      "Liufeng": {
-        "cx": 0.4983,
-        "cy": 0.42,
-        "s": 0.2437
-      },
-      "Mikololo": {
-        "cx": 0.5,
-        "cy": 0.42,
-        "s": 0.36
-      },
-      "Oday": {
-        "cx": 0.5,
-        "cy": 0.4062,
-        "s": 0.3767
-      },
-      "Opray": {
-        "cx": 0.5017,
-        "cy": 0.4338,
-        "s": 0.3733
-      },
-      "Piece": {
-        "cx": 0.5,
-        "cy": 0.4,
-        "s": 0.4
-      },
-      "RTW-5": {
-        "cx": 0.5,
-        "cy": 0.55,
-        "s": 0.6667
-      },
-      "Ricochet": {
-        "cx": 0.5,
-        "cy": 0.4062,
-        "s": 0.2414
-      },
-      "Rydon": {
-        "cx": 0.5,
-        "cy": 0.42,
-        "s": 0.36
-      },
-      "Sacador": {
-        "cx": 0.5017,
-        "cy": 0.4038,
-        "s": 0.2299
-      },
-      "Scorpion": {
-        "cx": 0.4942,
-        "cy": 0.42,
-        "s": 0.2552
-      },
-      "Serval": {
-        "cx": 0.5017,
-        "cy": 0.42,
-        "s": 0.37
-      },
-      "Severin": {
-        "cx": 0.4983,
-        "cy": 0.43,
-        "s": 0.2345
-      },
-      "Zero": {
-        "cx": 0.5,
-        "cy": 0.4008,
-        "s": 0.36
-      }
     },
-    "tidemarkCard": {
-      "AXE": {
-        "cx": 0.51,
-        "cy": 0.4438,
-        "s": 0.4615
-      },
-      "Andoni": {
-        "cx": 0.495,
-        "cy": 0.425,
-        "s": 0.34
-      },
-      "Fang": {
-        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/FangSub1_FullArt-T.png",
-        "w": 624,
-        "h": 420,
-        "cx": 0.475,
-        "cy": 0.355,
-        "s": 0.08
-      },
-      "Heming": {
-        "cx": 0.4983,
-        "cy": 0.4225,
-        "s": 0.2744
-      },
-      "Joshua": {
-        "cx": 0.5008,
-        "cy": 0.4206,
-        "s": 0.3717
-      },
-      "Liufeng": {
-        "cx": 0.5025,
-        "cy": 0.4231,
-        "s": 0.2679
-      },
-      "Oday": {
-        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/OdaySub1_FullArt-T.webp",
-        "w": 2484,
-        "h": 2199,
-        "cx": 0.465,
-        "cy": 0.375,
-        "s": 0.075
-      },
-      "Opray": {
-        "cx": 0.4983,
-        "cy": 0.5038,
-        "s": 0.4841
-      },
-      "Ricochet": {
-        "cx": 0.505,
-        "cy": 0.4175,
-        "s": 0.2821
-      },
-      "Sacador": {
-        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/SacadorSub1_FullArt-T.png",
-        "w": 624,
-        "h": 372,
-        "cx": 0.49,
-        "cy": 0.345,
-        "s": 0.1125
-      },
-      "Scorpion": {
-        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ScorpionSub1_FullArt-T.png",
-        "w": 1089,
-        "h": 1050,
-        "cx": 0.525,
-        "cy": 0.295,
-        "s": 0.0625
-      },
-      "Serval": {
-        "cx": 0.4992,
-        "cy": 0.4744,
-        "s": 0.295
-      },
-      "Severin": {
-        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/SeverinSub1_FullArt-T.png",
-        "w": 624,
-        "h": 324,
-        "cx": 0.665,
-        "cy": 0.57,
-        "s": 0.125
-      }
-    },
-    "favorCg": {
-      "AXE": {
-        "cx": 0.43,
-        "cy": 0.3321,
-        "s": 0.0641
-      },
-      "Fang": {
-        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Fang_FavorCG_HQ.png",
-        "w": 936,
-        "h": 396,
-        "cx": 0.475,
-        "cy": 0.25,
-        "s": 0.083
-      },
-      "Ricochet": {
-        "cx": 0.5491,
-        "cy": 0.3162,
-        "s": 0.0914
-      },
-      "Sacador": {
-        "src": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/Sacador_FavorCG_HQ.png",
-        "w": 1650,
-        "h": 699,
-        "cx": 0.44,
-        "cy": 0.47,
-        "s": 0.11
-      },
-      "Scorpion": {
-        "cx": 0.4824,
-        "cy": 0.4366,
-        "s": 0.0734
-      },
-      "Severin": {
-        "cx": 0.3643,
-        "cy": 0.3893,
-        "s": 0.0838
-      }
+    "Zero": {
+      "cx": 0.6025,
+      "cy": 0.3585,
+      "s": 0.125
     }
   }
 }

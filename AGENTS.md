@@ -38,7 +38,7 @@ There is no admin console, database server, or write API.
 
 ### Assets and Cloudflare R2
 - R2 bucket `zeroera-assets` is **read-only for agents**. No PUT, DELETE, overwrite, rename.
-  Do not run `scripts/assets/r2-upload.mjs` or `card-thumbs.py --upload`.
+  Do not run `scripts/assets/r2-upload.mjs`.
 - Import direction is R2 → website registries → normalized data. Never upload website files
   back to R2.
 - Do not add game images under `static/`; only derived UI crops are allowed

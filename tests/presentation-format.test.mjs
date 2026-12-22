@@ -14,8 +14,6 @@ const { attributeForField, attributeForType, formatAttributeField, formatAttribu
 const {
   equipmentPositionLabel,
   itemTypeLabel,
-  localizeEnumTokens,
-  localizeSearchSubtitle,
   skillTypeLabel
 } = await import('../src/lib/enum-display.ts');
 const { t, registerMessages } = await import('../src/lib/i18n.ts');
@@ -128,21 +126,6 @@ test('missing translation keys never render the raw key (UX-021 F-01)', () => {
   assert.equal(t('zh', 'attr.doesNotExist'), '未验证');
   assert.equal(t('fr', 'attr.doesNotExist'), '—');
   assert.equal(t('en', 'attr.hp'), 'HP');
-});
-
-test('search subtitles localize known type tokens only (UX-021 F-04)', () => {
-  assert.equal(localizeSearchSubtitle('en', 'SkillTypeAttack · Rydon_Attack_1'), 'Attack skill · Rydon_Attack_1');
-  assert.equal(localizeSearchSubtitle('vi', 'SkillTypeHeal · X'), 'Kỹ Năng Hồi Phục · X');
-  assert.equal(localizeSearchSubtitle('en', 'Hero · Rydon_Data'), 'Hero · Rydon_Data');
-  assert.equal(localizeSearchSubtitle('en', null), '');
-  assert.equal(localizeSearchSubtitle('en', ''), '');
-});
-
-test('enum token replacement localizes prose excerpts without touching other text', () => {
-  assert.equal(localizeEnumTokens('en', 'Staff SkillTypeAttack deals damage'), 'Staff Attack skill deals damage');
-  assert.equal(localizeEnumTokens('vi', '木杖 SkillTypeHeal'), '木杖 Kỹ Năng Hồi Phục');
-  assert.equal(localizeEnumTokens('en', 'plain text'), 'plain text');
-  assert.equal(localizeEnumTokens('en', null), '');
 });
 
 test('rarity text is one compact "n★" label, never a row of star glyphs', () => {

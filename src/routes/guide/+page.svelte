@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { matchesQuery } from '#lib/search-text';
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -19,11 +20,7 @@
       .trim();
   const titleOf = (value: any) => (value ? clean(value) : '');
 
-  const matches = (item: any) => {
-    const needle = query.trim().toLowerCase();
-    if (!needle) return true;
-    return `${titleOf(item.title)} ${clean(item.text)}`.toLowerCase().includes(needle);
-  };
+  const matches = (item: any) => matchesQuery(`${titleOf(item.title)} ${clean(item.text)}`, query);
   let filtered = $derived(
     categories
       .map((category) => ({

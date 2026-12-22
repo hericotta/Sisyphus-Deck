@@ -1,10 +1,567 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": "https://612346.xyz/zeroera/characters/",
-  "note": "Character profile fields the official game tables leave empty, read from the public fan archive profile cards (Chinese source only; no translation is invented). Consumers: scripts/build-data.mjs (character card and phone birthdays).",
-  "fetchedAt": "2026-12-18",
-  "birthdays": {
-    "3006": "5.18",
-    "3007": "2.3"
+  "note": "Profile card rows the textmap (Heroinfo.*) leaves empty, read from the public fan archive's profile cards. The zh values are the card text; vi and en are in-repo translations that follow the site glossary and have not been reviewed by the owner yet. The game's own rows always win: only missing rows are added, except where replacesGame is set. Consumer: scripts/lib/profile.mjs.",
+  "fetchedAt": "2026-12-21",
+  "labels": {
+    "birthplace": {
+      "zh": "出生地",
+      "vi": "Nơi sinh",
+      "en": "Birthplace"
+    },
+    "affiliation": {
+      "zh": "所属",
+      "vi": "Trực thuộc",
+      "en": "Affiliation"
+    },
+    "role": {
+      "zh": "身份",
+      "vi": "Thân phận",
+      "en": "Role"
+    },
+    "height": {
+      "zh": "身高",
+      "vi": "Chiều cao",
+      "en": "Height"
+    },
+    "birthday": {
+      "zh": "生日",
+      "vi": "Sinh nhật",
+      "en": "Birthday"
+    },
+    "bloodType": {
+      "zh": "血型",
+      "vi": "Nhóm máu",
+      "en": "Blood Type"
+    },
+    "important": {
+      "zh": "重要的人",
+      "vi": "Người quan trọng",
+      "en": "Important Person"
+    },
+    "values": {
+      "zh": "重视的事",
+      "vi": "Điều trân trọng",
+      "en": "Cares About"
+    },
+    "specialty": {
+      "zh": "特长",
+      "vi": "Sở trường",
+      "en": "Specialty"
+    },
+    "hobby": {
+      "zh": "爱好",
+      "vi": "Sở thích",
+      "en": "Hobby"
+    },
+    "likes": {
+      "zh": "爱物",
+      "vi": "Yêu thích",
+      "en": "Likes"
+    },
+    "dislikes": {
+      "zh": "厌恶",
+      "vi": "Ghét",
+      "en": "Dislikes"
+    },
+    "rating": {
+      "zh": "能力评级",
+      "vi": "Đánh giá năng lực",
+      "en": "Ability Rating"
+    }
+  },
+  "heroes": {
+    "3001": {
+      "rows": {
+        "birthplace": {
+          "zh": "阿特拉斯",
+          "vi": "Atlas",
+          "en": "Atlas"
+        },
+        "affiliation": {
+          "zh": "神殿",
+          "vi": "Thần Điện",
+          "en": "The Temple"
+        },
+        "role": {
+          "zh": "大祭司首徒",
+          "vi": "Học trò đứng đầu của Đại Tế Tư",
+          "en": "Chief apprentice of the High Priest"
+        },
+        "bloodType": {
+          "zh": "O型",
+          "vi": "O",
+          "en": "O"
+        },
+        "specialty": {
+          "zh": "一目十行，过目成诵",
+          "vi": "Đọc nhanh như gió, xem qua là thuộc",
+          "en": "Speed-reading, photographic memory"
+        },
+        "likes": {
+          "zh": "葡萄",
+          "vi": "Nho",
+          "en": "Grapes"
+        },
+        "dislikes": {
+          "zh": "连绵雨季",
+          "vi": "Mùa mưa dầm",
+          "en": "Long rainy seasons"
+        },
+        "rating": {
+          "zh": "B级失序者 · 仁心",
+          "vi": "Kẻ Dị Biệt Cấp B · Lòng Nhân Ái",
+          "en": "Class B Outlier · Benevolence"
+        }
+      }
+    },
+    "3002": {
+      "rows": {
+        "birthplace": {
+          "zh": "阿特拉斯",
+          "vi": "Atlas",
+          "en": "Atlas"
+        },
+        "affiliation": {
+          "zh": "神殿",
+          "vi": "Thần Điện",
+          "en": "The Temple"
+        },
+        "role": {
+          "zh": "神殿学徒",
+          "vi": "Học trò của Thần Điện",
+          "en": "Temple apprentice"
+        },
+        "bloodType": {
+          "zh": "B型",
+          "vi": "B",
+          "en": "B"
+        },
+        "specialty": {
+          "zh": "制造各种「意外」",
+          "vi": "Gây ra đủ loại \"tai nạn\"",
+          "en": "Causing all kinds of \"accidents\""
+        },
+        "likes": {
+          "zh": "黛默、书籍",
+          "vi": "Daimo, sách",
+          "en": "Daimo, books"
+        },
+        "dislikes": {
+          "zh": "虫子、饥饿",
+          "vi": "Côn trùng, bị đói",
+          "en": "Bugs, going hungry"
+        },
+        "rating": {
+          "zh": "B级失序者 · 顽心",
+          "vi": "Kẻ Dị Biệt Cấp B · Trái Tim Bướng Bỉnh",
+          "en": "Class B Outlier · Stubborn Heart"
+        }
+      }
+    },
+    "3006": {
+      "rows": {
+        "birthplace": {
+          "zh": "维多利亚",
+          "vi": "Victoria",
+          "en": "Victoria"
+        },
+        "affiliation": {
+          "zh": "马菲亚",
+          "vi": "Mafia",
+          "en": "Mafia"
+        },
+        "role": {
+          "zh": "万事屋",
+          "vi": "Người nhận làm mọi việc",
+          "en": "Jack-of-all-trades"
+        },
+        "height": {
+          "zh": "173cm",
+          "vi": "173cm",
+          "en": "173cm"
+        },
+        "birthday": {
+          "zh": "5月18日",
+          "vi": "18/5",
+          "en": "May 18"
+        },
+        "bloodType": {
+          "zh": "AB型",
+          "vi": "AB",
+          "en": "AB"
+        },
+        "specialty": {
+          "zh": "坑蒙拐骗",
+          "vi": "Lừa lọc đủ kiểu",
+          "en": "Swindling and trickery"
+        },
+        "likes": {
+          "zh": "钱",
+          "vi": "Tiền",
+          "en": "Money"
+        },
+        "dislikes": {
+          "zh": "锋利的东西、怯懦的人",
+          "vi": "Vật sắc nhọn, kẻ hèn nhát",
+          "en": "Sharp objects, cowards"
+        },
+        "rating": {
+          "zh": "普通人类",
+          "vi": "Người thường",
+          "en": "Ordinary Human"
+        }
+      }
+    },
+    "3007": {
+      "rows": {
+        "birthplace": {
+          "zh": "维多利亚",
+          "vi": "Victoria",
+          "en": "Victoria"
+        },
+        "affiliation": {
+          "zh": "维伦白塔",
+          "vi": "Bạch Tháp Velen",
+          "en": "Velen Paletower"
+        },
+        "role": {
+          "zh": "维伦白塔魔法师",
+          "vi": "Pháp sư của Bạch Tháp Velen",
+          "en": "Mage of the Velen Paletower"
+        },
+        "birthday": {
+          "zh": "2月3日",
+          "vi": "3/2",
+          "en": "February 3"
+        },
+        "bloodType": {
+          "zh": "AB型",
+          "vi": "AB",
+          "en": "AB"
+        },
+        "specialty": {
+          "zh": "做计划表",
+          "vi": "Lập kế hoạch",
+          "en": "Making schedules"
+        },
+        "likes": {
+          "zh": "各式钟表",
+          "vi": "Các loại đồng hồ",
+          "en": "Clocks and watches of every kind"
+        },
+        "dislikes": {
+          "zh": "睡眠",
+          "vi": "Ngủ",
+          "en": "Sleep"
+        },
+        "rating": {
+          "zh": "B级失序者·逐时",
+          "vi": "Kẻ Dị Biệt Cấp B · Đuổi Bắt Thời Gian",
+          "en": "Class B Outlier · Time Chaser"
+        }
+      }
+    },
+    "4004": {
+      "rows": {
+        "birthplace": {
+          "zh": "诺瓦帝国",
+          "vi": "Đế Quốc Nova",
+          "en": "Nova Empire"
+        },
+        "affiliation": {
+          "zh": "西西弗斯号",
+          "vi": "Sisyphus",
+          "en": "Sisyphus"
+        },
+        "role": {
+          "zh": "西西弗斯号防卫部部长",
+          "vi": "Trưởng Bộ phận Phòng Vệ của Sisyphus",
+          "en": "Head of the Sisyphus Defense Dept."
+        },
+        "height": {
+          "zh": "173cm",
+          "vi": "173cm",
+          "en": "173cm"
+        },
+        "birthday": {
+          "zh": "3月22日",
+          "vi": "22/3",
+          "en": "March 22"
+        },
+        "values": {
+          "zh": "家人与重要的人的平安",
+          "vi": "Sự bình an của gia đình và những người quan trọng",
+          "en": "The safety of his family and those who matter to him"
+        },
+        "specialty": {
+          "zh": "保持开朗",
+          "vi": "Luôn giữ tinh thần vui vẻ",
+          "en": "Staying cheerful"
+        },
+        "hobby": {
+          "zh": "健身",
+          "vi": "Tập thể hình",
+          "en": "Working out"
+        },
+        "dislikes": {
+          "zh": "阴雨天",
+          "vi": "Ngày mưa dầm",
+          "en": "Rainy days"
+        },
+        "rating": {
+          "zh": "A级失序者",
+          "vi": "Kẻ Dị Biệt Cấp A",
+          "en": "Class A Outlier"
+        }
+      }
+    },
+    "4006": {
+      "replacesGame": true,
+      "reason": "Heroinfo.4006 is a draft filed under another name (特洛菲·柯林伍德), not Joshua's record.",
+      "rows": {
+        "birthplace": {
+          "zh": "维多利亚",
+          "vi": "Victoria",
+          "en": "Victoria"
+        },
+        "affiliation": {
+          "zh": "马菲亚",
+          "vi": "Mafia",
+          "en": "Mafia"
+        },
+        "role": {
+          "zh": "马菲亚总助",
+          "vi": "Trợ lý tổng của Mafia",
+          "en": "Executive Assistant of the Mafia"
+        },
+        "birthday": {
+          "zh": "2月28日",
+          "vi": "28/2",
+          "en": "February 28"
+        },
+        "bloodType": {
+          "zh": "B型",
+          "vi": "B",
+          "en": "B"
+        },
+        "specialty": {
+          "zh": "执行危险事务、记备忘录",
+          "vi": "Xử lý việc nguy hiểm, ghi sổ tay",
+          "en": "Handling dangerous jobs, keeping memos"
+        },
+        "likes": {
+          "zh": "闪亮发光的东西",
+          "vi": "Những thứ lấp lánh",
+          "en": "Shiny things"
+        },
+        "dislikes": {
+          "zh": "乌鸦",
+          "vi": "Quạ",
+          "en": "Crows"
+        },
+        "rating": {
+          "zh": "A级失序者·极运",
+          "vi": "Kẻ Dị Biệt Cấp A · Vận May Tột Cùng",
+          "en": "Class A Outlier · Extreme Luck"
+        }
+      }
+    },
+    "5003": {
+      "rows": {
+        "birthplace": {
+          "zh": "阿特拉斯",
+          "vi": "Atlas",
+          "en": "Atlas"
+        },
+        "affiliation": {
+          "zh": "神殿",
+          "vi": "Thần Điện",
+          "en": "The Temple"
+        },
+        "role": {
+          "zh": "阿特拉斯神殿祭司",
+          "vi": "Tế Tư của Thần Điện Atlas",
+          "en": "Priest of the Temple of Atlas"
+        },
+        "bloodType": {
+          "zh": "AB型",
+          "vi": "AB",
+          "en": "AB"
+        },
+        "specialty": {
+          "zh": "不眠不休地研究工作",
+          "vi": "Nghiên cứu không ngơi nghỉ",
+          "en": "Researching without rest"
+        },
+        "likes": {
+          "zh": "望远镜、书籍",
+          "vi": "Kính viễn vọng, sách",
+          "en": "Telescopes, books"
+        },
+        "dislikes": {
+          "zh": "睡觉",
+          "vi": "Ngủ",
+          "en": "Sleeping"
+        },
+        "rating": {
+          "zh": "S级失序者 · 愈世",
+          "vi": "Kẻ Dị Biệt Cấp S · Chữa Lành Thế Gian",
+          "en": "Class S Outlier · World Healer"
+        }
+      }
+    },
+    "5006": {
+      "rows": {
+        "birthplace": {
+          "zh": "诺瓦帝国",
+          "vi": "Đế Quốc Nova",
+          "en": "Nova Empire"
+        },
+        "affiliation": {
+          "zh": "星宇Inc.",
+          "vi": "Xingyu Inc.",
+          "en": "Xingyu Inc."
+        },
+        "role": {
+          "zh": "演员",
+          "vi": "Diễn viên",
+          "en": "Actor"
+        },
+        "height": {
+          "zh": "150cm",
+          "vi": "150cm",
+          "en": "150cm"
+        },
+        "birthday": {
+          "zh": "6月30日",
+          "vi": "30/6",
+          "en": "June 30"
+        },
+        "bloodType": {
+          "zh": "A型",
+          "vi": "A",
+          "en": "A"
+        },
+        "specialty": {
+          "zh": "钝感力",
+          "vi": "Không để bụng chuyện gì",
+          "en": "Thick skin"
+        },
+        "likes": {
+          "zh": "肉，摇滚乐",
+          "vi": "Thịt, nhạc rock",
+          "en": "Meat, rock music"
+        },
+        "dislikes": {
+          "zh": "化妆",
+          "vi": "Trang điểm",
+          "en": "Wearing makeup"
+        },
+        "rating": {
+          "zh": "S级失序者·音爆",
+          "vi": "Kẻ Dị Biệt Cấp S · Tiếng Nổ Siêu Thanh",
+          "en": "Class S Outlier · Sonic Boom"
+        }
+      }
+    },
+    "5010": {
+      "rows": {
+        "birthplace": {
+          "zh": "维多利亚",
+          "vi": "Victoria",
+          "en": "Victoria"
+        },
+        "affiliation": {
+          "zh": "狂欢夜马戏团",
+          "vi": "Đoàn Xiếc Đêm Hội",
+          "en": "Carnival Night Circus"
+        },
+        "role": {
+          "zh": "狂欢夜马戏团主理人",
+          "vi": "Chủ Đoàn Xiếc Đêm Hội",
+          "en": "Director of the Carnival Night Circus"
+        },
+        "birthday": {
+          "zh": "1月4日",
+          "vi": "4/1",
+          "en": "January 4"
+        },
+        "important": {
+          "zh": "秘密",
+          "vi": "Bí mật",
+          "en": "Secret"
+        },
+        "specialty": {
+          "zh": "让人发笑",
+          "vi": "Chọc người khác cười",
+          "en": "Making people laugh"
+        },
+        "likes": {
+          "zh": "大团圆结局的故事",
+          "vi": "Những câu chuyện có kết thúc viên mãn",
+          "en": "Stories with a happy ending"
+        },
+        "dislikes": {
+          "zh": "独处",
+          "vi": "Ở một mình",
+          "en": "Being alone"
+        },
+        "rating": {
+          "zh": "S级失序者",
+          "vi": "Kẻ Dị Biệt Cấp S",
+          "en": "Class S Outlier"
+        }
+      }
+    },
+    "5011": {
+      "rows": {
+        "birthplace": {
+          "zh": "诺瓦帝国",
+          "vi": "Đế Quốc Nova",
+          "en": "Nova Empire"
+        },
+        "affiliation": {
+          "zh": "西西弗斯号",
+          "vi": "Sisyphus",
+          "en": "Sisyphus"
+        },
+        "role": {
+          "zh": "西西弗斯号内务长",
+          "vi": "Trưởng nội vụ của Sisyphus",
+          "en": "Chief Steward of the Sisyphus"
+        },
+        "birthday": {
+          "zh": "10月27日",
+          "vi": "27/10",
+          "en": "October 27"
+        },
+        "bloodType": {
+          "zh": "O型",
+          "vi": "O",
+          "en": "O"
+        },
+        "specialty": {
+          "zh": "整理、记忆",
+          "vi": "Sắp xếp, ghi nhớ",
+          "en": "Organizing, memorizing"
+        },
+        "likes": {
+          "zh": "泡澡、甜品",
+          "vi": "Ngâm bồn, đồ ngọt",
+          "en": "Baths, desserts"
+        },
+        "dislikes": {
+          "zh": "虫子",
+          "vi": "Côn trùng",
+          "en": "Bugs"
+        },
+        "rating": {
+          "zh": "S级失序者 · 勤务",
+          "vi": "Kẻ Dị Biệt Cấp S · Cần Vụ",
+          "en": "Class S Outlier · Service"
+        }
+      }
+    }
   }
 }
