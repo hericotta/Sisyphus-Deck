@@ -21,10 +21,13 @@ export const handle: Handle = async ({ event, resolve }) => {
   response.headers.set('x-frame-options', 'DENY');
   response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
   response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
-  response.headers.set(
-    'content-security-policy',
-    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
-  );
+  // Pages carry the full policy of vite.config.ts; this one is for every other answer.
+  if (!response.headers.has('content-security-policy')) {
+    response.headers.set(
+      'content-security-policy',
+      "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    );
+  }
   response.headers.set('strict-transport-security', 'max-age=31536000');
 
   const contentType = response.headers.get('content-type') ?? '';

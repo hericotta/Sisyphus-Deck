@@ -152,15 +152,17 @@ function buildFindings({ path, viewport, status, audit, monitor, responseOriginO
 
   for (const error of monitor.consoleErrors) {
     if (/Failed to load resource/i.test(error.text) && monitor.badResponses.length) continue;
+    // The browser names the resource or script that the page may not use.
+    const blocked = /content security policy/i.test(error.text);
     findings.push(
       finding({
         page: path,
         path,
         viewport,
-        type: 'console-error',
-        title: `Console error on ${path}`,
-        severity: 'P3',
-        confirmed: false,
+        type: blocked ? 'blocked-by-policy' : 'console-error',
+        title: `${blocked ? 'Content security policy blocks a resource' : 'Console error'} on ${path}`,
+        severity: blocked ? 'P2' : 'P3',
+        confirmed: blocked,
         detail: error.text,
         evidence: error.location ? JSON.stringify(error.location) : null
       })

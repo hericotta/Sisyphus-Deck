@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -216,6 +217,23 @@ try {
     assert.equal(response.status, 301, `${route} returned ${response.status}, expected 301`);
     assert.equal(new URL(response.headers.get('location'), origin).pathname, '/abyss');
     checks.push(`${route} 301 -> /abyss`);
+  }
+
+  // The content security policy of a page allows its own inline scripts by hash, and no script from elsewhere.
+  for (const route of ['/', '/characters/3001', '/story/avg-20043']) {
+    const response = await expectStatus(origin, route, 200);
+    const policy = Object.fromEntries(
+      response.headers.get('content-security-policy').split('; ').map((rule) => [rule.split(' ')[0], rule.split(' ').slice(1)])
+    );
+    const html = await response.text();
+    const hashOf = (code) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+    const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => hashOf(match[1]));
+    const handlers = [...html.matchAll(/ on(?:error|load)="([^"]*)"/g)].map((match) => hashOf(match[1]));
+    assert.deepEqual(scripts.filter((hash) => !policy['script-src'].includes(hash)), [], `${route}: the policy blocks an inline script`);
+    assert.deepEqual(handlers.filter((hash) => !policy['script-src-attr'].includes(hash)), [], `${route}: the policy blocks an inline handler`);
+    assert.deepEqual(policy['script-src'].filter((source) => !/^'(self|sha256-.+)'$/.test(source)), [], `${route}: scripts may come from elsewhere`);
+    assert.match(policy['frame-ancestors'].join(), /^'none'$/);
+    checks.push(`${route} policy covers ${scripts.length} inline scripts and ${handlers.length} image handlers`);
   }
 
   // The sitemap lists every page of the navigation, and only pages that answer by themselves:

@@ -45,6 +45,7 @@ export const apiTests = [
         assertIncludes(response.headers['permissions-policy'] ?? '', 'camera=()', `${path} permissions policy is missing`);
         assertIncludes(response.headers['content-security-policy'] ?? '', "frame-ancestors 'none'", `${path} CSP is missing frame-ancestors`);
         assertIncludes(response.headers['content-security-policy'] ?? '', "object-src 'none'", `${path} CSP is missing object-src`);
+        assertMatch(response.headers['content-security-policy'] ?? '', /script-src 'self'( 'sha256-[^']+')+;/, `${path} CSP allows scripts from elsewhere`);
         assertIncludes(response.headers['strict-transport-security'] ?? '', 'max-age=', `${path} is missing HSTS`);
       }
       ctx.setActual('App responses carried nosniff, DENY, referrer, permissions, CSP and HSTS headers.');
