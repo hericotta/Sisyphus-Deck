@@ -82,11 +82,10 @@
 <JsonLd
   data={{
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    '@type': 'Thing',
     name: setName,
     image: r2Src(suit?.iconSrc) ?? undefined,
-    url: page.url.origin + page.url.pathname,
-    category: t(locale, 'equipment.title')
+    url: page.url.origin + page.url.pathname
   }}
 />
 

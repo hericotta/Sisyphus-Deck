@@ -3,22 +3,33 @@
 export function buildGacha({ tableData, zhMap, tidemarks, characterById, rewardRef, textOrNull }) {
   const gachaPoolById = new Map((tableData.GachaPool || []).map((pool) => [pool.ID, pool]));
   const gachaTypeByType = new Map((tableData.GachaType || []).map((row) => [row.GachaType, row]));
-  function poolMembers(poolId) {
-    const pool = gachaPoolById.get(poolId);
-    if (!pool) return [];
-    const ids = (pool.CardPoolList || []).flatMap((entry) => entry.CardIDList || []);
-    return ids
-      .map((id) => {
-        const hero = characterById.get(id);
-        if (hero) return { id, name: hero.name, path: hero.path, rare: hero.rareLevel ?? null, image: hero.assets?.avatarSrc ?? null };
-        const card = tidemarks.find((tidemark) => tidemark.id === id);
-        return card ? { id, name: card.name, path: card.path, rare: card.rareLevel ?? null, image: card.assets?.subAvatarSrc ?? null } : null;
-      })
-      .filter(Boolean);
+  function poolMember(id) {
+    const hero = characterById.get(id);
+    if (hero) return { id, name: hero.name, path: hero.path, rare: hero.rareLevel ?? null, image: hero.assets?.avatarSrc ?? null };
+    const card = tidemarks.find((tidemark) => tidemark.id === id);
+    return card ? { id, name: card.name, path: card.path, rare: card.rareLevel ?? null, image: card.assets?.subAvatarSrc ?? null } : null;
   }
+  // A mixed pool has a group of characters and a group of Tidemarks, each with its weight.
+  // The table has no weight inside a group, so its members share it evenly.
+  function poolMembers(poolId) {
+    const groups = (gachaPoolById.get(poolId)?.CardPoolList || []).filter((group) => group.CardIDList?.length);
+    const total = groups.reduce((sum, group) => sum + group.CardWeight, 0);
+    return groups.flatMap((group) => {
+      const members = group.CardIDList.map(poolMember).filter(Boolean);
+      return members.map((member) => ({ ...member, share: group.CardWeight / total / members.length }));
+    });
+  }
+  const percent = (key) => {
+    const found = /(\d+(?:\.\d+)?)%/.exec(zhMap.get(key) ?? '');
+    return found ? Number(found[1]) / 100 : null;
+  };
   // Internal test pools (e.g. 测试混池) are not player-facing.
   const gachaBanners = (tableData.Gacha || []).filter((row) => !/测试/.test(zhMap.get(row.GachaTabDes) || '')).map((row) => {
     const type = gachaTypeByType.get(row.GachaType) || {};
+    const pools = { 5: poolMembers(row.Rare5Pool), 4: poolMembers(row.Rare4Pool), 3: poolMembers(row.Rare3Pool) };
+    // One not chosen can still come as an ordinary 5★ (banner rules); taken to be as likely
+    // as each of the other characters.
+    const share = pools[5].find((member) => characterById.has(member.id))?.share;
     return {
       id: row.ID,
       kind: row.GachaType === 2 ? 'tidemark' : 'character',
@@ -36,11 +47,17 @@ export function buildGacha({ tableData, zhMap, tidemarks, characterById, rewardR
       },
       pity4: type.Rare4CertainNum ?? null,
       pity5: type.Rare5CertainNum ?? null,
-      costDiamond: row.GachaCostDiamond ?? null,
+      // Scarlet Crystal, the free kind of the game's "diamonds", pays when a key is missing.
+      costCrystal: row.GachaCostDiamond ? rewardRef({ ID: 7, Type: 1, Num: row.GachaCostDiamond }) : null,
       // Chance that a 5★ is the chosen featured one (‰), limited banners only.
       upRate: row.Rare5UpOdds ? row.Rare5UpOdds / 1000 : null,
+      // The characters a player can choose to feature, the default first.
+      featured: (row.Rare5UpPoolList || []).flatMap(poolMembers).map((member) => ({ ...member, share })),
+      // The 4★ chance the game states. The odds table has 15%, but the stated 10% and the
+      // 10-pull guarantee give exactly the consolidated rate the game states next to it.
+      rate4: percent(row.Gacha4StarHeroOddDes),
       costItem: row.GachaCostItem ? rewardRef({ ID: row.GachaCostItem, Type: 2, Num: row.GachaUniCost ?? 1 }) : null,
-      pools: { 5: poolMembers(row.Rare5Pool), 4: poolMembers(row.Rare4Pool), 3: poolMembers(row.Rare3Pool) }
+      pools
     };
   });
 

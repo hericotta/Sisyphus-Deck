@@ -294,7 +294,7 @@ export function linkItems({ items, itemFor, itemOf, tables, stages, characters, 
   for (const banner of systems.gacha) {
     const entry = { name: banner.name, path: `/gacha#banner-${banner.id}`, iconSrc: null, rareLevel: null };
     if (banner.costItem) add(itemById.get(String(banner.costItem.id)), 'uses', 'recruit', { ...entry, num: banner.costItem.num });
-    if (banner.costDiamond) add(crystal, 'uses', 'recruit', { ...entry, num: banner.costDiamond });
+    if (banner.costCrystal) add(crystal, 'uses', 'recruit', { ...entry, num: banner.costCrystal.num });
   }
   // Two shops exist only inside a mini-game, which sells through them.
   const GAME_SHOP = { 12: [systems.expedition.name, '/expedition'], 13: [systems.blockGame.name, '/piece-blocks'] };

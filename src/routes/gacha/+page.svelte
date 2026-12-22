@@ -7,10 +7,12 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
   import GachaCalculator from '#lib/components/GachaCalculator.svelte';
+  import GachaSimulator from '#lib/components/GachaSimulator.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   const RARES = ['5', '4', '3'] as const;
+  const costText = (cost: any) => `${display(cost.name, locale).text} ×${formatNumber(cost.num, locale)}`;
   const pct = (value: number, digits = 1) => `${numberFormat(locale, digits, digits).format(value * 100)}%`;
   // Pull number by which the chance of having hit a 5★ first reaches each mark.
   const MARKS = [0.25, 0.5, 0.75, 0.9];
@@ -43,9 +45,16 @@
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 
 <SectionNav
-  items={[...data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` })), ...(data.odds.length ? [{ id: 'gacha-calc', label: t(locale, 'gcalc.title') }, { id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
+  items={[...data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` })), ...(data.odds.length ? [{ id: 'gacha-sim', label: t(locale, 'gsim.title') }, { id: 'gacha-calc', label: t(locale, 'gcalc.title') }, { id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
   label={t(locale, 'common.onThisPage')}
 />
+
+{#snippet memberLink(member: any)}
+  <a href={member.path} class="reward-chip py-1 pl-1 hover:border-brass-500/50 hover:text-brass-300">
+    <Portrait src={member.image} size={26} rarity={member.rare} />
+    {display(member.name, locale).text ?? `#${member.id}`}
+  </a>
+{/snippet}
 
 <div class="space-y-5">
   {#each data.banners as banner (banner.id)}
@@ -62,9 +71,15 @@
         {#if banner.pity5}<span class="chip chip-ember">{tf(locale, 'gacha.pity5', { n: banner.pity5 })}</span>{/if}
         {#if banner.pity4}<span class="chip chip-gold">{tf(locale, 'gacha.pity4', { n: banner.pity4 })}</span>{/if}
         {#if banner.costItem}
-          <span class="chip">{t(locale, 'gacha.cost')}: {display(banner.costItem.name, locale).text} ×{banner.costItem.num}{#if banner.costDiamond} / {formatNumber(banner.costDiamond, locale)}{/if}</span>
+          <span class="chip">{t(locale, 'gacha.cost')}: {costText(banner.costItem)}{#if banner.costCrystal}{' / '}{costText(banner.costCrystal)}{/if}</span>
         {/if}
       </div>
+      {#if banner.featured.length}
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-brass-300">{t(locale, 'gacha.featured')}</span>
+          {#each banner.featured as member (member.id)}{@render memberLink(member)}{/each}
+        </div>
+      {/if}
       {#snippet pools()}
         <div class="mt-4 grid gap-3 lg:grid-cols-3">
           {#each RARES as rare (rare)}
@@ -76,12 +91,7 @@
               {#if members.length}
                 <ul class="mt-2 flex flex-wrap gap-1.5">
                   {#each members as member (member.id)}
-                    <li>
-                      <a href={member.path} class="reward-chip py-1 pl-1 hover:border-brass-500/50 hover:text-brass-300">
-                        <Portrait src={member.image} size={26} rarity={member.rare} />
-                        {display(member.name, locale).text ?? `#${member.id}`}
-                      </a>
-                    </li>
+                    <li>{@render memberLink(member)}</li>
                   {/each}
                 </ul>
               {:else}
@@ -105,6 +115,12 @@
   {/each}
 
   {#if data.odds.length}
+    <section id="gacha-sim" class="anchor-target">
+      <h2 class="section-title mb-1">{t(locale, 'gsim.title')}</h2>
+      <p class="mb-3 text-xs text-foam-400">{t(locale, 'gsim.desc')}</p>
+      <GachaSimulator banners={data.banners} odds={data.odds} {locale} />
+    </section>
+
     <section id="gacha-calc" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gcalc.title')}</h2>
       <p class="mb-3 text-xs text-foam-400">{t(locale, 'gcalc.desc')}</p>
