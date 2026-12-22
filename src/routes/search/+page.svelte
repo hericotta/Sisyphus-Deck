@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import { display, typeLabel, typeTone } from '#lib/format';
-  import { buildQuery } from '#lib/pagination';
+  import { SEARCH_TYPE_ICON } from '#lib/search-types';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -11,19 +10,6 @@
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-
-  /** Shown for a result without a picture. */
-  const TYPE_ICON: Record<string, string> = {
-    character: 'users',
-    tidemark: 'layers',
-    equipment: 'shield',
-    item: 'package',
-    enemy: 'skull',
-    stage: 'map',
-    buff: 'gauge',
-    recipe: 'flask',
-    story: 'scroll'
-  };
 </script>
 
 <svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -51,25 +37,24 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="type" value="" checked={!data.filters.type} /><span>{t(locale, 'search.allTypes')}</span></label>
       {#each data.types as type}
-        <label class="chip-option"><input type="radio" name="type" value={type.value} checked={type.value === data.filters.type} /><span>{typeLabel(locale, type.value)}</span></label>
+        <label class="chip-option"><input type="radio" name="type" value={type.value} checked={type.value === data.filters.type} /><span>{typeLabel(locale, type.value)}{data.filters.q ? ` (${type.count})` : ''}</span></label>
       {/each}
     </div>
   </fieldset>
 </FilterBar>
 
-
 {#if !data.filters.q}
   <EmptyState icon="search" title={t(locale, 'search.noQuery')} message={t(locale, 'search.try')} />
 {:else if data.items.length}
   <p class="mb-2 text-xs text-foam-400" aria-live="polite">
-    {t(locale, 'search.resultsFor')} <span class="text-foam-200">“{data.filters.q}”</span>
+    {t(locale, 'search.resultsFor')} <span class="text-foam-200">"{data.filters.q}"</span>
     {#if data.truncated}<span class="ml-2 text-brass-400">{t(locale, 'search.limitNotice')}</span>{/if}
   </p>
   <div class="space-y-2">
     {#each data.items as doc}
       {@const excerpt = display(doc.snippet, locale).text}
       <a href={doc.path} class="transmission group flex gap-3">
-        <Portrait src={doc.iconSrc} size={48} icon={TYPE_ICON[doc.type]} />
+        <Portrait src={doc.iconSrc} size={48} icon={SEARCH_TYPE_ICON[doc.type]} />
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap items-center gap-2">
             <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>

@@ -1,16 +1,21 @@
 /**
  * A text that carries what this browser keeps for its visitor to another one: the profile, the
- * stories marked as read and the upgrade plan. Written and read in the browser; the server never
- * sees it. "ZE1." + base64url of the deflated JSON.
+ * stories marked as read, the upgrade plan with the materials in stock, and the achievements and
+ * tasks ticked off. Written and read in the browser; the server never sees it. "ZE1." + base64url of the deflated JSON.
  */
+import { parseChecklist } from './checklist.svelte';
+import { parseOwned, parsePlans, type StoredPlan } from './planner-store';
 import { cleanName, type Player } from './player';
 import { parseReading } from './reading.svelte';
 
 export type Transfer = {
   player: Player | null;
   reading: { read: string[]; last: string | null };
-  /** What the planner page stores; that page checks each entry when it opens. */
-  plan: unknown[];
+  /** The planner page checks each entry against the tables when it opens. */
+  plan: StoredPlan[];
+  owned: Map<string, number>;
+  /** Ids of #lib/checklist. */
+  done: string[];
 };
 
 const PREFIX = 'ZE1.';
@@ -42,14 +47,16 @@ async function through(bytes: Uint8Array<ArrayBuffer>, stream: CompressionStream
   return all;
 }
 
-export async function writeTransfer({ player, reading, plan }: Transfer): Promise<string> {
+export async function writeTransfer({ player, reading, plan, owned, done }: Transfer): Promise<string> {
   const short = (path: string) => (path.startsWith(STORY) ? path.slice(STORY.length) : path);
   const text = JSON.stringify({
     n: player?.name || undefined,
     a: player?.avatar ?? undefined,
     r: reading.read.map(short),
     l: reading.last ? short(reading.last) : undefined,
-    p: plan.length ? plan : undefined
+    p: plan.length ? plan : undefined,
+    o: owned.size ? Object.fromEntries(owned) : undefined,
+    c: done.length ? done : undefined
   });
   const bytes = await through(new TextEncoder().encode(text), new CompressionStream('deflate-raw'));
   let binary = '';
@@ -73,7 +80,9 @@ export async function readTransfer(code: string): Promise<Transfer | null> {
     return {
       player: name || avatar ? { name, avatar } : null,
       reading: parseReading(JSON.stringify({ read, last: slug(value.l) })),
-      plan: Array.isArray(value.p) ? value.p.filter((entry: unknown) => entry && typeof entry === 'object').slice(0, 200) : []
+      plan: parsePlans(value.p),
+      owned: parseOwned(value.o),
+      done: parseChecklist(value.c)
     };
   } catch {
     return null;

@@ -5,6 +5,8 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import RoleIcon from '#lib/components/RoleIcon.svelte';
+  import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -18,6 +20,19 @@
     return href(next, data.level);
   }
   let full = $derived(data.ids.length >= data.max);
+
+  // Narrows the characters to choose from; those already chosen stay in view.
+  let role = $state('');
+  let roles = $derived([...new Map<string, any>(data.heroes.filter((hero: any) => hero.role).map((hero: any) => [hero.role.key, hero.role])).values()].sort((a, b) => a.id - b.id));
+  let offered = $derived(data.heroes.filter((hero: any) => !role || hero.role?.key === role || chosen.has(hero.id)));
+
+  const SKILLS = [
+    { kind: 'normal', label: 'characters.normalAttack' },
+    { kind: 'skill', label: 'characters.skill' },
+    { kind: 'ultimate', label: 'characters.ultimate' }
+  ] as const;
+  let skillRows = $derived(SKILLS.filter(({ kind }) => data.compared.some((hero: any) => hero.skills[kind])));
+  let planHref = $derived(`/planner?add=${data.compared.filter((hero: any) => hero.planned).map((hero: any) => `hero:${hero.id}`).join(',')}`);
 
   // Level choices: every 10 levels plus the cap, and the current one.
   let levelOptions = $derived(
@@ -52,8 +67,14 @@
   <section aria-labelledby="cmp-pick">
     <h2 id="cmp-pick" class="section-title mb-1">{t(locale, 'cmp.pick')}</h2>
     <p class="mb-3 text-xs text-foam-400">{tf(locale, 'cmp.pickDesc', { n: data.max })}</p>
+    <div class="chip-row mb-3" role="radiogroup" aria-label={t(locale, 'characters.role')}>
+      <label class="chip-option"><input type="radio" name="role" value="" bind:group={role} /><span>{t(locale, 'common.all')}</span></label>
+      {#each roles as option (option.key)}
+        <label class="chip-option"><input type="radio" name="role" value={option.key} bind:group={role} /><span><RoleIcon role={option.key} className="mr-1.5" />{text(option.name)}</span></label>
+      {/each}
+    </div>
     <ul class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
-      {#each data.heroes as hero (hero.id)}
+      {#each offered as hero (hero.id)}
         {@const on = chosen.has(hero.id)}
         {@const disabled = !on && full}
         <li>
@@ -82,7 +103,7 @@
         <form method="GET" class="flex items-center gap-2 text-sm" data-sveltekit-noscroll>
           <input type="hidden" name="ids" value={data.ids.join(',')} />
           <label for="cmp-level" class="text-foam-400">{t(locale, 'common.level')}</label>
-          <select id="cmp-level" name="level" class="rounded-md border border-hull-600/70 bg-hull-900/60 px-2 py-1 text-foam-100" onchange={(event) => (event.currentTarget.form as HTMLFormElement).requestSubmit()}>
+          <select id="cmp-level" name="level" class="select" onchange={(event) => (event.currentTarget.form as HTMLFormElement).requestSubmit()}>
             {#each levelOptions as value (value)}<option {value} selected={value === data.level}>Lv.{value}</option>{/each}
           </select>
           <noscript><button type="submit" class="btn btn-ghost h-8 text-xs">OK</button></noscript>
@@ -128,6 +149,47 @@
         </table>
       </div>
       <p class="mt-2 text-xs text-foam-500">{t(locale, 'cmp.note')}</p>
+      <a href={planHref} class="btn mt-3 h-9"><Icon name="list-check" size={14} />{t(locale, 'planner.addToPlan')}</a>
     {/if}
   </section>
+
+  {#if skillRows.length}
+    <section aria-labelledby="cmp-skills" class="space-y-4">
+      <div>
+        <h2 id="cmp-skills" class="section-title mb-1">{t(locale, 'characters.skills')}</h2>
+        <p class="text-xs text-foam-400">{t(locale, 'cmp.skillNote')}</p>
+      </div>
+      {#each skillRows as row (row.kind)}
+        <div>
+          <h3 class="mb-2 text-sm font-semibold text-brass-300">{t(locale, row.label)}</h3>
+          <ul class="skill-row">
+            {#each data.compared as hero (hero.id)}
+              {@const skill = hero.skills[row.kind]}
+              <li class="tile">
+                <p class="flex items-center gap-2 text-xs text-foam-400"><Portrait src={hero.image} size={24} rarity={hero.rare} />{text(hero.name)}</p>
+                {#if skill}
+                  <p class="mt-2 flex items-center gap-2 text-sm font-semibold text-foam-100">
+                    {#if r2Src(skill.iconSrc)}<img src={r2Src(skill.iconSrc)} alt="" width="32" height="32" loading="lazy" decoding="async" class="h-8 w-8 shrink-0 rounded object-contain" />{/if}
+                    {text(skill.name) ?? '—'}
+                  </p>
+                  {#if skill.cooldown || skill.energy}
+                    <p class="mt-1 text-2xs text-foam-400">{[skill.cooldown && tf(locale, 'characters.cooldown', { n: skill.cooldown }), skill.energy && tf(locale, 'characters.energy', { n: skill.energy })].filter(Boolean).join(' · ')}</p>
+                  {/if}
+                  <p class="mt-1.5 whitespace-pre-line text-[13px] leading-[1.55] text-foam-300">{text(skill.description) ?? '—'}</p>
+                {:else}<p class="mt-2 text-sm text-foam-500">—</p>{/if}
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/each}
+    </section>
+  {/if}
 </div>
+
+<style>
+  .skill-row {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+</style>

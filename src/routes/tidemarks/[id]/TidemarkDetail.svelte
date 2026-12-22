@@ -152,7 +152,7 @@
   {#if card.upgrade?.levels?.length}
     <section id="planner" class="detail-section">
       <h2 class="section-title mb-3">{t(locale, 'planner.title')}</h2>
-      {#key card.id}<UpgradePlanner upgrade={card.upgrade} {locale} kind="tidemark" />{/key}
+      {#key card.id}<UpgradePlanner upgrade={card.upgrade} id={card.id} {locale} kind="tidemark" />{/key}
     </section>
   {/if}
 

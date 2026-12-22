@@ -27,7 +27,7 @@ imports `#lib/...` (not `$lib`).
 src/
   app.html, app.css, hooks.server.ts, hooks.client.ts, app.d.ts
   lib/
-    components/ (~54 Svelte components: Shell, Sidebar, Topbar, SearchPalette, SplashArt,
+    components/ (~54 Svelte components: Shell, Sidebar, Topbar, SearchBox, SearchPalette, SplashArt,
                  Portrait, RoleIcon, BgmPlayer, SettingsMenu, Detail*, Entity*, Filter*, Pagination…)
     messages/{vi,en,zh}.ts        UI catalogues (~1,050 keys each, identical key sets)
     server/{data,locale-projection,abyss,story,messages,player,updates}.ts
@@ -113,8 +113,10 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   as in "become the Navigator", it stays) and the avatar on records with `player: true`.
   Without a profile the data goes out unchanged. A page whose texts must keep the game's word
   passes `{ names: false }` (search, news).
-- `src/lib/transfer-code.ts`: the profile, the read marks and the upgrade plan as a text for
-  another browser. Made and read in the browser only.
+- `src/lib/planner-store.ts` (upgrade plans and owned materials) and `src/lib/checklist.svelte.ts`
+  (achievements and tasks ticked off) keep their data in `localStorage` only.
+- `src/lib/transfer-code.ts`: the profile, the read marks, the upgrade plan with the owned
+  materials and the ticked entries as a text for another browser. Made and read in the browser only.
 - `src/lib/server/updates.ts`: the announcements and the devlog. To add one, put an entry at the
   top of its list, in all three languages; the home page shows the first of each list.
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
@@ -143,7 +145,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Drops / recipes | `/drops` (one overview of who gives what), `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
 | Stages / story | `/stages`, `/stages/[id]`, `/story` (table of contents; a filtered list with `q`, `kind` or `page`), `/story/[slug]` (reader for scripts, chapter page, or a single entry) |
 | Search | `/search` |
-| Planning | `/compare` (≤4 ids + level), `/planner` (localStorage plan) |
+| Planning | `/compare` (≤4 ids + level), `/planner` (plans and owned materials in localStorage, `?add=hero:5001,tidemark:300101`) |
 | Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |
 | Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
 | Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/source-items*` and `/items/itemdb-*` → the item's page, `/drops/[id]` → the stage or enemy that uses the pack (`redirects.json`); `/tide-scars*` → `/tidemarks*` (hooks) |
@@ -195,9 +197,11 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
 
 ## 7. Search, filtering, navigation
 
-- Global search: topbar GET form to `/search` (`?q=&type=&page=`), plus `SearchPalette`
-  modal (Ctrl/Cmd+K, Esc, focus trap, scroll lock) that only submits the same GET form and
-  lists domain jump links — no live results, no JSON API.
+- Global search: `SearchBox` (a combobox) in the topbar and in the `SearchPalette` modal
+  (Ctrl/Cmd+K, Esc, focus trap, scroll lock). While typing it suggests records and pages by name:
+  the names come once per language from `/api/names/<locale>` (`src/lib/suggest.ts` ranks them in
+  the browser). Enter without a choice, or no JavaScript, submits the GET form to `/search`
+  (`?q=&type=&page=`), which also looks through the full texts.
 - List pages filter server-side through query params and `paginate(items, page, size)` (sizes
   12–40) using `searchText()`/`foldText()` haystacks; components `FilterBar`,
   `ActiveFilterChips`, `Pagination` (5-page window, `aria-current`), `ListFilter`.

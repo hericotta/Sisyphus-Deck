@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import './ts-extension-hook.mjs';
 
-const { freshState, pullOnce } = await import('../src/lib/gacha-sim.ts');
+const { freshState, parseRun, pullOnce } = await import('../src/lib/gacha-sim.ts');
 const systems = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'systems.json'), 'utf8'));
 
 /** The same numbers on every run (mulberry32). */
@@ -73,4 +73,13 @@ test('half of the 5★ are the chosen character, and the other choice can still 
   assert.ok(fives.some((pull) => pull.member.id === 5010));
   const missed = fives.filter((pull) => !pull.up);
   assert.ok(Math.abs(missed.filter((pull) => pull.member.path.startsWith('/tidemarks/')).length / missed.length - 0.5 / 1.1) < 0.03);
+});
+
+test('a stored run is taken up again only when it can come from the banner', () => {
+  const run = { state: { since5: 12, since4: 3, guaranteed: true }, total: 82, four: 9, fives: [{ id: 5001, up: false, at: 70, key: 70 }] };
+  assert.deepEqual(parseRun(JSON.parse(JSON.stringify(run)), 70, 10), run);
+  assert.equal(parseRun({ ...run, state: { ...run.state, since5: 70 } }, 70, 10), null, 'past the hard pity');
+  assert.equal(parseRun({ ...run, fives: [{ id: 5001, up: true, at: 71, key: 71 }] }, 70, 10), null);
+  assert.equal(parseRun({ ...run, total: -1 }, 70, 10), null);
+  for (const damaged of [null, 'x', {}, { ...run, fives: null }, { ...run, state: null }]) assert.equal(parseRun(damaged, 70, 10), null);
 });

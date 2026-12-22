@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, type Locale } from '#lib/i18n';
+  import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
@@ -9,15 +9,21 @@
   import ListFilter from '#lib/components/ListFilter.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import { matchesQuery } from '#lib/search-text';
+  import { checklist } from '#lib/checklist.svelte';
+  import ChecklistBar from '#lib/components/ChecklistBar.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let query = $state('');
+  let hideDone = $state(false);
+  const markOf = (entry: any) => `ach:${entry.id}`;
+  let marked = $derived(data.groups.flatMap((g: any) => g.entries.map((e: any) => ({ mark: markOf(e), rewards: e.rewards }))));
+  const doneIn = (g: any) => g.entries.filter((e: any) => checklist.done.has(markOf(e))).length;
   const entryText = (e: any) => [display(e.title, locale).text, display(e.description, locale).text, e.title?.zh].join(' ');
   let total = $derived(data.groups.reduce((n: number, g: any) => n + g.entries.length, 0));
   let groups: any[] = $derived(
     data.groups
-      .map((g: any) => ({ ...g, shown: g.entries.filter((e: any) => matchesQuery(entryText(e), query)) }))
+      .map((g: any) => ({ ...g, shown: g.entries.filter((e: any) => matchesQuery(entryText(e), query) && !(hideDone && checklist.done.has(markOf(e)))) }))
       .filter((g: any) => g.shown.length)
   );
   let shownCount = $derived(groups.reduce((n: number, g: any) => n + g.shown.length, 0));
@@ -33,22 +39,26 @@
 
 {#if data.groups.length}
   <SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
+  <ChecklistBar entries={marked} bind:hideDone {locale} />
   <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'achievements.filterPlaceholder')} shown={shownCount} total={total} /></div>
-  {#if !groups.length}<EmptyState icon="search" title={t(locale, 'common.noMatch')} />{/if}
+  {#if !groups.length}<EmptyState icon={hideDone && !query ? 'trophy' : 'search'} title={t(locale, hideDone && !query ? 'check.allDone' : 'common.noMatch')} />{/if}
   <div class="space-y-6">
     {#each groups as group (group.id)}
       <section id={`ach-${group.id}`} class="detail-section">
         <h2 class="section-title mb-2 flex items-center gap-2.5">
           {#if r2Src(group.iconSrc)}<span class="glyph-plate h-9 w-9"><img src={r2Src(group.iconSrc)} alt="" width="26" height="26" loading="lazy" decoding="async" /></span>{/if}
           {display(group.name, locale).text ?? `#${group.id}`}
+          <span class="text-xs font-normal tabular-nums text-foam-400">{doneIn(group)}/{group.entries.length}</span>
         </h2>
         <ul class="grid gap-2 md:grid-cols-2">
           {#each expanded[group.id] || query ? group.shown : group.shown.slice(0, LIMIT) as entry (entry.id)}
             {@const title = display(entry.title, locale).text}
             {@const desc = display(entry.description, locale).text}
-            <li class="panel-flat ticket flex min-w-0 p-3 pl-4">
+            {@const done = checklist.done.has(markOf(entry))}
+            <li class="panel-flat ticket flex min-w-0 gap-3 p-3 pl-4">
+              <input type="checkbox" class="check-box mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: title ?? '' })} onchange={(event) => checklist.mark(markOf(entry), event.currentTarget.checked)} />
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-medium text-foam-100">{title}</p>
+                <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}">{title}</p>
                 {#if desc}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}
                 {#if entry.rewards.length}<div class="mt-2"><RewardList rewards={entry.rewards} {locale} /></div>{/if}
               </div>

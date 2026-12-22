@@ -83,3 +83,83 @@ export function sortedEntries(sum: Map<string, number>, expItems: Cost[], materi
     .filter(([, num]) => num > 0)
     .sort(([a], [b]) => rank(a) - rank(b) || Number(a) - Number(b));
 }
+
+/** A stored plan, kept within what the tables allow today. */
+export function cleanPlan(upgrade: any, plan: any): PlanState {
+  const base = fullPlan(upgrade);
+  const clamp = (value: unknown, min: number, max: number, fallback: number) =>
+    typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(min, Math.round(value))) : fallback;
+  /** Two ends of one range, the second never below the first. */
+  const range = (from: unknown, to: unknown, min: number, max: number) => {
+    const start = clamp(from, min, max, min);
+    return [start, clamp(to, start, max, max)] as const;
+  };
+  const [levelFrom, levelTo] = range(plan?.levelFrom, plan?.levelTo, 1, base.levelTo);
+  const skills = upgrade.skills.map((skill: any, i: number) => range(plan?.skillFrom?.[i], plan?.skillTo?.[i], 1, skill.max));
+  const [majorFrom, majorTo] = range(plan?.majorFrom, plan?.majorTo, 0, base.majorTo);
+  const [minorFrom, minorTo] = range(plan?.minorFrom, plan?.minorTo, 0, base.minorTo);
+  return {
+    levelFrom,
+    levelTo,
+    skillFrom: skills.map(([from]: readonly number[]) => from),
+    skillTo: skills.map(([, to]: readonly number[]) => to),
+    majorFrom,
+    majorTo,
+    minorFrom,
+    minorTo
+  };
+}
+
+export type PlanCost = { sum: Map<string, number>; exp: number; breaks: number; expItems: Cost[] };
+
+/** Everything one plan costs, its EXP still unconverted. */
+export function planCost(upgrade: any, plan: PlanState): PlanCost {
+  const level = levelCosts(upgrade, plan.levelFrom, plan.levelTo);
+  return { sum: addCosts(level.sum, [...skillCosts(upgrade, plan)]), exp: level.exp, breaks: level.breaks, expItems: upgrade.expItems ?? [] };
+}
+
+/** EXP that one set of items pays for: every item with what it is worth, largest first. */
+export type ExpBalance = { id: string; items: Cost[]; exp: number; stock: number; missing: Map<string, number> };
+export type Balance = { items: Map<string, { need: number; missing: number }>; exp: ExpBalance[] };
+
+const stockOf = (items: Cost[], owned: ReadonlyMap<string, number>) => items.reduce((total, [key, worth]) => total + worth * (owned.get(key) ?? 0), 0);
+
+/**
+ * What several plans need together, and what is missing with `owned` in stock. EXP is pooled per
+ * set of EXP items before it is converted, so what one character has left over goes to the next,
+ * and enough small items make up for a lack of large ones.
+ */
+export function balance(costs: PlanCost[], owned: ReadonlyMap<string, number>): Balance {
+  const sum = new Map<string, number>();
+  const pools = new Map<string, ExpBalance>();
+  for (const cost of costs) {
+    addCosts(sum, [...cost.sum]);
+    if (!cost.exp || !cost.expItems.length) continue;
+    const id = cost.expItems.map(([key]) => key).join();
+    const pool = pools.get(id) ?? { id, items: [...cost.expItems].sort((a, b) => b[1] - a[1]), exp: 0, stock: stockOf(cost.expItems, owned), missing: new Map() };
+    pool.exp += cost.exp;
+    pools.set(id, pool);
+  }
+  for (const pool of pools.values()) pool.missing = expToItems(pool.exp - pool.stock, pool.items);
+  return {
+    items: new Map([...sum].map(([key, need]) => [key, { need, missing: Math.max(0, need - (owned.get(key) ?? 0)) }])),
+    exp: [...pools.values()]
+  };
+}
+
+/** The stock left after a plan has been carried out. What was not in stock counts as used up. */
+export function spend(cost: PlanCost, owned: ReadonlyMap<string, number>): Map<string, number> {
+  const left = new Map(owned);
+  const take = (key: string, amount: number) => {
+    const taken = Math.min(left.get(key) ?? 0, amount);
+    left.set(key, (left.get(key) ?? 0) - taken);
+    return taken;
+  };
+  for (const [key, amount] of cost.sum) take(key, amount);
+  let exp = cost.exp;
+  const items = [...cost.expItems].sort((a, b) => b[1] - a[1]);
+  for (const [key, worth] of items) exp -= worth * take(key, Math.floor(exp / worth));
+  // The rest is less than one of each item still in stock: the smallest of them pays for it.
+  for (const [key, worth] of items.reverse()) if (exp > 0) exp -= worth * take(key, Math.ceil(exp / worth));
+  return new Map([...left].filter(([, amount]) => amount > 0));
+}

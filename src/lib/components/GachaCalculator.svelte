@@ -23,6 +23,11 @@
   let target = $state(1);
   let pulls = $state(80);
 
+  /** Starts from a count made elsewhere on the page. */
+  export function take(count: { bannerId: number; pity: number; guaranteed: boolean }) {
+    ({ bannerId, pity, guaranteed } = count);
+  }
+
   const clampInt = (value: number, min: number, max: number) => (Number.isFinite(value) ? Math.min(max, Math.max(min, Math.round(value))) : min);
   let input = $derived({
     chances: (current?.curve.pulls ?? []).map((row: any) => row.chance),
@@ -67,7 +72,7 @@
     </div>
     {#if upRate}
       <label class="mt-3 flex items-center gap-2 text-sm text-foam-200">
-        <input type="checkbox" bind:checked={guaranteed} class="h-4 w-4 accent-[var(--color-brass-400)]" />
+        <input type="checkbox" bind:checked={guaranteed} class="check-box" />
         {t(locale, 'gcalc.guaranteed')}
       </label>
     {/if}

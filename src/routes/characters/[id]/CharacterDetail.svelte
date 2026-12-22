@@ -136,7 +136,8 @@
     { field: 'text', label: t(locale, 'characters.breakDialog') }
   ]);
 
-  let maxLevel = $derived(Math.max(1, character.levels.length));
+  // The table goes on past the last breakthrough, but no character can be raised further yet.
+  let maxLevel = $derived(Math.max(1, character.upgrade?.maxLevel ?? character.levels.length));
   let level = $state(1);
   let selectedLevel = $derived(character.levels.find((row: any) => row.Level === level) ?? character.levels[0] ?? null);
   // Base stats at the selected level + ascension bonuses of the active break
@@ -357,7 +358,7 @@
   <section id="planner" class="detail-section">
     <h2 class="section-title mb-3">{t(locale, 'planner.title')}</h2>
     {#key character.id}
-      <UpgradePlanner upgrade={character.upgrade} {locale} />
+      <UpgradePlanner upgrade={character.upgrade} id={character.id} {locale} />
     {/key}
   </section>
   {/if}

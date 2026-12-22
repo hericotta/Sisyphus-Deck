@@ -68,3 +68,21 @@ export function pullOnce<M extends SimMember>(banner: SimBanner<M>, state: SimSt
   state.since4 += 1;
   return { member: pick(banner.pools[3], random), rare: 3, up: false, at };
 }
+
+/** The runs of the simulator as this browser keeps them: ids instead of members. */
+export type StoredRun = { state: SimState; total: number; four: number; fives: { id: number; up: boolean; at: number; key: number }[] };
+
+/** A stored run, or null when it is damaged or cannot come from this banner. */
+export function parseRun(value: any, hard: number, pity4: number): StoredRun | null {
+  const count = (number: unknown, max = 10_000_000) => typeof number === 'number' && Number.isSafeInteger(number) && number >= 0 && number <= max;
+  if (!value || typeof value !== 'object' || !count(value.total) || !count(value.four, value.total)) return null;
+  const { state, fives } = value;
+  if (!state || !count(state.since5, hard - 1) || !count(state.since4, pity4 - 1) || !Array.isArray(fives) || fives.length > value.total) return null;
+  if (!fives.every((five: any) => five && count(five.id) && count(five.at, hard) && count(five.key, value.total))) return null;
+  return {
+    state: { since5: state.since5, since4: state.since4, guaranteed: state.guaranteed === true },
+    total: value.total,
+    four: value.four,
+    fives: fives.map(({ id, up, at, key }: any) => ({ id, up: up === true, at, key }))
+  };
+}

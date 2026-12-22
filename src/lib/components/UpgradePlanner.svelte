@@ -2,11 +2,14 @@
   import { r2Src } from '#lib/assets';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
-  import { addCosts, expToItems, levelCosts, skillCosts, sortedEntries } from '#lib/planner';
+  import { onMount } from 'svelte';
+  import { addCosts, cleanPlan, expToItems, levelCosts, skillCosts, sortedEntries } from '#lib/planner';
+  import { loadPlans, savePlans } from '#lib/planner-store';
+  import Icon from './Icon.svelte';
   import RangePair from './RangePair.svelte';
 
   // kind 'tidemark' has only the level/breakthrough section.
-  let { upgrade, locale, kind = 'character' }: { upgrade: any; locale: Locale; kind?: 'character' | 'tidemark' } = $props();
+  let { upgrade, locale, id, kind = 'character' }: { upgrade: any; locale: Locale; id: number; kind?: 'character' | 'tidemark' } = $props();
 
   // The parent keys this component by character, so props are read once here.
   const init = (() => upgrade)();
@@ -26,6 +29,30 @@
   let skillTotal = $derived(
     skillCosts(upgrade, { levelFrom, levelTo, skillFrom, skillTo, majorFrom, majorTo, minorFrom, minorTo })
   );
+
+  // The same ranges can be kept in the upgrade plan of this browser (/planner).
+  let planKey = $derived(`${kind === 'tidemark' ? 'tidemark' : 'hero'}:${id}`);
+  let ready = $state(false);
+  let planned = $state(false);
+  let saved = $state(false);
+  let ranges = $derived({ levelFrom, levelTo, skillFrom, skillTo, majorFrom, majorTo, minorFrom, minorTo });
+  onMount(() => {
+    const found = loadPlans().find((entry) => entry.key === planKey);
+    if (found) {
+      ({ levelFrom, levelTo, skillFrom, skillTo, majorFrom, majorTo, minorFrom, minorTo } = cleanPlan(upgrade, found.plan));
+      planned = true;
+    }
+    ready = true;
+  });
+  function keep() {
+    const plan = $state.snapshot(ranges);
+    const plans = loadPlans();
+    const at = plans.findIndex((entry) => entry.key === planKey);
+    if (at < 0) plans.push({ key: planKey, plan });
+    else plans[at] = { key: planKey, plan };
+    savePlans(plans);
+    planned = saved = true;
+  }
 
   function entries(sum: Map<string, number>) {
     return sortedEntries(sum, upgrade.expItems, upgrade.materials).map(([key, num]) => {
@@ -61,7 +88,6 @@
     <p class="text-xs text-foam-500">{t(locale, 'planner.none')}</p>
   {/if}
 {/snippet}
-
 
 <div class="space-y-5">
   <div>
@@ -100,5 +126,10 @@
     </div>
   </div>
   {/if}
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+    <button type="button" class="btn h-9" disabled={!ready} onclick={keep}><Icon name="list-check" size={14} />{t(locale, planned ? 'planner.updatePlan' : 'planner.addToPlan')}</button>
+    <p class="text-xs text-foam-300" role="status">{saved ? t(locale, 'planner.savedToPlan') : ''}</p>
+    {#if planned}<a href="/planner" class="link text-xs">{t(locale, 'planner.openPlan')}</a>{/if}
+  </div>
   <p class="text-2xs leading-4 text-foam-500">{t(locale, kind === 'tidemark' ? 'planner.tidemarkNote' : 'planner.note')}</p>
 </div>

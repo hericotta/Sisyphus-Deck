@@ -1,8 +1,12 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
+  import { replaceState } from '$app/navigation';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
   import { r2Src } from '#lib/assets';
-  import { addCosts, expToItems, fullPlan, levelCosts, skillCosts, sortedEntries, type PlanState } from '#lib/planner';
+  import { balance, cleanPlan, fullPlan, planCost, spend, type PlanCost, type PlanState } from '#lib/planner';
+  import { cleanAmount, loadOwned, loadPlans, OWNED_LIMIT, saveOwned, savePlans } from '#lib/planner-store';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RangePair from '#lib/components/RangePair.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -11,109 +15,115 @@
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   const text = (value: any) => display(value, locale).text;
+  const number = (value: number) => formatNumber(value, locale);
   let title = $derived(t(locale, 'nav.planner'));
   type Kind = 'hero' | 'tidemark';
   // Entries are keyed "hero:3001" / "tidemark:300101".
   let byKey = $derived(
     new Map<string, any>([
       ...data.heroes.map((hero: any) => [`hero:${hero.id}`, { ...hero, kind: 'hero' }] as [string, any]),
-      ...(data.tidemarks ?? []).map((card: any) => [`tidemark:${card.id}`, { ...card, kind: 'tidemark' }] as [string, any])
+      ...data.tidemarks.map((card: any) => [`tidemark:${card.id}`, { ...card, kind: 'tidemark' }] as [string, any])
     ])
   );
 
   type Entry = { key: string; open: boolean; plan: PlanState };
-  const STORAGE_KEY = 'planner.v1';
   let tab = $state<Kind>('hero');
-
-  // Clamp a stored plan to the character's current data (tables can change).
-  function sanitize(upgrade: any, plan: any): PlanState {
-    const base = fullPlan(upgrade);
-    const clamp = (value: any, min: number, max: number, fallback: number) =>
-      Number.isFinite(value) ? Math.min(max, Math.max(min, Math.round(value))) : fallback;
-    const maxLevel = base.levelTo;
-    const levelFrom = clamp(plan?.levelFrom, 1, maxLevel, 1);
-    return {
-      levelFrom,
-      levelTo: clamp(plan?.levelTo, levelFrom, maxLevel, maxLevel),
-      skillFrom: upgrade.skills.map((skill: any, i: number) => clamp(plan?.skillFrom?.[i], 1, skill.max, 1)),
-      skillTo: upgrade.skills.map((skill: any, i: number) => clamp(plan?.skillTo?.[i], 1, skill.max, skill.max)),
-      majorFrom: clamp(plan?.majorFrom, 0, base.majorTo, 0),
-      majorTo: clamp(plan?.majorTo, 0, base.majorTo, base.majorTo),
-      minorFrom: clamp(plan?.minorFrom, 0, base.minorTo, 0),
-      minorTo: clamp(plan?.minorTo, 0, base.minorTo, base.minorTo)
-    };
-  }
-
-  function load(): Entry[] {
-    if (typeof localStorage === 'undefined') return [];
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-      return (Array.isArray(saved) ? saved : [])
-        // Older saves stored only character ids.
-        .map((entry: any) => ({ key: typeof entry?.key === 'string' ? entry.key : `hero:${entry?.id}`, plan: entry?.plan }))
-        .filter((entry: any) => byKey.has(entry.key))
-        .map((entry: any) => ({ key: entry.key, open: false, plan: sanitize(byKey.get(entry.key).upgrade, entry.plan) }));
-    } catch {
-      return [];
-    }
-  }
-
   let entries = $state<Entry[]>([]);
+  let owned = $state<Record<string, number>>({});
   let loaded = $state(false);
-  $effect(() => {
-    if (!loaded) {
-      entries = load();
-      loaded = true;
-    }
+
+  onMount(() => {
+    entries = loadPlans()
+      .filter(({ key }) => byKey.has(key))
+      .map(({ key, plan }) => ({ key, open: false, plan: cleanPlan(byKey.get(key).upgrade, plan) }));
+    owned = Object.fromEntries(loadOwned());
+    // /planner?add=hero:5001,hero:5004 comes from the comparison page.
+    const added = (page.url.searchParams.get('add') ?? '').split(',').filter((key) => byKey.has(key));
+    for (const key of new Set(added)) if (!chosen.has(key)) toggle(key);
+    if (page.url.search) queueMicrotask(() => replaceState(page.url.pathname, {}));
+    loaded = true;
   });
   $effect(() => {
-    if (!loaded) return;
-    const snapshot = JSON.stringify(entries.map((entry) => ({ key: entry.key, plan: entry.plan })));
-    try {
-      localStorage.setItem(STORAGE_KEY, snapshot);
-    } catch {
-      /* storage full or blocked: the plan just isn't kept */
-    }
+    if (loaded) savePlans($state.snapshot(entries) as Entry[]);
   });
+  $effect(() => {
+    if (loaded) saveOwned(stock);
+  });
+
+  // The last change that took something away can be taken back.
+  let undo = $state.raw<{ note: string; entries: Entry[]; owned: Record<string, number> } | null>(null);
+  function remember(note: string) {
+    undo = { note, entries: $state.snapshot(entries) as Entry[], owned: $state.snapshot(owned) };
+  }
+  function takeBack() {
+    if (!undo) return;
+    entries = undo.entries;
+    owned = undo.owned;
+    undo = null;
+  }
 
   let chosen = $derived(new Set(entries.map((entry) => entry.key)));
+  const nameOf = (key: string) => text(byKey.get(key)?.name) ?? key;
   function toggle(key: string) {
-    if (chosen.has(key)) entries = entries.filter((entry) => entry.key !== key);
-    else entries = [...entries, { key, open: true, plan: fullPlan(byKey.get(key).upgrade) }];
-  }
-  let pickList = $derived(tab === 'hero' ? data.heroes.map((hero: any) => `hero:${hero.id}`) : (data.tidemarks ?? []).map((card: any) => `tidemark:${card.id}`));
-
-  // Totals: EXP is pooled per EXP-item set before it is converted, so leftover
-  // EXP from one character is not rounded up separately for each.
-  function costOf(entry: Entry) {
-    const upgrade = byKey.get(entry.key).upgrade;
-    const level = levelCosts(upgrade, entry.plan.levelFrom, entry.plan.levelTo);
-    const sum = addCosts(new Map(level.sum), [...skillCosts(upgrade, entry.plan)]);
-    return { sum, exp: level.exp, breaks: level.breaks, expItems: upgrade.expItems ?? [] };
-  }
-  let costs = $derived(entries.map((entry) => ({ key: entry.key, ...costOf(entry) })));
-  let total = $derived.by(() => {
-    const sum = new Map<string, number>();
-    const expPools = new Map<string, { items: any; exp: number }>();
-    for (const cost of costs) {
-      addCosts(sum, [...cost.sum]);
-      const sig = JSON.stringify(cost.expItems);
-      const pool = expPools.get(sig) ?? { items: cost.expItems, exp: 0 };
-      pool.exp += cost.exp;
-      expPools.set(sig, pool);
+    if (chosen.has(key)) {
+      remember(tf(locale, 'mplan.removed', { name: nameOf(key) }));
+      entries = entries.filter((entry) => entry.key !== key);
+    } else {
+      undo = null;
+      entries = [...entries, { key, open: entries.length === 0, plan: fullPlan(byKey.get(key).upgrade) }];
     }
-    for (const pool of expPools.values()) addCosts(sum, [...expToItems(pool.exp, pool.items)]);
-    return sum;
-  });
-  // Every EXP-item set ranks ahead of other items (character records first).
-  let expItems = $derived([...new Map(costs.flatMap((cost) => cost.expItems).map((item: any) => [item[0], item])).values()]);
-  function list(sum: Map<string, number>) {
-    return sortedEntries(sum, expItems, data.materials).map(([key, num]) => {
-      const ref = data.materials[key];
-      return { key, num, name: text(ref?.name) ?? (key === 'cree' ? 'Cree' : `#${key}`), path: ref?.path ?? null, rare: ref?.rare ?? null, icon: r2Src(ref?.iconSrc) };
-    });
   }
-  let totalList = $derived(list(total));
+  function clear() {
+    remember(t(locale, 'mplan.cleared'));
+    entries = [];
+  }
+  function finish(entry: Entry, cost: PlanCost) {
+    remember(tf(locale, 'mplan.finished', { name: nameOf(entry.key) }));
+    owned = Object.fromEntries(spend(cost, stock));
+    entries = entries.filter((other) => other.key !== entry.key);
+  }
+
+  let pickList = $derived(tab === 'hero' ? data.heroes.map((hero: any) => `hero:${hero.id}`) : data.tidemarks.map((card: any) => `tidemark:${card.id}`));
+
+  let stock = $derived(new Map(Object.entries(owned).filter(([, amount]) => amount > 0)));
+  let costs = $derived(entries.map((entry) => planCost(byKey.get(entry.key).upgrade, entry.plan)));
+  let total = $derived(balance(costs, stock));
+
+  const material = (key: string) => {
+    const ref = data.materials[key];
+    return { key, name: text(ref?.name) ?? `#${key}`, path: ref?.path ?? null, rare: ref?.rare ?? null, icon: r2Src(ref?.iconSrc) };
+  };
+  /** Cree first, then by rarity and id. */
+  const rank = (key: string) => (key === 'cree' ? -1 : (data.materials[key]?.rare ?? 0));
+  const inOrder = (keys: Iterable<string>) => [...keys].sort((a, b) => rank(a) - rank(b) || Number(a) - Number(b));
+  let items = $derived(inOrder(total.items.keys()).map((key) => ({ ...material(key), ...total.items.get(key)! })));
+  let tidemarkExp = $derived(new Set(data.tidemarks.flatMap((card: any) => (card.upgrade.expItems ?? []).map(([key]: [string, number]) => key))));
+  let enough = $derived(items.filter((item) => !item.missing).length + total.exp.filter((pool) => !pool.missing.size).length);
+  let kinds = $derived(items.length + total.exp.length);
+
+  // Missing materials by the resource dungeon that drops them; the others have no fixed place.
+  let missing = $derived(new Map<string, number>([...total.exp.flatMap((pool) => [...pool.missing]), ...items.filter((item) => item.missing).map((item) => [item.key, item.missing] as [string, number])]));
+  let places = $derived(
+    [
+      ...data.dungeons.map((dungeon: any) => ({
+        id: String(dungeon.id),
+        name: text(dungeon.name),
+        note: text(dungeon.subtitle),
+        path: dungeon.path as string | null,
+        keys: [...missing.keys()].filter((key) => data.materials[key]?.dungeon === dungeon.id)
+      })),
+      { id: 'copies', name: t(locale, 'items.from.duplicate'), note: null, path: null, keys: [...missing.keys()].filter((key) => data.materials[key]?.duplicate) }
+    ].filter((place) => place.keys.length)
+  );
+
+  /** What one entry costs, as chips. */
+  function costChips(cost: PlanCost) {
+    const own = balance([cost], new Map());
+    return [
+      ...inOrder(own.items.keys()).map((key) => ({ ...material(key), num: own.items.get(key)!.need })),
+      ...own.exp.flatMap((pool) => [...pool.missing].map(([key, num]) => ({ ...material(key), num })))
+    ];
+  }
   let fromTo = $derived({ fromLabel: t(locale, 'planner.from'), toLabel: t(locale, 'planner.to') });
   const SKILL_LABEL: Record<number, 'characters.normalAttack' | 'characters.skill'> = { 1: 'characters.normalAttack', 2: 'characters.skill' };
 </script>
@@ -121,6 +131,27 @@
 <svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="crew" microLabel={t(locale, 'domain.crew.micro')} {title} description={t(locale, 'mplan.subtitle')} />
+
+{#snippet picture(item: ReturnType<typeof material>, size: number)}
+  {#if item.icon}<img src={item.icon} alt="" width={size} height={size} loading="lazy" decoding="async" class="shrink-0 object-contain" style="width:{size}px;height:{size}px" />{/if}
+{/snippet}
+
+{#snippet stockField(item: ReturnType<typeof material>)}
+  <label class="flex items-center gap-1.5 text-2xs text-foam-400">
+    {t(locale, 'mplan.owned')}
+    <input
+      class="input h-8 min-w-0 flex-1 px-2 text-right tabular-nums"
+      type="number"
+      inputmode="numeric"
+      min="0"
+      max={OWNED_LIMIT}
+      placeholder="0"
+      aria-label={tf(locale, 'mplan.ownedOf', { name: item.name })}
+      value={owned[item.key] || ''}
+      oninput={(event) => (owned[item.key] = cleanAmount(event.currentTarget.valueAsNumber))}
+    />
+  </label>
+{/snippet}
 
 <div class="space-y-6">
   <section aria-labelledby="mp-pick">
@@ -153,39 +184,21 @@
     </ul>
   </section>
 
-  <section aria-labelledby="mp-total">
-    <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="mp-total" class="section-title">{t(locale, 'mplan.total')}</h2>
-      {#if entries.length}
-        <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => (entries = [])}>{t(locale, 'mplan.clear')}</button>
-      {/if}
-    </div>
-    {#if !entries.length}
-      <p class="panel p-4 text-sm text-foam-400">{t(locale, 'mplan.empty')}</p>
-    {:else}
-      <div class="panel p-4">
-        <p class="mb-3 text-xs text-foam-400">{tf(locale, 'mplan.summary', { n: entries.length })}</p>
-        {#if totalList.length}
-          <ul class="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
-            {#each totalList as mat (mat.key)}
-              <li>
-                <svelte:element this={mat.path ? 'a' : 'div'} href={mat.path ?? undefined} class="mat-tile" style={rarityStyle(mat.rare)}>
-                  <span class="flex items-start gap-1.5">{#if mat.icon}<img src={mat.icon} alt="" width="32" height="32" loading="lazy" decoding="async" class="-ml-0.5 h-8 w-8 shrink-0 object-contain" />{/if}<span class="line-clamp-2 text-xs leading-4 text-foam-200">{mat.name}</span></span>
-                  <span class="mt-auto font-display text-base tabular-nums text-foam-50">×{formatNumber(mat.num, locale)}</span>
-                </svelte:element>
-              </li>
-            {/each}
-          </ul>
-        {:else}
-          <p class="text-xs text-foam-500">{t(locale, 'planner.none')}</p>
-        {/if}
-      </div>
+  <div role="status">
+    {#if undo}
+      <p class="panel-flat flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm text-foam-200">
+        <span class="min-w-0 flex-1 basis-48">{undo.note}</span>
+        <button type="button" class="btn h-8 text-xs" onclick={takeBack}>{t(locale, 'mplan.undo')}</button>
+      </p>
     {/if}
-  </section>
+  </div>
 
   {#if entries.length}
     <section aria-labelledby="mp-each" class="space-y-2">
-      <h2 id="mp-each" class="section-title mb-1">{t(locale, 'mplan.each')}</h2>
+      <div class="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="mp-each" class="section-title">{t(locale, 'mplan.each')}</h2>
+        <button type="button" class="btn btn-ghost h-8 text-xs" onclick={clear}>{t(locale, 'mplan.clear')}</button>
+      </div>
       {#each entries as entry, index (entry.key)}
         {@const hero = byKey.get(entry.key)}
         {@const upgrade = hero.upgrade}
@@ -194,37 +207,132 @@
           <div class="flex items-center gap-2 p-3">
             <button type="button" class="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={entry.open} onclick={() => (entry.open = !entry.open)}>
               <Icon name="chevron-down" size={14} className="shrink-0 text-foam-400 transition {entry.open ? '' : '-rotate-90'}" />
-              <span class="truncate font-semibold text-foam-100">{text(hero.name)}</span>
-              {#if hero.kind === 'tidemark'}<span class="chip shrink-0">{t(locale, 'mplan.tidemark')}</span>{/if}
-              <span class="shrink-0 text-2xs text-foam-400">Lv.{entry.plan.levelFrom} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>
+              <Portrait src={hero.image} size={32} rarity={hero.rare} icon={hero.kind === 'hero' ? 'users' : 'layers'} />
+              <span class="min-w-0">
+                <span class="block truncate font-semibold text-foam-100">{text(hero.name)}</span>
+                <span class="block truncate text-2xs text-foam-400">{hero.kind === 'tidemark' ? `${t(locale, 'mplan.tidemark')} · ` : ''}Lv.{entry.plan.levelFrom} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>
+              </span>
             </button>
             <a href={hero.path} class="shrink-0 text-xs link">{t(locale, 'mplan.detail')}</a>
             <button type="button" class="shrink-0 rounded p-1 text-foam-400 hover:text-crimson-300" aria-label={tf(locale, 'mplan.remove', { name: text(hero.name) ?? '' })} onclick={() => toggle(entry.key)}><Icon name="x" size={14} /></button>
           </div>
-          {#if entry.open}
-            <div class="planner-grid border-t border-hull-700/50 p-3">
-              <RangePair id="mp-{entry.key.replace(':', '-')}-level" label={t(locale, 'common.level')} min={1} max={upgrade.maxLevel} bind:from={entry.plan.levelFrom} bind:to={entry.plan.levelTo} {...fromTo} />
-              {#each upgrade.skills as skill, i (skill.slot)}
-                <RangePair
-                  id="mp-{entry.key.replace(':', '-')}-skill-{skill.slot}"
-                  label={SKILL_LABEL[skill.slot] ? t(locale, SKILL_LABEL[skill.slot]) : `#${skill.slot}`}
-                  min={1}
-                  max={skill.max}
-                  bind:from={entry.plan.skillFrom[i]}
-                  bind:to={entry.plan.skillTo[i]}
-                  {...fromTo}
-                />
-              {/each}
-              {#if upgrade.major.length}
-                <RangePair id="mp-{entry.key.replace(':', '-')}-major" label={t(locale, 'planner.major')} min={0} max={upgrade.major.length} bind:from={entry.plan.majorFrom} bind:to={entry.plan.majorTo} {...fromTo} />
-              {/if}
-              {#if upgrade.minor.length}
-                <RangePair id="mp-{entry.key.replace(':', '-')}-minor" label={t(locale, 'planner.minor')} min={0} max={upgrade.minor.length} bind:from={entry.plan.minorFrom} bind:to={entry.plan.minorTo} {...fromTo} />
-              {/if}
+          {#if entry.open && cost}
+            {@const id = `mp-${entry.key.replace(':', '-')}`}
+            <div class="space-y-3 border-t border-hull-700/50 p-3">
+              <div class="planner-grid">
+                <RangePair id="{id}-level" label={t(locale, 'common.level')} min={1} max={upgrade.maxLevel} bind:from={entry.plan.levelFrom} bind:to={entry.plan.levelTo} {...fromTo} />
+                {#each upgrade.skills as skill, i (skill.slot)}
+                  <RangePair
+                    id="{id}-skill-{skill.slot}"
+                    label={SKILL_LABEL[skill.slot] ? t(locale, SKILL_LABEL[skill.slot]) : `#${skill.slot}`}
+                    min={1}
+                    max={skill.max}
+                    bind:from={entry.plan.skillFrom[i]}
+                    bind:to={entry.plan.skillTo[i]}
+                    {...fromTo}
+                  />
+                {/each}
+                {#if upgrade.major.length}
+                  <RangePair id="{id}-major" label={t(locale, 'planner.major')} min={0} max={upgrade.major.length} bind:from={entry.plan.majorFrom} bind:to={entry.plan.majorTo} {...fromTo} />
+                {/if}
+                {#if upgrade.minor.length}
+                  <RangePair id="{id}-minor" label={t(locale, 'planner.minor')} min={0} max={upgrade.minor.length} bind:from={entry.plan.minorFrom} bind:to={entry.plan.minorTo} {...fromTo} />
+                {/if}
+              </div>
+              <ul class="flex flex-wrap gap-1.5" aria-label={tf(locale, 'mplan.costOf', { name: text(hero.name) ?? '' })}>
+                {#each costChips(cost) as mat (mat.key)}
+                  <li class="reward-chip reward-chip-rarity" style={rarityStyle(mat.rare)}>{@render picture(mat, 20)}<span>{mat.name}</span><span class="reward-num">×{number(mat.num)}</span></li>
+                {:else}
+                  <li class="text-xs text-foam-500">{t(locale, 'planner.none')}</li>
+                {/each}
+              </ul>
+              <button type="button" class="btn h-8 text-xs" onclick={() => finish(entry, cost)}><Icon name="check" size={13} />{t(locale, 'mplan.finish')}</button>
             </div>
           {/if}
         </article>
       {/each}
+    </section>
+  {/if}
+
+  <section aria-labelledby="mp-total">
+    <h2 id="mp-total" class="section-title mb-1">{t(locale, 'mplan.total')}</h2>
+    {#if !entries.length}
+      <p class="panel mt-3 p-4 text-sm text-foam-400">{t(locale, 'mplan.empty')}</p>
+    {:else if !kinds}
+      <p class="panel mt-3 p-4 text-sm text-foam-400">{t(locale, 'planner.none')}</p>
+    {:else}
+      <p class="mb-3 text-xs text-foam-400">{tf(locale, 'mplan.summary', { n: entries.length })} {t(locale, 'mplan.ownedHint')} <strong class="font-semibold text-foam-200">{tf(locale, 'mplan.enough', { n: enough, total: kinds })}</strong></p>
+      <div class="space-y-3">
+        {#each total.exp as pool (pool.id)}
+          {@const done = !pool.missing.size}
+          <div class="panel p-3 sm:p-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
+              <h3 class="font-semibold text-foam-100">{t(locale, tidemarkExp.has(pool.items[0][0]) ? 'mplan.expTidemark' : 'mplan.expHero')}</h3>
+              <p class="tabular-nums text-foam-300">{tf(locale, 'mplan.expOf', { have: number(Math.min(pool.stock, pool.exp)), need: number(pool.exp) })}</p>
+            </div>
+            <progress class="progress-bar mt-2" max={pool.exp} value={Math.min(pool.stock, pool.exp)} aria-label={t(locale, 'mplan.total')}></progress>
+            <ul class="mt-3 grid gap-2 sm:grid-cols-3">
+              {#each pool.items as [key, worth] (key)}
+                {@const item = material(key)}
+                <li class="tile space-y-1.5">
+                  <p class="flex items-center gap-1.5 text-xs">{@render picture(item, 24)}<a href={item.path} class="min-w-0 flex-1 truncate text-foam-100 hover:text-crimson-300">{item.name}</a><span class="shrink-0 text-2xs tabular-nums text-foam-400">{number(worth)} EXP</span></p>
+                  {@render stockField(item)}
+                </li>
+              {/each}
+            </ul>
+            <p class="mt-3 text-xs {done ? 'text-tide-400' : 'text-foam-300'}">
+              {#if done}<Icon name="check" size={13} className="mr-1 inline-block align-[-2px]" />{t(locale, 'mplan.covered')}
+              {:else}{t(locale, 'mplan.missing')}: <span class="font-semibold text-foam-50">{[...pool.missing].map(([key, num]) => `${material(key).name} ×${number(num)}`).join(' + ')}</span>{/if}
+            </p>
+          </div>
+        {/each}
+        {#if items.length}
+          <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-2">
+            {#each items as item (item.key)}
+              <li class="mat-tile" style={rarityStyle(item.rare)}>
+                <span class="flex min-h-8 items-start gap-1.5">
+                  {@render picture(item, 32)}
+                  <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="line-clamp-2 text-xs leading-4 text-foam-100 {item.path ? 'hover:text-crimson-300' : ''}">{item.name}</svelte:element>
+                </span>
+                <span class="mt-auto flex items-baseline justify-between gap-2">
+                  <span class="font-display text-base tabular-nums text-foam-50">×{number(item.need)}</span>
+                  {#if !item.missing}<span class="inline-flex items-center gap-1 text-2xs font-semibold text-tide-400"><Icon name="check" size={12} />{t(locale, 'mplan.covered')}</span>
+                  {:else if owned[item.key]}<span class="text-right text-2xs tabular-nums text-foam-300">{tf(locale, 'mplan.short', { n: number(item.missing) })}</span>{/if}
+                </span>
+                {@render stockField(item)}
+              </li>
+            {/each}
+          </ul>
+        {/if}
+      </div>
+    {/if}
+  </section>
+
+  {#if places.length}
+    <section aria-labelledby="mp-farm">
+      <h2 id="mp-farm" class="section-title mb-1">{t(locale, 'mplan.farm')}</h2>
+      <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.farmDesc')}</p>
+      <div class="grid gap-2 lg:grid-cols-2">
+        {#each places as place (place.id)}
+          <div class="panel-flat p-3 sm:p-4">
+            <h3 class="text-sm font-semibold text-foam-100">
+              {#if place.path}<a href={place.path} class="hover:text-crimson-300">{place.name}</a>{:else}{place.name}{/if}
+              {#if place.note}<span class="ml-1 text-xs font-normal text-foam-400">{place.note}</span>{/if}
+            </h3>
+            <ul class="mt-2 flex flex-wrap gap-1.5">
+              {#each inOrder(place.keys) as key (key)}
+                {@const item = material(key)}
+                <li>
+                  <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="reward-chip reward-chip-rarity {item.path ? 'hover:text-crimson-300' : ''}" style={rarityStyle(item.rare)}>
+                    {@render picture(item, 20)}<span>{item.name}</span><span class="reward-num">×{number(missing.get(key) ?? 0)}</span>
+                    {#if data.materials[key].stages}<span class="reward-chance">{tf(locale, 'mplan.stages', { n: data.materials[key].stages })}</span>{/if}
+                  </svelte:element>
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/each}
+      </div>
     </section>
   {/if}
   <p class="text-2xs leading-4 text-foam-500">{t(locale, 'mplan.note')}</p>
