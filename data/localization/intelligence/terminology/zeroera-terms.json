@@ -1903,6 +1903,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Cooking Station",
+      "occurrencesInEn": 19,
+      "examples": [
+        {
+          "sourceKey": "Buildings.Cookbench",
+          "source": "料理台",
+          "target": "Cooking Station"
+        },
+        {
+          "sourceKey": "CookLocked",
+          "source": "请先建造料理台",
+          "target": "Build a Cooking Station first"
+        },
+        {
+          "sourceKey": "Cookbench_NoHaveHero",
+          "source": "料理台：烹饪队列未指派伙伴",
+          "target": "Cooking Station: no partner assigned to the cooking queue"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Enhancement Stone",
       "occurrencesInEn": 19,
       "examples": [
@@ -1989,29 +2012,6 @@
           "sourceKey": "UI.SDeck.Beats.Axe",
           "source": "骇影喵（重拍 150 一刀倒下）、凶爪水母、章鱼",
           "target": "Terrorshade Cat (one 150 heavy smash drops it), Fierce-Claw Jellyfish, Octopus"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Cooking Station",
-      "occurrencesInEn": 17,
-      "examples": [
-        {
-          "sourceKey": "Buildings.Cookbench",
-          "source": "料理台",
-          "target": "Cooking Station"
-        },
-        {
-          "sourceKey": "CookLocked",
-          "source": "请先建造料理台",
-          "target": "Build a Cooking Station first"
-        },
-        {
-          "sourceKey": "Enum.BuildTypeCookbench",
-          "source": "料理台",
-          "target": "Cooking Station"
         }
       ],
       "origin": "frequency-observation-en",
@@ -2110,6 +2110,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Crafting Bench",
+      "occurrencesInEn": 16,
+      "examples": [
+        {
+          "sourceKey": "Buildings.Craftbench",
+          "source": "制造台",
+          "target": "Crafting Bench"
+        },
+        {
+          "sourceKey": "CraftLocked",
+          "source": "请先建造制造台",
+          "target": "Build a Crafting Bench first"
+        },
+        {
+          "sourceKey": "Craftbench_NoHaveHero",
+          "source": "制造台：制造队列未指派伙伴",
+          "target": "Crafting Bench: no partner assigned to the crafting queue"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "House Lancaster",
       "occurrencesInEn": 16,
       "examples": [
@@ -2150,29 +2173,6 @@
           "sourceKey": "TaskTitle_1006",
           "source": "修缮建筑",
           "target": "Repair Facilities"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Crafting Bench",
-      "occurrencesInEn": 15,
-      "examples": [
-        {
-          "sourceKey": "Buildings.Craftbench",
-          "source": "制造台",
-          "target": "Crafting Bench"
-        },
-        {
-          "sourceKey": "CraftLocked",
-          "source": "请先建造制造台",
-          "target": "Build a Crafting Bench first"
-        },
-        {
-          "sourceKey": "Enum.BuildTypeCraftbench",
-          "source": "制造台",
-          "target": "Crafting Bench"
         }
       ],
       "origin": "frequency-observation-en",
@@ -2294,6 +2294,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Medical Station",
+      "occurrencesInEn": 12,
+      "examples": [
+        {
+          "sourceKey": "Buildings.Hospital",
+          "source": "医疗站",
+          "target": "Medical Station"
+        },
+        {
+          "sourceKey": "Enum.BuildTypeHospital",
+          "source": "医疗站",
+          "target": "Medical Station"
+        },
+        {
+          "sourceKey": "Guide.Tip.3015.1",
+          "source": "下面，我们来制造一个医疗站，西西弗斯号的海边还会有怪物出没，医疗站会帮助在作战中受伤的伙伴回复",
+          "target": "Next, let's build a Medical Station. Monsters still roam the shore by the Sisyph"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "CRIT Rate",
       "occurrencesInEn": 12,
       "examples": [
@@ -2310,29 +2333,6 @@
         {
           "sourceKey": "DesOpray_Ultimate_2",
           "source": "通过广播传遍全队：全体友方攻击力提高25%、暴击率提高15%，持续10秒；大招期间，全体友方暴击伤害提高30%",
-          "target": "Broadcasts to the whole team, increasing all allies' ATK by 25% and CRIT Rate by"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "CRIT DMG",
-      "occurrencesInEn": 12,
-      "examples": [
-        {
-          "sourceKey": "DesOpray_Ultimate_2",
-          "source": "通过广播传遍全队：全体友方攻击力提高25%、暴击率提高15%，持续10秒；大招期间，全体友方暴击伤害提高30%",
-          "target": "Broadcasts to the whole team, increasing all allies' ATK by 25% and CRIT Rate by"
-        },
-        {
-          "sourceKey": "DesOpray_Ultimate_3",
-          "source": "通过广播传遍全队：全体友方攻击力提高25%、暴击率提高20%，持续10秒；大招期间，全体友方暴击伤害提高30%",
-          "target": "Broadcasts to the whole team, increasing all allies' ATK by 25% and CRIT Rate by"
-        },
-        {
-          "sourceKey": "DesOpray_Ultimate_4",
-          "source": "通过广播传遍全队：全体友方攻击力提高25%、暴击率提高20%，持续10秒；大招期间，全体友方暴击伤害提高30%；放大招时",
           "target": "Broadcasts to the whole team, increasing all allies' ATK by 25% and CRIT Rate by"
         }
       ],
