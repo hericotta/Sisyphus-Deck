@@ -64,6 +64,8 @@ test('the shell sets the core security headers', () => {
     'x-frame-options',
     'referrer-policy',
     'permissions-policy',
+    'cross-origin-opener-policy',
+    'cross-origin-resource-policy',
     'content-security-policy',
     'strict-transport-security'
   ]) {

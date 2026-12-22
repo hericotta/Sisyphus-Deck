@@ -10,6 +10,8 @@ Implemented in this audit (see `SECURITY_AUDIT.md` for findings).
 | Locale endpoint uses it | `src/routes/api/locale/[locale]/+server.ts` | Removes the open-redirect bypass (`/..//evil.example`) |
 | CSP `form-action 'self'` | `src/hooks.server.ts` | Forms can only post to the app itself |
 | Full CSP of pages (2026-12-22) | `vite.config.ts` | Scripts only from the site itself, inline scripts by hash, art and sound also from the asset bucket |
+| `cross-origin-opener-policy`, `cross-origin-resource-policy`, no payment or USB access (2026-12-22) | `src/hooks.server.ts` | Other sites cannot control the window or load the answers as their own resources |
+| `tar` 8 for the build tools (2026-12-22) | `package.json` (`overrides`) | `@vercel/nft` still asks for a version with open advisories; nothing of it runs on the site |
 | Neutral client name (2026-12-22) | `scripts/archive/*.mjs` | Requests to the archive site no longer name this repository |
 | Fake-token fixture annotated | `tests/crowdin-validation.test.mjs` | Keeps secret scanning signal clean without changing the test |
 
@@ -48,5 +50,7 @@ Implemented in this audit (see `SECURITY_AUDIT.md` for findings).
    in doubt.
 3. Keep Vercel "Deployment Protection" to preview deployments only; production stays
    public (owner decision).
-4. Require the `CI`, `Security` and `QA` checks on `main` before merge, and turn on Dependabot
-   security updates. Secret scanning and push protection are on (checked 2026-12-22).
+4. Let the branch ruleset target the default branch and require the `CI`, `Security` and `QA`
+   checks before merge.
+5. Turn on Dependabot security updates and CodeQL default setup. Secret scanning and push
+   protection are on (checked 2026-12-22).
