@@ -163,3 +163,45 @@ export function spend(cost: PlanCost, owned: ReadonlyMap<string, number>): Map<s
   for (const [key, worth] of items.reverse()) if (exp > 0) exp -= worth * take(key, Math.ceil(exp / worth));
   return new Map([...left].filter(([, amount]) => amount > 0));
 }
+
+/** A dungeon floor: what one run costs, and what it gives on average by material key. */
+export type Floor = { index: string; cost: number; yields: Record<string, number> };
+/** Something still missing: `amount` of what `items` are worth together (an EXP pool), or of one material worth 1. */
+export type FarmNeed = { id: string; amount: number; items: Cost[] };
+export type FarmRuns = { runs: { index: string; runs: number }[]; total: number; cost: number; unreachable: string[] };
+
+/**
+ * How often to run a dungeon's floors for everything it can give of `needs`. Each need is run on
+ * the floor that gives the most of it, and what else those runs drop counts, too. `unreachable`
+ * names the needs no floor in the list drops.
+ */
+export function farmRuns(floors: Floor[], needs: FarmNeed[]): FarmRuns {
+  const yieldOf = (floor: Floor, need: FarmNeed) => need.items.reduce((sum, [key, worth]) => sum + worth * (floor.yields[key] ?? 0), 0);
+  const open = needs.filter((need) => need.amount > 0);
+  const best = new Map<string, number>();
+  for (const need of open) {
+    const given = floors.map((floor) => yieldOf(floor, need));
+    const most = Math.max(0, ...given);
+    if (most) best.set(need.id, given.indexOf(most));
+  }
+  const attempt = (order: number[]) => {
+    const left = new Map(open.map((need) => [need.id, need.amount]));
+    const counts = floors.map(() => 0);
+    for (const at of order) {
+      // 1e-9: what floating-point sums are off by is no reason for one more run.
+      counts[at] = Math.max(0, ...open.filter((need) => best.get(need.id) === at).map((need) => Math.ceil(left.get(need.id)! / yieldOf(floors[at], need) - 1e-9)));
+      for (const need of open) left.set(need.id, left.get(need.id)! - counts[at] * yieldOf(floors[at], need));
+    }
+    return counts;
+  };
+  const costOf = (counts: number[]) => counts.reduce((sum, count, at) => sum + count * floors[at].cost, 0);
+  // Which floor comes first decides what the other ones still have to give.
+  const up = floors.map((_, at) => at);
+  const counts = [attempt(up), attempt([...up].reverse())].sort((a, b) => costOf(a) - costOf(b))[0];
+  return {
+    runs: counts.map((runs, at) => ({ index: floors[at].index, runs })).filter(({ runs }) => runs),
+    total: counts.reduce((sum, count) => sum + count, 0),
+    cost: costOf(counts),
+    unreachable: open.filter((need) => !best.has(need.id)).map((need) => need.id)
+  };
+}

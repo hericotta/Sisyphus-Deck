@@ -7,7 +7,7 @@
 
 /**
  * Pack ID → every item in it once, over all its pools: the smallest and largest amount one
- * run gives, and the chance to get any at all (1 = always).
+ * run gives, the chance to get any at all (1 = always), and what a run gives on average.
  */
 export function dropContents({ Drop = [], DropPool = [] }) {
   const packs = new Map(Drop.map((row) => [row.ID, row]));
@@ -20,20 +20,23 @@ export function dropContents({ Drop = [], DropPool = [] }) {
       const total = rewards.reduce((sum, reward) => sum + (reward.Weight ?? 0), 0);
       for (const options of Map.groupBy(rewards, (reward) => `${reward.Type}:${reward.ID}`).values()) {
         // A pool that holds one item only gives it whatever the weights say.
-        const share = options.length === rewards.length || !total ? 1 : options.reduce((sum, reward) => sum + (reward.Weight ?? 0), 0) / total;
+        const weight = options.reduce((sum, reward) => sum + (reward.Weight ?? 0), 0);
+        const share = options.length === rewards.length || !total ? 1 : weight / total;
         const chance = ((pool.DropRate ?? 1000) / 1000) * share;
         const amounts = options.map((reward) => reward.Num);
         const [least, most] = [Math.min(...amounts), Math.max(...amounts)];
+        const mean = options.reduce((sum, reward) => sum + reward.Num * (weight ? (reward.Weight ?? 0) / weight : 1 / options.length), 0);
         const [{ Type, ID }] = options;
-        const item = found.get(`${Type}:${ID}`) ?? { reward: options[0], sure: 0, least: Infinity, max: 0, miss: 1 };
+        const item = found.get(`${Type}:${ID}`) ?? { reward: options[0], sure: 0, least: Infinity, max: 0, miss: 1, average: 0 };
         if (chance === 1) item.sure += least;
         item.least = Math.min(item.least, least);
         item.max += most;
         item.miss *= 1 - chance;
+        item.average += chance * mean;
         found.set(`${Type}:${ID}`, item);
       }
     }
-    return [...found.values()].map(({ reward, sure, least, max, miss }) => ({ reward, num: sure || least, max, chance: 1 - miss }));
+    return [...found.values()].map(({ reward, sure, least, max, miss, average }) => ({ reward, num: sure || least, max, chance: 1 - miss, average }));
   };
 }
 

@@ -3,9 +3,9 @@ import { register } from 'node:module';
 import test from 'node:test';
 
 register('./ts-extension-hook.mjs', import.meta.url);
-const { balance, cleanPlan, fullPlan, planCost, spend } = await import('../src/lib/planner.ts');
-const { parseOwned, parsePlans } = await import('../src/lib/planner-store.ts');
-const { getCharacters, getTidemarks } = await import('../src/lib/server/data.ts');
+const { balance, cleanPlan, farmRuns, fullPlan, planCost, spend } = await import('../src/lib/planner.ts');
+const { parseFloors, parseOwned, parsePlans } = await import('../src/lib/planner-store.ts');
+const { getCharacters, getSystems, getTidemarks } = await import('../src/lib/server/data.ts');
 
 const EXP = [['big', 1000], ['mid', 100], ['small', 10]];
 const cost = (sum, exp = 0, expItems = EXP) => ({ sum: new Map(Object.entries(sum)), exp, breaks: 0, expItems });
@@ -67,4 +67,54 @@ test('damaged storage is dropped piece by piece', () => {
   assert.deepEqual(parsePlans([{ id: 5001, plan: { levelTo: 9 } }, { key: 'hero:5001', plan: null }, { key: 'x' }, null]), [{ key: 'hero:5001', plan: {} }]);
   assert.deepEqual(parseOwned([1]), new Map());
   assert.deepEqual(parseOwned({ cree: 1e12, 5: 0, 300003: 7, __proto__x: 4 }), new Map([['300003', 7], ['cree', 999_999_999]]));
+});
+
+const floor = (index, yields, cost = 30) => ({ index, cost, yields });
+const need = (id, amount, items = [[id, 1]]) => ({ id, amount, items });
+
+test('runs are counted on the floor that gives the most, and what else drops there counts, too', () => {
+  const floors = [floor('01', { low: 5 }), floor('02', { low: 3, high: 1 }), floor('03', { high: 2, gold: 100 })];
+  assert.deepEqual(farmRuns(floors, [need('low', 11), need('high', 7)]), { runs: [{ index: '01', runs: 3 }, { index: '03', runs: 4 }], total: 7, cost: 210, unreachable: [] });
+  // The four runs for "high" already bring 400 gold.
+  assert.equal(farmRuns(floors, [need('high', 7), need('gold', 400)]).total, 4);
+  assert.equal(farmRuns(floors, [need('high', 7), need('gold', 401)]).total, 5);
+  assert.deepEqual(farmRuns(floors.slice(0, 1), [need('low', 1), need('high', 7)]), { runs: [{ index: '01', runs: 1 }], total: 1, cost: 30, unreachable: ['high'] });
+  assert.deepEqual(farmRuns(floors, [need('low', 0)]), { runs: [], total: 0, cost: 0, unreachable: [] });
+  assert.equal(farmRuns([floor('01', { cree: 120_000 })], [need('cree', 1)]).total, 1, 'a little is still one run');
+  // Side drops of floor 02 save runs on floor 01 only when floor 02 is counted first.
+  assert.equal(farmRuns([floor('01', { low: 5 }), floor('02', { low: 4, high: 1 })], [need('low', 20), need('high', 5)]).total, 5);
+});
+
+test('an EXP pool is one need, whichever of its items drop', () => {
+  const pool = need('exp', 5000, EXP);
+  assert.equal(farmRuns([floor('01', { small: 20, mid: 3 }), floor('02', { big: 1, mid: 2 })], [pool]).total, Math.ceil(5000 / 1200));
+});
+
+test('the runs for everything maxed cover each material on average, and one run fewer does not', () => {
+  const upgrades = [...getCharacters(), ...getTidemarks()].filter((entry) => entry.upgrade?.levels?.length).map((entry) => entry.upgrade);
+  const keyOf = new Map(upgrades.flatMap((upgrade) => Object.entries(upgrade.materials).map(([key, item]) => [item.path, key])));
+  const total = balance(upgrades.map((upgrade) => planCost(upgrade, fullPlan(upgrade))), new Map());
+  let covered = 0;
+  for (const dungeon of getSystems().resDungeons.filter((entry) => !entry.locked)) {
+    const floors = dungeon.stages.map((stage) => floor(stage.index, Object.fromEntries(Object.entries(stage.averages).map(([path, amount]) => [keyOf.get(path) ?? path, amount])), stage.cost.num));
+    const drops = new Set(floors.flatMap(({ yields }) => Object.keys(yields)));
+    const needs = [
+      ...[...total.items].filter(([key]) => drops.has(key)).map(([key, { need: amount }]) => need(key, amount)),
+      ...total.exp.filter((pool) => pool.items.some(([key]) => drops.has(key))).map((pool) => need(pool.id, pool.exp, pool.items))
+    ];
+    const plan = farmRuns(floors, needs);
+    const runs = new Map(plan.runs.map(({ index, runs }) => [index, runs]));
+    const gain = ({ items }, less = null) => floors.reduce((sum, { index, yields }) => sum + ((runs.get(index) ?? 0) - (index === less ? 1 : 0)) * items.reduce((all, [key, worth]) => all + worth * (yields[key] ?? 0), 0), 0);
+    assert.ok(needs.length && plan.total && !plan.unreachable.length, `dungeon ${dungeon.id}`);
+    for (const entry of needs) assert.ok(gain(entry) >= entry.amount * (1 - 1e-6), `${dungeon.id}: ${entry.id}`);
+    for (const { index } of plan.runs) assert.ok(needs.some((entry) => gain(entry, index) < entry.amount), `${dungeon.id}: floor ${index} has a run too many`);
+    assert.equal(plan.cost, plan.total * 30);
+    covered += needs.length;
+  }
+  assert.ok(covered > 10, `${covered} needs`);
+});
+
+test('the stored floors keep only what looks like one', () => {
+  assert.deepEqual(parseFloors({ 2001: '03', x: '01', 2002: 5, 2004: 'top' }), { 2001: '03' });
+  for (const junk of [null, [], 'x', 3]) assert.deepEqual(parseFloors(junk), {});
 });

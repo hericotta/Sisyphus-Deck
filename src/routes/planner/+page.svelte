@@ -5,8 +5,8 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
   import { r2Src } from '#lib/assets';
-  import { balance, cleanPlan, fullPlan, planCost, spend, type PlanCost, type PlanState } from '#lib/planner';
-  import { cleanAmount, loadOwned, loadPlans, OWNED_LIMIT, saveOwned, savePlans } from '#lib/planner-store';
+  import { balance, cleanPlan, farmRuns, fullPlan, planCost, spend, type Floor, type PlanCost, type PlanState } from '#lib/planner';
+  import { cleanAmount, loadFloors, loadOwned, loadPlans, OWNED_LIMIT, saveFloors, saveOwned, savePlans } from '#lib/planner-store';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RangePair from '#lib/components/RangePair.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -30,6 +30,8 @@
   let tab = $state<Kind>('hero');
   let entries = $state<Entry[]>([]);
   let owned = $state<Record<string, number>>({});
+  /** Dungeon id → the highest floor to count on; none = all of them. */
+  let topFloor = $state<Record<string, string>>({});
   let loaded = $state(false);
 
   onMount(() => {
@@ -37,6 +39,7 @@
       .filter(({ key }) => byKey.has(key))
       .map(({ key, plan }) => ({ key, open: false, plan: cleanPlan(byKey.get(key).upgrade, plan) }));
     owned = Object.fromEntries(loadOwned());
+    topFloor = loadFloors();
     // /planner?add=hero:5001,hero:5004 comes from the comparison page.
     const added = (page.url.searchParams.get('add') ?? '').split(',').filter((key) => byKey.has(key));
     for (const key of new Set(added)) if (!chosen.has(key)) toggle(key);
@@ -48,6 +51,9 @@
   });
   $effect(() => {
     if (loaded) saveOwned(stock);
+  });
+  $effect(() => {
+    if (loaded) saveFloors($state.snapshot(topFloor));
   });
 
   // The last change that took something away can be taken back.
@@ -110,11 +116,27 @@
         name: text(dungeon.name),
         note: text(dungeon.subtitle),
         path: dungeon.path as string | null,
+        floors: dungeon.floors as (Floor & { level: number })[],
         keys: [...missing.keys()].filter((key) => data.materials[key]?.dungeon === dungeon.id)
       })),
-      { id: 'copies', name: t(locale, 'items.from.duplicate'), note: null, path: null, keys: [...missing.keys()].filter((key) => data.materials[key]?.duplicate) }
-    ].filter((place) => place.keys.length)
+      { id: 'copies', name: t(locale, 'items.from.duplicate'), note: null, path: null, floors: [], keys: [...missing.keys()].filter((key) => data.materials[key]?.duplicate) }
+    ]
+      .filter((place) => place.keys.length)
+      .map((place) => ({ ...place, farm: place.floors.length ? farmRuns(reachable(place), needsAt(place.id)) : null }))
   );
+  const topOf = (place: { id: string; floors: Floor[] }) => place.floors.find((floor) => floor.index === topFloor[place.id])?.index ?? place.floors.at(-1)?.index ?? '';
+  const reachable = (place: { id: string; floors: Floor[] }) => place.floors.slice(0, place.floors.findIndex((floor) => floor.index === topOf(place)) + 1);
+  /** What a dungeon has to give: its missing materials, and each EXP pool as one need. */
+  const needsAt = (id: string) => {
+    const here = (key: string) => String(data.materials[key]?.dungeon) === id;
+    return [
+      ...items.filter((item) => here(item.key)).map((item) => ({ id: item.key, amount: item.missing, items: [[item.key, 1]] as [string, number][] })),
+      ...total.exp.filter((pool) => pool.items.some(([key]) => here(key))).map((pool) => ({ id: pool.id, amount: Math.max(0, pool.exp - pool.stock), items: pool.items }))
+    ];
+  };
+  let vigor = $derived(text(data.vigor) ?? '');
+  let farmTotal = $derived(places.reduce((sum, { farm }) => ({ runs: sum.runs + (farm?.total ?? 0), cost: sum.cost + (farm?.cost ?? 0) }), { runs: 0, cost: 0 }));
+  const nameOfNeed = (id: string) => (data.materials[id] ? material(id).name : t(locale, tidemarkExp.has(id.split(',')[0]) ? 'mplan.expTidemark' : 'mplan.expHero'));
 
   /** What one entry costs, as chips. */
   function costChips(cost: PlanCost) {
@@ -311,7 +333,7 @@
   {#if places.length}
     <section aria-labelledby="mp-farm">
       <h2 id="mp-farm" class="section-title mb-1">{t(locale, 'mplan.farm')}</h2>
-      <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.farmDesc')}</p>
+      <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.farmDesc')}{#if farmTotal.runs}{' '}<strong class="font-semibold text-foam-200" data-farm-total>{tf(locale, 'mplan.farmTotal', { runs: number(farmTotal.runs), cost: number(farmTotal.cost), vigor })}</strong>{/if}</p>
       <div class="grid gap-2 lg:grid-cols-2">
         {#each places as place (place.id)}
           <div class="panel-flat p-3 sm:p-4">
@@ -319,13 +341,31 @@
               {#if place.path}<a href={place.path} class="hover:text-crimson-300">{place.name}</a>{:else}{place.name}{/if}
               {#if place.note}<span class="ml-1 text-xs font-normal text-foam-400">{place.note}</span>{/if}
             </h3>
+            {#if place.farm}
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-foam-300">
+                <p class="tabular-nums">
+                  {#if place.farm.total}
+                    <span class="font-display text-base text-foam-50">{tf(locale, 'mplan.runs', { n: number(place.farm.total) })}</span>
+                    <span class="text-foam-400">· {number(place.farm.cost)} {vigor}</span>
+                    {#if place.farm.runs.length > 1}<span class="block text-2xs text-foam-400">{place.farm.runs.map(({ index, runs }: { index: string; runs: number }) => `${tf(locale, 'res.floor', { n: index })} ×${number(runs)}`).join(' · ')}</span>{/if}
+                  {/if}
+                  {#if place.farm.unreachable.length}<span class="block text-2xs text-crimson-300">{tf(locale, 'mplan.outOfReach', { names: place.farm.unreachable.map(nameOfNeed).join(', ') })}</span>{/if}
+                </p>
+                <label class="flex items-center gap-1.5 text-2xs text-foam-400">
+                  {t(locale, 'mplan.topFloor')}<span class="sr-only"> ({place.name})</span>
+                  <select class="select h-8 w-auto text-xs" value={topOf(place)} onchange={(event) => (topFloor[place.id] = event.currentTarget.value)}>
+                    {#each place.floors as floor (floor.index)}<option value={floor.index}>{tf(locale, 'res.floor', { n: floor.index })} · Lv.{floor.level}</option>{/each}
+                  </select>
+                </label>
+              </div>
+            {/if}
             <ul class="mt-2 flex flex-wrap gap-1.5">
               {#each inOrder(place.keys) as key (key)}
                 {@const item = material(key)}
                 <li>
                   <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="reward-chip reward-chip-rarity {item.path ? 'hover:text-crimson-300' : ''}" style={rarityStyle(item.rare)}>
                     {@render picture(item, 20)}<span>{item.name}</span><span class="reward-num">×{number(missing.get(key) ?? 0)}</span>
-                    {#if data.materials[key].stages}<span class="reward-chance">{tf(locale, 'mplan.stages', { n: data.materials[key].stages })}</span>{/if}
+                    {#if data.materials[key].stages}<span class="reward-chance">{tf(locale, 'res.floors', { n: data.materials[key].stages })}</span>{/if}
                   </svelte:element>
                 </li>
               {/each}

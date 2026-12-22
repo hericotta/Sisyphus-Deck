@@ -4,6 +4,11 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import ListFilter from '#lib/components/ListFilter.svelte';
+  import EmptyState from '#lib/components/EmptyState.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
+  import RewardList from '#lib/components/RewardList.svelte';
+  import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -11,22 +16,51 @@
   let title = $derived(t(locale, 'nav.shops'));
   const cycleKey: Record<string, TranslationKey> = { day: 'shop.cycle.day', week: 'shop.cycle.week', month: 'shop.cycle.month', total: 'shop.cycle.total' };
   const limitKey: Record<string, TranslationKey> = { day: 'shop.limit.day', week: 'shop.limit.week', month: 'shop.limit.month', total: 'shop.limit.total' };
+  const allKey: Record<string, TranslationKey> = { day: 'shop.all.day', week: 'shop.all.week', month: 'shop.all.month', total: 'shop.all.total' };
+  const nameOf = (item: any) => text(item.reward?.name) ?? (item.reward?.skin ? t(locale, 'shop.skinUnnamed') : `#${item.reward?.id ?? '?'}`);
+
+  let query = $state('');
+  const total: number = $derived(data.shops.reduce((sum: number, shop: any) => sum + shop.items.length, 0));
+  let shops: any[] = $derived(
+    data.shops
+      .map((shop: any) => ({ ...shop, shown: shop.items.filter((item: any) => matchesQuery([nameOf(item), text(item.reward?.owner), text(item.cost?.name), item.reward?.name?.zh].filter(Boolean).join(' '), query)) }))
+      .filter((shop: any) => !query || shop.shown.length)
+  );
+  let shown = $derived(shops.reduce((sum, shop) => sum + shop.shown.length, 0));
+
+  /** What buying everything with a limit costs, one amount per currency. Goods for testing don't count. */
+  function buyOut(items: any[]) {
+    const sums = new Map<number, any>();
+    for (const { cost, prices, limit, test } of items) {
+      if (!limit || test || !cost) continue;
+      const price = prices ? prices.slice(0, limit).reduce((sum: number, one: number) => sum + one, 0) : cost.num * limit;
+      sums.set(cost.id, { ...cost, num: (sums.get(cost.id)?.num ?? 0) + price });
+    }
+    return [...sums.values()];
+  }
 </script>
 
 <svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} {title} description={t(locale, 'shop.subtitle')} />
 
-<SectionNav items={data.shops.map((shop: any) => ({ id: `shop-${shop.id}`, label: text(shop.name) ?? `#${shop.id}` }))} label={t(locale, 'common.onThisPage')} />
+<SectionNav items={shops.map((shop: any) => ({ id: `shop-${shop.id}`, label: text(shop.name) ?? `#${shop.id}` }))} label={t(locale, 'common.onThisPage')} />
+
+<div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'shop.filter')} {shown} {total} /></div>
+{#if !shops.length}<EmptyState icon="search" title={t(locale, 'common.noMatch')} />{/if}
 
 <div class="space-y-5">
-  {#each data.shops as shop (shop.id)}
+  {#each shops as shop (shop.id)}
+    {@const all = buyOut(shop.items)}
     <section id={`shop-${shop.id}`} class="anchor-target">
       <div class="mb-2 flex flex-wrap items-center gap-2">
         <h2 class="section-title">{text(shop.name)}</h2>
         <span class="chip text-2xs">{t(locale, cycleKey[shop.cycle])}</span>
         {#if shop.items.length}<span class="text-xs text-foam-500">{tf(locale, 'shop.count', { n: shop.items.length })}</span>{/if}
       </div>
+      {#if all.length && !query}
+        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400">{t(locale, allKey[shop.cycle])} <RewardList rewards={all} {locale} /></div>
+      {/if}
       {#if !shop.items.length}
         <p class="panel p-4 text-sm text-foam-400">{text(shop.note) ?? t(locale, 'shop.empty')}</p>
       {:else}
@@ -40,15 +74,18 @@
               </tr>
             </thead>
             <tbody class="tabular-nums">
-              {#each shop.items as item (item.id)}
-                {@const name = text(item.reward?.name) ?? (item.reward?.skin ? t(locale, 'shop.skinUnnamed') : `#${item.reward?.id ?? '?'}`)}
+              {#each shop.shown as item (item.id)}
+                {@const name = nameOf(item)}
                 <tr class="border-b border-hull-700/40 last:border-0">
-                  <td class="p-3">
+                  <td class="px-3 py-1.5">
+                    <span class="flex items-center gap-2.5">
+                    <Portrait src={item.reward?.iconSrc} size={36} rarity={item.reward?.rareLevel} icon={item.reward?.skin ? 'image' : 'package'} />
                     <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
                       {#if item.reward?.path}<a href={item.reward.path} class="text-foam-100 hover:text-crimson-300">{name}</a>{:else}<span class="text-foam-100">{name}</span>{/if}
                       {#if item.reward?.num > 1}<span class="text-foam-400">×{formatNumber(item.reward.num, locale)}</span>{/if}
                       {#if item.reward?.skin && text(item.reward.owner)}<span class="text-xs text-foam-500">· {text(item.reward.owner)}</span>{/if}
                       {#if item.test}<span class="chip chip-ember text-2xs">{t(locale, 'shop.test')}</span>{/if}
+                    </span>
                     </span>
                   </td>
                   <td class="p-3 text-right whitespace-nowrap">
@@ -61,7 +98,7 @@
             </tbody>
           </table>
         </div>
-        {#if shop.items.some((item: any) => item.prices)}<p class="mt-1 text-xs text-foam-500"><Icon name="info" size={11} className="inline" /> {t(locale, 'shop.escalating')}</p>{/if}
+        {#if shop.shown.some((item: any) => item.prices)}<p class="mt-1 text-xs text-foam-500"><Icon name="info" size={11} className="inline" /> {t(locale, 'shop.escalating')}</p>{/if}
       {/if}
     </section>
   {/each}
