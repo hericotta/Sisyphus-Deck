@@ -15,7 +15,8 @@
   import { domainPageLinks, domains } from '#lib/domain';
   import { typeLabel } from '#lib/format';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { nameIndex, suggest, type NameRow, type Suggestion } from '#lib/suggest';
+  import { nameIndex, suggest } from '#lib/suggest';
+  import { foldText } from '#lib/search-text';
   import { SEARCH_TYPE_ICON } from '#lib/search-types';
   import Icon from './Icon.svelte';
   import Portrait from './Portrait.svelte';
@@ -44,19 +45,20 @@
   let active = $state(-1);
   let form = $state<HTMLFormElement>();
 
-  let pages = $derived<Suggestion[]>(
-    domains.filter((domain) => domain.id !== 'codex').flatMap(domainPageLinks).map((link) => ({ type: 'page', path: link.href, name: t(locale, link.labelKey), icon: link.icon }))
+  // The pages of the site by their name in the menu; `icon` is an icon name here, not a picture.
+  let pages = $derived<NameIndex>(
+    domains
+      .filter((domain) => domain.id !== 'codex')
+      .flatMap(domainPageLinks)
+      .map((link) => ({ entry: { type: 'page', path: link.href, name: t(locale, link.labelKey), icon: link.icon }, names: [foldText(t(locale, link.labelKey))] }))
   );
+  let everything = $derived([...pages, ...index]);
   let words = $derived(query.trim());
-  let results = $derived(suggest([...nameIndexOfPages(pages), ...index], words, LIMIT));
+  let results = $derived(suggest(everything, words, LIMIT));
   let allHref = $derived(`/search?q=${encodeURIComponent(words)}`);
   let shown = $derived(open && Boolean(words) && (index.length > 0 || results.length > 0));
   // The results, then the link to the search page.
   let options = $derived(shown ? [...results.map((result) => result.path), allHref] : []);
-
-  function nameIndexOfPages(list: Suggestion[]): NameIndex {
-    return nameIndex(list.map((page): NameRow => [page.type, page.path, page.name, [], 0]), '').map((row, at) => ({ ...row, entry: list[at] }));
-  }
 
   async function load() {
     if (index.length) return;
@@ -124,8 +126,8 @@
   action="/search"
   method="GET"
   class={inline ? '' : 'search-box'}
-  role="search"
-  aria-label={t(locale, 'search.title')}
+  role={inline ? undefined : 'search'}
+  aria-label={inline ? undefined : t(locale, 'search.title')}
   onfocusout={(event) => {
     if (!inline && !form?.contains(event.relatedTarget as Node | null)) close();
   }}
