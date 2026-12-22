@@ -1,97 +1,146 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { t, type Locale } from '#lib/i18n';
+  import { t, tf, type Locale } from '#lib/i18n';
   import { display, storyKindLabel } from '#lib/format';
+  import { BGM_TRACKS, bgm } from '#lib/bgm.svelte';
+  import { r2Src } from '#lib/assets';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import Portrait from '#lib/components/Portrait.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import JsonLd from '#lib/components/JsonLd.svelte';
-  import { r2Src } from '#lib/assets';
+  import Portrait from '#lib/components/Portrait.svelte';
+  import ScriptLinks from '#lib/components/ScriptLinks.svelte';
+  import ScriptView from './ScriptView.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let entry = $derived(data.entry);
+  let script = $derived(entry.script);
+  let group = $derived(data.group);
   let title = $derived(display(entry.titleValue, locale));
   let body = $derived(display(entry.textValue, locale));
+  let heading = $derived(title.text ?? storyKindLabel(locale, entry.kind));
 
   // The player's reply is both title and text: show it once.
   let bodyText = $derived(body.text === title.text ? null : body.text);
-  let hasText = $derived(Boolean(bodyText || entry.audioSrc));
-  let tabs = $derived(
-    [
-      { id: 'text', label: t(locale, 'detail.tab.story'), show: hasText },
-      { id: 'lines', label: t(locale, 'story.lines'), count: entry.lines.length, show: entry.lines.length },
-      { id: 'heroes', label: t(locale, 'story.heroes'), count: entry.heroes.length, show: entry.heroes.length }
-    ].filter((tab) => tab.show)
-  );
-  const heroFor = (line: any) => entry.heroes.find((hero: any) => hero.id === line.heroId) ?? null;
+  let audio = $derived(r2Src(entry.audioSrc));
+  let hasText = $derived(Boolean(bodyText || audio));
+
+  let part = $derived(script && script.level === null && group.kind === 'main' ? t(locale, `story.part.${script.part as 'before' | 'after' | 'story'}`) : '');
+  let eyebrow = $derived.by(() => {
+    if (data.chapter) return display(data.chapter.number, locale).text ?? '';
+    if (!group) return storyKindLabel(locale, entry.kind);
+    if (group.chapter) return [display(group.chapter.number, locale).text, display(group.chapter.title, locale).text].filter(Boolean).join(' · ');
+    return t(locale, group.kind === 'character' ? 'story.characterStories' : 'story.unused');
+  });
+
+  // The script's own music plays through the site player while the page is open.
+  let track = $derived(BGM_TRACKS.find((item) => item.src === script?.bgmSrc) ?? null);
+  $effect(() => {
+    bgm.pageTrackId = track?.id ?? null;
+    return () => (bgm.pageTrackId = null);
+  });
 </script>
 
-<svelte:head><title>{title.text ?? storyKindLabel(locale, entry.kind)} · {t(locale, 'story.title')}</title></svelte:head>
+<svelte:head>
+  <title>{[heading, part, t(locale, 'story.title')].filter(Boolean).join(' · ')}</title>
+</svelte:head>
 
 <JsonLd
   data={{
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: title.text ?? storyKindLabel(locale, entry.kind),
+    name: heading,
     description: body.text?.replace(/\s+/g, ' ').trim().slice(0, 240) || undefined,
     genre: storyKindLabel(locale, entry.kind),
     image: r2Src(entry.bgSrc) ?? undefined,
-    ...(r2Src(entry.audioSrc)
-      ? { audio: { '@type': 'AudioObject', contentUrl: r2Src(entry.audioSrc) } }
-      : {}),
+    ...(audio ? { audio: { '@type': 'AudioObject', contentUrl: audio } } : {}),
     url: page.url.origin + page.url.pathname
   }}
 />
 
+{#snippet chips()}
+  {#if script?.stage}
+    <a href={script.stage.path} class="chip chip-gold hover:border-crimson-500/60">{script.stage.index}</a>
+    <span class="chip">{part}</span>
+  {:else if group.hero}
+    <a href={group.hero.path} class="portrait-chip"><Portrait src={group.hero.iconSrc} size={24} />{display(group.hero.name, locale).text}</a>
+    <span class="chip">{tf(locale, 'story.level', { level: script.level })}</span>
+  {/if}
+  <span class="chip">{tf(locale, 'story.lineCount', { count: entry.lineCount })}</span>
+  {#if track}
+    <button type="button" class="chip script-music" aria-pressed={bgm.pageMusic} onclick={() => (bgm.pageMusic = !bgm.pageMusic)}>
+      <Icon name={bgm.pageMusic ? 'stop' : 'music'} size={12} />{t(locale, 'story.music')}
+    </button>
+  {/if}
+{/snippet}
+
+{#snippet aside()}
+  {#if entry.cast.length}
+    <section class="panel p-4">
+      <h2 class="section-title mb-3">{t(locale, 'story.cast')}</h2>
+      <ul class="grid gap-2">
+        {#each entry.cast as person, index (index)}
+          <li class="flex min-w-0 items-center gap-2.5 text-sm">
+            <Portrait src={person.iconSrc} size={36} />
+            {#if person.path}<a href={person.path} class="link-muted truncate font-medium">{person.name}</a>
+            {:else}<span class="truncate text-foam-300">{person.name}</span>{/if}
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+  {#if group.scripts.length > 1}
+    <section class="panel p-4">
+      <h2 class="section-title mb-3">
+        {t(locale, group.kind === 'main' ? 'story.inChapter' : group.kind === 'character' ? 'story.characterStories' : 'story.unused')}
+      </h2>
+      <ScriptLinks scripts={group.scripts} {locale} current={page.url.pathname} />
+    </section>
+  {/if}
+{/snippet}
+
 <EntityDetailLayout
   archetype="document"
   domain="comms"
-  eyebrow={storyKindLabel(locale, entry.kind)}
-  art={entry.bgSrc}
-  title={title.text ?? storyKindLabel(locale, entry.kind)}
+  {eyebrow}
+  backHref="/story"
+  backLabel={t(locale, 'story.title')}
+  art={group ? group.chapter?.artSrc : entry.bgSrc}
+  title={heading}
   {locale}
-  tabs={tabs.length > 1 ? tabs : []}
+  chips={script ? chips : undefined}
+  aside={script ? aside : undefined}
 >
   {#if hasText}
-    <section id="text" class="detail-section">
-      <div class="surface-light rounded-md border p-5">
-        {#if bodyText}
-          <h2 class="section-title mb-3">{t(locale, 'common.description')}</h2>
-          <div class="story-body">{bodyText}</div>
-        {/if}
-        {#if r2Src(entry.audioSrc)}
-          <audio class="w-full max-w-md {bodyText ? 'mt-4' : ''}" controls preload="none" src={r2Src(entry.audioSrc)} aria-label={t(locale, 'characters.voicePlay')}></audio>
-          <p class="surface-muted mt-1 text-2xs">{t(locale, 'characters.voiceAudioNote')}</p>
-        {/if}
-      </div>
+    <section class="surface-light rounded-md border p-5">
+      {#if bodyText}
+        <h2 class="section-title mb-3">{t(locale, script || data.chapter ? 'story.summary' : 'common.description')}</h2>
+        <div class="story-body">{bodyText}</div>
+      {/if}
+      {#if audio}
+        <audio class="w-full max-w-md {bodyText ? 'mt-4' : ''}" controls preload="none" src={audio} aria-label={t(locale, 'characters.voicePlay')}></audio>
+        <p class="surface-muted mt-1 text-2xs">{t(locale, 'characters.voiceAudioNote')}</p>
+      {/if}
     </section>
   {/if}
 
-  {#if entry.lines.length}
-    <section id="lines" class="detail-section">
-      <h2 class="section-title mb-2">{t(locale, 'story.lines')}</h2>
-      <ol class="space-y-2">
-        {#each entry.lines as line, index (index)}
-          {@const hero = heroFor(line)}
-          <li class="panel-flat flex gap-3 p-3">
-            {#if hero}<a href={hero.path} tabindex="-1" aria-hidden="true"><Portrait src={hero.iconSrc} size={44} /></a>{/if}
-            <div class="min-w-0 flex-1">
-              {#if hero}
-                <a href={hero.path} class="link-muted text-2xs font-semibold">{display(hero.name, locale).text}</a>
-              {:else if line.label}
-                <span class="text-2xs font-semibold text-foam-400">{display(line.label, locale).text}</span>
-              {/if}
-              <p class="whitespace-pre-line break-words text-sm leading-6 text-foam-200">{display(line.text, locale).text ?? '—'}</p>
-            </div>
-          </li>
-        {/each}
-      </ol>
+  {#if entry.blocks.length}
+    <section>
+      <h2 class="section-title mb-4">{t(locale, 'story.lines')}</h2>
+      <ScriptView blocks={entry.blocks} cast={entry.cast} {locale} />
+    </section>
+  {/if}
+
+  {#if data.chapter}
+    <section>
+      <h2 class="section-title mb-3">{t(locale, 'story.inChapter')}</h2>
+      <ScriptLinks scripts={data.chapter.scripts} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
     </section>
   {/if}
 
   {#if entry.heroes.length}
-    <section id="heroes" class="detail-section">
+    <section>
       <h2 class="section-title mb-2">{t(locale, 'story.heroes')}</h2>
       <div class="flex flex-wrap gap-2">
         {#each entry.heroes as hero (hero.id)}
@@ -101,7 +150,37 @@
     </section>
   {/if}
 
-  {#if !hasText && !entry.lines.length}
+  {#if group?.previous || group?.next}
+    <nav class="grid gap-2 border-t border-hull-600/60 pt-4 sm:grid-cols-2" aria-label={t(locale, 'story.title')}>
+      {#each [{ item: group.previous, rel: 'prev', key: 'story.previous' }, { item: group.next, rel: 'next', key: 'story.next' }] as const as step (step.rel)}
+        {#if step.item}
+          <a href={step.item.path} rel={step.rel} class="panel-flat link-tile {step.rel === 'next' ? 'flex-row-reverse text-right sm:col-start-2' : ''}">
+            <Icon name={step.rel === 'next' ? 'arrow-right' : 'arrow-left'} size={16} className="shrink-0 text-crimson-400" />
+            <span class="min-w-0 flex-1">
+              <span class="block text-2xs text-foam-500">{t(locale, step.key)}{step.item.stageIndex ? ` · ${step.item.stageIndex}` : ''}</span>
+              <span class="link-tile-title">{display(step.item.title, locale).text}</span>
+            </span>
+          </a>
+        {/if}
+      {/each}
+    </nav>
+  {/if}
+
+  {#if !hasText && !entry.blocks.length && !data.chapter}
     <EmptyState icon="scroll" />
   {/if}
 </EntityDetailLayout>
+
+<style>
+  .script-music {
+    cursor: pointer;
+  }
+  .script-music:hover {
+    border-color: var(--color-crimson-500);
+  }
+  .script-music[aria-pressed='true'] {
+    border-color: var(--color-crimson-500);
+    background: var(--color-crimson-500);
+    color: #fff;
+  }
+</style>

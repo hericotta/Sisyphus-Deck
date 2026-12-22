@@ -44,7 +44,7 @@
       bgm.enabled = true;
       void start();
     });
-    navigator.mediaSession.setActionHandler('pause', () => (bgm.enabled = false));
+    navigator.mediaSession.setActionHandler('pause', () => bgm.turnOff());
   }
 
   async function start() {
@@ -78,7 +78,7 @@
     const el = audio;
     if (!el || el.paused) return;
     fade(0, () => {
-      if (!bgm.enabled) el.pause();
+      if (!bgm.wanted) el.pause();
     });
   }
 
@@ -88,13 +88,18 @@
     const events = ['pointerup', 'keydown', 'touchend'] as const;
     const go = () => {
       removeGestureListeners?.();
-      if (bgm.enabled) void start();
+      if (bgm.wanted) void start();
     };
     for (const name of events) window.addEventListener(name, go, { capture: true });
     removeGestureListeners = () => {
       for (const name of events) window.removeEventListener(name, go, { capture: true });
       removeGestureListeners = null;
     };
+  }
+
+  /** Where the user's own track is; a page's track is not resumed. */
+  function position(): number {
+    return (audio?.dataset.track === bgm.trackId && audio.currentTime) || resumeAt;
   }
 
   onMount(() => {
@@ -104,7 +109,7 @@
     bgm.enabled = stored.enabled === true;
     ready = true;
 
-    const save = () => storeBgm(audio?.currentTime || resumeAt);
+    const save = () => storeBgm(position());
     const onVisibility = () => document.visibilityState === 'hidden' && save();
     window.addEventListener('pagehide', save);
     document.addEventListener('visibilitychange', onVisibility);
@@ -118,17 +123,17 @@
 
   $effect(() => {
     void bgm.ducked;
-    if (audio && bgm.enabled && !audio.paused) fade(level());
+    if (audio && bgm.wanted && !audio.paused) fade(level());
   });
 
   $effect(() => {
-    const enabled = bgm.enabled;
-    void bgm.trackId;
+    const wanted = bgm.wanted;
+    void bgm.track.id;
     if (!ready) return;
-    if (enabled) void start();
+    if (wanted) void start();
     else stop();
     // Before the first start the element is empty: keep the saved position.
-    storeBgm(audio?.currentTime || resumeAt);
+    storeBgm(position());
   });
 </script>
 

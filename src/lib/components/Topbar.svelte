@@ -24,7 +24,12 @@
   let query = $derived(page.url.searchParams.get('q') ?? '');
   let domain = $derived(domainById(activeDomain(page.url.pathname)));
   let domainLink = $derived(activeDomainLink(page.url.pathname));
-  let leafLabel = $derived(domainLink ? t(locale, domainLink.labelKey) : '');
+  let domainLabel = $derived(t(locale, domain.microKey));
+  // Empty where the page is called the same as its section ("Story / Story").
+  let leafLabel = $derived.by(() => {
+    const label = domainLink ? t(locale, domainLink.labelKey) : '';
+    return label === domainLabel ? '' : label;
+  });
 
   let searchInput = $state<HTMLInputElement>();
 
@@ -66,8 +71,8 @@
       <a
         href={domain.href}
         class="truncate text-[var(--domain-accent)] transition-colors duration-[var(--duration-fast)] hover:text-foam-100"
-      >{t(locale, domain.microKey)}</a>
-      {#if domainLink}
+      >{domainLabel}</a>
+      {#if leafLabel}
         <span class="text-hull-500" aria-hidden="true">/</span>
         <span class="truncate text-foam-200">{leafLabel}</span>
       {/if}

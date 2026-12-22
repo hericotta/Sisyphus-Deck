@@ -17,6 +17,7 @@
 
   onMount(() => {
     collapsed = localStorage.getItem('st-sidebar-collapsed') === '1';
+    document.documentElement.dataset.ready = ''; // the app runs (hooks.client.ts)
   });
 
   $effect(() => {

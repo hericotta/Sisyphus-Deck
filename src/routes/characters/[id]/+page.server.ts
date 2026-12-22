@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { getCharacter, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { getCharacterScripts } from '#lib/server/story';
 
 const LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef'] as const;
 
@@ -30,5 +31,5 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
     storyChapters: chapters,
     levels: (levels ?? []).map((row: any) => Object.fromEntries(LEVEL_FIELDS.map((field) => [field, row[field] ?? null])))
   };
-  return { character };
+  return { character, scripts: getCharacterScripts(full.id) };
 });
