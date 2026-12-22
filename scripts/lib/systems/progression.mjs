@@ -42,11 +42,19 @@ export function buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull }) {
   return { achievementTypes, tasks };
 }
 
-export function buildPlayerLevel({ tableData, textOrNull }) {
+export function buildPlayerLevel({ tableData, stages, textOrNull }) {
   // ---- Player (Navigator) level (PlayerLevel) ----
   // MaxWood / MaxMonster belong to the removed base-building mode and are left out.
   const playerLevelRows = (tableData.PlayerLevel || []).slice().sort((a, b) => a.ID - b.ID);
+  // What opens later: after a stage (EventType 3) or at a player level (EventType 1).
+  const stageById = new Map(stages.map((stage) => [stage.id, stage]));
+  const unlocks = tableData.Function.filter((row) => row.UnlockList?.length && !row.Closed).map((row) => {
+    const [{ EventType, Cond1, Num }] = row.UnlockList;
+    const stage = EventType === 3 ? stageById.get(Cond1) : null;
+    return { id: row.ID, name: textOrNull(row.Name), stage: stage ? { path: stage.path, index: stage.stageIndex, name: stage.name } : null, level: EventType === 1 ? Num : null };
+  });
   const playerLevel = {
+    unlocks: unlocks.sort((a, b) => (a.level ?? 0) - (b.level ?? 0) || (a.stage?.path ?? '').localeCompare(b.stage?.path ?? '') || a.id - b.id),
     stamina: textOrNull('Resource.1008'),
     levels: playerLevelRows.map((row) => ({ level: row.ID, exp: row.UpgradeExperience > 0 ? row.UpgradeExperience : null, maxStamina: row.MaxStamina ?? null, staminaReward: row.AwardStamina ?? null })),
     totalExp: playerLevelRows.reduce((sum, row) => sum + (row.UpgradeExperience > 0 ? row.UpgradeExperience : 0), 0)

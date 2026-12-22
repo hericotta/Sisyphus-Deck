@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { averageReturn, profitChance, scratch } from '../src/lib/scratch.ts';
 import { table } from './support/tables.mjs';
 
 const systems = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'systems.json'), 'utf8'));
@@ -242,4 +243,41 @@ test('deck rewards give what the table of the game holds for each goal', () => {
     for (const reward of entry.rewards) assert.ok(reward.name?.vi && reward.name?.en && reward.path, `item ${reward.id} of ${entry.id}`);
     assert.deepEqual(entry.rewards.map((reward) => [reward.id, reward.num]), goals.get(entry.id).Rewards.map((reward) => [reward.ID, reward.Num]), `goal ${entry.id}`);
   }
+});
+
+test('mini-games list what they give in the main game', () => {
+  const rows = table('MiniGameReward');
+  const paid = (game) => rows.filter((row) => row.ActKey === game);
+  assert.equal(systems.expedition.milestones.length, paid('td').length);
+  assert.equal(systems.blockGame.milestones.length, paid('goose').length);
+  for (const { kind, need, rewards } of [...systems.expedition.milestones, ...systems.blockGame.milestones]) {
+    assert.ok(rewards.length && rewards.every((reward) => reward.name?.vi && reward.name?.en && reward.num > 0), kind);
+    assert.ok(kind === 'daily' || need > 0, kind);
+  }
+  // Every row of the kitchen shop is on the page with its own price, not the number in the good's name.
+  const sold = systems.lemonKitchen.goods.filter((good) => good.sale);
+  assert.deepEqual(new Set(sold.map((good) => good.sale.cost)), new Set(paid('lemon').map((row) => row.CostCoin)));
+  assert.equal(sold.length, paid('lemon').length);
+  for (const { id, sale } of sold) assert.ok(['week', 'month'].includes(sale.cycle) && sale.limit > 0 && sale.rewards.length, id);
+});
+
+test('scratch cards: the chances add up and a run pays what it hits', () => {
+  const { tickets, currency } = systems.scratchCards;
+  assert.equal(tickets.length, table('ScratchTicket').length);
+  assert.ok(currency.name.vi);
+  for (const ticket of tickets) {
+    assert.ok(ticket.name.vi && ticket.name.en && ticket.bonus.name.vi);
+    assert.ok(Math.abs(ticket.prizes.reduce((sum, prize) => sum + prize.chance, 0) - 1) < 1e-9);
+    assert.ok(averageReturn(ticket) > 0.5 && averageReturn(ticket) < 1.2, `${ticket.id}: ${averageReturn(ticket)}`);
+    assert.ok(profitChance(ticket) > 0 && profitChance(ticket) < 0.5);
+    // The highest roll is the card without a prize, the lowest the best prize.
+    assert.equal(scratch(ticket, 3, () => 0.999999999).won, 0);
+    assert.equal(scratch(ticket, 3, () => 0).won, 3 * ticket.prizes[0].amount);
+  }
+});
+
+test('every feature with a condition says what opens it', () => {
+  const rows = table('Function').filter((row) => row.UnlockList?.length && !row.Closed);
+  assert.equal(systems.playerLevel.unlocks.length, rows.length);
+  for (const { id, name, stage, level } of systems.playerLevel.unlocks) assert.ok(name?.vi && name?.en && (stage?.index || level), String(id));
 });

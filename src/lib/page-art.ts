@@ -24,6 +24,7 @@ export const PAGE_ART: Record<string, string> = {
   '/deck-battle': 'scenes/deckbg.webp',
   '/laimont-kitchen': 'scenes/bg_zdjz.webp',
   '/piece-blocks': 'scenes/board_room.webp',
+  '/scratch-cards': 'scenes/bg_zhhd.webp',
   '/story': 'scenes/AVG_SCENE_010.webp',
   '/life': 'scenes/bg_bb.webp',
   '/cabin-live': 'scenes/board_room.webp',

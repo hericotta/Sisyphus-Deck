@@ -22,19 +22,17 @@ export type Domain = {
   icon: string;
   labelKey: TranslationKey;
   microKey: TranslationKey; // uppercase game-style micro-label, localized
-  tone: 'crimson' | 'tide' | 'brass' | 'sonar' | 'neutral';
   links: DomainLink[];
 };
 
 export const domains: Domain[] = [
-  { id: 'bridge', href: '/', icon: 'home', labelKey: 'nav.bridge', microKey: 'domain.bridge.micro', tone: 'crimson', links: [] },
+  { id: 'bridge', href: '/', icon: 'home', labelKey: 'nav.bridge', microKey: 'domain.bridge.micro', links: [] },
   {
     id: 'crew',
     href: '/characters',
     icon: 'users',
     labelKey: 'nav.crew',
     microKey: 'domain.crew.micro',
-    tone: 'crimson',
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
       { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'layers' },
@@ -51,7 +49,6 @@ export const domains: Domain[] = [
     icon: 'star',
     labelKey: 'nav.recruit',
     microKey: 'domain.recruit.micro',
-    tone: 'crimson',
     links: [
       { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' },
       { href: '/resource-totals', labelKey: 'nav.resourceTotals', icon: 'sparkles' },
@@ -65,7 +62,6 @@ export const domains: Domain[] = [
     icon: 'map',
     labelKey: 'nav.voyage',
     microKey: 'domain.voyage.micro',
-    tone: 'tide',
     links: [
       { href: '/stages', labelKey: 'nav.stages', icon: 'map' },
       { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
@@ -92,7 +88,6 @@ export const domains: Domain[] = [
     icon: 'layers',
     labelKey: 'nav.modes',
     microKey: 'domain.modes.micro',
-    tone: 'tide',
     links: [
       {
         labelKey: 'nav.eventsPermanent',
@@ -103,6 +98,11 @@ export const domains: Domain[] = [
           { href: '/laimont-kitchen', labelKey: 'nav.laimontKitchen', icon: 'flask' },
           { href: '/piece-blocks', labelKey: 'nav.blockGame', icon: 'layers' }
         ]
+      },
+      {
+        labelKey: 'nav.eventsClosed',
+        icon: 'clock',
+        children: [{ href: '/scratch-cards', labelKey: 'nav.scratchCards', icon: 'gift' }]
       }
     ]
   },
@@ -112,7 +112,6 @@ export const domains: Domain[] = [
     icon: 'scroll',
     labelKey: 'nav.comms',
     microKey: 'domain.comms.micro',
-    tone: 'brass',
     links: [
       { href: '/story', labelKey: 'nav.story', icon: 'scroll' },
       { href: '/life', labelKey: 'nav.life', icon: 'home' },
@@ -126,7 +125,6 @@ export const domains: Domain[] = [
     icon: 'package',
     labelKey: 'nav.cargo',
     microKey: 'domain.cargo.micro',
-    tone: 'brass',
     links: [
       { href: '/items', labelKey: 'nav.items', icon: 'package' },
       { href: '/drops', labelKey: 'nav.drops', icon: 'gift' },
@@ -139,7 +137,6 @@ export const domains: Domain[] = [
     icon: 'trophy',
     labelKey: 'nav.systems',
     microKey: 'domain.systems.micro',
-    tone: 'brass',
     links: [
       { href: '/player-level', labelKey: 'nav.playerLevel', icon: 'gauge' },
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
@@ -156,7 +153,6 @@ export const domains: Domain[] = [
     icon: 'search',
     labelKey: 'nav.search',
     microKey: 'domain.codex.micro',
-    tone: 'sonar',
     links: [{ href: '/search', labelKey: 'nav.search', icon: 'search' }]
   }
 ];

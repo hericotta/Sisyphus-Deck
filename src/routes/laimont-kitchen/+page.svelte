@@ -1,8 +1,9 @@
 <script lang="ts">
   import Portrait from '#lib/components/Portrait.svelte';
-  import { t, type Locale, type TranslationKey } from '#lib/i18n';
+  import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import RewardList from '#lib/components/RewardList.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
@@ -14,8 +15,9 @@
   const lines = (value: any) => (text(value) ?? '').split(/\n|\\n/).map((line) => line.trim()).filter(Boolean);
   const tips = (value: any) => (text(value) ?? '').split(/\s·\s|\n/).map((line) => line.trim()).filter(Boolean);
   let title = $derived(text(lk.name) ?? t(locale, 'nav.laimontKitchen'));
-  let mainGoods: any[] = $derived((lk.goods ?? []).filter((good: any) => good.mainGame));
+  let saleGoods: any[] = $derived((lk.goods ?? []).filter((good: any) => good.sale));
   let eventGoods: any[] = $derived((lk.goods ?? []).filter((good: any) => !good.mainGame));
+  let otherGoods: any[] = $derived((lk.goods ?? []).filter((good: any) => good.mainGame && !good.sale));
   const ENEMY_LIMIT = 9;
   let allEnemies = $state(false);
 </script>
@@ -101,13 +103,16 @@
     {#if lk.shopTabs?.length}
       <p class="mb-3 flex flex-wrap items-center gap-1.5 text-2xs"><span class="text-foam-500">{t(locale, 'lk.shopTabs')}:</span>{#each lk.shopTabs as tab, index (index)}<span class="chip">{text(tab)}</span>{/each}</p>
     {/if}
-    {#each [{ label: 'lk.shopEvent', items: eventGoods }, { label: 'lk.shopMain', items: mainGoods }] as block (block.label)}
+    {#each [{ label: 'lk.shopMain', items: saleGoods }, { label: 'lk.shopEvent', items: eventGoods }, { label: 'lk.shopNotSold', items: otherGoods }] as block (block.label)}
       {#if block.items.length}
         <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{t(locale, block.label as TranslationKey)} <span class="text-foam-500 tabular-nums">· {block.items.length}</span></h3>
         <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {#each block.items as good (good.id)}
             <li class="tile">
-              <p class="font-medium text-foam-100">{text(good.name)}</p>
+              {#if good.sale}
+                <RewardList rewards={good.sale.rewards} {locale} />
+                <p class="mt-2 flex flex-wrap gap-1.5 text-2xs"><span class="chip chip-gold">{tf(locale, 'lk.cost', { n: good.sale.cost })}</span><span class="chip">{tf(locale, good.sale.cycle === 'month' ? 'lk.perMonth' : 'lk.perWeek', { n: good.sale.limit })}</span></p>
+              {:else}<p class="font-medium text-foam-100">{text(good.name)}</p>{/if}
               {#if text(good.description)}<p class="mt-1 text-xs leading-5 text-foam-400">{text(good.description)}</p>{/if}
             </li>
           {/each}
@@ -131,7 +136,7 @@
         <li class="panel flex items-start gap-3 p-3.5">
           <Portrait src={guest.iconSrc} size={48} />
           <div class="min-w-0">
-            {#if guest.path}<a href={guest.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(guest.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(guest.name)}</p>{/if}
+            {#if guest.path}<a href={guest.path} class="font-display text-base text-foam-100 hover:text-crimson-300">{text(guest.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(guest.name)}</p>{/if}
             <p class="mt-0.5 text-sm italic leading-5 text-foam-400">“{text(guest.line)}”</p>
           </div>
         </li>
@@ -144,7 +149,7 @@
         <li class="tile flex items-start gap-3">
           <Portrait src={guest.iconSrc} size={44} icon="skull" />
           <div class="min-w-0">
-            {#if guest.path}<a href={guest.path} class="font-medium text-foam-100 hover:text-brass-300">{text(guest.name)}</a>{:else}<p class="font-medium text-foam-100">{text(guest.name)}</p>{/if}
+            {#if guest.path}<a href={guest.path} class="font-medium text-foam-100 hover:text-crimson-300">{text(guest.name)}</a>{:else}<p class="font-medium text-foam-100">{text(guest.name)}</p>{/if}
             {#if text(guest.line)}<p class="mt-1 text-xs italic leading-5 text-foam-400">{text(guest.line)}</p>{/if}
           </div>
         </li>

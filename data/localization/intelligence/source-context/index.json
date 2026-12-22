@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8174,
+  "keyCount": 8191,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -15332,6 +15332,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[33].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "lemonKitchen.goods[12].sale.rewards[0].name"
       }
     ],
     "Expitem.410003": [
@@ -51576,6 +51581,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[0].items[8].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[7].stage.name"
       }
     ],
     "StageName.200501": [
@@ -52036,6 +52046,11 @@
         "file": "story",
         "category": "story",
         "trail": "[71].script.stage.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[8].stage.name"
       }
     ],
     "StageName.3": [
@@ -68726,11 +68741,95 @@
         "trail": "guides[1].groups[3].items[2].text"
       }
     ],
+    "UI.Function.AbyssSecret": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[10].name"
+      }
+    ],
+    "UI.Function.Achievement": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[4].name"
+      }
+    ],
+    "UI.Function.Activity": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[3].name"
+      }
+    ],
+    "UI.Function.AutoBattle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[5].name"
+      }
+    ],
+    "UI.Function.BattleSpeed": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[6].name"
+      }
+    ],
+    "UI.Function.Chat": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[7].name"
+      }
+    ],
+    "UI.Function.Checkin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[2].name"
+      }
+    ],
+    "UI.Function.Home": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[8].name"
+      }
+    ],
     "UI.Function.MonthCard": [
       {
         "file": "systems",
         "category": "systems",
         "trail": "topUp.monthCard.names[0]"
+      }
+    ],
+    "UI.Function.ResDungeon": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[9].name"
+      }
+    ],
+    "UI.Function.Scratch": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "scratchCards.name"
+      }
+    ],
+    "UI.Function.Shop": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[1].name"
+      }
+    ],
+    "UI.Function.Task": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "playerLevel.unlocks[0].name"
       }
     ],
     "UI.GooseGame.ActIntro": [
@@ -71213,6 +71312,41 @@
         "file": "systems",
         "category": "systems",
         "trail": "topUp.monthCard.names[1]"
+      }
+    ],
+    "UI.Scratch.Ticket1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "scratchCards.tickets[0].name"
+      }
+    ],
+    "UI.Scratch.Ticket2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "scratchCards.tickets[1].name"
+      }
+    ],
+    "UI.Scratch.Ticket3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "scratchCards.tickets[2].name"
+      }
+    ],
+    "UI.Scratch.Ticket4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "scratchCards.tickets[3].name"
+      }
+    ],
+    "UI.Scratch.Ticket5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "scratchCards.tickets[4].name"
       }
     ],
     "UI.SDeck.ActIntro": [

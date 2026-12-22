@@ -3,6 +3,7 @@
   import { display } from '#lib/format';
   import { r2Src } from '#lib/assets';
   import Portrait from '#lib/components/Portrait.svelte';
+  import Milestones from '#lib/components/Milestones.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
@@ -42,6 +43,7 @@
     { id: 'ex-stages', label: t(locale, 'expedition.stages'), count: ex.stages?.length ?? 0 },
     { id: 'ex-challenges', label: t(locale, 'expedition.challenges'), count: ex.challenges?.length ?? 0 },
     { id: 'ex-endless', label: t(locale, 'expedition.endless') },
+    { id: 'ex-rewards', label: t(locale, 'mini.title'), count: ex.milestones?.length ?? 0 },
     { id: 'ex-crew', label: t(locale, 'expedition.crew'), count: ex.crew?.length ?? 0 },
     { id: 'ex-enemies', label: t(locale, 'expedition.enemies'), count: ex.enemies?.length ?? 0 },
     { id: 'ex-breakthroughs', label: t(locale, 'expedition.breakthroughs'), count: breakthroughs.length }
@@ -66,7 +68,7 @@
         </ul>
       </div>
     </div>
-    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'expedition.sourceNote')}</p>
+    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'event.sourceNote')}</p>
   </section>
 
   <section id="ex-stages" class="anchor-target">
@@ -140,6 +142,8 @@
     </div>
   </section>
 
+  <section id="ex-rewards" class="anchor-target"><Milestones items={ex.milestones ?? []} {locale} /></section>
+
   <section id="ex-crew" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'expedition.crew')}</h2>
     <ul class="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
@@ -148,7 +152,7 @@
           <div class="flex items-center gap-2.5">
             <Portrait src={member.iconSrc} size={44} />
             <div class="min-w-0">
-              <a href={member.path} class="-my-1 inline-block py-1 font-display text-base text-foam-100 hover:text-brass-300">{text(member.name)}</a>
+              <a href={member.path} class="-my-1 inline-block py-1 font-display text-base text-foam-100 hover:text-crimson-300">{text(member.name)}</a>
               {#if text(member.title)}<span class="block text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(member.title)}</span>{/if}
             </div>
           </div>
