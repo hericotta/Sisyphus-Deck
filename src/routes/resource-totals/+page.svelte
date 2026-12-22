@@ -95,15 +95,16 @@
                 {#each amountChips(categoryTotals[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>{/each}
               </span>
             </summary>
-            <ul class="grid gap-x-4 border-t border-hull-600/60 px-3 py-2 text-xs lg:grid-cols-2">
+            <ul class="grid grid-cols-1 gap-x-4 border-t border-hull-600/60 px-3 py-2 text-xs lg:grid-cols-2">
               {#each category.items as item (item.id)}
                 <li class="flex items-baseline gap-2 py-1">
-                  <span class="min-w-0 flex-1 truncate">
+                  <span class="min-w-0 flex-1 break-words">
                     {#if item.path}<a href={item.path} class="text-foam-200 hover:text-brass-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
                     {#if text(item.sub)}<span class="text-foam-500"> · {text(item.sub)}</span>{/if}
+                    {#if item.level}<span class="text-foam-500" title={t(locale, 'stage.level')}> · Lv {item.level}</span>{/if}
                     {#if item.levels}<span class="text-foam-500"> · {tf(locale, 'rt.levels', { 0: item.levels })}</span>{/if}
                   </span>
-                  <span class="shrink-0 tabular-nums text-foam-400">{amountChips(item.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')}</span>
+                  <span class="max-w-[60%] text-right tabular-nums text-foam-400">{amountChips(item.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')}</span>
                 </li>
               {/each}
             </ul>
