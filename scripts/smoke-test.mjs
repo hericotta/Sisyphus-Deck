@@ -228,7 +228,7 @@ try {
 
   // The profile is a cookie: the texts name the visitor, and nobody else's page changes.
   const withCookie = async (route, cookie) => (await fetch(`${origin}${route}`, { headers: { cookie }, signal: AbortSignal.timeout(5000) })).text();
-  const spoken = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '');
+  const spoken = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>')); // what is on the page, not its data
   const [stranger, named] = await Promise.all(['locale=en', `locale=en; player=${encodeURIComponent('1.<b>Mo')}`].map((cookie) => withCookie('/story/hobby-300101', cookie)));
   assert.match(spoken(stranger), /Navigator/, 'the conversation does not name the player');
   assert.doesNotMatch(spoken(named), /Navigator|<b>Mo/, 'a name in the profile does not reach the conversation, or is not escaped');
