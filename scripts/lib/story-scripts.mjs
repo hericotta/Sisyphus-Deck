@@ -32,7 +32,7 @@ function mostCommon(counts) {
 export function storyScriptReader({ overlay, characters, stages, affinityRows, localize, heroBrief, art }) {
   const heroByName = new Map(characters.filter((hero) => hero.name?.zh).map((hero) => [hero.name.zh, hero]));
   const heroByArt = new Map(characters.filter((hero) => hero.dataName).map((hero) => [splashBase(hero.dataName), hero]));
-  const chapters = new Map((overlay?.chapters ?? []).map((chapter) => [chapter.fileName, chapter]));
+  const chapters = new Map([...(overlay?.chapters ?? []), ...(overlay?.extraChapters ?? [])].map((chapter) => [chapter.fileName, chapter]));
 
   // A speaker keeps one portrait: the sprite lit most often for that name.
   const spriteCounts = new Map();
@@ -94,7 +94,9 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
       };
     });
     const stage = stageOf.get(fileName);
-    const affinity = affinityOf.get(fileName);
+    // A script of the archive that the game tables do not open names its character itself.
+    const extra = Boolean(chapter?.heroId);
+    const affinity = extra ? { HeroID: chapter.heroId, Level: chapter.level } : affinityOf.get(fileName);
     const people = [...cast.values()];
     return {
       lines,
@@ -106,7 +108,8 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
         bgmSrc: art.mediaSrc('bgm', String(chapter?.bgm ?? '').replace(/^\([^)]*\)/, '')),
         part: partOf(fileName),
         stage: stage ? { id: stage.id, path: stage.path, index: stage.stageIndex, name: stage.name, chapterId: stage.chapter?.id ?? null } : null,
-        affinity: affinity ? { heroId: affinity.HeroID, level: affinity.Level } : null
+        affinity: affinity ? { heroId: affinity.HeroID, level: affinity.Level } : null,
+        ...(extra ? { unopened: true } : {})
       }
     };
   };
