@@ -7,6 +7,9 @@
  * The archive serves one JSON per game script at /zeroera/story/<file>.json,
  * where <file> is exactly AvgConfig.FileName. A chapter is used only when that
  * name matches an AvgConfig row exactly - there is no title or content guessing.
+ * extraChapters holds scripts that AvgConfig does not list, named one by one in
+ * EXTRA with the character and level their file name gives (AXEHobbyLevel0 is
+ * the first story of AXE).
  * A line keeps the background where it changes (bg) and the sprite of its
  * speaker (art), taken only when exactly one sprite on screen is not dimmed.
  *
@@ -26,6 +29,17 @@ const OUT = path.join(ROOT, 'data', 'archive-overlay', 'story-lines.json');
 const STORY_SCRIPTS = path.join(ROOT, 'data', 'archive', 'story-scripts.json');
 const AVG_CONFIG = path.join(ROOT, 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'AvgConfig.json');
 const CHECK = process.argv.includes('--check');
+
+/** The id is the hero id and the level: it becomes the address of the page. */
+const EXTRA = [
+  ['AXEHobbyLevel0', 5006, 1],
+  ['AXEHobbyLevel1', 5006, 2],
+  ['AXEHobbyLevel2', 5006, 3],
+  ['MikololoHobbyLevel0', 5011, 1],
+  ['MikololoHobbyLevel1', 5011, 2],
+  ['OdayHobbyLevel0', 3007, 1],
+  ['OdayHobbyLevel1', 3007, 2]
+];
 
 function fail(message) {
   console.error(`\nOVERLAY FAILED: ${message}\n`);
@@ -84,6 +98,14 @@ for (const row of avgRows) {
   lineCount += lines.length;
 }
 
+const extraChapters = EXTRA.map(([fileName, heroId, level]) => {
+  const script = archive.scripts[fileName];
+  if (!script) fail(`the archive has no script ${fileName}`);
+  if (avgRows.some((row) => row.FileName === fileName)) fail(`${fileName} is in AvgConfig now: remove it from EXTRA`);
+  const lines = overlayLines(script);
+  return { id: heroId * 100 + level, fileName, url: `/zeroera/story/${fileName}`, heroId, level, bg: script.bg, bgm: script.bgm, lineCount: lines.length, lines };
+});
+
 const overlay = {
   schemaVersion: 1,
   source: archive.source,
@@ -91,7 +113,8 @@ const overlay = {
   generatedAt: archive.fetchedAt,
   note: 'Chinese script lines from the fan archive, matched to AvgConfig.FileName exactly. bg: background from this line on; art: sprite of the speaker. Translated in data/localization/story-literal-translations.json.',
   chapters,
-  totals: { chapters: chapters.length, lines: lineCount }
+  extraChapters,
+  totals: { chapters: chapters.length, lines: lineCount, extraChapters: extraChapters.length }
 };
 
 const serialized = `${JSON.stringify(overlay, null, 2)}\n`;
@@ -105,5 +128,5 @@ if (CHECK) {
 } else {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, serialized);
-  console.log(`Wrote ${path.relative(ROOT, OUT)}: ${chapters.length} chapters, ${lineCount} lines from ${archive.scriptCount} archive scripts.`);
+  console.log(`Wrote ${path.relative(ROOT, OUT)}: ${chapters.length} chapters, ${lineCount} lines, ${extraChapters.length} extra chapters from ${archive.scriptCount} archive scripts.`);
 }

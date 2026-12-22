@@ -78,7 +78,7 @@ test('a script is read into speakers, scenes, music and its place in the game', 
 });
 
 test('every script has lines, translated speakers and a scene', () => {
-  assert.equal(scripts.length, 83);
+  assert.equal(scripts.length, 90);
   for (const { path: at, lines, script, bgSrc } of scripts) {
     assert.ok(lines.length, `${at}: no lines`);
     assert.ok(bgSrc, `${at}: no scene`);
@@ -94,7 +94,7 @@ test('the reader reaches every script once, and the main story reads on from sta
   const { chapters, characters, unused } = getStoryContents();
   const main = chapters.flatMap((chapter) => chapter.scripts);
   const own = characters.flatMap((group) => group.scripts);
-  assert.deepEqual([chapters.length, main.length, own.length, unused.length], [4, 33, 34, 16]);
+  assert.deepEqual([chapters.length, main.length, own.length, unused.length], [4, 33, 41, 16]);
   assert.deepEqual([...main, ...own, ...unused].map((script) => script.path).sort(), [...byPath.keys()].sort());
 
   const walked = [];
@@ -108,6 +108,19 @@ test('the reader reaches every script once, and the main story reads on from sta
   for (const chat of conversations.filter((entry) => entry.chat)) {
     assert.equal(getScriptGroup(chat).next.path, chat.chat.storyPath, chat.path);
     assert.equal(getScriptGroup(byPath.get(chat.chat.storyPath)).previous.path, chat.path);
+  }
+});
+
+test('stories only the archive has are read with their character and marked', () => {
+  const extra = scripts.filter((entry) => entry.script.unopened);
+  assert.deepEqual(
+    extra.map((entry) => [entry.id, entry.script.affinity.heroId, entry.script.affinity.level]),
+    [[500601, 5006, 1], [500602, 5006, 2], [500603, 5006, 3], [501101, 5011, 1], [501102, 5011, 2], [300701, 3007, 1], [300702, 3007, 2]]
+  );
+  for (const entry of extra) {
+    assert.ok(getCharacterScripts(entry.script.affinity.heroId).own.some((script) => script.path === entry.path), entry.path);
+    assert.ok(entry.heroes.some((hero) => hero.id === entry.script.affinity.heroId), `${entry.path}: the character speaks`);
+    assert.doesNotMatch(`${entry.titleValue.vi}${entry.titleValue.en}`, /null|undefined/);
   }
 });
 

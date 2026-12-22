@@ -395,6 +395,7 @@ const zh: typeof vi = {
   "story.characterStories": "角色剧情",
   "story.unused": "未使用剧本",
   "story.unusedNote": "存在于游戏数据中，但没有关卡会触发。部分台词与现行剧情重合，很可能是旧版本。",
+  "story.unopenedNote": "本剧本来自 612346.xyz 资料站，测试版数据中尚无入口，内容仍可能变动。",
   "story.more": "对话与语音",
   "story.part.before": "战斗前",
   "story.part.after": "战斗后",
