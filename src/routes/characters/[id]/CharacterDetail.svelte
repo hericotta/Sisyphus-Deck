@@ -71,7 +71,8 @@
   let voices = $derived(
     character.voices
       .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text, line: display(voice.description, locale).text, when: voiceTrigger(voice.ID), audio: r2Src(voice.audioSrc) }))
-      .filter((voice: any) => voice.line)
+      // Some clips have no text in the game yet.
+      .filter((voice: any) => voice.line || voice.audio)
   );
   let outfits = $derived(
     (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text, image: r2Src(outfit.imageSrc) }))
@@ -172,7 +173,7 @@
     ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
     ...(reactions.length ? [{ id: 'reactions', label: t(locale, 'react.title'), count: reactions.length }] : []),
     ...(outfits.length || fullBody ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
-    { id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }
+    ...(character.subcards.length ? [{ id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }] : [])
   ]);
 </script>
 
@@ -223,18 +224,16 @@
         {/if}
       </div>
     {/if}
-    <div class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
-      {#if description.text}
+    {#if description.text}
+      <div class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
         <p class="whitespace-pre-line {descLong && !descOpen ? 'line-clamp-3' : ''}">{description.text}</p>
         {#if descLong}
           <button type="button" class="mt-1 text-xs font-medium text-crimson-400 hover:text-crimson-300" aria-expanded={descOpen} onclick={() => (descOpen = !descOpen)}>
             {descOpen ? t(locale, 'detail.showLess') : t(locale, 'detail.showMore')}
           </button>
         {/if}
-      {:else}
-        <span class="text-foam-500">{t(locale, 'common.noData')}</span>
-      {/if}
-    </div>
+      </div>
+    {/if}
   {/snippet}
 
   {#snippet heroSide()}
@@ -466,7 +465,7 @@
               </button>
             {/if}
           </div>
-          <p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200">{voice.line}</p>
+          {#if voice.line}<p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200">{voice.line}</p>{/if}
           {#if voice.when}<p class="mt-1.5 flex gap-1.5 text-2xs leading-5 text-foam-500"><span class="shrink-0 font-semibold text-foam-400">{t(locale, 'characters.voiceWhen')}:</span><span>{voice.when}</span></p>{/if}
         </li>
       {/each}
@@ -527,26 +526,24 @@
   {/if}
 
 
+  {#if character.subcards.length}
   <section id="tidemarks" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.tidemarkSection')}</h2>
-    {#if character.subcards.length}
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {#each character.subcards as card}
-          <LinkTile
-            href={card.path}
-            title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
-            subtitle={`Lv ${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`}
-            src={card.iconSrc}
-            icon="layers"
-            size={52}
-            rarity={card.rareLevel}
-          />
-        {/each}
-      </div>
-    {:else}
-      <EmptyState icon="layers" />
-    {/if}
+    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {#each character.subcards as card}
+        <LinkTile
+          href={card.path}
+          title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
+          subtitle={`Lv ${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`}
+          src={card.iconSrc}
+          icon="layers"
+          size={52}
+          rarity={card.rareLevel}
+        />
+      {/each}
+    </div>
   </section>
+  {/if}
 
   {#snippet aside()}
     {#if character.profile.length}

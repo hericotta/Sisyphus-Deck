@@ -20,13 +20,56 @@ export function plainQuotes(text) {
   });
 }
 
+const PLAIN = {
+  '，': ',', '、': ',', '。': '.', '；': ';', '：': ':', '！': '!', '？': '?',
+  '（': '(', '）': ')', '【': '[', '】': ']', '《': '"', '》': '"',
+  '＋': '+', '％': '%', '／': '/', '～': '~'
+};
+
+/**
+ * Full-width marks a translation kept from the Chinese text, as the marks Vietnamese and
+ * English use. They carry their own space, so one is added where a word follows or precedes.
+ * A double dash becomes one: with spaces between words in Vietnamese, without in English;
+ * a double ellipsis becomes one as well.
+ */
+export function plainMarks(text, locale) {
+  if (typeof text !== 'string') return text;
+  /** Whether a "…" of this line is still open here. */
+  const quoted = (whole, at) => whole.slice(whole.lastIndexOf('\n', at) + 1, at).split('"').length % 2 === 0;
+  /** Whether a word, a bracket or a quotation (not the end of one) starts here. */
+  const starts = (whole, at) => {
+    if (whole[at] === '"') return !quoted(whole, at);
+    return /[\p{L}\p{N}'({[]/u.test(whole[at] ?? '');
+  };
+  return text
+    .replace(/[，、。；：！？（）【】《》「」『』＋％／～]/g, (mark, at, whole) => {
+      const before = whole[at - 1] ?? '';
+      const after = whole[at + 1] ?? '';
+      const plain = PLAIN[mark] ?? (quoted(whole, at) ? "'" : '"');
+      if ('（【《「『'.includes(mark)) return (/[\p{L}\p{M}\p{N},.;:!?)%]/u.test(before) ? ' ' : '') + plain;
+      const closes = '，、。；：！？）】》」』'.includes(mark) && !(/\p{N}/u.test(before) && /\p{N}/u.test(after));
+      return plain + (closes && starts(whole, at + 1) ? ' ' : '');
+    })
+    .replace(/(?<!—)[^\S\n]*——[^\S\n]*(?!—)/g, (dash, at, whole) => {
+      const before = whole[at - 1] ?? '\n';
+      if (before === '\n') return '— ';
+      return locale === 'vi' && starts(whole, at + dash.length) ? ' — ' : '—';
+    })
+    .replace(/…{2,}/g, '…');
+}
+
+/** A Vietnamese or English text as the site writes it. */
+export function plainText(text, locale) {
+  return locale === 'vi' ? plainMarks(plainQuotes(text), locale) : locale === 'en' ? plainMarks(text, locale) : text;
+}
+
 /**
  * A localized string holds `vi` and `en` with their source (`viSource`, `enSource`), and a
  * `translations` map with its own sources that mostly repeats the two. The repeated part is
  * left out of the written records; only a translation that differs from the direct field is
  * kept, with its source. The server has that much less to read when it starts.
  *
- * Vietnamese texts get their quotation marks here, whatever layer they come from.
+ * Vietnamese and English texts get their punctuation here, whatever layer they come from.
  */
 export function slimLocalized(value) {
   if (Array.isArray(value)) return value.map(slimLocalized);
@@ -35,10 +78,10 @@ export function slimLocalized(value) {
   for (const [key, child] of Object.entries(value)) {
     if ('zh' in value && (key === 'translations' || key === 'translationSources')) {
       const kept = Object.entries(child ?? {}).filter(([language]) => (value.translations?.[language] ?? null) !== (value[language] ?? null));
-      if (kept.length) out[key] = Object.fromEntries(kept.map(([language, text]) => [language, language === 'vi' ? plainQuotes(text) : text]));
+      if (kept.length) out[key] = Object.fromEntries(kept.map(([language, text]) => [language, plainText(text, language)]));
       continue;
     }
-    out[key] = 'zh' in value && key === 'vi' ? plainQuotes(child) : slimLocalized(child);
+    out[key] = 'zh' in value && typeof child === 'string' ? plainText(child, key) : slimLocalized(child);
   }
   return out;
 }

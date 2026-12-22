@@ -139,7 +139,11 @@ Resolution order for a key:
 
 Vietnamese texts are written with straight quotation marks: `"…"` for `「…」`, `'…'` for a
 `『…』` inside one (owner decision, 2026-12-22). `plainQuotes` in `scripts/lib/localized.mjs`
-does this when the records are written, for every layer above. The text maps in
+does this when the records are written, for every layer above. `plainMarks` next to it turns
+the other full-width marks a translation kept (`：`, `【】`, `《》`, `——`, `……`) into the ones
+Vietnamese and English use. Notes the designers left in the text map ("（待策划填写）" for a
+missing text, "（占位）" behind a finished one) are taken out by `localized` in
+`scripts/lib/textmap.mjs`, in every language. The text maps in
 `data/crowdin/` and the copy in `localization.json` keep the marks they have.
 
 ## 7. Validation (`npm run data:validate`)
