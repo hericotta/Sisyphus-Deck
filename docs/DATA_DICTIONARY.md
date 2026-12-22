@@ -137,6 +137,11 @@ Resolution order for a key:
 3. `legacy-dist-v30/StringVi_Master.json` (`legacy-dist-v30`), Vietnamese only;
 4. Chinese source TextMap (fallback).
 
+Vietnamese texts are written with straight quotation marks: `"…"` for `「…」`, `'…'` for a
+`『…』` inside one (owner decision, 2026-12-22). `plainQuotes` in `scripts/lib/localized.mjs`
+does this when the records are written, for every layer above. The text maps in
+`data/crowdin/` and the copy in `localization.json` keep the marks they have.
+
 ## 7. Validation (`npm run data:validate`)
 
 Current result: **PASS with 2 warnings** — (1) 33 story records lack VI text,
