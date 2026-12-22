@@ -78,13 +78,11 @@ export function buildResourceTotals({
     .map((category) => ({ ...category, items: category.items.filter((item) => hasAmount(item.amounts)) }))
     .filter((category) => category.items.length);
   const monthlyLogin = (tableData.LoginReward || []).filter((row) => row.Type === 1);
-  const sdRows = (level) => (tableData.SdReward || []).filter((row) => row.Level === level && [1, 2, 3].includes(row.Type));
   const recurringTotals = [
     { id: 'dailyActivity', period: 'day', amounts: amountsOf(progressRows((row) => row.Type === 1).flatMap((row) => row.RewardList || [])) },
     { id: 'weeklyActivity', period: 'week', amounts: amountsOf(progressRows((row) => row.Type === 3).flatMap((row) => row.RewardList || [])) },
     { id: 'monthlyLogin', period: 'month', days: monthlyLogin.length, amounts: amountsOf(monthlyLogin.flatMap((row) => [...(row.RegularRewardList || []), ...(row.ExtraRewardList || [])])) },
-    { id: 'deckDaily1', period: 'day', amounts: amountsOf(sdRows(1).flatMap((row) => row.Rewards || [])) },
-    { id: 'deckDaily2', period: 'day', uncertain: true, amounts: amountsOf(sdRows(2).flatMap((row) => row.Rewards || [])) }
+    { id: 'deckDaily', period: 'day', amounts: amountsOf(tableData.SdReward.filter((row) => row.Type <= 3).flatMap((row) => row.Rewards)) }
   ].filter((entry) => hasAmount(entry.amounts));
   // Shop rate: the item shop sells one standard key for 150 Scarlet Crystal.
   const keyShopRow = (tableData.ShopRefreshPool || []).find((row) => row.Reward?.ID === 250001 && row.Deduct?.Type === 1 && row.Deduct?.ID === 7);

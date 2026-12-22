@@ -15,7 +15,7 @@
 
   // Category toggles; everything one-time is included by default.
   let excluded = $state<Record<string, boolean>>({});
-  let recurringOff = $state<Record<string, boolean>>({ deckDaily2: true });
+  let recurringOff = $state<Record<string, boolean>>({});
   let days = $state(0);
 
   const sum = (list: any[]) => {
@@ -77,17 +77,16 @@
     </div>
     <ul class="space-y-2">
       {#each categories as category (category.id)}
-        <li class="panel p-0">
-          <details>
-            <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3">
-              <input
-                type="checkbox"
-                class="size-4 accent-current"
-                checked={!excluded[category.id]}
-                onclick={(event) => event.stopPropagation()}
-                onchange={(event) => (excluded = { ...excluded, [category.id]: !(event.currentTarget as HTMLInputElement).checked })}
-                aria-label={t(locale, `rt.cat.${category.id}` as TranslationKey)}
-              />
+        <li class="panel flex items-start gap-1 p-0">
+          <input
+            type="checkbox"
+            class="ml-3 mt-4 size-4 shrink-0 accent-current"
+            checked={!excluded[category.id]}
+            onchange={(event) => (excluded = { ...excluded, [category.id]: !(event.currentTarget as HTMLInputElement).checked })}
+            aria-label={t(locale, `rt.cat.${category.id}` as TranslationKey)}
+          />
+          <details class="min-w-0 flex-1">
+            <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3 pl-1.5">
               <span class="font-medium text-foam-100">{t(locale, `rt.cat.${category.id}` as TranslationKey)}</span>
               <span class="text-2xs text-foam-500 tabular-nums">{category.items.length} {t(locale, 'rt.items')}</span>
               {#if category.placeholder}<span class="chip chip-ember text-2xs">{t(locale, 'rt.placeholder')}</span>{/if}
@@ -95,7 +94,7 @@
                 {#each amountChips(categoryTotals[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>{/each}
               </span>
             </summary>
-            <ul class="grid grid-cols-1 gap-x-4 border-t border-hull-600/60 px-3 py-2 text-xs lg:grid-cols-2">
+            <ul class="grid grid-cols-1 gap-x-4 border-t border-hull-600/60 py-2 pl-1.5 pr-3 text-xs lg:grid-cols-2">
               {#each category.items as item (item.id)}
                 <li class="flex items-baseline gap-2 py-1">
                   <span class="min-w-0 flex-1 break-words">
@@ -126,12 +125,10 @@
         <li class="flex flex-wrap items-center gap-2">
           <input type="checkbox" class="size-4" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} />
           <span class="text-foam-200">{t(locale, `rt.rec.${entry.id}` as TranslationKey)}</span>
-          {#if entry.uncertain}<span class="chip chip-ember text-2xs" title={t(locale, 'rt.deck2Note')}>{t(locale, 'rt.uncertain')}</span>{/if}
           <span class="ml-auto tabular-nums text-foam-400">{amountChips(entry.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} {t(locale, periodKey(entry.period))}</span>
         </li>
       {/each}
     </ul>
-    <p class="mt-2 text-xs text-foam-500">{t(locale, 'rt.deck2Note')}</p>
   </section>
 
   <p class="flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'rt.method')}</p>

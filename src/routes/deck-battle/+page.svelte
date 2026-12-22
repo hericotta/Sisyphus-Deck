@@ -4,6 +4,7 @@
   import Portrait from '#lib/components/Portrait.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import RewardList from '#lib/components/RewardList.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
@@ -185,7 +186,7 @@
               <div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cost')}</dt><dd class="text-brass-300">{formatNumber(unit.cost, locale)}</dd></div>
               {#if unit.cdSec}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cooldown')}</dt><dd>{tf(locale, 'deck.seconds', { n: formatNumber(unit.cdSec, locale) })}</dd></div>{/if}
               {#if unit.hp}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.hp')}</dt><dd>{formatNumber(unit.hp, locale)}</dd></div>{/if}
-              {#if unit.stormCost !== null}<div class="text-foam-500">{tf(locale, 'deck.stormCost', { n: formatNumber(unit.stormCost, locale) })}</div>{/if}
+              {#if unit.stormCost !== null}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.stormCost')}</dt><dd>{formatNumber(unit.stormCost, locale)}</dd></div>{/if}
             </dl>
           </li>
         {/each}
@@ -250,11 +251,17 @@
       <!-- Rewards -->
       <section id="deck-rewards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rewards-h">
         <h2 id="deck-rewards-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.rewards')}</h2>
-        <ul class="mt-3 space-y-1.5 text-sm text-foam-300">
-          {#each deck.rewards ?? [] as reward (reward.id)}
-            <li class="flex items-start gap-2"><Icon name="gift" size={14} className="mt-1 shrink-0 text-brass-300" />{txt(reward.text)}</li>
-          {/each}
-        </ul>
+        {#each [false, true] as once (once)}
+          <h3 class="mt-4 text-sm font-semibold text-foam-200">{t(locale, once ? 'deck.rewardsTutorial' : 'deck.rewardsDaily')}</h3>
+          <dl class="mt-2 space-y-2.5 text-sm">
+            {#each (deck.rewards ?? []).filter((entry: any) => entry.once === once) as entry (entry.id)}
+              <div>
+                <dt class="mb-1 text-foam-400">{txt(entry.goal)}</dt>
+                <dd><RewardList rewards={entry.rewards} {locale} /></dd>
+              </div>
+            {/each}
+          </dl>
+        {/each}
       </section>
 
       <!-- Presets -->

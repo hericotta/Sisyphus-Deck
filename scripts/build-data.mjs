@@ -117,7 +117,7 @@ function main() {
   const abyss = buildAbyss({ tableData, zhMap, rewardsOf, stages, textOrNull });
   const life = buildLife({ tableData, zhMap, iconSrc, textOrNull });
   const sdeck = buildDeckBattle({
-    tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, textOrNull
+    tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
   });
   const expedition = buildExpedition({ zhMap, mediaSrc, characterById, heroBrief, textOrNull });
   const lemonKitchen = buildKitchen({ tableData, zhMap, characterById, enemyById, textOrNull });

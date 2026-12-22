@@ -126,6 +126,19 @@ export function localized(key, zhMap, viMap, enMap = new Map()) {
   };
 }
 
+/** The same text with {0} filled in, in every language. */
+export function fillLocalized(text, value) {
+  if (!text) return null;
+  const fill = (part) => (typeof part === 'string' ? part.replaceAll('{0}', String(value)) : part);
+  return {
+    ...text,
+    zh: fill(text.zh),
+    vi: fill(text.vi),
+    en: fill(text.en),
+    translations: Object.fromEntries(Object.entries(text.translations || {}).map(([language, part]) => [language, fill(part)]))
+  };
+}
+
 /** Text written for the site, for things the game leaves without a name. */
 export function literal(zh, vi, en) {
   return { key: null, zh, vi, en, translations: {} };

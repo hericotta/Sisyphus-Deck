@@ -218,7 +218,7 @@ export function linkItems({ items, itemFor, itemOf, tables, stages, characters, 
   addTotals('sources', 'repeat', 'weeklyActivity', '/tasks#tasks-weekly', boxes((type) => type === 3));
   const signIn = (type) => rows('LoginReward', (row) => row.Type === type).map((row) => [...(row.RegularRewardList ?? []), ...(row.ExtraRewardList ?? [])]);
   addTotals('sources', 'repeat', 'monthlyLogin', null, signIn(1));
-  addTotals('sources', 'repeat', 'deckDaily', '/deck-battle#deck-rewards', rows('SdReward', (row) => row.Level === 1 && [1, 2, 3].includes(row.Type)).map((row) => row.Rewards ?? []));
+  addTotals('sources', 'repeat', 'deckDaily', '/deck-battle#deck-rewards', rows('SdReward', (row) => row.Type <= 3).map((row) => row.Rewards));
   addTotals('sources', 'repeat', 'guildDonate', null, rewards(rows('UnionDonate', (row) => !row.Cost)));
 
   // ---- Where from: once ----
@@ -229,6 +229,7 @@ export function linkItems({ items, itemFor, itemOf, tables, stages, characters, 
   addTotals('sources', 'once', 'abyss', '/abyss', boxes((type) => type === 1001));
   addTotals('sources', 'once', 'affinity', '/characters', rewards(rows('HobbyLevel')));
   addTotals('sources', 'once', 'noviceLogin', null, signIn(2));
+  addTotals('sources', 'once', 'deckTutorial', '/deck-battle#deck-rewards', rows('SdReward', (row) => row.Type >= 10).map((row) => row.Rewards));
   addTotals('sources', 'once', 'starting', null, rows('PlayerInit').map((row) => [row.Reward]));
 
   // ---- Where from: stages, enemies in the field ----
