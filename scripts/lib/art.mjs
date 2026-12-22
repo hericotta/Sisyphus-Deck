@@ -89,8 +89,9 @@ export function loadArt(root) {
       cardSrc: inRepo(`cards/${base}.webp`) ? `/cards/${base}.webp` : find('character', 'card'),
       avatarSrc: avatarSrc(base),
       subAnimatedSrc,
-      // A Tidemark without splash art still has the game's own list card (393x512).
-      subStaticSrc: subSplash ?? (subAnimatedSrc ? null : mediaSrc('roles', `Role_List_${base}Sub1_2`)),
+      // Without splash art: the scene of the outfit screen (1024x1024), else the list card (393x512).
+      // Never none next to an animation: the page would load that instead, up to 46 MB.
+      subStaticSrc: subSplash ?? mediaSrc('skins', `Skin_Display_${base}Sub1_2`) ?? mediaSrc('roles', `Role_List_${base}Sub1_2`),
       subCardSrc: inRepo(`cards/tm/${base}.webp`) ? `/cards/tm/${base}.webp` : null,
       subAvatarSrc: subAvatarSrc(base),
       favorCg: cg ? { src: cg.path, w: cg.width ?? null, h: cg.height ?? null } : null

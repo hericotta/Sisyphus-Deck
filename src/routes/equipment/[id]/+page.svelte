@@ -43,18 +43,24 @@
     return visiblePieces[0];
   });
 
-  function syncUrl(piece: any) {
-    // Keep the URL shareable without a full navigation.
-    if (typeof history === 'undefined') return;
+  /** Address of a piece with the filters in use. */
+  function pieceHref(piece: any) {
     const query = new URLSearchParams();
     if (positionFilter) query.set('position', positionFilter);
     if (rareFilter) query.set('rare', rareFilter);
     const qs = query.toString();
-    history.replaceState(history.state, '', qs ? `${piece.path}?${qs}` : piece.path);
+    return qs ? `${piece.path}?${qs}` : piece.path;
   }
   function select(piece: any) {
     selectedId = piece.id;
-    syncUrl(piece);
+    // Keep the URL shareable without a full navigation.
+    history.replaceState(history.state, '', pieceHref(piece));
+  }
+  /** A plain click selects in place; a new tab or window opens the piece's own page. */
+  function pick(event: MouseEvent, piece: any) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    select(piece);
   }
   /** After a filter change stay on the same piece, else the same position, else the first listed. */
   function setFilter(kind: 'position' | 'rare', value: string) {
@@ -71,7 +77,7 @@
   const stat = (type: number, value: number) => formatAttributeType(type, Math.round(value), locale);
 </script>
 
-<svelte:head><title>{setName} · {t(locale, 'equipment.title')}</title></svelte:head>
+<svelte:head><title>{name.text ? `${name.text} ${rarityLabel(selected.star)} · ` : ''}{setName} · {t(locale, 'equipment.title')}</title></svelte:head>
 
 <JsonLd
   data={{
@@ -150,18 +156,24 @@
       </div>
     {/if}
     {#if visiblePieces.length}
-      <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')}>
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')} data-sveltekit-preload-data="off">
         {#each visiblePieces as piece (piece.id)}
           {@const pieceName = displayName(piece, locale)}
-          <button
-            type="button"
+          <a
+            href={pieceHref(piece)}
             role="option"
             aria-selected={piece.id === selected.id}
             data-equip-part={piece.id}
             class="relative flex min-h-11 w-full min-w-0 items-center gap-2 overflow-hidden rounded-lg border p-2 pb-2.5 text-left transition {piece.id === selected.id
               ? 'border-crimson-400/70 bg-crimson-500/10'
               : 'border-hull-600/70 bg-hull-900/40 hover:border-hull-400'}"
-            onclick={() => select(piece)}
+            onclick={(event) => pick(event, piece)}
+            onkeydown={(event) => {
+              // A link does not answer to Space by itself; an option should.
+              if (event.key !== ' ') return;
+              event.preventDefault();
+              select(piece);
+            }}
           >
             <ItemIcon src={piece.iconSrc} category="equipment" compact className="h-9 w-9 shrink-0" />
             <span class="min-w-0 flex-1">
@@ -169,7 +181,7 @@
               <span class="mt-0.5 block truncate text-xs text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
             </span>
             <RarityStrip levels={piece.star} thin />
-          </button>
+          </a>
         {/each}
       </div>
     {:else}

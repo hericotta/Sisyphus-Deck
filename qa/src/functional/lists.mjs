@@ -280,6 +280,7 @@ export const listTests = [
       const firstSelected = await ctx.page.locator('main [data-equip-selected]').innerText();
       const target = parts.nth(1);
       const targetId = await target.getAttribute('data-equip-part');
+      assertEqual(new URL(await target.getAttribute('href'), ctx.page.url()).pathname, `/equipment/${targetId}`, 'Part is not a link to its own page');
       await target.click();
       await ctx.page.waitForTimeout(250);
       const secondSelected = await ctx.page.locator('main [data-equip-selected]').innerText();
