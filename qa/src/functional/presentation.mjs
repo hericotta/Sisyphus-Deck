@@ -161,30 +161,34 @@ export const presentationTests = [
   },
   {
     id: 'PRES-008',
-    name: 'Item type filter labels are localized while values stay raw',
+    name: 'Item group filter labels are localized while values stay raw',
     suite: 'presentation',
     tags: ['regression', 'presentation', 'i18n'],
     severity: 'P2',
-    preconditions: 'Item DB types include Material and EquipName.',
+    preconditions: 'The item dataset is built.',
     steps: [
-      'Open /items.',
-      'Read the type filter chips (radio inputs).',
-      'Assert visible labels are localized category names, not raw tokens.'
+      'Open /items and /items?tab=names.',
+      'Read the group filter chips (radio inputs).',
+      'Assert that there is one chip per group of the dataset and that no visible label is a raw group ID or message key.'
     ],
-    expected: 'Item type options show localized names (e.g. Material) while submitting raw type values.',
+    expected: 'Item groups show localized names (e.g. Skill & Talent materials) while submitting raw group values.',
     async run(ctx) {
-      await ctx.goto('/items');
-      const options = await ctx.page.locator('#main-content input[name="type"]').evaluateAll((els) =>
-        els.map((el) => ({ value: el.value, text: (el.closest('label')?.textContent ?? '').trim() }))
-      );
-      assertAtLeast(options.length, 2, 'Item type filter has too few options');
-      const material = options.find((option) => option.value === 'Material');
-      assert(material, 'Raw type value Material missing from filter');
-      assertIncludes(material.text, 'Material', 'Material option label is not localized');
-      const equip = options.find((option) => option.value === 'EquipName');
-      assert(equip, 'Raw type value EquipName missing from filter');
-      assertNotIncludes(equip.text, 'EquipName', 'Item type option shows the raw EquipName token');
-      ctx.setActual(`Item type options localized; values preserved (${options.length} options).`);
+      const items = loadData('items') ?? [];
+      const read = [];
+      for (const [path, inGame] of [['/items', true], ['/items?tab=names', false]]) {
+        await ctx.goto(path);
+        const options = await ctx.page.locator('#main-content input[name="category"]').evaluateAll((els) =>
+          els.map((el) => ({ value: el.value, text: (el.closest('label')?.textContent ?? '').trim() })).filter((option) => option.value)
+        );
+        const groups = new Set(items.filter((item) => item.inGame === inGame).map((item) => item.category));
+        assertAtLeast(groups.size, 2, 'The item dataset has fewer than two groups');
+        assertEqual(options.map((option) => option.value).sort().join(', '), [...groups].sort().join(', '), `${path} does not offer the groups of the dataset`);
+        for (const { value, text } of options) {
+          assert(text && text !== value && !text.includes('itemCat.'), `${path} shows the raw group "${value}" as "${text}"`);
+        }
+        read.push(`${path}: ${options.map((option) => option.text).join(', ')}`);
+      }
+      ctx.setActual(`Item groups localized; values preserved (${read.join('; ')}).`);
     }
   },
   {
