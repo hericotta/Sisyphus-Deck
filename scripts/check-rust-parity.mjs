@@ -188,7 +188,6 @@ function main() {
     'skills.json': 'skills',
     'equipment.json': 'equipment',
     'items.json': 'items',
-    'source-items.json': 'sourceItems',
     'enemies.json': 'enemies',
     'buffs.json': 'buffs',
     'drops.json': 'drops',

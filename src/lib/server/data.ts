@@ -138,12 +138,9 @@ export function getItem(slug: string): any | null {
   return lookup('Items', getItems(), 'slug', slug);
 }
 
-export function getSourceItems(): any[] {
-  return normalized('source-items.json');
-}
-
-export function getSourceItem(slug: string): any | null {
-  return lookup('SourceItems', getSourceItems(), 'slug', slug);
+/** Where the page at an address of older versions of the site is now. */
+export function getRedirect(pathname: string): string | null {
+  return normalized<Record<string, string>>('redirects.json')[pathname] ?? null;
 }
 
 export function getEnemies(): any[] {
@@ -194,13 +191,8 @@ export function getStoryEntry(slug: string): any | null {
   return lookup('Story', getStory(), 'slug', slug);
 }
 
-// Skills have no public section of their own; they are shown inside character and enemy pages.
-const HIDDEN_SEARCH_TYPES = new Set(['skill']);
-let publicSearchIndex: any[] | null = null;
-
 export function getSearchIndex(): any[] {
-  publicSearchIndex ??= normalized<any[]>('search-index.json').filter((doc) => !HIDDEN_SEARCH_TYPES.has(doc.type));
-  return publicSearchIndex;
+  return normalized('search-index.json');
 }
 
 export function getLocalization(): any {
@@ -234,8 +226,8 @@ type SearchableDoc = {
   text: string;
 };
 
-/** Between equal matches: a character comes before the skills and story lines that mention them. */
-const SEARCH_TYPE_WEIGHT: Record<string, number> = { character: 9, tidemark: 8, enemy: 7, equipment: 6, stage: 5, item: 4, 'source-item': 3, recipe: 3, skill: 2 };
+/** Between equal matches: a character comes before the items and story lines that mention them. */
+const SEARCH_TYPE_WEIGHT: Record<string, number> = { character: 9, tidemark: 8, enemy: 7, equipment: 6, stage: 5, item: 4, recipe: 3 };
 
 let searchableIndex: SearchableDoc[] | null = null;
 

@@ -381,7 +381,7 @@
               {#if chapter.body}
                 <div class="story-body">{chapter.body}</div>
               {:else if storyState === 'error'}
-                <button type="button" class="btn-ghost text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
+                <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
               {:else}
                 <p class="animate-pulse text-xs text-foam-500">{t(locale, 'common.loading')}</p>
               {/if}
@@ -473,7 +473,7 @@
     </ul>
     {#if voices.length > VOICE_PREVIEW}
       <div class="mt-2 flex justify-center">
-        <button type="button" class="btn-ghost text-xs" aria-expanded={showAllVoices} onclick={() => (showAllVoices = !showAllVoices)}>
+        <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllVoices} onclick={() => (showAllVoices = !showAllVoices)}>
           {showAllVoices ? t(locale, 'detail.showLess') : tf(locale, 'characters.voicesShowAll', { count: voices.length })}
         </button>
       </div>

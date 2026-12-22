@@ -157,7 +157,7 @@
     <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="mp-total" class="section-title">{t(locale, 'mplan.total')}</h2>
       {#if entries.length}
-        <button type="button" class="btn-ghost text-xs" onclick={() => (entries = [])}>{t(locale, 'mplan.clear')}</button>
+        <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => (entries = [])}>{t(locale, 'mplan.clear')}</button>
       {/if}
     </div>
     {#if !entries.length}

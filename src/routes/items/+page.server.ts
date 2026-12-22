@@ -1,86 +1,49 @@
 import type { PageServerLoad } from './$types';
-import { getItems, getSourceItems } from '#lib/server/data';
-import { paginate } from '#lib/pagination';
+import { redirect } from '@sveltejs/kit';
+import { getItems } from '#lib/server/data';
 import { matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
-function itemHaystack(item: any): string {
-  return searchText([item.id, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.vi, item.description?.en]);
-}
-function sourceHaystack(item: any): string {
-  return searchText([item.sourceId, item.names?.zh, item.names?.vi, item.names?.en, item.description?.zh, item.description?.vi, item.description?.en]);
-}
-
-/** The page shows a tile per item: name, type, icon and rarity. */
-function tiles(page: ReturnType<typeof paginate<any>>) {
-  return {
-    ...page,
-    items: page.items.map((item) => ({
-      path: item.path,
-      name: item.names ?? item.name,
-      type: item.type ?? (item.itemType ? String(item.itemType) : null),
-      iconSrc: item.iconSrc ?? null,
-      rareLevel: item.rareLevel || null
-    }))
-  };
-}
+const haystack = (item: any) =>
+  searchText([item.id, item.name.zh, item.name.vi, item.name.en, item.description?.zh, item.description?.vi, item.description?.en]);
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
-  const tab = url.searchParams.get('tab') === 'source' ? 'source' : 'itemdb';
+  // The second item list of older versions; its entries are part of the one list now.
+  if (url.searchParams.get('tab') === 'source') throw redirect(301, '/items');
+
+  const tab = url.searchParams.get('tab') === 'names' ? 'names' : 'game';
   const q = (url.searchParams.get('q') ?? '').trim();
-  const type = url.searchParams.get('type') ?? '';
-  const table = url.searchParams.get('table') ?? '';
-  const sort = url.searchParams.get('sort') ?? 'id';
-  const items = getItems();
-  const sourceItems = getSourceItems();
+  const category = url.searchParams.get('category') ?? '';
+  const sort = url.searchParams.get('sort') ?? '';
 
-  if (tab === 'source') {
-    let filtered = sourceItems.filter((item) => {
-      if (q && !matchesQuery(sourceHaystack(item), q)) return false;
-      if (table && item.sourceTable !== table) return false;
-      return true;
-    });
-    filtered = filtered.slice().sort((a, b) => {
-      if (sort === 'name') return String(a.names?.[locals.locale] ?? a.name).localeCompare(String(b.names?.[locals.locale] ?? b.name), locals.locale);
-      if (sort === 'table') return a.sourceTable.localeCompare(b.sourceTable) || Number(a.sourceId) - Number(b.sourceId);
-      return Number(a.sourceId) - Number(b.sourceId) || a.sourceTable.localeCompare(b.sourceTable);
-    });
-    return {
-      tab,
-      ...tiles(paginate(filtered, url.searchParams.get('page'), 40)),
-      baseUrl: `${url.pathname}${url.search}`,
-      filters: { q, type, table, sort },
-      facets: {
-        types: [...new Set(items.map((item) => item.type).filter(Boolean))].sort() as string[],
-        tables: [...new Set(sourceItems.map((item) => item.sourceTable))].sort() as string[]
-      },
-      totalAll: sourceItems.length,
-      itemCount: items.length
-    };
-  }
+  // items.json is in the order of its groups already.
+  const all = getItems().filter((item) => item.inGame === (tab === 'game'));
+  const facets = [...Map.groupBy(all, (item) => item.category as string)].map(([id, items]) => ({ id, count: items.length }));
 
-  let filtered = items.filter((item) => {
-    if (q && !matchesQuery(itemHaystack(item), q)) return false;
-    if (type && item.type !== type) return false;
-    return true;
-  });
-  filtered = filtered.slice().sort((a, b) => {
-    if (sort === 'name') return String(a.name?.[locals.locale] ?? a.name?.en ?? a.name?.zh ?? '').localeCompare(String(b.name?.[locals.locale] ?? b.name?.en ?? b.name?.zh ?? ''), locals.locale);
-    if (sort === 'type') return String(a.type).localeCompare(String(b.type)) || Number(a.id) - Number(b.id);
-    return Number(a.id) - Number(b.id) || String(a.type).localeCompare(String(b.type));
-  });
+  const found = all.filter((item) => (!category || item.category === category) && (!q || matchesQuery(haystack(item), q)));
+  if (sort === 'name') found.sort((a, b) => String(a.name[locals.locale]).localeCompare(String(b.name[locals.locale]), locals.locale));
+  if (sort === 'rare') found.sort((a, b) => (b.rareLevel ?? 0) - (a.rareLevel ?? 0));
 
+  const byCategory = Map.groupBy(found, (item) => item.category as string);
   return {
     tab,
-    ...tiles(paginate(filtered, url.searchParams.get('page'), 40)),
-    baseUrl: `${url.pathname}${url.search}`,
-    filters: { q, type, table, sort },
-    facets: {
-      types: [...new Set(items.map((item) => item.type).filter(Boolean))].sort() as string[],
-      tables: [...new Set(sourceItems.map((item) => item.sourceTable))].sort() as string[]
-    },
-    totalAll: items.length,
-    itemCount: items.length,
-    sourceCount: sourceItems.length
+    filters: { q, category, sort },
+    facets,
+    groups: facets
+      .filter(({ id }) => byCategory.has(id))
+      .map(({ id }) => ({
+        id,
+        items: byCategory.get(id)!.map(({ path, name, description, iconSrc, rareLevel, exp, affinity }) => ({
+          path,
+          name,
+          iconSrc,
+          rareLevel,
+          exp,
+          affinity,
+          // Names without a picture or a rarity show their text instead.
+          description: tab === 'names' ? description : null
+        }))
+      })),
+    counts: { game: getItems().filter((item) => item.inGame).length, names: getItems().filter((item) => !item.inGame).length }
   };
 });

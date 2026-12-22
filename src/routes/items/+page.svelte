@@ -1,9 +1,8 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
-  import { itemTypeLabel } from '#lib/enum-display';
+  import { itemCategoryLabel, itemWorth } from '#lib/item-text';
   import PageHeader from '#lib/components/PageHeader.svelte';
-  import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
@@ -11,25 +10,21 @@
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
-  let sourceTab = $derived(data.tab === 'source');
-  function knownType(type: string | null) {
-    const label = itemTypeLabel(locale, type);
-    return label === t(locale, 'itemType.unknown') ? '' : label;
-  }
+  let names = $derived(data.tab === 'names');
 </script>
 
 <svelte:head><title>{t(locale, 'items.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
 {#snippet tabs()}
-  <a href="/items" class="tab-link" aria-current={!sourceTab ? 'page' : undefined}>{t(locale, 'items.tab.itemdb')}</a>
-  <a href="/items?tab=source" class="tab-link" aria-current={sourceTab ? 'page' : undefined}>{t(locale, 'items.tab.source')}</a>
+  <a href="/items" class="tab-link" aria-current={!names ? 'page' : undefined}>{t(locale, 'items.tab.game')} <span class="tabular-nums">{data.counts.game}</span></a>
+  <a href="/items?tab=names" class="tab-link" aria-current={names ? 'page' : undefined}>{t(locale, 'items.tab.names')} <span class="tabular-nums">{data.counts.names}</span></a>
 {/snippet}
 
 <PageHeader
   domain="cargo"
   microLabel={t(locale, 'domain.cargo.micro')}
   title={t(locale, 'items.title')}
-  description={t(locale, 'items.desc')}
+  description={t(locale, names ? 'items.unused' : 'items.desc')}
   {tabs}
 />
 
@@ -37,60 +32,53 @@
   {locale}
   submitLabel={t(locale, 'common.apply')}
   resetLabel={t(locale, 'common.reset')}
-  resetHref={sourceTab ? '/items?tab=source' : '/items'}
+  resetHref={names ? '/items?tab=names' : '/items'}
 >
-  <input type="hidden" name="tab" value={data.tab} />
+  {#if names}<input type="hidden" name="tab" value="names" />{/if}
   <label class="min-w-[200px] flex-1">
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'items.search')} />
   </label>
-  {#if sourceTab}
-    <fieldset class="chip-group">
-      <legend>{t(locale, 'items.sourceTable')}</legend>
-      <div class="chip-row">
-        <label class="chip-option"><input type="radio" name="table" value="" checked={!data.filters.table} /><span>{t(locale, 'common.all')}</span></label>
-        {#each data.facets.tables as table}
-          <label class="chip-option"><input type="radio" name="table" value={table} checked={table === data.filters.table} /><span>{table}</span></label>
-        {/each}
-      </div>
-    </fieldset>
-    <fieldset class="chip-group">
-      <legend>{t(locale, 'common.sort')}</legend>
-      <div class="chip-row">
-        <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'items.sort.id')}</span></label>
-        <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'items.sort.name')}</span></label>
-        <label class="chip-option"><input type="radio" name="sort" value="table" checked={data.filters.sort === 'table'} /><span>{t(locale, 'items.sourceTable')}</span></label>
-      </div>
-    </fieldset>
-  {:else}
-    <fieldset class="chip-group">
-      <legend>{t(locale, 'items.itemType')}</legend>
-      <div class="chip-row">
-        <label class="chip-option"><input type="radio" name="type" value="" checked={!data.filters.type} /><span>{t(locale, 'common.all')}</span></label>
-        {#each data.facets.types as type}
-          <label class="chip-option"><input type="radio" name="type" value={type} checked={type === data.filters.type} /><span>{itemTypeLabel(locale, type)}</span></label>
-        {/each}
-      </div>
-    </fieldset>
-    <fieldset class="chip-group">
-      <legend>{t(locale, 'common.sort')}</legend>
-      <div class="chip-row">
-        <label class="chip-option"><input type="radio" name="sort" value="id" checked={data.filters.sort === 'id'} /><span>{t(locale, 'items.sort.id')}</span></label>
-        <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'items.sort.name')}</span></label>
-        <label class="chip-option"><input type="radio" name="sort" value="type" checked={data.filters.sort === 'type'} /><span>{t(locale, 'items.sort.type')}</span></label>
-      </div>
-    </fieldset>
-  {/if}
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'items.category')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="category" value="" checked={!data.filters.category} /><span>{t(locale, 'common.all')}</span></label>
+      {#each data.facets as facet (facet.id)}
+        <label class="chip-option"><input type="radio" name="category" value={facet.id} checked={facet.id === data.filters.category} /><span>{itemCategoryLabel(locale, facet.id)}</span></label>
+      {/each}
+    </div>
+  </fieldset>
+  <fieldset class="chip-group">
+    <legend>{t(locale, 'common.sort')}</legend>
+    <div class="chip-row">
+      <label class="chip-option"><input type="radio" name="sort" value="" checked={!data.filters.sort} /><span>{t(locale, 'common.defaultOrder')}</span></label>
+      <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'common.name')}</span></label>
+      {#if !names}<label class="chip-option"><input type="radio" name="sort" value="rare" checked={data.filters.sort === 'rare'} /><span>{t(locale, 'common.rarity')}</span></label>{/if}
+    </div>
+  </fieldset>
 </FilterBar>
 
-{#if data.items.length}
-  <h2 class="sr-only">{t(locale, 'items.title')}</h2>
-  <EntityGrid>
-    {#each data.items as item (item.path)}
-      <LinkTile href={item.path} title={display(item.name, locale).text ?? t(locale, 'items.title')} subtitle={knownType(item.type)} src={item.iconSrc} rarity={item.rareLevel} icon="package" />
+{#if data.groups.length}
+  <div class="space-y-5">
+    {#each data.groups as group (group.id)}
+      <section>
+        <h2 class="section-title mb-2">{itemCategoryLabel(locale, group.id)} <span class="tabular-nums text-foam-500">{group.items.length}</span></h2>
+        <EntityGrid>
+          {#each group.items as item (item.path)}
+            <LinkTile
+              href={item.path}
+              title={display(item.name, locale).text ?? ''}
+              subtitle={itemWorth(locale, item)}
+              summary={display(item.description, locale).text ?? ''}
+              src={item.iconSrc}
+              rarity={item.rareLevel}
+              icon="package"
+            />
+          {/each}
+        </EntityGrid>
+      </section>
     {/each}
-  </EntityGrid>
-  <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
+  </div>
 {:else}
   <EmptyState icon="package" title={t(locale, 'common.noMatch')} />
 {/if}

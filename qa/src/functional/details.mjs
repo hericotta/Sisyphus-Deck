@@ -149,28 +149,28 @@ export const detailTests = [
   },
   {
     id: 'DET-003',
-    name: 'Item detail renders source matches without raw JSON or identity metadata',
+    name: 'Item detail shows where the item comes from and what it is for',
     suite: 'details',
     tags: ['regression'],
     severity: 'P2',
     preconditions: 'An item detail fixture exists.',
     steps: [
       'Open the first item detail page.',
-      'Assert H1 and the public item presentation.',
-      'Assert source-match links or an explicit no-source-match state, with no raw JSON.'
+      'Assert H1 and that no raw JSON or identity metadata is shown.',
+      'Assert the sections for sources and uses.'
     ],
-    expected: 'Item detail clearly shows its identity and either source matches or an explicit empty state, without technical metadata.',
+    expected: 'Item detail shows its identity, its sources and its uses, without technical metadata.',
     async run(ctx) {
       const item = ctx.fixtures.item;
       assert(item, 'No item fixture available');
       await ctx.goto(item.path);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Item detail H1 is empty');
-      const text = await assertNoTechnicalExposure(ctx.page, 'Item detail');
-      const sourceLinks = ctx.page.locator('main a[href^="/source-items/"]');
-      const hasEmptyState = /no item-DB record|no source|no source match/i.test(text);
-      assert((await sourceLinks.count()) > 0 || hasEmptyState, 'Item detail has neither source matches nor an explicit empty state');
-      ctx.setActual(`Item ${heading} rendered with source-match/empty-state evidence; no raw JSON or identity metadata exposed.`);
+      await assertNoTechnicalExposure(ctx.page, 'Item detail');
+      for (const side of ['sources', 'uses']) {
+        if (item[side]?.length) assertAtLeast(await ctx.page.locator(`#${side} h3`).count(), item[side].length, `Item detail lacks groups of its ${side}`);
+      }
+      ctx.setActual(`Item ${heading} rendered with ${item.sources?.length ?? 0} source groups and ${item.uses?.length ?? 0} use groups.`);
     }
   },
   {
@@ -350,35 +350,20 @@ export const detailTests = [
   },
   {
     id: 'DET-008',
-    name: 'Source item detail renders linked item records without source metadata',
+    name: 'Addresses of the older item lists lead to the item page',
     suite: 'details',
     tags: ['regression'],
     severity: 'P2',
-    preconditions: 'A source item detail fixture exists.',
-    steps: [
-      'Open the first source item detail page.',
-      'Assert H1 and the public presentation with no source table/ID or raw JSON.',
-      'Open a linked item record when one is present.'
-    ],
-    expected: 'Source item detail links to matching item records without exposing technical source metadata.',
+    preconditions: 'Item data is built.',
+    steps: ['Open an address of each older item list.', 'Assert the address of the item page and its H1.'],
+    expected: 'Old addresses redirect to the page that shows the item now.',
     async run(ctx) {
-      const sourceItem = ctx.fixtures.sourceItem;
-      assert(sourceItem, 'No source item fixture available');
-      await ctx.goto(sourceItem.path);
-      const heading = await mainHeading(ctx.page);
-      assert(heading.length > 0, 'Source item detail H1 is empty');
-      await assertNoTechnicalExposure(ctx.page, 'Source item detail');
-      const linked = ctx.page.locator('main a[href^="/items/"]').first();
-      if (await linked.count()) {
-        const href = await linked.getAttribute('href');
-        await linked.click();
-        await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
-        const itemHeading = await mainHeading(ctx.page);
-        assert(itemHeading.length > 0, 'Linked item detail H1 is empty');
-        ctx.setActual(`Source ${heading} rendered; linked item opened with H1 "${itemHeading}".`);
-      } else {
-        ctx.setActual(`Source ${heading} rendered without technical metadata; no linked item record was present.`);
+      for (const [from, to] of [['/source-items/goods-100001', '/items/100001'], ['/items/itemdb-200001-material', '/items/200001']]) {
+        await ctx.goto(from);
+        assertEqual(new URL(ctx.page.url()).pathname, to, `${from} led somewhere else`);
+        assert((await mainHeading(ctx.page)).length > 0, `${to} has an empty H1`);
       }
+      ctx.setActual('Both old addresses opened the item page.');
     }
   },
   {
@@ -402,8 +387,7 @@ export const detailTests = [
         ['enemy', ctx.fixtures.enemy],
         ['story', ctx.fixtures.story],
         ['tidemark', ctx.fixtures.tidemark],
-        ['stage', ctx.fixtures.stage],
-        ['source item', ctx.fixtures.sourceItem]
+        ['stage', ctx.fixtures.stage]
       ];
       const checked = [];
       for (const [label, entity] of entities) {

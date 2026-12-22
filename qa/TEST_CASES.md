@@ -416,35 +416,35 @@
 | 2 | Apply the first rarity filter and verify matching badges. |
 | 3 | Click the first filtered card and assert a working equipment detail page. |
 
-#### ITEM-001 — Item database and source tab load records and the source table filter works
+#### ITEM-001 — The item list shows the items of the game by group and the names it does not use yet
 
 - **Suite:** `modules`
 - **Viewport:** `desktop`
 - **Severity hint:** P1
 - **Tags:** `regression`, `smoke`
-- **Preconditions:** Items and source items data are built.
-- **Expected:** Both item tabs render records, and the source table filter returns non-empty matching records.
+- **Preconditions:** Item data is built.
+- **Expected:** Both tabs render items and share none.
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /items and assert the item database cards. |
-| 2 | Switch to the source tab and assert source cards. |
-| 3 | Apply the first source table and assert filtered source records. |
+| 1 | Open /items and count the item cards. |
+| 2 | Switch to the tab of unused names. |
+| 3 | Assert its cards and that both tabs show different items. |
 
-#### ITEM-002 — Item type filter narrows the item database and detail links work
+#### ITEM-002 — The item group filter narrows the list and detail links work
 
 - **Suite:** `modules`
 - **Viewport:** `desktop`
 - **Severity hint:** P2
 - **Tags:** `regression`
-- **Preconditions:** Item data exposes type facets.
-- **Expected:** The type filter returns only items of that type, cards display the localized type label, and the item detail route loads.
+- **Preconditions:** Item data has more than one group.
+- **Expected:** Only the chosen group is shown and the item page loads.
 
 | # | Step |
 | ---: | --- |
-| 1 | Open /items. |
-| 2 | Select the first non-empty item type and submit. |
-| 3 | Assert matching card subtitles show the localized type label (never the raw token) and open the first item detail page. |
+| 1 | Open /items and read the group options. |
+| 2 | Open the list of the first group. |
+| 3 | Assert one group is left and open its first item. |
 
 #### EQUIP-002 — Equipment Parts selector updates the selected piece without losing the set context
 
@@ -630,20 +630,20 @@
 | 2 | Assert H1, position/max-level metadata and breadcrumb. |
 | 3 | Assert no raw JSON, provenance or source-key content is exposed. |
 
-#### DET-003 — Item detail renders source matches without raw JSON or identity metadata
+#### DET-003 — Item detail shows where the item comes from and what it is for
 
 - **Suite:** `details`
 - **Viewport:** `desktop`
 - **Severity hint:** P2
 - **Tags:** `regression`
 - **Preconditions:** An item detail fixture exists.
-- **Expected:** Item detail clearly shows its identity and either source matches or an explicit empty state, without technical metadata.
+- **Expected:** Item detail shows its identity, its sources and its uses, without technical metadata.
 
 | # | Step |
 | ---: | --- |
 | 1 | Open the first item detail page. |
-| 2 | Assert H1 and the public item presentation. |
-| 3 | Assert source-match links or an explicit no-source-match state, with no raw JSON. |
+| 2 | Assert H1 and that no raw JSON or identity metadata is shown. |
+| 3 | Assert the sections for sources and uses. |
 
 #### DET-004 — Enemy detail renders growth control and stage/drop relationships
 
@@ -721,20 +721,19 @@
 | 2 | Assert H1 and stage stats. |
 | 3 | Assert no raw data, prefab/icon or internal identifier blocks. |
 
-#### DET-008 — Source item detail renders linked item records without source metadata
+#### DET-008 — Addresses of the older item lists lead to the item page
 
 - **Suite:** `details`
 - **Viewport:** `desktop`
 - **Severity hint:** P2
 - **Tags:** `regression`
-- **Preconditions:** A source item detail fixture exists.
-- **Expected:** Source item detail links to matching item records without exposing technical source metadata.
+- **Preconditions:** Item data is built.
+- **Expected:** Old addresses redirect to the page that shows the item now.
 
 | # | Step |
 | ---: | --- |
-| 1 | Open the first source item detail page. |
-| 2 | Assert H1 and the public presentation with no source table/ID or raw JSON. |
-| 3 | Open a linked item record when one is present. |
+| 1 | Open an address of each older item list. |
+| 2 | Assert the address of the item page and its H1. |
 
 #### DET-010 — Public entity detail pages do not expose raw JSON or technical source metadata
 

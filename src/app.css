@@ -1029,7 +1029,7 @@
     @apply border-crimson-500/50;
   }
   .link-tile-title {
-    @apply block truncate text-sm font-medium leading-5 text-foam-100 transition-colors;
+    @apply line-clamp-2 text-sm font-medium leading-5 text-foam-100 transition-colors;
   }
   a.link-tile:hover .link-tile-title {
     @apply text-crimson-300;

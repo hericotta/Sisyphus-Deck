@@ -95,7 +95,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   `{key, zh, translations:{…}, vi, en}` shapes to the active locale (memoized WeakMap) and
   `localizedLoad(fn)` feeds page loads with `locals.locale`.
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
-  index, systems, characters, tidemarks, upcoming, equipment, items, source items, enemies,
+  index, systems, characters, tidemarks, upcoming, equipment, items, redirects, enemies,
   buffs, drops, recipes, stages, story, search index, localization, raw tables (unused
   legacy exports remain). `search()` ignores accents (`src/lib/search-text.ts`), needs every
   word of the query, and ranks matches in the name first, then by entity type.
@@ -115,7 +115,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Characters | `/characters`, `/characters/[id]`, API `GET /characters/[id]/story` (localized story chapters, `private, max-age=300`) |
 | Tidemarks | `/tidemarks`, `/tidemarks/[id]` |
 | Equipment | `/equipment`, `/equipment/[id]` |
-| Items | `/items` (tabs `itemdb` 382 / `source` 296), `/items/[slug]`, `/source-items/[slug]` |
+| Items | `/items` (the 162 items of the game by group; `?tab=names` lists 195 names it does not use yet), `/items/[slug]` (sources, uses, choices of a box) |
 | Enemies / combat | `/enemies`, `/enemies/[id]` |
 | Drops / recipes | `/drops`, `/drops/[id]`, `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
 | Stages / story | `/stages`, `/stages/[id]`, `/story` (table of contents; a filtered list with `q`, `kind` or `page`), `/story/[slug]` (reader for scripts, chapter page, or a single entry) |
@@ -123,14 +123,13 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Planning | `/compare` (≤4 ids + level), `/planner` (localStorage plan) |
 | Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |
 | Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
-| Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/tide-scars*` → `/tidemarks*` (hooks) |
+| Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/source-items*` and `/items/itemdb-*` → the item's page (`redirects.json`); `/tide-scars*` → `/tidemarks*` (hooks) |
 | Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |
 
 Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`,
 `/skills*`, `/audio`, `/gallery`, `/equipment/system`. The owner removed the Skills,
 Equipment system, Audio Archive and Image Gallery sections on 2026-12-22 (see `CLAUDE.md`).
-`skills.json` remains source data shown inline on character and enemy pages, and skill
-search docs are hidden at runtime.
+Skills are shown inline on character and enemy pages only.
 
 ## 5. Data build pipeline (summary)
 
@@ -140,12 +139,12 @@ search docs are hidden at runtime.
 2. Loads zh TextMap (10,396 keys), item catalog (382), Crowdin exports, language registry
    (`data/localization/languages.json`), and asset registries (`data/assets/*`).
 3. Resolves VI/EN translations in `scripts/localization/crowdin-translations.mjs` with
-   precedence Crowdin → secondary → exact-text reuse → legacy-dist-v30 → zh fallback,
-   tracking per-key provenance and the 4 excluded conflict keys. Deterministic name
-   corrections (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) are applied and counted.
-4. Builds entities: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 382 items,
-   296 source items, 59 enemies, 8 buffs, 168 drops, 72 recipes, 108 stages, 1,215 story,
-   `upcoming.json`, `systems.json` (20 system keys), `search-index.json` (2,525 docs),
+   precedence Crowdin → exact-text reuse → legacy-dist-v30 → zh fallback, tracking
+   per-key provenance. Deterministic name corrections are applied and counted.
+4. Builds entities: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 357 items
+   (`scripts/lib/items.mjs`), 59 enemies, 8 buffs, 168 drops, 72 recipes, 108 stages,
+   1,215 story, `upcoming.json`, `systems.json` (20 system keys), `search-index.json`
+   (2,026 docs), `redirects.json`,
    `tables-index.json` (156 tables / 14,286 records), `localization.json`, `meta.json`.
 5. Writes 18 JSON files to `data/normalized/`.
 

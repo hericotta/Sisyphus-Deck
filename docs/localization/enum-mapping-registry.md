@@ -32,25 +32,12 @@ Evidence: `SkillType*` TextMap keys.
 
 Data currently uses Attack/Heal/Auxiliary (+ null). Unknown/null → `skillType.unknown`.
 
-### Item types (ItemDB categories)
+### Item groups
 
-Tokens originate from source ItemDB table names in the data build; zh/en/vi labels are UI-authored category words (consistent with existing `typeLabel` vocabulary, e.g. SubCard → Tidemark/汐痕）.
-
-| Token | Key | zh | en | vi |
-| --- | --- | --- | --- | --- |
-| Material | itemType.material | 材料 | Material | Nguyên liệu |
-| EquipName | itemType.equipName | 装备 | Equipment | Trang bị |
-| Blueprintname | itemType.blueprint | 蓝图 | Blueprint | Bản thiết kế |
-| Expitem | itemType.expItem | 经验道具 | EXP item | Đạo cụ kinh nghiệm |
-| SubCardName | itemType.subCard | 汐痕 | Tidemark | Vết Triều |
-| Resource | itemType.resource | 资源 | Resource | Tài nguyên |
-| Useable | itemType.usable | 可用物品 | Usable item | Vật phẩm sử dụng |
-| Medic | itemType.medic | 药品 | Medicine | Thuốc |
-| Food | itemType.food | 食物 | Food | Thức ăn |
-| Box | itemType.box | 宝箱 | Box | Hộp quà |
-| Exp | itemType.exp | 经验 | EXP | Kinh nghiệm |
-
-Unknown/null → `itemType.unknown`.
+`scripts/lib/items.mjs` puts every item in one of the groups of `ITEM_CATEGORIES`, by its
+table and `ItemType`; names no table uses yet go by the prefix of their name key. The labels
+are `itemCat.*` in `src/lib/messages/*`, read through `itemCategoryLabel` in
+`src/lib/item-text.ts`.
 
 ## Unverified — explicit fallbacks (BLOCKED)
 

@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 
 import { loadArt, splashBase } from './lib/art.mjs';
 import { loadProfiles } from './lib/profile.mjs';
+import { buildItems, itemRedirects, linkItems } from './lib/items.mjs';
 import { fillCharacter } from './lib/placeholders.mjs';
 import { buildSearchIndex } from './lib/search-index.mjs';
 import { storyScriptReader } from './lib/story-scripts.mjs';
@@ -17,37 +18,7 @@ const SECONDARY_DIR = path.join(ROOT, 'data', 'secondary');
 const TABLES_DIR = path.join(SOURCE_DIR, 'game-tables', 'ScarletTide-ZeroEra-GameTables');
 const OUT_DIR = path.join(ROOT, 'data', 'normalized');
 
-const TABLES = [
-  'Goods',
-  'Res',
-  'Equip',
-  'Recipe',
-  'SubCard',
-  'Box',
-  'EquipMaterial',
-  'SubCardMaterial',
-  'UnionGoods',
-  'ItemCompose'
-];
-
-const SOURCE_NAME_KEY = {
-  Goods: { name: 'StringID', desc: 'StringDesID' },
-  Res: { name: 'StringID', desc: 'DesStringID' },
-  Equip: { name: 'StringID', desc: null },
-  Recipe: { name: 'StringID', desc: 'DesStringID' },
-  SubCard: { name: 'Name', desc: 'Description' },
-  Box: { name: 'StringID', desc: 'StringDesID' },
-  UnionGoods: { name: 'Name', desc: 'Des' },
-  ItemCompose: { name: null, desc: null },
-  EquipMaterial: { name: null, desc: null },
-  SubCardMaterial: { name: null, desc: null }
-};
-
-const TABLES_WITHOUT_LOCALIZED_NAME = new Set(['ItemCompose', 'EquipMaterial', 'SubCardMaterial']);
-
 const VI_CORRECTIONS = [
-  { from: 'Lưu Phong', to: 'Liufeng', reason: 'Canonical hero identifier Liufeng (Hero.DataName).' },
-  { from: 'Yongzhou', to: 'Oday', reason: 'Canonical hero identifier Oday (Hero.DataName).' },
   // CV names: the VI export kept Han characters (some a wrong variant of the
   // source). The map keeps the Hán-Việt reading; the character page shows the
   // original Chinese name for Vietnamese (owner decision 2026-12-20).
@@ -56,16 +27,6 @@ const VI_CORRECTIONS = [
   { from: '魔暗', to: 'Lộc Âm', reason: 'CV.5005: Hán-Việt reading of source 鹿喑.' }
 ];
 const viCorrectionCounts = new Map();
-
-/**
- * The same non-canonical hero readings can appear in English secondary-source
- * text (e.g. "Yongzhou's Journal"). The canonical English name is Hero.NameEng,
- * so the EN display text uses the same replacement without touching Crowdin.
- */
-function correctEn(value) {
-  if (value === null || value === undefined) return value;
-  return String(value).split('Yongzhou').join('Oday');
-}
 
 function applyNameCorrections(value, counts) {
   if (value === null || value === undefined) return value;
@@ -404,27 +365,6 @@ function verifySecondarySources() {
   return verified;
 }
 
-function collectTextTranslations(rows, pairs) {
-  const values = new Map();
-  for (const row of rows) {
-    if (!row || typeof row !== 'object') continue;
-    for (const [sourceField, targetField] of pairs) {
-      const source = collapse(row[sourceField]);
-      const target = String(row[targetField] ?? '').trim();
-      if (!source || !target || target === source) continue;
-      if (!values.has(source)) values.set(source, new Set());
-      values.get(source).add(target);
-    }
-  }
-  const byText = new Map();
-  const ambiguous = [];
-  for (const [source, targets] of values) {
-    if (targets.size === 1) byText.set(source, [...targets][0]);
-    else ambiguous.push({ source: source.slice(0, 120), targets: targets.size });
-  }
-  return { byText, ambiguous };
-}
-
 function collectCrowdinByText(vi, zhMap) {
   const values = new Map();
   for (const [key, target] of vi) {
@@ -460,8 +400,6 @@ function main() {
   const zhFile = path.join(SOURCE_DIR, 'StringCn_zh-Hans.textmap.json');
   const itemFile = path.join(SOURCE_DIR, 'ZeroERA_Items_Original_zh-Hans.json');
   const xliffFile = path.join(SOURCE_DIR, 'Thủy Triều Đỏ_ ZeroERA_vi.xliff');
-  const secondaryViFile = path.join(SECONDARY_DIR, 'game_items_vi.json');
-  const secondaryEnFile = path.join(SECONDARY_DIR, 'game_items.json');
   const legacyViFile = path.join(SECONDARY_DIR, 'legacy-dist-v30', 'StringVi_Master.json');
 
   const zhObject = readJson(zhFile);
@@ -534,20 +472,6 @@ function main() {
     ...(downloadedVi?.byKey ?? new Map())
   ]);
 
-  console.log('Loading secondary item translations...');
-  const secondaryViRows = readJson(secondaryViFile);
-  const secondaryEnRows = readJson(secondaryEnFile);
-  if (!Array.isArray(secondaryViRows) || !Array.isArray(secondaryEnRows)) {
-    fail('Secondary item translation files must have array roots');
-  }
-  const secondaryViText = correctViTextIndex(collectTextTranslations(secondaryViRows, [
-    ['name', 'name_vi'],
-    ['description', 'description_vi']
-  ]));
-  const secondaryEnText = collectTextTranslations(secondaryEnRows, [
-    ['name', 'name_en'],
-    ['description', 'description_en']
-  ]);
   const crowdinViText = collectCrowdinByText(crowdinVi, zhMap);
   for (const [source, target] of downloadedVi?.byText ?? []) {
     if (!crowdinViText.byText.has(source)) crowdinViText.byText.set(source, target);
@@ -566,12 +490,6 @@ function main() {
     if (crowdinVi.has(key)) {
       viMap.set(key, crowdinVi.get(key));
       viSourceByKey.set(key, 'crowdin');
-      continue;
-    }
-    const secondary = pickTextTranslation(zh, secondaryViText.byText);
-    if (secondary) {
-      viMap.set(key, secondary);
-      viSourceByKey.set(key, 'secondary');
       continue;
     }
     const reusedCrowdin = pickTextTranslation(zh, crowdinViText.byText);
@@ -593,17 +511,6 @@ function main() {
     }
   }
   for (const [key, value] of viMap) viMap.set(key, correctVi(value));
-
-  const secondaryViByItem = new Map();
-  for (const row of secondaryViRows) {
-    if (!row || row.id === undefined || row.id === null) continue;
-    secondaryViByItem.set(`${row.id}|${row.type}`, row);
-  }
-  const secondaryEnByItem = new Map();
-  for (const row of secondaryEnRows) {
-    if (!row || row.id === undefined || row.id === null) continue;
-    secondaryEnByItem.set(`${row.id}|${row.type}`, row);
-  }
 
   const viSourceCounts = {};
   for (const source of viSourceByKey.values()) {
@@ -711,12 +618,6 @@ function main() {
     if (downloadedReuse) {
       enMap.set(key, downloadedReuse);
       enSourceByKey.set(key, 'reuse-crowdin');
-      continue;
-    }
-    const secondary = pickTextTranslation(zh, secondaryEnText.byText);
-    if (secondary) {
-      enMap.set(key, secondary);
-      enSourceByKey.set(key, 'secondary');
     }
   }
 
@@ -851,137 +752,13 @@ function main() {
     const echo = /^26(\d)(\d{3})$/.exec(String(id));
     return echo ? tidemarkById.get(Number(`${echo[1]}${echo[2]}01`))?.assets.subAvatarSrc ?? null : null;
   };
-  const sourceItems = [];
-  const sourceItemsById = new Map();
-  for (const table of TABLES) {
-    const rows = tableData[table] || [];
-    const keys = SOURCE_NAME_KEY[table];
-    for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
-      const row = rows[rowIndex];
-      if (!row || row.ID === undefined) continue;
-      const nameKey = keys?.name ? row[keys.name] : null;
-      const descKey = keys?.desc ? row[keys.desc] : null;
-      const name = localized(nameKey, zhMap, viMap, enMap);
-      const description = localized(descKey, zhMap, viMap, enMap);
-      const tableSlug = slug(table);
-      const itemSlug = `${tableSlug}-${row.ID}`;
-      const item = {
-        key: `${table}:${row.ID}`,
-        sourceTable: table,
-        sourceId: row.ID,
-        slug: itemSlug,
-        path: `/source-items/${itemSlug}`,
-        name: name.zh || row.Comment || `${table} #${row.ID}`,
-        names: name,
-        description,
-        comment: row.Comment || null,
-        icon: row.Icon || null,
-        iconSrc: iconSrc(row.Icon) ?? itemPortraitSrc(table, row.ID),
-        rareLevel: row.RareLevel ?? null,
-        itemType: row.ItemType ?? null,
-        hasLocalizedName: Boolean(name.zh),
-        provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: table, row: rowIndex, originalId: row.ID },
-        raw: row
-      };
-      sourceItems.push(item);
-      if (!sourceItemsById.has(String(row.ID))) sourceItemsById.set(String(row.ID), []);
-      sourceItemsById.get(String(row.ID)).push(item);
-    }
-  }
-
-  const itemTypeSlugs = new Map();
-  const items = itemRows.map((row, index) => {
-    const typeSlug = slug(row.type || 'unknown');
-    itemTypeSlugs.set(row.type, typeSlug);
-    const id = String(row.id);
-    const itemSlug = `itemdb-${id}-${typeSlug}`;
-    const candidates = sourceItemsById.get(id) || [];
-    const exact = candidates.filter((candidate) => candidate.name === row.name);
-    const viNames = [...new Set(exact.map((candidate) => candidate.names.vi).filter(Boolean))];
-    const secondaryVi = secondaryViByItem.get(`${id}|${row.type}`) || null;
-    const secondaryEn = secondaryEnByItem.get(`${id}|${row.type}`) || null;
-    const crowdinName = viNames.length === 1 ? viNames[0] : null;
-    const directSecondaryName = correctVi(String(secondaryVi?.name_vi ?? '').trim());
-    const nameVi = crowdinName || (directSecondaryName && directSecondaryName !== row.name ? directSecondaryName : null);
-    const nameViSource = crowdinName ? 'crowdin' : nameVi ? 'secondary' : null;
-    // EN: the reviewed textmap (via the matching game-table row) wins over the
-    // secondary item dump, the same way VI does.
-    const enNames = [...new Set(exact.map((candidate) => candidate.names.en).filter(Boolean))];
-    const textmapNameEn = enNames.length === 1 ? enNames[0] : null;
-    const secondaryNameEn = correctEn(String(secondaryEn?.name_en ?? '').trim());
-    const nameEn = textmapNameEn || (secondaryNameEn && secondaryNameEn !== row.name ? secondaryNameEn : null);
-    const textmapDescEn = [...new Set(exact
-      .filter((candidate) => candidate.description?.zh && collapse(candidate.description.zh) === collapse(row.description ?? ''))
-      .map((candidate) => candidate.description.en)
-      .filter(Boolean))];
-    const crowdinDescription = pickTextTranslation(row.description, crowdinViText.byText);
-    const secondaryDescription = correctVi(String(secondaryVi?.description_vi ?? '').trim());
-    const descriptionVi = crowdinDescription
-      || (secondaryDescription && secondaryDescription !== row.description ? secondaryDescription : null)
-      || pickTextTranslation(row.description, secondaryViText.byText);
-    const descriptionViSource = crowdinDescription
-      ? 'reuse-crowdin'
-      : descriptionVi
-        ? 'secondary'
-        : null;
-    const secondaryDescriptionEn = correctEn(String(secondaryEn?.description_en ?? '').trim());
-    const descriptionEn = (textmapDescEn.length === 1 ? textmapDescEn[0] : null)
-      || (secondaryDescriptionEn && secondaryDescriptionEn !== row.description
-        ? secondaryDescriptionEn
-        : correctEn(pickTextTranslation(row.description, secondaryEnText.byText)));
-    return {
-      key: `itemdb:${id}:${row.type}`,
-      slug: itemSlug,
-      path: `/items/${itemSlug}`,
-      id: row.id,
-      type: row.type,
-      name: { zh: row.name || null, vi: nameVi, en: nameEn, key: null, viSource: nameViSource, enSource: textmapNameEn ? 'crowdin' : nameEn ? 'secondary' : null },
-      // Icon of the matching game-table row (exact id+name match first).
-      iconSrc: [...exact, ...candidates].map((candidate) => candidate.iconSrc).find(Boolean) ?? null,
-      description: {
-        zh: row.description || null,
-        vi: descriptionVi,
-        en: descriptionEn,
-        key: null,
-        viSource: descriptionViSource,
-        enSource: textmapDescEn.length === 1 ? 'crowdin' : descriptionEn ? 'secondary' : null
-      },
-      sourceMatches: exact.map((candidate) => ({
-        table: candidate.sourceTable,
-        id: candidate.sourceId,
-        path: candidate.path,
-        name: candidate.name,
-        nameVi: candidate.names.vi,
-        iconSrc: candidate.iconSrc,
-        status: 'id+name'
-      })),
-      candidateMatches: candidates
-        .filter((candidate) => !exact.includes(candidate))
-        .map((candidate) => ({
-          table: candidate.sourceTable,
-          id: candidate.sourceId,
-          path: candidate.path,
-          name: candidate.name,
-          nameVi: candidate.names.vi,
-          iconSrc: candidate.iconSrc,
-          status: 'id-only'
-        })),
-      provenance: {
-        sourceFile: 'ZeroERA_Items_Original_zh-Hans.json',
-        row: index,
-        originalId: row.id,
-        originalType: row.type
-      },
-      raw: row
-    };
+  const { items, itemOf, itemFor, itemNamed, nameFromComments } = buildItems({
+    tables: tableData,
+    textKeys: new Set(zhMap.keys()),
+    localize: (key) => localized(key, zhMap, viMap, enMap),
+    iconSrc,
+    portraitSrc: itemPortraitSrc
   });
-  // Hero-notes descriptions filled from the secondary EN dump still say Resonance.
-  for (const item of items) {
-    const description = item.description;
-    if (description?.zh?.includes('重构等级') && description.en) {
-      description.en = description.en.replace('Resonance level', 'Reconstruction level');
-    }
-  }
 
   console.log('Building characters...');
   const unitById = new Map(unitRows.map((row) => [row.ID, row]));
@@ -1037,17 +814,13 @@ function main() {
     };
   };
   // Name / link / rarity / R2 icon of an upgrade material.
-  const itemDbById = new Map(items.map((item) => [String(item.id), item]));
   const materialRef = (id) => {
-    const item = itemDbById.get(String(id));
-    const rows = sourceItemsById.get(String(id)) || [];
-    const rare = rows.map((row) => row.rareLevel).find((value) => value != null) ?? null;
-    const icon = item?.iconSrc ?? rows.map((row) => row.iconSrc).find(Boolean) ?? null;
-    return { name: item?.name ?? null, path: item?.path ?? null, rare, iconSrc: icon };
+    const item = itemOf('Goods', id);
+    return { name: item?.name ?? null, path: item?.path ?? null, rare: item?.rareLevel ?? null, iconSrc: item?.iconSrc ?? null };
   };
   // Currency 5 (Res table) is 贝里 / Cree: the coin every upgrade spends.
-  const creeRow = (tableData.Res || []).find((row) => row.ID === 5);
-  const creeRef = { name: localized(creeRow?.StringID ?? 'Resource.1005', zhMap, viMap, enMap), path: null, rare: creeRow?.RareLevel ?? 3, iconSrc: iconSrc(creeRow?.Icon) };
+  const cree = itemOf('Res', 5);
+  const creeRef = { name: cree.name, path: cree.path, rare: cree.rareLevel, iconSrc: cree.iconSrc };
   // Character EXP items (Goods ItemType 3), largest first: [itemKey, exp].
   const heroExpItems = (tableData.Goods || [])
     .filter((row) => row.ItemType === 3 && row.RestoreNum > 0)
@@ -1131,7 +904,6 @@ function main() {
           category,
           resonanceLevel: ultimateMatch ? Number(ultimateMatch[1] ?? 0) : null,
           skillId: skill.ID,
-          skillPath: entityPath('skills', skill.ID),
           iconSrc: skillIconSrc(skill),
           dataName,
           name: localized(skill.Name, zhMap, viMap, enMap),
@@ -1195,7 +967,6 @@ function main() {
           starId: star.ID,
           dataName: dataName || null,
           skillId: skill?.ID ?? null,
-          path: skill ? entityPath('skills', skill.ID) : null,
           name: skill ? localized(skill.Name, zhMap, viMap, enMap) : null,
           description: skill ? localized(skill.Description, zhMap, viMap, enMap) : null,
           deductList: star.DeductList || [],
@@ -1411,7 +1182,6 @@ function main() {
   const skills = skillRows.map((skill) => ({
     kind: 'skill',
     id: skill.ID,
-    path: entityPath('skills', skill.ID),
     name: localized(skill.Name, zhMap, viMap, enMap),
     description: localized(skill.Description, zhMap, viMap, enMap),
     dataName: skill.DataName || null,
@@ -1667,12 +1437,6 @@ function main() {
     if (!itemPairById.has(String(item.id))) itemPairById.set(String(item.id), pair);
     if (!itemPairByZh.has(item.name.zh)) itemPairByZh.set(item.name.zh, pair);
   }
-  for (const item of sourceItems) {
-    const pair = pairOf(item.names);
-    if (!pair) continue;
-    if (!itemPairById.has(String(item.sourceId))) itemPairById.set(String(item.sourceId), pair);
-    if (!itemPairByZh.has(item.names.zh)) itemPairByZh.set(item.names.zh, pair);
-  }
   const devCtx = {
     heroNameByZh: (zh) => heroNameByZhMap.get(zh) ?? null,
     itemNameById: (id) => itemPairById.get(String(id)) ?? null,
@@ -1692,31 +1456,13 @@ function main() {
       translationSources: {}
     };
   }
-  // Source items named only by their Comment: prefer the item database's
-  // name for the same id, else translate the comment.
-  for (const item of sourceItems) {
-    if (item.hasLocalizedName || !item.comment) continue;
-    const byId = itemPairById.get(String(item.sourceId));
-    const head = item.comment.replace(/\s*[（(][^（()）]*[）)]\s*$/, '');
-    const dbItem = items.find((entry) => String(entry.id) === String(item.sourceId) && entry.name?.zh === head);
-    item.names = dbItem ? dbItem.name : devLocalized(item.comment) ?? item.names;
-    if (!dbItem && byId && !item.names.vi) item.names = { ...item.names, vi: byId.vi, en: byId.en };
-  }
-  const sourceItemByKey = new Map(sourceItems.map((item) => [item.key, item]));
-  for (const item of items) {
-    for (const match of [...item.sourceMatches, ...item.candidateMatches]) {
-      const source = sourceItemByKey.get(`${match.table}:${match.id}`);
-      if (source?.names?.zh) match.names = source.names;
-    }
-  }
+  nameFromComments(devLocalized);
 
   const poolById = new Map(dropPoolRows.map((row) => [row.ID, row]));
   // Reward and cost lists name an item by {Type, ID}, and Type picks the table: in
   // every such list of the game tables Type 1 is always a Res row (2466 of 2466),
   // 2 a Goods row (3526 of 3526), 5 UnionGoods and 8 SubCard. IDs alone repeat
   // between tables: cooking EXP (Type 6, ID 3) is not the Electrolyte (UnionGoods 3).
-  const REWARD_TABLE = { 1: 'Res', 2: 'Goods', 5: 'UnionGoods', 8: 'SubCard' };
-  const itemByIdAndName = new Map(items.map((item) => [`${item.id}|${item.name.zh}`, item]));
   const gameText = (key) => localized(key, zhMap, viMap, enMap);
   function rewardItem({ Type: type, ID: id }) {
     const plain = (name, path = null) => ({ name, path, iconSrc: null, rareLevel: null });
@@ -1728,10 +1474,12 @@ function main() {
     if (type === 4) return plain(devName('装备', 'Trang Bị', 'Equipment'), '/equipment');
     if (type === 6) return plain(gameText(`ExpDes.${1000 + id}`));
     if (type === 10) return plain(gameText(`SkinName.${id}`));
-    const source = sourceItemByKey.get(`${REWARD_TABLE[type]}:${id}`);
-    if (!source) return plain(null);
-    const item = itemByIdAndName.get(`${id}|${source.names.zh}`);
-    return { name: source.names, path: item?.path ?? source.path, iconSrc: source.iconSrc ?? item?.iconSrc ?? null, rareLevel: source.rareLevel };
+    if (type === 8 && tidemarkById.has(id)) {
+      const { name, path, assets, rareLevel } = tidemarkById.get(id);
+      return { name, path, iconSrc: assets.subAvatarSrc, rareLevel };
+    }
+    const item = itemFor({ Type: type, ID: id });
+    return item ? { name: item.name, path: item.path, iconSrc: item.iconSrc, rareLevel: item.rareLevel } : plain(null);
   }
   const rewardRef = (reward) => (reward?.ID == null ? null : { id: reward.ID, num: reward.Num ?? 1, ...rewardItem(reward) });
   const rewardsOf = (list) => (Array.isArray(list) ? list.map(rewardRef).filter(Boolean) : []);
@@ -1832,7 +1580,7 @@ function main() {
       slug: `compose-${compose.ID}`,
       group: recipeGroup(compose.Mode === 2 ? 'dismantle' : 'synthesis'),
       name: item.name,
-      description: sourceItemByKey.get(`Goods:${compose.ItemID}`)?.description ?? null,
+      description: itemOf('Goods', compose.ItemID)?.description ?? null,
       comment: compose.Comment || null,
       iconSrc: item.iconSrc,
       rareLevel: item.rareLevel,
@@ -2024,10 +1772,10 @@ function main() {
         translationSources: {}
       };
     }
-    const vi = pickTextTranslation(keyOrText, crowdinViText.byText, secondaryViText.byText);
+    const vi = pickTextTranslation(keyOrText, crowdinViText.byText);
     // Same zh text under several keys: use their English when it agrees.
     const sameTextEn = [...new Set([...(matchingKeys || [])].map((key) => enMap.get(key)).filter(Boolean))];
-    const en = pickTextTranslation(keyOrText, secondaryEnText.byText) || (sameTextEn.length === 1 ? sameTextEn[0] : null);
+    const en = sameTextEn.length === 1 ? sameTextEn[0] : null;
     const { translations, translationSources } = genericTranslations(keyOrText, zhMap, null);
     if (vi) translations.vi = vi;
     if (en) translations.en = en;
@@ -2036,8 +1784,8 @@ function main() {
       zh: keyOrText,
       vi,
       en,
-      viSource: vi ? (crowdinViText.byText.has(collapse(keyOrText)) ? 'reuse-crowdin' : 'secondary') : null,
-      enSource: en ? 'secondary' : null,
+      viSource: vi ? 'reuse-crowdin' : null,
+      enSource: en ? 'reuse-crowdin' : null,
       translations,
       translationSources
     };
@@ -2237,12 +1985,11 @@ function main() {
     });
   }
 
-  for (const item of items) if (item.type === 'Useable') item.description = fillCharacter(item.description);
-  for (const item of sourceItems) if (String(item.description?.key ?? '').startsWith('UseableDes.')) item.description = fillCharacter(item.description);
+  for (const item of items) if (item.category === 'usable') item.description = fillCharacter(item.description);
 
   console.log('Building search index...');
   const searchDocs = buildSearchIndex({
-    characters, tidemarks, upcoming, skills, equipment, items, sourceItems, enemies, stages, buffs, drops, recipes, story: storyEntries
+    characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, drops, recipes, story: storyEntries
   });
 
   // ---- Game systems: achievements, tasks, recruitment, outfits ----
@@ -3394,6 +3141,8 @@ function main() {
 
   const systems = { achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, equipment: equipSystem, guides };
 
+  linkItems({ items, itemFor, itemOf, tables: tableData, stages, characters, tidemarks, enemies, recipes, systems });
+
   const emptyTables = tableIndex.filter((table) => table.empty).map((table) => table.name);
   const meta = {
     generatedAt: new Date().toISOString(),
@@ -3407,7 +3156,6 @@ function main() {
       skills: skills.length,
       equipment: equipment.length,
       items: items.length,
-      sourceItems: sourceItems.length,
       enemies: enemies.length,
       buffs: buffs.length,
       drops: drops.length,
@@ -3441,8 +3189,6 @@ function main() {
         missingKeys: Math.max(0, zhMap.size - viMap.size),
         unmatchedKeys: Math.max(0, zhMap.size - xliff.stats.matchedKeys),
         crowdinUsableKeys: crowdinVi.size,
-        secondaryTextKeys: secondaryViText.byText.size,
-        secondaryAmbiguousTexts: secondaryViText.ambiguous.length,
         reuseCrowdinTexts: crowdinViText.byText.size,
         reuseCrowdinAmbiguousTexts: crowdinViText.ambiguous,
         sourceCounts: viSourceCounts,
@@ -3451,7 +3197,6 @@ function main() {
           byPair: Object.fromEntries(viCorrectionCounts),
           rules: VI_CORRECTIONS
         },
-        directItemTranslations: secondaryViByItem.size,
         enSourceCounts: Object.fromEntries(
           [...enSourceByKey.values()].reduce((entries, source) => {
             entries.set(source, (entries.get(source) ?? 0) + 1);
@@ -3462,7 +3207,7 @@ function main() {
     },
     emptyTables,
     warnings: [
-      `${viMap.size} of ${zhMap.size} TextMap keys have a Vietnamese value (Crowdin: ${viSourceCounts.crowdin ?? 0}, secondary: ${viSourceCounts.secondary ?? 0}, reused exact text: ${(viSourceCounts['reuse-crowdin'] ?? 0) + (viSourceCounts['reuse-secondary'] ?? 0) + (viSourceCounts['reuse-legacy'] ?? 0)}, legacy VI TextMap: ${viSourceCounts['legacy-dist-v30'] ?? 0}). Missing VI text falls back to Chinese and is marked.`,
+      `${viMap.size} of ${zhMap.size} TextMap keys have a Vietnamese value (Crowdin: ${viSourceCounts.crowdin ?? 0}, reused exact text: ${(viSourceCounts['reuse-crowdin'] ?? 0) + (viSourceCounts['reuse-legacy'] ?? 0)}, legacy VI TextMap: ${viSourceCounts['legacy-dist-v30'] ?? 0}). Missing VI text falls back to Chinese and is marked.`,
       `${xliff.stats.contextKeys} XLIFF context keys not present in TextMap were quarantined.`,
       `${xliff.stats.conflicts} conflicting TextMap keys were excluded from VI import.`,
       `${zhMap.size - new Set([...zhMap.keys()].map((key) => key.trim())).size} TextMap keys collide after whitespace trimming.`,
@@ -3473,7 +3218,7 @@ function main() {
       { key: 'characters', label: 'Characters', count: characters.length, href: '/characters' },
       { key: 'tidemarks', label: 'Tidemarks', count: tidemarks.length, href: '/tidemarks' },
       { key: 'equipment', label: 'Weapons / Equipment', count: equipment.length, href: '/equipment' },
-      { key: 'items', label: 'Items / Materials', count: items.length + sourceItems.length, href: '/items' },
+      { key: 'items', label: 'Items / Materials', count: items.filter((item) => item.inGame).length, href: '/items' },
       { key: 'enemies', label: 'Enemies', count: enemies.length, href: '/enemies' },
       { key: 'drops', label: 'Drops', count: drops.length, href: '/drops' },
       { key: 'recipes', label: 'Recipes', count: recipes.length, href: '/recipes' },
@@ -3492,7 +3237,7 @@ function main() {
   sizes['skills.json'] = writeJson('skills.json', skills);
   sizes['equipment.json'] = writeJson('equipment.json', equipment);
   sizes['items.json'] = writeJson('items.json', items);
-  sizes['source-items.json'] = writeJson('source-items.json', sourceItems);
+  sizes['redirects.json'] = writeJson('redirects.json', itemRedirects({ tables: tableData, dump: itemRows, itemOf, itemNamed, upcomingTidemarks: upcoming.tidemarks }));
   sizes['enemies.json'] = writeJson('enemies.json', enemies);
   sizes['buffs.json'] = writeJson('buffs.json', buffs);
   sizes['drops.json'] = writeJson('drops.json', drops);
@@ -3533,22 +3278,15 @@ function main() {
       total: [...viCorrectionCounts.values()].reduce((sum, count) => sum + count, 0),
       byPair: Object.fromEntries(viCorrectionCounts),
       rules: VI_CORRECTIONS
-    },
-    secondary: {
-      viRows: secondaryViRows.length,
-      enRows: secondaryEnRows.length,
-      itemTranslations: secondaryViByItem.size,
-      ambiguousViTexts: secondaryViText.ambiguous.length,
-      ambiguousEnTexts: secondaryEnText.ambiguous.length
     }
   });
 
   console.log('\nBuild complete.');
   console.log(`Tables: ${meta.counts.tables} | records: ${meta.counts.tableRecords}`);
   console.log(`Characters: ${characters.length} | skills: ${skills.length} | equipment: ${equipment.length}`);
-  console.log(`Item DB: ${items.length} | source items: ${sourceItems.length} | enemies: ${enemies.length}`);
+  console.log(`Items: ${items.length} (${items.filter((item) => item.inGame).length} in the game) | enemies: ${enemies.length}`);
   console.log(`Drops: ${drops.length} | recipes: ${recipes.length} | stages: ${stages.length} | story: ${storyEntries.length} | search: ${searchDocs.length}`);
-  console.log(`VI usable keys: ${viMap.size}/${zhMap.size} (Crowdin: ${viSourceCounts.crowdin ?? 0}; secondary: ${viSourceCounts.secondary ?? 0}; reused: ${(viSourceCounts['reuse-crowdin'] ?? 0) + (viSourceCounts['reuse-legacy'] ?? 0)}; legacy: ${viSourceCounts['legacy-dist-v30'] ?? 0})`);
+  console.log(`VI usable keys: ${viMap.size}/${zhMap.size} (Crowdin: ${viSourceCounts.crowdin ?? 0}; reused: ${(viSourceCounts['reuse-crowdin'] ?? 0) + (viSourceCounts['reuse-legacy'] ?? 0)}; legacy: ${viSourceCounts['legacy-dist-v30'] ?? 0})`);
   console.log(`Wrote ${Object.keys(sizes).length} files to data/normalized (${(Object.values(sizes).reduce((a, b) => a + b, 0) / 1024 / 1024).toFixed(2)} MB).`);
 }
 

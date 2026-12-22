@@ -8,7 +8,6 @@ const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')
 
 const localization = read('data/normalized/localization.json');
 const meta = read('data/normalized/meta.json');
-const items = read('data/normalized/items.json');
 const zh = read('data/source/StringCn_zh-Hans.textmap.json');
 
 const vi = localization.vi;
@@ -24,12 +23,12 @@ test('Crowdin remains the primary direct translation source', () => {
   assert.equal(stats.sourceMismatches, 56);
 });
 
-test('secondary, exact-reuse, and legacy layers are additive, not overwriting Crowdin', () => {
-  // Secondary and reuse layers only fill gaps left by the direct Crowdin
-  // export; a complete export legitimately leaves them at zero, while the
-  // additive layers below must still reconcile exactly with the usable keys.
+test('exact-reuse and legacy layers are additive, not overwriting Crowdin', () => {
+  // The reuse layer only fills gaps left by the direct Crowdin export; a complete
+  // export legitimately leaves it at zero, while the additive layers below must
+  // still reconcile exactly with the usable keys.
   assert.ok(stats.sourceCounts['legacy-dist-v30'] > 0);
-  const layered = ['crowdin', 'secondary', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']
+  const layered = ['crowdin', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']
     .reduce((sum, source) => sum + (stats.sourceCounts[source] ?? 0), 0);
   assert.equal(stats.usableKeys, layered);
   assert.equal(Object.keys(vi).length, stats.usableKeys);
@@ -37,7 +36,7 @@ test('secondary, exact-reuse, and legacy layers are additive, not overwriting Cr
 });
 
 test('every translated key has a known provenance source', () => {
-  const allowed = new Set(['crowdin', 'secondary', 'reuse-crowdin', 'reuse-secondary', 'legacy-dist-v30', 'reuse-legacy']);
+  const allowed = new Set(['crowdin', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']);
   assert.equal(Object.keys(sources).length, Object.keys(vi).length);
   for (const [key, source] of Object.entries(sources)) {
     assert.ok(allowed.has(source), `unknown translation source ${source} for ${key}`);
@@ -60,27 +59,16 @@ test('documented VI name corrections replace non-canonical hero names', () => {
   assert.equal(localization.corrections.total > 0, true);
   assert.deepEqual(
     Object.keys(localization.corrections.byPair).sort(),
-    ['Lưu Phong → Liufeng', 'Yongzhou → Oday', '万景墨 → Vạn Cảnh Đình', '闫么么 → Diêm Yêu Yêu', '魔暗 → Lộc Âm'].sort()
+    ['万景墨 → Vạn Cảnh Đình', '闫么么 → Diêm Yêu Yêu', '魔暗 → Lộc Âm'].sort()
   );
-  assert.ok(localization.corrections.byPair['Yongzhou → Oday'] > 0);
-  assert.ok(localization.corrections.byPair['Lưu Phong → Liufeng'] > 0);
   assert.equal(vi['CV.3005'], 'Vạn Cảnh Đình');
   assert.equal(vi['CV.5004'], 'Diêm Yêu Yêu');
   assert.equal(vi['CV.5005'], 'Lộc Âm');
-  for (const value of Object.values(vi)) {
-    assert.ok(!String(value).includes('Yongzhou'), 'Yongzhou remains in VI text');
-    assert.ok(!String(value).includes('Lưu Phong'), 'Lưu Phong remains in VI text');
+  // Old readings of two heroes' names, in the text of any generated file (the item list once had them).
+  for (const file of fs.readdirSync(path.join(ROOT, 'data', 'normalized'))) {
+    const left = fs.readFileSync(path.join(ROOT, 'data', 'normalized', file), 'utf8').match(/"(vi|en)":\s*"[^"]*(Yongzhou|Lưu Phong)/);
+    assert.equal(left?.[0], undefined, file);
   }
   assert.equal(vi['Heroname.3007'], 'Oday');
   assert.equal(vi['Heroname.4004'], 'Liufeng');
-});
-
-test('item catalog uses direct secondary translations when available', () => {
-  assert.equal(items.filter((item) => item.name?.vi).length, 382);
-  assert.equal(items.filter((item) => item.description?.vi).length, 356);
-  const sample = items.find((item) => item.id === '200001');
-  assert.equal(sample.name.vi, 'Nguồn Đồng Cơ Bản');
-  assert.equal(sample.name.viSource, 'secondary');
-  assert.equal(sample.name.zh, '基础铜源');
-  assert.equal(sample.name.en, 'Basic Copper Source');
 });

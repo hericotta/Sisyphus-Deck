@@ -115,9 +115,9 @@ try {
     '/abyss/perilous-rift',
     '/resource-dungeons',
     '/items',
-    '/items?tab=source',
-    '/items/itemdb-200001-material',
-    '/source-items/goods-100001',
+    '/items?tab=names',
+    '/items/5',
+    '/items/200001',
     '/enemies',
     '/enemies/1001',
     '/drops',
@@ -209,13 +209,37 @@ try {
     checks.push(`${route} 404`);
   }
 
-  // Removed pages redirect to the Abyss page.
-  for (const route of ['/buffs', '/buffs/90001', '/features']) {
+  // Addresses of older versions lead to the page that holds their content now.
+  for (const [route, target] of [
+    ['/buffs', '/abyss'],
+    ['/buffs/90001', '/abyss'],
+    ['/features', '/abyss'],
+    ['/source-items', '/items'],
+    ['/items?tab=source', '/items'],
+    ['/source-items/goods-100001', '/items/100001'],
+    ['/source-items/subcard-300101', '/tidemarks/300101'],
+    ['/items/itemdb-200001-material', '/items/200001']
+  ]) {
     const response = await fetch(`${origin}${route}`, { redirect: 'manual', signal: AbortSignal.timeout(5000) });
     assert.equal(response.status, 301, `${route} returned ${response.status}, expected 301`);
-    assert.equal(new URL(response.headers.get('location'), origin).pathname, '/abyss');
-    checks.push(`${route} 301 -> /abyss`);
+    assert.equal(new URL(response.headers.get('location'), origin).pathname, target);
+    checks.push(`${route} 301 -> ${target}`);
   }
+  for (const route of ['/items/999999', '/source-items/goods-999999']) {
+    await expectStatus(origin, route, 404);
+    checks.push(`${route} 404`);
+  }
+
+  // An item says where it comes from and what it is for.
+  const itemHtml = await (await expectStatus(origin, '/items/220001', 200)).text();
+  for (const [part, pattern] of [
+    ['a resource dungeon', /href="\/stages\/\d+"/],
+    ['a character who needs it', /href="\/characters\/\d+"/],
+    ['the recipe it goes into', /href="\/recipes\/compose-\d+"/]
+  ]) {
+    assert.match(itemHtml, pattern, `item page does not link to ${part}`);
+  }
+  checks.push('/items/220001 links to its sources and uses');
 
   for (const check of checks) console.log(`ok ${check}`);
   console.log(`Smoke test passed (${checks.length} checks).`);

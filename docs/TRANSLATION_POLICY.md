@@ -1,98 +1,46 @@
-# Translation Policy and Implementation
+# Translation policy
 
-**Status:** implemented in `scripts/build-data.mjs`.
-**Last verified:** 2026-12-06.
+Implemented in `scripts/build-data.mjs` and `scripts/localization/crowdin-translations.mjs`.
+Last verified: 2026-12-22.
 
-## Priority
+## Where a text comes from
 
-1. **Crowdin XLIFF (`Thủy Triều Đỏ_ ZeroERA_vi.xliff`) — primary.**
-   - Exact normalized key match against the Chinese TextMap.
-   - Target must be non-empty, different from its source, and state must be `translated` or `final`.
-   - All units for a key must have a consistent target and matching source text.
-   - Conflicting duplicate keys are excluded rather than guessed.
+The Chinese text map `data/source/StringCn_zh-Hans.textmap.json` is the source. For every
+key the build takes the first translation it finds:
 
-2. **Secondary sources — only where Crowdin is missing.**
-   - `data/secondary/game_items_vi.json`: Vietnamese item names/descriptions.
-   - `data/secondary/game_items.json`: existing English item fields, clearly labelled secondary.
-   - Item-catalog fields are matched by `(id, type)` and exact Chinese source text.
-   - TextMap keys can match a secondary translation by exact collapsed Chinese text.
+1. **`crowdin`**: the text maps in `data/crowdin/vi-VN` and `data/crowdin/en-US`, by key.
+   Corrections are made in these files. Never run a Crowdin sync over them: it would
+   overwrite them. The older XLIFF export only counts where these have no entry.
+2. **`reuse-crowdin`**: the translation of another key with exactly the same Chinese text,
+   if there is only one.
+3. **`legacy-dist-v30`** (Vietnamese only): an older text map, by key.
+4. **Chinese**, marked as such on the page. Nothing is translated or guessed at build time.
 
-3. **Exact existing-translation reuse.**
-   - A key with no direct translation can use a translation found under another key when the Chinese source text is exactly the same and the translation is unambiguous.
-   - Reuse from Crowdin is labelled `reuse-crowdin`.
+Text that is not in the text map has its own files:
 
-4. **Original Chinese fallback.**
-   - If no safe source exists, the Chinese value is retained and the UI shows a `ZH` fallback badge.
-   - No machine translation, transliteration, or name-based guessing is generated.
+- designers' comments that stand in for missing names: `scripts/localization/dev-comments.mjs`
+- lines of the story scripts: `data/localization/story-literal-translations.json`
+- character archives taken over from the archive site: `data/archive-overlay/`
+- the website's own wording: `src/lib/messages/{vi,en,zh}.ts`
+
+`data/secondary/game_items_vi.json` and `game_items.json` are kept and hash-checked, but no
+longer read by the build: the text maps cover every item name.
 
 ## Provenance
 
-`localized()` emits:
+A localized value carries its key, the text per language and where each came from:
 
 ```json
-{
-  "key": "StageName.1001",
-  "zh": "…",
-  "vi": "…",
-  "en": null,
-  "viSource": "crowdin | secondary | reuse-crowdin",
-  "enSource": "hero-name | secondary | null"
-}
+{ "key": "StageName.1001", "zh": "…", "vi": "…", "en": "…", "viSource": "crowdin", "enSource": "crowdin" }
 ```
 
-`data/normalized/localization.json` contains:
+`data/normalized/localization.json` holds the source of every key and the counts. Coverage
+on 2026-12-22: 10,269 of 10,396 keys in Vietnamese (10,221 from the text map, 47 legacy,
+1 reused) and 10,377 in English.
 
-- `vi`: resolved key → Vietnamese text
-- `viSources`: key → provenance source
-- `secondary`: counts for secondary input processing
-- `stats`: Crowdin audit data plus resolved-source counts
+## Name corrections
 
-`/admin` exposes source counts. `LocalizedText` adds a tooltip with the translation source. Detail pages show translation provenance in the `Provenance` panel.
-
-## Documented name corrections
-
-Two VI display names in the secondary sources disagreed with canonical hero identifiers:
-
-| From | To | Basis |
-|---|---|---|
-| `Lưu Phong` | `Liufeng` | `Hero.DataName` is `Liufeng_Data`; Crowdin story text uses Liufeng |
-| `Yongzhou` | `Oday` | `Hero.DataName` is `Oday_Data`; Crowdin story text uses Oday |
-
-The correction is applied during normalization to resolved VI text, after the
-source-priority layers. Original source files are **not** modified. The applied
-rules and occurrence counts are stored in `localization.json` under
-`corrections`. This is a display-name correction, not a new translation.
-
-
-## Excluded conflicts
-
-Four TextMap keys have conflicting Crowdin units and are not imported directly:
-
-- `DesIgna_Attack_1`
-- `DesServal_Ultimate_1`
-- `NameIgna_Attack_1`
-- `NameServal_Ultimate_1`
-
-Their Chinese originals remain in the source data. No target is chosen without an approved resolution.
-
-## Current coverage
-
-| Layer | Keys |
-|---|---:|
-| Crowdin direct | 1,164 |
-| Secondary source | 669 |
-| Exact-text Crowdin reuse | 203 |
-| **Resolved VI** | **2,036 / 10,391 matched** |
-
-Item catalog: 382 VI names and 356 VI descriptions.
-
-Story archive: 1,154 of 1,214 records still have no Vietnamese text in any supplied source. They remain Chinese with a fallback marker.
-
-## Rules for future translation work
-
-- Do not overwrite Chinese originals.
-- Do not treat `needs-translation` targets that equal the source as translated.
-- Do not resolve conflicts by picking one target without context.
-- Do not map names by localized display names when an ID/key exists.
-- Do not use machine translation without human review.
-- Record the source and reviewer before adding a new translation layer.
+`VI_CORRECTIONS` in `scripts/build-data.mjs` corrects three misread names of voice actors
+after the layers above. The rules and how often each applied are in `localization.json`
+under `corrections`. A test keeps two older misreadings of hero names (Liufeng, Oday) from
+coming back.

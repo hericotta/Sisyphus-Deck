@@ -16,10 +16,8 @@
   const TYPE_ICON: Record<string, string> = {
     character: 'users',
     tidemark: 'layers',
-    skill: 'sparkles',
     equipment: 'shield',
     item: 'package',
-    'source-item': 'package',
     enemy: 'skull',
     stage: 'map',
     buff: 'gauge',

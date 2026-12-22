@@ -211,12 +211,9 @@ export function typeTone(type: string): string {
       return 'chip-ember';
     case 'tidemark':
       return 'chip-gold';
-    case 'skill':
-      return 'chip-gold';
     case 'equipment':
       return 'chip-jade';
     case 'item':
-    case 'source-item':
       return 'chip';
     case 'enemy':
       return 'chip-ember';
@@ -237,10 +234,8 @@ export function typeLabel(locale: Locale, type: string): string {
   const labels: Record<string, Record<Locale, string>> = {
     character: { vi: 'Nhân vật', en: 'Character', zh: '角色' },
     'tidemark': { vi: 'Vết Triều', en: 'Tidemark', zh: '汐痕' },
-    skill: { vi: 'Kỹ năng', en: 'Skill', zh: '技能' },
     equipment: { vi: 'Trang bị', en: 'Equipment', zh: '装备' },
     item: { vi: 'Vật phẩm', en: 'Item', zh: '物品' },
-    'source-item': { vi: 'Vật phẩm nguồn', en: 'Source item', zh: '源物品' },
     enemy: { vi: 'Kẻ địch', en: 'Enemy', zh: '敌人' },
     stage: { vi: 'Màn chơi', en: 'Stage', zh: '关卡' },
     buff: { vi: 'Hiệu ứng', en: 'Buff', zh: '增益' },

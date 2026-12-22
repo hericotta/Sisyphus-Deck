@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { RequestHandler } from './$types';
+import { domainPageLinks, domains } from '#lib/domain';
 
 // Read-only sitemap built from the generated read model. Every entry is a real
 // detail page; nothing is invented. The domain is the one and only production
@@ -13,35 +14,12 @@ const DATA_DIR = process.env.DATA_DIR
   : path.resolve('data/normalized');
 const readJson = <T>(name: string): T => JSON.parse(fs.readFileSync(path.join(DATA_DIR, name), 'utf8')) as T;
 
-const TOP_LEVEL = [
-  '/',
-  '/characters',
-  '/tidemarks',
-  '/equipment',
-  '/items',
-  '/source-items',
-  '/enemies',
-  '/buffs',
-  '/drops',
-  '/recipes',
-  '/stages',
-  '/story',
-  '/search',
-  '/guide',
-  '/achievements',
-  '/tasks',
-  '/planner',
-  '/compare'
-];
-
 const DETAIL_FILES = [
   'characters.json',
   'tidemarks.json',
   'equipment.json',
   'items.json',
-  'source-items.json',
   'enemies.json',
-  'buffs.json',
   'drops.json',
   'recipes.json',
   'stages.json',
@@ -49,29 +27,20 @@ const DETAIL_FILES = [
 ];
 
 function collectPaths(): string[] {
-  const paths = new Set<string>(TOP_LEVEL);
+  // Every page of the navigation, then every record with a page of its own.
+  const paths = new Set<string>(domains.flatMap((domain) => [domain.href, ...domainPageLinks(domain).map((link) => link.href)]));
   for (const file of DETAIL_FILES) {
-    try {
-      const rows = readJson<any>(file);
-      for (const row of Array.isArray(rows) ? rows : rows.entries ?? []) {
-        if (row?.path && typeof row.path === 'string' && row.path.startsWith('/')) paths.add(row.path);
-      }
-    } catch {
-      // A missing generated file means the data was not built; skip it.
+    for (const row of readJson<any[]>(file)) {
+      // Names the game does not use yet say too little for a search result.
+      if (row.inGame === false) continue;
+      paths.add(row.path);
     }
   }
   return [...paths].sort();
 }
 
 export const GET: RequestHandler = () => {
-  const origin = ORIGIN;
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const urls = collectPaths()
-    .map(
-      (entryPath) =>
-        `  <url>\n    <loc>${origin}${entryPath}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
-    )
-    .join('\n');
+  const urls = collectPaths().map((entryPath) => `  <url><loc>${ORIGIN}${entryPath}</loc></url>`).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   return new Response(xml, {
     headers: {

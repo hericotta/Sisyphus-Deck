@@ -106,7 +106,7 @@ const upcoming = readJson('upcoming.json');
 const skills = readJson('skills.json');
 const equipment = readJson('equipment.json');
 const items = readJson('items.json');
-const sourceItems = readJson('source-items.json');
+const redirects = readJson('redirects.json');
 const enemies = readJson('enemies.json');
 const buffs = readJson('buffs.json');
 const drops = readJson('drops.json');
@@ -128,7 +128,6 @@ for (const [name, value] of [
   ['skills.json', skills],
   ['equipment.json', equipment],
   ['items.json', items],
-  ['source-items.json', sourceItems],
   ['enemies.json', enemies],
   ['buffs.json', buffs],
   ['drops.json', drops],
@@ -167,8 +166,8 @@ expectCount('characters', characters.length, 22);
 expectCount('tidemarks', tidemarks.length, 20);
 expectCount('skills', skills.length, 278);
 expectCount('equipment', equipment.length, 54);
-expectCount('items', items.length, 382);
-expectCount('source items', sourceItems.length, 296);
+expectCount('items', items.length, 357);
+expectCount('items in the game', items.filter((row) => row.inGame).length, 162);
 expectCount('enemies', enemies.length, 59);
 expectCount('buffs', buffs.length, 8);
 expectCount('drops', drops.length, 168);
@@ -182,7 +181,6 @@ assert(meta.counts.tidemarks === tidemarks.length, 'meta Tidemark count mismatch
 assert(meta.counts.skills === skills.length, 'meta skill count mismatch');
 assert(meta.counts.equipment === equipment.length, 'meta equipment count mismatch');
 assert(meta.counts.items === items.length, 'meta item count mismatch');
-assert(meta.counts.sourceItems === sourceItems.length, 'meta source item count mismatch');
 assert(meta.counts.enemies === enemies.length, 'meta enemy count mismatch');
 assert(meta.counts.buffs === buffs.length, 'meta buff count mismatch');
 assert(meta.counts.drops === drops.length, 'meta drop count mismatch');
@@ -195,9 +193,8 @@ uniqueValues(characters, (row) => row.id, 'character IDs');
 uniqueValues(tidemarks, (row) => row.id, 'Tidemark IDs');
 uniqueValues(skills, (row) => row.id, 'skill IDs');
 uniqueValues(equipment, (row) => row.id, 'equipment IDs');
-uniqueValues(items, (row) => `${row.id}|${row.type}`, 'item composite IDs');
-uniqueValues(sourceItems, (row) => `${row.sourceTable}|${row.sourceId}`, 'source item composite IDs');
-uniqueValues(sourceItems, (row) => row.slug, 'source item slugs');
+uniqueValues(items, (row) => row.slug, 'item slugs');
+uniqueValues(items, (row) => row.key, 'item keys');
 uniqueValues(enemies, (row) => row.id, 'enemy IDs');
 uniqueValues(buffs, (row) => row.id, 'buff IDs');
 uniqueValues(drops, (row) => row.id, 'drop IDs');
@@ -210,10 +207,9 @@ uniqueValues(searchIndex, (row) => row.key, 'search document keys');
 
 requireFields(characters, 'characters', ['id', 'path', 'name', 'provenance']);
 requireFields(tidemarks, 'tidemarks', ['id', 'path', 'name', 'levels', 'breaks', 'talents', 'provenance']);
-requireFields(skills, 'skills', ['id', 'path', 'name', 'provenance']);
+requireFields(skills, 'skills', ['id', 'name', 'provenance']);
 requireFields(equipment, 'equipment', ['id', 'path', 'name', 'provenance']);
-requireFields(items, 'items', ['id', 'slug', 'path', 'name', 'description', 'provenance']);
-requireFields(sourceItems, 'source items', ['sourceTable', 'sourceId', 'slug', 'path', 'names', 'provenance']);
+requireFields(items, 'items', ['id', 'slug', 'path', 'name', 'category', 'sources', 'uses', 'provenance']);
 requireFields(enemies, 'enemies', ['id', 'path', 'name', 'provenance']);
 requireFields(buffs, 'buffs', ['id', 'name', 'provenance']);
 requireFields(drops, 'drops', ['id', 'path', 'provenance']);
@@ -228,7 +224,6 @@ for (const [label, rows] of [
   ['skills', skills],
   ['equipment', equipment],
   ['items', items],
-  ['source items', sourceItems],
   ['enemies', enemies],
   ['buffs', buffs],
   ['drops', drops],
@@ -255,10 +250,8 @@ console.log('Validating internal links...');
 const routeSets = [
   ['/characters/', new Set([...characters, ...upcoming.characters].map((row) => String(row.id)))],
   ['/tidemarks/', new Set([...tidemarks, ...upcoming.tidemarks].map((row) => String(row.id)))],
-  ['/skills/', new Set(skills.map((row) => String(row.id)))],
   ['/equipment/', new Set(equipment.map((row) => String(row.id)))],
   ['/items/', new Set(items.map((row) => String(row.slug)))],
-  ['/source-items/', new Set(sourceItems.map((row) => String(row.slug)))],
   ['/enemies/', new Set(enemies.map((row) => String(row.id)))],
   // Buff rows have no page: /buffs redirects to /abyss.
   ['/drops/', new Set(drops.map((row) => String(row.id)))],
@@ -266,6 +259,14 @@ const routeSets = [
   ['/stages/', new Set(stages.map((row) => String(row.id)))],
   ['/story/', new Set(story.map((row) => String(row.slug)))]
 ];
+
+// Pages without a parameter, read from the routes themselves.
+const ROUTES = path.join(ROOT, 'src', 'routes');
+const listPages = new Set(
+  fs.readdirSync(ROUTES, { recursive: true })
+    .filter((file) => path.basename(file) === '+page.svelte' && !file.includes('['))
+    .map((file) => `/${path.dirname(file).split(path.sep).join('/')}`.replace(/\/\.$/, '/'))
+);
 
 function checkPath(link, context) {
   if (typeof link !== 'string' || !link.startsWith('/')) return;
@@ -275,7 +276,7 @@ function checkPath(link, context) {
     if (!ids.has(id)) error(`${context}: unresolved internal link ${link}`);
     return;
   }
-  if (link === '/' || link === '/search' || link === '/characters' || link === '/tidemarks' || link === '/skills' || link === '/equipment' || link === '/items' || link === '/enemies' || link === '/abyss' || link === '/drops' || link === '/recipes' || link === '/story') return;
+  if (listPages.has(link.split(/[?#]/)[0])) return;
   error(`${context}: path does not match a known route: ${link}`);
 }
 
@@ -299,7 +300,6 @@ for (const [label, rows] of [
   ['skills', skills],
   ['equipment', equipment],
   ['items', items],
-  ['source items', sourceItems],
   ['enemies', enemies],
   ['buffs', buffs],
   ['drops', drops],
@@ -309,6 +309,10 @@ for (const [label, rows] of [
   ['search documents', searchIndex]
 ]) {
   for (const row of rows) walkLinks(row, label);
+}
+for (const [from, to] of Object.entries(redirects)) {
+  if (items.some((row) => row.path === from)) error(`redirects: ${from} is a page`);
+  checkPath(to, `redirects ${from}`);
 }
 
 console.log('Validating localization provenance...');
@@ -327,9 +331,6 @@ for (const [source, count] of Object.entries(sourceCounts)) {
   assert(stats.sourceCounts?.[source] === count, `localization source count mismatch for ${source}: ${stats.sourceCounts?.[source]} vs ${count}`);
 }
 assert((stats.sourceCounts?.crowdin ?? 0) >= 1164, `Expected at least 1164 direct Crowdin keys, found ${stats.sourceCounts?.crowdin}`);
-// Secondary item translations are only used when a key has no direct Crowdin
-// translation; a complete export legitimately makes this 0. The secondary
-// source files themselves are still integrity-checked above (3 files, hashes).
 // Exact-text reuse is additive: it fills gaps the direct Crowdin export leaves.
 // A complete export legitimately makes it 0, so presence is not asserted here;
 // the per-source counts are already checked against the stats above.
@@ -340,8 +341,12 @@ for (const [key, target] of viEntries) {
   }
 }
 assert((localization.corrections?.total ?? 0) > 0, 'Expected documented VI name corrections');
-assert(items.filter((row) => row.name?.vi).length === 382, 'Not all item-DB names have a Vietnamese source');
-assert(items.filter((row) => row.description?.vi).length === 356, 'Unexpected item-DB VI description coverage');
+for (const row of items) {
+  for (const locale of ['vi', 'en']) {
+    if (!row.name?.[locale]) error(`item ${row.id} has no ${locale} name`);
+    if (row.description && !row.description[locale]) error(`item ${row.id} has no ${locale} description`);
+  }
+}
 
 // Story coverage classification (2026-12-19 review of PRs #214-#264, D-2):
 // 1. Dangling source key: the build marked the title/text as a TextMap key the
@@ -385,7 +390,7 @@ if (errors.length) {
 
 console.log('\nValidation passed.');
 console.log(`Source files verified: ${primaryVerified} primary + ${secondaryVerified} secondary`);
-console.log(`Normalized records: ${characters.length} characters, ${tidemarks.length} Tidemarks, ${skills.length} skills, ${equipment.length} equipment, ${items.length} item-DB, ${sourceItems.length} source items`);
+console.log(`Normalized records: ${characters.length} characters, ${tidemarks.length} Tidemarks, ${skills.length} skills, ${equipment.length} equipment, ${items.length} items`);
 console.log(`Content records: ${enemies.length} enemies, ${buffs.length} buffs, ${drops.length} drops, ${recipes.length} recipes, ${stages.length} stages, ${story.length} story`);
-console.log(`Vietnamese keys: ${viEntries.length} (Crowdin ${sourceCounts.crowdin ?? 0}, secondary ${sourceCounts.secondary ?? 0}, reused ${sourceCounts['reuse-crowdin'] ?? 0})`);
+console.log(`Vietnamese keys: ${viEntries.length} (Crowdin ${sourceCounts.crowdin ?? 0}, reused ${sourceCounts['reuse-crowdin'] ?? 0})`);
 console.log(`Warnings: ${warnings.length}`);

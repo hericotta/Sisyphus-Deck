@@ -11,15 +11,13 @@ import { t, type Locale, type TranslationKey } from './i18n';
  *   (Headwear 头饰, Neck 颈饰, Top 上装, Bottom 下装, Legwear 腿饰, Shoes 鞋).
  * - Skill types: `SkillType*` TextMap keys (Attack 伤害技能, Heal 回复技能,
  *   Auxiliary 辅助技能, Defense 防御技能).
- * - Item types: category tokens produced by the data build from source
- *   ItemDB table names; labels are UI-authored category words.
  *
  * - Enemy tiers (Monster.Rating): every resource-dungeon boss is 3 and the
  *   designers' comments call a tier 2 row 精英 (elite). Classes (Career) carry
  *   their name in the data build, from the same table as the heroes' roles.
  *
- * Enemy element ids, stage type/hard/consume ids, numeric source-item types
- * and recipe life-skill types have NO verified id→name source in the repo.
+ * Enemy element ids, stage type/hard/consume ids and recipe life-skill types
+ * have NO verified id→name source in the repo.
  * They resolve to explicit generic fallbacks — never guessed names.
  */
 export const ENEMY_TIERS: Record<number, TranslationKey> = {
@@ -57,23 +55,4 @@ export const SKILL_TYPES: Record<string, TranslationKey> = {
 export function skillTypeLabel(locale: Locale, type: string | null | undefined): string {
   const key = type ? SKILL_TYPES[type] : undefined;
   return key ? t(locale, key) : t(locale, 'skillType.unknown');
-}
-
-export const ITEM_TYPES: Record<string, TranslationKey> = {
-  Material: 'itemType.material',
-  EquipName: 'itemType.equipName',
-  Blueprintname: 'itemType.blueprint',
-  Expitem: 'itemType.expItem',
-  SubCardName: 'itemType.subCard',
-  Resource: 'itemType.resource',
-  Useable: 'itemType.usable',
-  Medic: 'itemType.medic',
-  Food: 'itemType.food',
-  Box: 'itemType.box',
-  Exp: 'itemType.exp'
-};
-
-export function itemTypeLabel(locale: Locale, type: string | null | undefined): string {
-  const key = type ? ITEM_TYPES[type] : undefined;
-  return key ? t(locale, key) : t(locale, 'itemType.unknown');
 }

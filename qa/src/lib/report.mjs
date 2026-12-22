@@ -14,7 +14,7 @@ const STATUS_LABELS = {
 const MODULES = [
   { key: 'characters', label: 'Characters', countKey: 'characters', matchers: [/^CHAR-/, /^DET-001$/, /^DET-009$/] },
   { key: 'equipment', label: 'Equipment', countKey: 'equipment', matchers: [/^EQUIP-/, /^DET-002$/] },
-  { key: 'items', label: 'Items and source items', countKey: 'items', matchers: [/^ITEM-/, /^DET-003$/, /^DET-008$/] },
+  { key: 'items', label: 'Items', countKey: 'items', matchers: [/^ITEM-/, /^DET-003$/, /^DET-008$/] },
   { key: 'enemies', label: 'Enemies', countKey: 'enemies', matchers: [/^ENEMY-/, /^DET-004$/] },
   { key: 'story', label: 'Story', countKey: 'story', matchers: [/^STORY-/, /^DET-005$/] },
   { key: 'tidemarks', label: 'Tidemarks', countKey: 'tidemarks', matchers: [/^TIDE-/, /^DET-006$/] },
