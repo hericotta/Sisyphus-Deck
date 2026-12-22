@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
-  import { displayName, formatNumber } from '#lib/format';
+  import { display, displayName, formatDay, formatNumber } from '#lib/format';
   import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
@@ -72,7 +72,7 @@
         <SiteMark size={36} />
       </span>
       <div class="min-w-0">
-        <p class="kicker">{t(locale, 'home.kicker')}</p>
+        <p class="kicker truncate">{data.player?.name ? tf(locale, 'home.welcome', { name: data.player.name }) : t(locale, 'home.kicker')}</p>
         <p class="mt-0.5 truncate text-xs font-medium text-foam-500">
           {t(locale, 'site.title')} / {t(locale, 'site.subtitle')}
         </p>
@@ -118,6 +118,26 @@
 
 <div class="mt-5">
   <div class="min-w-0 space-y-5">
+    <section aria-labelledby="home-news">
+      <h2 id="home-news" class="sr-only">{t(locale, 'news.latest')}</h2>
+      <ul class="grid gap-2.5 sm:grid-cols-2">
+        {#each data.updates as update (update.kind)}
+          <li>
+            <a href={`/${update.kind}#${update.id}`} class="panel-flat group flex h-full items-center gap-3 px-3.5 py-3 transition-colors hover:border-crimson-400">
+              <span class="min-w-0 flex-1">
+                <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <span class="tape-label">{t(locale, update.kind === 'devlog' ? 'nav.devlog' : 'nav.announcements')}</span>
+                  <time datetime={update.date} class="text-2xs text-foam-400">{formatDay(update.date, locale)}</time>
+                </span>
+                <span class="mt-1.5 block text-sm font-medium leading-5 text-foam-100 transition-colors group-hover:text-crimson-300">{display(update.title, locale).text}</span>
+              </span>
+              <Icon name="arrow-right" size={13} className="shrink-0 text-foam-500" />
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </section>
+
     <section aria-labelledby="home-menu">
       <div class="mb-3 flex items-center justify-between gap-2">
         <h2 id="home-menu" class="section-title">{t(locale, 'home.menu')}</h2>

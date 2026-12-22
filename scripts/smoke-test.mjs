@@ -133,7 +133,10 @@ try {
     '/stages/1001',
     '/stages/200301',
     '/enemies/6011',
-    '/search?q=Zero'
+    '/search?q=Zero',
+    '/announcements',
+    '/devlog',
+    '/profile'
   ];
 
   for (const route of routes) {
@@ -222,6 +225,29 @@ try {
   if (!dungeonRow(200101) || dungeonRow(200101) === dungeonRow(200102)) throw new Error(`/resource-totals repeats a dungeon row: ${dungeonRow(200101)}`);
   if (!/Setting Off!|Lên Đường!|出发了/.test(totalsHtml)) throw new Error('/resource-totals lacks the title of an achievement');
   checks.push('/resource-totals names its rows');
+
+  // The profile is a cookie: the texts name the visitor, and nobody else's page changes.
+  const withCookie = async (route, cookie) => (await fetch(`${origin}${route}`, { headers: { cookie }, signal: AbortSignal.timeout(5000) })).text();
+  const spoken = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>')); // what is on the page, not its data
+  const [stranger, named] = await Promise.all(['locale=en', `locale=en; player=${encodeURIComponent('1.<b>Mo')}`].map((cookie) => withCookie('/story/hobby-300101', cookie)));
+  assert.match(spoken(stranger), /Navigator/, 'the conversation does not name the player');
+  assert.doesNotMatch(spoken(named), /Navigator|<b>Mo/, 'a name in the profile does not reach the conversation, or is not escaped');
+  assert.match(spoken(named), /&lt;b>Mo/);
+  const saved = await fetch(`${origin}/profile?/save`, {
+    method: 'POST',
+    headers: { origin, 'content-type': 'application/x-www-form-urlencoded', accept: 'text/html' },
+    body: new URLSearchParams({ name: '  Mo  ', avatar: '' }),
+    signal: AbortSignal.timeout(5000)
+  });
+  assert.match(saved.headers.get('set-cookie') ?? '', /^player=\.Mo; .*HttpOnly.*SameSite=Lax/i, 'the profile form keeps no cookie');
+  const refused = await fetch(`${origin}/profile?/save`, {
+    method: 'POST',
+    headers: { origin, 'content-type': 'application/x-www-form-urlencoded', accept: 'text/html' },
+    body: new URLSearchParams({ name: ' ', avatar: '999999' }),
+    signal: AbortSignal.timeout(5000)
+  });
+  assert.equal(refused.status, 400, 'an empty profile is saved');
+  checks.push('/profile keeps a name in a cookie, and the stories use it');
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');

@@ -3,5 +3,6 @@ import { getMeta } from '#lib/server/data';
 import { languageOptions } from '#lib/languages';
 
 export const load: LayoutServerLoad = ({ locals }) => {
-  return { locale: locals.locale, dataUpdatedAt: getMeta().generatedAt, languages: languageOptions };
+  const player = locals.player && { name: locals.player.name, avatarSrc: locals.player.avatarSrc };
+  return { locale: locals.locale, player, dataUpdatedAt: getMeta().generatedAt, languages: languageOptions };
 };

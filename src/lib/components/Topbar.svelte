@@ -6,15 +6,18 @@
   import Icon from './Icon.svelte';
   import SettingsMenu from './SettingsMenu.svelte';
   import SearchPalette from './SearchPalette.svelte';
+  import Portrait from './Portrait.svelte';
 
   let {
     locale,
     languages = [],
+    player = null,
     mobileOpen = false,
     onmenu = () => {}
   }: {
     locale: Locale;
     languages?: LanguageOption[];
+    player?: { name: string; avatarSrc: string | null } | null;
     mobileOpen?: boolean;
     onmenu?: () => void;
   } = $props();
@@ -114,6 +117,16 @@
 
     <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
       <SettingsMenu {locale} {languages} />
+      <!-- the visitor's own avatar once they have a profile -->
+      <a
+        href="/profile"
+        class="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full border border-hull-600 bg-hull-900 text-foam-300 transition-colors duration-[var(--duration-fast)] hover:border-crimson-400 hover:text-foam-100"
+        title={player?.name || t(locale, player ? 'nav.profile' : 'profile.create')}
+        aria-current={page.url.pathname === '/profile' ? 'page' : undefined}
+      >
+        <span class="sr-only">{t(locale, player ? 'nav.profile' : 'profile.create')}{player?.name ? `: ${player.name}` : ''}</span>
+        {#if player?.avatarSrc}<Portrait src={player.avatarSrc} size={34} round />{:else}<Icon name="user" size={17} />{/if}
+      </a>
     </div>
   </div>
 

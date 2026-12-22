@@ -2,6 +2,8 @@ import '#lib/server/messages';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { redirect } from '@sveltejs/kit';
 import { defaultLocale, htmlLangForLocale, isAvailableLocale } from '#lib/languages';
+import { PLAYER_COOKIE } from '#lib/player';
+import { keepPlayer, readPlayer } from '#lib/server/player';
 
 export const handle: Handle = async ({ event, resolve }) => {
   // /tide-scars was renamed to /tidemarks; keep old links (and their query) working.
@@ -12,6 +14,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   const cookie = event.cookies.get('locale');
   event.locals.locale = isAvailableLocale(cookie) ? cookie : defaultLocale();
+
+  const player = readPlayer(event.cookies.get(PLAYER_COOKIE));
+  event.locals.player = player;
+  // Browsers drop a cookie after 400 days: each visit starts the count again.
+  if (player && event.request.headers.get('sec-fetch-dest') === 'document') keepPlayer(event.cookies, event.url, player);
 
   const vietnamese = event.locals.locale === 'vi';
   const response = await resolve(event, {

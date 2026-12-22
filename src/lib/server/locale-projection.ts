@@ -12,6 +12,7 @@
  * data is projected once, not on every request.
  */
 import type { ServerLoadEvent } from '@sveltejs/kit';
+import { personalize } from './player';
 
 const LOCALIZED_FIELDS = new Set(['key', 'zh', 'vi', 'en', 'translations', 'viSource', 'enSource', 'translationSources']);
 const SERVER_ONLY_FIELDS = new Set(['raw', 'provenance', 'comment', 'Comment']);
@@ -63,7 +64,14 @@ export function forLocale<T>(value: T, locale: string): T {
   return out as T;
 }
 
-/** Wrap a server load so its result is projected to the request's locale. */
-export function localizedLoad<E extends ServerLoadEvent<any, any, any>, R>(fn: (event: E) => R | Promise<R>) {
-  return async (event: E): Promise<R> => forLocale(await fn(event), String((event.locals as any).locale ?? 'en'));
+/**
+ * Wrap a server load so its result is projected to the request's locale, with the visitor's own
+ * name where the texts name the player (`names: false` keeps the game's word).
+ */
+export function localizedLoad<E extends ServerLoadEvent<any, any, any>, R>(fn: (event: E) => R | Promise<R>, { names = true } = {}) {
+  return async (event: E): Promise<R> => {
+    const { locale = 'en', player } = event.locals as Partial<App.Locals>;
+    const result = forLocale(await fn(event), locale);
+    return names && player ? personalize(result, locale, player) : result;
+  };
 }

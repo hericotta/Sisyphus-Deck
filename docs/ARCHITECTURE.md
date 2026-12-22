@@ -30,11 +30,12 @@ src/
     components/ (~54 Svelte components: Shell, Sidebar, Topbar, SearchPalette, SplashArt,
                  Portrait, RoleIcon, BgmPlayer, SettingsMenu, Detail*, Entity*, Filter*, Pagination…)
     messages/{vi,en,zh}.ts        UI catalogues (~1,050 keys each, identical key sets)
-    server/{data,locale-projection,abyss,story,messages}.ts
+    server/{data,locale-projection,abyss,story,messages,player,updates}.ts
     *.ts                         format, i18n, languages, language-availability, assets,
                                  search-text, pagination, domain, entity/enum/equipment-display,
                                  attribute-registry, ascension, gacha-calc, gacha-sim, planner, abyss,
-                                 theme, bgm.svelte.ts, reading.svelte.ts (story read marks), birthdays
+                                 theme, bgm.svelte.ts, reading.svelte.ts (story read marks), birthdays,
+                                 player (profile cookie), player-name, avatars, transfer-code
   routes/**                     44 pages (see §4)
 scripts/
   build-data.mjs                 the data build: runs the steps below in order, writes the files
@@ -105,6 +106,17 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 - `src/lib/server/locale-projection.ts`: `forLocale(value, locale)` projects localized
   `{key, zh, translations:{…}, vi, en}` shapes to the active locale (memoized WeakMap) and
   `localizedLoad(fn)` feeds page loads with `locals.locale`.
+- `src/lib/player.ts`, `src/lib/server/player.ts`: the visitor's profile, a name and one of the
+  game's avatars. It is the cookie `player` (`"14.Minh"`, HttpOnly, Lax, 400 days from the last
+  visit); nothing is stored on the server. `localizedLoad` puts the name into the page data where
+  a text means the player (`src/lib/player-name.ts` has the rules; where the word is the office,
+  as in "become the Navigator", it stays) and the avatar on records with `player: true`.
+  Without a profile the data goes out unchanged. A page whose texts must keep the game's word
+  passes `{ names: false }` (search, news).
+- `src/lib/transfer-code.ts`: the profile, the read marks and the upgrade plan as a text for
+  another browser. Made and read in the browser only.
+- `src/lib/server/updates.ts`: the announcements and the devlog. To add one, put an entry at the
+  top of its list, in all three languages; the home page shows the first of each list.
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
   index, systems, characters, tidemarks, upcoming, equipment, items, redirects, enemies,
   buffs, recipes, stages, story, search index, localization, raw tables (unused
@@ -123,7 +135,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Area | Routes |
 | --- | --- |
 | Home | `/` |
-| Characters | `/characters`, `/characters/[id]`, API `GET /characters/[id]/story` (localized story chapters, `private, max-age=300`) |
+| Characters | `/characters`, `/characters/[id]`, API `GET /characters/[id]/story` (localized story chapters, `private, no-cache`) |
 | Tidemarks | `/tidemarks`, `/tidemarks/[id]` |
 | Equipment | `/equipment`, `/equipment/[id]` |
 | Items | `/items` (the 162 items of the game by group; `?tab=names` lists 195 names it does not use yet), `/items/[slug]` (sources, uses, choices of a box) |
@@ -135,6 +147,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |
 | Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
 | Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/source-items*` and `/items/itemdb-*` → the item's page, `/drops/[id]` → the stage or enemy that uses the pack (`redirects.json`); `/tide-scars*` → `/tidemarks*` (hooks) |
+| Profile and news | `/profile` (form actions `save` and `remove`), `/announcements`, `/devlog` |
 | Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |
 
 Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`,
@@ -205,8 +218,10 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
 
 ## 9. Security posture
 
-- Public read-only app: no auth, no sessions, no mutation endpoints. The only cookie is the
-  non-HttpOnly `locale`.
+- Public read-only app: no auth, no sessions, nothing stored on the server. There are two
+  cookies: `locale` (non-HttpOnly) and `player` (HttpOnly), the visitor's own profile. The only
+  form actions are the two of `/profile`, which set or delete that cookie; SvelteKit refuses them
+  from other origins. The name is cleaned on every read and written into pages as text only.
 - Security headers from `hooks.server.ts`, the CSP of pages from `vite.config.ts` (see §3). No
   rate limiting. HSTS header is sent regardless of scheme.
 - `/api/locale/[locale]` sanitizes the redirect target (must start with `/`, rejects `//`,

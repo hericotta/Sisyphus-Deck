@@ -19,12 +19,21 @@ const canonicalNumbers = (text) => text
   .replace(/\bNăng Lượng Zero\b/gi, '0');
 const numbers = (text) => [...canonicalNumbers(text).matchAll(/\d+(?:\.\d+)?/g)].map((match) => match[0]).sort();
 
-function problemsFor(zh, target, where) {
+// The narration speaks to the reader: where the Chinese has {Player} it says "bạn" / "you"
+// (owner, 2026-12-22). A line that somebody says keeps {Player}, and so does every other text.
+const script = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
+const lines = [...Object.values(script.chapters), ...Object.values(script.extraChapters)].flatMap((chapter) => chapter.lines);
+const spoken = new Set(lines.filter((line) => line.label).map((line) => line.text));
+const narrated = new Set(lines.filter((line) => !line.label && !spoken.has(line.text)).map((line) => line.text));
+const READER = { vi: /(?<!\p{L})bạn(?!\p{L})/iu, en: /\byou(?:r|rs|rself)?\b/i };
+
+function problemsFor(zh, target, where, lang) {
   const problems = [];
   if (!target.trim()) problems.push(`${where}: empty target`);
   if (HAN.test(target)) problems.push(`${where}: Han characters in the target`);
   if (target === zh && HAN.test(zh)) problems.push(`${where}: target equals the Chinese source`);
-  const missing = placeholders(zh).filter((token) => !placeholders(target).includes(token));
+  const toReader = narrated.has(zh) && READER[lang].test(target);
+  const missing = placeholders(zh).filter((token) => !placeholders(target).includes(token) && !(toReader && token === '{Player}'));
   const extra = placeholders(target).filter((token) => !placeholders(zh).includes(token));
   if (missing.length || extra.length) problems.push(`${where}: placeholders differ (missing ${missing}, extra ${extra})`);
   const sourceNumbers = numbers(zh);
@@ -40,8 +49,19 @@ test('every story literal translation keeps placeholders, numbers and script', (
   for (const [zh, translation] of Object.entries(entries)) {
     for (const lang of ['vi', 'en']) {
       const target = translation[lang];
-      if (target) problems.push(...problemsFor(zh, target, `${lang} "${zh.slice(0, 40)}"`));
+      if (target) problems.push(...problemsFor(zh, target, `${lang} "${zh.slice(0, 40)}"`, lang));
     }
   }
   assert.deepEqual(problems, []);
+});
+
+test('the narration speaks of the player as the reader, in both languages', () => {
+  const narration = Object.entries(entries).filter(([zh]) => narrated.has(zh) && zh.includes('{Player}'));
+  assert.ok(narration.length >= 10, `${narration.length} narrated lines with the player`);
+  for (const [zh, translation] of narration) {
+    for (const lang of ['vi', 'en']) {
+      assert.doesNotMatch(translation[lang], /\{Player\}/i, `${lang}: ${zh.slice(0, 40)}`);
+      assert.match(translation[lang], READER[lang], `${lang}: ${zh.slice(0, 40)}`);
+    }
+  }
 });

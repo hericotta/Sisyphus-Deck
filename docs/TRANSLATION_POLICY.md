@@ -27,6 +27,13 @@ Text that is not in the text map has its own files:
 `data/secondary/game_items_vi.json` and `game_items.json` are kept and hash-checked, but no
 longer read by the build: the text maps cover every item name.
 
+## Who the texts speak to
+
+Narration, chapter summaries and descriptions speak to the player: "bạn" in Vietnamese, "you" in
+English, also where the Chinese names the Navigator or has `{Player}` (owner, 2026-12-22). Lines
+that a character says stay as they are and keep `{Player}`; `tests/story-literal.test.mjs` checks
+both for the scripts. The Chinese texts are the game's own and are not changed.
+
 ## Provenance
 
 A localized value carries its key, the text per language and where each came from:

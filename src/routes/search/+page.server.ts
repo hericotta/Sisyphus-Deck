@@ -23,4 +23,4 @@ export const load: PageServerLoad = localizedLoad(({ url }) => {
       .sort((a, b) => a.value.localeCompare(b.value)),
     truncated: results.length >= 300
   };
-});
+}, { names: false }); // the results show the words that were searched for

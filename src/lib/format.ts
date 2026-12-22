@@ -151,6 +151,11 @@ export function formatBirthday(raw: string | number | null | undefined, locale: 
   }).format(date);
 }
 
+/** A calendar day ("2026-12-23") written out in the language of the page, the same day everywhere. */
+export function formatDay(day: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(localeTag(locale), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
+}
+
 /**
  * Format an ISO timestamp (e.g. meta.generatedAt) for display in the active
  * locale. Returns null for missing/invalid values so callers can hide the
