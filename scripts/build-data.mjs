@@ -3472,7 +3472,6 @@ function main() {
     modules: [
       { key: 'characters', label: 'Characters', count: characters.length, href: '/characters' },
       { key: 'tidemarks', label: 'Tidemarks', count: tidemarks.length, href: '/tidemarks' },
-      { key: 'skills', label: 'Skills', count: skills.length, href: '/skills' },
       { key: 'equipment', label: 'Weapons / Equipment', count: equipment.length, href: '/equipment' },
       { key: 'items', label: 'Items / Materials', count: items.length + sourceItems.length, href: '/items' },
       { key: 'enemies', label: 'Enemies', count: enemies.length, href: '/enemies' },
