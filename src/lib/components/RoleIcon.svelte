@@ -4,8 +4,8 @@
 
   let { role, size = 16, className = '' }: { role: string; size?: number; className?: string } = $props();
 
-  // The game numbers its classes: 1 guard, 2 damage, 3 support (4 is the healing kind of support).
-  const EMBLEM: Record<string, number> = { defense: 1, attack: 2, support: 3 };
+  // The owner chose the winged mask (4) for Support, not the game's number 3.
+  const EMBLEM: Record<string, number> = { defense: 1, attack: 2, support: 4 };
 </script>
 
 {#if EMBLEM[role]}

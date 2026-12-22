@@ -179,6 +179,6 @@ test('every page banner scene exists on R2', () => {
 
 test('the class emblems and stickers used by components exist on R2', () => {
   const keys = new Set(readAssetJson('r2-objects.json').objects.map((object) => object.key));
-  const wanted = [...[1, 2, 3].map((n) => `icons/role_class_icon_${n}.webp`), ...[5, 7].map((n) => `activity/emote_${n}.webp`)];
+  const wanted = [...[1, 2, 4].map((n) => `icons/role_class_icon_${n}.webp`), ...[5, 7].map((n) => `activity/emote_${n}.webp`)];
   assert.deepEqual(wanted.filter((key) => !keys.has(key)), []);
 });
