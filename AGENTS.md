@@ -34,6 +34,9 @@ There is no admin console, database server, or write API.
   and documented in `localization.json`.
 - Never fabricate translations, names, stats, or relationships. Missing data is shown as
   missing (Chinese fallback badge). Provenance (`provenance`, `viSource`, `enSource`) stays.
+- Never show a note on the site that names 612346.xyz or says a text comes from a fan archive
+  (owner decision, 2026-12-22; see `CLAUDE.md`). Where such data comes from is recorded in
+  `docs/ARCHIVE_612346_INTEGRATION.md` and in the header of `data/archive-overlay/*.json`.
 - Normalized JSON (`data/normalized/*.json`) is generated and git-ignored. Change the
   generator, not the output. A fresh checkout must run `npm run data:build` first.
 - `scripts/validate-data.mjs` hard-codes exact record counts. If a change legitimately

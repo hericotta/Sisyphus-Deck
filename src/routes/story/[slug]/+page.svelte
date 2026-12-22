@@ -136,9 +136,6 @@
   {#if entry.blocks.length}
     <section>
       <h2 class="section-title mb-4">{t(locale, 'story.lines')}</h2>
-      {#if script?.unopened}
-        <p class="mx-auto mb-4 flex w-full max-w-[46rem] items-start gap-2 text-sm text-foam-400"><Icon name="info" size={16} className="mt-0.5 shrink-0" />{t(locale, group.arc ? 'story.arcNote' : 'story.unopenedNote')}</p>
-      {/if}
       <ScriptView blocks={entry.blocks} cast={entry.cast} {locale} />
     </section>
   {/if}

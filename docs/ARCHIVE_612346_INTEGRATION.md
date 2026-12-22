@@ -26,6 +26,9 @@ The footer states "素材版权归 Yomio 所有。仅供学习与保存。" The 
 confirmed permission to use the in-game assets (the site already credits the rights
 holder). This project keeps the source URL of every imported file for attribution.
 
+The source is recorded here and in the overlay files only. The site shows no note that names
+the archive (owner decision, 2026-12-22; see [CLAUDE.md](../CLAUDE.md)).
+
 ## 2. What was crawled (PASS)
 
 `scripts/archive/crawl-612346.mjs` (read-only, polite 120 ms delay, HTML cached):
@@ -120,7 +123,7 @@ npm scripts: `archive:crawl`, `archive:import`.
   figure who is lit (3,012).
 - `extraChapters` in the same file holds seven character stories (AXE 1-3, Mikololo 1-2,
   Oday 1-2) that `AvgConfig` does not list. They are named one by one in the script, get the
-  id `heroId * 100 + level`, and their pages say that nothing in the beta data opens them.
+  id `heroId * 100 + level` and are marked `script.unopened` in the data. Their pages show no note.
 - It also holds the 27 scripts `01001001bb` … `01002009ps` (797 lines): another version of
   the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.mjs` gives them
   ids, places (`1-1` … `2-9`) and titles; the titles are this site's own. The builder takes
