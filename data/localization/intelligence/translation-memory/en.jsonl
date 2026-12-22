@@ -559,8 +559,8 @@
 {"sourceKey":"CookLevelUpgrade_Title","source":"烹饪升级","target":"Cooking Upgrade","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CookLocked","source":"请先建造料理台","target":"Build a Cooking Station first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CookbenchCount","source":"料理台摆放数量","target":"Cooking Stations placed","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Cookbench_NoHaveHero","source":"料理台：烹饪队列未指派伙伴","target":"Sheet：Cooking Queue is not assigned to partner","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Cookbench_NoHaveItem","source":"料理台：缺少可用食物","target":"Sheet：is missing available food","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Cookbench_NoHaveHero","source":"料理台：烹饪队列未指派伙伴","target":"Cooking Station: no partner assigned to the cooking queue","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Cookbench_NoHaveItem","source":"料理台：缺少可用食物","target":"Cooking Station: no food available","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CopyUID","source":"UID已复制至剪切板","target":"UID copied to clipboard","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Cost","source":"成本","target":"Cost","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Craft.390002","source":"积木计划·复活凭证","target":"Building Blocks Plan · Revival Voucher","origin":"repository-textmap-en","state":"translated"}
@@ -671,7 +671,7 @@
 {"sourceKey":"CraftLocked","source":"请先建造制造台","target":"Build a Crafting Bench first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CraftbenchLevel2","source":"制造台等级达到2级解锁","target":"Unlocks at Crafting Bench Lv. 2","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CraftbenchStoreCount","source":"制造台摆放数量","target":"Crafting Benches placed","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Craftbench_NoHaveHero","source":"制造台：制造队列未指派伙伴","target":"CraftTable：Craft queue not assigned partner","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Craftbench_NoHaveHero","source":"制造台：制造队列未指派伙伴","target":"Crafting Bench: no partner assigned to the crafting queue","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CrewLine.10101","source":"早间通报：今天海况良好，风力三级，适合航行。","target":"Morning report: Calm seas today, wind force 3. Good sailing weather.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CrewLine.10102","source":"另外，是谁又在甲板上撒面包屑？海鸟把天线当成餐桌了。","target":"Also, who's been scattering breadcrumbs on deck again? The seabirds think the antenna's a dinner table.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"CrewLine.10103","source":"是我是我！它们早上也会饿嘛！","target":"Me, me! They get hungry in the morning too!","origin":"repository-textmap-en","state":"translated"}
@@ -1339,7 +1339,7 @@
 {"sourceKey":"FarmLevel5","source":"玩家种植等级达到5级解锁","target":"Unlocks at Farming Lv. 5","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"FarmLocked","source":"请先建造农场","target":"Build a Farm first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"FarmlandCount","source":"农场摆放数量","target":"Farms placed","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Farmland_NoHaveHero","source":"农场：种植队列未指派伙伴","target":"Farm：plantation queue not assigned partner","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Farmland_NoHaveHero","source":"农场：种植队列未指派伙伴","target":"Farm: no partner assigned to the planting queue","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"FarmplantNotRipen","source":"未成熟","target":"Not Ripe","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"FarmplantRipen","source":"已成熟","target":"Ripe","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"FastHarvest","source":"批量收割","target":"Bulk Harvest","origin":"repository-textmap-en","state":"translated"}
@@ -2403,8 +2403,8 @@
 {"sourceKey":"HomelandProduct","source":"家园生产","target":"Homeland Production","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"HospitalCount","source":"医疗站摆放数量","target":"Medical Stations placed","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"HospitalLocked","source":"请先建造医疗站","target":"Build a Medical Station first","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Hospital_NoHaveHero","source":"医疗站：制造队列未指派伙伴","target":"Health station：Craft queue not assigned partner","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Hospital_NoHaveItem","source":"医疗站：缺少可用医疗用品","target":"Medical station：is missing available medical supplies","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Hospital_NoHaveHero","source":"医疗站：制造队列未指派伙伴","target":"Medical Station: no partner assigned to the crafting queue","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Hospital_NoHaveItem","source":"医疗站：缺少可用医疗用品","target":"Medical Station: no medical supplies available","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"HttpError500","source":"服务器错误","target":"Server Error","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"HungerRecover","source":"饥饿恢复","target":"Hunger Recovery","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"InBattle","source":"战斗中","target":"In Battle","origin":"repository-textmap-en","state":"translated"}
@@ -4668,15 +4668,15 @@
 {"sourceKey":"TouchLine.Pending_Mikololo_42","source":"忍住，这么重要的一天，可不能掉眼泪……","target":"Hold it in. I can't cry on such an important day…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Two","source":"·二","target":"·II","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Act.DetailTitle","source":"深渊秘境说明","target":"Abyssal Secret Realm Info","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Abyss.Act.Env","source":"当前环境：{0}","target":"Current environment：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Abyss.Act.Env","source":"当前环境：{0}","target":"Current environment: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Act.Go","source":"前往","target":"Go","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Act.Name","source":"深渊秘境","target":"Abyssal Secret Realm","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Act.New","source":"新","target":"New","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Act.None","source":"暂无开放的限时深渊","target":"No limited-time Abyss is open right now","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Abyss.Act.Progress","source":"进度：{0}/{1}","target":"Progress：{0}/{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Abyss.Act.Progress","source":"进度：{0}/{1}","target":"Progress: {0}/{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Act.Reward","source":"奖励","target":"Rewards","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Buff.Empty","source":"本副本暂无可用支援","target":"No support available for this stage","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Abyss.Buff.Equipped","source":"可选择支援计数：{0}/{1}","target":"Choose support count：{0}/{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Abyss.Buff.Equipped","source":"可选择支援计数：{0}/{1}","target":"Selectable support effects: {0}/{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Buff.Full","source":"选择已满","target":"Selection full","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Buff.FullTip","source":"可选择的支援已满，请先取消一个","target":"Support slots are full. Deselect one first.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Buff.Title","source":"支援效果","target":"Support Effects","origin":"repository-textmap-en","state":"translated"}
@@ -4698,7 +4698,7 @@
 {"sourceKey":"UI.Abyss.Prep.NoEnemy","source":"暂无敌人信息","target":"No enemy info yet","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Prep.NoHero","source":"至少需上场1位伙伴","target":"At least 1 Partner must be deployed","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Prep.Quick","source":"快速编队","target":"Quick Formation","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Abyss.Prep.Recommend","source":"推荐等级：{0}","target":"Recommended Level：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Abyss.Prep.Recommend","source":"推荐等级：{0}","target":"Recommended Level: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Prep.Team","source":"队伍配置","target":"Team Setup","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Prep.Title","source":"战前准备","target":"Pre-Battle Preparation","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Abyss.Prep.TitleEn","source":"PREPARATION","target":"PREPTION","origin":"repository-textmap-en","state":"translated"}
@@ -4915,8 +4915,8 @@
 {"sourceKey":"UI.AvgReplay","source":"剧情","target":"Story","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Battle.Buff.NoDesc","source":"暂无描述","target":"No description","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Battle.Buff.Unnamed","source":"未命名效果","target":"Unnamed effect","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Battle.Commander.Charge","source":"当前充能进度：{0}","target":"Current Charging Progress：{0}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Battle.Commander.Count","source":"当前可释放次数：{0}","target":"Currently releasable for：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Battle.Commander.Charge","source":"当前充能进度：{0}","target":"Current charge: {0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Battle.Commander.Count","source":"当前可释放次数：{0}","target":"Uses available: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Battle.End.Defeat","source":"作战失败","target":"Mission Failed","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Battle.End.Victory","source":"作战胜利","target":"Mission Victory","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Battle.SettleRejected","source":"结算失败，本次未记录","target":"Settlement failed. This run was not recorded.","origin":"repository-textmap-en","state":"translated"}
@@ -4973,14 +4973,14 @@
 {"sourceKey":"UI.BreakMaterial","source":"突破材料","target":"Breakthrough Material","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.BreakResult","source":"等级上限提升至{0}","target":"Level cap raised to {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.Close","source":"关闭","target":"Close","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.CS.ContactBeforeLogin","source":"登录遇到问题或有其他疑问，请发邮件联系客服：","target":"Sign in with a problem or any other questions, please contact support：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.CS.ContactBeforeLogin","source":"登录遇到问题或有其他疑问，请发邮件联系客服：","target":"If you have trouble logging in or any other questions, please email support:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.ContactHint","source":"发邮件时附上设备信息，方便我们更快处理。","target":"Include your device info when emailing us so we can help faster.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.CS.ContactNoPage","source":"游戏内客服暂时无法使用，请发邮件联系客服：","target":"In-game support is temporarily unavailable, please contact support：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.CS.ContactNoPage","source":"游戏内客服暂时无法使用，请发邮件联系客服：","target":"In-game support is temporarily unavailable. Please email support:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.Copied","source":"已复制，可以粘贴到邮件里","target":"Copied. You can paste it into your email.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.CopyInfo","source":"复制信息","target":"Copy Info","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.CS.EmailLabel","source":"客服邮箱：","target":"Support email：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.CS.EmailLabel","source":"客服邮箱：","target":"Support email:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.Entry","source":"客服中心","target":"Support Center","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.CS.FailedHint","source":"可以稍后重试，或发邮件联系客服：","target":"Can try again later, or contact support at：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.CS.FailedHint","source":"可以稍后重试，或发邮件联系客服：","target":"You can try again later, or email support:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.NotLoggedIn","source":"请先登录游戏","target":"Please log in to the game first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.PageFailed","source":"客服页打不开","target":"Couldn't open the support page","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.CS.Retry","source":"重试","target":"Retry","origin":"repository-textmap-en","state":"translated"}
@@ -5048,7 +5048,7 @@
 {"sourceKey":"UI.Dorm.Cat5","source":"墙饰","target":"Wall Decor","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.CheckServer","source":"请确认已连接家园分支的服务器后重试。","target":"Make sure you're connected to a Homeland-branch server, then try again.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Clear","source":"清空","target":"Clear","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Dorm.ConfigError","source":"读取宿舍配置失败：{0}","target":"Failed to read dormitory configuration：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Dorm.ConfigError","source":"读取宿舍配置失败：{0}","target":"Couldn't read the dorm config: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.ConfigMissing","source":"宿舍/家具配置表未下发（当前后端可能不是家园分支的服务器）","target":"Dorm/furniture config tables were not delivered (the current backend may not be a Homeland-branch server)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Confirm","source":"确认","target":"Confirm","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Discard","source":"放弃","target":"Discard","origin":"repository-textmap-en","state":"translated"}
@@ -5127,8 +5127,8 @@
 {"sourceKey":"UI.Dorm.HideUi","source":"隐藏","target":"Hide","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Home","source":"主页","target":"Home","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.LayoutInvalid","source":"当前位置无法放置家具，请调整家具位置","target":"Furniture cannot be placed at the current location. Please adjust the furniture location","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Dorm.LoadError","source":"宿舍加载出错：{0}","target":"Error loading dormitory with：{0}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Dorm.LoadFailed","source":"读取宿舍失败：{0}","target":"Failed to read room：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Dorm.LoadError","source":"宿舍加载出错：{0}","target":"Error loading the dorm: {0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Dorm.LoadFailed","source":"读取宿舍失败：{0}","target":"Couldn't read the dorm: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Loading","source":"正在读取宿舍数据…","target":"Reading dormitory data…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.LoadingRoom","source":"正在布置房间…","target":"Setting up room…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Locked","source":"尚未解锁","target":"Not unlocked yet","origin":"repository-textmap-en","state":"translated"}
@@ -5144,7 +5144,7 @@
 {"sourceKey":"UI.Dorm.Net.Cancelled","source":"已取消","target":"Cancelled","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Net.Conflict","source":"宿舍数据已在别处更新，已重新读取，请重新操作","target":"Dorm data was updated elsewhere and has been reloaded. Please try again.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Net.Disconnected","source":"网络已断开，请重连后重试","target":"Network disconnected, please reconnect and try again","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Dorm.Net.Failed","source":"请求失败：{0}","target":"Request failed：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Dorm.Net.Failed","source":"请求失败：{0}","target":"Request failed: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Net.FailedReason","source":"请求失败（{0}）","target":"Request failed ({0})","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Net.Locked","source":"宿舍尚未解锁","target":"Dorm not unlocked yet","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Net.MembersInvalid","source":"入住成员不合法（未拥有或超过人数上限）","target":"Invalid residents (not owned or over the limit)","origin":"repository-textmap-en","state":"translated"}
@@ -5229,7 +5229,7 @@
 {"sourceKey":"UI.Dorm.PreviewPlaced","source":"已摆好 {0} 件预览家具（风格预览，不会保存）","target":"Placed {0} preview furniture items (style preview only, not saved)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.PreviewPlacedSome","source":"已摆好 {0} 件预览家具，{1} 件放不下（先收起别的家具）","target":"Placed {0} preview items; {1} didn't fit (put away other furniture first)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.PreviewTheme","source":"{0}（预览）","target":"{0} (Preview)","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Dorm.PreviewThemeDesc","source":"风格预览：可以摆放查看，暂不保存","target":"Style preview：can be viewed, not saved","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Dorm.PreviewThemeDesc","source":"风格预览：可以摆放查看，暂不保存","target":"Style preview: you can place it and look around, but it isn't saved for now","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.QuickSet","source":"快速布置","target":"Quick Decorate","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.QuickSetDone","source":"已按主题摆好 {0} 件","target":"Placed {0} items by theme","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.QuickSetDoneStowed","source":"已按主题摆好 {0} 件，收起了 {1} 件占位家具","target":"Placed {0} items by theme and put away {1} items in the way","origin":"repository-textmap-en","state":"translated"}
@@ -5253,7 +5253,7 @@
 {"sourceKey":"UI.Dorm.Saved","source":"已保存","target":"Saved","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.SavedNoPreview","source":"已保存（风格预览家具只在本次展示，不会保存）","target":"Saved (style preview furniture is shown this time only and isn't saved)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Shop","source":"家具商店","target":"Furniture Shop","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Dorm.ShopNotOpen","source":"家具商店尚未开放：商城暂无家具切页（待配置家具商品后接入）","target":"Furniture store is not yet open for：shop (ready to connect after configuration of furniture products)","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Dorm.ShopNotOpen","source":"家具商店尚未开放：商城暂无家具切页（待配置家具商品后接入）","target":"Furniture Shop not open yet: the shop has no furniture tab for now (it will be connected once furniture items are configured)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.SkinOff","source":"恢复墙纸地板","target":"Restore Wallpaper & Floor","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.SkinOn","source":"换墙纸地板","target":"Change Wallpaper & Floor","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.SortLevel","source":"等级","target":"Level","origin":"repository-textmap-en","state":"translated"}
@@ -5289,8 +5289,8 @@
 {"sourceKey":"UI.Empty.SubCard","source":"暂无汐痕","target":"No Tidemarks yet","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Energy.BuyDesc","source":"使用<color=#DB850A>{0}</color>赤晶以兑换<color=#DB850A>{1}</color>精神力。\n随兑换次数增加，需要的赤晶也会增多。","target":"Spend <color=#DB850A>{0}</color> Scarlet Crystal to get <color=#DB850A>{1}</color> Psyche.\nThe Scarlet Crystal cost rises with each exchange.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Energy.CrystalNotEnough","source":"赤晶不足，是否前往兑换？","target":"Not enough Scarlet Crystal. Go exchange?","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Energy.FullRecoverLabel","source":"恢复全部精神：","target":"Restore All Spirits：","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Energy.NextRecoverLabel","source":"恢复1点精神：","target":"Restore 1 Point Spirit：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Energy.FullRecoverLabel","source":"恢复全部精神：","target":"All Psyche restored in:","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Energy.NextRecoverLabel","source":"恢复1点精神：","target":"1 Psyche restored in:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Energy.NoItemToast","source":"没有可使用的精神力恢复试剂","target":"No Psyche Recovery Reagent available","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Energy.RemainTimes","source":"剩余次数","target":"Remaining Times","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Energy.SelectTip","source":"请选择要使用的精神药剂","target":"Select a Psyche Recovery Reagent to use","origin":"repository-textmap-en","state":"translated"}
@@ -5376,8 +5376,8 @@
 {"sourceKey":"UI.Equip.QuickAdd","source":"快捷添加","target":"Quick Add","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.QuickCount","source":"符合条件的装备数量：<color=#E0402E>{0}</color>","target":"Matching equipment: <color=#E0402E>{0}</color>","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.QuickEnhanced","source":"包含已强化的装备","target":"Include enhanced equipment","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Equip.QuickOther","source":"其他条件：","target":"Other condition：","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Equip.QuickQuality","source":"选择装备品质：","target":"Select equipment quality：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Equip.QuickOther","source":"其他条件：","target":"Other conditions:","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Equip.QuickQuality","source":"选择装备品质：","target":"Choose equipment quality:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.QuickSelect","source":"快速选择","target":"Quick Select","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.QuickUseEquipAsk","source":"经验材料不足，是否将以下 {0} 件装备作为强化材料？强化后这些装备会被消耗。","target":"Not enough EXP materials. Use the following {0} pieces of equipment as enhancement materials? They will be consumed.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.Rare.2","source":"绿色","target":"Green","origin":"repository-textmap-en","state":"translated"}
@@ -5408,7 +5408,7 @@
 {"sourceKey":"UI.Equip.StealConfirm","source":"{0}正在使用该装备，确定要穿戴吗？","target":"{0} is using this equipment. Equip it anyway?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.SubLocked","source":"？？？","target":"???","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.SuitAttr","source":"{0}提高{1}","target":"{0} +{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Equip.SuitEffect","source":"装备（{0}）：{1}","target":"Equipment ({0})：{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Equip.SuitEffect","source":"装备（{0}）：{1}","target":"Equipment ({0}): {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.SuitPending","source":"效果待定","target":"Effect TBD","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.SuitTitle","source":"套装效果","target":"Set Effect","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.SuitWithCount","source":"{0}（{1}）","target":"{0}({1})","origin":"repository-textmap-en","state":"translated"}
@@ -5426,7 +5426,7 @@
 {"sourceKey":"UI.Equip.Wear","source":"装备","target":"Equip","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.Wearing","source":"穿戴中","target":"Equipped","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Equip.WornCannotDismantle","source":"穿戴中的装备不能分解，请先卸下","target":"Equipped gear can't be dismantled. Unequip it first.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Farm.Fertility","source":"肥力：{0}/{1}","target":"Warm：{0}/{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Farm.Fertility","source":"肥力：{0}/{1}","target":"Fertility: {0}/{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Favorability.Give","source":"赠送","target":"Gift","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Favorability.NotEnough","source":"物品数量不足","target":"Not enough items","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.FavorabilityBonus","source":"好感加成","target":"Affinity Bonus","origin":"repository-textmap-en","state":"translated"}
@@ -5438,7 +5438,7 @@
 {"sourceKey":"UI.Fixed.BuildingDetails.conditionTitle","source":"建筑制造条件","target":"Build Requirements","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Fixed.BuildingDetails.desTitle","source":"建筑描述","target":"Building Description","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Fixed.BuildingDetails.needTitle","source":"消耗材料","target":"Materials Required","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Fixed.BuildingDetails.numTitle","source":"当前建筑数量/最大可建造数量：","target":"Current build/max buildable：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Fixed.BuildingDetails.numTitle","source":"当前建筑数量/最大可建造数量：","target":"Current Buildings / Max Buildable:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Fixed.CookingRecipeDetail.ManufacturingTime","source":"制造时间","target":"Crafting Time","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Fixed.CumulativePanel.ProgressTitle","source":"累计奖励进度","target":"Cumulative reward progress","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Fixed.DoubleButtonTodayTip.TodayTitleTxt","source":"今日不再提示","target":"Don't show again today","origin":"repository-textmap-en","state":"translated"}
@@ -5637,7 +5637,7 @@
 {"sourceKey":"UI.GooseGame.Cancel","source":"取消","target":"Cancel","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.Clears","source":"已消除 {0}/{1}","target":"Cleared {0}/{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.CollectCount","source":"已收集 {0}/{1}","target":"Collected {0}/{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.GooseGame.CollectGot","source":"已收集：通关小游戏获得","target":"Collected：Gadget","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.GooseGame.CollectGot","source":"已收集：通关小游戏获得","target":"Collected: earned by clearing the mini-game","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.CollectHow","source":"通关小游戏有机会解锁","target":"Clear the mini-game for a chance to unlock","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.Collection","source":"QQ人图鉴","target":"QQ Figure Collection","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.Confirm","source":"确定","target":"OK","origin":"repository-textmap-en","state":"translated"}
@@ -5700,7 +5700,7 @@
 {"sourceKey":"UI.GooseGame.Start","source":"开始游戏","target":"Start Game","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.StartTip","source":"每局限时 8 分钟 · 道具每局各限用 1 次","target":"8-minute limit per round · Each power-up usable once per round","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.Title","source":"皮皮的积木计划","target":"Piece's Block Project","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.GooseGame.Unlocked","source":"解锁 QQ人：{0}（已放入图鉴）","target":"Unlock QQ：{0}(Put in Charge)","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.GooseGame.Unlocked","source":"解锁 QQ人：{0}（已放入图鉴）","target":"QQ figure unlocked: {0} (added to the collection)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.Used","source":"已用","target":"Used","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.WinSub","source":"积木都被你收拾好了","target":"You've tidied up all the blocks","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GrandTotal","source":"累计数量","target":"Total","origin":"repository-textmap-en","state":"translated"}
@@ -5830,7 +5830,7 @@
 {"sourceKey":"UI.HeroWarehouse.Synergy.Base","source":"获得角色时即为 0 阶","target":"Starts at Rank 0 when obtained","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.Synergy.Full","source":"共鸣已满","target":"Max Reconstruction","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.Synergy.LevelEffect","source":"{0} 阶效果","target":"Rank {0} Effect","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.HeroWarehouse.Synergy.Next","source":"下一阶：{0} 阶","target":"Next level：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.HeroWarehouse.Synergy.Next","source":"下一阶：{0} 阶","target":"Next: Rank {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.Synergy.SkillChanged","source":"共鸣强化","target":"Reconstruction Boost","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.Synergy.ViewSkill","source":"查看技能","target":"View Skills","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.Tab.Growth","source":"成长","target":"Growth","origin":"repository-textmap-en","state":"translated"}
@@ -5895,9 +5895,9 @@
 {"sourceKey":"UI.LemonKitchen.BookEnemy","source":"敌人","target":"Enemies","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.BookHero","source":"伙伴","target":"Partners","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.BookLocked","source":"第 {0} 天来","target":"Arrives on day {0}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.Bought","source":"买到了：{0}","target":"bought：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.Bought","source":"买到了：{0}","target":"Bought: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Boxed","source":"已装盒 √","target":"Boxed √","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.BuildTip","source":"照票从下往上叠：出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；蛋糕再拖装饰、挤酱，点「完成装盒」；三明治要切的记得对角切","target":"Tickets from the bottom to the top：toast / toast / meat, and the laden laden laden to the layer, and loose hands will fall; cake will be decorated, jacket, dot \"Completed Boxes\"; truncated to the corner","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.BuildTip","source":"照票从下往上叠：出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；蛋糕再拖装饰、挤酱，点「完成装盒」；三明治要切的记得对角切","target":"Stack from the bottom up as on the ticket: take baked bases / toast / meat from the oven exit and fillings from the shelf, and release to drop them; for cakes, then drag on decorations, squeeze sauce and tap \"Box It\"; if a sandwich needs cutting, remember to cut it diagonally","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.BuildTip2","source":"照票从下往上叠：出炉口拿烤好的胚 / 吐司 / 肉，层架拿夹层，松手就会掉下去；装饰盒按住托到蛋糕上方，会一颗颗掉下去；酱瓶拖到哪松手就在哪挤一下；点「完成装盒」；三明治要切的记得对角切","target":"Stack from the bottom up as on the ticket: take baked bases / toast / meat from the oven exit and fillings from the shelf, and release to drop them; hold a decoration box over the cake and toppings drop one by one; release a sauce bottle wherever you want a squeeze; tap \"Box It\"; if a sandwich needs cutting, remember to cut it diagonally","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Buy","source":"{0} 购买","target":"{0} Buy","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Cake","source":"蛋糕","target":"Cake","origin":"repository-textmap-en","state":"translated"}
@@ -5969,7 +5969,7 @@
 {"sourceKey":"UI.LemonKitchen.Enemy.xiaoguaituzi","source":"蓝色兔子玩偶","target":"Blue Bunny","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Enemy.xiaoguaituzi.Great","source":"（把盘子舔得干干净净）","target":"(Licks the plate clean)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.EnemyGreet","source":"莱蒙：放心，在我的店里，大家都只是客人哦。","target":"Laimont: Don't worry. In my shop, everyone is just a guest.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.EnemyNew","source":"新的客人会来了：{0}","target":"New guests will come to：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.EnemyNew","source":"新的客人会来了：{0}","target":"A new guest will be coming: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Exclusive","source":"专属","target":"Exclusive","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.FastBake","source":"长按加速\n快烤区 +30%","target":"Hold to speed up\nFast zone +30%","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.FastZone","source":"快烤区","target":"Fast Zone","origin":"repository-textmap-en","state":"translated"}
@@ -5983,10 +5983,10 @@
 {"sourceKey":"UI.LemonKitchen.Flavor.LemonTea","source":"柠檬红茶","target":"Lemon Black Tea","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Flavor.MilkTea","source":"奶茶","target":"Milk Tea","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Friend","source":"{0}和{1}一起来啦","target":"{0} came with {1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.FriendNew","source":"{0}带来了新朋友：{1}！","target":"{0}brings new friends：{1}!","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.FriendNew","source":"{0}带来了新朋友：{1}！","target":"{0} brought a new friend: {1}!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.FromBake","source":"烤台送来的","target":"From the Oven","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.FryBoard","source":"今日推荐\n现炸薯条","target":"Today's Pick\nFresh Fries","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.FryBox","source":"料箱：选一样装进篮子","target":"Chest：Pick to the Basket","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.FryBox","source":"料箱：选一样装进篮子","target":"Ingredient box: pick one to put in the basket","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.FryBurnt","source":"炸焦了……重新炸一份吧","target":"Burnt… fry a new batch","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.FryFull","source":"炸篮满啦","target":"Fryer baskets full","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.FryHint","source":"拖生料进油锅 · 表盘到色块时点炸篮捞出 · 按票撒调味再装袋","target":"Drag raw food into the oil · Tap the basket when the dial hits the colored zone · Season per the ticket, then bag","origin":"repository-textmap-en","state":"translated"}
@@ -6045,7 +6045,7 @@
 {"sourceKey":"UI.LemonKitchen.Grade3","source":"完美！","target":"Perfect!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Handbook","source":"客人手账","target":"Guest Notebook","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.HangTicket","source":"挂上票绳","target":"Hang Ticket","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.HintCake3","source":"照票从下往上叠：胚在出炉口，夹层在层架，再加装饰和酱","target":"A ticket stubs：embryos from the bottom to the upper, layered layers, decorate and sauce","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.HintCake3","source":"照票从下往上叠：胚在出炉口，夹层在层架，再加装饰和酱","target":"Stack from the bottom up as on the ticket: bases are at the oven exit and fillings on the shelf, then add decorations and sauce","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.HintCup","source":"照票上选杯子大小","target":"Pick the cup size on the ticket","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.HintDone","source":"装好盒啦！看看小食和饮料吧","target":"Boxed! Now check the sides and drinks","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.HintDrinkDone","source":"饮料做好啦！","target":"Drink ready!","origin":"repository-textmap-en","state":"translated"}
@@ -6054,7 +6054,7 @@
 {"sourceKey":"UI.LemonKitchen.HintNoTicket","source":"先去前台接单，再来这里做","target":"Take an order at the counter first, then come back","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.HintNoTicket2","source":"先去前台接单，再来这里做饮料","target":"Take an order at the counter first, then come back to make the drink","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.HintPour","source":"按住「出水」，接到爱心刻度线就松手；再加冰、加料，最后封盖","target":"Hold \"Pour\" and release at the heart line; add ice and toppings, then seal","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.HintSand3","source":"照票从下往上叠：吐司和肉在出炉口，夹馅在层架","target":"The ticket stubs：spits and meat up from the bottom and in the vent, pie on the layer","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.HintSand3","source":"照票从下往上叠：吐司和肉在出炉口，夹馅在层架","target":"Stack from the bottom up as on the ticket: toast and meat are at the oven exit, fillings on the shelf","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.HolderHint","source":"点小票挂这里","target":"Tap a ticket to hang it here","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.IceFull","source":"冰已经加满啦（最多 2 份）","target":"ice is full (2 maxes)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.IsCake","source":"这张单是蛋糕哦","target":"This order is a cake","origin":"repository-textmap-en","state":"translated"}
@@ -6067,7 +6067,7 @@
 {"sourceKey":"UI.LemonKitchen.Leave","source":"退出","target":"Leave","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.LeaveBody","source":"确定要退出嘛？回来后依然会保留现在的进度","target":"Leave now? Your current progress will be kept for when you return.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.LeaveTitle","source":"要离开小店吗？","target":"Leave the shop?","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.Likes","source":"喜欢：","target":"Love：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.Likes","source":"喜欢：","target":"Likes:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Limit.Day","source":"每天 {0}","target":"Daily {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Limit.Forever","source":"永久","target":"Permanent","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Limit.Month","source":"每月 {0}","target":"Monthly {0}","origin":"repository-textmap-en","state":"translated"}
@@ -6229,7 +6229,7 @@
 {"sourceKey":"UI.LemonKitchen.TipTitle","source":"{0}怎么做","target":"How to Make {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Title","source":"莱蒙的美食店","target":"Laimont's Kitchen","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.TitleTwoLine","source":"莱蒙的\n美食店","target":"Laimont's\nKitchen","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.Tomorrow","source":"明天解锁：","target":"Unlock： tomorrow","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.Tomorrow","source":"明天解锁：","target":"Unlocks tomorrow:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.TomorrowNone","source":"明天继续加油！","target":"Keep it up tomorrow!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.TooTall","source":"再叠就要倒啦！","target":"Any taller and it'll topple!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Topping.Coconut","source":"椰果","target":"Coconut Jelly","origin":"repository-textmap-en","state":"translated"}
@@ -6243,7 +6243,7 @@
 {"sourceKey":"UI.LemonKitchen.Up.Poster","source":"莱蒙的招牌海报","target":"Laimont's Signature Poster","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Up.PosterDesc","source":"大家都认识莱蒙的小店啦：小费 +10%","target":"Everyone knows Laimont's little shop now: Tips +10%","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Up.Showcase","source":"甜点玻璃柜","target":"Dessert Display Case","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.Up.ShowcaseDesc","source":"顾客看着甜点更有耐心：等待宽限 +15%","target":"Customers are more patient with：waiting for tolerance +15%","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.Up.ShowcaseDesc","source":"顾客看着甜点更有耐心：等待宽限 +15%","target":"Guests are more patient with desserts to look at: waiting time +15%","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Up.Slots","source":"加一个烤位和炸篮","target":"One More Oven Slot & Fryer Basket","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Up.SlotsDesc","source":"烤箱 3→4 格，油锅 2→3 篮","target":"Oven 3→4 slots, fryer 2→3 baskets","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.WaitArea","source":"等候区","target":"Waiting Area","origin":"repository-textmap-en","state":"translated"}
@@ -6255,7 +6255,7 @@
 {"sourceKey":"UI.Loading.Tip.Victoria","source":"维多利亚魔法规定每人只能学一种，这根进度条学的是「变慢」。","target":"Victorian magic allows each person to learn only one kind. This loading bar learned \"slow down\".","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Locked","source":"未解锁","target":"Locked","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.AgeTitle","source":"适龄提示","target":"Age Rating Notice","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Login.BannedDetail","source":"封禁原因：{0}，解封时间：{1}","target":"Ban reason：{0}, Unblock time：{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Login.BannedDetail","source":"封禁原因：{0}，解封时间：{1}","target":"Ban reason: {0}. Unban time: {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.BannedForever","source":"永久","target":"Permanent","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.BindPhoneDesc","source":"为了账号安全，账号需要绑定手机号，可用于登录和找回密码","target":"To keep your account secure, please link a phone number. It can be used to log in and recover your password","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.BindPhoneTitle","source":"绑定手机","target":"Link Phone","origin":"repository-textmap-en","state":"translated"}
@@ -6281,7 +6281,7 @@
 {"sourceKey":"UI.Login.LatestTag","source":"最近","target":"Recent","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.LegalClose","source":"关闭","target":"Close","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.LegalCopyUrl","source":"复制网址","target":"Copy URL","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Login.LegalOpenFailed","source":"暂时无法打开{0}，请访问官网 {1} 查看，或复制网址到浏览器打开：{2}","target":"Unable to open{0}temporarily, please visit {1} to view or copy the URL to the browser to open：{2}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Login.LegalOpenFailed","source":"暂时无法打开{0}，请访问官网 {1} 查看，或复制网址到浏览器打开：{2}","target":"{0} can't be opened right now. Please view it on the official site {1}, or copy the URL and open it in a browser: {2}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.LegalOpenFailedTitle","source":"提示","target":"Notice","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.LegalUrlCopied","source":"网址已复制","target":"URL copied","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.LockedDetail","source":"请 {0} 分钟后再试，或使用验证码登录","target":"Please try again in {0} minutes, or log in with a verification code","origin":"repository-textmap-en","state":"translated"}
@@ -6289,7 +6289,7 @@
 {"sourceKey":"UI.Login.LoginButton","source":"登录","target":"Log In","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.Logout","source":"退出登录","target":"Log Out","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.LogoutConfirm","source":"确定退出当前账号吗？","target":"Log out of the current account?","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Login.MockOneKeyDesc","source":"测试环境模拟一键登录：不会真的取号，输入测试手机号即可","target":"Test environment simulate login to：will not really pick a number. Enter test phone number sufficient","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Login.MockOneKeyDesc","source":"测试环境模拟一键登录：不会真的取号，输入测试手机号即可","target":"Simulated one-tap login for the test environment: no real number is fetched, just enter a test phone number","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.MockOneKeyProviderDown","source":"模拟服务商故障","target":"Simulate provider fault","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.MockOneKeyTitle","source":"模拟本机号码","target":"Simulate This Device's Number","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.MustChangePassword","source":"你正在使用临时密码，请先设置新密码","target":"You are using a temporary password. Please set a new password first","origin":"repository-textmap-en","state":"translated"}
@@ -6322,7 +6322,7 @@
 {"sourceKey":"UI.Login.PhoneTitle","source":"手机登录","target":"Phone Login","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.PidPlaceholder","source":"请输入账号 PID","target":"Please enter account PID","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.QuickLogin","source":"快捷登录","target":"Quick Login","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Login.RealNameAccount","source":"当前认证账号：{0}","target":"Current authentication account：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Login.RealNameAccount","source":"当前认证账号：{0}","target":"Account being verified: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.RealNameDesc","source":"根据国家相关规定，网络游戏用户需使用真实有效的身份信息进行实名认证。未满 18 周岁的用户将纳入防沉迷系统，游戏时间和充值受到限制。认证信息仅用于实名校验，我们会严格保护你的个人信息。","target":"In accordance with national requirements, users of web games are required to authenticate with real and valid identification information. It is not true that 18-year-olds will be included in a sinister system and will be restricted in the duration of the game. The authentication information is used only for authenticated checking and we will strictly protect your personal information.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.RealNameDone","source":"实名认证完成","target":"Identity verification complete","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Login.RealNameTitle","source":"实名认证","target":"Identity Verification","origin":"repository-textmap-en","state":"translated"}
@@ -6366,7 +6366,7 @@
 {"sourceKey":"UI.LoginUI2.MinutesAgo","source":"{0}分钟前","target":"{0} minutes ago","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LoginUI2.NewPasswordPlaceholder","source":"输入新密码","target":"Enter new password","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LoginUI2.OldPasswordPlaceholder","source":"输入当前密码","target":"Enter current password","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LoginUI2.OnlineTime","source":"上线时间：{0}","target":"Online Time：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LoginUI2.OnlineTime","source":"上线时间：{0}","target":"Last online: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LoginUI2.OtherAccountLogin","source":"其他账号登录","target":"Sign in with other accounts","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LoginUI2.PasswordConfirmPlaceholder","source":"再次输入密码","target":"Re-enter password","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LoginUI2.PasswordPlaceholder","source":"输入密码","target":"Enter password","origin":"repository-textmap-en","state":"translated"}
@@ -6392,7 +6392,7 @@
 {"sourceKey":"UI.Mail.DeletedCount","source":"已删除 {0} 封信件","target":"Deleted {0} mail(s)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Mail.ExpireHours","source":"{0}小时后删除","target":"Deletes in {0} hours","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Mail.ExpireSoon","source":"即将删除","target":"Expiring Soon","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Mail.From","source":"发件人：{0}","target":"Sender：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Mail.From","source":"发件人：{0}","target":"From: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Mail.Important","source":"重要","target":"Important","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Mail.Inbox","source":"收件箱","target":"Inbox","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Mail.NothingToDelete","source":"没有可删除的已读信件","target":"No read mail to delete","origin":"repository-textmap-en","state":"translated"}
@@ -6476,24 +6476,24 @@
 {"sourceKey":"UI.PhoneChat.BirthdayPickDay","source":"选日期 · {0} 月","target":"Pick a day · Month {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayPickFirst","source":"先选好月和日","target":"Pick a month and a day first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayPickMonth","source":"选月份","target":"Pick a month","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BirthdaySaved","source":"生日记下了：{0}月{1}日","target":"Birthday recorded：{0}{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BirthdaySaved","source":"生日记下了：{0}月{1}日","target":"Birthday saved: {0}/{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayTitle","source":"你的生日","target":"Your birthday","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayToday","source":"今天是","target":"Today is","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayWish","source":"祝他生日快乐","target":"Wish him a happy birthday","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayWishAlready","source":"今天已经祝福过了","target":"You already wished him today","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayWishMine","source":"生日快乐！","target":"Happy birthday!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BirthdayWished","source":"已经祝福过了","target":"Already wished","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BoardTime","source":"上舰时间：{0}","target":"Own-Ship Time：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BoardTime","source":"上舰时间：{0}","target":"Came aboard: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BondHow","source":"好感怎么涨","target":"How to raise Affinity","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BondLv","source":"好感 Lv.{0}","target":"Affinity Lv.{0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BondMax","source":"羁绊：已满级","target":"Bond: max level","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BondProgress","source":"羁绊：<b><color=#ee8c4b>{0}</color></b>/{1}","target":"Bond: <b><color=#ee8c4b>{0}</color></b>/{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BondTipAttend","source":"赴约：+{0}","target":"Visit to：+{0}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BondTipChat","source":"聊天：他每回一条 +{0}（每天最多 +{1}）","target":"Chat：he +{0}(max +{1} per day)","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BondTipGift","source":"送礼：每天 {0} 次，他喜欢的礼物 ×2","target":"Gift：times a day of {0} , his favorite gift x 2 times","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BondTipLetter","source":"读他的来信：+{0}","target":"Read his message：+{0}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BondTipTheater","source":"小剧场落幕：+{0}","target":"：+{0}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.BondTipTouch","source":"摸摸他：每天第一次 +{0}","target":"Touch him：for the first +{0} a day","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BondTipAttend","source":"赴约：+{0}","target":"Keep a date: +{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BondTipChat","source":"聊天：他每回一条 +{0}（每天最多 +{1}）","target":"Chat: +{0} for each of his replies (up to +{1} per day)","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BondTipGift","source":"送礼：每天 {0} 次，他喜欢的礼物 ×2","target":"Gifts: {0} per day, ×2 for gifts he likes","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BondTipLetter","source":"读他的来信：+{0}","target":"Read his letter: +{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BondTipTheater","source":"小剧场落幕：+{0}","target":"Finish a mini-theater: +{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.BondTipTouch","source":"摸摸他：每天第一次 +{0}","target":"Pat him: +{0} the first time each day","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.BondUp","source":"{0} 的羁绊 +{1}","target":"Bond with {0} +{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Buy","source":"购买","target":"Buy","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.CalDayEmpty","source":"{0} 月 {1} 日没有安排","target":"Nothing planned on {0}/{1}","origin":"repository-textmap-en","state":"translated"}
@@ -6524,7 +6524,7 @@
 {"sourceKey":"UI.PhoneChat.CommentMine","source":"仅你可见","target":"Only visible to you","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.CommentPh","source":"说点什么…（只有你能看到）","target":"Say something… (only you can see it)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.CommentPlaceholder","source":"评论仅自己可见...","target":"Only you can see your comments…","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.CommentTarget","source":"评论 {0}：","target":"Comment {0}：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.CommentTarget","source":"评论 {0}：","target":"Comment to {0}:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.CommentTooFast","source":"评论太快了，请稍后再试","target":"You are commenting too fast. Please try again later","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.CommentTooLong","source":"评论最多 {0} 字","target":"Comment up to {0} characters","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Connecting","source":"正在接通……","target":"Connecting…","origin":"repository-textmap-en","state":"translated"}
@@ -6607,12 +6607,12 @@
 {"sourceKey":"UI.PhoneChat.FeedbackErrNotAi","source":"这条消息不能反馈","target":"You can't give feedback on this message","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackErrServer","source":"服务器没收下","target":"The server didn't accept it","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackErrTimeout","source":"等太久没回应","target":"No response for too long","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.FeedbackFailed","source":"没提交上：{0}。可以再点一次「重试」。","target":"No：{0}submitted. Try again again.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.FeedbackFailed","source":"没提交上：{0}。可以再点一次「重试」。","target":"Not submitted: {0}. You can tap \"Retry\" once more.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackMore","source":"补充一句（选填）","target":"Add a note (optional)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackNotReady","source":"这条消息还在保存，稍后再试","target":"This message is still being saved. Try again later","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackNote","source":"反馈只用来改进 AI 的回复，他不会知道。","target":"Feedback is only used to improve the AI's replies. He won't know.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackPickReason","source":"先选一个原因","target":"Pick a reason first","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.FeedbackPlaceholder","source":"比如：他平时不会这么说话","target":"Like：he will not speak like this when he is normal","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.FeedbackPlaceholder","source":"比如：他平时不会这么说话","target":"For example: he wouldn't normally talk like this","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackReasonImproper","source":"不合适","target":"Inappropriate","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackReasonNotLike","source":"不像他","target":"Out of character","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackReasonOther","source":"其他","target":"Other","origin":"repository-textmap-en","state":"translated"}
@@ -6623,7 +6623,7 @@
 {"sourceKey":"UI.PhoneChat.FeedbackThanks","source":"收到了，谢谢","target":"Received, thank you","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.FeedbackTitle","source":"反馈这条回复","target":"Feedback on this reply","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ForgetIrreversible","source":"删除不可恢复","target":"This cannot be undone","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.ForgetMsg","source":"删掉以后，{0}不会再提起：","target":"After deleting,{0}won't launch：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.ForgetMsg","source":"删掉以后，{0}不会再提起：","target":"Once deleted, {0} won't bring this up again:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ForgetOk","source":"删掉","target":"Delete","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ForgetTitle","source":"删掉这件事？","target":"Delete this memory?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Forgotten","source":"删掉了，TA 不会再提起","target":"Deleted. He won't bring it up again","origin":"repository-textmap-en","state":"translated"}
@@ -6661,7 +6661,7 @@
 {"sourceKey":"UI.PhoneChat.GiftRemain","source":"今日剩余<color=#de6e37>{0}</color>/{1}次","target":"Left today: <color=#de6e37>{0}</color>/{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.GiftRemainLabel","source":"今日剩余","target":"Left today","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.GiftRemainNote","source":"每个角色每天 {0} 次 · 05:00 恢复","target":"{0} per character per day · resets at 05:00","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.GiftSelected","source":"已选择：{0}","target":"Selected：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.GiftSelected","source":"已选择：{0}","target":"Selected: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.GiftSelectedExp","source":"(赠送后羁绊+{0})","target":"(Bond +{0} when given)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.GiftSelectedExpLiked","source":"(赠送后羁绊+{0}，TA的喜爱)","target":"(Bond +{0} when given; he likes this)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.GiftSelectedLiked","source":"(TA的喜爱)","target":"(He likes this)","origin":"repository-textmap-en","state":"translated"}
@@ -6709,7 +6709,7 @@
 {"sourceKey":"UI.PhoneChat.HobbyWaitWindow","source":"TA 会在 {0} 来找你 · 最晚 {1}","target":"He will come and find you at {0} · {1} at the latest","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.HobbyWindowNextDay","source":"次日 {0}","target":"{0} the next day","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.HobbyWindowSpan","source":"{0}～{1}","target":"{0}–{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.HowToGetFrom","source":"{0}可以从这里获得：{1}","target":"{0}can get：{1} from","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.HowToGetFrom","source":"{0}可以从这里获得：{1}","target":"{0} can be obtained here: {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.HowToGetNone","source":"{0}现在还没有开放获取途径，开放后会写在这里。","target":"There is no way to get {0} yet. It will be listed here once there is.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.HowToGetTitle","source":"怎么获得{0}","target":"How to get {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.InputPlaceholder","source":"说点什么...(发送消耗","target":"Say something… (sending costs ","origin":"repository-textmap-en","state":"translated"}
@@ -6728,7 +6728,7 @@
 {"sourceKey":"UI.PhoneChat.InvitationNoScene","source":"暂时没有可用的场景","target":"No scene available right now","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.InvitationNotEnough","source":"邀约函不足","target":"Not enough Invitations","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.InvitationPickScene","source":"先选一个场景吧","target":"Pick a scene first","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.InvitationPlaceholder","source":"例如：雨天的档案室，{0}想把偷吃布丁的事坦白~","target":"e.g.：Rainday Archive Room,{0}wants to confess what you are going to steal the buty!","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.InvitationPlaceholder","source":"例如：雨天的档案室，{0}想把偷吃布丁的事坦白~","target":"For example: in the archive room on a rainy day, {0} wants to confess to sneaking the pudding~","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.InvitationResume","source":"继续上次没演完的小剧场","target":"Continue the unfinished mini-theater","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.InvitationSceneLabel","source":"场景<color=#9e8263>（从已经解锁的地点里选）</color>","target":"Scene<color=#9e8263> (from the places you have unlocked)</color>","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.InvitationStart","source":"开演","target":"Start","origin":"repository-textmap-en","state":"translated"}
@@ -6780,7 +6780,7 @@
 {"sourceKey":"UI.PhoneChat.ItemMirrorDesc","source":"在对话里以旁白的形式，看见{0}此刻的心情和心里在想什么。","target":"Shows {0}'s mood and thoughts right now as narration in the chat.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ItemMirrorDesc2","source":"看看{0}此刻没说出口的想法，立绘会换成对应的表情。","target":"See what {0} is leaving unsaid right now; his artwork changes to the matching expression.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ItemMore","source":"道具不够了？可以在商店购买，也能从每日任务、活动里领取。","target":"Not enough items? Buy them in the shop, or get them from daily tasks and events.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.ItemMore2","source":"用完了点「去获取」：商店有卖的直接买，买不到的会写明从哪儿来。","target":"Get it out of point:：stores have a direct purchase that is sold and cannot be bought to tell where to go.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.ItemMore2","source":"用完了点「去获取」：商店有卖的直接买，买不到的会写明从哪儿来。","target":"When you run out, tap \"Get some\": items sold in the shop can be bought directly, and the others show where they come from.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ItemNameDice","source":"话题骰子","target":"Topic Dice","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ItemNameEnergy","source":"通讯补给","target":"Communications Supply","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.ItemNameInvitation","source":"邀约函","target":"Invitation","origin":"repository-textmap-en","state":"translated"}
@@ -6819,7 +6819,7 @@
 {"sourceKey":"UI.PhoneChat.LetterMoreInSchedule","source":"还有 {0} 封信在通讯器的「日程」里","target":"{0} more letters in the communicator's \"Schedule\"","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.LetterPage","source":"{0} / {1} 封","target":"Letter {0} / {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.LetterReadFold","source":"已读 {0} 封","target":"{0} read","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.LetterReadLatest","source":"最近一封：{0}","target":"Last：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.LetterReadLatest","source":"最近一封：{0}","target":"Latest letter: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.LetterSign","source":"——{0}","target":"— {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.LetterTitleZh","source":"来信","target":"A Letter","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.LetterUnreadTag","source":"没读","target":"Unread","origin":"repository-textmap-en","state":"translated"}
@@ -6840,7 +6840,7 @@
 {"sourceKey":"UI.PhoneChat.MaxLevel","source":"已满级","target":"Max level","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoAdd","source":"记一条","target":"Add a note","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoCount","source":"待赴约 {0}/{1}","target":"Upcoming {0}/{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.MemoEmpty","source":"还没有备忘：点「记一条」和 TA 约个时间","target":"No memo：dots and TA time yet","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.MemoEmpty","source":"还没有备忘：点「记一条」和 TA 约个时间","target":"No notes yet: tap \"Add a note\" to set a time with him","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoriesEmpty","source":"还没有汐痕","target":"No Tidemarks yet","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoriesHint","source":"汐痕有自己的记忆，可单独聊天或回放","target":"Tidemarks have memories of their own. You can chat with them separately or replay them","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoriesTitle","source":"回忆合集","target":"Memory Collection","origin":"repository-textmap-en","state":"translated"}
@@ -6862,7 +6862,7 @@
 {"sourceKey":"UI.PhoneChat.MemoryNoticeGo","source":"去看看","target":"Take a look","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoryNoticeHe","source":"TA","target":"He","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoryNoticeMany","source":"{0}记住了 {1} 件事","target":"{0} remembered {1} things","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.MemoryNoticeOne","source":"{0}记住了：{1}","target":"{0}remembered：{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.MemoryNoticeOne","source":"{0}记住了：{1}","target":"{0} remembered: {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoryOwned","source":"已获得·有自己的记忆","target":"Owned · has memories of its own","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemoryOwnerSubCard","source":"{0}（{1}）","target":"{0} ({1})","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MemorySrcChat","source":"聊天里记住的","target":"Remembered from chat","origin":"repository-textmap-en","state":"translated"}
@@ -6882,8 +6882,8 @@
 {"sourceKey":"UI.PhoneChat.MenuPanelReset","source":"聊天框恢复默认","target":"Reset the chat panel","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MenuPin","source":"置顶聊天","target":"Pin chat","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MenuUnpin","source":"取消置顶","target":"Unpin","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.MilestoneCall","source":"{0}现在叫你：","target":"{0}is now calling you：","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.MilestoneCallOld","source":"（原来：{0}）","target":"(Suriter：{0})","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.MilestoneCall","source":"{0}现在叫你：","target":"{0} now calls you:","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.MilestoneCallOld","source":"（原来：{0}）","target":"(before: {0})","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MilestoneHe","source":"他","target":"He","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MilestoneMoment","source":"去朋友圈看看","target":"See Moments","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MirrorLabel","source":"读心镜·心情","target":"Mind-Reading Mirror · Mood","origin":"repository-textmap-en","state":"translated"}
@@ -6900,8 +6900,8 @@
 {"sourceKey":"UI.PhoneChat.MonthN","source":"{0} 月","target":"Month {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MonthUnit","source":"月","target":"Month","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MoreComments","source":"查看更多我的评论","target":"See more of my comments","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.MyBirthday","source":"我的生日：{0}月{1}日","target":"My birthday：{0}{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.MyBirthdayEmpty","source":"我的生日：还没填","target":"My birthday：is not yet available","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.MyBirthday","source":"我的生日：{0}月{1}日","target":"My birthday: {0}/{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.MyBirthdayEmpty","source":"我的生日：还没填","target":"My birthday: not filled in yet","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MyBirthdayFill","source":"填我的生日","target":"Add my birthday","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MyBirthdayShort","source":"我的生日 · {0} 月 {1} 日","target":"My birthday · {1}/{0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.MyBirthdayTitle","source":"我的生日","target":"My Birthday","origin":"repository-textmap-en","state":"translated"}
@@ -6939,7 +6939,7 @@
 {"sourceKey":"UI.PhoneChat.Outing.BondTip","source":"约会结束：+{0}","target":"Date over: +{0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.Card","source":"约会","target":"Date","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.Continue","source":"继续约会","target":"Continue the date","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.Outing.Empty","source":"还没有一起出去过：点「约他出来」约 TA 见一面","target":"Not out of：points about the TA side","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.Outing.Empty","source":"还没有一起出去过：点「约他出来」约 TA 见一面","target":"You haven't gone out together yet: tap \"Ask Him Out\" to meet up with him","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.End","source":"约会结束","target":"Date over","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.ErrAct","source":"这一段没接上，再选一次吧","target":"This part didn't load. Please choose again","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.ErrStart","source":"没能出发，换个说法或稍后再试（邀约函没扣）","target":"Couldn't set out. Rephrase it or try again later (no Invitation was used)","origin":"repository-textmap-en","state":"translated"}
@@ -6963,7 +6963,7 @@
 {"sourceKey":"UI.PhoneChat.Outing.Pending","source":"没结束·点击继续","target":"Unfinished · Tap to continue","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.PickPlace","source":"先选一个约会地点","target":"Pick a place for the date first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.PlaceLabel","source":"约会地点（锁着的地方要更熟一点才能去）","target":"Place for the date (locked places need you to be closer first)","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.Outing.Placeholder","source":"例如：想听{0}讲讲小时候的事","target":"e.g.：wants to hear{0}speaking hours","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.Outing.Placeholder","source":"例如：想听{0}讲讲小时候的事","target":"For example: I'd like to hear {0} talk about his childhood","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.ReadyLater","source":"约会准备好了，点对话里的「未结束」卡继续","target":"The date is ready. Tap the \"Unfinished\" card in the chat to continue","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.Resume","source":"继续上次没结束的约会","target":"Continue the unfinished date","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.Section","source":"约会回忆","target":"Date Memories","origin":"repository-textmap-en","state":"translated"}
@@ -6975,8 +6975,8 @@
 {"sourceKey":"UI.PhoneChat.Outing.TextRejected","source":"这句期待不太合适，换个说法吧（邀约函没扣）","target":"That wish isn't quite appropriate. Please rephrase it (no Invitation was used)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Outing.WaitEnd","source":"等{0}说完这一段再结束","target":"Wait for {0} to finish this part before ending","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PanelResetDone","source":"聊天框已回到默认位置","target":"The chat panel is back in its default position","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.PanelTip","source":"按住顶栏拖动：换到另一边，或往下缩小\n点眼睛按钮只看画面","target":"Tap the top bar to drag：to the other side, or to zoom down\nthe eye button only to see the screen","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.PersonaSign","source":"签名：{0}","target":"Sign：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.PanelTip","source":"按住顶栏拖动：换到另一边，或往下缩小\n点眼睛按钮只看画面","target":"Hold and drag the top bar: move it to the other side, or pull down to shrink it\nTap the eye button to see only the scene","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.PersonaSign","source":"签名：{0}","target":"Status message: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PersonaStat","source":"{0} 条动态 · 获赞 {1}","target":"{0} posts · {1} likes","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PersonaTitle","source":"{0}的朋友圈","target":"{0}'s Moments","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PickKeep","source":"留这句","target":"Keep this one","origin":"repository-textmap-en","state":"translated"}
@@ -7020,7 +7020,7 @@
 {"sourceKey":"UI.PhoneChat.PromiseMoved","source":"改到了 {0}","target":"Moved to {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PromiseNoteShort","source":"到点前 5 分钟他会提醒你；前后 30 分钟内都能赴约","target":"He will remind you 5 minutes beforehand; you can show up within 30 minutes before or after the set time","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PromisePending","source":"待赴约","target":"Upcoming","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.PromiseSaved","source":"记进日历了：{0} {1}","target":"Enrolled into：{0} {1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.PromiseSaved","source":"记进日历了：{0} {1}","target":"Added to the calendar: {0} {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PromiseSkip","source":"算了","target":"Never Mind","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.PromiseWaiting","source":"等你确认","target":"Waiting for you to confirm","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.Publish","source":"发布","target":"Post","origin":"repository-textmap-en","state":"translated"}
@@ -7248,7 +7248,7 @@
 {"sourceKey":"UI.PhoneChat.TheaterCurtain","source":"落幕","target":"The curtain falls","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterCurtainBond","source":"好感 {0} · 已收进回忆","target":"Affinity {0} · Saved to memories","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterCurtainSaved","source":"已收进回忆","target":"Saved to memories","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.TheaterEmpty","source":"还没有一起演过小剧场：点「约他出来」约 TA 演一段","target":"Not a small playground：points 'about him' about TA","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.TheaterEmpty","source":"还没有一起演过小剧场：点「约他出来」约 TA 演一段","target":"You haven't played a mini-theater together yet: tap \"Ask Him Out\" to act out a scene with him","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterEnd","source":"结束邀约","target":"End the invitation","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterExit","source":"退出","target":"Leave","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterFirstFailed","source":"（没能联系上对方……点击屏幕重试）","target":"(Couldn't reach him… Tap the screen to retry)","origin":"repository-textmap-en","state":"translated"}
@@ -7278,7 +7278,7 @@
 {"sourceKey":"UI.PhoneChat.TheaterSayLimit","source":"≤{0} 字","target":"≤{0} characters","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterSayOk","source":"说出口","target":"Say It","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterSayPlaceholder","source":"想说点什么？{0} 字以内","target":"What would you like to say? Up to {0} characters","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.PhoneChat.TheaterSayQuote","source":"{0}刚才说：「{1}」","target":"{0}just said：\"{1}\"","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.PhoneChat.TheaterSayQuote","source":"{0}刚才说：「{1}」","target":"{0} just said: \"{1}\"","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterSayTitle","source":"自己说","target":"Say it yourself","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterSomewhere","source":"约好的地方","target":"The place you agreed on","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.PhoneChat.TheaterStillPreparing","source":"上一段小剧场还在准备，好了会出现在对话里","target":"The last mini-theater is still being prepared. It will appear in the chat when ready","origin":"repository-textmap-en","state":"translated"}
@@ -7396,12 +7396,12 @@
 {"sourceKey":"UI.SDeck.Abort","source":"对局已取消","target":"Match cancelled","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Accept","source":"接受","target":"Accept","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ActIntro","source":"灾祸从甲板另一头的传送门涌来！领航者带领船员守住通往舰内的扶梯——撑过 5 分钟就是胜利；或者化身灾祸，让任意一只怪物走上扶梯。","target":"Calamity pours in through the portal at the far end of the deck! As the Navigator, lead your crew to hold the escalator into the ship — survive 5 minutes to win. Or become the Calamity and get any single monster onto the escalator.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.ActIntroShort","source":"1V1 塔防对战：守住扶梯，或者让怪物冲上舰桥！","target":"1V1 Tower Battle：keeps the elevator or knocks the monster on the bridge!","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.ActIntroShort","source":"1V1 塔防对战：守住扶梯，或者让怪物冲上舰桥！","target":"1V1 tower defense battle: hold the escalator, or send the monsters charging onto the bridge!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Again","source":"再来一局","target":"Play again","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AgainSwap","source":"再来一局（交换阵营）","target":"Play again (swap sides)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AiEasy","source":"简单","target":"Easy","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AiHard","source":"困难","target":"Hard","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.AiLevel","source":"AI 难度：{0}（点击切换）","target":"AI Difficulty：{0}(tap to togg)","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.AiLevel","source":"AI 难度：{0}（点击切换）","target":"AI difficulty: {0} (tap to change)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AiNormal","source":"普通","target":"Normal","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AiOpp","source":"AI 对手（普通）","target":"AI opponent (Normal)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AiOppBanner","source":"暂时没匹配到真人，为你安排了 AI 对手","target":"No human opponent found for now, so you've been matched with an AI opponent","origin":"repository-textmap-en","state":"translated"}
@@ -7411,11 +7411,11 @@
 {"sourceKey":"UI.SDeck.AutoNoReward","source":"托管对局不计奖励","target":"Auto-played matches give no rewards","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AutoOffTip","source":"已退出托管","target":"Auto-play off","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AutoOn","source":"托管中","target":"Auto-playing","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.AutoOnTip","source":"已开启托管：AI 替你出牌，再点一次退出","target":"Hosted on：AI to sign for you, exit again","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.AutoOnTip","source":"已开启托管：AI 替你出牌，再点一次退出","target":"Auto-play on: AI plays your cards for you, tap again to exit","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AutoPenalty","source":"本局托管超过 {0} 分钟，胜利不计入每日奖励","target":"Auto-play exceeded {0} min this match: the win won't count toward daily rewards","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.AxeLine","source":"感受战栗吧！","target":"Tremble!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Back","source":"返回","target":"Back","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Beats","source":"克制：","target":"Speak：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Beats","source":"克制：","target":"Counters:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Beats.Armorman","source":"利齿（一口吞不下）","target":"Fang (too big to swallow in one bite)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Beats.Axe","source":"骇影喵（重拍 150 一刀倒下）、凶爪水母、章鱼","target":"Terrorshade Cat (one 150 heavy smash drops it), Fierce-Claw Jellyfish, Octopus","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Beats.BDark","source":"防卫3号这类墙（突刺越过）","target":"Walls like KPW-3 (lunges past them)","origin":"repository-textmap-en","state":"translated"}
@@ -7567,7 +7567,7 @@
 {"sourceKey":"UI.SDeck.CmdNotNow","source":"现在不能放","target":"Can't use right now","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.CmdOppDone","source":"对方已选好","target":"Opponent has chosen","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.CmdOppPicking","source":"对方正在选择…","target":"Opponent is choosing…","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.CmdOppToast","source":"对方技能「{0}」：{1}","target":"{0}\"：{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.CmdOppToast","source":"对方技能「{0}」：{1}","target":"Opponent's skill \"{0}\": {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.CmdPickHint","source":"选好后双方公开 · 时间到自动选第一张 · 技能不花能量","target":"Both picks are revealed once made · The first card is picked when time runs out · Skills cost no energy","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.CmdPickTitleAtk","source":"选择本局的灾祸意志","target":"Choose this match's Calamity Will","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.CmdPickTitleDef","source":"选择本局的领航者指令","target":"Choose this match's Navigator Orders","origin":"repository-textmap-en","state":"translated"}
@@ -7593,13 +7593,13 @@
 {"sourceKey":"UI.SDeck.Cooling","source":"冷却中","target":"On cooldown","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.CostCd","source":"花费 {0} · 冷却 {1} 秒","target":"Cost {0} · Cooldown {1} s","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DailyRewardTitle","source":"每日奖励（每天 5 点刷新）","target":"Daily Rewards (reset daily at 5:00)","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.DailyRewards","source":"每日奖励：","target":"Daily Reward：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.DailyRewards","source":"每日奖励：","target":"Daily rewards:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckAdd","source":"加入阵容","target":"Add to lineup","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckAtk","source":"攻击 {0}","target":"Attack {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckAvg","source":"平均花费 {0}","target":"Average cost {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckCount","source":"已选 {0}/{1}","target":"Selected {0}/{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.DeckFull","source":"阵容满了：先点上面一张要换掉的卡，再点「加入阵容」","target":"Fully filled：with a card to be replaced and then \"join the position\"","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.DeckFull2","source":"阵容满了：把卡拖到要替换的卡槽上，或先点一张卡槽里的卡再点「加入阵容」","target":"The position is full of：dragged the card into the slot to be replaced, or by clicking a card in the slot and then clicking on it","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.DeckFull","source":"阵容满了：先点上面一张要换掉的卡，再点「加入阵容」","target":"Lineup full: first tap the card above you want to replace, then tap \"Add to lineup\"","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.DeckFull2","source":"阵容满了：把卡拖到要替换的卡槽上，或先点一张卡槽里的卡再点「加入阵容」","target":"Lineup full: drag the card onto the slot you want to replace, or tap a card in a slot first and then tap \"Add to lineup\"","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckInvalid","source":"阵容不合法，已恢复成上次保存的","target":"Invalid lineup; restored to the last saved one","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckMustFull","source":"阵容必须带满才能保存","target":"The lineup must be full to save","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckNoPiece","source":"⚠ 没带皮皮，前期会很穷","target":"⚠ Without Piece, you'll be short on energy early on","origin":"repository-textmap-en","state":"translated"}
@@ -7611,9 +7611,9 @@
 {"sourceKey":"UI.SDeck.DeckSaved","source":"{0}阵容已保存","target":"{0} lineup saved","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckStats","source":"花费 {0} · 冷却 {1} 秒 · 生命 {2}","target":"Cost {0} · Cooldown {1} s · HP {2}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DeckTip","source":"点一张已选的卡选中，再点它移出；选中后点另一张交换位置（= 局内卡牌栏顺序）","target":"Tap a selected card to pick it, tap it again to remove it; while picked, tap another card to swap places (= in-match card bar order)","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.DeckTip2","source":"拖动换卡：卡池拖到卡槽 = 加入 / 替换；卡槽之间拖 = 换位；拖回卡池 = 移出。点一张卡看详情","target":"Drag and drop the：pool to the slot = join/replaced; drag out between the slot = replaced; drag back to pool = left. Tap a card to see details","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.DeckTip2","source":"拖动换卡：卡池拖到卡槽 = 加入 / 替换；卡槽之间拖 = 换位；拖回卡池 = 移出。点一张卡看详情","target":"Drag to change cards: card pool to slot = add / replace; slot to slot = swap places; back to the card pool = remove. Tap a card for details","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Defended","source":"我们抵御住了敌人","target":"We held off the enemy","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Desc.Armorman","source":"举盾的小兵：生命 500，走得慢但最抗打。","target":"Shield：HP 500. Slow but most resistant.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Desc.Armorman","source":"举盾的小兵：生命 500，走得慢但最抗打。","target":"A grunt with a raised shield: HP 500, slow but the best at taking hits.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Axe","source":"每 8 秒蓄好一记重拍：下一刀 150，骇影喵冲上来就一刀倒下；平时每 1.5 秒砍 20（前方 2 格）。","target":"Charges a heavy smash every 8 s: the next swing deals 150, so a charging Terrorshade Cat drops in one blow; otherwise slashes for 20 every 1.5 s (2 tiles ahead).","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.BDark","source":"突刺前走得快（2.5 秒 1 格）；第一次被船员挡住时「突刺」越过他落到后面一格（后面有人就停下），之后恢复正常速度。","target":"Moves fast before its lunge (1 tile per 2.5 s); the first time a crew member blocks it, it \"Lunges\" over them and lands on the tile behind (stopping if that tile is occupied), then returns to normal speed.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Crab","source":"终结者，生命 1000；普攻每 2 秒 200 伤害；每 12 秒「硫磺天火」烧周围 3×3 的船员，可能眩晕。开局 45 秒后才能派。","target":"The Finisher. HP 1000; basic attack deals 200 damage every 2s; every 12s, \"Sulfur Skyfire\" burns crew in the surrounding 3×3, possibly stunning. Can only be deployed 45s after the match starts.","origin":"repository-textmap-en","state":"translated"}
@@ -7622,14 +7622,14 @@
 {"sourceKey":"UI.SDeck.Desc.Fang","source":"前方 1 格有敌人就咬：生命 300 以下的整只吞掉，然后咀嚼 15 秒（照样挡路）；更大的每 1.5 秒咬一口 100，咬到 300 以下再吞。","target":"Bites any enemy 1 tile ahead: swallows anything under 300 HP whole, then chews for 15 s (still blocking); bigger ones get bitten for 100 every 1.5 s until under 300, then swallowed.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Fireman","source":"体型巨大、走得很慢，重锤每 3 秒砸 200。第一次掉到半血时，把背上的垃圾桶怪扔到前方 3 格。只能走传送门，开局 90 秒后才能派。","target":"Huge and very slow; its sledgehammer smashes for 200 every 3 s. The first time it drops to half HP, it throws the Trash Can Monster on its back 3 tiles ahead. Can only come through portals; deployable 90 s after the battle starts.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Flamethrower","source":"戴头盔的喷火兵：生命 200。离船员 3 格就停下，每 0.3 秒喷火烧前方 3 格内的全部船员（每次 10）。","target":"Helmeted flamethrower: HP 200. Stops when 3 cells from crew, spraying fire every 0.3s to burn all crew within 3 cells ahead (10 each time).","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Desc.Gangster","source":"进到防守区才开火：本行有船员就停下，每 3 秒单发抛射越过前排，砸本行最靠扶梯的船员 20（打萨卡多屏障 40，场上 3 个以上黑帮老大时 30）；本行没人就慢慢往前走。","target":"Go to the defensive zone to stop with the crew of the：line, shoot the crew every 3 seconds by throwing them over the frontline and smashing the crew of the line most dependent on the elevator 20 (Sacadorett 40, 30 when more than 3 mafia are on the side); no one on the line is moving slowly.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Desc.Gangster","source":"进到防守区才开火：本行有船员就停下，每 3 秒单发抛射越过前排，砸本行最靠扶梯的船员 20（打萨卡多屏障 40，场上 3 个以上黑帮老大时 30）；本行没人就慢慢往前走。","target":"Only opens fire once inside the defense zone: if there is crew in its row it stops, and every 3 s lobs a single shot over the front line at the crew member in the row closest to the escalator for 20 (40 against Sacador's barrier; 30 with 3 or more Mafia Bosses on the field); if there is no crew in the row, it slowly walks forward.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Igna","source":"任意一行有敌人就每 1.5 秒发 2 发追踪魔法子弹（每发 10），自动锁定最近的敌人、能打到别的行；目标死了就改打离子弹最近的敌人。骇影喵会按一半反弹。","target":"If any row has enemies, fires 2 homing magic bullets every 1.5 s (10 each), locking onto the nearest enemy and able to hit other rows; if the target dies, they switch to the enemy nearest the bullet. A Terrorshade Cat reflects half back.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Igna4","source":"任意一行有敌人就每 {0} 秒发 {1} 发追踪魔法子弹（每发 {2}），自动锁定最近的敌人、能打到别的行；目标死了就改打离子弹最近的敌人。骇影喵会按一半反弹。","target":"If any row has enemies, fires {1} homing magic bullets every {0} s ({2} each), locking onto the nearest enemy and able to hit other rows; if the target dies, they switch to the enemy nearest the bullet. A Terrorshade Cat reflects half back.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.KPW3","source":"纯挡路，不攻击；生命 1000。","target":"Purely a blocker, doesn't attack; 1000 HP.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Laimont","source":"不攻击。每 1 秒给自己周围 3×3 的船员各回 10 生命。","target":"Doesn't attack. Every second, restores 10 HP to each crew member in the surrounding 3×3.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Liufeng","source":"船上最硬的高墙（生命 600）。跳跃、突刺类的怪越不过他：暗男爵突刺被挡下，狗鱼飞扑落在他面前、不再跳。小被动「火拳」：每 2 秒给贴脸的敌人一拳 20。","target":"The toughest high wall on the ship (600 HP). Leaping and lunging monsters can't get past: the Dark Baron's lunge is stopped, and a pouncing Dogfish lands in front of him and stops leaping. Minor passive \"Fire Fist\": punches an adjacent enemy for 20 every 2 s.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Mercenary","source":"普通小兵，生命 100。铺量、撞推车都靠它。","target":"Basic grunt, 100 HP. Your go-to for flooding numbers and ramming carts.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Desc.Octopus","source":"2 格远程，每 10 秒喷一团墨汁：50 法术伤害，被喷中的船员 4 秒内什么都做不了。","target":"2 grid distance, jet every 10 seconds with a juice juice of：50 surgical damage. Nothing can be done in 4 seconds by the crew.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Desc.Octopus","source":"2 格远程，每 10 秒喷一团墨汁：50 法术伤害，被喷中的船员 4 秒内什么都做不了。","target":"2-tile range. Sprays a blob of ink every 10 s: 50 magic damage, and crew hit by it can't do anything for 4 s.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Opray","source":"每 3 秒以 3 格内最近的敌人为中心打 3×3：10 伤害并「感电」7 秒（减速 30%，每次挨打多受 2 点伤害）。","target":"Every 3 s, strikes a 3×3 centered on the nearest enemy within 3 tiles: 10 damage and \"Shock\" for 7 s (30% slow, takes 2 extra damage per hit).","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Opray4","source":"每 {0} 秒对面前 3×3（前方 3 格 × 本行和上下各一行）内所有敌人造成 {1} 伤害并减速 {2}%，持续 {3} 秒；面前没有敌人就不出手。","target":"Every {0} s, deals {1} damage to all enemies in the 3×3 ahead (3 tiles ahead × his row and the rows above and below) and slows them by {2}% for {3} s; doesn't act if no enemy is ahead.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Piece","source":"不攻击。放下 10 秒后开始，每 9 秒产出 55 舰能（终极时刻每次 110）。开局第 1 分钟里卡牌冷却只要 5 秒。","target":"Doesn't attack. Starting 10 s after placement, produces 55 Ship Energy every 9 s (110 each during the Final Phase). In the first minute of the match, card cooldown is only 5 s.","origin":"repository-textmap-en","state":"translated"}
@@ -7638,15 +7638,15 @@
 {"sourceKey":"UI.SDeck.Desc.Ricochet","source":"每 0.5 秒攻击前方 2 格内的一名敌人，每次 10 伤害。","target":"Every 0.5 s, attacks one enemy within 2 tiles ahead for 10 damage.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Ricochet7","source":"每 {0} 秒砍前方 2 格内的一名敌人 {1} 伤害。破反弹：对骇影喵造成 {2} 倍伤害。","target":"Every {0} seconds, slash one enemy within 2 tiles ahead for {1} damage. Anti-reflect: deals {2}× damage to Shadowcat.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Sacador","source":"防御屏障：以自己为中心 3×3 内的船员免疫敌人的弹道 / 远程伤害（反弹的子弹、炮弹、喷火、远程攻击）；屏障能挡 1000 伤害，挡够就破。不挡近战，敌人可以照常走过。","target":"Defense Barrier: crew in the 3×3 centered on Sacador are immune to enemy projectile / ranged damage (reflected bullets, shells, flames, ranged attacks); the barrier absorbs 1000 damage, then breaks. It doesn't block melee, and enemies can still walk through.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Desc.Scientist","source":"治疗光环：每秒给自己周围 3×3 受伤的怪各回 5 血；普攻有小概率让船员中毒。","target":"Heal：to give yourself around 3 x 3 injured every second in 5 blood; the general attack has a chance to poison the crew.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Desc.Scorpion","source":"每 2.5 秒朝最近的敌人扔一瓶毒药：目标 100 伤害，周围 1 格内其他敌人各 40。","target":"Throw a potion：target 100 damage every 2.5 seconds at the nearest enemy, around 1 block of other enemies each 40.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Desc.Scientist","source":"治疗光环：每秒给自己周围 3×3 受伤的怪各回 5 血；普攻有小概率让船员中毒。","target":"Healing aura: every second, restores 5 HP to each wounded monster in the surrounding 3×3; basic attacks have a small chance to poison crew.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Desc.Scorpion","source":"每 2.5 秒朝最近的敌人扔一瓶毒药：目标 100 伤害，周围 1 格内其他敌人各 40。","target":"Every 2.5 s, throws a bottle of poison at the nearest enemy: 100 damage to the target and 40 to each other enemy within 1 tile.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Serval","source":"放下 8 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 1.5 格内所有敌人各 600，然后现身变成普通近战。","target":"Goes into hiding 8 s after placement (semi-transparent, doesn't block, can't be targeted, immune to area damage). The first enemy to step onto his tile triggers a flash backstab: every enemy within 1.5 tiles takes 600, then he reveals himself as a normal melee unit.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Serval7","source":"放下 {0} 秒后潜伏（半透明、不挡路、选不中、范围打不到）。第一个走进他这一格的敌人触发闪身背刺：周围 {1} 格内所有敌人各 {2}，然后现身变成普通近战。","target":"Goes into hiding {0} s after placement (semi-transparent, doesn't block, can't be targeted, immune to area damage). The first enemy to step onto his tile triggers a flash backstab: every enemy within {1} tiles takes {2}, then he reveals himself as a normal melee unit.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.ServalCloak","source":"赤潮风波里，潜伏后的他灾祸完全看不见。","target":"In Scarlet Tide Storm, the Calamity side can't see him at all once he's hidden.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Severin","source":"樱桃炸弹：放下后吟唱 3 秒（无敌、敌人不会打她），然后以自己为中心 3×3 血爆 500 伤害，随后消失。","target":"Cherry Bomb: After being placed, channels for 3 seconds (invincible, enemies won't attack him), then blood-bursts for 500 damage in a 3×3 area centered on himself, and then disappears.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Desc.Trashcan","source":"火焰人扔出来的小怪：走到船员面前 2 秒后爆炸，3×3 船员各 60；被打死也会原地爆炸。","target":"A minion thrown out by the Fireman: explodes 2s after walking in front of crew, each crew in the 3×3 takes 60; when killed, it also explodes on the spot.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Desc.WraithKit","source":"近战爪击。不吃飞行道具：零的子弹、蝎的毒瓶打到它会按一半伤害原路弹回，打本行第一个船员。","target":"Melee claws. Do not eat：zero bullets and the scorpion bottle hit it by half of the damage to the original track, hitting the first crew of the line.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Desc.Zero","source":"每 1 秒射一发子弹（飞行速度 3 格/秒，打中才算），每发 12 伤害。点场上的零可以单独升级：150 升 2 级（每次 2 发）、300 升 3 级（每次 4 发）。","target":"Shoot a bullet every 1 second (flight velocity 3 per second), and every 12 injuries. Zero on a point can be individually upgraded to：150 liters 2 for every 2 tons, 300 liters 3 for every 4 tons.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Desc.WraithKit","source":"近战爪击。不吃飞行道具：零的子弹、蝎的毒瓶打到它会按一半伤害原路弹回，打本行第一个船员。","target":"Melee claws. Immune to projectiles: Zero's bullets and Paracel's poison bottles bounce straight back at half damage and hit the first crew member in the row.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Desc.Zero","source":"每 1 秒射一发子弹（飞行速度 3 格/秒，打中才算），每发 12 伤害。点场上的零可以单独升级：150 升 2 级（每次 2 发）、300 升 3 级（每次 4 发）。","target":"Fires a bullet every 1 s (flies at 3 tiles/s and only counts when it hits), 12 damage each. Tap Zero on the field to upgrade him separately: 150 for Lv. 2 (2 bullets each time), 300 for Lv. 3 (4 bullets each time).","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DetailAtk","source":"攻击 {0} / {1} 秒","target":"Attack {0} / {1} s","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DetailMove","source":"{0} 秒走 1 格","target":"1 tile per {0} s","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.DetailRange","source":"射程 {0} 格","target":"Range {0} tiles","origin":"repository-textmap-en","state":"translated"}
@@ -7762,10 +7762,10 @@
 {"sourceKey":"UI.SDeck.HallAutoLow","source":"帧率偏低，已自动切到流畅模式","target":"Low frame rate; switched to Smooth mode automatically","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.HallFriendSub","source":"邀请在线好友，房间里约战","target":"Invite online friends to a battle room","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.HallHigh","source":"精美","target":"Quality","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.HallLoading","source":"今日战绩：读取中…","target":"Casual：read…","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.HallLoading","source":"今日战绩：读取中…","target":"Today's record: loading…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.HallLow","source":"流畅","target":"Smooth","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.HallLowOff","source":"已切到精美模式：实时 3D 背景","target":"Fade 3D background touched on beautiful mode：","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.HallLowOn","source":"已切到流畅模式：背景改成静态画面","target":"Shift mode：background changed to static screen","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.HallLowOff","source":"已切到精美模式：实时 3D 背景","target":"Switched to Quality mode: real-time 3D background","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.HallLowOn","source":"已切到流畅模式：背景改成静态画面","target":"Switched to Smooth mode: the background is now a still image","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.HallMatchSub","source":"10 秒没配到真人就安排 AI 对手","target":"An AI opponent is arranged if no human is found within 10 seconds","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.HallPracticeSub","source":"和 AI 练手，不计战绩","target":"Practice against AI; not recorded","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Help","source":"玩法说明","target":"How to Play","origin":"repository-textmap-en","state":"translated"}
@@ -7799,14 +7799,14 @@
 {"sourceKey":"UI.SDeck.MatchAgain","source":"继续匹配","target":"Continue matching","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.MatchAiTip","source":"{0} 秒内没匹配到真人，会为你安排 AI 对手","target":"If no human is found within {0} seconds, you'll get an AI opponent","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.MatchMax","source":"最多等待 {0} 秒","target":"Wait up to {0} s","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.MatchPref","source":"想玩：{0}","target":"Want to play：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.MatchPref","source":"想玩：{0}","target":"Want to play as: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.MatchTimeout","source":"暂时没有找到对手，请稍后再试","target":"No opponent found for now, please try again later","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Matching","source":"匹配中","target":"Matching","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.MatchingMode","source":"{0} · 匹配中","target":"{0} · Matching","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Me","source":"我方","target":"You","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Menu","source":"菜单","target":"Menu","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.MenuOnline","source":"联机对局不能暂停。开局 60 秒后可以投降。","target":"Online matches can't be paused. You can surrender 60 s after the start.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.MenuPractice","source":"人机练习：可以随时退出。","target":"Human practice：can quit at any time.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.MenuPractice","source":"人机练习：可以随时退出。","target":"AI Practice: you can leave at any time.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ModeMaint","source":"维护中","target":"Under maintenance","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ModeNormal","source":"普通模式","target":"Normal Mode","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ModeNormalSub","source":"经典 1v1 · 原汁原味","target":"Classic 1v1 · Original rules","origin":"repository-textmap-en","state":"translated"}
@@ -7849,7 +7849,7 @@
 {"sourceKey":"UI.SDeck.OppSurrender","source":"对手投降了","target":"Opponent surrendered","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.OtherLeft","source":"对方已离开房间，可以再邀请好友","target":"The other player left the room; you can invite another friend","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.OtherNotReady","source":"对方还没有准备","target":"The other player isn't ready yet","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.OtherOldVersion","source":"双方版本不一致：对方的游戏版本太旧，请对方更新到最新包","target":"The two versions don't match the game version of：, please update to the latest package","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.OtherOldVersion","source":"双方版本不一致：对方的游戏版本太旧，请对方更新到最新包","target":"The two versions don't match: the other player's game is too old. Please ask them to update to the latest version","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.PeerOld","source":"对方版本过低","target":"The other player's version is too old","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.PeerOldBackNormal","source":"对方版本过低，已改回普通模式","target":"The other player's version is too old; switched back to Normal Mode","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Phase2Toast","source":"第 2 分钟起 · 灾祸能量 +50/次","target":"From minute 2 · Calamity energy +50 per tick","origin":"repository-textmap-en","state":"translated"}
@@ -7874,7 +7874,7 @@
 {"sourceKey":"UI.SDeck.RecordShort","source":"今日 {0} 胜 {1} 负 · 每日奖励 {2}/{3}","target":"Today {0}W {1}L · Daily rewards {2}/{3}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Reject","source":"拒绝","target":"Decline","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Relaxed","source":"等的有点久，已为你放宽为随机阵营","target":"The wait was getting long, so you've been switched to a random side","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Resident","source":"活动时间：常驻 · 1V1 联机","target":"Active time：Permanent · 1V1 Connections","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Resident","source":"活动时间：常驻 · 1V1 联机","target":"Event period: Permanent · 1V1 online","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ResultLose","source":"失败","target":"Defeat","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ResultWin","source":"胜利","target":"Victory","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Resume","source":"继续游戏","target":"Resume","origin":"repository-textmap-en","state":"translated"}
@@ -7932,9 +7932,9 @@
 {"sourceKey":"UI.SDeck.Role.Zero","source":"射手","target":"Shooter","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.RoomDisband","source":"房间已解散","target":"Room disbanded","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Rules","source":"<b>胜负</b>\n· 进攻方：任意 1 只怪物走上扶梯（这一行的医疗小车已经出动过）就赢。\n· 防守方：撑满 5 分钟就赢。\n\n<b>操作</b>\n· 领航者：选船员卡 → 点左边 8 列里的空格放下（最右边 2 列是敌人的进场区，不能放）。\n· 灾祸：选怪物卡 → 点某一行，怪物从这一行的传送门出来；也可以点绿格（最右 2 列）直接放下，怪物传送现身 1 秒后出发（凶爪水母、大兔子只能走传送门）。\n· 领航者道具：点场上的零可以单独升级；卡牌栏最右边的「撤退」无人机可以把船员撤下甲板。\n\n<b>医疗小车 5 号</b>\n· 每行扶梯口有 1 台，第一只走到扶梯口的怪会让它出动、撞飞这一行所有怪，然后离场。\n· 每撞一台，进攻方立刻 +75 赤潮因子。\n\n<b>能量</b>\n· 领航者：每 6 秒 +50 舰能，终极时刻（最后 2 分钟）翻倍；皮皮每 9 秒额外 +55（终极时刻 +110）。\n· 灾祸：每 2 秒到账，第 1 分钟 +25、第 2–3 分钟 +50、终极时刻（最后 2 分钟）+100；最后 1 分钟「灾祸狂潮」每 1 秒 +100、怪物卡冷却再减 2 秒；每打倒 1 个船员 +50（西维林自爆不算）。\n· 领航者的舰能没有上限。\n\n<b>阵容（v0.7）</b>\n· 「我的阵容」里各存一套：领航者 10 张船员（撤退固定带）、灾祸 10 张怪物；必须带满、不能重复，按排好的顺序放进局内卡牌栏。\n· 双方阵容公开：开局时亮出，局内点对手头像还能再看。","target":"<b>Winning</b>\n· Attacker: wins when any 1 monster steps onto an escalator (in a row whose medical cart has already been used).\n· Defender: wins by holding out for 5 full minutes.\n\n<b>Controls</b>\n· Navigator: pick a crew card → tap an empty tile in the left 8 columns to place it (the rightmost 2 columns are the enemy entry zone and can't be used).\n· Calamity: pick a monster card → tap a row and the monster comes out of that row's portal; you can also tap a green tile (rightmost 2 columns) to place it directly, and it sets off 1 second after appearing (Fierce-Claw Jellyfish and Red Bunny Doll can only use portals).\n· Navigator tools: tap Zero on the field to upgrade him; the \"Retreat\" drone at the right end of the card bar pulls crew off the deck.\n\n<b>Medical Cart No. 5</b>\n· One sits at each escalator entrance. The first monster to reach it sends the cart out, knocking back every monster in that row before it leaves the field.\n· Each cart triggered gives the attacker +75 Scarlet Tide Factor at once.\n\n<b>Energy</b>\n· Navigator: +50 Ship Energy every 6s, doubled in the Final Phase (last 2 minutes); Piece adds +55 every 9s (+110 in the Final Phase).\n· Calamity: paid every 2s: +25 in minute 1, +50 in minutes 2–3, +100 in the Final Phase (last 2 minutes); the last minute is \"Calamity Rampage\": +100 every second and monster card cooldowns cut by another 2s; +50 per crew member knocked out (Severin's self-destruct doesn't count).\n· The Navigator's Ship Energy has no cap.\n\n<b>Lineups (v0.7)</b>\n· \"My Lineup\" stores one set per side: Navigator 10 crew cards (Retreat always included), Calamity 10 monster cards; all slots must be filled, no duplicates, and cards enter the in-match card bar in the order you set.\n· Both lineups are public: shown at the start, and you can tap the opponent's avatar in-match to see them again.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.RushTag","source":"灾祸狂潮：能量 ×2、冷却 -{0} 秒","target":"Funny：Power x 2, Cooling -{0} s","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.RushTagNoCd","source":"灾祸狂潮：能量 ×2","target":"Funny：Energy X 2","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.ScoutHint","source":"点迷雾里的一格（第 7–10 列）：防卫3号打一发照明弹，照亮 3 行","target":"A piece of flare in the fog (column 7–10)：for KPW-3 and light 3 lines","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.RushTag","source":"灾祸狂潮：能量 ×2、冷却 -{0} 秒","target":"Calamity Rampage: energy ×2, cooldown -{0} s","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.RushTagNoCd","source":"灾祸狂潮：能量 ×2","target":"Calamity Rampage: energy ×2","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.ScoutHint","source":"点迷雾里的一格（第 7–10 列）：防卫3号打一发照明弹，照亮 3 行","target":"Tap a tile in the fog (columns 7–10): KPW-3 fires a flare that lights up 3 rows","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ScoutTool","source":"照明弹","target":"Flare","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.ScoutWrongCol","source":"照明弹只能打在迷雾里（第 7–10 列）","target":"Flares can only be fired into the fog (columns 7–10)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.SideAtk","source":"灾祸","target":"Calamity","origin":"repository-textmap-en","state":"translated"}
@@ -7955,7 +7955,7 @@
 {"sourceKey":"UI.SDeck.StatKills","source":"击倒数","target":"Knockdowns","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.StatPlaced","source":"出卡数","target":"Cards played","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.StatTime","source":"用时","target":"Time","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.StormBanner","source":"赤潮风波：指挥官技能 · 战争迷雾 · 甲板事件","target":"Debris Wave：Commander's Skills · War Fog/Mist KB Events","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.StormBanner","source":"赤潮风波：指挥官技能 · 战争迷雾 · 甲板事件","target":"Scarlet Tide Storm: Commander skills · Fog of war · Deck events","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.StormClosedTip","source":"赤潮风波维护中，先玩普通模式吧","target":"Scarlet Tide Storm is under maintenance; play Normal Mode for now","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.StormNeedUpdate","source":"请更新客户端后再玩赤潮风波","target":"Please update the client to play Scarlet Tide Storm","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.StormPeerOld","source":"对方版本过低，不能玩赤潮风波","target":"The other player's version is too old for Scarlet Tide Storm","origin":"repository-textmap-en","state":"translated"}
@@ -7987,8 +7987,8 @@
 {"sourceKey":"UI.SDeck.Upgrade","source":"升级 {0}","target":"Upgrade {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.UpgradeMax","source":"已满级","target":"Max level","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.UpgradeZero","source":"升级零","target":"Upgrade Zero","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.UseBoth","source":"随机阵营：配到哪边用哪边的阵容","target":"Random Faction：to which side of the arrays are assigned","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.UseDeck","source":"将使用：{0}阵容","target":"Will use：{0}bular","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.UseBoth","source":"随机阵营：配到哪边用哪边的阵容","target":"Random side: uses the lineup of whichever side you get","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.UseDeck","source":"将使用：{0}阵容","target":"Will use: {0} lineup","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Armorman","source":"怕：瑟瓦尔、西维林","target":"Weak to: Serval, Severin","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Axe","source":"克制：骇影喵","target":"Counters: Terrorshade Cat","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.BDark","source":"怕：流烽、利齿","target":"Weak to: Liufeng, Fang","origin":"repository-textmap-en","state":"translated"}
@@ -8000,7 +8000,7 @@
 {"sourceKey":"UI.SDeck.Vs.Flamethrower","source":"怕：萨卡多、零","target":"Weak to: Sacador, Zero","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Gangster","source":"怕：萨卡多、零","target":"Weak to: Sacador, Zero","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Igna","source":"克制：成群的怪、漏网的怪","target":"Counters: swarms, stragglers","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Vs.KPW3","source":"克制：雇佣兵、持盾兵","target":"Speed up：mercenaries, Shields","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Vs.KPW3","source":"克制：雇佣兵、持盾兵","target":"Counters: Mercenary, Shield Trooper","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Laimont","source":"克制：头盔兵、医疗兵","target":"Counters: Helmet Trooper, Field Medic","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Liufeng","source":"克制：狗鱼、暗男爵","target":"Counters: Dogfish, Dark Baron","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Mercenary","source":"怕：零、奥普雷","target":"Weak to: Zero, Opray","origin":"repository-textmap-en","state":"translated"}
@@ -8015,7 +8015,7 @@
 {"sourceKey":"UI.SDeck.Vs.Serval","source":"克制：持盾兵、成群的小兵","target":"Counters: Shield Troopers, swarms of grunts","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.Severin","source":"克制：扎堆的怪、大兔子","target":"Counters: clumped-up monsters, Big Rabbit","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Vs.WraithKit","source":"怕：弹痕、AXE","target":"Weak to: Ricochet, AXE","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Vs.Zero","source":"克制：雇佣兵、凶爪水母","target":"Speed up the：mercenary and murderous father","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Vs.Zero","source":"克制：雇佣兵、凶爪水母","target":"Counters: Mercenary, Fierce-Claw Jellyfish","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.VsFriend","source":"好友","target":"Friend","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.VsGo","source":"开战！","target":"Fight!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.VsLevel","source":"领阶 {0}","target":"Rank {0}","origin":"repository-textmap-en","state":"translated"}
@@ -8116,14 +8116,14 @@
 {"sourceKey":"UI.Shop.Buy","source":"购买","target":"Buy","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.Decoration","source":"装饰度{0}","target":"Decor {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.FurnitureNotOpen","source":"家具商店暂未开放","target":"Furniture Shop not yet available","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Shop.InventoryContain","source":"已有数量：{0}","target":"Amount：{0}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Shop.InventoryContain","source":"已有数量：{0}","target":"Owned: {0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.ItemNameStack","source":"{0}×{1}","target":"{0}X{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.LimitDaily","source":"本日剩余{0}/{1}","target":"Today: {0}/{1} left","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.LimitMonthly","source":"本月剩余{0}/{1}","target":"This month: {0}/{1} left","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.LimitTotal","source":"剩余{0}/{1}","target":"{0}/{1} left","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.LimitWeekly","source":"本周剩余{0}/{1}","target":"This week: {0}/{1} left","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.OwnedNum","source":"已有数量：<color=#DC850A>{0}</color>","target":"Owned: <color=#DC850A>{0}</color>","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Shop.RefreshCountDownHint","source":"刷新倒计时：","target":"Refresh countdown：","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Shop.RefreshCountDownHint","source":"刷新倒计时：","target":"Refreshes in:","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.Sell","source":"出售","target":"Sell","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.Skin.GiftHint","source":"购买即可获得","target":"Obtained with purchase","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Shop.Skin.HeroNotOwned","source":"尚未拥有该角色","target":"Character not owned yet","origin":"repository-textmap-en","state":"translated"}
@@ -8177,7 +8177,7 @@
 {"sourceKey":"UI.SubCardGrowth.Close","source":"关闭","target":"Close","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.CoinCost","source":"消耗金币","target":"Gold Cost","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.Common","source":"使用通用材料补全","target":"Fill with Universal Materials","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SubCardGrowth.CommonDemo","source":"Demo：通用材料补全需要后端支持，本次未消耗","target":"Demo：Generic Material Completion requires backend support, this time not consumed","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SubCardGrowth.CommonDemo","source":"Demo：通用材料补全需要后端支持，本次未消耗","target":"Demo: filling with Universal Materials needs server support; nothing was consumed this time","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.CommonExpAsk","source":"用 {0} 按比例折算成经验放入（比例待定），当前持有 {1}。","target":"Convert {0} into EXP at a set ratio (ratio TBD). Currently owned: {1}.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.CommonTitle","source":"使用通用材料补全","target":"Fill with Universal Materials","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.Confirm","source":"确认","target":"Confirm","origin":"repository-textmap-en","state":"translated"}
@@ -8227,7 +8227,7 @@
 {"sourceKey":"UI.SubCardGrowth.TabBreak","source":"突破","target":"Breakthrough","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.TabDetail","source":"详情","target":"Details","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.TabIntensify","source":"强化","target":"Enhance","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SubCardGrowth.TierUp","source":"技能等阶进阶：{0} → {1}","target":"Skill level advanced to：{0} | {1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SubCardGrowth.TierUp","source":"技能等阶进阶：{0} → {1}","target":"Skill tier up: {0} → {1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.Unequip","source":"卸下","target":"Unequip","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.UnequipAsk","source":"「{0}」正由 {1} 装配，确定卸下吗？","target":"\"{0}\" is equipped by {1}. Unequip it?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.UnequipAsk2","source":"「{0}」正由<color=#DC850A>{1}</color>装配，确定卸下吗？","target":"\"{0}\" is equipped by <color=#DC850A>{1}</color>. Unequip it?","origin":"repository-textmap-en","state":"translated"}
@@ -8235,7 +8235,6 @@
 {"sourceKey":"UI.SubCardGrowth.UnequipTitle","source":"卸下汐痕","target":"Unequip Tidemark","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.UpgradeDone","source":"强化成功  Lv.{0} → Lv.{1}","target":"Enhanced  Lv.{0} → Lv.{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SubCardGrowth.UpgradeDoneHead","source":"强化成功","target":"Enhanced","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SubCardGrowth.UpgradeDoneLv","source":"Lv.{0} → Lv.{1}","target":"Lv.{0} | Lv.{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.TDGame.Abyss","source":"深渊","target":"Abyss","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.TDGame.Accept","source":"欣然接受","target":"Gladly Accept","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.TDGame.ActGo","source":"前往","target":"Go","origin":"repository-textmap-en","state":"translated"}
