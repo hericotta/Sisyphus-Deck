@@ -64,7 +64,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 | Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006, DET-014 |
 | Stages | 108 | `/stages/[id]` | DET-007 |
 | Buffs | 8 | `/abyss` (`/buffs` redirects there) | BUFF-001, PRES-011 |
-| Drops | 168 | `/drops`, `/drops/[id]` | DROP-001 |
+| Drops | — | `/drops` (addresses of the former packs redirect) | DROP-001 |
 | Recipes | 72 (42 recipe / 30 composition) | `/recipes`, `/recipes/[slug]` | RECIPE-001 |
 | Search | 2,573 search docs | `/search` | SRCH-001..005 |
 | Navigation/shell | — | all pages | NAV-001..009 |
@@ -84,7 +84,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 - Tidemark: `/tidemarks/300101`.
 - Stage: `/stages/1001`.
 - Equipment: `/equipment/601016`.
-- Drop: `/drops/1`.
+- Drops: `/enemies/6011`, `/stages/200301`; old address `/drops/2001011`.
 - Recipe: `/recipes/recipe-70001`.
 - Search: `/search?q=Rydon`, `/search?q=a`, `/search?q=Rydon&type=character`.
 

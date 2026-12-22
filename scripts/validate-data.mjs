@@ -109,7 +109,6 @@ const items = readJson('items.json');
 const redirects = readJson('redirects.json');
 const enemies = readJson('enemies.json');
 const buffs = readJson('buffs.json');
-const drops = readJson('drops.json');
 const recipes = readJson('recipes.json');
 const stages = readJson('stages.json');
 const story = readJson('story.json');
@@ -130,7 +129,6 @@ for (const [name, value] of [
   ['items.json', items],
   ['enemies.json', enemies],
   ['buffs.json', buffs],
-  ['drops.json', drops],
   ['recipes.json', recipes],
   ['stages.json', stages],
   ['story.json', story],
@@ -170,7 +168,6 @@ expectCount('items', items.length, 357);
 expectCount('items in the game', items.filter((row) => row.inGame).length, 162);
 expectCount('enemies', enemies.length, 59);
 expectCount('buffs', buffs.length, 8);
-expectCount('drops', drops.length, 168);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
 expectCount('story', story.length, 1215);
@@ -183,7 +180,6 @@ assert(meta.counts.equipment === equipment.length, 'meta equipment count mismatc
 assert(meta.counts.items === items.length, 'meta item count mismatch');
 assert(meta.counts.enemies === enemies.length, 'meta enemy count mismatch');
 assert(meta.counts.buffs === buffs.length, 'meta buff count mismatch');
-assert(meta.counts.drops === drops.length, 'meta drop count mismatch');
 assert(meta.counts.recipes === recipes.length, 'meta recipe count mismatch');
 assert(meta.counts.stages === stages.length, 'meta stage count mismatch');
 assert(meta.counts.story === story.length, 'meta story count mismatch');
@@ -197,7 +193,6 @@ uniqueValues(items, (row) => row.slug, 'item slugs');
 uniqueValues(items, (row) => row.key, 'item keys');
 uniqueValues(enemies, (row) => row.id, 'enemy IDs');
 uniqueValues(buffs, (row) => row.id, 'buff IDs');
-uniqueValues(drops, (row) => row.id, 'drop IDs');
 uniqueValues(recipes, (row) => `${row.kind}|${row.id}`, 'recipe composite IDs');
 uniqueValues(recipes, (row) => row.slug, 'recipe slugs');
 uniqueValues(stages, (row) => row.id, 'stage IDs');
@@ -212,7 +207,6 @@ requireFields(equipment, 'equipment', ['id', 'path', 'name', 'provenance']);
 requireFields(items, 'items', ['id', 'slug', 'path', 'name', 'category', 'sources', 'uses', 'provenance']);
 requireFields(enemies, 'enemies', ['id', 'path', 'name', 'provenance']);
 requireFields(buffs, 'buffs', ['id', 'name', 'provenance']);
-requireFields(drops, 'drops', ['id', 'path', 'provenance']);
 requireFields(recipes, 'recipes', ['id', 'slug', 'path', 'name', 'provenance']);
 requireFields(stages, 'stages', ['id', 'path', 'name', 'provenance']);
 requireFields(story, 'story', ['id', 'slug', 'path', 'title', 'titleValue', 'provenance']);
@@ -226,7 +220,6 @@ for (const [label, rows] of [
   ['items', items],
   ['enemies', enemies],
   ['buffs', buffs],
-  ['drops', drops],
   ['recipes', recipes],
   ['stages', stages],
   ['story', story]
@@ -254,7 +247,6 @@ const routeSets = [
   ['/items/', new Set(items.map((row) => String(row.slug)))],
   ['/enemies/', new Set(enemies.map((row) => String(row.id)))],
   // Buff rows have no page: /buffs redirects to /abyss.
-  ['/drops/', new Set(drops.map((row) => String(row.id)))],
   ['/recipes/', new Set(recipes.map((row) => String(row.slug)))],
   ['/stages/', new Set(stages.map((row) => String(row.id)))],
   ['/story/', new Set(story.map((row) => String(row.slug)))]
@@ -302,7 +294,6 @@ for (const [label, rows] of [
   ['items', items],
   ['enemies', enemies],
   ['buffs', buffs],
-  ['drops', drops],
   ['recipes', recipes],
   ['stages', stages],
   ['story', story],
@@ -391,6 +382,6 @@ if (errors.length) {
 console.log('\nValidation passed.');
 console.log(`Source files verified: ${primaryVerified} primary + ${secondaryVerified} secondary`);
 console.log(`Normalized records: ${characters.length} characters, ${tidemarks.length} Tidemarks, ${skills.length} skills, ${equipment.length} equipment, ${items.length} items`);
-console.log(`Content records: ${enemies.length} enemies, ${buffs.length} buffs, ${drops.length} drops, ${recipes.length} recipes, ${stages.length} stages, ${story.length} story`);
+console.log(`Content records: ${enemies.length} enemies, ${buffs.length} buffs, ${recipes.length} recipes, ${stages.length} stages, ${story.length} story`);
 console.log(`Vietnamese keys: ${viEntries.length} (Crowdin ${sourceCounts.crowdin ?? 0}, reused ${sourceCounts['reuse-crowdin'] ?? 0})`);
 console.log(`Warnings: ${warnings.length}`);

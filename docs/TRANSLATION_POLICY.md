@@ -18,7 +18,8 @@ key the build takes the first translation it finds:
 
 Text that is not in the text map has its own files:
 
-- designers' comments that stand in for missing names: `scripts/localization/dev-comments.mjs`
+- names of the few things the text map leaves unnamed: `WORKING_NAME` in `scripts/lib/items.mjs`
+  and `devName` in `scripts/build-data.mjs`
 - lines of the story scripts: `data/localization/story-literal-translations.json`
 - character archives taken over from the archive site: `data/archive-overlay/`
 - the website's own wording: `src/lib/messages/{vi,en,zh}.ts`

@@ -55,14 +55,21 @@ const NAME_ONLY_CATEGORIES = [...new Set(['notes', 'echo', ...Object.values(NAME
 /** Rewards and costs are {Type, ID, Num}; Type says which table the ID is in. */
 const REWARD_TABLE = { 1: 'Res', 2: 'Goods', 5: 'UnionGoods' };
 
-const LOCALES = ['zh', 'vi', 'en'];
-
-/** The part of a designer's comment that names the thing, without the note in brackets. */
-function headOf(value) {
-  if (!value) return null;
-  const cut = (text) => (typeof text === 'string' ? text.replace(/\s*[（(].*$/s, '') : text);
-  return { ...value, ...Object.fromEntries(LOCALES.map((locale) => [locale, cut(value[locale])])) };
-}
+/** Things without a name in the game's text yet: what the designers' comment calls them. */
+const WORKING_NAME = {
+  'Box:211': ['四星伙伴自选箱', 'Rương tự chọn đồng đội 4★', '4★ Partner Selection Box'],
+  'Box:212': ['四星汐痕自选箱', 'Rương tự chọn Vết Triều 4★', '4★ Tidemark Selection Box'],
+  'Box:213': ['五星伙伴自选箱', 'Rương tự chọn đồng đội 5★', '5★ Partner Selection Box'],
+  'Box:214': ['五星汐痕自选箱', 'Rương tự chọn Vết Triều 5★', '5★ Tidemark Selection Box'],
+  'UnionGoods:1': ['金属', 'Kim loại', 'Metal'],
+  'UnionGoods:2': ['能源', 'Năng lượng', 'Energy'],
+  'UnionGoods:3': ['电解液', 'Dung dịch điện phân', 'Electrolyte'],
+  'Goods:390004': ['纪念道具「人类的幼稚结束了」', 'Vật phẩm kỷ niệm 「Sự ấu trĩ của nhân loại đã kết thúc」', 'Keepsake "The Childhood of Humanity Is Over"']
+};
+const workingName = (rowKey) => {
+  const [zh, vi, en] = WORKING_NAME[rowKey] ?? [];
+  return zh ? { key: null, zh, vi, en, viSource: 'dev-comment', enSource: 'dev-comment', translations: {}, translationSources: {} } : null;
+};
 
 /** "<name>的描述" is a stand-in the game still has for some descriptions. */
 const isStub = (text) => !text?.zh || /的?描述$/.test(text.zh);
@@ -83,15 +90,13 @@ function usedStrings(tables) {
  * @param localize key → localized text
  * @param iconSrc, portraitSrc  picture of an item, or the portrait that stands in for it
  *
- * Returns the records, the lookups `itemFor({ Type, ID })`, `itemOf(table, id)` and
- * `itemNamed(nameKey)`, and `nameFromComments(translate)`: a few rows have no name in
- * the game's text yet and take it from the designers' comment.
+ * Returns the records and the lookups `itemFor({ Type, ID })`, `itemOf(table, id)` and
+ * `itemNamed(nameKey)`.
  */
 export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }) {
   const items = [];
   const byRow = new Map();
   const byNameKey = new Map();
-  const unnamed = new Map();
   const exp = new Map([...(tables.EquipMaterial ?? []), ...(tables.SubCardMaterial ?? [])].map((row) => [row.ID, row.Exp]));
 
   for (const { table, name: nameField, text: textField } of ITEM_TABLES) {
@@ -112,7 +117,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc })
         id,
         slug: String(id),
         path: `/items/${id}`,
-        name: nameKey ? localize(nameKey) : null,
+        name: nameKey ? localize(nameKey) : workingName(rowKey),
         description: isStub(text) ? null : text,
         category: TABLE_CATEGORY[table] ?? goodsCategory(id) ?? 'special',
         inGame: true,
@@ -126,7 +131,6 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc })
       items.push(item);
       byRow.set(rowKey, item);
       if (nameKey) byNameKey.set(nameKey, item);
-      else unnamed.set(item, row.Comment);
     }
   }
 
@@ -173,27 +177,8 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc })
     items,
     itemOf,
     itemNamed: (nameKey) => byNameKey.get(nameKey) ?? null,
-    itemFor: (reward) => itemOf(REWARD_TABLE[reward?.Type], reward?.ID),
-    nameFromComments(translate) {
-      for (const [item, comment] of unnamed) item.name = headOf(translate(comment));
-    }
+    itemFor: (reward) => itemOf(REWARD_TABLE[reward?.Type], reward?.ID)
   };
-}
-
-/** What a drop pack gives: each reward with its chance (1 = always). */
-function dropContents(tables) {
-  const packs = new Map((tables.Drop ?? []).map((row) => [row.ID, row]));
-  const pools = new Map((tables.DropPool ?? []).map((row) => [row.ID, row]));
-  return (dropId) =>
-    (packs.get(dropId)?.DropPoolIds ?? []).flatMap((poolId) => {
-      const pool = pools.get(poolId);
-      const rewards = pool?.RewardPools ?? [];
-      const total = rewards.reduce((sum, reward) => sum + (reward.Weight ?? 0), 0);
-      return rewards.map((reward) => ({
-        reward,
-        chance: ((pool.DropRate ?? 1000) / 1000) * (rewards.length > 1 && total ? (reward.Weight ?? 0) / total : 1)
-      }));
-    });
 }
 
 /**
@@ -247,55 +232,41 @@ export function linkItems({ items, itemFor, itemOf, tables, stages, characters, 
   addTotals('sources', 'once', 'starting', null, rows('PlayerInit').map((row) => [row.Reward]));
 
   // ---- Where from: stages, enemies in the field ----
-  const contents = dropContents(tables);
-  const stageById = new Map(stages.map((stage) => [stage.id, stage]));
+  const itemByPath = new Map(items.map((item) => [item.path, item]));
   const floorDungeon = new Map(systems.resDungeons.flatMap((dungeon) => dungeon.stages.map((floor) => [floor.id, dungeon])));
   /** One entry for all floors of a dungeon that give an item: every run on its own, first clears added up. */
   const floors = new Map();
-  for (const row of rows('Stage')) {
-    const stage = stageById.get(row.ID);
-    if (!stage) continue;
-    const dungeon = floorDungeon.get(row.ID);
-    for (const [kind, packId] of [['stage', row.DropID], ['dungeon', row.RepeatDropID]]) {
-      for (const { reward, chance } of contents(packId)) {
-        const item = itemFor(reward);
+  for (const stage of stages) {
+    const dungeon = floorDungeon.get(stage.id);
+    for (const [kind, given] of [['stage', stage.rewards.first], ['dungeon', stage.rewards.repeat]]) {
+      for (const { path, num, chance = 1 } of given) {
+        const item = itemByPath.get(path);
         if (!item) continue;
-        if (!dungeon) {
-          add(item, 'sources', kind, { ...page(stage), tag: stage.stageIndex, num: reward.Num, chance });
+        const key = `${kind}|${dungeon?.id}|${item.key}`;
+        const seen = dungeon && floors.get(key);
+        if (!seen) {
+          const entry = { ...page(stage), path: dungeon ? `/resource-dungeons#res-${dungeon.id}` : stage.path, tag: stage.stageIndex, num, max: num, chance };
+          if (dungeon) floors.set(key, { entry, first: stage.stageIndex });
+          add(item, 'sources', kind, entry);
           continue;
         }
-        const key = `${kind}|${dungeon.id}|${item.key}`;
-        const seen = floors.get(key);
-        if (!seen) {
-          const entry = { ...page({ name: stage.chapter.name, path: `/resource-dungeons#res-${dungeon.id}` }), tag: stage.stageIndex, num: reward.Num, max: reward.Num, chance };
-          floors.set(key, { entry, first: stage.stageIndex });
-          add(item, 'sources', kind, entry);
-        } else {
-          const { entry, first } = seen;
-          entry.tag = `${first}–${stage.stageIndex}`;
-          if (kind === 'stage') entry.num = entry.max = entry.num + reward.Num;
-          else [entry.num, entry.max] = [Math.min(entry.num, reward.Num), Math.max(entry.max, reward.Num)];
-          entry.chance = Math.min(entry.chance, chance);
-        }
+        const { entry, first } = seen;
+        entry.tag = `${first}–${stage.stageIndex}`;
+        if (kind === 'stage') entry.num = entry.max = entry.num + num;
+        else [entry.num, entry.max] = [Math.min(entry.num, num), Math.max(entry.max, num)];
       }
     }
   }
-  const enemyById = new Map(enemies.map((enemy) => [enemy.id, enemy]));
   // Versions of one enemy (`copyOf`) count once, with the page of the first that drops something.
-  const packsByEnemy = Map.groupBy(rows('MonsterLevel', (row) => row.DropGoods1), (row) => enemyById.get(row.MonsterID)?.copyOf ?? row.MonsterID);
-  for (const levels of packsByEnemy.values()) {
-    const enemy = enemyById.get(levels[0].MonsterID);
-    if (!enemy) continue;
-    const found = new Map();
-    for (const packId of new Set(levels.map((row) => row.DropGoods1))) {
-      for (const { reward, chance } of contents(packId)) {
-        const item = itemFor(reward);
-        if (!item) continue;
-        const seen = found.get(item) ?? { num: reward.Num, max: reward.Num, chance: 0 };
-        found.set(item, { num: Math.min(seen.num, reward.Num), max: Math.max(seen.max, reward.Num), chance: Math.max(seen.chance, chance) });
+  for (const versions of Map.groupBy(enemies.filter((enemy) => enemy.drops.length), (enemy) => enemy.copyOf ?? enemy.id).values()) {
+    const listed = new Set();
+    for (const enemy of versions) {
+      for (const { path, num, max = num, chance = 1 } of enemy.drops) {
+        if (listed.has(path)) continue;
+        listed.add(path);
+        add(itemByPath.get(path), 'sources', 'enemy', { ...page(enemy), num, max, chance });
       }
     }
-    for (const [item, amount] of found) add(item, 'sources', 'enemy', { ...page(enemy), ...amount });
   }
 
   // ---- Shops, recipes, boxes, recruiting ----

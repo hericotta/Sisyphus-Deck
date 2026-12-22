@@ -47,7 +47,6 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     }
     if (sort === 'index') return String(a.stageIndex ?? '').localeCompare(String(b.stageIndex ?? ''), undefined, { numeric: true });
     if (sort === 'monsters') return (b.monsters?.length ?? 0) - (a.monsters?.length ?? 0) || a.id - b.id;
-    if (sort === 'drops') return (b.drops?.length ?? 0) - (a.drops?.length ?? 0) || a.id - b.id;
     return a.id - b.id;
   });
 
@@ -60,8 +59,6 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       name: stage.name,
       description: stage.description,
       stageIndex: stage.stageIndex,
-      stageIndexLabel: stage.stageIndexLabel,
-      commentLabel: stage.commentLabel,
       chapter: stage.chapter?.number ?? stage.chapter?.name ?? null,
       commentLevel: stage.commentLevel,
       heads: (stage.monsters ?? []).filter((monster: any) => monster.iconSrc).slice(0, 6).map((monster: any) => monster.iconSrc)

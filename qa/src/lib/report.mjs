@@ -20,7 +20,7 @@ const MODULES = [
   { key: 'tidemarks', label: 'Tidemarks', countKey: 'tidemarks', matchers: [/^TIDE-/, /^DET-006$/] },
   { key: 'stages', label: 'Stages', countKey: 'stages', matchers: [/^DET-007$/] },
   { key: 'buffs', label: 'Buffs', countKey: 'buffs', matchers: [/^BUFF-/] },
-  { key: 'drops', label: 'Drops', countKey: 'drops', matchers: [/^DROP-/] },
+  { key: 'drops', label: 'Drops', countKey: null, matchers: [/^DROP-/] },
   { key: 'recipes', label: 'Recipes', countKey: 'recipes', matchers: [/^RECIPE-/] },
   { key: 'search', label: 'Search', countKey: 'searchDocs', matchers: [/^SRCH-/] },
   { key: 'navigation', label: 'Navigation and shell', countKey: null, matchers: [/^NAV-/] },

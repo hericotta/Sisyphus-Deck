@@ -7,7 +7,8 @@ const read = (name) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data
 
 test('every reward and ingredient is a named item', () => {
   const rows = [
-    ...read('drops.json').flatMap((drop) => drop.pools.flatMap((pool) => pool.rewards)),
+    ...read('stages.json').flatMap((stage) => [...stage.rewards.first, ...stage.rewards.repeat]),
+    ...read('enemies.json').flatMap((enemy) => enemy.drops),
     ...read('recipes.json').flatMap((recipe) => [...recipe.costs, ...recipe.rewards])
   ];
   assert.ok(rows.length > 300);

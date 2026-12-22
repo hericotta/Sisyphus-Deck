@@ -1,7 +1,8 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
-  import { display, displayName, formatNumber, textOf } from '#lib/format';
+  import { display, displayName, formatNumber } from '#lib/format';
   import { enemyTierLabel } from '#lib/enum-display';
+  import ItemTiles from '#lib/components/ItemTiles.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import LevelStats from '#lib/components/LevelStats.svelte';
@@ -28,8 +29,7 @@
     ...enemy.cooldowns.map((entry: any, index: number) => ({
       label: entry.slot === 'attack' ? t(locale, 'enemies.attackCooldown') : tf(locale, 'enemies.skillCooldown', { 0: index }),
       value: `${formatNumber(Math.round(entry.seconds * 10) / 10, locale)}s`
-    })),
-    ...(enemy.dropCoin ? [{ label: t(locale, 'enemies.dropCoin'), value: formatNumber(enemy.dropCoin, locale) }] : [])
+    }))
   ]);
 
   let tabs = $derived(
@@ -37,7 +37,7 @@
       { id: 'overview', label: t(locale, 'detail.tab.overview'), show: true },
       { id: 'skills', label: t(locale, 'detail.tab.skills'), count: enemy.skills.length, show: enemy.skills.length },
       { id: 'stages', label: t(locale, 'detail.tab.stages'), count: enemy.stages.length, show: enemy.stages.length },
-      { id: 'drops', label: t(locale, 'detail.tab.drops'), count: enemy.drops.length, show: enemy.drops.length },
+      { id: 'drops', label: t(locale, 'drops.title'), count: enemy.drops.length, show: enemy.drops.length },
       { id: 'versions', label: t(locale, 'enemies.versions'), count: enemy.versions.length, show: enemy.versions.length }
     ].filter((tab) => tab.show)
   );
@@ -117,18 +117,8 @@
 
   {#if enemy.drops.length}
     <section id="drops" class="detail-section">
-      <h2 class="section-title mb-2">{t(locale, 'enemies.drops')}</h2>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        {#each enemy.drops as drop (drop.id)}
-          <LinkTile
-            href={drop.path}
-            title={textOf(drop.label, locale) ?? `${t(locale, 'stage.drops')} ${drop.id}`}
-            subtitle={`${drop.pools} ${t(locale, 'drops.pools').toLowerCase()}`}
-            icon="gift"
-            size={36}
-          />
-        {/each}
-      </div>
+      <h2 class="section-title mb-2">{t(locale, 'drops.title')}</h2>
+      <ItemTiles items={enemy.drops} {locale} />
     </section>
   {/if}
 

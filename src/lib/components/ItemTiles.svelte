@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Items with their amounts: ingredients, products, rewards. */
   import { t, type Locale } from '#lib/i18n';
-  import { display, formatNumber } from '#lib/format';
+  import { display, formatAmount, formatChance } from '#lib/format';
   import LinkTile from './LinkTile.svelte';
 
   let { items, locale }: { items: any[]; locale: Locale } = $props();
@@ -12,10 +12,11 @@
     <LinkTile
       href={item.path}
       title={display(item.name, locale).text ?? t(locale, 'common.unknown')}
+      subtitle={item.chance ? `${t(locale, 'drops.chance')} ${formatChance(item.chance, locale)}` : ''}
       src={item.iconSrc}
       rarity={item.rareLevel}
       icon="package"
-      amount={`×${formatNumber(item.num, locale)}`}
+      amount={formatAmount(item, locale)}
     />
   {/each}
 </div>

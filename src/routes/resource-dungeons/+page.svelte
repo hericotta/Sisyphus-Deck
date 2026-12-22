@@ -1,9 +1,10 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatNumber } from '#lib/format';
+  import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
+  import RewardRows from '#lib/components/RewardRows.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
 
@@ -29,6 +30,8 @@
 
 <div class="space-y-5">
   {#each dungeons as dungeon (dungeon.id)}
+    <!-- Every floor of a dungeon costs the same and has the same time limit (tests/drops.test.mjs). -->
+    {@const first = dungeon.stages[0]}
     <section id={`res-${dungeon.id}`} class="panel anchor-target p-4 sm:p-5" aria-labelledby={`res-${dungeon.id}-title`}>
       <div class="flex flex-wrap items-center gap-2.5">
         <Portrait src={dungeon.bossSrc} size={56} icon="skull" />
@@ -39,33 +42,21 @@
         </span>
       </div>
       {#if text(dungeon.description)}<p class="mt-1 text-sm text-foam-300">{text(dungeon.description)}</p>{/if}
-      {#if dungeon.preview?.length}
-        <p class="mt-3 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'res.preview')}</p>
-        <div class="mt-1"><RewardList rewards={dungeon.preview} {locale} /></div>
-      {/if}
+      <dl class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-foam-400">
+        {#if first.cost}<div class="flex items-center gap-1.5"><dt>{t(locale, 'stage.consume')}</dt><dd><RewardList rewards={[first.cost]} {locale} /></dd></div>{/if}
+        {#if first.timeLimit}<div class="flex items-center gap-1.5"><dt>{t(locale, 'res.timeLimit')}</dt><dd class="tabular-nums text-foam-200">{tf(locale, 'res.seconds', { 0: first.timeLimit })}</dd></div>{/if}
+        <div class="flex flex-wrap items-center gap-1.5"><dt>{t(locale, 'res.firstClear')}</dt><dd><RewardList rewards={dungeon.rewards.first} {locale} /></dd></div>
+      </dl>
 
-      <h3 class="mt-4 text-sm font-semibold text-brass-300">{t(locale, 'res.stages')}</h3>
-      <div class="mt-2 overflow-x-auto rounded-lg border border-hull-600/70">
-        <table class="data-table min-w-[22rem]">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>{t(locale, 'res.level')}</th>
-              <th>{t(locale, 'res.stamina')}</th>
-              <th>{t(locale, 'res.timeLimit')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {#each dungeon.stages as stage (stage.id)}
-              <tr>
-                <td><a href={stage.path} class="link tabular-nums">{stage.index ?? stage.id}</a></td>
-                <td class="tabular-nums">{stage.recommendedLevel ?? '—'}</td>
-                <td class="tabular-nums">{stage.staminaCost !== null ? formatNumber(stage.staminaCost, locale) : '—'}</td>
-                <td class="tabular-nums">{stage.timeLimit ? tf(locale, 'res.seconds', { 0: stage.timeLimit }) : '—'}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
+      <div class="mt-3">
+        <RewardRows
+          {locale}
+          rows={dungeon.stages.map((stage: any) => ({
+            from: [{ path: stage.path, label: tf(locale, 'res.floor', { n: stage.index }) }],
+            note: stage.recommendedLevel ? `${t(locale, 'stage.level')} ${stage.recommendedLevel}` : '',
+            rewards: stage.rewards
+          }))}
+        />
       </div>
     </section>
   {/each}

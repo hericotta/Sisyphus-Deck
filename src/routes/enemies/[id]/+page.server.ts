@@ -6,6 +6,6 @@ import { localizedLoad } from '#lib/server/locale-projection';
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const full = getEnemy(params.id);
   if (!full) throw error(404, 'Enemy not found');
-  const { name, description, iconSrc, rating, role, mode, unit, cooldowns, dropCoin, levels, skills, stages, drops, versions } = full;
-  return { enemy: { name, description, iconSrc, rating, role, mode, unit, cooldowns, dropCoin, levels, skills, stages, drops, versions } };
+  const { name, description, iconSrc, rating, role, mode, unit, cooldowns, levels, skills, stages, drops, versions } = full;
+  return { enemy: { name, description, iconSrc, rating, role, mode, unit, cooldowns, levels, skills, stages, drops, versions } };
 });

@@ -186,31 +186,44 @@ export const detailTests = [
   },
   {
     id: 'DET-004',
-    name: 'Enemy detail renders growth control and stage/drop relationships',
+    name: 'Enemy detail renders the growth control, its stages and what it drops',
     suite: 'details',
     tags: ['regression'],
     severity: 'P2',
     preconditions: 'An enemy detail fixture exists.',
     steps: [
-      'Open the first enemy detail page and assert the H1.',
+      'Open an enemy that appears in stages and assert the H1.',
       'Move the level from 1 to max and assert the stats follow.',
-      'Assert the stage and drop links are those of the dataset.'
+      'Assert the stage links are those of the dataset, and that it drops nothing.',
+      'Open an enemy with drops and assert the links and amounts are those of the dataset.'
     ],
-    expected: 'Enemy detail exposes growth data and its stage/drop relationships.',
+    expected: 'Enemy detail exposes growth data, its stages and its own drops.',
     async run(ctx) {
-      const enemy = (loadData('enemies') ?? []).find((entry) => entry.stages?.length && entry.drops?.length);
-      assert(enemy, 'No enemy with stages and drops in the dataset');
+      // The enemies of stages drop nothing themselves: the stage pays. Those of field battles do.
+      const enemies = loadData('enemies') ?? [];
+      const enemy = enemies.find((entry) => entry.stages.length && !entry.drops.length);
+      const dropper = enemies.find((entry) => entry.drops.some((drop) => drop.max));
+      assert(enemy && dropper, 'The dataset has no enemy with stages, or none with drops that grow');
       await ctx.goto(enemy.path);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Enemy detail H1 is empty');
       const { max, first, last } = await exerciseLevels(ctx.page, heading);
       assertEqual(max, enemy.levels.length, `The slider offers ${max} of ${enemy.levels.length} levels`);
       const stages = await sectionLinks(ctx.page, '#stages');
-      const drops = await sectionLinks(ctx.page, '#drops');
       assertEqual(stages.join(', '), enemy.stages.map((stage) => stage.path).join(', '), 'The stage links are not those of the dataset');
-      assertEqual(drops.join(', '), enemy.drops.map((drop) => drop.path).join(', '), 'The drop links are not those of the dataset');
+      assertEqual(await ctx.page.locator('#drops').count(), 0, 'An enemy without drops shows a drop section');
+
+      await ctx.goto(dropper.path);
+      const drops = await ctx.page.locator('main #drops a[href]').evaluateAll((links) =>
+        links.map((link) => ({ path: link.getAttribute('href'), text: link.textContent.replace(/[\s,.]+/g, '') }))
+      );
+      assertEqual(drops.map((drop) => drop.path).join(', '), dropper.drops.map((drop) => drop.path).join(', '), 'The drop links are not those of the dataset');
+      for (const [index, { num, max: most }] of dropper.drops.entries()) {
+        const amount = `×${most ? `${num}–${most}` : num}`;
+        assert(drops[index].text.includes(amount), `${drops[index].path} shows "${drops[index].text}" instead of ${amount}`);
+      }
       ctx.setActual(
-        `Enemy ${heading} rendered; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; stage links=${stages.length}; drop links=${drops.length}.`
+        `Enemy ${heading} rendered; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; stage links=${stages.length}; ${dropper.path} lists ${drops.length} drops with their amounts.`
       );
     }
   },
@@ -342,25 +355,33 @@ export const detailTests = [
     severity: 'P2',
     preconditions: 'A stage detail fixture exists.',
     steps: [
-      'Open the first stage detail page.',
-      'Assert H1 and stage stats.',
+      'Open the first stage, one that gives player EXP and a dungeon floor.',
+      'Assert the H1, and that every number of the dataset is shown: time limit, cost, coins and EXP.',
+      'Assert the reward links are those of the dataset, first clear before every run.',
       'Assert no raw data, prefab/icon or internal identifier blocks.'
     ],
-    expected: 'Stage detail renders the stage identity, stats and relationship sections without technical metadata.',
+    expected: 'Stage detail renders the stage identity, stats, rewards and relationship sections without technical metadata.',
     async run(ctx) {
-      const stage = ctx.fixtures.stage;
-      assert(stage, 'No stage fixture available');
-      await ctx.goto(stage.path);
-      const heading = await mainHeading(ctx.page);
-      assert(heading.length > 0, 'Stage detail H1 is empty');
-      const text = await assertNoTechnicalExposure(ctx.page, 'Stage detail');
-      assert(/player exp/i.test(text), 'Stage detail is missing the Player EXP stat');
-      assert(!/\bPrefab\b/i.test(text), 'Stage detail exposes prefab metadata');
-      const relationLinks =
-        (await ctx.page.locator('main a[href^="/enemies/"], main a[href^="/drops/"]').count()) +
-        (await ctx.page.locator('main a[href^="/stages/"]').count());
-      ctx.note('Relationship links', String(relationLinks));
-      ctx.setActual(`Stage ${heading} rendered game metadata; no raw data/technical identifiers exposed; relationship links=${relationLinks}.`);
+      const stages = loadData('stages') ?? [];
+      const samples = [ctx.fixtures.stage, stages.find((stage) => stage.playerExp), stages.find((stage) => stage.rewards.repeat.length)];
+      assert(samples.every(Boolean), 'No stage with player EXP, or none with rewards on every run');
+      const seen = [];
+      for (const stage of samples) {
+        await ctx.goto(stage.path);
+        assert((await mainHeading(ctx.page)).length > 0, `${stage.path} has an empty H1`);
+        const text = await assertNoTechnicalExposure(ctx.page, `Stage ${stage.id}`);
+        assert(!/\bPrefab\b/i.test(text), `${stage.path} exposes prefab metadata`);
+        const facts = await ctx.page.locator('#overview dl > div').evaluateAll((entries) =>
+          entries.map((entry) => entry.querySelector('dd')?.textContent.replace(/[\s,.]+/g, '') ?? '')
+        );
+        for (const [name, number] of [['time limit', stage.limitTime], ['cost', stage.cost?.num], ['coins', stage.cree?.num], ['player EXP', stage.playerExp]]) {
+          if (number) assert(facts.some((fact) => fact.replace(/\D+$/, '') === String(number)), `${stage.path} does not show its ${name} of ${number}`);
+        }
+        const rewards = [...stage.rewards.first, ...stage.rewards.repeat].map((reward) => reward.path);
+        assertEqual((await sectionLinks(ctx.page, '#rewards')).join(', '), rewards.join(', '), `The rewards of ${stage.path} are not those of the dataset`);
+        seen.push(`${stage.path} (${facts.length} facts, ${rewards.length} rewards)`);
+      }
+      ctx.setActual(`${seen.join(', ')}; no raw data or technical identifiers exposed.`);
     }
   },
   {

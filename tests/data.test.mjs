@@ -15,7 +15,6 @@ const equipment = read('equipment.json');
 const items = read('items.json');
 const enemies = read('enemies.json');
 const buffs = read('buffs.json');
-const drops = read('drops.json');
 const recipes = read('recipes.json');
 const stages = read('stages.json');
 const story = read('story.json');
@@ -38,7 +37,6 @@ test('module counts match metadata', () => {
   assert.equal(items.filter((item) => item.inGame).length, 162);
   assert.equal(enemies.length, 59);
   assert.equal(buffs.length, 8);
-  assert.equal(drops.length, 168);
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
   assert.equal(story.length, 1215);
@@ -91,7 +89,6 @@ test('records preserve provenance', () => {
     ['items', items],
     ['enemies', enemies],
     ['buffs', buffs],
-    ['drops', drops],
     ['recipes', recipes],
     ['stages', stages],
     ['story', story]
