@@ -171,7 +171,9 @@ session, so no new values were taken from them live.
   Archivo Black had no Vietnamese subset, so diacritics fell back to another
   face. Display and body now use self-hosted `@fontsource-variable/noto-sans`
   (display at weight 900), which includes the Vietnamese subset; browsers only
-  download the `unicode-range` subsets a page needs.
+  download the `unicode-range` subsets a page needs. `src/fonts.css` declares
+  the large latin-ext file before the Vietnamese one, which covers the same
+  letters in a tenth of the size.
 - Layout patterns adopted from the Nanoka analysis: a dense 3:4 roster grid
   (`RosterCard` in `EntityGrid columns="roster"`) for character
   and Tidemark lists, and a two-column detail hero (`EntityDetailLayout split`)
