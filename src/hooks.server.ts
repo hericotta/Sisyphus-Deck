@@ -13,7 +13,14 @@ export const handle: Handle = async ({ event, resolve }) => {
   const cookie = event.cookies.get('locale');
   event.locals.locale = isAvailableLocale(cookie) ? cookie : defaultLocale();
 
+  const vietnamese = event.locals.locale === 'vi';
   const response = await resolve(event, {
+    // Load the text fonts together with the style sheet instead of after it.
+    preload: ({ type, path }) =>
+      type === 'js' ||
+      type === 'css' ||
+      path.includes('noto-sans-latin-wght') ||
+      (vietnamese && path.includes('noto-sans-vietnamese-wght')),
     transformPageChunk: ({ html }) => withShareTitle(html.replace('%lang%', htmlLangForLocale(event.locals.locale)))
   });
 

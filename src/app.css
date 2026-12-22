@@ -1,5 +1,4 @@
-@import '@fontsource-variable/noto-sans/wght.css';
-@import '@fontsource/archivo-black/latin-400.css';
+@import './fonts.css';
 @import 'tailwindcss';
 
 @theme {

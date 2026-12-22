@@ -6,6 +6,7 @@ import { loadArt, splashBase } from './lib/art.mjs';
 import { loadProfiles } from './lib/profile.mjs';
 import { dropContents, dropRanges, dropRedirects } from './lib/drops.mjs';
 import { buildItems, itemRedirects, linkItems } from './lib/items.mjs';
+import { slimLocalized } from './lib/localized.mjs';
 import { fillCharacter } from './lib/placeholders.mjs';
 import { buildSearchIndex } from './lib/search-index.mjs';
 import { storyScriptReader } from './lib/story-scripts.mjs';
@@ -71,7 +72,7 @@ function readJson(file) {
 }
 
 function writeJson(name, value) {
-  fs.writeFileSync(path.join(OUT_DIR, name), JSON.stringify(value, null, 2) + '\n');
+  fs.writeFileSync(path.join(OUT_DIR, name), JSON.stringify(slimLocalized(value)) + '\n');
   return fs.statSync(path.join(OUT_DIR, name)).size;
 }
 

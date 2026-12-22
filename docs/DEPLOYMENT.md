@@ -37,8 +37,8 @@ other branches get preview URLs.
 - `vite.config.ts` switches to `@sveltejs/adapter-vercel` when `VERCEL=1`
   (set by Vercel during builds). Locally the default stays `adapter-node`;
   `DEPLOY_TARGET=vercel npm run build` reproduces the Vercel output.
-- The server function bundles `data/normalized` and the raw game tables
-  (traced automatically from `src/lib/server/data.ts`).
+- The server function bundles `data/normalized` (traced automatically from
+  `src/lib/server/data.ts`); the raw game tables are only read by the data build.
 - Public URL (current product domain, confirmed by owner 2026-12-17):
   https://sisyphus-ze.vercel.app. Deployment Protection is set to previews
   only, so production is public while preview URLs require a Vercel login.
@@ -145,16 +145,12 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/build ./build
 COPY --from=build /app/data/normalized ./data/normalized
-COPY --from=build /app/data/source/game-tables ./data/source/game-tables
-COPY --from=build /app/data/source/StringCn_zh-Hans.textmap.json ./data/source/StringCn_zh-Hans.textmap.json
 USER node
 EXPOSE 3000
 CMD ["node", "build"]
 ```
 
-The source game tables are copied because `/api/raw/[table]` reads them at
-runtime. `data/reference/`, `data/secondary/`, tests, and docs are not needed in
-the runtime image.
+The server reads `data/normalized` only; the game tables are needed for the data build alone.
 
 ### docker-compose.yml
 
