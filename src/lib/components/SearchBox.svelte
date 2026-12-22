@@ -40,7 +40,9 @@
   } = $props();
 
   const LIMIT = 8;
-  let index = $state.raw<NameIndex>([]);
+  // The language is switched without leaving the page, so the names remember theirs.
+  let loaded = $state.raw<{ locale?: Locale; names: NameIndex }>({ names: [] });
+  let index = $derived(loaded.locale === locale ? loaded.names : []);
   let open = $state(false);
   let active = $state(-1);
   let form = $state<HTMLFormElement>();
@@ -61,19 +63,21 @@
   let options = $derived(shown ? [...results.map((result) => result.path), allHref] : []);
 
   async function load() {
-    if (index.length) return;
-    let names = indexes.get(locale);
+    const wanted = locale;
+    if (loaded.locale === wanted) return;
+    let names = indexes.get(wanted);
     if (!names) {
-      names = fetch(`/api/names/${locale}`).then(async (answer) => {
+      names = fetch(`/api/names/${wanted}`).then(async (answer) => {
         if (!answer.ok) throw new Error(String(answer.status));
         return nameIndex(await answer.json(), R2_PUBLIC_BASE);
       });
-      indexes.set(locale, names);
+      indexes.set(wanted, names);
     }
     try {
-      index = await names;
+      const answer = await names;
+      if (wanted === locale) loaded = { locale: wanted, names: answer };
     } catch {
-      indexes.delete(locale); // no suggestions this time; Enter still searches
+      indexes.delete(wanted); // no suggestions this time; Enter still searches
     }
   }
 
