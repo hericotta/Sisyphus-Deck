@@ -34,11 +34,12 @@ test('no runtime placeholder of the game text is left for the reader', () => {
   assert.deepEqual(left.slice(0, 3), []);
 });
 
-test('built records leave out where a translation came from and do not repeat it', () => {
+test('built records keep the source of a translation and do not repeat the text', () => {
   const problems = [];
+  let sources = 0;
   const walk = (value, where) => {
     if (!value || typeof value !== 'object') return;
-    for (const field of ['viSource', 'enSource', 'translationSources']) if (field in value) problems.push(`${where}.${field}`);
+    if (value.viSource) sources += 1;
     for (const [language, text] of Object.entries(('zh' in value && value.translations) || {})) {
       if (text === value[language]) problems.push(`${where}.translations.${language} repeats ${language}`);
     }
@@ -48,6 +49,7 @@ test('built records leave out where a translation came from and do not repeat it
     walk(JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', name), 'utf8')), name);
   }
   assert.deepEqual(problems.slice(0, 5), []);
+  assert.ok(sources > 10_000, `${sources} records say where their Vietnamese text comes from`);
 });
 
 test('Vietnamese letters come from the small font file', () => {

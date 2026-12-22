@@ -70,8 +70,8 @@ docs/                            engineering docs (this file among them)
 data/source + data/secondary + data/crowdin + data/localization + data/assets
         │
         ▼  node scripts/build-data.mjs
-data/normalized/*.json (17 files, ~17 MB; slimLocalized() of scripts/lib/localized.mjs
-        │  leaves out viSource/enSource and repeated translations)
+data/normalized/*.json (17 files, ~18 MB; slimLocalized() of scripts/lib/localized.mjs
+        │  leaves out translations that repeat vi/en)
         │  readJson() at runtime: DATA_DIR or ./data/normalized (module-level Map cache)
         ▼
 src/lib/server/data.ts ──► +page.server.ts ──► localizedLoad() / forLocale()
