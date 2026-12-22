@@ -1,22 +1,23 @@
 /**
- * Quotation marks of a Vietnamese text: "…" where the game writes 「…」, and '…' for a 『…』
- * inside one (owner decision, 2026-12-22). The full-width marks carry their own space, so one
- * is added where a word or a comma touches them: của「Bí Cảnh」là -> của "Bí Cảnh" là.
+ * Quotation marks of a Vietnamese or English text: "…" where the game writes 「…」 or 『…』,
+ * and '…' for a 『…』 inside another quotation (owner decision, 2026-12-22). The full-width
+ * marks carry their own space, so one is added where a word, a comma or a dash touches them:
+ * của「Bí Cảnh」là -> của "Bí Cảnh" là.
  */
 export function plainQuotes(text) {
   if (typeof text !== 'string') return text;
   let open = 0;
   let inner = '"';
+  // A line of speech in straight marks is a quotation too: "After『Basic Magic』, read this."
+  const inSpeech = (at) => text.slice(text.lastIndexOf('\n', at) + 1, at).split('"').length % 2 === 0;
   return text.replace(/[「」『』]/g, (mark, at) => {
-    const before = text[at - 1] ?? '';
-    const after = text[at + 1] ?? '';
     if (mark === '「' || mark === '『') {
-      if (mark === '『') inner = open ? "'" : '"';
+      if (mark === '『') inner = open || inSpeech(at) ? "'" : '"';
       else open += 1;
-      return (/[\p{L}\p{M}\p{N},.;:!?…)}%」』]/u.test(before) ? ' ' : '') + (mark === '『' ? inner : '"');
+      return (/[\p{L}\p{M}\p{N},.;:!?…)}%」』]/u.test(text[at - 1] ?? '') ? ' ' : '') + (mark === '『' ? inner : '"');
     }
     if (mark === '」') open = Math.max(0, open - 1);
-    return (mark === '』' ? inner : '"') + (/[\p{L}\p{N}{(]/u.test(after) ? ' ' : '');
+    return (mark === '』' ? inner : '"') + (/^(?:[\p{L}\p{N}{(]|- )/u.test(text.slice(at + 1, at + 3)) ? ' ' : '');
   });
 }
 
@@ -32,7 +33,7 @@ const PLAIN = {
  * A double dash becomes one: with spaces between words in Vietnamese, without in English;
  * a double ellipsis becomes one as well.
  */
-export function plainMarks(text, locale) {
+function plainMarks(text, locale) {
   if (typeof text !== 'string') return text;
   /** Whether a "…" of this line is still open here. */
   const quoted = (whole, at) => whole.slice(whole.lastIndexOf('\n', at) + 1, at).split('"').length % 2 === 0;
@@ -42,12 +43,12 @@ export function plainMarks(text, locale) {
     return /[\p{L}\p{N}'({[]/u.test(whole[at] ?? '');
   };
   return text
-    .replace(/[，、。；：！？（）【】《》「」『』＋％／～]/g, (mark, at, whole) => {
+    .replace(/[，、。；：！？（）【】《》＋％／～]/g, (mark, at, whole) => {
       const before = whole[at - 1] ?? '';
       const after = whole[at + 1] ?? '';
-      const plain = PLAIN[mark] ?? (quoted(whole, at) ? "'" : '"');
-      if ('（【《「『'.includes(mark)) return (/[\p{L}\p{M}\p{N},.;:!?)%]/u.test(before) ? ' ' : '') + plain;
-      const closes = '，、。；：！？）】》」』'.includes(mark) && !(/\p{N}/u.test(before) && /\p{N}/u.test(after));
+      const plain = PLAIN[mark];
+      if ('（【《'.includes(mark)) return (/[\p{L}\p{M}\p{N},.;:!?)%]/u.test(before) ? ' ' : '') + plain;
+      const closes = '，、。；：！？）】》'.includes(mark) && !(/\p{N}/u.test(before) && /\p{N}/u.test(after));
       return plain + (closes && starts(whole, at + 1) ? ' ' : '');
     })
     .replace(/(?<!—)[^\S\n]*——[^\S\n]*(?!—)/g, (dash, at, whole) => {
@@ -60,7 +61,7 @@ export function plainMarks(text, locale) {
 
 /** A Vietnamese or English text as the site writes it. */
 export function plainText(text, locale) {
-  return locale === 'vi' ? plainMarks(plainQuotes(text), locale) : locale === 'en' ? plainMarks(text, locale) : text;
+  return locale === 'vi' || locale === 'en' ? plainMarks(plainQuotes(text), locale) : text;
 }
 
 /**

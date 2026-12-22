@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { plainMarks, plainQuotes } from '../scripts/lib/localized.mjs';
+import { plainQuotes, plainText } from '../scripts/lib/localized.mjs';
 import { cvPinyin, localized } from '../scripts/lib/textmap.mjs';
 
 const ROOT = process.cwd();
@@ -122,7 +122,7 @@ test('story text that ships as literal Chinese is translated', () => {
   assert.deepEqual([...missing], []);
 });
 
-test('Vietnamese texts use straight quotation marks', () => {
+test('Vietnamese and English texts use straight quotation marks', () => {
   for (const [text, expected] of [
     ['「Vâng」', '"Vâng"'],
     ['phần 1 của「Bí Cảnh Vực Thẳm」với', 'phần 1 của "Bí Cảnh Vực Thẳm" với'],
@@ -131,6 +131,10 @@ test('Vietnamese texts use straight quotation marks', () => {
     ['「『Luật Lưu Đày』 viết rõ.」\n——「Luật」', '"\'Luật Lưu Đày\' viết rõ."\n——"Luật"'],
     ['tiền thân 『Hải Đăng』', 'tiền thân "Hải Đăng"'],
     ['「A」「B」', '"A" "B"'],
+    ['"After『Basic Magic』, read this one."', '"After \'Basic Magic\', read this one."'],
+    ['"Mind the『beasts』- they bite."', '"Mind the \'beasts\' - they bite."'],
+    ['"Zero"(formerly『Lighthouse』) was founded', '"Zero"(formerly "Lighthouse") was founded'],
+    ['"Yes."\nThe『beasts』left', '"Yes."\nThe "beasts" left'],
     ['không có dấu', 'không có dấu'],
     [null, null]
   ]) assert.equal(plainQuotes(text), expected);
@@ -138,12 +142,12 @@ test('Vietnamese texts use straight quotation marks', () => {
   const left = [];
   const walk = (value, where) => {
     if (!value || typeof value !== 'object') return;
-    if ('zh' in value) for (const text of [value.vi, value.translations?.vi]) if (/[「」『』]/.test(text ?? '')) left.push(`${where}: ${text.slice(0, 60)}`);
+    if ('zh' in value) for (const text of [value.vi, value.en, value.translations?.vi, value.translations?.en]) if (/[「」『』]/.test(text ?? '')) left.push(`${where}: ${text.slice(0, 60)}`);
     for (const child of Object.values(value)) walk(child, where);
   };
   for (const name of fs.readdirSync(path.join(ROOT, 'data/normalized'))) walk(read(`data/normalized/${name}`), name);
   assert.deepEqual(left, []);
-  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'src/lib/messages/vi.ts'), 'utf8'), /[「」『』]/);
+  for (const locale of ['vi', 'en']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, `src/lib/messages/${locale}.ts`), 'utf8'), /[「」『』]/);
 });
 
 test('translations use the punctuation of their own language', () => {
@@ -161,7 +165,7 @@ test('translations use the punctuation of their own language', () => {
     ['(formerly『Lighthouse』)', 'en', '(formerly "Lighthouse")'],
     ['Meo——! ————————^^', 'vi', 'Meo—! ————————^^'],
     ['Ừm…… để xem', 'vi', 'Ừm… để xem']
-  ]) assert.equal(plainMarks(text, locale), expected);
+  ]) assert.equal(plainText(text, locale), expected);
   const marks = /[「」『』【】《》，、。；：！？（）＋％]/;
   for (const file of ['characters', 'tidemarks', 'items', 'stages', 'story', 'systems', 'search-index']) {
     (function walk(value) {

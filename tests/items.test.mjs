@@ -26,7 +26,7 @@ test('items use the names of the text map, in every language', () => {
       assert.doesNotMatch(item.name[locale], /\p{Script=Han}/u, `${item.id} ${locale}`);
       if (!item.name.key) continue;
       const text = textmaps[locale][item.name.key].trim();
-      // Vietnamese texts show "…" where the map has 「…」.
+      // The site shows "…" where the map has 「…」.
       assert.equal(item.name[locale], plainText(text, locale), `${item.id} ${locale}`);
     }
   }

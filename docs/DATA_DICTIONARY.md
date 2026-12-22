@@ -137,11 +137,11 @@ Resolution order for a key:
 3. `legacy-dist-v30/StringVi_Master.json` (`legacy-dist-v30`), Vietnamese only;
 4. Chinese source TextMap (fallback).
 
-Vietnamese texts are written with straight quotation marks: `"…"` for `「…」`, `'…'` for a
-`『…』` inside one (owner decision, 2026-12-22). `plainQuotes` in `scripts/lib/localized.mjs`
-does this when the records are written, for every layer above. `plainMarks` next to it turns
-the other full-width marks a translation kept (`：`, `【】`, `《》`, `——`, `……`) into the ones
-Vietnamese and English use. Notes the designers left in the text map ("（待策划填写）" for a
+Vietnamese and English texts are written with straight quotation marks: `"…"` for `「…」` and
+`『…』`, `'…'` for a `『…』` inside another quotation (owner decision, 2026-12-22).
+`plainQuotes` in `scripts/lib/localized.mjs` does this when the records are written, for
+every layer above. `plainMarks` next to it turns the other full-width marks a translation
+kept (`：`, `【】`, `《》`, `——`, `……`) into the ones Vietnamese and English use. Notes the designers left in the text map ("（待策划填写）" for a
 missing text, "（占位）" behind a finished one) are taken out by `localized` in
 `scripts/lib/textmap.mjs`, in every language. The text maps in
 `data/crowdin/` and the copy in `localization.json` keep the marks they have.
