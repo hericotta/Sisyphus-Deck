@@ -1,4 +1,5 @@
 import { assert, assertEqual } from '../lib/assert.mjs';
+import { loadData } from '../lib/fixtures.mjs';
 
 export function cards(page, prefix) {
   return page.locator(`main a:is(.roster-card, .link-tile)[href^="${prefix}"]`);
@@ -22,14 +23,57 @@ export async function submitForm(page, form) {
   await page.waitForTimeout(350);
 }
 
-export async function selectFirstNonEmpty(page, selector) {
-  const select = page.locator(selector);
-  const values = await select
-    .locator('option')
-    .evaluateAll((options) => options.map((option) => option.value).filter(Boolean));
-  assert(values.length > 0, `No non-empty options found for ${selector}`);
-  await select.selectOption(values[0]);
-  return values[0];
+/** Cards of the characters or Tidemarks in the game, without the upcoming ones. */
+export function rosterCards(page, prefix) {
+  return page.locator(`main a.roster-card[href^="${prefix}"]`);
+}
+
+/**
+ * The options of a filter group. Filters are radio pills in one GET form; the
+ * empty value means "all".
+ */
+export async function filterOptions(page, name) {
+  return page
+    .locator(`main form[method="GET"] input[type="radio"][name="${name}"]`)
+    .evaluateAll((inputs) =>
+      inputs.map((input) => ({ value: input.value, label: (input.closest('label')?.textContent ?? '').trim() }))
+    );
+}
+
+/**
+ * Picks a filter pill (the first one with a value by default) and waits for the
+ * list it applies. Picking must submit the form by itself, so nothing else does.
+ */
+export async function pickFilter(page, name, value = null) {
+  const options = await filterOptions(page, name);
+  const option = options.find((entry) => (value === null ? entry.value !== '' : entry.value === String(value)));
+  assert(option, `No ${value === null ? 'non-empty option' : `option "${value}"`} found for the ${name} filter`);
+  assert(option.label.length > 0, `Option "${option.value}" of the ${name} filter has no label`);
+  const pill = (entry) =>
+    page
+      .locator(`main form[method="GET"] label:has(input[type="radio"][name="${name}"][value="${entry.value}"])`)
+      .first();
+  const applied = (url) => (url.searchParams.get(name) ?? '') === option.value;
+  // A pill can be clicked before hydration is complete: the choice is then marked
+  // but not applied. Pick another one in between so that the next click counts.
+  for (let attempt = 0; attempt < 6 && !applied(new URL(page.url())); attempt += 1) {
+    if (attempt > 0) {
+      await page.locator('main form[method="GET"]').first().evaluate((form) => form.reset());
+      await page.waitForTimeout(300);
+    }
+    await pill(option).click();
+    await page.waitForURL(applied, { timeout: 2500 }).catch(() => {});
+  }
+  assert(applied(new URL(page.url())), `Picking "${option.label}" did not apply the ${name} filter: ${page.url()}`);
+  await page.waitForLoadState('domcontentloaded').catch(() => {});
+  await page.waitForFunction(
+    ([field, wanted]) =>
+      document.querySelector(`main form[method="GET"] input[name="${field}"][value="${wanted}"]`)?.checked === true,
+    [name, option.value],
+    { timeout: 15000 }
+  );
+  await page.waitForTimeout(350);
+  return option;
 }
 
 export async function mainHeading(page) {
@@ -38,30 +82,93 @@ export async function mainHeading(page) {
   return (await heading.textContent())?.trim() ?? '';
 }
 
-export async function setRange(page, selector, value) {
+/** Moves a range control and waits until the page shows the new value. */
+export async function setRange(page, target, value, readValue = rangeOutput) {
+  const control = typeof target === 'string' ? page.locator(target) : target;
   const expected = String(value);
+  // A range control can be visible before Svelte hydration is complete.
+  // Retry until the shown value follows it instead of racing hydration.
+  let shown = '';
   for (let attempt = 0; attempt < 20; attempt += 1) {
-    await page.locator(selector).evaluate((element, nextValue) => {
+    await control.evaluate((element, nextValue) => {
       element.value = String(nextValue);
       element.dispatchEvent(new Event('input', { bubbles: true }));
       element.dispatchEvent(new Event('change', { bubbles: true }));
     }, value);
     await page.waitForTimeout(250);
-    // A range control can be visible before Svelte hydration is complete.
-    // Retry until the bound chip reflects the value instead of racing hydration.
-    if ((await rangeChipText(page, selector)) === expected) return;
+    shown = await readValue(control);
+    if (shown === expected) return;
   }
+  assertEqual(shown, expected, `The page shows ${shown || 'nothing'} after moving the range control to ${expected}`);
 }
 
-export async function rangeChipText(page, selector) {
-  return (
-    await page
-      .locator(selector)
-      .locator('xpath=..')
-      .locator('span.chip')
-      .first()
-      .textContent()
-  )?.trim() ?? '';
+/** The value a labelled range control shows in its own <output>. */
+async function rangeOutput(control) {
+  return ((await control.locator('xpath=..').locator('output').first().textContent()) ?? '').trim();
+}
+
+/** The level slider over the stats of a character, an enemy or a Tidemark. */
+export function levelSlider(page) {
+  return page.locator('main').getByRole('slider', { name: 'Choose level', exact: true });
+}
+
+/** Moves the level slider and returns the stats the page lists for that level. */
+export async function setLevel(page, level) {
+  const slider = levelSlider(page);
+  await setRange(page, slider, level, async (control) =>
+    ((await control.locator('xpath=preceding-sibling::div[1]').locator('.chip').first().textContent()) ?? '').trim()
+  );
+  const rows = await slider
+    .locator('xpath=following-sibling::dl[1]/div')
+    .evaluateAll((items) =>
+      items.map((item) => [item.querySelector('dt')?.textContent?.trim() ?? '', item.querySelector('dd')?.textContent?.trim() ?? ''])
+    );
+  return Object.fromEntries(rows);
+}
+
+/** Opens the table of every level beside the level slider, and returns its number of rows. */
+export async function openLevelTable(page) {
+  const button = levelSlider(page).locator('xpath=preceding-sibling::div[1]').locator('button[aria-haspopup="dialog"]');
+  assert(await button.isVisible(), 'The button of the level table is not visible');
+  const dialog = page.locator('main dialog[open]');
+  await clickUntil(page, button, async () => (await dialog.count()) === 1, 'The level table did not open');
+  const rows = await dialog.locator('table.data-table tbody tr').count();
+  await page.keyboard.press('Escape');
+  assertEqual(await dialog.count(), 0, 'Escape did not close the level table');
+  return rows;
+}
+
+/** Clicks a control until it takes effect: one clicked before hydration does nothing. */
+export async function clickUntil(page, control, done, message) {
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    await control.click();
+    await page.waitForTimeout(200);
+    if (await done()) return;
+  }
+  assert(false, message);
+}
+
+/** Abyss towers with support buffs: the permanent routes and the seasons of the others. */
+export function abyssTowers() {
+  const routes = loadData('systems')?.abyss?.routes ?? [];
+  return routes
+    .flatMap((route) => (route.tower ? [{ ...route.tower, path: route.path }] : route.seasons ?? []))
+    .filter((tower) => tower.buffs?.length)
+    .map((tower) => ({ path: tower.path, buffs: tower.buffs }));
+}
+
+/** Opens the support buffs of an Abyss tower and returns the text of each card. */
+export async function abyssSupports(ctx, path) {
+  await ctx.goto(path);
+  const tab = ctx.page.locator('main').getByRole('tab', { name: /^Support effects/ });
+  assertEqual(await tab.count(), 1, `${path} has no tab with the support effects`);
+  await clickUntil(
+    ctx.page,
+    tab,
+    async () => (await tab.getAttribute('aria-selected')) === 'true',
+    `The support effects of ${path} did not open`
+  );
+  return ctx.page.locator('main ul > li.tile').evaluateAll((items) => items.map((item) => (item.innerText ?? '').trim()));
 }
 
 export async function overflowSnapshot(page) {
@@ -248,6 +355,7 @@ export async function exerciseSplashToggle(page) {
   await page.waitForTimeout(200);
   const after = await snapshot();
   assert(before.mode !== after.mode, `Splash mode did not change from ${before.mode}`);
+  assert(before.pressed !== after.pressed, 'The splash toggle does not report its new state');
   assert(before.src !== after.src, 'Splash image source did not change');
   assertEqual(
     Math.round(after.box?.width ?? 0),

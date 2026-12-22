@@ -103,7 +103,6 @@ function confidenceFor(type, confirmed) {
 function categoryForSuite(suite) {
   if (suite === 'i18n') return 'internationalization';
   if (suite === 'api') return 'api';
-  if (suite === 'admin') return 'security';
   if (suite === 'accessibility') return 'accessibility';
   if (suite === 'responsive') return 'layout';
   if (suite === 'search') return 'search';

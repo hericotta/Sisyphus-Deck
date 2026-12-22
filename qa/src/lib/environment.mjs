@@ -193,7 +193,6 @@ export async function collectEnvironment({ fixtures, browserInfo = null } = {}) 
     },
     safety: {
       productionWrites: false,
-      adminAuthenticatedCrud: false,
       uploadsOrImports: false,
       realAccounts: false,
       stressTesting: false,

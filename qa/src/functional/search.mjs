@@ -1,5 +1,5 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes } from '../lib/assert.mjs';
-import { resultLinks, selectFirstNonEmpty, submitForm } from './helpers.mjs';
+import { resultLinks, submitForm } from './helpers.mjs';
 
 export const searchTests = [
   {

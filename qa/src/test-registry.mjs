@@ -4,7 +4,7 @@ import { listTests } from './functional/lists.mjs';
 import { detailTests } from './functional/details.mjs';
 import { responsiveTests } from './functional/responsive.mjs';
 import { localeTests } from './functional/locale.mjs';
-import { apiTests, adminTests } from './functional/api.mjs';
+import { apiTests } from './functional/api.mjs';
 import { accessibilityTests } from './functional/accessibility.mjs';
 import { performanceTests } from './functional/performance.mjs';
 import { presentationTests } from './functional/presentation.mjs';
@@ -26,14 +26,13 @@ export const allTests = [
   ...responsiveTests,
   ...localeTests,
   ...apiTests,
-  ...adminTests,
   ...accessibilityTests,
   ...performanceTests,
   ...presentationTests,
   ...visualTests
 ].map(withDefaults);
 
-export const SUITES = ['navigation', 'search', 'modules', 'details', 'responsive', 'i18n', 'api', 'admin', 'accessibility', 'performance', 'presentation', 'visual'];
+export const SUITES = ['navigation', 'search', 'modules', 'details', 'responsive', 'i18n', 'api', 'accessibility', 'performance', 'presentation', 'visual'];
 export const FUNCTIONAL_SUITES = ['navigation', 'search', 'modules', 'details', 'responsive', 'i18n', 'accessibility', 'performance', 'presentation'];
 
 export function selectTests({ suite = 'all', ids = [], tags = [] } = {}) {

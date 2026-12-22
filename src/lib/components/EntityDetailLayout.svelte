@@ -74,7 +74,7 @@
     <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
     <Icon name="chevron-right" size={11} />
   {/if}
-  <span class="truncate text-foam-300">{title}</span>
+  <span class="truncate text-foam-300" aria-current="page">{title}</span>
 </nav>
 
 {#snippet identity(large: boolean)}

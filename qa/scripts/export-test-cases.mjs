@@ -79,7 +79,7 @@ for (const suite of SUITES) {
 lines.push('## Coverage notes');
 lines.push('');
 lines.push('- These are automated checks, not a complete manual test plan.');
-lines.push('- Authenticated admin CRUD, production writes, uploads/imports, real accounts, and stress testing are explicitly out of scope and must not be executed.');
+lines.push('- Production writes, uploads/imports, real accounts, and stress testing are explicitly out of scope and must not be executed.');
 lines.push('- Discovery adds generated `DISC-*` checks; production probing adds generated `PROD-*` checks. Neither is listed as a static case above.');
 lines.push('- A passing suite does not prove the site is bug-free. Review `qa/reports/latest/report.md` and `bugs.json` for scope and blocked areas.');
 lines.push('');

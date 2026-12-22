@@ -5,33 +5,19 @@
    * Each target element needs the matching id and the `anchor-target` class.
    */
   import { onMount } from 'svelte';
+  import { ScrollSpy } from '#lib/scroll-spy.svelte';
 
   type Item = { id: string; label: string; count?: number | null };
   let { items, label }: { items: Item[]; label: string } = $props();
-  let active = $state<string | null>(null);
+  const spy = new ScrollSpy();
   let bar: HTMLElement | undefined = $state();
 
-  onMount(() => {
-    const seen = new Map<string, boolean>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) seen.set(entry.target.id, entry.isIntersecting);
-        const first = items.find((item) => seen.get(item.id));
-        if (first) active = first.id;
-      },
-      { rootMargin: '-120px 0px -55% 0px' }
-    );
-    for (const item of items) {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  });
+  onMount(() => spy.watch(items.map((item) => item.id), '-120px 0px -55% 0px'));
 
   // Keep the active chip visible when the bar scrolls horizontally (mobile).
   $effect(() => {
-    if (!active || !bar) return;
-    bar.querySelector<HTMLElement>(`[data-target="${active}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (!spy.active || !bar) return;
+    bar.querySelector<HTMLElement>(`[data-target="${spy.active}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
 </script>
 
@@ -43,7 +29,8 @@
           <a
             href={`#${item.id}`}
             data-target={item.id}
-            aria-current={active === item.id ? 'location' : undefined}
+            aria-current={spy.active === item.id ? 'location' : undefined}
+            onclick={() => spy.choose(item.id)}
             class="section-nav-link"
           >
             {item.label}

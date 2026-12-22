@@ -180,7 +180,7 @@ async function main() {
   }
   if (options.target === 'production' && options.suite !== 'production') {
     throw new Error(
-      'Production target is restricted to --suite=production (read-only availability probe). Full functional/admin testing runs against local staging only.'
+      'Production target is restricted to --suite=production (read-only availability probe). Full functional testing runs against local staging only.'
     );
   }
   if (options.locale && !config.locales.supported.includes(options.locale)) {
