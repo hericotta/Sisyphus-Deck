@@ -1,5 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "sveltekit",
-  "buildCommand": "npm run data:build && npm run build"
+  "buildCommand": "npm run data:build && npm run build",
+  "headers": [
+    {
+      "source": "/(_app|cards|audio)/(.*)",
+      "headers": [
+        { "key": "x-content-type-options", "value": "nosniff" },
+        { "key": "x-frame-options", "value": "DENY" },
+        { "key": "referrer-policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(favicon.svg|og.jpg|robots.txt)",
+      "headers": [
+        { "key": "x-content-type-options", "value": "nosniff" },
+        { "key": "x-frame-options", "value": "DENY" },
+        { "key": "referrer-policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(cards|audio)/(.*)",
+      "headers": [{ "key": "cache-control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
+  ]
 }

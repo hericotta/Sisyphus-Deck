@@ -79,4 +79,32 @@ test('the shell sets the core security headers', () => {
   const config = fs.readFileSync('vite.config.ts', 'utf8');
   assert.match(config, /'default-src': \['self'\]/);
   assert.doesNotMatch(config.match(/'script-src': .*/)[0], /unsafe|https?:|\*/);
+  // Raw text cannot become markup: only these two named policies exist.
+  assert.match(config, /'require-trusted-types-for': \['script'\]/);
+  assert.match(config, /'trusted-types': \['svelte-trusted-html', 'json-ld'\]/);
+});
+
+test('static files carry the basic security headers on Vercel', () => {
+  const { headers } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  for (const file of ['/_app/immutable/entry/start.js', '/cards/a.webp', '/audio/a.m4a', '/favicon.svg', '/og.jpg', '/robots.txt']) {
+    const rule = headers.find(({ source }) => new RegExp(`^${source}$`).test(file));
+    assert.deepEqual(
+      rule?.headers.map(({ key, value }) => `${key}: ${value}`),
+      ['x-content-type-options: nosniff', 'x-frame-options: DENY', 'referrer-policy: strict-origin-when-cross-origin'],
+      file
+    );
+  }
+});
+
+test('npm runs no install scripts of dependencies', () => {
+  assert.match(fs.readFileSync('.npmrc', 'utf8'), /^ignore-scripts=true$/m);
+});
+
+test('workflows do not leave the GitHub token in the checkout', () => {
+  for (const name of fs.readdirSync('.github/workflows')) {
+    const steps = fs.readFileSync(`.github/workflows/${name}`, 'utf8').split(/\n\s*- name: /);
+    for (const step of steps.filter((text) => text.includes('actions/checkout@'))) {
+      assert.match(step, /persist-credentials: false/, name);
+    }
+  }
 });

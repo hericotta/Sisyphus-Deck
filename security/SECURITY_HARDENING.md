@@ -10,7 +10,11 @@ Implemented in this audit (see `SECURITY_AUDIT.md` for findings).
 | Locale endpoint uses it | `src/routes/api/locale/[locale]/+server.ts` | Removes the open-redirect bypass (`/..//evil.example`) |
 | CSP `form-action 'self'` | `src/hooks.server.ts` | Forms can only post to the app itself |
 | Full CSP of pages (2026-12-22) | `vite.config.ts` | Scripts only from the site itself, inline scripts by hash, art and sound also from the asset bucket |
-| `cross-origin-opener-policy`, `cross-origin-resource-policy`, no payment or USB access (2026-12-22) | `src/hooks.server.ts` | Other sites cannot control the window or load the answers as their own resources |
+| Trusted Types (2026-12-22) | `vite.config.ts`, `JsonLd.svelte` | A browser refuses to turn plain text into markup or script; only Svelte's own policy and the one for the JSON-LD block may |
+| `cross-origin-opener-policy`, `cross-origin-resource-policy`, no access to camera, location, USB, sensors and the like (2026-12-22) | `src/hooks.server.ts` | Other sites cannot control the window or load the answers as their own resources |
+| Headers of static files (2026-12-22) | `vercel.json` | Files served by the CDN never pass through `hooks.server.ts`, so they get `nosniff`, `DENY` and the referrer policy there |
+| No install scripts (2026-12-22) | `.npmrc` | A compromised npm package of the site cannot run code while it is installed (`qa/` keeps its own Termux shim) |
+| `persist-credentials: false` (2026-12-22) | `.github/workflows/*.yml` | Later steps of a job do not find the GitHub token in the checkout |
 | `tar` 8 for the build tools (2026-12-22) | `package.json` (`overrides`) | `@vercel/nft` still asks for a version with open advisories; nothing of it runs on the site |
 | Neutral client name (2026-12-22) | `scripts/archive/*.mjs` | Requests to the archive site no longer name this repository |
 | Fake-token fixture annotated | `tests/crowdin-validation.test.mjs` | Keeps secret scanning signal clean without changing the test |

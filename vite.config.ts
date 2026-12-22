@@ -44,7 +44,10 @@ export default defineConfig({
                 'object-src': ['none'],
                 'base-uri': ['self'],
                 'form-action': ['self'],
-                'frame-ancestors': ['none']
+                'frame-ancestors': ['none'],
+                // Text becomes markup only through Svelte's own policy or the one of JsonLd.svelte.
+                'require-trusted-types-for': ['script'],
+                'trusted-types': ['svelte-trusted-html', 'json-ld']
               }
             },
       // Detect a new deploy so the next navigation does a full page load

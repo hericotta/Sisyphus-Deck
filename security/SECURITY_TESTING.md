@@ -42,8 +42,8 @@ regression cases for F-01.
 
 ### Headers
 `x-content-type-options: nosniff`, `x-frame-options: DENY`, `referrer-policy:
-strict-origin-when-cross-origin`, `permissions-policy: camera=(), microphone=(),
-geolocation=(), payment=(), usb=()`, `cross-origin-opener-policy: same-origin`,
+strict-origin-when-cross-origin`, `permissions-policy` (every device feature
+off, see `src/hooks.server.ts`), `cross-origin-opener-policy: same-origin`,
 `cross-origin-resource-policy: same-origin`, `content-security-policy: frame-ancestors 'none'; base-uri 'self';
 object-src 'none'; form-action 'self'`, `strict-transport-security: max-age=31536000`.
 Verified by the QA API suite against a running build.
