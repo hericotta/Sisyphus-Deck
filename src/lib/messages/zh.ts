@@ -447,7 +447,7 @@ const zh: typeof vi = {
   "characters.resonance": "重构",
   "characters.resonanceDesc": "每层重构都会强化大招。",
   "characters.skillLevel": "技能等级",
-  "characters.levelPicker": "选择角色等级",
+  "characters.levelPicker": "选择等级",
   "characters.profile": "角色档案",
   "characters.tidemarkSection": "关联汐痕",
   "characters.talentCore": "技能天赋",

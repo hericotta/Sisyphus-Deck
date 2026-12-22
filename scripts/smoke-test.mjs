@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import net from 'node:net';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { domainPageLinks, domains } from '../src/lib/domain.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -240,6 +241,23 @@ try {
     assert.match(itemHtml, pattern, `item page does not link to ${part}`);
   }
   checks.push('/items/220001 links to its sources and uses');
+
+  // The sitemap lists every page of the navigation, and only pages that answer by themselves:
+  // each page of a section, and the first and last entry of every kind of detail page.
+  const sitemap = await (await expectStatus(origin, '/sitemap.xml', 200)).text();
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  const pages = [...new Set(domains.flatMap((domain) => [domain.href, ...domainPageLinks(domain).map((link) => link.href)]))];
+  const missing = pages.filter((page) => !listed.includes(page));
+  assert.deepEqual(missing, [], `The sitemap lacks ${missing.join(', ')}`);
+  const details = Map.groupBy(listed.filter((entry) => !pages.includes(entry)), (entry) => entry.split('/')[1]);
+  const sample = new Set([...pages, ...[...details.values()].flatMap((entries) => [entries[0], entries.at(-1)])]);
+  await Promise.all(
+    [...sample].map(async (entry) => {
+      const response = await fetch(`${origin}${entry}`, { redirect: 'manual', signal: AbortSignal.timeout(15000) });
+      assert.equal(response.status, 200, `The sitemap lists ${entry}, which returned ${response.status}`);
+    })
+  );
+  checks.push(`/sitemap.xml lists ${listed.length} pages, all ${pages.length} of the navigation; ${sample.size} opened`);
 
   for (const check of checks) console.log(`ok ${check}`);
   console.log(`Smoke test passed (${checks.length} checks).`);

@@ -2,6 +2,7 @@ import { config } from '../../config/qa.config.mjs';
 import { createContext, closeContext } from '../lib/browser.mjs';
 import { attachMonitor } from '../lib/monitor.mjs';
 import { safeFilename } from '../lib/fs-utils.mjs';
+import { domainPageLinks, domains } from '../../../src/lib/domain.ts';
 import { auditPage } from './page-audit.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -23,7 +24,6 @@ function canonicalPath(value, baseUrl) {
     if (url.origin !== base.origin) return null;
     url.hash = '';
     if (url.pathname.startsWith('/api/')) return null;
-    if (url.pathname === '/admin' || (url.pathname.startsWith('/admin/') && url.pathname !== '/admin/login')) return null;
     if (/\.(?:png|jpe?g|webp|gif|svg|ico|json|zip|txt|xml|pdf|css|js|woff2?|ttf)$/i.test(url.pathname)) return null;
     if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/data/')) return null;
     if (url.searchParams.has('page')) {
@@ -37,45 +37,22 @@ function canonicalPath(value, baseUrl) {
   }
 }
 
+/** Every page of the site's own navigation, so that a new page is crawled too. */
+export const NAV_PATHS = [...new Set(domains.flatMap((domain) => [domain.href, ...domainPageLinks(domain).map((link) => link.href)]))];
+
 function isAllowedRoute(path) {
   const pathname = path.split('?')[0];
-  const allowed = [
-    '/',
-    '/characters',
-    '/tidemarks',
-    '/equipment',
-    '/items',
-    '/enemies',
-    '/buffs',
-    '/drops',
-    '/recipes',
-    '/story',
-    '/stages',
-    '/database',
-    '/search',
-    '/admin/login'
-  ];
-  return allowed.some((prefix) => (prefix === '/' ? pathname === '/' : pathname === prefix || pathname.startsWith(`${prefix}/`)));
+  return NAV_PATHS.some((prefix) =>
+    prefix === '/' ? pathname === '/' : pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
 }
 
 export function discoverySeeds(fixtures) {
   const seeds = [
-    ['home', '/'],
-    ['characters-list', '/characters'],
-    ['tidemarks-list', '/tidemarks'],
-    ['equipment-list', '/equipment'],
-    ['items-list', '/items'],
+    ...NAV_PATHS.map((path) => [slugFor(path), path]),
     ['items-names-tab', '/items?tab=names'],
-    ['enemies-list', '/enemies'],
-    ['buffs-list', '/buffs'],
-    ['drops-list', '/drops'],
-    ['recipes-list', '/recipes'],
     ['recipes-compose-tab', '/recipes?tab=compose'],
-    ['story-list', '/story'],
-    ['database-index', '/database'],
-    ['search-empty', '/search'],
-    ['search-query', '/search?q=a'],
-    ['admin-login', '/admin/login']
+    ['search-query', '/search?q=a']
   ];
 
   const fixtureSeeds = [
@@ -87,9 +64,7 @@ export function discoverySeeds(fixtures) {
     ['tidemark-detail', fixtures.tidemark?.path],
     ['stage-detail', fixtures.stage?.path],
     ['drop-detail', fixtures.drop?.path],
-    ['recipe-detail', fixtures.recipe?.path],
-    ['buff-detail', fixtures.buff?.path],
-    // (raw-table pages were removed)
+    ['recipe-detail', fixtures.recipe?.path]
   ];
 
   for (const [label, path] of fixtureSeeds) {
@@ -607,13 +582,17 @@ export async function runUiDiscovery({ browser, logger, evidence, maxPages = con
       });
 
       if (item.depth < config.crawl.maxDepth) {
+        // A few from each page, so that the cap is not used up by the first list.
+        let followed = 0;
         for (const link of pageResult.links) {
+          if (followed >= config.crawl.linksPerPage) break;
           const next = canonicalPath(link.href, baseUrl);
           if (!next || visited.has(next) || !isAllowedRoute(next)) continue;
           if (seedPaths.has(next)) continue;
           if (discoveredPaths.has(next)) continue;
           discoveredPaths.add(next);
           discoveredQueue.push({ label: `discovered:${link.text || next}`, path: next, depth: item.depth + 1, seed: false });
+          followed += 1;
         }
       }
     }
@@ -625,14 +604,7 @@ export async function runUiDiscovery({ browser, logger, evidence, maxPages = con
     await closeContext(desktopContext);
   }
 
-  const mobileSeeds = [
-    ['home', '/'],
-    ['characters', '/characters'],
-    ['items', '/items'],
-    ['story', '/story'],
-    ['database', '/database'],
-    ['admin-login', '/admin/login']
-  ];
+  const mobileSeeds = NAV_PATHS.map((path) => [slugFor(path), path]);
   const mobileContext = await createContext(browser, config.browser.viewports.mobile, 'en', baseUrl);
   try {
     for (const [label, path] of mobileSeeds) {

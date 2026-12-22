@@ -22,23 +22,17 @@ const MODULES = [
   { key: 'buffs', label: 'Buffs', countKey: 'buffs', matchers: [/^BUFF-/] },
   { key: 'drops', label: 'Drops', countKey: 'drops', matchers: [/^DROP-/] },
   { key: 'recipes', label: 'Recipes', countKey: 'recipes', matchers: [/^RECIPE-/] },
-  { key: 'database', label: 'Database and raw API', countKey: 'tables', matchers: [/^DB-/, /^API-00[1-3]$/] },
   { key: 'search', label: 'Search', countKey: 'searchDocs', matchers: [/^SRCH-/] },
   { key: 'navigation', label: 'Navigation and shell', countKey: null, matchers: [/^NAV-/] },
   { key: 'i18n', label: 'Locales (vi/zh/en)', countKey: null, matchers: [/^LOC-/] },
   { key: 'responsive', label: 'Responsive behavior', countKey: null, matchers: [/^MOB-/, /^RSP-/] },
   { key: 'accessibility', label: 'Accessibility', countKey: null, matchers: [/^A11Y-/] },
-  { key: 'admin', label: 'Admin safety (unauthenticated only)', countKey: null, matchers: [/^ADM-/, /^API-005$/] },
+  { key: 'api', label: 'Security headers and removed routes', countKey: null, matchers: [/^API-/] },
   { key: 'discovery', label: 'UI discovery', countKey: null, matchers: [/^DISC-/] },
   { key: 'production', label: 'Public production probe', countKey: null, matchers: [/^PROD-/] }
 ];
 
 const STATIC_NOT_TESTED = [
-  {
-    area: 'Authenticated admin CRUD',
-    status: 'not-tested',
-    reason: 'Requires a real admin session and explicit approval; admin tests are limited to unauthenticated behavior and invalid-credential rejection in local staging.'
-  },
   {
     area: 'Production data mutation, uploads and imports',
     status: 'not-tested',
@@ -171,11 +165,6 @@ export function buildCoverage({ results, discovery, fixtures, bugs, productionPr
       area: 'Production functional UI suite',
       status: productionProbe?.summary?.reachable ? 'available-not-run-in-this-mode' : 'blocked',
       reason: productionProbe?.blockedReason || 'Production functional tests are not run by the local suite.'
-    },
-    {
-      area: 'Authenticated admin actions on production',
-      status: 'forbidden',
-      reason: 'Admin tests are restricted to local staging/test environments; no production auth attempt was made.'
     }
   ];
 
@@ -192,7 +181,6 @@ export function buildCoverage({ results, discovery, fixtures, bugs, productionPr
       routesVisited: discovery?.summary?.pagesVisited ?? 0,
       newRoutes: discovery?.summary?.newRoutes?.length ?? 0,
       fixtures: fixtures?.dataPresent ?? {},
-      adminOperations: 'blocked / not tested',
       productionWrites: 'forbidden and not tested',
       productionProbeReachable: Boolean(productionProbe?.summary?.reachable)
     },
@@ -220,7 +208,7 @@ export function buildCoverage({ results, discovery, fixtures, bugs, productionPr
     bugSummary: bugs?.summary ?? null,
     limitations: [
       'Passing automated checks do not prove the absence of bugs.',
-      'Authenticated admin flows, production writes, uploads/imports and real accounts were not tested.',
+      'Production writes, uploads/imports and real accounts were not tested.',
       'Production probing is read-only and bounded; it is not a load or penetration test.',
       'Accessibility checks cover a subset of automated heuristics, not a full WCAG audit.'
     ]
@@ -360,7 +348,7 @@ function renderReport({
   lines.push(`- **Verdict:** **${verdict.label}**`);
   lines.push(`- **Verdict rationale:** ${verdict.reason}`);
   lines.push('');
-  lines.push('> This verdict covers only the checks that actually executed. It is **not** a claim that the site is bug-free. Authenticated admin CRUD, production writes, uploads/imports, real accounts, stress testing and other blocked areas remain unverified.');
+  lines.push('> This verdict covers only the checks that actually executed. It is **not** a claim that the site is bug-free. Production writes, uploads/imports, real accounts, stress testing and other blocked areas remain unverified.');
   lines.push('');
 
   lines.push('## 1. Summary');

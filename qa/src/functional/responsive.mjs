@@ -25,7 +25,7 @@ export const responsiveTests = [
       'Assert the sidebar is hidden and the menu button is visible.',
       'Open the drawer and assert aria-expanded, visibility and body scroll lock.',
       'Press Escape and assert the drawer closes.',
-      'Open again, click Characters, assert navigation and that the drawer closes.'
+      'Open again, expand the Crew group, click Characters, assert navigation and that the drawer closes.'
     ],
     expected: 'The mobile navigation drawer is keyboard-safe and closes on Escape and after navigating.',
     async run(ctx) {
@@ -55,6 +55,9 @@ export const responsiveTests = [
 
       await menu.click();
       await ctx.page.waitForTimeout(350);
+      // The groups of the drawer start collapsed, as in the desktop sidebar.
+      const group = ctx.page.locator('#app-sidebar button[aria-controls="rail-group-crew"]');
+      if ((await group.getAttribute('aria-expanded')) !== 'true') await group.click();
       const link = ctx.page.locator('#app-sidebar a[href="/characters"]').first();
       await link.click();
       await ctx.page.waitForURL('**/characters', { timeout: 15000 });

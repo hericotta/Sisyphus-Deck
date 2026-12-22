@@ -8,22 +8,22 @@ Evidence-based, mostly read-only QA harness for the Sisyphus-Deck / Scarlet Tide
 
 - [QA_RULES.md](QA_RULES.md) — safety contract, forbidden actions, severity, status semantics.
 - [TEST_PLAN.md](TEST_PLAN.md) — scope, strategy, coverage matrix, risks.
-- [TEST_CASES.md](TEST_CASES.md) — generated catalog of all 59 static cases.
+- [TEST_CASES.md](TEST_CASES.md) — generated catalog of all static cases.
 - [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) — triage, fix and regression handoff for coding agents.
 
 ## What is included
 
-- **UI discovery**: capped BFS over representative list/detail/admin-login routes; desktop and mobile passes; DOM, link, image, heading, control-name, overflow, duplicate-ID and obscuring checks.
+- **UI discovery**: capped crawl of every page of the site's own navigation (`src/lib/domain.ts`), one detail page of each kind and some pages found on the way; desktop and mobile passes; DOM, link, image, heading, control-name, overflow, duplicate-ID and obscuring checks.
 - **Functional suites**:
-  - `navigation` — shell, sidebar, skip link, 404, breadcrumbs, collapse persistence, `/` shortcut.
+  - `navigation` — shell, sidebar, skip link, 404, breadcrumbs, collapse persistence, `/` shortcut, section bars.
   - `search` — known result, type filter, empty state, pagination, form/reset.
-  - `modules` — characters, equipment, items, enemies, story, drops, recipes, skills, tidemarks, buffs.
+  - `modules` — characters, equipment, items, enemies, story, drops, recipes, tidemarks, Abyss support buffs.
   - `details` — detail controls, relationships, raw fields, invalid IDs, range controls.
   - `responsive` — mobile navigation and overflow.
-  - `i18n` — default `vi`, English switch/persistence, `zh-Hans`, invalid locale, safe redirect.
+  - `i18n` — default English, language switch/persistence, `zh-Hans`, invalid locale, safe redirect.
   - `accessibility` — accessible names, one H1, unique IDs, image alt text, obscured controls.
-- **API/security suites**: raw JSON, ETag/304, 404, security headers, static assets, admin auth gate, invalid password, unauthenticated dry-run rejection.
-- **Production probe**: read-only HTTPS availability check with DNS resolution, HTML delivery, important public routes, the raw-table API, and compiled CSS/JS asset delivery. It records latency and classifies 5xx/network failures as infrastructure blockers while treating a 404 or malformed 200 response as an application failure. It does not authenticate, crawl deeply, write or stress test.
+- **API suite**: security headers, and removed routes (admin console, raw tables, JSON search, local splash art) that must stay 404.
+- **Production probe**: read-only HTTPS availability check with DNS resolution, HTML delivery, important public routes, and compiled CSS/JS asset delivery. It records latency and classifies 5xx/network failures as infrastructure blockers while treating a 404 or malformed 200 response as an application failure. It does not authenticate, crawl deeply, write or stress test.
 - **Bug classifier**: deterministic fingerprints, P0–P4 severity, confirmed vs potential, test-failure triage, deduplication and agent tasks.
 - **Reports**: `report.md`, `bugs.json`, `test-results.json`, `coverage.json`, `discovery.json`, `production-probe.json`, screenshots, traces and logs.
 
@@ -38,14 +38,7 @@ cd ~/ScarletTide-Wiki
 node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3010
 ```
 
-For admin safety tests with the local auth configuration, load the local env file without printing it:
-
-```bash
-cd ~/ScarletTide-Wiki
-node --env-file=.env node_modules/vite/bin/vite.js --host 127.0.0.1 --port 3010
-```
-
-Do **not** read or paste `.env` contents. If auth is not configured, `ADM-002`/`ADM-003` are skipped honestly.
+Do **not** read or paste `.env` contents; no test needs them.
 
 > Use a dedicated port and verify the server is serving the current repository. A port can be owned by another worktree or tunnel; the page can look valid but be stale. Set `QA_BASE_URL` explicitly.
 
@@ -110,8 +103,7 @@ QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --ids=DET-002,DET-007
 # Individual suites
 QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=functional
 QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=api
-QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=admin
-QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=discovery --max-pages=34
+QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=discovery
 QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=regression
 
 # Read-only production availability probe (DNS, routes, API, CSS/JS)
@@ -139,7 +131,7 @@ Visual baselines live under `qa/baselines/visual/<platform>/`; Termux baselines 
 
 Useful flags: `--base-url`, `--locale`, `--max-pages`, `--timeout`, `--tags`, `--no-discovery`, `--no-production`, `--skip-preflight`, `--list-tests`, `--help`.
 
-Production target is intentionally limited to the read-only availability probe. Full functional/admin testing must run against local staging or an approved test environment.
+Production target is intentionally limited to the read-only availability probe. Full functional testing must run against local staging or an approved test environment.
 
 ## Reports
 
@@ -183,7 +175,7 @@ Exit codes: `0` executed checks passed; `1` failed test or confirmed P0/P1 bug; 
 
 ## Known limitations
 
-- Authenticated admin CRUD, production writes, uploads/imports, real accounts and stress testing are **not tested** and must remain blocked.
+- Production writes, uploads/imports, real accounts and stress testing are **not tested** and must remain blocked.
 - Visual checks are heuristic, not pixel-perfect WCAG or visual regression.
 - Only Chromium is exercised. Cross-browser coverage is not implemented.
 - Public production availability is external to the repository. A 502/timeout is recorded honestly and must not trigger deployment or tunnel changes without approval.

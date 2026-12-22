@@ -17,7 +17,7 @@
 | `npm test` after fixes | **PASS (1 transient flake, re-run PASS)** | 163 tests: 162 pass, 1 fail — `tests/crowdin-autonomous-pipeline.test.mjs:388` `crowdin agent: fetch failed` (network/latency flake under load). Re-ran the file in isolation → 18/18 PASS. All intelligence drift tests pass after `3c3e482` |
 | `npm run check` (svelte-check) | **BLOCKED** | 60 errors `Cannot find module './$types'` caused by symlinked `node_modules` in this worktree + tsconfig extends `$app/tsconfig`; CI type check passes on GitHub. Needs a real local install to confirm |
 | QA production probe (`--suite=production --target=production`) | **PASS** | 10/10 PASS vs current product domain `https://sisyphus-ze.vercel.app` (re-verified 2026-12-17; same result previously vs the legacy Vercel URL after `15de128`) |
-| QA local suite (`--suite=all --no-production` vs `http://127.0.0.1:3001`) | **FAIL (stale suite)** | Killed by the outer `timeout 900` (exit 124) mid-suite at CHAR-004: 6 PASS, 15 FAIL before cut-off; many functional tests target an older UI — details in §4 |
+| QA local suite (`--suite=all --no-production`) | **PASS** (2026-12-22) | see §4 |
 | Rust tool checks (`tools/zeroera`) | **NOT TESTED** locally | CI "Rust checks" PASS on GitHub |
 | Production pages/HTML probe (current product domain) | **PASS** | `https://sisyphus-ze.vercel.app`: `/guide` `/compare` `/planner` `/tidemarks` `/characters` `/characters/5006` all 200, `/api/locale/vi` 303; title `Sisyphus · ZeroERA Database`, `lang="en"`, entry `start.fZtrBAfm.js`; `skins/`, `tachie/`, `voice/` on `/characters/5006` — matches local `51f5201` build |
 | Local Termux production server (`127.0.0.1:3001`) | **PASS** | serves `51f5201`: title `Sisyphus · ZeroERA Database`, `lang="en"`, `/planner` `/guide` `/compare` 200, character page has `skins/`, `tachie/`, `voice/` URLs |
@@ -80,41 +80,16 @@ routes removed from the site; failure `BUG-0001 P1 /database 404`.
 - Separate unmerged local branch `qa/ai-qa-agent` in `~/ScarletTide-Wiki` has 6 commits
   (`feat(qa): phase 1..6`) and `QA_*.md` reports; not merged into `main`.
 
-## 4. QA suite state (functional tests are stale vs current UI)
+## 4. QA suite state
 
-Local run: `qa/run-qa.mjs --suite=all --no-production` against
-`http://127.0.0.1:3001` (current `origin/main`). Result: outer `timeout 900` killed
-the run (exit 124) while running CHAR-004; before cut-off **6 PASS / 15 FAIL**:
+Since 2026-12-22 the suite follows the current interface again. Local run of
+`qa/run-qa.mjs --suite=all --no-production` against a production preview: 79 cases and
+93 crawled pages (60 desktop, 33 mobile), all **PASS**. The 30 visual baselines are
+**NOT TESTED**: they are renderer specific and not part of `all`.
 
-| Test | Result | Observed failure |
-| --- | --- | --- |
-| NAV-001 | FAIL | expected an older document title; current title `Sisyphus · ZeroERA Database` |
-| NAV-002 | FAIL | "Characters sidebar link is not visible" (navigation shell changed to Ship's Bridge) |
-| NAV-003..006, NAV-008 | PASS | — |
-| NAV-007 | FAIL | waiting for removed `[data-global-search-dialog]` never appears |
-| SRCH-001 | FAIL | "Search for Rydon returned no results" — selectors/page structure changed |
-| SRCH-002 | FAIL | no `select[name="type"]` in main GET form |
-| SRCH-003 | PASS | — |
-| SRCH-004 | FAIL | "Expected a full first page of search results, got 0" |
-| SRCH-005 | FAIL | submit button is `sr-only` and intercepted by label |
-| GS-001..005 | FAIL | `[data-global-search-trigger]` removed (global search dialog replaced by `/search`) |
-| CHAR-001 | FAIL | "Expected 22 character cards, got 0" — card DOM/markup changed |
-| CHAR-002 | FAIL | click intercepted by sticky topbar (`header.vt-topbar`) |
-| CHAR-003 | FAIL | no non-empty options in `main select[name="rarity"]` |
-| CHAR-004 onward | NOT TESTED | outer `timeout 900` killed the run mid-test (exit 124) |
-
-Also stale in the QA code (not yet fixed):
-
-- `qa/src/functional/api.mjs` — API-006 expects old `/assets/splash/...`, API-007 old
-  `/api/search`; ADM tests expecting `/admin*` 404 are still valid.
-- `qa/src/functional/search.mjs`, `navigation.mjs` — old `[data-global-search-trigger]`,
-  `[data-global-search-dialog]`, `#global-search-input`.
-- `qa/src/discovery/ui-discovery.mjs` — crawls removed `/database`.
-- `qa/src/production/probe.mjs` — fixed in `15de128` (10/10 PASS).
-
-Note: production-probe PASS and local functional FAIL are not contradictory — the
-probe checks HTTP 200 / key content on a handful of URLs; the functional suite asserts
-specific old DOM contracts. Neither validates the newest interactive UX end-to-end.
+The crawl takes its pages from the site's navigation (`src/lib/domain.ts`), so a new page
+is covered as soon as it is in the menu. A case that names a control has to change with
+that control: update it in the same pull request.
 
 ## 5. Known product / data debt (from audit)
 
@@ -146,7 +121,7 @@ specific old DOM contracts. Neither validates the newest interactive UX end-to-e
 11. **Stale docs** — `TRANSLATION_POLICY.md`, `SELF_HOSTING.md`,
     operational-status have outdated counts/routes/coverage.
 12. **No linter** configured.
-13. **QA** — functional suite stale (see §4); `qa/ai-qa-agent` branch unmerged.
+13. **QA** — `qa/ai-qa-agent` branch unmerged.
 
 ## 6. How to re-run verification locally
 

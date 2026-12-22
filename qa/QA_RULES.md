@@ -5,13 +5,10 @@ These rules are mandatory for every QA run, coding-agent handoff and fix. Safety
 ## 1. Safety contract
 
 - QA is **read-only against production**. Never write, delete, upload, import, migrate, invite, create accounts, change auth/permissions, or run stress/load tests against production.
-- Functional UI and admin tests run only against local staging or an approved test environment.
+- Functional UI tests run only against local staging or an approved test environment.
 - Never use real credentials, real accounts, production admin sessions, `.env` values or `.runtime/admin-password.txt` in tests or reports.
-- The only admin checks allowed are:
-  - inspect the unauthenticated login surface;
-  - submit a deliberately invalid password to verify rejection;
-  - verify an unauthenticated dry-run action is rejected.
-- Never test authenticated admin CRUD, production data mutation, uploads/imports, real-account flows or permission changes without explicit user approval and a dedicated non-production environment.
+- The admin console was removed from the site: the only admin check is that its routes still return 404.
+- Never test production data mutation, uploads/imports, real-account flows or permission changes without explicit user approval and a dedicated non-production environment.
 - Do not expose secrets, cookies, tokens, API keys, environment values or local secret paths in reports, screenshots, traces, logs, Git or chat.
 - Do not claim the site is bug-free because automated checks passed. Report scope and unverified areas explicitly.
 
@@ -53,18 +50,18 @@ Preserve existing modified and untracked files. Back up source before risky work
 
 | Target | Allowed |
 | --- | --- |
-| Local staging (`http://127.0.0.1:<port>`) | Full read-only functional, API, admin safety, accessibility, responsive and discovery suites. |
+| Local staging (`http://127.0.0.1:<port>`) | Full read-only functional, API, accessibility, responsive and discovery suites. |
 | Approved test/staging host | Same as local, only with explicit approval and no production data. |
 | Production | Read-only HTTP availability probe only (`--suite=production --target=production`). No browser writes, admin login attempts, crawls deeper than the configured cap, or stress tests. |
-| Real accounts / authenticated admin | Blocked unless explicitly approved in a dedicated non-production environment. |
+| Real accounts | Blocked unless explicitly approved in a dedicated non-production environment. |
 
 The public production target is read-only. If it returns 502/503/timeout, record a blocker; do not attempt deployment, tunnel recovery or hosting changes without approval.
 
 ## 4. Execution limits
 
-- Respect `config.crawl.maxPages` (default 34), `config.crawl.maxDepth` (default 2) and `config.crawl.delayMs` (default 300 ms).
+- Respect `config.crawl.maxPages` (default 60), `config.crawl.maxDepth` (default 2) and `config.crawl.delayMs` (default 300 ms).
 - HTTP requests use timeouts and a small retry count; production probes must stop after the first failed root request.
-- Tests run sequentially. Do not parallelize browser mutations or admin probes.
+- Tests run sequentially. Do not parallelize browser mutations.
 - A failing suite must not prevent later suites from running. The orchestrator records failures and continues.
 - Never loop indefinitely on redirects, pagination or retries. Use the configured caps.
 

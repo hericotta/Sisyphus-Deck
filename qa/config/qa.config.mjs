@@ -57,13 +57,16 @@ export const config = {
     }
   },
   locales: {
-    default: 'vi',
+    // What a visitor without a locale cookie gets.
+    default: 'en',
     functional: process.env.QA_LOCALE || 'en',
     supported: ['vi', 'zh', 'en']
   },
   crawl: {
-    maxPages: envNumber('QA_MAX_PAGES', 34),
+    // Every page of the navigation, a detail page of each kind and some discovered ones.
+    maxPages: envNumber('QA_MAX_PAGES', 60),
     maxDepth: envNumber('QA_MAX_DEPTH', 2),
+    linksPerPage: 1,
     delayMs: envNumber('QA_CRAWL_DELAY_MS', 300),
     pageTimeoutMs: envNumber('QA_PAGE_TIMEOUT_MS', 35000),
     settleMs: envNumber('QA_SETTLE_MS', 500),

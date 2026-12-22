@@ -26,7 +26,8 @@ export function auditPage() {
     const rect = element.getBoundingClientRect();
     const closedDetails = element.closest('details:not([open])');
     if (closedDetails && !element.closest('summary')) return false;
-    return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+    // Visually hidden helpers are clipped to 1x1 pixel: nobody sees them or aims at them.
+    return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 1 && rect.height > 1;
   };
 
   const accessibleName = (element) => {
@@ -74,6 +75,16 @@ export function auditPage() {
       }
     })
     .filter(Boolean);
+  // Links the page itself adds: the menu is the same everywhere and is crawled as seeds.
+  const content = document.querySelector('#main-content');
+  const contentLinks = new Map();
+  for (const anchor of content?.querySelectorAll('a[href]') ?? []) {
+    const url = new URL(anchor.href, location.href);
+    const href = `${url.pathname}${url.search}`;
+    if (url.origin === location.origin && !contentLinks.has(href)) {
+      contentLinks.set(href, { href, text: (anchor.textContent || '').trim().slice(0, 120) });
+    }
+  }
   const external = allLinks.filter((anchor) => {
     try {
       return new URL(anchor.href, location.href).origin !== location.origin;
@@ -167,7 +178,7 @@ export function auditPage() {
       total: allLinks.length,
       internal: internal.length,
       external,
-      sample: internal.slice(0, 30)
+      sample: [...contentLinks.values()].slice(0, 30)
     },
     counts: {
       buttons: document.querySelectorAll('button').length,

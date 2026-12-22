@@ -1,8 +1,24 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes } from '../lib/assert.mjs';
-import { cards, mainHeading, resultLinks, selectFirstNonEmpty, submitForm } from './helpers.mjs';
+import { loadData } from '../lib/fixtures.mjs';
+import { probe } from '../lib/http.mjs';
+import { abyssSupports, abyssTowers, cards, mainHeading, pickFilter, resultLinks, rosterCards, submitForm } from './helpers.mjs';
 
 function tableRows(page) {
   return page.locator('main table.data-table tbody tr');
+}
+
+/** Equipment sets of the dataset: id → name, pieces and the rarity levels of the pieces. */
+function equipmentSets() {
+  const sets = new Map();
+  for (const piece of loadData('equipment') ?? []) {
+    const id = String(piece.suit?.id ?? 0);
+    if (!sets.has(id)) sets.set(id, { name: piece.suit?.name?.en ?? piece.suit?.name?.zh ?? '', pieces: [], levels: [] });
+    sets.get(id).pieces.push(piece);
+  }
+  for (const set of sets.values()) {
+    set.levels = [...new Set(set.pieces.map((piece) => piece.star))].sort((a, b) => a - b);
+  }
+  return sets;
 }
 
 export const listTests = [
@@ -12,24 +28,28 @@ export const listTests = [
     suite: 'modules',
     tags: ['regression', 'smoke'],
     severity: 'P1',
-    preconditions: 'The characters dataset contains 22 records.',
+    preconditions: 'The characters dataset contains 22 records and the upcoming dataset a few more.',
     steps: [
       'Open /characters.',
-      'Assert H1, total count text and all expected character cards.',
-      'Assert every card links to /characters/<id>.'
+      'Assert H1 and one card for every character of the dataset.',
+      'Assert every card links to /characters/<id> and the upcoming characters are listed apart.'
     ],
-    expected: 'The character list renders all 22 records with valid detail links.',
+    expected: 'The character list renders all 22 records with valid detail links, and the upcoming ones in their own section.',
     async run(ctx) {
       await ctx.goto('/characters');
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Character list H1 is empty');
-      const count = await cards(ctx.page, '/characters/').count();
+      const count = await rosterCards(ctx.page, '/characters/').count();
       const expected = ctx.fixtures.meta?.counts?.characters ?? 22;
       assertEqual(count, expected, `Expected ${expected} character cards, got ${count}`);
       const hrefs = await cards(ctx.page, '/characters/').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       const invalid = hrefs.filter((href) => !/^\/characters\/\d+$/.test(href ?? ''));
       assertEqual(invalid.length, 0, `Invalid character detail links: ${invalid.slice(0, 5).join(', ')}`);
-      ctx.setActual(`${count} character cards rendered under H1 "${heading}" with valid detail links.`);
+      assertEqual(new Set(hrefs).size, hrefs.length, 'A character is listed twice');
+      const upcoming = await ctx.page.locator('main [data-upcoming-list] a[href^="/characters/"]').count();
+      const expectedUpcoming = (loadData('upcoming')?.characters ?? []).length;
+      assertEqual(upcoming, expectedUpcoming, `Expected ${expectedUpcoming} upcoming characters, got ${upcoming}`);
+      ctx.setActual(`${count} character cards and ${upcoming} upcoming entries rendered under H1 "${heading}" with valid detail links.`);
     }
   },
   {
@@ -60,55 +80,53 @@ export const listTests = [
   },
   {
     id: 'CHAR-003',
-    name: 'Character rarity filter only returns matching rarity badges',
+    name: 'Character rarity filter only returns cards of that rarity',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P2',
     preconditions: 'The characters dataset exposes at least one rarity facet.',
     steps: [
       'Open /characters.',
-      'Select the first non-empty rarity and submit.',
-      'Assert the URL and every visible card badge match the selected rarity.'
+      'Pick the first rarity pill, which applies at once.',
+      'Assert the URL and the rarity strip of every visible card match the picked rarity.'
     ],
-    expected: 'Every card after rarity filtering carries the chosen rarity badge.',
+    expected: 'Every card after rarity filtering carries the rarity strip of the chosen level.',
     async run(ctx) {
       await ctx.goto('/characters');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      const rarity = await selectFirstNonEmpty(ctx.page, 'main select[name="rarity"]');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('rarity'), rarity, 'Rarity missing from URL');
+      const { value: rarity } = await pickFilter(ctx.page, 'rarity');
       const cardCount = await cards(ctx.page, '/characters/').count();
       assertAtLeast(cardCount, 1, `Rarity ${rarity} returned no characters`);
-      const texts = await cards(ctx.page, '/characters/').evaluateAll((items) => items.map((item) => item.innerText));
-      const stars = '★'.repeat(Number(rarity));
-      const invalid = texts.filter((text) => !text.includes(stars) || text.includes(`${rarity}★`));
-      assertEqual(invalid.length, 0, `${invalid.length} card(s) did not display ${stars} (or still showed ${rarity}★)`);
-      ctx.setActual(`Rarity ${rarity} returned ${cardCount} cards, all with ${stars} and no numeric prefix.`);
+      assert(cardCount < (ctx.fixtures.meta?.counts?.characters ?? 22), 'Rarity filter did not reduce the result set');
+      const levels = await cards(ctx.page, '/characters/').evaluateAll((items) =>
+        items.map((item) => item.querySelector('[data-rarity]')?.getAttribute('data-rarity') ?? null)
+      );
+      const invalid = levels.filter((level) => level !== rarity);
+      assertEqual(invalid.length, 0, `${invalid.length} card(s) did not carry rarity ${rarity}: ${invalid.join(', ')}`);
+      ctx.setActual(`Rarity ${rarity} returned ${cardCount} cards, all with the rarity ${rarity} strip.`);
     }
   },
   {
     id: 'CHAR-004',
-    name: 'Character sorting control submits sort=name without losing the result set',
+    name: 'Character sorting control orders by name without losing the result set',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P3',
     preconditions: 'The character list is loaded.',
     steps: [
       'Open /characters.',
-      'Select the name sort option and submit the form.',
-      'Assert sort=name is in the URL and the full result count remains.'
+      'Pick the name sort pill, which applies at once.',
+      'Assert sort=name is in the URL, the full result count remains and the names are in order.'
     ],
-    expected: 'The sort control performs a stable list query and preserves all records.',
+    expected: 'The sort control orders the list by name and preserves all records.',
     async run(ctx) {
       await ctx.goto('/characters');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      await form.locator('select[name="sort"]').selectOption('name');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('sort'), 'name', 'Sort parameter missing from URL');
-      const count = await cards(ctx.page, '/characters/').count();
+      await pickFilter(ctx.page, 'sort', 'name');
+      const names = await rosterCards(ctx.page, '/characters/').evaluateAll((items) => items.map((item) => item.getAttribute('title') ?? ''));
       const expected = ctx.fixtures.meta?.counts?.characters ?? 22;
-      assertEqual(count, expected, `Sorting changed the number of character cards: ${count} vs ${expected}`);
-      ctx.setActual(`sort=name kept all ${count} character cards visible.`);
+      assertEqual(names.length, expected, `Sorting changed the number of character cards: ${names.length} vs ${expected}`);
+      const sorted = [...names].sort((a, b) => a.localeCompare(b, 'en'));
+      assertEqual(names.join('|'), sorted.join('|'), `Characters are not in name order: ${names.join(', ')}`);
+      ctx.setActual(`sort=name kept all ${names.length} character cards, from ${names[0]} to ${names.at(-1)}.`);
     }
   },
   {
@@ -133,39 +151,55 @@ export const listTests = [
   },
   {
     id: 'EQUIP-001',
-    name: 'Equipment rarity filter and card-to-detail navigation work',
+    name: 'Equipment list shows every set once with its rarity levels and opens the set page',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P1',
-    preconditions: 'Equipment data contains at least one rarity facet.',
+    preconditions: 'Equipment data contains at least one set.',
     steps: [
-      'Open /equipment and assert the first page of cards.',
-      'Apply the first rarity filter and verify matching badges.',
-      'Click the first filtered card and assert a working equipment detail page.'
+      'Open /equipment, page by page, and collect the set entries.',
+      'Assert each set of the dataset appears exactly once, with its piece count and every rarity level of its pieces.',
+      'Open the first set and assert the set page.'
     ],
-    expected: 'Equipment filtering yields matching cards and card clicks open the correct detail page.',
+    expected: 'The list has one entry per set with its full rarity availability, and an entry opens the page of that set.',
     async run(ctx) {
+      const sets = equipmentSets();
+      assertAtLeast(sets.size, 1, 'The equipment dataset has no sets');
       await ctx.goto('/equipment');
-      assertAtLeast(await ctx.page.locator('main [data-equip-piece]').count(), 1, 'Equipment list rendered no pieces');
-      assertAtLeast(await ctx.page.locator('main [data-equipment-set]').count(), 1, 'Equipment list rendered no set entries');
-      assertAtLeast(await ctx.page.locator('main [data-equipment-set] [data-rarity-stars]').count(), 1, 'Equipment set entries show no rarity stars');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      const rare = await selectFirstNonEmpty(ctx.page, 'main select[name="rare"]');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('rare'), rare, 'Equipment rarity missing from URL');
-      const filtered = ctx.page.locator('main [data-equip-piece]');
-      const count = await filtered.count();
-      assertAtLeast(count, 1, `Equipment rarity ${rare} returned no pieces`);
-      const texts = await filtered.evaluateAll((items) => items.map((item) => item.innerText));
-      const stars = '★'.repeat(Number(rare));
-      const invalid = texts.filter((text) => !text.includes(stars) || text.includes(`${rare}★`));
-      assertEqual(invalid.length, 0, `${invalid.length} equipment card(s) lacked ${stars} (or still showed ${rare}★)`);
-      const firstHref = await filtered.first().getAttribute('href');
-      await filtered.first().click();
-      await ctx.page.waitForURL(`**${firstHref}`, { timeout: 15000 });
-      const heading = await mainHeading(ctx.page);
-      assert(heading.length > 0, 'Equipment detail H1 is empty');
-      ctx.setActual(`${count} cards matched rarity ${rare}; ${firstHref} opened with H1 "${heading}".`);
+      const entries = [];
+      for (let pageNumber = 1; pageNumber <= 20; pageNumber += 1) {
+        if (pageNumber > 1) await ctx.goto(`/equipment?page=${pageNumber}`);
+        entries.push(
+          ...(await ctx.page.locator('main [data-equipment-set]').evaluateAll((items) =>
+            items.map((item) => ({
+              id: item.getAttribute('data-equipment-set'),
+              name: item.querySelector('h2')?.textContent?.trim() ?? '',
+              text: item.textContent ?? '',
+              rarity: item.querySelector('[data-rarity]')?.getAttribute('data-rarity') ?? ''
+            }))
+          ))
+        );
+        const next = ctx.page.locator('main nav a[rel="next"][aria-disabled="false"]');
+        if (!(await next.count())) break;
+      }
+      assertEqual(entries.length, sets.size, `Expected ${sets.size} sets, the list shows ${entries.length}`);
+      assertEqual(new Set(entries.map((entry) => entry.id)).size, entries.length, 'A set is listed twice');
+      for (const entry of entries) {
+        const set = sets.get(entry.id);
+        assert(set, `Set ${entry.id} is not in the dataset`);
+        assertEqual(entry.name, set.name, `Set ${entry.id} shows the wrong name`);
+        assertEqual(entry.rarity, set.levels.join(','), `Set ${entry.name} does not show all its rarity levels`);
+        assertIncludes(entry.text, String(set.pieces.length), `Set ${entry.name} does not show its piece count`);
+      }
+
+      await ctx.goto('/equipment');
+      const link = ctx.page.locator('main [data-equipment-set] h2 a').first();
+      const setName = (await link.innerText()).trim();
+      const href = await link.getAttribute('href');
+      await link.click();
+      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
+      assertEqual(await mainHeading(ctx.page), setName, 'The set page does not carry the name of the set');
+      ctx.setActual(`${entries.length} sets listed once each with all rarity levels; ${href} opened with H1 "${setName}".`);
     }
   },
   {
@@ -189,6 +223,7 @@ export const listTests = [
       await ctx.page.locator('main a[href="/items?tab=names"]').first().click();
       await ctx.page.waitForURL((url) => url.pathname === '/items' && url.searchParams.get('tab') === 'names', { timeout: 15000 });
       await ctx.page.waitForSelector('#main-content');
+      await ctx.page.waitForFunction((first) => !document.querySelector(`main a.link-tile[href="${first}"]`), inGame[0], { timeout: 15000 });
       const names = await paths();
       assertAtLeast(names.length, 100, `Names tab rendered only ${names.length} cards`);
       assertEqual(names.filter((path) => inGame.includes(path)).length, 0, 'An item is listed in both tabs');
@@ -202,29 +237,25 @@ export const listTests = [
     tags: ['regression'],
     severity: 'P2',
     preconditions: 'Item data has more than one group.',
-    steps: [
-      'Open /items and read the group options.',
-      'Open the list of the first group.',
-      'Assert one group is left and open its first item.'
-    ],
-    expected: 'Only the chosen group is shown and the item page loads.',
+    steps: ['Open /items.', 'Pick the first item group.', 'Assert only that group is left and open its first item.'],
+    expected: 'Only the chosen group is shown, under its name, and the item page loads.',
     async run(ctx) {
       await ctx.goto('/items');
       const total = await cards(ctx.page, '/items/').count();
-      const groups = await ctx.page.locator('main input[name="category"]').evaluateAll((inputs) => inputs.map((input) => input.value).filter(Boolean));
-      assertAtLeast(groups.length, 2, 'Item list offers no groups');
-      await ctx.goto(`/items?category=${groups[0]}`);
+      const { value: group, label } = await pickFilter(ctx.page, 'category');
       const filtered = cards(ctx.page, '/items/');
       const count = await filtered.count();
-      assertAtLeast(count, 1, `Group ${groups[0]} returned no cards`);
-      assert(count < total, `Group ${groups[0]} did not narrow the list (${count} of ${total})`);
-      assertEqual(await ctx.page.locator('main section h2').count(), 1, 'More than one group is shown');
+      assertAtLeast(count, 1, `Group ${group} returned no cards`);
+      assert(count < total, `Group ${group} did not narrow the list (${count} of ${total})`);
+      const headings = await ctx.page.locator('main section h2').allInnerTexts();
+      assertEqual(headings.length, 1, `Groups shown after picking ${group}: ${headings.join(', ')}`);
+      assert(headings[0].includes(label), `The group heading "${headings[0]}" does not name "${label}"`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
       await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Item detail H1 is empty');
-      ctx.setActual(`Group ${groups[0]} returned ${count} of ${total} cards; ${href} opened with H1 "${heading}".`);
+      ctx.setActual(`Group ${group} returned ${count} of ${total} cards; ${href} opened with H1 "${heading}".`);
     }
   },
   {
@@ -269,50 +300,80 @@ export const listTests = [
   },
   {
     id: 'EQUIP-003',
-    name: 'Set-oriented search and filters keep one entry per set with full rarity availability',
+    name: 'Set search and piece filters keep the set and its full rarity availability',
     suite: 'modules',
     tags: ['regression', 'presentation'],
     severity: 'P1',
     preconditions: 'Equipment sets with localized names exist.',
     steps: [
-      'Open /equipment and record the first set id, name and rarity levels.',
-      'Search for that set name and assert exactly one set entry with the same id is shown.',
-      'Filter by the first slot and assert no duplicate set entries appear.',
-      'Filter by the first rarity and assert the set rarity indicator still lists every available level.'
+      'Search the site for the name of the first set and assert a result opens one of its pieces.',
+      'On the set page pick a position and assert only pieces of that position are listed.',
+      'Pick a rarity too and assert the listed piece, the selected piece and the URL follow.',
+      'Assert the set header still lists every rarity level, and clear the filters.'
     ],
-    expected: 'Search and filters operate on pieces while the list shows each matching parent set exactly once with its full rarity availability.',
+    expected: 'A set can be found by name, and its piece filters narrow the pieces without changing the set.',
     async run(ctx) {
-      await ctx.goto('/equipment');
-      const setCards = ctx.page.locator('main [data-equipment-set]');
-      assertAtLeast(await setCards.count(), 1, 'No equipment sets rendered');
-      const first = setCards.first();
-      const setId = await first.getAttribute('data-equipment-set');
-      const setName = (await first.locator('h2').innerText()).replace(/\s*★[\s\S]*$/, '').trim();
-      assert(setName.length > 0, 'First set has no readable name');
-      const rarityBefore = await first.locator('[data-rarity-stars]').first().getAttribute('data-rarity-stars');
-      assert(rarityBefore, 'First set has no rarity indicator');
+      const [setId, set] = [...equipmentSets()][0] ?? [];
+      assert(set, 'No equipment sets in the dataset');
+      await ctx.goto(`/search?q=${encodeURIComponent(set.name)}`);
+      const hits = await resultLinks(ctx.page).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      const paths = new Set(set.pieces.map((piece) => piece.path));
+      const found = hits.find((href) => paths.has(href));
+      assert(found, `Searching "${set.name}" found none of its pieces: ${hits.slice(0, 8).join(', ')}`);
 
-      const form = () => ctx.page.locator('main form[method="GET"]').first();
-      await ctx.page.locator('main input[name="q"]').fill(setName);
-      await submitForm(ctx.page, form());
-      assertEqual(await ctx.page.locator('main [data-equipment-set]').count(), 1, `Search for set name "${setName}" did not return exactly one set`);
-      assertEqual(await ctx.page.locator('main [data-equipment-set]').first().getAttribute('data-equipment-set'), setId, 'Search returned a different set');
+      await ctx.goto(found);
+      const page = ctx.page;
+      const detail = page.locator(`main [data-equipment-set-detail="${setId}"]`);
+      assertEqual(await detail.count(), 1, `The search result does not open set ${setId}`);
+      const header = await detail.locator('[data-detail-header]').innerText();
+      const parts = () =>
+        page.locator('main [data-equip-part]').evaluateAll((items) =>
+          items.map((item) => ({
+            id: item.getAttribute('data-equip-part'),
+            rarity: item.querySelector('[data-rarity]')?.getAttribute('data-rarity') ?? ''
+          }))
+        );
+      const pieceById = new Map(set.pieces.map((piece) => [String(piece.id), piece]));
+      assertEqual((await parts()).length, set.pieces.length, 'The set page does not list every piece');
 
-      await ctx.goto('/equipment');
-      const position = await selectFirstNonEmpty(ctx.page, 'main select[name="position"]');
-      await submitForm(ctx.page, form());
-      const ids = await ctx.page.locator('main [data-equipment-set]').evaluateAll((els) => els.map((el) => el.getAttribute('data-equipment-set')));
-      assertAtLeast(ids.length, 1, `Slot filter ${position} returned no sets`);
-      assertEqual(new Set(ids).size, ids.length, `Slot filter ${position} produced duplicate set entries: ${ids.join(',')}`);
+      const pick = async (name, value) => {
+        const pill = page.locator(`main [data-equip-filters] label:has(input[name="${name}"][value="${value}"])`);
+        // Retry: a pill clicked before hydration is marked but not applied.
+        for (let attempt = 0; attempt < 10; attempt += 1) {
+          await pill.click();
+          await page.waitForTimeout(250);
+          const field = name === 'equip-position' ? 'position' : 'rare';
+          if ((new URL(page.url()).searchParams.get(field) ?? '') === value) return;
+          await page.locator(`main [data-equip-filters] label:has(input[name="${name}"][value=""])`).click();
+        }
+        assert(false, `Picking ${name}=${value} was not applied: ${page.url()}`);
+      };
 
-      await ctx.goto('/equipment');
-      const rare = await selectFirstNonEmpty(ctx.page, 'main select[name="rare"]');
-      await submitForm(ctx.page, form());
-      const target = ctx.page.locator(`main [data-equipment-set="${setId}"]`);
-      if (await target.count()) {
-        assertEqual(await target.locator('[data-rarity-stars]').first().getAttribute('data-rarity-stars'), rarityBefore, 'Set rarity indicator changed under filtering');
-      }
-      ctx.setActual(`Set ${setId} "${setName}" found once by name; slot ${position} and rarity ${rare} produced no duplicate sets and kept full rarity.`);
+      const position = String(set.pieces[0].position);
+      await pick('equip-position', position);
+      const byPosition = await parts();
+      const expectedByPosition = set.pieces.filter((piece) => String(piece.position) === position);
+      assertEqual(byPosition.length, expectedByPosition.length, `Position ${position} lists the wrong number of pieces`);
+      assert(
+        byPosition.every((part) => String(pieceById.get(part.id)?.position) === position),
+        `Position ${position} lists other positions`
+      );
+
+      const rare = String(set.levels[0]);
+      await pick('equip-rare', rare);
+      const both = await parts();
+      assertAtLeast(both.length, 1, `Position ${position} and rarity ${rare} list no piece`);
+      assert(both.every((part) => part.rarity === rare), `Rarity ${rare} lists other rarities`);
+      const selected = await page.locator('main [data-equip-part][aria-selected="true"]').getAttribute('data-equip-part');
+      assert(both.some((part) => part.id === selected), `The selected piece ${selected} is not one of the listed ones`);
+      assertEqual(new URL(page.url()).pathname, pieceById.get(selected).path, 'The URL does not name the selected piece');
+      assertEqual(await detail.locator('[data-detail-header]').innerText(), header, 'The set header changed under filtering');
+
+      await page.locator('main [data-equip-filters] label:has(input[name="equip-position"][value=""])').click();
+      await page.locator('main [data-equip-filters] label:has(input[name="equip-rare"][value=""])').click();
+      await page.waitForTimeout(250);
+      assertEqual((await parts()).length, set.pieces.length, 'Clearing the filters does not list every piece again');
+      ctx.setActual(`"${set.name}" found by name; position ${position} listed ${byPosition.length} pieces, with rarity ${rare} ${both.length}; the set header kept every level.`);
     }
   },
   {
@@ -324,57 +385,71 @@ export const listTests = [
     preconditions: 'Enemy data exposes rating facets.',
     steps: [
       'Open /enemies and assert the first page.',
-      'Apply the first rating filter and assert the URL and cards.',
+      'Pick the first rating and assert the URL and that every card shows it.',
       'Open the first enemy detail page.'
     ],
     expected: 'Enemy filtering returns matching cards and the detail route resolves.',
     async run(ctx) {
       await ctx.goto('/enemies');
       assertAtLeast(await cards(ctx.page, '/enemies/').count(), 1, 'Enemy list rendered no cards');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      const rating = await selectFirstNonEmpty(ctx.page, 'main select[name="rating"]');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('rating'), rating, 'Enemy rating missing from URL');
+      const { value: rating, label } = await pickFilter(ctx.page, 'rating');
       const filtered = cards(ctx.page, '/enemies/');
       const count = await filtered.count();
       assertAtLeast(count, 1, `Enemy rating ${rating} returned no cards`);
+      const texts = await filtered.evaluateAll((items) => items.map((item) => item.innerText));
+      const invalid = texts.filter((text) => !text.includes(label));
+      assertEqual(invalid.length, 0, `${invalid.length} enemy card(s) do not show the rating "${label}"`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
       await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Enemy detail H1 is empty');
-      ctx.setActual(`Rating ${rating} returned ${count} enemies; ${href} opened with H1 "${heading}".`);
+      ctx.setActual(`Rating "${label}" returned ${count} enemies; ${href} opened with H1 "${heading}".`);
     }
   },
   {
     id: 'STORY-001',
-    name: 'Story kind filter narrows entries and the story detail page loads',
+    name: 'Story contents list every script, and a kind of story opens as a list',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P1',
-    preconditions: 'Story data exposes kind facets.',
+    preconditions: 'Story data holds scripts and other kinds of entries.',
     steps: [
-      'Open /story and assert the result list.',
-      'Apply the first kind filter and assert the URL.',
-      'Open the first result and assert the story detail heading.'
+      'Open /story and assert the contents link every script and chapter once.',
+      'Open the first kind tab and assert a list of entries.',
+      'Pick another kind and assert the URL and the kind of every entry.',
+      'Open the first entry and assert the story detail heading.'
     ],
-    expected: 'Story filtering returns entries and a story detail route resolves.',
+    expected: 'The contents lead to every script; each kind lists its own entries; a story detail route resolves.',
     async run(ctx) {
+      const scripts = loadData('story').filter((entry) => entry.kind === 'avg' || entry.kind === 'chapter');
       await ctx.goto('/story');
-      assertAtLeast(await resultLinks(ctx.page).count(), 1, 'Story list rendered no entries');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      const kind = await selectFirstNonEmpty(ctx.page, 'main select[name="kind"]');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('kind'), kind, 'Story kind missing from URL');
+      const linked = await ctx.page.locator('main a[href^="/story/"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      const missing = scripts.map((entry) => entry.path).filter((path) => !linked.includes(path));
+      assertEqual(missing.length, 0, `The story contents lack ${missing.slice(0, 4).join(', ')}`);
+      assertEqual(new Set(linked).size, linked.length, 'The story contents link an entry twice');
+
+      const tab = ctx.page.locator('main a.tab-link:not([aria-current])').first();
+      const tabHref = await tab.getAttribute('href');
+      await tab.click();
+      await ctx.page.waitForURL(`**${tabHref}`, { timeout: 15000 });
+      assertAtLeast(await resultLinks(ctx.page).count(), 1, `${tabHref} rendered no entries`);
+
+      const { value: kind, label } = await pickFilter(ctx.page, 'kind', 'voice');
       const filtered = resultLinks(ctx.page);
       const count = await filtered.count();
       assertAtLeast(count, 1, `Story kind ${kind} returned no entries`);
+      // The pill reads "<kind> (<count>)", an entry carries the kind in its chip.
+      const kindLabel = label.replace(/\s*\(\d+\)$/, '');
+      const kinds = await filtered.evaluateAll((items) => items.map((item) => item.querySelector('.chip')?.textContent?.trim() ?? ''));
+      const invalid = kinds.filter((text) => text !== kindLabel);
+      assertEqual(invalid.length, 0, `${invalid.length} entries are not of the kind "${kindLabel}": ${invalid.slice(0, 4).join(', ')}`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
       await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Story detail H1 is empty');
-      ctx.setActual(`Kind ${kind} returned ${count} entries; ${href} opened with H1 "${heading}".`);
+      ctx.setActual(`The contents link all ${scripts.length} scripts and chapters; kind ${kind} returned ${count} entries; ${href} opened with H1 "${heading}".`);
     }
   },
   {
@@ -386,7 +461,7 @@ export const listTests = [
     preconditions: 'Drop data exposes state facets.',
     steps: [
       'Open /drops and assert rows and drop detail links.',
-      'Apply the first non-empty state filter.',
+      'Pick the first state.',
       'Assert the URL and that rows or an explicit empty state are rendered.'
     ],
     expected: 'Drop filtering applies state to the URL and renders either matching rows or a clear empty state.',
@@ -395,10 +470,7 @@ export const listTests = [
       assertAtLeast(await tableRows(ctx.page).count(), 1, 'Drops page rendered no rows');
       const detailLinks = ctx.page.locator('main table.data-table a[href^="/drops/"]');
       assertAtLeast(await detailLinks.count(), 1, 'Drops table has no detail links');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      const state = await selectFirstNonEmpty(ctx.page, 'main select[name="state"]');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('state'), state, 'Drop state missing from URL');
+      const { value: state } = await pickFilter(ctx.page, 'state');
       const rowCount = await tableRows(ctx.page).count();
       const mainText = await ctx.page.locator('#main-content').innerText();
       assert(rowCount > 0 || mainText.trim().length > 30, 'Drop filter produced neither rows nor an empty state');
@@ -407,35 +479,47 @@ export const listTests = [
   },
   {
     id: 'RECIPE-001',
-    name: 'Recipe and compose tabs render rows and detail links',
+    name: 'Recipe group tabs render cards and detail links',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P1',
-    preconditions: 'Recipe and compose datasets are built.',
+    preconditions: 'The recipe dataset is built.',
     steps: [
-      'Open /recipes and assert recipe rows.',
-      'Switch to the compose tab and assert compose rows.',
-      'Open the first compose recipe link and assert the detail page.'
+      'Open /recipes and assert the cards of the first group.',
+      'Open every group tab and assert its cards match the count on the tab.',
+      'Open the first recipe of the last group and assert the detail page.'
     ],
-    expected: 'Both recipe tabs render data and detail links resolve.',
+    expected: 'Every recipe tab renders its records and detail links resolve.',
     async run(ctx) {
       await ctx.goto('/recipes');
-      assertAtLeast(await tableRows(ctx.page).count(), 1, 'Recipe tab rendered no rows');
-      const composeTab = ctx.page.locator('main a[href="/recipes?tab=compose"]').first();
-      await composeTab.click();
-      await ctx.page.waitForURL((url) => url.pathname === '/recipes' && url.searchParams.get('tab') === 'compose', {
-        timeout: 15000
-      });
-      await ctx.page.waitForSelector('#main-content');
-      assertAtLeast(await tableRows(ctx.page).count(), 1, 'Compose tab rendered no rows');
-      const link = ctx.page.locator('main table.data-table a[href^="/recipes/"]').first();
-      assert(await link.isVisible(), 'Compose tab has no recipe detail link');
-      const href = await link.getAttribute('href');
-      await link.click();
+      const recipeCards = cards(ctx.page, '/recipes/');
+      assertAtLeast(await recipeCards.count(), 1, 'The recipe page rendered no cards');
+      const tabs = await ctx.page.locator('main a.tab-link[href^="/recipes?tab="]').evaluateAll((links) =>
+        links.map((link) => ({ href: link.getAttribute('href'), count: Number(link.querySelector('.tabular-nums')?.textContent ?? 'NaN') }))
+      );
+      assertAtLeast(tabs.length, 2, 'The recipe page has fewer than two group tabs');
+      assertEqual(
+        tabs.reduce((sum, tab) => sum + tab.count, 0),
+        ctx.fixtures.dataPresent.recipes,
+        'The recipe tabs do not add up to the dataset'
+      );
+      const seen = [];
+      for (const tab of tabs) {
+        const wanted = new URL(tab.href, ctx.baseUrl).searchParams.get('tab');
+        await ctx.page.locator(`main a.tab-link[href="${tab.href}"]`).click();
+        await ctx.page.waitForURL((url) => url.pathname === '/recipes' && url.searchParams.get('tab') === wanted, { timeout: 15000 });
+        await ctx.page.locator(`main a.tab-link[href="${tab.href}"][aria-current="page"]`).waitFor({ timeout: 15000 });
+        const shown = await recipeCards.count();
+        const more = await ctx.page.locator('main nav a[rel="next"]').count();
+        assert(more ? shown >= 1 && shown < tab.count : shown === tab.count, `Tab ${wanted} shows ${shown} of ${tab.count} recipes`);
+        seen.push(`${wanted} ${tab.count}`);
+      }
+      const href = await recipeCards.first().getAttribute('href');
+      await recipeCards.first().click();
       await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Recipe detail H1 is empty');
-      ctx.setActual(`Recipe and compose tabs rendered rows; ${href} opened with H1 "${heading}".`);
+      ctx.setActual(`Recipe tabs rendered their cards (${seen.join(', ')}); ${href} opened with H1 "${heading}".`);
     }
   },
   {
@@ -447,59 +531,64 @@ export const listTests = [
     preconditions: 'Tidemark data exposes hero facets.',
     steps: [
       'Open /tidemarks and assert cards.',
-      'Apply the first non-empty hero filter.',
+      'Pick the first character.',
       'Open the first filtered card and assert the detail heading.'
     ],
     expected: 'Tidemark hero filtering returns cards and detail routes resolve.',
     async run(ctx) {
       await ctx.goto('/tidemarks');
       assertAtLeast(await cards(ctx.page, '/tidemarks/').count(), 1, 'Tidemark list rendered no cards');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      const hero = await selectFirstNonEmpty(ctx.page, 'main select[name="hero"]');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('hero'), hero, 'Tidemark hero missing from URL');
+      const { value: hero, label } = await pickFilter(ctx.page, 'hero');
       const filtered = cards(ctx.page, '/tidemarks/');
       const count = await filtered.count();
-      assertAtLeast(count, 1, `Tidemark hero ${hero} returned no cards`);
+      const expected = (loadData('tidemarks') ?? []).filter((card) => String(card.hero?.id) === hero).length;
+      assertEqual(count, expected, `${label} has ${expected} Tidemarks, the list shows ${count}`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
       await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Tidemark detail H1 is empty');
-      ctx.setActual(`Hero ${hero} returned ${count} cards; ${href} opened with H1 "${heading}".`);
+      ctx.setActual(`${label} returned ${count} cards; ${href} opened with H1 "${heading}".`);
     }
   },
   {
     id: 'BUFF-001',
-    name: 'Buff list search finds a known buff and opens its detail page',
+    name: 'Old buff addresses lead to the Abyss, where every support buff can be read',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P2',
-    preconditions: 'At least one buff exists.',
+    preconditions: 'At least one buff and one Abyss route with support buffs exist.',
     steps: [
-      'Open /buffs and assert all buff links.',
-      'Search by the first buff ID and assert the result.',
-      'Open the buff detail page.'
+      'Open /buffs and the old address of a buff and assert a permanent redirect to /abyss.',
+      'Open the support effects of every Abyss route that has some.',
+      'Assert each support buff of the route is listed with its name and its description.'
     ],
-    expected: 'Buff search returns the known buff and its detail page resolves.',
+    expected: 'Old links keep working, and the Abyss pages list every support buff of their route.',
     async run(ctx) {
       const buff = ctx.fixtures.buff;
       assert(buff, 'No buff fixture available');
-      await ctx.goto('/buffs');
-      const links = ctx.page.locator('main a.panel-flat[href^="/buffs/"]');
-      assertAtLeast(await links.count(), 1, 'Buff list rendered no links');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      await form.locator('input[name="q"]').fill(String(buff.id));
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('q'), String(buff.id), 'Buff query missing from URL');
-      const filtered = ctx.page.locator('main a.panel-flat[href^="/buffs/"]');
-      assertAtLeast(await filtered.count(), 1, `Buff search ${buff.id} returned no cards`);
-      const href = await filtered.first().getAttribute('href');
-      await filtered.first().click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
-      const heading = await mainHeading(ctx.page);
-      assert(heading.length > 0, 'Buff detail H1 is empty');
-      ctx.setActual(`Buff ${buff.id} was found and ${href} opened with H1 "${heading}".`);
+      for (const path of ['/buffs', `/buffs/${buff.id}`]) {
+        const response = await probe(`${ctx.baseUrl}${path}`);
+        assertEqual(response.status, 301, `${path} returned ${response.status} instead of a permanent redirect`);
+        assertEqual(response.headers.location, '/abyss', `${path} redirects to ${response.headers.location}`);
+      }
+      const response = await ctx.goto('/abyss');
+      assertEqual(response?.status(), 200, `/abyss returned ${response?.status()}`);
+
+      const towers = abyssTowers();
+      assertAtLeast(towers.length, 1, 'No Abyss route has support buffs');
+      const listed = [];
+      for (const tower of towers) {
+        const texts = await abyssSupports(ctx, tower.path);
+        assertEqual(texts.length, tower.buffs.length, `${tower.path} lists ${texts.length} of ${tower.buffs.length} support buffs`);
+        tower.buffs.forEach((entry, index) => {
+          const name = entry.name?.en ?? entry.name?.zh;
+          assertIncludes(texts[index], name, `${tower.path} does not list the buff ${name}`);
+          assertIncludes(texts[index], entry.description?.en ?? entry.description?.zh, `${tower.path} does not describe ${name}`);
+        });
+        listed.push(`${texts.length} on ${tower.path}`);
+      }
+      ctx.setActual(`Old buff links redirect to /abyss; support buffs listed: ${listed.join(', ')}.`);
     }
   }
 ];
