@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-// WCAG AA asks 4.5:1 for normal text. Rarity colours are fixed by the owner and not covered here.
+// WCAG AA asks 4.5:1 for normal text. The owner chose the rarity colours: only 1★ and 4★ have
+// a darker shade for text in the light theme, the other levels must be readable as they are.
 const css = fs.readFileSync('src/app.css', 'utf8');
 const block = (start) => css.slice(css.indexOf(start), css.indexOf('\n}', css.indexOf(start)));
-const tokens = (text) => Object.fromEntries([...text.matchAll(/--color-([a-z]+-\d+): (#[0-9a-f]{6});/g)].map(([, name, hex]) => [name, hex]));
-const dark = tokens(block('@theme'));
+const tokens = (text) => Object.fromEntries([...text.matchAll(/--color-([a-z]+-\d+(?:-text)?): (#[0-9a-f]{6});/g)].map(([, name, hex]) => [name, hex]));
+const dark = { ...tokens(block('@theme {')), ...tokens(block('@theme static {')) };
 const themes = { dark, light: { ...dark, ...tokens(block("html[data-theme='light'] {\n  color-scheme: light;")) } };
 
 const TEXT = ['foam-100', 'foam-200', 'foam-300', 'foam-400', 'foam-500', 'crimson-300', 'brass-300', 'brass-400', 'tide-300', 'tide-400'];
@@ -30,6 +31,21 @@ for (const [theme, colors] of Object.entries(themes)) {
         const ratio = contrast(channels(colors[text]), channels(colors[surface]));
         assert.ok(ratio >= 4.5, `${text} on ${surface}: ${ratio.toFixed(2)}`);
       }
+  });
+
+  test(`${theme} theme: rarity labels are readable, plain and as chips`, () => {
+    const tint = theme === 'light' ? 0.05 : 0.08; // .chip-rarity
+    for (const level of [1, 2, 3, 4, 5]) {
+      const fill = channels(colors[`rarity-${level}`]);
+      const text = channels((theme === 'light' && colors[`rarity-${level}-text`]) || colors[`rarity-${level}`]);
+      for (const surface of ['hull-900', 'hull-850', 'hull-800']) {
+        const bottom = channels(colors[surface]);
+        for (const [kind, ground] of [['plain', bottom], ['chip', over(fill, tint, bottom)]]) {
+          const ratio = contrast(text, ground);
+          assert.ok(ratio >= 4.5, `${level}★ ${kind} on ${surface}: ${ratio.toFixed(2)}`);
+        }
+      }
+    }
   });
 
   test(`${theme} theme: tinted chips are readable`, () => {

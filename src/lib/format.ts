@@ -164,11 +164,15 @@ export function formatTimestamp(value: string | number | Date | null | undefined
   return new Intl.DateTimeFormat(localeTag(locale), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
-/** Inline style that points --rarity at the rarity colour token (1–6). */
+/**
+ * Inline style that points --rarity at the rarity colour token (1–6), and --rarity-text at
+ * the darker shade the light theme has for text in some of them.
+ */
 export function rarityStyle(value: number | string | null | undefined): string | undefined {
   const level = Math.round(Number(value));
   if (!Number.isFinite(level) || level < 1) return undefined;
-  return `--rarity: var(--color-rarity-${Math.min(level, 6)})`;
+  const token = `--color-rarity-${Math.min(level, 6)}`;
+  return `--rarity: var(${token}); --rarity-text: var(${token}-text, var(${token}))`;
 }
 
 /**
