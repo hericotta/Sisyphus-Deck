@@ -1,0 +1,35 @@
+/**
+ * Runtime placeholders of the game's text, filled with the word a reader outside
+ * the game would see. Every function takes a localized value ({ zh, vi, en, … }).
+ */
+const LANGUAGES = ['zh', 'vi', 'en'];
+const NAVIGATOR = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator' };
+const CHARACTER = { zh: '角色', vi: 'nhân vật', en: 'the character' };
+
+function fill(value, pattern, words) {
+  if (!value || typeof value !== 'object') return value;
+  const swap = (text, language) => {
+    if (typeof text !== 'string') return text;
+    return text.replace(pattern, (match, offset) => {
+      const word = words[language];
+      return offset === 0 ? word[0].toUpperCase() + word.slice(1) : word;
+    });
+  };
+  const filled = { ...value };
+  for (const language of LANGUAGES) if (language in filled) filled[language] = swap(filled[language], language);
+  if (filled.translations) {
+    filled.translations = Object.fromEntries(
+      Object.entries(filled.translations).map(([language, text]) => [language, swap(text, language in words ? language : 'en')])
+    );
+  }
+  return filled;
+}
+
+/** Story scripts call the player {Player}: the Navigator. */
+export const fillPlayer = (value) => fill(value, /\{player\}/gi, NAVIGATOR);
+
+/** Phone items name the character the player is chatting with through {0}. */
+export const fillCharacter = (value) => fill(value, /\{0\}/g, CHARACTER);
+
+/** The speaker label of the player's own lines. */
+export const navigatorName = () => ({ key: null, ...NAVIGATOR });

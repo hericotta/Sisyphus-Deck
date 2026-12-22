@@ -659,7 +659,6 @@ const en: typeof vi = {
   "cl.sharedLines": "Shared lines ({n})",
   "nav.phone": "Phone",
   "phone.subtitle": "The in-game phone: raising Bond, gifts and favourite gifts, birthdays, chat items and each Tidemark's opening message.",
-  "phone.theCharacter": "the character",
   "phone.bond": "Bond",
   "phone.way.chat": "Chat: every reply he sends adds Bond, up to a daily cap.",
   "phone.way.gift": "Gifts: a few per day (resets at 05:00); a liked gift, or any gift on his birthday, counts ×2.",
