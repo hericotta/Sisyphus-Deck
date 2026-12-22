@@ -944,6 +944,9 @@ const vi = {
   "profile.badCode": "Mã không đúng hoặc bị thiếu ký tự.",
   "profile.planNote": "Kế hoạch nuôi trong mã sẽ thay kế hoạch trên máy này; truyện đã đọc được gộp lại.",
   "profile.noScript": "Mã chuyển cần JavaScript.",
+  "nav.report": "Báo lỗi & góp ý",
+  "nav.newTab": "mở trong tab mới",
+  "footer.contact": "Liên hệ",
 };
 
 export default vi;

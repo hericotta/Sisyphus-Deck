@@ -1,6 +1,7 @@
 <script lang="ts">
   import { MediaQuery } from 'svelte/reactivity';
   import { page } from '$app/state';
+  import { REPORT_FORM } from '#lib/contact';
   import { t, type Locale } from '#lib/i18n';
   import { formatTimestamp } from '#lib/format';
   import { activeDomain, activeDomainLink, navDomains, type DomainId, type DomainLink } from '#lib/domain';
@@ -215,6 +216,17 @@
       </p>
     {/if}
 
+    <a
+      href={REPORT_FORM}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-2 rounded-md px-2.5 py-2 text-xs text-foam-300 hover:bg-hull-800 hover:text-foam-100 {collapsed ? 'lg:justify-center' : ''}"
+      aria-label={`${t(locale, 'nav.report')} (${t(locale, 'nav.newTab')})`}
+      title={collapsed ? t(locale, 'nav.report') : undefined}
+    >
+      <Icon name="bug" size={16} />
+      <span class={collapsed ? 'lg:hidden' : ''}>{t(locale, 'nav.report')}</span>
+    </a>
 
     <button
       class="hidden w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs text-foam-400 hover:bg-hull-800 hover:text-foam-100 lg:flex {collapsed
