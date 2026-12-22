@@ -138,6 +138,16 @@ test('entity asset fields hold R2 URLs or null', () => {
   }
 });
 
+test('nothing opens with an animation: a still picture stands next to each one', () => {
+  for (const [file, moving, still] of [
+    ['characters.json', 'animatedSrc', 'staticSrc'],
+    ['tidemarks.json', 'subAnimatedSrc', 'subStaticSrc']
+  ]) {
+    const lone = readNormalized(file).filter(({ assets }) => assets[moving] && !assets[still]);
+    assert.deepEqual(lone.map((row) => row.path), [], `${file}: only an animation`);
+  }
+});
+
 test('source code never references repository-local game assets', () => {
   const offenders = [];
   for (const file of walk(path.join(ROOT, 'src'))) {
