@@ -1,7 +1,9 @@
 <script lang="ts" module>
   import { attributeForField, attributeLabel, formatAttributeField } from '#lib/attribute-registry';
   import { t, type Locale } from '#lib/i18n';
+  import type { StatItem } from './StatList.svelte';
 
+  export type StatTab = { id: string; label: string; count?: number };
   export type StatColumn = { field: string; label: string; format?: (value: unknown, row: any) => string };
 
   /** Attribute columns that carry a non-zero value in at least one row, labelled from the registry. */
@@ -31,20 +33,23 @@
         format: (value: unknown) => formatAttributeField(field, value, locale).value
       }));
   }
+
+  /** The attributes of one row, in the order and wording of the full table. */
+  export function attributeStats(rows: any[], row: any, locale: Locale): StatItem[] {
+    return attributeColumns(rows, locale).map(({ field, label, format }) => ({ label, value: format!(row?.[field], row) }));
+  }
 </script>
 
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import Icon from './Icon.svelte';
 
-  type Tab = { id: string; label: string; count?: number };
-
   let {
     tabs,
     label,
     locale,
     content
-  }: { tabs: Tab[]; label: string; locale: Locale; content: Snippet<[string]> } = $props();
+  }: { tabs: StatTab[]; label: string; locale: Locale; content: Snippet<[string]> } = $props();
 
   let dialog = $state<HTMLDialogElement | null>(null);
   let active = $state('');

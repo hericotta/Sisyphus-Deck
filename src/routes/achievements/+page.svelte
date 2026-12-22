@@ -4,11 +4,11 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import Icon from '#lib/components/Icon.svelte';
+  import { r2Src } from '#lib/assets';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
-  import { matchesQuery } from '#lib/text-fold';
+  import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -38,13 +38,15 @@
   <div class="space-y-6">
     {#each groups as group (group.id)}
       <section id={`ach-${group.id}`} class="detail-section">
-        <h2 class="section-title mb-2">{display(group.name, locale).text ?? `#${group.id}`}</h2>
+        <h2 class="section-title mb-2 flex items-center gap-2.5">
+          {#if r2Src(group.iconSrc)}<span class="glyph-plate h-9 w-9"><img src={r2Src(group.iconSrc)} alt="" width="26" height="26" loading="lazy" decoding="async" /></span>{/if}
+          {display(group.name, locale).text ?? `#${group.id}`}
+        </h2>
         <ul class="grid gap-2 md:grid-cols-2">
           {#each expanded[group.id] || query ? group.shown : group.shown.slice(0, LIMIT) as entry (entry.id)}
             {@const title = display(entry.title, locale).text}
             {@const desc = display(entry.description, locale).text}
-            <li class="panel-flat ticket flex min-w-0 gap-3 p-3 pl-4">
-              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-brass-500/40 bg-brass-500/10 text-brass-300"><Icon name="trophy" size={16} /></span>
+            <li class="panel-flat ticket flex min-w-0 p-3 pl-4">
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-medium text-foam-100">{title}</p>
                 {#if desc}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}

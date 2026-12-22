@@ -1,25 +1,23 @@
 import type { PageServerLoad } from './$types';
 import { getStages } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
+import { matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(stage: any): string {
-  return [
+  return searchText([
     stage.id,
     stage.stageIndex,
-    stage.comment,
-    stage.chapter?.id,
-    stage.chapter?.label,
+    stage.chapter?.name?.zh,
+    stage.chapter?.name?.vi,
+    stage.chapter?.name?.en,
     stage.name?.zh,
     stage.name?.vi,
     stage.name?.en,
     stage.description?.zh,
     stage.description?.vi,
     stage.description?.en
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase();
+  ]);
 }
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
@@ -31,11 +29,11 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const chapters = [...new Map(
     all
       .filter((stage) => stage.chapter?.id !== undefined && stage.chapter?.id !== null)
-      .map((stage) => [String(stage.chapter.id), { id: stage.chapter.id, name: stage.chapter.name ?? null }])
+      .map((stage) => [String(stage.chapter.id), { id: stage.chapter.id, name: stage.chapter.number ?? stage.chapter.name ?? null }])
   ).values()].sort((a, b) => Number(a.id) - Number(b.id));
 
   let filtered = all.filter((stage) => {
-    if (q && !haystack(stage).includes(q.toLowerCase())) return false;
+    if (q && !matchesQuery(haystack(stage), q)) return false;
     if (chapter && String(stage.chapter?.id) !== chapter) return false;
     return true;
   });
@@ -64,15 +62,12 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       stageIndex: stage.stageIndex,
       stageIndexLabel: stage.stageIndexLabel,
       commentLabel: stage.commentLabel,
-      comment: stage.comment,
-      chapter: stage.chapter,
-      stageType: stage.stageType,
-      stageHard: stage.stageHard,
+      chapter: stage.chapter?.number ?? stage.chapter?.name ?? null,
       commentLevel: stage.commentLevel,
-      monsters: stage.monsters?.length ?? 0,
-      drops: stage.drops?.length ?? 0,
-      counts: stage.counts
+      heads: (stage.monsters ?? []).filter((monster: any) => monster.iconSrc).slice(0, 6).map((monster: any) => monster.iconSrc)
     })),
+    // Title, summary and scene of the chosen chapter for the page header.
+    chapter: chapter ? (all.find((stage) => String(stage.chapter?.id) === chapter)?.chapter ?? null) : null,
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, chapter, sort },
     facets: { chapters },

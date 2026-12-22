@@ -2,10 +2,9 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { displayName, rarityLabel, rarityStyle, rarityLevelsLabel } from '#lib/format';
   import { formatAttributeType } from '#lib/attribute-registry';
-  import DetailHeader from '#lib/components/DetailHeader.svelte';
   import { equipmentPositionLabel } from '#lib/enum-display';
   import { rarityLevels, suitEffects, suitName } from '#lib/equipment-display';
-  import DetailBreadcrumb from '#lib/components/DetailBreadcrumb.svelte';
+  import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import ItemIcon from '#lib/components/ItemIcon.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { page } from '$app/state';
@@ -86,33 +85,30 @@
   }}
 />
 
-<DetailBreadcrumb
-  items={[
-    { label: t(locale, 'equipment.title'), href: '/equipment' },
-    { label: setName },
-    { label: name.text ?? t(locale, 'equipment.title') }
-  ]}
-/>
+<div data-equipment-set-detail={suit?.id ?? ''}>
+<EntityDetailLayout
+  archetype="ledger"
+  domain="crew"
+  eyebrow={t(locale, 'equipment.title')}
+  title={setName}
+  backHref="/equipment"
+  backLabel={t(locale, 'equipment.title')}
+  thumb={suit?.iconSrc}
+  thumbIcon="shield"
+  {locale}
+>
+  {#snippet chips()}
+    {#if setLevels.length}<span class="chip chip-gold">{rarityLevelsLabel(setLevels)}</span>{/if}
+    <span class="chip">{setPieces.length} {t(locale, 'equipment.pieces')}</span>
+  {/snippet}
 
-<section class="panel p-4 sm:p-5" data-equipment-set-detail={suit?.id ?? ''}>
-  <div class="flex items-start gap-3 border-b border-hull-600/60 pb-4">
-    <ItemIcon src={suit?.iconSrc} category="equipment" compact className="h-14 w-14 shrink-0" />
-    <DetailHeader
-      className="min-w-0 flex-1"
-      title={setName}
-      chips={[
-        ...(setLevels.length ? [{ label: rarityLevelsLabel(setLevels), tone: 'gold' as const }] : []),
-        { label: `${setPieces.length} ${t(locale, 'equipment.pieces')}` }
-      ]}
-    />
-  </div>
-
-  <section class="mt-4">
+<section class="panel p-4 sm:p-5">
+  <section>
     <h2 class="section-title mb-2">{t(locale, 'equipment.setEffects')}</h2>
     {#if effects.length}
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each effects as effect (effect.required)}
-          <div class="rounded-lg border border-hull-600/70 bg-hull-900/40 p-3">
+          <div class="tile">
             <p class="mb-1 text-2xs font-semibold text-brass-300">
               {t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}
             </p>
@@ -215,3 +211,5 @@
     </div>
   </section>
 </section>
+</EntityDetailLayout>
+</div>

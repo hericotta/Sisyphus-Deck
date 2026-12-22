@@ -14,11 +14,11 @@
       <li>
         {#if reward.path}
           <a href={reward.path} class="reward-chip hover:border-brass-500/50 hover:text-brass-300">
-            {#if icon}<img src={icon} alt="" loading="lazy" decoding="async" class="reward-icon" />{/if}
+            {#if icon}<img src={icon} alt="" width="24" height="24" loading="lazy" decoding="async" class="reward-icon" />{/if}
             <span class="truncate">{label}</span>{#if reward.num}<span class="reward-num">×{formatNumber(reward.num, locale)}</span>{/if}
           </a>
         {:else}
-          <span class="reward-chip">{#if icon}<img src={icon} alt="" loading="lazy" decoding="async" class="reward-icon" />{/if}<span class="truncate">{label}</span>{#if reward.num}<span class="reward-num">×{formatNumber(reward.num, locale)}</span>{/if}</span>
+          <span class="reward-chip">{#if icon}<img src={icon} alt="" width="24" height="24" loading="lazy" decoding="async" class="reward-icon" />{/if}<span class="truncate">{label}</span>{#if reward.num}<span class="reward-num">×{formatNumber(reward.num, locale)}</span>{/if}</span>
         {/if}
       </li>
     {/each}

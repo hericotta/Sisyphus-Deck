@@ -3,13 +3,14 @@
   import { display, formatNumber, textOf } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import Icon from '#lib/components/Icon.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let stage = $derived(data.stage);
   let name = $derived(display(stage.name, locale));
   let description = $derived(display(stage.description, locale));
+  let chapterLabel = $derived([display(stage.chapter?.number, locale).text, display(stage.chapter?.name, locale).text].filter(Boolean).join(' · '));
 
   // Entries the data could not link to a game record are left out rather than shown as "unresolved".
   let monsters = $derived(stage.monsters.filter((preview: any) => preview.resolved));
@@ -27,13 +28,14 @@
   archetype="ledger"
   domain="voyage"
   eyebrow={t(locale, 'stage.title')}
+  art={stage.chapter?.artSrc}
   title={name.text ?? textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex ?? t(locale, 'stage.title')}
   {locale}
   {tabs}
 >
   {#snippet chips()}
     <span class="chip chip-gold">{textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex ?? '—'}</span>
-    {#if stage.chapter?.name}<span class="chip">{display(stage.chapter.name, locale).text}</span>{/if}
+    {#if chapterLabel}<a href={`/stages?chapter=${stage.chapter.id}`} class="chip hover:border-crimson-500/60">{chapterLabel}</a>{/if}
   {/snippet}
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">
@@ -61,12 +63,7 @@
     <h2 class="section-title mb-2">{t(locale, 'stage.monsters')}</h2>
     <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
       {#each monsters as preview}
-        {@const enemyName = display(preview.name, locale)}
-        <a href={preview.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-crimson-500/40">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-crimson-500/30 bg-crimson-500/5 text-crimson-300"><Icon name="skull" size={15} /></span>
-          <p class="min-w-0 truncate text-sm text-foam-100">{enemyName.text ?? t(locale, 'enemies.title')}</p>
-          <Icon name="arrow-right" size={13} className="ml-auto shrink-0 text-foam-500" />
-        </a>
+        <LinkTile href={preview.path} title={display(preview.name, locale).text ?? t(locale, 'enemies.title')} src={preview.iconSrc} icon="skull" />
       {/each}
     </div>
   </section>
@@ -77,14 +74,7 @@
     <h2 class="section-title mb-2">{t(locale, 'stage.drops')}</h2>
     <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
       {#each drops as drop}
-        <a href={drop.path} class="panel-flat flex items-center gap-3 p-3 transition-colors hover:border-brass-500/40">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-md border border-brass-500/30 bg-brass-500/5 text-brass-300"><Icon name="gift" size={15} /></span>
-          <div class="min-w-0">
-            <p class="truncate text-sm text-foam-100">{textOf(drop.label, locale) ?? `${t(locale, 'stage.drops')} ${drop.id}`}</p>
-            <p class="text-2xs text-foam-500">{t(locale, 'stage.drops')} {drop.id}</p>
-          </div>
-          <Icon name="arrow-right" size={13} className="ml-auto shrink-0 text-foam-500" />
-        </a>
+        <LinkTile href={drop.path} title={textOf(drop.label, locale) ?? `${t(locale, 'stage.drops')} ${drop.id}`} icon="gift" />
       {/each}
     </div>
   </section>

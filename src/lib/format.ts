@@ -205,12 +205,6 @@ export function storyKindLabel(locale: Locale, kind: string): string {
   return key ? t(locale, key) : kind;
 }
 
-export function recipeKindLabel(locale: Locale, kind: string): string {
-  if (kind === 'compose') return t(locale, 'recipes.composeOnly');
-  if (kind === 'recipe') return t(locale, 'recipes.recipeOnly');
-  return kind;
-}
-
 export function typeTone(type: string): string {
   switch (type) {
     case 'character':
@@ -248,6 +242,7 @@ export function typeLabel(locale: Locale, type: string): string {
     item: { vi: 'Vật phẩm', en: 'Item', zh: '物品' },
     'source-item': { vi: 'Vật phẩm nguồn', en: 'Source item', zh: '源物品' },
     enemy: { vi: 'Kẻ địch', en: 'Enemy', zh: '敌人' },
+    stage: { vi: 'Màn chơi', en: 'Stage', zh: '关卡' },
     buff: { vi: 'Hiệu ứng', en: 'Buff', zh: '增益' },
     drop: { vi: 'Rơi', en: 'Drop', zh: '掉落' },
     recipe: { vi: 'Công thức', en: 'Recipe', zh: '配方' },

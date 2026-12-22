@@ -1,5 +1,5 @@
 {
-  "listedAt": "2026-12-18T15:44:14.588Z",
+  "listedAt": "2026-12-21T23:25:02.968Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "objects": [
@@ -554,6 +554,36 @@
       "format": "Animated WebP"
     },
     {
+      "key": "IgnaSub1_FullArt-T.webp",
+      "size": 423306,
+      "etag": "3d9e0a5184d93cf9c191fac1d615427a",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T04:20:50.949Z",
+      "width": 816,
+      "height": 1050,
+      "format": "WebP"
+    },
+    {
+      "key": "Igna_FullArt-T.webp",
+      "size": 663736,
+      "etag": "cb8fa95d1b3ea74bcce032db9a6fd3c2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T04:20:56.216Z",
+      "width": 1094,
+      "height": 1810,
+      "format": "WebP"
+    },
+    {
+      "key": "Igna_idle.webp",
+      "size": 6418266,
+      "etag": "3d035f185097ca12bb24f06c073dc4c2",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T04:21:57.508Z",
+      "width": 616,
+      "height": 899,
+      "format": "Animated WebP"
+    },
+    {
       "key": "JoshuaSub1_FullArt-T.webp",
       "size": 382236,
       "etag": "ba47fdab7f9d482698e613d8cc701256",
@@ -584,6 +614,26 @@
       "format": "Animated WebP"
     },
     {
+      "key": "Laimont_FullArt-T.webp",
+      "size": 731580,
+      "etag": "739e115dbdf431dbdd89be1b73bc1756",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T01:14:57.165Z",
+      "width": 1071,
+      "height": 1838,
+      "format": "WebP"
+    },
+    {
+      "key": "Laimont_idle.webp",
+      "size": 7473166,
+      "etag": "c383222371a5950a4d4fbd7f86cc8f29",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T01:15:25.395Z",
+      "width": 549,
+      "height": 899,
+      "format": "Animated WebP"
+    },
+    {
       "key": "LiufengSub1_FullArt-T.png",
       "size": 936365,
       "etag": "1d60e8abbcb04c72b5b784fe468293ed",
@@ -611,6 +661,36 @@
       "lastModified": "2026-12-15T05:10:48.796Z",
       "width": 570,
       "height": 850,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "Mikololo_FavorCG_HQ.png",
+      "size": 1669887,
+      "etag": "8d4dfb09a2f681a58f2439f388cd2b3e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-19T01:05:06.030Z",
+      "width": 2052,
+      "height": 865,
+      "format": "PNG"
+    },
+    {
+      "key": "Mikololo_FullArt-T.webp",
+      "size": 529512,
+      "etag": "169fe8c9955501995dfefadfdf272520",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T00:24:32.734Z",
+      "width": 723,
+      "height": 1797,
+      "format": "WebP"
+    },
+    {
+      "key": "Mikololo_idle.webp",
+      "size": 10578908,
+      "etag": "3968ab134f4bf539083a3b8cafb05131",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T00:25:12.870Z",
+      "width": 389,
+      "height": 898,
       "format": "Animated WebP"
     },
     {
@@ -669,9 +749,7 @@
       "etag": "7d441cec926dd356554ed2a72486449d",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:53:29.928Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Affinity_Up_02.wav",
@@ -679,9 +757,7 @@
       "etag": "2d9941116b774e6d8cd5119ffc3688a0",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:53:30.844Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Affinity_Up_03.wav",
@@ -689,9 +765,7 @@
       "etag": "817c3564f51f48e89ee3a232f655787b",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:54:26.323Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Affinity_Up_04.wav",
@@ -699,9 +773,7 @@
       "etag": "dd63498844632bb83369eb5da26829e4",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:54:28.969Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Affinity_Up_05.wav",
@@ -709,9 +781,7 @@
       "etag": "510666f3a508e27c53e585793d1427db",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:53:57.414Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Affinity_Up_06.wav",
@@ -719,9 +789,7 @@
       "etag": "d912de62e442ce027bc2b23364a6cbe9",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:54:59.051Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Ascend_01.wav",
@@ -729,9 +797,7 @@
       "etag": "19e29f092be9f5c6c1edef14bf2b6b57",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:53:49.449Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Ascend_02.wav",
@@ -739,9 +805,7 @@
       "etag": "0370c30c2b72cecea1b6a1e821d7a139",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:54:18.364Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Birthday.wav",
@@ -749,9 +813,7 @@
       "etag": "cb56ff1f36eb85434ff5d8571d66a5e6",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:56:14.549Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Combat_NearDeath.wav",
@@ -759,9 +821,7 @@
       "etag": "c3e9e646291e316666ac987e5d28cde1",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:54:36.819Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Combat_Victory.wav",
@@ -769,9 +829,7 @@
       "etag": "256774e02f8ea59d95e481b36ea15a40",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:15.549Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Dispatch_Battle.wav",
@@ -779,9 +837,7 @@
       "etag": "65857eecffef038a48986af719addfd3",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:16.752Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Dispatch_Work.wav",
@@ -789,9 +845,7 @@
       "etag": "094f05aae9858b24a90459baf8bc52ef",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:24.577Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Encounter.wav",
@@ -799,9 +853,7 @@
       "etag": "47dae7513e2dc06ba0d1571db12f5b33",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:22.190Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_FullArt-T.png",
@@ -819,9 +871,7 @@
       "etag": "c054a4f4942b1e23fdf09359df4bade6",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:44.834Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Gift_Thanks_02.wav",
@@ -829,9 +879,7 @@
       "etag": "51e29d5d1b63b605cfc5a5758dd07ad2",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:41.773Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Gift_Thanks_03.wav",
@@ -839,9 +887,7 @@
       "etag": "2c1bbb453da95dfc33a2541b801c461c",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:43.328Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Greet_Day.wav",
@@ -849,9 +895,7 @@
       "etag": "f7667c1d27eae86d1820308559e0498c",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:41.083Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Greet_Midnight.wav",
@@ -859,9 +903,7 @@
       "etag": "bb43df07febef1ee7b289bc5b39851d4",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:56:17.936Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Greet_Night.wav",
@@ -869,9 +911,7 @@
       "etag": "a87b9ed9027b2c3cd6ccac0b0b05ad5d",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:59.945Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Profile_Interaction.wav",
@@ -879,9 +919,7 @@
       "etag": "06a37429ea1eb50d660ee3a061b06e8e",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:56:19.597Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_Ultimate_Cast.wav",
@@ -889,9 +927,7 @@
       "etag": "e32cc64daaf3b150c54ba484835b2ce6",
       "contentType": "audio/wav",
       "lastModified": "2026-12-16T22:55:53.028Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "audio"
     },
     {
       "key": "Opray_idle.webp",
@@ -941,6 +977,36 @@
       "lastModified": "2026-12-15T05:11:29.556Z",
       "width": 624,
       "height": 534,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "RydonSub1_idle.webp",
+      "size": 30422946,
+      "etag": "16f288bd0ee6848747ae0a7a29fee49d",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T04:23:31.641Z",
+      "width": 1040,
+      "height": 927,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "Rydon_FullArt-T.webp",
+      "size": 559076,
+      "etag": "f8f66317f45cb75e09e982d158d1663f",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T04:20:54.421Z",
+      "width": 842,
+      "height": 1810,
+      "format": "WebP"
+    },
+    {
+      "key": "Rydon_idle.webp",
+      "size": 6363288,
+      "etag": "248c8819338aa0d5b5a371e5a95355a3",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T04:21:38.022Z",
+      "width": 455,
+      "height": 898,
       "format": "Animated WebP"
     },
     {
@@ -1121,6 +1187,46 @@
       "lastModified": "2026-12-15T05:13:06.163Z",
       "width": 624,
       "height": 597,
+      "format": "Animated WebP"
+    },
+    {
+      "key": "ZeroSub1_FullArt-T.webp",
+      "size": 1030538,
+      "etag": "c4d99a5e296b5ec535d0f4cfdc59c339",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T01:05:01.707Z",
+      "width": 1650,
+      "height": 696,
+      "format": "WebP"
+    },
+    {
+      "key": "Zero_FavorCG_HQ.webp",
+      "size": 997586,
+      "etag": "dff10d2de23b1c9063c3d5cbe95d0f05",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T01:05:02.126Z",
+      "width": 1650,
+      "height": 699,
+      "format": "WebP"
+    },
+    {
+      "key": "Zero_FullArt-T.webp",
+      "size": 643510,
+      "etag": "8af567a99dcbd3699e2f2467a343daf4",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T01:04:58.643Z",
+      "width": 794,
+      "height": 1804,
+      "format": "WebP"
+    },
+    {
+      "key": "Zero_idle.webp",
+      "size": 10280500,
+      "etag": "d30225418cb902b65e84da281dfe91cf",
+      "contentType": "image/webp",
+      "lastModified": "2026-12-19T01:05:22.082Z",
+      "width": 409,
+      "height": 906,
       "format": "Animated WebP"
     },
     {
@@ -9683,9 +9789,7 @@
       "etag": "5b6631efb1a39bd222423ba55e18a888",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:24:31.396Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.model3.json",
@@ -9693,9 +9797,7 @@
       "etag": "a23697bca69f966a4e318c79fd0c8889",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:24:39.259Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.motion3.json",
@@ -9703,9 +9805,7 @@
       "etag": "8a8ccb7bb03f0a0c505b5798633c3407",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:24:44.266Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_LaimontSub1/Tachie_LaimontSub1.physics3.json",
@@ -9713,9 +9813,7 @@
       "etag": "e489e86f4e0e6b2ab8d1287568359993",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:24:48.013Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Sacador/Tachie_Sacador.1024/texture_00.png",
@@ -9733,9 +9831,7 @@
       "etag": "a1cc32ed96b88d9d0a63908145e1e085",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:26:04.892Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Sacador/Tachie_Sacador.model3.json",
@@ -9743,9 +9839,7 @@
       "etag": "630fb6d689fe7f5463761c4c8131d563",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:26:09.380Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Sacador/Tachie_Sacador.motion3.json",
@@ -9753,9 +9847,7 @@
       "etag": "b8d88f49f9875467c468af9dd7a9f18f",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:26:13.913Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Sacador/Tachie_Sacador.physics3.json",
@@ -9763,9 +9855,7 @@
       "etag": "fae7a886be0a660e96b41a54bf5dfa84",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:26:16.691Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.1024/texture_00.png",
@@ -9783,9 +9873,7 @@
       "etag": "ba43edef420a93759830c65b6b069053",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:29:51.140Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.model3.json",
@@ -9793,9 +9881,7 @@
       "etag": "e7e76eeb2975b5c6889d7337d93ca293",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:29:54.930Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.motion3.json",
@@ -9803,9 +9889,7 @@
       "etag": "699dbfa8dd073c911851745be91aca60",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:30:00.658Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_ScorpionSub1/Tachie_ScorpionSub1.physics3.json",
@@ -9813,9 +9897,7 @@
       "etag": "c0d99c92abbbc1bd4fd923bf497c89bc",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:30:05.346Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Yuri/Tachie_Yuri.1024/texture_00.png",
@@ -9833,9 +9915,7 @@
       "etag": "2a5489a379672674a6b0c283a93ea76c",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:30:30.018Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Yuri/Tachie_Yuri.model3.json",
@@ -9843,9 +9923,7 @@
       "etag": "9d677038ae897e0bb0fcf023b1462fb8",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:30:35.934Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Yuri/Tachie_Yuri.motion3.json",
@@ -9853,9 +9931,7 @@
       "etag": "28d0ee8b91a4e65b0b0792b33dbfc290",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:30:43.188Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachie_Yuri/Tachie_Yuri.physics3.json",
@@ -9863,9 +9939,7 @@
       "etag": "c2e845a946d89deaf1ce787b1a855d80",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:30:46.775Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.1024/texture_00.png",
@@ -9883,9 +9957,7 @@
       "etag": "f86a32f4a5a8dcc8b21c66b079e7ee68",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:31:07.162Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.model3.json",
@@ -9893,9 +9965,7 @@
       "etag": "a74a653eaf28673f5b5fadee12988306",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:31:14.130Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.motion3.json",
@@ -9903,9 +9973,7 @@
       "etag": "681988d8fe08b9959acb07e5658c3782",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:31:20.242Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCKing/Tachine_NPCKing.physics3.json",
@@ -9913,9 +9981,7 @@
       "etag": "9fd33326390f6f069ecd2a05462505fe",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:31:23.277Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.1024/texture_00.png",
@@ -9933,9 +9999,7 @@
       "etag": "713b2a5ee342da18ba8d73e174a5b2e8",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:32:07.168Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.model3.json",
@@ -9943,9 +10007,7 @@
       "etag": "35692841cf625b71ef3a75822391a394",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:32:08.107Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.motion3.json",
@@ -9953,9 +10015,7 @@
       "etag": "48696b6670a17170c0f70a1e6f4047bb",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:32:11.648Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoble/Tachine_NPCNoble.physics3.json",
@@ -9963,9 +10023,7 @@
       "etag": "5da8aa4c77841a381b0d310cd0bb0da7",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:32:14.771Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.1024/texture_00.png",
@@ -9983,9 +10041,7 @@
       "etag": "e7e588049c8890376c6a5f7704562758",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:32:42.140Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.model3.json",
@@ -9993,9 +10049,7 @@
       "etag": "3da6af180c9886a542c8cd8a48d81eed",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:32:48.176Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.motion3.json",
@@ -10003,9 +10057,7 @@
       "etag": "0d5e4587e2e956e80c83a5b590c0c3c2",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:32:55.110Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCNoblefemale/Tachine_NPCNoblefemale.physics3.json",
@@ -10013,9 +10065,7 @@
       "etag": "04b023edc359f3c139c3dc0eecf6b813",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:33:00.579Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.1024/texture_00.png",
@@ -10043,9 +10093,7 @@
       "etag": "df0982705014c66d4b9075b975a820dc",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:33:43.519Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.model3.json",
@@ -10053,9 +10101,7 @@
       "etag": "6c4c9618d76386b86906fab095e49f96",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:33:49.025Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.motion3.json",
@@ -10063,9 +10109,7 @@
       "etag": "291a89150cde5b7b095656ac56208205",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:33:54.300Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCOld/Tachine_NPCOld.physics3.json",
@@ -10073,9 +10117,7 @@
       "etag": "f470bff518498362961df0a3ac70c88f",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:03:03.934Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCResercher/Tachine_NPCResercher.1024/texture_00.png",
@@ -10093,9 +10135,7 @@
       "etag": "505006704ed6fd61268046d662ddc169",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:34:47.859Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCResercher/Tachine_NPCResercher.model3.json",
@@ -10103,9 +10143,7 @@
       "etag": "af2bf0fda9177bd4212c0a8fa2e95176",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:03:13.961Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCResercher/Tachine_NPCResercher.motion3.json",
@@ -10113,9 +10151,7 @@
       "etag": "47cd668195e6d91da073f50ad32d46dd",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:35:30.880Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.1024/texture_00.png",
@@ -10133,9 +10169,7 @@
       "etag": "afa5bf12e3bfb2d6d4a0b82f45263a8e",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:35:56.652Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.model3.json",
@@ -10143,9 +10177,7 @@
       "etag": "0ae786caea1e3fa5190fd27d40eb764a",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:36:02.597Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.motion3.json",
@@ -10153,9 +10185,7 @@
       "etag": "9d5d497f69d2717f169e14412fb9b735",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:36:08.762Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueB/Tachine_NPCRogueB.physics3.json",
@@ -10163,9 +10193,7 @@
       "etag": "47118c4d8fe6736b1032f82d74a395a2",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:36:14.231Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.1024/texture_00.png",
@@ -10183,9 +10211,7 @@
       "etag": "4933e5d10e9bcf101d9b2a61420b243d",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:36:44.424Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.model3.json",
@@ -10193,9 +10219,7 @@
       "etag": "5ccac9dbc04cfdce0cb60e9538a92ac3",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:36:49.820Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.motion3.json",
@@ -10203,9 +10227,7 @@
       "etag": "a34f561119788f5b0e94fac52f5e6dfa",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:36:58.206Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCRogueE/Tachine_NPCRogueE.physics3.json",
@@ -10213,9 +10235,7 @@
       "etag": "1a1d7c6173e2e1e95e944d76c2513a5c",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:02.328Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.1024/texture_00.png",
@@ -10233,9 +10253,7 @@
       "etag": "0d9d12fd2b2a0ea7b5cd5e2e5d2bca94",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:22.559Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.model3.json",
@@ -10243,9 +10261,7 @@
       "etag": "67fa9b5a39ac8096e863a458066666bb",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:26.102Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.motion3.json",
@@ -10253,9 +10269,7 @@
       "etag": "1552cad73ccb0576da408decba2df84d",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:29.119Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSailor/Tachine_NPCSailor.physics3.json",
@@ -10263,9 +10277,7 @@
       "etag": "4028754098e37341fb3533d52117d149",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:30.029Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.1024/texture_00.png",
@@ -10283,9 +10295,7 @@
       "etag": "289309afb92702b6df47585baf347022",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:49.066Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.model3.json",
@@ -10293,9 +10303,7 @@
       "etag": "c706f635a7c55bb490c281e4e29d11f3",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:53.130Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.motion3.json",
@@ -10303,9 +10311,7 @@
       "etag": "7adbfdc8b0d76f2f34a1ccb230be231c",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:54.281Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCSoldier/Tachine_NPCSoldier.physics3.json",
@@ -10313,9 +10319,7 @@
       "etag": "4519328f796328fe50a43bb6a42fbd05",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:37:57.472Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.1024/texture_00.png",
@@ -10333,9 +10337,7 @@
       "etag": "3300cca6e1aaf84d34907308f0114982",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:16.944Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.model3.json",
@@ -10343,9 +10345,7 @@
       "etag": "af614527b3bafaaa1d98225144d79877",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:20.546Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.motion3.json",
@@ -10353,9 +10353,7 @@
       "etag": "7331aec9d686e78d5fa150f258659615",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:24.100Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCTeacher/Tachine_NPCTeacher.physics3.json",
@@ -10363,9 +10361,7 @@
       "etag": "cd5ee2e2b5d68fb5b148584bfcf30151",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:29.080Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.1024/texture_00.png",
@@ -10383,9 +10379,7 @@
       "etag": "8962f1f2e1bdadbcb6040df5050a2b12",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:44.929Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.model3.json",
@@ -10393,9 +10387,7 @@
       "etag": "cb508000560678349f8a3ced94ae9309",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:47.252Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.motion3.json",
@@ -10403,9 +10395,7 @@
       "etag": "f0f5ffbda1573582802ea4ecf8c374de",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:50.568Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCWorker/Tachine_NPCWorker.physics3.json",
@@ -10413,9 +10403,7 @@
       "etag": "efcefe3c14cb65865a0c0e442853a79f",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:38:55.118Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.1024/texture_00.png",
@@ -10433,9 +10421,7 @@
       "etag": "28194ed681c80203bd0f975d233b6f72",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:39:10.939Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.model3.json",
@@ -10443,9 +10429,7 @@
       "etag": "7f3877393df0dd19590272fb4cd19648",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:39:13.671Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.motion3.json",
@@ -10453,9 +10437,7 @@
       "etag": "e8cec939badc973fa0974b44b255374e",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:39:15.997Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "other/LkAi_0.webp",
@@ -14653,9 +14635,7 @@
       "etag": "e2b6bef845986b2a3b0ce9f0f291b283",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:39:18.750Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/AXE/AXE.json",
@@ -14663,9 +14643,7 @@
       "etag": "43e68b3fa0e6fc9d378ed03e308ea6db",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:39:37.315Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/AXE/AXE.webp",
@@ -14683,9 +14661,7 @@
       "etag": "a098a6a89ff86cb3f80a9a37bab9a1c0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:39:51.503Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Andoni/Andoni.skel",
@@ -14693,9 +14669,7 @@
       "etag": "d6e366fb0998ac3de811d80a1addad43",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:40:14.079Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Andoni/Andoni.webp",
@@ -14713,9 +14687,7 @@
       "etag": "fd081f3364ac86fec708217eeabb0d52",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:40:26.533Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Armorman/Armorman.skel",
@@ -14723,9 +14695,7 @@
       "etag": "02105136c642e1a343cfb95189f2d7b3",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:40:30.095Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Armorman/Armorman.webp",
@@ -14743,9 +14713,7 @@
       "etag": "6bbe946e07d8f63dece35b7ff9d02e4a",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:40:43.806Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Bast/Bast.json",
@@ -14753,9 +14721,7 @@
       "etag": "e6ffdb6baa6fc06b3e5d46d2a8714caa",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:41:25.922Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Bast/Bast.webp",
@@ -14773,9 +14739,7 @@
       "etag": "bb1588c5c2d87b10b03ef6b51c8acb34",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:42:14.704Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Cangqi/Cangqi.skel",
@@ -14783,9 +14747,7 @@
       "etag": "47679ee23861f5029b1e99a3f321ab8d",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:03:33.603Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Cangqi/Cangqi.webp",
@@ -14803,9 +14765,7 @@
       "etag": "04112522a35c0d633fcd8f3f0fe5231b",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:03:36.752Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Chonglan/Chonglan.skel",
@@ -14813,9 +14773,7 @@
       "etag": "cb635be27c05a660bc0797a8e0622f4a",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:44:06.932Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Chonglan/Chonglan.webp",
@@ -14833,9 +14791,7 @@
       "etag": "c30fac532f94034fd698ee08f1527021",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:03:51.440Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Cockpit/Cockpit.json",
@@ -14843,9 +14799,7 @@
       "etag": "edcb7c32f074133521e50b1faa95d3c6",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:03:56.335Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Cockpit/Cockpit.webp",
@@ -14863,9 +14817,7 @@
       "etag": "2d8dd322528b5f7f014a37cc33c9ecdc",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:04:10.829Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Coviello/Coviello.skel",
@@ -14873,9 +14825,7 @@
       "etag": "839dc616c5cb2300d550f1ae5fadce9a",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:04:17.407Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Coviello/Coviello.webp",
@@ -14893,9 +14843,7 @@
       "etag": "9745ed93de79e7daafd446b3107858a3",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:04:51.453Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Cutterfish/Cutterfish.json",
@@ -14903,9 +14851,7 @@
       "etag": "59b5c1775c743d849643b8c316602f72",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:05:02.081Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Cutterfish/Cutterfish.webp",
@@ -14923,9 +14869,7 @@
       "etag": "99d771dccf63c15bd6f323f6feb537dd",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:05:12.593Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Daocaoren/Daocaoren.skel",
@@ -14933,9 +14877,7 @@
       "etag": "41e056d82b05f1f34e6f1ae37897766b",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:05:17.519Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Daocaoren/Daocaoren.webp",
@@ -14953,9 +14895,7 @@
       "etag": "a2c7384dedd6a840993bfdf90c85c8b0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:05:25.987Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Doggimairay/Doggimairay.skel",
@@ -14963,9 +14903,7 @@
       "etag": "f9e525801c3451f99c35dd3ba6ed74c3",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:05:30.246Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Doggimairay/Doggimairay.webp",
@@ -14983,9 +14921,7 @@
       "etag": "8d1599b71a5cae825324b64916c880d4",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:05:37.231Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Falcon/Falcon.json",
@@ -14993,9 +14929,7 @@
       "etag": "4e20372f9801ca8af1603cb9b5f5ec38",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:05:42.674Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Falcon/Falcon.webp",
@@ -15013,9 +14947,7 @@
       "etag": "51028a058dc58bd8c06cae0ffc993d74",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:05:49.670Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_AXE_01/FavorCG_AXE_01.json",
@@ -15023,9 +14955,7 @@
       "etag": "f07fff097ba74a526084ace2d4684ebc",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:05:52.889Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_AXE_01/FavorCG_AXE_01.webp",
@@ -15043,9 +14973,7 @@
       "etag": "388a27fc54db236e548ce91fbd7ee297",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:06:06.725Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Fang_01/FavorCG_Fang_01.json",
@@ -15053,9 +14981,7 @@
       "etag": "87e95eeacb09fda37c703408d5533996",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:06:09.604Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Fang_01/FavorCG_Fang_01.webp",
@@ -15073,9 +14999,7 @@
       "etag": "0e6ba592096501081fa6d1d287527311",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:06:20.662Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Mikololo_01/FavorCG_Mikololo_01.json",
@@ -15083,9 +15007,7 @@
       "etag": "cab41782ce799a1d51622074c7fce0ce",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:06:27.510Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.atlas",
@@ -15093,9 +15015,7 @@
       "etag": "caddc3efd6b448bb523b841104cd65ef",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:06:31.436Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.json",
@@ -15103,9 +15023,7 @@
       "etag": "ef0d5858ab46b03fae20e66d710384ba",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:06:34.476Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Ricochet_01/FavorCG_Ricochet_01.webp",
@@ -15123,9 +15041,7 @@
       "etag": "d42f6196caaef863ca4c3996766272ef",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:06:44.632Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Sacador_01/FavorCG_Sacador_01.json",
@@ -15133,9 +15049,7 @@
       "etag": "bfc4038a1b641d3859c58a432a2c9e76",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:06:47.996Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Sacador_01/FavorCG_Sacador_01.webp",
@@ -15153,9 +15067,7 @@
       "etag": "504c9c746fc8ba0b2b5b73c1f82d6a09",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:06:58.429Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Scorpion_01/FavorCG_Scorpion_01.json",
@@ -15163,9 +15075,7 @@
       "etag": "d3baba04ba06839eeedbaecd25ac0033",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:07:02.018Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Scorpion_01/FavorCG_Scorpion_01.webp",
@@ -15183,9 +15093,7 @@
       "etag": "1e9223e0bb8521237e85632583124898",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:07:18.787Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Severin_01/FavorCG_Severin_01.json",
@@ -15193,9 +15101,7 @@
       "etag": "6ebc598fc25a7d58680b25087a7b2020",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:07:20.987Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Severin_01/FavorCG_Severin_01.webp",
@@ -15213,9 +15119,7 @@
       "etag": "7719a4b222fd061a5b2db90471b0a7e5",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:07:35.696Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Zero_01/FavorCG_Zero_01.json",
@@ -15223,9 +15127,7 @@
       "etag": "e8d96660aa29b621fe3c609e1fab73cf",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:07:47.259Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/FavorCG_Zero_01/FavorCG_Zero_01.webp",
@@ -15243,9 +15145,7 @@
       "etag": "1635c4023c3ed49256a9d1a239e4f797",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:08:19.846Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Flamethrower/Flamethrower.skel",
@@ -15253,9 +15153,7 @@
       "etag": "b58c225c9b7e9cd3de3f101eb1296927",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:08:23.961Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Flamethrower/Flamethrower.webp",
@@ -15273,9 +15171,7 @@
       "etag": "0de4f6ad36bc21679ffc0061901319a4",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:08:46.348Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Fluffybead/Fluffybead.skel",
@@ -15283,9 +15179,7 @@
       "etag": "9c1f31514ce9affaa0fcf66742665d45",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:08:59.792Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Fluffybead/Fluffybead.webp",
@@ -15303,9 +15197,7 @@
       "etag": "d9f7f4b87d6483f985ee40c510517a5d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:09:20.024Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Fuzzyorb/Fuzzyorb.skel",
@@ -15313,9 +15205,7 @@
       "etag": "b91378fa485fa01a148a9f331a8b837e",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:09:24.790Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Fuzzyorb/Fuzzyorb.webp",
@@ -15333,9 +15223,7 @@
       "etag": "fb1a1bc982687854bdd53ee9a0230e12",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:09:32.381Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/GiantFluffyball/GiantFluffyball.skel",
@@ -15343,9 +15231,7 @@
       "etag": "a1fade4ac6b6d2ea7ba94f4a6ee6e827",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:09:37.078Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/GiantFluffyball/GiantFluffyball.webp",
@@ -15363,9 +15249,7 @@
       "etag": "0db437f8502829641710064261eb038c",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:10:05.516Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/GiantFuzzysphere/GiantFuzzysphere.skel",
@@ -15373,9 +15257,7 @@
       "etag": "e91d7e25ff74f86c2be62c1f8d1d6258",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:10:20.199Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/GiantFuzzysphere/GiantFuzzysphere.webp",
@@ -15393,9 +15275,7 @@
       "etag": "04f640ccfc51268cdc762c0ca4cf4e41",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:10:27.973Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Guiyi/Guiyi.json",
@@ -15403,9 +15283,7 @@
       "etag": "bda3b7c6a7473914b1dbb4157eaa48fa",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:10:39.458Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Guiyi/Guiyi.webp",
@@ -15423,9 +15301,7 @@
       "etag": "2ca38715dff242fc82b8ed6d9b03a105",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:10:55.186Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Igna/Igna.json",
@@ -15433,9 +15309,7 @@
       "etag": "0ecf36b73dd51bb11d066be99454121f",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:11:24.707Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Igna/Igna.webp",
@@ -15453,9 +15327,7 @@
       "etag": "266acf7bb5d80b360ba502537d2e2760",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:11:33.409Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Joshua/Joshua.json",
@@ -15463,9 +15335,7 @@
       "etag": "e219de73fd483d8a7ecca5c9c29bff51",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:11:52.667Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Joshua/Joshua.webp",
@@ -15483,9 +15353,7 @@
       "etag": "879f00c364a40cdb7b0b2089deb3b4dc",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:12:16.253Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/KPW-3/KPW-3.json",
@@ -15493,9 +15361,7 @@
       "etag": "213c90c6c649d983299ab6c8da8c6b41",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:12:20.411Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/KPW-3/KPW-3.webp",
@@ -15513,9 +15379,7 @@
       "etag": "6331477f0fef63da4e858ffb15248fec",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:12:30.877Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Laimont/Laimont.skel",
@@ -15523,9 +15387,7 @@
       "etag": "04787b5477c0a1564f29917b02f883f8",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:12:48.743Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Laimont/Laimont.webp",
@@ -15543,9 +15405,7 @@
       "etag": "e8445da766a273445dc5312787b85903",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:13:04.998Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Liufeng/Liufeng.skel",
@@ -15553,9 +15413,7 @@
       "etag": "aa78e60cdae3a2a885e03bb312f402cd",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:13:21.853Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Liufeng/Liufeng.webp",
@@ -15573,9 +15431,7 @@
       "etag": "02105784c6588af95ed77e2c84ecb98d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:13:45.157Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/LuWuyuan/LuWuyuan.skel",
@@ -15583,9 +15439,7 @@
       "etag": "04dc40746675b5cde122e66c23f8ef7c",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:13:53.520Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/LuWuyuan/LuWuyuan.webp",
@@ -15603,9 +15457,7 @@
       "etag": "9a18138ecea7b7efd5b5a683ff09b716",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:14:03.199Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Mikololo/Mikololo.json",
@@ -15613,9 +15465,7 @@
       "etag": "d13672da858c6e4f7628fec29264c325",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:14:20.076Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Mikololo/Mikololo.webp",
@@ -15633,9 +15483,7 @@
       "etag": "0b971451cf76d7940b6bd5cbd5016353",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:14:27.873Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/MimirockHermit/MimirockHermit.skel",
@@ -15643,9 +15491,7 @@
       "etag": "288b609ead08a5983b4e13ec784ff7da",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:14:31.213Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/MimirockHermit/MimirockHermit.webp",
@@ -15663,9 +15509,7 @@
       "etag": "42567642c5a9107da788bbb44db94571",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:14:38.470Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Octopus/Octopus.skel",
@@ -15673,9 +15517,7 @@
       "etag": "2dd71f47792c602c6f4fc0c9073d7ad3",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:14:42.055Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Octopus/Octopus.webp",
@@ -15693,9 +15535,7 @@
       "etag": "81b8539aa360860fc82b635615e6cbfb",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:14:50.259Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Oday/Oday.json",
@@ -15703,9 +15543,7 @@
       "etag": "3e7f68e37e7cfb59f74d32618c006644",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:15:18.881Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Oday/Oday.webp",
@@ -15723,9 +15561,7 @@
       "etag": "1dcbb2d0c9ed776076e1fd9ec7aa1495",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:15:43.387Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/RTW-5/RTW-5.json",
@@ -15733,9 +15569,7 @@
       "etag": "985901c9a894938e3f28cdba2fb85b64",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:15:58.593Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/RTW-5/RTW-5.webp",
@@ -15753,9 +15587,7 @@
       "etag": "ec63de65e0706115cc899c1dde40ffc6",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:16:07.769Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Runppini/Runppini.skel",
@@ -15763,9 +15595,7 @@
       "etag": "e32c47e8ed6cc5432f5d2b255308bd0a",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T22:16:11.110Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Runppini/Runppini.webp",
@@ -15783,9 +15613,7 @@
       "etag": "338f661d85a4a817d83da8863e5aa40f",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:16:33.892Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Rydon/Rydon.json",
@@ -15793,9 +15621,7 @@
       "etag": "f2ecc0d89545980c02314ef55e24c726",
       "contentType": "application/json",
       "lastModified": "2026-12-17T22:16:53.767Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Rydon/Rydon.webp",
@@ -15813,9 +15639,7 @@
       "etag": "aa5bd640b854d3f02eb4b6ad7872d357",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T22:17:16.299Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Sacador/Sacador.json",
@@ -15823,9 +15647,7 @@
       "etag": "615ff33f3dc348f23b95bb3f0f2ddad0",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:48:54.196Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Sacador/Sacador.webp",
@@ -15843,9 +15665,7 @@
       "etag": "8b452602bab00cd7bd6e91f2b418ed45",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:49:08.676Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Sandhidder/Sandhidder.json",
@@ -15853,9 +15673,7 @@
       "etag": "c04f2b3c63933aba94306c2bb750cc0a",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:49:21.804Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Sandhidder/Sandhidder.webp",
@@ -15873,9 +15691,7 @@
       "etag": "78c3d92f3a7346586170d73bf95e2dea",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:49:36.198Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Seamosque/Seamosque.skel",
@@ -15883,9 +15699,7 @@
       "etag": "935b2399efc3420f78048b9104f4a300",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:49:44.075Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Seamosque/Seamosque.webp",
@@ -15903,9 +15717,7 @@
       "etag": "8695d9e432802f6f1d032082c01136c5",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:49:55.304Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Serval/Serval.skel",
@@ -15913,9 +15725,7 @@
       "etag": "3247df98f555e4d3261bca3bc83e97fd",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:50:02.832Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Serval/Serval.webp",
@@ -15933,9 +15743,7 @@
       "etag": "90a78993ff26d9fff557b659529308d5",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:50:14.055Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie2_Zero/Tachie2_Zero.skel",
@@ -15943,9 +15751,7 @@
       "etag": "6cf771cd34a430f15a45704c3515f53a",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:50:18.438Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie2_Zero/Tachie2_Zero.webp",
@@ -15963,9 +15769,7 @@
       "etag": "b8cf0e54a20d2afff582f86c1521ab37",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:50:37.709Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_AXE/Tachie_AXE.json",
@@ -15973,9 +15777,7 @@
       "etag": "4d197f1ed3a047ffced3914874ff04c7",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:50:49.359Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_AXE/Tachie_AXE.webp",
@@ -15993,9 +15795,7 @@
       "etag": "50f14f95faace1e1b5e006117f9c0ca8",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:48:48.622Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_AXESub1/Tachie_AXESub1.json",
@@ -16003,9 +15803,7 @@
       "etag": "f808275614789e1253e77061b96eff5b",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:48:59.088Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_AXESub1/Tachie_AXESub1.webp",
@@ -16023,9 +15821,7 @@
       "etag": "32ef8640230f5271f8687f6c5098c0cb",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:49:34.031Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Andoni/Tachie_Andoni.json",
@@ -16033,9 +15829,7 @@
       "etag": "8b06cc3f25f71b3754c26d8c7fed4553",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:49:42.522Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Andoni/Tachie_Andoni.webp",
@@ -16053,9 +15847,7 @@
       "etag": "518a71cf5e39ec277f207483373434ba",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:49:55.391Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_AndoniSub1/Tachie_AndoniSub1.json",
@@ -16063,9 +15855,7 @@
       "etag": "7ace510b00b82068c4ef1964357d3b29",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:49:58.971Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_AndoniSub1/Tachie_AndoniSub1.webp",
@@ -16083,9 +15873,7 @@
       "etag": "d136069a2b4458155ff522d93ebb0c19",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:50:12.834Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Cangqi/Tachie_Cangqi.skel",
@@ -16093,9 +15881,7 @@
       "etag": "c3d47b5d4518a13da587d05e7231ec88",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:50:16.026Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Cangqi/Tachie_Cangqi.webp",
@@ -16113,9 +15899,7 @@
       "etag": "087090ae2a62ef0839ed4d3407c6463a",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:50:33.825Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chonglan/Tachie_Chonglan.json",
@@ -16123,9 +15907,7 @@
       "etag": "bc39e131a671f025c0b296c02603d9d1",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:50:44.786Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chonglan/Tachie_Chonglan.webp",
@@ -16143,9 +15925,7 @@
       "etag": "1c29153a3e0c697afc281b78d6df4c8d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:50:59.671Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fa/Tachie_Chorus_fa.skel",
@@ -16153,9 +15933,7 @@
       "etag": "2896c217a0e43ed89872150dd874fd7b",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:51:03.499Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fa/Tachie_Chorus_fa.webp",
@@ -16173,9 +15951,7 @@
       "etag": "52dace885eb82ee24747fda75728eaea",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:51:18.475Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fb/Tachie_Chorus_fb.skel",
@@ -16183,9 +15959,7 @@
       "etag": "070d40f23ed8b530b2dbf9f97ed888ee",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:51:22.567Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fb/Tachie_Chorus_fb.webp",
@@ -16203,9 +15977,7 @@
       "etag": "ff6ae7f9148cb76b3b3dd4cd0cf80bb7",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:51:34.737Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fc/Tachie_Chorus_fc.skel",
@@ -16213,9 +15985,7 @@
       "etag": "c75b8d368cf060c4338e45d40bf6c984",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:51:39.417Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fc/Tachie_Chorus_fc.webp",
@@ -16233,9 +16003,7 @@
       "etag": "14818b3b2ddd56557233358a47a15204",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:51:48.409Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fd/Tachie_Chorus_fd.skel",
@@ -16243,9 +16011,7 @@
       "etag": "f86cf09bd22530f470dc0701d34d98c2",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:51:52.398Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_fd/Tachie_Chorus_fd.webp",
@@ -16263,9 +16029,7 @@
       "etag": "658e4c84d8bd8e4710c3b9ba6e5ce968",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:52:02.429Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_m/Tachie_Chorus_m.skel",
@@ -16273,9 +16037,7 @@
       "etag": "93deea85fc1ff8fce44f452ddc62f32c",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:52:07.046Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Chorus_m/Tachie_Chorus_m.webp",
@@ -16293,9 +16055,7 @@
       "etag": "6dc0f7684d01a7b9750e4ea072055048",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:52:21.065Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Coviello/Tachie_Coviello.json",
@@ -16303,9 +16063,7 @@
       "etag": "e9556f2bd91db57f7e3063a3f956543b",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:52:48.402Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Coviello/Tachie_Coviello.webp",
@@ -16323,9 +16081,7 @@
       "etag": "1c44106559c9ffc4665a7615a2814903",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:53:10.675Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Fang/Tachie_Fang.json",
@@ -16333,9 +16089,7 @@
       "etag": "09b8572e5cd7f085b71b7be1e85e5a75",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:53:27.310Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Fang/Tachie_Fang.webp",
@@ -16353,9 +16107,7 @@
       "etag": "ba48a5c5ce73a6be7807b85b5df355cb",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:53:52.061Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_FangSub1/Tachie_FangSub1.json",
@@ -16363,9 +16115,7 @@
       "etag": "260066adb02970c4af225a34bf4c697c",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:54:19.231Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_FangSub1/Tachie_FangSub1.webp",
@@ -16383,9 +16133,7 @@
       "etag": "27f7451d50a9d50118fb9d8fe49ec3bf",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:55:38.282Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Guard_a/Tachie_Guard_a.skel",
@@ -16393,9 +16141,7 @@
       "etag": "515d82237eae94808498b39b83dffc4f",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:55:48.212Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Guard_a/Tachie_Guard_a.webp",
@@ -16413,9 +16159,7 @@
       "etag": "2a523df301b29098dd4fb576fd87653d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:56:04.779Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Guard_b/Tachie_Guard_b.skel",
@@ -16423,9 +16167,7 @@
       "etag": "02d4b75112a256cdb3ca53ee59d14eca",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:56:07.452Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Guard_b/Tachie_Guard_b.webp",
@@ -16443,9 +16185,7 @@
       "etag": "da2bce8c2d7cb54baa880140de251766",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:56:14.374Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Guard_c/Tachie_Guard_c.skel",
@@ -16453,9 +16193,7 @@
       "etag": "679f2ecb0f5521320782974edad4c624",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:56:17.227Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Guard_c/Tachie_Guard_c.webp",
@@ -16473,9 +16211,7 @@
       "etag": "4b6c07e2b12ed6024605eaf0ed3a7277",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:56:27.460Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Heming/Tachie_Heming.json",
@@ -16483,9 +16219,7 @@
       "etag": "78ea3a7a74f5a5ddd36859db83894edc",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:56:51.493Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Heming/Tachie_Heming.webp",
@@ -16503,9 +16237,7 @@
       "etag": "436dd4a26c86f1061942c44391a2bde3",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:57:05.567Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_HemingSub1/Tachie_HemingSub1.json",
@@ -16513,9 +16245,7 @@
       "etag": "80e6aadea4c2360cf89518f926a7472d",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:57:08.928Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_HemingSub1/Tachie_HemingSub1.webp",
@@ -16533,9 +16263,7 @@
       "etag": "bfbe78c4ea73695275f11d3a17ce0cf6",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:57:23.483Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Hurricane/Tachie_Hurricane.skel",
@@ -16543,9 +16271,7 @@
       "etag": "8c7538595b5fbdd5b93bcee7d47fc187",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:57:26.178Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Hurricane/Tachie_Hurricane.webp",
@@ -16563,9 +16289,7 @@
       "etag": "b9d7b1e5d932d178e4a08aeffc0460ef",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:57:35.701Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Igna/Tachie_Igna.json",
@@ -16573,9 +16297,7 @@
       "etag": "e89b8fd2fb07e949978ead53ff0f3863",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:57:43.716Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Igna/Tachie_Igna.webp",
@@ -16593,9 +16315,7 @@
       "etag": "4ef8100b43275d6b4fa12f5c96b8735f",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:57:56.177Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_IgnaSub1/Tachie_IgnaSub1.json",
@@ -16603,9 +16323,7 @@
       "etag": "36d6aa431599db9eb02d3f217ac53c75",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:58:00.490Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_IgnaSub1/Tachie_IgnaSub1.webp",
@@ -16623,9 +16341,7 @@
       "etag": "d79a202dbb9232b1a16f20ce659e71e0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:58:18.886Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Joshua/Tachie_Joshua.json",
@@ -16633,9 +16349,7 @@
       "etag": "5d21120705fd3baafc01b936287c4827",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:58:21.532Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Joshua/Tachie_Joshua.webp",
@@ -16653,9 +16367,7 @@
       "etag": "6bdeb80e0020aeed8a2c2e6e0e27d8cd",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:58:30.616Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_JoshuaSub1/Tachie_JoshuaSub1.json",
@@ -16663,9 +16375,7 @@
       "etag": "50e7a5098ba79af8eaab4c97160ddb4a",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:58:35.108Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_JoshuaSub1/Tachie_JoshuaSub1.webp",
@@ -16683,9 +16393,7 @@
       "etag": "9cc5cf98377779158334dfd8c5f8f4d9",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:58:47.810Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_KPW-3/Tachie_KPW-3.json",
@@ -16693,9 +16401,7 @@
       "etag": "a90c18ea9448af5144197ac5a6feb6e8",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:58:53.454Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_KPW-3/Tachie_KPW-3.webp",
@@ -16713,9 +16419,7 @@
       "etag": "c9bd0d6ab62bdb33694310ba1c04eb7d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:59:15.732Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_KPW-3Sub1/Tachie_KPW-3Sub1.json",
@@ -16723,9 +16427,7 @@
       "etag": "0b22b28504465b7ab97ac3883865412c",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:59:18.404Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_KPW-3Sub1/Tachie_KPW-3Sub1.webp",
@@ -16743,9 +16445,7 @@
       "etag": "c28ef73b4dad55a00c07768858273dc5",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:59:25.711Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Katharsis/Tachie_Katharsis.skel",
@@ -16753,9 +16453,7 @@
       "etag": "56fd35adbbe3795cb7b22001285109a3",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T18:59:28.013Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Katharsis/Tachie_Katharsis.webp",
@@ -16773,9 +16471,7 @@
       "etag": "05e01614134c79e77a6c9ecfb6fa93fb",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T18:59:34.272Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Laimont/Tachie_Laimont.json",
@@ -16783,9 +16479,7 @@
       "etag": "14c5a34aa4e96400340c11c4f3d2261b",
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:59:47.837Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Laimont/Tachie_Laimont.webp",
@@ -16803,9 +16497,7 @@
       "etag": "f536fe14a98c8837b1a615f143255856",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:00:05.459Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_LaimontSub1/Tachie_LaimontSub1.skel",
@@ -16813,9 +16505,7 @@
       "etag": "3a02301a2d368f46142708cfb50a9bcd",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:00:11.654Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_LaimontSub1/Tachie_LaimontSub1.webp",
@@ -16833,9 +16523,7 @@
       "etag": "59cb5e266a9eabf670759cc05ce8995f",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:00:37.278Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Liufeng/Tachie_Liufeng.json",
@@ -16843,9 +16531,7 @@
       "etag": "8374a26305871816ab3cc73619a3c2b2",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:00:51.702Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Liufeng/Tachie_Liufeng.webp",
@@ -16863,9 +16549,7 @@
       "etag": "12b3c644f478ddcc62b6d0bce323c6a0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:01:08.801Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_LiufengSub1/Tachie_LiufengSub1.json",
@@ -16873,9 +16557,7 @@
       "etag": "ece3bccf6cbcdfa8d8b89fb0278e6b48",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:01:12.831Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_LiufengSub1/Tachie_LiufengSub1.webp",
@@ -16893,9 +16575,7 @@
       "etag": "848310b28dc436e55667b4c2d7f51d3a",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:01:33.814Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_LuWuyuan/Tachie_LuWuyuan.skel",
@@ -16903,9 +16583,7 @@
       "etag": "e6c780edf1cd607d33652813de77272f",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:01:36.429Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_LuWuyuan/Tachie_LuWuyuan.webp",
@@ -16923,9 +16601,7 @@
       "etag": "c044edfbc9b310d22d21f6b4ee965c73",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:01:47.572Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Mechanic/Tachie_Mechanic.skel",
@@ -16933,9 +16609,7 @@
       "etag": "11bbd6068545f4c3cd629253f647c43f",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:01:50.654Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Mechanic/Tachie_Mechanic.webp",
@@ -16953,9 +16627,7 @@
       "etag": "05aa7bbb086dd95830ea9372951434ab",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:01:59.893Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Merchant/Tachie_Merchant.skel",
@@ -16963,9 +16635,7 @@
       "etag": "f6c59871a0802cf428a8ae1c57639188",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:02:04.384Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Merchant/Tachie_Merchant.webp",
@@ -16983,9 +16653,7 @@
       "etag": "7a7f709293fc19bdc75bbd5fd571b5eb",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:02:26.853Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Mikololo/Tachie_Mikololo.json",
@@ -16993,9 +16661,7 @@
       "etag": "70377b69582857c7f9f8217de83b33bc",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:02:40.540Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Mikololo/Tachie_Mikololo.webp",
@@ -17023,9 +16689,7 @@
       "etag": "fa0cdc3ed65d37372819b42d5db47095",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:03:04.033Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_MikololoShop/Tachie_MikololoShop.json",
@@ -17033,9 +16697,7 @@
       "etag": "59ee7536e57bc6326096ae6a04e9c89e",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:03:16.944Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_MikololoShop/Tachie_MikololoShop.webp",
@@ -17053,9 +16715,7 @@
       "etag": "a7f6d2a0a7e36fa4357ed89c7c71a4a2",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:03:31.654Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Mysterious/Tachie_Mysterious.json",
@@ -17063,9 +16723,7 @@
       "etag": "fafddac6db8559b9cac3ee91a7e0e53f",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:03:35.306Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Mysterious/Tachie_Mysterious.webp",
@@ -17083,9 +16741,7 @@
       "etag": "bfdf63e8436db02e76f06e6d989af39d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:03:39.672Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Npcatlas/Tachie_Npcatlas.skel",
@@ -17093,9 +16749,7 @@
       "etag": "76f8d2acf02b7f038870cd217619927d",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:03:42.335Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Npcatlas/Tachie_Npcatlas.webp",
@@ -17113,9 +16767,7 @@
       "etag": "2a490335a3e4589cd52963143ad9d4f6",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:03:50.798Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Npcsailor/Tachie_Npcsailor.skel",
@@ -17123,9 +16775,7 @@
       "etag": "38cc8346f025882dbbf8279812af51da",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:03:53.574Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Npcsailor/Tachie_Npcsailor.webp",
@@ -17143,9 +16793,7 @@
       "etag": "70b80e6024ba85c9d7f2ddc75b56464e",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:04:00.997Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Oday/Tachie_Oday.json",
@@ -17153,9 +16801,7 @@
       "etag": "e3f7c6a42b6bbf33c11032fc94ef5a22",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:04:08.375Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Oday/Tachie_Oday.webp",
@@ -17173,9 +16819,7 @@
       "etag": "737f41360d812ca13fb108536326bead",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:04:20.123Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_OdaySub1/Tachie_OdaySub1.json",
@@ -17183,9 +16827,7 @@
       "etag": "c6353884584303e299685977662a88ad",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:04:39.426Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_OdaySub1/Tachie_OdaySub1.webp",
@@ -17203,9 +16845,7 @@
       "etag": "78ed8c70930454e359e712b536fa1f6c",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:04:57.660Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Opray/Tachie_Opray.json",
@@ -17213,9 +16853,7 @@
       "etag": "af9fedc27bff8ded719bbee6abf314f2",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:05:24.966Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Opray/Tachie_Opray.webp",
@@ -17233,9 +16871,7 @@
       "etag": "bc7b39dc55512f734d0f4410d3c0f584",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:05:36.839Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_OpraySub1/Tachie_OpraySub1.json",
@@ -17243,9 +16879,7 @@
       "etag": "669c0197e8aeb028c8131a558de510c7",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:05:39.560Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_OpraySub1/Tachie_OpraySub1.webp",
@@ -17263,9 +16897,7 @@
       "etag": "53b1fd8956812b7851b61c74d3eab235",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:05:48.975Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Pathfinder/Tachie_Pathfinder.json",
@@ -17273,9 +16905,7 @@
       "etag": "888402eae5c8fbcb33cb2c0dab0d84a2",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:05:56.919Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Pathfinder/Tachie_Pathfinder.webp",
@@ -17293,9 +16923,7 @@
       "etag": "2c4700c4266fd1a63a716791cbd62cc0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:06:10.377Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Piece/Tachie_Piece.json",
@@ -17303,9 +16931,7 @@
       "etag": "842326d8d0f250dfcadb286365719858",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:06:17.560Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Piece/Tachie_Piece.webp",
@@ -17323,9 +16949,7 @@
       "etag": "d120985881ccf32ed3317ef8adbaf3e1",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:06:33.407Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_PieceSub1/Tachie_PieceSub1.json",
@@ -17333,9 +16957,7 @@
       "etag": "af8952689e043764c5ec625e3b4bd9fa",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:06:38.110Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_PieceSub1/Tachie_PieceSub1.webp",
@@ -17353,9 +16975,7 @@
       "etag": "c6ad11f8806cffc28edfcbac90a1f489",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:07:03.030Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Placeholder/Tachie_Placeholder.json",
@@ -17363,9 +16983,7 @@
       "etag": "d3aab38a0935e3ba9814dd542aaf1bb9",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:07:06.047Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Placeholder/Tachie_Placeholder.webp",
@@ -17383,9 +17001,7 @@
       "etag": "fc5d5a335b7926437c7ca59f7ffae214",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:07:13.761Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Player/Tachie_Player.skel",
@@ -17393,9 +17009,7 @@
       "etag": "f2a757999dc749381ceb5afeda1a927e",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:07:17.917Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Player/Tachie_Player.webp",
@@ -17413,9 +17027,7 @@
       "etag": "85f7ad7428c091049241eef7b363b4e4",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:07:30.343Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RTW-5/Tachie_RTW-5.json",
@@ -17423,9 +17035,7 @@
       "etag": "a3d7b9a2a7cda98337dc474936fbbec0",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:07:39.925Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RTW-5/Tachie_RTW-5.webp",
@@ -17443,9 +17053,7 @@
       "etag": "9927b1129d9df95473f5d517d4557da0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:07:49.850Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RTW-5Sub1/Tachie_RTW-5Sub1.json",
@@ -17453,9 +17061,7 @@
       "etag": "9da18468cb7601ab1731fc25835c9059",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:07:53.683Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RTW-5Sub1/Tachie_RTW-5Sub1.webp",
@@ -17473,9 +17079,7 @@
       "etag": "727ba67ff14a3595b0bc564fec4ecdad",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:08:06.783Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Ricochet/Tachie_Ricochet.json",
@@ -17483,9 +17087,7 @@
       "etag": "0985c247a93807367020d939c7bf07fe",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:08:24.494Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Ricochet/Tachie_Ricochet.webp",
@@ -17503,9 +17105,7 @@
       "etag": "b145a2e2f63f94bcdf4d58c1202029b3",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:08:52.557Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RicochetSub1/Tachie_RicochetSub1.json",
@@ -17513,9 +17113,7 @@
       "etag": "a4ed05fc1a561fb691a5275e932a9b6d",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:09:03.061Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RicochetSub1/Tachie_RicochetSub1.webp",
@@ -17533,9 +17131,7 @@
       "etag": "a5839b2791cdaf1b27147923e1f7fda4",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:09:13.837Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Rydon/Tachie_Rydon.json",
@@ -17543,9 +17139,7 @@
       "etag": "ff3d283a5c8ac44dc7f7e563aef25771",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:09:24.885Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Rydon/Tachie_Rydon.webp",
@@ -17563,9 +17157,7 @@
       "etag": "0f9d0b8d62f149e36daa578791153694",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:09:41.509Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RydonSub1/Tachie_RydonSub1.json",
@@ -17573,9 +17165,7 @@
       "etag": "e0bae43ec16a9fe14ae9b555767b2e73",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:10:06.371Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_RydonSub1/Tachie_RydonSub1.webp",
@@ -17593,9 +17183,7 @@
       "etag": "c076d119ca743c65dcb5bad1ef947d46",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:10:28.940Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sacador/Tachie_Sacador.skel",
@@ -17603,9 +17191,7 @@
       "etag": "2a08a986b3fcac9034fb161059c16810",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:10:34.993Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sacador/Tachie_Sacador.webp",
@@ -17623,9 +17209,7 @@
       "etag": "cd270432f5fe4861a92230bb16b9d2fb",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:11:02.094Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_SacadorSub1/Tachie_SacadorSub1.json",
@@ -17633,9 +17217,7 @@
       "etag": "a992cd4f1aee24c3b2d293a462d6365a",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:11:19.953Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_SacadorSub1/Tachie_SacadorSub1.webp",
@@ -17653,9 +17235,7 @@
       "etag": "39e70033d2d632ec40681c2b0d06f31e",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:11:42.358Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_a/Tachie_Sailor_a.skel",
@@ -17663,9 +17243,7 @@
       "etag": "042f9f3bc182a217b664214e34d92283",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:11:45.628Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_a/Tachie_Sailor_a.webp",
@@ -17683,9 +17261,7 @@
       "etag": "e3de01a871fe0c64bbf23a122f23aca1",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:11:59.521Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_b/Tachie_Sailor_b.skel",
@@ -17693,9 +17269,7 @@
       "etag": "090b99e25830a8ab4ed7ca1d75911751",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:12:02.240Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_b/Tachie_Sailor_b.webp",
@@ -17713,9 +17287,7 @@
       "etag": "9ba18c9cff3e24c9569c40d161868c63",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:12:13.164Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_c/Tachie_Sailor_c.skel",
@@ -17723,9 +17295,7 @@
       "etag": "7455a5b4a18c625ecd3f7f35b9ae3768",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:12:15.613Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_c/Tachie_Sailor_c.webp",
@@ -17743,9 +17313,7 @@
       "etag": "9fe9c29d4db5dd82f761719710c29463",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:12:28.890Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_d/Tachie_Sailor_d.skel",
@@ -17753,9 +17321,7 @@
       "etag": "229823fca514e5ca6ec9896d1fe3f381",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:12:30.340Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Sailor_d/Tachie_Sailor_d.webp",
@@ -17773,9 +17339,7 @@
       "etag": "c00c70771e8a348bcc97d476fe7c40d5",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:12:40.845Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Scorpion/Tachie_Scorpion.json",
@@ -17783,9 +17347,7 @@
       "etag": "5b45e09187f7da702e9396c0cf206e20",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:12:57.120Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Scorpion/Tachie_Scorpion.webp",
@@ -17803,9 +17365,7 @@
       "etag": "c4ccc42f694d1f0b5cae2b3928b6f590",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:13:10.810Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_ScorpionSub1/Tachie_ScorpionSub1.skel",
@@ -17813,9 +17373,7 @@
       "etag": "553330ba9801a3c046e8c7b9ab78378b",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:13:14.435Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_ScorpionSub1/Tachie_ScorpionSub1.webp",
@@ -17833,9 +17391,7 @@
       "etag": "12fd45f9f792da66a1aa91c99c6c79a7",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:13:31.960Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Serval/Tachie_Serval.json",
@@ -17843,9 +17399,7 @@
       "etag": "078c59594645c65f338d5cd89ccace42",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:13:44.137Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Serval/Tachie_Serval.webp",
@@ -17863,9 +17417,7 @@
       "etag": "f36088e048fb0f2c3239c975defb4d45",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:14:02.442Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_ServalSub1/Tachie_ServalSub1.json",
@@ -17873,9 +17425,7 @@
       "etag": "6c6507595f933b09932d808f7bc32cbc",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:14:14.769Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_ServalSub1/Tachie_ServalSub1.webp",
@@ -17893,9 +17443,7 @@
       "etag": "bffc4802b6b87a4431890ef14c58ac49",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:14:40.241Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Severin/Tachie_Severin.json",
@@ -17903,9 +17451,7 @@
       "etag": "d0b242aa30dba4f3c5430c847ffd9e9d",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:14:51.295Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Severin/Tachie_Severin.webp",
@@ -17923,9 +17469,7 @@
       "etag": "27f7061c4422cdd93d2794a8661abdc8",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:15:10.551Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_SeverinSub1/Tachie_SeverinSub1.json",
@@ -17933,9 +17477,7 @@
       "etag": "4d7b6fbc376dd0f9a3854648326d23c1",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:15:20.128Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_SeverinSub1/Tachie_SeverinSub1.webp",
@@ -17963,9 +17505,7 @@
       "etag": "1029eabf055b91788a47a93f44e6b529",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:15:42.646Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Trophy/Tachie_Trophy.skel",
@@ -17973,9 +17513,7 @@
       "etag": "ba98fea5f099bd7e07d2c5597fe55c06",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:15:46.361Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Trophy/Tachie_Trophy.webp",
@@ -17993,9 +17531,7 @@
       "etag": "638c0e388cdfd4286f6ca904e8cd6ec6",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:16:01.653Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Tyr/Tachie_Tyr.skel",
@@ -18003,9 +17539,7 @@
       "etag": "b0ae15badd13eab3a7bc42eacca39f47",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:16:08.876Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Tyr/Tachie_Tyr.webp",
@@ -18023,9 +17557,7 @@
       "etag": "080d68b0659dd6546f515aab90c15f03",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:16:30.148Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Ululare_a/Tachie_Ululare_a.skel",
@@ -18033,9 +17565,7 @@
       "etag": "9a983f6fb652f825322c283e78e454a5",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:16:32.417Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Ululare_a/Tachie_Ululare_a.webp",
@@ -18053,9 +17583,7 @@
       "etag": "9322b8045d4a3a4b6404e3c7540b0b2d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:16:39.588Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_fa/Tachie_Vendor_fa.skel",
@@ -18063,9 +17591,7 @@
       "etag": "55fcad7494e1d63446e2e1fb6f795231",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:16:42.356Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_fa/Tachie_Vendor_fa.webp",
@@ -18083,9 +17609,7 @@
       "etag": "1d2ae405338462f3643b104570998dcd",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:16:57.724Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_fb/Tachie_Vendor_fb.skel",
@@ -18093,9 +17617,7 @@
       "etag": "577ac96bdcf3e7a4c0ffab035f7df6eb",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:17:01.267Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_fb/Tachie_Vendor_fb.webp",
@@ -18113,9 +17635,7 @@
       "etag": "e4723e1192a9fe83551c5eab8d6aa31f",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:17:09.473Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_ma/Tachie_Vendor_ma.skel",
@@ -18123,9 +17643,7 @@
       "etag": "3ea9325e6f9176505b8b972f333609ad",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:17:12.075Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_ma/Tachie_Vendor_ma.webp",
@@ -18143,9 +17661,7 @@
       "etag": "d5c01512644f623b10c1523e419c52d7",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:17:18.600Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_mb/Tachie_Vendor_mb.skel",
@@ -18153,9 +17669,7 @@
       "etag": "41413a926bdb8c13c3ed48cf908966ef",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:17:22.249Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vendor_mb/Tachie_Vendor_mb.webp",
@@ -18173,9 +17687,7 @@
       "etag": "639b0ea49698dcccf9fa7e89c840c8c3",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:17:29.790Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vesperoth/Tachie_Vesperoth.skel",
@@ -18183,9 +17695,7 @@
       "etag": "5228877bafb6db3d106ca991128c1f40",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:17:32.118Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Vesperoth/Tachie_Vesperoth.webp",
@@ -18203,9 +17713,7 @@
       "etag": "f3b56a478d9be61f0e84c57ad38a6eed",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:17:43.382Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Yphalos/Tachie_Yphalos.skel",
@@ -18213,9 +17721,7 @@
       "etag": "6f900e554a0a554a2b189a2483fa6402",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:17:45.904Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Yphalos/Tachie_Yphalos.webp",
@@ -18233,9 +17739,7 @@
       "etag": "5e3935cb88c8d5d3bb1e629d60cd50ed",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:17:55.516Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Zero/Tachie_Zero.json",
@@ -18243,9 +17747,7 @@
       "etag": "3113377220a3a807a4afff3d70304946",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:18:05.951Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_Zero/Tachie_Zero.webp",
@@ -18263,9 +17765,7 @@
       "etag": "857c349f2fa1218aca39c9567eeb532b",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:18:17.637Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_ZeroSub1/Tachie_ZeroSub1.json",
@@ -18273,9 +17773,7 @@
       "etag": "d2205209c11738e7e70d0bf2e093eaa3",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:18:24.226Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie_ZeroSub1/Tachie_ZeroSub1.webp",
@@ -18293,9 +17791,7 @@
       "etag": "6e41d681522954ddc512123ad6001667",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:18:33.215Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie__NPCYoung/Tachie__NPCYoung.skel",
@@ -18303,9 +17799,7 @@
       "etag": "e3d5146142140c2ced43af92d3b99830",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:18:36.910Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachie__NPCYoung/Tachie__NPCYoung.webp",
@@ -18323,9 +17817,7 @@
       "etag": "4621615aa0e6f1f5806618ef0d767f36",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:18:50.641Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCOld/Tachine_NPCOld.skel",
@@ -18333,9 +17825,7 @@
       "etag": "a5e6e1a0e49d7097f751e0206b55e28a",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:18:57.494Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCOld/Tachine_NPCOld.webp",
@@ -18353,9 +17843,7 @@
       "etag": "bf1af3c3d68fa9dee168c7414076db7f",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:19:07.510Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCResercher/Tachine_NPCResercher.skel",
@@ -18363,9 +17851,7 @@
       "etag": "b11c4b61c717d33ecfc1d23f41132af1",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:19:13.425Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCResercher/Tachine_NPCResercher.webp",
@@ -18383,9 +17869,7 @@
       "etag": "a0de538b28c24d4a56be4c8ab5bcbe79",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:19:21.509Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCSailor/Tachine_NPCSailor.skel",
@@ -18393,9 +17877,7 @@
       "etag": "79a8a5a5b41ea2b835af842126e01e13",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:19:24.545Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCSailor/Tachine_NPCSailor.webp",
@@ -18413,9 +17895,7 @@
       "etag": "3791219cbc0764df4a3f6d9b85e2018e",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:19:30.871Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCTeacher/Tachine_NPCTeacher.skel",
@@ -18423,9 +17903,7 @@
       "etag": "3fe32249f17be511eeb9f002a10a80e7",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:19:33.926Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCTeacher/Tachine_NPCTeacher.webp",
@@ -18443,9 +17921,7 @@
       "etag": "96b48fce9598ceb16562cd5eec95045b",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:19:43.870Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCWorker/Tachine_NPCWorker.skel",
@@ -18453,9 +17929,7 @@
       "etag": "8a07d18b12fee596905451a3971b654f",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:19:48.449Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tachine_NPCWorker/Tachine_NPCWorker.webp",
@@ -18473,9 +17947,7 @@
       "etag": "7f1294fb23c0572844a315ce29076f6d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:19:55.753Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tenpusnail/Tenpusnail.skel",
@@ -18483,9 +17955,7 @@
       "etag": "52df28942ead8b3f12b1f204c75cabe6",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:19:58.773Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tenpusnail/Tenpusnail.webp",
@@ -18503,9 +17973,7 @@
       "etag": "9f04b56ffeeb6bc7da7ea677ff3170d1",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:20:08.977Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tortoise/Tortoise.skel",
@@ -18513,9 +17981,7 @@
       "etag": "58e92c3cdb8568c4f1dd1e3a8b0e9ea9",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:20:13.095Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tortoise/Tortoise.webp",
@@ -18533,9 +17999,7 @@
       "etag": "b4bc293876dde440044c70dbb427327e",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:20:27.295Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Trophy/Trophy.skel",
@@ -18543,9 +18007,7 @@
       "etag": "ddb8cdb829ab177ed05ee00572a8457a",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:20:32.925Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Trophy/Trophy.webp",
@@ -18563,9 +18025,7 @@
       "etag": "bd3dbbdb377f65e893ac2b9bec460c20",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:20:41.505Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tyr/Tyr.skel",
@@ -18573,9 +18033,7 @@
       "etag": "2df45af8170e27b0675bce9cb7829caa",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:20:50.065Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Tyr/Tyr.webp",
@@ -18593,9 +18051,7 @@
       "etag": "91b510c8cd30c8313777d79454455d55",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:21:02.221Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Vesperoth/Vesperoth.skel",
@@ -18603,9 +18059,7 @@
       "etag": "62dfe6fc87acf5a2977c6ea32453e1cd",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:21:14.871Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/Vesperoth/Vesperoth.webp",
@@ -18623,9 +18077,7 @@
       "etag": "5ee2fa78df0a6ee517d8336b31265931",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:21:24.090Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/WraithKit/WraithKit.skel",
@@ -18633,9 +18085,7 @@
       "etag": "8c4c0babd4e73eae28def03772cc13f4",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:21:30.289Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/WraithKit/WraithKit.webp",
@@ -18653,9 +18103,7 @@
       "etag": "054930695f29eda94340fa6172f2820e",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:21:37.787Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/annanjue/annanjue.json",
@@ -18663,9 +18111,7 @@
       "etag": "38f1e604cea05d06577d83f4fca618ed",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:21:45.902Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/annanjue/annanjue.webp",
@@ -18683,9 +18129,7 @@
       "etag": "09edf58944617d2706d2d719187cf416",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:21:54.343Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/aopulei/aopulei.json",
@@ -18693,9 +18137,7 @@
       "etag": "afd88ae2b0d00a9b6edf1184a7b80951",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:22:05.849Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/aopulei/aopulei.webp",
@@ -18713,9 +18155,7 @@
       "etag": "a925e06167e8f1be67d0340b01023be3",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:22:19.585Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/butterfly/butterfly.json",
@@ -18723,9 +18163,7 @@
       "etag": "3267cb310b8dcf3f91c7e1502cefc17a",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:22:24.500Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/butterfly/butterfly.webp",
@@ -18743,9 +18181,7 @@
       "etag": "12f3bc663801c64ae596c9f7c6e73eb6",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:22:30.625Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/butterfly2/butterfly2.json",
@@ -18753,9 +18189,7 @@
       "etag": "57be0160409e6a2cc46a55267764d717",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:22:34.515Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/butterfly2/butterfly2.webp",
@@ -18773,9 +18207,7 @@
       "etag": "6725d442d19a2f985dc86865feaaa9c5",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:22:41.060Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/danhen/danhen.skel",
@@ -18783,9 +18215,7 @@
       "etag": "75841e3c752ba5f641a28e9d0ff7a56d",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:22:50.771Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/danhen/danhen.webp",
@@ -18803,9 +18233,7 @@
       "etag": "b3e62f4d848c8b01a7488ab4b2a47dee",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:23:02.906Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/guancaiguai/guancaiguai.json",
@@ -18813,9 +18241,7 @@
       "etag": "8c64fc639ef4ba1ecf4ed7380d414ba0",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:23:06.741Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/guancaiguai/guancaiguai.webp",
@@ -18833,9 +18259,7 @@
       "etag": "e7f68c92a03fc7aaf149808b1110676f",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:23:13.021Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/guyongbing/guyongbing.skel",
@@ -18843,9 +18267,7 @@
       "etag": "90b85e9fe7f20790d646ed13332fce88",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:23:16.109Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/guyongbing/guyongbing.webp",
@@ -18863,9 +18285,7 @@
       "etag": "d38e9e5a808ed31e290becc498631246",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:23:22.634Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/haiming/haiming.json",
@@ -18873,9 +18293,7 @@
       "etag": "350fb45b5aebca65f50c383f816b310a",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:23:32.473Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/haiming/haiming.webp",
@@ -18893,9 +18311,7 @@
       "etag": "b801d7a9907fff876a4c20339e361a7b",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:23:41.675Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/haiming_medical/haiming_medical.json",
@@ -18903,9 +18319,7 @@
       "etag": "cf22cbd4008429821fa0c2dd66be113f",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:23:44.236Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/haiming_medical/haiming_medical.webp",
@@ -18923,9 +18337,7 @@
       "etag": "07d7baf88f272ca12f1c6bf1fc313be0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:23:49.700Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heibangdashou/heibangdashou.json",
@@ -18933,9 +18345,7 @@
       "etag": "c1fc0a3bb958d3b9c7d6a293be805429",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:23:53.679Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heibangdashou/heibangdashou.webp",
@@ -18953,9 +18363,7 @@
       "etag": "029d60c61b1cafc1e900feb89cf68be9",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:24:02.582Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heibanglaoda/heibanglaoda.json",
@@ -18963,9 +18371,7 @@
       "etag": "3a5aa76f86ec567317e0a8838a8d4668",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:24:17.150Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heibanglaoda/heibanglaoda.webp",
@@ -18983,9 +18389,7 @@
       "etag": "abf7dd103a96470dac1db2698783431d",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:24:25.978Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heidao/heidao.json",
@@ -18993,9 +18397,7 @@
       "etag": "3a56db2dcb8a1b4a93306441fa763bae",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:24:30.774Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heidao/heidao.webp",
@@ -19013,9 +18415,7 @@
       "etag": "256ac1592ed727470a597d4279e5adc4",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:24:37.422Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heiqishi/heiqishi.json",
@@ -19023,9 +18423,7 @@
       "etag": "e49998e8c4318bf7441fd4ee8822ee82",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:24:52.186Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/heiqishi/heiqishi.webp",
@@ -19043,9 +18441,7 @@
       "etag": "0d177beda81ecea0c58ce24309a8e5e8",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:24:58.195Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/huoyanren/huoyanren.json",
@@ -19053,9 +18449,7 @@
       "etag": "9559dff8a44264e00acfe5b8ace111fc",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:25:03.468Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/huoyanren/huoyanren.webp",
@@ -19073,9 +18467,7 @@
       "etag": "2a8ed4312c99e20e5755d55af0449e7e",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:25:11.919Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/jingyingtuzi/jingyingtuzi.json",
@@ -19083,9 +18475,7 @@
       "etag": "f22e7366597ef57d1e630bd598acf927",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:25:19.876Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/jingyingtuzi/jingyingtuzi.webp",
@@ -19103,9 +18493,7 @@
       "etag": "1f317c69f2f2a5d7feae97e0b8ede7a1",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:25:26.400Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/kexueguairen/kexueguairen.skel",
@@ -19113,9 +18501,7 @@
       "etag": "a7b215b6f20c13e695f88f892941652f",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:25:30.789Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/kexueguairen/kexueguairen.webp",
@@ -19133,9 +18519,7 @@
       "etag": "658a6665409eecd470c5d0851086e6ff",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:25:38.282Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/laimeng/laimeng.json",
@@ -19143,9 +18527,7 @@
       "etag": "66c77df81e881e6692663a3caf53f86b",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:25:51.928Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/laimeng/laimeng.webp",
@@ -19163,9 +18545,7 @@
       "etag": "9d742f5abc24fd33890cb7f412421394",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:26:03.729Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lajitongguai/lajitongguai.json",
@@ -19173,9 +18553,7 @@
       "etag": "cc592dc1a2cbfda001cfccf300c99841",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:26:08.027Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lajitongguai/lajitongguai.webp",
@@ -19193,9 +18571,7 @@
       "etag": "00cecea59b165c518e51ff6213fa7d90",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:26:13.416Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lazhuguai/lazhuguai.json",
@@ -19203,9 +18579,7 @@
       "etag": "8f724f02cf0036463f35c246440b0c72",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:26:16.986Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lazhuguai/lazhuguai.webp",
@@ -19223,9 +18597,7 @@
       "etag": "2429c2a9beed8e6d0571603cd62c4a24",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:26:23.022Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lichi/lichi.json",
@@ -19233,9 +18605,7 @@
       "etag": "c38d45824c3315fe8201c2db48d257ee",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:26:33.892Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lichi/lichi.webp",
@@ -19253,9 +18623,7 @@
       "etag": "39fb872b009ef99f79de451260bbd008",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:26:45.120Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lieya/lieya.json",
@@ -19263,9 +18631,7 @@
       "etag": "f0f5e5cb822b338f25cded4f5fd849e0",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:26:49.311Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/lieya/lieya.webp",
@@ -19283,9 +18649,7 @@
       "etag": "782795c33582b5f773a4ba301000f7fc",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:26:56.392Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/nanguaguai/nanguaguai.json",
@@ -19293,9 +18657,7 @@
       "etag": "33e2530e3b56e2714f12ad5f09dd77e1",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:26:59.660Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/nanguaguai/nanguaguai.webp",
@@ -19313,9 +18675,7 @@
       "etag": "10cd60042c4a7bcec0783843e6b167a0",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:27:06.323Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/piece/piece.json",
@@ -19323,9 +18683,7 @@
       "etag": "09e1e55b2d39abe847efe03a6ee7b697",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:27:11.256Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/piece/piece.webp",
@@ -19343,9 +18701,7 @@
       "etag": "97e69aee29590d93e8d2e98db60748b5",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:27:17.445Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/qiangshou/qiangshou.skel",
@@ -19353,9 +18709,7 @@
       "etag": "f5b7c9d0848609926674079337ced745",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:27:20.778Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/qiangshou/qiangshou.webp",
@@ -19383,9 +18737,7 @@
       "etag": "20290e2d0b5b73072b9ce4e957dd1cdd",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:27:32.514Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/se/se.skel",
@@ -19393,9 +18745,7 @@
       "etag": "0d88102678f3ae0f5e2d7b30b8969d68",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:27:37.955Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/se/se.webp",
@@ -19423,9 +18773,7 @@
       "etag": "6645e2a67c5d4a236b42cc8f8df9c2c4",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:27:59.513Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/sewaer/sewaer.json",
@@ -19433,9 +18781,7 @@
       "etag": "088ead5d3994cd7345cd40afdfc5390e",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:28:20.991Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/sewaer/sewaer.webp",
@@ -19453,9 +18799,7 @@
       "etag": "440ac76c7df139b89a6d246a7041dd81",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:28:30.404Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/tree/tree.json",
@@ -19463,9 +18807,7 @@
       "etag": "5ee7199f4383106418735e27bed8ff3e",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:28:34.241Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/tree/tree.webp",
@@ -19483,9 +18825,7 @@
       "etag": "6e0c514bd279a6f0a2d6639493109fb6",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:28:40.498Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/wajueji/wajueji.json",
@@ -19493,9 +18833,7 @@
       "etag": "e2aa7c45786a34efcca26dcf7ed855fe",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:28:54.756Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/wajueji/wajueji.webp",
@@ -19513,9 +18851,7 @@
       "etag": "fe578ba5e636d72906f4252164e192b8",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:29:03.679Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/xiaoguaituzi/xiaoguaituzi.json",
@@ -19523,9 +18859,7 @@
       "etag": "d8cf49177e1db1e724ae781c4d71961b",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:29:10.704Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/xiaoguaituzi/xiaoguaituzi.webp",
@@ -19543,9 +18877,7 @@
       "etag": "d4f76b706368631745d91da4222185e2",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:29:16.349Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/xie/xie.skel",
@@ -19553,9 +18885,7 @@
       "etag": "e2a9f6b00c951e14970cd57779f9c605",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:29:23.498Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/xie/xie.webp",
@@ -19573,9 +18903,7 @@
       "etag": "84b52f91471a69faa96cff473ab7d992",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:29:33.854Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/xiweilin/xiweilin.json",
@@ -19583,9 +18911,7 @@
       "etag": "896876465fc1492eb3aa708e9dfe5a08",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:30:00.937Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/xiweilin/xiweilin.webp",
@@ -19603,9 +18929,7 @@
       "etag": "ab7d2d39bdaf3d6b0e52940cf05d748f",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:30:15.175Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zero/zero.json",
@@ -19613,9 +18937,7 @@
       "etag": "24d1b1c0ba58b2cde973b000a61aeb5d",
       "contentType": "application/json",
       "lastModified": "2026-12-17T19:30:35.894Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zero/zero.webp",
@@ -19633,9 +18955,7 @@
       "etag": "9d195c45f32aacc1d63dfd016e484397",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:30:48.114Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zhuangxiu_1/zhuangxiu_1.skel",
@@ -19643,9 +18963,7 @@
       "etag": "fb47728e939cd10915adec1d2f821e3e",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:30:51.663Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zhuangxiu_1/zhuangxiu_1.webp",
@@ -19663,9 +18981,7 @@
       "etag": "2e171051189c34153a60c65fdffb4fdf",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:31:00.391Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zhuangxiu_2/zhuangxiu_2.skel",
@@ -19673,9 +18989,7 @@
       "etag": "e49eefe5d15ed33d7401f363f331b1e5",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:31:03.629Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zhuangxiu_2/zhuangxiu_2.webp",
@@ -19693,9 +19007,7 @@
       "etag": "1f1abe19ae40bf38a621c394674d7569",
       "contentType": "text/plain",
       "lastModified": "2026-12-17T19:31:11.102Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zhuangxiu_3/zhuangxiu_3.skel",
@@ -19703,9 +19015,7 @@
       "etag": "e6102e586a9bb801e2c90607ea20b7ac",
       "contentType": "application/octet-stream",
       "lastModified": "2026-12-17T19:31:13.994Z",
-      "width": null,
-      "height": null,
-      "format": "unknown"
+      "format": "data"
     },
     {
       "key": "spine/zhuangxiu_3/zhuangxiu_3.webp",

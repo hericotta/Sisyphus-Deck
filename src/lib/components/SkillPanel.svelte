@@ -32,11 +32,11 @@
   }
 </script>
 
-<div class="rounded-lg border border-hull-600/70 bg-hull-900/40 p-3">
+<div class="tile">
   <div class="flex flex-wrap items-center gap-2">
     <span data-skill-icon aria-hidden="true" class="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-md border border-ink-700/80 bg-ink-950/60">
       {#if r2Src(skill?.iconSrc)}
-        <img src={r2Src(skill.iconSrc)} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
+        <img src={r2Src(skill.iconSrc)} alt="" width="44" height="44" loading="lazy" decoding="async" class="h-full w-full object-contain" />
       {:else}
         <EntityPlaceholder category="skill" compact className="h-full w-full rounded-none border-0" />
       {/if}

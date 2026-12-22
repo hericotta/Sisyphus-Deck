@@ -4,11 +4,8 @@
   import { display, displayName } from '#lib/format';
   import { skillTypeLabel } from '#lib/enum-display';
   import { r2Src } from '#lib/assets';
-  import Icon from '#lib/components/Icon.svelte';
-  import DetailBreadcrumb from '#lib/components/DetailBreadcrumb.svelte';
-  import DetailHeader from '#lib/components/DetailHeader.svelte';
-  import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
-  import StatTable from '#lib/components/StatTable.svelte';
+  import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import JsonLd from '#lib/components/JsonLd.svelte';
 
   let { data }: { data: any } = $props();
@@ -17,13 +14,6 @@
   let name = $derived(displayName(skill, locale));
   let description = $derived(display(skill.description, locale));
   let typeLabel = $derived(skillTypeLabel(locale, skill.type));
-  let rawRows = $derived(
-    Object.entries(skill.raw ?? {})
-      // Type is shown as a localized chip above; leaking the raw enum token
-      // (SkillTypeAttack) would break the presentation contract.
-      .filter(([key, value]) => key !== 'Type' && value !== null && value !== undefined && value !== '')
-      .map(([key, value]) => ({ key, value: String(value) }))
-  );
 </script>
 
 <svelte:head><title>{name.text ?? t(locale, 'skills.title')} · {t(locale, 'skills.title')}</title></svelte:head>
@@ -39,73 +29,39 @@
   }}
 />
 
-<DetailBreadcrumb
-  items={[
-    { label: t(locale, 'skills.title'), href: '/skills' },
-    { label: name.text ?? t(locale, 'skills.title') }
-  ]}
-/>
+<EntityDetailLayout
+  archetype="ledger"
+  domain="crew"
+  eyebrow={t(locale, 'skills.title')}
+  title={name.text ?? t(locale, 'skills.title')}
+  backHref="/skills"
+  backLabel={t(locale, 'skills.title')}
+  thumb={skill.iconSrc}
+  thumbIcon="sparkles"
+  {locale}
+>
+  {#snippet chips()}
+    <span class="chip {skill.isUltimate ? 'chip-gold' : ''}">{typeLabel}</span>
+    {#if skill.cd}<span class="chip">{t(locale, 'skills.cooldown')} {skill.cd}s</span>{/if}
+  {/snippet}
 
-<div class="panel p-4 sm:p-5">
-  <div class="flex items-start gap-3 border-b border-hull-600/60 pb-4">
-    <span class="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-md border border-ink-700/80 bg-ink-950/60">
-      {#if r2Src(skill.iconSrc)}
-        <img src={r2Src(skill.iconSrc)} alt="" loading="lazy" decoding="async" class="h-full w-full object-contain" />
-      {:else}
-        <EntityPlaceholder category="skill" compact className="h-full w-full rounded-none border-0" />
-      {/if}
-    </span>
-    <DetailHeader
-      className="min-w-0 flex-1"
-      title={name.text ?? t(locale, 'skills.title')}
-      chips={[
-        { label: typeLabel, tone: skill.isUltimate ? 'gold' as const : undefined },
-        { label: skill.isUltimate ? t(locale, 'skills.ultimate') : t(locale, 'skills.normal') },
-        ...(skill.cd ? [{ label: `${t(locale, 'skills.cooldown')} ${skill.cd}s` }] : [])
-      ]}
-    />
-  </div>
-
-  <section class="mt-4">
+  <section class="panel detail-section p-4 sm:p-5">
     <h2 class="section-title mb-2">{t(locale, 'common.description')}</h2>
     {#if description.text}
-      <p class="whitespace-pre-wrap text-sm leading-6 text-foam-300">{description.text}</p>
+      <p class="max-w-3xl whitespace-pre-wrap text-sm leading-6 text-foam-300">{description.text}</p>
     {:else}
       <p class="text-xs text-foam-500">{t(locale, 'common.noData')}</p>
     {/if}
   </section>
 
   {#if skill.heroes.length}
-    <section class="mt-5">
+    <section class="detail-section">
       <h2 class="section-title mb-2">{t(locale, 'skills.heroes')}</h2>
-      <ul class="flex flex-wrap gap-2">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         {#each skill.heroes as hero (hero.id)}
-          <li>
-            <a
-              href={hero.path}
-              class="inline-flex items-center gap-1.5 rounded-md border border-hull-600 bg-hull-900/60 px-2 py-1 text-xs font-medium text-foam-200 transition hover:border-crimson-400 hover:text-white"
-            >
-              <Icon name="users" size={12} />
-              {displayName(hero, locale).text ?? hero.name?.zh ?? hero.id}
-            </a>
-          </li>
+          <LinkTile href={hero.path} title={displayName(hero, locale).text ?? t(locale, 'characters.title')} src={hero.iconSrc} icon="users" size={52} />
         {/each}
-      </ul>
+      </div>
     </section>
   {/if}
-
-  {#if rawRows.length}
-    <section class="mt-5">
-      <h2 class="section-title mb-2">{t(locale, 'common.rawData')}</h2>
-      <StatTable
-        rows={rawRows}
-        columns={[
-          { field: 'key', label: t(locale, 'common.name') },
-          { field: 'value', label: t(locale, 'common.value') }
-        ]}
-        caption={t(locale, 'common.rawData')}
-        {locale}
-      />
-    </section>
-  {/if}
-</div>
+</EntityDetailLayout>

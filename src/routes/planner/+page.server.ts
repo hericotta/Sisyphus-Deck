@@ -17,7 +17,7 @@ export const load: PageServerLoad = localizedLoad(() => {
         name: hero.name,
         path: hero.path,
         rare: hero.rareLevel ?? null,
-        card: hero.assets?.cardSrc ?? null,
+        image: hero.assets?.avatarSrc ?? null,
         upgrade
       };
     });
@@ -32,7 +32,7 @@ export const load: PageServerLoad = localizedLoad(() => {
         name: card.name,
         path: card.path,
         rare: card.rareLevel ?? null,
-        card: card.assets?.subCardSrc ?? card.assets?.cardSrc ?? null,
+        image: card.assets?.subAvatarSrc ?? null,
         upgrade
       };
     });

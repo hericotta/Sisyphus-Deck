@@ -86,27 +86,17 @@ test('image headers are parsed, and all-zero uploads are rejected', () => {
   assert.equal(imageInfo(Buffer.alloc(1024)).format, 'unknown');
 });
 
-test('the repository ships no game images except the card and avatar crops', () => {
-  // static/cards/{Base}.webp (characters) and static/cards/tm/{Base}.webp (Tidemarks) are crops
-  // of R2 art (scripts/assets/card-thumbs.py), one per entry in data/assets/card-framing.json.
-  const framing = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'card-framing.json'), 'utf8'));
-  const framed = { '': new Set(Object.keys(framing.heroes)), 'tm/': new Set(Object.keys(framing.tidemarks ?? {})) };
+test('the repository ships no game images except the card crops', () => {
+  // static/cards/{Base}.webp (characters) and static/cards/tm/{Base}.webp (Tidemarks) are crops of
+  // R2 art, static/cards/sm/... their 300w copies: all made by scripts/assets/card-thumbs.py.
+  const cards = [
+    ...readNormalized('characters.json').map((row) => row.assets.cardSrc),
+    ...readNormalized('tidemarks.json').map((row) => row.assets.subCardSrc)
+  ];
+  const known = new Set(cards.flatMap((src) => [`static${src}`, `static${src.replace('/cards/', '/cards/sm/')}`]));
   const files = walk(path.join(ROOT, 'static')).map((file) => path.relative(ROOT, file));
-  // static/cards/avatar/{group}-{Base}.webp are round-avatar crops of R2 art
-  // (scripts/assets/avatar-crops.py), one per avatarFaces entry in card-focus.json.
-  // static/cards/sm/... are 300w copies of the card crops (scripts/assets/card-sizes.py).
-  const focus = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'card-focus.json'), 'utf8'));
-  const baked = new Set(
-    Object.entries(focus.avatarFaces ?? {}).flatMap(([group, entries]) =>
-      typeof entries === 'object' ? Object.keys(entries).map((base) => `${group}-${base}`) : []
-    )
-  );
-  const isCard = (file) => {
-    const avatar = /^static\/cards\/avatar\/([A-Za-z0-9_-]+)\.webp$/.exec(file);
-    if (avatar) return baked.has(avatar[1]);
-    const m = /^static\/cards\/(?:sm\/)?(tm\/)?([A-Za-z0-9_-]+)\.webp$/.exec(file);
-    return Boolean(m && framed[m[1] ?? ''].has(m[2]));
-  };
+  for (const card of known) assert.ok(files.includes(card), `${card} missing: run scripts/assets/card-thumbs.py`);
+  const isCard = (file) => known.has(file);
   // static/og.jpg is the link-preview image built from card crops by scripts/assets/og-image.mjs.
   const isShare = (file) => file === 'static/og.jpg';
   const images = files.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file) && !isCard(file) && !isShare(file));
@@ -156,4 +146,12 @@ test('source code never references repository-local game assets', () => {
     if (/["'`(]\/assets\//.test(text) || text.includes('asset-manifest')) offenders.push(path.relative(ROOT, file));
   }
   assert.deepEqual(offenders, []);
+});
+
+test('every page banner scene exists on R2', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'page-art.ts'), 'utf8');
+  const scenes = [...source.matchAll(/: '([^']+\.\w+)'/g)].map((match) => match[1]);
+  const keys = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', 'r2-objects.json'), 'utf8')).objects.map((object) => object.key));
+  assert.ok(scenes.length > 20, `${scenes.length} scenes found in page-art.ts`);
+  assert.deepEqual(scenes.filter((scene) => !keys.has(scene)), []);
 });

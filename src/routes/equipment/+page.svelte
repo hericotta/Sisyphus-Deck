@@ -45,7 +45,7 @@
         {#if effects.length}
           <div class="mt-3 grid gap-2 sm:grid-cols-2">
             {#each effects as effect}
-              <div class="rounded-lg border border-hull-600/70 bg-hull-900/40 p-3">
+              <div class="tile">
                 <p class="mb-1 text-2xs font-semibold text-brass-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
                 {#each effect.items as item}
                   <p class="text-[11px] leading-5 text-foam-400">{item.label}: <span class="text-foam-100">{item.value}</span></p>

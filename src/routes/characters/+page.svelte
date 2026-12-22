@@ -7,8 +7,9 @@
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
-  import EntityCard from '#lib/components/EntityCard.svelte';
+  import RosterCard from '#lib/components/RosterCard.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import ActiveFilterChips from '#lib/components/ActiveFilterChips.svelte';
 
@@ -96,19 +97,14 @@
 <ActiveFilterChips filters={activeFilters} clearHref="/characters" clearLabel={t(locale, 'common.reset')} {locale} />
 
 {#if data.items.length}
-  <EntityGrid columns="roster" density="compact">
+  <EntityGrid columns="roster">
     {#each data.items as character, index (character.id)}
       {@const name = displayName(character, locale)}
-      {@const description = display(character.description, locale)}
-      <EntityCard
+      <RosterCard
         href={character.path}
         title={name.text ?? t(locale, 'characters.title')}
-        summary={description.text ?? t(locale, 'common.noData')}
-        imageSrc={character.assets?.cardSrc ?? character.assets?.cardFrame?.src ?? character.assets?.staticSrc ?? character.assets?.animatedSrc ?? null}
-        imageFrame={character.assets?.cardSrc ? null : (character.assets?.cardFrame ?? null)}
-        imageAlt={name.text ?? ''}
+        imageSrc={character.imageSrc}
         category="character"
-        variant="roster"
         rarity={character.rareLevel}
         eager={index < 3}
         role={character.role ? { key: character.role.key, label: `${t(locale, 'characters.role')}: ${display(character.role.name, locale).text ?? character.role.key}` } : null}
@@ -125,18 +121,15 @@
   <section class="mt-8" aria-labelledby="upcoming-title" data-upcoming-list>
     <h2 id="upcoming-title" class="section-title mb-1">{t(locale, 'upcoming.title')}</h2>
     <p class="mb-3 text-xs text-foam-500">{t(locale, 'upcoming.desc')}</p>
-    <EntityGrid columns="roster" density="compact">
+    <EntityGrid>
       {#each data.upcoming as entry (entry.id)}
-        {@const entryName = display(entry.name, locale).text ?? `#${entry.id}`}
-        <EntityCard
+        <LinkTile
           href={entry.path}
-          title={entryName}
-          summary={t(locale, 'upcoming.badge')}
-          imageSrc={entry.src}
-          imageAlt={entryName}
-          category="character"
-          variant="roster"
-          badge={t(locale, 'upcoming.badge')}
+          title={display(entry.name, locale).text ?? `#${entry.id}`}
+          subtitle={t(locale, 'upcoming.badge')}
+          src={entry.iconSrc}
+          icon="users"
+          size={60}
         />
       {/each}
     </EntityGrid>

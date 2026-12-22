@@ -45,7 +45,7 @@ test('every Chinese label shown on drop, recipe, item and stage pages has vi and
     check(drop.label, `drop ${drop.id}`);
     for (const pool of drop.pools) {
       check(pool.label, `pool ${pool.id}`);
-      for (const reward of pool.rewards) for (const c of reward.candidates) check(c.name, `drop ${drop.id} reward`);
+      for (const reward of pool.rewards) check(reward.name, `drop ${drop.id} reward`);
     }
   }
   for (const recipe of read('recipes.json')) {

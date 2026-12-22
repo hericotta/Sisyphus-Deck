@@ -60,7 +60,7 @@ Verified via `AttrPower.json` and `BattlePoint.json` Comment columns (identical 
 ## Fallback policy
 
 - Unknown field or id (e.g. attribute ids 14–20, 5000-series): label = generic localized "Attribute", value shown unconverted, `known: false`. Names/units are never guessed.
-- `StatChips` accepts field names, `attrType:<id>` reducer keys (new), and legacy `Attr <id>` keys; raw field names are never rendered or exposed in tooltips.
+- The stat components (`StatTables`, `LevelStats`, `StatList`) accept field names, `attrType:<id>` reducer keys (new), and legacy `Attr <id>` keys; raw field names are never rendered or exposed in tooltips.
 - Missing translations fall back through the existing `t()` chain (vi/en/zh in code; other Crowdin target languages via the dynamic registry). The raw TextMap key is never used as a public fallback.
 - vi/en attribute names are UI-authored game terms registered as i18n keys (zh verified from TextMap above); they sync to other languages through the existing Crowdin workflow. No Crowdin approval was performed.
 
@@ -70,4 +70,4 @@ Every registered definition carries `category` (`core` for flat stats, `rate` fo
 
 ## Consumers
 
-`StatChips.svelte` (character/tidemark levels & breaks, enemy growth, talent AttrList), equipment detail suit bonuses, skill/talent rate panels (via `formatPermilleAsPercent`), tidemarks HP% column, enemy detail stat labels.
+`LevelStats.svelte` and `StatTables.svelte` (character/tidemark levels & breaks, enemy levels, talent AttrList), equipment detail suit bonuses, skill/talent rate panels (via `formatPermilleAsPercent`), tidemarks HP% column, enemy detail stat labels.

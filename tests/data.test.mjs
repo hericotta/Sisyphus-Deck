@@ -42,7 +42,7 @@ test('module counts match metadata', () => {
   assert.equal(drops.length, 168);
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
-  assert.equal(story.length, 1214);
+  assert.equal(story.length, 1215);
   assert.equal(search.length, meta.counts.searchDocs);
   assert.equal(meta.counts.tableRecords, 14286);
   assert.equal(meta.counts.tidemarks, tidemarks.length);
@@ -60,12 +60,12 @@ test('splash assets are public R2 URLs from the registry, with placeholder fallb
   const serval = characters.find((row) => row.id === 4001);
   assert.equal(serval.assets.animatedSrc, slot('Serval', 'character', 'dynamic'));
   assert.equal(serval.assets.staticSrc, slot('Serval', 'character', 'static'));
-  const rydon = characters.find((row) => row.id === 3001);
-  assert.equal(rydon.assets.animatedSrc, null);
-  // No splash art exists for Rydon; the farewell scene photo stands in as the static art.
-  assert.equal(slot('Rydon', 'character', 'static'), null);
-  assert.equal(rydon.assets.staticSrc, slot('Rydon', 'character', 'photo'));
-  assert.match(rydon.assets.staticSrc, /\/photos\/farewell_photo_Rydon\.webp$/);
+  const piece = characters.find((row) => row.id === 3003);
+  assert.equal(piece.assets.animatedSrc, null);
+  // No splash art exists for Piece; the farewell scene photo stands in as the static art.
+  assert.equal(slot('Piece', 'character', 'static'), null);
+  assert.equal(piece.assets.staticSrc, slot('Piece', 'character', 'photo'));
+  assert.match(piece.assets.staticSrc, /\/photos\/farewell_photo_Piece\.webp$/);
   const andoniTide = tidemarks.find((row) => row.id === 300301);
   assert.equal(andoniTide.assets.subStaticSrc, slot('Andoni', 'tidemark', 'static'));
   assert.equal(andoniTide.assets.subAnimatedSrc, null);

@@ -88,8 +88,7 @@ dashboard. Vercel dashboard/logs/env/domains remain unreachable from this host
 - **R2 is the single asset origin.** No game images are committed under `static/`; the only
   local images are derived UI crops (`static/cards/**`, `static/og.jpg`, placeholder SVGs)
   enforced by `tests/assets.test.mjs`. Never upload from the website back to R2
-  (`scripts/assets/r2-upload.mjs` and `card-thumbs.py --upload` exist but must not be run
-  without explicit approval). Never PUT/DELETE/overwrite objects in `zeroera-assets`.
+  (`scripts/assets/r2-upload.mjs` exists but must not be run without explicit approval). Never PUT/DELETE/overwrite objects in `zeroera-assets`.
 - **No fabricated translations.** Crowdin approved/translated targets first, then
   hash-verified secondary item files, then exact-source-text reuse, then Chinese fallback.
   Conflicts (`DesIgna_Attack_1`, `DesServal_Ultimate_1`, `NameIgna_Attack_1`,

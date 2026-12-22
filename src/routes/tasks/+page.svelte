@@ -7,7 +7,7 @@
   import ListFilter from '#lib/components/ListFilter.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
-  import { matchesQuery } from '#lib/text-fold';
+  import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);

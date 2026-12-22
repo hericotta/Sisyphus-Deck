@@ -1,9 +1,13 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { t, type Locale } from '#lib/i18n';
+  import { page } from '$app/state';
   import { domainById, type DomainId } from '#lib/domain';
+  import { pageArt } from '#lib/page-art';
+  import { r2Src } from '#lib/assets';
   import Icon from './Icon.svelte';
   import DetailTabs from './DetailTabs.svelte';
+  import Portrait from './Portrait.svelte';
 
   type Tab = { id: string; label: string; count?: number | string | null };
 
@@ -18,10 +22,13 @@
     backLabel = '',
     chips,
     media,
+    thumb = undefined,
+    thumbIcon = 'circle',
+    rarity = null,
+    art = null,
     actions,
     tabs = [],
     aside,
-    split = false,
     heroBody,
     heroSide,
     children
@@ -35,12 +42,19 @@
     backHref?: string;
     backLabel?: string;
     chips?: Snippet;
+    /** Splash art filling the header (characters, Tidemarks). */
     media?: Snippet;
+    /** Square picture beside the title of a page without splash art: monster head,
+        item or skill icon. Null shows `thumbIcon` in its place. */
+    thumb?: string | null;
+    thumbIcon?: string;
+    /** Rarity colour of that picture's frame. */
+    rarity?: number | null;
+    /** Banner scene of a page without splash art; defaults to the section's own. */
+    art?: string | null;
     actions?: Snippet;
     tabs?: Tab[];
     aside?: Snippet;
-    /** Two-column hero from lg: art on the left, identity and summary on the right. */
-    split?: boolean;
     /** Extra hero content (summary, key stats) shown under the chips. */
     heroBody?: Snippet;
     /** Right-hand hero panel (e.g. level picker + stats). Turns the hero into the
@@ -52,6 +66,7 @@
   let entry = $derived(domain ? domainById(domain) : null);
   let parentHref = $derived(backHref || entry?.href || '');
   let parentLabel = $derived(backLabel || (entry ? t(locale, entry.labelKey) : ''));
+  let banner = $derived(r2Src(art) ?? pageArt(page.url.pathname));
 </script>
 
 <nav class="mb-3 flex items-center gap-1.5 text-2xs text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
@@ -64,11 +79,14 @@
 
 {#snippet identity(large: boolean)}
   {#if eyebrow}
-    <p class="kicker">{eyebrow}</p>
+    <p class="tape-label mb-1 max-w-full">
+      {#if entry}<Icon name={entry.icon} size={12} strokeWidth={2.4} />{/if}
+      <span class="truncate">{eyebrow}</span>
+    </p>
   {/if}
   <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
     <h1
-      class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : split ? 'lg:text-3xl' : ''}"
+      class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : 'lg:text-3xl'}"
       translate="no"
     >{title}</h1>
     {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
@@ -95,23 +113,17 @@
     </header>
     <section class="panel min-w-0 self-start p-4 sm:p-5">{@render heroSide()}</section>
   </div>
+{:else if media}
+  <header class="detail-hero zr-enter" data-detail-header data-archetype={archetype}>
+    <div class="border-b border-hull-600/50 bg-gradient-to-br from-crimson-500/10 via-hull-900 to-hull-900 p-3 sm:p-5">{@render media()}</div>
+    <div class="relative p-4 sm:p-5">{@render identity(false)}</div>
+  </header>
 {:else}
-  <header
-    class="detail-hero zr-enter {split && media ? 'lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]' : ''}"
-    data-detail-header
-    data-archetype={archetype}
-  >
-    {#if media}
-      <div
-        class="border-b border-hull-600/50 bg-gradient-to-br from-crimson-500/10 via-hull-900 to-hull-900 p-3 sm:p-5 {split
-          ? 'lg:border-b-0 lg:border-r'
-          : ''}"
-      >
-        {@render media()}
-      </div>
-    {/if}
-    <div class="relative p-4 sm:p-5 {split && media ? 'lg:flex lg:flex-col lg:justify-center lg:p-8' : ''}">
-      {@render identity(false)}
+  <header class="page-head zr-enter" data-detail-header data-archetype={archetype}>
+    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" decoding="async" />{/if}
+    <div class="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
+      {#if thumb !== undefined}<Portrait src={thumb} icon={thumbIcon} size={72} {rarity} />{/if}
+      <div class="page-head-copy">{@render identity(false)}</div>
     </div>
   </header>
 {/if}

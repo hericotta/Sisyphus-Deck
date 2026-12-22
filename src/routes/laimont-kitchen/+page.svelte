@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Portrait from '#lib/components/Portrait.svelte';
   import { t, type Locale, type TranslationKey } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -44,7 +45,7 @@
       <div class="space-y-2 text-sm leading-6 text-foam-300">
         {#each lines(lk.rules) as line, index (index)}<p>{line}</p>{/each}
       </div>
-      <div class="space-y-3 rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+      <div class="space-y-3 tile">
         <div>
           <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'lk.scoring')}</p>
           <div class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each lk.scoring ?? [] as item, index (index)}<span class="chip">{text(item)}</span>{/each}</div>
@@ -105,7 +106,7 @@
         <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{t(locale, block.label as TranslationKey)} <span class="text-foam-500 tabular-nums">· {block.items.length}</span></h3>
         <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {#each block.items as good (good.id)}
-            <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+            <li class="tile">
               <p class="font-medium text-foam-100">{text(good.name)}</p>
               {#if text(good.description)}<p class="mt-1 text-xs leading-5 text-foam-400">{text(good.description)}</p>{/if}
             </li>
@@ -125,11 +126,14 @@
       </p>
     {/if}
     <h3 class="mb-2 text-sm font-semibold text-foam-200">{t(locale, 'lk.heroGuests')} <span class="text-foam-500 tabular-nums">· {lk.heroGuests?.length ?? 0}</span></h3>
-    <ul class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
+    <ul class="grid gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
       {#each lk.heroGuests ?? [] as guest (guest.id)}
-        <li class="panel p-3.5">
-          {#if guest.path}<a href={guest.path} class="-my-1 inline-block py-1 font-display text-base text-foam-100 hover:text-brass-300">{text(guest.name)}</a>{:else}<span class="font-display text-base text-foam-100">{text(guest.name)}</span>{/if}
-          <p class="mt-1 text-sm italic leading-6 text-foam-400">“{text(guest.line)}”</p>
+        <li class="panel flex items-start gap-3 p-3.5">
+          <Portrait src={guest.iconSrc} size={48} />
+          <div class="min-w-0">
+            {#if guest.path}<a href={guest.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(guest.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(guest.name)}</p>{/if}
+            <p class="mt-0.5 text-sm italic leading-5 text-foam-400">“{text(guest.line)}”</p>
+          </div>
         </li>
       {/each}
     </ul>
@@ -137,9 +141,12 @@
     {#if text(lk.enemyGreet)}<p class="mb-2 text-sm text-brass-300">{text(lk.enemyGreet)}</p>{/if}
     <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
       {#each allEnemies ? (lk.enemyGuests ?? []) : (lk.enemyGuests ?? []).slice(0, ENEMY_LIMIT) as guest (guest.id)}
-        <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
-          <p class="font-medium text-foam-100">{text(guest.name)}</p>
-          {#if text(guest.line)}<p class="mt-1 text-xs italic leading-5 text-foam-400">{text(guest.line)}</p>{/if}
+        <li class="tile flex items-start gap-3">
+          <Portrait src={guest.iconSrc} size={44} icon="skull" />
+          <div class="min-w-0">
+            {#if guest.path}<a href={guest.path} class="font-medium text-foam-100 hover:text-brass-300">{text(guest.name)}</a>{:else}<p class="font-medium text-foam-100">{text(guest.name)}</p>{/if}
+            {#if text(guest.line)}<p class="mt-1 text-xs italic leading-5 text-foam-400">{text(guest.line)}</p>{/if}
+          </div>
         </li>
       {/each}
     </ul>
@@ -157,7 +164,7 @@
       <div class="mt-2 space-y-2 text-sm leading-6 text-foam-300">
         {#each lk.story?.ending ?? [] as line, index (index)}<p>{text(line)}</p>{/each}
         {#if lk.story?.choices?.length}
-          <ul class="space-y-1.5 rounded-lg border border-hull-600/60 bg-hull-900/40 p-3 text-xs leading-5">
+          <ul class="space-y-1.5 tile text-xs leading-5">
             {#each lk.story.choices as choice, index (index)}
               <li><span class="font-semibold text-foam-200">{t(locale, 'lk.choice')} {index + 1}: {text(choice.option)}</span><span class="block text-foam-400">→ {text(choice.reply)}</span></li>
             {/each}

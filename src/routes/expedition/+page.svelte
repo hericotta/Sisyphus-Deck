@@ -1,13 +1,15 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import { r2Src } from '#lib/assets';
+  import Portrait from '#lib/components/Portrait.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
-  import { matchesQuery } from '#lib/text-fold';
+  import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -55,7 +57,7 @@
         {#each lines(ex.rules) as line, index (index)}<p>{line}</p>{/each}
         {#if text(ex.levelRules)}<p class="text-foam-400">{text(ex.levelRules)}</p>{/if}
       </div>
-      <div class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+      <div class="tile">
         <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'expedition.stars')}</p>
         <ul class="mt-1.5 space-y-1 text-sm text-foam-200">
           {#each ex.stars ?? [] as star (star.stars)}
@@ -71,7 +73,8 @@
     <h2 class="section-title mb-3">{t(locale, 'expedition.stages')}</h2>
     <ol class="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
       {#each ex.stages ?? [] as stage (stage.no)}
-        <li class="panel p-3.5">
+        <li class="panel overflow-hidden p-3.5">
+          {#if r2Src(stage.mapSrc)}<img src={stage.mapSrc} alt="" width="2048" height="1152" loading="lazy" decoding="async" class="-mx-3.5 -mt-3.5 mb-3 aspect-video w-[calc(100%+1.75rem)] max-w-none border-b border-hull-600/60 object-cover" />{/if}
           <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{tf(locale, 'expedition.stageNo', { 0: stage.no })}</p>
           <p class="mt-0.5 font-display text-base text-foam-100">{text(stage.name)}</p>
           {#if text(stage.intro)}<ClampText text={text(stage.intro) ?? ''} lines={2} {locale} class="mt-1.5 text-sm leading-6 text-foam-400" />{/if}
@@ -142,8 +145,13 @@
     <ul class="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
       {#each ex.crew ?? [] as member (member.heroId)}
         <li class="panel flex flex-col p-3.5">
-          <a href={member.path} class="-my-1 inline-block py-1 font-display text-base text-foam-100 hover:text-brass-300">{text(member.name)}</a>
-          {#if text(member.title)}<span class="mt-0.5 text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(member.title)}</span>{/if}
+          <div class="flex items-center gap-2.5">
+            <Portrait src={member.iconSrc} size={44} />
+            <div class="min-w-0">
+              <a href={member.path} class="-my-1 inline-block py-1 font-display text-base text-foam-100 hover:text-brass-300">{text(member.name)}</a>
+              {#if text(member.title)}<span class="block text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(member.title)}</span>{/if}
+            </div>
+          </div>
           {#if text(member.description)}<ClampText text={text(member.description) ?? ''} {locale} class="mt-1.5 text-sm leading-6 text-foam-400" />{/if}
         </li>
       {/each}
@@ -156,7 +164,7 @@
     <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {#each allEnemies ? (ex.enemies ?? []) : (ex.enemies ?? []).slice(0, ENEMY_LIMIT) as enemy (enemy.id)}
         <li class="panel p-3.5">
-          <p class="font-medium text-foam-100">{text(enemy.name)}</p>
+          <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={enemy.iconSrc} size={44} icon="skull" />{text(enemy.name)}</p>
           {#if text(enemy.quip)}<p class="mt-1 text-sm italic leading-6 text-foam-400">{text(enemy.quip)}</p>{/if}
           {#if text(enemy.tip)}<p class="mt-1.5 flex items-start gap-1.5 text-xs leading-5 text-brass-300"><Icon name="info" size={12} className="mt-0.5 shrink-0" />{text(enemy.tip)}</p>{/if}
           {#if enemy.phases?.length}
@@ -187,8 +195,9 @@
     <div class="mb-3"><ListFilter bind:value={query} placeholder={t(locale, 'expedition.filter')} shown={shownBreakthroughs.length} total={breakthroughs.length} /></div>
     <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
       {#each visibleBreakthroughs as item (item.id)}
-        <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
-          <div class="flex flex-wrap items-baseline gap-2">
+        <li class="tile">
+          <div class="flex flex-wrap items-center gap-2">
+            {#if item.hero}<Portrait src={item.hero.iconSrc} size={28} />{/if}
             <span class="font-medium text-foam-100">{text(item.name)}</span>
             {#if item.hero}<a href={item.hero.path} class="chip chip-ember ml-auto text-2xs">{t(locale, 'expedition.crewOnly')}: {text(item.hero.name)}</a>{/if}
           </div>

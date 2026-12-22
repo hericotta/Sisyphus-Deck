@@ -2,11 +2,12 @@
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import EntityDetailLayout from './EntityDetailLayout.svelte';
-  import SplashArt from './SplashArt.svelte';
+  import ProfileList from './ProfileList.svelte';
   import Icon from './Icon.svelte';
 
   // Placeholder page for a character or Tidemark that the textmap names but
-  // this beta does not ship: only text from the source, no battle data.
+  // this beta does not ship: only text and portrait from the source, no splash
+  // art and no battle data.
   let { entity, locale }: { entity: any; locale: Locale } = $props();
   let isHero = $derived(entity.kind === 'character');
   let section = $derived(isHero ? 'characters' : 'tidemarks');
@@ -15,12 +16,9 @@
   let blocks = $derived(
     [
       { label: t(locale, 'upcoming.description'), text: display(entity.description, locale).text },
-      { label: t(locale, isHero ? 'characters.profile' : 'upcoming.info'), text: display(entity.info, locale).text },
+      { label: t(locale, 'upcoming.info'), text: display(entity.info, locale).text },
       { label: t(locale, isHero ? 'characters.story' : 'tidemarks.story'), text: display(entity.story, locale).text }
     ].filter((block) => block.text)
-  );
-  let assets = $derived(
-    isHero ? entity.assets : { ...entity.assets, animatedSrc: entity.assets?.subAnimatedSrc ?? null, staticSrc: entity.assets?.subStaticSrc ?? null }
   );
 </script>
 
@@ -35,13 +33,11 @@
     {locale}
     backHref={`/${section}`}
     backLabel={sectionTitle}
+    thumb={isHero ? entity.assets?.avatarSrc : entity.assets?.subAvatarSrc}
+    thumbIcon={isHero ? 'users' : 'layers'}
   >
     {#snippet chips()}
       <span class="chip chip-ember text-2xs">{t(locale, 'upcoming.badge')}</span>
-    {/snippet}
-
-    {#snippet media()}
-      <SplashArt {assets} kind={isHero ? 'hero' : 'tidemark'} title={name} {locale} fit="contain" showBadge={false} loading="eager" allowModeToggle />
     {/snippet}
 
     {#snippet heroBody()}
@@ -51,8 +47,14 @@
       </p>
     {/snippet}
 
-    {#if blocks.length}
+    {#if blocks.length || entity.profile?.length}
       <div class="panel space-y-5 p-4 sm:p-5">
+        {#if entity.profile?.length}
+          <section>
+            <h2 class="section-title mb-1.5">{t(locale, 'characters.profile')}</h2>
+            <div class="max-w-xl"><ProfileList rows={entity.profile} {locale} /></div>
+          </section>
+        {/if}
         {#each blocks as block (block.label)}
           <section>
             <h2 class="section-title mb-1.5">{block.label}</h2>

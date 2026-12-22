@@ -25,6 +25,8 @@
   <img
     src={config.placeholderPath}
     alt=""
+    width="64"
+    height="64"
     loading="lazy"
     decoding="async"
     class="h-full w-full object-contain"

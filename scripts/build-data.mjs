@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
+import { loadArt, splashBase } from './lib/art.mjs';
+import { loadProfiles } from './lib/profile.mjs';
+import { buildSearchIndex } from './lib/search-index.mjs';
 import { loadCrowdinTranslations } from './localization/crowdin-translations.mjs';
 import { translateDevComment } from './localization/dev-comments.mjs';
 import { pinyin } from 'pinyin-pro';
@@ -10,10 +13,6 @@ const ROOT = process.cwd();
 const SOURCE_DIR = path.join(ROOT, 'data', 'source');
 const SECONDARY_DIR = path.join(ROOT, 'data', 'secondary');
 const TABLES_DIR = path.join(SOURCE_DIR, 'game-tables', 'ScarletTide-ZeroEra-GameTables');
-const SPLASH_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'splash-registry.json');
-const CARD_FRAMING_PATH = path.join(ROOT, 'data', 'assets', 'card-framing.json');
-const SKILL_ICON_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'skill-icon-registry.json');
-const MEDIA_REGISTRY_PATH = path.join(ROOT, 'data', 'assets', 'media-registry.json');
 const OUT_DIR = path.join(ROOT, 'data', 'normalized');
 
 const TABLES = [
@@ -672,7 +671,6 @@ function main() {
   const crewLineRows = tableData.CrewLine || [];
   const crewReplyRows = tableData.CrewReply || [];
   const avgRows = tableData.AvgConfig || [];
-  const chapterRows = tableData.ChapterSheet || [];
   const hobbyRows = tableData.HobbyDialogue || [];
   const letterRows = tableData.LetterTemplate || [];
   const momentRows = tableData.MomentPost || [];
@@ -681,11 +679,7 @@ function main() {
   const recipeRows = tableData.Recipe || [];
   const composeRows = tableData.ItemCompose || [];
 
-  // Profile fields the official tables leave empty, filled from 612346.xyz
-  // (data/archive-overlay/character-profile.json keeps the provenance).
-  const archiveProfilePath = path.join(ROOT, 'data', 'archive-overlay', 'character-profile.json');
-  const archiveProfile = fs.existsSync(archiveProfilePath) ? readJson(archiveProfilePath) : {};
-  const archivedBirthday = (heroId) => archiveProfile.birthdays?.[String(heroId)] ?? null;
+  const profileOf = loadProfiles(ROOT);
   // Archive chapters for heroes whose HobbyLevel rows are absent from the
   // official tables (Chinese source only, provenance kept per chapter).
   const archiveStoryPath = path.join(ROOT, 'data', 'archive-overlay', 'character-story.json');
@@ -727,91 +721,7 @@ function main() {
   }
   const skillById = new Map(skillRows.map((skill) => [skill.ID, skill]));
 
-  // All art comes from the public R2 bucket. data/assets/*-registry.json are
-  // produced by scripts/assets/r2-index.mjs from a listing of the bucket, and
-  // only absolute R2 URLs are accepted here (no repository-local images).
-  //   {Base}_idle.webp          animated hero splash
-  //   {Base}_FullArt-T.png      still hero splash
-  //   {Base}Sub1_idle.webp      animated Tidemark splash
-  //   {Base}Sub1_FullArt-T.png  still Tidemark splash
-  // {Base} is the hero DataName without the _Data suffix (e.g. Serval_Data -> Serval).
-  // Tidemark assets are keyed by the linked hero base, not the SubCard DataName.
-  const splashRegistry = fs.existsSync(SPLASH_REGISTRY_PATH)
-    ? JSON.parse(fs.readFileSync(SPLASH_REGISTRY_PATH, 'utf8'))
-    : { assets: [] };
-  const R2_PREFIX = 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/';
-  splashRegistry.assets = splashRegistry.assets.filter((entry) => String(entry.path).startsWith(R2_PREFIX));
-  const splashByBase = new Map();
-  for (const entry of splashRegistry.assets) {
-    if (!splashByBase.has(entry.base)) splashByBase.set(entry.base, []);
-    splashByBase.get(entry.base).push(entry);
-  }
-  const splashFiles = new Set(splashRegistry.assets.map((entry) => entry.path));
-  function splashBase(dataName) {
-    return String(dataName || '').replace(/_Data$/i, '') || null;
-  }
-  const cardFraming = fs.existsSync(CARD_FRAMING_PATH) ? JSON.parse(fs.readFileSync(CARD_FRAMING_PATH, 'utf8')).heroes ?? {} : {};
-  function splashForBase(base) {
-    if (!base) {
-      return { base: null, animatedSrc: null, staticSrc: null, cardSrc: null, cardFrame: null, subAnimatedSrc: null, subStaticSrc: null, subCardSrc: null, favorCg: null };
-    }
-    const entries = splashByBase.get(base) ?? [];
-    const find = (scope, mode) => entries.find((entry) => entry.scope === scope && entry.mode === mode)?.path ?? null;
-    const animatedSrc = find('character', 'dynamic');
-    // No splash yet: the character photo (farewell_photo_{Base}, a scene) stands in.
-    const staticSrc = find('character', 'static') ?? find('character', 'photo');
-    // List-card framing of the splash the card would otherwise show (still first).
-    const frame = cardFraming[base];
-    const cardFrame = frame && (frame.src === staticSrc || (!staticSrc && frame.src === animatedSrc))
-      ? { src: frame.src, animated: Boolean(frame.animated), w: frame.w, h: frame.h, cx: frame.cx, cy: frame.cy, s: frame.s }
-      : null;
-    return {
-      base,
-      animatedSrc,
-      staticSrc,
-      // Card crop kept in the repo (static/cards, from scripts/assets/card-thumbs.py), else an R2 card slot.
-      cardSrc: fs.existsSync(path.join(ROOT, 'static', 'cards', `${base}.webp`)) ? `/cards/${base}.webp` : find('character', 'card'),
-      cardFrame,
-      subAnimatedSrc: find('tidemark', 'dynamic'),
-      subStaticSrc: find('tidemark', 'static'),
-      // Tidemark card crop kept in the repo (static/cards/tm, same script), else null.
-      subCardSrc: fs.existsSync(path.join(ROOT, 'static', 'cards', 'tm', `${base}.webp`)) ? `/cards/tm/${base}.webp` : null,
-      // Affinity CG ({Base}_FavorCG_HQ on R2): wide illustration, with its size for the layout box.
-      favorCg: (() => {
-        const entry = entries.find((e) => e.scope === 'character' && e.mode === 'favor-cg');
-        return entry ? { src: entry.path, w: entry.width ?? null, h: entry.height ?? null } : null;
-      })()
-    };
-  }
-  const skillIconRegistry = fs.existsSync(SKILL_ICON_REGISTRY_PATH)
-    ? JSON.parse(fs.readFileSync(SKILL_ICON_REGISTRY_PATH, 'utf8'))
-    : { icons: [] };
-  const skillIconById = new Map(
-    skillIconRegistry.icons.filter((icon) => String(icon.path).startsWith(R2_PREFIX)).map((icon) => [icon.skillId, icon.path])
-  );
-  // Item / equipment / recipe icons on R2 (icons/<game Icon name>.webp), indexed by
-  // scripts/assets/r2-index.mjs. Keys are matched case- and separator-insensitively.
-  const mediaRegistry = fs.existsSync(MEDIA_REGISTRY_PATH)
-    ? JSON.parse(fs.readFileSync(MEDIA_REGISTRY_PATH, 'utf8'))
-    : { sections: {} };
-  const mediaStem = (name) => String(name)
-    .replace(/\.[a-z0-9]+$/i, '')
-    .toLowerCase()
-    .replace(/[\s_-]+/g, '_')
-    .replace(/^_+|_+$/g, '');
-  const mediaSection = (section) => mediaRegistry.sections?.[section] ?? {};
-  const mediaSrc = (section, name) => {
-    if (!name) return null;
-    const entry = mediaSection(section)[mediaStem(name)];
-    return entry && String(entry.path).startsWith(R2_PREFIX) ? entry.path : null;
-  };
-  // Voice FileName is "(HeroVoices_X)File"; the clip is voice/File.mp3 on R2.
-  const voiceSrc = (fileName) => mediaSrc('voice', String(fileName || '').replace(/^\([^)]*\)/, ''));
-  const iconSrc = (name) => {
-    if (!name) return null;
-    const entry = mediaSection('icons')[mediaStem(name)];
-    return entry && String(entry.path).startsWith(R2_PREFIX) ? entry.path : null;
-  };
+  const { splashCount, splashForBase, mediaSrc, iconSrc, avatarSrc, skillIconSrc, voiceSrc } = loadArt(ROOT);
 
   const talentLevelsByGroup = new Map();
   for (const row of heroTalentLevelRows) {
@@ -892,7 +802,6 @@ function main() {
       slug: `tidemark-${card.ID}`,
       name: localized(card.Name, zhMap, viMap, enMap),
       description: localized(card.Description, zhMap, viMap, enMap),
-      baseinfo: localized(card.Baseinfo, zhMap, viMap, enMap),
       story: localized(card.Cexprience, zhMap, viMap, enMap),
       dataName: card.DataName || null,
       rareLevel: card.RareLevel ?? null,
@@ -925,6 +834,16 @@ function main() {
   });
   const tidemarkById = new Map(tidemarks.map((card) => [card.id, card]));
 
+  // A character's Notes (Hero.SameItemIDs), a Tidemark's Echo (26RNNN -> Tidemark
+  // RNNN01) and the Tidemark itself have no item icon on R2: their portrait stands in.
+  const heroByNotes = new Map(heroRows.filter((row) => row.SameItemIDs).map((row) => [row.SameItemIDs, row]));
+  const itemPortraitSrc = (table, id) => {
+    if (table === 'SubCard') return tidemarkById.get(id)?.assets.subAvatarSrc ?? null;
+    if (table !== 'Goods') return null;
+    if (heroByNotes.has(id)) return avatarSrc(splashBase(heroByNotes.get(id).DataName));
+    const echo = /^26(\d)(\d{3})$/.exec(String(id));
+    return echo ? tidemarkById.get(Number(`${echo[1]}${echo[2]}01`))?.assets.subAvatarSrc ?? null : null;
+  };
   const sourceItems = [];
   const sourceItemsById = new Map();
   for (const table of TABLES) {
@@ -950,7 +869,7 @@ function main() {
         description,
         comment: row.Comment || null,
         icon: row.Icon || null,
-        iconSrc: iconSrc(row.Icon),
+        iconSrc: iconSrc(row.Icon) ?? itemPortraitSrc(table, row.ID),
         rareLevel: row.RareLevel ?? null,
         itemType: row.ItemType ?? null,
         hasLocalizedName: Boolean(name.zh),
@@ -1026,6 +945,7 @@ function main() {
         path: candidate.path,
         name: candidate.name,
         nameVi: candidate.names.vi,
+        iconSrc: candidate.iconSrc,
         status: 'id+name'
       })),
       candidateMatches: candidates
@@ -1036,6 +956,7 @@ function main() {
           path: candidate.path,
           name: candidate.name,
           nameVi: candidate.names.vi,
+          iconSrc: candidate.iconSrc,
           status: 'id-only'
         })),
       provenance: {
@@ -1170,7 +1091,7 @@ function main() {
     const name = localized(hero.Name, zhMap, viMap, enMap);
     const description = localized(hero.Description, zhMap, viMap, enMap);
     const story = localized(hero.Cstory, zhMap, viMap, enMap);
-    const baseinfo = localized(hero.Baseinfo, zhMap, viMap, enMap);
+    const profile = profileOf(hero.ID, localized(hero.Baseinfo, zhMap, viMap, enMap), hero.Birthday);
     const cv = localized(hero.CV, zhMap, viMap, enMap);
     // The Vietnamese page shows the original Chinese cast name (owner decision).
     // display() prefers translations[locale], so both fields must carry it.
@@ -1204,7 +1125,7 @@ function main() {
           resonanceLevel: ultimateMatch ? Number(ultimateMatch[1] ?? 0) : null,
           skillId: skill.ID,
           skillPath: entityPath('skills', skill.ID),
-          iconSrc: skillIconById.get(skill.ID) ?? iconSrc(skill.Icon),
+          iconSrc: skillIconSrc(skill),
           dataName,
           name: localized(skill.Name, zhMap, viMap, enMap),
           description: localized(skill.Description, zhMap, viMap, enMap)
@@ -1225,7 +1146,7 @@ function main() {
       .map((card) => ({
         id: card.id,
         path: card.path,
-        thumbSrc: card.assets?.subCardSrc ?? card.assets?.subStaticSrc ?? null,
+        iconSrc: card.assets?.subAvatarSrc ?? null,
         name: card.name,
         rareLevel: card.rareLevel,
         levelRange: card.levelRange,
@@ -1374,10 +1295,10 @@ function main() {
       story,
       storyChapters,
       reactions,
-      baseinfo,
+      profile: profile.rows,
       cv,
       cvPinyin: cvLatin,
-      birthday: hero.Birthday || archivedBirthday(hero.ID) || null,
+      birthday: profile.birthday,
       dataName: hero.DataName || null,
       rareLevel: hero.RareLevel ?? null,
       power: hero.Power ?? null,
@@ -1417,6 +1338,10 @@ function main() {
   // beta. Only their text is real; every battle field is absent, so the site
   // shows a placeholder page. Text that is a placeholder in the source ("？？",
   // "…描述") or a copy of a released entry's text is dropped.
+  const characterById = new Map(characters.map((hero) => [hero.id, hero]));
+  /** What a page needs to link a character: name, page and the game's portrait. */
+  const heroBrief = (hero) => (hero ? { id: hero.id, name: hero.name, path: hero.path, iconSrc: hero.assets?.avatarSrc ?? null } : null);
+
   console.log('Building upcoming roster...');
   const upcoming = (() => {
     const heroIds = new Set(heroRows.map((row) => row.ID));
@@ -1441,7 +1366,7 @@ function main() {
       upcoming: true,
       name: localized(`Heroname.${id}`, zhMap, viMap, enMap),
       description: field(`HeroDes.${id}`, heroSeen.des),
-      info: field(`Heroinfo.${id}`, heroSeen.info),
+      profile: profileOf(id, field(`Heroinfo.${id}`, heroSeen.info), null).rows,
       story: field(`HeroStory.${id}`, heroSeen.story),
       assets: splashForBase(String(id))
     }));
@@ -1472,8 +1397,8 @@ function main() {
       const dataName = star[field];
       const skill = dataName ? skillByDataName.get(dataName) : null;
       if (!skill) continue;
-      if (!skillHeroes.has(skill.ID)) skillHeroes.set(skill.ID, new Map());
-      if (heroById.has(star.HeroID)) skillHeroes.get(skill.ID).set(star.HeroID, heroById.get(star.HeroID));
+      if (!skillHeroes.has(skill.ID)) skillHeroes.set(skill.ID, new Set());
+      if (characterById.has(star.HeroID)) skillHeroes.get(skill.ID).add(star.HeroID);
     }
   }
   const skills = skillRows.map((skill) => ({
@@ -1488,12 +1413,8 @@ function main() {
     isUltimate: Boolean(skill.IsUltimate),
     icon: skill.Icon || null,
     icon2: skill.Icon2 || null,
-    iconSrc: skillIconById.get(skill.ID) ?? iconSrc(skill.Icon),
-    heroes: [...(skillHeroes.get(skill.ID)?.values() || [])].map((hero) => ({
-      id: hero.ID,
-      path: entityPath('characters', hero.ID),
-      name: heroName.get(hero.ID)
-    })),
+    iconSrc: skillIconSrc(skill),
+    heroes: [...(skillHeroes.get(skill.ID) ?? [])].map((id) => heroBrief(characterById.get(id))),
     provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Skill', originalId: skill.ID },
     raw: skill
   }));
@@ -1550,6 +1471,8 @@ function main() {
   });
 
   console.log('Building enemies...');
+  /** Name that exists only in a designers' comment, with our VI/EN rendering. */
+  const devName = (zh, vi, en) => ({ key: null, zh, vi, en, viSource: 'dev-comment', enSource: 'dev-comment' });
   const monsterSkillById = new Map(monsterSkillRows.map((row) => [row.ID, row]));
   const stagesByMonster = new Map();
   for (const stage of stageRows) {
@@ -1561,8 +1484,50 @@ function main() {
     }
   }
   const dropById = new Map(dropRows.map((row) => [row.ID, row]));
+  // Head portraits (Monster.MosterHeadIcon). The idle-map copies (6000-6010) have
+  // no icon of their own: they take the one of the monster with the same DataName.
+  const headIconByDataName = new Map();
+  for (const row of monsterRows) {
+    if (row.MosterHeadIcon && !headIconByDataName.has(row.DataName)) headIconByDataName.set(row.DataName, row.MosterHeadIcon);
+  }
+  const monsterHeadSrc = (monster) => (monster ? mediaSrc('head', monster.MosterHeadIcon || headIconByDataName.get(monster.DataName)) : null);
+  const monsterById = new Map(monsterRows.map((row) => [row.ID, row]));
+  // About half the rows are versions of another monster: the tutorial, idle-map and
+  // resource-dungeon ones, and rows whose stats the designers still have to fill in
+  // (their comments say so). They share its portrait; the original is the row that
+  // appears in stages, else the lowest ID. Lists show originals only.
+  const originalByHead = new Map();
+  for (const [head, rows] of Map.groupBy(monsterRows, monsterHeadSrc)) {
+    if (!head) continue;
+    const byId = [...rows].sort((a, b) => a.ID - b.ID);
+    originalByHead.set(head, byId.find((row) => stagesByMonster.has(String(row.ID))) ?? byId[0]);
+  }
+  const originalOf = (monster) => originalByHead.get(monsterHeadSrc(monster)) ?? monster;
+  const versionMode = (comment) => {
+    const text = String(comment ?? '');
+    if (text.includes('迁移')) return 'draft';
+    if (text.startsWith('新手')) return 'tutorial';
+    if (text.startsWith('挂机')) return 'idle';
+    return /资源本|材料本/.test(text) ? 'dungeon' : null;
+  };
+  // Named only in the designers' comment (Monster.Comment of 2015).
+  const MONSTER_DEV_NAME = { 2015: devName('百应奇商', 'Kỳ Thương Bách Ứng', 'Wish-Granting Merchant') };
+  const monsterName = (monster) =>
+    zhMap.has(monster.Name)
+      ? localized(monster.Name, zhMap, viMap, enMap)
+      : MONSTER_DEV_NAME[monster.ID] ?? localized(originalOf(monster).Name, zhMap, viMap, enMap);
+  const monsterRole = (monster) => classEntry(HERO_ROLE, monster.Career);
+  const versionRef = (monster) => ({
+    id: monster.ID,
+    path: entityPath('enemies', monster.ID),
+    name: monsterName(monster),
+    rating: monster.Rating ?? null,
+    mode: versionMode(monster.Comment),
+    iconSrc: monsterHeadSrc(monster)
+  });
   const enemies = monsterRows.map((monster) => {
-    const levels = monsterLevelRows.filter((row) => row.MonsterID === monster.ID).sort((a, b) => a.Level - b.Level);
+    const original = originalOf(monster);
+    const versions = monsterRows.filter((row) => row !== monster && originalOf(row) === original);
     const skillIds = Array.isArray(monster.Skills) ? monster.Skills : [];
     const monsterSkills = skillIds.map((id) => {
       const row = monsterSkillById.get(id);
@@ -1577,82 +1542,55 @@ function main() {
         : { id, name: { zh: null, vi: null, en: null, key: null }, description: null, icon: null, raw: null };
     });
     const unit = unitById.get(monster.UnitID) || null;
-    const combatSkillIds = [unit?.AttackSkill, unit?.Skill1, unit?.Skill2].filter((id) => id !== undefined && id !== null);
-    const combatSkills = combatSkillIds.map((id) => {
-      const row = skillById.get(id);
-      return row
-        ? {
-            id: row.ID,
-            resolved: true,
-            path: entityPath('skills', row.ID),
-            dataName: row.DataName || null,
-            cd: row.CD ?? null,
-            initCd: row.InitCD ?? null,
-            type: row.Type || null,
-            name: localized(row.Name, zhMap, viMap, enMap),
-            description: localized(row.Description, zhMap, viMap, enMap),
-            comment: row.Comment || null
-          }
-        : { id, resolved: false, path: null, dataName: null, cd: null, initCd: null, type: null, name: null, description: null, comment: null };
-    });
-    const growthRows = monsterGrowthRows
+    // The skill rows behind these slots have a cooldown but no name; `skills` has the texts.
+    const cooldowns = [['attack', unit?.AttackSkill], ['skill', unit?.Skill1], ['skill', unit?.Skill2]]
+      .map(([slot, id]) => ({ slot, row: skillById.get(id) }))
+      .filter(({ row }) => row?.CD)
+      .map(({ slot, row }) => ({ slot, seconds: Number(row.CD), first: Number(row.InitCD ?? 0) }));
+    // MonsterLevel holds the same numbers for fewer enemies and levels; only its coin drop is new.
+    const levels = monsterGrowthRows
       .filter((row) => row.CurveID === monster.GrowthCurve)
-      .sort((a, b) => a.Level - b.Level);
-    const growth = growthRows.map((row) => ({
-      level: row.Level,
-      hp: row.AttrTypeHp ?? null,
-      att: row.AttrTypeAtt ?? null,
-      def: row.AttrTypeDef ?? null,
-      criMil: row.AttrTypeCriMil ?? null,
-      criDmgMil: row.AttrTypeCriDmgMil ?? null,
-      criResMil: row.AttrTypeCriResMil ?? null,
-      blockMil: row.AttrTypeBlockMil ?? null,
-      hitMil: row.AttrTypeHitMil ?? null,
-      evaMil: row.AttrTypeEvaMil ?? null
-    }));
+      .sort((a, b) => a.Level - b.Level)
+      .map((row) => ({
+        level: row.Level,
+        hp: row.AttrTypeHp ?? null,
+        att: row.AttrTypeAtt ?? null,
+        def: row.AttrTypeDef ?? null,
+        criMil: row.AttrTypeCriMil ?? null,
+        criDmgMil: row.AttrTypeCriDmgMil ?? null,
+        criResMil: row.AttrTypeCriResMil ?? null,
+        blockMil: row.AttrTypeBlockMil ?? null,
+        hitMil: row.AttrTypeHitMil ?? null,
+        evaMil: row.AttrTypeEvaMil ?? null
+      }));
     const stages = stagesByMonster.get(String(monster.ID)) || [];
     const relatedDrops = [...new Set(stages.map((stage) => stage.DropID).filter((id) => dropById.has(id)))];
     return {
       kind: 'enemy',
       id: monster.ID,
       path: entityPath('enemies', monster.ID),
-      name: localized(monster.Name, zhMap, viMap, enMap),
-      description: localized(monster.Description, zhMap, viMap, enMap),
+      name: monsterName(monster),
+      description: localized(zhMap.has(monster.Description) ? monster.Description : original.Description, zhMap, viMap, enMap),
       dataName: monster.DataName || null,
+      copyOf: original === monster ? null : original.ID,
+      mode: versionMode(monster.Comment),
+      versions: versions.map(versionRef),
       rating: monster.Rating ?? null,
-      career: monster.Career ?? null,
+      role: monsterRole(monster),
       unitId: monster.UnitID ?? null,
       unit: unit
         ? {
-            id: unit.ID,
-            dataName: unit.DataName || null,
-            comment: unit.Comment || null,
-            battleRole: unit.BattleRole ?? null,
-            damageType: unit.DamageType ?? null,
-            occupation: unit.Occupation ?? null,
-            position: unit.Position ?? null,
             searchRadius: unit.SearchRadius ?? null,
             moveSpeed: unit.MoveSpeed ?? null,
             physResist: unit.PhysResist ?? null,
-            magicResist: unit.MagicResist ?? null,
-            rank: unit.Rank ?? null,
-            type: unit.Type ?? null,
-            raw: unit
+            magicResist: unit.MagicResist ?? null
           }
         : null,
-      growthCurve: monster.GrowthCurve ?? null,
-      strongElement: monster.StrongElement ?? null,
-      weakElement: monster.WeakElement ?? null,
-      hpRate: monster.HpRate ?? null,
-      atkRate: monster.AtkRate ?? null,
-      defRate: monster.DefRate ?? null,
-      icon: monster.MosterHeadIcon || null,
+      iconSrc: monsterHeadSrc(monster),
       skills: monsterSkills,
-      combatSkills,
-      growth,
-      growthRange: growth.length ? { min: growth[0].level, max: growth[growth.length - 1].level } : null,
+      cooldowns,
       levels,
-      levelRange: levels.length ? { min: levels[0].Level, max: levels[levels.length - 1].Level } : null,
+      dropCoin: monsterLevelRows.find((row) => row.MonsterID === monster.ID)?.DropCoin ?? null,
       stages: stages.map((stage) => ({
         id: stage.ID,
         stageIndex: stage.StageIndex || null,
@@ -1670,8 +1608,6 @@ function main() {
       counts: {
         levels: levels.length,
         skills: monsterSkills.length,
-        combatSkills: combatSkills.length,
-        growthLevels: growth.length,
         stages: stages.length,
         drops: relatedDrops.length
       },
@@ -1768,24 +1704,30 @@ function main() {
   }
 
   const poolById = new Map(dropPoolRows.map((row) => [row.ID, row]));
-  const itemByNumericId = new Map();
-  for (const item of items) {
-    if (!itemByNumericId.has(String(item.id))) itemByNumericId.set(String(item.id), []);
-    itemByNumericId.get(String(item.id)).push(item);
-  }
-  const sourceByNumericId = sourceItemsById;
-
-  function candidateRefs(id) {
-    const key = String(id);
-    const refs = [];
-    for (const item of itemByNumericId.get(key) || []) {
-      refs.push({ kind: 'itemdb', id: item.id, type: item.type, path: item.path, name: item.name, iconSrc: item.iconSrc ?? null });
+  // Reward and cost lists name an item by {Type, ID}, and Type picks the table: in
+  // every such list of the game tables Type 1 is always a Res row (2466 of 2466),
+  // 2 a Goods row (3526 of 3526), 5 UnionGoods and 8 SubCard. IDs alone repeat
+  // between tables: cooking EXP (Type 6, ID 3) is not the Electrolyte (UnionGoods 3).
+  const REWARD_TABLE = { 1: 'Res', 2: 'Goods', 5: 'UnionGoods', 8: 'SubCard' };
+  const itemByIdAndName = new Map(items.map((item) => [`${item.id}|${item.name.zh}`, item]));
+  const gameText = (key) => localized(key, zhMap, viMap, enMap);
+  function rewardItem({ Type: type, ID: id }) {
+    const plain = (name, path = null) => ({ name, path, iconSrc: null, rareLevel: null });
+    if (type === 3 && characterById.has(id)) {
+      const hero = characterById.get(id);
+      return { ...heroBrief(hero), rareLevel: hero.rareLevel };
     }
-    for (const item of sourceByNumericId.get(key) || []) {
-      refs.push({ kind: 'source-item', table: item.sourceTable, id: item.sourceId, path: item.path, name: item.names?.zh ? item.names : devLocalized(item.name), iconSrc: item.iconSrc ?? null });
-    }
-    return refs.slice(0, 6);
+    // Used by the equipment dungeon alone, with an ID that is in no table.
+    if (type === 4) return plain(devName('装备', 'Trang Bị', 'Equipment'), '/equipment');
+    if (type === 6) return plain(gameText(`ExpDes.${1000 + id}`));
+    if (type === 10) return plain(gameText(`SkinName.${id}`));
+    const source = sourceItemByKey.get(`${REWARD_TABLE[type]}:${id}`);
+    if (!source) return plain(null);
+    const item = itemByIdAndName.get(`${id}|${source.names.zh}`);
+    return { name: source.names, path: item?.path ?? source.path, iconSrc: source.iconSrc ?? item?.iconSrc ?? null, rareLevel: source.rareLevel };
   }
+  const rewardRef = (reward) => (reward?.ID == null ? null : { id: reward.ID, num: reward.Num ?? 1, ...rewardItem(reward) });
+  const rewardsOf = (list) => (Array.isArray(list) ? list.map(rewardRef).filter(Boolean) : []);
 
   const stagesByDrop = new Map();
   for (const stage of stageRows) {
@@ -1805,13 +1747,7 @@ function main() {
         label: devLocalized(pool?.Comment),
         dropRate: pool?.DropRate ?? null,
         rewards: Array.isArray(pool?.RewardPools)
-          ? pool.RewardPools.map((reward) => ({
-              type: reward.Type ?? null,
-              id: reward.ID ?? null,
-              num: reward.Num ?? null,
-              weight: reward.Weight ?? null,
-              candidates: candidateRefs(reward.ID)
-            }))
+          ? pool.RewardPools.map((reward) => ({ ...rewardRef(reward), weight: reward.Weight ?? null }))
           : [],
         raw: pool || null
       };
@@ -1842,6 +1778,20 @@ function main() {
   const dropLabelById = new Map(drops.map((drop) => [drop.id, drop.label]));
   for (const enemy of enemies) for (const drop of enemy.drops) drop.label = dropLabelById.get(drop.id) ?? null;
 
+  // Where a recipe is made: Building.BuildingIconBg is the line art of the workshop.
+  const craftBuilding = new Map((tableData.Building || []).filter((row) => row.StOrnamentStoreID && zhMap.has(row.StOrnamentStoreID)).map((row) => [
+    row.ID,
+    { id: row.ID, name: localized(row.StOrnamentStoreID, zhMap, viMap, enMap), iconSrc: mediaSrc('other', row.BuildingIconBg) }
+  ]));
+  // The four kinds of making, in the game's own words.
+  const RECIPE_GROUP = { cooking: 'Exp.1003', crafting: 'Exp.1004', synthesis: 'SourceText.Compose', dismantle: 'UI.ItemCompose.Decompose' };
+  const recipeGroup = (key) => ({ key, name: gameText(RECIPE_GROUP[key]) });
+  // Event 21: a level of the cooking (3) or crafting (4) skill. Event 2: a level of a workshop.
+  function recipeUnlock({ EventType: event, Cond1: target, Num: level }) {
+    if (event === 21) return { text: gameText(`${target === 3 ? 'CookLevel' : 'CraftLevel'}${level}`) };
+    if (event === 2 && craftBuilding.has(target)) return { building: craftBuilding.get(target).name, level };
+    return null;
+  }
   const recipeEntities = recipeRows.map((recipe) => ({
     kind: 'recipe',
     id: recipe.ID,
@@ -1850,69 +1800,38 @@ function main() {
     name: localized(recipe.StringID, zhMap, viMap, enMap),
     description: localized(recipe.DesStringID, zhMap, viMap, enMap),
     comment: recipe.Comment || null,
-    icon: recipe.Icon || null,
+    // The one medical recipe (LifeSkillType 5) pays crafting EXP like the crafting ones.
+    group: recipeGroup(recipe.LifeSkillType === 3 ? 'cooking' : 'crafting'),
     iconSrc: iconSrc(recipe.Icon),
     rareLevel: recipe.RareLevel ?? null,
-    lifeSkillType: recipe.LifeSkillType ?? null,
-    building: recipe.Building ?? null,
+    building: craftBuilding.get(recipe.Building) ?? null,
     timeCost: recipe.Timecost ?? null,
     coinCost: recipe.CoinCost ?? null,
     exp: recipe.Exp ?? null,
-    rewards: Array.isArray(recipe.RewardList)
-      ? recipe.RewardList.map((reward) => ({
-          type: reward.Type ?? null,
-          id: reward.ID ?? null,
-          num: reward.Num ?? null,
-          candidates: candidateRefs(reward.ID)
-        }))
-      : [],
-    costs: Array.isArray(recipe.DeductList)
-      ? recipe.DeductList.map((cost) => ({
-          type: cost.Type ?? null,
-          id: cost.ID ?? null,
-          num: cost.Num ?? null,
-          candidates: candidateRefs(cost.ID)
-        }))
-      : [],
-    unlock: recipe.UnlockList || [],
+    rewards: rewardsOf(recipe.RewardList),
+    costs: rewardsOf(recipe.DeductList),
+    unlock: (recipe.UnlockList || []).map(recipeUnlock).filter(Boolean),
     provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Recipe', originalId: recipe.ID },
     raw: recipe
   }));
 
+  // Mode 1 makes ItemID from three of the tier below, Mode 2 takes it apart again.
   const composeEntities = composeRows.map((compose) => {
-    const target = candidateRefs(compose.ItemID);
-    const targetItem = target[0] || null;
+    const item = rewardItem({ Type: 2, ID: compose.ItemID });
     return {
       kind: 'compose',
       id: compose.ID,
       path: `/recipes/compose-${compose.ID}`,
       slug: `compose-${compose.ID}`,
-      name: targetItem?.name?.zh ? targetItem.name : devLocalized(compose.Comment) ?? { zh: `ItemCompose #${compose.ID}`, vi: null, en: null, key: null },
-      description: devLocalized(compose.Comment) ?? { zh: null, vi: null, en: null, key: null },
+      group: recipeGroup(compose.Mode === 2 ? 'dismantle' : 'synthesis'),
+      name: item.name,
+      description: sourceItemByKey.get(`Goods:${compose.ItemID}`)?.description ?? null,
       comment: compose.Comment || null,
-      icon: null,
-      iconSrc: target.map((ref) => ref.iconSrc).find(Boolean) ?? null,
-      rareLevel: null,
-      category: compose.Category ?? null,
-      mode: compose.Mode ?? null,
-      itemId: compose.ItemID ?? null,
-      targetCandidates: target,
-      rewards: Array.isArray(compose.RewardList)
-        ? compose.RewardList.map((reward) => ({
-            type: reward.Type ?? null,
-            id: reward.ID ?? null,
-            num: reward.Num ?? null,
-            candidates: candidateRefs(reward.ID)
-          }))
-        : [],
-      deduct: Array.isArray(compose.DeductList)
-        ? compose.DeductList.map((cost) => ({
-            type: cost.Type ?? null,
-            id: cost.ID ?? null,
-            num: cost.Num ?? null,
-            candidates: candidateRefs(cost.ID)
-          }))
-        : [],
+      iconSrc: item.iconSrc,
+      rareLevel: item.rareLevel,
+      rewards: rewardsOf(compose.RewardList),
+      costs: rewardsOf(compose.DeductList),
+      unlock: [],
       provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'ItemCompose', originalId: compose.ID },
       raw: compose
     };
@@ -1921,16 +1840,42 @@ function main() {
   const recipes = [...recipeEntities, ...composeEntities];
 
   console.log('Building stages...');
+  // Resource dungeons have no TextMap name yet: working names from the comments in
+  // ResDungeon, which also name the boss of each one.
+  const RES_DUNGEON = {
+    2001: { name: devName('弹痕·金币本', 'Ricochet · Phó bản Cree', 'Ricochet · Cree Dungeon'), boss: 'Ricochet' },
+    2002: { name: devName('蝎·升级材料本', 'Paracel · Phó bản nguyên liệu nâng cấp', 'Paracel · Upgrade Material Dungeon'), boss: 'Scorpion' },
+    2003: { name: devName('懒惰·突破材料本', 'Lười Biếng · Phó bản nguyên liệu Đột Phá', 'Sloth · Breakthrough Material Dungeon'), boss: null },
+    2004: { name: devName('科维耶洛·天赋材料本', 'Coviello · Phó bản nguyên liệu Thiên Phú', 'Coviello · Talent Material Dungeon'), boss: 'Coviello' },
+    2005: { name: devName('愤怒·装备本', 'Phẫn Nộ · Phó bản trang bị', 'Wrath · Equipment Dungeon'), boss: null }
+  };
+  const resDungeonName = (id) => {
+    const row = (tableData.ResDungeon || []).find((entry) => entry.ID === id);
+    return row?.Name && zhMap.has(row.Name) ? localized(row.Name, zhMap, viMap, enMap) : RES_DUNGEON[id]?.name ?? null;
+  };
   const enemyById = new Map(enemies.map((enemy) => [String(enemy.id), enemy]));
-  const chapterById = new Map(chapterRows.map((chapter) => [chapter.ID, chapter]));
-  // ChapterSheet.Comment is literal Chinese; resolve it to the translated
-  // StageChapterName (same text) or, failing that, the chapter number.
-  const stageChapterRows = tableData.StageChapter || [];
-  function chapterLabel(chapter) {
-    const byName = stageChapterRows.find((row) => zhMap.get(row.StageChapterName) === chapter.Comment);
-    const row = byName || stageChapterRows.find((r) => r.ID === chapter.ID);
-    const key = byName ? row.StageChapterName : row?.StageChapterNumber;
-    return key ? localized(key, zhMap, viMap, enMap) : null;
+  // Story chapters: Stage.Chapter is the ID of a StageChapter row (number, title,
+  // summary). ChaperIcon names the chapter's country, whose select screens on R2
+  // are numbered in chapter order.
+  const COUNTRY_SCENE = { country_nova: 'bg_chapter_nova', country_ship: 'bg_chapter_sisyphus' };
+  const storyChapterById = new Map();
+  for (const rows of Map.groupBy(tableData.StageChapter || [], (row) => row.ChaperIcon).values()) {
+    rows.forEach((row, index) =>
+      storyChapterById.set(row.ID, {
+        id: row.ID,
+        number: localized(row.StageChapterNumber, zhMap, viMap, enMap),
+        name: localized(row.StageChapterName, zhMap, viMap, enMap),
+        description: localized(row.StageChapterDes, zhMap, viMap, enMap),
+        artSrc: mediaSrc('scenes', `${COUNTRY_SCENE[row.ChaperIcon]}_${index + 1}`)
+      })
+    );
+  }
+  // Stage.Chapter also holds the Abyss route (1001, 1002) or the resource
+  // dungeon (2001-2005) of a stage that is not part of the story.
+  function modeLabel(id) {
+    const tower = `AbyssTowerName.${id}`;
+    if (zhMap.has(tower)) return localized(tower, zhMap, viMap, enMap);
+    return resDungeonName(id);
   }
   const stages = stageRows.map((stage) => {
     const previewIds = Array.isArray(stage.MonsterPreview) ? stage.MonsterPreview : [];
@@ -1941,7 +1886,8 @@ function main() {
         resolved: Boolean(enemy),
         id: enemy?.id ?? null,
         path: enemy?.path ?? null,
-        name: enemy?.name ?? null
+        name: enemy?.name ?? null,
+        iconSrc: enemy?.iconSrc ?? null
       };
     });
     const rawDropIds = [...new Set([stage.DropID, stage.RepeatDropID, stage.FirstStar2DropID].filter((id) => id !== undefined && id !== null && id !== 0))];
@@ -1955,7 +1901,6 @@ function main() {
         label: devLocalized(drop?.Comment)
       };
     });
-    const chapter = chapterById.get(stage.Chapter) || null;
     const unresolvedPreviews = monsters.filter((monster) => !monster.resolved).map((monster) => monster.rawId);
     return {
       kind: 'stage',
@@ -1969,7 +1914,9 @@ function main() {
       // Shown only in place of a missing description.
       commentLabel: zhMap.get(stage.StageDescription) ? null : devLocalized(stage.Comment),
       comment: stage.Comment || null,
-      chapter: chapter ? { id: chapter.ID, label: chapter.Comment || null, name: chapterLabel(chapter), cg: chapter.ChapterCG ?? null } : stage.Chapter ? { id: stage.Chapter, label: null, cg: null } : null,
+      chapter: stage.Chapter
+        ? storyChapterById.get(stage.Chapter) ?? { id: stage.Chapter, number: null, name: modeLabel(stage.Chapter), description: null, artSrc: null }
+        : null,
       stageType: stage.StageType ?? null,
       stageHard: stage.StageHard ?? null,
       commentLevel: stage.CommentLevel ?? null,
@@ -2005,11 +1952,7 @@ function main() {
   console.log('Building story archive...');
   const storyEntries = [];
   function heroRefs(ids) {
-    return [...new Set(ids.filter((id) => heroById.has(id)))].map((id) => ({
-      id,
-      path: entityPath('characters', id),
-      name: heroName.get(id)
-    }));
+    return [...new Set(ids)].map((id) => heroBrief(characterById.get(id))).filter(Boolean);
   }
   const zhTextToKey = new Map();
   for (const [key, value] of zhMap) {
@@ -2159,16 +2102,17 @@ function main() {
       bgSrc: overlay?.bg ? (mediaSrc('scenes', overlay.bg) ?? mediaSrc('cg', overlay.bg)) : null
     });
   }
-  for (let i = 0; i < chapterRows.length; i += 1) {
-    const row = chapterRows[i];
-    addStory('chapter', row, i, {
-      table: 'ChapterSheet',
-      title: (row.Comment && chapterLabel(row)?.vi ? chapterLabel(row) : null) || row.Comment || `Chapter #${row.ID}`,
-      subtitle: `Chapter ${row.ID}`,
-      text: null,
-      section: 'Chapters'
+  (tableData.StageChapter || []).forEach((row, index) => {
+    const chapter = storyChapterById.get(row.ID);
+    addStory('chapter', row, index, {
+      table: 'StageChapter',
+      title: chapter.name,
+      subtitle: chapter.number.zh,
+      text: chapter.description,
+      section: 'Chapters',
+      bgSrc: chapter.artSrc
     });
-  }
+  });
   const linesByTopic = new Map();
   for (const row of crewLineRows) {
     if (!linesByTopic.has(row.TopicId)) linesByTopic.set(row.TopicId, []);
@@ -2223,9 +2167,9 @@ function main() {
       subtitle: `Topic ${row.TopicId}`,
       text: storyLocalized(row.Text),
       lines: [
-        { label: 'Reply 1', text: storyLocalized(row.Reply1) },
-        { label: 'Reply 2', text: storyLocalized(row.Reply2) }
-      ],
+        { heroId: row.Hero1, text: storyLocalized(row.Reply1) },
+        { heroId: row.Hero2, text: storyLocalized(row.Reply2) }
+      ].filter((line) => line.text),
       heroes: heroRefs([row.Hero1, row.Hero2]),
       section: 'Crew conversations'
     });
@@ -2297,213 +2241,13 @@ function main() {
   }
 
   console.log('Building search index...');
-  const searchDocs = [];
-  function pushDoc(doc) {
-    const text = [doc.title, doc.subtitle, doc.text, doc.aliases].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
-    searchDocs.push({ ...doc, text: text.slice(0, 4000) });
-  }
-  // Short display excerpt per locale, so results never show the raw index text.
-  function snip(value) {
-    if (!value) return null;
-    const cut = (s) => (typeof s === 'string' && s.trim() ? s.replace(/\s+/g, ' ').trim().slice(0, 220) : null);
-    const out = { zh: cut(value.zh), vi: cut(value.vi), en: cut(value.en) };
-    return out.zh || out.vi || out.en ? out : null;
-  }
-  for (const entry of [...upcoming.characters, ...upcoming.tidemarks]) {
-    pushDoc({
-      key: `${entry.kind}:${entry.id}`,
-      type: entry.kind,
-      snippet: snip(entry.description ?? entry.story ?? entry.info),
-      path: entry.path,
-      title: entry.name.zh || `#${entry.id}`,
-      titleVi: entry.name.vi,
-      titleEn: entry.name.en,
-      subtitle: `${entry.kind === 'character' ? 'Hero' : 'SubCard'} · ${entry.id}`,
-      text: [entry.name.zh, entry.name.vi, entry.name.en, entry.description?.zh, entry.description?.vi, entry.story?.zh].filter(Boolean).join(' · ')
-    });
-  }
-  for (const hero of characters) {
-    pushDoc({
-      key: `character:${hero.id}`,
-      type: 'character',
-      snippet: snip(hero.description),
-      path: hero.path,
-      title: hero.name.zh || `Hero #${hero.id}`,
-      titleVi: hero.name.vi,
-      titleEn: hero.name.en,
-      subtitle: `Hero · ${hero.dataName || hero.id}`,
-      text: [hero.name.zh, hero.name.vi, hero.name.en, hero.description.zh, hero.description.vi, hero.story.zh, hero.dataName].filter(Boolean).join(' · '),
-      aliases: hero.dataName
-    });
-  }
-  for (const tidemark of tidemarks) {
-    pushDoc({
-      key: `tidemark:${tidemark.id}`,
-      type: 'tidemark',
-      snippet: snip(tidemark.description),
-      path: tidemark.path,
-      title: tidemark.name.zh || `Tidemark #${tidemark.id}`,
-      titleVi: tidemark.name.vi,
-      titleEn: tidemark.name.en,
-      subtitle: `SubCard · ${tidemark.dataName || tidemark.id}`,
-      text: [
-        tidemark.name.zh,
-        tidemark.name.vi,
-        tidemark.description.zh,
-        tidemark.description.vi,
-        tidemark.story.zh,
-        tidemark.story.vi,
-        tidemark.hero?.name?.zh,
-        tidemark.hero?.name?.vi,
-        tidemark.dataName
-      ].filter(Boolean).join(' · '),
-      aliases: tidemark.dataName
-    });
-  }
-  for (const skill of skills) {    pushDoc({
-      key: `skill:${skill.id}`,
-      type: 'skill',
-      snippet: snip(skill.description),
-      path: skill.path,
-      title: skill.name.zh || `Skill #${skill.id}`,
-      titleVi: skill.name.vi,
-      titleEn: skill.name.en,
-      subtitle: `${skill.type || 'Skill'} · ${skill.dataName || skill.id}`,
-      text: [skill.name.zh, skill.name.vi, skill.description.zh, skill.description.vi, skill.dataName, skill.type].filter(Boolean).join(' · '),
-      aliases: skill.dataName
-    });
-  }
-  for (const equip of equipment) {
-    pushDoc({
-      key: `equipment:${equip.id}`,
-      type: 'equipment',
-      path: equip.path,
-      title: equip.name.zh || `Equipment #${equip.id}`,
-      titleVi: equip.name.vi,
-      titleEn: equip.name.en,
-      subtitle: `Equipment · ${equip.icon || equip.id}`,
-      text: [equip.name.zh, equip.name.vi, equip.suit?.name.zh, equip.suit?.name.vi, equip.icon].filter(Boolean).join(' · ')
-    });
-  }
-  for (const item of items) {
-    pushDoc({
-      key: `item:${item.key}`,
-      type: 'item',
-      snippet: snip(item.description),
-      path: item.path,
-      title: item.name.zh || `Item #${item.id}`,
-      titleVi: item.name.vi,
-      titleEn: item.name.en,
-      subtitle: `${item.type} · ${item.id}`,
-      text: [item.name.zh, item.name.vi, item.description.zh, item.type].filter(Boolean).join(' · ')
-    });
-  }
-  for (const item of sourceItems) {
-    pushDoc({
-      key: `source-item:${item.key}`,
-      type: 'source-item',
-      path: item.path,
-      title: item.name,
-      titleVi: item.names.vi,
-      titleEn: item.names.en,
-      subtitle: `${item.sourceTable} · ${item.sourceId}`,
-      text: [item.name, item.names.vi, item.description.zh, item.sourceTable, item.comment].filter(Boolean).join(' · ')
-    });
-  }
-  for (const enemy of enemies) {
-    pushDoc({
-      key: `enemy:${enemy.id}`,
-      type: 'enemy',
-      snippet: snip(enemy.description),
-      path: enemy.path,
-      title: enemy.name.zh || `Monster #${enemy.id}`,
-      titleVi: enemy.name.vi,
-      titleEn: enemy.name.en,
-      subtitle: `Monster · ${enemy.dataName || enemy.id}`,
-      text: [enemy.name.zh, enemy.name.vi, enemy.description.zh, enemy.description.vi, enemy.dataName].filter(Boolean).join(' · '),
-      aliases: enemy.dataName
-    });
-  }
-  // Buffs have no page of their own: the Abyss support buffs (AbyssBuff*) are
-  // shown on /abyss; the others are not referenced by any page.
-  for (const buff of buffs.filter((row) => row.path)) {
-    pushDoc({
-      key: `buff:${buff.id}`,
-      type: 'buff',
-      snippet: snip(buff.description),
-      path: buff.path,
-      title: buff.name.zh || `Buff #${buff.id}`,
-      titleVi: buff.name.vi,
-      titleEn: buff.name.en,
-      subtitle: `Buff · ${buff.dataName || buff.id}`,
-      text: [buff.name.zh, buff.name.vi, buff.description.zh, buff.description.vi, buff.effect.zh, buff.dataName].filter(Boolean).join(' · ')
-    });
-  }
-  for (const drop of drops) {
-    pushDoc({
-      key: `drop:${drop.id}`,
-      type: 'drop',
-      path: drop.path,
-      title: drop.label?.zh || `Drop #${drop.id}`,
-      titleVi: drop.label?.vi ?? null,
-      titleEn: drop.label?.en ?? null,
-      subtitle: `${drop.counts.pools} pools · ${drop.counts.rewards} rewards`,
-      text: [drop.comment, drop.label?.vi, drop.label?.en, drop.counts.pools, drop.counts.rewards].filter(Boolean).join(' · ')
-    });
-  }
-  for (const recipe of recipes) {
-    pushDoc({
-      key: `recipe:${recipe.kind}:${recipe.id}`,
-      type: 'recipe',
-      snippet: snip(recipe.description),
-      path: recipe.path,
-      title: recipe.name.zh || `${recipe.kind} #${recipe.id}`,
-      titleVi: recipe.name.vi,
-      titleEn: recipe.name.en,
-      subtitle: `${recipe.kind} · ${recipe.id}`,
-      text: [recipe.name.zh, recipe.name.vi, recipe.description.zh, recipe.comment].filter(Boolean).join(' · ')
-    });
-  }
-  for (const story of storyEntries) {
-    pushDoc({
-      key: `story:${story.kind}:${story.id}`,
-      type: 'story',
-      snippet: snip({ zh: story.text, vi: story.textValue?.vi, en: story.textValue?.en }),
-      path: story.path,
-      title: story.title,
-      titleVi: story.titleValue?.vi,
-      titleEn: story.titleValue?.en,
-      subtitle: `${story.section || story.kind} · ${story.id}`,
-      text: [
-        story.title,
-        story.titleValue?.vi,
-        story.titleValue?.en,
-        story.text,
-        story.textValue?.vi,
-        story.textValue?.en,
-        story.comment,
-        ...story.lines.flatMap((line) => [line.text, line.textValue?.vi, line.textValue?.en])
-      ].filter(Boolean).join(' · ')
-    });
-  }
+  const searchDocs = buildSearchIndex({
+    characters, tidemarks, upcoming, skills, equipment, items, sourceItems, enemies, stages, buffs, drops, recipes, story: storyEntries
+  });
 
   // ---- Game systems: achievements, tasks, recruitment, outfits ----
   console.log('Building game systems...');
   const textOrNull = (key) => (key && zhMap.has(key) ? localized(key, zhMap, viMap, enMap) : null);
-  const characterById = new Map(characters.map((hero) => [hero.id, hero]));
-  function rewardRef(reward) {
-    const id = reward?.ID;
-    if (id === undefined || id === null) return null;
-    if (reward.Type === 3 && characterById.has(id)) {
-      const hero = characterById.get(id);
-      return { num: reward.Num ?? 1, name: hero.name, path: hero.path };
-    }
-    const candidates = sourceItemsById.get(String(id)) || [];
-    const order = reward.Type === 1 ? ['Res'] : ['Goods', 'Equip', 'SubCard', 'Box', 'EquipMaterial', 'SubCardMaterial', 'UnionGoods'];
-    const match = order.map((table) => candidates.find((item) => item.sourceTable === table)).find(Boolean) || candidates[0];
-    return { num: reward.Num ?? 1, name: match ? match.names : null, path: match ? match.path : null, id, iconSrc: match?.iconSrc ?? null };
-  }
-  const rewardsOf = (list) => (Array.isArray(list) ? list.map(rewardRef).filter(Boolean) : []);
   function taskEntry(row, extra = {}) {
     const title = textOrNull(row.TaskTitle);
     if (!title) return null;
@@ -2561,6 +2305,8 @@ function main() {
     .map((type) => ({
       id: type.ID,
       name: textOrNull(type.Name),
+      // The voyage log and the armament file have an emblem of their own on R2.
+      iconSrc: mediaSrc('icons', `achievement_icon_${{ 1: 'voyage', 4: 'armament' }[type.ID] ?? 'trophy'}`),
       entries: (tableData.TaskAchievement || [])
         .filter((row) => row.Type === type.ID && row.Open !== 0)
         .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
@@ -2585,9 +2331,9 @@ function main() {
     return ids
       .map((id) => {
         const hero = characterById.get(id);
-        if (hero) return { id, name: hero.name, path: hero.path, image: hero.assets?.cardSrc ?? null };
+        if (hero) return { id, name: hero.name, path: hero.path, rare: hero.rareLevel ?? null, image: hero.assets?.avatarSrc ?? null };
         const card = tidemarks.find((tidemark) => tidemark.id === id);
-        return card ? { id, name: card.name, path: card.path, image: card.assets?.subCardSrc ?? null } : null;
+        return card ? { id, name: card.name, path: card.path, rare: card.rareLevel ?? null, image: card.assets?.subAvatarSrc ?? null } : null;
       })
       .filter(Boolean);
   }
@@ -2712,7 +2458,7 @@ function main() {
             towerGoal(row.Goal2Type, row.Goal2Num),
             towerGoal(row.Goal3Type, row.Goal3Num)
           ].filter(Boolean),
-          enemies: stage ? (stage.monsters || []).filter((monster) => monster.resolved).map((monster) => ({ id: monster.id, path: monster.path, name: monster.name })) : []
+          enemies: stage ? (stage.monsters || []).filter((monster) => monster.resolved).map((monster) => ({ id: monster.id, path: monster.path, name: monster.name, iconSrc: monster.iconSrc })) : []
         };
       }),
       // ProgressBox (Type 1001 = Abyss) rows for this tower: IDs start with the tower ID (1001xx for tower 1001).
@@ -2764,6 +2510,7 @@ function main() {
   const gatherObject = (row) => ({
     id: row.ID,
     type: row.Type,
+    iconSrc: iconSrc(row.Icon),
     name: textOrNull(row.StringID),
     description: textOrNull(row.StringDesID),
     staminaCost: row.StaminaCost ?? null,
@@ -2824,6 +2571,14 @@ function main() {
     if (row.MonsterId) return textOrNull(`Monstername.${row.MonsterId}`);
     return textOrNull(`UI.SDeck.Name.${row.Kind}`);
   };
+  // Unit portraits: the mode's own heads (SDeckHead_*) first, then the crew
+  // member's avatar or the head of the monster the unit is based on.
+  const SD_HEADS = { Elite: 'Elite', Fluff: 'Fluffybead', Rollball: 'GiantFluffyball', Reagent: 'Reagent', Scarecrow: 'Scarecrow' };
+  const sdUnitIcon = (row) =>
+    (SD_HEADS[row.Kind] && mediaSrc('head', `SDeckHead_${SD_HEADS[row.Kind]}`)) ||
+    avatarSrc(splashBase(heroById.get(row.HeroId)?.DataName)) ||
+    monsterHeadSrc(monsterById.get(row.MonsterId));
+  const sdIconByKind = new Map((tableData.SdUnit || []).map((row) => [row.Kind, sdUnitIcon(row)]));
   const sdUnits = (tableData.SdUnit || [])
     .filter((row) => row.InPool === 1)
     .map((row) => {
@@ -2834,6 +2589,7 @@ function main() {
         side: row.Side === 1 ? 'def' : 'atk',
         order: row.Order ?? row.ID,
         name: sdUnitName(row),
+        iconSrc: sdUnitIcon(row),
         path: row.HeroId
           ? entityPath('characters', row.HeroId)
           : row.MonsterId && sdEnemyIds.has(row.MonsterId)
@@ -2855,6 +2611,8 @@ function main() {
       id: row.ID,
       side: row.Side === 1 ? 'def' : 'atk',
       tier: row.Tier,
+      // Commander's Order art, or the unit the order is named after (Zero, Charm, Crab...).
+      iconSrc: mediaSrc('activity', `cmd_${row.Icon}`) ?? sdIconByKind.get(row.Icon) ?? null,
       name: textOrNull(row.NameKey),
       description: fillParams(textOrNull(row.DescKey), row)
     }))
@@ -2864,6 +2622,7 @@ function main() {
     .map((row) => ({
       id: row.ID,
       type: row.Type,
+      iconSrc: mediaSrc('activity', `evt_${row.Kind}`),
       name: textOrNull(row.NameKey),
       description: fillParams(textOrNull(row.DescKey), row)
     }))
@@ -2882,7 +2641,7 @@ function main() {
         .split(',')
         .map((id) => sdUnitById.get(Number(id)))
         .filter(Boolean)
-        .map((unit) => ({ id: unit.id, name: unit.name, path: unit.path }))
+        .map((unit) => ({ id: unit.id, name: unit.name, path: unit.path, iconSrc: unit.iconSrc }))
     }))
     .filter((preset) => preset.name && preset.units.length);
   const sdeck = {
@@ -2906,11 +2665,14 @@ function main() {
   const td = (key) => textOrNull(`UI.TDGame.${key}`);
   const literal = (zh, vi, en) => ({ key: null, zh, vi, en, translations: {} });
   const tdHero = (heroId, descKey, titleKey = null) => {
-    const hero = characterById.get(heroId);
-    return hero ? { heroId, name: hero.name, path: hero.path, title: titleKey ? td(titleKey) : null, description: td(descKey) } : null;
+    const hero = heroBrief(characterById.get(heroId));
+    return hero ? { heroId, ...hero, title: titleKey ? td(titleKey) : null, description: td(descKey) } : null;
   };
   const tdPhases = (prefix, count = 4) =>
     Array.from({ length: count }, (_, i) => ({ name: td(`${prefix}Phase${i + 1}`), text: td(`${prefix}P${i + 1}`) })).filter((phase) => phase.text);
+  // The mode's monsters are the regular ones under other names; each quip tells which
+  // ("拿钱办事的雇佣兵", "骇影喵", "防爆盾", "两罐燃气", "幽灵骑士", "横着走": the crab).
+  const tdHead = (name) => mediaSrc('head', `Monster_Square_Head_${name}`);
   const crewHexHero = { AndoniJackpot: 3006, LaimontTea: 4005, MikoFreeze: 5011, OprayQuake: 4002, OprayStun: 4002, RicoRage: 5007, ScorpionFever: 5005, SeverinStorm: 5004, ZeroFive: 5001, ZeroJudgement: 5001 };
   const hexIds = [...new Set([...zhMap.keys()].filter((key) => /^UI\.TDGame\.Hex\.[A-Za-z]+$/.test(key)).map((key) => key.slice('UI.TDGame.Hex.'.length)))].sort();
   const expedition = {
@@ -2920,7 +2682,8 @@ function main() {
     rules: td('ActRules'),
     levelRules: td('LevelRules'),
     stars: [3, 2].map((stars) => ({ stars, condition: td(`StarCond${stars}`) })),
-    stages: Array.from({ length: 7 }, (_, i) => ({ no: i + 1, name: td(`Level${i + 1}`), intro: td(`Intro${i + 1}`) })),
+    artSrc: mediaSrc('ui', 'td_keyart'),
+    stages: Array.from({ length: 7 }, (_, i) => ({ no: i + 1, name: td(`Level${i + 1}`), intro: td(`Intro${i + 1}`), mapSrc: mediaSrc('ui', `td_kr_bg_l${i + 1}`) })),
     challenges: [
       { no: 1, name: td('Level8V2'), intro: td('Intro8'), mechanic: td('ChallengeMech1V2'), difficulty: td('ChallengeDiff1'), boss: { name: td('MonFinalBoss'), phases: tdPhases('Boss') }, hints: [td('HexGuide05'), td('HexGuide06')].filter(Boolean) },
       { no: 2, name: td('Level9'), intro: td('Intro9'), mechanic: td('ChallengeMech2'), difficulty: td('ChallengeDiff2'), boss: { name: td('MonFrostBoss'), phases: tdPhases('Frost') }, hints: [] },
@@ -2939,18 +2702,18 @@ function main() {
     ].filter(Boolean),
     crewUnlock: td('ScorpionLocked'),
     enemies: [
-      { id: 'normal', name: td('MonNormal'), quip: td('QuipNormal') },
-      { id: 'fast', name: td('MonFast'), quip: td('QuipFast') },
-      { id: 'big', name: td('MonBig'), quip: td('QuipBig') },
+      { id: 'normal', iconSrc: tdHead('Mercenary'), name: td('MonNormal'), quip: td('QuipNormal') },
+      { id: 'fast', iconSrc: tdHead('WraithKit'), name: td('MonFast'), quip: td('QuipFast') },
+      { id: 'big', iconSrc: tdHead('Armorman'), name: td('MonBig'), quip: td('QuipBig') },
       { id: 'frost', name: td('MonFrost'), quip: td('QuipFrost') },
-      { id: 'heavy', name: td('MonHeavy'), quip: td('QuipHeavy') },
+      { id: 'heavy', iconSrc: tdHead('Flamethrower'), name: td('MonHeavy'), quip: td('QuipHeavy') },
       { id: 'stealth', name: td('MonStealth'), quip: td('QuipStealth') },
       // These four have no name string in the TextMap; the names come from the hint texts.
-      { id: 'knight', name: literal('幽灵骑士', 'Kỵ Sĩ U Linh', 'Ghost Knight'), quip: td('QuipKnight'), tip: td('TipKnight') },
-      { id: 'medic', name: literal('医疗兵', 'Lính Quân Y', 'Field Medic'), quip: td('QuipMedic'), tip: td('TipMedic2') },
-      { id: 'redRabbit', name: literal('红兔子玩偶', 'Búp Bê Thỏ Đỏ', 'Red Rabbit Doll'), quip: td('QuipRedRabbit'), tip: td('TipRabbit') },
-      { id: 'blueRabbit', name: literal('蓝兔子', 'Thỏ Xanh', 'Blue Rabbit'), quip: td('QuipBlueRabbit') },
-      { id: 'boss', name: td('MonBoss'), quip: td('QuipBoss') },
+      { id: 'knight', iconSrc: tdHead('DK'), name: literal('幽灵骑士', 'Kỵ Sĩ U Linh', 'Ghost Knight'), quip: td('QuipKnight'), tip: td('TipKnight') },
+      { id: 'medic', iconSrc: tdHead('Scientist'), name: literal('医疗兵', 'Lính Quân Y', 'Field Medic'), quip: td('QuipMedic'), tip: td('TipMedic2') },
+      { id: 'redRabbit', iconSrc: tdHead('Redrabbit'), name: literal('红兔子玩偶', 'Búp Bê Thỏ Đỏ', 'Red Rabbit Doll'), quip: td('QuipRedRabbit'), tip: td('TipRabbit') },
+      { id: 'blueRabbit', iconSrc: tdHead('Bluerabbit'), name: literal('蓝兔子', 'Thỏ Xanh', 'Blue Rabbit'), quip: td('QuipBlueRabbit') },
+      { id: 'boss', iconSrc: tdHead('MimirockHermit'), name: td('MonBoss'), quip: td('QuipBoss') },
       { id: 'lava', name: td('MonLavaBoss'), phases: [1, 2, 3].map((i) => td(`LavaP${i}`)).filter(Boolean) }
     ].filter((enemy) => enemy.name),
     breakthroughs: {
@@ -2963,7 +2726,7 @@ function main() {
           name: td(`Hex.${id}`),
           // Desc2 is the "Potential Breakthrough" (V2) wording; a few have only Desc.
           description: td(`Hex.${id}.Desc2`) ?? td(`Hex.${id}.Desc`),
-          hero: crewHexHero[id] && characterById.has(crewHexHero[id]) ? { id: crewHexHero[id], name: characterById.get(crewHexHero[id]).name, path: characterById.get(crewHexHero[id]).path } : null
+          hero: heroBrief(characterById.get(crewHexHero[id]))
         }))
         .filter((item) => item.name && item.description)
     }
@@ -2976,6 +2739,14 @@ function main() {
   const heroByEngName = new Map(heroRows.filter((row) => row.NameEng).map((row) => [String(row.NameEng).toLowerCase(), row.ID]));
   heroByEngName.set('andoni', 3006);
   const lkGoods = lkKeys('Goods').map((id) => ({ id, name: lk(`Goods.${id}`), description: lk(`Goods.${id}.Desc`), mainGame: /×\d+$/.test(zhMap.get(`UI.LemonKitchen.Goods.${id}`) || '') })).filter((good) => good.name);
+  // The kitchen names its monster guests by model or pinyin; these are the bestiary
+  // rows of the same monster (pumpkin, gang thug and candle monster have none).
+  const KITCHEN_ENEMY = Object.fromEntries(
+    Object.entries({
+      Octopus: 1002, Cutterfish: 1003, Scientist: 1004, WraithKit: 1006, Mercenary: 1008, heidao: 1009, xiaoguaituzi: 1011,
+      Flamethrower: 2002, Armorman: 2006, heibanglaoda: 2007, annanjue: 2008, heiqishi: 2009, jingyingtuzi: 2010, Guiyi: 2014
+    }).map(([id, enemy]) => [id, String(enemy)])
+  );
   const lemonKitchen = {
     name: lk('Title'),
     slogan: lk('Slogan'),
@@ -3005,10 +2776,15 @@ function main() {
       .map((id) => {
         const heroId = heroByEngName.get(id.toLowerCase());
         const hero = heroId ? characterById.get(heroId) : null;
-        return { id, heroId: hero?.id ?? null, name: hero?.name ?? literal(id, id, id), path: hero?.path ?? null, line: lk(`Npc.${id}.Great`) };
+        return { id, heroId: hero?.id ?? null, name: hero?.name ?? literal(id, id, id), path: hero?.path ?? null, iconSrc: hero?.assets?.avatarSrc ?? null, line: lk(`Npc.${id}.Great`) };
       })
       .filter((guest) => guest.line),
-    enemyGuests: lkKeys('Enemy').map((id) => ({ id, name: lk(`Enemy.${id}`), line: lk(`Enemy.${id}.Great`) })).filter((guest) => guest.name),
+    enemyGuests: lkKeys('Enemy')
+      .map((id) => {
+        const enemy = enemyById.get(KITCHEN_ENEMY[id]);
+        return { id, name: lk(`Enemy.${id}`), line: lk(`Enemy.${id}.Great`), path: enemy?.path ?? null, iconSrc: enemy?.iconSrc ?? null };
+      })
+      .filter((guest) => guest.name),
     enemyGreet: lk('EnemyGreet'),
     story: {
       intro: [1, 2, 3, 4, 5, 6, 7].map((i) => lk(`Story.Intro${i}`)).filter(Boolean),
@@ -3041,20 +2817,14 @@ function main() {
 
   // ---- Daily resource dungeons (ResDungeon): names/descriptions are still placeholders ----
   const resStageById = new Map(stages.map((stage) => [stage.id, stage]));
-  const resWorkingName = {
-    2001: literal('弹痕·金币本', 'Ricochet · Phó bản Cree', 'Ricochet · Cree Dungeon'),
-    2002: literal('蝎·升级材料本', 'Paracel · Phó bản nguyên liệu nâng cấp', 'Paracel · Upgrade Material Dungeon'),
-    2003: literal('懒惰·突破材料本', 'Lười Biếng · Phó bản nguyên liệu Đột Phá', 'Sloth · Breakthrough Material Dungeon'),
-    2004: literal('科维耶洛·天赋材料本', 'Coviello · Phó bản nguyên liệu Thiên Phú', 'Coviello · Talent Material Dungeon'),
-    2005: literal('愤怒·装备本', 'Phẫn Nộ · Phó bản trang bị', 'Wrath · Equipment Dungeon')
-  };
   const resDungeons = (tableData.ResDungeon || [])
     .slice()
     .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
     .map((row) => ({
       id: row.ID,
       name: textOrNull(row.Name),
-      workingName: resWorkingName[row.ID] ?? null,
+      workingName: RES_DUNGEON[row.ID]?.name ?? null,
+      bossSrc: avatarSrc(RES_DUNGEON[row.ID]?.boss),
       description: textOrNull(row.Des),
       settleType: row.SettleType ?? null,
       locked: (row.UnlockList || []).some((rule) => rule.EventType === 1 && Number(rule.Num) >= 999),
@@ -3106,7 +2876,6 @@ function main() {
         return { id: `stage-${row.ID}`, name: stage?.name ?? null, sub: stage?.chapter?.name ?? null, path: stage?.path ?? null, amounts: stageDropAmounts(row) };
       })
       .filter((item) => hasAmount(item.amounts));
-  const chapterNameById = new Map((tableData.StageChapter || []).map((row) => [row.ID, textOrNull(row.StageChapterName)]));
   const progressRows = (predicate) => (tableData.ProgressBox || []).filter(predicate).sort((a, b) => a.Type - b.Type || (a.Activity ?? 0) - (b.Activity ?? 0));
   const resDungeonByStage = new Map(resDungeons.flatMap((dungeon) => dungeon.stages.map((stage) => [stage.id, dungeon])));
   const totalCategories = [
@@ -3119,7 +2888,7 @@ function main() {
     },
     {
       id: 'chapterProgress',
-      items: progressRows((row) => row.Type >= 301 && row.Type < 400).map((row) => ({ id: `pb-${row.ID}`, name: chapterNameById.get(row.Type - 300) ?? null, threshold: row.Activity ?? null, unit: 'star', amounts: amountsOf(row.RewardList) }))
+      items: progressRows((row) => row.Type >= 301 && row.Type < 400).map((row) => ({ id: `pb-${row.ID}`, name: storyChapterById.get(row.Type - 300)?.name ?? null, threshold: row.Activity ?? null, unit: 'star', amounts: amountsOf(row.RewardList) }))
     },
     {
       id: 'abyss',
@@ -3371,20 +3140,16 @@ function main() {
     lines: cabinLines,
     heroes: characters
       .filter((hero) => hero.name && (statedHeroes.has(hero.id) || cabinLines.some((line) => line.hero === hero.id) || hero.unitId))
-      .map((hero) => ({ id: hero.id, name: hero.name, path: hero.path, own: statedHeroes.has(hero.id) }))
+      .map((hero) => ({ ...heroBrief(hero), own: statedHeroes.has(hero.id) }))
   };
 
   // ---- Phone (通讯): chat items, gifts and preferences, birthdays, letters, Tidemark openers ----
   // Gifts are Goods with ItemType 11; RestoreNum is the bond they give (liked
   // gifts and birthdays ×2, per UI.PhoneChat). Hero.GiftPreference lists the
-  // liked gifts; Hero.Birthday is "month.day". Chat items are ItemType 10.
+  // liked gifts. Chat items are ItemType 10.
   const goodsRows = tableData.Goods || [];
   const giftRows = goodsRows.filter((row) => row.ItemType === 11).sort((a, b) => (a.RareLevel ?? 0) - (b.RareLevel ?? 0) || a.ID - b.ID);
   const heroRowsForPhone = (tableData.Hero || []).filter((row) => characterById.has(row.ID));
-  const parseBirthday = (value) => {
-    const [month, day] = String(value ?? '').split('.').map(Number);
-    return month >= 1 && month <= 12 && day >= 1 && day <= 31 ? { month, day } : null;
-  };
   const phone = {
     items: goodsRows
       .filter((row) => row.ItemType === 10)
@@ -3398,7 +3163,7 @@ function main() {
     })),
     heroes: heroRowsForPhone.map((row) => {
       const hero = characterById.get(row.ID);
-      return { id: row.ID, name: hero.name, path: hero.path, birthday: parseBirthday(row.Birthday) || archivedBirthday(row.ID), liked: row.GiftPreference || [] };
+      return { ...heroBrief(hero), birthday: hero.birthday, liked: row.GiftPreference || [] };
     }),
     reactionEvents: (tableData.PlayEvent || []).filter((row) => row.Enabled).map((row) => ({ id: row.ID, param: row.Param ?? null })),
     reactionGeneric: (tableData.PlayEventLine || [])
@@ -3409,12 +3174,12 @@ function main() {
       .map((card) => {
         const open = textOrNull(`UI.PhoneChat.SubCardOpen.${card.id}`);
         if (!open) return null;
-        const hero = characterById.get(card.heroId);
         return {
           id: card.id,
           name: card.name,
           path: card.path,
-          hero: hero ? { id: hero.id, name: hero.name, path: hero.path } : null,
+          iconSrc: card.assets?.subAvatarSrc ?? null,
+          hero: heroBrief(characterById.get(card.heroId)),
           open,
           topics: [1, 2, 3].map((n) => textOrNull(`UI.PhoneChat.SubCardTopic.${card.id}.${n}`)).filter(Boolean)
         };
@@ -3430,47 +3195,6 @@ function main() {
   // string yet) are left out; affinity avatars are named after their hero.
   const heroByBase = new Map(characters.filter((hero) => hero.dataName).map((hero) => [splashBase(hero.dataName), hero]));
   const skinRowById = new Map((tableData.Skin || []).map((row) => [row.ID, row]));
-  const heroBrief = (hero) => (hero ? { id: hero.id, name: hero.name, path: hero.path, card: hero.assets?.cardSrc ?? null } : null);
-  // Avatar thumbnails: a face crop of the character card (/cards), of the
-  // character's tidemark card for outfit avatars (each outfit is the
-  // tidemark's look: Skin Comment 「…副卡1」), and of the Affinity CG for memory
-  // avatars. The face box of every such image is measured (card-focus.json →
-  // avatarFaces) so the page can zoom them all to the same head size.
-  const avatarFaces = (() => {
-    try {
-      return readJson(path.join(ROOT, 'data', 'assets', 'card-focus.json')).avatarFaces ?? {};
-    } catch {
-      return {};
-    }
-  })();
-  const CARD_AR = 800 / 600;
-  function avatarCrop(kind, hero) {
-    const assets = hero?.assets;
-    if (!assets) return null;
-    const face = (group) => avatarFaces[group]?.[assets.base] ?? null;
-    // scripts/assets/avatar-crops.py bakes every face box into a small square that
-    // already frames the face (60% wide, 60% down); use it whenever it is there.
-    const baked = (group) => {
-      if (!face(group)) return null;
-      const file = `cards/avatar/${group}-${assets.base}.webp`;
-      return fs.existsSync(path.join(ROOT, 'static', file)) ? { src: `/${file}`, cx: 0.5, cy: 0.6, s: 0.6, ar: 1 } : null;
-    };
-    if (kind !== 'outfit' && kind !== 'affinity' && baked('card')) return baked('card');
-    if (kind === 'outfit' && baked('tidemarkCard')) return baked('tidemarkCard');
-    if (kind === 'affinity' && baked('favorCg')) return baked('favorCg');
-    if (kind === 'outfit') {
-      const focus = face('tidemarkCard');
-      if (!focus) return null;
-      return assets.subCardSrc ? { src: assets.subCardSrc, ...focus, ar: CARD_AR } : null;
-    }
-    if (kind === 'affinity') {
-      const focus = face('favorCg');
-      const cg = assets.favorCg;
-      return cg?.src && focus ? { src: cg.src, ...focus, ar: cg.h / cg.w } : null;
-    }
-    const focus = face('card');
-    return assets.cardSrc && focus ? { src: assets.cardSrc, ...focus, ar: CARD_AR } : null;
-  }
   const avatarKinds = { 0: 'default', 11: 'character', 1016: 'outfit', 4: 'affinity', 5: 'item' };
   const avatars = (tableData.HeadIcon || [])
     .map((row) => {
@@ -3491,7 +3215,7 @@ function main() {
       if (!name && kind !== 'affinity' && !(kind === 'default' && hero)) return null;
       if (kind === 'outfit' && !skin) return null;
       if (kind === 'item') return null;
-      return { id: row.ID, kind, name, hero: heroBrief(hero), skin, level: kind === 'affinity' ? row.Num ?? null : null, crop: avatarCrop(kind, hero) };
+      return { id: row.ID, kind, name, hero: heroBrief(hero), skin, level: kind === 'affinity' ? row.Num ?? null : null, iconSrc: mediaSrc('roles', row.Icon) };
     })
     .filter(Boolean);
   const customization = {
@@ -3693,7 +3417,7 @@ function main() {
       story: storyEntries.length,
       stages: stages.length,
       searchDocs: searchDocs.length,
-      splashFiles: splashFiles.size
+      splashFiles: splashCount
     },
     localization: {
       zhRawKeys: zhRawKeyCount,
@@ -3742,7 +3466,7 @@ function main() {
       `${xliff.stats.contextKeys} XLIFF context keys not present in TextMap were quarantined.`,
       `${xliff.stats.conflicts} conflicting TextMap keys were excluded from VI import.`,
       `${zhMap.size - new Set([...zhMap.keys()].map((key) => key.trim())).size} TextMap keys collide after whitespace trimming.`,
-      `${splashFiles.size} splash assets are public R2 URLs from data/assets/splash-registry.json (built by scripts/assets/r2-index.mjs); missing slots fall back to a placeholder.`,
+      `${splashCount} splash assets are public R2 URLs from data/assets/splash-registry.json (built by scripts/assets/r2-index.mjs); missing slots fall back to a placeholder.`,
       `${emptyTables.length} source tables are empty: ${emptyTables.join(', ')}.`
     ],
     modules: [

@@ -16,7 +16,7 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
   // Send only what the page renders. Skills come from skillGroups; the level
   // table shows four columns; story chapters after the first are fetched from
   // ./story when the reader opens one (see story/+server.ts).
-  const { skillUnlocks: _unlocks, skills, story, raw, levels, storyChapters, ...rest } = full;
+  const { skillUnlocks: _unlocks, skills, story, raw, provenance, counts, dataName, unitId, levels, storyChapters, ...rest } = full;
   const hasText = (chapter: any) => Boolean(chapter.text?.zh || chapter.text?.vi || chapter.text?.en);
   const chapters = (storyChapters ?? []).filter(hasText).map((chapter: any, index: number) => ({
     level: chapter.level,
@@ -28,8 +28,7 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
     skillCount: skills?.length ?? 0,
     story: chapters.length ? null : story,
     storyChapters: chapters,
-    levels: (levels ?? []).map((row: any) => Object.fromEntries(LEVEL_FIELDS.map((field) => [field, row[field] ?? null]))),
-    raw: raw?.Birthday !== undefined ? { Birthday: raw.Birthday } : null
+    levels: (levels ?? []).map((row: any) => Object.fromEntries(LEVEL_FIELDS.map((field) => [field, row[field] ?? null])))
   };
   return { character };
 });

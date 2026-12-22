@@ -1,16 +1,28 @@
 import type { PageServerLoad } from './$types';
 import { getItems, getSourceItems } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
+import { matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 function itemHaystack(item: any): string {
-  return [item.id, item.type, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.en].filter(Boolean).join(' ').toLowerCase();
+  return searchText([item.id, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.vi, item.description?.en]);
 }
 function sourceHaystack(item: any): string {
-  return [item.sourceId, item.sourceTable, item.name, item.names?.zh, item.names?.vi, item.names?.en, item.description?.zh, item.description?.en, item.comment]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase();
+  return searchText([item.sourceId, item.names?.zh, item.names?.vi, item.names?.en, item.description?.zh, item.description?.vi, item.description?.en]);
+}
+
+/** The page shows a tile per item: name, type, icon and rarity. */
+function tiles(page: ReturnType<typeof paginate<any>>) {
+  return {
+    ...page,
+    items: page.items.map((item) => ({
+      path: item.path,
+      name: item.names ?? item.name,
+      type: item.type ?? (item.itemType ? String(item.itemType) : null),
+      iconSrc: item.iconSrc ?? null,
+      rareLevel: item.rareLevel || null
+    }))
+  };
 }
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
@@ -24,7 +36,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
 
   if (tab === 'source') {
     let filtered = sourceItems.filter((item) => {
-      if (q && !sourceHaystack(item).includes(q.toLowerCase())) return false;
+      if (q && !matchesQuery(sourceHaystack(item), q)) return false;
       if (table && item.sourceTable !== table) return false;
       return true;
     });
@@ -35,7 +47,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     });
     return {
       tab,
-      ...paginate(filtered, url.searchParams.get('page'), 40),
+      ...tiles(paginate(filtered, url.searchParams.get('page'), 40)),
       baseUrl: `${url.pathname}${url.search}`,
       filters: { q, type, table, sort },
       facets: {
@@ -48,7 +60,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   }
 
   let filtered = items.filter((item) => {
-    if (q && !itemHaystack(item).includes(q.toLowerCase())) return false;
+    if (q && !matchesQuery(itemHaystack(item), q)) return false;
     if (type && item.type !== type) return false;
     return true;
   });
@@ -60,7 +72,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
 
   return {
     tab,
-    ...paginate(filtered, url.searchParams.get('page'), 40),
+    ...tiles(paginate(filtered, url.searchParams.get('page'), 40)),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, type, table, sort },
     facets: {

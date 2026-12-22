@@ -14,10 +14,25 @@ import { t, type Locale, type TranslationKey } from './i18n';
  * - Item types: category tokens produced by the data build from source
  *   ItemDB table names; labels are UI-authored category words.
  *
- * Enemy element/career ids, stage type/hard/consume ids, numeric source-item
- * types and recipe life-skill types have NO verified id→name source in the
- * repo. They resolve to explicit generic fallbacks — never guessed names.
+ * - Enemy tiers (Monster.Rating): every resource-dungeon boss is 3 and the
+ *   designers' comments call a tier 2 row 精英 (elite). Classes (Career) carry
+ *   their name in the data build, from the same table as the heroes' roles.
+ *
+ * Enemy element ids, stage type/hard/consume ids, numeric source-item types
+ * and recipe life-skill types have NO verified id→name source in the repo.
+ * They resolve to explicit generic fallbacks — never guessed names.
  */
+export const ENEMY_TIERS: Record<number, TranslationKey> = {
+  1: 'enemies.tier.normal',
+  2: 'enemies.tier.elite',
+  3: 'enemies.tier.boss'
+};
+
+export function enemyTierLabel(locale: Locale, rating: number | null | undefined): string {
+  const key = rating ? ENEMY_TIERS[rating] : undefined;
+  return key ? t(locale, key) : '';
+}
+
 export const EQUIPMENT_POSITIONS: Record<number, TranslationKey> = {
   8: 'equipPos.headwear',
   9: 'equipPos.neck',
@@ -62,40 +77,3 @@ export function itemTypeLabel(locale: Locale, type: string | null | undefined): 
   const key = type ? ITEM_TYPES[type] : undefined;
   return key ? t(locale, key) : t(locale, 'itemType.unknown');
 }
-
-/**
- * Presentation resolver for search-index subtitles (e.g.
- * "SkillTypeAttack · Rydon_Attack_1"). Known enum-token segments are
- * localized; all other segments pass through unchanged. Index/API data is
- * never modified — this runs only where subtitles are displayed.
- */
-export function localizeSearchSubtitle(locale: Locale, subtitle: string | null | undefined): string {
-  if (!subtitle) return '';
-  return subtitle
-    .split(' · ')
-    .map((segment) => {
-      if (SKILL_TYPES[segment]) return skillTypeLabel(locale, segment);
-      if (ITEM_TYPES[segment]) return itemTypeLabel(locale, segment);
-      return segment;
-    })
-    .join(' · ');
-}
-
-/**
- * Replace known enum tokens anywhere in displayed prose (search excerpts
- * embed the raw subtitle at the start of the index text). Unknown tokens
- * pass through untouched; index/API data is never modified.
- */
-export function localizeEnumTokens(locale: Locale, text: string | null | undefined): string {
-  if (!text) return '';
-  let result = text;
-  for (const token of Object.keys(SKILL_TYPES)) {
-    result = result.split(token).join(skillTypeLabel(locale, token));
-  }
-  for (const token of Object.keys(ITEM_TYPES)) {
-    result = result.split(token).join(itemTypeLabel(locale, token));
-  }
-  return result;
-}
-
-/** Element ids (1–5) have no verified id→name mapping in the repo yet. */

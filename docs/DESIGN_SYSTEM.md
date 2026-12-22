@@ -75,7 +75,6 @@ No new font was downloaded or bundled.
 - Explicit Chinese and Japanese fallback stacks.
 - Language-aware body font selection via `:lang()`.
 - Heading balance and paragraph wrapping.
-- `.zr-card`, `.zr-card-media`, `.zr-card-title`.
 - `.zr-nav-active` with white navigation text, red state and subtle shadow.
 - `.zr-hero` with asymmetric industrial corners.
 - `.surface-light` for readable editorial content.
@@ -84,8 +83,8 @@ No new font was downloaded or bundled.
 
 ### Components implemented or refined
 
-- `EntityCard`: asymmetric geometry, card shadow, image hover scale `1.04`,
-  red title hover, stable media container.
+- `RosterCard` (3:4 art of a character or Tidemark) and `LinkTile` (icon or portrait,
+  name, one line of facts, rarity strip) for every other list.
 - `PageHeader`: display typography and restrained entrance animation.
 - `Breadcrumbs`: new accessible, wrapping breadcrumb primitive.
 - `Sidebar`: official-style active navigation treatment and `aria-current`.
@@ -174,7 +173,7 @@ session, so no new values were taken from them live.
   (display at weight 900), which includes the Vietnamese subset; browsers only
   download the `unicode-range` subsets a page needs.
 - Layout patterns adopted from the Nanoka analysis: a dense 3:4 roster grid
-  (`EntityCard variant="roster"`, `EntityGrid columns="roster"`) for character
+  (`RosterCard` in `EntityGrid columns="roster"`) for character
   and Tidemark lists, and a two-column detail hero (`EntityDetailLayout split`)
   with art on the left and identity, summary and key stats on the right.
 

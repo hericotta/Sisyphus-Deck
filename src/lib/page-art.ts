@@ -1,0 +1,50 @@
+import { R2_PUBLIC_BASE } from './assets';
+
+/**
+ * Banner scene of each section, shown behind the page title by PageHeader.
+ * Values are object keys of game art on R2; tests/assets.test.mjs checks that
+ * every one of them exists. The longest matching route prefix wins.
+ */
+export const PAGE_ART: Record<string, string> = {
+  '/characters': 'scenes/bg_dl01_1.webp',
+  '/tidemarks': 'scenes/bg_subcard.webp',
+  '/skills': 'scenes/bg_fk.webp',
+  '/equipment': 'scenes/bg_zb.webp',
+  '/planner': 'scenes/AVG_SCENE_005.webp',
+  '/compare': 'scenes/AVG_SCENE_005.webp',
+  '/gacha': 'scenes/bg_jrlt.webp',
+  '/resource-totals': 'scenes/bg_sd.webp',
+  '/shops': 'scenes/bg_sd.webp',
+  '/top-up': 'scenes/bg_sd.webp',
+  '/stages': 'scenes/bg_ct01.webp',
+  '/resource-dungeons': 'scenes/bg_gkzd02.webp',
+  '/abyss': 'scenes/abyss_tower.webp',
+  '/abyss/perilous-rift': 'scenes/abyss_dock.webp',
+  '/enemies': 'scenes/LoadingBg_SisyphusDock.webp',
+  '/expedition': 'ui/panel_banner05.webp',
+  '/deck-battle': 'scenes/deckbg.webp',
+  '/laimont-kitchen': 'scenes/bg_zdjz.webp',
+  '/piece-blocks': 'scenes/board_room.webp',
+  '/story': 'scenes/AVG_SCENE_010.webp',
+  '/life': 'scenes/bg_bb.webp',
+  '/cabin-live': 'scenes/board_room.webp',
+  '/phone': 'scenes/Chatroom.webp',
+  '/items': 'scenes/bg_bb.webp',
+  '/drops': 'scenes/bg_chapter_town.webp',
+  '/recipes': 'scenes/bg_bdjm.webp',
+  '/player-level': 'scenes/bg_pq.webp',
+  '/tasks': 'scenes/bg_pq.webp',
+  '/achievements': 'scenes/bg_zhhd.webp',
+  '/customization': 'scenes/CityStreet.webp',
+  '/audio': 'scenes/Chatroom.webp',
+  '/gallery': 'scenes/bg_dl01_2.webp',
+  '/guide': 'scenes/LoadingBg_SisyphusDock.webp'
+};
+
+export function pageArt(pathname: string): string | null {
+  let best = '';
+  for (const prefix of Object.keys(PAGE_ART)) {
+    if (prefix.length > best.length && (pathname === prefix || pathname.startsWith(`${prefix}/`))) best = prefix;
+  }
+  return best ? `${R2_PUBLIC_BASE}/${PAGE_ART[best]}` : null;
+}

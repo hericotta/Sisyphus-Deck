@@ -51,7 +51,7 @@
             class="mat-tile"
             style={rarityStyle(mat.rare)}
           >
-            <span class="flex items-start gap-1.5">{#if mat.icon}<img src={mat.icon} alt="" loading="lazy" decoding="async" class="-ml-0.5 h-8 w-8 shrink-0 object-contain" />{/if}<span class="line-clamp-2 text-xs leading-4 text-foam-200">{mat.name}</span></span>
+            <span class="flex items-start gap-1.5">{#if mat.icon}<img src={mat.icon} alt="" width="32" height="32" loading="lazy" decoding="async" class="-ml-0.5 h-8 w-8 shrink-0 object-contain" />{/if}<span class="line-clamp-2 text-xs leading-4 text-foam-200">{mat.name}</span></span>
             <span class="mt-auto font-display text-base tabular-nums text-foam-50">×{formatNumber(mat.num, locale)}</span>
           </svelte:element>
         </li>

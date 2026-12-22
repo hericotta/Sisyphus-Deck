@@ -1,12 +1,12 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, displayName } from '#lib/format';
+  import { display } from '#lib/format';
   import { itemTypeLabel } from '#lib/enum-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import EntityCard from '#lib/components/EntityCard.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
 
   let { data }: { data: any } = $props();
@@ -85,30 +85,9 @@
 
 {#if data.items.length}
   <h2 class="sr-only">{t(locale, 'items.title')}</h2>
-  <EntityGrid density="compact">
+  <EntityGrid>
     {#each data.items as item (item.path)}
-      {#if sourceTab}
-        <EntityCard
-          href={item.path}
-          title={display(item.names, locale).text ?? item.name}
-          subtitle={knownType(item.itemType ? String(item.itemType) : null)}
-          iconSrc={item.iconSrc ?? null}
-          category="item"
-          variant="compact"
-          rarity={item.rareLevel || null}
-        />
-      {:else}
-        {@const name = displayName(item, locale)}
-        {@const description = display(item.description, locale)}
-        <EntityCard
-          href={item.path}
-          title={name.text ?? t(locale, 'items.title')}
-          subtitle={knownType(item.type)}
-          iconSrc={item.iconSrc ?? null}
-          category="item"
-          variant="compact"
-        />
-      {/if}
+      <LinkTile href={item.path} title={display(item.name, locale).text ?? t(locale, 'items.title')} subtitle={knownType(item.type)} src={item.iconSrc} rarity={item.rareLevel} icon="package" />
     {/each}
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />

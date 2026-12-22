@@ -118,15 +118,15 @@ specific old DOM contracts. Neither validates the newest interactive UX end-to-e
 
 ## 5. Known product / data debt (from audit)
 
-1. **Drops unresolved** — all 168 drop pools are `found:false` with 0 rewards.
+1. **Drops** — resolved: 145 of 168 packs list their rewards; the game tables hold none
+   for the other 23.
 2. **Stages** — 9 unresolved `Stage.MonsterPreview` references.
 3. **Story VI** — 0 records with zh text and no VI; 55 records (88 fields) carry
    TextMap keys absent from the shipped source (game-side gap, neutral labels
    rendered). Fixed classification on branch `fix/review-214-264-20261219`.
-4. **Assets unused** — live R2 `cg/` (19) and `scenes/` (40) not indexed in the repo
-   snapshot/registries and not consumed by code; `cabinLive` drops scene IDs;
-   `media-registry.json` `cg`/`scenes` sections empty; 22 `Opray_*.wav` unmapped.
-5. **Stale R2 snapshot** — 906 committed objects vs 965 live (59 live-only).
+4. **Assets unused** — `spine/`, `live2d/`, `textures3d/`, `fx/`; the game icons with no
+   file in the bucket are listed in `docs/ASSET_R2_PIPELINE.md`.
+5. **R2 snapshot** — refreshed 2026-12-21 (2,850 objects).
 6. **Localization** — 127 keys missing VI (zh fallback; proper nouns excluded by
    policy); Crowdin auto-sync removed by owner decision (2026-12-19); `sync-status.json`
    deleted; Crowdin PR #64 unmerged.
