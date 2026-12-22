@@ -126,9 +126,9 @@
   <section aria-labelledby="mp-pick">
     <h2 id="mp-pick" class="section-title mb-1">{t(locale, 'mplan.pick')}</h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.pickDesc')}</p>
-    <div class="mb-3 flex gap-2" role="tablist">
-      {#each [['hero', 'nav.characters'], ['tidemark', 'nav.tidemarks']] as [id, label] (id)}
-        <button type="button" role="tab" aria-selected={tab === id} class="chip-option" onclick={() => (tab = id as Kind)}>{t(locale, label as any)}</button>
+    <div class="chip-row mb-3" role="radiogroup" aria-labelledby="mp-pick">
+      {#each [['hero', 'nav.characters'], ['tidemark', 'nav.tidemarks']] as const as [id, label] (id)}
+        <label class="chip-option"><input type="radio" name="kind" value={id} bind:group={tab} /><span>{t(locale, label)}</span></label>
       {/each}
     </div>
     <ul class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">

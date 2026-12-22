@@ -205,7 +205,7 @@
     <div class="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label={t(locale, 'deck.sides')}>
       {#each SIDES as side (side)}
         <button type="button" role="tab" aria-selected={cmdSide === side} class="chip {cmdSide === side ? 'chip-ember' : ''}" onclick={() => (cmdSide = side)}>
-          {txt(deck.sides?.[side]?.commandTitle) ?? txt(deck.sides?.[side]?.name)}<span class="ml-1 tabular-nums opacity-70">{(deck.commanders ?? []).filter((c: any) => c.side === side && cmdMatches(c)).length}</span>
+          {txt(deck.sides?.[side]?.commandTitle) ?? txt(deck.sides?.[side]?.name)}<span class="ml-1 font-normal tabular-nums">{(deck.commanders ?? []).filter((c: any) => c.side === side && cmdMatches(c)).length}</span>
         </button>
       {/each}
     </div>

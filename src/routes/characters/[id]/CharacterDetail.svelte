@@ -228,7 +228,7 @@
       <div class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
         <p class="whitespace-pre-line {descLong && !descOpen ? 'line-clamp-3' : ''}">{description.text}</p>
         {#if descLong}
-          <button type="button" class="mt-1 text-xs font-medium text-crimson-400 hover:text-crimson-300" aria-expanded={descOpen} onclick={() => (descOpen = !descOpen)}>
+          <button type="button" class="mt-1 text-xs font-medium text-crimson-300 hover:text-crimson-300" aria-expanded={descOpen} onclick={() => (descOpen = !descOpen)}>
             {descOpen ? t(locale, 'detail.showLess') : t(locale, 'detail.showMore')}
           </button>
         {/if}
@@ -425,7 +425,7 @@
         <span class="cg-zoom" aria-hidden="true"><Icon name="maximize" size={14} /></span>
       </button>
       <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-hull-600/50 px-4 py-2.5 text-xs text-foam-400">
-        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-400" />{tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })}</span>
+        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-300" />{tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })}</span>
         <a href={favorCg.src} target="_blank" rel="noopener" class="text-foam-300 underline-offset-2 hover:text-crimson-300 hover:underline">{t(locale, 'characters.favorCgOriginal')}</a>
       </figcaption>
     </figure>
@@ -451,7 +451,7 @@
       {#each visibleVoices as voice (voice.id)}
         <li class="panel-flat min-w-0 p-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="min-w-0 text-2xs font-semibold uppercase tracking-wide text-crimson-400">{voice.label}</p>
+            <p class="min-w-0 text-2xs font-semibold uppercase tracking-wide text-crimson-300">{voice.label}</p>
             {#if voice.audio}
               <button
                 type="button"

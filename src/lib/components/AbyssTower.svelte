@@ -19,7 +19,7 @@
 <div class="flex flex-wrap gap-1.5" role="tablist" aria-label={display(tower.name, locale).text}>
   {#each tabs as item (item.id)}
     <button type="button" role="tab" aria-selected={tab === item.id} class="chip {tab === item.id ? 'chip-ember' : ''}" onclick={() => (tab = item.id)}>
-      {item.label}<span class="ml-1 tabular-nums opacity-70">{item.count}</span>
+      {item.label}<span class="ml-1 font-normal tabular-nums">{item.count}</span>
     </button>
   {/each}
 </div>

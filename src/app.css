@@ -29,7 +29,7 @@
   --color-foam-200: #e6ddd4;
   --color-foam-300: #cbc3bb;
   --color-foam-400: #a9a6a2;
-  --color-foam-500: #8d8a86;
+  --color-foam-500: #93908c;
 
   /* Tides — jade navigation / verified */
   --color-tide-500: #3f8f7b;
@@ -286,10 +286,10 @@
 
   /* Per-domain accent, set on the shell wrapper by +layout.svelte. */
   [data-domain='bridge'] {
-    --domain-accent: var(--color-crimson-400);
+    --domain-accent: var(--color-crimson-300);
   }
   [data-domain='crew'] {
-    --domain-accent: var(--color-crimson-400);
+    --domain-accent: var(--color-crimson-300);
   }
   [data-domain='voyage'] {
     --domain-accent: var(--color-crimson-300);
@@ -534,6 +534,10 @@
   /* Official prev/next: grey rounded squares with a white chevron. */
   .page-step {
     @apply inline-flex h-8 items-center gap-1 rounded-md bg-foam-500/55 px-2 text-xs font-semibold text-white transition-colors duration-[var(--duration-fast)] hover:bg-crimson-500;
+  }
+
+  html[data-theme='light'] .page-step:not(:hover) {
+    @apply bg-foam-500/90;
   }
 
   /* Official footer band: dark, with the site's small print in muted light text. */
@@ -1430,21 +1434,22 @@ html[data-theme='light'] {
   --color-foam-100: #222224;
   --color-foam-200: #313133;
   --color-foam-300: #4a4a4e;
-  /* the two muted steps keep 4.5:1 on every light surface (WCAG AA) */
-  --color-foam-400: #58585d;
-  --color-foam-500: #6a6a6f;
+  /* Text steps keep 4.5:1 on every light surface, tinted chips included (WCAG AA);
+     tests/contrast.test.mjs checks it. Fills keep the official red (500). */
+  --color-foam-400: #535358;
+  --color-foam-500: #606065;
 
-  --color-crimson-300: #c41d3b;
+  --color-crimson-300: #ac1733;
   --color-crimson-400: #d6284b;
   --color-crimson-500: #c41d3b;
   --color-crimson-700: #8f142b;
 
-  --color-brass-300: #7d5f26;
-  --color-brass-400: #8f6e30;
+  --color-brass-300: #745721;
+  --color-brass-400: #7d6028;
   --color-brass-500: #a9884c;
 
-  --color-tide-300: #23705c;
-  --color-tide-400: #2c7c67;
+  --color-tide-300: #1f6552;
+  --color-tide-400: #26705d;
   --color-tide-500: #3f8f7b;
 
   --color-sonar-500: #262b60;
@@ -1489,6 +1494,23 @@ html[data-theme='light'] ::selection {
 @media (min-width: 640px) and (max-width: 1023px) {
   .detail-hero-art img {
     height: 26rem;
+  }
+}
+/* Tidemark art is wide or square: the text follows right below it. */
+@media (max-width: 1023px) {
+  .detail-hero-overlay[data-archetype='collectible'] {
+    min-height: 0;
+  }
+  [data-archetype='collectible'] .detail-hero-art {
+    position: relative;
+  }
+  [data-archetype='collectible'] [data-splash-mode='still'] img {
+    height: auto;
+    max-height: 26rem;
+  }
+  [data-archetype='collectible'] .detail-hero-copy {
+    margin-top: -1.5rem;
+    padding-top: 0;
   }
 }
 
