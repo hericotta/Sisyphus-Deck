@@ -5,9 +5,10 @@
  *   node scripts/archive/build-character-story-overlay.mjs [--check]
  *
  * Only heroes with no official HobbyLevel archive chapter are included: their
- * six archive chapters exist on the fan site but not in the game tables. The
- * text is kept as Chinese source (no translation is invented); provenance is
- * recorded in the overlay file.
+ * archive chapters exist on the fan site but not in the game tables. Its first
+ * tab repeats the second chapter, or all of them at once, so it is left out: the
+ * chapters of the tables start at 2 as well. The text is kept as Chinese source
+ * (no translation is invented); provenance is recorded in the overlay file.
  *
  * Inputs:
  * - data/archive/cache/612346.xyz/zeroera/characters/<slug>/index.html
@@ -57,7 +58,7 @@ for (const slug of fs.readdirSync(CACHE).sort()) {
   seen.add(heroId);
   const titles = [...html.matchAll(/<button class="archive-tab[^"]*"[^>]*>[\s\S]*?档案([一二三四五六])<\/button>/g)].map((match) => `档案${match[1]}`);
   const panels = [...html.matchAll(/<article class="dossier archive-panel"[^>]*data-archive-panel="(\d+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  chapters[heroId] = panels.map((panel, index) => {
+  const [first, ...rest] = panels.map((panel, index) => {
     const text = panel[2].match(/<pre lang="zh-CN"[^>]*>([\s\S]*?)<\/pre>/);
     return {
       level: index + 1,
@@ -65,12 +66,13 @@ for (const slug of fs.readdirSync(CACHE).sort()) {
       text: text ? decode(text[1]) : ''
     };
   }).filter((chapter) => chapter.text);
+  chapters[heroId] = first && rest.some((chapter) => first.text.includes(chapter.text)) ? rest : [first, ...rest].filter(Boolean);
 }
 
 const overlay = {
   schemaVersion: 1,
   source: 'https://612346.xyz/zeroera/characters/',
-  note: 'Archive chapters for heroes whose HobbyLevel rows are missing from the official tables. Chinese source only - no translation is invented.',
+  note: 'Archive chapters for heroes whose HobbyLevel rows are missing from the official tables. Chinese source only - no translation is invented. The first tab of the archive repeats the other chapters and is left out.',
   fetchedAt: new Date().toISOString().slice(0, 10),
   heroCount: Object.keys(chapters).length,
   chapterCount: Object.values(chapters).reduce((sum, list) => sum + list.length, 0),

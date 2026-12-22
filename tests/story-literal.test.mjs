@@ -70,3 +70,27 @@ test('every archive character chapter translation keeps placeholders, numbers an
   }
   assert.deepEqual(problems, []);
 });
+
+test('no archive chapter of a hero repeats another one', () => {
+  const repeated = [];
+  for (const [heroId, chapters] of Object.entries(characterChapters)) {
+    for (const chapter of chapters) {
+      const other = chapters.find((candidate) => candidate !== chapter && candidate.text.includes(chapter.text));
+      if (other) repeated.push(`${heroId}: chapter ${other.level} contains chapter ${chapter.level}`);
+    }
+  }
+  assert.deepEqual(repeated, []);
+  assert.deepEqual([...chapterSource.keys()].sort(), Object.keys(characterTranslations).sort(), 'every chapter has its translation');
+});
+
+test('archive chapters keep the paragraphs of the Chinese source', () => {
+  const problems = [];
+  // An empty line in the source stays an empty line in the translation.
+  const shape = (text) => text.split('\n').map((line) => (line.trim() ? 'x' : '-')).join('');
+  for (const [key, translation] of Object.entries(characterTranslations)) {
+    for (const lang of ['vi', 'en']) {
+      if (shape(translation[lang]) !== shape(chapterSource.get(key))) problems.push(`${lang} ${key}`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
