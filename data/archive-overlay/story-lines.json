@@ -28162,8 +28162,2059 @@
       ]
     }
   ],
+  "extraChapters": [
+    {
+      "id": 500601,
+      "fileName": "AXEHobbyLevel0",
+      "url": "/zeroera/story/AXEHobbyLevel0",
+      "heroId": 5006,
+      "level": 1,
+      "bg": "AVG_SCENE_013",
+      "bgm": "",
+      "lineCount": 36,
+      "lines": [
+        {
+          "label": null,
+          "text": "几天前，我发现海滨电影节邀请了AXE作为特邀嘉宾。想着他平时都不太参与这种线下的活动，我不禁有些好奇，偷偷买好了附见面会的入场券。",
+          "type": "DI",
+          "bg": "AVG_SCENE_013"
+        },
+        {
+          "label": "AXE",
+          "text": "领航者？！你怎么来了。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（还想到时在台下给他一个惊喜……）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "我知道了，你是来看「惊奇博士」首映的吧。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "是没找到影厅的路吗？我带你过去吧。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "哈哈，AXE真可靠啊。不愧是大家喜欢的英雄TOP1。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "嗯，毕竟不能辜负「电蓝英雄」的名字。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "跟他比起来，我做的还远远不够。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "在我心目中，你已经是当之无愧的NO.1了。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "领航者又说这种让人难为情的话……",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "就像你堂堂正正地打败怪物时一样，堂堂正正地接受就好。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "而且我本来就不是来看「惊奇博士」的。是为了你才来的。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "为了我？",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "有这么吃惊吗？我也是你的大粉丝啊。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "不许说「我不值得」这种话。为了抢到今天的票，我可是使出了浑身解数。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "毕竟跟「惊奇博士」的首映撞上了，我还以为你是……",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "电影的话之后也能看，但你的见面会可是只有今天啊。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "我在外面就看到了你的应援立牌和祝花，大家都为了今天很用心呢。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "嗯，我会好好回应大家的期待的。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "你只要做自己就好。大家想看的，就是荧幕下的你最原本的样子吧。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "不只是「AXE」，而是你本身。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "哈哈。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "我这么认真给你打气，你居然还笑话我！",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "不是取笑领航者的意思！只是突然想到……初代电蓝英雄以前也说过类似的话呢，我喜欢的人果然很相似！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "喜欢的人？",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "啊！请、请装作什么都没听见吧！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯……那我就当做是AXE喜欢我好啦。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "我……我……",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "作为工作伙伴而言的喜欢，难道不是吗？是我一厢情愿会错意了？",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "那倒没有！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "真是的……领航者在某些时候，真的很坏心眼……",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "抱歉啦，不过我也只会对关系亲密的人才会这样。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "（脸红）……",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "总、总之，领航者下次再想来这种场合，提前跟我说一声就好。票我会准备好的。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "谢谢你的好意啦。不过，我本来是打算给你一个惊喜，才偷偷来的。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "待会儿你在台上会有怎样的表现呢……我会好好期待的。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "id": 500602,
+      "fileName": "AXEHobbyLevel1",
+      "url": "/zeroera/story/AXEHobbyLevel1",
+      "heroId": 5006,
+      "level": 2,
+      "bg": "AVG_SCENE_013",
+      "bgm": "",
+      "lineCount": 43,
+      "lines": [
+        {
+          "label": "{Player}",
+          "text": "没想到跟着大家把嗓子都喊哑了……",
+          "type": "DI",
+          "bg": "AVG_SCENE_013"
+        },
+        {
+          "label": null,
+          "text": "大概是大家都是第一次在这种场合看到AXE，每个人都表现得异常激动，让我也不知不觉被带进去了这种狂热的氛围中。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "喊得太卖力了……明明只要普通地说出来，我也能听见。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（道理我都懂……）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "嗓子就先歇歇吧。领航者要是有什么想说的，可以在这上面写。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": null,
+          "text": "他一边说着一边向我伸出掌心。但当我用指尖在上面一笔一划地认真写下想说的话时，他却突然不自然地扭动起身子。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "这样子有点痒……领航者再用力一些可以吗。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "嗯，这个力度我能接受。你继续。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "好多笔画啊……真、捧？",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "不对？你再写一遍看看？",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "真、棒。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "领航者的感想还真是言简意赅。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": null,
+          "text": "如果能好好说出来的话，当然不止这点感想！我连忙掏出平板来，哐哐开始打字输入。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "（刚才你说起第一次拍摄的经历……我就忍不住去想，现在这个成熟可靠的AXE，原来也有过这种生疏的时期呢。感觉之后要是遇到难关时，只要想想你是怎么一路走来的，就能挺过去了。）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "好长！？",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "领航者你慢点打，我要看不过来了！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "而且，我之所以能走到今天，都不是我一个人的功劳。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "也希望领航者不止是在遇到难关时才想起我……在开心的时候、任何时候，都可以想起我来。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "啊，不过这种想法太冒犯了吧。抱歉。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "请忘记我刚才说的话。也许是受到了你们热情的影响，我才产生了这么狂妄的念头……",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "才不是——咳咳！",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "领航者还是先别说话了。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "剧组的大家之前介绍过一些对嗓子好的食物，我回头整理好发你。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "总之，你现在有什么想说的都慢慢写就好，我都会慢慢看的。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（很多话说的时候都不觉得，但写下来就会不好意思啊。）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "不过，看着领航者跟我说这些，开心之余果然有点不好意思……",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（太好了，不是只有我一个人……）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "但我会努力看到最后的！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "毕竟你说的这些话，也能给我带来能量。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "就像你说我能成为你克服难关的鼓励，领航者说的话，对我来说也有同样的意义。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（突然更加觉得AXE在做的事，真是一个了不起的职业……每天都承载着大家这么多的期待，其实很大压力吧。）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "嗯，一开始的我也曾经因为「什么才算大家的英雄」而迷茫过。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "但随着工作的深入，我就逐渐理解了当中的意义。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "只要在这个过程中，付出的感情和努力是真的，大家也一定能体会到。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "真正打动大家的不只是英雄强大的一面，而是他们在即便面对困难时，也坚韧不拔、时刻心怀希望的内心。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（确实如此。）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "对了，领航者还没有到别处去逛吧？电影节的票应该还包含了海边的娱乐项目。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（娱乐项目就算了，不过我想跟你去随便逛逛。）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "可以啊。我知道一个人相对少的地方。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（那岂不是英雄的秘密基地？）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "也、也不用这么期待，只是一片正常的海域。就是过去需要绕点路，去的人才不算多的。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "（发现不为人知的美丽本身，就很值得期待了。）",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "那到时你要是觉得没意思，可别怪我……",
+          "type": "DI",
+          "art": "AXE"
+        }
+      ]
+    },
+    {
+      "id": 500603,
+      "fileName": "AXEHobbyLevel2",
+      "url": "/zeroera/story/AXEHobbyLevel2",
+      "heroId": 5006,
+      "level": 3,
+      "bg": "AVG_SCENE_013",
+      "bgm": "",
+      "lineCount": 49,
+      "lines": [
+        {
+          "label": null,
+          "text": "多亏了AXE临时给我准备了特效润喉糖，我才终于重获新声……而当我作为答谢给他买了冰淇淋时，他眼睛都亮了！",
+          "type": "DI",
+          "bg": "AVG_SCENE_013"
+        },
+        {
+          "label": "{Player}",
+          "text": "刚才在见面会上你说过很喜欢这个味道，就猜你不是在说客套话。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "毕竟喜欢是藏不住的呢。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "我、我的表情管理这么差？！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "该说是自然流露吧。大家一定都是看着你吃就馋了，才大排长龙的。",
+          "type": "DI"
+        },
+        {
+          "label": "小孩",
+          "text": "天啊！是AXE哥哥！请问可以跟你合影吗！",
+          "type": "DI",
+          "art": "NPCSailor"
+        },
+        {
+          "label": null,
+          "text": "激动的小孩从远处跑向我们。他的衣服上挂满了AXE的周边，手上还抱着一个AXE造型的娃娃，可见是忠实粉丝。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "当然可以，大家的Hero可是有求必应的！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "（抱歉，要你稍微等一下了。）",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": null,
+          "text": "他偷偷转头对我说了一句唇语，眨眼间又切换成了最强英雄的模式。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "我来帮你们拍吧，看镜头咯——",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "可以了。还要换下一个动作吗？",
+          "type": "DI"
+        },
+        {
+          "label": "小孩",
+          "text": "可以吗？！",
+          "type": "DI",
+          "art": "NPCSailor"
+        },
+        {
+          "label": "AXE",
+          "text": "嗯，那这次就对着相机施展最强的必杀技吧！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "咒语还记得吗？我们一起念？123——",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "AXE",
+          "text": "万事皆休！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "小孩",
+          "text": "万事皆休！",
+          "type": "DI",
+          "art": "NPCSailor"
+        },
+        {
+          "label": null,
+          "text": "将手机还给一蹦一跳离开的小孩之后，我们才发现周围突然就排起了队伍……等AXE用完美的笑容送走最后一位粉丝时，已经是20分钟后。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "呼——原本还以为这里已经够偏僻了，还是大意了。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "这不是说明你的人气很高嘛，是好事哦。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "可是……连着领航者都一起帮忙了。",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "你要是真的过意不去，下次再有什么演出就第一时间通知我。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "都说了直接给你票——",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "那不行，自己抢来的票才更有价值啊。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "你！还是先吃冰淇淋吧！",
+          "type": "DI",
+          "art": "AXE"
+        },
+        {
+          "label": "{Player}",
+          "text": "对哦，工作之后的冰淇淋更美味呢。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "但当我准备从保温袋里拿出冰淇淋时，才发现袋口一直敞开着……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "糟糕，好像有点融化了……要不先拿回去冰一下？",
+          "type": "DI",
+          "bg": "avg_cg_008"
+        },
+        {
+          "label": "AXE",
+          "text": "给我吧，化开了反而口感更好。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "哎，都滴到衣服上了！幸亏这会儿没有粉丝在……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "我来帮你擦擦吧，你继续吃。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "谢谢领航者——等等！你这是在擦哪里？！",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "下面我自己来就好！你也快点吃吧！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "其实这是给你一个人准备的份。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "你是不是忘了他们的广告词？「分享更好滋味」哦。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "哈哈，那我就不客气了。真的，这样变软了入口即化好好吃！",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "……领航者自己不也吃到身上了。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "咦？哪里？你也帮帮我吧。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "原来领航者也有这样手忙脚乱的一面。我还以为，你无论什么时候都是完美的，一直都在做自己想做的事。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "那现在岂不是让你失望了？",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "不，反而让我更加觉得，你是活生生的。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "本来就没有人只有一面啊。AXE你也一样。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "让大家为之疯狂的英雄、会温柔跟孩子们拍照的「AXE」、还有——嘿嘿，吃雪糕会吃到身上的小笨蛋。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "那领航者也是笨蛋！特别大的那种！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "嘿嘿，还有骂人也很可爱的，全都是你。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "好了！再说就真的都要化掉了！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "那就下次再买来一起吃好啦。",
+          "type": "DI"
+        },
+        {
+          "label": "AXE",
+          "text": "真的吗？约好了哦。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯，毕竟都说了——「分享更好滋味」嘛~",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "id": 501101,
+      "fileName": "MikololoHobbyLevel0",
+      "url": "/zeroera/story/MikololoHobbyLevel0",
+      "heroId": 5011,
+      "level": 1,
+      "bg": "AVG_SCENE_002",
+      "bgm": "",
+      "lineCount": 35,
+      "lines": [
+        {
+          "label": "米可洛洛",
+          "text": "领航者，这边——",
+          "type": "DI",
+          "bg": "AVG_SCENE_002",
+          "art": "Mikololo"
+        },
+        {
+          "label": null,
+          "text": "我穿过午餐时间熙熙攘攘的人群，终于找到了坐在最深处角落里的米可洛洛。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "真是隐秘的位置呢，之前从来没有发现。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "啊，抱歉……居然让领航者跟我在这种不体面的位置吃饭……果然还是靠近窗边更好吧……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "不会啊，这边很安静。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "对对，这里好像有种能放松下来的魔力。啊！并不是说跟领航者一起压力很大……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "我也没这么想，不用这么紧张。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "就算您这么说……我好好努力试试看吧！",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "啊，差点就把正经事忘了！这个，还给您——",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": null,
+          "text": "一个塞得满满当当的纸袋被他郑重地推到了我的跟前——",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "这是……我丢的扣针？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "嗯，是的。因为生怕弄坏了，所以一不小心就用力过猛、包成这样了……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "里面，还有些我自己做的东西……因为看领航者总是很忙很辛苦，就想让您稍微放松一下……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "（也太多了？！这是能『一不小心』做出来的份量吗？！）",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "啊、是我太得意忘形了……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "收到我这种人亲手做的东西，果然会觉得恶心吧……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "领航者拿回去之后丢掉也可以的！啊，不对，不该麻烦您拿回去的……还是由我来……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "这是你的一番心意啊，我会好好珍惜的。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "领航者又在安慰我……但这些都只是我擅自……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "那就当是我擅自地想要收下你擅自做的东西吧。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "嗯，呜……完全说不过领航者……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "总之礼物和扣针都谢谢你了。今天的午饭就由我来请客吧。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "诶，这、这怎么可以！只是我应该做的……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "拾金不昧也不是人人都能做到的。虽然这个扣针不是什么贵重的东西，但对于我来说，确实有着不可取代的意义。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "啊啊啊……对领航者这么重要的东西，我居然就这么擅自碰了……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "但要不是你帮忙捡到，我可能现在还在到处找。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "（小声）可是，如果不是因为我……就不会弄丢了……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "我早该想到……领航者每天都戴着的，一定是对您来说很重要的东西。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "好啦，总之现在失而复得了。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "抱着自责的心情吃饭，原本美味的食物都会变难吃哦，岂不是浪费了？",
+          "type": "DI"
+        },
+        {
+          "label": "服务员",
+          "text": "您好，这是您这边点的「大份芝芝脆脆海陆空三鲜至尊汉堡双人餐」。餐品已上齐，请慢用。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "这？！这么多？！您是什么时候点的？",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "之前看到就想试试看了，但这个份量一个人可完全吃不完。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "所以，又需要麻烦你帮帮忙了。要加油吃啊，别客气。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "嗯，嗯……那，我会好好努力的！",
+          "type": "DI",
+          "art": "Mikololo"
+        }
+      ]
+    },
+    {
+      "id": 501102,
+      "fileName": "MikololoHobbyLevel1",
+      "url": "/zeroera/story/MikololoHobbyLevel1",
+      "heroId": 5011,
+      "level": 2,
+      "bg": "AVG_SCENE_038",
+      "bgm": "",
+      "lineCount": 103,
+      "lines": [
+        {
+          "label": "米可洛洛",
+          "text": "晚上好啊，领航者！不对……这样是不是太轻浮了……",
+          "type": "DI",
+          "bg": "AVG_SCENE_038",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "好久没见，领航者！……更不对了啊啊啊，我们明明中午才一起吃过饭……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "不过，居然一天能见到领航者两次……这么幸福的事居然是真的吗，根据「运气守恒定律」，接下来我不会要倒大霉了吧……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": null,
+          "text": "见米可洛洛迟迟没来、消息也不回，我有点担心就出来看了。没想到先前这个画面已经持续了整整5分钟——",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "（要是被他知道我在旁边看了这么久，一定更不好意思了。还是假装不知道吧。）",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "原来你在这里，是迷路了吗？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "啊！是、是领航者。我没有——不，我就是迷路了……让您担心了不好意思……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "没事，大家的房间确实都长差不多，找不到也正常。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "嗯……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": null,
+          "text": "他点点头跟上了我，身后居然还拉了一个几乎能装得下他的行李箱。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "那些是……？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "也、也是给领航者准备的，都是之前陆陆续续收集的一些安神小道具。想着正好有机会，就一起拿过来了。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "（我在他看来精神这么差吗……）",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "果然又给您添麻烦了吧！这么多东西——",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "放得下、都放得下。总之先进来吧。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "担心他又要道歉，我率先一步打断了他的施法，连忙拉着他进了房间。",
+          "type": "DI",
+          "bg": "AVG_SCENE_019"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "哇……真的是领航者的房间。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "哈哈，还有假的不成？你先随便坐坐，我给你泡个茶。要喝什么？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "怎、怎么可以让您给我泡茶呢！交给我就可以了。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": null,
+          "text": "不等我反应过来，他就已经摊开了那个巨大的行李箱，从里面拿出了全套的茶具和茶叶。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "这个是我自己种的薰衣草加上其他几种鲜花调配成的安神茶，在睡前喝特别有效。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "自己种的？！你平时工作排得这么满，还有时间？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "嘿嘿，时间挤挤还是有的。而且每天照顾它们的过程也很治愈。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "那我可得好好品尝了。唔，这个香气是——",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "啊，我绝对没有在里面混入任何可疑的东西！请您相信我！",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯？我只是想说这个香气很醇厚，确实让人闻着就有睡意了。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "来来，你也一起喝一杯放松一下吧。不用这么拘谨。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "这、这我可做不到！一想到自己在领航者的房间里，我就……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "可是看你一副像在上班的样子，我也很难放松下来。这样不就本末倒置了？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "呜……您这么说的话，倒也确实……那我就……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "哈哈，只是一起喝茶而已，怎么是坚决赴死的表情。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "因、因为……这还只是今晚的第一步。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "接下来，我可能要做些冒犯到您的事——",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯？是要做什么？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "请！请您把衣服脱下吧！",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "？！",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "从刚刚开始我就一直想说了……领航者您，晚上都是穿着这套衣服睡觉的吗？",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯，是啊。有什么问题吗？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "恕我直言，领航者您现在的睡衣，根本就不能让您拥有最完美的睡眠，难怪您总是一副休息不够的样子！",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "虽然但是，我其实没觉得自己休息不够……是你太操心了。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "现在忽视的话，等反应过来就晚了。领航者知道每年因为过劳死的人有多少吗？",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "（哇，是打开了什么开关吗……突然变得好强势。）",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "总之，请您马上去换下这身衣服。我已经给您准备好配得上您优质睡眠的新睡衣了。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "好、好吧。不过，你是想让我直接在这里换？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "啊、当、当然不是！我怎么能看见领航者神圣的身体呢！在、在您说「可以」之前，我就先到外面去回避！",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "（终于变回平时的米可洛洛了。）",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "我到浴室去换吧。你站在外面被人看见了，还以为是怎么了。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "（小声）也对，不能被人看见……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "那，睡衣给您。我再先准备一下其他。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "（虽说很感谢他的良苦用心。不过，这究竟是带了多少东西来啊……）",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "久等了领航者……可以出来了。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": null,
+          "text": "穿着睡衣在浴室等待的时间，我都差点就要睡着了，也不确定是不是米可洛洛做的花茶真的这么有效。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "哈啊……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "您已经困了吗？那就正好。请先到床上躺好吧，让我给您做最后的准备。",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "咦？我还以为你也一起。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "怎、怎么可以！我我我怎么可能跟您睡在一张床上！何况我身上还穿着今天的脏衣服！",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "可是你的箱子里不是还有一套睡衣吗？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "那、那是给领航者您换洗用的！真是的……就算是领航者，也、也请不要再这样逗我了……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "哎呀，被发现了？确实是在逗你。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "怎么我进去浴室一会儿，你好像变得更紧张了？这样我可睡不着。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "抱、抱歉！我这就努力放松下来！",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "{Player}",
+          "text": "「努力放松下来」，哈哈，真有意思的说法。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "我拿起他放在枕边的兔子玩偶放在脸前，拍了拍他的手。玩偶上淡淡的薰衣草香扫过鼻尖，估计也是他自己亲手缝制的。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "好了，接下来就请米可洛洛向我们施加「做个好梦」魔法的最后一步吧。",
+          "type": "DI",
+          "bg": "avg_cg_mikololo_01"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "……那我开始了。领航者喜欢听哪个类型的故事？我这边带过来了——",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "那些都是别人的故事，我想听你自己的。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "我、我的？像我这样普通的人的故事，就算说出来了，也只会让您昏昏欲睡……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "诶，这么一说……好像确实是我自己的故事更加合适。不愧是领航者，真是独具慧眼！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "（虽然我原本并不是这个意思……）",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "那让我好好想想，有什么值得跟领航者您说的事……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "（小声）要说早上出门前不小心踢到了床脚，结果把杯子里的水打湿在床上的事吗……不过，睡觉之前还是说点温馨的事更合适吧。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "温馨的、可爱的……日常小事……快想想快想想……加油啊米可洛洛……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "那个，不是最近发生的事也可以，要不来说说你小时候的事？",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "米可洛洛的童年，是怎样的？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "童年……这么一说，我也有点好奇领航者的童年了。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "天啊！我怎么能这么冒昧地说出这种话！请、请领航者不要介意！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "可以哦。等你说完你的童年故事，我也来跟你说说我的怎样？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "这样还有时间睡觉吗……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "看来你的故事要说很久？",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "只、只是很普通的故事而已……要是领航者觉得无聊了，随时打断我都可以。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "说起来，故事的主角就是您手上的这只兔子呢。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "有段时间，我肚子实在饿得受不了了，就偷偷跑到后山的树林里，去看看有没有什么能采回去吃的。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "就在那里，我遇见了它。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "说着，他摸了摸我手上的兔子。那动作就像是它真的活着一样，很轻、很温柔。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "它被猎人布下的陷阱夹住了，白色的毛都被染了个通红，浑身湿漉漉的。我以为它已经死了，就揣到怀里准备带回家去……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "但走到半路的时候，它突然蹦了一下，用毛茸茸的脑袋不停地蹭我胸口。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "在那个瞬间，我就不想将它带回家了。虽然放掉它也许也只是死路一条，但至少还有活着的希望……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "于是，我给它包扎了伤口，将它放到了一个垫着干草的小树洞里，又在洞口分给了它一些摘来的树莓。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "你真善良……后来它一定好好活下来了吧。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "后来……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "等我隔天又到山林里去采野果、再路过那个小小的树洞时，里面已经只剩下几根沾着血肉的骨头……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "……但这也不怪你，只是适者生存。你已经努力帮过它了。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "嗯，但如果那时的我更强大，能不让自己饿肚子、能让它也有个更好的庇护地的话……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "弱小不是它的问题、也不是我的问题。但自从那天起，我就希望，能找到弱小的我也能不那么弱小地活着的方式……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "你现在已经……做到了呢……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "（啊，他带来的道具是不是太见效了……眼皮……好沉……）",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "领航者快睡吧，眼睛都睁不开了。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "果然我的故事很无聊很催眠吧……不过，能帮到您就好。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "（我可没有这么想。但，醒来再跟他解释吧……感觉今晚能睡得很好……）",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "谢谢你……晚安……",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "嗯，晚安哦，领航者。祝您有个好梦。",
+          "type": "DI"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "之后有机会的话，也让我听听您的故事吧。一定，会很有意思呢。",
+          "type": "DI"
+        },
+        {
+          "label": null,
+          "text": "额上柔软的触感比美梦先一步到来——也许，今晚的梦里也会出现可爱的小兔子吧。",
+          "type": "DI"
+        }
+      ]
+    },
+    {
+      "id": 300701,
+      "fileName": "OdayHobbyLevel0",
+      "url": "/zeroera/story/OdayHobbyLevel0",
+      "heroId": 3007,
+      "level": 1,
+      "bg": "AVG_SCENE_004",
+      "bgm": "",
+      "lineCount": 47,
+      "lines": [
+        {
+          "label": null,
+          "text": "找到咏昼时，他正猫在中控室里，鬼鬼祟祟地不知道忙活些什么——",
+          "type": "DI",
+          "bg": "AVG_SCENE_004"
+        },
+        {
+          "label": "咏昼",
+          "text": "（小声）椅背很干净，看样子是采集不到什么样本了……诶？领航者还有白头发吗？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "阿嚏！原来是猫毛啊……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "（这小子，到底在干什么？）",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "看来这里除了指纹也采集不到别的东西了……接下来要去卧室还是……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "呜哇！领航者？你怎么在这……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "我才想问你这个问题。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "我？我当然是在工作了！",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "在我的办公室里工作？没想到你的办公地点还挺灵活。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "（小声）可恶，调查专员不是说领航者今天不在船上吗……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "调查专员？可以问问你是在哪找的这号人物吗？听起来有点可疑啊。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "这、这就涉及保密内容了，就算是领航者也不能透露。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "不会是什么非法渠道找来的吧……",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "当然不是！我又不是要做什么奇怪的事！只是……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "只是什么？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "不行，不能说！说了就没有惊喜了！",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "（惊喜？难道是要送我什么礼物么？那我可要好好逗逗他了……）",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "惊喜？不会是巫毒娃娃之类的东西吧？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "怎么会！我是要对症下药，制作最适配领航者体质的魔药……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "啊！不小心全说出来了！",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "原来是这样，所以才需要「采集样本」啊。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "总之，我真的没有做什么不好的事！",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "好吧，我相信你。那么，是需要头发还是指甲？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "诶？你愿意给我吗？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "当然，毕竟你不是在做什么不好的事。你要是直接问我要，事情会更简单。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "……哪怕我不说明原因，你也会答应？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯，因为我相信你。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "我就说嘛！兰卡斯特实在是小气！怎么都不肯让我做魔药实验！",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "这可不能怪西维林，魔药实验这种东西，就算是我也会拒绝的。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "即便如此，领航者也是最少拒绝我的人了……其次才是调查专员。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "你……经常找调查专员去调查跟踪别人？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "唔！因为……因为魔药制作总是需要很多实验对象，但基本没人愿意接受这种实验……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "毕竟你的魔药很难吃嘛……不过上次改良版的还挺不错的，如果都是那种口味，大家的接受度应该就会高很多了。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "是吗……可与其冒着被拒绝的风险，我还是宁愿去找调查专员……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "只要不被发现，就没有任何人受到伤害，在发表的论文里，我也有好好保护每个调查对象的隐私。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "（他估计是之前遇到过什么事，才这么抗拒沟通吧。可是，放任他继续这样也不好……）",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "下次你要是还想找谁做实验，就让我去帮你沟通吧。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "诶？真的吗？！",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "唔，但每次都麻烦领航者也不好吧……你也有自己的工作要忙。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "那就把你觉得搞不定的人交给我？剩下的再由你自己去交流。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "那太好了！那你记一下哦，首先就是兰卡斯特，然后是流烽、海冥，还有零！还有……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "停停停……来日方长，不用急着一股脑都告诉我……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "最重要的是，你还是得自己学着去习惯沟通，去接受「被拒绝」。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "……既然领航者都帮我到这个份上了，我就再鼓起勇气试一试吧。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "不愧是你，听劝！",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "对了，下次要是想来中控室，直接和我说比较好，西西弗斯号上到处都有监控，你进来我就收到警报了。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "什么？！怪不得这么快就被发现了……科技真讨厌！",
+          "type": "DI",
+          "art": "Oday"
+        }
+      ]
+    },
+    {
+      "id": 300702,
+      "fileName": "OdayHobbyLevel1",
+      "url": "/zeroera/story/OdayHobbyLevel1",
+      "heroId": 3007,
+      "level": 2,
+      "bg": "AVG_SCENE_025",
+      "bgm": "",
+      "lineCount": 47,
+      "lines": [
+        {
+          "label": null,
+          "text": "应邀来到咏昼的实验室，不出所料看到桌面上的资料堆积如山，有种随时可能坍塌的感觉……",
+          "type": "DI",
+          "bg": "AVG_SCENE_025"
+        },
+        {
+          "label": "{Player}",
+          "text": "这些……都是魔药研究的论文吗？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "不是啦，是「永生魔药」的专项研究哦。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "专项研究……居然有这么多文件……",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "嗯，毕竟之前的成果被盗了。虽然努力凭记忆复原出了当中的百分之八十，但还是缺了最关键的一块……",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "感觉是个很困难的大工程啊……那关于缺少的部分，你有什么头绪吗？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "大概有个方向，不过具体还要重新收集实验对象的信息才知道。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "只要找出实验对象的共通点，就能总结归纳出一定的规律。这也是我需要大量研究对象的原因。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "大量么……",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "没错，所以我可能暂时还是会用「老方法」。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "虽然听起来很有科学依据，但随便跟踪别人还是不可取。哪怕你做好了保密措施，但大家对这种行为的接受度是很低的。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "只要为了实验结果，我的风评变成怎样都无所谓。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "在大家眼中，这样的行为无疑是「不正确」的。但对于实验来说，这些都是必须的步骤。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "无论如何都没有退让的余地？我还是不希望大家对咏昼产生奇怪的偏见。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "唔，可不论我的行为多「正派」，偏见都是会产生的。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "作为西西弗斯号的领航者，应该比我体会更深才对吧。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "是这样没错……",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "对吧。难得见领航者露出这种为难的表情，得好好记录下来才行。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "……先换个话题吧，你这么热衷于永生魔药的研究，是想用在自己身上吗？你有什么特别想做、又特别花时间的事吗？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "有哦。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "是什么？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "在告诉领航者之前，可以先回答我一个问题吗？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "如果有朝一日真的实现了永生，领航者打算去做什么？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "唔，确实从来没有考虑过这方面。可以给些参考吗？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "想到什么都可以说，我只是想知道领航者「自己」的答案。说不定，也能对我之后的实验有所启发。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "那估计要让你失望了。对于「永生」，我没有过多的想法和期待。当然，这并不是在否认你一直以来的研究。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "我只是觉得，人生就是要有限度才更值得珍惜。所有没来得及做的事都未必是遗憾，只是在一道道「选择」之前，被我们放弃的那一侧。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "那，领航者不会对「那一侧」的事产生好奇吗？不想将人生所有的可能性都体验一遍吗？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "对于我来说，能把现在的这条路走好就知足了。如果要把无数不同的路都走好，因为太过困难，我倒是可能会在开始前就放弃呢。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "所以领航者是觉得，这样反而会打消大家对于「活着」这件事的积极性？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "也许吧，只是我的猜测而已，我也无法代表「大家」的想法。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "嗯……感觉突然就更有干劲了！当真正的永生魔药研制成功时，领航者也会有所改观吧。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯。是你的话，也许真的能让我等到那一天。",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "所以，等到实现永生后，你想做的事是什么？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "会这样问，证明领航者对我的了解还远远不够啊。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "咏昼",
+          "text": "我会去研究更多魔法！只要拥有了无限趋近于「永恒」的时间，就能一直去研究不同的魔法、更好地改变这个世界了。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "有时还真的很佩服你这种没有止境的探索精神。",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "居然只是「有时」吗？领航者更佩服我一点也完全可以哦。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "毕竟在其他方面，例如跟踪别人这种事上，我实在是无法苟同……",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "还在说这个啊！那为了让领航者更加发自内心地佩服我，我就按你说的那样，以后都提前和实验对象沟通吧。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "为什么是这种勉为其难的口吻……",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "唔，那为了让领航者感受到我真挚的诚意，就额外附赠你一个我最近研发的新魔法吧！",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "等等，别直接就往我额头上拍啊。不是什么危险的东西吧？",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "才不危险，很实用的好吧。有没有感觉一股神秘的能量正在体内游走，变得精神起来了？",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "好可疑的说法……但你这么一说好像确实是……",
+          "type": "DI"
+        },
+        {
+          "label": "咏昼",
+          "text": "哼哼，这可是有效期长达一周的——「每日只睡3小时即可活力满满」魔法，好好珍惜吧。",
+          "type": "DI",
+          "art": "Oday"
+        },
+        {
+          "label": "{Player}",
+          "text": "……我现在倒是更想珍惜我的睡眠时间……",
+          "type": "DI"
+        }
+      ]
+    }
+  ],
   "totals": {
     "chapters": 83,
-    "lines": 4785
+    "lines": 4785,
+    "extraChapters": 7
   }
 }

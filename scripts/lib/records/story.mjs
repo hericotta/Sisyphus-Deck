@@ -124,7 +124,7 @@ export function buildStory({
       ...(data.cast ? { cast: data.cast } : {}),
       ...(data.chat ? { chat: data.chat } : {}),
       comment: row.Comment || null,
-      provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: data.table, row: index, originalId: row.ID },
+      provenance: data.provenance ?? { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: data.table, row: index, originalId: row.ID },
       raw: row
     });
   }
@@ -132,8 +132,9 @@ export function buildStory({
   // Script lines: TextMap/Crowdin first, then the in-repo literal translations
   // (data/localization/story-literal-translations.json).
   const storyOverlayPath = path.join(ROOT, 'data', 'archive-overlay', 'story-lines.json');
+  const overlay = fs.existsSync(storyOverlayPath) ? readJson(storyOverlayPath) : null;
   const readScript = storyScriptReader({
-    overlay: fs.existsSync(storyOverlayPath) ? JSON.parse(fs.readFileSync(storyOverlayPath, 'utf8')) : null,
+    overlay,
     characters,
     stages,
     affinityRows: hobbyLevelRows,
@@ -151,6 +152,18 @@ export function buildStory({
       ...readScript(row.FileName)
     });
   });
+  // Character stories that AvgConfig does not list; titled like the ones it does.
+  for (const { id, fileName, heroId, level } of overlay?.extraChapters ?? []) {
+    const { name } = characterById.get(heroId);
+    addStory('avg', { ID: id }, null, {
+      provenance: { sourceFile: 'data/archive-overlay/story-lines.json', sourceTable: null, originalId: fileName },
+      title: { key: null, zh: `${name.zh}好感度${'零一二三四五'[level]}级`, vi: `Độ Thân Thiết với ${name.vi ?? name.zh} - Cấp ${level}`, en: `${name.en ?? name.zh} Affinity Lv. ${level}` },
+      subtitle: fileName,
+      text: null,
+      section: 'Average / summary',
+      ...readScript(fileName)
+    });
+  }
   (tableData.StageChapter || []).forEach((row, index) => {
     const chapter = storyChapterById.get(row.ID);
     addStory('chapter', row, index, {

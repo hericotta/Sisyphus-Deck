@@ -395,6 +395,7 @@ const en: typeof vi = {
   "story.characterStories": "Character Stories",
   "story.unused": "Unused Scripts",
   "story.unusedNote": "In the game data, but no stage opens them. Some share lines with the current story, so they are probably an earlier version.",
+  "story.unopenedNote": "This script comes from the 612346.xyz archive. Nothing in the beta data opens it yet, so it may still change.",
   "story.more": "Conversations and Voices",
   "story.part.before": "Before battle",
   "story.part.after": "After battle",
