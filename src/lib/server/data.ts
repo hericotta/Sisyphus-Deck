@@ -159,14 +159,6 @@ export function getBuff(id: string | number): any | null {
   return lookup('Buffs', getBuffs(), 'id', id);
 }
 
-export function getDrops(): any[] {
-  return normalized('drops.json');
-}
-
-export function getDrop(id: string | number): any | null {
-  return lookup('Drops', getDrops(), 'id', id);
-}
-
 export function getRecipes(): any[] {
   return normalized('recipes.json');
 }

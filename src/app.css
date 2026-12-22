@@ -1585,9 +1585,19 @@ html[data-theme='light'] ::selection {
   color: var(--color-foam-200);
   transition: color 120ms, border-color 120ms;
 }
+/* The rarity colour along the foot, as on cards and portraits. */
+.reward-chip-rarity {
+  box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--rarity) 75%, transparent);
+}
 .reward-num {
+  flex: none;
   font-variant-numeric: tabular-nums;
   color: var(--color-brass-300);
+}
+.reward-chance {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-foam-400);
 }
 .voice-play {
   display: inline-grid;

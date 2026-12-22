@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
-  import { display, textOf } from '#lib/format';
+  import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -50,7 +50,6 @@
       <label class="chip-option"><input type="radio" name="sort" value="index" checked={data.filters.sort === 'index'} /><span>{t(locale, 'stage.index')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="name" checked={data.filters.sort === 'name'} /><span>{t(locale, 'common.name')}</span></label>
       <label class="chip-option"><input type="radio" name="sort" value="monsters" checked={data.filters.sort === 'monsters'} /><span>{t(locale, 'stage.monsters')}</span></label>
-      <label class="chip-option"><input type="radio" name="sort" value="drops" checked={data.filters.sort === 'drops'} /><span>{t(locale, 'stage.drops')}</span></label>
     </div>
   </fieldset>
 </FilterBar>
@@ -62,13 +61,13 @@
       {@const description = display(stage.description, locale)}
       <a href={stage.path} class="panel-flat link-tile flex-col items-stretch gap-2.5 p-3">
         <span class="flex items-center gap-2">
-          {#if stage.stageIndex}<span class="chip chip-gold shrink-0">{textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex}</span>{/if}
+          {#if stage.stageIndex}<span class="chip chip-gold shrink-0">{stage.stageIndex}</span>{/if}
           {#if stage.chapter}<span class="truncate text-2xs text-foam-500">{display(stage.chapter, locale).text}</span>{/if}
           {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>Lv {stage.commentLevel}</span>{/if}
         </span>
         <span class="min-w-0">
           <span class="link-tile-title">{name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}</span>
-          <span class="block truncate text-2xs leading-4 text-foam-500">{description.text ?? textOf(stage.commentLabel, locale) ?? '—'}</span>
+          {#if description.text}<span class="block truncate text-2xs leading-4 text-foam-500">{description.text}</span>{/if}
         </span>
         {#if stage.heads.length}
           <span class="mt-auto flex gap-1.5">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>

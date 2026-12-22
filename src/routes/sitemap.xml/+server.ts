@@ -3,7 +3,6 @@ import { domainPageLinks, domains } from '#lib/domain';
 import { abyssRoutes } from '#lib/server/abyss';
 import {
   getCharacters,
-  getDrops,
   getEnemies,
   getEquipment,
   getItems,
@@ -33,7 +32,6 @@ function collectPaths(): string[] {
     getItems().filter((item) => item.inGame),
     getEnemies(),
     getStages(),
-    getDrops(),
     getRecipes(),
     getStory(),
     ...abyssRoutes().map((route) => route.seasons)

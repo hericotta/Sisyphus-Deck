@@ -13,6 +13,7 @@ const zh = read('data/source/StringCn_zh-Hans.textmap.json');
 const vi = localization.vi;
 const sources = localization.viSources;
 const stats = meta.localization.vi;
+const HAN = /\p{Script=Han}/u;
 
 test('Crowdin remains the primary direct translation source', () => {
   assert.ok(stats.sourceCounts.crowdin >= 1164, `Crowdin direct keys: ${stats.sourceCounts.crowdin}`);
@@ -71,4 +72,49 @@ test('documented VI name corrections replace non-canonical hero names', () => {
   }
   assert.equal(vi['Heroname.3007'], 'Oday');
   assert.equal(vi['Heroname.4004'], 'Liufeng');
+});
+
+test('every name and text of a recipe, item, stage, reward and enemy is in all three languages', () => {
+  const missing = [];
+  const check = (value, where) => {
+    if (!value?.zh) missing.push(`${where}: no name`);
+    else if (HAN.test(value.zh) && !(value.vi && value.en)) missing.push(`${where}: ${value.zh}`);
+  };
+  const optional = (value, where) => value?.zh && check(value, where);
+  const normalized = (file) => read(`data/normalized/${file}`);
+  for (const recipe of normalized('recipes.json')) {
+    check(recipe.name, `recipe ${recipe.id}`);
+    optional(recipe.description, `recipe ${recipe.id}`);
+    for (const reward of [...recipe.costs, ...recipe.rewards]) check(reward.name, `recipe ${recipe.id} reward`);
+  }
+  for (const item of normalized('items.json')) {
+    check(item.name, `item ${item.key}`);
+    optional(item.description, `item ${item.key}`);
+  }
+  for (const stage of normalized('stages.json')) {
+    check(stage.name, `stage ${stage.id}`);
+    check(stage.chapter.name, `chapter of stage ${stage.id}`);
+    optional(stage.description, `stage ${stage.id}`);
+    for (const reward of [...stage.rewards.first, ...stage.rewards.repeat]) check(reward.name, `stage ${stage.id} reward`);
+  }
+  for (const enemy of normalized('enemies.json')) {
+    check(enemy.name, `enemy ${enemy.id}`);
+    for (const reward of enemy.drops) check(reward.name, `enemy ${enemy.id} drop`);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('story text that ships as literal Chinese is translated', () => {
+  const missing = new Set();
+  const walk = (value) => {
+    if (!value || typeof value !== 'object') return;
+    if ('zh' in value && ('vi' in value || 'translations' in value)) {
+      const text = value.vi ?? value.translations?.vi;
+      if (value.zh && HAN.test(value.zh) && (!text || HAN.test(text))) missing.add(value.zh);
+      return;
+    }
+    for (const [key, child] of Object.entries(value)) if (key !== 'raw') walk(child);
+  };
+  for (const entry of read('data/normalized/story.json')) walk(entry);
+  assert.deepEqual([...missing], []);
 });

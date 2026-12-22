@@ -137,7 +137,7 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
    review against them before merging.
 5. **Asset gap**: `spine/` and `live2d/` need a viewer; see the known gaps in
    `docs/ASSET_R2_PIPELINE.md`.
-6. **Data gaps**: 23 drop packs without rewards, 9 stage `MonsterPreview`,
+6. **Data gaps**: 9 stage `MonsterPreview`,
    55 dangling-key story records (88 fields — game-side source gap, not translation),
    127 missing VI keys (zh fallback; proper nouns excluded by policy).
 7. **Product/SEO debt**: `/skills` route vs skill docs, search page `localizedLoad`,
@@ -156,7 +156,7 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
    Svelte markup first; change tests only, not product behavior) and re-run the suite
    with a per-suite approach (avoid a single 15-min timeout).
 4. Safe data/asset follow-ups: re-index R2 snapshot (read-only); document/wire `cg/` &
-   `scenes/`; investigate drops join and MonsterPreview; story VI gaps are now classified
+   `scenes/`; investigate MonsterPreview; story VI gaps are now classified
    by `data:validate` (dangling TextMap keys need game-side source, not translation;
    real-zh gaps are the only ones translatable — using existing translations only).
 5. Clean stale docs/counts and add validation for `systems.json` / `upcoming.json`.

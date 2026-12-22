@@ -66,15 +66,11 @@ export function buildSearchIndex(data) {
   }
   for (const row of data.stages) {
     const { number, name: chapter } = row.chapter ?? {};
-    // Resource-dungeon floors have no name of their own.
-    add('stage', row.id, row.path, { name: row.name.zh ? row.name : chapter, excerptOf: row.description, words: [row.stageIndex, number, chapter, ...row.monsters.map((monster) => monster.name)] });
+    add('stage', row.id, row.path, { name: row.name, excerptOf: row.description, words: [row.stageIndex, number, chapter, ...row.monsters.map((monster) => monster.name)] });
   }
   // Only the Abyss support buffs are on a page (/abyss).
   for (const row of data.buffs.filter((buff) => buff.path)) {
     add('buff', row.id, row.path, { name: row.name, excerptOf: row.description, words: [row.effect] });
-  }
-  for (const row of data.drops) {
-    add('drop', row.id, row.path, { name: row.label, words: [row.id] });
   }
   for (const row of data.recipes) {
     add('recipe', `${row.kind}:${row.id}`, row.path, { name: row.name, excerptOf: row.description, iconSrc: row.iconSrc, words: [row.id] });

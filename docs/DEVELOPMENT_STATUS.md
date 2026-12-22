@@ -93,8 +93,8 @@ that control: update it in the same pull request.
 
 ## 5. Known product / data debt (from audit)
 
-1. **Drops** — resolved: 145 of 168 packs list their rewards; the game tables hold none
-   for the other 23.
+1. **Drops** — resolved: stages, dungeon floors and enemies carry their own rewards; there
+   is no page per pack any more. Enemies outside field battles drop nothing in the tables.
 2. **Stages** — 9 unresolved `Stage.MonsterPreview` references.
 3. **Story VI** — 0 records with zh text and no VI; 55 records (88 fields) carry
    TextMap keys absent from the shipped source (game-side gap, neutral labels

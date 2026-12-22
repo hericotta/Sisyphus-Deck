@@ -34,7 +34,6 @@ export function getFixtures() {
   const items = loadData('items') ?? [];
   const enemies = loadData('enemies') ?? [];
   const buffs = loadData('buffs') ?? [];
-  const drops = loadData('drops') ?? [];
   const recipes = loadData('recipes') ?? [];
   const story = loadData('story') ?? [];
   const tidemarks = loadData('tidemarks') ?? [];
@@ -57,7 +56,6 @@ export function getFixtures() {
       items: items.length,
       enemies: enemies.length,
       buffs: buffs.length,
-      drops: drops.length,
       recipes: recipes.length,
       story: story.length,
       tidemarks: tidemarks.length,
@@ -71,7 +69,6 @@ export function getFixtures() {
     item: firstWithPath(items),
     enemy: firstWithPath(enemies),
     buff: firstWithPath(buffs),
-    drop: firstWithPath(drops),
     recipe: firstWithPath(recipes),
     story: storyEntry,
     tidemark: firstWithPath(tidemarks),

@@ -82,6 +82,16 @@ export function formatNumber(
   return numberFormat(locale).format(numeric);
 }
 
+/** How many of an item: "×5", or "×17–59" where the amount varies. */
+export function formatAmount({ num, max }: { num: number; max?: number | null }, locale: Locale): string {
+  return `×${formatNumber(num, locale)}${max && max > num ? `–${formatNumber(max, locale)}` : ''}`;
+}
+
+/** The chance of a reward that does not always drop: 0.438 → "43.8%". */
+export function formatChance(chance: number, locale: Locale): string {
+  return `${formatNumber(Math.round(chance * 1000) / 10, locale)}%`;
+}
+
 export type ValueUnit = 'flat' | 'percent' | 'permille' | 'ratio';
 
 /** Trim trailing zeros while keeping exact permille/ratio results (25‰ → 2.5, 100‰ → 10). */
@@ -235,8 +245,6 @@ export function typeTone(type: string): string {
       return 'chip-ember';
     case 'buff':
       return 'chip-gold';
-    case 'drop':
-      return 'chip';
     case 'recipe':
       return 'chip-jade';
     case 'story':
@@ -255,7 +263,6 @@ export function typeLabel(locale: Locale, type: string): string {
     enemy: { vi: 'Kẻ địch', en: 'Enemy', zh: '敌人' },
     stage: { vi: 'Màn chơi', en: 'Stage', zh: '关卡' },
     buff: { vi: 'Hiệu ứng', en: 'Buff', zh: '增益' },
-    drop: { vi: 'Rơi', en: 'Drop', zh: '掉落' },
     recipe: { vi: 'Công thức', en: 'Recipe', zh: '配方' },
     story: { vi: 'Cốt truyện', en: 'Story', zh: '剧情' }
   };

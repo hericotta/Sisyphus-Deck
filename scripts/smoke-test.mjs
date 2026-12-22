@@ -123,7 +123,6 @@ try {
     '/enemies',
     '/enemies/1001',
     '/drops',
-    '/drops/1',
     '/recipes',
     '/recipes/recipe-70001',
     '/story',
@@ -132,6 +131,8 @@ try {
     '/story/avg-1',
     '/story/chapter-1',
     '/stages/1001',
+    '/stages/200301',
+    '/enemies/6011',
     '/search?q=Zero'
   ];
 
@@ -220,14 +221,16 @@ try {
     ['/items?tab=source', '/items'],
     ['/source-items/goods-100001', '/items/100001'],
     ['/source-items/subcard-300101', '/tidemarks/300101'],
-    ['/items/itemdb-200001-material', '/items/200001']
+    ['/items/itemdb-200001-material', '/items/200001'],
+    ['/drops/1', '/drops'],
+    ['/drops/2001011', '/stages/200101']
   ]) {
     const response = await fetch(`${origin}${route}`, { redirect: 'manual', signal: AbortSignal.timeout(5000) });
     assert.equal(response.status, 301, `${route} returned ${response.status}, expected 301`);
     assert.equal(new URL(response.headers.get('location'), origin).pathname, target);
     checks.push(`${route} 301 -> ${target}`);
   }
-  for (const route of ['/items/999999', '/source-items/goods-999999']) {
+  for (const route of ['/items/999999', '/source-items/goods-999999', '/drops/999999']) {
     await expectStatus(origin, route, 404);
     checks.push(`${route} 404`);
   }

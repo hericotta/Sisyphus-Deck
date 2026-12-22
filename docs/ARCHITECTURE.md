@@ -53,7 +53,7 @@ data/
   crowdin/                       downloaded Crowdin exports + sync status
   localization/                  language registry, intelligence, candidates, story literals
   assets/                        R2 listings + registries
-  normalized/                    generated read model (git-ignored, 18 files)
+  normalized/                    generated read model (git-ignored, 17 files)
   reference/                     reference archive only
 tests/                           24 node:test files
 qa/                              autonomous Playwright QA harness (separate package)
@@ -70,7 +70,7 @@ docs/                            engineering docs (this file among them)
 data/source + data/secondary + data/crowdin + data/localization + data/assets
         │
         ▼  node scripts/build-data.mjs
-data/normalized/*.json (18 files, ~27 MB)
+data/normalized/*.json (17 files, ~31 MB)
         │  readJson() at runtime: DATA_DIR or ./data/normalized (module-level Map cache)
         ▼
 src/lib/server/data.ts ──► +page.server.ts ──► localizedLoad() / forLocale()
@@ -100,7 +100,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   `localizedLoad(fn)` feeds page loads with `locals.locale`.
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
   index, systems, characters, tidemarks, upcoming, equipment, items, redirects, enemies,
-  buffs, drops, recipes, stages, story, search index, localization, raw tables (unused
+  buffs, recipes, stages, story, search index, localization, raw tables (unused
   legacy exports remain). `search()` ignores accents (`src/lib/search-text.ts`), needs every
   word of the query, and ranks matches in the name first, then by entity type.
 - `forLocale()` also drops the fields in `SERVER_ONLY_FIELDS` (`raw`, `provenance`,
@@ -121,13 +121,13 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Equipment | `/equipment`, `/equipment/[id]` |
 | Items | `/items` (the 162 items of the game by group; `?tab=names` lists 195 names it does not use yet), `/items/[slug]` (sources, uses, choices of a box) |
 | Enemies / combat | `/enemies`, `/enemies/[id]` |
-| Drops / recipes | `/drops`, `/drops/[id]`, `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
+| Drops / recipes | `/drops` (one overview of who gives what), `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
 | Stages / story | `/stages`, `/stages/[id]`, `/story` (table of contents; a filtered list with `q`, `kind` or `page`), `/story/[slug]` (reader for scripts, chapter page, or a single entry) |
 | Search | `/search` |
 | Planning | `/compare` (≤4 ids + level), `/planner` (localStorage plan) |
 | Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |
 | Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
-| Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/source-items*` and `/items/itemdb-*` → the item's page (`redirects.json`); `/tide-scars*` → `/tidemarks*` (hooks) |
+| Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/source-items*` and `/items/itemdb-*` → the item's page, `/drops/[id]` → the stage or enemy that uses the pack (`redirects.json`); `/tide-scars*` → `/tidemarks*` (hooks) |
 | Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |
 
 Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`,
@@ -146,11 +146,11 @@ Skills are shown inline on character and enemy pages only.
    precedence Crowdin → exact-text reuse → legacy-dist-v30 → zh fallback, tracking
    per-key provenance. Deterministic name corrections are applied and counted.
 4. Builds entities: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 357 items
-   (`scripts/lib/items.mjs`), 59 enemies, 8 buffs, 168 drops, 72 recipes, 108 stages,
+   (`scripts/lib/items.mjs`; rewards and drops from `scripts/lib/drops.mjs`), 59 enemies, 8 buffs, 72 recipes, 108 stages,
    1,215 story, `upcoming.json`, `systems.json` (20 system keys), `search-index.json`
-   (2,026 docs), `redirects.json`,
+   (1,858 docs), `redirects.json`,
    `tables-index.json` (156 tables / 14,286 records), `localization.json`, `meta.json`.
-5. Writes 18 JSON files to `data/normalized/`.
+5. Writes 17 JSON files to `data/normalized/`.
 
 Details, schemas, counts and gaps: `docs/DATA_DICTIONARY.md`. Validation:
 `scripts/validate-data.mjs` (exact counts, unique keys, link targets, localization

@@ -21,7 +21,6 @@
     enemy: 'skull',
     stage: 'map',
     buff: 'gauge',
-    drop: 'gift',
     recipe: 'flask',
     story: 'scroll'
   };

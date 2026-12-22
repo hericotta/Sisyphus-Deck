@@ -71,10 +71,10 @@ Production runs on Vercel (free Hobby plan, auto-deploy from `main`). Other depl
 | `/tidemarks`, `/tidemarks/[id]` | Tidemark cards (SubCard system), levels, breakthroughs, tiered effects, story |
 | `/equipment`, `/equipment/[id]` | Equipment, suits, main attribute references |
 | `/items`, `/items/[slug]` | Items by group with where each comes from and what it is for; a second tab lists the names the game does not use yet |
-| `/enemies`, `/enemies/[id]` | Monsters, levels, skills, stage and drop references |
-| `/drops`, `/drops/[id]` | Drop packs, pools, rewards, stages |
+| `/enemies`, `/enemies/[id]` | Monsters, levels, skills, the stages they appear in and what they drop |
+| `/drops` | What story stages, resource dungeons and field enemies give |
 | `/recipes`, `/recipes/[slug]` | Recipe and ItemCompose records |
-| `/stages/[id]` | Stage detail, preview monsters, drops |
+| `/stages/[id]` | Stage detail: cost, time limit, rewards, enemies, story scenes |
 | `/story`, `/story/[slug]` | Story/lore archive |
 | `/search` | Global search across normalized entities |
 | `/api/locale/[locale]` | Locale cookie switch |
@@ -123,14 +123,13 @@ Normalized files:
 | `skills.json` | 278 skills |
 | `equipment.json` | 54 equipment records |
 | `items.json` | 357 items: 162 of the game with sources and uses, 195 names it does not use yet |
-| `redirects.json` | Old item addresses and where they lead now |
+| `redirects.json` | Old item and drop pack addresses and where they lead now |
 | `enemies.json` | 59 monsters |
 | `buffs.json` | 8 buffs |
-| `drops.json` | 168 drop packs |
 | `recipes.json` | 42 recipes + 30 ItemCompose records |
 | `stages.json` | 108 stages |
 | `story.json` | 1,215 story/lore records |
-| `search-index.json` | 2,026 search documents |
+| `search-index.json` | 1,858 search documents |
 | `localization.json` | resolved VI map, translation-source map, stats |
 
 Latest verified counts:
@@ -138,9 +137,9 @@ Latest verified counts:
 - 156 tables / 14,286 source records
 - 22 characters, 20 Tidemarks, 278 skills, 54 equipment
 - 357 items, 162 of them used by the game
-- 59 enemies, 8 buffs, 168 drops
+- 59 enemies, 8 buffs
 - 72 recipes, 108 stages, 1,215 story records
-- 2,026 search documents
+- 1,858 search documents
 
 ## Localization policy
 
@@ -177,7 +176,7 @@ Latest local checks:
 
 | Command | Result |
 |---|---|
-| `npm run data:build` | passed; 18 files, 31.68 MB |
+| `npm run data:build` | passed; 17 files, 30.80 MB |
 | `npm run data:validate` | passed; 2 warnings (55 dangling-key records carry TextMap keys absent from shipped source — game-side gap, not translation) |
 | `npm run check` | 0 errors, 0 warnings |
 | `npm test` | 133 tests: 117 passed, 16 failed — all 16 in the production-watcher suite and only under this Android/Termux host, whose `bash` shim lacks `${BASH_SOURCE[0]}`; they pass on CI (ubuntu) |
