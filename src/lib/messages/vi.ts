@@ -658,7 +658,6 @@ const vi = {
   "cl.sharedLines": "Câu thoại chung ({n})",
   "nav.phone": "Điện thoại",
   "phone.subtitle": "Điện thoại trong game: cách tăng Gắn Kết, quà tặng và quà yêu thích, sinh nhật, vật phẩm trò chuyện và lời mở đầu của từng Vết Triều.",
-  "phone.theCharacter": "nhân vật",
   "phone.bond": "Gắn Kết",
   "phone.way.chat": "Trò chuyện: mỗi tin nhắn nhân vật trả lời cộng Gắn Kết, có giới hạn mỗi ngày.",
   "phone.way.gift": "Tặng quà: số lần mỗi ngày có hạn (hồi lúc 05:00); quà nhân vật thích và quà tặng đúng ngày sinh nhật được ×2.",

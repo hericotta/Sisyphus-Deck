@@ -60,15 +60,6 @@ export function loadArt(root) {
     const entry = library[section]?.[stem(name)];
     return onR2(entry) ? entry.path : null;
   }
-  /** The first of several names that exists. */
-  const firstOf = (section, ...names) => {
-    for (const name of names) {
-      const src = mediaSrc(section, name);
-      if (src) return src;
-    }
-    return null;
-  };
-
   /** Icon field of an item, equipment, recipe, Tidemark talent... */
   function iconSrc(name) {
     if (!name) return null;
