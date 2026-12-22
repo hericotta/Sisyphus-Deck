@@ -479,7 +479,7 @@ export const listTests = [
         assertAtLeast(expected.length, 1, `No ${part} entry with rewards in the dataset`);
         const rows = await ctx.page.locator(`#drops-${part} ul.panel-flat > li`).evaluateAll((items) =>
           items.map((item) => ({
-            from: [...item.querySelectorAll(':scope > div a[href]')].map((link) => link.getAttribute('href')),
+            from: [...item.querySelectorAll(':scope > :first-child a[href]')].map((link) => link.getAttribute('href')),
             rewards: item.querySelectorAll('.reward-chip').length
           }))
         );
