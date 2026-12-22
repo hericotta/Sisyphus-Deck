@@ -6,6 +6,9 @@
   import { activeDomain, activeDomainLink, navDomains, type DomainId, type DomainLink } from '#lib/domain';
   import Icon from './Icon.svelte';
 
+  /** The owner's form for bug reports and feedback; it asks for the language itself. */
+  const REPORT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfQpRRWVNg1w6BGneLVV1YDg7LwKPX_Y5S1lnyjb-TzVvDIaw/viewform';
+
   let {
     locale,
     collapsed = false,
@@ -215,6 +218,17 @@
       </p>
     {/if}
 
+    <a
+      href={REPORT_FORM}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center gap-2 rounded-md px-2.5 py-2 text-xs text-foam-300 hover:bg-hull-800 hover:text-foam-100 {collapsed ? 'lg:justify-center' : ''}"
+      aria-label={`${t(locale, 'nav.report')} (${t(locale, 'nav.newTab')})`}
+      title={collapsed ? t(locale, 'nav.report') : undefined}
+    >
+      <Icon name="bug" size={16} />
+      <span class={collapsed ? 'lg:hidden' : ''}>{t(locale, 'nav.report')}</span>
+    </a>
 
     <button
       class="hidden w-full items-center gap-2 rounded-md px-2.5 py-2 text-xs text-foam-400 hover:bg-hull-800 hover:text-foam-100 lg:flex {collapsed

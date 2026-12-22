@@ -945,6 +945,8 @@ const zh: typeof vi = {
   "profile.badCode": "转移码有误或不完整。",
   "profile.planNote": "转移码中的培养规划会替换本设备上的规划，已读剧情则会合并。",
   "profile.noScript": "转移码需要启用 JavaScript。",
+  "nav.report": "报错与反馈",
+  "nav.newTab": "在新标签页中打开",
 };
 
 export default zh;

@@ -945,6 +945,8 @@ const en: typeof vi = {
   "profile.badCode": "This code is wrong or incomplete.",
   "profile.planNote": "The upgrade plan in the code replaces the one on this device; the stories you have read are merged.",
   "profile.noScript": "The transfer code needs JavaScript.",
+  "nav.report": "Bugs & feedback",
+  "nav.newTab": "opens in a new tab",
 };
 
 export default en;
