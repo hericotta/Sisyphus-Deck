@@ -9,6 +9,8 @@ Implemented in this audit (see `SECURITY_AUDIT.md` for findings).
 | Extracted `safeRedirectTarget()` | `src/lib/server/safe-redirect.ts` (new) | Re-validate the locale `redirect` parameter *after* URL normalisation; reject `//host`, backslashes and cross-origin results |
 | Locale endpoint uses it | `src/routes/api/locale/[locale]/+server.ts` | Removes the open-redirect bypass (`/..//evil.example`) |
 | CSP `form-action 'self'` | `src/hooks.server.ts` | Forms can only post to the app itself |
+| Full CSP of pages (2026-12-22) | `vite.config.ts` | Scripts only from the site itself, inline scripts by hash, art and sound also from the asset bucket |
+| Neutral client name (2026-12-22) | `scripts/archive/*.mjs` | Requests to the archive site no longer name this repository |
 | Fake-token fixture annotated | `tests/crowdin-validation.test.mjs` | Keeps secret scanning signal clean without changing the test |
 
 ## Automated security gates
@@ -46,8 +48,5 @@ Implemented in this audit (see `SECURITY_AUDIT.md` for findings).
    in doubt.
 3. Keep Vercel "Deployment Protection" to preview deployments only; production stays
    public (owner decision).
-4. Enable GitHub secret scanning + push protection for the repository, and branch
-   protection requiring the `Security` and `CI` checks before merge.
-5. Consider adding `script-src`/`style-src` to the CSP once a nonce-based policy can be
-   tested against SvelteKit's inlined bootstrap.
-6. Keep `actions/upload-artifact` updated (it is tag-pinned, unlike the other actions).
+4. Require the `CI`, `Security` and `QA` checks on `main` before merge, and turn on Dependabot
+   security updates. Secret scanning and push protection are on (checked 2026-12-22).

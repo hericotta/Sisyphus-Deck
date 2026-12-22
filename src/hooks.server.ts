@@ -11,7 +11,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   }
 
   const cookie = event.cookies.get('locale');
-  event.locals.locale = isAvailableLocale(cookie) ? (cookie as string) : defaultLocale();
+  event.locals.locale = isAvailableLocale(cookie) ? cookie : defaultLocale();
 
   const response = await resolve(event, {
     transformPageChunk: ({ html }) => withShareTitle(html.replace('%lang%', htmlLangForLocale(event.locals.locale)))

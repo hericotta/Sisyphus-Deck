@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatNumber } from '#lib/format';
+  import { display, formatNumber, numberFormat } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -11,7 +11,7 @@
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   const RARES = ['5', '4', '3'] as const;
-  const pct = (value: number, digits = 1) => `${new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value * 100)}%`;
+  const pct = (value: number, digits = 1) => `${numberFormat(locale, digits, digits).format(value * 100)}%`;
   // Pull number by which the chance of having hit a 5★ first reaches each mark.
   const MARKS = [0.25, 0.5, 0.75, 0.9];
   const reachBy = (curve: any, mark: number) => curve.pulls.find((row: any) => row.cumulative >= mark)?.pull ?? curve.hard;

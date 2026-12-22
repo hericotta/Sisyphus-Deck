@@ -260,6 +260,7 @@ try {
     assert.deepEqual(handlers.filter((hash) => !policy['script-src-attr'].includes(hash)), [], `${route}: the policy blocks an inline handler`);
     assert.deepEqual(policy['script-src'].filter((source) => !/^'(self|sha256-.+)'$/.test(source)), [], `${route}: scripts may come from elsewhere`);
     assert.match(policy['frame-ancestors'].join(), /^'none'$/);
+    assert.doesNotMatch(html, /data\/source\//, `${route} carries the list of source files`);
     checks.push(`${route} policy covers ${scripts.length} inline scripts and ${handlers.length} image handlers`);
   }
 

@@ -120,7 +120,7 @@
   </header>
 {:else}
   <header class="page-head zr-enter" data-detail-header data-archetype={archetype}>
-    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" decoding="async" />{/if}
+    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
     <div class="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
       {#if thumb !== undefined}<Portrait src={thumb} icon={thumbIcon} size={72} {rarity} />{/if}
       <div class="page-head-copy">{@render identity(false)}</div>
