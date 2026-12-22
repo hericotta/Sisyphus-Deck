@@ -4,12 +4,12 @@ import crypto from 'node:crypto';
 
 import { loadArt, splashBase } from './lib/art.mjs';
 import { loadProfiles } from './lib/profile.mjs';
+import { dropContents, dropRanges, dropRedirects } from './lib/drops.mjs';
 import { buildItems, itemRedirects, linkItems } from './lib/items.mjs';
 import { fillCharacter } from './lib/placeholders.mjs';
 import { buildSearchIndex } from './lib/search-index.mjs';
 import { storyScriptReader } from './lib/story-scripts.mjs';
 import { loadCrowdinTranslations } from './localization/crowdin-translations.mjs';
-import { translateDevComment } from './localization/dev-comments.mjs';
 import { pinyin } from 'pinyin-pro';
 
 const ROOT = process.cwd();
@@ -571,8 +571,6 @@ function main() {
   const subCardTalentLevelRows = tableData.SubCardTalentLevel || [];
   const subCardTalentPoolRows = tableData.SubCardTalentPool || [];
   const buffRows = tableData.Buff || [];
-  const dropRows = tableData.Drop || [];
-  const dropPoolRows = tableData.DropPool || [];
   const stageRows = tableData.Stage || [];
   const voiceRows = tableData.Voice || [];
   const crewTopicRows = tableData.CrewTopic || [];
@@ -752,7 +750,7 @@ function main() {
     const echo = /^26(\d)(\d{3})$/.exec(String(id));
     return echo ? tidemarkById.get(Number(`${echo[1]}${echo[2]}01`))?.assets.subAvatarSrc ?? null : null;
   };
-  const { items, itemOf, itemFor, itemNamed, nameFromComments } = buildItems({
+  const { items, itemOf, itemFor, itemNamed } = buildItems({
     tables: tableData,
     textKeys: new Set(zhMap.keys()),
     localize: (key) => localized(key, zhMap, viMap, enMap),
@@ -1260,7 +1258,6 @@ function main() {
       stagesByMonster.get(key).push(stage);
     }
   }
-  const dropById = new Map(dropRows.map((row) => [row.ID, row]));
   // Head portraits (Monster.MosterHeadIcon). The idle-map copies (6000-6010) have
   // no icon of their own: they take the one of the monster with the same DataName.
   const headIconByDataName = new Map();
@@ -1341,7 +1338,6 @@ function main() {
         evaMil: row.AttrTypeEvaMil ?? null
       }));
     const stages = stagesByMonster.get(String(monster.ID)) || [];
-    const relatedDrops = [...new Set(stages.map((stage) => stage.DropID).filter((id) => dropById.has(id)))];
     return {
       kind: 'enemy',
       id: monster.ID,
@@ -1367,26 +1363,18 @@ function main() {
       skills: monsterSkills,
       cooldowns,
       levels,
-      dropCoin: monsterLevelRows.find((row) => row.MonsterID === monster.ID)?.DropCoin ?? null,
       stages: stages.map((stage) => ({
         id: stage.ID,
         stageIndex: stage.StageIndex || null,
         chapter: stage.Chapter ?? null,
         name: localized(stage.StageName, zhMap, viMap, enMap),
-        path: entityPath('stages', stage.ID),
-        dropId: stage.DropID ?? null
+        path: entityPath('stages', stage.ID)
       })),
-      drops: relatedDrops.map((id) => ({
-        id,
-        path: entityPath('drops', id),
-        label: null, // filled in once drops are built (see below)
-        pools: dropById.get(id)?.DropPoolIds?.length || 0
-      })),
+      drops: [], // filled in below, once rewards can be named
       counts: {
         levels: levels.length,
         skills: monsterSkills.length,
-        stages: stages.length,
-        drops: relatedDrops.length
+        stages: stages.length
       },
       notes: stages.length ? [] : ['No direct Stage.MonsterPreview reference found for this monster ID.'],
       provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Monster', originalId: monster.ID },
@@ -1394,7 +1382,9 @@ function main() {
     };
   });
 
-  console.log('Building buffs, drops and recipes...');
+  const enemyById = new Map(enemies.map((enemy) => [String(enemy.id), enemy]));
+
+  console.log('Building buffs and recipes...');
   const buffs = buffRows.map((buff) => ({
     kind: 'buff',
     id: buff.ID,
@@ -1411,54 +1401,6 @@ function main() {
     raw: buff
   }));
 
-  // Designer comments shown where the game has no string (drop packs,
-  // compose recipes, comment-named source items): see dev-comments.mjs.
-  const pairOf = (value) => (value?.vi && value?.en ? { vi: value.vi, en: value.en } : null);
-  const heroNameByZhMap = new Map();
-  for (const key of zhMap.keys()) {
-    const m = key.match(/^Break1Script(\d+)$/);
-    if (m) {
-      const value = localized(key, zhMap, viMap, enMap);
-      if (pairOf(value) && !heroNameByZhMap.has(value.zh)) heroNameByZhMap.set(value.zh, pairOf(value));
-    }
-  }
-  // Old working names of the two Defense Department units in the
-  // per-hero drop packs (rows ordered 3001…3005).
-  for (const [oldName, heroId] of [['急救5号', 3004], ['主战3号', 3005]]) {
-    const hero = heroById.get(heroId);
-    const value = hero ? localized(hero.Name, zhMap, viMap, enMap) : null;
-    if (pairOf(value)) heroNameByZhMap.set(oldName, pairOf(value));
-  }
-  const itemPairById = new Map();
-  const itemPairByZh = new Map();
-  for (const item of items) {
-    const pair = pairOf(item.name);
-    if (!pair) continue;
-    if (!itemPairById.has(String(item.id))) itemPairById.set(String(item.id), pair);
-    if (!itemPairByZh.has(item.name.zh)) itemPairByZh.set(item.name.zh, pair);
-  }
-  const devCtx = {
-    heroNameByZh: (zh) => heroNameByZhMap.get(zh) ?? null,
-    itemNameById: (id) => itemPairById.get(String(id)) ?? null,
-    itemNameByZh: (zh) => itemPairByZh.get(zh) ?? null
-  };
-  function devLocalized(zh) {
-    if (typeof zh !== 'string' || !zh.trim()) return null;
-    const t = translateDevComment(zh, devCtx);
-    return {
-      key: null,
-      zh,
-      vi: t?.vi ?? null,
-      en: t?.en ?? null,
-      viSource: t ? 'dev-comment' : null,
-      enSource: t ? 'dev-comment' : null,
-      translations: {},
-      translationSources: {}
-    };
-  }
-  nameFromComments(devLocalized);
-
-  const poolById = new Map(dropPoolRows.map((row) => [row.ID, row]));
   // Reward and cost lists name an item by {Type, ID}, and Type picks the table: in
   // every such list of the game tables Type 1 is always a Res row (2466 of 2466),
   // 2 a Goods row (3526 of 3526), 5 UnionGoods and 8 SubCard. IDs alone repeat
@@ -1484,54 +1426,17 @@ function main() {
   const rewardRef = (reward) => (reward?.ID == null ? null : { id: reward.ID, num: reward.Num ?? 1, ...rewardItem(reward) });
   const rewardsOf = (list) => (Array.isArray(list) ? list.map(rewardRef).filter(Boolean) : []);
 
-  const stagesByDrop = new Map();
-  for (const stage of stageRows) {
-    if (stage.DropID === undefined || stage.DropID === null) continue;
-    if (!stagesByDrop.has(stage.DropID)) stagesByDrop.set(stage.DropID, []);
-    stagesByDrop.get(stage.DropID).push(stage);
+  // What stages and enemies give. `max` and `chance` are left out where they say nothing new.
+  const packContents = dropContents(tableData);
+  const dropRef = ({ reward, num = reward.Num, max = num, chance }) => ({ ...rewardRef(reward), num, ...(max > num && { max }), ...(chance < 1 && { chance }) });
+  // Only the enemies of the field battles have a pack with something in it; the pack all
+  // others share is made of pools that do not exist. Cree is the game's RewardResCoin.
+  for (const [id, levels] of Map.groupBy(monsterLevelRows, (row) => row.MonsterID)) {
+    const goods = dropRanges(packContents, levels.map((row) => row.DropGoods1));
+    const cree = { reward: { Type: 1, ID: 5, Num: levels[0].DropCoin }, chance: 1 };
+    const enemy = enemyById.get(String(id));
+    if (enemy && goods.length) enemy.drops = [cree, ...goods].map(dropRef);
   }
-
-  const drops = dropRows.map((drop) => {
-    const poolIds = Array.isArray(drop.DropPoolIds) ? drop.DropPoolIds : [];
-    const pools = poolIds.map((id) => {
-      const pool = poolById.get(id);
-      return {
-        id,
-        found: Boolean(pool),
-        comment: pool?.Comment || null,
-        label: devLocalized(pool?.Comment),
-        dropRate: pool?.DropRate ?? null,
-        rewards: Array.isArray(pool?.RewardPools)
-          ? pool.RewardPools.map((reward) => ({ ...rewardRef(reward), weight: reward.Weight ?? null }))
-          : [],
-        raw: pool || null
-      };
-    });
-    return {
-      kind: 'drop',
-      id: drop.ID,
-      path: entityPath('drops', drop.ID),
-      comment: drop.Comment || null,
-      label: devLocalized(drop.Comment),
-      pools,
-      stages: (stagesByDrop.get(drop.ID) || []).map((stage) => ({
-        id: stage.ID,
-        stageIndex: stage.StageIndex || null,
-        name: localized(stage.StageName, zhMap, viMap, enMap),
-        path: entityPath('stages', stage.ID)
-      })),
-      counts: {
-        pools: pools.length,
-        rewards: pools.reduce((sum, pool) => sum + pool.rewards.length, 0),
-        stages: (stagesByDrop.get(drop.ID) || []).length
-      },
-      provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Drop', originalId: drop.ID },
-      raw: drop
-    };
-  });
-  // Enemy pages name their drop packs like the drop pages do.
-  const dropLabelById = new Map(drops.map((drop) => [drop.id, drop.label]));
-  for (const enemy of enemies) for (const drop of enemy.drops) drop.label = dropLabelById.get(drop.id) ?? null;
 
   // Where a recipe is made: Building.BuildingIconBg is the line art of the workshop.
   const craftBuilding = new Map((tableData.Building || []).filter((row) => row.StOrnamentStoreID && zhMap.has(row.StOrnamentStoreID)).map((row) => [
@@ -1608,7 +1513,6 @@ function main() {
     const row = (tableData.ResDungeon || []).find((entry) => entry.ID === id);
     return row?.Name && zhMap.has(row.Name) ? localized(row.Name, zhMap, viMap, enMap) : RES_DUNGEON[id]?.name ?? null;
   };
-  const enemyById = new Map(enemies.map((enemy) => [String(enemy.id), enemy]));
   // Story chapters: Stage.Chapter is the ID of a StageChapter row (number, title,
   // summary). ChaperIcon names the chapter's country, whose select screens on R2
   // are numbered in chapter order.
@@ -1633,6 +1537,7 @@ function main() {
     return resDungeonName(id);
   }
   const stages = stageRows.map((stage) => {
+    const chapter = storyChapterById.get(stage.Chapter) ?? { id: stage.Chapter, number: null, name: modeLabel(stage.Chapter), description: null, artSrc: null };
     const previewIds = Array.isArray(stage.MonsterPreview) ? stage.MonsterPreview : [];
     const monsters = previewIds.map((previewId) => {
       const enemy = enemyById.get(String(previewId)) || null;
@@ -1645,56 +1550,39 @@ function main() {
         iconSrc: enemy?.iconSrc ?? null
       };
     });
-    const rawDropIds = [...new Set([stage.DropID, stage.RepeatDropID, stage.FirstStar2DropID].filter((id) => id !== undefined && id !== null && id !== 0))];
-    const dropsForStage = rawDropIds.map((id) => {
-      const drop = dropById.get(id) || null;
-      return {
-        id,
-        resolved: Boolean(drop),
-        path: drop ? entityPath('drops', drop.ID) : null,
-        comment: drop?.Comment || null,
-        label: devLocalized(drop?.Comment)
-      };
-    });
     const unresolvedPreviews = monsters.filter((monster) => !monster.resolved).map((monster) => monster.rawId);
     return {
       kind: 'stage',
       id: stage.ID,
       path: `/stages/${stage.ID}`,
-      name: localized(stage.StageName, zhMap, viMap, enMap),
+      // The floors of a resource dungeon have no name of their own.
+      name: zhMap.has(stage.StageName) ? gameText(stage.StageName) : chapter.name,
       description: localized(stage.StageDescription, zhMap, viMap, enMap),
-      stageIndex: stage.StageIndex || stage.Comment || null,
-      // Stages without an index (placeholder resource-dungeon rows) show their comment.
-      stageIndexLabel: stage.StageIndex ? null : devLocalized(stage.Comment),
-      // Shown only in place of a missing description.
-      commentLabel: zhMap.get(stage.StageDescription) ? null : devLocalized(stage.Comment),
-      comment: stage.Comment || null,
-      chapter: stage.Chapter
-        ? storyChapterById.get(stage.Chapter) ?? { id: stage.Chapter, number: null, name: modeLabel(stage.Chapter), description: null, artSrc: null }
-        : null,
+      stageIndex: stage.StageIndex || null,
+      chapter,
       stageType: stage.StageType ?? null,
       stageHard: stage.StageHard ?? null,
       commentLevel: stage.CommentLevel ?? null,
       mobStage: stage.MobStage ?? null,
       limitTime: stage.LimitTime ?? null,
-      maxTime: stage.MaxTime ?? null,
-      consumeType: stage.ConsumeType ?? null,
-      consumeAmount: stage.ConsumeAmount ?? null,
-      dropCoin: stage.DropCoin ?? null,
-      playerExp: stage.PlayerEXP ?? null,
-      rebornTime: stage.RebornTime ?? null,
+      // The game calls the energy of ConsumeType 1 and Res 8 (RewardResEnergy) by one name.
+      cost: stage.ConsumeType === 1 ? rewardRef({ Type: 1, ID: 8, Num: stage.ConsumeAmount }) : null,
+      cree: stage.DropCoin ? rewardRef({ Type: 1, ID: 5, Num: stage.DropCoin }) : null,
+      playerExp: stage.PlayerEXP || null,
       icon: stage.StageIcon || null,
       prefab: stage.StagePrefab || null,
       itemPreview: stage.ItemPreview || null,
       baseCond: stage.BaseCond || null,
       avgIds: [stage.Avg1, stage.Avg2].filter(Boolean),
       monsters,
-      drops: dropsForStage,
+      rewards: {
+        first: packContents(stage.DropID).map(dropRef),
+        repeat: packContents(stage.RepeatDropID).map(dropRef)
+      },
       unlock: stage.UnlockList || [],
       counts: {
         monsters: monsters.filter((monster) => monster.resolved).length,
-        unresolvedMonsters: unresolvedPreviews.length,
-        drops: dropsForStage.filter((drop) => drop.resolved).length
+        unresolvedMonsters: unresolvedPreviews.length
       },
       notes: unresolvedPreviews.length
         ? [`Stage.MonsterPreview contains ${unresolvedPreviews.length} ID(s) with no matching Monster record: ${unresolvedPreviews.join(', ')}.`]
@@ -1989,7 +1877,7 @@ function main() {
 
   console.log('Building search index...');
   const searchDocs = buildSearchIndex({
-    characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, drops, recipes, story: storyEntries
+    characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, recipes, story: storyEntries
   });
 
   // ---- Game systems: achievements, tasks, recruitment, outfits ----
@@ -2564,6 +2452,7 @@ function main() {
 
   // ---- Daily resource dungeons (ResDungeon): names/descriptions are still placeholders ----
   const resStageById = new Map(stages.map((stage) => [stage.id, stage]));
+  const packsOf = (row, field) => (tableData.Stage || []).filter((stage) => row.StageList?.includes(stage.ID)).map((stage) => stage[field]);
   const resDungeons = (tableData.ResDungeon || [])
     .slice()
     .sort((a, b) => (a.Sort ?? a.ID) - (b.Sort ?? b.ID))
@@ -2573,9 +2462,12 @@ function main() {
       workingName: RES_DUNGEON[row.ID]?.name ?? null,
       bossSrc: avatarSrc(RES_DUNGEON[row.ID]?.boss),
       description: textOrNull(row.Des),
-      settleType: row.SettleType ?? null,
       locked: (row.UnlockList || []).some((rule) => rule.EventType === 1 && Number(rule.Num) >= 999),
-      preview: rewardsOf(row.PreviewList).filter((reward) => reward.name),
+      // What all its floors give: the amounts of a run grow from floor to floor.
+      rewards: {
+        first: dropRanges(packContents, packsOf(row, 'DropID')).map(dropRef),
+        repeat: dropRanges(packContents, packsOf(row, 'RepeatDropID')).map(dropRef)
+      },
       stages: (row.StageList || [])
         .map((id) => resStageById.get(id))
         .filter(Boolean)
@@ -2584,10 +2476,9 @@ function main() {
           path: stage.path,
           index: stage.stageIndex,
           recommendedLevel: stage.commentLevel,
-          staminaCost: stage.consumeType === 1 ? stage.consumeAmount : null,
+          cost: stage.cost,
           timeLimit: stage.limitTime,
-          goal: stage.baseCond ? textOrNull(stage.baseCond) : null,
-          drops: stage.counts?.drops ?? (stage.drops || []).length
+          rewards: stage.rewards.repeat
         }))
     }));
 
@@ -2608,12 +2499,7 @@ function main() {
     return out;
   };
   const hasAmount = (amounts) => Object.values(amounts).some((value) => value > 0);
-  const dropRowById = new Map((tableData.Drop || []).map((row) => [row.ID, row]));
-  const dropPoolRowById = new Map((tableData.DropPool || []).map((row) => [row.ID, row]));
-  const stageDropAmounts = (row) => {
-    const pools = (dropRowById.get(row.DropID)?.DropPoolIds || []).map((id) => dropPoolRowById.get(id)).filter((pool) => pool && pool.DropRate === 1000 && (pool.RewardPools || []).length === 1);
-    return amountsOf(pools.flatMap((pool) => pool.RewardPools));
-  };
+  const stageDropAmounts = (row) => amountsOf(packContents(row.DropID).filter(({ chance }) => chance === 1).map(({ reward }) => reward));
   const normalizedStageById = new Map(stages.map((stage) => [stage.id, stage]));
   const stageItems = (type) =>
     (tableData.Stage || [])
@@ -3158,7 +3044,6 @@ function main() {
       items: items.length,
       enemies: enemies.length,
       buffs: buffs.length,
-      drops: drops.length,
       recipes: recipes.length,
       recipesOnly: recipeEntities.length,
       compose: composeEntities.length,
@@ -3220,7 +3105,6 @@ function main() {
       { key: 'equipment', label: 'Weapons / Equipment', count: equipment.length, href: '/equipment' },
       { key: 'items', label: 'Items / Materials', count: items.filter((item) => item.inGame).length, href: '/items' },
       { key: 'enemies', label: 'Enemies', count: enemies.length, href: '/enemies' },
-      { key: 'drops', label: 'Drops', count: drops.length, href: '/drops' },
       { key: 'recipes', label: 'Recipes', count: recipes.length, href: '/recipes' },
       { key: 'story', label: 'Story / Lore', count: storyEntries.length, href: '/story' },
       { key: 'search', label: 'Search', count: searchDocs.length, href: '/search' }
@@ -3237,10 +3121,12 @@ function main() {
   sizes['skills.json'] = writeJson('skills.json', skills);
   sizes['equipment.json'] = writeJson('equipment.json', equipment);
   sizes['items.json'] = writeJson('items.json', items);
-  sizes['redirects.json'] = writeJson('redirects.json', itemRedirects({ tables: tableData, dump: itemRows, itemOf, itemNamed, upcomingTidemarks: upcoming.tidemarks }));
+  sizes['redirects.json'] = writeJson('redirects.json', {
+    ...itemRedirects({ tables: tableData, dump: itemRows, itemOf, itemNamed, upcomingTidemarks: upcoming.tidemarks }),
+    ...dropRedirects(tableData)
+  });
   sizes['enemies.json'] = writeJson('enemies.json', enemies);
   sizes['buffs.json'] = writeJson('buffs.json', buffs);
-  sizes['drops.json'] = writeJson('drops.json', drops);
   sizes['recipes.json'] = writeJson('recipes.json', recipes);
   sizes['stages.json'] = writeJson('stages.json', stages);
   sizes['story.json'] = writeJson('story.json', storyEntries);
@@ -3285,7 +3171,7 @@ function main() {
   console.log(`Tables: ${meta.counts.tables} | records: ${meta.counts.tableRecords}`);
   console.log(`Characters: ${characters.length} | skills: ${skills.length} | equipment: ${equipment.length}`);
   console.log(`Items: ${items.length} (${items.filter((item) => item.inGame).length} in the game) | enemies: ${enemies.length}`);
-  console.log(`Drops: ${drops.length} | recipes: ${recipes.length} | stages: ${stages.length} | story: ${storyEntries.length} | search: ${searchDocs.length}`);
+  console.log(`Recipes: ${recipes.length} | stages: ${stages.length} | story: ${storyEntries.length} | search: ${searchDocs.length}`);
   console.log(`VI usable keys: ${viMap.size}/${zhMap.size} (Crowdin: ${viSourceCounts.crowdin ?? 0}; reused: ${(viSourceCounts['reuse-crowdin'] ?? 0) + (viSourceCounts['reuse-legacy'] ?? 0)}; legacy: ${viSourceCounts['legacy-dist-v30'] ?? 0})`);
   console.log(`Wrote ${Object.keys(sizes).length} files to data/normalized (${(Object.values(sizes).reduce((a, b) => a + b, 0) / 1024 / 1024).toFixed(2)} MB).`);
 }

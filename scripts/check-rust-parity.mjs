@@ -190,7 +190,6 @@ function main() {
     'items.json': 'items',
     'enemies.json': 'enemies',
     'buffs.json': 'buffs',
-    'drops.json': 'drops',
     'recipes.json': 'recipes',
     'stages.json': 'stages',
     'story.json': 'story',

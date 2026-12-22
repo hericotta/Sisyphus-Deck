@@ -63,7 +63,6 @@ export function discoverySeeds(fixtures) {
     ['story-detail', fixtures.story?.path],
     ['tidemark-detail', fixtures.tidemark?.path],
     ['stage-detail', fixtures.stage?.path],
-    ['drop-detail', fixtures.drop?.path],
     ['recipe-detail', fixtures.recipe?.path]
   ];
 

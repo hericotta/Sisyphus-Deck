@@ -3,10 +3,6 @@ import { loadData } from '../lib/fixtures.mjs';
 import { probe } from '../lib/http.mjs';
 import { abyssSupports, abyssTowers, cards, mainHeading, pickFilter, resultLinks, rosterCards, submitForm } from './helpers.mjs';
 
-function tableRows(page) {
-  return page.locator('main table.data-table tbody tr');
-}
-
 /** Equipment sets of the dataset: id → name, pieces and the rarity levels of the pieces. */
 function equipmentSets() {
   const sets = new Map();
@@ -454,27 +450,42 @@ export const listTests = [
   },
   {
     id: 'DROP-001',
-    name: 'Drops state filter renders a stable result state',
+    name: 'The drops overview names everyone who gives something, and old pack addresses lead there',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P2',
-    preconditions: 'Drop data exposes state facets.',
+    preconditions: 'Stage, enemy and system data is built.',
     steps: [
-      'Open /drops and assert rows and drop detail links.',
-      'Pick the first state.',
-      'Assert the URL and that rows or an explicit empty state are rendered.'
+      'Open /drops and collect the links and rewards of its three parts.',
+      'Compare them with the story stages, dungeons and enemies of the dataset that give something.',
+      'Open the address of a former drop pack and assert the stage it belongs to.'
     ],
-    expected: 'Drop filtering applies state to the URL and renders either matching rows or a clear empty state.',
+    expected: 'The overview lists each story stage, dungeon and enemy with rewards once, and each row shows what it gives.',
     async run(ctx) {
       await ctx.goto('/drops');
-      assertAtLeast(await tableRows(ctx.page).count(), 1, 'Drops page rendered no rows');
-      const detailLinks = ctx.page.locator('main table.data-table a[href^="/drops/"]');
-      assertAtLeast(await detailLinks.count(), 1, 'Drops table has no detail links');
-      const { value: state } = await pickFilter(ctx.page, 'state');
-      const rowCount = await tableRows(ctx.page).count();
-      const mainText = await ctx.page.locator('#main-content').innerText();
-      assert(rowCount > 0 || mainText.trim().length > 30, 'Drop filter produced neither rows nor an empty state');
-      ctx.setActual(`state=${state} rendered ${rowCount} row(s) or an explicit empty state.`);
+      const givers = {
+        story: (loadData('stages') ?? []).filter((stage) => stage.chapter.number && stage.rewards.first.length).map((stage) => stage.path),
+        dungeons: (loadData('systems')?.resDungeons ?? []).map((dungeon) => `/resource-dungeons#res-${dungeon.id}`),
+        field: (loadData('enemies') ?? []).filter((enemy) => enemy.drops.length).map((enemy) => enemy.path)
+      };
+      const seen = [];
+      for (const [part, expected] of Object.entries(givers)) {
+        assertAtLeast(expected.length, 1, `No ${part} entry with rewards in the dataset`);
+        const rows = await ctx.page.locator(`#drops-${part} ul.panel-flat > li`).evaluateAll((items) =>
+          items.map((item) => ({
+            from: [...item.querySelectorAll(':scope > div a[href]')].map((link) => link.getAttribute('href')),
+            rewards: item.querySelectorAll('.reward-chip').length
+          }))
+        );
+        assertEqual(rows.flatMap((row) => row.from).sort().join(', '), expected.sort().join(', '), `The ${part} links are not those of the dataset`);
+        assert(rows.every((row) => row.rewards > 0), `A ${part} row shows no rewards`);
+        seen.push(`${part} ${expected.length}`);
+      }
+      const [address, target] = Object.entries(loadData('redirects') ?? {}).find(([from, to]) => from.startsWith('/drops/') && to.startsWith('/stages/')) ?? [];
+      assert(address, 'No former drop pack leads to a stage');
+      await ctx.goto(address);
+      assertEqual(new URL(ctx.page.url()).pathname, target, `${address} leads elsewhere`);
+      ctx.setActual(`Entries with rewards: ${seen.join(', ')}; ${address} leads to ${target}.`);
     }
   },
   {

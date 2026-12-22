@@ -1,5 +1,5 @@
 import { t, tf, type Locale, type TranslationKey } from './i18n';
-import { display, formatNumber, rarityLabel } from './format';
+import { display, formatAmount, formatChance, formatNumber, rarityLabel } from './format';
 
 /** Wording of the item pages: names of groups, ways to get an item, one line per entry. */
 
@@ -80,14 +80,14 @@ export function itemEntryTile(locale: Locale, side: ItemSide, kind: string, entr
   const details: string[] = [];
   if (entry.tag) details.push(entry.tag);
   if (entry.rarities?.length) details.push([...new Set([entry.rarities[0], entry.rarities.at(-1)])].map(rarityLabel).join('–'));
-  if (entry.chance < 1) details.push(`${t(locale, 'drops.chance')} ${number(Math.round(entry.chance * 1000) / 10)}%`);
+  if (entry.chance < 1) details.push(`${t(locale, 'drops.chance')} ${formatChance(entry.chance, locale)}`);
   if (entry.group) details.push(text(entry.group));
   if (entry.shop) details.push(text(entry.shop));
   if (entry.price) details.push(`${number(entry.price.num)} ${text(entry.price.name)}`);
   if (entry.limit) details.push(tf(locale, SHOP_LIMITS[entry.cycle] ?? 'shop.limit.total', { n: entry.limit }));
 
   let amount: string | null = null;
-  if (entry.num) amount = side === 'uses' && kind === 'shop' ? number(entry.num) : `×${number(entry.num)}${entry.max > entry.num ? `–${number(entry.max)}` : ''}`;
+  if (entry.num) amount = side === 'uses' && kind === 'shop' ? number(entry.num) : formatAmount(entry, locale);
 
   return {
     href: entry.path ?? null,

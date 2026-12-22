@@ -1,0 +1,27 @@
+<script lang="ts">
+  /** Who gives what: stages, dungeons or enemies on the left, their rewards on the right. */
+  import type { Locale } from '#lib/i18n';
+  import { r2Src } from '#lib/assets';
+  import RewardList from './RewardList.svelte';
+
+  type Giver = { path: string; label: string; title?: string; iconSrc?: string | null };
+  let { rows, locale }: { rows: { from: Giver[]; note?: string; rewards: any[] }[]; locale: Locale } = $props();
+</script>
+
+<ul class="panel-flat divide-y divide-hull-600/60">
+  {#each rows as row, index (index)}
+    <li class="grid gap-x-5 gap-y-2 p-3 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:items-center">
+      <div class="flex min-w-0 flex-wrap items-center gap-1.5">
+        {#each row.from as giver (giver.path)}
+          {@const icon = r2Src(giver.iconSrc)}
+          <a href={giver.path} title={giver.title} class="chip min-w-0 hover:border-crimson-400">
+            {#if icon}<img src={icon} alt="" width="20" height="20" loading="lazy" decoding="async" class="-ml-1 h-5 w-5 flex-none rounded-sm object-cover" />{/if}
+            <span class="truncate tabular-nums">{giver.label}</span>
+          </a>
+        {/each}
+        {#if row.note}<span class="text-2xs text-foam-500">{row.note}</span>{/if}
+      </div>
+      <RewardList rewards={row.rewards} {locale} />
+    </li>
+  {/each}
+</ul>

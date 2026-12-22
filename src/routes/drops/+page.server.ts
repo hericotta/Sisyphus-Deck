@@ -1,48 +1,36 @@
 import type { PageServerLoad } from './$types';
-import { getDrops } from '#lib/server/data';
-import { paginate } from '#lib/pagination';
-import { matchesQuery, searchText } from '#lib/search-text';
+import { getEnemies, getStages, getSystems } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
-function haystack(drop: any): string {
-  return searchText([
-    drop.id,
-    drop.label?.vi,
-    drop.label?.en,
-    ...drop.pools.flatMap((pool: any) => [pool.id, pool.label?.vi, pool.label?.en]),
-    ...drop.stages.flatMap((stage: any) => [stage.id, stage.stageIndex, stage.name?.zh, stage.name?.vi, stage.name?.en])
-  ]);
-}
+/** Entries that give exactly the same share one row. */
+const byRewards = (entries: any[], rewardsOf: (entry: any) => any[]) =>
+  [...Map.groupBy(entries, (entry) => JSON.stringify(rewardsOf(entry))).values()].map((from) => ({ from, rewards: rewardsOf(from[0]) }));
 
-export const load: PageServerLoad = localizedLoad(({ url }) => {
-  const q = (url.searchParams.get('q') ?? '').trim();
-  const sort = url.searchParams.get('sort') ?? 'id';
-  const state = url.searchParams.get('state') ?? '';
-  const all = getDrops();
-
-  let filtered = all.filter((drop) => {
-    if (q && !matchesQuery(haystack(drop), q)) return false;
-    if (state === 'found' && !drop.pools.some((pool: any) => pool.found)) return false;
-    if (state === 'missing' && !drop.pools.some((pool: any) => !pool.found)) return false;
-    if (state === 'stages' && !drop.stages.length) return false;
-    if (state === 'no-pools' && drop.pools.length) return false;
-    return true;
+export const load: PageServerLoad = localizedLoad(() => {
+  // Chapters have a number; the Abyss routes and dungeons that stages also belong to have none.
+  const story = getStages().filter((stage) => stage.chapter.number && stage.rewards.first.length);
+  const chapters = [...Map.groupBy(story, (stage) => stage.chapter.id).values()].map((stages) => {
+    const { id, number, name } = stages[0].chapter;
+    return {
+      id,
+      number,
+      name,
+      rows: byRewards(stages, (stage) => stage.rewards.first).map(({ from, rewards }) => ({
+        from: from.map((stage) => ({ path: stage.path, index: stage.stageIndex, name: stage.name })),
+        rewards
+      }))
+    };
   });
-
-  filtered = filtered.slice().sort((a, b) => {
-    if (sort === 'pools') return b.counts.pools - a.counts.pools || a.id - b.id;
-    if (sort === 'rewards') return b.counts.rewards - a.counts.rewards || a.id - b.id;
-    if (sort === 'stages') return b.counts.stages - a.counts.stages || a.id - b.id;
-    return a.id - b.id;
-  });
-
-  const page = paginate(filtered, url.searchParams.get('page'), 30);
-  return {
-    ...page,
-    baseUrl: `${url.pathname}${url.search}`,
-    filters: { q, sort, state },
-    totalAll: all.length,
-    totalPools: all.reduce((sum, drop) => sum + drop.counts.pools, 0),
-    totalRewards: all.reduce((sum, drop) => sum + drop.counts.rewards, 0)
-  };
+  const dungeons = getSystems().resDungeons.map(({ id, name, workingName, bossSrc, rewards, stages }: any) => ({
+    id,
+    name: name ?? workingName,
+    bossSrc,
+    floors: [stages[0].index, stages.at(-1).index],
+    rewards
+  }));
+  const enemies = byRewards(
+    getEnemies().filter((enemy) => enemy.drops.length),
+    (enemy) => enemy.drops
+  ).map(({ from, rewards }) => ({ from: from.map(({ path, name, iconSrc }) => ({ path, name, iconSrc })), rewards }));
+  return { chapters, dungeons, enemies };
 });
