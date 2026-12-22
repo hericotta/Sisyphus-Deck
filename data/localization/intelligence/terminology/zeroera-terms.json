@@ -1581,29 +1581,6 @@
       "approvalStatus": "unapproved-observation"
     },
     {
-      "term": "The Navigator",
-      "occurrencesInEn": 35,
-      "examples": [
-        {
-          "sourceKey": "CrewReply.1010.1",
-          "source": "对吧对吧！领航者最懂了！",
-          "target": "Right, right?! The Navigator gets it!"
-        },
-        {
-          "sourceKey": "CrewReply.1030.1",
-          "source": "领航者也发了！西维林，就差你啦！",
-          "target": "The Navigator sent one too! Severin, you're the only one left!"
-        },
-        {
-          "sourceKey": "HeroStory.3004",
-          "source": "医疗5号每天的工作内容其实并不复杂，只是根据固定的线路，从医疗室出发，对路过的船员做简单身体扫描，顺便一路检测各处卫生情",
-          "target": "RTW-5's daily work was actually not complicated: following a fixed route, starti"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
       "term": "Observation Lounge",
       "occurrencesInEn": 31,
       "examples": [
@@ -1759,6 +1736,29 @@
           "sourceKey": "VoiceName.300204",
           "source": "打招呼-深夜",
           "target": "Greeting - Late Night"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
+      "term": "The Navigator",
+      "occurrencesInEn": 21,
+      "examples": [
+        {
+          "sourceKey": "CrewReply.1010.1",
+          "source": "对吧对吧！领航者最懂了！",
+          "target": "Right, right?! The Navigator gets it!"
+        },
+        {
+          "sourceKey": "CrewReply.1030.1",
+          "source": "领航者也发了！西维林，就差你啦！",
+          "target": "The Navigator sent one too! Severin, you're the only one left!"
+        },
+        {
+          "sourceKey": "HeroStory.3004",
+          "source": "医疗5号每天的工作内容其实并不复杂，只是根据固定的线路，从医疗室出发，对路过的船员做简单身体扫描，顺便一路检测各处卫生情",
+          "target": "RTW-5's daily work was actually not complicated: following a fixed route, starti"
         }
       ],
       "origin": "frequency-observation-en",

@@ -64,6 +64,14 @@ class Reading {
     this.#save();
   }
 
+  /** Adds what another browser has marked. */
+  merge({ read, last }: Stored) {
+    this.load();
+    this.#read = [...new Set([...this.#read, ...read])];
+    this.last = last ?? this.last;
+    this.#save();
+  }
+
   clear() {
     this.#read = [];
     this.last = null;

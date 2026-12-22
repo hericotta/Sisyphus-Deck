@@ -107,7 +107,7 @@
   />
 
   <div class="flex min-w-0 flex-col">
-    <Topbar locale={data.locale} languages={data.languages} {mobileOpen} onmenu={() => (mobileOpen = true)} />
+    <Topbar locale={data.locale} languages={data.languages} player={data.player} {mobileOpen} onmenu={() => (mobileOpen = true)} />
     <BgmPlayer locale={data.locale} />
     <main
       id="main-content"

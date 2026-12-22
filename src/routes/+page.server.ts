@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getCharacters, getEquipment, getTidemarks } from '#lib/server/data';
 import { formatBirthday } from '#lib/format';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { latestUpdates } from '#lib/server/updates';
 
 const STRIP = 6;
 const byRarity = (a: any, b: any) => (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || a.id - b.id;
@@ -43,5 +44,5 @@ export const load: PageServerLoad = localizedLoad(({ locals }) => {
       date: formatBirthday(character.birthday, locals.locale)
     }));
   // The page switches to the visitor's own calendar day once it runs in the browser.
-  return { characters, tidemarks, counts, birthdays, today: new Date().toISOString().slice(0, 10) };
+  return { characters, tidemarks, counts, birthdays, updates: latestUpdates(), today: new Date().toISOString().slice(0, 10) };
 });

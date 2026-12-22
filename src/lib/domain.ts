@@ -1,6 +1,6 @@
 import type { TranslationKey } from './i18n';
 
-export type DomainId = 'bridge' | 'crew' | 'recruit' | 'voyage' | 'modes' | 'comms' | 'cargo' | 'systems' | 'codex';
+export type DomainId = 'bridge' | 'crew' | 'recruit' | 'voyage' | 'modes' | 'comms' | 'cargo' | 'systems' | 'news' | 'profile' | 'codex';
 
 /**
  * A navigation node. Domains hold up to two levels of nodes, so the sidebar
@@ -145,8 +145,28 @@ export const domains: Domain[] = [
       { href: '/guide', labelKey: 'nav.guide', icon: 'info' }
     ]
   },
-  // Search is reached from the top bar; this entry only gives /search its
-  // breadcrumb and icon and is not listed in the navigation.
+  {
+    // About the site itself, not the game.
+    id: 'news',
+    href: '/announcements',
+    icon: 'megaphone',
+    labelKey: 'nav.news',
+    microKey: 'domain.news.micro',
+    links: [
+      { href: '/announcements', labelKey: 'nav.announcements', icon: 'megaphone' },
+      { href: '/devlog', labelKey: 'nav.devlog', icon: 'wrench' }
+    ]
+  },
+  // The profile and the search are reached from the top bar; these entries only give
+  // them a breadcrumb and an icon and are not listed in the navigation.
+  {
+    id: 'profile',
+    href: '/profile',
+    icon: 'user',
+    labelKey: 'nav.profile',
+    microKey: 'nav.profile',
+    links: [{ href: '/profile', labelKey: 'nav.profile', icon: 'user' }]
+  },
   {
     id: 'codex',
     href: '/search',
@@ -171,7 +191,7 @@ export function domainPageLinks(domain: Domain): (DomainLink & { href: string })
 }
 
 /** Domains listed in the sidebar and on the home page. */
-export const navDomains = domains.filter((domain) => domain.id !== 'codex');
+export const navDomains = domains.filter((domain) => domain.id !== 'codex' && domain.id !== 'profile');
 
 function matches(pathname: string, href: string): boolean {
   if (href === '/') return pathname === '/';

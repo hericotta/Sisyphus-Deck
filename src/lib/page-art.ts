@@ -36,7 +36,10 @@ export const PAGE_ART: Record<string, string> = {
   '/tasks': 'scenes/bg_pq.webp',
   '/achievements': 'scenes/bg_zhhd.webp',
   '/customization': 'scenes/CityStreet.webp',
-  '/guide': 'scenes/LoadingBg_SisyphusDock.webp'
+  '/guide': 'scenes/LoadingBg_SisyphusDock.webp',
+  '/profile': 'scenes/board_room.webp',
+  '/announcements': 'scenes/bg_ct01.webp',
+  '/devlog': 'scenes/bg_zb.webp'
 };
 
 export function pageArt(pathname: string): string | null {

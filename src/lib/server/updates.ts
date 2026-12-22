@@ -1,0 +1,268 @@
+/**
+ * News about the site: announcements for its visitors, and the devlog with what changed.
+ * Newest first; to add one, put an entry at the top with its text in all three languages.
+ * Say what a visitor notices; tests/updates.test.mjs checks the rest.
+ */
+import type { Localized } from '#lib/format';
+
+type Text = { vi: string; en: string; zh: string };
+
+export type Update = {
+  /** Names the entry in its address: /devlog#story-reader. */
+  id: string;
+  /** Day it went live, in Vietnam. */
+  date: string;
+  title: Text;
+  /** Paragraphs. */
+  text?: Text[];
+  /** What changed, one point each. */
+  points?: Text[];
+  /** The page it is about. */
+  link?: { href: string; label: Text };
+};
+
+export const announcements: Update[] = [
+  {
+    id: 'your-profile',
+    date: '2026-12-23',
+    title: {
+      vi: 'Đặt tên và chọn ảnh đại diện của bạn',
+      en: 'Choose your name and avatar',
+      zh: '设置你的名字和头像'
+    },
+    text: [
+      {
+        vi: 'Giờ bạn có thể tạo hồ sơ trên trang mà không cần email hay mật khẩu. Hãy đặt một cái tên và chọn một ảnh đại diện trong game: các nhân vật sẽ gọi bạn bằng tên đó trong cốt truyện, tin nhắn và lời thoại.',
+        en: 'You can now make a profile here without an email or a password. Pick a name and one of the avatars of the game, and the characters call you by that name in the story, in their messages and in their voice lines.',
+        zh: '现在无需邮箱和密码即可在本站创建档案。取一个名字，再选一个游戏头像，角色们便会在剧情、消息和语音中用这个名字称呼你。'
+      },
+      {
+        vi: 'Hồ sơ nằm trong trình duyệt của bạn, không có tài khoản nào trên máy chủ. Đổi máy thì dùng mã chuyển ở trang hồ sơ.',
+        en: 'The profile stays in your browser; there is no account on a server. To move to another device, use the transfer code on the profile page.',
+        zh: '档案保存在你的浏览器中，服务器上没有账号。更换设备时，请使用档案页的转移码。'
+      }
+    ],
+    link: { href: '/profile', label: { vi: 'Mở hồ sơ', en: 'Open the profile', zh: '打开档案' } }
+  },
+  {
+    id: 'test-data',
+    date: '2026-12-23',
+    title: {
+      vi: 'Dữ liệu là của bản thử nghiệm',
+      en: 'The data comes from the test version',
+      zh: '数据来自测试版本'
+    },
+    text: [
+      {
+        vi: 'Số liệu, lời thoại và hình ảnh ở đây thuộc bản thử nghiệm của game và có thể khác khi game phát hành. Nội dung mà game chưa mở được ghi rõ ngay tại chỗ.',
+        en: 'Numbers, texts and pictures here belong to the test version of the game and may be different at release. Content the game has not opened yet says so where it is shown.',
+        zh: '本站的数值、文本和图片均属于游戏测试版本，正式上线时可能有所不同。游戏尚未开放的内容会在相应位置注明。'
+      },
+      {
+        vi: 'Sisyphus là trang do người hâm mộ làm, không phải trang chính thức của ZeroERA.',
+        en: 'Sisyphus is made by fans. It is not the official site of ZeroERA.',
+        zh: 'Sisyphus 由玩家自发制作，并非 ZeroERA 官方网站。'
+      }
+    ]
+  },
+  {
+    id: 'removed-sections',
+    date: '2026-12-22',
+    title: {
+      vi: 'Bốn mục đã được gỡ khỏi trang',
+      en: 'Four sections have been removed',
+      zh: '四个栏目已下线'
+    },
+    text: [
+      {
+        vi: 'Các mục Kỹ năng, Hệ thống trang bị, Kho âm thanh và Thư viện ảnh không còn nữa, nên liên kết cũ tới đó sẽ báo không tìm thấy. Kỹ năng vẫn xem được ở trang của từng nhân vật và kẻ địch, còn các bộ trang bị vẫn ở mục Trang bị.',
+        en: 'The sections Skills, Equipment system, Audio archive and Image gallery are gone, so old links to them no longer work. Skills are still on the page of each character and enemy, and the equipment sets are still under Equipment.',
+        zh: '技能、装备系统、音频库和图库四个栏目已下线，旧链接将无法访问。技能仍可在各角色和敌人的页面查看，装备套装仍在“装备”栏目中。'
+      }
+    ],
+    link: { href: '/equipment', label: { vi: 'Xem trang bị', en: 'See the equipment', zh: '查看装备' } }
+  }
+];
+
+export const devlog: Update[] = [
+  {
+    id: 'your-name',
+    date: '2026-12-23',
+    title: {
+      vi: 'Câu chuyện gọi tên bạn',
+      en: 'The story calls you by your name',
+      zh: '剧情会叫你的名字'
+    },
+    points: [
+      {
+        vi: 'Hồ sơ với tên và ảnh đại diện trong game. Tên bạn thay cho "Người Dẫn Lối" ở những chỗ nhân vật gọi bạn; chỗ nói về chức danh thì giữ nguyên.',
+        en: 'A profile with a name and an avatar of the game. Your name takes the place of "Navigator" where the characters mean you; where the title is meant, it stays.',
+        zh: '新增档案，可设置名字和游戏头像。角色称呼你时，“领航者”会换成你的名字；指代职务时保持不变。'
+      },
+      {
+        vi: 'Lời dẫn truyện và phần tóm tắt giờ kể cho "bạn". Lời thoại của nhân vật không đổi.',
+        en: 'The narration and the summaries now speak to "you". What the characters say has not changed.',
+        zh: '越南语和英语版的旁白与剧情概要改为以“你”来叙述，角色台词未作改动。'
+      },
+      {
+        vi: 'Mã chuyển mang hồ sơ, các truyện đã đọc và kế hoạch nuôi sang thiết bị khác.',
+        en: 'A transfer code takes the profile, the stories you have read and your upgrade plan to another device.',
+        zh: '转移码可将档案、已读剧情和培养规划带到其他设备。'
+      },
+      {
+        vi: 'Trang thông báo và nhật ký phát triển này.',
+        en: 'The announcements and this devlog.',
+        zh: '新增公告与本开发日志。'
+      }
+    ],
+    link: { href: '/profile', label: { vi: 'Mở hồ sơ', en: 'Open the profile', zh: '打开档案' } }
+  },
+  {
+    id: 'later-data',
+    date: '2026-12-23',
+    title: {
+      vi: 'Dữ liệu mới hơn, Khoảnh khắc và thẻ cào',
+      en: 'Later data, Moments and scratch cards',
+      zh: '更新的数据、动态与刮刮卡'
+    },
+    points: [
+      {
+        vi: 'Khoảng 1.800 văn bản của bản dựng mới hơn, kèm bản dịch tiếng Việt và tiếng Anh.',
+        en: 'About 1,800 texts of a later build, with their Vietnamese and English translations.',
+        zh: '收录较新版本的约 1,800 条文本，并附越南语和英语译文。'
+      },
+      {
+        vi: 'Bảng tin Khoảnh khắc có 116 bài đăng kèm ảnh và bình luận.',
+        en: 'The Moments feed has 116 posts with their pictures and comments.',
+        zh: '动态栏目共有 116 条帖子，附图片和评论。'
+      },
+      {
+        vi: 'Trang thẻ cào: tỷ lệ, giá trị trung bình và bản chơi thử. Game chưa mở tính năng này.',
+        en: 'A page for the scratch cards: odds, average return and a version to try. The game has not opened them yet.',
+        zh: '新增刮刮卡页面：概率、平均收益和试玩。游戏尚未开放此功能。'
+      },
+      {
+        vi: 'Biểu tượng vai trò lấy từ game, và nhiều câu tiếng Anh bị dịch từng chữ được viết lại.',
+        en: 'The role emblems are those of the game, and many word-for-word English texts are rewritten.',
+        zh: '职能图标改用游戏原图，并重写了许多逐字直译的英语文本。'
+      }
+    ],
+    link: { href: '/story?kind=moment', label: { vi: 'Xem Khoảnh khắc', en: 'See the Moments', zh: '查看动态' } }
+  },
+  {
+    id: 'pull-simulator',
+    date: '2026-12-22',
+    title: {
+      vi: 'Mô phỏng Liên Lạc, sinh nhật và đánh dấu đã đọc',
+      en: 'Recruitment simulator, birthdays and reading marks',
+      zh: '招募模拟、生日与已读标记'
+    },
+    points: [
+      {
+        vi: 'Mô phỏng Liên Lạc 1 lần và 10 lần trên mọi banner, theo tỷ lệ và bảo hiểm của game.',
+        en: 'Single and ten-pull simulator on every banner, with the odds and guarantees of the game.',
+        zh: '所有卡池均可模拟单抽和十连，概率与保底遵循游戏规则。'
+      },
+      {
+        vi: 'Mục cốt truyện nhớ bạn đã đọc tới đâu.',
+        en: 'The story section remembers how far you have read.',
+        zh: '剧情栏目会记住你的阅读进度。'
+      },
+      {
+        vi: 'Trang chủ báo sinh nhật sắp tới của các nhân vật.',
+        en: 'The home page shows whose birthday is next.',
+        zh: '首页显示即将过生日的角色。'
+      },
+      {
+        vi: 'Viết lại toàn bộ mô tả kỹ năng tiếng Anh của nhân vật.',
+        en: 'All English skill descriptions of the characters are rewritten.',
+        zh: '重写了角色的全部英语技能描述。'
+      }
+    ],
+    link: { href: '/gacha', label: { vi: 'Thử mô phỏng', en: 'Try the simulator', zh: '试用模拟器' } }
+  },
+  {
+    id: 'story-reader',
+    date: '2026-12-22',
+    title: {
+      vi: 'Trình đọc cốt truyện',
+      en: 'Story reader',
+      zh: '剧情阅读器'
+    },
+    points: [
+      {
+        vi: 'Kịch bản có chân dung người nói, lựa chọn của bạn, cảnh nền và nhạc.',
+        en: 'Scripts show who is speaking, your choices, the scenes and their music.',
+        zh: '剧本显示说话者头像、你的选项、场景与音乐。'
+      },
+      {
+        vi: 'Tin nhắn hiện trọn cuộc trò chuyện thay vì mỗi câu một trang.',
+        en: 'Text messages show the whole conversation instead of one page per line.',
+        zh: '消息以完整对话呈现，不再一句一页。'
+      },
+      {
+        vi: 'Thêm 7 truyện của AXE, Mikololo và Oday, cùng một phiên bản khác của phần mở đầu.',
+        en: 'Seven more stories of AXE, Mikololo and Oday, and another version of the opening.',
+        zh: '新增 AXE、米可洛洛和咏昼的 7 篇故事，以及开篇的另一个版本。'
+      }
+    ],
+    link: { href: '/story', label: { vi: 'Đọc cốt truyện', en: 'Read the story', zh: '阅读剧情' } }
+  },
+  {
+    id: 'items-and-drops',
+    date: '2026-12-22',
+    title: {
+      vi: 'Vật phẩm lấy ở đâu, dùng làm gì',
+      en: 'Where items come from and what they are for',
+      zh: '物品从哪里来、有什么用'
+    },
+    points: [
+      {
+        vi: 'Mỗi vật phẩm có một trang riêng ghi nguồn nhận và công dụng, kèm số lượng.',
+        en: 'Every item has its own page with its sources and uses, with amounts.',
+        zh: '每件物品都有独立页面，列出来源、用途及数量。'
+      },
+      {
+        vi: 'Phần thưởng ghi theo màn chơi, phó bản và kẻ địch, kèm tỷ lệ.',
+        en: 'Rewards are listed by stage, dungeon and enemy, with their chances.',
+        zh: '奖励按关卡、副本和敌人列出，并附概率。'
+      },
+      {
+        vi: 'Kẻ địch có chỉ số thật theo từng cấp.',
+        en: 'Enemies have their real stats for every level.',
+        zh: '敌人显示各等级的真实属性。'
+      }
+    ],
+    link: { href: '/items', label: { vi: 'Mở kho vật phẩm', en: 'Open the items', zh: '打开物品' } }
+  },
+  {
+    id: 'translations',
+    date: '2026-12-19',
+    title: {
+      vi: 'Dịch xong cốt truyện',
+      en: 'The story is translated',
+      zh: '剧情翻译完成'
+    },
+    points: [
+      {
+        vi: '83 kịch bản cốt truyện đọc được bằng tiếng Việt và tiếng Anh.',
+        en: '83 story scripts can be read in Vietnamese and English.',
+        zh: '83 篇剧情剧本已有越南语和英语译文。'
+      },
+      {
+        vi: 'Thêm 40 chương tiểu sử còn thiếu của các nhân vật.',
+        en: 'The 40 missing chapters of the character stories are in.',
+        zh: '补齐了角色故事中缺失的 40 个章节。'
+      }
+    ],
+    link: { href: '/characters', label: { vi: 'Xem nhân vật', en: 'See the characters', zh: '查看角色' } }
+  }
+];
+
+/** The newest entry of each list, for the home page. */
+export function latestUpdates() {
+  return [
+    { kind: 'announcements' as const, entry: announcements[0] },
+    { kind: 'devlog' as const, entry: devlog[0] }
+  ].map(({ kind, entry }) => ({ kind, id: entry.id, date: entry.date, title: entry.title as Localized }));
+}

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import { avatarGroups, avatarName } from '#lib/avatars';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
@@ -12,17 +13,8 @@
   let title = $derived(t(locale, 'nav.customization'));
   const heroName = (hero: any) => text(hero?.name) ?? '—';
 
-  let characterAvatars = $derived(custom.avatars.filter((a: any) => a.kind === 'default' || a.kind === 'character').sort((a: any, b: any) => Number(b.kind === 'default') - Number(a.kind === 'default')));
-  let outfitAvatars = $derived(custom.avatars.filter((a: any) => a.kind === 'outfit'));
-  let affinityAvatars = $derived(custom.avatars.filter((a: any) => a.kind === 'affinity'));
+  let groups = $derived(avatarGroups<any>(custom.avatars, locale));
 
-  // Avatar names: a character avatar is the character's name, an outfit avatar
-  // "Character · Outfit", an affinity avatar "<Character>'s Memory".
-  function avatarName(avatar: any): string {
-    if (avatar.kind === 'outfit') return `${heroName(avatar.hero)} · ${text(avatar.skin) ?? ''}`;
-    if (avatar.kind === 'affinity') return tf(locale, 'cust.memoryName', { hero: heroName(avatar.hero) });
-    return heroName(avatar.hero) ?? text(avatar.name) ?? '—';
-  }
   function unlockText(avatar: any): string {
     if (avatar.kind === 'default') return t(locale, 'cust.unlock.default');
     if (avatar.kind === 'character') return tf(locale, 'cust.unlock.character', { hero: heroName(avatar.hero) });
@@ -50,9 +42,9 @@
         <Portrait src={avatar.iconSrc} size={56} round />
         <div class="min-w-0">
           {#if avatar.hero}
-            <a href={avatar.hero.path} class="block truncate text-sm font-semibold text-foam-100 hover:text-crimson-300">{avatarName(avatar)}</a>
+            <a href={avatar.hero.path} class="block truncate text-sm font-semibold text-foam-100 hover:text-crimson-300">{avatarName(avatar, locale)}</a>
           {:else}
-            <p class="truncate text-sm font-semibold text-foam-100">{avatarName(avatar)}</p>
+            <p class="truncate text-sm font-semibold text-foam-100">{avatarName(avatar, locale)}</p>
           {/if}
           <p class="text-xs leading-5 text-foam-400">{unlockText(avatar)}</p>
         </div>
@@ -67,23 +59,13 @@
       <h2 class="section-title mb-1">{t(locale, 'cust.avatars')}</h2>
       <p class="text-xs text-foam-400">{t(locale, 'cust.avatarsDesc')}</p>
     </div>
-    <div>
-      <h3 class="mb-2 text-sm font-semibold text-brass-300">{t(locale, 'cust.group.character')} <span class="text-foam-500">· {characterAvatars.length}</span></h3>
-      {@render avatarGrid(characterAvatars)}
-    </div>
-    {#if outfitAvatars.length}
+    {#each groups as group (group.id)}
       <div>
-        <h3 class="mb-2 text-sm font-semibold text-brass-300">{t(locale, 'cust.group.outfit')} <span class="text-foam-500">· {outfitAvatars.length}</span></h3>
-        {@render avatarGrid(outfitAvatars)}
+        <h3 class="mb-2 text-sm font-semibold text-brass-300">{group.label} <span class="text-foam-500">· {group.avatars.length}</span></h3>
+        {@render avatarGrid(group.avatars)}
+        {#if group.id === 'affinity'}<p class="mt-2 text-xs text-foam-500">{t(locale, 'cust.affinityNote')}</p>{/if}
       </div>
-    {/if}
-    {#if affinityAvatars.length}
-      <div>
-        <h3 class="mb-2 text-sm font-semibold text-brass-300">{t(locale, 'cust.group.affinity')} <span class="text-foam-500">· {affinityAvatars.length}</span></h3>
-        {@render avatarGrid(affinityAvatars)}
-        <p class="mt-2 text-xs text-foam-500">{t(locale, 'cust.affinityNote')}</p>
-      </div>
-    {/if}
+    {/each}
     <p class="text-xs text-foam-500">{t(locale, 'cust.thumbNote')}</p>
   </section>
 
