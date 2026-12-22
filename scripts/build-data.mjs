@@ -689,6 +689,11 @@ function main() {
   // In-repo VI/EN for those chapters, keyed by "heroId:level" (never invented at build time).
   const archiveStoryTranslationsPath = path.join(ROOT, 'data', 'archive-overlay', 'character-story-translations.json');
   const archiveStoryTranslations = fs.existsSync(archiveStoryTranslationsPath) ? readJson(archiveStoryTranslationsPath) : {};
+  // "档案三", in the words the text map uses for the other heroes.
+  const archiveStoryTitle = (zh) => {
+    const number = '一二三四五六'.indexOf(zh.replace('档案', '')) + 1;
+    return { key: null, zh, vi: number ? `Hồ sơ ${number}` : null, en: number ? `Archive ${['I', 'II', 'III', 'IV', 'V', 'VI'][number - 1]}` : null };
+  };
 
   const downloadedEn = localeSources.get('en');
   const enMap = new Map(downloadedEn?.byKey ?? []);
@@ -1268,7 +1273,7 @@ function main() {
           const translated = archiveStoryTranslations.chapters?.[`${hero.ID}:${chapter.level}`];
           return {
             level: chapter.level,
-            title: { key: null, zh: chapter.title, vi: null, en: null },
+            title: archiveStoryTitle(chapter.title),
             text: { key: null, zh: chapter.text, vi: translated?.vi ?? null, en: translated?.en ?? null },
             source: '612346.xyz'
           };

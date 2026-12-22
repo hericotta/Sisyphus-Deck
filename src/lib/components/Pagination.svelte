@@ -36,11 +36,11 @@
     </p>
     <div class="flex items-center gap-1">
       <a
-        href={href(page - 1)}
+        href={page <= 1 ? undefined : href(page - 1)}
+        role={page <= 1 ? 'link' : undefined}
         class="page-step {page <= 1 ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.prev')}
         aria-disabled={page <= 1}
-        tabindex={page <= 1 ? -1 : undefined}
         rel="prev"
       ><Icon name="chevron-left" size={14} /><span class="hidden sm:inline">{t(locale, 'common.prev')}</span></a>
       {#each pages as number}
@@ -53,11 +53,11 @@
         >{number}</a>
       {/each}
       <a
-        href={href(page + 1)}
+        href={page >= totalPages ? undefined : href(page + 1)}
+        role={page >= totalPages ? 'link' : undefined}
         class="page-step {page >= totalPages ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.next')}
         aria-disabled={page >= totalPages}
-        tabindex={page >= totalPages ? -1 : undefined}
         rel="next"
       ><span class="hidden sm:inline">{t(locale, 'common.next')}</span><Icon name="chevron-right" size={14} /></a>
     </div>

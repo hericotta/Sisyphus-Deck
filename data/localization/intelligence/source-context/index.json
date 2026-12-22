@@ -18222,7 +18222,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[675].heroes[0].name"
+        "trail": "[54].lines[0].labelValue"
       }
     ],
     "Heroname.3002": [
@@ -18274,7 +18274,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[699].heroes[0].name"
+        "trail": "[56].lines[0].labelValue"
       }
     ],
     "Heroname.3003": [
@@ -18326,7 +18326,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[723].heroes[0].name"
+        "trail": "[37].lines[79].labelValue"
       }
     ],
     "Heroname.3004": [
@@ -18378,7 +18378,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[88].heroes[0].name"
+        "trail": "[7].lines[9].labelValue"
       }
     ],
     "Heroname.3005": [
@@ -18430,7 +18430,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[89].heroes[1].name"
+        "trail": "[7].lines[26].labelValue"
       }
     ],
     "Heroname.3006": [
@@ -18482,7 +18482,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[1179].heroes[0].name"
+        "trail": "[43].lines[23].labelValue"
       }
     ],
     "Heroname.3007": [
@@ -18534,7 +18534,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[1155].heroes[0].name"
+        "trail": "[52].lines[52].labelValue"
       }
     ],
     "Heroname.4001": [
@@ -18586,7 +18586,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[795].heroes[0].name"
+        "trail": "[60].lines[2].labelValue"
       }
     ],
     "Heroname.4002": [
@@ -18638,7 +18638,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[87].heroes[0].name"
+        "trail": "[1].lines[27].labelValue"
       }
     ],
     "Heroname.4003": [
@@ -18690,7 +18690,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[843].heroes[0].name"
+        "trail": "[7].lines[19].labelValue"
       }
     ],
     "Heroname.4004": [
@@ -18742,7 +18742,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[867].heroes[0].name"
+        "trail": "[7].lines[24].labelValue"
       }
     ],
     "Heroname.4005": [
@@ -18794,7 +18794,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[891].heroes[0].name"
+        "trail": "[46].lines[23].labelValue"
       }
     ],
     "Heroname.4006": [
@@ -18846,7 +18846,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[915].heroes[0].name"
+        "trail": "[68].lines[0].labelValue"
       }
     ],
     "Heroname.4007": [
@@ -18912,7 +18912,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[87].heroes[1].name"
+        "trail": "[9].lines[100].labelValue"
       }
     ],
     "Heroname.5002": [
@@ -18964,7 +18964,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[91].heroes[1].name"
+        "trail": "[2].lines[0].labelValue"
       }
     ],
     "Heroname.5003": [
@@ -19016,7 +19016,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[987].heroes[0].name"
+        "trail": "[70].lines[2].labelValue"
       }
     ],
     "Heroname.5004": [
@@ -19068,7 +19068,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[90].heroes[0].name"
+        "trail": "[22].lines[4].labelValue"
       }
     ],
     "Heroname.5005": [
@@ -19120,7 +19120,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[1035].heroes[0].name"
+        "trail": "[4].lines[32].labelValue"
       }
     ],
     "Heroname.5006": [
@@ -19172,7 +19172,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[1059].heroes[0].name"
+        "trail": "[5].lines[18].labelValue"
       }
     ],
     "Heroname.5007": [
@@ -19224,7 +19224,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[91].heroes[0].name"
+        "trail": "[4].lines[23].labelValue"
       }
     ],
     "Heroname.5008": [
@@ -19342,7 +19342,7 @@
       {
         "file": "story",
         "category": "story",
-        "trail": "[1131].heroes[0].name"
+        "trail": "[10].lines[7].labelValue"
       }
     ],
     "HeroState.Doing.1001": [
@@ -51211,6 +51211,11 @@
         "trail": "[28].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[28].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[1].items[0].name"
@@ -51520,7 +51525,17 @@
       {
         "file": "story",
         "category": "story",
+        "trail": "[29].script.stage.name"
+      },
+      {
+        "file": "story",
+        "category": "story",
         "trail": "[30].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[30].script.stage.name"
       },
       {
         "file": "systems",
@@ -51858,6 +51873,11 @@
         "file": "story",
         "category": "story",
         "trail": "[31].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[31].script.stage.name"
       }
     ],
     "StageName.1004": [
@@ -51922,6 +51942,11 @@
         "file": "story",
         "category": "story",
         "trail": "[32].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[32].script.stage.name"
       }
     ],
     "StageName.1006": [
@@ -51986,6 +52011,11 @@
         "file": "story",
         "category": "story",
         "trail": "[33].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[33].script.stage.name"
       },
       {
         "file": "systems",
@@ -52057,6 +52087,11 @@
         "trail": "[34].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[34].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[0].items[5].name"
@@ -52107,6 +52142,11 @@
         "file": "story",
         "category": "story",
         "trail": "[35].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[35].script.stage.name"
       }
     ],
     "StageName.200101": [
@@ -52480,6 +52520,11 @@
         "file": "story",
         "category": "story",
         "trail": "[36].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[36].script.stage.name"
       }
     ],
     "StageName.200401": [
@@ -52800,6 +52845,11 @@
         "file": "story",
         "category": "story",
         "trail": "[37].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[37].script.stage.name"
       }
     ],
     "StageName.2009": [
@@ -52827,6 +52877,11 @@
         "file": "story",
         "category": "story",
         "trail": "[38].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[38].script.stage.name"
       },
       {
         "file": "systems",
@@ -52927,12 +52982,17 @@
       {
         "file": "story",
         "category": "story",
+        "trail": "[39].script.stage.name"
+      },
+      {
+        "file": "story",
+        "category": "story",
         "trail": "[40].titleValue"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resourceTotals.categories[0].items[14].name"
+        "file": "story",
+        "category": "story",
+        "trail": "[40].script.stage.name"
       }
     ],
     "StageName.2013": [
@@ -52972,6 +53032,11 @@
         "trail": "[41].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[41].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[0].items[15].name"
@@ -52992,6 +53057,11 @@
         "file": "story",
         "category": "story",
         "trail": "[42].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[42].script.stage.name"
       }
     ],
     "StageName.3001": [
@@ -53009,6 +53079,11 @@
         "file": "story",
         "category": "story",
         "trail": "[43].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[43].script.stage.name"
       }
     ],
     "StageName.3002": [
@@ -53036,6 +53111,11 @@
         "file": "story",
         "category": "story",
         "trail": "[44].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[44].script.stage.name"
       },
       {
         "file": "systems",
@@ -53097,6 +53177,11 @@
         "trail": "[45].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[45].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[0].items[18].name"
@@ -53117,6 +53202,11 @@
         "file": "story",
         "category": "story",
         "trail": "[46].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[46].script.stage.name"
       }
     ],
     "StageName.3006": [
@@ -53220,6 +53310,11 @@
         "file": "story",
         "category": "story",
         "trail": "[47].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[47].script.stage.name"
       }
     ],
     "StageName.3010": [
@@ -53252,6 +53347,11 @@
         "file": "story",
         "category": "story",
         "trail": "[48].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[48].script.stage.name"
       },
       {
         "file": "systems",
@@ -53318,6 +53418,11 @@
         "trail": "[49].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[49].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[0].items[24].name"
@@ -53358,6 +53463,11 @@
         "file": "story",
         "category": "story",
         "trail": "[50].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[50].script.stage.name"
       }
     ],
     "StageName.3014": [
@@ -53429,6 +53539,11 @@
         "trail": "[51].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[51].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[0].items[26].name"
@@ -53471,6 +53586,11 @@
         "trail": "[52].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[52].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[0].items[27].name"
@@ -53508,6 +53628,11 @@
         "trail": "[53].titleValue"
       },
       {
+        "file": "story",
+        "category": "story",
+        "trail": "[53].script.stage.name"
+      },
+      {
         "file": "systems",
         "category": "systems",
         "trail": "resourceTotals.categories[1].items[1].name"
@@ -53543,6 +53668,11 @@
         "file": "story",
         "category": "story",
         "trail": "[76].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[76].script.stage.name"
       },
       {
         "file": "systems",
@@ -53681,6 +53811,11 @@
         "file": "story",
         "category": "story",
         "trail": "[77].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[77].script.stage.name"
       }
     ],
     "StageName.4006": [
@@ -53814,6 +53949,11 @@
         "file": "story",
         "category": "story",
         "trail": "[78].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[78].script.stage.name"
       }
     ],
     "StageName.4010": [
@@ -53942,6 +54082,11 @@
         "file": "story",
         "category": "story",
         "trail": "[79].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[79].script.stage.name"
       }
     ],
     "StageName.4014": [
@@ -53974,6 +54119,11 @@
         "file": "story",
         "category": "story",
         "trail": "[80].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[80].script.stage.name"
       },
       {
         "file": "systems",
@@ -54080,6 +54230,11 @@
         "file": "story",
         "category": "story",
         "trail": "[81].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[81].script.stage.name"
       }
     ],
     "StageName.4018": [
@@ -54218,6 +54373,11 @@
         "file": "story",
         "category": "story",
         "trail": "[82].titleValue"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[82].script.stage.name"
       },
       {
         "file": "systems",

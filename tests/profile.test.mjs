@@ -37,3 +37,12 @@ test("the game's own rows win over the archive's", () => {
   assert.equal(rows.find((row) => row.key === 'birthday').archive, undefined);
   assert.ok(rows.some((row) => row.archive), 'missing rows are filled from the archive');
 });
+
+test('every story chapter of a character is titled and told in each language', () => {
+  for (const { id, storyChapters } of characters) {
+    for (const { level, title, text } of storyChapters) {
+      for (const cell of [title, text]) assert.ok(cell.zh && cell.vi && cell.en, `${id} chapter ${level}: missing text`);
+      assert.ok(!CJK.test(title.vi) && !CJK.test(title.en), `${id} chapter ${level}: Chinese left in the title`);
+    }
+  }
+});
