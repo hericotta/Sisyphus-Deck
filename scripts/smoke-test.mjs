@@ -233,7 +233,7 @@ try {
   // An item says where it comes from and what it is for.
   const itemHtml = await (await expectStatus(origin, '/items/220001', 200)).text();
   for (const [part, pattern] of [
-    ['a resource dungeon', /href="\/stages\/\d+"/],
+    ['a resource dungeon', /href="\/resource-dungeons#res-\d+"/],
     ['a character who needs it', /href="\/characters\/\d+"/],
     ['the recipe it goes into', /href="\/recipes\/compose-\d+"/]
   ]) {

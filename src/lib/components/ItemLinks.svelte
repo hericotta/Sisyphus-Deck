@@ -5,11 +5,11 @@
   import LinkTile from './LinkTile.svelte';
   import ShowMore from './ShowMore.svelte';
 
-  const LIMIT = 9;
-
   let { side, group, locale }: { side: ItemSide; group: { kind: string; entries: any[] }; locale: Locale } = $props();
   let expanded = $state(false);
-  let entries = $derived(expanded ? group.entries : group.entries.slice(0, LIMIT));
+  // Three rows of three; a fourth row is shown at once rather than behind a button.
+  let limit = $derived(group.entries.length <= 12 ? 12 : 9);
+  let entries = $derived(expanded ? group.entries : group.entries.slice(0, limit));
 </script>
 
 <div>
@@ -22,5 +22,5 @@
       <LinkTile {...itemEntryTile(locale, side, group.kind, entry)} />
     {/each}
   </div>
-  <ShowMore bind:expanded total={group.entries.length} limit={LIMIT} {locale} />
+  <ShowMore bind:expanded total={group.entries.length} {limit} {locale} />
 </div>
