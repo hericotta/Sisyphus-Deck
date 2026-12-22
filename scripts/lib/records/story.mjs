@@ -6,9 +6,10 @@ import { fillCharacter } from '../placeholders.mjs';
 import { ROOT, readJson } from '../sources.mjs';
 import { storyScriptReader } from '../story-scripts.mjs';
 import { collapse, genericTranslations, pickTextTranslation, safeText } from '../textmap.mjs';
+import { atlasTitle } from '../atlas-arc.mjs';
 
 export function buildStory({
-  tableData, zhMap, crowdinViText, enMap, gameText, mediaSrc, voiceSrc, items,
+  tableData, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items,
   characters, characterById, heroBrief, storyChapterById, stages
 }) {
   const {
@@ -140,7 +141,7 @@ export function buildStory({
     affinityRows: hobbyLevelRows,
     localize: storyLocalized,
     heroBrief,
-    art: { mediaSrc }
+    art: { mediaSrc, avatarSrc }
   });
   avgRows.forEach((row, index) => {
     addStory('avg', row, index, {
@@ -152,12 +153,12 @@ export function buildStory({
       ...readScript(row.FileName)
     });
   });
-  // Character stories that AvgConfig does not list; titled like the ones it does.
-  for (const { id, fileName, heroId, level } of overlay?.extraChapters ?? []) {
-    const { name } = characterById.get(heroId);
+  // Scripts that AvgConfig does not list; the character stories are titled like the ones it does.
+  for (const { id, fileName, heroId, level, arc } of overlay?.extraChapters ?? []) {
+    const name = characterById.get(heroId)?.name;
     addStory('avg', { ID: id }, null, {
       provenance: { sourceFile: 'data/archive-overlay/story-lines.json', sourceTable: null, originalId: fileName },
-      title: { key: null, zh: `${name.zh}好感度${'零一二三四五'[level]}级`, vi: `Độ Thân Thiết với ${name.vi ?? name.zh} - Cấp ${level}`, en: `${name.en ?? name.zh} Affinity Lv. ${level}` },
+      title: arc ? atlasTitle(arc) : { key: null, zh: `${name.zh}好感度${'零一二三四五'[level]}级`, vi: `Độ Thân Thiết với ${name.vi ?? name.zh} - Cấp ${level}`, en: `${name.en ?? name.zh} Affinity Lv. ${level}` },
       subtitle: fileName,
       text: null,
       section: 'Average / summary',

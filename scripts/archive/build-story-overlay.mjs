@@ -7,9 +7,10 @@
  * The archive serves one JSON per game script at /zeroera/story/<file>.json,
  * where <file> is exactly AvgConfig.FileName. A chapter is used only when that
  * name matches an AvgConfig row exactly - there is no title or content guessing.
- * extraChapters holds scripts that AvgConfig does not list, named one by one in
- * EXTRA with the character and level their file name gives (AXEHobbyLevel0 is
- * the first story of AXE).
+ * extraChapters holds scripts that AvgConfig does not list: the character stories
+ * named in EXTRA, with the character and level their file name gives
+ * (AXEHobbyLevel0 is the first story of AXE), and the other version of the
+ * opening (scripts/lib/atlas-arc.mjs).
  * A line keeps the background where it changes (bg) and the sprite of its
  * speaker (art), taken only when exactly one sprite on screen is not dimmed.
  *
@@ -23,6 +24,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { atlasScript } from '../lib/atlas-arc.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'data', 'archive-overlay', 'story-lines.json');
@@ -56,6 +58,11 @@ function readJson(file) {
 
 const avgRows = readJson(AVG_CONFIG);
 const archive = readJson(STORY_SCRIPTS);
+
+/** These scripts still carry colour tags, a doubled {{Player}} and two spellings of a hidden name. */
+const plainText = (text) => text.replace(/<\/?(?:color(?:=\w+)?|red)>?/g, '').replaceAll('{{Player}}', '{Player}');
+const LABELS = { '{{Player}}': '{Player}', 领航者: '{Player}', '???': '？？？', 伊格纳: '伊格那' };
+const plainLabel = (label) => LABELS[label] ?? label;
 
 function overlayLines(script) {
   const lines = [];
@@ -98,12 +105,17 @@ for (const row of avgRows) {
   lineCount += lines.length;
 }
 
-const extraChapters = EXTRA.map(([fileName, heroId, level]) => {
+const atlas = Object.keys(archive.scripts)
+  .flatMap((fileName) => (atlasScript(fileName) ? [[fileName, atlasScript(fileName)]] : []))
+  .sort(([, a], [, b]) => a.id - b.id);
+const extraChapters = [...EXTRA.map(([fileName, heroId, level]) => [fileName, { id: heroId * 100 + level, heroId, level }]), ...atlas].map(([fileName, place]) => {
   const script = archive.scripts[fileName];
   if (!script) fail(`the archive has no script ${fileName}`);
-  if (avgRows.some((row) => row.FileName === fileName)) fail(`${fileName} is in AvgConfig now: remove it from EXTRA`);
-  const lines = overlayLines(script);
-  return { id: heroId * 100 + level, fileName, url: `/zeroera/story/${fileName}`, heroId, level, bg: script.bg, bgm: script.bgm, lineCount: lines.length, lines };
+  if (avgRows.some((row) => row.FileName === fileName)) fail(`${fileName} is in AvgConfig now: it is not an extra script any more`);
+  const lines = overlayLines(script).map((line) => ({ ...line, label: plainLabel(line.label), text: plainText(line.text) }));
+  // The archive's own map from a scene name to its picture; most of these scenes have none.
+  const bg = script.bgFile ? path.basename(script.bgFile, '.webp') : script.bg;
+  return { fileName, url: `/zeroera/story/${fileName}`, ...place, bg, bgm: script.bgm, lineCount: lines.length, lines };
 });
 
 const overlay = {

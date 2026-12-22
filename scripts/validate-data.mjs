@@ -170,7 +170,7 @@ expectCount('enemies', enemies.length, 59);
 expectCount('buffs', buffs.length, 8);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
-expectCount('story', story.length, 715);
+expectCount('story', story.length, 742);
 expectCount('search documents', searchIndex.length, meta.counts.searchDocs);
 
 assert(meta.counts.characters === characters.length, 'meta character count mismatch');

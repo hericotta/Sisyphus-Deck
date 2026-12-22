@@ -155,8 +155,8 @@ Skills are shown inline on character and enemy pages only.
    per-key provenance. Deterministic name corrections are applied and counted.
 4. Builds the records in `scripts/lib/records/` and the modes in `scripts/lib/systems/`: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 357 items
    (`scripts/lib/items.mjs`; rewards and drops from `scripts/lib/drops.mjs`), 59 enemies, 8 buffs, 72 recipes, 108 stages,
-   708 story, `upcoming.json`, `systems.json` (19 system keys), `search-index.json`
-   (1,351 docs), `redirects.json`,
+   742 story, `upcoming.json`, `systems.json` (19 system keys), `search-index.json`
+   (1,385 docs), `redirects.json`,
    `tables-index.json` (156 tables / 14,286 records), `localization.json`, `meta.json`.
 5. Writes 17 JSON files to `data/normalized/`.
 

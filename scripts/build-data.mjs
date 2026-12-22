@@ -102,7 +102,7 @@ function main() {
     tableData, zhMap, gameText, mediaSrc, devName, enemyById, rewardRef, packContents, dropRef
   });
   const { storyEntries, storyRedirects } = buildStory({
-    tableData, zhMap, crowdinViText, enMap, gameText, mediaSrc, voiceSrc, items, characters, characterById,
+    tableData, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items, characters, characterById,
     heroBrief, storyChapterById, stages
   });
 
