@@ -120,6 +120,13 @@ export function auditPage() {
     }))
     .slice(0, 20);
 
+  // Pictures that were downloaded although nothing on the page shows them: hidden at this size, and not lazy.
+  const shownSources = new Set([...document.images].filter((image) => image.getClientRects().length).map((image) => image.currentSrc));
+  const unseenImages = [...document.images]
+    .filter((image) => image.naturalWidth > 0 && !shownSources.has(image.currentSrc))
+    .map((image) => ({ src: image.currentSrc, selector: selectorFor(image) }))
+    .slice(0, 20);
+
   const missingAlt = [...document.images]
     .filter((image) => !image.hasAttribute('alt'))
     .map((image) => ({ src: image.currentSrc || image.src, selector: selectorFor(image) }))
@@ -198,6 +205,7 @@ export function auditPage() {
     unnamed,
     missingAlt,
     brokenImages,
+    unseenImages,
     duplicateIds,
     overflow: {
       innerWidth: window.innerWidth,

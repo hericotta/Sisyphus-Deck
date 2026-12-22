@@ -16,7 +16,6 @@
   let root: HTMLDivElement | undefined = $state();
   let trigger: HTMLButtonElement | undefined = $state();
 
-  let choices = $derived(languages.filter((option) => option.selectable));
   let currentUrl = $derived(`${page.url.pathname}${page.url.search}`);
 
   onMount(() => {
@@ -127,7 +126,7 @@
       <div class="settings-section">
         <p class="settings-label" id="settings-language">{t(locale, 'settings.language')}</p>
         <div class="settings-list" role="radiogroup" aria-labelledby="settings-language" tabindex="-1" onkeydown={onRadioKeydown}>
-          {#each choices as option (option.code)}
+          {#each languages as option (option.code)}
             {@const active = option.code === locale}
             <a
               href={hrefFor(option)}

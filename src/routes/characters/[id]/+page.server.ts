@@ -1,12 +1,13 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
+import { formatBirthday } from '#lib/format';
 import { getCharacter, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 import { getCharacterScripts } from '#lib/server/story';
 
 const LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef'] as const;
 
-export const load: PageServerLoad = localizedLoad(({ params }) => {
+export const load: PageServerLoad = localizedLoad(({ params, locals }) => {
   const full = getCharacter(params.id);
   if (!full) {
     // Named in the textmap, not playable in this beta: placeholder page.
@@ -26,6 +27,7 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
   }));
   const character = {
     ...rest,
+    birthday: formatBirthday(rest.birthday, locals.locale),
     skillCount: skills?.length ?? 0,
     story: chapters.length ? null : story,
     storyChapters: chapters,

@@ -3,5 +3,5 @@ import { getMeta } from '#lib/server/data';
 import { languageOptions } from '#lib/languages';
 
 export const load: LayoutServerLoad = ({ locals }) => {
-  return { locale: locals.locale, meta: getMeta(), languages: languageOptions() };
+  return { locale: locals.locale, dataUpdatedAt: getMeta().generatedAt, languages: languageOptions };
 };

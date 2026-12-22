@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, formatNumber } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
 
@@ -8,7 +8,7 @@
   let locale: Locale = $derived(data.locale);
   let totals = $derived(data.totals ?? {});
   const text = (value: any) => display(value, locale).text;
-  const fmt = (value: number) => new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US').format(Math.round(value));
+  const fmt = (value: number) => formatNumber(Math.round(value), locale);
   let targets: any[] = $derived(totals.targets ?? []);
   let categories: any[] = $derived(totals.categories ?? []);
   let recurring: any[] = $derived(totals.recurring ?? []);

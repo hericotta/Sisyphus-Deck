@@ -971,7 +971,8 @@
   }
 
   /* Page banner (PageHeader.svelte): title over a scene of the game that fades
-     in from the right (src/lib/page-art.ts), with the official red marker. */
+     in from the right (src/lib/page-art.ts), with the official red marker.
+     Phones hide the scene; it is a lazy image, so they do not load it either. */
   .page-head {
     border-radius: var(--radius-panel);
     container-type: inline-size;

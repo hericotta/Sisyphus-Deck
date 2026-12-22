@@ -101,7 +101,7 @@
     locale={data.locale}
     {collapsed}
     {mobileOpen}
-    dataUpdatedAt={data.meta.generatedAt}
+    dataUpdatedAt={data.dataUpdatedAt}
     ontoggle={toggleSidebar}
     onclose={() => (mobileOpen = false)}
   />

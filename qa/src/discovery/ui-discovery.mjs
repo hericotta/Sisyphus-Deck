@@ -247,6 +247,22 @@ function buildFindings({ path, viewport, status, audit, monitor, responseOriginO
     );
   }
 
+  for (const image of audit.unseenImages) {
+    findings.push(
+      finding({
+        page: path,
+        path,
+        viewport,
+        type: 'unseen-image',
+        title: `Image downloaded but not shown on ${path}`,
+        severity: 'P3',
+        confirmed: true,
+        detail: image.src,
+        selector: image.selector
+      })
+    );
+  }
+
   for (const control of audit.unnamed) {
     findings.push(
       finding({

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatBirthday, rarityLabel, rarityStyle } from '#lib/format';
+  import { display, rarityLabel, rarityStyle } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -104,7 +104,7 @@
           {#each phone.heroes as hero (hero.id)}
             <tr class="border-b border-hull-700/40 last:border-0">
               <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-brass-300"><Portrait src={hero.iconSrc} size={36} />{heroName(hero)}</a></td>
-              <td class="whitespace-nowrap p-3 tabular-nums text-foam-300">{formatBirthday(hero.birthday, locale)}</td>
+              <td class="whitespace-nowrap p-3 tabular-nums text-foam-300">{hero.birthday}</td>
               <td class="p-3 text-foam-300">{hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'}</td>
             </tr>
           {/each}

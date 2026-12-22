@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { isTranslationKey, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
-  import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
+  import { display, displayName, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -212,7 +212,7 @@
 
   {#snippet heroBody()}
     <dl class="flex flex-wrap gap-x-5 gap-y-1 text-xs">
-      <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{formatBirthday(character.birthday, locale)}</dd></div>
+      <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{character.birthday}</dd></div>
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
     </dl>
     {#if infoEntry}
@@ -436,7 +436,7 @@
       aria-label={t(locale, 'characters.favorCg')}
       onclick={() => cgDialog?.close()}
     >
-      <img src={favorCg.src} alt="" class="max-h-[92vh] max-w-[96vw] object-contain" />
+      <img src={favorCg.src} alt="" loading="lazy" class="max-h-[92vh] max-w-[96vw] object-contain" />
       <button type="button" class="cg-close" aria-label={t(locale, 'common.close')} onclick={() => cgDialog?.close()}>
         <Icon name="x" className="h-5 w-5" />
       </button>
