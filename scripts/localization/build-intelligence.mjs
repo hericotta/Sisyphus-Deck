@@ -778,7 +778,7 @@ function buildCoverage(files, generatedAt) {
   for (const file of files) perFile[file.original] = fileStats(file.units);
 
   const repositoryExports = [];
-  for (const directory of ['en', 'en-US', 'vi', 'vi-VN']) {
+  for (const directory of ['en-US', 'vi-VN']) {
     const base = path.join(ROOT, 'data/crowdin', directory, 'data/source');
     if (!fs.existsSync(base)) continue;
     const textmapPath = path.join(base, 'StringCn_zh-Hans.textmap.json');

@@ -5,8 +5,9 @@
 - `vi-VN/` and `en-US/` hold the text maps the site is built from. They are corrected here,
   in the repository; the automatic sync was removed by owner decision (2026-12-19), and
   running one would overwrite the corrections.
-- `vi/` and `en/` are older exports, read only by the localization reports.
+- The older exports `vi/` and `en/` were removed on 2026-12-22 with the owner's approval: every
+  key they held is in `vi-VN/` and `en-US/`. They remain in the git history.
 - `data/localization/languages.json` lists the languages, their native names and which
   directory belongs to each. It came from the Crowdin API.
-- Old translation files are kept: removing them needs an explicit decision.
+- Removing any other translation file needs an explicit decision.
 - No Crowdin token or GitHub token belongs in this directory.

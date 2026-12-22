@@ -26,8 +26,8 @@ const OUT = path.join(ROOT, 'data/localization/intelligence');
 const CHECK = process.argv.includes('--check');
 
 const TEXTMAP = 'data/source/StringCn_zh-Hans.textmap.json';
-const EN_EXPORT = 'data/crowdin/en/data/source/StringCn_zh-Hans.textmap.json';
-const VI_EXPORT = 'data/crowdin/vi/data/source/StringCn_zh-Hans.textmap.json';
+const EN_TEXTMAP = 'data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json';
+const VI_TEXTMAP = 'data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json';
 const LANGUAGES = 'data/localization/languages.json';
 const VI_CORPUS = 'data/localization/intelligence/vi-corpus.json';
 const NORMALIZED_DIR = 'data/normalized';
@@ -35,8 +35,8 @@ const NORMALIZED_DIR = 'data/normalized';
 const sha = (buffer) => createHash('sha256').update(buffer).digest('hex');
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const zh = readJson(TEXTMAP);
-const en = readJson(EN_EXPORT);
-const vi = readJson(VI_EXPORT);
+const en = readJson(EN_TEXTMAP);
+const vi = readJson(VI_TEXTMAP);
 const languages = readJson(LANGUAGES);
 const viCorpus = readJson(VI_CORPUS);
 const pluralSnapshot = readJson('data/localization/intelligence/quality-rules/plural-categories.json');
@@ -67,10 +67,10 @@ function emit(rel, value, { jsonl = false } = {}) {
 // ---------------------------------------------------------------------------
 const enPairs = Object.keys(en)
   .filter((key) => en[key] && en[key].trim() && zh[key] && en[key] !== zh[key])
-  .map((key) => ({ sourceKey: key, source: zh[key], target: en[key], origin: 'crowdin-export-en', state: 'translated' }));
+  .map((key) => ({ sourceKey: key, source: zh[key], target: en[key], origin: 'repository-textmap-en', state: 'translated' }));
 const viPairs = Object.keys(vi)
   .filter((key) => vi[key] && vi[key].trim() && zh[key] && vi[key] !== zh[key])
-  .map((key) => ({ sourceKey: key, source: zh[key], target: vi[key], origin: 'crowdin-export-vi', state: 'translated' }));
+  .map((key) => ({ sourceKey: key, source: zh[key], target: vi[key], origin: 'repository-textmap-vi', state: 'translated' }));
 const viTablePairs = (viCorpus.segments || []).map((seg) => ({
   sourceKey: `${seg.file}#${seg.stringId}:${seg.key}`,
   source: seg.source,
@@ -83,10 +83,10 @@ emit('translation-memory/en.jsonl', enPairs, { jsonl: true });
 emit('translation-memory/vi.jsonl', [...viPairs, ...viTablePairs], { jsonl: true });
 emit('translation-memory/index.json', {
   schemaVersion: 1,
-  description: 'Parallel source→target pairs from committed Crowdin exports/XLIFF. Observation only; no pair is approved terminology.',
+  description: 'Parallel source→target pairs from the text maps corrected in this repository and the Crowdin XLIFF snapshot. Observation only; no pair is approved terminology.',
   sourceLanguage: 'zh-CN',
   inputs: Object.fromEntries(
-    [TEXTMAP, EN_EXPORT, VI_EXPORT, VI_CORPUS].map((rel) => [rel, sha(fs.readFileSync(path.join(ROOT, rel)))])
+    [TEXTMAP, EN_TEXTMAP, VI_TEXTMAP, VI_CORPUS].map((rel) => [rel, sha(fs.readFileSync(path.join(ROOT, rel)))])
   ),
   counts: { en: enPairs.length, vi: viPairs.length + viTablePairs.length, viTextmap: viPairs.length, viGameTables: viTablePairs.length }
 });
@@ -132,7 +132,7 @@ emit('terminology/zeroera-terms.json', {
   sourceLanguage: 'zh-CN',
   crowdinGlossaryId: 749823,
   caveats: [
-    'Enum.* entries are official source strings (zh) and their committed English export; they are terminology evidence, not glossary approvals.',
+    'Enum.* entries are official source strings (zh) and their translations in the repository text maps; they are terminology evidence, not glossary approvals.',
     'Frequency phrases include sentence-initial noise; review before use.',
     'No translation is marked approved in this file.'
   ],

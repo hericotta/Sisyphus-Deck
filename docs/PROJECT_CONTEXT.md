@@ -113,7 +113,7 @@ dashboard. Vercel dashboard/logs/env/domains remain unreachable from this host
 - `data/source/ZeroERA_Items_Original_zh-Hans.json` — 382-row item catalog.
 - `data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff` — Crowdin XLIFF snapshot (13,229 units).
 - `data/secondary/*` — hash-verified VI/EN item files and legacy VI TextMap (v30).
-- `data/crowdin/*` — downloaded Crowdin exports (`en`, `en-US`, `vi`, `vi-VN`).
+- `data/crowdin/{en-US,vi-VN}` — English and Vietnamese text maps, corrected in the repository.
 - Cloudflare R2 `zeroera-assets` — live bucket with 965 objects / 287.7 MB across
   `voice/`, `icons/`, root splashes & skill icons, `scenes/`, `skins/`, `cg/`, `tachie/`,
   `photos/`, `bgm/`. See [ASSET_R2_PIPELINE.md](ASSET_R2_PIPELINE.md).
