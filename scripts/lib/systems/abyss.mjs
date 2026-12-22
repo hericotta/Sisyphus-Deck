@@ -1,19 +1,8 @@
 /** Abyss floors, goals and support buffs. */
+import { fillLocalized } from '../textmap.mjs';
 
 export function buildAbyss({ tableData, zhMap, rewardsOf, stages, textOrNull }) {
   // ---- Abyss (深渊秘境): Tower + TowerStage + ProgressBox + Buff ----
-  // Replace {0} in every language of a localized string.
-  function fillLocalized(loc, value) {
-    if (!loc) return null;
-    const sub = (text) => (typeof text === 'string' ? text.replaceAll('{0}', String(value)) : text);
-    return {
-      ...loc,
-      zh: sub(loc.zh),
-      vi: sub(loc.vi),
-      en: sub(loc.en),
-      translations: Object.fromEntries(Object.entries(loc.translations || {}).map(([lang, text]) => [lang, sub(text)]))
-    };
-  }
   // Goal types (TowerGoalType): 1 clear, 2 time limit (s), 3 max fallen partners, 4 team HP % left
   function towerGoal(type, num) {
     if (type === 1) return { type, num, text: textOrNull('Enum.TowerGoalTypeClear') };

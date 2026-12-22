@@ -1,10 +1,9 @@
 /** Deck Defense, the 1v1 card battle mode (tables Sd*). */
 import { splashBase } from '../art.mjs';
-import { entityPath } from '../textmap.mjs';
+import { entityPath, fillLocalized } from '../textmap.mjs';
 
 export function buildDeckBattle({
-  tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById,
-  textOrNull
+  tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
 }) {
   const { Monster: monsterRows } = tableData;
   // ---- SDeck: "Sisyphus Deck Defense" 1v1 card battle mode
@@ -89,11 +88,19 @@ export function buildDeckBattle({
       description: fillParams(textOrNull(row.DescKey), row)
     }))
     .filter((event) => event.name);
-  const seenRewardKeys = new Set();
-  const sdRewards = (tableData.SdReward || [])
-    .filter((row) => row.Level === 1 && !seenRewardKeys.has(row.DescKey) && seenRewardKeys.add(row.DescKey))
-    .map((row) => ({ id: row.ID, text: textOrNull(row.DescKey) }))
-    .filter((reward) => reward.text);
+  // Every goal has a common row (Level 1) and most a valuable one (Level 2). The game gives
+  // both: its own line for a goal (DescKey) lists the items of the two together. Those lines
+  // still use old item names, so the items come from the table.
+  const REWARD_GOAL = { 1: 'UI.SDeck.RewardFirstWin', 2: 'UI.SDeck.RewardPlayN', 3: 'UI.SDeck.RewardWinN', 10: 'UI.SDeck.ModeNormal', 11: 'UI.SDeck.ModeStorm' };
+  const sdRewards = [...Map.groupBy(tableData.SdReward, (row) => row.DescKey).values()].map((rows) => {
+    const [{ ID: id, Type: type, Need: need }] = rows;
+    return {
+      id,
+      once: type >= 10, // finishing the tutorial of a mode
+      goal: fillLocalized(textOrNull(REWARD_GOAL[type]), need),
+      rewards: rewardsOf(rows.toSorted((a, b) => b.Level - a.Level).flatMap((row) => row.Rewards))
+    };
+  });
   const sdPresets = (tableData.SdPreset || [])
     .map((row) => ({
       id: row.ID,

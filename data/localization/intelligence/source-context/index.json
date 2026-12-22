@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 7156,
+  "keyCount": 7153,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -14373,6 +14373,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[33].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[4].rewards[1].name"
       }
     ],
     "Expitem.410003": [
@@ -64023,6 +64028,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.modes[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[6].goal"
       }
     ],
     "UI.SDeck.ModeNormalSub": [
@@ -64037,6 +64047,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.modes[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[7].goal"
       }
     ],
     "UI.SDeck.ModeStormSub": [
@@ -64088,46 +64103,40 @@
         "trail": "sdeck.presets[2].name"
       }
     ],
-    "UI.SDeck.Reward.FirstWin": [
+    "UI.SDeck.RewardFirstWin": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "sdeck.rewards[0].text"
+        "trail": "sdeck.rewards[0].goal"
       }
     ],
-    "UI.SDeck.Reward.Play1": [
+    "UI.SDeck.RewardPlayN": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "sdeck.rewards[1].text"
+        "trail": "sdeck.rewards[1].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[2].goal"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[3].goal"
       }
     ],
-    "UI.SDeck.Reward.Play3": [
+    "UI.SDeck.RewardWinN": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "sdeck.rewards[2].text"
-      }
-    ],
-    "UI.SDeck.Reward.Play5": [
+        "trail": "sdeck.rewards[4].goal"
+      },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "sdeck.rewards[3].text"
-      }
-    ],
-    "UI.SDeck.Reward.Win3": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "sdeck.rewards[4].text"
-      }
-    ],
-    "UI.SDeck.Reward.Win5": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "sdeck.rewards[5].text"
+        "trail": "sdeck.rewards[5].goal"
       }
     ],
     "UI.SDeck.Role.Armorman": [
@@ -66764,6 +66773,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[42].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.rewards[2].rewards[2].name"
       }
     ],
     "Useable.110001": [

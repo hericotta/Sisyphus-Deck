@@ -224,3 +224,17 @@ test('the star-upgrade system uses the beta name 重构 / Tái Cấu Trúc / Rec
     assert.match(item.description.en, /Reconstruction/);
   }
 });
+
+test('deck rewards give what the game writes for each goal', () => {
+  const texts = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'StringCn_zh-Hans.textmap.json'), 'utf8'));
+  const table = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables', 'SdReward.json'), 'utf8'));
+  const rewards = new Map(systems.sdeck.rewards.map((entry) => [entry.id, entry]));
+  assert.deepEqual([...rewards.values()].map((entry) => entry.once), [false, false, false, false, false, false, true, true]);
+  for (const entry of rewards.values()) {
+    assert.ok(entry.goal?.vi && entry.goal?.en && !/\{0\}/.test(entry.goal.vi), `goal of ${entry.id}`);
+    for (const reward of entry.rewards) assert.ok(reward.name?.vi && reward.name?.en && reward.path, `item ${reward.id} of ${entry.id}`);
+    // The line of the game ("赤晶×50、基础强化匣×2…") names the items of both reward levels.
+    const line = texts[table.find((row) => row.ID === entry.id).DescKey];
+    if (line) assert.deepEqual(entry.rewards.map((reward) => reward.num).sort(), [...line.matchAll(/×(\d+)/g)].map((match) => Number(match[1])).sort(), line);
+  }
+});
