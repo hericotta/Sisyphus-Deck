@@ -30,9 +30,12 @@
             {#if person.path}<a href={person.path}>{person.name}</a>{:else}{person.name}{/if}
             {#if block.type === 'choice'}<span class="script-choice">{t(locale, 'story.choice')}</span>{/if}
           </p>
-          <div class="script-bubble">
-            {#each block.texts as text, line (line)}<p>{text}</p>{/each}
-          </div>
+          <!-- The options of a choice stand apart: only one of them is said. -->
+          {#each block.type === 'choice' ? block.texts.map((text) => [text]) : [block.texts] as texts, bubble (bubble)}
+            <div class="script-bubble">
+              {#each texts as text, line (line)}<p>{text}</p>{/each}
+            </div>
+          {/each}
         </div>
       </li>
     {/if}
@@ -112,6 +115,10 @@
     font-size: 0.9375rem;
     line-height: 1.7;
     color: var(--color-foam-100);
+  }
+
+  .script-bubble + .script-bubble {
+    margin-top: 0.375rem;
   }
 
   .script-player {

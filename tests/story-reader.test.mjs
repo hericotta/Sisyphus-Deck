@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'node:module';
+import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.mjs';
 import { storyScriptReader } from '../scripts/lib/story-scripts.mjs';
 
 register('./ts-extension-hook.mjs', import.meta.url);
@@ -12,7 +13,9 @@ const { getCharacterScripts, getScriptGroup, getStageScripts, getStoryContents, 
 );
 
 const read = (name) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', name), 'utf8'));
-const scripts = read('story.json').filter((entry) => entry.script);
+const story = read('story.json');
+const scripts = story.filter((entry) => entry.script);
+const conversations = story.filter((entry) => entry.cast);
 const byPath = new Map(scripts.map((entry) => [entry.path, entry]));
 const HAN = /\p{Script=Han}/u;
 
@@ -101,23 +104,103 @@ test('the reader reaches every script once, and the main story reads on from sta
   }
   assert.deepEqual(walked, main.map((script) => script.path));
   for (const { scripts: list } of characters) assert.equal(getScriptGroup(byPath.get(list.at(-1).path)).next, null);
+  // Each story of a character is read after the messages that lead to it.
+  for (const chat of conversations.filter((entry) => entry.chat)) {
+    assert.equal(getScriptGroup(chat).next.path, chat.chat.storyPath, chat.path);
+    assert.equal(getScriptGroup(byPath.get(chat.chat.storyPath)).previous.path, chat.path);
+  }
 });
 
 test('stages and characters link to their scripts', () => {
   for (const stage of read('stages.json')) assert.equal(getStageScripts(stage.id).length, stage.avgIds.length, `stage ${stage.id}`);
   const zero = getCharacterScripts(5001);
-  assert.deepEqual(zero.own.map((script) => script.level), [1, 2, 3]);
+  assert.deepEqual(zero.own.map((script) => script.level), [1, 1, 2, 2, 3, 3]);
+  assert.deepEqual(zero.own.map((script) => script.part === 'chat'), [true, false, true, false, true, false]);
   assert.ok(zero.main.length > 0);
   assert.deepEqual(getCharacterScripts(1), { own: [], main: [] });
 });
 
 test('grouping lines by speaker loses none of them', () => {
-  for (const entry of scripts) {
+  for (const entry of [...scripts, ...conversations]) {
     const blocks = scriptBlocks(entry, 'vi');
-    assert.equal(blocks.flatMap((block) => block.texts ?? []).length, entry.lines.length, entry.path);
+    const told = [...blocks, ...scriptBlocks(entry, 'vi', true)].flatMap((block) => block.texts ?? []);
+    assert.equal(told.length, entry.lines.length, entry.path);
     blocks.forEach((block, at) => {
       const before = blocks[at - 1];
       if (before && before.type !== 'scene') assert.ok(before.type !== block.type || before.who !== block.who, `${entry.path}: split run`);
     });
   }
+});
+
+const plain = (zh) => ({ key: null, zh, vi: `vi ${zh}`, en: `en ${zh}` });
+const hero = (id) => ({ id, name: plain(`hero ${id}`), iconSrc: null, path: `/characters/${id}` });
+
+test('text messages are read from the first row to the last, each option once', () => {
+  const say = (ID, Origin, Text, Next, Class = 1) => ({ ID, Fid: 10, Class, Origin, Text: [Text].flat(), Next: [Next].flat() });
+  const rows = [
+    say(1001, 2, 'hello', 1002),
+    say(1002, 1, ['a', 'b'], [1003, 1004], 2),
+    say(1003, 1, 'a', 1005),
+    say(1004, 1, 'b', 1005),
+    say(1005, 2, 'bye', 1006),
+    say(1006, 3, 'to the shop:Go', -1, 3),
+    say(1007, 2, 'good day', 1002)
+  ];
+  const source = {
+    levels: [{ Dialogue: 10, HeroID: 7, Level: 2, Story: 'Script' }],
+    pushes: [{ ID: 10, DayStartId: 1007, FromHour: 6, ToHour: 11 }],
+    hero,
+    localize: plain,
+    playerIcon: null
+  };
+  const [chat] = readTextMessages({ rows, ...source });
+  assert.deepEqual(
+    chat.lines.map((line) => [line.type, line.who, line.text.zh, Boolean(line.aside)]),
+    [
+      ['speech', 0, 'hello', false],
+      ['choice', 1, 'a', false],
+      ['choice', 1, 'b', false],
+      ['speech', 0, 'bye', false],
+      ['speech', 0, 'good day', true]
+    ]
+  );
+  assert.deepEqual([chat.level, chat.story, chat.action.zh, chat.action.vi, chat.hours], [2, 'Script', 'to the shop', 'vi to the shop', { from: 6, to: 11 }]);
+
+  // A table that changes shape stops the build instead of losing text.
+  assert.throws(() => readTextMessages({ rows: [...rows, say(1008, 2, 'lost', -1)], ...source }), /nothing leads to 1008/);
+  assert.throws(() => readTextMessages({ rows: rows.map((row) => (row.ID === 1004 ? { ...row, Next: [1006] } : row)), ...source }), /different answers/);
+  assert.throws(() => readTextMessages({ rows, ...source, levels: [] }), /no character sends it/);
+});
+
+test('a crew talk keeps who says what, and what the player can cut in with', () => {
+  const [talk] = readCrewTalks({
+    topics: [{ ID: 1, Heroes: [7, 8] }],
+    lines: [{ ID: 11, TopicId: 1, HeroId: 8, Text: 'x' }, { ID: 21, TopicId: 2, HeroId: 7, Text: 'other talk' }],
+    replies: [{ ID: 1, TopicId: 1, Text: 'me', Hero1: 7, Reply1: 'r1', Hero2: 8, Reply2: 'r2' }],
+    hero,
+    localize: plain,
+    playerIcon: null
+  });
+  assert.deepEqual(
+    talk.lines.map((line) => [line.type, line.who, line.text.zh, Boolean(line.aside)]),
+    [['speech', 1, 'x', false], ['choice', 2, 'me', true], ['speech', 0, 'r1', true], ['speech', 1, 'r2', true]]
+  );
+  assert.equal(talk.cast[2].player, true);
+});
+
+test('every conversation is complete and translated, and its old addresses lead to it', () => {
+  const redirects = read('redirects.json');
+  const slugs = new Set(story.map((entry) => entry.path));
+  assert.deepEqual([conversations.filter((entry) => entry.chat).length, conversations.filter((entry) => !entry.chat).length], [34, 7]);
+  for (const { path: at, lines, cast } of conversations) {
+    assert.ok(lines.filter((line) => !line.aside).length > 1, `${at}: too short`);
+    for (const line of lines) {
+      assert.ok(cast[line.who], `${at}: line without its speaker`);
+      for (const shown of [line.textValue.vi, line.textValue.en]) assert.ok(shown && !HAN.test(shown), `${at}: ${line.text}`);
+    }
+  }
+  assert.equal(new Set(conversations.map((entry) => entry.titleValue.vi)).size, conversations.length, 'two conversations share a name');
+  const moved = Object.entries(redirects).filter(([from]) => from.startsWith('/story/'));
+  assert.equal(moved.length, 485 + 35 + 21);
+  for (const [from, to] of moved) assert.ok(!slugs.has(from) && slugs.has(to), `${from} -> ${to}`);
 });

@@ -191,6 +191,17 @@ try {
   assert.match(await (await expectStatus(origin, '/stages/2004', 200)).text(), /href="\/story\/avg-20043"/, 'stage page does not link to its script');
   checks.push('/stages/2004 links to its script');
 
+  // A conversation is one page: both sides, the choices, and the story it leads to.
+  const chatHtml = await (await expectStatus(origin, '/story/hobby-300101', 200)).text();
+  for (const [part, pattern] of [
+    ['who sends it', /href="\/characters\/3001"/],
+    ['a line of the player', /class="script-speech[^"]* script-player/],
+    ['its story', /href="\/story\/avg-29"[^>]*rel="next"|rel="next"[^>]*href="\/story\/avg-29"/]
+  ]) {
+    assert.match(chatHtml, pattern, `conversation does not show ${part}`);
+  }
+  checks.push('/story/hobby-300101 is a whole conversation');
+
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');
 
@@ -223,14 +234,16 @@ try {
     ['/source-items/subcard-300101', '/tidemarks/300101'],
     ['/items/itemdb-200001-material', '/items/200001'],
     ['/drops/1', '/drops'],
-    ['/drops/2001011', '/stages/200101']
+    ['/drops/2001011', '/stages/200101'],
+    ['/story/hobby-30010113', '/story/hobby-300101'],
+    ['/story/crew-reply-1010', '/story/crew-topic-101']
   ]) {
     const response = await fetch(`${origin}${route}`, { redirect: 'manual', signal: AbortSignal.timeout(5000) });
     assert.equal(response.status, 301, `${route} returned ${response.status}, expected 301`);
     assert.equal(new URL(response.headers.get('location'), origin).pathname, target);
     checks.push(`${route} 301 -> ${target}`);
   }
-  for (const route of ['/items/999999', '/source-items/goods-999999', '/drops/999999']) {
+  for (const route of ['/items/999999', '/source-items/goods-999999', '/drops/999999', '/story/hobby-999999']) {
     await expectStatus(origin, route, 404);
     checks.push(`${route} 404`);
   }

@@ -4,8 +4,9 @@
   import Icon from './Icon.svelte';
 
   // Rows linking to story scripts: the stage number or affinity level, the
-  // title, and where the script sits (before or after the battle).
-  type Script = { path: string; title: any; part: 'before' | 'after' | 'story'; stageIndex: string | null; level: number | null; lines?: number };
+  // title, and where the script sits (before or after the battle, or the
+  // messages before a story).
+  type Script = { path: string; title: any; part: 'before' | 'after' | 'story' | 'chat'; stageIndex: string | null; level: number | null; lines?: number };
 
   let {
     scripts,
@@ -16,7 +17,7 @@
 
   function detail(script: Script): string {
     return [
-      script.level === null ? t(locale, `story.part.${script.part}`) : '',
+      script.level === null || script.part === 'chat' ? t(locale, `story.part.${script.part}`) : '',
       script.lines ? tf(locale, 'story.lineCount', { count: script.lines }) : ''
     ]
       .filter(Boolean)

@@ -60,7 +60,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 | Equipment | 54 | `/equipment`, `/equipment/[id]` | EQUIP-001..003, DET-002 |
 | Items | 357 (162 used by the game) | `/items`, `/items/[slug]` | ITEM-001/002, DET-003, DET-008 |
 | Enemies | 59 | `/enemies`, `/enemies/[id]` | ENEMY-001, DET-004 |
-| Story | 1,215 | `/story`, `/story/[id]` | STORY-001, DET-005 |
+| Story | 708 | `/story`, `/story/[id]` | STORY-001, DET-005 |
 | Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006, DET-014 |
 | Stages | 108 | `/stages/[id]` | DET-007 |
 | Buffs | 8 | `/abyss` (`/buffs` redirects there) | BUFF-001, PRES-011 |
