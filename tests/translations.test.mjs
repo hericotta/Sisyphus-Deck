@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { plainQuotes } from '../scripts/lib/localized.mjs';
+
 const ROOT = process.cwd();
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 
@@ -117,4 +119,28 @@ test('story text that ships as literal Chinese is translated', () => {
   };
   for (const entry of read('data/normalized/story.json')) walk(entry);
   assert.deepEqual([...missing], []);
+});
+
+test('Vietnamese texts use straight quotation marks', () => {
+  for (const [text, expected] of [
+    ['「Vâng」', '"Vâng"'],
+    ['phần 1 của「Bí Cảnh Vực Thẳm」với', 'phần 1 của "Bí Cảnh Vực Thẳm" với'],
+    ['xoa đầu Anthony,「Đợi đã」', 'xoa đầu Anthony, "Đợi đã"'],
+    ['「Đây là 『Tai Biến』?!」', '"Đây là \'Tai Biến\'?!"'],
+    ['「『Luật Lưu Đày』 viết rõ.」\n——「Luật」', '"\'Luật Lưu Đày\' viết rõ."\n——"Luật"'],
+    ['tiền thân 『Hải Đăng』', 'tiền thân "Hải Đăng"'],
+    ['「A」「B」', '"A" "B"'],
+    ['không có dấu', 'không có dấu'],
+    [null, null]
+  ]) assert.equal(plainQuotes(text), expected);
+
+  const left = [];
+  const walk = (value, where) => {
+    if (!value || typeof value !== 'object') return;
+    if ('zh' in value) for (const text of [value.vi, value.translations?.vi]) if (/[「」『』]/.test(text ?? '')) left.push(`${where}: ${text.slice(0, 60)}`);
+    for (const child of Object.values(value)) walk(child, where);
+  };
+  for (const name of fs.readdirSync(path.join(ROOT, 'data/normalized'))) walk(read(`data/normalized/${name}`), name);
+  assert.deepEqual(left, []);
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'src/lib/messages/vi.ts'), 'utf8'), /[「」『』]/);
 });

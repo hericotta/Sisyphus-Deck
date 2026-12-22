@@ -179,7 +179,7 @@
           <div class="mt-2 space-y-1 border-t border-hull-700/50 pt-2 sm:mt-0 sm:border-0 sm:pt-0">
             <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'react.generic')}</p>
             {#each (phone.reactionGeneric ?? []).filter((row: any) => row.event === ev.id) as row, index (index)}
-              <p class="text-sm leading-6 text-foam-200">「{reactionLine(row)}」</p>
+              <p class="text-sm leading-6 text-foam-200">{locale === 'zh' ? `「${reactionLine(row)}」` : `"${reactionLine(row)}"`}</p>
             {/each}
           </div>
         </li>
