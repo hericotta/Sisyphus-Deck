@@ -33,7 +33,6 @@ export function getFixtures() {
   const equipment = loadData('equipment') ?? [];
   const items = loadData('items') ?? [];
   const enemies = loadData('enemies') ?? [];
-  const skills = loadData('skills') ?? [];
   const buffs = loadData('buffs') ?? [];
   const drops = loadData('drops') ?? [];
   const recipes = loadData('recipes') ?? [];
@@ -58,7 +57,6 @@ export function getFixtures() {
       equipment: equipment.length,
       items: items.length,
       enemies: enemies.length,
-      skills: skills.length,
       buffs: buffs.length,
       drops: drops.length,
       recipes: recipes.length,
@@ -74,7 +72,6 @@ export function getFixtures() {
     equipment: firstWithPath(equipment),
     item: firstWithPath(items),
     enemy: firstWithPath(enemies),
-    skill: firstWithPath(skills),
     buff: firstWithPath(buffs),
     drop: firstWithPath(drops),
     recipe: firstWithPath(recipes),

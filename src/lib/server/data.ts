@@ -194,16 +194,8 @@ export function getStoryEntry(slug: string): any | null {
   return lookup('Story', getStory(), 'slug', slug);
 }
 
-export function getSkills(): any[] {
-  return normalized('skills.json');
-}
-
-export function getSkill(id: string | number): any | null {
-  return lookup('Skills', getSkills(), 'id', id);
-}
-
-// Every collection now has a public section of its own.
-const HIDDEN_SEARCH_TYPES = new Set<string>();
+// Skills have no public section of their own; they are shown inside character and enemy pages.
+const HIDDEN_SEARCH_TYPES = new Set(['skill']);
 let publicSearchIndex: any[] | null = null;
 
 export function getSearchIndex(): any[] {

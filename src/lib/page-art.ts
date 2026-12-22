@@ -8,7 +8,6 @@ import { R2_PUBLIC_BASE } from './assets';
 export const PAGE_ART: Record<string, string> = {
   '/characters': 'scenes/bg_dl01_1.webp',
   '/tidemarks': 'scenes/bg_subcard.webp',
-  '/skills': 'scenes/bg_fk.webp',
   '/equipment': 'scenes/bg_zb.webp',
   '/planner': 'scenes/AVG_SCENE_005.webp',
   '/compare': 'scenes/AVG_SCENE_005.webp',
@@ -36,8 +35,6 @@ export const PAGE_ART: Record<string, string> = {
   '/tasks': 'scenes/bg_pq.webp',
   '/achievements': 'scenes/bg_zhhd.webp',
   '/customization': 'scenes/CityStreet.webp',
-  '/audio': 'scenes/Chatroom.webp',
-  '/gallery': 'scenes/bg_dl01_2.webp',
   '/guide': 'scenes/LoadingBg_SisyphusDock.webp'
 };
 

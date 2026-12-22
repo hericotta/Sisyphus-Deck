@@ -13,6 +13,8 @@ picking up this repository.
    seven skills in `.agents/skills/*/SKILL.md` first.
 6. Check `git log --oneline -10` and `git status`. Never assume docs are newer than code:
    `data/normalized/meta.json` (after `npm run data:build`) is the numeric source of truth.
+7. Read `CLAUDE.md` for owner-requested removals that must not be restored (Skills,
+   Equipment system, Audio Archive, Image Gallery — removed 2026-12-22).
 
 ## Project in one paragraph
 

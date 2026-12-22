@@ -38,13 +38,7 @@ export const domains: Domain[] = [
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
       { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'layers' },
-      { href: '/skills', labelKey: 'nav.skills', icon: 'sparkles' },
-      {
-        href: '/equipment',
-        labelKey: 'nav.equipment',
-        icon: 'sword',
-        children: [{ href: '/equipment/system', labelKey: 'equipment.systemTitle', icon: 'gauge' }]
-      },
+      { href: '/equipment', labelKey: 'nav.equipment', icon: 'sword' },
       { href: '/planner', labelKey: 'nav.planner', icon: 'list-check' },
       { href: '/compare', labelKey: 'nav.compare', icon: 'table' }
     ]
@@ -151,8 +145,6 @@ export const domains: Domain[] = [
       { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
       { href: '/customization', labelKey: 'nav.customization', icon: 'image' },
-      { href: '/audio', labelKey: 'nav.audio', icon: 'music' },
-      { href: '/gallery', labelKey: 'nav.gallery', icon: 'image' },
       { href: '/guide', labelKey: 'nav.guide', icon: 'info' }
     ]
   },

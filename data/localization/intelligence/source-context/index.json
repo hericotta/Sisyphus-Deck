@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8327,
+  "keyCount": 8326,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -12848,14 +12848,14 @@
       {
         "file": "meta",
         "category": "meta",
-        "trail": "modules[6]"
+        "trail": "modules[5]"
       }
     ],
     "enemies": [
       {
         "file": "meta",
         "category": "meta",
-        "trail": "modules[5]"
+        "trail": "modules[4]"
       }
     ],
     "enemy:1001": [
@@ -14005,7 +14005,7 @@
       {
         "file": "meta",
         "category": "meta",
-        "trail": "modules[3]"
+        "trail": "modules[2]"
       }
     ],
     "equipment:601012": [
@@ -30662,7 +30662,7 @@
       {
         "file": "meta",
         "category": "meta",
-        "trail": "modules[4]"
+        "trail": "modules[3]"
       }
     ],
     "LetterTemplate.1007": [
@@ -43830,7 +43830,7 @@
       {
         "file": "meta",
         "category": "meta",
-        "trail": "modules[7]"
+        "trail": "modules[6]"
       }
     ],
     "Res:10": [
@@ -44594,7 +44594,7 @@
       {
         "file": "meta",
         "category": "meta",
-        "trail": "modules[9]"
+        "trail": "modules[8]"
       }
     ],
     "ShipCabin.Name.1": [
@@ -46068,13 +46068,6 @@
         "category": "search-index",
         "path": "/skills/99",
         "trail": "[119]"
-      }
-    ],
-    "skills": [
-      {
-        "file": "meta",
-        "category": "meta",
-        "trail": "modules[2]"
       }
     ],
     "SkinDes.300101": [
@@ -55076,7 +55069,7 @@
       {
         "file": "meta",
         "category": "meta",
-        "trail": "modules[8]"
+        "trail": "modules[7]"
       }
     ],
     "story:avg:1": [
