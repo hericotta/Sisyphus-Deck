@@ -237,5 +237,53 @@ export const navigationTests = [
       assert(!/T\d{2}:\d{2}:\d{2}/.test(footer), 'Sidebar freshness shows a raw ISO timestamp');
       ctx.setActual('Sidebar footer shows a localized, formatted data-updated date.');
     }
+  },
+  {
+    id: 'NAV-009',
+    name: 'Section bars of long pages mark the section a reader chooses',
+    suite: 'navigation',
+    tags: ['regression', 'accessibility'],
+    severity: 'P3',
+    preconditions: 'An enemy detail page and the gacha page each have a bar of in-page links.',
+    steps: [
+      'Open the page and choose each link of its section bar from the top of the page.',
+      'Wait until the page has settled and assert that link is the only one marked as current.',
+      'Scroll back to the top by hand and assert the first section is marked again.'
+    ],
+    expected: 'The mark stays on the chosen section, short and last ones included, and follows the reader afterwards.',
+    async run(ctx) {
+      const enemy = ctx.fixtures.enemy;
+      assert(enemy, 'No enemy fixture available');
+      const page = ctx.page;
+      const checked = [];
+      for (const path of [enemy.path, '/gacha']) {
+        await ctx.goto(path);
+        const bar = page.locator('main nav:is(.detail-tabs, .section-nav)');
+        const targets = await bar.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+        assert(targets.length >= 3, `${path} has no bar with several sections`);
+        const marked = () => bar.locator('a[aria-current]').evaluateAll((links) => links.map((link) => link.getAttribute('href')).join(', '));
+        // Until the page is hydrated no link is marked while it is scrolled.
+        await page.waitForFunction(() => document.querySelector('main nav:is(.detail-tabs, .section-nav) a[aria-current]'), null, {
+          timeout: 15000
+        });
+        for (const target of targets) {
+          await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+          await page.waitForTimeout(250);
+          await bar.locator(`a[href="${target}"]`).click();
+          await page.waitForTimeout(900);
+          assertEqual(await marked(), target, `Choosing ${target} on ${path} marks ${(await marked()) || 'no section'}`);
+        }
+        const middle = page.viewportSize();
+        await page.mouse.move(middle.width / 2, middle.height / 2);
+        for (let step = 0; step < 100 && (await page.evaluate(() => window.scrollY)) > 0; step += 1) {
+          await page.mouse.wheel(0, -350);
+          await page.waitForTimeout(50);
+        }
+        await page.waitForTimeout(300);
+        assertEqual(await marked(), targets[0], `Back at the top of ${path}, ${await marked()} is still marked`);
+        checked.push(`${path} (${targets.length})`);
+      }
+      ctx.setActual(`Every section link kept its mark, and the mark followed the reader back up, on ${checked.join(' and ')}.`);
+    }
   }
 ];

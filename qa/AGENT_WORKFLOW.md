@@ -95,7 +95,7 @@ QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=<suite>
 QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=all --no-production
 
 # 4. Discovery if layout/a11y/navigation changed
-QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=discovery --max-pages=34
+QA_BASE_URL=http://127.0.0.1:3010 node run-qa.mjs --suite=discovery
 
 # 5. Read-only production probe only when the target is healthy and permitted
 node run-qa.mjs --suite=production --target=production

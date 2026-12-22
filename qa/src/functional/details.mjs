@@ -1,5 +1,14 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes } from '../lib/assert.mjs';
-import { mainHeading, rangeChipText, setRange, exerciseSplashToggle } from './helpers.mjs';
+import { loadData } from '../lib/fixtures.mjs';
+import {
+  exerciseSplashToggle,
+  levelSlider,
+  mainHeading,
+  openLevelTable,
+  rosterCards,
+  setLevel,
+  setRange
+} from './helpers.mjs';
 
 async function rangeMax(page, selector) {
   const max = await page.locator(selector).getAttribute('max');
@@ -12,6 +21,29 @@ async function visibleRangeControl(page, selector) {
   assert(await control.count() === 1, `Expected exactly one range control for ${selector}`);
   assert(await control.isVisible(), `Range control ${selector} is not visible`);
   return control;
+}
+
+/** Moves the level slider from 1 to the last level, and asserts the stats follow it. */
+async function exerciseLevels(page, label) {
+  const slider = levelSlider(page);
+  assertEqual(await slider.count(), 1, `${label} has no single level slider`);
+  assert(await slider.isVisible(), `The level slider of ${label} is not visible`);
+  const max = Number(await slider.getAttribute('max'));
+  assertAtLeast(max, 2, `The level slider of ${label} has no levels to choose from`);
+  const first = await setLevel(page, 1);
+  const last = await setLevel(page, max);
+  assertAtLeast(Object.keys(first).length, 3, `${label} lists too few stats at level 1`);
+  assertEqual(Object.keys(last).join(', '), Object.keys(first).join(', '), `${label} lists other stats at level ${max}`);
+  const changed = Object.keys(first).filter((stat) => first[stat] !== last[stat]);
+  for (const stat of ['HP', 'ATK', 'DEF']) {
+    assert(changed.includes(stat), `${stat} of ${label} is ${first[stat]} at level 1 and ${last[stat]} at level ${max}`);
+  }
+  return { max, first, last, changed };
+}
+
+/** Paths of the links in a section of a detail page, in page order. */
+async function sectionLinks(page, section) {
+  return page.locator(`main ${section} a[href]`).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
 }
 
 async function assertNoTechnicalExposure(page, label) {
@@ -37,87 +69,51 @@ async function assertNoTechnicalExposure(page, label) {
 export const detailTests = [
   {
     id: 'DET-001',
-    name: 'Character detail tabs expose level/resonance controls and update values',
+    name: 'Character detail exposes skills, resonance and level controls that update in place',
     suite: 'details',
     tags: ['regression', 'smoke'],
     severity: 'P1',
     preconditions: 'A character detail fixture exists and has level/resonance data.',
     steps: [
-      'Open the first character detail page and assert H1.',
-      'Open the Skills tab, assert the 44px skill icon, and move resonance to max.',
-      'Open the progression tab, move level to max, and open the progression table.',
+      'Open the first character detail page and assert H1 and the bar of sections.',
+      'Assert the 44px skill icon, and move resonance to max.',
+      'Move the level from 1 to max, assert the stats follow, and open the table of every level.',
       'Toggle splash art mode when both asset forms exist.'
     ],
-    expected: 'Character detail tabs expose both range controls and the selected values update in place.',
+    expected: 'The page shows both range controls, and what they select updates in place.',
     async run(ctx) {
       const character = ctx.fixtures.character;
       assert(character, 'No character fixture available');
       await ctx.goto(character.path);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Character detail H1 is empty');
-      await ctx.page.locator('[data-section-tabs]').waitFor({ state: 'visible', timeout: 15000 });
+      assert(await ctx.page.locator('main nav.detail-tabs').isVisible(), 'The bar of sections is not visible');
 
-      await ctx.page.locator('#tab-skills').click();
-      await ctx.page.locator('#panel-skills').waitFor({ state: 'visible', timeout: 15000 });
-
-      const skillIcon = ctx.page.locator('[data-skill-icon]').first();
-      assertAtLeast(await ctx.page.locator('[data-skill-icon]').count(), 1, 'No standardized skill icon found');
+      const skillIcon = ctx.page.locator('#skills [data-skill-icon]').first();
+      await skillIcon.waitFor({ state: 'visible', timeout: 15000 });
       const iconBox = await skillIcon.boundingBox();
       assertEqual(Math.round(iconBox?.width ?? 0), 44, 'Skill icon width is not 44px');
       assertEqual(Math.round(iconBox?.height ?? 0), 44, 'Skill icon height is not 44px');
 
+      await visibleRangeControl(ctx.page, '#resonance-level');
       const resonanceMax = await rangeMax(ctx.page, '#resonance-level');
       await setRange(ctx.page, '#resonance-level', resonanceMax);
-      assertEqual(await rangeChipText(ctx.page, '#resonance-level'), resonanceMax, 'Resonance chip did not update to max');
+      // The panel under the slider is titled "<slider label> <level>".
+      const resonanceLabel = (await ctx.page.locator('label[for="resonance-level"]').textContent())?.trim() ?? '';
+      assertIncludes(
+        await ctx.page.locator('#resonance').textContent(),
+        `${resonanceLabel} ${resonanceMax}`,
+        'The resonance panel does not show the selected level'
+      );
 
-      await ctx.page.locator('#tab-progression').click();
-      await ctx.page.locator('#panel-progression').waitFor({ state: 'visible', timeout: 15000 });
-      const levelControl = await visibleRangeControl(ctx.page, '#hero-level');
-      const levelMax = await rangeMax(ctx.page, '#hero-level');
-      await setRange(ctx.page, '#hero-level', levelMax);
-      assertEqual(await rangeChipText(ctx.page, '#hero-level'), levelMax, 'Level chip did not update to the selected max');
-      assert(await levelControl.inputValue() === levelMax, 'Level input value did not update');
+      const { max, first, last } = await exerciseLevels(ctx.page, heading);
+      const rows = await openLevelTable(ctx.page);
+      assertEqual(rows, max, `The level table lists ${rows} of ${max} levels`);
 
-      const toggle = ctx.page.locator('#panel-progression details summary[aria-label]').first();
-      assert(await toggle.isVisible(), 'Level table toggle is not visible');
-      await toggle.click();
-      await ctx.page.waitForTimeout(200);
-      assertAtLeast(await ctx.page.locator('#panel-progression details table.data-table').count(), 1, 'Level table did not open');
-
-      const splashToggle = ctx.page.locator('[data-splash-toggle]').first();
-      if (await splashToggle.count()) {
-        const figure = ctx.page.locator('figure[data-splash-mode]').first();
-        const splashImage = figure.locator('img').first();
-        const round = (value) => Math.round(value ?? 0);
-        const before = {
-          pressed: await splashToggle.getAttribute('aria-pressed'),
-          mode: await figure.getAttribute('data-splash-mode'),
-          src: await splashImage.getAttribute('src'),
-          box: await splashImage.boundingBox()
-        };
-        await splashToggle.click();
-        await ctx.page.waitForTimeout(150);
-        const after = {
-          pressed: await splashToggle.getAttribute('aria-pressed'),
-          mode: await figure.getAttribute('data-splash-mode'),
-          src: await splashImage.getAttribute('src'),
-          box: await splashImage.boundingBox()
-        };
-        assert(before.pressed !== after.pressed, 'Splash art mode toggle did not change state');
-        assert(before.mode !== after.mode, 'Splash art mode attribute did not change');
-        assert(before.src !== after.src, 'Splash art image source did not change');
-        assertEqual(round(after.box?.width), round(before.box?.width), 'Splash toggle changed the image width (layout shift)');
-        assertEqual(round(after.box?.height), round(before.box?.height), 'Splash toggle changed the image height (layout shift)');
-        assertEqual(
-          await ctx.page.evaluate(() => localStorage.getItem('st-splash-mode')),
-          after.mode,
-          'Splash mode preference was not persisted'
-        );
-      }
-
-      const text = await ctx.page.locator('#main-content').innerText();
-      assert(/level|lv|cấp/i.test(text), 'Character detail does not expose level data');
-      ctx.setActual(`Character ${heading} rendered; level=${levelMax}, resonance=${resonanceMax}, progression table opens.`);
+      if (await ctx.page.locator('[data-splash-toggle]').count()) await exerciseSplashToggle(ctx.page);
+      ctx.setActual(
+        `Character ${heading} rendered; resonance=${resonanceMax}; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; the level table lists ${rows} levels.`
+      );
     }
   },
   {
@@ -149,28 +145,39 @@ export const detailTests = [
   },
   {
     id: 'DET-003',
-    name: 'Item detail renders source matches without raw JSON or identity metadata',
+    name: 'Item detail links its source records without raw JSON or identity metadata',
     suite: 'details',
     tags: ['regression'],
     severity: 'P2',
-    preconditions: 'An item detail fixture exists.',
+    preconditions: 'The item dataset has an item with related source records and one without.',
     steps: [
-      'Open the first item detail page.',
-      'Assert H1 and the public item presentation.',
-      'Assert source-match links or an explicit no-source-match state, with no raw JSON.'
+      'Open the first item with related records and assert H1 and the public presentation.',
+      'Assert the Related section links exactly the records of the dataset, with no raw JSON.',
+      'Open the first item without related records and assert no empty Related section is shown.'
     ],
-    expected: 'Item detail clearly shows its identity and either source matches or an explicit empty state, without technical metadata.',
+    expected: 'Item detail clearly shows its identity and its related records when it has some, without technical metadata.',
     async run(ctx) {
-      const item = ctx.fixtures.item;
-      assert(item, 'No item fixture available');
-      await ctx.goto(item.path);
+      const items = loadData('items') ?? [];
+      const matches = (item) => [...(item.sourceMatches ?? []), ...(item.candidateMatches ?? [])].map((match) => match.path);
+      const linked = items.find((item) => matches(item).length > 0);
+      const plain = items.find((item) => matches(item).length === 0);
+      assert(linked && plain, 'The dataset lacks an item with or one without related records');
+      const related = ctx.page.locator('main section').filter({ has: ctx.page.getByRole('heading', { name: 'Related', exact: true }) });
+
+      await ctx.goto(linked.path);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Item detail H1 is empty');
-      const text = await assertNoTechnicalExposure(ctx.page, 'Item detail');
-      const sourceLinks = ctx.page.locator('main a[href^="/source-items/"]');
-      const hasEmptyState = /no item-DB record|no source|no source match/i.test(text);
-      assert((await sourceLinks.count()) > 0 || hasEmptyState, 'Item detail has neither source matches nor an explicit empty state');
-      ctx.setActual(`Item ${heading} rendered with source-match/empty-state evidence; no raw JSON or identity metadata exposed.`);
+      await assertNoTechnicalExposure(ctx.page, 'Item detail');
+      assertEqual(await related.count(), 1, `${heading} has no Related section`);
+      const links = await related.locator('a[href]').evaluateAll((entries) => entries.map((entry) => entry.getAttribute('href')));
+      assertEqual(links.join(', '), matches(linked).join(', '), `${heading} links other records than the dataset`);
+
+      await ctx.goto(plain.path);
+      const plainHeading = await mainHeading(ctx.page);
+      assert(plainHeading.length > 0, 'Item detail H1 is empty');
+      await assertNoTechnicalExposure(ctx.page, 'Item detail');
+      assertEqual(await related.count(), 0, `${plainHeading} shows an empty Related section`);
+      ctx.setActual(`Item ${heading} links ${links.length} related record(s); ${plainHeading} has none and shows no empty section; no technical metadata exposed.`);
     }
   },
   {
@@ -181,26 +188,26 @@ export const detailTests = [
     severity: 'P2',
     preconditions: 'An enemy detail fixture exists.',
     steps: [
-      'Open the first enemy detail page.',
-      'Assert the H1 and growth range control.',
-      'Set growth to max, assert the chip, and assert stage or drop links.'
+      'Open the first enemy detail page and assert the H1.',
+      'Move the level from 1 to max and assert the stats follow.',
+      'Assert the stage and drop links are those of the dataset.'
     ],
     expected: 'Enemy detail exposes growth data and its stage/drop relationships.',
     async run(ctx) {
-      const enemy = ctx.fixtures.enemy;
-      assert(enemy, 'No enemy fixture available');
+      const enemy = (loadData('enemies') ?? []).find((entry) => entry.stages?.length && entry.drops?.length);
+      assert(enemy, 'No enemy with stages and drops in the dataset');
       await ctx.goto(enemy.path);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Enemy detail H1 is empty');
-      const max = await rangeMax(ctx.page, '#enemy-growth');
-      await setRange(ctx.page, '#enemy-growth', max);
-      assertEqual(await rangeChipText(ctx.page, '#enemy-growth'), max, 'Enemy growth chip did not update to max');
-      const stageLinks = await ctx.page.locator('main a[href^="/stages/"]').count();
-      const dropLinks = await ctx.page.locator('main a[href^="/drops/"]').count();
-      assert(stageLinks + dropLinks > 0, 'Enemy detail exposes no stage or drop relationships');
-      const text = await ctx.page.locator('#main-content').innerText();
-      assertIncludes(text, 'Combat', 'Enemy detail is missing combat stats');
-      ctx.setActual(`Enemy ${heading} rendered; growth=${max}; stageLinks=${stageLinks}; dropLinks=${dropLinks}.`);
+      const { max, first, last } = await exerciseLevels(ctx.page, heading);
+      assertEqual(max, enemy.levels.length, `The slider offers ${max} of ${enemy.levels.length} levels`);
+      const stages = await sectionLinks(ctx.page, '#stages');
+      const drops = await sectionLinks(ctx.page, '#drops');
+      assertEqual(stages.join(', '), enemy.stages.map((stage) => stage.path).join(', '), 'The stage links are not those of the dataset');
+      assertEqual(drops.join(', '), enemy.drops.map((drop) => drop.path).join(', '), 'The drop links are not those of the dataset');
+      ctx.setActual(
+        `Enemy ${heading} rendered; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; stage links=${stages.length}; drop links=${drops.length}.`
+      );
     }
   },
   {
@@ -238,43 +245,42 @@ export const detailTests = [
     preconditions: 'A tidemark detail fixture exists.',
     steps: [
       'Open the first tidemark detail page.',
-      'Set equipment tier and character level to max and assert their chips update.',
-      'Assert #tide-break does not exist and exactly two range controls remain.'
+      'Move the equipment tier to max and assert the effect text follows.',
+      'Move the character level from 1 to max and assert the stats, percentages included, follow.',
+      'Assert #tide-break does not exist and the stats carry no character breakthrough data.'
     ],
-    expected: 'Tidemark controls update equip tier and level, while the ascension slider is gone.',
+    expected: 'Tidemark controls update the equipment effect and the stats, while the ascension slider is gone.',
     async run(ctx) {
       const tidemark = ctx.fixtures.tidemark;
       assert(tidemark, 'No tidemark fixture available');
       await ctx.goto(tidemark.path);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Tidemark detail H1 is empty');
-      for (const selector of ['#equip-tier', '#tide-level']) {
-        await visibleRangeControl(ctx.page, selector);
-        const max = await rangeMax(ctx.page, selector);
-        await setRange(ctx.page, selector, max);
-        assertEqual(await rangeChipText(ctx.page, selector), max, `${selector} chip did not update to max ${max}`);
-      }
+
+      await visibleRangeControl(ctx.page, '#equip-tier');
+      const tierMax = await rangeMax(ctx.page, '#equip-tier');
+      const effect = ctx.page.locator('#equip-effect');
+      await setRange(ctx.page, '#equip-tier', 0);
+      const effectAt0 = await effect.innerText();
+      await setRange(ctx.page, '#equip-tier', tierMax);
+      assert((await effect.innerText()) !== effectAt0, `The equipment effect did not follow the tier from 0 to ${tierMax}`);
+
+      const { max, first, last, changed } = await exerciseLevels(ctx.page, heading);
+      const percents = Object.keys(first).filter((stat) => first[stat].endsWith('%') || last[stat].endsWith('%'));
+      assertAtLeast(percents.length, 1, 'Expected percentage stats for this Tidemark');
+      assert(percents.some((stat) => changed.includes(stat)), `No percentage stat follows the level: ${percents.join(', ')}`);
+
       assertEqual(await ctx.page.locator('#tide-break').count(), 0, 'Ascension slider still rendered');
-      assertEqual(await ctx.page.locator('main input[type="range"]').count(), 2, 'Expected only equipment and level range controls');
-      const stats = ctx.page.locator('[data-tide-stats]');
-      assert(!/Đột phá|Breakthrough|Ascension/i.test(await stats.innerText()), 'Character breakthrough data still rendered in Tidemark stats');
-      await setRange(ctx.page, '#tide-level', 1);
-      const percentsAt1 = (await stats.innerText()).match(/[\d.,]+%/g) ?? [];
-      const max = await rangeMax(ctx.page, '#tide-level');
-      await setRange(ctx.page, '#tide-level', max);
-      const percentsAtMax = (await stats.innerText()).match(/[\d.,]+%/g) ?? [];
-      assert(percentsAt1.length > 0, 'Expected percentage stats at level 1 for this Tidemark');
-      assert(percentsAtMax.length > 0, 'Expected percentage stats at max level');
-      assert(
-        JSON.stringify(percentsAt1) !== JSON.stringify(percentsAtMax),
-        `Percentage stats did not update with level: ${percentsAt1.join(',')} vs ${percentsAtMax.join(',')}`
+      const breakthrough = Object.keys(last).filter((stat) => /Breakthrough|Ascension/i.test(stat));
+      assertEqual(breakthrough.length, 0, `Character breakthrough data still rendered in Tidemark stats: ${breakthrough.join(', ')}`);
+      ctx.setActual(
+        `Tidemark ${heading}: equipment tier 0-${tierMax}; ${percents.map((stat) => `${stat} ${first[stat]} -> ${last[stat]}`).join(', ')} from level 1 to ${max}; no breakthrough data.`
       );
-      ctx.setActual(`Tidemark ${heading}: percent stats ${percentsAt1.join(',')} at L1 -> ${percentsAtMax.join(',')} at L${max}; no breakthrough data.`);
     }
   },
   {
     id: 'DET-014',
-    // Visits all 20 entries; the default 90s per-test budget is too small.
+    // Visits all 25 entries; the default 90s per-test budget is too small.
     timeoutMs: 240000,
     name: 'Every Tidemark detail page shares the refactored profile contract',
     suite: 'details',
@@ -282,41 +288,46 @@ export const detailTests = [
     severity: 'P1',
     preconditions: 'The tidemark list and all tidemark detail entries are available.',
     steps: [
-      'Open /tidemarks and collect every tidemark detail link.',
+      'Open /tidemarks and collect every tidemark detail link, upcoming ones apart.',
       'Visit each detail page.',
-      'Assert linked-character link, closed story accordion, unified stat panel and profile section.',
-      'Assert no talent/ascension sliders and no level/talent count badges.'
+      'Assert linked-character link, level slider with stats, equipment effect and story sections.',
+      'Assert no ascension slider and no level/talent count badges.',
+      'Open every upcoming Tidemark and assert it renders its own page.'
     ],
-    expected: 'All Tidemark detail entries inherit the same shared layout with story collapsed by default.',
+    expected: 'All Tidemark detail entries share the same layout, and upcoming ones have a page too.',
     async run(ctx) {
+      const hrefsOf = (links) => links.evaluateAll((items) => [...new Set(items.map((item) => item.getAttribute('href')))]);
       await ctx.goto('/tidemarks');
-      const hrefs = await ctx.page
-        .locator('main a[href^="/tidemarks/"]')
-        .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute('href')))]);
+      const hrefs = await hrefsOf(rosterCards(ctx.page, '/tidemarks/'));
+      const upcoming = await hrefsOf(ctx.page.locator('main [data-upcoming-list] a[href^="/tidemarks/"]'));
       const expected = ctx.fixtures.dataPresent.tidemarks;
       assertEqual(hrefs.length, expected, `Expected ${expected} tidemark detail links, found ${hrefs.length}`);
-      let storyCount = 0;
+      const expectedUpcoming = (loadData('upcoming')?.tidemarks ?? []).length;
+      assertEqual(upcoming.length, expectedUpcoming, `Expected ${expectedUpcoming} upcoming tidemarks, found ${upcoming.length}`);
       for (const href of hrefs) {
         await ctx.goto(href);
-        const heading = await mainHeading(ctx.page);
+        const page = ctx.page;
+        const heading = await mainHeading(page);
         assert(heading.length > 0, `${href} has an empty H1`);
-        assertEqual(await ctx.page.locator('[data-tide-hero]').count(), 1, `${href} lost the linked-character link`);
-        assertEqual(await ctx.page.locator('[data-tide-stats]').count(), 1, `${href} lacks the unified stat panel`);
-        assertEqual(await ctx.page.locator('[data-tide-profile]').count(), 1, `${href} lacks the profile section`);
-        assertEqual(await ctx.page.locator('#tide-break').count(), 0, `${href} still renders the ascension slider`);
-        assertEqual(await ctx.page.locator('main input[type="range"]').count(), 2, `${href} should keep exactly equip + level sliders`);
-        const statsText = await ctx.page.locator('[data-tide-stats]').innerText();
-        assert(!/Đột phá|Breakthrough|Ascension/i.test(statsText), `${href} still renders character breakthrough data`);
-        const story = ctx.page.locator('[data-tide-story]');
-        if (await story.count()) {
-          storyCount += 1;
-          assertEqual(await story.getAttribute('open'), null, `${href} story is expanded by default`);
-        }
-        const headerText = await ctx.page.locator('section.panel > div').first().innerText();
-        assert(!/\d+\s+(levels|talents)/i.test(headerText), `${href} still shows level/talent count badges`);
+        const header = page.locator('main [data-detail-header]');
+        assertEqual(await header.locator('a[href^="/characters/"]').count(), 1, `${href} lost the linked-character link`);
+        assertEqual(await levelSlider(page).count(), 1, `${href} lacks the level slider`);
+        assertAtLeast(await levelSlider(page).locator('xpath=following-sibling::dl[1]/div').count(), 3, `${href} lists too few stats`);
+        assertEqual(await page.locator('main #equip-effect #equip-tier').count(), 1, `${href} lacks the equipment effect section`);
+        assertEqual(await page.locator('#tide-break').count(), 0, `${href} still renders the ascension slider`);
+        const story = page.locator('main #story .story-body');
+        assertEqual(await story.count(), 1, `${href} lacks the story section`);
+        assert((await story.innerText()).trim().length > 0, `${href} has an empty story`);
+        assert(!/\d+\s+(levels|talents)/i.test(await header.innerText()), `${href} still shows level/talent count badges`);
       }
-      assertEqual(storyCount, expected, `Expected story accordions on all ${expected} entries, found ${storyCount}`);
-      ctx.setActual(`Checked all ${hrefs.length} tidemark detail pages: shared layout, closed story, no talent/ascension UI.`);
+      for (const href of upcoming) {
+        const response = await ctx.goto(href);
+        assertEqual(response?.status(), 200, `${href} returned ${response?.status()}`);
+        assert((await mainHeading(ctx.page)).length > 0, `${href} has an empty H1`);
+      }
+      ctx.setActual(
+        `Checked all ${hrefs.length} tidemark detail pages and ${upcoming.length} upcoming ones: shared layout, no ascension UI.`
+      );
     }
   },
   {
@@ -419,38 +430,54 @@ export const detailTests = [
   },
   {
     id: 'DET-011',
-    name: 'Character detail tabs use ARIA tab semantics and keyboard navigation',
+    name: 'Character detail section bar is an accessible landmark that keyboard users can operate',
     suite: 'details',
     tags: ['regression', 'accessibility'],
     severity: 'P1',
     preconditions: 'A character detail fixture exists.',
     steps: [
-      'Open the character detail page and locate the section tablist.',
-      'Assert exactly one selected tab and matching tabpanel.',
-      'Focus the selected tab, press ArrowRight, and assert selection and panel visibility move.'
+      'Open the character detail page and locate the bar of sections.',
+      'Assert it is a named navigation landmark whose links all lead to a section of the page with its own heading.',
+      'Assert exactly one link is marked as current.',
+      'Focus another link, press Enter, and assert the mark, the address and the view move to that section.'
     ],
-    expected: 'The section bar behaves as an accessible horizontal tablist with roving selection.',
+    expected: 'The section bar is a named landmark of in-page links with one current section, and works with the keyboard.',
     async run(ctx) {
       const character = ctx.fixtures.character;
       assert(character, 'No character fixture available');
       await ctx.goto(character.path);
-      const tablist = ctx.page.locator('[data-section-tabs]');
-      await tablist.waitFor({ state: 'visible', timeout: 15000 });
-      assertEqual(await tablist.locator('[role="tab"]').count(), 3, 'Expected three character detail tabs');
-      assertEqual(await tablist.locator('[role="tab"][aria-selected="true"]').count(), 1, 'Expected exactly one selected tab');
+      const page = ctx.page;
+      const bar = page.getByRole('navigation', { name: 'Sections', exact: true });
+      await bar.waitFor({ state: 'visible', timeout: 15000 });
+      const ids = await bar.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+      assertAtLeast(ids.length, 3, 'The bar has fewer than three sections');
+      assert(ids.every((id) => /^#[a-z-]+$/.test(id)), `The bar has links that leave the page: ${ids.join(', ')}`);
+      for (const id of ids) {
+        assertEqual(await page.locator(`main section${id}`).count(), 1, `The section ${id} does not exist`);
+        assertAtLeast(await page.locator(`main section${id} h2`).count(), 1, `The section ${id} has no heading`);
+      }
+      const current = bar.locator('a[aria-current="true"]');
+      await current.first().waitFor({ state: 'attached', timeout: 15000 });
+      assertEqual(await current.count(), 1, 'Expected exactly one current section');
 
-      const first = tablist.locator('[role="tab"]').first();
-      await first.focus();
-      await ctx.page.keyboard.press('ArrowRight');
-      await ctx.page.waitForTimeout(150);
-      const selected = tablist.locator('[role="tab"][aria-selected="true"]');
-      assertEqual(await selected.count(), 1, 'Keyboard navigation left zero or multiple selected tabs');
-      assert((await selected.getAttribute('id')) !== 'tab-skills', 'ArrowRight did not move tab selection');
-      const panelId = await selected.getAttribute('aria-controls');
-      assert(panelId, 'Selected tab has no aria-controls target');
-      assert(await ctx.page.locator(`#${panelId}`).isVisible(), 'Selected tab panel is not visible');
-      assert(!(await ctx.page.locator('#panel-skills').isVisible()), 'Inactive skills panel remains visible');
-      ctx.setActual(`Tablist moved to ${await selected.getAttribute('id')} with ${panelId} visible.`);
+      const target = ids.at(-1);
+      const link = bar.locator(`a[href="${target}"]`);
+      await link.focus();
+      assert(await link.evaluate((element) => element === document.activeElement), `The link ${target} cannot be focused`);
+      await page.keyboard.press('Enter');
+      await page.waitForFunction((hash) => location.hash === hash, target, { timeout: 15000 });
+      await page.waitForFunction(
+        (hash) => {
+          const rect = document.querySelector(hash)?.getBoundingClientRect();
+          return Boolean(rect) && rect.top < innerHeight && rect.bottom > 0;
+        },
+        target,
+        { timeout: 15000 }
+      );
+      await page.waitForTimeout(300);
+      assertEqual(await current.count(), 1, 'Keyboard navigation left zero or several current sections');
+      assertEqual(await current.getAttribute('href'), target, 'The current mark did not follow the keyboard');
+      ctx.setActual(`The bar has ${ids.length} sections; Enter on ${target} moved the current mark, the address and the view there.`);
     }
   },
   {
@@ -459,16 +486,17 @@ export const detailTests = [
     suite: 'details',
     tags: ['regression', 'accessibility'],
     severity: 'P2',
-    preconditions: 'Equipment detail fixture exists.',
+    preconditions: 'A detail fixture of each kind exists.',
     steps: [
-      'Open the equipment detail page.',
+      'Open the detail page of each kind of entity.',
       'Assert one breadcrumb landmark.',
       'Assert exactly one aria-current page item and at least one back link.'
     ],
     expected: 'Detail pages use the shared breadcrumb primitive with consistent landmark and current-page semantics.',
     async run(ctx) {
-      const entities = [['equipment', ctx.fixtures.equipment]];
-      for (const [label, entity] of entities) {
+      const kinds = ['character', 'tidemark', 'equipment', 'item', 'enemy', 'stage', 'story'];
+      for (const label of kinds) {
+        const entity = ctx.fixtures[label];
         assert(entity, `No ${label} fixture available`);
         await ctx.goto(entity.path);
         const breadcrumb = ctx.page.locator('nav[aria-label="Breadcrumb"]');
@@ -481,7 +509,7 @@ export const detailTests = [
         );
         assertAtLeast(await breadcrumb.locator('a[href]').count(), 1, `${label} breadcrumb has no back link`);
       }
-      ctx.setActual('Equipment detail breadcrumbs expose one landmark, one current page and a back link.');
+      ctx.setActual(`Detail breadcrumbs expose one landmark, one current page and a back link on ${kinds.join(', ')} pages.`);
     }
   },
   {

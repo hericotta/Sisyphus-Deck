@@ -8,22 +8,21 @@ Provide repeatable, evidence-based QA for the Sisyphus-Deck / Scarlet Tide Svelt
 
 ### In scope
 
-- Public read-only routes: home, characters, equipment, items, source items, enemies, story, tidemarks, stages, skills, buffs, drops, recipes, database, search.
+- Every page of the site's own navigation (`src/lib/domain.ts`), and the detail pages of characters, equipment, items, source items, enemies, stories, Tidemarks, stages, drops and recipes.
 - List filtering, sorting, pagination, empty states, tabs and stable links.
-- Detail pages: relationships, range controls, raw JSON, invalid IDs.
+- Detail pages: relationships, level controls, no raw JSON, invalid IDs.
 - Global navigation, sidebar, skip link, 404, breadcrumbs, keyboard shortcut, collapse persistence.
-- Locales: default Vietnamese, English switch/persistence, Simplified Chinese, invalid locale and safe redirect.
+- Locales: default English, language switch/persistence, Simplified Chinese, invalid locale and safe redirect.
 - Responsive behavior: mobile shell and horizontal overflow.
-- Read-only API behavior: raw JSON, ETag/304, 404, security headers, static assets.
-- Admin safety surface: unauthenticated login page, deliberately invalid password, unauthenticated dry-run rejection.
+- HTTP behavior: security headers, and removed routes (admin console, raw tables, JSON search) that must stay 404.
 - Automated accessibility heuristics: names, H1 structure, duplicate IDs, image alt, obscured controls.
 - Capped UI discovery on desktop and mobile.
 - Read-only public production availability probe.
 
 ### Out of scope / prohibited
 
-- Authenticated admin CRUD, imports/uploads, production data writes, migrations.
-- Real accounts, real credentials, production admin sessions.
+- Imports/uploads, production data writes, migrations.
+- Real accounts, real credentials.
 - Auth/permission changes, hosting/DNS/domain changes, tunnel recovery, deployments.
 - Stress/load/soak testing.
 - Pixel-perfect visual regression and full WCAG audit.
@@ -33,24 +32,23 @@ Provide repeatable, evidence-based QA for the Sisyphus-Deck / Scarlet Tide Svelt
 
 | Target | URL | Use |
 | --- | --- | --- |
-| Local staging | Configurable via `QA_BASE_URL` (example `http://127.0.0.1:3010`) | Full browser, API, admin-safety, discovery and regression suites. |
+| Local staging | Configurable via `QA_BASE_URL` (example `http://127.0.0.1:3010`) | Full browser, API, discovery and regression suites. |
 | CI preview | `http://127.0.0.1:3000` in GitHub Actions | Full local suite with Playwright Chromium. |
-| Production | `https://sisyphus.share.zrok.io` by default, or `QA_PRODUCTION_URL` | Read-only HTTPS availability probe only. |
+| Production | `https://sisyphus-ze.vercel.app` by default, or `QA_PRODUCTION_URL` | Read-only HTTPS availability probe only. |
 
 Local functional browser locale defaults to `en` for stable selectors. Dedicated tests cover `vi` and `zh`.
 
 ## 4. Test strategy
 
 1. **Preflight** — verify the local server root and `/characters` return 200; if not, write a blocked report and stop browser tests.
-2. **UI discovery** — capped BFS over ~30 representative seeds (desktop), plus a small mobile pass. Records route inventory, new routes, DOM anomalies, HTTP failures, console/page errors, broken assets, overflow and accessibility heuristics.
+2. **UI discovery** — capped crawl of every navigation page and one detail page of each kind (desktop), plus a mobile pass over the navigation pages. Records route inventory, new routes, DOM anomalies, HTTP failures, console/page errors, broken assets, overflow and accessibility heuristics.
 3. **Functional suites** — deterministic Playwright tests grouped by module. Each test gets a fresh browser context, trace on failure, screenshot on failure, console/network monitor.
-4. **API/security** — direct HTTP probes with manual redirect control and ETag/304 checks.
-5. **Admin safety** — only unauthenticated/invalid-credential behavior; no real credential is ever submitted.
-6. **Accessibility heuristics** — key pages only; not a substitute for a manual WCAG audit.
-7. **Production probe** — root, character list and one raw-table endpoint if reachable. Stops after the first failed root request.
-8. **Classification** — discovery findings and test failures are classified as confirmed bug, potential bug or test failure requiring triage; production availability is a blocker unless a confirmed P0/P1 is recorded.
-9. **Reporting + handoff** — Markdown/JSON, severity, evidence, reproduction, agent task, regression command.
-10. **Regression** — rerun the failing test ID first, then the affected suite, then a full local suite.
+4. **API/security** — direct HTTP probes with manual redirect control.
+5. **Accessibility heuristics** — key pages only; not a substitute for a manual WCAG audit.
+6. **Production probe** — root, the main lists, search and one CSS and one JS asset if reachable. Stops after the first failed root request.
+7. **Classification** — discovery findings and test failures are classified as confirmed bug, potential bug or test failure requiring triage; production availability is a blocker unless a confirmed P0/P1 is recorded.
+8. **Reporting + handoff** — Markdown/JSON, severity, evidence, reproduction, agent task, regression command.
+9. **Regression** — rerun the failing test ID first, then the affected suite, then a full local suite.
 
 ## 5. Coverage matrix
 
@@ -58,26 +56,25 @@ Data counts are the current local normalized fixtures; they document scale, not 
 
 | Module | Fixture count | Routes | Main suites/cases |
 | --- | ---: | --- | --- |
-| Characters | 22 | `/characters`, `/characters/[id]` | CHAR-001..005, DET-001, DET-009 |
-| Equipment | 54 | `/equipment`, `/equipment/[id]` | EQUIP-001, DET-002 |
+| Characters | 22 | `/characters`, `/characters/[id]` | CHAR-001..005, DET-001, DET-009, DET-011 |
+| Equipment | 54 | `/equipment`, `/equipment/[id]` | EQUIP-001..003, DET-002 |
 | Items | 382 | `/items`, `/items/[slug]` | ITEM-001/002, DET-003 |
 | Source items | 296 | `/source-items/[slug]` | ITEM-001, DET-008 |
 | Enemies | 59 | `/enemies`, `/enemies/[id]` | ENEMY-001, DET-004 |
 | Story | 1,215 | `/story`, `/story/[id]` | STORY-001, DET-005 |
-| Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006 |
+| Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006, DET-014 |
 | Stages | 108 | `/stages/[id]` | DET-007 |
-| Buffs | 8 | `/buffs`, `/buffs/[id]` | BUFF-001 |
+| Buffs | 8 | `/abyss` (`/buffs` redirects there) | BUFF-001, PRES-011 |
 | Drops | 168 | `/drops`, `/drops/[id]` | DROP-001 |
 | Recipes | 72 (42 recipe / 30 composition) | `/recipes`, `/recipes/[slug]` | RECIPE-001 |
-| Database | 156 tables / 14,286 records | `/database`, `/database/[table]`, `/api/raw/[table]` | DB-001, API-001..003 |
 | Search | 2,573 search docs | `/search` | SRCH-001..005 |
-| Navigation/shell | — | all pages | NAV-001..007 |
+| Navigation/shell | — | all pages | NAV-001..009 |
 | Locales | vi/zh/en | all pages + `/api/locale/[locale]` | LOC-001..005 |
-| Responsive | — | home, lists, details | MOB-001, RSP-001..004 |
+| Responsive | — | home, lists, details | MOB-001, RSP-001..005 |
 | Accessibility | — | key pages | A11Y-001..003 |
-| Admin safety | — | `/admin/login`, `/admin?/inspect` | ADM-001..003, API-005 |
-| Discovery | 34-page desktop cap + 6 mobile | seeded crawl | `DISC-*` generated |
-| Production | — | `/`, `/characters`, `/api/raw/<table>` | `PROD-001..003` generated |
+| Headers and removed routes | — | `/`, `/search`, `/admin`, `/database`, `/api/*` | API-001, API-004, API-006, API-007 |
+| Discovery | 60-page desktop cap + the navigation on mobile | seeded crawl | `DISC-*` generated |
+| Production | — | `/`, the main lists, `/search`, CSS and JS assets | `PROD-*` generated |
 
 ### Representative fixtures
 
@@ -89,17 +86,15 @@ Data counts are the current local normalized fixtures; they document scale, not 
 - Tidemark: `/tidemarks/300101`.
 - Stage: `/stages/1001`.
 - Equipment: `/equipment/601016`.
-- Buff: `/buffs/90001`.
 - Drop: `/drops/1`.
 - Recipe: `/recipes/recipe-70001`.
-- Database table: `/database/AchievementType` (4 records).
 - Search: `/search?q=Rydon`, `/search?q=a`, `/search?q=Rydon&type=character`.
 
 ## 6. Discovery policy
 
-- Seeds: representative base pages, tabs, search states, admin login and one detail per module.
-- Depth cap: 2; page cap: 34 desktop (default); delay: 300 ms.
-- Mobile pass: 6 representative routes.
+- Seeds: every page of the navigation (`src/lib/domain.ts`), two tabs, a search and one detail per module.
+- Depth cap: 2; page cap: 60 desktop (default); delay: 300 ms; one new link followed from the content of each page.
+- Mobile pass: every page of the navigation.
 - Links are normalized and deduplicated; external links are recorded but not fetched.
 - Discovery stops enqueueing at the cap and records skipped paths as `crawl-limit`.
 - Findings are confirmed only when direct DOM/HTTP/console evidence is available. Ambiguous layout/obscuring findings remain potential.
@@ -143,8 +138,6 @@ A failed test is **not** automatically a product bug. Triage order:
 | --- | --- |
 | Stale server/worktree on the chosen port | Use a dedicated port; verify markup/title; set `QA_BASE_URL` explicitly. |
 | Public tunnel down (502/timeout) | Record production blocker; do not attempt recovery; continue local suites. |
-| Admin auth configured with a real secret | Never read/use the real password; submit only a unique invalid value. |
-| Admin tests skipped in CI | Report skipped honestly; authenticated CRUD remains not tested. |
 | Test defects misclassified as app bugs | Triage failures; assert semantics; case-insensitive labels; ancestor/visibility handling in discovery. |
 | Flaky timing | Fresh context per test, bounded waits, retries only where configured, trace/screenshot on failure. |
 | Crawl runaway | Page/depth caps, loop-safe visited set, delay, stop on production failure. |
@@ -163,7 +156,7 @@ A failed test is **not** automatically a product bug. Triage order:
 
 - Manual: before release or after a risky change.
 - CI: manual dispatch and daily scheduled run; artifacts retained 14 days.
-- Production: read-only availability probe only, never writes or admin login attempts.
+- Production: read-only availability probe only, never writes.
 
 ## 12. Roles
 

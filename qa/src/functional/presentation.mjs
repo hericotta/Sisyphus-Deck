@@ -1,4 +1,6 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes, assertNotIncludes } from '../lib/assert.mjs';
+import { loadData } from '../lib/fixtures.mjs';
+import { abyssSupports, abyssTowers } from './helpers.mjs';
 
 async function birthdayText(page) {
   return page.evaluate(() => {
@@ -18,25 +20,29 @@ export const presentationTests = [
     severity: 'P1',
     preconditions: 'Equipment data includes positions 8-13.',
     steps: [
-      'Open /equipment.',
-      'Read the position select options.',
-      'Assert option labels are localized slot names (never bare numbers) and values remain 8-13.'
+      'Open the page of an equipment set.',
+      'Read the position filter pills.',
+      'Assert the labels are localized slot names (never bare numbers) and the values remain 8-13.'
     ],
-    expected: 'Position options display verified slot names (e.g. Headwear) while submitting the raw position id.',
+    expected: 'Position options display verified slot names (e.g. Headwear) while keeping the raw position id as value.',
     async run(ctx) {
-      await ctx.goto('/equipment');
-      const options = await ctx.page.locator('select[name="position"] option').evaluateAll((els) =>
-        els.map((el) => ({ value: el.value, text: (el.textContent ?? '').trim() }))
-      );
-      assertAtLeast(options.length, 2, 'Position filter has too few options');
+      const equipment = ctx.fixtures.equipment;
+      assert(equipment, 'No equipment fixture available');
+      await ctx.goto(equipment.path);
+      const options = await ctx.page
+        .locator('main [data-equip-filters] input[type="radio"][name="equip-position"]')
+        .evaluateAll((els) => els.map((el) => ({ value: el.value, text: (el.closest('label')?.textContent ?? '').trim() })));
       for (const option of options) {
         assert(option.text.length > 0, `Position option ${option.value} has empty label`);
         assert(!/^\d+$/.test(option.text), `Position option ${option.value} shows raw number "${option.text}"`);
       }
-      const headwear = options.find((option) => option.value === '8');
-      assert(headwear, 'Position value 8 missing from filter');
-      assertIncludes(headwear.text, 'Headwear', 'Position 8 label is not the verified Headwear name');
-      ctx.setActual(`Position options: ${options.map((o) => `${o.value}=${o.text}`).join(', ')}.`);
+      assertEqual(
+        options.map((option) => option.value).filter(Boolean).sort((a, b) => a - b).join(','),
+        '8,9,10,11,12,13',
+        'The position filter does not offer the raw positions 8-13'
+      );
+      assertIncludes(options.find((option) => option.value === '8').text, 'Headwear', 'Position 8 label is not the verified Headwear name');
+      ctx.setActual(`Position options: ${options.map((o) => `${o.value || 'all'}=${o.text}`).join(', ')}.`);
     }
   },
   {
@@ -71,14 +77,14 @@ export const presentationTests = [
     severity: 'P1',
     preconditions: 'Character 3001 has skills/talents with permille rates.',
     steps: [
-      'Open /characters/3001#skills to activate the skills tab panel.',
+      'Open /characters/3001 at its skills section.',
       'Assert the rendered main content contains no ‰ character.',
       'Assert percent-formatted rates are present.'
     ],
     expected: 'Permille rates are converted to % (value/10) and the ‰ symbol never reaches the UI.',
     async run(ctx) {
       await ctx.goto('/characters/3001#skills');
-      await ctx.page.locator('[data-skill-panel], [role="tabpanel"]').first().waitFor({ state: 'attached', timeout: 15000 });
+      await ctx.page.locator('#skills [data-skill-icon]').first().waitFor({ state: 'visible', timeout: 15000 });
       const text = await ctx.page.locator('#main-content').innerText();
       assertNotIncludes(text, '‰', 'Character detail still displays the permille symbol');
       assert(/%/.test(text), 'Character detail shows no percent-formatted rate');
@@ -91,21 +97,21 @@ export const presentationTests = [
     suite: 'presentation',
     tags: ['regression', 'presentation', 'i18n'],
     severity: 'P2',
-    preconditions: 'Character 3001 has raw birthday 12.7 (month 12, day 7).',
+    preconditions: "The game's profile text of character 3001 gives February 20 as the birthday.",
     steps: [
       'Open /characters/3001 in English and read the birthday value.',
       'Switch to Vietnamese and read it again.',
-      'Assert en shows 12/7 and vi shows 7/12.'
+      'Assert en shows February 20 and vi shows 20 tháng 2.'
     ],
-    expected: 'The same raw month/day renders locale-ordered without inventing a year.',
+    expected: 'The same month/day renders locale-ordered without inventing a year.',
     async run(ctx) {
       await ctx.goto('/characters/3001');
       const en = await birthdayText(ctx.page);
-      assertEqual(en, 'December 7', `English birthday should be December 7, got "${en}"`);
+      assertEqual(en, 'February 20', `English birthday should be February 20, got "${en}"`);
       await ctx.goto('/api/locale/vi?redirect=/characters/3001');
       const vi = await birthdayText(ctx.page);
-      assertEqual(vi, '7 tháng 12', `Vietnamese birthday should be 7 tháng 12, got "${vi}"`);
-      ctx.setActual(`Birthday rendered as ${en} (en) and ${vi} (vi) from raw 12.7.`);
+      assertEqual(vi, '20 tháng 2', `Vietnamese birthday should be 20 tháng 2, got "${vi}"`);
+      ctx.setActual(`Birthday rendered as ${en} (en) and ${vi} (vi).`);
     }
   },
   {
@@ -116,16 +122,20 @@ export const presentationTests = [
     severity: 'P1',
     preconditions: 'Story entries carry internal comment notes in normalized data.',
     steps: [
-      'Open /story.',
-      'Assert internal comment markers are absent from the rendered list.'
+      'Open the story contents, the list of scripts and a script that carries such a note.',
+      'Assert internal comment markers are absent from each page.'
     ],
-    expected: 'Internal dev comments (e.g. affection-fix notes) are not rendered on the public story list.',
+    expected: 'Internal dev comments (e.g. affection-fix notes) are not rendered on the public story pages.',
     async run(ctx) {
-      await ctx.goto('/story');
-      const text = await ctx.page.locator('#main-content').innerText();
-      assertNotIncludes(text, 'affection-fix', 'Story list exposes an internal source comment');
-      assertNotIncludes(text, 'StringCn key', 'Story list exposes an internal source comment');
-      ctx.setActual('Story list renders without internal comment notes.');
+      const script = loadData('story').find((entry) => JSON.stringify(entry).includes('affection-fix'));
+      assert(script, 'No story entry carries an internal note any more; drop this case');
+      for (const path of ['/story', '/story?kind=avg', script.path]) {
+        await ctx.goto(path);
+        const text = await ctx.page.locator('#main-content').innerText();
+        assertNotIncludes(text, 'affection-fix', `${path} exposes an internal source comment`);
+        assertNotIncludes(text, 'StringCn key', `${path} exposes an internal source comment`);
+      }
+      ctx.setActual(`The story contents, the list of scripts and ${script.path} render without internal comment notes.`);
     }
   },
   {
@@ -206,28 +216,31 @@ export const presentationTests = [
   },
   {
     id: 'PRES-011',
-    name: 'Buffs list cards do not expose DataName identifiers',
+    name: 'Support buffs do not expose DataName identifiers',
     suite: 'presentation',
     tags: ['regression', 'presentation'],
     severity: 'P2',
-    preconditions: 'Buffs list data is available.',
+    preconditions: 'An Abyss route with support buffs exists.',
     steps: [
-      'Open /buffs.',
-      'Collect card paragraph texts.',
-      'Assert no paragraph is a bare DataName-style identifier and no "Buff #" fallback appears.'
+      'Open the support effects of every Abyss route that has some.',
+      'Assert no line is a bare DataName-style identifier and no "Buff #" fallback appears.'
     ],
-    expected: 'Buff cards show names/descriptions only; internal identifiers stay in raw inspection views.',
+    expected: 'Buff cards show names and descriptions only, never internal identifiers.',
     async run(ctx) {
-      await ctx.goto('/buffs');
-      const text = await ctx.page.locator('#main-content').innerText();
-      assertNotIncludes(text, 'Buff #', 'Buffs list exposes an internal-id fallback title');
-      const identifiers = await ctx.page
-        .locator('main p')
-        .evaluateAll((els) =>
-          els.map((el) => (el.textContent ?? '').trim()).filter((t) => /^[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+$/.test(t))
-        );
-      assertEqual(identifiers.length, 0, `Buffs cards expose DataName identifiers: ${identifiers.slice(0, 3).join(', ')}`);
-      ctx.setActual('Buffs cards render without DataName identifiers or id fallbacks.');
+      const towers = abyssTowers();
+      assertAtLeast(towers.length, 1, 'No Abyss route has support buffs');
+      let count = 0;
+      for (const tower of towers) {
+        const texts = await abyssSupports(ctx, tower.path);
+        assertAtLeast(texts.length, 1, `${tower.path} lists no support buffs`);
+        count += texts.length;
+        assert(!texts.some((text) => text.includes('Buff #')), `${tower.path} exposes an internal-id fallback title`);
+        const identifiers = texts
+          .flatMap((text) => text.split('\n').map((line) => line.trim()))
+          .filter((line) => /^[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+$/.test(line));
+        assertEqual(identifiers.length, 0, `Buff cards expose DataName identifiers: ${identifiers.slice(0, 3).join(', ')}`);
+      }
+      ctx.setActual(`${count} support buff cards render without DataName identifiers or id fallbacks.`);
     }
   },
 ];

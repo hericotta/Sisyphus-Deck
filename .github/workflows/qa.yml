@@ -88,7 +88,6 @@ jobs:
         env:
           QA_BASE_URL: http://127.0.0.1:3000
           QA_CDP_URL: '0'
-          QA_MAX_PAGES: '34'
           QA_HTTP_TIMEOUT_MS: '30000'
         run: node run-qa.mjs --suite=all --no-production
 
@@ -123,7 +122,7 @@ jobs:
 
       - name: Upload local QA artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: qa-local-${{ github.run_id }}
           path: |
@@ -168,7 +167,7 @@ jobs:
 
       - name: Upload production probe artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: qa-production-${{ github.run_id }}
           path: qa/reports/latest

@@ -152,9 +152,6 @@ first. UI changes need a before/after check at desktop and mobile viewports when
 - `docs/TRANSLATION_POLICY.md`, `docs/SELF_HOSTING.md`,
   `docs/localization/operational-status.md` contain stale
   numbers/routes (see `docs/DEVELOPMENT_STATUS.md`).
-- The QA harness (`qa/src/functional/search.mjs`, `navigation.mjs`, `api.mjs`,
-  `ui-discovery.mjs`) still targets removed UI (old search dialog selectors, `/database`,
-  `/api/search`, `/api/raw`). The production probe was fixed on this branch.
 - `data/localization/intelligence/*` derived artifacts must be regenerated whenever
   `languages.json`, the XLIFF or Crowdin exports change (two scripts, both have `--check`).
 - **Only production domain is `https://sisyphus-ze.vercel.app`** (owner decision

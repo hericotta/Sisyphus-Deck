@@ -87,6 +87,3 @@ export const apiTests = [
     }
   }
 ];
-
-// The admin console was removed; no admin tests remain.
-export const adminTests = [];
