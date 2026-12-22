@@ -96,7 +96,6 @@ try {
     '/tidemarks/400401',
     '/equipment',
     '/equipment/601016',
-    '/equipment/system',
     '/characters/5008',
     '/tidemarks/500801',
     '/expedition',
@@ -121,16 +120,12 @@ try {
     '/source-items/goods-100001',
     '/enemies',
     '/enemies/1001',
-    '/skills',
-    '/skills/1',
     '/drops',
     '/drops/1',
     '/recipes',
     '/recipes/recipe-70001',
     '/story',
     '/story/avg-1',
-    '/audio',
-    '/gallery',
     '/stages/1001',
     '/search?q=Zero'
   ];
@@ -187,6 +182,12 @@ try {
 
   // The admin console and raw-table pages were removed: they must stay gone.
   for (const route of ['/admin', '/admin/login', '/database', '/database/Hero', '/api/raw/Hero']) {
+    await expectStatus(origin, route, 404);
+    checks.push(`${route} 404`);
+  }
+
+  // The Skills, Equipment system, Audio Archive and Image Gallery sections were removed.
+  for (const route of ['/skills', '/skills/1', '/equipment/system', '/audio', '/gallery']) {
     await expectStatus(origin, route, 404);
     checks.push(`${route} 404`);
   }

@@ -459,18 +459,15 @@ export const detailTests = [
     suite: 'details',
     tags: ['regression', 'accessibility'],
     severity: 'P2',
-    preconditions: 'Equipment and skill detail fixtures exist.',
+    preconditions: 'Equipment detail fixture exists.',
     steps: [
-      'Open each representative entity detail page.',
+      'Open the equipment detail page.',
       'Assert one breadcrumb landmark.',
       'Assert exactly one aria-current page item and at least one back link.'
     ],
     expected: 'Detail pages use the shared breadcrumb primitive with consistent landmark and current-page semantics.',
     async run(ctx) {
-      const entities = [
-        ['equipment', ctx.fixtures.equipment],
-        ['skill', ctx.fixtures.skill]
-      ];
+      const entities = [['equipment', ctx.fixtures.equipment]];
       for (const [label, entity] of entities) {
         assert(entity, `No ${label} fixture available`);
         await ctx.goto(entity.path);
@@ -484,7 +481,7 @@ export const detailTests = [
         );
         assertAtLeast(await breadcrumb.locator('a[href]').count(), 1, `${label} breadcrumb has no back link`);
       }
-      ctx.setActual('Equipment and skill detail breadcrumbs expose one landmark, one current page and a back link.');
+      ctx.setActual('Equipment detail breadcrumbs expose one landmark, one current page and a back link.');
     }
   },
   {
@@ -493,7 +490,7 @@ export const detailTests = [
     suite: 'details',
     tags: ['regression', 'accessibility'],
     severity: 'P2',
-    preconditions: 'Equipment, skill and story detail fixtures exist.',
+    preconditions: 'Equipment and story detail fixtures exist.',
     steps: [
       'Open each representative entity detail page.',
       'Assert exactly one shared detail header.',
@@ -503,7 +500,6 @@ export const detailTests = [
     async run(ctx) {
       const entities = [
         ['equipment', ctx.fixtures.equipment, true],
-        ['skill', ctx.fixtures.skill, true],
         ['story', ctx.fixtures.story, false]
       ];
       for (const [label, entity, expectChip] of entities) {
@@ -518,7 +514,7 @@ export const detailTests = [
           assertAtLeast(await header.locator('.chip').count(), 1, `${label} header exposes no identity chip`);
         }
       }
-      ctx.setActual('Equipment, skill and story detail headers each expose one shared header and one H1.');
+      ctx.setActual('Equipment and story detail headers each expose one shared header and one H1.');
     }
   },
   {

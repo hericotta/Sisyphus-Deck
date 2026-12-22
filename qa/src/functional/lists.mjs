@@ -457,31 +457,6 @@ export const listTests = [
     }
   },
   {
-    id: 'SKILL-001',
-    name: 'Skill type filter returns cards and preserves the list',
-    suite: 'modules',
-    tags: ['regression'],
-    severity: 'P2',
-    preconditions: 'Skill data exposes type facets.',
-    steps: [
-      'Open /skills and assert cards.',
-      'Apply the first non-empty type filter.',
-      'Assert the URL and non-empty cards.'
-    ],
-    expected: 'Skill filtering applies the type query and returns matching cards.',
-    async run(ctx) {
-      await ctx.goto('/skills');
-      assertAtLeast(await cards(ctx.page, '/skills/').count(), 20, 'Skills page rendered too few cards');
-      const form = ctx.page.locator('main form[method="GET"]').first();
-      const type = await selectFirstNonEmpty(ctx.page, 'main select[name="type"]');
-      await submitForm(ctx.page, form);
-      assertEqual(new URL(ctx.page.url()).searchParams.get('type'), type, 'Skill type missing from URL');
-      const count = await cards(ctx.page, '/skills/').count();
-      assertAtLeast(count, 1, `Skill type ${type} returned no cards`);
-      ctx.setActual(`Skill type ${type} returned ${count} cards.`);
-    }
-  },
-  {
     id: 'TIDE-001',
     name: 'Tidemark hero filter returns cards and detail navigation works',
     suite: 'modules',

@@ -8,7 +8,6 @@
   import ItemIcon from '#lib/components/ItemIcon.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { page } from '$app/state';
-  import Icon from '#lib/components/Icon.svelte';
   import JsonLd from '#lib/components/JsonLd.svelte';
   import { r2Src } from '#lib/assets';
 
@@ -191,7 +190,6 @@
           <span class="chip">{t(locale, 'equipment.maxLevel')}: +{selected.maxLevel ?? '—'}</span>
           {#if selected.baseExp != null}<span class="chip">{t(locale, 'equipment.baseExp')}: {selected.baseExp}</span>{/if}
         </div>
-        <a class="link mt-3 inline-flex items-center gap-1 text-xs" href="/equipment/system"><Icon name="info" size={12} />{t(locale, 'equipment.systemTitle')}</a>
       </div>
       {#if selected.mainStats?.length}
         <div>

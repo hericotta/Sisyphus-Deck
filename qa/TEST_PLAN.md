@@ -66,7 +66,6 @@ Data counts are the current local normalized fixtures; they document scale, not 
 | Story | 1,215 | `/story`, `/story/[id]` | STORY-001, DET-005 |
 | Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006 |
 | Stages | 108 | `/stages/[id]` | DET-007 |
-| Skills | 278 | `/skills`, `/skills/[id]` | SKILL-001 |
 | Buffs | 8 | `/buffs`, `/buffs/[id]` | BUFF-001 |
 | Drops | 168 | `/drops`, `/drops/[id]` | DROP-001 |
 | Recipes | 72 (42 recipe / 30 composition) | `/recipes`, `/recipes/[slug]` | RECIPE-001 |
@@ -93,7 +92,6 @@ Data counts are the current local normalized fixtures; they document scale, not 
 - Buff: `/buffs/90001`.
 - Drop: `/drops/1`.
 - Recipe: `/recipes/recipe-70001`.
-- Skill: `/skills/1`.
 - Database table: `/database/AchievementType` (4 records).
 - Search: `/search?q=Rydon`, `/search?q=a`, `/search?q=Rydon&type=character`.
 

@@ -150,26 +150,6 @@ export const presentationTests = [
     }
   },
   {
-    id: 'PRES-007',
-    name: 'Skill type renders as a localized category, not the raw enum token',
-    suite: 'presentation',
-    tags: ['regression', 'presentation'],
-    severity: 'P2',
-    preconditions: 'Skill 1 has type SkillTypeAttack.',
-    steps: [
-      'Open /skills/1.',
-      'Assert the raw SkillTypeAttack token is absent and the localized category is present.'
-    ],
-    expected: 'Skill detail shows "Attack skill" instead of the internal SkillTypeAttack enum.',
-    async run(ctx) {
-      await ctx.goto('/skills/1');
-      const text = await ctx.page.locator('#main-content').innerText();
-      assertNotIncludes(text, 'SkillTypeAttack', 'Skill detail leaks the raw type enum');
-      assertIncludes(text, 'Attack skill', 'Skill detail does not show the localized type category');
-      ctx.setActual('Skill detail renders the localized skill-type category.');
-    }
-  },
-  {
     id: 'PRES-008',
     name: 'Item type filter labels are localized while values stay raw',
     suite: 'presentation',
@@ -198,49 +178,30 @@ export const presentationTests = [
     }
   },
   {
-    id: 'PRES-009',
-    name: 'Skills list renders localized summaries and type labels without object artifacts',
-    suite: 'presentation',
-    tags: ['regression', 'presentation', 'i18n'],
-    severity: 'P1',
-    preconditions: 'Skills list data is available with localized descriptions.',
-    steps: [
-      'Open /skills and inspect the first cards.',
-      'Assert no "[object Object]" artifact appears in card text.',
-      'Assert the type filter chips show localized labels while values stay raw tokens.'
-    ],
-    expected: 'Skill cards show localized description text (never [object Object]) and the type filter shows localized categories.',
-    async run(ctx) {
-      await ctx.goto('/skills');
-      const text = await ctx.page.locator('#main-content').innerText();
-      assertNotIncludes(text, '[object Object]', 'Skills list renders an object artifact as summary text');
-      const option = ctx.page.locator('#main-content input[name="type"][value="SkillTypeAttack"]');
-      assert((await option.count()) >= 1, 'SkillTypeAttack filter value missing');
-      const chipText = (await option.first().evaluate((el) => el.closest('label')?.textContent ?? '')).trim();
-      assertIncludes(chipText, 'Attack skill', 'Skills type filter shows the raw enum token');
-      ctx.setActual('Skills cards render localized summaries; type filter localized with raw values preserved.');
-    }
-  },
-  {
     id: 'PRES-010',
-    name: 'Search results expose no raw type tokens',
+    name: 'Search results expose no removed skill links or raw type tokens',
     suite: 'presentation',
     tags: ['regression', 'presentation'],
     severity: 'P1',
-    preconditions: 'Search index contains skill entries.',
+    preconditions: 'Search returns character results for Rydon while skill docs are hidden.',
     steps: [
       'Open /search?q=Rydon.',
-      'Assert results render and contain no raw SkillType tokens.'
+      'Assert character results render, no /skills/ links appear, and no raw SkillType tokens appear.'
     ],
-    expected: 'Search results never expose internal SkillType enum tokens.',
+    expected: 'Search results never link to the removed skills section or expose internal SkillType enum tokens.',
     async run(ctx) {
       await ctx.goto('/search?q=Rydon');
       const text = await ctx.page.locator('#main-content').innerText();
       assertNotIncludes(text, 'SkillTypeAttack', 'Search results expose the raw SkillTypeAttack token');
       assertNotIncludes(text, 'SkillTypeHeal', 'Search results expose the raw SkillTypeHeal token');
-      const results = ctx.page.locator('#main-content a[href*="/skills/"], #main-content a[href*="/characters/"]');
+      assertEqual(
+        await ctx.page.locator('#main-content a[href*="/skills/"]').count(),
+        0,
+        'Search results still link to the removed skills section'
+      );
+      const results = ctx.page.locator('#main-content a[href*="/characters/"]');
       assert((await results.count()) >= 1, 'No search results rendered for Rydon');
-      ctx.setActual('Search results render without raw type tokens.');
+      ctx.setActual('Search results render character hits without removed skills links or raw type tokens.');
     }
   },
   {

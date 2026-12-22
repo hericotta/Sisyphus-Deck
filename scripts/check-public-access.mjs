@@ -46,7 +46,6 @@ const routes = [
   '/',
   '/characters',
   '/tidemarks',
-  '/skills',
   '/equipment',
   '/items',
   '/enemies',

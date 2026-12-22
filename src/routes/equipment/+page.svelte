@@ -8,7 +8,6 @@
   import ItemIcon from '#lib/components/ItemIcon.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
-  import EquipmentTabs from '#lib/components/EquipmentTabs.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -17,13 +16,11 @@
 
 <svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
-{#snippet tabs()}<EquipmentTabs {locale} current="sets" />{/snippet}
 <PageHeader
   domain="crew"
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'equipment.title')}
   description={t(locale, 'equipment.desc')}
-  {tabs}
 />
 
 {#if data.items.length}

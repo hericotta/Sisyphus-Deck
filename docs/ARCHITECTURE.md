@@ -110,7 +110,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Home | `/` |
 | Characters | `/characters`, `/characters/[id]`, API `GET /characters/[id]/story` (localized story chapters, `private, max-age=300`) |
 | Tidemarks | `/tidemarks`, `/tidemarks/[id]` |
-| Equipment | `/equipment`, `/equipment/[id]`, `/equipment/system` |
+| Equipment | `/equipment`, `/equipment/[id]` |
 | Items | `/items` (tabs `itemdb` 382 / `source` 296), `/items/[slug]`, `/source-items/[slug]` |
 | Enemies / combat | `/enemies`, `/enemies/[id]` |
 | Drops / recipes | `/drops`, `/drops/[id]`, `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
@@ -122,9 +122,11 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/tide-scars*` → `/tidemarks*` (hooks) |
 | Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |
 
-Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`.
-There is no `/skills` route although `skills.json` exists and search docs contain skills
-(hidden at runtime) — unresolved inconsistency, see `docs/DEVELOPMENT_STATUS.md`.
+Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`,
+`/skills*`, `/audio`, `/gallery`, `/equipment/system`. The owner removed the Skills,
+Equipment system, Audio Archive and Image Gallery sections on 2026-12-22 (see `CLAUDE.md`).
+`skills.json` remains source data shown inline on character and enemy pages, and skill
+search docs are hidden at runtime.
 
 ## 5. Data build pipeline (summary)
 
@@ -243,8 +245,8 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
   (outdated counts/routes).
 - Orphaned admin-era strings in messages (`admin.*`, `database.*`, `nav.dock*`) and
   `.env.example` (`ADMIN_*`, `npm run admin:hash`); no code uses them.
-- `/skills` links exist in `meta.modules`, skill records and `search-index.json` but no
-  route exists; skills are filtered out of public search at runtime.
+- Skill records and `search-index.json` still carry `/skills/...` paths even though the
+  public section was removed; skills are filtered out of public search at runtime.
 - `validate-data.mjs` hard-codes counts; it warns about `meta.verifiedAssets === 0` which the
   builder never sets (permanent warning); `systems.json` and `upcoming.json` are not validated.
 - Duplicated `activeBreak()` logic in `routes/compare/+page.server.ts`; unreachable code in

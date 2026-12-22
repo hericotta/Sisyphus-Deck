@@ -43,7 +43,6 @@ function isAllowedRoute(path) {
     '/',
     '/characters',
     '/tidemarks',
-    '/skills',
     '/equipment',
     '/items',
     '/enemies',
@@ -65,7 +64,6 @@ export function discoverySeeds(fixtures) {
     ['home', '/'],
     ['characters-list', '/characters'],
     ['tidemarks-list', '/tidemarks'],
-    ['skills-list', '/skills'],
     ['equipment-list', '/equipment'],
     ['items-list', '/items'],
     ['items-source-tab', '/items?tab=source'],
@@ -92,7 +90,6 @@ export function discoverySeeds(fixtures) {
     ['source-item-detail', fixtures.sourceItem?.path],
     ['drop-detail', fixtures.drop?.path],
     ['recipe-detail', fixtures.recipe?.path],
-    ['skill-detail', fixtures.skill?.path],
     ['buff-detail', fixtures.buff?.path],
     // (raw-table pages were removed)
   ];
