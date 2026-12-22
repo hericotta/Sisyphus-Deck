@@ -52,8 +52,7 @@
   }
 
   function chooseTrack(id: string) {
-    bgm.trackId = id;
-    bgm.enabled = true;
+    bgm.choose(id);
   }
 
   /** Arrow keys move between the options of a radio group. */
@@ -172,11 +171,11 @@
             type="button"
             role="switch"
             class="settings-switch"
-            aria-checked={bgm.enabled}
+            aria-checked={bgm.wanted}
             aria-labelledby="settings-music"
-            onclick={() => (bgm.enabled = !bgm.enabled)}
+            onclick={() => (bgm.wanted ? bgm.turnOff() : (bgm.enabled = true))}
           >
-            <span class="settings-switch-text" aria-hidden="true">{t(locale, bgm.enabled ? 'settings.on' : 'settings.off')}</span>
+            <span class="settings-switch-text" aria-hidden="true">{t(locale, bgm.wanted ? 'settings.on' : 'settings.off')}</span>
             <span class="settings-switch-track" aria-hidden="true"><span></span></span>
           </button>
         </div>

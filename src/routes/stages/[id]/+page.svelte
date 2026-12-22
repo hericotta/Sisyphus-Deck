@@ -4,6 +4,7 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
+  import ScriptLinks from '#lib/components/ScriptLinks.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -17,6 +18,7 @@
   let drops = $derived(stage.drops.filter((drop: any) => drop.resolved));
   let tabs = $derived([
     { id: 'overview', label: t(locale, 'detail.tab.overview') },
+    ...(data.scripts.length ? [{ id: 'story', label: t(locale, 'detail.tab.story'), count: data.scripts.length }] : []),
     ...(monsters.length ? [{ id: 'monsters', label: t(locale, 'stage.monsters'), count: monsters.length }] : []),
     ...(drops.length ? [{ id: 'drops', label: t(locale, 'stage.drops'), count: drops.length }] : [])
   ]);
@@ -57,6 +59,13 @@
       <div class="readout"><p class="readout-label">{t(locale, 'stage.rebornTime')}</p><p class="readout-value text-base">{stage.rebornTime ?? '—'}</p></div>
     </div>
   </section>
+
+  {#if data.scripts.length}
+  <section id="story" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'detail.tab.story')}</h2>
+    <ScriptLinks scripts={data.scripts} {locale} className="sm:grid-cols-2" />
+  </section>
+  {/if}
 
   {#if monsters.length}
   <section id="monsters" class="detail-section">

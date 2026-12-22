@@ -1,5 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { getStory } from '#lib/server/data';
+import { getStoryContents } from '#lib/server/story';
 import { paginate } from '#lib/pagination';
 import { matchesQuery, searchText } from '#lib/search-text';
 import { display } from '#lib/format';
@@ -41,9 +42,15 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const kind = url.searchParams.get('kind') ?? '';
   const sort = url.searchParams.get('sort') ?? 'id';
   const all = getStory();
-  const kinds = [...new Set(all.map((entry) => entry.kind))].sort();
   const kindCounts = new Map<string, number>();
   for (const entry of all) kindCounts.set(entry.kind, (kindCounts.get(entry.kind) ?? 0) + 1);
+  const shared = {
+    filters: { q, kind, sort },
+    kinds: [...kindCounts].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value))
+  };
+
+  // Without a search or a group: the table of contents.
+  if (!q && !kind && !url.searchParams.has('page')) return { ...shared, contents: getStoryContents(), list: null };
 
   let filtered = all.filter((entry) => {
     if (kind && entry.kind !== kind) return false;
@@ -59,18 +66,18 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
 
   const page = paginate(filtered, url.searchParams.get('page'), 40);
   return {
-    ...page,
-    items: page.items.map((entry) => ({
-      path: entry.path,
-      kind: entry.kind,
-      title: entry.titleValue,
-      preview: preview(entry, locals.locale),
-      heroes: entry.heroes
-    })),
-    baseUrl: `${url.pathname}${url.search}`,
-    filters: { q, kind, sort },
-    totalAll: all.length,
-    kinds: kinds.map((value) => ({ value, count: kindCounts.get(value) ?? 0 })),
-    totalLines: all.reduce((sum, entry) => sum + entry.lines.length, 0)
+    ...shared,
+    contents: null,
+    list: {
+      ...page,
+      items: page.items.map((entry) => ({
+        path: entry.path,
+        kind: entry.kind,
+        title: entry.titleValue,
+        preview: preview(entry, locals.locale),
+        heroes: entry.heroes
+      })),
+      baseUrl: `${url.pathname}${url.search}`
+    }
   };
 });

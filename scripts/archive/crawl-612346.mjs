@@ -215,7 +215,14 @@ async function main() {
           bgFile: json.bgFile ?? null,
           bgm: json.bgm ?? null,
           lineCount: (json.lines ?? []).length,
-          lines: (json.lines ?? []).map((line) => ({ type: line.type ?? null, speaker: line.speaker ?? '', text: line.text ?? '' }))
+          lines: (json.lines ?? []).map((line) => ({
+            type: line.type ?? null,
+            speaker: line.speaker ?? '',
+            text: line.text ?? '',
+            // Background from this line on, and the sprites on screen (the speaker is the one not dimmed).
+            bg: line.bg || undefined,
+            sprites: line.characters?.map(({ name, dim }) => ({ name, dim: dim || undefined }))
+          }))
         };
       } catch {
         failures.push({ url: `/zeroera/story/${name}.json`, kind: 'story-script', error: 'invalid JSON' });

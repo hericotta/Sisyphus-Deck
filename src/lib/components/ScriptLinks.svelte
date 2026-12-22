@@ -1,0 +1,86 @@
+<script lang="ts">
+  import { t, tf, type Locale } from '#lib/i18n';
+  import { display } from '#lib/format';
+  import Icon from './Icon.svelte';
+
+  // Rows linking to story scripts: the stage number or affinity level, the
+  // title, and where the script sits (before or after the battle).
+  type Script = { path: string; title: any; part: 'before' | 'after' | 'story'; stageIndex: string | null; level: number | null; lines?: number };
+
+  let {
+    scripts,
+    locale,
+    current = '',
+    className = ''
+  }: { scripts: Script[]; locale: Locale; /** Path of the open script. */ current?: string; className?: string } = $props();
+
+  function detail(script: Script): string {
+    return [
+      script.level === null ? t(locale, `story.part.${script.part}`) : '',
+      script.lines ? tf(locale, 'story.lineCount', { count: script.lines }) : ''
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  }
+</script>
+
+<ol class="grid gap-1.5 {className}">
+  {#each scripts as script (script.path)}
+    <li class="min-w-0">
+      <a href={script.path} class="script-link" aria-current={script.path === current ? 'page' : undefined}>
+        <span class="script-link-mark">
+          {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null}{script.level}{:else}<Icon name="scroll" size={15} />{/if}
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="link-tile-title">{display(script.title, locale).text}</span>
+          <span class="block truncate text-2xs leading-4 text-foam-500">{detail(script)}</span>
+        </span>
+      </a>
+    </li>
+  {/each}
+</ol>
+
+<style>
+  .script-link {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklab, var(--color-hull-600) 60%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--color-hull-850) 70%, transparent);
+    padding-right: 0.75rem;
+    transition: border-color 150ms;
+  }
+  .script-link > :last-child {
+    align-self: center;
+    padding-block: 0.375rem;
+  }
+  .script-link:hover {
+    border-color: color-mix(in oklab, var(--color-crimson-500) 50%, transparent);
+  }
+  .script-link:hover :global(.link-tile-title) {
+    color: var(--color-crimson-300);
+  }
+  /* The number sits on a slanted plate, like the official site's tabs. */
+  .script-link-mark {
+    display: grid;
+    min-width: 3rem;
+    place-items: center;
+    background: color-mix(in oklab, var(--color-hull-700) 80%, transparent);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+    padding: 0 0.75rem 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-foam-200);
+  }
+  .script-link[aria-current] {
+    border-color: var(--color-crimson-500);
+  }
+  .script-link[aria-current] .script-link-mark {
+    background: var(--color-crimson-500);
+    color: #fff;
+  }
+</style>
