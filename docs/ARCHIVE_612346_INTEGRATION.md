@@ -26,6 +26,9 @@ The footer states "素材版权归 Yomio 所有。仅供学习与保存。" The 
 confirmed permission to use the in-game assets (the site already credits the rights
 holder). This project keeps the source URL of every imported file for attribution.
 
+The source is recorded here and in the overlay files only. The site shows no note that names
+the archive (owner decision, 2026-12-22; see [CLAUDE.md](../CLAUDE.md)).
+
 ## 2. What was crawled (PASS)
 
 `scripts/archive/crawl-612346.mjs` (read-only, polite 120 ms delay, HTML cached):
