@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 
 import { loadArt, splashBase } from './lib/art.mjs';
 import { loadProfiles } from './lib/profile.mjs';
+import { fillCharacter, fillPlayer, navigatorName } from './lib/placeholders.mjs';
 import { buildSearchIndex } from './lib/search-index.mjs';
 import { loadCrowdinTranslations } from './localization/crowdin-translations.mjs';
 import { translateDevComment } from './localization/dev-comments.mjs';
@@ -2091,10 +2092,14 @@ function main() {
       // An untranslated line claims no vi/en field at all.
       lines: (overlay?.lines ?? []).map((line) => {
         const localized = storyLocalized(line.text);
-        const textValue = localized?.vi || localized?.en ? localized : { key: null, zh: line.text };
+        const textValue = fillPlayer(localized?.vi || localized?.en ? localized : { key: null, zh: line.text });
+        if (line.label === '{Player}') {
+          const labelValue = navigatorName();
+          return { label: labelValue.zh, labelValue, text: textValue.zh, textValue };
+        }
         const localizedLabel = line.label ? storyLocalized(line.label) : null;
         const labelValue = localizedLabel?.vi || localizedLabel?.en ? localizedLabel : null;
-        return { label: line.label || null, labelValue, text: line.text, textValue };
+        return { label: line.label || null, labelValue, text: textValue.zh, textValue };
       }),
       // Chapter background (scenes/… on R2), resolved only when the object is registered.
       // The fan-archive overlay occasionally points a chapter at a CG still
@@ -2239,6 +2244,9 @@ function main() {
       section: 'Voices'
     });
   }
+
+  for (const item of items) if (item.type === 'Useable') item.description = fillCharacter(item.description);
+  for (const item of sourceItems) if (String(item.description?.key ?? '').startsWith('UseableDes.')) item.description = fillCharacter(item.description);
 
   console.log('Building search index...');
   const searchDocs = buildSearchIndex({
@@ -3153,7 +3161,7 @@ function main() {
   const phone = {
     items: goodsRows
       .filter((row) => row.ItemType === 10)
-      .map((row) => ({ id: row.ID, ...rewardRef({ ID: row.ID, Type: 2, Num: 1 }), description: textOrNull(row.StringDesID) })),
+      .map((row) => ({ id: row.ID, ...rewardRef({ ID: row.ID, Type: 2, Num: 1 }), description: fillCharacter(textOrNull(row.StringDesID)) })),
     gifts: giftRows.map((row) => ({
       id: row.ID,
       ...rewardRef({ ID: row.ID, Type: 2, Num: 1 }),
@@ -3491,24 +3499,6 @@ function main() {
   sizes['upcoming.json'] = writeJson('upcoming.json', upcoming);
   sizes['skills.json'] = writeJson('skills.json', skills);
   sizes['equipment.json'] = writeJson('equipment.json', equipment);
-  // Phone items (Goods/Useable) name the chatting character at runtime through {0};
-  // outside the game there is no character, so show a generic noun instead.
-  const fillCharacterSlot = (text, lang) => {
-    const noun = lang === 'zh' ? '角色' : lang === 'vi' ? 'nhân vật' : 'the character';
-    return text.replace(/^\{0\}/, noun[0].toUpperCase() + noun.slice(1)).replaceAll('{0}', noun);
-  };
-  const fillSlots = (value, lang) => {
-    if (typeof value === 'string') return value.includes('{0}') ? fillCharacterSlot(value, /[\u4e00-\u9fff]/.test(value) ? 'zh' : lang) : value;
-    if (Array.isArray(value)) return value.map((entry) => fillSlots(entry, lang));
-    if (!value || typeof value !== 'object') return value;
-    for (const [field, child] of Object.entries(value)) {
-      if (field === 'raw' || field === 'provenance') continue;
-      value[field] = fillSlots(child, /^vi|Vi$/.test(field) ? 'vi' : /^en|En$/.test(field) ? 'en' : lang);
-    }
-    return value;
-  };
-  for (const item of items) if (item.type === 'Useable') fillSlots(item, 'en');
-  for (const item of sourceItems) if (String(item.description?.key ?? '').startsWith('UseableDes.')) fillSlots(item, 'en');
   sizes['items.json'] = writeJson('items.json', items);
   sizes['source-items.json'] = writeJson('source-items.json', sourceItems);
   sizes['enemies.json'] = writeJson('enemies.json', enemies);

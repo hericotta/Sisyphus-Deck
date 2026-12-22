@@ -131,7 +131,8 @@
             <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
               {#each MARKS as mark (mark)}<li class="chip">{pct(mark, 0)} · {tf(locale, 'gacha.odds.byPull', { n: reachBy(curve, mark) })}</li>{/each}
             </ul>
-            <div class="mt-3 max-h-72 overflow-y-auto rounded border border-hull-600/50">
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex (keyboard users scroll it) -->
+            <div class="mt-3 max-h-72 overflow-y-auto rounded border border-hull-600/50" role="region" aria-label={t(locale, 'gacha.odds.reach')} tabindex="0">
               <table class="w-full text-xs tabular-nums">
                 <thead class="sticky top-0 bg-hull-850 text-2xs uppercase tracking-wide text-foam-500">
                   <tr><th class="p-2 text-left">{t(locale, 'gacha.odds.pull')}</th><th class="p-2 text-right">{t(locale, 'gacha.odds.chance')}</th><th class="p-2 text-right">{t(locale, 'gacha.odds.cumulative')}</th></tr>

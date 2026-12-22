@@ -659,7 +659,6 @@ const zh: typeof vi = {
   "cl.sharedLines": "通用台词（{n}）",
   "nav.phone": "手机",
   "phone.subtitle": "游戏内手机：羁绊提升方式、礼物与喜好、生日、聊天道具与各汐痕的开场消息。",
-  "phone.theCharacter": "角色",
   "phone.bond": "羁绊",
   "phone.way.chat": "聊天：他每回一条增加羁绊，每天有上限。",
   "phone.way.gift": "送礼：每天次数有限（05:00恢复）；喜欢的礼物、生日当天送礼均×2。",

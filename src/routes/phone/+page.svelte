@@ -17,7 +17,6 @@
   let giftById = $derived(new Map(phone.gifts.map((gift: any) => [gift.id, gift])));
   const heroName = (hero: any) => text(hero?.name) ?? `#${hero?.id}`;
   // Item descriptions name the character as {0}.
-  const fill = (value: any) => (text(value) ?? '').replaceAll('{0}', t(locale, 'phone.theCharacter'));
   const BOND_WAYS = ['chat', 'gift', 'letter', 'date', 'theater', 'touch'] as const;
 </script>
 
@@ -123,7 +122,7 @@
           <ItemIcon src={item.iconSrc} compact className="h-11 w-11 shrink-0" />
           <div class="min-w-0">
             {#if item.path}<a href={item.path} class="font-display text-base text-foam-100 hover:text-brass-300">{text(item.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(item.name)}</p>{/if}
-            <p class="mt-1 text-xs leading-5 text-foam-400">{fill(item.description)}</p>
+            <p class="mt-1 text-xs leading-5 text-foam-400">{text(item.description)}</p>
           </div>
         </div>
       {/each}

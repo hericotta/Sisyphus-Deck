@@ -21,3 +21,16 @@ test('the search index holds no developer comments', () => {
   assert.deepEqual(docs.filter((doc) => internal.test(doc.text)).map((doc) => doc.key), []);
   for (const doc of docs) assert.ok(doc.name.zh || doc.snippet, `${doc.key} has nothing to show`);
 });
+
+test('no runtime placeholder of the game text is left for the reader', () => {
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', name), 'utf8'));
+  const visible = [
+    ...read('story.json').map(({ titleValue, textValue, lines }) => ({ titleValue, textValue, lines })),
+    ...read('items.json').map(({ name, description }) => ({ name, description })),
+    ...read('source-items.json').map(({ names, description }) => ({ names, description })),
+    ...read('systems.json').phone.items,
+    ...read('search-index.json')
+  ];
+  const left = visible.filter((row) => /\{(0|player)\}/i.test(JSON.stringify(row)));
+  assert.deepEqual(left.slice(0, 3), []);
+});

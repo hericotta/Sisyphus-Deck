@@ -1473,8 +1473,9 @@ html[data-theme='light'] {
   --color-foam-100: #222224;
   --color-foam-200: #313133;
   --color-foam-300: #4a4a4e;
-  --color-foam-400: #67676c;
-  --color-foam-500: #8a8a8a;
+  /* the two muted steps keep 4.5:1 on every light surface (WCAG AA) */
+  --color-foam-400: #58585d;
+  --color-foam-500: #6a6a6f;
 
   --color-crimson-300: #c41d3b;
   --color-crimson-400: #d6284b;
