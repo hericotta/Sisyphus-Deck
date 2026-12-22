@@ -14,7 +14,7 @@ Verified against `origin/main` `51f5201` (2026-12-17).
 | Runtime | Node >= 22 (CI and hosts use 24) |
 | Data | Generated JSON read model in `data/normalized/` (git-ignored) |
 | Assets | Public Cloudflare R2 bucket `zeroera-assets` + small derived crops in `static/` |
-| Fonts | `@fontsource-variable/noto-sans`, `@fontsource/archivo-black` |
+| Fonts | `@fontsource-variable/noto-sans`, `@fontsource/archivo-black`, declared in `src/fonts.css`; text fonts are preloaded in `src/hooks.server.ts` |
 | Other deps | `pinyin-pro` (character CV pinyin) |
 | Rust tool | `tools/zeroera` (edition 2024, read-only audit/validation CLI) |
 
@@ -70,12 +70,12 @@ docs/                            engineering docs (this file among them)
 data/source + data/secondary + data/crowdin + data/localization + data/assets
         │
         ▼  node scripts/build-data.mjs
-data/normalized/*.json (17 files, ~31 MB)
+data/normalized/*.json (17 files, ~18 MB; slimLocalized() of scripts/lib/localized.mjs
+        │  leaves out translations that repeat vi/en)
         │  readJson() at runtime: DATA_DIR or ./data/normalized (module-level Map cache)
         ▼
 src/lib/server/data.ts ──► +page.server.ts ──► localizedLoad() / forLocale()
-        │                                          │
-        │  slimLocalized() strips viSource/enSource from payloads before SSR serialization
+        │                       (one language per page, no internal fields)
         ▼
 src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, paginate…)
         │

@@ -5,9 +5,6 @@ import { foldText } from '#lib/search-text';
 const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
   : path.join(process.cwd(), 'data', 'normalized');
-const TABLE_DIR = process.env.TABLE_DIR
-  ? path.resolve(process.env.TABLE_DIR)
-  : path.join(process.cwd(), 'data', 'source', 'game-tables', 'ScarletTide-ZeroEra-GameTables');
 
 const cache = new Map<string, unknown>();
 
@@ -27,46 +24,8 @@ function readJson<T>(file: string): T {
   return cache.get(file) as T;
 }
 
-/**
- * Localized strings carry per-language source metadata (viSource, enSource,
- * translationSources) and a `translations` map that mostly repeats `vi`/`en`.
- * Pages never render that metadata, so it is dropped once at load time; only
- * translations that differ from the direct field are kept, which leaves
- * `display()` output unchanged while cutting page payloads by 30-50%.
- */
-const SOURCE_FIELDS = new Set(['viSource', 'enSource', 'translationSources']);
-function slimLocalized(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(slimLocalized);
-  if (!value || typeof value !== 'object') return value;
-  const record = value as Record<string, unknown>;
-  const isLocalized = 'zh' in record && 'translations' in record;
-  const out: Record<string, unknown> = {};
-  for (const [key, child] of Object.entries(record)) {
-    if (isLocalized && SOURCE_FIELDS.has(key)) continue;
-    if (isLocalized && key === 'translations') {
-      const kept: Record<string, unknown> = {};
-      for (const [lang, text] of Object.entries((child as Record<string, unknown>) ?? {})) {
-        if (text !== record[lang]) kept[lang] = text;
-      }
-      if (Object.keys(kept).length) out[key] = kept;
-      continue;
-    }
-    out[key] = slimLocalized(child);
-  }
-  return out;
-}
-
-// Keep full source fields (translation provenance) for these files instead of
-// slimming them. The admin dashboard that once consumed localization.json was
-// removed in the 2026-12-17 wave; the entry is kept for payload parity.
-const KEEP_SOURCES = new Set(['localization.json', 'meta.json', 'tables-index.json', 'search-index.json']);
-const slimCache = new Map<string, unknown>();
-
 function normalized<T>(name: string): T {
-  const raw = readJson<T>(path.join(DATA_DIR, name));
-  if (KEEP_SOURCES.has(name)) return raw;
-  if (!slimCache.has(name)) slimCache.set(name, slimLocalized(raw));
-  return slimCache.get(name) as T;
+  return readJson<T>(path.join(DATA_DIR, name));
 }
 
 /** O(1) lookup by a key field, built once per data file. */
@@ -87,10 +46,6 @@ function lookup(name: string, list: any[], field: 'id' | 'slug', value: string |
 
 export function getMeta(): any {
   return normalized('meta.json');
-}
-
-export function getTablesIndex(): any[] {
-  return normalized('tables-index.json');
 }
 
 export function getSystems(): any {
@@ -151,14 +106,6 @@ export function getEnemy(id: string | number): any | null {
   return lookup('Enemies', getEnemies(), 'id', id);
 }
 
-export function getBuffs(): any[] {
-  return normalized('buffs.json');
-}
-
-export function getBuff(id: string | number): any | null {
-  return lookup('Buffs', getBuffs(), 'id', id);
-}
-
 export function getRecipes(): any[] {
   return normalized('recipes.json');
 }
@@ -185,24 +132,6 @@ export function getStoryEntry(slug: string): any | null {
 
 export function getSearchIndex(): any[] {
   return normalized('search-index.json');
-}
-
-export function getLocalization(): any {
-  return normalized('localization.json');
-}
-
-export function getTableMeta(name: string): any | null {
-  return getTablesIndex().find((table) => table.name === name) ?? null; // small, rarely hit
-}
-
-export function getRawTable(name: string): { meta: any; rows: any[] } | null {
-  const meta = getTableMeta(name);
-  if (!meta || typeof meta.file !== 'string') return null;
-  const tableDir = path.resolve(TABLE_DIR);
-  const file = path.resolve(tableDir, meta.file);
-  const relative = path.relative(tableDir, file);
-  if (relative.startsWith('..') || path.isAbsolute(relative)) return null;
-  return { meta, rows: readJson<any[]>(file) };
 }
 
 export type SearchOptions = {
