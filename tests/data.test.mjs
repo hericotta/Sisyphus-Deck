@@ -39,7 +39,7 @@ test('module counts match metadata', () => {
   assert.equal(buffs.length, 8);
   assert.equal(recipes.length, 72);
   assert.equal(stages.length, 108);
-  assert.equal(story.length, 1215);
+  assert.equal(story.length, 708);
   assert.equal(search.length, meta.counts.searchDocs);
   assert.equal(meta.counts.tableRecords, 14286);
   assert.equal(meta.counts.tidemarks, tidemarks.length);

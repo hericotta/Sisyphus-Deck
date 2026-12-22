@@ -26,10 +26,14 @@
   let audio = $derived(r2Src(entry.audioSrc));
   let hasText = $derived(Boolean(bodyText || audio));
 
-  let part = $derived(script && script.level === null && group.kind === 'main' ? t(locale, `story.part.${script.part as 'before' | 'after' | 'story'}`) : '');
+  let part = $derived.by(() => {
+    if (script && group.kind === 'main') return t(locale, `story.part.${script.part as 'before' | 'after' | 'story'}`);
+    // Every character has a "Greeting": say whose it is.
+    return !script && entry.heroes.length === 1 ? (display(entry.heroes[0].name, locale).text ?? '') : '';
+  });
   let eyebrow = $derived.by(() => {
     if (data.chapter) return display(data.chapter.number, locale).text ?? '';
-    if (!group) return storyKindLabel(locale, entry.kind);
+    if (!group || script.part === 'chat') return storyKindLabel(locale, entry.kind);
     if (group.chapter) return [display(group.chapter.number, locale).text, display(group.chapter.title, locale).text].filter(Boolean).join(' · ');
     return t(locale, group.kind === 'character' ? 'story.characterStories' : 'story.unused');
   });
@@ -132,6 +136,13 @@
     </section>
   {/if}
 
+  {#if entry.aside.length}
+    <section>
+      <h2 class="section-title mb-4">{script?.hours ? tf(locale, 'story.otherOpening', script.hours) : t(locale, 'story.cutIn')}</h2>
+      <ScriptView blocks={entry.aside} cast={entry.cast} {locale} />
+    </section>
+  {/if}
+
   {#if data.chapter}
     <section>
       <h2 class="section-title mb-3">{t(locale, 'story.inChapter')}</h2>
@@ -157,7 +168,7 @@
           <a href={step.item.path} rel={step.rel} class="panel-flat link-tile {step.rel === 'next' ? 'flex-row-reverse text-right sm:col-start-2' : ''}">
             <Icon name={step.rel === 'next' ? 'arrow-right' : 'arrow-left'} size={16} className="shrink-0 text-crimson-400" />
             <span class="min-w-0 flex-1">
-              <span class="block text-2xs text-foam-500">{t(locale, step.key)}{step.item.stageIndex ? ` · ${step.item.stageIndex}` : ''}</span>
+              <span class="block text-2xs text-foam-500">{(step.rel === 'next' && display(script?.action, locale).text) || t(locale, step.key)}{step.item.stageIndex ? ` · ${step.item.stageIndex}` : ''}</span>
               <span class="link-tile-title">{display(step.item.title, locale).text}</span>
             </span>
           </a>

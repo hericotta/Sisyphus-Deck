@@ -9,9 +9,9 @@ export type ScriptBlock =
 
 const PART_ORDER: Record<string, number> = { before: 0, story: 1, after: 2 };
 
-/** What a list of scripts shows of each one. */
+/** What a list of scripts shows of each one. The messages before a story are listed with it. */
 function reference(entry: any) {
-  const { stage, affinity, part } = entry.script;
+  const { stage, affinity, part } = entry.script ?? { part: 'chat', affinity: entry.chat };
   return {
     path: entry.path,
     title: entry.titleValue,
@@ -40,12 +40,16 @@ function buildIndex() {
       scripts: main.filter((script) => script.script.stage.chapterId === entry.id).map(reference)
     }));
   const affinity = scripts.filter((entry) => entry.script.affinity);
+  const chatBefore = new Map(getStory().filter((entry) => entry.chat).map((entry) => [entry.chat.storyPath, entry]));
   const characters = [...Map.groupBy(affinity, (entry) => entry.script.affinity.heroId)]
     .map(([heroId, entries]) => {
       const { id, name, path, rareLevel, assets } = getCharacter(heroId);
+      const stories = entries.sort((a, b) => a.script.affinity.level - b.script.affinity.level);
       return {
         hero: { id, name, path, rareLevel, iconSrc: assets?.avatarSrc ?? null },
-        scripts: entries.sort((a, b) => a.script.affinity.level - b.script.affinity.level).map(reference)
+        scripts: stories.map(reference),
+        /** The same stories, each after the messages that lead to it. */
+        order: stories.flatMap((entry) => [chatBefore.get(entry.path), entry]).filter(Boolean).map(reference)
       };
     })
     .sort((a, b) => b.hero.rareLevel - a.hero.rareLevel || b.hero.id - a.hero.id);
@@ -65,11 +69,11 @@ export function getStageScripts(stageId: number) {
   return (index ??= buildIndex()).main.filter((entry) => entry.script.stage.id === stageId).map(reference);
 }
 
-/** The character's own stories, and the scripts of the main story they speak in. */
+/** The character's own stories with the messages before them, and the scripts of the main story they speak in. */
 export function getCharacterScripts(heroId: number) {
   const { main, contents } = (index ??= buildIndex());
   return {
-    own: contents.characters.find((group) => group.hero.id === heroId)?.scripts ?? [],
+    own: contents.characters.find((group) => group.hero.id === heroId)?.order ?? [],
     main: main.filter((entry) => entry.heroes.some((hero: any) => hero.id === heroId)).map(reference)
   };
 }
@@ -77,32 +81,34 @@ export function getCharacterScripts(heroId: number) {
 /** The list a script is read in: its chapter, its character's stories, or the unused scripts. */
 export function getScriptGroup(entry: any) {
   const { chapters, characters, unused } = getStoryContents();
-  const has = (group: { scripts: { path: string }[] }) => group.scripts.some((script) => script.path === entry.path);
-  const chapter = chapters.find(has);
-  const character = characters.find(has);
+  const has = (scripts: { path: string }[]) => scripts.some((script) => script.path === entry.path);
+  const chapter = chapters.find((group) => has(group.scripts));
+  const character = characters.find((group) => has(group.order));
   // The main story reads on across chapters; the other lists stop at their end.
-  const order = chapter ? chapters.flatMap((group) => group.scripts) : (character?.scripts ?? unused);
+  const order = chapter ? chapters.flatMap((group) => group.scripts) : (character?.order ?? unused);
   const at = order.findIndex((script) => script.path === entry.path);
   return {
     kind: chapter ? 'main' : character ? 'character' : 'unused',
     chapter: chapter ? { path: chapter.path, number: chapter.number, title: chapter.title, artSrc: chapter.artSrc } : null,
     hero: character?.hero ?? null,
-    scripts: chapter?.scripts ?? character?.scripts ?? unused,
+    scripts: chapter?.scripts ?? character?.order ?? unused,
     previous: order[at - 1] ?? null,
     next: order[at + 1] ?? null
   };
 }
 
-/** Lines of an entry as blocks: one per run of the same speaker, scenes in between. */
-export function scriptBlocks(entry: any, locale: Locale): ScriptBlock[] {
+/**
+ * Lines of an entry as blocks: one per run of the same speaker, scenes in between.
+ * `aside` picks the lines that are not part of a conversation as it runs.
+ */
+export function scriptBlocks(entry: any, locale: Locale, aside = false): ScriptBlock[] {
   const blocks: ScriptBlock[] = [];
   for (const line of entry.lines) {
+    if (Boolean(line.aside) !== aside) continue;
     const text = display(line.textValue, locale).text;
     if (line.sceneSrc) blocks.push({ type: 'scene', src: line.sceneSrc });
     if (!text) continue;
-    const heroIndex = entry.heroes.findIndex((hero: any) => hero.id === line.heroId);
-    const who = line.who ?? (heroIndex >= 0 ? heroIndex : null);
-    const type = line.type ?? (who === null ? 'narration' : 'speech');
+    const { who, type } = line;
     const last = blocks.at(-1);
     if (last && last.type !== 'scene' && last.type === type && last.who === who) last.texts.push(text);
     else blocks.push({ type, who, texts: [text] });

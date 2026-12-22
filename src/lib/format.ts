@@ -216,8 +216,6 @@ const storyKindKeys = {
   avg: 'story.kind.avg',
   chapter: 'story.kind.chapter',
   'crew-topic': 'story.kind.crew-topic',
-  'crew-line': 'story.kind.crew-line',
-  'crew-reply': 'story.kind.crew-reply',
   hobby: 'story.kind.hobby',
   letter: 'story.kind.letter',
   moment: 'story.kind.moment',
