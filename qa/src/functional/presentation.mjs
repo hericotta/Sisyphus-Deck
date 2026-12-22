@@ -1,4 +1,5 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes, assertNotIncludes } from '../lib/assert.mjs';
+import { loadData } from '../lib/fixtures.mjs';
 import { abyssSupports, abyssTowers } from './helpers.mjs';
 
 async function birthdayText(page) {
@@ -121,16 +122,20 @@ export const presentationTests = [
     severity: 'P1',
     preconditions: 'Story entries carry internal comment notes in normalized data.',
     steps: [
-      'Open /story.',
-      'Assert internal comment markers are absent from the rendered list.'
+      'Open the story contents, the list of scripts and a script that carries such a note.',
+      'Assert internal comment markers are absent from each page.'
     ],
-    expected: 'Internal dev comments (e.g. affection-fix notes) are not rendered on the public story list.',
+    expected: 'Internal dev comments (e.g. affection-fix notes) are not rendered on the public story pages.',
     async run(ctx) {
-      await ctx.goto('/story');
-      const text = await ctx.page.locator('#main-content').innerText();
-      assertNotIncludes(text, 'affection-fix', 'Story list exposes an internal source comment');
-      assertNotIncludes(text, 'StringCn key', 'Story list exposes an internal source comment');
-      ctx.setActual('Story list renders without internal comment notes.');
+      const script = loadData('story').find((entry) => JSON.stringify(entry).includes('affection-fix'));
+      assert(script, 'No story entry carries an internal note any more; drop this case');
+      for (const path of ['/story', '/story?kind=avg', script.path]) {
+        await ctx.goto(path);
+        const text = await ctx.page.locator('#main-content').innerText();
+        assertNotIncludes(text, 'affection-fix', `${path} exposes an internal source comment`);
+        assertNotIncludes(text, 'StringCn key', `${path} exposes an internal source comment`);
+      }
+      ctx.setActual(`The story contents, the list of scripts and ${script.path} render without internal comment notes.`);
     }
   },
   {

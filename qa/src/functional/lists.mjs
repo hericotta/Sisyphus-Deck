@@ -419,21 +419,33 @@ export const listTests = [
   },
   {
     id: 'STORY-001',
-    name: 'Story kind filter narrows entries and the story detail page loads',
+    name: 'Story contents list every script, and a kind of story opens as a list',
     suite: 'modules',
     tags: ['regression'],
     severity: 'P1',
-    preconditions: 'Story data exposes kind facets.',
+    preconditions: 'Story data holds scripts and other kinds of entries.',
     steps: [
-      'Open /story and assert the result list.',
-      'Pick the first kind and assert the URL and the kind of every entry.',
-      'Open the first result and assert the story detail heading.'
+      'Open /story and assert the contents link every script and chapter once.',
+      'Open the first kind tab and assert a list of entries.',
+      'Pick another kind and assert the URL and the kind of every entry.',
+      'Open the first entry and assert the story detail heading.'
     ],
-    expected: 'Story filtering returns entries and a story detail route resolves.',
+    expected: 'The contents lead to every script; each kind lists its own entries; a story detail route resolves.',
     async run(ctx) {
+      const scripts = loadData('story').filter((entry) => entry.kind === 'avg' || entry.kind === 'chapter');
       await ctx.goto('/story');
-      assertAtLeast(await resultLinks(ctx.page).count(), 1, 'Story list rendered no entries');
-      const { value: kind, label } = await pickFilter(ctx.page, 'kind');
+      const linked = await ctx.page.locator('main a[href^="/story/"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      const missing = scripts.map((entry) => entry.path).filter((path) => !linked.includes(path));
+      assertEqual(missing.length, 0, `The story contents lack ${missing.slice(0, 4).join(', ')}`);
+      assertEqual(new Set(linked).size, linked.length, 'The story contents link an entry twice');
+
+      const tab = ctx.page.locator('main a.tab-link:not([aria-current])').first();
+      const tabHref = await tab.getAttribute('href');
+      await tab.click();
+      await ctx.page.waitForURL(`**${tabHref}`, { timeout: 15000 });
+      assertAtLeast(await resultLinks(ctx.page).count(), 1, `${tabHref} rendered no entries`);
+
+      const { value: kind, label } = await pickFilter(ctx.page, 'kind', 'voice');
       const filtered = resultLinks(ctx.page);
       const count = await filtered.count();
       assertAtLeast(count, 1, `Story kind ${kind} returned no entries`);
@@ -447,7 +459,7 @@ export const listTests = [
       await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Story detail H1 is empty');
-      ctx.setActual(`Kind ${kind} returned ${count} entries; ${href} opened with H1 "${heading}".`);
+      ctx.setActual(`The contents link all ${scripts.length} scripts and chapters; kind ${kind} returned ${count} entries; ${href} opened with H1 "${heading}".`);
     }
   },
   {
