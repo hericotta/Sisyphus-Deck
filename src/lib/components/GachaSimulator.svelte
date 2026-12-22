@@ -1,11 +1,23 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, numberFormat, rarityLabel } from '#lib/format';
-  import { freshState, pullOnce, type SimPull, type SimState } from '#lib/gacha-sim';
+  import { freshState, parseRun, pullOnce, type SimPull, type SimState } from '#lib/gacha-sim';
   import Icon from './Icon.svelte';
   import Portrait from './Portrait.svelte';
 
-  let { banners, odds, locale }: { banners: any[]; odds: any[]; locale: Locale } = $props();
+  let {
+    banners,
+    odds,
+    locale,
+    onuse
+  }: {
+    banners: any[];
+    odds: any[];
+    locale: Locale;
+    /** Takes the count of a banner over into the calculator. */
+    onuse: (count: { bannerId: number; pity: number; guaranteed: boolean }) => void;
+  } = $props();
 
   type Run = { state: SimState; total: number; four: number; latest: (SimPull<any> & { key: number })[]; fives: (SimPull<any> & { key: number })[] };
   const newRun = (): Run => ({ state: freshState(), total: 0, four: 0, latest: [], fives: [] });
@@ -27,20 +39,58 @@
   const nameOf = (member: any) => display(member.name, locale).text ?? `#${member.id}`;
   let keyName = $derived(display(current?.banner.costItem?.name, locale).text ?? '');
   let perPull = $derived(current?.banner.costItem?.num ?? 1);
+  const pct = (value: number) => `${numberFormat(locale, 2, 2).format(value * 100)}%`;
   let average = $derived(run.fives.length ? run.fives.reduce((sum, pull) => sum + pull.at, 0) / run.fives.length : null);
 
-  function pull(times: number) {
+  // Kept in this browser, so a reload does not lose a long run.
+  const STORAGE_KEY = 'gacha-sim.v1';
+  let loaded = $state(false);
+  onMount(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
+      for (const { banner, curve } of options) {
+        const members = new Map<number, any>([...banner.featured, ...banner.pools[5]].map((member: any) => [member.id, member]));
+        const found = parseRun(saved?.runs?.[banner.id], curve.hard, banner.pity4 ?? 10);
+        if (found?.fives.every((five) => members.has(five.id))) {
+          runs[banner.id] = { ...found, latest: [], fives: found.fives.map(({ id, up, at, key }) => ({ member: members.get(id), rare: 5, up, at, key })) };
+        }
+        const pick = saved?.chosen?.[banner.id];
+        if (banner.featured.some((member: any) => member.id === pick)) chosen[banner.id] = pick;
+      }
+      if (options.some((option: any) => option.banner.id === saved?.banner)) bannerId = saved.banner;
+    } catch {
+      /* blocked or damaged: start afresh */
+    }
+    loaded = true;
+  });
+  $effect(() => {
+    if (!loaded) return;
+    const kept = Object.fromEntries(
+      Object.entries(runs).filter(([, { total }]) => total).map(([id, { state, total, four, fives }]) => [id, { state, total, four, fives: fives.map(({ member, up, at, key }) => ({ id: member.id, up, at, key })) }])
+    );
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ banner: bannerId, chosen, runs: kept }));
+    } catch {
+      /* storage full or blocked: the runs just aren't kept */
+    }
+  });
+
+  const SHOWN = 10;
+  /** Makes `times` pulls, or with null as many as it takes to get a 5★. */
+  function pull(times: number | null) {
     if (!current) return;
     const { banner, curve } = current;
     const rules = { chances: curve.pulls.map((row: any) => row.chance), rate4: banner.rate4, pity4: banner.pity4 ?? 10, fiveRestarts4: banner.fiveRestarts4, upRate: banner.upRate, featured: banner.featured, pools: banner.pools };
     const state = { ...run.state };
-    const latest = Array.from({ length: times }, (_, index) => ({ ...pullOnce<any>(rules, state, chosenId), key: run.total + index + 1 }));
+    const made: Run['latest'] = [];
+    do made.push({ ...pullOnce<any>(rules, state, chosenId), key: run.total + made.length + 1 });
+    while (times === null ? made.at(-1)!.rare !== 5 : made.length < times);
     runs[banner.id] = {
       state,
-      total: run.total + times,
-      four: run.four + latest.filter((entry) => entry.rare === 4).length,
-      latest,
-      fives: [...latest.filter((entry) => entry.rare === 5).reverse(), ...run.fives]
+      total: run.total + made.length,
+      four: run.four + made.filter((entry) => entry.rare === 4).length,
+      latest: made.slice(-SHOWN),
+      fives: [...made.filter((entry) => entry.rare === 5).reverse(), ...run.fives]
     };
   }
   function reset() {
@@ -75,6 +125,7 @@
       <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
         <button type="button" class="btn" onclick={() => pull(1)}>{tf(locale, 'gsim.pull', { n: 1 })}</button>
         <button type="button" class="btn btn-primary" onclick={() => pull(10)}>{tf(locale, 'gsim.pull', { n: 10 })}</button>
+        <button type="button" class="btn btn-ghost" onclick={() => pull(null)}>{t(locale, 'gsim.untilFive')}</button>
       </div>
     </div>
 
@@ -96,15 +147,16 @@
           {/each}
         </ul>
       {:else}
-        <p class="flex items-center gap-2 py-6 text-sm text-foam-400"><Icon name="star" size={16} className="shrink-0 text-brass-300" />{t(locale, 'gsim.empty')}</p>
+        <p class="flex items-center gap-2 py-6 text-sm text-foam-400"><Icon name="star" size={16} className="shrink-0 text-brass-300" />{t(locale, run.total ? 'gsim.continued' : 'gsim.empty')}</p>
       {/if}
     </div>
 
-    <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hull-700/50 pt-4 text-sm sm:grid-cols-4">
+    <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hull-700/50 pt-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.total')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total, locale)}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × {keyName}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.pity')}</dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.average')}</dt><dd class="tabular-nums text-foam-100">{average === null ? '—' : numberFormat(locale, 1, 1).format(average)}</dd></div>
+      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.rate')}</dt><dd class="tabular-nums text-foam-100">{run.total ? pct(run.fives.length / run.total) : '—'} <span class="text-xs text-foam-400">{tf(locale, 'gsim.rateOf', { p: pct(current.curve.rate) })}</span></dd></div>
     </dl>
 
     <div class="mt-4">
@@ -132,7 +184,10 @@
 
     <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
       <p class="max-w-3xl flex-1 basis-64 text-2xs leading-4 text-foam-500">{t(locale, 'gsim.note')}</p>
-      <button type="button" class="btn btn-ghost" disabled={!run.total} onclick={reset}>{t(locale, 'gsim.reset')}</button>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="btn" disabled={!run.total} onclick={() => onuse({ bannerId: current.banner.id, pity: run.state.since5, guaranteed: run.state.guaranteed })}>{t(locale, 'gsim.use')}</button>
+        <button type="button" class="btn btn-ghost" disabled={!run.total} onclick={reset}>{t(locale, 'gsim.reset')}</button>
+      </div>
     </div>
   </div>
 {/if}

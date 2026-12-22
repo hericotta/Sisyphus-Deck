@@ -8,6 +8,8 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import { matchesQuery } from '#lib/search-text';
+  import { checklist } from '#lib/checklist.svelte';
+  import ChecklistBar from '#lib/components/ChecklistBar.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -19,9 +21,14 @@
     { id: 'novice', label: 'tasks.novice' }
   ] as const;
   let query = $state('');
+  // Main and beginner tasks are done once; daily and weekly ones come back, so they have no mark.
+  const ONCE = ['main', 'novice'];
+  let hideDone = $state(false);
+  const markOf = (task: any) => `task:${task.id}`;
+  let marked = $derived(ONCE.flatMap((kind) => (data.tasks[kind] ?? []).map((task: any) => ({ mark: markOf(task), rewards: task.rewards }))));
   const taskText = (task: any) => [display(task.title, locale).text, display(task.description, locale).text, task.title?.zh].join(' ');
   let filtered: Record<string, any[]> = $derived(
-    Object.fromEntries(KINDS.map((kind) => [kind.id, (data.tasks[kind.id] ?? []).filter((task: any) => matchesQuery(taskText(task), query))]))
+    Object.fromEntries(KINDS.map((kind) => [kind.id, (data.tasks[kind.id] ?? []).filter((task: any) => matchesQuery(taskText(task), query) && !(hideDone && ONCE.includes(kind.id) && checklist.done.has(markOf(task))))]))
   );
   let total = $derived(KINDS.reduce((n, kind) => n + (data.tasks[kind.id]?.length ?? 0), 0));
   let shownCount = $derived(KINDS.reduce((n, kind) => n + filtered[kind.id].length, 0));
@@ -41,20 +48,25 @@
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'tasks.title')} description={t(locale, 'tasks.subtitle')} />
 
 <SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
+<ChecklistBar entries={marked} bind:hideDone note={t(locale, 'tasks.checkNote')} {locale} />
 <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'tasks.filterPlaceholder')} shown={shownCount} total={total} /></div>
 {#if !kinds.length}<EmptyState icon="search" title={t(locale, 'common.noMatch')} />{/if}
 
-{#snippet taskList(list: any[])}
+{#snippet taskList(list: any[], once: boolean)}
   <ul class="divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
     {#each list as task (task.id)}
       {@const title = display(task.title, locale).text}
       {@const desc = display(task.description, locale).text}
-      <li class="grid gap-2 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] sm:items-center">
-        <div class="min-w-0">
-          <p class="text-sm font-medium text-foam-100">{title}</p>
-          {#if desc && desc !== title}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}
+      {@const done = once && checklist.done.has(markOf(task))}
+      <li class="flex items-start gap-3 p-3">
+        {#if once}<input type="checkbox" class="check-box mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: [title, desc !== title && desc].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(markOf(task), event.currentTarget.checked)} />{/if}
+        <div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] sm:items-center">
+          <div class="min-w-0">
+            <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}">{title}</p>
+            {#if desc && desc !== title}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}
+          </div>
+          <div class="sm:justify-self-end"><RewardList rewards={task.rewards} {locale} /></div>
         </div>
-        <div class="sm:justify-self-end"><RewardList rewards={task.rewards} {locale} /></div>
       </li>
     {/each}
   </ul>
@@ -69,12 +81,12 @@
           {#each noviceDays as day (day)}
             <details class="talent-group" open={day === noviceDays[0] || Boolean(query)}>
               <summary class="cursor-pointer py-1 text-sm font-medium text-foam-300 hover:text-foam-100">{tf(locale, 'tasks.day', { day: String(day ?? '—') })}</summary>
-              <div class="mt-1.5">{@render taskList(filtered.novice.filter((task: any) => task.day === day))}</div>
+              <div class="mt-1.5">{@render taskList(filtered.novice.filter((task: any) => task.day === day), true)}</div>
             </details>
           {/each}
         </div>
       {:else}
-        {@render taskList(cut(kind.id, filtered[kind.id]))}
+        {@render taskList(cut(kind.id, filtered[kind.id]), kind.id === 'main')}
         {#if !query}<ShowMore bind:expanded={() => expanded[kind.id] ?? false, (v) => (expanded[kind.id] = v)} total={filtered[kind.id].length} limit={LIMIT} {locale} />{/if}
       {/if}
     </section>

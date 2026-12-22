@@ -86,6 +86,48 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'better-tools',
+    date: '2026-12-23',
+    title: {
+      vi: 'Tìm kiếm có gợi ý, kế hoạch nuôi biết bạn còn thiếu gì',
+      en: 'Search suggestions, and a planner that knows what you are missing',
+      zh: '搜索建议，以及会计算缺口的培养规划'
+    },
+    points: [
+      {
+        vi: 'Ô tìm kiếm gợi ý nhân vật, vật phẩm, màn chơi, cốt truyện và các trang ngay khi bạn gõ, không cần dấu. Bảng tìm nhanh (Ctrl+K) mở đúng ra giữa màn hình.',
+        en: 'The search box suggests characters, items, stages, stories and pages while you type, with or without accents. Quick search (Ctrl+K) opens over the whole page as it should.',
+        zh: '搜索框会在输入时提示角色、物品、关卡、剧情和页面。快速搜索（Ctrl+K）现在能正常覆盖整个页面显示。'
+      },
+      {
+        vi: 'Kế hoạch nuôi: nhập nguyên liệu đang có để biết còn thiếu bao nhiêu và phó bản nào rơi ra chúng. Có nút Hoàn tác, và có thể thêm vào kế hoạch ngay từ trang nhân vật, Vết Triều hoặc trang so sánh.',
+        en: 'Upgrade planner: enter the materials you own to see how much is missing and which dungeon drops it. Removals can be undone, and characters and Tidemarks can be added from their own page or from the comparison.',
+        zh: '培养规划：填入已有材料，即可查看缺口以及由哪个副本掉落。移除后可以撤销，也可以从角色页、汐痕页或对比页直接加入规划。'
+      },
+      {
+        vi: 'So sánh nhân vật có thêm phần Kỹ Năng đặt cạnh nhau và bộ lọc vai trò. Cấp cao nhất giờ là 80, đúng với mốc Đột Phá cuối của bản này, thay vì 100.',
+        en: 'The character comparison also shows the skills side by side and can be filtered by role. The highest level is now 80, as the last Breakthrough of this version allows, instead of 100.',
+        zh: '角色对比新增技能并排展示与职业筛选。最高等级由100更正为80，与当前版本最后一次突破的上限一致。'
+      },
+      {
+        vi: 'Đánh dấu thành tựu, nhiệm vụ chính và nhiệm vụ tân thủ đã làm, xem phần thưởng còn lại.',
+        en: 'Tick off the achievements, main tasks and beginner tasks you have done and see which rewards are left.',
+        zh: '可以勾选已完成的成就、主线任务和新手任务，并查看剩余奖励。'
+      },
+      {
+        vi: 'Quay thử Liên Lạc giữ kết quả khi tải lại trang, có nút quay tới 5★ và chuyển thẳng số đang quay sang máy tính xác suất.',
+        en: 'The Recruitment simulator keeps your results after a reload, can pull until a 5★ and hands its count to the calculator.',
+        zh: '模拟招募会在刷新后保留结果，可一直抽到5★，并能把当前计数带入概率计算器。'
+      },
+      {
+        vi: 'Mã chuyển trong hồ sơ mang theo cả nguyên liệu đang có và các mục đã đánh dấu.',
+        en: 'The transfer code of your profile now carries the materials you own and what you ticked off as well.',
+        zh: '档案的转移码现在也包含已有材料与已勾选的条目。'
+      }
+    ],
+    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', zh: '打开培养规划' } }
+  },
+  {
     id: 'your-name',
     date: '2026-12-23',
     title: {

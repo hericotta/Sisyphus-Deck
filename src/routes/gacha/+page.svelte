@@ -38,6 +38,12 @@
     });
     return out;
   });
+
+  let calculator = $state<ReturnType<typeof GachaCalculator>>();
+  function calculate(count: Parameters<NonNullable<typeof calculator>['take']>[0]) {
+    calculator?.take(count);
+    document.getElementById('gacha-calc')?.scrollIntoView();
+  }
 </script>
 
 <svelte:head><title>{t(locale, 'gacha.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -118,13 +124,13 @@
     <section id="gacha-sim" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gsim.title')}</h2>
       <p class="mb-3 text-xs text-foam-400">{t(locale, 'gsim.desc')}</p>
-      <GachaSimulator banners={data.banners} odds={data.odds} {locale} />
+      <GachaSimulator banners={data.banners} odds={data.odds} {locale} onuse={calculate} />
     </section>
 
     <section id="gacha-calc" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gcalc.title')}</h2>
       <p class="mb-3 text-xs text-foam-400">{t(locale, 'gcalc.desc')}</p>
-      <GachaCalculator banners={data.banners} odds={data.odds} {locale} />
+      <GachaCalculator bind:this={calculator} banners={data.banners} odds={data.odds} {locale} />
     </section>
 
     <section id="gacha-odds" class="anchor-target">

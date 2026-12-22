@@ -8,6 +8,8 @@
   import { avatarGroups, avatarName } from '#lib/avatars';
   import { cleanName, NAME_LIMIT } from '#lib/player';
   import { PLAYER_WORDS, withPlayerName } from '#lib/player-name';
+  import { checklist } from '#lib/checklist.svelte';
+  import { loadOwned, loadPlans, saveOwned, savePlans } from '#lib/planner-store';
   import { reading } from '#lib/reading.svelte';
   import { readTransfer, writeTransfer } from '#lib/transfer-code';
   import Icon from '#lib/components/Icon.svelte';
@@ -27,7 +29,6 @@
   let chosen = $derived(data.avatars.find((entry: any) => String(entry.id) === avatar) ?? null);
   let sample = $derived(data.sample && display(data.sample.text, locale).text);
 
-  const PLANNER_KEY = 'planner.v1';
   let ready = $state(false);
   let code = $state('');
   let pasted = $state('');
@@ -40,18 +41,16 @@
     ready = 'CompressionStream' in window;
   });
 
-  function plan(): unknown[] {
-    try {
-      const saved = JSON.parse(localStorage.getItem(PLANNER_KEY) ?? '[]');
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
-    }
-  }
-
   async function makeCode() {
     reading.load();
-    code = await writeTransfer({ player: data.profile, reading: { read: [...reading.read], last: reading.last }, plan: plan() });
+    checklist.load();
+    code = await writeTransfer({
+      player: data.profile,
+      reading: { read: [...reading.read], last: reading.last },
+      plan: loadPlans(),
+      owned: loadOwned(),
+      done: [...checklist.done]
+    });
     transferNote = null;
     await tick();
     codeField?.select();
@@ -74,13 +73,9 @@
       return;
     }
     reading.merge(found.reading);
-    if (found.plan.length) {
-      try {
-        localStorage.setItem(PLANNER_KEY, JSON.stringify(found.plan));
-      } catch {
-        /* storage full or blocked: the plan just isn't kept */
-      }
-    }
+    checklist.merge(found.done);
+    if (found.plan.length) savePlans(found.plan);
+    if (found.owned.size) saveOwned(found.owned);
     if (found.player) {
       name = found.player.name;
       avatar = String(found.player.avatar ?? '');

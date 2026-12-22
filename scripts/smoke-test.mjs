@@ -226,6 +226,18 @@ try {
   if (!/Setting Off!|Lên Đường!|出发了/.test(totalsHtml)) throw new Error('/resource-totals lacks the title of an achievement');
   checks.push('/resource-totals names its rows');
 
+  // Suggestions of the search box: each language gets its own names, every one with a page.
+  for (const locale of ['vi', 'en', 'zh']) {
+    const answer = await fetch(`${origin}/api/names/${locale}`);
+    const rows = await answer.json();
+    assert.equal(answer.status, 200, `/api/names/${locale}`);
+    assert.ok(rows.length > 1000, `/api/names/${locale} holds ${rows.length} names`);
+    assert.ok(rows.every(([type, path, name]) => type && path.startsWith('/') && name), `/api/names/${locale} has a row without a name or a page`);
+    assert.equal((await fetch(origin + rows[0][1])).status, 200, rows[0][1]);
+  }
+  assert.equal((await fetch(`${origin}/api/names/xx`)).status, 400, 'an unknown language gets names');
+  checks.push('/api/names has the names of every language');
+
   // The profile is a cookie: the texts name the visitor, and nobody else's page changes.
   const withCookie = async (route, cookie) => (await fetch(`${origin}${route}`, { headers: { cookie }, signal: AbortSignal.timeout(5000) })).text();
   const spoken = (html) => html.slice(html.indexOf('<main'), html.indexOf('</main>')); // what is on the page, not its data

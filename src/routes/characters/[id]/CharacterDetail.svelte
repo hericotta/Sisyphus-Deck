@@ -136,7 +136,9 @@
     { field: 'text', label: t(locale, 'characters.breakDialog') }
   ]);
 
-  let maxLevel = $derived(Math.max(1, character.levels.length));
+  // The game's table goes on past the last breakthrough, to levels nobody can reach yet.
+  let maxLevel = $derived(Math.max(1, character.upgrade?.maxLevel ?? character.levels.length));
+  let levelRows = $derived(character.levels.filter((row: any) => row.Level <= maxLevel));
   let level = $state(1);
   let selectedLevel = $derived(character.levels.find((row: any) => row.Level === level) ?? character.levels[0] ?? null);
   // Base stats at the selected level + ascension bonuses of the active break
@@ -247,7 +249,7 @@
       <LevelStats bind:level max={maxLevel} items={[...levelStats, { label: t(locale, 'characters.power'), value: character.power }]} tabs={tableTabs} {locale}>
         {#snippet table(tab)}
           {#if tab === 'levels'}
-            <StatTable rows={character.levels} columns={levelColumns} caption={t(locale, 'characters.levelTable')} {locale} highlight={(row) => row.Level === level} />
+            <StatTable rows={levelRows} columns={levelColumns} caption={t(locale, 'characters.levelTable')} {locale} highlight={(row) => row.Level === level} />
           {:else}
             <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'characters.breakSection')} {locale} />
           {/if}
@@ -357,7 +359,7 @@
   <section id="planner" class="detail-section">
     <h2 class="section-title mb-3">{t(locale, 'planner.title')}</h2>
     {#key character.id}
-      <UpgradePlanner upgrade={character.upgrade} {locale} />
+      <UpgradePlanner upgrade={character.upgrade} id={character.id} {locale} />
     {/key}
   </section>
   {/if}

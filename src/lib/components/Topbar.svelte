@@ -5,6 +5,7 @@
   import { activeDomain, activeDomainLink, domainById } from '#lib/domain';
   import Icon from './Icon.svelte';
   import SettingsMenu from './SettingsMenu.svelte';
+  import SearchBox from './SearchBox.svelte';
   import SearchPalette from './SearchPalette.svelte';
   import Portrait from './Portrait.svelte';
 
@@ -81,25 +82,9 @@
       {/if}
     </nav>
 
-    <form action="/search" method="GET" class="relative min-w-0 flex-1 lg:max-w-xl" role="search" aria-label={t(locale, 'search.title')}>
-      <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foam-500">
-        <Icon name="search" size={16} />
-      </span>
-      <input
-        id="global-search"
-        bind:this={searchInput}
-        class="input h-9 pl-9 pr-3 sm:pr-10"
-        type="search"
-        name="q"
-        value={query}
-        placeholder={t(locale, 'search.placeholder')}
-        aria-label={t(locale, 'search.title')}
-        autocomplete="off"
-      />
-      <kbd
-        class="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-hull-600 bg-hull-800 px-1.5 py-0.5 text-2xs text-foam-400 sm:block"
-      >/</kbd>
-    </form>
+    <div class="min-w-0 flex-1 lg:max-w-xl">
+      <SearchBox id="global-search" {locale} bind:query bind:input={searchInput} />
+    </div>
 
     <button
       type="button"
@@ -129,6 +114,7 @@
       </a>
     </div>
   </div>
-
-  <SearchPalette {locale} bind:open={paletteOpen} />
 </header>
+
+<!-- Outside the header: its blurred backdrop would keep the dialog within the bar. -->
+<SearchPalette {locale} bind:open={paletteOpen} />

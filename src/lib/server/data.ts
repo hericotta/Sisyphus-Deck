@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { foldText } from '#lib/search-text';
+import { nameScore } from '#lib/suggest';
 
 const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
@@ -134,11 +135,6 @@ export function getSearchIndex(): any[] {
   return normalized('search-index.json');
 }
 
-export type SearchOptions = {
-  type?: string;
-  limit?: number;
-};
-
 type SearchableDoc = {
   doc: any;
   /** Folded names in each language. */
@@ -146,9 +142,6 @@ type SearchableDoc = {
   /** Folded names and full texts. */
   text: string;
 };
-
-/** Between equal matches: a character comes before the items and story lines that mention them. */
-const SEARCH_TYPE_WEIGHT: Record<string, number> = { character: 9, tidemark: 8, enemy: 7, equipment: 6, stage: 5, item: 4, recipe: 3 };
 
 let searchableIndex: SearchableDoc[] | null = null;
 
@@ -162,27 +155,18 @@ function getSearchableIndex(): SearchableDoc[] {
 }
 
 /** Search documents with every word of the query, best match first. Accents are optional: "nhan vat" finds "Nhân vật". */
-export function search(query: string, options: SearchOptions = {}): any[] {
+export function search(query: string): any[] {
   const phrase = foldText(query).trim();
   if (!phrase) return [];
   const tokens = phrase.split(/\s+/);
-  const type = options.type?.trim();
-  const limit = Math.min(Math.max(Number(options.limit) || 80, 1), 300);
 
   const results: Array<{ doc: any; score: number }> = [];
   for (const { doc, names, text } of getSearchableIndex()) {
-    if (type && doc.type !== type) continue;
     if (!tokens.every((token) => text.includes(token))) continue;
-    let score = SEARCH_TYPE_WEIGHT[doc.type] ?? 0;
-    if (names.some((name) => name === phrase)) score += 100;
-    else if (names.some((name) => name.startsWith(phrase))) score += 60;
-    else if (names.some((name) => name.includes(phrase))) score += 40;
-    score += 12 * tokens.filter((token) => names.some((name) => name.includes(token))).length;
-    results.push({ doc, score });
+    results.push({ doc, score: nameScore(doc.type, names, phrase, tokens) });
   }
 
   return results
     .sort((a, b) => b.score - a.score || String(a.doc.key).localeCompare(String(b.doc.key), 'en', { numeric: true }))
-    .slice(0, limit)
     .map((entry) => entry.doc);
 }

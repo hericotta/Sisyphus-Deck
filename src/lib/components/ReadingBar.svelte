@@ -24,31 +24,8 @@
         <button type="button" class="link-muted text-2xs {done || reading.last ? '' : 'invisible'}" onclick={() => reading.clear()}>{t(locale, 'story.readClear')}</button>
       </p>
       <p class="mt-0.5 truncate text-sm font-medium text-foam-100">{next.stageIndex ? `${next.stageIndex} · ` : ''}{display(next.title, locale).text}</p>
-      <progress class="reading-progress" max={scripts.length} value={done} aria-label={tf(locale, 'story.readCount', { n: done, total: scripts.length })}></progress>
+      <progress class="progress-bar mt-2" max={scripts.length} value={done} aria-label={tf(locale, 'story.readCount', { n: done, total: scripts.length })}></progress>
     </div>
     <a href={next.path} class="btn btn-primary shrink-0">{t(locale, action)}</a>
   </div>
 {/if}
-
-<style>
-  .reading-progress {
-    display: block;
-    width: 100%;
-    height: 3px;
-    margin-top: 0.5rem;
-    appearance: none;
-    border: 0;
-    border-radius: 2px;
-    overflow: hidden;
-    background: color-mix(in oklab, var(--color-hull-600) 70%, transparent);
-  }
-  .reading-progress::-webkit-progress-bar {
-    background: transparent;
-  }
-  .reading-progress::-webkit-progress-value {
-    background: var(--color-crimson-500);
-  }
-  .reading-progress::-moz-progress-bar {
-    background: var(--color-crimson-500);
-  }
-</style>

@@ -1,13 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { t, type Locale } from '#lib/i18n';
-  import { domains } from '#lib/domain';
+  import { navDomains } from '#lib/domain';
   import Icon from './Icon.svelte';
+  import SearchBox from './SearchBox.svelte';
 
   let { locale, open = $bindable(false) }: { locale: Locale; open?: boolean } = $props();
 
   let panel = $state<HTMLDivElement>();
   let input = $state<HTMLInputElement>();
+  let query = $state('');
   let returnFocus: HTMLElement | null = null;
 
   function close() {
@@ -16,6 +18,7 @@
 
   $effect(() => {
     if (!open) return;
+    query = '';
     returnFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -94,23 +97,16 @@
         </button>
       </div>
 
-      <form action="/search" method="GET" class="border-b border-hull-600/50 p-3">
-        <label class="sr-only" for="palette-search">{t(locale, 'search.title')}</label>
-        <input
-          id="palette-search"
-          bind:this={input}
-          class="input"
-          name="q"
-          placeholder={t(locale, 'search.placeholder')}
-          autocomplete="off"
-        />
+      <div class="border-b border-hull-600/50 p-3">
+        <SearchBox id="palette-search" {locale} bind:query bind:input inline onopen={close} />
         <p class="mt-1.5 text-2xs text-foam-500">{t(locale, 'search.palette.hint')}</p>
-      </form>
+      </div>
 
+      {#if !query.trim()}
       <div class="p-3">
         <p class="mb-1.5 text-xs font-medium text-foam-500">{t(locale, 'search.palette.jump')}</p>
         <ul class="grid grid-cols-2 gap-1">
-          {#each domains as domain}
+          {#each navDomains as domain (domain.id)}
             <li>
               <a href={domain.href} class="rail-link py-1.5 text-xs" onclick={close}>
                 <Icon name={domain.icon} size={14} />
@@ -120,6 +116,7 @@
           {/each}
         </ul>
       </div>
+      {/if}
 
       <div class="flex items-center justify-between gap-2 border-t border-hull-600/50 px-3 py-2 font-mono text-2xs text-foam-500">
         <span>{t(locale, 'search.palette.shortcut')}</span>
