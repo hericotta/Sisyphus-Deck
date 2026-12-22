@@ -1,0 +1,200 @@
+<script lang="ts">
+  import { t, tf, type Locale } from '#lib/i18n';
+  import { display, formatNumber, numberFormat, rarityLabel } from '#lib/format';
+  import { freshState, pullOnce, type SimPull, type SimState } from '#lib/gacha-sim';
+  import Icon from './Icon.svelte';
+  import Portrait from './Portrait.svelte';
+
+  let { banners, odds, locale }: { banners: any[]; odds: any[]; locale: Locale } = $props();
+
+  type Run = { state: SimState; total: number; four: number; latest: (SimPull<any> & { key: number })[]; fives: (SimPull<any> & { key: number })[] };
+  const newRun = (): Run => ({ state: freshState(), total: 0, four: 0, latest: [], fives: [] });
+
+  let options = $derived(
+    banners
+      .map((banner: any) => ({ banner, curve: odds.find((curve: any) => curve.banners.some((b: any) => b.id === banner.id)) }))
+      .filter((option: any) => option.curve && option.banner.rate4)
+  );
+  let bannerId = $state<number | null>((() => (banners.find((banner: any) => banner.upRate) ?? banners[0])?.id ?? null)());
+  let current = $derived(options.find((option: any) => option.banner.id === bannerId) ?? options[0] ?? null);
+
+  // Every banner counts for itself, as in the game; changing the chosen character keeps the count.
+  let runs = $state<Record<number, Run>>({});
+  let chosen = $state<Record<number, number>>({});
+  let run = $derived(current ? (runs[current.banner.id] ?? newRun()) : newRun());
+  let chosenId = $derived(current ? (chosen[current.banner.id] ?? current.banner.featured[0]?.id ?? null) : null);
+
+  const nameOf = (member: any) => display(member.name, locale).text ?? `#${member.id}`;
+  let keyName = $derived(display(current?.banner.costItem?.name, locale).text ?? '');
+  let perPull = $derived(current?.banner.costItem?.num ?? 1);
+  let average = $derived(run.fives.length ? run.fives.reduce((sum, pull) => sum + pull.at, 0) / run.fives.length : null);
+
+  function pull(times: number) {
+    if (!current) return;
+    const { banner, curve } = current;
+    const rules = { chances: curve.pulls.map((row: any) => row.chance), rate4: banner.rate4, pity4: banner.pity4 ?? 10, upRate: banner.upRate, featured: banner.featured, pools: banner.pools };
+    const state = { ...run.state };
+    const latest = Array.from({ length: times }, (_, index) => ({ ...pullOnce<any>(rules, state, chosenId), key: run.total + index + 1 }));
+    runs[banner.id] = {
+      state,
+      total: run.total + times,
+      four: run.four + latest.filter((entry) => entry.rare === 4).length,
+      latest,
+      fives: [...latest.filter((entry) => entry.rare === 5).reverse(), ...run.fives]
+    };
+  }
+  function reset() {
+    if (current) runs[current.banner.id] = newRun();
+  }
+</script>
+
+{#if current}
+  <div class="panel p-4 sm:p-5">
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="flex min-w-48 flex-1 flex-col gap-1 text-xs text-foam-400 sm:max-w-72">
+        {t(locale, 'gcalc.banner')}
+        <select class="select w-full" bind:value={bannerId}>
+          {#each options as option (option.banner.id)}
+            <option value={option.banner.id}>{nameOf(option.banner)}</option>
+          {/each}
+        </select>
+      </label>
+      {#if current.banner.featured.length}
+        <fieldset class="m-0 min-w-0 border-0 p-0">
+          <legend class="mb-1 p-0 text-xs text-foam-400">{t(locale, 'gsim.featured')}</legend>
+          <div class="chip-row">
+            {#each current.banner.featured as member (member.id)}
+              <label class="chip-option">
+                <input type="radio" name="gsim-featured" value={member.id} checked={member.id === chosenId} onchange={() => (chosen[current.banner.id] = member.id)} />
+                <span>{nameOf(member)}</span>
+              </label>
+            {/each}
+          </div>
+        </fieldset>
+      {/if}
+      <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
+        <button type="button" class="btn" onclick={() => pull(1)}>{tf(locale, 'gsim.pull', { n: 1 })}</button>
+        <button type="button" class="btn btn-primary" onclick={() => pull(10)}>{tf(locale, 'gsim.pull', { n: 10 })}</button>
+      </div>
+    </div>
+
+    <p class="sr-only" aria-live="polite">{run.total ? tf(locale, 'gsim.status', { n: run.total, five: run.fives.length, four: run.four }) : ''}</p>
+
+    <div class="mt-4 border-t border-hull-700/50 pt-4">
+      {#if run.latest.length}
+        <ul class="sim-results" aria-label={t(locale, 'gsim.latest')}>
+          {#each run.latest as entry, index (entry.key)}
+            <li class="sim-card" style="--delay:{index * 45}ms">
+              <a href={entry.member.path} title={`${nameOf(entry.member)} · ${rarityLabel(entry.member.rare)}`}>
+                <span class="relative block w-fit">
+                  <Portrait src={entry.member.image} size={64} rarity={entry.member.rare} icon={entry.member.path.startsWith('/tidemarks') ? 'layers' : 'users'} />
+                  {#if entry.up}<span class="sim-up">{t(locale, 'gsim.up')}</span>{/if}
+                </span>
+                <span class="sim-name">{nameOf(entry.member)}</span>
+              </a>
+            </li>
+          {/each}
+        </ul>
+      {:else}
+        <p class="flex items-center gap-2 py-6 text-sm text-foam-400"><Icon name="star" size={16} className="shrink-0 text-brass-300" />{t(locale, 'gsim.empty')}</p>
+      {/if}
+    </div>
+
+    <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hull-700/50 pt-4 text-sm sm:grid-cols-4">
+      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.total')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total, locale)}</dd></div>
+      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × {keyName}</dd></div>
+      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.pity')}</dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}</dd></div>
+      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.average')}</dt><dd class="tabular-nums text-foam-100">{average === null ? '—' : numberFormat(locale, 1, 1).format(average)}</dd></div>
+    </dl>
+
+    <div class="mt-4">
+      <p class="flex flex-wrap items-center gap-2 text-xs font-semibold text-foam-300">
+        {t(locale, 'gsim.history')} ({run.fives.length})
+        {#if run.state.guaranteed}<span class="chip chip-gold">{t(locale, 'gsim.sure')}</span>{/if}
+      </p>
+      {#if run.fives.length}
+        <ul class="mt-2 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">
+          {#each run.fives as entry (entry.key)}
+            <li>
+              <span class="reward-chip py-1 pl-1">
+                <Portrait src={entry.member.image} size={26} rarity={5} />
+                {nameOf(entry.member)}
+                {#if entry.up}<span class="font-semibold text-brass-300">{t(locale, 'gsim.up')}</span>{/if}
+                <span class="tabular-nums text-foam-400">{tf(locale, 'gsim.at', { n: entry.at })}</span>
+              </span>
+            </li>
+          {/each}
+        </ul>
+      {:else}
+        <p class="mt-1 text-xs text-foam-500">{t(locale, 'gsim.none')}</p>
+      {/if}
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
+      <p class="max-w-3xl flex-1 basis-64 text-2xs leading-4 text-foam-500">{t(locale, 'gsim.note')}</p>
+      <button type="button" class="btn btn-ghost" disabled={!run.total} onclick={reset}>{t(locale, 'gsim.reset')}</button>
+    </div>
+  </div>
+{/if}
+
+<style>
+  .sim-results {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem 0.5rem;
+  }
+  @media (min-width: 1024px) {
+    .sim-results {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 639px) {
+    .sim-card :global(.portrait) {
+      --size: 50px !important;
+    }
+  }
+  .sim-card a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    text-align: center;
+  }
+  .sim-name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    color: var(--color-foam-200);
+  }
+  .sim-card a:hover .sim-name {
+    color: var(--color-brass-300);
+  }
+  .sim-up {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.5rem;
+    border-radius: 0.25rem;
+    background: var(--color-crimson-500);
+    padding: 0 0.3rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sim-card {
+      animation: sim-in 260ms ease-out var(--delay) backwards;
+    }
+    @keyframes sim-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.94);
+      }
+    }
+  }
+</style>

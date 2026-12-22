@@ -33,8 +33,8 @@ src/
     server/{data,locale-projection,abyss,story,messages}.ts
     *.ts                         format, i18n, languages, language-availability, assets,
                                  search-text, pagination, domain, entity/enum/equipment-display,
-                                 attribute-registry, ascension, gacha-calc, planner, abyss,
-                                 theme, bgm.svelte.ts
+                                 attribute-registry, ascension, gacha-calc, gacha-sim, planner, abyss,
+                                 theme, bgm.svelte.ts, reading.svelte.ts (story read marks)
   routes/**                     44 pages (see §4)
 scripts/
   build-data.mjs                 the data build: runs the steps below in order, writes the files

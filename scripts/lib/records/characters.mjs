@@ -157,6 +157,8 @@ export function buildCharacters({
     const stars = heroStarRows
       .filter((row) => row.HeroID === hero.ID)
       .sort((a, b) => a.StarLevel - b.StarLevel);
+    // Only the Ultimates: for the other skills the table's cooldown is an older value than the one in the description.
+    const ultimateCost = (skill) => ({ cooldown: Number(skill?.CD) || null, energy: Number(skill?.Cost) || null });
     const skillEntries = [];
     for (const star of stars) {
       for (const field of ['SkillID1', 'SkillID2', 'SkillID3']) {
@@ -181,9 +183,10 @@ export function buildCharacters({
           iconSrc: skillIconSrc(skill),
           dataName,
           name: gameText(skill.Name),
-          description: gameText(skill.Description)
+          description: gameText(skill.Description),
+          ...(ultimateMatch ? ultimateCost(skill) : {})
         });
-    }
+      }
     }
     const uniqueSkills = new Map(skillEntries.map((item) => [item.skillId, item]));
     const levels = heroLevelRows.filter((row) => row.HeroID === hero.ID).sort((a, b) => a.Level - b.Level);
@@ -203,8 +206,7 @@ export function buildCharacters({
         name: card.name,
         rareLevel: card.rareLevel,
         levelRange: card.levelRange,
-        counts: card.counts,
-        sourceTable: 'SubCard'
+        counts: card.counts
       }));
     const topics = crewTopicRows
       .filter((row) => Array.isArray(row.Heroes) && row.Heroes.includes(hero.ID))
@@ -241,8 +243,10 @@ export function buildCharacters({
           starId: star.ID,
           dataName: dataName || null,
           skillId: skill?.ID ?? null,
+          iconSrc: skill ? skillIconSrc(skill) : null,
           name: skill ? gameText(skill.Name) : null,
           description: skill ? gameText(skill.Description) : null,
+          ...ultimateCost(skill),
           deductList: star.DeductList || [],
           scaling: skill ? scalingForSlot(3) : { node: null, levels: [] }
         };

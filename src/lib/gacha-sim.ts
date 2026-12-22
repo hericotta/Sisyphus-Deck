@@ -1,0 +1,69 @@
+/**
+ * One pull after another, by the rules of a banner: the 5★ chance follows the odds curve up
+ * to its hard pity, a 4★ comes at the latest on the tenth pull, and on a limited banner a 5★
+ * that is not the chosen character makes the next one that character for sure.
+ *
+ * The 4★ chance is a share of all pulls, and a 5★ does not start its count anew: of the ways
+ * to read the rules, this one gives the consolidated 15.35% the game states (15.33%; a count
+ * that starts anew gives 14.6%).
+ */
+export type SimMember = { id: number; share?: number };
+
+export type SimBanner<M extends SimMember = SimMember> = {
+  /** 5★ chance of the pull made after i pulls without one; the last entry is 1. */
+  chances: number[];
+  rate4: number;
+  /** A 4★ comes at the latest on this pull, unless it is a 5★. */
+  pity4: number;
+  /** Chance that a 5★ is the chosen character; null without a choice. */
+  upRate: number | null;
+  /** The characters to choose from. One not chosen can still come as an ordinary 5★. */
+  featured: M[];
+  pools: { 5: M[]; 4: M[]; 3: M[] };
+};
+
+export type SimState = { since5: number; since4: number; guaranteed: boolean };
+
+export type SimPull<M extends SimMember = SimMember> = {
+  member: M;
+  rare: 5 | 4 | 3;
+  /** The chosen character of a limited banner. */
+  up: boolean;
+  /** The pull number since the last 5★. */
+  at: number;
+};
+
+export const freshState = (): SimState => ({ since5: 0, since4: 0, guaranteed: false });
+
+function pick<M extends SimMember>(members: M[], random: () => number): M {
+  const total = members.reduce((sum, member) => sum + (member.share ?? 1), 0);
+  let left = random() * total;
+  for (const member of members) {
+    left -= member.share ?? 1;
+    if (left < 0) return member;
+  }
+  return members[members.length - 1];
+}
+
+/** Makes one pull and moves `state` on. */
+export function pullOnce<M extends SimMember>(banner: SimBanner<M>, state: SimState, chosenId: number | null, random: () => number = Math.random): SimPull<M> {
+  const at = state.since5 + 1;
+  const chance5 = banner.chances[state.since5] ?? 1;
+  const roll = random();
+  if (roll < chance5) {
+    const chosen = banner.featured.find((member) => member.id === chosenId) ?? banner.featured[0] ?? null;
+    const up = Boolean(chosen && banner.upRate && (state.guaranteed || random() < banner.upRate));
+    state.since5 = 0;
+    state.since4 += 1;
+    state.guaranteed = Boolean(chosen && banner.upRate) && !up;
+    if (up && chosen) return { member: chosen, rare: 5, up, at };
+    return { member: pick([...banner.pools[5], ...banner.featured.filter((member) => member !== chosen)], random), rare: 5, up, at };
+  }
+  state.since5 = at;
+  if (state.since4 + 1 >= banner.pity4 || roll < chance5 + banner.rate4) {
+    state.since4 = 0;
+    return { member: pick(banner.pools[4], random), rare: 4, up: false, at };
+  }
+  state.since4 += 1;
+  return { member: pick(banner.pools[3], random), rare: 3, up: false, at };
+}

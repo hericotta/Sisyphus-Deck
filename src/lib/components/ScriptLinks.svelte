@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import { reading } from '#lib/reading.svelte';
   import Icon from './Icon.svelte';
 
   // Rows linking to story scripts: the stage number or affinity level, the
@@ -36,6 +37,7 @@
           <span class="link-tile-title">{display(script.title, locale).text}</span>
           <span class="block truncate text-2xs leading-4 text-foam-500">{detail(script)}</span>
         </span>
+        <span class="script-link-read">{#if reading.read.has(script.path)}<Icon name="check" size={14} /><span class="sr-only">{t(locale, 'story.read')}</span>{/if}</span>
       </a>
     </li>
   {/each}
@@ -54,9 +56,16 @@
     padding-right: 0.75rem;
     transition: border-color 150ms;
   }
-  .script-link > :last-child {
+  .script-link > :nth-child(2) {
     align-self: center;
     padding-block: 0.375rem;
+  }
+  /* Keeps its place, so that a mark moves nothing. */
+  .script-link-read {
+    flex: none;
+    align-self: center;
+    width: 0.875rem;
+    color: var(--color-jade-400);
   }
   .script-link:hover {
     border-color: color-mix(in oklab, var(--color-crimson-500) 50%, transparent);

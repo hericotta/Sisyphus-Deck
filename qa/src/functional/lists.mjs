@@ -413,6 +413,7 @@ export const listTests = [
     preconditions: 'Story data holds scripts and other kinds of entries.',
     steps: [
       'Open /story and assert the contents link every script and chapter once.',
+      'Assert the reading button opens one of those scripts.',
       'Open the first kind tab and assert a list of entries.',
       'Pick another kind and assert the URL and the kind of every entry.',
       'Open the first entry and assert the story detail heading.'
@@ -421,10 +422,14 @@ export const listTests = [
     async run(ctx) {
       const scripts = loadData('story').filter((entry) => entry.kind === 'avg' || entry.kind === 'chapter');
       await ctx.goto('/story');
-      const linked = await ctx.page.locator('main a[href^="/story/"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      // The contents are the page's sections; the button above them opens one of the same scripts.
+      const linked = await ctx.page.locator('main section a[href^="/story/"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       const missing = scripts.map((entry) => entry.path).filter((path) => !linked.includes(path));
       assertEqual(missing.length, 0, `The story contents lack ${missing.slice(0, 4).join(', ')}`);
       assertEqual(new Set(linked).size, linked.length, 'The story contents link an entry twice');
+      const start = await ctx.page.locator('main a.btn-primary[href^="/story/"]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      assertEqual(start.length, 1, 'The story page needs one button to start reading');
+      assert(linked.includes(start[0]), `The reading button opens ${start[0]}, which the contents do not list`);
 
       const tab = ctx.page.locator('main a.tab-link:not([aria-current])').first();
       const tabHref = await tab.getAttribute('href');

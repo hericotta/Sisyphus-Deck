@@ -46,7 +46,7 @@
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <label class="flex flex-col gap-1 text-xs text-foam-400 lg:col-span-2">
         {t(locale, 'gcalc.banner')}
-        <select class="calc-field" bind:value={bannerId}>
+        <select class="select w-full" bind:value={bannerId}>
           {#each options as option (option.banner.id)}
             <option value={option.banner.id}>{display(option.banner.name, locale).text}</option>
           {/each}
@@ -54,15 +54,15 @@
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
         {tf(locale, 'gcalc.pity', { max: hard - 1 })}
-        <input class="calc-field" type="number" inputmode="numeric" min="0" max={hard - 1} bind:value={pity} />
+        <input class="input" type="number" inputmode="numeric" min="0" max={hard - 1} bind:value={pity} />
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
         {t(locale, upRate ? 'gcalc.targetUp' : 'gcalc.target')}
-        <input class="calc-field" type="number" inputmode="numeric" min="1" max="7" bind:value={target} />
+        <input class="input" type="number" inputmode="numeric" min="1" max="7" bind:value={target} />
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
         {t(locale, 'gcalc.pulls')}
-        <input class="calc-field" type="number" inputmode="numeric" min="0" max="3000" step="10" bind:value={pulls} />
+        <input class="input" type="number" inputmode="numeric" min="0" max="3000" step="10" bind:value={pulls} />
       </label>
     </div>
     {#if upRate}
@@ -90,14 +90,3 @@
     <p class="mt-3 text-2xs leading-4 text-foam-500">{t(locale, upRate ? 'gcalc.noteUp' : 'gcalc.note')}</p>
   </div>
 {/if}
-
-<style>
-  .calc-field {
-    border-radius: 0.375rem;
-    border: 1px solid color-mix(in srgb, var(--color-hull-600) 70%, transparent);
-    background: color-mix(in srgb, var(--color-hull-900) 60%, transparent);
-    padding: 0.375rem 0.5rem;
-    font-size: 0.875rem;
-    color: var(--color-foam-100);
-  }
-</style>
