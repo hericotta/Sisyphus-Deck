@@ -1,13 +1,15 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { isTranslationKey, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
-  import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle, rangeFill } from '#lib/format';
+  import { display, displayName, formatBirthday, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
+  import ProfileList from '#lib/components/ProfileList.svelte';
   import Icon from '#lib/components/Icon.svelte';
-  import StatTables from '#lib/components/StatTables.svelte';
+  import LevelStats from '#lib/components/LevelStats.svelte';
+  import { attributeColumns, attributeStats } from '#lib/components/StatTables.svelte';
   import StatTable from '#lib/components/StatTable.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import JsonLd from '#lib/components/JsonLd.svelte';
@@ -26,7 +28,6 @@
   let name = $derived(displayName(character, locale));
   let description = $derived(display(character.description, locale));
   let story = $derived(display(character.story, locale));
-  let baseinfo = $derived(display(character.baseinfo, locale));
   // Chapter 1 ships with the page; the rest are fetched once, when a chapter is first opened.
   let loadedBodies = $state<Record<number, any> | null>(null);
   // Open state lives here so re-rendering after a fetch does not collapse chapters.
@@ -67,7 +68,7 @@
   );
   let voices = $derived(
     character.voices
-      .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text ?? voice.Comment, line: display(voice.description, locale).text, when: voiceTrigger(voice.ID), audio: r2Src(voice.audioSrc) }))
+      .map((voice: any) => ({ id: voice.ID, label: display(voice.name, locale).text, line: display(voice.description, locale).text, when: voiceTrigger(voice.ID), audio: r2Src(voice.audioSrc) }))
       .filter((voice: any) => voice.line)
   );
   let outfits = $derived(
@@ -116,12 +117,7 @@
     ...(character.levels.length ? [{ id: 'levels', label: t(locale, 'characters.levelTable') }] : []),
     ...(character.breaks.length ? [{ id: 'breaks', label: t(locale, 'characters.breakSection') }] : [])
   ]);
-  let levelColumns = $derived([
-    { field: 'Level', label: t(locale, 'common.level') },
-    { field: 'AttrTypeHp', label: t(locale, 'attr.hp') },
-    { field: 'AttrTypeAtt', label: t(locale, 'attr.atk') },
-    { field: 'AttrTypeDef', label: t(locale, 'attr.def') }
-  ]);
+  let levelColumns = $derived([{ field: 'Level', label: t(locale, 'common.level') }, ...attributeColumns(character.levels, locale)]);
   let breakRows = $derived(character.breaks.map((row: any) => ({ ...row, text: display(row.dialog, locale).text ?? '—' })));
   let breakColumns = $derived([
     { field: 'BreakLevel', label: '#' },
@@ -138,10 +134,8 @@
   // Base stats at the selected level + ascension bonuses of the active break
   // milestone only (no interpolation, no locked-milestone stats).
   let levelStats = $derived([
-    { label: t(locale, 'attr.hp'), value: formatNumber(selectedLevel?.AttrTypeHp, locale) },
-    { label: t(locale, 'attr.atk'), value: formatNumber(selectedLevel?.AttrTypeAtt, locale) },
-    { label: t(locale, 'attr.def'), value: formatNumber(selectedLevel?.AttrTypeDef, locale) },
-    ...breakBonusStats(character.breaks, level, locale).map((stat) => ({ ...stat, tone: 'accent' as const }))
+    ...attributeStats(character.levels, selectedLevel, locale),
+    ...breakBonusStats(character.breaks, level, locale).map((stat) => ({ ...stat, accent: true }))
   ]);
 
   let resonanceLevel = $state(1);
@@ -216,7 +210,7 @@
 
   {#snippet heroBody()}
     <dl class="flex flex-wrap gap-x-5 gap-y-1 text-xs">
-      <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{formatBirthday(character.raw?.Birthday ?? character.birthday, locale)}</dd></div>
+      <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{formatBirthday(character.birthday, locale)}</dd></div>
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
     </dl>
     {#if infoEntry}
@@ -242,38 +236,20 @@
   {/snippet}
 
   {#snippet heroSide()}
-    <div class="flex items-center justify-between gap-2 border-b border-hull-600/50 pb-2">
-      <h2 class="font-display text-lg text-foam-100">{t(locale, 'common.level')}</h2>
-      <div class="flex items-center gap-1.5">
-        <span class="chip chip-ember tabular-nums">{level}</span>
-        <StatTables tabs={tableTabs} label={t(locale, 'characters.statTables')} {locale}>
-          {#snippet content(tab)}
-            {#if tab === 'levels'}
-              <StatTable rows={character.levels} columns={levelColumns} caption={t(locale, 'characters.levelTable')} {locale} highlight={(row) => row.Level === level} />
-            {:else}
-              <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'characters.breakSection')} {locale} />
-            {/if}
-          {/snippet}
-        </StatTables>
-      </div>
-    </div>
     {#if character.levels.length}
-      <input
-        type="range"
-        class="range mt-4"
-        min={1}
-        max={maxLevel}
-        style:--fill={rangeFill(level, 1, maxLevel)}
-        bind:value={level}
-        aria-label={t(locale, 'characters.levelPicker')}
-      />
-      <div class="range-scale mb-3 mt-1"><span>1</span><span>{maxLevel}</span></div>
-      <StatList items={[...levelStats, { label: t(locale, 'characters.power'), value: character.power }]} />
+      <LevelStats bind:level max={maxLevel} items={[...levelStats, { label: t(locale, 'characters.power'), value: character.power }]} tabs={tableTabs} {locale}>
+        {#snippet table(tab)}
+          {#if tab === 'levels'}
+            <StatTable rows={character.levels} columns={levelColumns} caption={t(locale, 'characters.levelTable')} {locale} highlight={(row) => row.Level === level} />
+          {:else}
+            <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'characters.breakSection')} {locale} />
+          {/if}
+        {/snippet}
+      </LevelStats>
     {:else}
-      <p class="mt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
+      <p class="text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
     {/if}
   {/snippet}
-
 
   {#snippet chips()}
     <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}>{rarityLabel(character.rareLevel)}</span>
@@ -538,20 +514,15 @@
     {#if character.subcards.length}
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {#each character.subcards as card}
-          {@const cardName = display(card.name, locale)}
-          <a href={card.path} class="panel-flat relative flex items-center gap-3 overflow-hidden p-3 transition-colors hover:border-brass-500/40">
-            {#if card.thumbSrc}
-              <img src={card.thumbSrc} alt="" width="44" height="44" loading="lazy" decoding="async" class="h-11 w-11 shrink-0 rounded-md border border-hull-600 object-cover object-top" />
-            {:else}
-              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-hull-600 bg-hull-800 text-brass-300"><Icon name="layers" size={15} /></span>
-            {/if}
-            <div class="min-w-0">
-              <p class="truncate text-sm text-foam-100">{cardName.text ?? t(locale, 'tidemarks.title')}</p>
-              <p class="text-2xs text-foam-500">Lv {card.levelRange?.min ?? '—'}–{card.levelRange?.max ?? '—'}</p>
-            </div>
-            <Icon name="arrow-right" size={13} className="ml-auto text-foam-500" />
-            <RarityStrip levels={card.rareLevel} thin />
-          </a>
+          <LinkTile
+            href={card.path}
+            title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
+            subtitle={`Lv ${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`}
+            src={card.iconSrc}
+            icon="layers"
+            size={52}
+            rarity={card.rareLevel}
+          />
         {/each}
       </div>
     {:else}
@@ -560,10 +531,10 @@
   </section>
 
   {#snippet aside()}
-    {#if baseinfo.text}
+    {#if character.profile.length}
       <section class="panel-flat p-4">
         <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.profile')}</h3>
-        <p class="whitespace-pre-line text-xs leading-6 text-foam-300">{baseinfo.text}</p>
+        <ProfileList rows={character.profile} {locale} />
       </section>
     {/if}
     {#if character.topics.length}

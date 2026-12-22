@@ -1,13 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { getCharacters, getUpcoming } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { searchText } from '#lib/search-text';
+import { matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(item: any): string {
   return searchText([
     item.id,
-    item.dataName,
     item.name?.zh,
     item.name?.vi,
     item.name?.en,
@@ -37,7 +36,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   ) as number[];
 
   let filtered = all.filter((item) => {
-    if (q && !haystack(item).includes(q.toLowerCase())) return false;
+    if (q && !matchesQuery(haystack(item), q)) return false;
     if (rarity && String(item.rareLevel) !== rarity) return false;
     if (role && (item as any).role?.key !== role) return false;
     if (formation && (item as any).formation?.key !== formation) return false;
@@ -60,7 +59,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
           id: entry.id,
           path: entry.path,
           name: entry.name,
-          src: entry.assets?.cardSrc ?? entry.assets?.staticSrc ?? entry.assets?.subStaticSrc ?? null
+          iconSrc: entry.assets?.avatarSrc ?? null
         }))
       : [];
   return {
@@ -70,19 +69,11 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       id: item.id,
       path: item.path,
       name: item.name,
-      description: item.description,
-      dataName: item.dataName,
       rareLevel: item.rareLevel,
       role: (item as any).role ? { key: (item as any).role.key, name: (item as any).role.name } : null,
       formation: (item as any).formation ? { key: (item as any).formation.key, name: (item as any).formation.name } : null,
-      counts: item.counts,
-      // Only the R2 URLs the card needs: framed card art first, else the still.
-      assets: {
-        staticSrc: item.assets?.staticSrc ?? null,
-        animatedSrc: item.assets?.animatedSrc ?? null,
-        cardSrc: (item.assets as any)?.cardSrc ?? null,
-        cardFrame: (item.assets as any)?.cardFrame ?? null
-      }
+      // Framed card art first, else the still.
+      imageSrc: item.assets?.cardSrc ?? item.assets?.staticSrc ?? null
     })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, rarity, sort, role, formation },

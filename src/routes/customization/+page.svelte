@@ -1,10 +1,9 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
-  import { cardSrc } from '#lib/assets';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
-  import Icon from '#lib/components/Icon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -23,13 +22,6 @@
     if (avatar.kind === 'outfit') return `${heroName(avatar.hero)} · ${text(avatar.skin) ?? ''}`;
     if (avatar.kind === 'affinity') return tf(locale, 'cust.memoryName', { hero: heroName(avatar.hero) });
     return heroName(avatar.hero) ?? text(avatar.name) ?? '—';
-  }
-  // Scale the art so the measured face box spans half the circle, centred a
-  // little below the middle so hair and ears stay in frame.
-  function faceStyle(crop: { cx: number; cy: number; s: number; ar: number }): string {
-    const width = 60 / crop.s; // face box = 60% of the circle, as on the HSR round icons
-    const height = width * crop.ar;
-    return `width:${width}%;height:${height}%;left:${50 - crop.cx * width}%;top:${60 - crop.cy * height}%`;
   }
   function unlockText(avatar: any): string {
     if (avatar.kind === 'default') return t(locale, 'cust.unlock.default');
@@ -54,11 +46,8 @@
 {#snippet avatarGrid(list: any[])}
   <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
     {#each list as avatar (avatar.id)}
-      {@const src = cardSrc(avatar.crop?.src)}
       <li class="panel-flat flex min-w-0 items-center gap-3 p-2.5">
-        <span class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border border-hull-600/70 bg-hull-900/60 text-foam-500">
-          {#if src}<img {src} alt="" loading="lazy" class="absolute max-w-none" style={faceStyle(avatar.crop)} />{:else}<Icon name="users" size={16} />{/if}
-        </span>
+        <Portrait src={avatar.iconSrc} size={56} round />
         <div class="min-w-0">
           {#if avatar.hero}
             <a href={avatar.hero.path} class="block truncate text-sm font-semibold text-foam-100 hover:text-brass-300">{avatarName(avatar)}</a>

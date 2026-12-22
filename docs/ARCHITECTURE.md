@@ -43,7 +43,7 @@ scripts/
   smoke-test.mjs                 built-server HTTP smoke test (`npm run test:e2e`)
   localization/*                 intelligence, crowdsin translation resolver, registry, dev comments
   crowdin/*                      preflight, validate, sync-languages, prune, autonomous pipeline
-  assets/*                       r2-index, r2-upload, card-thumbs/card-sizes/avatar-crops, og-image
+  assets/*                       r2-index, r2-upload, card-thumbs, og-image
   operations/*                   Termux supervisor, boot, watchdog, ops-status
   production-auto-deploy.sh      Termux deploy watcher
   zeroera-local-hosting.sh, zeroera-zrok-tunnel.sh, dns/tunnel adapters, checks
@@ -97,8 +97,10 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
   index, systems, characters, tidemarks, upcoming, equipment, items, source items, enemies,
   buffs, drops, recipes, stages, story, search index, localization, raw tables (unused
-  legacy exports remain). `search()` scores title (+14/+12), subtitle (+5), text (+1), exact
-  title (+30); `getSearchIndex()` hides `type === "skill"` docs (2,580 on disk → 2,302 public).
+  legacy exports remain). `search()` ignores accents (`src/lib/search-text.ts`), needs every
+  word of the query, and ranks matches in the name first, then by entity type.
+- `forLocale()` also drops the fields in `SERVER_ONLY_FIELDS` (`raw`, `provenance`,
+  developer comments), so they never reach the browser (`tests/payload.test.mjs`).
 - No database, no ORM, no server session store, no client data fetching.
 
 ## 4. Routes (all under `src/routes`)
@@ -136,8 +138,8 @@ There is no `/skills` route although `skills.json` exists and search docs contai
    tracking per-key provenance and the 4 excluded conflict keys. Deterministic name
    corrections (`Lưu Phong → Liufeng`, `Yongzhou → Oday`) are applied and counted.
 4. Builds entities: 22 characters, 20 tidemarks, 278 skills, 54 equipment, 382 items,
-   296 source items, 59 enemies, 8 buffs, 168 drops, 72 recipes, 108 stages, 1,214 story,
-   `upcoming.json`, `systems.json` (20 system keys), `search-index.json` (2,580 docs),
+   296 source items, 59 enemies, 8 buffs, 168 drops, 72 recipes, 108 stages, 1,215 story,
+   `upcoming.json`, `systems.json` (20 system keys), `search-index.json` (2,525 docs),
    `tables-index.json` (156 tables / 14,286 records), `localization.json`, `meta.json`.
 5. Writes 18 JSON files to `data/normalized/`.
 

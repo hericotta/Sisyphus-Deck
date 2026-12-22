@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -91,16 +92,19 @@
   <section id="cl-schedule" class="anchor-target">
     <h2 class="section-title mb-1">{t(locale, 'cl.schedule')}</h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'cl.scheduleDesc')}</p>
-    <div class="mb-3 flex flex-wrap gap-1.5" role="group" aria-label={t(locale, 'cl.pickHero')}>
+    <div class="mb-3 grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-1.5" role="group" aria-label={t(locale, 'cl.pickHero')}>
       {#each live.heroes as entry (entry.id)}
-        <button type="button" class="chip {entry.id === heroId ? 'chip-gold' : ''}" aria-pressed={entry.id === heroId} onclick={() => (selected = entry.id)}>
-          {heroName(entry)}{#if entry.own}<span class="ml-1 text-brass-400" aria-hidden="true">•</span>{/if}
+        <button type="button" class="pick-tile" aria-pressed={entry.id === heroId} onclick={() => (selected = entry.id)}>
+          <Portrait src={entry.iconSrc} size={48} />
+          <span class="w-full truncate text-center text-2xs">{heroName(entry)}</span>
+          {#if entry.own}<span class="pick-tile-dot" title={t(locale, 'cl.ownSchedule')} aria-hidden="true"></span>{/if}
         </button>
       {/each}
     </div>
     {#if hero}
       <div class="panel p-0">
-        <div class="flex flex-wrap items-center gap-2 border-b border-hull-600/60 p-3">
+        <div class="flex flex-wrap items-center gap-2.5 border-b border-hull-600/60 p-3">
+          <Portrait src={hero.iconSrc} size={36} />
           <a href={hero.path} class="font-display text-base text-foam-100 hover:text-brass-300">{heroName(hero)}</a>
           <span class="text-xs text-foam-500">{hero.own ? t(locale, 'cl.ownSchedule') : t(locale, 'cl.sharedSchedule')}</span>
         </div>

@@ -1,8 +1,25 @@
 import type { PageServerLoad } from './$types';
 import { getStory } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { searchText } from '#lib/search-text';
+import { matchesQuery, searchText } from '#lib/search-text';
+import { display } from '#lib/format';
+import type { Locale } from '#lib/i18n';
 import { localizedLoad } from '#lib/server/locale-projection';
+
+const PREVIEW_LENGTH = 180;
+
+/** Two lines of text for a list row: the summary, else the opening lines. */
+function preview(entry: any, locale: Locale): string {
+  const title = display(entry.titleValue, locale).text;
+  const body = display(entry.textValue, locale).text;
+  let text = body && body !== title ? body : '';
+  for (const line of text ? [] : entry.lines) {
+    text += `${text ? ' / ' : ''}${display(line.textValue, locale).text ?? ''}`;
+    if (text.length > PREVIEW_LENGTH) break;
+  }
+  text = text.replace(/\s+/g, ' ').trim();
+  return text.length > PREVIEW_LENGTH ? `${text.slice(0, PREVIEW_LENGTH).trimEnd()}…` : text;
+}
 
 function haystack(entry: any): string {
   return searchText([
@@ -11,12 +28,9 @@ function haystack(entry: any): string {
     entry.title,
     entry.titleValue?.vi,
     entry.titleValue?.en,
-    entry.subtitle,
     entry.text,
     entry.textValue?.vi,
     entry.textValue?.en,
-    entry.comment,
-    entry.section,
     ...entry.lines.flatMap((line: any) => [line.label, line.text, line.textValue?.vi, line.textValue?.en]),
     ...entry.heroes.flatMap((hero: any) => [hero.id, hero.name?.zh, hero.name?.vi, hero.name?.en])
   ]);
@@ -33,7 +47,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
 
   let filtered = all.filter((entry) => {
     if (kind && entry.kind !== kind) return false;
-    if (q && !haystack(entry).includes(q.toLowerCase())) return false;
+    if (q && !matchesQuery(haystack(entry), q)) return false;
     return true;
   });
 
@@ -46,6 +60,13 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const page = paginate(filtered, url.searchParams.get('page'), 40);
   return {
     ...page,
+    items: page.items.map((entry) => ({
+      path: entry.path,
+      kind: entry.kind,
+      title: entry.titleValue,
+      preview: preview(entry, locals.locale),
+      heroes: entry.heroes
+    })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, kind, sort },
     totalAll: all.length,

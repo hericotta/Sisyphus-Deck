@@ -63,7 +63,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 | Items | 382 | `/items`, `/items/[slug]` | ITEM-001/002, DET-003 |
 | Source items | 296 | `/source-items/[slug]` | ITEM-001, DET-008 |
 | Enemies | 59 | `/enemies`, `/enemies/[id]` | ENEMY-001, DET-004 |
-| Story | 1,214 | `/story`, `/story/[id]` | STORY-001, DET-005 |
+| Story | 1,215 | `/story`, `/story/[id]` | STORY-001, DET-005 |
 | Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006 |
 | Stages | 108 | `/stages/[id]` | DET-007 |
 | Skills | 278 | `/skills`, `/skills/[id]` | SKILL-001 |

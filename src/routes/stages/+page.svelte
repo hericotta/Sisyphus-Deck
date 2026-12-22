@@ -4,12 +4,14 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import Icon from '#lib/components/Icon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
+  let chapter = $derived(data.chapter);
+  let chapterTitle = $derived(chapter ? [display(chapter.number, locale).text, display(chapter.name, locale).text].filter(Boolean).join(' · ') : '');
 </script>
 
 <svelte:head><title>{t(locale, 'stage.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -17,8 +19,9 @@
 <PageHeader
   domain="voyage"
   microLabel={t(locale, 'domain.voyage.micro')}
-  title={t(locale, 'stage.title')}
-  description={t(locale, 'stage.desc')}
+  title={chapterTitle || t(locale, 'stage.title')}
+  description={display(chapter?.description, locale).text ?? t(locale, 'stage.desc')}
+  art={chapter?.artSrc}
 />
 
 <FilterBar
@@ -53,32 +56,22 @@
 </FilterBar>
 
 {#if data.items.length}
-  <EntityGrid columns="wide">
+  <EntityGrid>
     {#each data.items as stage (stage.id)}
       {@const name = display(stage.name, locale)}
       {@const description = display(stage.description, locale)}
-      <a href={stage.path} class="panel-flat group flex min-w-0 flex-col p-3 transition-colors hover:border-tide-500/40">
+      <a href={stage.path} class="panel-flat link-tile flex-col items-stretch gap-2.5 p-3">
         <span class="flex items-center gap-2">
-          {#if stage.stageIndex}<span class="chip chip-gold">{textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex}</span>{/if}
-          {#if stage.chapter?.name}
-            <span class="chip truncate">{display(stage.chapter.name, locale).text}</span>
-          {/if}
+          {#if stage.stageIndex}<span class="chip chip-gold shrink-0">{textOf(stage.stageIndexLabel, locale) ?? stage.stageIndex}</span>{/if}
+          {#if stage.chapter}<span class="truncate text-2xs text-foam-500">{display(stage.chapter, locale).text}</span>{/if}
+          {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>Lv {stage.commentLevel}</span>{/if}
         </span>
-        <span class="mt-2 flex items-center gap-3">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-tide-500/30 bg-tide-500/5 text-tide-400">
-            <Icon name="map" size={17} />
-          </span>
-          <span class="min-w-0">
-            <span class="block truncate text-sm font-medium text-foam-100 transition-colors group-hover:text-tide-300">
-              {name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}
-            </span>
-            <span class="block truncate text-2xs text-foam-500">
-              {description.text ?? textOf(stage.commentLabel, locale) ?? stage.comment ?? '—'}
-            </span>
-          </span>
+        <span class="min-w-0">
+          <span class="link-tile-title">{name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}</span>
+          <span class="block truncate text-2xs leading-4 text-foam-500">{description.text ?? textOf(stage.commentLabel, locale) ?? '—'}</span>
         </span>
-        {#if stage.commentLevel}
-          <span class="mt-3 border-t border-hull-600/40 pt-2 text-2xs text-foam-400">{t(locale, 'stage.level')}: {stage.commentLevel}</span>
+        {#if stage.heads.length}
+          <span class="mt-auto flex gap-1.5">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>
         {/if}
       </a>
     {/each}

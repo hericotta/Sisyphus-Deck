@@ -1,13 +1,14 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
+  import ItemIcon from '#lib/components/ItemIcon.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
-  import { matchesQuery } from '#lib/text-fold';
+  import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -86,8 +87,8 @@
       {/if}
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {#each cut(section.id, section.list) as entry (entry.id)}
-          <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
-            <p class="font-medium text-foam-100">{display(entry.name, locale).text}</p>
+          <li class="tile">
+            <p class="flex items-center gap-2.5 font-medium text-foam-100"><ItemIcon src={entry.iconSrc} category="item" compact className="h-12 w-12 shrink-0" />{display(entry.name, locale).text}</p>
             {#if display(entry.description, locale).text}<ClampText text={display(entry.description, locale).text?.trim() ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs">
               {#each stats(entry, locale) as [label, value] (label)}
@@ -106,7 +107,7 @@
       <h2 class="font-display text-lg text-foam-100">{t(locale, 'life.furniture')}</h2>
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {#each cut('furniture', furniture) as item (item.id)}
-          <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+          <li class="tile">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="font-medium text-foam-100">{display(item.name, locale).text}</span>
               {#if item.category}<span class="chip text-2xs">{display(item.category, locale).text}</span>{/if}

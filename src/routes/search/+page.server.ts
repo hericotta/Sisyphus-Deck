@@ -1,8 +1,9 @@
 import type { PageServerLoad } from './$types';
 import { getSearchIndex, search } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
+import { localizedLoad } from '#lib/server/locale-projection';
 
-export const load: PageServerLoad = ({ url }) => {
+export const load: PageServerLoad = localizedLoad(({ url }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const type = (url.searchParams.get('type') ?? '').trim();
   const index = getSearchIndex();
@@ -13,6 +14,7 @@ export const load: PageServerLoad = ({ url }) => {
   const page = paginate(results, url.searchParams.get('page'), 30);
   return {
     ...page,
+    items: page.items.map(({ type, path, name, snippet, iconSrc }) => ({ type, path, name, snippet, iconSrc })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, type },
     totalIndex: index.length,
@@ -21,4 +23,4 @@ export const load: PageServerLoad = ({ url }) => {
       .sort((a, b) => a.value.localeCompare(b.value)),
     truncated: results.length >= 300
   };
-};
+});

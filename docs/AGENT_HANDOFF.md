@@ -43,8 +43,7 @@ Secrets/config (never print or commit): `~/.config/zeroera/r2.env`,
 
 Bucket `zeroera-assets` via public `https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/`.
 
-- **Read-only.** No PUT/DELETE/overwrite. Never run `scripts/assets/r2-upload.mjs` or
-  `scripts/assets/card-thumbs.py --upload`.
+- **Read-only.** No PUT/DELETE/overwrite. Never run `scripts/assets/r2-upload.mjs`.
 - Never upload website assets to R2; never delete local assets.
 - Asset direction is **R2 → website**.
 - Listing via Cloudflare API / public HTTP GET is fine.
@@ -136,10 +135,9 @@ Termux local prod (`127.0.0.1:3001`, auto-deploy watcher PID 4318) also serves `
 4. **Open PRs**: #64 Crowdin VI import, #63 R2 asset intelligence, #40 draft —
    review/merge decision. #63/#64 overlap the 9 chapters translated on the fix branch;
    review against them before merging.
-5. **Asset gap**: re-run `npm run assets:r2-index` (read-only) to pick up `cg/` +
-   `scenes/`, then decide whether to wire them (and `cabinLive` scene IDs) into UI;
-   handle 22 `Opray_*.wav` unmapped entries.
-6. **Data gaps**: drops join (168 pools `found:false`), 9 stage `MonsterPreview`,
+5. **Asset gap**: `spine/` and `live2d/` need a viewer; see the known gaps in
+   `docs/ASSET_R2_PIPELINE.md`.
+6. **Data gaps**: 23 drop packs without rewards, 9 stage `MonsterPreview`,
    55 dangling-key story records (88 fields — game-side source gap, not translation),
    127 missing VI keys (zh fallback; proper nouns excluded by policy).
 7. **Product/SEO debt**: `/skills` route vs skill docs, search page `localizedLoad`,

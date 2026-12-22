@@ -327,8 +327,7 @@
     .menu-tile:hover,
     .roster-card:hover,
     .roster-card:hover .roster-card-media img,
-    .roster-card:hover .roster-card-media canvas,
-    .zr-card:hover .zr-card-media img {
+    .roster-card:hover .roster-card-media canvas {
       transform: none;
     }
   }
@@ -504,6 +503,12 @@
   .panel-flat {
     border-radius: var(--radius-md);
     @apply border border-hull-600/60 bg-hull-850/70;
+  }
+
+  /* Box inside a panel or a list: the one look for entries across all pages. */
+  .tile {
+    border-radius: var(--radius-md);
+    @apply border border-hull-600/60 bg-hull-900/40 p-3;
   }
 
   .kicker {
@@ -960,34 +965,111 @@
     @apply animate-pulse rounded bg-hull-700/60;
   }
 
-  .zr-card {
-    border-radius: var(--radius-card);
-    @apply relative overflow-hidden border border-hull-600/70 bg-hull-800/70 transition-[border-color,background-color,box-shadow] duration-200;
-  }
-
-  .zr-card:hover {
-    @apply border-crimson-500/35 bg-hull-850;
-  }
-
-  .zr-card-media img {
-    transition: transform 350ms cubic-bezier(0.2, 0, 0, 1);
-  }
-
-  .zr-card:hover .zr-card-media img {
-    transform: scale(1.04);
-  }
-
-  .zr-card-title {
-    @apply text-foam-100 transition-colors duration-200;
-  }
-
-  .zr-card:hover .zr-card-title {
-    @apply text-crimson-300;
-  }
-
   .zr-hero {
     border-radius: var(--radius-hero);
     @apply relative overflow-hidden border border-hull-600/70 bg-hull-800/60 shadow-(--shadow-panel);
+  }
+
+  /* Page banner (PageHeader.svelte): title over a scene of the game that fades
+     in from the right (src/lib/page-art.ts), with the official red marker. */
+  .page-head {
+    border-radius: var(--radius-panel);
+    container-type: inline-size;
+    background:
+      repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 28px),
+      var(--color-hull-850);
+    @apply relative isolate flex flex-col gap-3 overflow-hidden border border-hull-600/60 px-4 py-4 sm:min-h-36 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:py-5;
+  }
+  .page-head::before {
+    content: '';
+    @apply absolute inset-y-0 left-0 w-1 bg-crimson-500;
+  }
+  .page-head-copy {
+    @apply min-w-0 max-w-xl;
+  }
+  .page-head-art {
+    @apply absolute inset-y-0 right-0 -z-10 hidden h-full w-[62%] object-cover opacity-35 sm:block;
+    mask-image: linear-gradient(to right, transparent 12%, #000 80%);
+  }
+  @container (min-width: 56rem) {
+    .page-head-art {
+      opacity: 0.9;
+    }
+  }
+
+  /* Game portrait (Portrait.svelte): square head art, rarity colour at the foot. */
+  .portrait {
+    width: var(--size);
+    height: var(--size);
+    background: linear-gradient(160deg, var(--color-hull-700), var(--color-hull-950));
+    @apply relative inline-grid shrink-0 place-items-center overflow-hidden rounded-md border border-hull-600/70 text-foam-500;
+  }
+  .portrait img {
+    @apply h-full w-full object-cover;
+  }
+  .portrait-round {
+    @apply rounded-full;
+  }
+  .portrait-rarity {
+    background: linear-gradient(160deg, var(--color-hull-800), color-mix(in oklab, var(--rarity) 45%, var(--color-hull-900)));
+    border-color: color-mix(in oklab, var(--rarity) 55%, var(--color-hull-600));
+  }
+  .portrait-rarity:not(.portrait-round)::after {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 h-0.5;
+    background: var(--rarity);
+  }
+
+  /* Row linking to another entry (LinkTile.svelte); sits on .panel-flat. */
+  .link-tile {
+    @apply flex min-w-0 items-center gap-3 p-2.5 transition-colors;
+  }
+  a.link-tile:hover {
+    @apply border-crimson-500/50;
+  }
+  .link-tile-title {
+    @apply block truncate text-sm font-medium leading-5 text-foam-100 transition-colors;
+  }
+  a.link-tile:hover .link-tile-title {
+    @apply text-crimson-300;
+  }
+
+  /* Rows of a character's profile card (ProfileList.svelte). */
+  .profile-list {
+    @apply divide-y divide-hull-600/50 border-y border-hull-600/50 text-xs leading-5;
+  }
+  .profile-list > div {
+    @apply grid grid-cols-[minmax(76px,34%)_minmax(0,1fr)] gap-3 py-1.5;
+  }
+  .profile-list dt {
+    @apply text-foam-500;
+  }
+  .profile-list dd {
+    @apply font-medium text-foam-100;
+  }
+
+  /* Name chip with a small portrait (Abyss enemies, story cast). */
+  .portrait-chip {
+    @apply inline-flex items-center gap-2 rounded-md border border-hull-600/60 bg-hull-900/40 py-0.5 pl-0.5 pr-2.5 text-xs text-foam-200 transition-colors hover:border-crimson-500/50 hover:text-crimson-300;
+  }
+
+  /* Portrait picker (cabin schedule): the pressed tile takes the official red. */
+  .pick-tile {
+    @apply relative flex min-w-0 flex-col items-center gap-1 rounded-lg border border-hull-600/60 bg-hull-900/40 px-1 py-1.5 text-foam-300 transition-colors hover:border-crimson-500/50 hover:text-foam-100;
+  }
+  .pick-tile[aria-pressed='true'] {
+    @apply border-crimson-500 bg-crimson-500/10 text-foam-100;
+  }
+  .pick-tile-dot {
+    @apply absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brass-400;
+  }
+
+  /* White line art of the game (achievement emblems, workshop plates) needs
+     the same dark plate in both themes. */
+  .glyph-plate {
+    background: #17191f;
+    @apply grid shrink-0 place-items-center overflow-hidden rounded-md border border-hull-600/60;
   }
 
   .surface-light {
@@ -1100,11 +1182,6 @@
   .roster-card:hover .roster-card-media img,
   .roster-card:hover .roster-card-media canvas {
     transform: scale(1.04);
-  }
-
-  .roster-card-rarity {
-    @apply absolute left-1.5 top-1.5 rounded-sm bg-hull-950/80 px-1 font-mono text-2xs leading-4;
-    color: var(--rarity);
   }
 
   /* Card WebP (face 36% wide, 42% down) re-framed to a bust: face 38% wide, 32% down. */
@@ -1493,26 +1570,6 @@ html[data-theme='light'] ::selection {
   color: color-mix(in oklab, var(--color-zr-text-dark) 72%, var(--color-zr-bg-light));
 }
 
-/* Round face crop from a 3:4 list card (face box ~36% wide, centred, 42% down). */
-.avatar-dot {
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 9999px;
-  background: var(--color-hull-950);
-}
-
-.avatar-dot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 36%;
-  transform: scale(1.9);
-  transform-origin: 50% 46%;
-}
-
 .reward-chip {
   display: inline-flex;
   max-width: 100%;
@@ -1634,7 +1691,6 @@ html[data-theme='light'] ::selection {
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .roster-card,
-    .zr-card,
     .menu-tile,
     .ticket:not(.ticket-edge) {
       animation: tile-reveal linear both;

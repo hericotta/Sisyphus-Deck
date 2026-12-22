@@ -6,9 +6,8 @@
 > [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
 
 The website loads every piece of game art from the public Cloudflare R2 bucket
-`zeroera-assets` (skill icons, character/Tidemark splashes, outfits, full-body art,
-farewell photos, UI icons, voice lines, BGM). It also carries new `cg/` and `scenes/`
-objects that are not wired into the app yet (see §6).
+`zeroera-assets` (portraits, skill icons, character/Tidemark splashes, outfits, full-body
+art, farewell photos, scenes, item and enemy icons, voice lines, BGM).
 
 ```text
 https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/<object key>
@@ -24,8 +23,7 @@ https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/<object key>
 
 - **Read-only.** The bucket is the source of truth for art. Do **not** PUT, DELETE,
   or overwrite objects in this repo's workflows.
-- Forbidden commands/scripts: `scripts/assets/r2-upload.mjs`,
-  `scripts/assets/card-thumbs.py --upload`, or any ad-hoc upload.
+- Forbidden commands/scripts: `scripts/assets/r2-upload.mjs`, or any ad-hoc upload.
 - Do not upload website assets (`static/`, placeholders, OG image) to R2.
 - Do not delete local assets. Asset import direction is strictly **R2 → website**.
 - Listing via the Cloudflare API or public HTTP GET is allowed.
@@ -116,12 +114,11 @@ When a slot has both a PNG and a WebP, the PNG is used.
 
 | File | Contents |
 | --- | --- |
-| `r2-objects.json` | Listing snapshot (906 objects at 10:39Z; stale vs live) |
-| `splash-registry.json` | schemaVersion 2; **60 assets** — roles: `character-dynamic` 13, `character-static` 14, `character-favor-cg` 6, `character-photo` 8, `tidemark-dynamic` 6, `tidemark-static` 13; `unmapped` 22 (all `Opray_*.wav`, unknown format) |
+| `r2-objects.json` | Listing snapshot (2,850 objects, 2026-12-21) |
+| `splash-registry.json` | schemaVersion 2; 75 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 730 objects no naming rule covers (`unmapped`) |
 | `skill-icon-registry.json` | **38 icons** |
-| `media-registry.json` | sections: `icons` 185, `voice` 545, `bgm` 1, `skins` 39, `tachie` 16; `scenes: {}`, `cg: {}` (empty) |
-| `card-focus.json` | crop focus points: heroes 20, tidemarks 13, avatarFaces 41 |
-| `card-framing.json` | framing: heroes 22, tidemarks 13 |
+| `media-registry.json` | sections: `icons` 242, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 86, `cg` 19, `skins` 46, `tachie` 16, `head` 221, `roles` 137, `role` 22, `other` 120, `activity` 120, `ui` 120 |
+| `card-focus.json` | face boxes the card crops are framed by: heroes 22, tidemarks 16 |
 
 `scripts/build-data.mjs` copies registry URLs into each entity's `assets` (R2 URLs
 only; missing slots fall back to placeholders). No `mediaSrc('cg'|'scenes'…)` exists,
@@ -151,9 +148,9 @@ npm run data:build
 Other asset scripts:
 
 - `scripts/assets/r2-upload.mjs` — **forbidden** (PUTs to R2).
-- `scripts/assets/card-thumbs.py` — crops card thumbnails; `--upload` is **forbidden**.
-- `scripts/assets/card-sizes.py`, `scripts/assets/avatar-crops.py`,
-  `scripts/assets/og-image.mjs`, `scripts/assets/generate-placeholders.mjs` — local
+- `scripts/assets/card-thumbs.py` — reads the splash art from the public bucket and
+  writes the 3:4 card crops of `static/cards/` (plus `sm/` copies). It never uploads.
+- `scripts/assets/og-image.mjs`, `scripts/assets/generate-placeholders.mjs` — local
   derivative generators.
 
 ## Runtime
@@ -165,6 +162,11 @@ Other asset scripts:
   has both a still and an animated file, a toggle switches between them. The toggle
   choice is not stored, so every visit starts on the still image.
 - Icons are resolved through `mediaSection('icons')`; voice lines through `voice/`.
+- `scripts/lib/art.mjs` turns game names into bucket files (portraits in `head/`, enemy
+  heads, outfit and Tidemark images). It returns nothing when a name has no file, so a
+  page shows the category placeholder and never a guessed picture.
+- `src/lib/page-art.ts` names the scene behind each page banner; `Portrait.svelte`,
+  `LinkTile.svelte` and `ItemTiles.svelte` show every portrait and icon tile.
 - Farewell photos have a splash fallback; skins populate `hero.outfits[].imageSrc`;
   `tachie/` populates `hero.assets.fullBodySrc`.
 - BGM is played directly by `src/lib/bgm.svelte.ts` (local `static/audio/` copies also
@@ -172,17 +174,16 @@ Other asset scripts:
 
 ## Known gaps / follow-ups
 
-1. **Unused asset families**: `spine/`, `live2d/`, `audio/`, `ambient/`, `head/`,
-   `roles/`, `role/`, `activity/`, `other/`, `textures3d/`, `ui/`, `fx/` and the 25
-   extra `bgm/` tracks have no UI wiring yet (no viewer, gallery or audio browser);
-   `cg/` has no page either. `scenes/` is used for story chapter backgrounds.
-2. **`unmapped` 1,757**: most are "no naming rule" entries from the imported
-   families above; 22 are `Opray_*.wav` audio files the image header probe cannot
-   read. Needs an audio-aware index if they are to be used.
-3. **Stale docs**: older layout paths (`characters/static_splashart/…`,
+1. **Unused asset families**: `spine/` and `live2d/` need a viewer (their runtimes have
+   their own licences); `textures3d/` and `fx/` have no use on the site.
+2. **`unmapped` 730**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
+   `Opray_*.wav` files, which are copies of `voice/`.
+3. **Game icons with no file in the bucket**: the trait icons (`Trait_Icon_*`), the abyss
+   buffs (`AbyssBuff_9000x`), furniture, 16 recipe icons and about 85 item icons.
+4. **Stale docs**: older layout paths (`characters/static_splashart/…`,
    `tidemarks/static_splashart_tm/…`, `skills/{basic_attack,skill,ultimate}/…`) no
    longer match the bucket; the live bucket is flat-key (see §Live bucket inventory).
-4. **612346.xyz fan archive**: the import is complete (2,620 files inventoried,
+5. **612346.xyz fan archive**: the import is complete (2,620 files inventoried,
    1,871 imported into R2, 1 source file 404s, archive branding excluded).
    Tooling and additive-only rules:
    [ARCHIVE_612346_INTEGRATION.md](ARCHIVE_612346_INTEGRATION.md).

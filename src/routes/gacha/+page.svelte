@@ -2,6 +2,7 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
@@ -69,15 +70,15 @@
           {#each RARES as rare (rare)}
             {@const members = banner.pools[rare] ?? []}
             {@const rate = display(banner.rates[rare], locale).text}
-            <div class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+            <div class="tile">
               <p class="text-xs font-semibold text-brass-300">{tf(locale, 'gacha.pool', { rare })}</p>
               {#if rate}<p class="mt-1 text-2xs leading-4 text-foam-500">{rate}</p>{/if}
               {#if members.length}
                 <ul class="mt-2 flex flex-wrap gap-1.5">
                   {#each members as member (member.id)}
                     <li>
-                      <a href={member.path} class="reward-chip gap-1.5 hover:border-brass-500/50 hover:text-brass-300 {member.image ? 'pl-1' : ''}">
-                        {#if member.image}<span class="avatar-dot" aria-hidden="true"><img src={member.image} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>{/if}
+                      <a href={member.path} class="reward-chip py-1 pl-1 hover:border-brass-500/50 hover:text-brass-300">
+                        <Portrait src={member.image} size={26} rarity={member.rare} />
                         {display(member.name, locale).text ?? `#${member.id}`}
                       </a>
                     </li>

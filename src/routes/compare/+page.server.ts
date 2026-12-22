@@ -22,7 +22,7 @@ export const load: PageServerLoad = localizedLoad(({ url }) => {
   const maxLevel = Math.min(...(ids.length ? ids : [all[0]?.id]).map((id) => byId.get(id)?.levels.length ?? 1));
   const asked = Number(url.searchParams.get('level'));
   const level = Number.isFinite(asked) && asked >= 1 ? Math.min(Math.round(asked), maxLevel) : maxLevel;
-  const heroes = all.map((hero) => ({ id: hero.id, name: hero.name, rare: hero.rareLevel ?? null, card: hero.assets?.cardSrc ?? null }));
+  const heroes = all.map((hero) => ({ id: hero.id, name: hero.name, rare: hero.rareLevel ?? null, image: hero.assets?.avatarSrc ?? null }));
   const compared = ids.map((id) => {
     const hero = byId.get(id);
     const row = hero.levels.find((entry: any) => entry.Level === level) ?? hero.levels[hero.levels.length - 1];
@@ -32,7 +32,7 @@ export const load: PageServerLoad = localizedLoad(({ url }) => {
       name: hero.name,
       path: hero.path,
       rare: hero.rareLevel ?? null,
-      card: hero.assets?.cardSrc ?? null,
+      image: hero.assets?.avatarSrc ?? null,
       role: hero.role?.name ?? null,
       formation: hero.formation?.name ?? null,
       damage: hero.damage?.name ?? null,

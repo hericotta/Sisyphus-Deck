@@ -1,13 +1,14 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
+  import Portrait from '#lib/components/Portrait.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
-  import { matchesQuery } from '#lib/text-fold';
+  import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -164,15 +165,20 @@
     {#if shownUnits.length}
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {#each allUnitsShown || cardQuery ? shownUnits : shownUnits.slice(0, UNIT_LIMIT) as unit (unit.id)}
-          <li class="flex flex-col rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
-            <div class="flex flex-wrap items-baseline gap-2">
-              <span class="size-2 shrink-0 self-center rounded-full {unit.side === 'def' ? 'bg-brass-400' : 'bg-crimson-400'}" title={txt(deck.sides?.[unit.side]?.name)}></span>
-              {#if unit.path}
-                <a href={unit.path} class="font-medium text-foam-100 hover:text-brass-300">{txt(unit.name)}</a>
-              {:else}
-                <span class="font-medium text-foam-100">{txt(unit.name)}</span>
-              {/if}
-              {#if unit.role}<span class="chip text-2xs">{txt(unit.role)}</span>{/if}
+          <li class="tile flex flex-col">
+            <div class="flex items-center gap-2.5">
+              <Portrait src={unit.iconSrc} size={48} icon={unit.side === 'def' ? 'shield' : 'skull'} />
+              <div class="min-w-0">
+                <p class="flex items-center gap-1.5">
+                  <span class="size-2 shrink-0 rounded-full {unit.side === 'def' ? 'bg-brass-400' : 'bg-crimson-400'}" title={txt(deck.sides?.[unit.side]?.name)}></span>
+                  {#if unit.path}
+                    <a href={unit.path} class="font-medium text-foam-100 hover:text-brass-300">{txt(unit.name)}</a>
+                  {:else}
+                    <span class="font-medium text-foam-100">{txt(unit.name)}</span>
+                  {/if}
+                </p>
+                {#if unit.role}<span class="chip mt-1 text-2xs">{txt(unit.role)}</span>{/if}
+              </div>
             </div>
             {#if unit.brief}<p class="mt-1.5 text-sm leading-6 text-foam-400">{txt(unit.brief)}</p>{:else}<p class="mt-1.5 text-xs italic text-foam-500">{t(locale, 'deck.newCards')}</p>{/if}
             <dl class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-foam-400">
@@ -207,9 +213,12 @@
         <div>
           <h3 class="text-sm font-semibold text-brass-300">{txt(tier.name)}</h3>
           <p class="text-xs text-foam-500">{txt(tier.sub)}</p>
-          <ul class="mt-1.5 space-y-1.5">
+          <ul class="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {#each commandersOf(cmdSide, tier.tier) as cmd (cmd.id)}
-              <li class="text-sm leading-6"><span class="font-medium text-foam-100">{txt(cmd.name)}</span> <span class="text-foam-400">— {txt(cmd.description)}</span></li>
+              <li class="tile flex items-start gap-2.5">
+                <Portrait src={cmd.iconSrc} size={44} icon="zap" />
+                <p class="min-w-0 text-sm leading-5"><span class="block font-medium text-foam-100">{txt(cmd.name)}</span><span class="text-foam-400">{txt(cmd.description)}</span></p>
+              </li>
             {:else}
               <li class="text-xs text-foam-500">—</li>
             {/each}
@@ -225,10 +234,13 @@
       <h2 id="deck-events-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.events')}</h2>
       <ul class="mt-3 space-y-2">
         {#each deck.events ?? [] as event (event.id)}
-          <li class="text-sm leading-6">
-            <span class="font-medium text-foam-100">{txt(event.name)}</span>
-            {#if event.type >= 1 && event.type <= 3}<span class="chip ml-1 text-2xs {event.type === 2 ? 'chip-ember' : event.type === 1 ? 'chip-gold' : ''}">{t(locale, favorKey(event.type))}</span>{/if}
-            <p class="text-foam-400">{txt(event.description)}</p>
+          <li class="flex items-start gap-2.5 text-sm leading-5">
+            <Portrait src={event.iconSrc} size={44} icon="activity" />
+            <div class="min-w-0">
+              <span class="font-medium text-foam-100">{txt(event.name)}</span>
+              {#if event.type >= 1 && event.type <= 3}<span class="chip ml-1 text-2xs {event.type === 2 ? 'chip-ember' : event.type === 1 ? 'chip-gold' : ''}">{t(locale, favorKey(event.type))}</span>{/if}
+              <p class="text-foam-400">{txt(event.description)}</p>
+            </div>
           </li>
         {/each}
       </ul>
@@ -254,7 +266,9 @@
               <p class="text-sm font-medium {preset.side === 'def' ? 'text-brass-300' : 'text-ember-300'}">{txt(preset.name)} <span class="text-xs text-foam-500">· {txt(deck.sides?.[preset.side]?.name)}</span></p>
               <ul class="mt-1 flex flex-wrap gap-1.5">
                 {#each preset.units as unit (unit.id)}
-                  <li class="reward-chip text-xs">{#if unit.path}<a href={unit.path} class="-my-1 inline-block py-1 hover:text-brass-300">{txt(unit.name)}</a>{:else}{txt(unit.name)}{/if}</li>
+                  <li>
+                    <svelte:element this={unit.path ? 'a' : 'span'} href={unit.path ?? undefined} class="reward-chip py-1 pl-1 {unit.path ? 'hover:text-brass-300' : ''}"><Portrait src={unit.iconSrc} size={26} />{txt(unit.name)}</svelte:element>
+                  </li>
                 {/each}
               </ul>
             </li>

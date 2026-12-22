@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T15:44:14.588Z",
+  "generatedAt": "2026-12-21T23:25:02.968Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -5907,6 +5907,4458 @@
         "bytes": 16884,
         "width": 512,
         "height": 512
+      }
+    },
+    "head": {
+      "andoni": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Andoni.webp",
+        "bytes": 15180,
+        "width": 290,
+        "height": 312
+      },
+      "avg_role_head_kpw_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Avg_Role_Head_KPW-3.webp",
+        "bytes": 28848,
+        "width": 290,
+        "height": 312
+      },
+      "axe": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/AXE.webp",
+        "bytes": 29612,
+        "width": 290,
+        "height": 312
+      },
+      "coviello": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Coviello.webp",
+        "bytes": 28344,
+        "width": 290,
+        "height": 312
+      },
+      "fang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fang.webp",
+        "bytes": 30318,
+        "width": 290,
+        "height": 312
+      },
+      "fight_role_head_andoni_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Andoni_1.webp",
+        "bytes": 8150,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_andonisub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_AndoniSub1_1.webp",
+        "bytes": 6964,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_axe_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_AXE_1.webp",
+        "bytes": 11822,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_axesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_AXESub1_1.webp",
+        "bytes": 9636,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_cangqi_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Cangqi_1.webp",
+        "bytes": 15890,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_chonglan_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Chonglan_1.webp",
+        "bytes": 17568,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_coviello_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Coviello_1.webp",
+        "bytes": 11346,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_fang_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Fang_1.webp",
+        "bytes": 11076,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_fangsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_FangSub1_1.webp",
+        "bytes": 7772,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_heming_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Heming_1.webp",
+        "bytes": 12564,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_hemingsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_HemingSub1_1.webp",
+        "bytes": 8720,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_igna_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Igna_1.webp",
+        "bytes": 12930,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_ignasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_IgnaSub1_1.webp",
+        "bytes": 7992,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_joshua_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Joshua_1.webp",
+        "bytes": 10630,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_joshuasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_JoshuaSub1_1.webp",
+        "bytes": 8226,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_kpw_3_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_KPW-3_1.webp",
+        "bytes": 15504,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_kpw_3sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_KPW-3Sub1_1.webp",
+        "bytes": 8208,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_laimont_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Laimont_1.webp",
+        "bytes": 20510,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_laimontsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_LaimontSub1_1.webp",
+        "bytes": 9378,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_liufeng_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Liufeng_1.webp",
+        "bytes": 10918,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_liufengsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_LiufengSub1_1.webp",
+        "bytes": 7796,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_luwuyuan_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_LuWuyuan_1.webp",
+        "bytes": 17630,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_mikololo_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Mikololo_1.webp",
+        "bytes": 10160,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_oday_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Oday_1.webp",
+        "bytes": 9548,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_odaysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_OdaySub1_1.webp",
+        "bytes": 9518,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_opray_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Opray_1.webp",
+        "bytes": 12632,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_opraysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_OpraySub1_1.webp",
+        "bytes": 8576,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_piece_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Piece_1.webp",
+        "bytes": 19468,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_piecesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_PieceSub1_1.webp",
+        "bytes": 9006,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_ricochet_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Ricochet_1.webp",
+        "bytes": 11772,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_ricochetsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_RicochetSub1_1.webp",
+        "bytes": 12098,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_rtw_5_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_RTW-5_1.webp",
+        "bytes": 13212,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_rtw_5sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_RTW-5Sub1_1.webp",
+        "bytes": 9098,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_rydon_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Rydon_1.webp",
+        "bytes": 12536,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_rydonsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_RydonSub1_1.webp",
+        "bytes": 9340,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_sacador_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Sacador_1.webp",
+        "bytes": 29326,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_sacadorsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_SacadorSub1_1.webp",
+        "bytes": 9490,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_scorpion_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Scorpion_1.webp",
+        "bytes": 10204,
+        "width": 148,
+        "height": 180
+      },
+      "fight_role_head_scorpionsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_ScorpionSub1_1.webp",
+        "bytes": 7092,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_serval_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Serval_1.webp",
+        "bytes": 16146,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_servalsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_ServalSub1_1.webp",
+        "bytes": 9510,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_severin_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Severin_1.webp",
+        "bytes": 18072,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_severinsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_SeverinSub1_1.webp",
+        "bytes": 9060,
+        "width": 140,
+        "height": 140
+      },
+      "fight_role_head_trophy_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Trophy_1.webp",
+        "bytes": 15804,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_tyr_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Tyr_1.webp",
+        "bytes": 18292,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_vesperoth_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Vesperoth_1.webp",
+        "bytes": 12390,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_zero_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_Zero_1.webp",
+        "bytes": 18546,
+        "width": 248,
+        "height": 220
+      },
+      "fight_role_head_zerosub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Fight_Role_Head_ZeroSub1_1.webp",
+        "bytes": 9558,
+        "width": 140,
+        "height": 140
+      },
+      "heming": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Heming.webp",
+        "bytes": 27670,
+        "width": 290,
+        "height": 312
+      },
+      "igna": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Igna.webp",
+        "bytes": 21354,
+        "width": 290,
+        "height": 312
+      },
+      "joshua": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Joshua.webp",
+        "bytes": 21990,
+        "width": 290,
+        "height": 312
+      },
+      "kpw_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/KPW-3.webp",
+        "bytes": 19424,
+        "width": 290,
+        "height": 312
+      },
+      "laimont": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Laimont.webp",
+        "bytes": 27266,
+        "width": 290,
+        "height": 312
+      },
+      "liufeng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Liufeng.webp",
+        "bytes": 28416,
+        "width": 290,
+        "height": 312
+      },
+      "mikololo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Mikololo.webp",
+        "bytes": 25850,
+        "width": 290,
+        "height": 312
+      },
+      "monster_round_head_bossfang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Round_Head_BossFang.webp",
+        "bytes": 5212,
+        "width": 107,
+        "height": 107
+      },
+      "monster_round_head_bossricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Round_Head_%20BossRicochet.webp",
+        "bytes": 5380,
+        "width": 107,
+        "height": 107
+      },
+      "monster_round_head_pathfinder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Round_Head_Pathfinder.webp",
+        "bytes": 5026,
+        "width": 107,
+        "height": 107
+      },
+      "monster_square_head_armorman": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Armorman.webp",
+        "bytes": 5508,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_blackknife": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_BlackKnife.webp",
+        "bytes": 7188,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_bluerabbit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Bluerabbit.webp",
+        "bytes": 8488,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_bossfang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_BossFang.webp",
+        "bytes": 10224,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_bossricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_BossRicochet.webp",
+        "bytes": 8446,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_bymerchant_ai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_BYMerchant_AI.webp",
+        "bytes": 6560,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_coffin_ai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Coffin_AI.webp",
+        "bytes": 7154,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_cutterfish": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Cutterfish.webp",
+        "bytes": 9162,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_db": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_DB.webp",
+        "bytes": 7122,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_dk": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_DK.webp",
+        "bytes": 6794,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_doggimairay": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Doggimairay.webp",
+        "bytes": 8576,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_fireman": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Fireman.webp",
+        "bytes": 6720,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_flamethrower": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Flamethrower.webp",
+        "bytes": 6848,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_gangster": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Gangster.webp",
+        "bytes": 8188,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_garbage": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Garbage.webp",
+        "bytes": 6492,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_guiyi_ai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Guiyi_AI.webp",
+        "bytes": 9748,
+        "width": 136,
+        "height": 140
+      },
+      "monster_square_head_hunterduck_ai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_HunterDuck_AI.webp",
+        "bytes": 5220,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_illegalguns": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_IllegalGuns.webp",
+        "bytes": 7554,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_mercenary": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Mercenary.webp",
+        "bytes": 4680,
+        "width": 128,
+        "height": 128
+      },
+      "monster_square_head_mimirockhermit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_MimirockHermit.webp",
+        "bytes": 9300,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_octako": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Octako.webp",
+        "bytes": 7910,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_redrabbit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Redrabbit.webp",
+        "bytes": 9150,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_rifer": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Rifer.webp",
+        "bytes": 5498,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_rifler": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Rifler.webp",
+        "bytes": 5334,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_runppini": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Runppini.webp",
+        "bytes": 10084,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_scarecrow_ai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Scarecrow_AI.webp",
+        "bytes": 7018,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_scientist": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Scientist.webp",
+        "bytes": 9100,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_scorpionelite": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_ScorpionElite.webp",
+        "bytes": 10106,
+        "width": 140,
+        "height": 140
+      },
+      "monster_square_head_wraithkit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_WraithKit.webp",
+        "bytes": 8230,
+        "width": 140,
+        "height": 140
+      },
+      "mosterhead_1001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_1001.webp",
+        "bytes": 11454,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_1002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_1002.webp",
+        "bytes": 11414,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_1003": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_1003.webp",
+        "bytes": 6066,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_1004": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_1004.webp",
+        "bytes": 5210,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_1005": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_1005.webp",
+        "bytes": 14206,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_1006": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_1006.webp",
+        "bytes": 9432,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_2001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_2001.webp",
+        "bytes": 14792,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_2002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_2002.webp",
+        "bytes": 13192,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_2003": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_2003.webp",
+        "bytes": 12004,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_2004": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_2004.webp",
+        "bytes": 11776,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_2005": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_2005.webp",
+        "bytes": 11482,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_3001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_3001.webp",
+        "bytes": 13952,
+        "width": 208,
+        "height": 208
+      },
+      "mosterhead_3002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/MosterHead_3002.webp",
+        "bytes": 12528,
+        "width": 208,
+        "height": 208
+      },
+      "npcold": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/NPCOld.webp",
+        "bytes": 22656,
+        "width": 290,
+        "height": 312
+      },
+      "npcresercher": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/NPCResercher.webp",
+        "bytes": 25672,
+        "width": 290,
+        "height": 312
+      },
+      "npcsailor": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/NPCSailor.webp",
+        "bytes": 24736,
+        "width": 290,
+        "height": 312
+      },
+      "npcteacher": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/NPCTeacher.webp",
+        "bytes": 26970,
+        "width": 290,
+        "height": 312
+      },
+      "npcworker": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/NPCWorker.webp",
+        "bytes": 22284,
+        "width": 290,
+        "height": 312
+      },
+      "npcyoung": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/NPCYoung.webp",
+        "bytes": 20224,
+        "width": 290,
+        "height": 312
+      },
+      "oday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Oday.webp",
+        "bytes": 26854,
+        "width": 290,
+        "height": 312
+      },
+      "opray": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Opray.webp",
+        "bytes": 31852,
+        "width": 290,
+        "height": 312
+      },
+      "piece": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Piece.webp",
+        "bytes": 30064,
+        "width": 290,
+        "height": 312
+      },
+      "player": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Player.webp",
+        "bytes": 24834,
+        "width": 290,
+        "height": 312
+      },
+      "ricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Ricochet.webp",
+        "bytes": 31444,
+        "width": 290,
+        "height": 312
+      },
+      "round_role_head_andoni_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Andoni_1.webp",
+        "bytes": 5630,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_andoni_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Andoni_2.webp",
+        "bytes": 4116,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_andoni_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Andoni_3.webp",
+        "bytes": 7034,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_andonisub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_AndoniSub1_3.webp",
+        "bytes": 8242,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_axe_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_AXE_1.webp",
+        "bytes": 7474,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_axe_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_AXE_2.webp",
+        "bytes": 5650,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_axe_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_AXE_3.webp",
+        "bytes": 10724,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_axesub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_AXESub1_3.webp",
+        "bytes": 10940,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_cangqi_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Cangqi_1.webp",
+        "bytes": 6412,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_cangqi_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Cangqi_2.webp",
+        "bytes": 4422,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_cangqi_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Cangqi_3.webp",
+        "bytes": 9838,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_coviello_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Coviello_1.webp",
+        "bytes": 6460,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_coviello_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Coviello_2.webp",
+        "bytes": 5688,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_coviello_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Coviello_3.webp",
+        "bytes": 10784,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_fang_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Fang_1.webp",
+        "bytes": 7002,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_fang_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Fang_2.webp",
+        "bytes": 5230,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_fang_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Fang_3.webp",
+        "bytes": 8774,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_fangsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_FangSub1_3.webp",
+        "bytes": 8450,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_heming_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Heming_1.webp",
+        "bytes": 7894,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_heming_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Heming_2.webp",
+        "bytes": 5918,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_heming_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Heming_3.webp",
+        "bytes": 11958,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_hemingsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_HemingSub1_3.webp",
+        "bytes": 8136,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_igna_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Igna_1.webp",
+        "bytes": 6076,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_igna_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Igna_2.webp",
+        "bytes": 4728,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_igna_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Igna_3.webp",
+        "bytes": 8342,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_ignasub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_IgnaSub1_3.webp",
+        "bytes": 9032,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_joshua_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Joshua_1.webp",
+        "bytes": 6126,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_joshua_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Joshua_2.webp",
+        "bytes": 4370,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_joshua_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Joshua_3.webp",
+        "bytes": 9676,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_joshuasub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_JoshuaSub1_3.webp",
+        "bytes": 9334,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_kpw_3_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_KPW-3_1.webp",
+        "bytes": 6698,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_kpw_3_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_KPW-3_2.webp",
+        "bytes": 4748,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_kpw_3_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_KPW-3_3.webp",
+        "bytes": 8574,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_laimont_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Laimont_1.webp",
+        "bytes": 8014,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_laimont_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Laimont_2.webp",
+        "bytes": 5506,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_laimont_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Laimont_3.webp",
+        "bytes": 10530,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_laimontsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_LaimontSub1_3.webp",
+        "bytes": 8724,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_liufeng_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Liufeng_1.webp",
+        "bytes": 7164,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_liufeng_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Liufeng_2.webp",
+        "bytes": 5838,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_liufeng_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Liufeng_3.webp",
+        "bytes": 10934,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_liufengsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_LiufengSub1_3.webp",
+        "bytes": 8328,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_luwuyuan_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_LuWuyuan_1.webp",
+        "bytes": 6366,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_luwuyuan_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_LuWuyuan_2.webp",
+        "bytes": 4282,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_luwuyuan_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_LuWuyuan_3.webp",
+        "bytes": 10580,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_mikololo_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Mikololo_1.webp",
+        "bytes": 6976,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_mikololo_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Mikololo_2.webp",
+        "bytes": 5562,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_mikololo_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Mikololo_3.webp",
+        "bytes": 10310,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_oday_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Oday_1.webp",
+        "bytes": 6356,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_oday_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Oday_2.webp",
+        "bytes": 5216,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_oday_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Oday_3.webp",
+        "bytes": 8682,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_odaysub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_OdaySub1_3.webp",
+        "bytes": 8694,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_opray_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Opray_1.webp",
+        "bytes": 8068,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_opray_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Opray_2.webp",
+        "bytes": 5832,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_opray_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Opray_3.webp",
+        "bytes": 10718,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_opraysub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_OpraySub1_3.webp",
+        "bytes": 9306,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_piece_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Piece_1.webp",
+        "bytes": 7270,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_piece_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Piece_2.webp",
+        "bytes": 5216,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_piece_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Piece_3.webp",
+        "bytes": 9514,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_piecesub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_PieceSub1_3.webp",
+        "bytes": 9980,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_ricochet_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Ricochet_1.webp",
+        "bytes": 8006,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_ricochet_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Ricochet_2.webp",
+        "bytes": 5706,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_ricochet_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Ricochet_3.webp",
+        "bytes": 10810,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_rtw_5_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_RTW-5_1.webp",
+        "bytes": 6462,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_rtw_5_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_RTW-5_2.webp",
+        "bytes": 4270,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_rtw_5_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_RTW-5_3.webp",
+        "bytes": 7310,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_rydon_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Rydon_1.webp",
+        "bytes": 7368,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_rydon_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Rydon_2.webp",
+        "bytes": 5626,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_rydon_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Rydon_3.webp",
+        "bytes": 10194,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_rydonsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_RydonSub1_3.webp",
+        "bytes": 9644,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_sacador_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Sacador_1.webp",
+        "bytes": 7290,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_sacador_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Sacador_2.webp",
+        "bytes": 5782,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_sacador_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Sacador_3.webp",
+        "bytes": 12262,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_sacadorsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_SacadorSub1_3.webp",
+        "bytes": 9694,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_scorpion_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Scorpion_1.webp",
+        "bytes": 8020,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_scorpion_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Scorpion_2.webp",
+        "bytes": 5332,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_scorpion_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Scorpion_3.webp",
+        "bytes": 9142,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_scorpionsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_ScorpionSub1_3.webp",
+        "bytes": 7206,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_serval_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Serval_1.webp",
+        "bytes": 8132,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_serval_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Serval_2.webp",
+        "bytes": 6108,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_serval_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Serval_3.webp",
+        "bytes": 11336,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_servalsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_ServalSub1_3.webp",
+        "bytes": 9760,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_severin_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Severin_1.webp",
+        "bytes": 7624,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_severin_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Severin_2.webp",
+        "bytes": 5418,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_severin_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Severin_3.webp",
+        "bytes": 9790,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_severinsub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_SeverinSub1_3.webp",
+        "bytes": 9394,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_zero_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Zero_1.webp",
+        "bytes": 7884,
+        "width": 128,
+        "height": 128
+      },
+      "round_role_head_zero_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Zero_2.webp",
+        "bytes": 5764,
+        "width": 93,
+        "height": 93
+      },
+      "round_role_head_zero_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_Zero_3.webp",
+        "bytes": 11134,
+        "width": 150,
+        "height": 150
+      },
+      "round_role_head_zerosub1_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Round_Role_Head_ZeroSub1_3.webp",
+        "bytes": 9858,
+        "width": 150,
+        "height": 150
+      },
+      "rtw_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/RTW-5.webp",
+        "bytes": 15092,
+        "width": 290,
+        "height": 312
+      },
+      "rydon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Rydon.webp",
+        "bytes": 21904,
+        "width": 290,
+        "height": 312
+      },
+      "sacador": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Sacador.webp",
+        "bytes": 35592,
+        "width": 290,
+        "height": 312
+      },
+      "scorpion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Scorpion.webp",
+        "bytes": 22050,
+        "width": 290,
+        "height": 312
+      },
+      "sdeckhead_elite": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_Elite.webp",
+        "bytes": 2668,
+        "width": 128,
+        "height": 128
+      },
+      "sdeckhead_fluffybead": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_Fluffybead.webp",
+        "bytes": 13186,
+        "width": 256,
+        "height": 256
+      },
+      "sdeckhead_giantfluffyball": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_GiantFluffyball.webp",
+        "bytes": 20070,
+        "width": 256,
+        "height": 256
+      },
+      "sdeckhead_igna": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_Igna.webp",
+        "bytes": 5746,
+        "width": 128,
+        "height": 128
+      },
+      "sdeckhead_lieya": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_Lieya.webp",
+        "bytes": 12364,
+        "width": 256,
+        "height": 256
+      },
+      "sdeckhead_liufeng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_Liufeng.webp",
+        "bytes": 6994,
+        "width": 128,
+        "height": 128
+      },
+      "sdeckhead_reagent": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_Reagent.webp",
+        "bytes": 15566,
+        "width": 256,
+        "height": 256
+      },
+      "sdeckhead_scarecrow": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/SDeckHead_Scarecrow.webp",
+        "bytes": 13354,
+        "width": 256,
+        "height": 256
+      },
+      "serval": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Serval.webp",
+        "bytes": 24610,
+        "width": 290,
+        "height": 312
+      },
+      "severin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Severin.webp",
+        "bytes": 30876,
+        "width": 290,
+        "height": 312
+      },
+      "yuri": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Yuri.webp",
+        "bytes": 25580,
+        "width": 290,
+        "height": 312
+      },
+      "zero": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Zero.webp",
+        "bytes": 29596,
+        "width": 290,
+        "height": 312
+      }
+    },
+    "roles": {
+      "role_list_andoni_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Andoni_1.webp",
+        "bytes": 22628,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_andoni_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Andoni_2.webp",
+        "bytes": 27778,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_andonisub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_AndoniSub1_1.webp",
+        "bytes": 16506,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_andonisub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_AndoniSub1_2.webp",
+        "bytes": 35174,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_axe_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_AXE_1.webp",
+        "bytes": 35142,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_axe_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_AXE_2.webp",
+        "bytes": 47532,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_axesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_AXESub1_1.webp",
+        "bytes": 18394,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_axesub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_AXESub1_2.webp",
+        "bytes": 52584,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_coviello_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Coviello_1.webp",
+        "bytes": 33082,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_coviello_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Coviello_2.webp",
+        "bytes": 40616,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_fang_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Fang_1.webp",
+        "bytes": 24256,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_fang_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Fang_2.webp",
+        "bytes": 42850,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_fangsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_FangSub1_1.webp",
+        "bytes": 13490,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_fangsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_FangSub1_2.webp",
+        "bytes": 35888,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_heming_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Heming_1.webp",
+        "bytes": 20264,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_heming_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Heming_2.webp",
+        "bytes": 46284,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_hemingsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_HemingSub1_1.webp",
+        "bytes": 15398,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_hemingsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_HemingSub1_2.webp",
+        "bytes": 45230,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_igna_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Igna_1.webp",
+        "bytes": 28758,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_igna_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Igna_2.webp",
+        "bytes": 36820,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_ignasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_IgnaSub1_1.webp",
+        "bytes": 21972,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_ignasub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_IgnaSub1_2.webp",
+        "bytes": 48948,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_joshua_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Joshua_1.webp",
+        "bytes": 28692,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_joshua_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Joshua_2.webp",
+        "bytes": 35236,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_joshuasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_JoshuaSub1_1.webp",
+        "bytes": 16568,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_joshuasub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_JoshuaSub1_2.webp",
+        "bytes": 44724,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_kpw_3_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_KPW-3_1.webp",
+        "bytes": 16046,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_kpw_3_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_KPW-3_2.webp",
+        "bytes": 25642,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_kpw_3sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_KPW-3Sub1_1.webp",
+        "bytes": 19024,
+        "width": 170,
+        "height": 219
+      },
+      "role_list_kpw_3sub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_KPW-3Sub1_2.webp",
+        "bytes": 35324,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_laimont_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Laimont_1.webp",
+        "bytes": 20370,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_laimont_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Laimont_2.webp",
+        "bytes": 43642,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_laimontsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_LaimontSub1_1.webp",
+        "bytes": 15512,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_laimontsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_LaimontSub1_2.webp",
+        "bytes": 41636,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_liufeng_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Liufeng_1.webp",
+        "bytes": 31080,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_liufeng_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Liufeng_2.webp",
+        "bytes": 39316,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_liufengsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_LiufengSub1_1.webp",
+        "bytes": 17344,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_liufengsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_LiufengSub1_2.webp",
+        "bytes": 39876,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_mikololo_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Mikololo_1.webp",
+        "bytes": 27346,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_mikololo_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Mikololo_2.webp",
+        "bytes": 36458,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_oday_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Oday_1.webp",
+        "bytes": 27264,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_oday_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Oday_2.webp",
+        "bytes": 32778,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_odaysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_OdaySub1_1.webp",
+        "bytes": 16904,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_odaysub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_OdaySub1_2.webp",
+        "bytes": 47964,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_opray_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Opray_1.webp",
+        "bytes": 22064,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_opray_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Opray_2.webp",
+        "bytes": 42538,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_opraysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_OpraySub1_1.webp",
+        "bytes": 15364,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_opraysub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_OpraySub1_2.webp",
+        "bytes": 41364,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_piece_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Piece_1.webp",
+        "bytes": 18154,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_piece_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Piece_2.webp",
+        "bytes": 24444,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_piecesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_PieceSub1_1.webp",
+        "bytes": 18244,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_piecesub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_PieceSub1_2.webp",
+        "bytes": 43184,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_placeholder_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Placeholder_2.webp",
+        "bytes": 7246,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_ricochet_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Ricochet_1.webp",
+        "bytes": 21298,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_ricochet_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Ricochet_2.webp",
+        "bytes": 44234,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_ricochetsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RicochetSub1_1.webp",
+        "bytes": 20894,
+        "width": 170,
+        "height": 219
+      },
+      "role_list_ricochetsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RicochetSub1_2.webp",
+        "bytes": 56036,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_rtw_5_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RTW-5_1.webp",
+        "bytes": 11932,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_rtw_5_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RTW-5_2.webp",
+        "bytes": 17768,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_rtw_5sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RTW-5Sub1_1.webp",
+        "bytes": 15996,
+        "width": 170,
+        "height": 219
+      },
+      "role_list_rtw_5sub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RTW-5Sub1_2.webp",
+        "bytes": 42086,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_rydon_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Rydon_1.webp",
+        "bytes": 18028,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_rydon_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Rydon_2.webp",
+        "bytes": 37068,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_rydonsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RydonSub1_1.webp",
+        "bytes": 15594,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_rydonsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_RydonSub1_2.webp",
+        "bytes": 46636,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_sacador_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Sacador_1.webp",
+        "bytes": 41428,
+        "width": 219,
+        "height": 325
+      },
+      "role_list_sacador_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Sacador_2.webp",
+        "bytes": 61548,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_sacadorsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_SacadorSub1_1.webp",
+        "bytes": 17070,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_sacadorsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_SacadorSub1_2.webp",
+        "bytes": 53590,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_scorpion_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Scorpion_1.webp",
+        "bytes": 19008,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_scorpion_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Scorpion_2.webp",
+        "bytes": 33244,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_scorpionsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_ScorpionSub1_1.webp",
+        "bytes": 13858,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_scorpionsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_ScorpionSub1_2.webp",
+        "bytes": 37274,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_serval_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Serval_1.webp",
+        "bytes": 21042,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_serval_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Serval_2.webp",
+        "bytes": 43808,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_servalsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_ServalSub1_1.webp",
+        "bytes": 17014,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_servalsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_ServalSub1_2.webp",
+        "bytes": 49520,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_severin_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Severin_1.webp",
+        "bytes": 21700,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_severin_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Severin_2.webp",
+        "bytes": 43300,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_severinsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_SeverinSub1_1.webp",
+        "bytes": 14388,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_severinsub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_SeverinSub1_2.webp",
+        "bytes": 31296,
+        "width": 393,
+        "height": 512
+      },
+      "role_list_zero_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Zero_1.webp",
+        "bytes": 18496,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_zero_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_Zero_2.webp",
+        "bytes": 35418,
+        "width": 247,
+        "height": 570
+      },
+      "role_list_zerosub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_ZeroSub1_1.webp",
+        "bytes": 16930,
+        "width": 173,
+        "height": 256
+      },
+      "role_list_zerosub1_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List_ZeroSub1_2.webp",
+        "bytes": 47678,
+        "width": 393,
+        "height": 512
+      },
+      "role_list2_andoni_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Andoni_1.webp",
+        "bytes": 14040,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_andonisub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_AndoniSub1_1.webp",
+        "bytes": 16486,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_axe_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_AXE_1.webp",
+        "bytes": 23480,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_axesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_AXESub1_1.webp",
+        "bytes": 23780,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_cangqi_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Cangqi_1.webp",
+        "bytes": 8198,
+        "width": 126,
+        "height": 126
+      },
+      "role_list2_chonglan_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Chonglan_1.webp",
+        "bytes": 7908,
+        "width": 126,
+        "height": 126
+      },
+      "role_list2_coviello_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Coviello_1.webp",
+        "bytes": 23282,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_fang_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Fang_1.webp",
+        "bytes": 20652,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_fangsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FangSub1_1.webp",
+        "bytes": 17568,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_favorfang_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FavorFang_1.webp",
+        "bytes": 18392,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_favorricochet_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FavorRicochet_1.webp",
+        "bytes": 24840,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_favorsacador_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FavorSacador_1.webp",
+        "bytes": 18846,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_favorscorpion_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FavorScorpion_1.webp",
+        "bytes": 22250,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_favorseverin_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FavorSeverin_1.webp",
+        "bytes": 25736,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_favorzero_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FavorZero_1.webp",
+        "bytes": 20934,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_flamethrower_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Flamethrower_1.webp",
+        "bytes": 8642,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_heming_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Heming_1.webp",
+        "bytes": 26856,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_hemingsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_HemingSub1_1.webp",
+        "bytes": 15566,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_igna_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Igna_1.webp",
+        "bytes": 17174,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_ignasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_IgnaSub1_1.webp",
+        "bytes": 17524,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_joshua_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Joshua_1.webp",
+        "bytes": 21418,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_joshuasub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_JoshuaSub1_1.webp",
+        "bytes": 19462,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_kpw_3_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_KPW-3_1.webp",
+        "bytes": 20370,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_laimont_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Laimont_1.webp",
+        "bytes": 22866,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_laimontsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_LaimontSub1_1.webp",
+        "bytes": 17564,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_liufeng_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Liufeng_1.webp",
+        "bytes": 23846,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_liufengsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_LiufengSub1_1.webp",
+        "bytes": 18510,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_luwuyuan_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_LuWuyuan_1.webp",
+        "bytes": 6758,
+        "width": 126,
+        "height": 126
+      },
+      "role_list2_mikololo_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Mikololo_1.webp",
+        "bytes": 17066,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_oday_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Oday_1.webp",
+        "bytes": 17082,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_odaysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_OdaySub1_1.webp",
+        "bytes": 16576,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_opray_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Opray_1.webp",
+        "bytes": 24072,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_opraysub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_OpraySub1_1.webp",
+        "bytes": 19348,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_piece_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Piece_1.webp",
+        "bytes": 17100,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_piecesub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_PieceSub1_1.webp",
+        "bytes": 20110,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_ricochet_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Ricochet_1.webp",
+        "bytes": 25194,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_rtw_5_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_RTW-5_1.webp",
+        "bytes": 17616,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_rydon_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Rydon_1.webp",
+        "bytes": 21248,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_rydonsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_RydonSub1_1.webp",
+        "bytes": 17062,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_sacador_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Sacador_1.webp",
+        "bytes": 24776,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_sacadorsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_SacadorSub1_1.webp",
+        "bytes": 18892,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_scorpion_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Scorpion_1.webp",
+        "bytes": 17188,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_scorpionsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_ScorpionSub1_1.webp",
+        "bytes": 11780,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_serval_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Serval_1.webp",
+        "bytes": 22458,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_servalsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_ServalSub1_1.webp",
+        "bytes": 18248,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_severin_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Severin_1.webp",
+        "bytes": 19706,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_severinsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_SeverinSub1_1.webp",
+        "bytes": 20280,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_trophy_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Trophy_1.webp",
+        "bytes": 8518,
+        "width": 126,
+        "height": 126
+      },
+      "role_list2_tyr_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Tyr_1.webp",
+        "bytes": 7678,
+        "width": 126,
+        "height": 126
+      },
+      "role_list2_vesperoth_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Vesperoth_1.webp",
+        "bytes": 7908,
+        "width": 126,
+        "height": 126
+      },
+      "role_list2_zero_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Zero_1.webp",
+        "bytes": 22692,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_zerosub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_ZeroSub1_1.webp",
+        "bytes": 19462,
+        "width": 256,
+        "height": 256
+      }
+    },
+    "role": {
+      "andoni": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Andoni.webp",
+        "bytes": 22074,
+        "width": 247,
+        "height": 570
+      },
+      "axe": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/AXE.webp",
+        "bytes": 38510,
+        "width": 247,
+        "height": 570
+      },
+      "coviello": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Coviello.webp",
+        "bytes": 32308,
+        "width": 247,
+        "height": 570
+      },
+      "fang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Fang.webp",
+        "bytes": 34772,
+        "width": 247,
+        "height": 570
+      },
+      "heming": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Heming.webp",
+        "bytes": 37190,
+        "width": 247,
+        "height": 570
+      },
+      "igna": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Igna.webp",
+        "bytes": 30072,
+        "width": 247,
+        "height": 570
+      },
+      "joshua": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Joshua.webp",
+        "bytes": 28956,
+        "width": 247,
+        "height": 570
+      },
+      "kpw_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/KPW-3.webp",
+        "bytes": 20834,
+        "width": 247,
+        "height": 570
+      },
+      "laimont": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Laimont.webp",
+        "bytes": 34526,
+        "width": 247,
+        "height": 570
+      },
+      "liufeng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Liufeng.webp",
+        "bytes": 31794,
+        "width": 247,
+        "height": 570
+      },
+      "mikololo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Mikololo.webp",
+        "bytes": 29856,
+        "width": 247,
+        "height": 570
+      },
+      "oday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Oday.webp",
+        "bytes": 25376,
+        "width": 247,
+        "height": 570
+      },
+      "opray": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Opray.webp",
+        "bytes": 34316,
+        "width": 247,
+        "height": 570
+      },
+      "piece": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Piece.webp",
+        "bytes": 19446,
+        "width": 247,
+        "height": 570
+      },
+      "ricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Ricochet.webp",
+        "bytes": 36416,
+        "width": 247,
+        "height": 570
+      },
+      "rtw_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/RTW-5.webp",
+        "bytes": 14342,
+        "width": 247,
+        "height": 570
+      },
+      "rydon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Rydon.webp",
+        "bytes": 29826,
+        "width": 247,
+        "height": 570
+      },
+      "sacador": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Sacador.webp",
+        "bytes": 51800,
+        "width": 247,
+        "height": 570
+      },
+      "scorpion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Scorpion.webp",
+        "bytes": 26384,
+        "width": 247,
+        "height": 570
+      },
+      "serval": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Serval.webp",
+        "bytes": 36162,
+        "width": 247,
+        "height": 570
+      },
+      "severin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Severin.webp",
+        "bytes": 34916,
+        "width": 247,
+        "height": 570
+      },
+      "zero": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/role/Zero.webp",
+        "bytes": 28454,
+        "width": 247,
+        "height": 570
+      }
+    },
+    "other": {
+      "achievement_card": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/achievement_card.webp",
+        "bytes": 3416,
+        "width": 512,
+        "height": 90
+      },
+      "achievement_card_done": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/achievement_card_done.webp",
+        "bytes": 1742,
+        "width": 512,
+        "height": 90
+      },
+      "achievement_ring_base": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/achievement_ring_base.webp",
+        "bytes": 34916,
+        "width": 500,
+        "height": 500
+      },
+      "achievement_ring_cap": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/achievement_ring_cap.webp",
+        "bytes": 348,
+        "width": 28,
+        "height": 28
+      },
+      "achievement_ring_fill": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/achievement_ring_fill.webp",
+        "bytes": 12210,
+        "width": 500,
+        "height": 500
+      },
+      "achievement_ring_full": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/achievement_ring_full.webp",
+        "bytes": 20428,
+        "width": 500,
+        "height": 500
+      },
+      "advanced_attacker_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/advanced_attacker_badge.webp",
+        "bytes": 4756,
+        "width": 128,
+        "height": 128
+      },
+      "advanced_defender_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/advanced_defender_badge.webp",
+        "bytes": 13560,
+        "width": 256,
+        "height": 256
+      },
+      "advanced_healer_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/advanced_healer_badge.webp",
+        "bytes": 13576,
+        "width": 256,
+        "height": 256
+      },
+      "advanced_supporter_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/advanced_supporter_badge.webp",
+        "bytes": 13828,
+        "width": 256,
+        "height": 256
+      },
+      "badge_num_bg": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/badge_num_bg.webp",
+        "bytes": 422,
+        "width": 36,
+        "height": 36
+      },
+      "basic_attacker_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/basic_attacker_badge.webp",
+        "bytes": 5868,
+        "width": 128,
+        "height": 128
+      },
+      "basic_defender_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/basic_defender_badge.webp",
+        "bytes": 6040,
+        "width": 128,
+        "height": 128
+      },
+      "basic_healer_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/basic_healer_badge.webp",
+        "bytes": 5992,
+        "width": 128,
+        "height": 128
+      },
+      "basic_supporter_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/basic_supporter_badge.webp",
+        "bytes": 6084,
+        "width": 128,
+        "height": 128
+      },
+      "building_armorstore": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_armorstore.webp",
+        "bytes": 21318,
+        "width": 300,
+        "height": 300
+      },
+      "building_benchtop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_benchtop.webp",
+        "bytes": 14944,
+        "width": 300,
+        "height": 300
+      },
+      "building_cooktop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_cooktop.webp",
+        "bytes": 19292,
+        "width": 299,
+        "height": 299
+      },
+      "building_enhancestore": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_enhancestore.webp",
+        "bytes": 21670,
+        "width": 300,
+        "height": 300
+      },
+      "building_farmland": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_farmland.webp",
+        "bytes": 16350,
+        "width": 300,
+        "height": 300
+      },
+      "building_hall": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_hall.webp",
+        "bytes": 17538,
+        "width": 300,
+        "height": 300
+      },
+      "building_hospital": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_hospital.webp",
+        "bytes": 13958,
+        "width": 300,
+        "height": 300
+      },
+      "building_ornamentstore": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_ornamentstore.webp",
+        "bytes": 19224,
+        "width": 300,
+        "height": 300
+      },
+      "building_sawmill": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/building_sawmill.webp",
+        "bytes": 18930,
+        "width": 297,
+        "height": 297
+      },
+      "evt_airdrop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_airdrop.webp",
+        "bytes": 1992,
+        "width": 128,
+        "height": 128
+      },
+      "evt_blackout": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_blackout.webp",
+        "bytes": 2680,
+        "width": 128,
+        "height": 128
+      },
+      "evt_crate": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_crate.webp",
+        "bytes": 10228,
+        "width": 160,
+        "height": 160
+      },
+      "evt_medbay": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_medbay.webp",
+        "bytes": 1524,
+        "width": 128,
+        "height": 128
+      },
+      "evt_redfog": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_redfog.webp",
+        "bytes": 1340,
+        "width": 128,
+        "height": 128
+      },
+      "evt_searchlight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_searchlight.webp",
+        "bytes": 2190,
+        "width": 128,
+        "height": 128
+      },
+      "evt_thunder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_thunder.webp",
+        "bytes": 1712,
+        "width": 128,
+        "height": 128
+      },
+      "evt_tide": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_tide.webp",
+        "bytes": 2982,
+        "width": 128,
+        "height": 128
+      },
+      "evt_wave": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/evt_wave.webp",
+        "bytes": 2672,
+        "width": 128,
+        "height": 128
+      },
+      "farm_cabbage": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_cabbage.webp",
+        "bytes": 13062,
+        "width": 256,
+        "height": 256
+      },
+      "farm_carrot": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_carrot.webp",
+        "bytes": 7512,
+        "width": 256,
+        "height": 256
+      },
+      "farm_coffee_bean": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_coffee_bean.webp",
+        "bytes": 13652,
+        "width": 256,
+        "height": 256
+      },
+      "farm_corn": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_corn.webp",
+        "bytes": 11536,
+        "width": 256,
+        "height": 256
+      },
+      "farm_grain": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_grain.webp",
+        "bytes": 13792,
+        "width": 256,
+        "height": 256
+      },
+      "farm_potato": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_potato.webp",
+        "bytes": 9918,
+        "width": 256,
+        "height": 256
+      },
+      "farm_spice": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_spice.webp",
+        "bytes": 17070,
+        "width": 256,
+        "height": 256
+      },
+      "farm_tea": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_tea.webp",
+        "bytes": 16232,
+        "width": 256,
+        "height": 256
+      },
+      "farm_tomato": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/farm_tomato.webp",
+        "bytes": 10142,
+        "width": 256,
+        "height": 256
+      },
+      "fashion_btn_honganniu": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_btn_honganniu.webp",
+        "bytes": 3946,
+        "width": 320,
+        "height": 72
+      },
+      "fashion_img_ewaihuode": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_ewaihuode.webp",
+        "bytes": 7298,
+        "width": 330,
+        "height": 67
+      },
+      "fashion_img_heidi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_heidi.webp",
+        "bytes": 1032,
+        "width": 341,
+        "height": 24
+      },
+      "fashion_img_huidi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_huidi.webp",
+        "bytes": 1888,
+        "width": 512,
+        "height": 36
+      },
+      "fashion_img_qqrendikuang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_qqrendikuang.webp",
+        "bytes": 2326,
+        "width": 210,
+        "height": 285
+      },
+      "fashion_img_shizhuangmingcheng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_shizhuangmingcheng.webp",
+        "bytes": 4730,
+        "width": 512,
+        "height": 44
+      },
+      "fashion_img_shizhuangmingcheng_zhuangshi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_shizhuangmingcheng_zhuangshi.webp",
+        "bytes": 118,
+        "width": 10,
+        "height": 15
+      },
+      "fashion_img_touxiang_kuang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_touxiang_kuang.webp",
+        "bytes": 2360,
+        "width": 103,
+        "height": 103
+      },
+      "fashion_img_touxiang_xuanzhong": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_touxiang_xuanzhong.webp",
+        "bytes": 8958,
+        "width": 127,
+        "height": 124
+      },
+      "fashion_img_xuanzhong02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_xuanzhong02.webp",
+        "bytes": 1412,
+        "width": 257,
+        "height": 512
+      },
+      "fashion_img_yichuandai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/fashion_img_yichuandai.webp",
+        "bytes": 1208,
+        "width": 40,
+        "height": 40
+      },
+      "gather_ancient_fruit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_ancient_fruit.webp",
+        "bytes": 10748,
+        "width": 256,
+        "height": 256
+      },
+      "gather_blueberry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_blueberry.webp",
+        "bytes": 12672,
+        "width": 256,
+        "height": 256
+      },
+      "gather_butterfly": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_butterfly.webp",
+        "bytes": 15346,
+        "width": 256,
+        "height": 256
+      },
+      "gather_crab": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_crab.webp",
+        "bytes": 15790,
+        "width": 256,
+        "height": 256
+      },
+      "gather_cranberry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_cranberry.webp",
+        "bytes": 9128,
+        "width": 256,
+        "height": 256
+      },
+      "gather_crawling_shrimp": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_crawling_shrimp.webp",
+        "bytes": 15602,
+        "width": 256,
+        "height": 256
+      },
+      "gather_dragonfly": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_dragonfly.webp",
+        "bytes": 12072,
+        "width": 256,
+        "height": 256
+      },
+      "gather_firefly": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_firefly.webp",
+        "bytes": 13454,
+        "width": 256,
+        "height": 256
+      },
+      "gather_gluttony_worm": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_gluttony_worm.webp",
+        "bytes": 7524,
+        "width": 256,
+        "height": 256
+      },
+      "gather_mushroom": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_mushroom.webp",
+        "bytes": 14622,
+        "width": 256,
+        "height": 256
+      },
+      "gather_redthorn": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_redthorn.webp",
+        "bytes": 6438,
+        "width": 128,
+        "height": 118
+      },
+      "gather_snail": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_snail.webp",
+        "bytes": 9728,
+        "width": 256,
+        "height": 256
+      },
+      "gather_strawberry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/gather_strawberry.webp",
+        "bytes": 12872,
+        "width": 256,
+        "height": 256
+      },
+      "lkai_0": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_0.webp",
+        "bytes": 471812,
+        "width": 2048,
+        "height": 2048
+      },
+      "lkai_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_1.webp",
+        "bytes": 1180926,
+        "width": 2048,
+        "height": 2048
+      },
+      "lkai_10": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_10.webp",
+        "bytes": 463384,
+        "width": 2048,
+        "height": 1024
+      },
+      "lkai_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_2.webp",
+        "bytes": 145976,
+        "width": 2048,
+        "height": 512
+      },
+      "lkai_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_3.webp",
+        "bytes": 823030,
+        "width": 2048,
+        "height": 2048
+      },
+      "lkai_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_4.webp",
+        "bytes": 1307844,
+        "width": 2048,
+        "height": 2048
+      },
+      "lkai_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_5.webp",
+        "bytes": 147806,
+        "width": 2048,
+        "height": 256
+      },
+      "lkai_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_6.webp",
+        "bytes": 167940,
+        "width": 2048,
+        "height": 512
+      },
+      "lkai_7": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_7.webp",
+        "bytes": 276190,
+        "width": 2048,
+        "height": 1024
+      },
+      "lkai_8": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_8.webp",
+        "bytes": 289980,
+        "width": 2048,
+        "height": 512
+      },
+      "lkai_9": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkAi_9.webp",
+        "bytes": 228762,
+        "width": 2048,
+        "height": 512
+      },
+      "lkbaked_0": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_0.webp",
+        "bytes": 437266,
+        "width": 2048,
+        "height": 2048
+      },
+      "lkbaked_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_1.webp",
+        "bytes": 576864,
+        "width": 2048,
+        "height": 2048
+      },
+      "lkbaked_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_2.webp",
+        "bytes": 342290,
+        "width": 2048,
+        "height": 2048
+      },
+      "lkbaked_lk0146": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0146.webp",
+        "bytes": 240,
+        "width": 96,
+        "height": 96
+      },
+      "lkbaked_lk0147": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0147.webp",
+        "bytes": 290,
+        "width": 120,
+        "height": 160
+      },
+      "lkbaked_lk0148": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0148.webp",
+        "bytes": 130,
+        "width": 96,
+        "height": 96
+      },
+      "lkbaked_lk0156": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0156.webp",
+        "bytes": 130,
+        "width": 44,
+        "height": 44
+      },
+      "lkbaked_lk0158": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0158.webp",
+        "bytes": 1186,
+        "width": 128,
+        "height": 128
+      },
+      "lkbaked_lk0159": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0159.webp",
+        "bytes": 348,
+        "width": 128,
+        "height": 128
+      },
+      "lkbaked_lk0169": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0169.webp",
+        "bytes": 1082,
+        "width": 256,
+        "height": 64
+      },
+      "lkbaked_lk0172": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/LkBaked_lk0172.webp",
+        "bytes": 818,
+        "width": 128,
+        "height": 128
+      },
+      "mail_btn_hong": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_btn_hong.webp",
+        "bytes": 4750,
+        "width": 271,
+        "height": 74
+      },
+      "mail_btn_hui": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_btn_hui.webp",
+        "bytes": 2986,
+        "width": 271,
+        "height": 74
+      },
+      "mail_btn_lingqu": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_btn_lingqu.webp",
+        "bytes": 5800,
+        "width": 420,
+        "height": 75
+      },
+      "mail_btn_lingqu_hui": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_btn_lingqu_hui.webp",
+        "bytes": 1978,
+        "width": 420,
+        "height": 75
+      },
+      "mail_img_tiao": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_img_tiao.webp",
+        "bytes": 3064,
+        "width": 512,
+        "height": 122
+      },
+      "mail_img_tiao_xuanzhong": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_img_tiao_xuanzhong.webp",
+        "bytes": 1984,
+        "width": 512,
+        "height": 119
+      },
+      "mail_img_xinzhi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_img_xinzhi.webp",
+        "bytes": 10396,
+        "width": 512,
+        "height": 369
+      },
+      "mail_img_zuolan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/mail_img_zuolan.webp",
+        "bytes": 29586,
+        "width": 354,
+        "height": 512
+      },
+      "primary_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/primary_badge.webp",
+        "bytes": 37346,
+        "width": 512,
+        "height": 512
+      },
+      "senior_badge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/senior_badge.webp",
+        "bytes": 6692,
+        "width": 119,
+        "height": 123
+      },
+      "subtalent_dark_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Dark_1.webp",
+        "bytes": 2676,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_dark_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Dark_2.webp",
+        "bytes": 5474,
+        "width": 210,
+        "height": 211
+      },
+      "subtalent_dark_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Dark_3.webp",
+        "bytes": 7404,
+        "width": 239,
+        "height": 231
+      },
+      "subtalent_deathblast_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_DeathBlast_1.webp",
+        "bytes": 6170,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_deathblast_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_DeathBlast_3.webp",
+        "bytes": 7774,
+        "width": 244,
+        "height": 232
+      },
+      "subtalent_dmg": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Dmg.webp",
+        "bytes": 2732,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_dmgtaken": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_DmgTaken.webp",
+        "bytes": 4258,
+        "width": 220,
+        "height": 229
+      },
+      "subtalent_electric_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Electric_1.webp",
+        "bytes": 3258,
+        "width": 197,
+        "height": 211
+      },
+      "subtalent_electric_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Electric_2.webp",
+        "bytes": 3834,
+        "width": 200,
+        "height": 211
+      },
+      "subtalent_electric_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Electric_3.webp",
+        "bytes": 5454,
+        "width": 201,
+        "height": 217
+      },
+      "subtalent_evacharge_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_EvaCharge_1.webp",
+        "bytes": 4254,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_evacharge_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_EvaCharge_3.webp",
+        "bytes": 6658,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_evaheal_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_EvaHeal_1.webp",
+        "bytes": 3162,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_evaheal_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_EvaHeal_3.webp",
+        "bytes": 5502,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_fire_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Fire_1.webp",
+        "bytes": 2438,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_fire_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Fire_2.webp",
+        "bytes": 3934,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_fire_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Fire_3.webp",
+        "bytes": 6748,
+        "width": 217,
+        "height": 220
+      },
+      "subtalent_frost_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Frost_1.webp",
+        "bytes": 1898,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_frost_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Frost_2.webp",
+        "bytes": 6018,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_frost_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Frost_3.webp",
+        "bytes": 7764,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_genki": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_Genki.webp",
+        "bytes": 4766,
+        "width": 256,
+        "height": 256
+      },
+      "subtalent_healup": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/other/SubTalent_HealUp.webp",
+        "bytes": 3256,
+        "width": 241,
+        "height": 224
+      }
+    },
+    "activity": {
+      "andoni": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Andoni.webp",
+        "bytes": 11946,
+        "width": 140,
+        "height": 256
+      },
+      "auto_gear": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/auto_gear.webp",
+        "bytes": 890,
+        "width": 64,
+        "height": 64
+      },
+      "auto_robot": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/auto_robot.webp",
+        "bytes": 2236,
+        "width": 128,
+        "height": 128
+      },
+      "axe": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/AXE.webp",
+        "bytes": 25148,
+        "width": 234,
+        "height": 256
+      },
+      "banana_tree": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/banana%20tree.webp",
+        "bytes": 50510,
+        "width": 512,
+        "height": 512
+      },
+      "bast": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Bast.webp",
+        "bytes": 17076,
+        "width": 189,
+        "height": 256
+      },
+      "boos_door": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Boos%20Door.webp",
+        "bytes": 32414,
+        "width": 512,
+        "height": 512
+      },
+      "boss5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/boss5.webp",
+        "bytes": 86770,
+        "width": 1024,
+        "height": 1024
+      },
+      "bubble": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/bubble.webp",
+        "bytes": 2072,
+        "width": 460,
+        "height": 170
+      },
+      "burst": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/burst.webp",
+        "bytes": 11586,
+        "width": 300,
+        "height": 300
+      },
+      "candy_tile": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/candy_tile.webp",
+        "bytes": 7826,
+        "width": 256,
+        "height": 256
+      },
+      "candy_tile_mint": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/candy_tile_mint.webp",
+        "bytes": 8126,
+        "width": 256,
+        "height": 256
+      },
+      "candy_tile_used": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/candy_tile_used.webp",
+        "bytes": 5212,
+        "width": 256,
+        "height": 256
+      },
+      "cangqi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cangqi.webp",
+        "bytes": 28112,
+        "width": 224,
+        "height": 256
+      },
+      "car": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/car.webp",
+        "bytes": 57678,
+        "width": 512,
+        "height": 512
+      },
+      "card": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/card.webp",
+        "bytes": 67382,
+        "width": 853,
+        "height": 266
+      },
+      "card_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/card_1.webp",
+        "bytes": 31256,
+        "width": 336,
+        "height": 436
+      },
+      "card_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/card_2.webp",
+        "bytes": 32830,
+        "width": 336,
+        "height": 436
+      },
+      "card_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/card_3.webp",
+        "bytes": 29746,
+        "width": 336,
+        "height": 436
+      },
+      "card_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/card_4.webp",
+        "bytes": 28344,
+        "width": 336,
+        "height": 436
+      },
+      "card_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/card_5.webp",
+        "bytes": 36448,
+        "width": 336,
+        "height": 436
+      },
+      "chair": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/chair.webp",
+        "bytes": 38980,
+        "width": 512,
+        "height": 512
+      },
+      "chip": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/chip.webp",
+        "bytes": 454,
+        "width": 24,
+        "height": 24
+      },
+      "chonglan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Chonglan.webp",
+        "bytes": 15092,
+        "width": 219,
+        "height": 256
+      },
+      "cliff_flower1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_flower1.webp",
+        "bytes": 41456,
+        "width": 512,
+        "height": 512
+      },
+      "cliff_flower2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_flower2.webp",
+        "bytes": 26982,
+        "width": 512,
+        "height": 512
+      },
+      "cliff_grass1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_Grass1.webp",
+        "bytes": 23414,
+        "width": 512,
+        "height": 512
+      },
+      "cliff_grass2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_Grass2.webp",
+        "bytes": 13570,
+        "width": 512,
+        "height": 512
+      },
+      "cliff_grass3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_Grass3.webp",
+        "bytes": 32986,
+        "width": 512,
+        "height": 512
+      },
+      "cliff_mushroom_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_Mushroom_1.webp",
+        "bytes": 31510,
+        "width": 512,
+        "height": 512
+      },
+      "cliff_tree": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_tree.webp",
+        "bytes": 33512,
+        "width": 512,
+        "height": 512
+      },
+      "cliff_tree2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Cliff_tree2.webp",
+        "bytes": 30956,
+        "width": 512,
+        "height": 512
+      },
+      "cmd_acid": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Acid.webp",
+        "bytes": 21114,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_aegis": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Aegis.webp",
+        "bytes": 22090,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_bulwark": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Bulwark.webp",
+        "bytes": 22090,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_carapace": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Carapace.webp",
+        "bytes": 17678,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_chain": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Chain.webp",
+        "bytes": 22672,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_cleanse": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Cleanse.webp",
+        "bytes": 20854,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_decoy": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Decoy.webp",
+        "bytes": 17440,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_deploy": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Deploy.webp",
+        "bytes": 22318,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_emp": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Emp.webp",
+        "bytes": 19230,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_freeze": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Freeze.webp",
+        "bytes": 23734,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_frenzy": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Frenzy.webp",
+        "bytes": 21966,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_funds": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Funds.webp",
+        "bytes": 21772,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_guard": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Guard.webp",
+        "bytes": 20404,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_haste": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Haste.webp",
+        "bytes": 21106,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_hasten": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Hasten.webp",
+        "bytes": 22686,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_inspire": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Inspire.webp",
+        "bytes": 23158,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_mark": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Mark.webp",
+        "bytes": 20658,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_medkit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Medkit.webp",
+        "bytes": 23234,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_pulse": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Pulse.webp",
+        "bytes": 19502,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_radar": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Radar.webp",
+        "bytes": 21324,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_rally": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Rally.webp",
+        "bytes": 23536,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_redmoon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_RedMoon.webp",
+        "bytes": 22096,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_reinforce": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Reinforce.webp",
+        "bytes": 17170,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_repair": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Repair.webp",
+        "bytes": 20404,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_salvo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Salvo.webp",
+        "bytes": 23126,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_smoke": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Smoke.webp",
+        "bytes": 19440,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_stasis": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Stasis.webp",
+        "bytes": 22980,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_strike": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Strike.webp",
+        "bytes": 23126,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_surge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Surge.webp",
+        "bytes": 21836,
+        "width": 256,
+        "height": 256
+      },
+      "cmd_warp": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cmd_Warp.webp",
+        "bytes": 20374,
+        "width": 256,
+        "height": 256
+      },
+      "coconut_car": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_car.webp",
+        "bytes": 28906,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_farm_flower": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_farm%20flower.webp",
+        "bytes": 29748,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_farm_grass": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_farm%20grass.webp",
+        "bytes": 54636,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_farm_tree_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_farm%20tree_2.webp",
+        "bytes": 52578,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_grass": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_Grass.webp",
+        "bytes": 16652,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_sand_sculpture": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_sand_sculpture.webp",
+        "bytes": 26140,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_stone": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_stone.webp",
+        "bytes": 28662,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_stone_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_stone_2.webp",
+        "bytes": 31900,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_stone_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_stone_5.webp",
+        "bytes": 21694,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_tree": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_tree.webp",
+        "bytes": 63782,
+        "width": 512,
+        "height": 512
+      },
+      "coconut_tree_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Coconut_tree_2.webp",
+        "bytes": 42670,
+        "width": 512,
+        "height": 512
+      },
+      "code_plate": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/code_plate.webp",
+        "bytes": 932,
+        "width": 320,
+        "height": 130
+      },
+      "coin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/coin.webp",
+        "bytes": 950,
+        "width": 48,
+        "height": 48
+      },
+      "coin_big": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/coin_big.webp",
+        "bytes": 1738,
+        "width": 72,
+        "height": 72
+      },
+      "combat_img_biaotidi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/combat_img_biaotidi.webp",
+        "bytes": 2218,
+        "width": 335,
+        "height": 26
+      },
+      "composition_goods_01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Composition_Goods_01.webp",
+        "bytes": 14296,
+        "width": 512,
+        "height": 512
+      },
+      "composition_goods_03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Composition_Goods_03.webp",
+        "bytes": 20930,
+        "width": 512,
+        "height": 512
+      },
+      "composition_stall_13": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Composition_Stall_13.webp",
+        "bytes": 6852,
+        "width": 512,
+        "height": 512
+      },
+      "confetti": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/confetti.webp",
+        "bytes": 114,
+        "width": 18,
+        "height": 30
+      },
+      "cook3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cook3.webp",
+        "bytes": 57114,
+        "width": 512,
+        "height": 512
+      },
+      "cookie_orange": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cookie_orange.webp",
+        "bytes": 8538,
+        "width": 240,
+        "height": 240
+      },
+      "cookie_red": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/cookie_red.webp",
+        "bytes": 8396,
+        "width": 240,
+        "height": 240
+      },
+      "core_base_metal": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/core_base_metal.webp",
+        "bytes": 64634,
+        "width": 512,
+        "height": 512
+      },
+      "core_base_stone": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/core_base_stone.webp",
+        "bytes": 63768,
+        "width": 512,
+        "height": 512
+      },
+      "core_crack": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/core_crack.webp",
+        "bytes": 10320,
+        "width": 512,
+        "height": 512
+      },
+      "core_orb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/core_orb.webp",
+        "bytes": 56744,
+        "width": 512,
+        "height": 512
+      },
+      "core_orbit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/core_orbit.webp",
+        "bytes": 20928,
+        "width": 512,
+        "height": 512
+      },
+      "core_shield": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/core_shield.webp",
+        "bytes": 59214,
+        "width": 512,
+        "height": 512
+      },
+      "crestsplash_albedoalpha": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/CrestSplash_AlbedoAlpha.webp",
+        "bytes": 177106,
+        "width": 1024,
+        "height": 1024
+      },
+      "crestsplash_normals": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/CrestSplash_Normals.webp",
+        "bytes": 225360,
+        "width": 1024,
+        "height": 1024
+      },
+      "crown": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/crown.webp",
+        "bytes": 3254,
+        "width": 160,
+        "height": 160
+      },
+      "crown_empty": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/crown_empty.webp",
+        "bytes": 2432,
+        "width": 160,
+        "height": 160
+      },
+      "deck_panel": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/deck_panel.webp",
+        "bytes": 8510,
+        "width": 512,
+        "height": 512
+      },
+      "deckbg": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/deckbg.webp",
+        "bytes": 119504,
+        "width": 1920,
+        "height": 1080
+      },
+      "edge_glow": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/edge_glow.webp",
+        "bytes": 17198,
+        "width": 480,
+        "height": 270
+      },
+      "elite_helmet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/elite_helmet.webp",
+        "bytes": 4192,
+        "width": 113,
+        "height": 128
+      },
+      "elite_shield": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/elite_shield.webp",
+        "bytes": 5198,
+        "width": 128,
+        "height": 128
+      },
+      "elite_sword": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/elite_sword.webp",
+        "bytes": 1602,
+        "width": 128,
+        "height": 24
+      },
+      "emote_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_1.webp",
+        "bytes": 29438,
+        "width": 256,
+        "height": 256
+      },
+      "emote_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_2.webp",
+        "bytes": 24842,
+        "width": 256,
+        "height": 256
+      },
+      "emote_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_3.webp",
+        "bytes": 23172,
+        "width": 256,
+        "height": 247
+      },
+      "emote_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_4.webp",
+        "bytes": 21748,
+        "width": 252,
+        "height": 256
+      },
+      "emote_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_5.webp",
+        "bytes": 20144,
+        "width": 252,
+        "height": 256
+      },
+      "emote_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_6.webp",
+        "bytes": 21302,
+        "width": 242,
+        "height": 256
+      },
+      "emote_7": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_7.webp",
+        "bytes": 16244,
+        "width": 223,
+        "height": 256
+      },
+      "emote_8": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/emote_8.webp",
+        "bytes": 16838,
+        "width": 245,
+        "height": 256
+      },
+      "entry_tab": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/entry_tab.webp",
+        "bytes": 12778,
+        "width": 322,
+        "height": 132
+      },
+      "evt_airdrop": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_airdrop.webp",
+        "bytes": 2316,
+        "width": 128,
+        "height": 128
+      },
+      "evt_blackout": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_blackout.webp",
+        "bytes": 2664,
+        "width": 128,
+        "height": 128
+      },
+      "evt_crate": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_crate.webp",
+        "bytes": 10982,
+        "width": 160,
+        "height": 160
+      },
+      "evt_medbay": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_medbay.webp",
+        "bytes": 1314,
+        "width": 128,
+        "height": 128
+      },
+      "evt_redfog": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_redfog.webp",
+        "bytes": 1392,
+        "width": 128,
+        "height": 128
+      },
+      "evt_searchlight": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_searchlight.webp",
+        "bytes": 2302,
+        "width": 128,
+        "height": 128
+      },
+      "evt_thunder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_thunder.webp",
+        "bytes": 2182,
+        "width": 128,
+        "height": 128
+      },
+      "evt_tide": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_tide.webp",
+        "bytes": 3512,
+        "width": 128,
+        "height": 128
+      },
+      "evt_wave": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/evt_wave.webp",
+        "bytes": 2866,
+        "width": 128,
+        "height": 128
+      },
+      "fang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Fang.webp",
+        "bytes": 22338,
+        "width": 181,
+        "height": 256
+      },
+      "fence_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Fence_2.webp",
+        "bytes": 25126,
+        "width": 512,
+        "height": 512
+      }
+    },
+    "ui": {
+      "abyss_bg_tower_dock": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/abyss_bg_tower_dock.webp",
+        "bytes": 132388,
+        "width": 1600,
+        "height": 670
+      },
+      "abyss_bg_tower_kv_leftshade": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/abyss_bg_tower_kv_leftshade.webp",
+        "bytes": 2310,
+        "width": 1000,
+        "height": 670
+      },
+      "abyss_bg_tower_shade": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/abyss_bg_tower_shade.webp",
+        "bytes": 33128,
+        "width": 960,
+        "height": 540
+      },
+      "abyss_bg_tower_wall": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/abyss_bg_tower_wall.webp",
+        "bytes": 196886,
+        "width": 1920,
+        "height": 1080
+      },
+      "checkin_30d_board_diban": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/checkin_30d_board_diban.webp",
+        "bytes": 33852,
+        "width": 545,
+        "height": 812
+      },
+      "checkin_30d_board_diban02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/checkin_30d_board_diban02.webp",
+        "bytes": 106188,
+        "width": 1525,
+        "height": 782
+      },
+      "checkin_7d_bg_qrqd_blur": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/checkin_7d_bg_qrqd_blur.webp",
+        "bytes": 39126,
+        "width": 1920,
+        "height": 1080
+      },
+      "gacha_bg_choukahei1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_bg_choukahei1.webp",
+        "bytes": 5524,
+        "width": 2560,
+        "height": 1200
+      },
+      "gacha_bg_choukahei2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_bg_choukahei2.webp",
+        "bytes": 5012,
+        "width": 2560,
+        "height": 1080
+      },
+      "gacha_bg_chuancangwenli": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_bg_chuancangwenli.webp",
+        "bytes": 775368,
+        "width": 2560,
+        "height": 1400
+      },
+      "gacha_bg_di": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_bg_di.webp",
+        "bytes": 535136,
+        "width": 2559,
+        "height": 1080
+      },
+      "gacha_bg_wenlil": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_bg_wenlil.webp",
+        "bytes": 2145070,
+        "width": 2560,
+        "height": 1440
+      },
+      "gacha_img_caihongguang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_caihongguang.webp",
+        "bytes": 308476,
+        "width": 1791,
+        "height": 1440
+      },
+      "gacha_img_caiseguangyun": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_caiseguangyun.webp",
+        "bytes": 196176,
+        "width": 2560,
+        "height": 1259
+      },
+      "gacha_img_changriao1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_changriao1.webp",
+        "bytes": 136444,
+        "width": 1920,
+        "height": 620
+      },
+      "gacha_img_changriao2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_changriao2.webp",
+        "bytes": 41858,
+        "width": 2560,
+        "height": 605
+      },
+      "gacha_img_daguangshu": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_daguangshu.webp",
+        "bytes": 156534,
+        "width": 1173,
+        "height": 1183
+      },
+      "gacha_img_dibuguang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_dibuguang.webp",
+        "bytes": 338850,
+        "width": 2560,
+        "height": 513
+      },
+      "gacha_img_dingbuguang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_dingbuguang.webp",
+        "bytes": 235264,
+        "width": 2560,
+        "height": 676
+      },
+      "gacha_img_duanbowen": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_duanbowen.webp",
+        "bytes": 56958,
+        "width": 903,
+        "height": 542
+      },
+      "gacha_img_guangdian": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_guangdian.webp",
+        "bytes": 22166,
+        "width": 1600,
+        "height": 555
+      },
+      "gacha_img_gudingchang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_gudingchang.webp",
+        "bytes": 5612,
+        "width": 1345,
+        "height": 346
+      },
+      "gacha_img_gudingchang_ten": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_gudingchang_ten.webp",
+        "bytes": 5504,
+        "width": 1834,
+        "height": 322
+      },
+      "gacha_img_guzhang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_guzhang.webp",
+        "bytes": 653368,
+        "width": 2560,
+        "height": 1440
+      },
+      "gacha_img_heisetiaodi1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_heisetiaodi1.webp",
+        "bytes": 49182,
+        "width": 2378,
+        "height": 153
+      },
+      "gacha_img_hongdai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_hongdai.webp",
+        "bytes": 40322,
+        "width": 2562,
+        "height": 156
+      },
+      "gacha_img_hongguang1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_hongguang1.webp",
+        "bytes": 77878,
+        "width": 2560,
+        "height": 198
+      },
+      "gacha_img_hongguang2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_hongguang2.webp",
+        "bytes": 123684,
+        "width": 2560,
+        "height": 294
+      },
+      "gacha_img_hongguang3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_hongguang3.webp",
+        "bytes": 216930,
+        "width": 2560,
+        "height": 1080
+      },
+      "gacha_img_hongsetiao1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_hongsetiao1.webp",
+        "bytes": 18936,
+        "width": 2443,
+        "height": 187
+      },
+      "gacha_img_huangguang1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_huangguang1.webp",
+        "bytes": 76598,
+        "width": 2560,
+        "height": 198
+      },
+      "gacha_img_huangguang2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_huangguang2.webp",
+        "bytes": 117126,
+        "width": 2560,
+        "height": 294
+      },
+      "gacha_img_huangguang3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_huangguang3.webp",
+        "bytes": 214210,
+        "width": 2560,
+        "height": 1080
+      },
+      "gacha_img_huangguangdian": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_huangguangdian.webp",
+        "bytes": 38502,
+        "width": 1752,
+        "height": 600
+      },
+      "gacha_img_juesedi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_juesedi.webp",
+        "bytes": 116696,
+        "width": 978,
+        "height": 1256
+      },
+      "gacha_img_juesedi_02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_juesedi_02.webp",
+        "bytes": 130396,
+        "width": 978,
+        "height": 1253
+      },
+      "gacha_img_kukuxian": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_kukuxian.webp",
+        "bytes": 33414,
+        "width": 2184,
+        "height": 278
+      },
+      "gacha_img_languang1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_languang1.webp",
+        "bytes": 74886,
+        "width": 2560,
+        "height": 198
+      },
+      "gacha_img_languang2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_languang2.webp",
+        "bytes": 123030,
+        "width": 2560,
+        "height": 294
+      },
+      "gacha_img_languang3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_languang3.webp",
+        "bytes": 159228,
+        "width": 2560,
+        "height": 1080
+      },
+      "gacha_img_languangdian": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_languangdian.webp",
+        "bytes": 22166,
+        "width": 1600,
+        "height": 555
+      },
+      "gacha_img_liangdianfang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_liangdianfang.webp",
+        "bytes": 33688,
+        "width": 2229,
+        "height": 540
+      },
+      "gacha_img_liangdianfang2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_liangdianfang2.webp",
+        "bytes": 15330,
+        "width": 1505,
+        "height": 397
+      },
+      "gacha_img_lvguang1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_lvguang1.webp",
+        "bytes": 71680,
+        "width": 2560,
+        "height": 198
+      },
+      "gacha_img_lvguang2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_lvguang2.webp",
+        "bytes": 129226,
+        "width": 2560,
+        "height": 294
+      },
+      "gacha_img_lvguang3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_lvguang3.webp",
+        "bytes": 181338,
+        "width": 2560,
+        "height": 1080
+      },
+      "gacha_img_quan1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_quan1.webp",
+        "bytes": 23626,
+        "width": 1306,
+        "height": 1080
+      },
+      "gacha_img_quan2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_quan2.webp",
+        "bytes": 30670,
+        "width": 1722,
+        "height": 1080
+      },
+      "gacha_img_quan3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_quan3.webp",
+        "bytes": 42804,
+        "width": 1920,
+        "height": 1080
+      },
+      "gacha_img_silhouette_placeholder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_silhouette_placeholder.webp",
+        "bytes": 10088,
+        "width": 480,
+        "height": 1940
+      },
+      "gacha_img_wenlimailuo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_wenlimailuo.webp",
+        "bytes": 387758,
+        "width": 2560,
+        "height": 1011
+      },
+      "gacha_img_xiaogguangdian": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_xiaogguangdian.webp",
+        "bytes": 23048,
+        "width": 1600,
+        "height": 555
+      },
+      "gacha_img_xingdian1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_xingdian1.webp",
+        "bytes": 11198,
+        "width": 1980,
+        "height": 207
+      },
+      "gacha_img_xingdian2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_xingdian2.webp",
+        "bytes": 12144,
+        "width": 2041,
+        "height": 243
+      },
+      "gacha_img_zhuangshifang1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zhuangshifang1.webp",
+        "bytes": 7500,
+        "width": 1258,
+        "height": 373
+      },
+      "gacha_img_zhuangshixian1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zhuangshixian1.webp",
+        "bytes": 16656,
+        "width": 1600,
+        "height": 273
+      },
+      "gacha_img_zhuangshixian2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zhuangshixian2.webp",
+        "bytes": 8176,
+        "width": 1390,
+        "height": 309
+      },
+      "gacha_img_ziguang1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_ziguang1.webp",
+        "bytes": 77824,
+        "width": 2560,
+        "height": 198
+      },
+      "gacha_img_ziguang2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_ziguang2.webp",
+        "bytes": 128860,
+        "width": 2560,
+        "height": 294
+      },
+      "gacha_img_ziguang3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_ziguang3.webp",
+        "bytes": 199652,
+        "width": 2560,
+        "height": 1080
+      },
+      "gacha_img_zuibaiguangdi1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zuibaiguangdi1.webp",
+        "bytes": 204276,
+        "width": 2560,
+        "height": 285
+      },
+      "gacha_img_zuibaiguangdi2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zuibaiguangdi2.webp",
+        "bytes": 213120,
+        "width": 2560,
+        "height": 285
+      },
+      "gacha_img_zuibaiguangdi3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zuibaiguangdi3.webp",
+        "bytes": 195526,
+        "width": 2560,
+        "height": 285
+      },
+      "gacha_img_zuibaiguangdi4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zuibaiguangdi4.webp",
+        "bytes": 207068,
+        "width": 2560,
+        "height": 285
+      },
+      "gacha_img_zuibaiguangdi5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_img_zuibaiguangdi5.webp",
+        "bytes": 196702,
+        "width": 2560,
+        "height": 285
+      },
+      "gacha_mask_beijingwen": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_mask_beijingwen.webp",
+        "bytes": 1787122,
+        "width": 2560,
+        "height": 1350
+      },
+      "gacha_mask_guangzhao": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_mask_guangzhao.webp",
+        "bytes": 281106,
+        "width": 2560,
+        "height": 799
+      },
+      "gacha_mask_guzhangwenli": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_mask_guzhangwenli.webp",
+        "bytes": 1815948,
+        "width": 2560,
+        "height": 1346
+      },
+      "panel_banner03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_banner03.webp",
+        "bytes": 8252,
+        "width": 512,
+        "height": 189
+      },
+      "panel_banner05": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_banner05.webp",
+        "bytes": 25978,
+        "width": 1700,
+        "height": 306
+      },
+      "panel_bggdb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_bggdb.webp",
+        "bytes": 538,
+        "width": 512,
+        "height": 149
+      },
+      "panel_card_dark": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_card_dark.webp",
+        "bytes": 2566,
+        "width": 80,
+        "height": 80
+      },
+      "panel_card_inner_stroke": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_card_inner_stroke.webp",
+        "bytes": 616,
+        "width": 56,
+        "height": 56
+      },
+      "panel_card_light": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_card_light.webp",
+        "bytes": 3128,
+        "width": 80,
+        "height": 80
+      },
+      "panel_cream": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_cream.webp",
+        "bytes": 3042,
+        "width": 256,
+        "height": 256
+      },
+      "panel_ddk": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_ddk.webp",
+        "bytes": 12560,
+        "width": 296,
+        "height": 470
+      },
+      "panel_ddka": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_ddka.webp",
+        "bytes": 4044,
+        "width": 296,
+        "height": 470
+      },
+      "panel_djlmb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_djlmb.webp",
+        "bytes": 4938,
+        "width": 180,
+        "height": 227
+      },
+      "panel_djltmb01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_djltmb01.webp",
+        "bytes": 402,
+        "width": 512,
+        "height": 150
+      },
+      "panel_djltmb02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_djltmb02.webp",
+        "bytes": 10530,
+        "width": 512,
+        "height": 150
+      },
+      "panel_djmb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_djmb.webp",
+        "bytes": 904,
+        "width": 498,
+        "height": 512
+      },
+      "panel_djxmb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_djxmb.webp",
+        "bytes": 4414,
+        "width": 180,
+        "height": 227
+      },
+      "panel_dk01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dk01.webp",
+        "bytes": 10756,
+        "width": 478,
+        "height": 512
+      },
+      "panel_dkt01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dkt01.webp",
+        "bytes": 7582,
+        "width": 255,
+        "height": 100
+      },
+      "panel_dkt02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dkt02.webp",
+        "bytes": 4962,
+        "width": 255,
+        "height": 100
+      },
+      "panel_dkt03": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dkt03.webp",
+        "bytes": 8710,
+        "width": 255,
+        "height": 100
+      },
+      "panel_dkt04": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dkt04.webp",
+        "bytes": 1864,
+        "width": 255,
+        "height": 100
+      },
+      "panel_dtcb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dtcb.webp",
+        "bytes": 1794,
+        "width": 501,
+        "height": 261
+      },
+      "panel_dtcb_ce1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dtcb_ce1.webp",
+        "bytes": 1794,
+        "width": 501,
+        "height": 261
+      },
+      "panel_dxtc": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dxtc.webp",
+        "bytes": 7476,
+        "width": 502,
+        "height": 262
+      },
+      "panel_dxtck": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_dxtck.webp",
+        "bytes": 1816,
+        "width": 501,
+        "height": 261
+      },
+      "panel_fangsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/Panel_FangSub1_1.webp",
+        "bytes": 190334,
+        "width": 2560,
+        "height": 1080
+      },
+      "panel_fkdp": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_fkdp.webp",
+        "bytes": 10982,
+        "width": 395,
+        "height": 512
+      },
+      "panel_fkdpc": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_fkdpc.webp",
+        "bytes": 13758,
+        "width": 395,
+        "height": 512
+      },
+      "panel_fkdpl": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_fkdpl.webp",
+        "bytes": 13888,
+        "width": 395,
+        "height": 512
+      },
+      "panel_fkdpq": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_fkdpq.webp",
+        "bytes": 13472,
+        "width": 395,
+        "height": 512
+      },
+      "panel_fkdpz": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_fkdpz.webp",
+        "bytes": 10008,
+        "width": 395,
+        "height": 512
+      },
+      "panel_ggdb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_ggdb.webp",
+        "bytes": 18446,
+        "width": 1260,
+        "height": 864
+      },
+      "panel_gktkd01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_gktkd01.webp",
+        "bytes": 3180,
+        "width": 512,
+        "height": 288
+      },
+      "panel_gktkd02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_gktkd02.webp",
+        "bytes": 13122,
+        "width": 272,
+        "height": 512
+      },
+      "panel_rwdb": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_rwdb.webp",
+        "bytes": 64844,
+        "width": 1802,
+        "height": 949
+      },
+      "panel_sacadorsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/Panel_SacadorSub1_1.webp",
+        "bytes": 170832,
+        "width": 2048,
+        "height": 864
+      },
+      "panel_sxtc": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_sxtc.webp",
+        "bytes": 16460,
+        "width": 1522,
+        "height": 798
+      },
+      "panel_zm": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_zm.webp",
+        "bytes": 46790,
+        "width": 700,
+        "height": 1024
+      },
+      "panel_zxxd": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/panel_zxxd.webp",
+        "bytes": 2992,
+        "width": 989,
+        "height": 1439
+      },
+      "role_img_gezi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/role_img_gezi.webp",
+        "bytes": 117114,
+        "width": 926,
+        "height": 801
+      },
+      "role_img_juesezhantai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/role_img_juesezhantai.webp",
+        "bytes": 162740,
+        "width": 597,
+        "height": 944
+      },
+      "td_keyart": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_keyart.webp",
+        "bytes": 53656,
+        "width": 1280,
+        "height": 720
+      },
+      "td_keyart_l4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_keyart_l4.webp",
+        "bytes": 232884,
+        "width": 1920,
+        "height": 1080
+      },
+      "td_kr_bg_l1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_kr_bg_l1.webp",
+        "bytes": 275432,
+        "width": 2048,
+        "height": 1152
+      },
+      "td_kr_bg_l2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_kr_bg_l2.webp",
+        "bytes": 359172,
+        "width": 2048,
+        "height": 1152
+      },
+      "td_kr_bg_l3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_kr_bg_l3.webp",
+        "bytes": 293312,
+        "width": 2048,
+        "height": 1152
+      },
+      "td_kr_bg_l4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_kr_bg_l4.webp",
+        "bytes": 481514,
+        "width": 2048,
+        "height": 1152
+      },
+      "td_kr_bg_l5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_kr_bg_l5.webp",
+        "bytes": 273806,
+        "width": 2048,
+        "height": 1152
+      },
+      "td_kr_bg_l6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_kr_bg_l6.webp",
+        "bytes": 450516,
+        "width": 2048,
+        "height": 1138
+      },
+      "td_kr_bg_l7": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_kr_bg_l7.webp",
+        "bytes": 229040,
+        "width": 2048,
+        "height": 1138
+      },
+      "xihen_bg_guangdian": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/xihen_bg_guangdian.webp",
+        "bytes": 35732,
+        "width": 3485,
+        "height": 758
+      },
+      "xihen_bg_xitong": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/xihen_bg_xitong.webp",
+        "bytes": 309366,
+        "width": 2048,
+        "height": 864
+      },
+      "xihen_img_guangyun": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/xihen_img_guangyun.webp",
+        "bytes": 14390,
+        "width": 1545,
+        "height": 693
+      },
+      "xihen_mask_zuoce": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/xihen_mask_zuoce.webp",
+        "bytes": 92978,
+        "width": 392,
+        "height": 1080
       }
     }
   }

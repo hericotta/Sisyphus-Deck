@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { foldText } from '#lib/search-text';
 
 const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
@@ -235,65 +236,48 @@ export type SearchOptions = {
 
 type SearchableDoc = {
   doc: any;
-  title: string;
-  titleVi: string;
-  titleEn: string;
-  subtitle: string;
+  /** Folded names in each language. */
+  names: string[];
+  /** Folded names and full texts. */
   text: string;
 };
+
+/** Between equal matches: a character comes before the skills and story lines that mention them. */
+const SEARCH_TYPE_WEIGHT: Record<string, number> = { character: 9, tidemark: 8, enemy: 7, equipment: 6, stage: 5, item: 4, 'source-item': 3, recipe: 3, skill: 2 };
 
 let searchableIndex: SearchableDoc[] | null = null;
 
 function getSearchableIndex(): SearchableDoc[] {
-  if (!searchableIndex) {
-    searchableIndex = getSearchIndex().map((doc) => ({
-      doc,
-      title: String(doc.title || '').toLowerCase(),
-      titleVi: String(doc.titleVi || '').toLowerCase(),
-      titleEn: String(doc.titleEn || '').toLowerCase(),
-      subtitle: String(doc.subtitle || '').toLowerCase(),
-      text: String(doc.text || '').toLowerCase()
-    }));
-  }
+  searchableIndex ??= getSearchIndex().map((doc) => ({
+    doc,
+    names: Object.values(doc.name as Record<string, string | null>).filter(Boolean).map((name) => foldText(name as string)),
+    text: foldText(doc.text)
+  }));
   return searchableIndex;
 }
 
+/** Search documents with every word of the query, best match first. Accents are optional: "nhan vat" finds "Nhân vật". */
 export function search(query: string, options: SearchOptions = {}): any[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
-  const tokens = q.split(/\s+/).filter(Boolean);
+  const phrase = foldText(query).trim();
+  if (!phrase) return [];
+  const tokens = phrase.split(/\s+/);
   const type = options.type?.trim();
   const limit = Math.min(Math.max(Number(options.limit) || 80, 1), 300);
 
   const results: Array<{ doc: any; score: number }> = [];
-  for (const entry of getSearchableIndex()) {
-    const { doc, title, titleVi, titleEn, subtitle, text } = entry;
+  for (const { doc, names, text } of getSearchableIndex()) {
     if (type && doc.type !== type) continue;
-    let score = 0;
-    let matchedAll = true;
-    for (const token of tokens) {
-      const inTitle = title.includes(token);
-      const inVi = titleVi.includes(token);
-      const inEn = titleEn.includes(token);
-      const inSubtitle = subtitle.includes(token);
-      const inText = text.includes(token);
-      if (!inTitle && !inVi && !inEn && !inSubtitle && !inText) {
-        matchedAll = false;
-        break;
-      }
-      if (inTitle) score += 14;
-      if (inVi) score += 12;
-      if (inEn) score += 12;
-      if (inSubtitle) score += 5;
-      if (inText) score += 1;
-      if (title === token || titleVi === token || titleEn === token) score += 30;
-    }
-    if (!matchedAll) continue;
+    if (!tokens.every((token) => text.includes(token))) continue;
+    let score = SEARCH_TYPE_WEIGHT[doc.type] ?? 0;
+    if (names.some((name) => name === phrase)) score += 100;
+    else if (names.some((name) => name.startsWith(phrase))) score += 60;
+    else if (names.some((name) => name.includes(phrase))) score += 40;
+    score += 12 * tokens.filter((token) => names.some((name) => name.includes(token))).length;
     results.push({ doc, score });
   }
 
   return results
-    .sort((a, b) => b.score - a.score || String(a.doc.title).localeCompare(String(b.doc.title), 'zh-Hans'))
+    .sort((a, b) => b.score - a.score || String(a.doc.key).localeCompare(String(b.doc.key), 'en', { numeric: true }))
     .slice(0, limit)
     .map((entry) => entry.doc);
 }

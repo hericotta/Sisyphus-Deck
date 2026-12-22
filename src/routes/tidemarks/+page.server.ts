@@ -1,13 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { getTidemarks, getUpcoming } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { searchText } from '#lib/search-text';
+import { matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(card: any): string {
   return searchText([
     card.id,
-    card.dataName,
     card.name?.zh,
     card.name?.vi,
     card.name?.en,
@@ -38,7 +37,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const heroes = [...heroMap.values()].sort((a, b) => a.id - b.id);
 
   let filtered = all.filter((card) => {
-    if (q && !haystack(card).includes(q.toLowerCase())) return false;
+    if (q && !matchesQuery(haystack(card), q)) return false;
     if (rare && String(card.rareLevel) !== rare) return false;
     if (hero && String(card.hero?.id ?? '') !== hero) return false;
     return true;
@@ -60,7 +59,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
           id: entry.id,
           path: entry.path,
           name: entry.name,
-          src: entry.assets?.cardSrc ?? entry.assets?.staticSrc ?? entry.assets?.subStaticSrc ?? null
+          iconSrc: entry.assets?.subAvatarSrc ?? null
         }))
       : [];
   return {
@@ -70,11 +69,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       id: card.id,
       path: card.path,
       name: card.name,
-      dataName: card.dataName,
       rareLevel: card.rareLevel,
-      hero: card.hero,
-      counts: card.counts,
-      assets: { subCardSrc: card.assets?.subCardSrc ?? null, subStaticSrc: card.assets?.subStaticSrc ?? null, subAnimatedSrc: card.assets?.subAnimatedSrc ?? null }
+      imageSrc: card.assets?.subCardSrc ?? card.assets?.subStaticSrc ?? card.assets?.subAnimatedSrc ?? null
     })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, rare, hero, sort },

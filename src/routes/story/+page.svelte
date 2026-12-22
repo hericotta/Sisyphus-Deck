@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Portrait from '#lib/components/Portrait.svelte';
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import { display, storyKindLabel } from '#lib/format';
@@ -71,28 +72,16 @@
 {#if data.items.length}
   <div class="grid gap-2 md:grid-cols-2">
     {#each data.items as entry (entry.path)}
-      {@const title = display(entry.titleValue, locale)}
-      {@const body = display(entry.textValue, locale)}
       <a href={entry.path} class="transmission group block">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="chip chip-ember">{storyKindLabel(locale, entry.kind)}</span>
-          {#if entry.heroes.length}
-            <span class="text-2xs text-foam-500">· {entry.heroes.map((hero: any) => display(hero.name, locale).text).filter(Boolean).join(', ')}</span>
-          {/if}
+        <div class="flex min-h-7 items-center gap-2">
+          <span class="chip chip-ember shrink-0">{storyKindLabel(locale, entry.kind)}</span>
+          {#each entry.heroes as hero (hero.id)}<Portrait src={hero.iconSrc} size={28} round />{/each}
+          <span class="truncate text-2xs text-foam-500">{entry.heroes.map((hero: any) => display(hero.name, locale).text).filter(Boolean).join(', ')}</span>
         </div>
         <p class="mt-1.5 line-clamp-2 text-sm font-medium text-foam-100 transition-colors group-hover:text-brass-300">
-          {title.text || storyKindLabel(locale, entry.kind)}
+          {display(entry.title, locale).text || storyKindLabel(locale, entry.kind)}
         </p>
-        {#if body.text}
-          <p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{body.text}</p>
-        {:else if entry.lines.length}
-          <p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">
-            {entry.lines.map((line: any) => display(line.textValue, locale).text).filter(Boolean).join(' / ')}
-          </p>
-        {:else}
-          <p class="mt-1 text-xs text-foam-500">{t(locale, 'story.noLines')}</p>
-        {/if}
-
+        {#if entry.preview}<p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{entry.preview}</p>{/if}
       </a>
     {/each}
   </div>

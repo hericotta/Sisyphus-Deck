@@ -1,17 +1,15 @@
 import type { PageServerLoad } from './$types';
 import { getDrops } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { searchText } from '#lib/search-text';
+import { matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(drop: any): string {
   return searchText([
     drop.id,
-    drop.comment,
     drop.label?.vi,
     drop.label?.en,
-    drop.provenance?.sourceTable,
-    ...drop.pools.flatMap((pool: any) => [pool.id, pool.comment, pool.label?.vi, pool.label?.en, pool.dropRate]),
+    ...drop.pools.flatMap((pool: any) => [pool.id, pool.label?.vi, pool.label?.en]),
     ...drop.stages.flatMap((stage: any) => [stage.id, stage.stageIndex, stage.name?.zh, stage.name?.vi, stage.name?.en])
   ]);
 }
@@ -23,7 +21,7 @@ export const load: PageServerLoad = localizedLoad(({ url }) => {
   const all = getDrops();
 
   let filtered = all.filter((drop) => {
-    if (q && !haystack(drop).includes(q.toLowerCase())) return false;
+    if (q && !matchesQuery(haystack(drop), q)) return false;
     if (state === 'found' && !drop.pools.some((pool: any) => pool.found)) return false;
     if (state === 'missing' && !drop.pools.some((pool: any) => !pool.found)) return false;
     if (state === 'stages' && !drop.stages.length) return false;

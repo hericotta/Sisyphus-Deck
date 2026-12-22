@@ -3,6 +3,7 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
   import Icon from './Icon.svelte';
+  import Portrait from './Portrait.svelte';
 
   let { tower, locale }: { tower: any; locale: Locale } = $props();
 
@@ -25,7 +26,7 @@
 {#if tab === 'stages'}
 <ol class="mt-3 grid gap-3 lg:grid-cols-2">
   {#each tower.stages as stage (stage.id)}
-    <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+    <li class="tile">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         {#if stage.path}
           <a href={stage.path} class="font-medium text-foam-100 hover:text-brass-300">{display(stage.name, locale).text ?? `#${stage.index}`}</a>
@@ -47,7 +48,7 @@
         <p class="mt-2 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'abyss.enemies')}</p>
         <ul class="mt-1 flex flex-wrap gap-1.5">
           {#each stage.enemies as enemy (enemy.id)}
-            <li><a href={enemy.path} class="reward-chip hover:border-brass-500/50 hover:text-brass-300">{display(enemy.name, locale).text ?? `#${enemy.id}`}</a></li>
+            <li><a href={enemy.path} class="portrait-chip"><Portrait src={enemy.iconSrc} size={28} icon="skull" />{display(enemy.name, locale).text ?? `#${enemy.id}`}</a></li>
           {/each}
         </ul>
       {/if}
@@ -58,7 +59,7 @@
   <p class="mt-3 text-xs text-foam-500">{t(locale, 'abyss.supportsNote')}</p>
   <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
     {#each tower.buffs as buff (buff.id)}
-      <li class="rounded-lg border border-hull-600/60 bg-hull-900/40 p-3">
+      <li class="tile">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="font-medium text-foam-100">{display(buff.name, locale).text}</span>
           {#if buff.effect}<span class={`chip text-2xs ${EFFECT_TONE[buff.effectKey] ?? ''}`}>{display(buff.effect, locale).text}</span>{/if}

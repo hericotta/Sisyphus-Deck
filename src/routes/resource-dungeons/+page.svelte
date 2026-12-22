@@ -5,6 +5,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -29,7 +30,8 @@
 <div class="space-y-5">
   {#each dungeons as dungeon (dungeon.id)}
     <section id={`res-${dungeon.id}`} class="panel anchor-target p-4 sm:p-5" aria-labelledby={`res-${dungeon.id}-title`}>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <Portrait src={dungeon.bossSrc} size={56} icon="skull" />
         <h2 id={`res-${dungeon.id}-title`} class="font-display text-lg text-foam-100">{nameOf(dungeon)}</h2>
         {#if !text(dungeon.name)}<span class="chip chip-missing text-2xs">{t(locale, 'res.workingName')}</span>{/if}
         <span class="chip ml-auto text-2xs {dungeon.locked ? '' : 'chip-jade'}">

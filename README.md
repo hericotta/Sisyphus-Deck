@@ -131,8 +131,8 @@ Normalized files:
 | `drops.json` | 168 drop packs |
 | `recipes.json` | 42 recipes + 30 ItemCompose records |
 | `stages.json` | 108 stages |
-| `story.json` | 1,214 story/lore records |
-| `search-index.json` | 2,580 search documents |
+| `story.json` | 1,215 story/lore records |
+| `search-index.json` | 2,525 search documents |
 | `localization.json` | resolved VI map, translation-source map, stats |
 
 Latest verified counts:
@@ -141,8 +141,8 @@ Latest verified counts:
 - 22 characters, 20 Tidemarks, 278 skills, 54 equipment
 - 382 item catalog records, 296 source item records
 - 59 enemies, 8 buffs, 168 drops
-- 72 recipes, 108 stages, 1,214 story records
-- 2,580 search documents
+- 72 recipes, 108 stages, 1,215 story records
+- 2,525 search documents
 
 ## Localization policy
 
