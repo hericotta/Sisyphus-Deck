@@ -202,6 +202,15 @@ try {
   }
   checks.push('/story/hobby-300101 is a whole conversation');
 
+  // The set page links every piece, and the title says which piece is open.
+  const setHtml = await (await expectStatus(origin, '/equipment/601016', 200)).text();
+  const pieceLinks = new Set([...setHtml.matchAll(/href="(\/equipment\/\d+)"[^>]*data-equip-part/g)].map((match) => match[1]));
+  if (pieceLinks.size < 2 || !pieceLinks.has('/equipment/601012')) throw new Error(`/equipment/601016 links ${pieceLinks.size} pieces of its set`);
+  const titleOf = (html) => html.match(/<title>([^<]*)<\/title>/)?.[1];
+  const otherHtml = await (await expectStatus(origin, '/equipment/601012', 200)).text();
+  if (titleOf(setHtml) === titleOf(otherHtml)) throw new Error(`Two pieces share the title "${titleOf(setHtml)}"`);
+  checks.push('/equipment/601016 links every piece of its set');
+
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');
 
