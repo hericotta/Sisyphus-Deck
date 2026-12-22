@@ -125,7 +125,10 @@ try {
     '/recipes',
     '/recipes/recipe-70001',
     '/story',
+    '/story?kind=letter',
+    '/story?q=Zero',
     '/story/avg-1',
+    '/story/chapter-1',
     '/stages/1001',
     '/search?q=Zero'
   ];
@@ -170,6 +173,20 @@ try {
   for (const html of [characterHtml, tideHtml, stillOnlyHtml]) {
     assert.doesNotMatch(html, /src="\/assets\//, 'page references a repository-local image');
   }
+
+  // Story reader: speakers with portraits, a scene, music, and the way to the next script.
+  const scriptHtml = await (await expectStatus(origin, '/story/avg-20043', 200)).text();
+  for (const [part, pattern] of [
+    ['a scene', /<img[^>]+src="[^"]+\/(?:scenes|cg)\//],
+    ['a character of the cast', /href="\/characters\/5001"/],
+    ['its stage', /href="\/stages\/2004"/],
+    ['the next script', /href="\/story\/avg-[^"]+"[^>]*rel="next"|rel="next"[^>]*href="\/story\/avg-/]
+  ]) {
+    assert.match(scriptHtml, pattern, `story script shows no link or picture for ${part}`);
+  }
+  checks.push('/story/avg-20043 shows its scene, cast, stage and next script');
+  assert.match(await (await expectStatus(origin, '/stages/2004', 200)).text(), /href="\/story\/avg-20043"/, 'stage page does not link to its script');
+  checks.push('/stages/2004 links to its script');
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');

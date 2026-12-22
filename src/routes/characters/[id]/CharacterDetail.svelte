@@ -7,6 +7,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import ProfileList from '#lib/components/ProfileList.svelte';
+  import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import LevelStats from '#lib/components/LevelStats.svelte';
   import { attributeColumns, attributeStats } from '#lib/components/StatTables.svelte';
@@ -52,7 +53,8 @@
       storyState = 'error';
     }
   }
-  let hasStory = $derived(chapters.length > 0 || Boolean(story.text));
+  let scripts = $derived(data.scripts);
+  let hasStory = $derived(chapters.length > 0 || Boolean(story.text) || scripts.own.length > 0 || scripts.main.length > 0);
   // Voice IDs end in the VoiceRule type (e.g. 300121 -> 21, Ultimate); the
   // trigger text comes from VoiceRule, rewritten as voice.trigger.<type>.
   function voiceTrigger(id: number): string | null {
@@ -387,8 +389,24 @@
           </details>
         {/each}
       </div>
-    {:else}
+    {:else if story.text}
       <div class="story-body panel-flat px-4 py-4 sm:px-6">{story.text}</div>
+    {/if}
+    {#if scripts.own.length}
+      <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-100">{t(locale, 'story.characterStories')}</h3>
+      <ScriptLinks scripts={scripts.own} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+    {/if}
+    {#if scripts.main.length}
+      <details class="story-chapter panel-flat mt-4">
+        <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
+          <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
+          <span class="font-medium text-foam-100">{t(locale, 'story.inMain')}</span>
+          <span class="ml-auto text-2xs tabular-nums text-foam-500">{scripts.main.length}</span>
+        </summary>
+        <div class="border-t border-hull-600/50 p-3">
+          <ScriptLinks scripts={scripts.main} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+        </div>
+      </details>
     {/if}
   </section>
   {/if}

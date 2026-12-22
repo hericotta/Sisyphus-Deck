@@ -69,6 +69,10 @@ class BgmState {
   /** The user wants music on. */
   enabled = $state(false);
   trackId = $state(BGM_TRACKS[0].id);
+  /** Track the open page brings along (the music of a story script), or null. */
+  pageTrackId = $state<string | null>(null);
+  /** The user wants to hear the page's track; not stored. */
+  pageMusic = $state(false);
   /** Audio is actually playing. */
   playing = $state(false);
   /** Enabled, but the browser blocked autoplay until the next user gesture. */
@@ -76,8 +80,30 @@ class BgmState {
   /** A voice clip is playing: the music is lowered (BgmPlayer). */
   ducked = $state(false);
 
+  private get onPageTrack(): boolean {
+    return this.pageMusic && this.pageTrackId !== null;
+  }
+
+  /** Something should be playing. */
+  get wanted(): boolean {
+    return this.enabled || this.onPageTrack;
+  }
+
   get track(): BgmTrack {
-    return BGM_TRACKS.find((track) => track.id === this.trackId) ?? BGM_TRACKS[0];
+    const id = this.onPageTrack ? this.pageTrackId : this.trackId;
+    return BGM_TRACKS.find((track) => track.id === id) ?? BGM_TRACKS[0];
+  }
+
+  /** The user's own choice (settings) also ends the page's music. */
+  choose(id: string): void {
+    this.trackId = id;
+    this.enabled = true;
+    this.pageMusic = false;
+  }
+
+  turnOff(): void {
+    this.enabled = false;
+    this.pageMusic = false;
   }
 }
 

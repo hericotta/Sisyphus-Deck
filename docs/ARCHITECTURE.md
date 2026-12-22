@@ -25,12 +25,12 @@ imports `#lib/...` (not `$lib`).
 
 ```text
 src/
-  app.html, app.css, hooks.server.ts, app.d.ts
+  app.html, app.css, hooks.server.ts, hooks.client.ts, app.d.ts
   lib/
     components/ (~54 Svelte components: Shell, Sidebar, Topbar, SearchPalette, SplashArt,
                  ItemIcon, BgmPlayer, SettingsMenu, Detail*, Entity*, Filter*, Pagination…)
     messages/{vi,en,zh}.ts        UI catalogues (~1,050 keys each, identical key sets)
-    server/{data,locale-projection,abyss,messages}.ts
+    server/{data,locale-projection,abyss,story,messages}.ts
     *.ts                         format, i18n, languages, language-availability, assets,
                                  search-text, pagination, domain, entity/enum/equipment-display,
                                  attribute-registry, ascension, gacha-calc, planner, abyss,
@@ -101,6 +101,10 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   word of the query, and ranks matches in the name first, then by entity type.
 - `forLocale()` also drops the fields in `SERVER_ONLY_FIELDS` (`raw`, `provenance`,
   developer comments), so they never reach the browser (`tests/payload.test.mjs`).
+- `src/lib/server/story.ts`: reading order of the story scripts (by chapter, by character,
+  unused ones) and the lines of a script grouped by speaker.
+- `src/hooks.client.ts`: when a page's JavaScript fails to load (weak connection, new
+  deployment), the page is fetched from the server again, at most once in ten seconds.
 - No database, no ORM, no server session store, no client data fetching.
 
 ## 4. Routes (all under `src/routes`)
@@ -114,7 +118,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Items | `/items` (tabs `itemdb` 382 / `source` 296), `/items/[slug]`, `/source-items/[slug]` |
 | Enemies / combat | `/enemies`, `/enemies/[id]` |
 | Drops / recipes | `/drops`, `/drops/[id]`, `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
-| Stages / story | `/stages`, `/stages/[id]`, `/story`, `/story/[slug]` |
+| Stages / story | `/stages`, `/stages/[id]`, `/story` (table of contents; a filtered list with `q`, `kind` or `page`), `/story/[slug]` (reader for scripts, chapter page, or a single entry) |
 | Search | `/search` |
 | Planning | `/compare` (≤4 ids + level), `/planner` (localStorage plan) |
 | Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |

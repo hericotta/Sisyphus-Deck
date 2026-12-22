@@ -111,13 +111,19 @@ npm scripts: `archive:crawl`, `archive:import`.
 - `crawl-612346.mjs --scripts` fetches `/zeroera/story/<AvgConfig.FileName>.json` for the
   union of the 83 local AvgConfig names and the 86 reader chapters (119 of 120 fetched;
   one reader-only Chinese-named test script is 404). Each JSON has
-  `{file, slug, code, title, bg, bgFile, bgm, lines:[{type, speaker, text}]}`.
+  `{file, slug, code, title, bg, bgFile, bgm, lines:[{type, speaker, text, bg, sprites}]}`;
+  `sprites` are the figures on screen, `dim` marks those who are not talking.
 - `scripts/archive/build-story-overlay.mjs` keeps only exact `FileName` matches against
   `AvgConfig.json` and writes `data/archive-overlay/story-lines.json`
-  (committed; **83 chapters, 4,785 lines**, plus `bg`/`bgFile`/`bgm` references).
-- `scripts/build-data.mjs` merges those lines into the matching AVG story records as
-  `{ label: speaker, text, textValue: { key: null, zh, vi: null, en: null } }`.
-  No translation is invented: VI/EN render the Chinese fallback, as the policy requires.
+  (committed; **83 chapters, 4,785 lines**, plus `bg`/`bgFile`/`bgm` references). A line
+  carries `bg` only where the background changes (140) and `art`, the sprite of the one
+  figure who is lit (3,012).
+- `scripts/lib/story-scripts.mjs` turns them into the lines, cast, scenes, music and place
+  (stage or affinity level) of the matching AVG records; see `story.json` in
+  `DATA_DICTIONARY.md`. A name keeps the portrait of the sprite lit most often for it, a
+  hidden name ("？？？") links to nobody, and pictures come from the bucket or stay empty.
+  Translations come from `data/localization/story-literal-translations.json`; a line without
+  one shows its Chinese text.
 - The merge is optional and reversible: delete the overlay file (or don't commit it) and
   the build output is unchanged.
 - `node scripts/archive/build-story-overlay.mjs --check` fails on drift.

@@ -4,9 +4,11 @@
   import Icon from '#lib/components/Icon.svelte';
 
   let locale = $derived((page.data.locale ?? 'en') as Locale);
+  let missing = $derived(page.status === 404);
+  let title = $derived(t(locale, missing ? 'error.notFound' : 'error.failed'));
 </script>
 
-<svelte:head><title>{page.status === 404 ? t(locale, 'error.notFound') : `Error ${page.status}`} · {t(locale, 'site.title')}</title></svelte:head>
+<svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <div class="mx-auto flex max-w-2xl flex-col items-center px-4 py-16 text-center">
   <div class="relative w-full overflow-hidden rounded-md border border-hull-600/60 bg-hull-850/60 px-5 py-10">
@@ -16,14 +18,15 @@
         <Icon name="alert" size={24} />
       </span>
       <p class="kicker mt-4">{page.status}</p>
-      <h1 class="mt-1 font-display text-2xl text-foam-100">
-        {page.status === 404 ? t(locale, 'error.notFound') : page.error?.message ?? `Error ${page.status}`}
-      </h1>
+      <h1 class="mt-1 font-display text-2xl text-foam-100">{title}</h1>
       <p class="mt-2 max-w-lg text-sm leading-5 text-foam-400">
-        {page.status === 404 ? t(locale, 'error.notFoundDesc') : t(locale, 'common.noData')}
+        {t(locale, missing ? 'error.notFoundDesc' : 'error.failedDesc')}
       </p>
       <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
-        <a href="/" class="btn btn-primary"><Icon name="home" size={15} /> {t(locale, 'error.back')}</a>
+        {#if !missing}
+          <a href={page.url.pathname + page.url.search} data-sveltekit-reload class="btn btn-primary">{t(locale, 'common.retry')}</a>
+        {/if}
+        <a href="/" class="btn {missing ? 'btn-primary' : 'btn-ghost'}"><Icon name="home" size={15} /> {t(locale, 'error.back')}</a>
         <a href="/search" class="btn btn-ghost"><Icon name="search" size={15} /> {t(locale, 'nav.search')}</a>
       </div>
     </div>
