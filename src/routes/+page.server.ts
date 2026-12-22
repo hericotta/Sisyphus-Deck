@@ -1,11 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { getCharacters, getEquipment, getTidemarks } from '#lib/server/data';
+import { formatBirthday } from '#lib/format';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 const STRIP = 6;
 const byRarity = (a: any, b: any) => (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || a.id - b.id;
 
-export const load: PageServerLoad = localizedLoad(() => {
+export const load: PageServerLoad = localizedLoad(({ locals }) => {
   // Only what the featured strips render (a full character record is ~200 KB),
   // and only entries that have card art: placeholders make a weak showcase.
   const characters = getCharacters()
@@ -30,5 +31,17 @@ export const load: PageServerLoad = localizedLoad(() => {
     tidemarks: getTidemarks().length,
     equipmentSets: new Set(getEquipment().map((item: any) => item.suit?.id ?? 0)).size
   };
-  return { characters, tidemarks, counts };
+  const birthdays = getCharacters()
+    .filter((character) => character.birthday)
+    .map((character) => ({
+      id: character.id,
+      path: character.path,
+      name: character.name,
+      rareLevel: character.rareLevel,
+      src: character.assets?.avatarSrc ?? null,
+      birthday: character.birthday,
+      date: formatBirthday(character.birthday, locals.locale)
+    }));
+  // The page switches to the visitor's own calendar day once it runs in the browser.
+  return { characters, tidemarks, counts, birthdays, today: new Date().toISOString().slice(0, 10) };
 });

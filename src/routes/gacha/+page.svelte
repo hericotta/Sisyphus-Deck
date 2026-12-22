@@ -133,7 +133,7 @@
       <div class="grid gap-4 lg:grid-cols-2">
         {#each data.odds as curve (curve.id)}
           <div class="panel p-4">
-            <p class="font-display text-base text-foam-100">{curve.id === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</p>
+            <h3 id="odds-{curve.id}" class="font-display text-base text-foam-100">{curve.id === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</h3>
             <p class="mt-0.5 text-2xs text-foam-500">{curve.banners.map((banner: any) => display(banner.name, locale).text).filter(Boolean).join(' · ')}</p>
             <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-3">
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.base')}</dt><dd class="text-foam-100 tabular-nums">{pct(curve.base)}</dd></div>
@@ -148,7 +148,7 @@
               {#each MARKS as mark (mark)}<li class="chip">{pct(mark, 0)} · {tf(locale, 'gacha.odds.byPull', { n: reachBy(curve, mark) })}</li>{/each}
             </ul>
             <!-- svelte-ignore a11y_no_noninteractive_tabindex (keyboard users scroll it) -->
-            <div class="mt-3 max-h-72 overflow-y-auto rounded border border-hull-600/50" role="region" aria-label={t(locale, 'gacha.odds.reach')} tabindex="0">
+            <div class="mt-3 max-h-72 overflow-y-auto rounded border border-hull-600/50" role="region" aria-labelledby="odds-{curve.id}" tabindex="0">
               <table class="w-full text-xs tabular-nums">
                 <thead class="sticky top-0 bg-hull-850 text-2xs uppercase tracking-wide text-foam-500">
                   <tr><th class="p-2 text-left">{t(locale, 'gacha.odds.pull')}</th><th class="p-2 text-right">{t(locale, 'gacha.odds.chance')}</th><th class="p-2 text-right">{t(locale, 'gacha.odds.cumulative')}</th></tr>
