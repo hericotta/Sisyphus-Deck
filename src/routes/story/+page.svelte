@@ -4,14 +4,17 @@
   import { display, formatNumber, storyKindLabel } from '#lib/format';
   import { buildQuery } from '#lib/pagination';
   import { r2Src } from '#lib/assets';
+  import { reading } from '#lib/reading.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import ReadingBar from '#lib/components/ReadingBar.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
 
@@ -31,6 +34,7 @@
     'npc-voice': 'mic'
   };
 
+  let scripts = $derived(contents ? [...[...contents.chapters, ...contents.characters, ...contents.arcs].flatMap((group: any) => group.scripts), ...contents.unused] : []);
   const count = (scripts: { scripts: unknown[] }[]) => scripts.reduce((sum, group) => sum + group.scripts.length, 0);
   let sections = $derived(
     contents
@@ -102,6 +106,7 @@
 
 {#if contents}
   <SectionNav items={sections} label={t(locale, 'detail.sections')} />
+  <ReadingBar {scripts} {locale} />
 
   <section id="main" class="anchor-target mt-4 space-y-4">
     <h2 class="section-title">{t(locale, 'story.main')}</h2>
@@ -131,8 +136,9 @@
             <h3 class="truncate text-sm font-medium text-foam-100"><a href={group.hero.path} class="link-muted">{display(group.hero.name, locale).text}</a></h3>
             <div class="mt-1.5 flex flex-wrap gap-1.5">
               {#each group.scripts as script (script.path)}
-                <a href={script.path} class="chip min-h-8 px-3 transition-colors hover:border-crimson-500 hover:text-crimson-300">
+                <a href={script.path} class="chip relative min-h-8 px-3 transition-colors hover:border-crimson-500 hover:text-crimson-300">
                   {tf(locale, 'story.level', { level: script.level })}<span class="sr-only"> · {display(script.title, locale).text}</span>
+                  {#if reading.read.has(script.path)}<span class="absolute -right-1 -top-1 rounded-full bg-hull-900 p-px text-jade-400"><Icon name="check" size={11} /><span class="sr-only">{t(locale, 'story.read')}</span></span>{/if}
                 </a>
               {/each}
             </div>

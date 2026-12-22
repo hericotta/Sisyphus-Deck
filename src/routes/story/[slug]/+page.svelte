@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { page } from '$app/state';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, storyKindLabel } from '#lib/format';
   import { BGM_TRACKS, bgm } from '#lib/bgm.svelte';
   import { r2Src } from '#lib/assets';
+  import { reading } from '#lib/reading.svelte';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -44,6 +46,17 @@
   $effect(() => {
     bgm.pageTrackId = track?.id ?? null;
     return () => (bgm.pageTrackId = null);
+  });
+
+  // A script counts as read once its last line has been on screen.
+  let ending = $state<HTMLElement | null>(null);
+  $effect(() => {
+    const path = page.url.pathname;
+    if (!group || !ending) return;
+    untrack(() => reading.open(path));
+    const observer = new IntersectionObserver(([seen]) => seen.isIntersecting && reading.finish(path));
+    observer.observe(ending);
+    return () => observer.disconnect();
   });
 </script>
 
@@ -137,6 +150,7 @@
     <section>
       <h2 class="section-title mb-4">{t(locale, 'story.lines')}</h2>
       <ScriptView blocks={entry.blocks} cast={entry.cast} {locale} />
+      <div bind:this={ending} class="h-px"></div>
     </section>
   {/if}
 
