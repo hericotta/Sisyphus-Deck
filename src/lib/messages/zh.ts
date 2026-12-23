@@ -973,7 +973,7 @@ const zh: typeof vi = {
   "planner.updatePlan": "更新培养规划",
   "planner.savedToPlan": "已保存到规划。",
   "planner.openPlan": "打开规划",
-  "cmp.skillNote": "描述中的数值为技能1级时的数值。",
+  "cmp.skillNote": "描述中的数值为技能 1 级时的数值。倍率为所选等级的倍率，1 级为 100%。",
   "check.count": "已完成 {n}/{total}",
   "check.hideDone": "隐藏已完成",
   "check.clear": "清除全部标记",

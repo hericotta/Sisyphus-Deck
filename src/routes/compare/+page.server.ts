@@ -8,7 +8,16 @@ const statFields = (row: any) =>
 
 /** The highest level a breakthrough opens; the level table itself goes on past it. */
 const levelCap = (hero: any): number => hero?.upgrade?.maxLevel ?? hero?.levels.length ?? 1;
-const skillOf = (skill: any) => skill && { name: skill.name, description: skill.description, iconSrc: skill.iconSrc ?? null, cooldown: skill.cooldown ?? null, energy: skill.energy ?? null };
+const skillOf = (skill: any) =>
+  skill && {
+    name: skill.name,
+    description: skill.description,
+    iconSrc: skill.iconSrc ?? null,
+    cooldown: skill.cooldown ?? null,
+    energy: skill.energy ?? null,
+    // Main and secondary multiplier of each skill level, in per mille.
+    rates: (skill.scaling?.levels ?? []).map((row: any) => [row.skillRateMil ?? null, row.skillRate2Mil ?? null])
+  };
 
 // Active breakthrough row at a level: the first whose cap is at or above it,
 // else the last one (same rule as the character page, see #lib/ascension).

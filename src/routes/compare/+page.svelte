@@ -1,11 +1,12 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, formatPermilleAsPercent } from '#lib/format';
   import { ATTRIBUTE_FIELDS, formatAttributeField } from '#lib/attribute-registry';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
   import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
@@ -32,6 +33,18 @@
     { kind: 'ultimate', label: 'characters.ultimate' }
   ] as const;
   let skillRows = $derived(SKILLS.filter(({ kind }) => data.compared.some((hero: any) => hero.skills[kind])));
+  let skillLevels = $derived(Math.max(0, ...skillRows.flatMap(({ kind }) => data.compared.map((hero: any) => hero.skills[kind]?.rates.length ?? 0))));
+  let skillLevel = $state(1);
+  const ratesOf = (skill: any) =>
+    (['characters.mainRate', 'characters.secondaryRate'] as const)
+      .map((label, i) => ({ label, value: skill.rates[skillLevel - 1]?.[i] ?? null }))
+      .filter((rate) => rate.value !== null);
+
+  let navItems = $derived([
+    { id: 'compare-pick', label: t(locale, 'cmp.pick'), count: data.compared.length || null },
+    { id: 'compare-stats', label: t(locale, 'cmp.stats') },
+    ...(skillRows.length ? [{ id: 'compare-skills', label: t(locale, 'characters.skills') }] : [])
+  ]);
   let planHref = $derived(`/planner?add=${data.compared.filter((hero: any) => hero.planned).map((hero: any) => `hero:${hero.id}`).join(',')}`);
 
   // Level choices: every 10 levels plus the cap, and the current one.
@@ -63,8 +76,10 @@
 
 <PageHeader domain="crew" microLabel={t(locale, 'domain.crew.micro')} {title} description={t(locale, 'cmp.subtitle')} />
 
+<SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
+
 <div class="space-y-6">
-  <section aria-labelledby="cmp-pick">
+  <section id="compare-pick" class="anchor-target" aria-labelledby="cmp-pick">
     <h2 id="cmp-pick" class="section-title mb-1">{t(locale, 'cmp.pick')}</h2>
     <p class="mb-3 text-xs text-foam-400">{tf(locale, 'cmp.pickDesc', { n: data.max })}</p>
     <div class="chip-row mb-3" role="radiogroup" aria-label={t(locale, 'characters.role')}>
@@ -73,7 +88,7 @@
         <label class="chip-option"><input type="radio" name="role" value={option.key} bind:group={role} /><span><RoleIcon role={option.key} className="mr-1.5" />{text(option.name)}</span></label>
       {/each}
     </div>
-    <ul class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
+    <ul class="grid grid-cols-4 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] sm:gap-2">
       {#each offered as hero (hero.id)}
         {@const on = chosen.has(hero.id)}
         {@const disabled = !on && full}
@@ -83,7 +98,7 @@
             aria-current={on ? 'true' : undefined}
             aria-disabled={disabled || undefined}
             data-sveltekit-noscroll
-            class="pick-tile w-full p-2 text-center {disabled ? 'pointer-events-none opacity-40' : ''}"
+            class="pick-tile h-full w-full px-1 py-2 text-center sm:px-2 {disabled ? 'pointer-events-none opacity-40' : ''}"
           >
             <span class="relative inline-grid overflow-hidden rounded-md">
               <Portrait src={hero.image} size={56} rarity={hero.rare} />
@@ -96,7 +111,7 @@
     </ul>
   </section>
 
-  <section aria-labelledby="cmp-table">
+  <section id="compare-stats" class="anchor-target" aria-labelledby="cmp-table">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h2 id="cmp-table" class="section-title">{t(locale, 'cmp.stats')}</h2>
       {#if data.compared.length}
@@ -120,7 +135,7 @@
               <th class="sticky left-0 w-28 bg-hull-900/95 p-3 text-left text-2xs uppercase tracking-wide text-foam-500 sm:w-40">Lv.{data.level}</th>
               {#each data.compared as hero (hero.id)}
                 <th class="p-3 text-left font-normal">
-                  <a href={hero.path} class="flex items-center gap-2.5 font-semibold text-foam-100 hover:text-crimson-300">
+                  <a href={hero.path} class="flex items-center gap-2.5 font-semibold text-foam-100 hover:text-crimson-300 max-sm:flex-col max-sm:items-start max-sm:gap-1.5">
                     <Portrait src={hero.image} size={44} rarity={hero.rare} />
                     {text(hero.name)}
                   </a>
@@ -157,9 +172,19 @@
   </section>
 
   {#if skillRows.length}
-    <section aria-labelledby="cmp-skills" class="space-y-4">
+    <section id="compare-skills" aria-labelledby="cmp-skills" class="anchor-target space-y-4">
       <div>
-        <h2 id="cmp-skills" class="section-title mb-1">{t(locale, 'characters.skills')}</h2>
+        <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="cmp-skills" class="section-title">{t(locale, 'characters.skills')}</h2>
+          {#if skillLevels > 1}
+            <label class="flex items-center gap-2 text-sm text-foam-400">
+              {t(locale, 'characters.skillLevel')}
+              <select class="select" bind:value={skillLevel}>
+                {#each { length: skillLevels }, i}<option value={i + 1}>{i + 1}</option>{/each}
+              </select>
+            </label>
+          {/if}
+        </div>
         <p class="text-xs text-foam-400">{t(locale, 'cmp.skillNote')}</p>
       </div>
       {#each skillRows as row (row.kind)}
@@ -177,6 +202,9 @@
                   </p>
                   {#if skill.cooldown || skill.energy}
                     <p class="mt-1 text-2xs text-foam-400">{[skill.cooldown && tf(locale, 'characters.cooldown', { n: skill.cooldown }), skill.energy && tf(locale, 'characters.energy', { n: skill.energy })].filter(Boolean).join(' · ')}</p>
+                  {/if}
+                  {#if ratesOf(skill).length}
+                    <p class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each ratesOf(skill) as rate (rate.label)}<span class="chip tabular-nums">{t(locale, rate.label)} <strong class="font-semibold text-foam-50">{formatPermilleAsPercent(rate.value, locale)}</strong></span>{/each}</p>
                   {/if}
                   <p class="mt-1.5 whitespace-pre-line text-[13px] leading-[1.55] text-foam-300">{text(skill.description) ?? '—'}</p>
                 {:else}<p class="mt-2 text-sm text-foam-500">—</p>{/if}

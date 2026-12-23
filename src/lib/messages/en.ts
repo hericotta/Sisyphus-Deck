@@ -973,7 +973,7 @@ const en: typeof vi = {
   "planner.updatePlan": "Update the upgrade plan",
   "planner.savedToPlan": "Saved to the plan.",
   "planner.openPlan": "Open the plan",
-  "cmp.skillNote": "The numbers in the descriptions are for skill level 1.",
+  "cmp.skillNote": "The numbers in the descriptions are those of skill level 1. The multipliers are those of the chosen level, with level 1 as 100%.",
   "check.count": "{n} of {total} done",
   "check.hideDone": "Hide what is done",
   "check.clear": "Clear all marks",
