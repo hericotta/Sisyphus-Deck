@@ -11,6 +11,8 @@
   let locale: Locale = $derived(data.locale);
   let categories: any[] = $derived(data.guides ?? []);
   let query = $state('');
+  // Topics start closed, as an index of the page. A search opens what it finds.
+  let openAll = $state(false);
 
   // Game strings carry Unity rich-text tags and an undefined {0} in a few rules: show plain text.
   const clean = (value: any) =>
@@ -50,7 +52,10 @@
     <Icon name="search" size={14} className="text-foam-500" />
     <input type="search" class="w-full bg-transparent text-foam-100 outline-none placeholder:text-foam-500" placeholder={t(locale, 'guide.search')} bind:value={query} aria-label={t(locale, 'guide.search')} />
   </label>
-  <p class="mb-4 text-xs text-foam-500">{t(locale, 'guide.note')} · {total}</p>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+    <p class="min-w-0 flex-1 basis-60 text-xs text-foam-500">{t(locale, 'guide.note')} · {total}</p>
+    <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => (openAll = !openAll)}>{t(locale, openAll ? 'common.closeAll' : 'common.openAll')}</button>
+  </div>
 
   <div class="space-y-8">
     {#each filtered as category (category.id)}
@@ -59,8 +64,12 @@
         <!-- Groups of very different length, read down each column. -->
         <div class="gap-4 lg:columns-2">
           {#each category.groups as group (group.id)}
-            <article class="panel mb-4 break-inside-avoid p-4 sm:p-5" data-guide-group={`${category.id}.${group.id}`}>
-              <h3 class="mb-2 font-display text-base text-foam-100">{titleOf(group.title)} <span class="text-xs text-foam-500">({group.items.length})</span></h3>
+            <details class="fold panel mb-3 break-inside-avoid" open={openAll || Boolean(query.trim())}>
+              <summary class="cursor-pointer p-4">
+                <h3 class="min-w-0 flex-1 font-display text-base text-foam-100">{titleOf(group.title)}</h3>
+                <span class="text-xs tabular-nums text-foam-500">{group.items.length}</span>
+              </summary>
+              <div class="px-4 pb-4 sm:px-5 sm:pb-5">
               {#if group.items.some((item: any) => item.title)}
                 <dl class="space-y-2 text-sm leading-6">
                   {#each group.items as item, index (index)}
@@ -75,7 +84,8 @@
                   {#each group.items as item, index (index)}<li class="whitespace-pre-line">{clean(item.text)}</li>{/each}
                 </ol>
               {/if}
-            </article>
+              </div>
+            </details>
           {/each}
         </div>
       </section>

@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { register } from 'node:module';
+
+register('./ts-extension-hook.mjs', import.meta.url);
+const { splitPools } = await import('../src/lib/rewards.ts');
 
 const read = (name) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', name), 'utf8'));
 
@@ -36,4 +40,22 @@ test('enemies list one stat row per level', () => {
     assert.ok(enemy.levels.length, `${enemy.id} has levels`);
     assert.deepEqual(enemy.levels.map((row) => row.level), enemy.levels.map((_, index) => index + 1), `${enemy.id} levels`);
   }
+});
+
+test('rewards on one shared chance fold into pools without losing any', () => {
+  const stages = read('stages.json');
+  let folded = 0;
+  for (const rewards of stages.flatMap((stage) => [stage.rewards.first, stage.rewards.repeat])) {
+    const { single, pools } = splitPools(rewards);
+    assert.equal(single.length + pools.flat().length, rewards.length);
+    assert.deepEqual(new Set([...single, ...pools.flat()]), new Set(rewards));
+    for (const pool of pools) {
+      folded += 1;
+      assert.ok(pool.length >= 8);
+      assert.equal(new Set(pool.map((reward) => `${reward.chance}|${reward.num}|${reward.max}`)).size, 1);
+    }
+  }
+  assert.ok(folded > 10, `${folded} pools`);
+  // A certain reward is always shown by itself, however many there are.
+  assert.equal(splitPools(Array.from({ length: 20 }, (_, id) => ({ id, num: 1 }))).pools.length, 0);
 });

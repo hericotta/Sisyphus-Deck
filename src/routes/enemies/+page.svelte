@@ -59,7 +59,7 @@
 </FilterBar>
 
 {#if data.items.length}
-  <EntityGrid>
+  <EntityGrid columns="pairs">
     {#each data.items as enemy (enemy.id)}
       <LinkTile
         href={enemy.path}
@@ -67,7 +67,7 @@
         subtitle={[enemyTierLabel(locale, enemy.rating), display(enemy.role, locale).text].filter(Boolean).join(' · ')}
         src={enemy.iconSrc}
         icon="skull"
-        size={60}
+        size={52}
       />
     {/each}
   </EntityGrid>

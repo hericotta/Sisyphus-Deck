@@ -774,7 +774,7 @@ const en: typeof vi = {
   "phone.tidemarks": "Tidemark opening messages",
   "phone.tidemarksDesc": "When you get a Tidemark, its character sends an opening message. The Navigator picks one of three suggested replies (or types their own) to continue the chat.",
   "phone.replyChoices": "Choose a reply",
-  "voice.trigger.1": "On obtaining the character from a wish",
+  "voice.trigger.1": "On obtaining the character from Recruitment",
   "voice.trigger.2": "Logging in between 5:00 and 13:00, or switching to this character on the home screen or in the roster",
   "voice.trigger.3": "Logging in between 13:00 and 21:00, or switching to this character on the home screen or in the roster",
   "voice.trigger.4": "Logging in between 21:00 and 5:00, or switching to this character on the home screen or in the roster",
@@ -864,7 +864,7 @@ const en: typeof vi = {
   "cmp.empty": "Choose at least one character to see stats.",
   "cmp.breaks": "Breakthrough tier applied",
   "cmp.note": "Stat = the level stat + the bonus of the Breakthrough tier active at that level (in brackets), as on the character page. Tidemarks, equipment, talents and Reconstruction are not included. The highest value in each row is bold.",
-  "gcalc.title": "Wish calculator",
+  "gcalc.title": "Probability calculator",
   "gcalc.desc": "Works out the exact chance of getting 5★ characters or Tidemarks within the pulls you plan, using each banner's rates and pity.",
   "gcalc.banner": "Banner",
   "gcalc.pity": "Pulls since your last 5★ (0–{max})",
@@ -881,7 +881,7 @@ const en: typeof vi = {
   "gsim.title": "Pull simulator",
   "gsim.desc": "Try your luck with each banner's real rates and pity. It is only a simulation, not linked to a game account; your results stay in this browser.",
   "gsim.featured": "UP character",
-  "gsim.pull": "Contact ×{n}",
+  "gsim.pull": "Recruit ×{n}",
   "gsim.reset": "Start over",
   "gsim.empty": "Press a button to make your first pull.",
   "gsim.latest": "Latest results",
@@ -1019,6 +1019,8 @@ const en: typeof vi = {
   "story.hideRead": "Hide what I have read",
   "story.allRead": "You have read all of these.",
   "items.stockNote": "Kept in this browser and shared with the upgrade planner.",
+  "common.openAll": "Open all",
+  "common.closeAll": "Close all",
 };
 
 export default en;

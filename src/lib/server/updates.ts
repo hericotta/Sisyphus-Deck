@@ -86,6 +86,33 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'shorter-lists',
+    date: '2026-12-23',
+    title: {
+      vi: 'Trang dài gọn lại, dễ tìm hơn trên điện thoại',
+      en: 'Long pages are shorter and easier to scan on phones',
+      zh: '长页面更简短，手机上更易浏览'
+    },
+    points: [
+      {
+        vi: 'Hướng dẫn & cơ chế mở ra như một mục lục: bấm vào chủ đề để đọc, hoặc mở tất cả. Khi tìm kiếm, chủ đề khớp tự mở.',
+        en: 'Guides & Mechanics now opens as an index: tap a topic to read it, or open them all. A search opens the topics it finds.',
+        zh: '引导与机制页面改为目录形式：点击主题即可阅读，也可全部展开。搜索时会自动展开匹配的主题。'
+      },
+      {
+        vi: 'Vật phẩm có thanh chuyển nhanh tới từng nhóm. Danh sách Vật phẩm và Kẻ địch xếp hai cột trên điện thoại.',
+        en: 'Items has a bar to jump to each group. The Items and Enemies lists have two columns on phones.',
+        zh: '物品页面新增分组跳转栏；手机上物品与敌人列表改为两列显示。'
+      },
+      {
+        vi: 'Ở trang màn chơi, các món trang bị rơi cùng tỷ lệ được gộp thành một dòng, bấm để xem đủ.',
+        en: 'On stage pages, equipment that drops at the same chance is one line; tap it to see every piece.',
+        zh: '关卡页面将掉落概率相同的装备合并为一行，点击可查看全部。'
+      }
+    ],
+    link: { href: '/guide', label: { vi: 'Mở Hướng dẫn', en: 'Open the guides', zh: '打开引导与机制' } }
+  },
+  {
     id: 'whole-script-search',
     date: '2026-12-23',
     title: {

@@ -6,19 +6,11 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatAmount, formatChance, rarityStyle } from '#lib/format';
   import { r2Src } from '#lib/assets';
+  import { splitPools } from '#lib/rewards';
 
   let { rewards = [], locale }: { rewards?: any[]; locale: Locale } = $props();
 
-  const FOLD = 8;
-  const alike = (reward: any) => (reward.chance ? `${reward.chance}|${reward.num}|${reward.max ?? ''}` : null);
-  let groups = $derived.by(() => {
-    const found = new Map<string | null, any[]>();
-    for (const reward of rewards) found.set(alike(reward), [...(found.get(alike(reward)) ?? []), reward]);
-    return found;
-  });
-  const folded = (reward: any) => alike(reward) !== null && groups.get(alike(reward))!.length >= FOLD;
-  let single = $derived(rewards.filter((reward) => !folded(reward)));
-  let pools = $derived([...groups.values()].filter((group) => folded(group[0])));
+  let { single, pools } = $derived(splitPools(rewards));
 </script>
 
 {#snippet chip(reward: any)}
