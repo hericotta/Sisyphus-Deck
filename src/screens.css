@@ -280,7 +280,9 @@ html[data-tv] :focus-visible {
   .vt-rail,
   .section-nav,
   .detail-tabs-bar,
-  .detail-tabs-room {
+  .detail-tabs-room,
+  /* a gradient is printed as plain white and would hide the art under it */
+  .detail-hero-scrim {
     display: none !important;
   }
   :has(> .vt-rail) {
