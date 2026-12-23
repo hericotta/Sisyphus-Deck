@@ -11,6 +11,7 @@
   import RangePair from '#lib/components/RangePair.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
 
   let { data }: { data: any } = $props();
@@ -250,7 +251,7 @@
   {#if entries.length}
     <section id="plan-goals" aria-labelledby="mp-each" class="anchor-target space-y-2">
       <div class="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="mp-each" class="section-title">{t(locale, 'mplan.each')}</h2>
+        <h2 id="mp-each" class="section-title grow">{t(locale, 'mplan.each')}</h2>
         <button type="button" class="btn btn-ghost h-8 text-xs" onclick={clear}>{t(locale, 'mplan.clear')}</button>
       </div>
       {#each entries as entry, index (entry.key)}
@@ -310,7 +311,7 @@
 
   <section id="plan-total" class="anchor-target" aria-labelledby="mp-total">
     <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
-      <h2 id="mp-total" class="section-title">{t(locale, 'mplan.total')}</h2>
+      <h2 id="mp-total" class="section-title grow">{t(locale, 'mplan.total')}</h2>
       {#if missing.size}<button type="button" class="btn btn-ghost h-8 text-xs" onclick={copyList}><Icon name="clipboard" size={13} />{t(locale, 'mplan.copy')}</button>{/if}
     </div>
     <div role="status">
@@ -320,7 +321,7 @@
       {/if}
     </div>
     {#if !entries.length}
-      <p class="panel mt-3 p-4 text-sm text-foam-400">{t(locale, 'mplan.empty')}</p>
+      <p class="panel map-card mt-3 p-4 text-sm text-foam-400"><ContourLines />{t(locale, 'mplan.empty')}</p>
     {:else if !kinds}
       <p class="panel mt-3 p-4 text-sm text-foam-400">{t(locale, 'planner.none')}</p>
     {:else}
@@ -377,7 +378,7 @@
       <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.farmDesc')}{#if farmTotal.runs}{' '}<strong class="font-semibold text-foam-200" data-farm-total>{tf(locale, 'mplan.farmTotal', { runs: number(farmTotal.runs), cost: number(farmTotal.cost), vigor })}</strong>{/if}</p>
       <div class="grid gap-2 lg:grid-cols-2">
         {#each places as place (place.id)}
-          <div class="panel-flat p-3 sm:p-4">
+          <div class="panel-flat news-card p-3 sm:p-4">
             <h3 class="text-sm font-semibold text-foam-100">
               {#if place.path}<a href={place.path} class="hover:text-crimson-300">{place.name}</a>{:else}{place.name}{/if}
               {#if place.note}<span class="ml-1 text-xs font-normal text-foam-400">{place.note}</span>{/if}

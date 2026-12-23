@@ -60,17 +60,19 @@
     </table>
   </section>
 
-  <div class="space-y-4">
-    <section class="panel p-4">
-      <h2 class="section-title mb-3">{text(ticket.name)}</h2>
-      <dl class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 text-sm">
-        {#each [['scratch.price', `${formatNumber(ticket.price, locale)} ${currency}`], ['scratch.limit', formatNumber(ticket.dailyLimit, locale)], ['scratch.average', roundPercent(averageReturn(ticket))], ['scratch.profit', roundPercent(profitChance(ticket))]] as const as [label, value] (label)}
-          <dt class="text-foam-400">{t(locale, label)}</dt>
-          <dd class="text-right font-medium tabular-nums text-foam-100">{value}</dd>
-        {/each}
-      </dl>
-      <p class="mb-1.5 mt-4 text-sm text-foam-400">{t(locale, 'scratch.bonus')}</p>
-      <RewardList rewards={[ticket.bonus]} {locale} />
+  <div class="grid content-start items-start gap-4 md:max-lg:grid-cols-2">
+    <section class="torn-ticket">
+      <h2 class="ticket ticket-edge px-5 pb-3.5 pt-5 font-display text-xl">{text(ticket.name)}</h2>
+      <div class="ticket ticket-edge ticket-bonus px-5 pb-6 pt-4">
+        <dl class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 text-sm">
+          {#each [['scratch.price', `${formatNumber(ticket.price, locale)} ${currency}`], ['scratch.limit', formatNumber(ticket.dailyLimit, locale)], ['scratch.average', roundPercent(averageReturn(ticket))], ['scratch.profit', roundPercent(profitChance(ticket))]] as const as [label, value] (label)}
+            <dt>{t(locale, label)}</dt>
+            <dd class="text-right font-bold tabular-nums">{value}</dd>
+          {/each}
+        </dl>
+        <p class="mb-1.5 mt-4 text-sm">{t(locale, 'scratch.bonus')}</p>
+        <RewardList rewards={[ticket.bonus]} {locale} />
+      </div>
     </section>
 
     <section class="panel p-4">
@@ -93,3 +95,10 @@
     </section>
   </div>
 </div>
+
+<style>
+  /* The chip of the reward is half transparent: on the red ticket it needs a ground of its own. */
+  .ticket-bonus :global(.reward-chip) {
+    background: var(--color-hull-850);
+  }
+</style>

@@ -4,6 +4,7 @@
   import { display, formatNumber } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import { checklist, totalsMark } from '#lib/checklist.svelte';
 
   let { data }: { data: any } = $props();
@@ -61,9 +62,10 @@
 <div class="space-y-6">
   <section class="grid gap-3 sm:grid-cols-3">
     {#each targets as target (target.id)}
-      <div class="panel p-4">
-        <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{text(target.name)}{#if received[target.id]} · {t(locale, 'rt.left')}{/if}</p>
-        <p class="mt-1 font-display text-3xl tabular-nums text-foam-100">{fmt(grand[target.id] ?? 0)}</p>
+      <div class="panel map-card p-4">
+        <ContourLines />
+        <p class="tape-label">{text(target.name)}{#if received[target.id]} · {t(locale, 'rt.left')}{/if}</p>
+        <p class="font-display text-3xl tabular-nums text-foam-100">{fmt(grand[target.id] ?? 0)}</p>
         <p class="mt-1 text-xs text-foam-500">{t(locale, 'rt.total')}: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if received[target.id]} · {t(locale, 'rt.received')}: <span class="tabular-nums text-foam-300">{fmt(received[target.id])}</span>{/if}{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
         {#if !oneTime[target.id] && !recurringTotal[target.id] && !Object.values(excluded).some(Boolean)}<p class="mt-1 text-xs text-crimson-300">{t(locale, 'rt.noneFree')}</p>{/if}
       </div>
@@ -71,17 +73,19 @@
   </section>
 
   {#if totals.crystalPerKey}
-    <section class="panel flex flex-wrap items-center gap-x-4 gap-y-1 p-4">
+    <section class="panel map-card flex flex-wrap items-center gap-x-4 gap-y-1 p-4">
+      <ContourLines />
       <p class="text-sm text-foam-300">{t(locale, 'rt.pulls')}</p>
-      <p class="font-display text-2xl tabular-nums text-brass-300">≈ {fmt(pulls(grand))}</p>
+      <span class="chevrons" aria-hidden="true"></span>
+      <p class="title-crimson font-display text-2xl tabular-nums">≈ {fmt(pulls(grand))}</p>
       <p class="w-full text-xs text-foam-500">{tf(locale, 'rt.pullsNote', { 0: totals.crystalPerKey })}</p>
     </section>
   {/if}
 
   <section>
     <div class="mb-1 flex flex-wrap items-center gap-2">
-      <h2 class="section-title">{t(locale, 'rt.sources')}</h2>
-      <button type="button" class="chip ml-auto text-2xs" onclick={() => (excluded = {})}>{t(locale, 'rt.selectAll')}</button>
+      <h2 class="section-title grow">{t(locale, 'rt.sources')}</h2>
+      <button type="button" class="chip text-2xs" onclick={() => (excluded = {})}>{t(locale, 'rt.selectAll')}</button>
     </div>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'rt.markNote')} {t(locale, 'check.storage')}</p>
     <ul class="space-y-2">
@@ -131,7 +135,7 @@
   </section>
 
   <section class="panel p-4 sm:p-5">
-    <h2 class="font-display text-lg text-foam-100">{t(locale, 'rt.recurring')}</h2>
+    <h2 class="section-title">{t(locale, 'rt.recurring')}</h2>
     <p class="mt-1 text-sm text-foam-400">{t(locale, 'rt.recurringNote')}</p>
     <label class="mt-3 flex items-center gap-2 text-sm text-foam-200">
       {t(locale, 'rt.days')}

@@ -2,6 +2,7 @@
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
   import Portrait from '#lib/components/Portrait.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
@@ -88,23 +89,25 @@
   {#if gameTitle}<p class="font-display text-base text-brass-300">{gameTitle}</p>{/if}
 
   <!-- Sides -->
-  <section class="grid gap-3 md:grid-cols-2" aria-label={t(locale, 'deck.sides')}>
+  <section class="versus" aria-label={t(locale, 'deck.sides')}>
     {#each SIDES as side (side)}
       {@const info = deck.sides?.[side]}
-      <div class="panel p-4">
-        <div class="flex items-center gap-2">
-          <Icon name={side === 'def' ? 'shield' : 'skull'} size={18} className={side === 'def' ? 'text-brass-300' : 'text-ember-300'} />
-          <h2 class="font-display text-lg text-foam-100">{txt(info?.name)}</h2>
+      <div class="versus-side map-card">
+        <ContourLines />
+        <div class="versus-side-head flex flex-wrap items-center gap-x-2 gap-y-1">
+          <Icon name={side === 'def' ? 'shield' : 'skull'} size={18} />
+          <h2 class="font-display text-lg">{txt(info?.name)}</h2>
           <span class="chip">{txt(info?.role)}</span>
         </div>
-        <p class="mt-2 text-sm text-foam-300"><span class="text-foam-500">{t(locale, 'deck.goal')}:</span> {txt(info?.goal)}</p>
+        <p class="mt-2 text-sm">{t(locale, 'deck.goal')}: <span class="font-semibold">{txt(info?.goal)}</span></p>
       </div>
     {/each}
+    <span class="versus-mark" data-word="VS" aria-hidden="true"></span>
   </section>
 
   <!-- Modes + rules -->
   <section id="deck-rules" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rules-h">
-    <h2 id="deck-rules-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.rules')}</h2>
+    <h2 id="deck-rules-h" class="section-title">{t(locale, 'deck.rules')}</h2>
     <div class="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={t(locale, 'deck.modes')}>
       {#each deck.modes ?? [] as m (m.id)}
         <button
@@ -139,7 +142,7 @@
 
   <!-- Cards -->
   <section id="deck-cards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-cards-h">
-    <h2 id="deck-cards-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.cards')}</h2>
+    <h2 id="deck-cards-h" class="section-title">{t(locale, 'deck.cards')}</h2>
     <div class="mt-3 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
       <ListFilter bind:value={cardQuery} placeholder={t(locale, 'deck.filterPlaceholder')} shown={shownUnits.length} total={allUnits.length} />
       <div class="flex flex-wrap items-center gap-2">
@@ -199,7 +202,7 @@
 
   <!-- Commander skills -->
   <section id="deck-cmd" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-cmd-h">
-    <h2 id="deck-cmd-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.commanders')}</h2>
+    <h2 id="deck-cmd-h" class="section-title">{t(locale, 'deck.commanders')}</h2>
     <p class="mt-1 text-xs text-foam-500">{t(locale, 'deck.commandersNote')}</p>
     <div class="mt-3"><ListFilter bind:value={cmdQuery} placeholder={t(locale, 'deck.cmdFilterPlaceholder')} shown={(deck.commanders ?? []).filter(cmdMatches).length} total={(deck.commanders ?? []).length} /></div>
     <div class="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label={t(locale, 'deck.sides')}>
@@ -232,7 +235,7 @@
   <div class="grid items-start gap-6 lg:grid-cols-2">
     <!-- Events -->
     <section id="deck-events" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-events-h">
-      <h2 id="deck-events-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.events')}</h2>
+      <h2 id="deck-events-h" class="section-title">{t(locale, 'deck.events')}</h2>
       <ul class="mt-3 space-y-2">
         {#each deck.events ?? [] as event (event.id)}
           <li class="flex items-start gap-2.5 text-sm leading-5">
@@ -249,7 +252,7 @@
 
     <!-- Rewards -->
     <section id="deck-rewards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rewards-h">
-      <h2 id="deck-rewards-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.rewards')}</h2>
+      <h2 id="deck-rewards-h" class="section-title">{t(locale, 'deck.rewards')}</h2>
       {#each [false, true] as once (once)}
         <h3 class="mt-4 text-sm font-semibold text-foam-200">{t(locale, once ? 'deck.rewardsTutorial' : 'deck.rewardsDaily')}</h3>
         <dl class="mt-2 space-y-2.5 text-sm">
@@ -266,7 +269,7 @@
 
   <!-- Presets -->
   <section id="deck-presets" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-presets-h">
-    <h2 id="deck-presets-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.presets')}</h2>
+    <h2 id="deck-presets-h" class="section-title">{t(locale, 'deck.presets')}</h2>
     <ul class="mt-3 grid gap-x-6 gap-y-3 md:grid-cols-2">
       {#each deck.presets ?? [] as preset (preset.id)}
         <li>

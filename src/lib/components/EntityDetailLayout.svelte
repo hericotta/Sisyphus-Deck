@@ -64,7 +64,7 @@
     tabs?: Tab[];
     /** The records before and after this one in their list. */
     near?: { previous: Neighbour | null; next: Neighbour | null } | null;
-    /** Its number in that list, on the small ticket of the hero. */
+    /** Its number in that list, on the small ticket of the header. */
     place?: Place | null;
     /** Huge faint word behind the splash art, and the small one above it. Decoration only. */
     ghost?: string;
@@ -112,6 +112,20 @@
   {/if}
 </div>
 
+{#snippet ticket(label: string)}
+  {#if place}
+    <p class="hero-place">
+      <span class="ticket info-ticket">
+        <span class="info-ticket-place">
+          <b>{String(place.at).padStart(2, '0')}<span>/{String(place.of).padStart(2, '0')}</span></b>
+          <small>{label}</small>
+        </span>
+        <span class="info-ticket-word" data-word="INFO"></span>
+      </span>
+    </p>
+  {/if}
+{/snippet}
+
 {#snippet identity(large: boolean)}
   {#if eyebrow}
     <p class="tape-label max-w-full {large ? 'mb-2.5' : 'mb-1'}">
@@ -121,7 +135,7 @@
   {/if}
   <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
     <h1
-      class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : 'lg:text-3xl'} {large && archetype === 'dossier' ? 'crosshair' : ''}"
+      class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : 'lg:text-3xl'} {!large && !subtitle && !actions ? 'crosshair page-head-name' : large && archetype === 'dossier' ? 'crosshair' : ''}"
       translate="no"
     >{#if large && archetype === 'dossier'}<span class="title-crimson">{title}</span>{:else}{title}{/if}</h1>
     {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
@@ -145,17 +159,7 @@
       {#if media}
         <div class="detail-hero-art">{@render media()}</div>
       {/if}
-      {#if place}
-        <p class="hero-place">
-          <span class="ticket info-ticket">
-            <span class="info-ticket-place">
-              <b>{String(place.at).padStart(2, '0')}<span>/{String(place.of).padStart(2, '0')}</span></b>
-              <small>{eyebrow}</small>
-            </span>
-            <span class="info-ticket-word" data-word="INFO"></span>
-          </span>
-        </p>
-      {/if}
+      {@render ticket(eyebrow)}
       <div class="detail-hero-copy">
         {@render identity(true)}
       </div>
@@ -169,7 +173,9 @@
   </header>
 {:else}
   <header class="page-head zr-enter" data-detail-header data-archetype={archetype}>
-    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
+    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{:else}<GhostWord word="ZEROERA" className="page-head-word" />{/if}
+    <ContourLines className="page-head-contour" />
+    {@render ticket(archetype === 'document' ? parentLabel : eyebrow)}
     <div class="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
       {#if thumb !== undefined}<Portrait src={thumb} icon={thumbIcon} size={72} {rarity} />{/if}
       <div class="page-head-copy">{@render identity(false)}</div>

@@ -3,6 +3,7 @@
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import AbyssSeasonCard from '#lib/components/AbyssSeasonCard.svelte';
   import { seasonStatus } from '#lib/abyss';
 
@@ -20,12 +21,16 @@
 
 <h2 class="section-title mb-3">{t(locale, 'abyss.routes')}</h2>
 <div class="grid gap-4 lg:grid-cols-2">
-  {#each data.routes as route (route.id)}
-    <article class="panel flex flex-col p-4 sm:p-5">
-      <div class="flex flex-wrap items-center gap-2">
-        <Icon name={route.kind === 'seasonal' ? 'activity' : 'skull'} size={18} className="text-brass-300" />
-        <h3 class="font-display text-lg text-foam-100"><a href={route.path} class="hover:text-crimson-300">{text(route.name)}</a></h3>
-        {#if route.typeLabel}<span class="chip text-2xs {route.kind === 'seasonal' ? 'chip-gold' : ''}">{text(route.typeLabel)}</span>{/if}
+  {#each data.routes as route, index (route.id)}
+    <article class="panel map-card flex flex-col p-4 sm:p-5">
+      <ContourLines />
+      <div class="numbered-head">
+        <p class="mb-1 leading-none">{#if route.typeLabel}<span class="news-tag">{text(route.typeLabel)}</span>{/if}</p>
+        <h3 class="flex items-center gap-2 font-display text-lg text-foam-100">
+          <Icon name={route.kind === 'seasonal' ? 'activity' : 'skull'} size={18} className="shrink-0 text-brass-300" />
+          <a href={route.path} class="hover:text-crimson-300">{text(route.name)}</a>
+        </h3>
+        <span class="numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       </div>
       {#if text(route.description)}<p class="mt-1.5 text-sm text-foam-300">{text(route.description)}</p>{/if}
       {#if text(route.detail)}<p class="mt-2 text-xs leading-5 text-foam-500">{text(route.detail)}</p>{/if}

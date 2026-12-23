@@ -23,6 +23,7 @@
   thumb={recipe.iconSrc}
   thumbIcon="flask"
   rarity={recipe.rareLevel}
+  place={data.place}
   {locale}
 >
   {#snippet chips()}

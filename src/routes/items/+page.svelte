@@ -67,7 +67,7 @@
   <div class="space-y-5">
     {#each data.groups as group (group.id)}
       <section id={`items-${group.id}`} class="anchor-target" aria-labelledby={`items-${group.id}-title`}>
-        <h2 id={`items-${group.id}-title`} class="section-title mb-2">{itemCategoryLabel(locale, group.id)} <span class="tabular-nums text-foam-500">{group.items.length}</span></h2>
+        <h2 id={`items-${group.id}-title`} class="section-title mb-2">{itemCategoryLabel(locale, group.id)} <span class="count">{group.items.length}</span></h2>
         <EntityGrid columns="pairs">
           {#each group.items as item (item.path)}
             <LinkTile

@@ -99,6 +99,7 @@
   backLabel={t(locale, 'equipment.title')}
   thumb={suit?.iconSrc}
   thumbIcon="shield"
+  place={data.place}
   {locale}
 >
   {#snippet chips()}

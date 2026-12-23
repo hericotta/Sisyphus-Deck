@@ -1,7 +1,9 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { getEquipment, getEquipmentItem } from '#lib/server/data';
+import { equipmentSets } from '#lib/server/equipment-sets';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { placeOf } from '#lib/server/neighbours';
 
 // Fields the set page renders for each piece; the shared suit is sent once.
 const PIECE_FIELDS = ['id', 'path', 'name', 'iconSrc', 'position', 'rare', 'star', 'maxLevel', 'mainStats', 'baseExp'] as const;
@@ -18,5 +20,5 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
     : getEquipment()
         .filter((item: any) => item.suit?.id === suit.id)
         .sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0) || (b.star ?? 0) - (a.star ?? 0));
-  return { equipment: pick(equipment), setPieces: setPieces.map(pick), suit };
+  return { equipment: pick(equipment), setPieces: setPieces.map(pick), suit, place: placeOf(equipmentSets(), Number(suit?.id ?? 0)) };
 });

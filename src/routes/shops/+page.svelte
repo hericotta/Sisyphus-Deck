@@ -54,19 +54,19 @@
     {@const all = buyOut(shop.items)}
     <section id={`shop-${shop.id}`} class="anchor-target">
       <div class="mb-2 flex flex-wrap items-center gap-2">
-        <h2 class="section-title">{text(shop.name)}</h2>
+        <h2 class="section-title sm:grow">{text(shop.name)}</h2>
         <span class="chip text-2xs">{t(locale, cycleKey[shop.cycle])}</span>
         {#if shop.items.length}<span class="text-xs text-foam-500">{tf(locale, 'shop.count', { n: shop.items.length })}</span>{/if}
       </div>
       {#if all.length && !query}
-        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400">{t(locale, allKey[shop.cycle])} <RewardList rewards={all} {locale} /></div>
+        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400">{t(locale, allKey[shop.cycle])} <span class="chevrons max-sm:hidden" aria-hidden="true"></span> <RewardList rewards={all} {locale} /></div>
       {/if}
       {#if !shop.items.length}
         <p class="panel p-4 text-sm text-foam-400">{text(shop.note) ?? t(locale, 'shop.empty')}</p>
       {:else}
         <div class="panel overflow-x-auto p-0">
           <table class="table-stack table-pairs w-full text-sm">
-            <thead class="text-2xs uppercase tracking-wide text-foam-500">
+            <thead class="tear-head text-2xs uppercase tracking-wide text-foam-500">
               <tr class="border-b border-hull-600/60">
                 <th class="p-3 text-left">{t(locale, 'shop.item')}</th>
                 <th class="p-3 text-right">{t(locale, 'shop.price')}</th>

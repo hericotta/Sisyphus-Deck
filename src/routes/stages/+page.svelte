@@ -74,7 +74,7 @@
       </label>
       <a href={stage.path} class="panel-flat link-tile flex-col items-stretch gap-2.5 p-3">
         <span class="flex items-center gap-2 pl-7">
-          {#if stage.stageIndex}<span class="chip chip-gold shrink-0">{stage.stageIndex}</span>{/if}
+          {#if stage.stageIndex}<span class="chip stage-stub">{stage.stageIndex}</span>{/if}
           {#if stage.chapter}<span class="truncate text-2xs text-foam-500">{display(stage.chapter, locale).text}</span>{/if}
           {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>Lv {stage.commentLevel}</span>{/if}
         </span>

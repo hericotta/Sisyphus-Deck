@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -77,10 +78,11 @@
     <h2 class="section-title mb-3">{t(locale, 'cl.cabins')}</h2>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each live.cabins as cabin (cabin.id)}
-        <div class="panel p-4">
-          <p class="flex items-center justify-between gap-2 text-2xs font-semibold tracking-widest text-brass-400">
-            <span>{cabin.plate}</span>
-            {#if text(cabin.deck)}<span class="chip text-2xs font-normal tracking-normal">{text(cabin.deck)}</span>{/if}
+        <div class="panel map-card p-4">
+          <ContourLines />
+          <p class="flex items-center justify-between gap-2">
+            <span class="news-tag">{cabin.plate}</span>
+            {#if text(cabin.deck)}<span class="chip text-2xs">{text(cabin.deck)}</span>{/if}
           </p>
           <p class="mt-1 font-display text-base text-foam-100">{text(cabin.name)}</p>
           {#if text(cabin.description)}<p class="mt-1 text-xs leading-5 text-foam-400">{text(cabin.description)}</p>{/if}

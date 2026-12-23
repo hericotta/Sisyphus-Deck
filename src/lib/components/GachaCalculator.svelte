@@ -47,7 +47,7 @@
 </script>
 
 {#if current}
-  <div class="panel p-4 sm:p-5">
+  <div class="panel map-card p-4 sm:p-5">
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <label class="flex flex-col gap-1 text-xs text-foam-400 lg:col-span-2">
         {t(locale, 'gcalc.banner')}
@@ -79,8 +79,8 @@
 
     <div class="mt-4 grid gap-3 border-t border-hull-700/50 pt-4 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-6">
       <div>
-        <p class="text-2xs uppercase tracking-wide text-foam-500">{tf(locale, 'gcalc.chanceIn', { n: formatNumber(clampInt(pulls, 0, 3000), locale) })}</p>
-        <p class="font-display text-4xl tabular-nums text-brass-200">{pct(chance)}</p>
+        <p class="tape-label">{tf(locale, 'gcalc.chanceIn', { n: formatNumber(clampInt(pulls, 0, 3000), locale) })}</p>
+        <p class="title-crimson w-fit font-display text-4xl tabular-nums">{pct(chance)}</p>
         <p class="mt-0.5 text-2xs text-foam-500">{formatNumber(clampInt(pulls, 0, 3000) * perPull, locale)} × {keyName}</p>
       </div>
       {#if plan}

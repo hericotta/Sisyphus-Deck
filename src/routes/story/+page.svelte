@@ -6,6 +6,7 @@
   import { r2Src } from '#lib/assets';
   import { reading } from '#lib/reading.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import NoMatch from '#lib/components/NoMatch.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
@@ -118,10 +119,15 @@
       <article class="space-y-2">
         <div class="page-head">
           {#if r2Src(chapter.artSrc)}<img class="page-head-art" src={r2Src(chapter.artSrc)} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
+          <ContourLines className="page-head-contour" />
           <div class="page-head-copy">
             <p class="tape-label mb-2">{display(chapter.number, locale).text}</p>
             <h3 class="font-display text-lg leading-tight text-foam-100 sm:text-xl"><a href={chapter.path} class="link-muted">{display(chapter.title, locale).text}</a></h3>
-            <p class="mt-1 text-2xs tabular-nums text-foam-400">{tf(locale, 'story.readCount', { n: readIn(chapter.scripts), total: chapter.scripts.length })}</p>
+            <p class="mt-1 flex items-center gap-1.5 text-2xs tabular-nums text-foam-400">
+              {tf(locale, 'story.readCount', { n: readIn(chapter.scripts), total: chapter.scripts.length })}
+              <!-- the ring of "done": a picture of what the count says -->
+              {#if readIn(chapter.scripts) === chapter.scripts.length}<input type="checkbox" class="check-box check-done pointer-events-none size-3.5 disabled:opacity-100" checked disabled aria-hidden="true" />{/if}
+            </p>
             {#if summary}<ClampText text={summary} lines={3} {locale} class="mt-1.5 text-sm leading-5 text-foam-300" />{/if}
           </div>
         </div>
@@ -156,7 +162,7 @@
     <h2 class="section-title">{t(locale, 'story.arc')}</h2>
     <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.arcNote')}</p>
     {#each contents.arcs as group (group.part)}
-      <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{tf(locale, 'story.arcPart', { part: group.part })}</h3>
+      <h3 class="sub-head mb-2 mt-4">{tf(locale, 'story.arcPart', { part: group.part })}</h3>
       <ScriptLinks scripts={group.scripts} {locale} hideRead={reading.hideRead} columns />
     {/each}
   </section>

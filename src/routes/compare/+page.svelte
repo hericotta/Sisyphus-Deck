@@ -114,7 +114,7 @@
 
   <section id="compare-stats" class="anchor-target" aria-labelledby="cmp-table">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 id="cmp-table" class="section-title">{t(locale, 'cmp.stats')}</h2>
+      <h2 id="cmp-table" class="section-title grow">{t(locale, 'cmp.stats')}</h2>
       {#if data.compared.length}
         <form method="GET" class="flex items-center gap-2 text-sm" data-sveltekit-noscroll>
           <input type="hidden" name="ids" value={data.ids.join(',')} />
@@ -139,9 +139,9 @@
               <th class="sticky left-0 w-24 bg-hull-900/95 p-2 text-left sm:p-3 text-2xs uppercase tracking-wide text-foam-500 sm:w-40">Lv.{data.level}</th>
               {#each data.compared as hero (hero.id)}
                 <th class="p-2 text-left align-top font-normal sm:p-3">
-                  <a href={hero.path} class="flex items-center gap-2.5 font-semibold text-foam-100 hover:text-crimson-300 max-sm:flex-col max-sm:items-start max-sm:gap-1.5">
+                  <a href={hero.path} class="flex items-center gap-2.5 font-display underline-offset-4 hover:underline max-sm:flex-col max-sm:items-start max-sm:gap-1.5">
                     <Portrait src={hero.image} size={44} rarity={hero.rare} />
-                    {text(hero.name)}
+                    <span class="hero-name title-crimson">{text(hero.name)}</span>
                   </a>
                   <span class="mt-1 block text-2xs text-foam-400">{[text(hero.role), text(hero.formation), text(hero.damage)].filter(Boolean).join(' · ')}</span>
                 </th>
@@ -157,7 +157,7 @@
                     {fmt(row.field, cell.total)}
                     {#if cell.bonus}<span class="ml-1 text-2xs font-normal text-foam-500">(+{fmt(row.field, cell.bonus)})</span>{/if}
                     {#if row.best !== null}
-                      <span class="progress-bar mt-1.5" aria-hidden="true"><span class="stat-bar {cell.total === row.best ? 'bg-brass-300' : 'bg-foam-500'}" style="width: {(100 * cell.total) / row.max}%"></span></span>
+                      <span class="stat-rail mt-1.5 {cell.total === row.best ? 'text-brass-300' : 'text-foam-500'}" aria-hidden="true"><span class="stat-bar" style="width: {(100 * cell.total) / row.max}%"></span></span>
                     {/if}
                   </td>
                 {/each}
@@ -179,7 +179,7 @@
     <section id="compare-skills" aria-labelledby="cmp-skills" class="anchor-target space-y-4">
       <div>
         <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="cmp-skills" class="section-title">{t(locale, 'characters.skills')}</h2>
+          <h2 id="cmp-skills" class="section-title grow">{t(locale, 'characters.skills')}</h2>
           {#if skillLevels > 1}
             <label class="flex items-center gap-2 text-sm text-foam-400">
               {t(locale, 'characters.skillLevel')}
@@ -222,9 +222,31 @@
 </div>
 
 <style>
+  /* The red of the big names is too dark for a name of this size. */
+  .hero-name {
+    --title-from: var(--color-crimson-300);
+  }
+  /* The look of a progress bar (thin rail, slanted end, node at the tip) in the colour of the value. */
+  .stat-rail {
+    display: block;
+    height: 5px;
+    background: linear-gradient(color-mix(in oklab, var(--color-hull-500) 75%, transparent) 0 0) 0 50% / 100% 2px no-repeat;
+  }
   .stat-bar {
     display: block;
     height: 100%;
+    background:
+      radial-gradient(circle at calc(100% - 2.5px) 50%, currentColor 2.1px, transparent 2.6px),
+      linear-gradient(125deg, currentColor calc(100% - 9px), transparent calc(100% - 8.5px));
+  }
+  @media (forced-colors: active) {
+    .stat-rail {
+      border-bottom: 1px solid CanvasText;
+    }
+    .stat-bar {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
   }
   .skill-row {
     display: grid;

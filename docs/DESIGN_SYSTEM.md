@@ -348,11 +348,11 @@ Added 2026-12-23, in `src/official.css` (components layer):
 
 | Official element | Wiki class or component | Where |
 | --- | --- | --- |
-| Name behind the character, half filled, half outlined | `GhostWord.svelte`, `.ghost-word` | character and Tidemark hero, page headers |
-| Map contour lines | `ContourLines.svelte`, `.contour-lines` | the same boxes; inline SVG drawn for this site, because `img-src` allows no `data:` picture |
+| Name behind the character, half filled, half outlined | `GhostWord.svelte`, `.ghost-word` | character and Tidemark hero, headers without a scene |
+| Map contour lines | `ContourLines.svelte`, `.contour-lines` | the same boxes and single cards; inline SVG drawn for this site, because `img-src` allows no `data:` picture. The shape is on the page once (`ContourShape.svelte` in the layout), every copy points to it |
 | Light disc with a rim | `.detail-hero-overlay` | character and Tidemark hero |
 | Fine crossed lines around the name, crimson name | `.crosshair`, `.title-crimson` | character hero |
-| "01/04 Character INFO" ticket | `.info-ticket` | place of the record in its list (`placeOf`) |
+| "01/04 Character INFO" ticket | `.info-ticket` in `.hero-place` | every detail page: place of the record in its list (`placeOf`); on a banner only where it has 38rem |
 | Red-to-orange info tag | `.tag-pair` | role, formation, damage type |
 | News label, numbered cards, "›››" | `.news-tag`, `.numeral`, `.chevrons` | home page, news, goals of the mini-games |
 | Red ring with the tick running out of it | `.check-box.check-done` | "I have done this" marks; an option (hide, count) keeps the square `.check-box` |
@@ -360,6 +360,13 @@ Added 2026-12-23, in `src/official.css` (components layer):
 | Reward tickets, stub with a number | `.reward-ticket`, `.goal-stub` | star rewards of the abyss, goals of the mini-games |
 | Digits in the display face inside a sentence | `.digits` | counts such as 4/69; its font face covers "/" and the digits only |
 | Grid with nodes, line with a diamond | `body`, `.section-title::after` | background, section titles |
+| Card with map lines in its free corner, its number at the right | `.map-card` with `ContourLines`, `.map-card-number`, `.numbered-head` | single cards that open a page or a section; at most about eight on a page, never the tiles of a grid |
+| Ticket stub with a code | `.chip.stage-stub`, `.stage-stubs` around lists of links, `ScriptLinks.svelte` | every stage code: stages, drops, dungeon floors, story parts |
+| Torn slips | `.pity-ticket`, `.tear-head`, `.torn-ticket` | guarantees of the channels, heads of price and level tables, red goal tickets |
+| Red half of a tag pair, followed by "›››" | `.tag-lead` | condition and effect, e.g. "2 pieces" |
+| Two sides over a slanted cut | `.versus` | the two armies of Deck Defense |
+| Small red diamond, red triangles, red foot bar | `.sub-head`, `.point-list`, `.topic` | headings under a section title, points of a list, boxes that fold out |
+| Counts in the display digits | `.count` | behind section titles; a box of fixed size, because its font comes late |
 
 Decorative words are Latin and drawn with `content: … / ''`, so they are not read out or found by a
 search in the page. Print and `forced-colors` leave the decoration out.

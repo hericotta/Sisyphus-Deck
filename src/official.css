@@ -29,9 +29,6 @@ html[data-theme='light'] {
   stroke-width: 1;
   pointer-events: none;
 }
-.contour-lines path {
-  vector-effect: non-scaling-stroke;
-}
 
 /* GhostWord.svelte: as wide as its box whatever the length of the word (--len, in letters). The
    box around it needs `container-type: inline-size`. */
@@ -106,6 +103,7 @@ html[data-theme='light'] {
 .hero-place {
   position: absolute;
   inset: 0;
+  max-width: none;
   contain: strict;
   pointer-events: none;
 }
@@ -312,6 +310,12 @@ html[data-theme='light'] .info-ticket {
   .crosshair::before,
   .crosshair::after {
     display: none;
+  }
+  /* Letters filled with a gradient are blank on paper: browsers leave backgrounds out. */
+  .title-crimson,
+  .numeral {
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
 }
 
@@ -574,6 +578,22 @@ legend.section-title {
   }
 }
 
+/* The ticket of a detail page stands on the scene of its banner. Without a scene, on a phone, the
+   title needs the row. */
+.page-head > .hero-place {
+  display: none;
+}
+@container (min-width: 38rem) {
+  .page-head > .hero-place {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+  .page-head > .hero-place ~ div {
+    padding-right: 9rem;
+  }
+}
+
 /* ---- Rewards and progress ------------------------------------------------ */
 
 /* Digits and "/" in the display numerals, whatever the words around them. */
@@ -655,4 +675,451 @@ legend.section-title {
   height: 1.5rem;
   --cross-x: 24%;
   --cross-y: 62%;
+}
+
+/* ---- Characters, gear and recruitment ------------------------------------ */
+
+/* A card whose top right corner is free: map lines there, fading out towards the words. The
+   smaller the card, the lower they are, so that they stay out of the running text. */
+.map-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.map-card > .contour-lines {
+  left: auto;
+  width: min(44rem, 75%);
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 10 / 3;
+  mask:
+    linear-gradient(to left, #000 45%, #0000),
+    linear-gradient(#000 55%, #0000);
+  mask-composite: intersect;
+}
+/* 01, 02 … of a few cards in a fixed order. A layer of its own size, so that only the number is
+   drawn again when its font arrives. */
+.map-card-number {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 4rem;
+  height: 2.25rem;
+  contain: strict;
+  text-align: right;
+}
+/* Phones keep the room for the name, and do not fetch the font of the numerals for this. */
+@media (width < 40rem) {
+  .map-card-number {
+    display: none;
+  }
+}
+/* On a dark card the black tape would not be seen. */
+.map-card .tape-label {
+  background: #33333a;
+}
+html[data-theme='light'] .map-card .tape-label {
+  background: #1b1b1d;
+}
+
+/* The red half of a .tag-pair on its own: the condition in front of "›››". */
+.tag-lead {
+  flex: none;
+  border-radius: 3px;
+  background: linear-gradient(100deg, #c41d3b 35%, #cf3d2a 100%);
+  padding-inline: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: #fff;
+}
+
+/* A guarantee as a slip torn off at both ends, red for 5★ and gold for 4★. */
+.pity-ticket {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  mask:
+    radial-gradient(circle 1.6px at 0 50%, #0000 94%, #000) 0 0 / 100% 5px round,
+    radial-gradient(circle 1.6px at 100% 50%, #0000 94%, #000) 0 0 / 100% 5px round;
+  mask-composite: intersect;
+}
+/* Two of them fit side by side on a common phone. */
+@media (width < 40rem) {
+  .pity-ticket {
+    padding-inline: 0.375rem;
+    font-size: 0.6875rem;
+  }
+}
+.pity-ticket-gold {
+  background: linear-gradient(170deg, #efcb78, #d9a93f);
+  color: #1b1b1d;
+}
+
+/* Head of a price table: torn off along a dashed line, like the stub of a ticket. */
+.tear-head {
+  background: color-mix(in oklab, var(--color-hull-600) 30%, transparent);
+}
+.tear-head > tr {
+  border-bottom: 1px dashed color-mix(in oklab, var(--color-foam-500) 70%, transparent);
+}
+
+@media (forced-colors: active) {
+  .tag-lead,
+  .pity-ticket {
+    border: 1px solid CanvasText;
+    mask: none;
+  }
+}
+/* Paper leaves the grounds out, and with them white words and words coloured by their ground. */
+@media print {
+  .tag-lead,
+  .pity-ticket:is(.ticket-red, .pity-ticket-gold) {
+    border: 1px solid;
+    background: none;
+    color: inherit;
+    mask: none;
+  }
+}
+
+/* ---- Combat and events --------------------------------------------------- */
+
+/* Label, name and number of a card. On a phone the number shares the row of the label only, so
+   that the name keeps the whole width. */
+.numbered-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: start;
+}
+/* A box of fixed size: when the font of the number arrives, only the number is drawn again. */
+.numbered-head > .numeral {
+  grid-area: 1 / 2 / span 2;
+  width: 3.5rem;
+  height: 2.25rem;
+  contain: strict;
+  text-align: right;
+}
+@media (width < 40rem) {
+  .numbered-head > .numeral {
+    grid-area: 1 / 2;
+    width: 2.5rem;
+    height: 1.625rem;
+    font-size: 1.625rem;
+  }
+  .numbered-head > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A red ticket in parts that hold together at a perforated line, whatever the height of a part:
+   the notches of `.ticket` sit on the shared edge. The parts carry .ticket-edge as well, which
+   keeps them from sliding in one by one. */
+.torn-ticket {
+  max-width: 28rem;
+  filter: drop-shadow(0 6px 10px rgb(196 29 59 / 0.22));
+}
+.torn-ticket > .ticket {
+  --notch: 8px;
+  max-width: none;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.07) 0 1px, transparent 1.5px) 0 0 / 6px 6px,
+    linear-gradient(170deg, #c41d3b, #a3142e);
+}
+.torn-ticket > .ticket:first-child {
+  --notch-y: 100%;
+  background:
+    radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.07) 0 1px, transparent 1.5px) 0 0 / 6px 6px,
+    linear-gradient(170deg, #d62441, #c41d3b);
+}
+.torn-ticket > .ticket:last-child {
+  --notch-y: 0%;
+}
+.torn-ticket > .ticket:only-child {
+  --notch-y: 50%;
+}
+.torn-ticket .chip {
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.18);
+  color: inherit;
+}
+
+/* Floors of a dungeon: the stub of a stage code (.stage-stubs below), as wide as its words. */
+.stage-stubs.floor-stubs .chip[href^='/stages/'] {
+  width: auto;
+  padding-left: 0.625rem;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+/* Two sides (each a .map-card) facing each other over a slanted cut, dark against red in both
+   themes. */
+.versus {
+  --slant: 1.5rem;
+  --contour: rgb(255 255 255 / 0.12);
+  position: relative;
+  display: grid;
+}
+.versus-side {
+  padding: 1rem 5rem calc(1rem + var(--slant) / 2) 1rem;
+  background: linear-gradient(170deg, #3a3a41, #232328 60%, #1b1b1d);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+}
+.versus-side + .versus-side {
+  margin-top: calc(0.375rem - var(--slant));
+  padding: calc(1rem + var(--slant) / 2) 1rem 1rem;
+  border-bottom-left-radius: 1.375rem;
+  background: linear-gradient(170deg, #d62441, #c41d3b 45%, #a3142e);
+  clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+}
+.versus-side:first-child {
+  border-top-right-radius: 1.375rem;
+}
+.versus-side + .versus-side > .versus-side-head {
+  padding-right: 4rem;
+}
+.versus-side .chip {
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.2);
+  color: inherit;
+}
+.versus-mark {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  display: grid;
+  width: 4rem;
+  height: 2.5rem;
+  place-items: center;
+  overflow: hidden;
+  font: 400 2.125rem/1 var(--font-num);
+  letter-spacing: -0.04em;
+  color: #fff;
+  -webkit-text-stroke: 5px #1b1b1d;
+  paint-order: stroke;
+  transform: translateY(-50%) skewX(-12deg);
+  pointer-events: none;
+}
+.versus-mark::before {
+  content: attr(data-word) / '';
+}
+@media (min-width: 48rem) {
+  .versus {
+    --slant: 2.25rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .versus-side {
+    padding: 1.125rem 4.5rem 1.125rem 1.25rem;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+  .versus-side:first-child {
+    border-radius: 0 0 0 1.375rem;
+    margin-right: calc(var(--slant) / -2);
+  }
+  .versus-side + .versus-side {
+    margin-top: 0;
+    margin-left: calc(var(--slant) / -2 + 0.5rem);
+    padding: 1.125rem 1.25rem 1.125rem 4.5rem;
+    border-radius: 0 1.375rem 0 0;
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .versus-side + .versus-side > .versus-side-head {
+    padding-right: 0;
+  }
+  .versus-mark {
+    right: auto;
+    left: 50%;
+    width: 6rem;
+    height: 3.5rem;
+    font-size: 3rem;
+    transform: translate(-50%, -50%) skewX(-12deg);
+  }
+}
+
+/* Without the coloured grounds the words take the colour of the page, in plain boxes. */
+@media (forced-colors: active) {
+  .torn-ticket {
+    filter: none;
+  }
+  .torn-ticket > .ticket:nth-child(n),
+  .versus-side:nth-child(n) {
+    margin: 0;
+    border: 1px solid CanvasText;
+    background: none;
+    mask: none;
+    clip-path: none;
+  }
+  .versus-mark {
+    display: none;
+  }
+}
+@media print {
+  .torn-ticket {
+    filter: none;
+  }
+  .torn-ticket > .ticket:nth-child(n),
+  .versus-side:nth-child(n) {
+    margin: 0;
+    border: 1px solid;
+    background: none;
+    color: var(--color-foam-100);
+    mask: none;
+    clip-path: none;
+  }
+  .versus-mark {
+    display: none;
+  }
+}
+
+/* ---- Story, items and progress ------------------------------------------- */
+
+/* Under a section title: a small red diamond, as at the tip of the title's line, and the name. */
+.sub-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  color: var(--color-foam-200);
+}
+.sub-head:not(:has(> .tape-label))::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  margin-inline: 0.0625rem;
+  background: var(--color-crimson-500);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* How many there are, in the display numerals. A box of its own size: when their font arrives,
+   the long lists around it stay as they are. */
+.count {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1rem;
+  flex: none;
+  align-items: center;
+  contain: strict;
+  font: 400 0.75rem/1 'ZR Digits', var(--font-sans);
+  color: var(--color-foam-400);
+}
+
+/* Code of a stage: the stub of a ticket, serrated on the left, with the tear line on the right.
+   The shape is a layer behind the text, because a mask would cut the focus ring of a link.
+   Together with .chip; inside .stage-stubs the links of a list of codes take it by themselves. */
+.chip.stage-stub,
+.stage-stubs .chip[href^='/stages/'] {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 1.375rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  padding: 0 0.6875rem 0 0.5rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--color-foam-100);
+  transition: color var(--duration-fast);
+}
+.chip.stage-stub::before,
+.stage-stubs .chip[href^='/stages/']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(var(--color-foam-500) 0 2px, transparent 2px 4px) calc(100% - 5px) 50% / 1px calc(100% - 6px) no-repeat,
+    var(--color-hull-600);
+  mask:
+    radial-gradient(circle 2px at calc(100% - 5.5px) 0, #0000 94%, #000),
+    radial-gradient(circle 2px at calc(100% - 5.5px) 100%, #0000 94%, #000),
+    radial-gradient(circle 1.4px at 0 50%, #0000 94%, #000) 0 0 / 100% 4px round;
+  mask-composite: intersect;
+}
+.stage-stubs .chip[href^='/stages/'] {
+  width: 2.5rem;
+  padding-left: 0.1875rem;
+  font-family: var(--font-num);
+  font-weight: 400;
+}
+.stage-stubs .chip[href^='/stages/'] > span {
+  overflow: visible;
+}
+@media (hover: hover) {
+  a.chip.stage-stub:hover,
+  .stage-stubs .chip[href^='/stages/']:hover {
+    color: #fff;
+  }
+  a.chip.stage-stub:hover::before,
+  .stage-stubs .chip[href^='/stages/']:hover::before {
+    background-color: var(--color-crimson-500);
+  }
+}
+
+/* The points of a list, as in the news. */
+.point-list > li {
+  position: relative;
+  padding-left: 1rem;
+}
+.point-list > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4375rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  background: var(--color-crimson-500);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* A box that folds out: red along the foot while it is open or pointed at, as under the tiles of
+   the home page. The layer has the corners of the box, so nothing needs to be cut off. */
+.topic {
+  position: relative;
+}
+.topic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(var(--color-crimson-500) 0 0) 0 100% / 100% 3px no-repeat;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.topic[open]::after {
+  transform: none;
+}
+@media (hover: hover) {
+  .topic:has(> summary:hover)::after {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topic::after {
+    transition: transform var(--duration-base) var(--ease-quart);
+  }
+}
+
+@media (forced-colors: active) {
+  .chip.stage-stub,
+  .stage-stubs .chip[href^='/stages/'] {
+    border: 1px solid;
+    padding-inline: 0.25rem;
+  }
+  .chip.stage-stub::before,
+  .stage-stubs .chip[href^='/stages/']::before,
+  .topic::after {
+    display: none;
+  }
 }
