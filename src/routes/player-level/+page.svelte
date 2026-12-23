@@ -52,7 +52,7 @@
 
   <section>
     <h2 class="section-title mb-3">{t(locale, 'pl.table')}</h2>
-    <div class="panel overflow-x-auto p-0">
+    <div class="panel max-w-5xl overflow-x-auto p-0">
       <table class="w-full text-sm tabular-nums">
         <thead class="text-2xs uppercase tracking-wide text-foam-500">
           <tr class="border-b border-hull-600/60 align-bottom">

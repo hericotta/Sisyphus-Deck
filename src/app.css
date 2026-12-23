@@ -201,6 +201,12 @@
 }
 
 @layer base {
+  /* Long rows: the one under the pointer is marked. */
+  @media (hover: hover) {
+    main tbody > tr:hover {
+      background: color-mix(in oklab, var(--color-hull-600) 28%, transparent);
+    }
+  }
   html {
     color-scheme: dark;
     scrollbar-color: var(--color-hull-600) var(--color-hull-950);

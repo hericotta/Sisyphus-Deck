@@ -9,6 +9,34 @@
     --content-max: 128rem;
   }
 }
+@media (min-width: 137.5rem) {
+  /* Rows of a name and a value: two side by side, so the eye does not cross the whole screen. */
+  .row-pairs,
+  .table-pairs > tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+  .row-pairs > :nth-last-child(2):nth-child(odd),
+  .table-pairs > tbody > :nth-last-child(2):nth-child(odd) {
+    border-bottom-width: 0;
+  }
+  .table-pairs {
+    display: block;
+  }
+  .table-pairs > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-pairs > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 6rem;
+  }
+}
 @media (min-width: 187.5rem) {
   :root {
     --content-max: 144rem;

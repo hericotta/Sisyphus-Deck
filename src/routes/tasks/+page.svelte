@@ -53,7 +53,7 @@
 {#if !kinds.length}<NoMatch {locale} {query} onreset={() => ((query = ''), (hideDone = false))} />{/if}
 
 {#snippet taskList(list: any[], once: boolean)}
-  <ul class="divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
+  <ul class="row-pairs divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
     {#each list as task (task.id)}
       {@const title = display(task.title, locale).text}
       {@const desc = display(task.description, locale).text}

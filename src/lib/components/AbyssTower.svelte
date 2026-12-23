@@ -57,7 +57,7 @@
 </ol>
 {:else if tab === 'supports'}
   <p class="mt-3 text-xs text-foam-500">{t(locale, 'abyss.supportsNote')}</p>
-  <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4">
     {#each tower.buffs as buff (buff.id)}
       <li class="tile">
         <div class="flex flex-wrap items-center gap-1.5">
