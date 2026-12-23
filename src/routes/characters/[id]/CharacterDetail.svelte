@@ -56,6 +56,16 @@
     }
   }
   let scripts = $derived(data.scripts);
+  // What each affinity level opens: messages and a story from level 1, an archive from level 2.
+  let affinityLevels = $derived(
+    [...new Set<number>([...scripts.own, ...chapters].map((entry: any) => entry.level))]
+      .sort((a, b) => a - b)
+      .map((level) => ({
+        level,
+        scripts: scripts.own.filter((script: any) => script.level === level),
+        chapter: chapters.find((chapter: any) => chapter.level === level) ?? null
+      }))
+  );
   let hasStory = $derived(chapters.length > 0 || Boolean(story.text) || scripts.own.length > 0 || scripts.main.length > 0);
   // Voice IDs end in the VoiceRule type (e.g. 300121 -> 21, Ultimate); the
   // trigger text comes from VoiceRule, rewritten as voice.trigger.<type>.
@@ -372,41 +382,43 @@
   {#if hasStory}
   <section id="story" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.story')}</h2>
-    {#if chapters.length}
-      <div class="space-y-2">
-        {#each chapters as chapter, index (chapter.level)}
-          <details
-            class="story-chapter panel-flat"
-            open={openChapters[chapter.level] ?? index === 0}
-            ontoggle={(event) => {
-              const isOpen = (event.currentTarget as HTMLDetailsElement).open;
-              openChapters[chapter.level] = isOpen;
-              if (isOpen && !chapter.body) loadChapters();
-            }}
-          >
-            <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
-              <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
-              <span class="font-medium text-foam-100">{chapter.titleText ?? `#${index + 1}`}</span>
-              <span class="ml-auto text-2xs text-foam-500">{tf(locale, 'characters.chapterUnlock', { level: chapter.level })}</span>
-            </summary>
-            <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
-              {#if chapter.body}
-                <div class="story-body">{chapter.body}</div>
-              {:else if storyState === 'error'}
-                <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
-              {:else}
-                <p class="animate-pulse text-xs text-foam-500">{t(locale, 'common.loading')}</p>
-              {/if}
-            </div>
-          </details>
+    {#if affinityLevels.length}
+      {#if !scripts.own.length}<p class="mb-3 text-xs leading-5 text-foam-400">{t(locale, 'characters.noAffinityStory')}</p>{/if}
+      <ol class="space-y-4">
+        {#each affinityLevels as { level, scripts: opened, chapter } (level)}
+          <li>
+            <h3 class="sub-head mb-2">{tf(locale, 'characters.affinityLevel', { level })}</h3>
+            {#if opened.length}<ScriptLinks scripts={opened} {locale} columns />{/if}
+            {#if chapter}
+              <details
+                class="story-chapter panel-flat {opened.length ? 'mt-1.5' : ''}"
+                open={openChapters[level] ?? chapter === chapters[0]}
+                ontoggle={(event) => {
+                  const isOpen = (event.currentTarget as HTMLDetailsElement).open;
+                  openChapters[level] = isOpen;
+                  if (isOpen && !chapter.body) loadChapters();
+                }}
+              >
+                <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
+                  <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
+                  <span class="font-medium text-foam-100">{chapter.titleText ?? `#${level}`}</span>
+                </summary>
+                <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
+                  {#if chapter.body}
+                    <div class="story-body">{chapter.body}</div>
+                  {:else if storyState === 'error'}
+                    <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
+                  {:else}
+                    <p class="animate-pulse text-xs text-foam-500">{t(locale, 'common.loading')}</p>
+                  {/if}
+                </div>
+              </details>
+            {/if}
+          </li>
         {/each}
-      </div>
+      </ol>
     {:else if story.text}
       <div class="story-body panel-flat px-4 py-4 sm:px-6">{story.text}</div>
-    {/if}
-    {#if scripts.own.length}
-      <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-100">{t(locale, 'story.characterStories')}</h3>
-      <ScriptLinks scripts={scripts.own} {locale} columns />
     {/if}
     {#if scripts.main.length}
       <details class="story-chapter panel-flat mt-4">
@@ -497,7 +509,7 @@
   <section id="posts" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'story.kind.moment')}</h2>
     <div class="post-feed">
-      {#each showAllPosts ? posts : posts.slice(0, POST_PREVIEW) as post (post.path)}<PostCard {post} {locale} link showAuthor={false} />{/each}
+      {#each showAllPosts ? posts : posts.slice(0, POST_PREVIEW) as post (post.path)}<PostCard {post} {locale} link />{/each}
     </div>
     {#if posts.length > POST_PREVIEW}
       <div class="flex justify-center">

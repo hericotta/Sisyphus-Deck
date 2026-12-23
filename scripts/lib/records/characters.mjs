@@ -148,20 +148,22 @@ export function buildCharacters({
         const dataName = star[field];
         const skill = dataName ? skillByDataName.get(dataName) : null;
         if (!skill) continue;
-        const ultimateMatch = String(dataName).match(/_Ultimate(?:_(\d+))?$/);
+        // The third skill is the Ultimate; each Reconstruction replaces it. The names do not
+        // tell which: Coviello's go from _Ultimate_1, everyone else's from _Ultimate.
+        const isUltimate = field === 'SkillID3';
         const category = /_Attack_1$/.test(dataName)
           ? 'normal'
           : /_Attack_2$/.test(dataName)
             ? 'skill'
-            : ultimateMatch
-              ? ultimateMatch[1]
-                ? 'resonance'
-                : 'ultimate'
+            : isUltimate
+              ? star.StarLevel === 0
+                ? 'ultimate'
+                : 'resonance'
               : 'other';
         skillEntries.push({
           star: star.StarLevel,
           category,
-          resonanceLevel: ultimateMatch ? Number(ultimateMatch[1] ?? 0) : null,
+          resonanceLevel: isUltimate ? star.StarLevel : null,
           skillId: skill.ID,
           iconSrc: skillIconSrc(skill),
           dataName,

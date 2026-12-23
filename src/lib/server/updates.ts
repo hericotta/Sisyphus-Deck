@@ -86,6 +86,38 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'posts-and-choices',
+    date: '2026-12-23',
+    title: {
+      vi: 'Khoảnh khắc như bài đăng, lựa chọn ra lựa chọn',
+      en: 'Moments look like posts, choices like choices',
+      zh: '动态更像帖子，选项更像选项'
+    },
+    points: [
+      {
+        vi: 'Mỗi khoảnh khắc được trình bày như một bài đăng mạng xã hội: người đăng và dịp đăng ở trên, ảnh tràn hai mép, số bình luận, rồi các bình luận dạng bong bóng; câu trả lời nằm dưới bình luận mà nó đáp lại.',
+        en: 'Every moment is laid out like a post of a social network: who posts and on what occasion at the top, the picture from edge to edge, the number of comments, and the comments as bubbles, with an answer under the comment it replies to.',
+        zh: '每条动态都采用社交帖子的排版：顶部是发布者和发布契机，图片左右通栏，随后是评论数和气泡式评论，回复会挂在对应的评论下方。'
+      },
+      {
+        vi: 'Những câu để bạn chọn trong cốt truyện, tin nhắn và lời mở đầu của Vết Triều nằm trong một khung riêng giữa cuộc trò chuyện, có đánh số và chữ "hoặc" ở giữa, không còn trông như hai câu nói liên tiếp.',
+        en: 'The lines you choose from in stories, messages and Tidemark openers stand in a frame of their own in the middle of the conversation, numbered and with "or" between them. They no longer look like two lines said one after the other.',
+        zh: '剧情、短信和汐痕开场白中供你选择的台词，现在集中在对话中间的独立框内，带有编号，并以“或”隔开，不再像连续说出的两句话。'
+      },
+      {
+        vi: 'Trang nhân vật xếp tin nhắn, truyện và hồ sơ theo từng cấp Độ Thân Thiết, bắt đầu từ cấp 1. Nhân vật nào chưa có truyện trong dữ liệu game thì có ghi rõ.',
+        en: 'Character pages list messages, stories and archives by Affinity level, from level 1 on. Where the game data has no story for a character yet, the page says so.',
+        zh: '角色页面按好感度等级列出短信、剧情和档案，从1级开始。游戏数据中暂无剧情的角色会加以说明。'
+      },
+      {
+        vi: 'Coviello đã có Tuyệt Kỹ, trước đây trang nhân vật và trang so sánh bỏ sót.',
+        en: 'Coviello has his Ultimate, which his page and the comparison had left out.',
+        zh: '补上了科维耶洛的大招，此前角色页面和对比页面均有遗漏。'
+      }
+    ],
+    link: { href: '/story?kind=moment', label: { vi: 'Xem các khoảnh khắc', en: 'See the moments', zh: '查看动态' } }
+  },
+  {
     id: 'official-look',
     date: '2026-12-23',
     title: {

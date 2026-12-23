@@ -23,6 +23,22 @@ test('every skill carries the cooldown of the skill table, and an Ultimate its e
   }
 });
 
+test('every character has all skills: attack, skill, Ultimate and five Reconstructions', () => {
+  for (const { id, skillGroups, skills } of characters) {
+    const { normal, skill, ultimate, resonance } = skillGroups;
+    assert.equal(resonance.length, 5, `${id}`);
+    for (const entry of [normal, skill, ultimate, ...resonance]) {
+      assert.ok(entry?.skillId && entry.iconSrc, `${id}: a skill is missing`);
+      for (const locale of ['zh', 'vi', 'en']) assert.ok(entry.name[locale] && entry.description[locale], `${entry.dataName} ${locale}`);
+    }
+    assert.equal(new Set([normal, skill, ultimate, ...resonance].map((entry) => entry.skillId)).size, 8, `${id}: a skill is listed twice`);
+    assert.deepEqual(skills.filter((entry) => entry.category === 'ultimate').map((entry) => entry.skillId), [ultimate.skillId]);
+  }
+  // The names of Coviello's start at _Ultimate_1, one higher than everyone else's.
+  assert.equal(hero(5010).skillGroups.ultimate.dataName, 'Coviello_Ultimate_1');
+  assert.equal(hero(5010).skillGroups.resonance[0].dataName, 'Coviello_Ultimate_2');
+});
+
 test('the damage of AXE is based on his own Max HP', () => {
   const { normal, skill, ultimate, resonance } = hero(5006).skillGroups;
   for (const { description } of [normal, skill, ultimate, ...resonance]) {

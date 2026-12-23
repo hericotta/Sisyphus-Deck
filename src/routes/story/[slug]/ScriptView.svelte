@@ -1,13 +1,21 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { r2Src } from '#lib/assets';
+  import ChoiceList from '#lib/components/ChoiceList.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import type { ScriptBlock } from '#lib/server/story';
 
   // The lines of a script: a block per run of the same speaker, the player's
-  // own lines on the right, and the scene picture where the background changes.
+  // own lines on the right, what the player may choose to say in the middle, and
+  // the scene picture where the background changes.
   type Person = { name: string; iconSrc: string | null; path: string | null; player: boolean };
-  let { blocks, cast, locale }: { blocks: ScriptBlock[]; cast: Person[]; locale: Locale } = $props();
+  let {
+    blocks,
+    cast,
+    locale,
+    alternatives = false
+  }: { blocks: ScriptBlock[]; cast: Person[]; locale: Locale; /** The choices are options of one another, each followed by its answer. */ alternatives?: boolean } = $props();
+  const numberOf = (index: number) => blocks.slice(0, index + 1).filter((block) => block.type === 'choice').length;
 </script>
 
 <ol class="script">
@@ -21,6 +29,8 @@
       <li class="script-narration">
         {#each block.texts as text, line (line)}<p>{text}</p>{/each}
       </li>
+    {:else if block.type === 'choice'}
+      <li class="script-choice"><ChoiceList options={block.texts} {locale} label={t(locale, 'story.choice')} who={cast[block.who]} number={alternatives ? numberOf(index) : 0} /></li>
     {:else}
       {@const person = cast[block.who]}
       <li class="script-speech" class:script-player={person.player}>
@@ -28,14 +38,10 @@
         <div class="min-w-0">
           <p class="script-name">
             {#if person.path}<a href={person.path}>{person.name}</a>{:else}{person.name}{/if}
-            {#if block.type === 'choice'}<span class="script-choice">{t(locale, 'story.choice')}</span>{/if}
           </p>
-          <!-- The options of a choice stand apart: only one of them is said. -->
-          {#each block.type === 'choice' ? block.texts.map((text) => [text]) : [block.texts] as texts, bubble (bubble)}
-            <div class="script-bubble">
-              {#each texts as text, line (line)}<p>{text}</p>{/each}
-            </div>
-          {/each}
+          <div class="script-bubble">
+            {#each block.texts as text, line (line)}<p>{text}</p>{/each}
+          </div>
         </div>
       </li>
     {/if}
@@ -120,10 +126,6 @@
     color: var(--color-foam-100);
   }
 
-  .script-bubble + .script-bubble {
-    margin-top: 0.375rem;
-  }
-
   .script-player {
     grid-template-columns: minmax(0, 1fr) 2.75rem;
     padding-right: 0;
@@ -146,13 +148,7 @@
     border-radius: 0.625rem 0 0.625rem 0.625rem;
     background: color-mix(in oklab, var(--color-crimson-500) 10%, var(--color-hull-900));
   }
-  .script-choice {
-    order: -1;
-    background: var(--color-crimson-500);
-    clip-path: polygon(0.25rem 0, 100% 0, calc(100% - 0.25rem) 100%, 0 100%);
-    padding: 0 0.625rem;
-    font-size: 0.6875rem;
-    line-height: 1.125rem;
-    color: #fff;
+  .script > li.script-choice {
+    width: min(100%, 34rem);
   }
 </style>

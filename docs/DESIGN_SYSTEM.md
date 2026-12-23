@@ -369,6 +369,8 @@ Added 2026-12-23, in `src/official.css` (components layer):
 | Counts in the display digits | `.count` | behind section titles; a box of fixed size, because its font comes late |
 | Ticket in two parts, torn between the notches | `.settings-head`, `.settings-body` | settings window; the option in use is a red stub like the current link of the side bar |
 | Latin word cut off by the edge of a red ticket | `.ticket-word` | settings window, crew card of the profile |
+| Slip torn off along both long sides, numbered stubs, "or" between them | `ChoiceList.svelte` | everything the player may choose to say: story scripts, messages, crew talks, Tidemark openers. A line that is said is a bubble; an option never is |
+| Picture in a red ring | `PostCard.svelte` | posts of the crew (Moments), laid out like a social network. The data has no hour and no likes, so none are shown |
 
 Phones show the same elements as a desktop, arranged for the width: the scene of a header is a band
 across its top with the ticket on it (`.page-head-scene`), the red ticket of the home page and the

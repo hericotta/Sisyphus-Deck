@@ -203,11 +203,14 @@ try {
   const chatHtml = await (await expectStatus(origin, '/story/hobby-300101', 200)).text();
   for (const [part, pattern] of [
     ['who sends it', /href="\/characters\/3001"/],
-    ['a line of the player', /class="script-speech[^"]* script-player/],
+    ['the options of the player side by side', /class="choice-mark[^>]*>(?:<!--[^>]*-->)*1<.*?class="choice-or.*?class="choice-mark[^>]*>(?:<!--[^>]*-->)*2</s],
     ['its story', /href="\/story\/avg-29"[^>]*rel="next"|rel="next"[^>]*href="\/story\/avg-29"/]
   ]) {
     assert.match(chatHtml, pattern, `conversation does not show ${part}`);
   }
+  // An option is not a line that was said: here the player only chooses.
+  assert.doesNotMatch(chatHtml, /script-player/, 'an option looks like a line of the player');
+  assert.match(await (await expectStatus(origin, '/story/hobby-500101', 200)).text(), /class="script-speech[^"]* script-player/, 'conversation does not show a line of the player');
   checks.push('/story/hobby-300101 is a whole conversation');
 
   // The set page links every piece, and the title says which piece is open.
