@@ -7,6 +7,7 @@
 export class ScrollSpy {
   active = $state('');
   #chosen = false;
+  #opened = false;
   #travelling: ReturnType<typeof setTimeout> | undefined;
 
   choose(id: string): void {
@@ -45,7 +46,9 @@ export class ScrollSpy {
     };
     addEventListener('scroll', onscroll, { passive: true });
 
-    const linked = ids.find((id) => `#${id}` === location.hash);
+    // The address names a section only for the opening of the page, not for a list that changes later.
+    const linked = this.#opened ? undefined : ids.find((id) => `#${id}` === location.hash);
+    this.#opened = true;
     if (linked) this.choose(linked);
 
     return () => {

@@ -1023,6 +1023,9 @@ const vi = {
   "common.clearFilters": "Xóa bộ lọc",
   "common.searchAll": "Tìm \"{q}\" trên toàn trang web",
   "search.inAllTypes": "Xem {n} kết quả ở loại khác",
+  "mplan.copy": "Sao chép danh sách còn thiếu",
+  "mplan.copied": "Đã sao chép.",
+  "mplan.copyByHand": "Trình duyệt không cho sao chép tự động. Chọn đoạn chữ dưới đây để chép.",
 };
 
 export default vi;
