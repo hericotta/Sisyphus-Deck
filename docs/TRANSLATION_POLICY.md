@@ -20,7 +20,9 @@ Text that is not in the text map has its own files:
 
 - names of the few things the text map leaves unnamed: `WORKING_NAME` in `scripts/lib/items.mjs`
   and `devName` in `scripts/lib/records/enemies.mjs`
-- lines of the story scripts: `data/localization/story-literal-translations.json`
+- lines of the story scripts: `data/localization/story-literal-translations.json`. `entries` holds one
+  translation per Chinese text; `lines` holds the few lines (`"3001ps:73"`) whose Chinese somebody
+  else says too, in another tone
 - character archives taken over from the archive site: `data/archive-overlay/`
 - the website's own wording: `src/lib/messages/{vi,en,zh}.ts`
 

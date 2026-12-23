@@ -12,6 +12,12 @@ import { navigatorName } from './placeholders.mjs';
 const CHOICE = 2;
 const END = 3;
 const PLAYER = 1;
+/**
+ * Two rows of the talk with Joshua name each other's speaker: he says where the first-aid kit is, the
+ * player finds it, and it is he who waits and falls asleep, as the story after it begins.
+ */
+const SWAPPED = new Set([40060412, 40060413]);
+const isPlayer = (row) => (row.Origin === PLAYER) !== SWAPPED.has(row.ID);
 /** The button under the last message says no more than "Go". */
 const GO = '前往';
 
@@ -43,7 +49,7 @@ export function readTextMessages({ rows, levels, pushes, hero, localize, playerI
           break;
         }
         if (row.Class !== CHOICE) {
-          lines.push({ type: 'speech', who: row.Origin === PLAYER ? 1 : 0, text: localize(row.Text[0]), ...aside });
+          lines.push({ type: 'speech', who: isPlayer(row) ? 1 : 0, text: localize(row.Text[0]), ...aside });
           continue;
         }
         // Each option is a row of its own that repeats the text; all lead to the same answer.

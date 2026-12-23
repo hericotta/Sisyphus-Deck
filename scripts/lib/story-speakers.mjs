@@ -24,14 +24,28 @@ const HIDDEN = {
   '01002001bb': { [NOBODY]: [38] }
 };
 
-const byLine = new Map(
-  Object.entries(HIDDEN).flatMap(([fileName, speakers]) =>
+/** Lines that stand under the other speaker's name: the same table for named lines, label by label. */
+const NAMED = {
+  // Severin repeats what Yuri has just said; Yuri answers "嗯。" and explains.
+  '3001ps': { '西维林,兰卡斯特家家主': [90] }
+};
+
+const byLineOf = (table) => new Map(
+  Object.entries(table).flatMap(([fileName, speakers]) =>
     Object.entries(speakers).flatMap(([speaker, lines]) => lines.map((line) => [`${fileName}:${line}`, speaker]))
   )
 );
 
-/** The speaker of a hidden line: a sprite name, PLAYER, NOBODY, or undefined when the screen is right. */
-export const hiddenSpeaker = (fileName, line) => byLine.get(`${fileName}:${line}`);
+const hidden = byLineOf(HIDDEN);
+const named = byLineOf(NAMED);
 
-/** Every corrected line, for the test that keeps the numbers on hidden lines. */
-export const correctedLines = [...byLine.keys()].map((key) => ({ fileName: key.split(':')[0], line: Number(key.split(':')[1]) }));
+/** The speaker of a hidden line: a sprite name, PLAYER, NOBODY, or undefined when the screen is right. */
+export const hiddenSpeaker = (fileName, line) => hidden.get(`${fileName}:${line}`);
+
+/** The label a named line should have, or undefined when its own is right. */
+export const namedSpeaker = (fileName, line) => named.get(`${fileName}:${line}`);
+
+/** Every corrected line, for the tests that keep the numbers on the lines they were read for. */
+const listOf = (lines) => [...lines].map(([key, speaker]) => ({ fileName: key.split(':')[0], line: Number(key.split(':')[1]), speaker }));
+export const correctedLines = listOf(hidden);
+export const renamedLines = listOf(named);

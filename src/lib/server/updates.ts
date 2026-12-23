@@ -86,6 +86,32 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'story-proofread',
+    date: '2026-12-23',
+    title: {
+      vi: 'Cốt truyện được đọc soát lại từng câu',
+      en: 'The story, proofread line by line',
+      zh: '剧情逐句校对'
+    },
+    points: [
+      {
+        vi: 'Toàn bộ 117 kịch bản, lời thoại nhân vật, tin nhắn, bài đăng và tóm tắt đã được đọc lại cùng bản tiếng Trung. Hơn 260 câu được sửa: sai nghĩa, sai người được nhắc tới, xưng hô không khớp và tên gọi chưa thống nhất.',
+        en: 'All 117 scripts, the voice lines, messages, posts and summaries were read again next to the Chinese. More than 260 texts are corrected: wrong meanings, the wrong person meant, and names that differed from place to place.',
+        zh: '对照中文重新通读了全部 117 份剧本、角色语音、短信、动态和剧情摘要，修正 260 多处译文，包括误译、指代错误、称呼不一致和译名不统一。'
+      },
+      {
+        vi: 'Hai chỗ ghi nhầm người nói đã đúng: câu "Vụ giết người?" ở màn 2-1 là của Severin, và hai tin nhắn cuối về hộp thuốc của Joshua nay về đúng bên.',
+        en: 'Two places with the wrong speaker are right now: "Murders?" in stage 2-1 is said by Severin, and the last two messages about Joshua\'s first-aid kit are on the right sides.',
+        zh: '更正了两处说话人：2-1 中的“凶杀案？”出自西维林；与约书亚关于医药箱的最后两条短信也已归到正确的一方。'
+      },
+      {
+        vi: 'Xưng hô với bạn đã thống nhất: Opray và bạn luôn là "tớ - cậu", còn bản tiếng Anh không gọi bạn là "he" nữa.',
+        en: 'You are addressed the same way everywhere: Opray and you are close friends in every Vietnamese line, and the English no longer calls you "he".',
+        zh: '对你的称呼已统一：越南语中你与奥普雷始终以好友口吻相称，英语中也不再用“he”指代你。'
+      }
+    ]
+  },
+  {
     id: 'right-face-for-every-line',
     date: '2026-12-23',
     title: {
