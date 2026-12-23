@@ -244,3 +244,56 @@ html[data-tv] :focus-visible {
     margin-top: 0.5rem !important;
   }
 }
+
+/* ---- High contrast (forced colours) and paper ---------------------------- */
+
+/* Backgrounds and shadows are dropped there: draw the slider bar, the focus ring of a slider
+   and the chosen item as lines. */
+@media (forced-colors: active) {
+  .range::-webkit-slider-runnable-track,
+  .progress-bar {
+    border: 1px solid CanvasText;
+  }
+  .range::-moz-range-track {
+    border: 1px solid CanvasText;
+  }
+  .range-dual .range::-webkit-slider-runnable-track {
+    border-color: transparent;
+  }
+  .range-dual::before {
+    border: 1px solid CanvasText;
+  }
+  .range:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  :is(a, button):is([aria-current]:not([aria-current='false']), [aria-selected='true'], [aria-pressed='true']):not(:focus-visible),
+  .chip-option:has(input:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+/* The layout switches to the light colours while printing. */
+@media print {
+  .vt-topbar,
+  .vt-rail,
+  .section-nav,
+  .detail-tabs-bar,
+  .detail-tabs-room,
+  /* a gradient is printed as plain white and would hide the art under it */
+  .detail-hero-scrim {
+    display: none !important;
+  }
+  :has(> .vt-rail) {
+    display: block !important;
+  }
+  .vt-page {
+    padding-top: 0;
+  }
+  .roster-card,
+  .menu-tile,
+  .ticket {
+    animation: none !important;
+  }
+}

@@ -120,6 +120,11 @@ export const devlog: Update[] = [
         zh: '超宽屏上，任务与商店每行并排显示两条，名称与数值不再相距过远。表格中鼠标所指的行会高亮。'
       },
       {
+        vi: 'Chế độ tương phản cao của hệ điều hành: thanh kéo và mục đang chọn hiện rõ. Khi in, trang dùng nền sáng và bỏ các thanh điều hướng.',
+        en: 'High-contrast mode of the operating system: sliders and chosen items are clearly visible. Printed pages use light colours and leave out the navigation bars.',
+        zh: '系统高对比度模式下，滑块和已选项目清晰可见。打印时页面使用浅色并省去导航栏。'
+      },
+      {
         vi: 'Đoạn văn dừng ở khoảng 100 ký tự mỗi dòng để dễ đọc trên màn hình rộng. Bảng Cài Đặt không còn bị cắt mép trên điện thoại hẹp.',
         en: 'Running text stops at about 100 characters a line, easier to read on wide screens. The settings are no longer cut off on narrow phones.',
         zh: '正文每行约 100 个字符即换行，宽屏上更易阅读。设置面板在窄屏手机上不再被裁切。'

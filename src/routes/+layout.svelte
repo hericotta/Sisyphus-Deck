@@ -13,6 +13,7 @@
   import BuiltWith from '#lib/components/BuiltWith.svelte';
   import { t } from '#lib/i18n';
   import { rememberVisit } from '#lib/recent';
+  import { currentTheme, type Theme } from '#lib/theme';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
   let collapsed = $state(false);
@@ -67,6 +68,17 @@
     if (to?.route.id?.includes('[') && page.status === 200) rememberVisit(to.url.pathname);
   });
 
+  // Paper gets the light colours; the visitor's theme comes back afterwards.
+  let screenTheme: Theme | undefined;
+  function setPrintTheme(printing: boolean) {
+    if (printing) screenTheme ??= currentTheme();
+    const theme = printing ? 'light' : screenTheme;
+    if (!theme) return;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    if (!printing) screenTheme = undefined;
+  }
+
   function toggleSidebar() {
     collapsed = !collapsed;
     localStorage.setItem('st-sidebar-collapsed', collapsed ? '1' : '0');
@@ -94,6 +106,8 @@
   <meta name="twitter:description" content={shareDesc} />
   <meta name="twitter:image" content={page.url.origin + '/og.jpg'} />
 </svelte:head>
+
+<svelte:window onbeforeprint={() => setPrintTheme(true)} onafterprint={() => setPrintTheme(false)} />
 
 <a
   href="#main-content"
