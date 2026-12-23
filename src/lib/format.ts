@@ -56,17 +56,45 @@ export function localeTag(locale: Locale): string {
   }
 }
 
-const numberFormats = new Map<string, Intl.NumberFormat>();
+/** The mark between thousands and the decimal mark. */
+const NUMBER_MARKS: Record<string, [string, string]> = { vi: ['.', ','], en: [',', '.'], zh: [',', '.'] };
+
+/** The digits of a plain decimal number, rounded half up at `max` decimals and grouped as `Intl` does it. */
+function writeNumber(value: number, [group, point]: [string, string], min: number, max: number): string | null {
+  let [whole, part = ''] = String(Math.abs(value)).split('.');
+  if (part.length > max) {
+    const scaled = Number(whole + part.slice(0, max)) + (part[max] >= '5' ? 1 : 0);
+    if (!Number.isSafeInteger(scaled)) return null;
+    const digits = String(scaled).padStart(max + 1, '0');
+    whole = digits.slice(0, digits.length - max);
+    part = digits.slice(digits.length - max);
+  }
+  part = part.replace(/0+$/, '').padEnd(min, '0');
+  const sign = value < 0 || Object.is(value, -0) ? '-' : '';
+  return `${sign}${whole.replace(/\B(?=(?:\d{3})+$)/g, group)}${part && point + part}`;
+}
+
+const numberFormats = new Map<string, { format(value: number): string }>();
 
 /**
- * Number format of a language. Building one takes about 60 times as long as using it, and a
- * page shows hundreds of numbers, so each is built once.
+ * Number format of a language. The first `Intl.NumberFormat` of a page makes the browser load the
+ * data of all its number formats, on a slow phone 35 ms in which the page does not answer. The
+ * three languages of the site need two marks each, so they are written here; `Intl` does the rest.
  */
-export function numberFormat(locale: Locale, minDigits = 0, maxDigits = 3): Intl.NumberFormat {
+export function numberFormat(locale: Locale, minDigits = 0, maxDigits = 3): { format(value: number): string } {
   const key = `${locale}/${minDigits}/${maxDigits}`;
   let format = numberFormats.get(key);
   if (!format) {
-    format = new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: minDigits, maximumFractionDigits: maxDigits });
+    const marks = NUMBER_MARKS[locale];
+    let intl: Intl.NumberFormat | undefined;
+    const byIntl = (value: number) =>
+      (intl ??= new Intl.NumberFormat(localeTag(locale), { minimumFractionDigits: minDigits, maximumFractionDigits: maxDigits })).format(value);
+    format = {
+      // Numbers that JavaScript itself writes with an exponent, and what is no number, are for Intl.
+      format: (value) =>
+        (marks && Number.isFinite(value) && (value === 0 || (Math.abs(value) >= 1e-6 && Math.abs(value) < 1e15)) ? writeNumber(value, marks, minDigits, maxDigits) : null) ??
+        byIntl(value)
+    };
     numberFormats.set(key, format);
   }
   return format;

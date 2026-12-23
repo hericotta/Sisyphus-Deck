@@ -51,7 +51,7 @@ export function buildSearchIndex(data) {
       name: row.name,
       excerptOf: row.description,
       iconSrc: row.assets?.avatarSrc,
-      words: [row.id, row.role?.name, row.damage?.name, row.formation?.name, ...row.profile.map((line) => line.value), row.story]
+      words: [row.id, row.role?.name, row.damage?.name, row.formation?.name, ...row.profile.map((line) => line.value), row.story, ...row.storyChapters.map((chapter) => chapter.text)]
     });
   }
   for (const row of data.tidemarks) {

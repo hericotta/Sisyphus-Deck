@@ -32,7 +32,7 @@ export const load: PageServerLoad = localizedLoad(({ params, locals, url }) => {
       })),
       blocks: scriptBlocks(entry, locals.locale),
       aside: scriptBlocks(entry, locals.locale, true),
-      lineCount: entry.lines.length,
+      lineCount: entry.lineCount,
       script: script
         ? { stage: script.stage, arc: script.arc ?? null, part: script.part, level: script.affinity?.level ?? null, bgmSrc: script.bgmSrc }
         : chat

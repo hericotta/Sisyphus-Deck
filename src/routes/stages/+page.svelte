@@ -18,12 +18,12 @@
   let chapterTitle = $derived(chapter ? [display(chapter.number, locale).text, display(chapter.name, locale).text].filter(Boolean).join(' · ') : '');
 </script>
 
-<svelte:head><title>{t(locale, 'stage.title')} · {t(locale, 'site.title')}</title></svelte:head>
+<svelte:head><title>{t(locale, 'nav.stages')} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader
   domain="voyage"
   microLabel={t(locale, 'domain.voyage.micro')}
-  title={chapterTitle || t(locale, 'stage.title')}
+  title={chapterTitle || t(locale, 'nav.stages')}
   description={display(chapter?.description, locale).text ?? t(locale, 'stage.desc')}
   art={chapter?.artSrc}
 />

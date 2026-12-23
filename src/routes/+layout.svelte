@@ -133,8 +133,11 @@
   <div class="flex min-w-0 flex-col max-lg:min-h-dvh">
     <Topbar locale={data.locale} languages={data.languages} player={data.player} {mobileOpen} onmenu={() => (mobileOpen = true)} />
     <BgmPlayer locale={data.locale} />
+    <!-- The code of the pages linked here is loaded before the click, so a click waits for the data alone.
+         A link that can be without an address turns this off: SvelteKit fails on it. -->
     <main
       id="main-content"
+      data-sveltekit-preload-code="viewport"
       tabindex="-1"
       class="vt-page mx-auto w-full min-w-0 max-w-[var(--content-max)] flex-1 px-[var(--page-x)] py-5 outline-none"
     >

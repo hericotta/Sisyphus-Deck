@@ -17,7 +17,7 @@ import { buildStory } from './lib/records/story.mjs';
 import { buildTidemarks } from './lib/records/tidemarks.mjs';
 import { buildUpcoming } from './lib/records/upcoming.mjs';
 import { buildSearchIndex } from './lib/search-index.mjs';
-import { OUT_DIR, ROOT, verifySecondarySources, verifySources, writeJson } from './lib/sources.mjs';
+import { OUT_DIR, ROOT, verifySecondarySources, verifySources, writeJson, writeSplit } from './lib/sources.mjs';
 import { buildAbyss } from './lib/systems/abyss.mjs';
 import { buildCabinLive } from './lib/systems/cabin-live.mjs';
 import { addOutfits, buildCustomization } from './lib/systems/customization.mjs';
@@ -33,6 +33,25 @@ import { buildPlayerLevel, buildTasks } from './lib/systems/progression.mjs';
 import { loadTables } from './lib/tables.mjs';
 import { VI_CORRECTIONS, enSourceByKey, localeSources, localized, viCorrectionCounts, viSourceByKey } from './lib/textmap.mjs';
 import { loadTexts } from './lib/texts.mjs';
+
+/** What a list of characters, the planner and the links to a character show of one. */
+const LIST_FIELDS = [
+  'kind', 'id', 'path', 'name', 'description', 'birthday', 'rareLevel', 'role', 'formation', 'damage', 'assets', 'levelRange', 'upgrade'
+];
+
+/** The two largest files once more, in the form the server reads: lists, and one file for each record. */
+function splitRecords(characters, storyEntries) {
+  writeSplit('characters', characters, {
+    key: 'id',
+    list: (hero) => Object.fromEntries(LIST_FIELDS.map((field) => [field, hero[field] ?? null])),
+    part: (hero) => Object.fromEntries(Object.entries(hero).filter(([field]) => !LIST_FIELDS.includes(field) && field !== 'raw' && field !== 'provenance'))
+  });
+  writeSplit('story', storyEntries, {
+    key: 'slug',
+    list: ({ lines, raw, provenance, ...entry }) => ({ ...entry, lineCount: lines.length }),
+    part: ({ lines }) => (lines.length ? { lines } : null)
+  });
+}
 
 /**
  * Builds data/normalized from the game tables and text maps. Each step takes what it needs
@@ -171,6 +190,7 @@ function main() {
   write('recipes.json', recipes);
   write('stages.json', stages);
   write('story.json', storyEntries);
+  splitRecords(characters, storyEntries);
   write('systems.json', systems);
   write('search-index.json', searchDocs);
   write('localization.json', {

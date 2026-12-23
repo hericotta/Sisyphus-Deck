@@ -2,6 +2,7 @@ node_modules
 .svelte-kit
 build
 data/normalized/*.json
+data/normalized/split
 data/normalized/*.db
 data/operations/health-state.json
 data/operations/initial-state.json

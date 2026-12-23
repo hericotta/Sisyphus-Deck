@@ -32,7 +32,7 @@
   action="/search"
 >
   <label class="min-w-[min(15rem,100%)] flex-1">
-    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
+    <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'search.title')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'search.placeholder')} autocomplete="off" />
   </label>
   <fieldset class="chip-group">

@@ -4,7 +4,7 @@ import test from 'node:test';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
-const { formatBirthday, formatNumber, formatPermilleAsPercent, formatTimestamp, formatTypedValue, rarityLabel, rarityLevelsLabel } = await import(
+const { formatBirthday, formatNumber, formatPermilleAsPercent, formatTimestamp, formatTypedValue, numberFormat, rarityLabel, rarityLevelsLabel } = await import(
   '../src/lib/format.ts'
 );
 const { activeBreak, breakBonusStats } = await import('../src/lib/ascension.ts');
@@ -36,6 +36,18 @@ test('typed values convert exactly once per declared unit', () => {
 test('numbers respect the display locale grouping', () => {
   assert.equal(formatNumber(1234567, 'en'), '1,234,567');
   assert.equal(formatNumber(1234567, 'vi'), '1.234.567');
+});
+
+test('numbers are written as Intl writes them', () => {
+  const values = [0, -0, 0.5, 1.005, 2.675, 0.0005, 0.00049, 9.9995, 999.9995, 999999.9999, -1234.5, -0.0001, 1e-6, 1e-7, 1e14, 1e15, 1e21, NaN, Infinity];
+  for (let i = 1; i < 3000; i++) values.push((i * 7919) / 10 ** (i % 7), -i / 7, i * 1000.05);
+  for (const [locale, tag] of [['vi', 'vi-VN'], ['en', 'en-US'], ['zh', 'zh-CN']]) {
+    for (const [min, max] of [[0, 3], [0, 0], [0, 1], [0, 2], [0, 4], [1, 1], [2, 2]]) {
+      const intl = new Intl.NumberFormat(tag, { minimumFractionDigits: min, maximumFractionDigits: max });
+      const own = numberFormat(locale, min, max);
+      for (const value of values) assert.equal(own.format(value), intl.format(value), `${value} in ${locale}, ${min}–${max} decimals`);
+    }
+  }
 });
 
 test('birthdays format month/day per locale without inventing a year', () => {
@@ -91,7 +103,7 @@ test('numeric attribute types 1-13 and 16-20 resolve; unknown ids fall back with
 test('equipment positions 8-13 use verified slot names, others fall back', () => {
   assert.equal(equipmentPositionLabel('en', 8), 'Headwear');
   assert.equal(equipmentPositionLabel('en', 13), 'Shoes');
-  assert.equal(equipmentPositionLabel('vi', 10), 'Áo trên');
+  assert.equal(equipmentPositionLabel('vi', 10), 'Áo');
   assert.equal(equipmentPositionLabel('zh', 9), '颈饰');
   assert.equal(equipmentPositionLabel('en', 99), 'Unverified slot');
   assert.equal(equipmentPositionLabel('en', null), 'Unverified slot');

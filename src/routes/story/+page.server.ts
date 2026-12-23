@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getStory } from '#lib/server/data';
+import { getStory, getStoryTexts } from '#lib/server/data';
 import { getStoryContents, postCard } from '#lib/server/story';
 import { paginate } from '#lib/pagination';
 import { matchesQuery, searchText } from '#lib/search-text';
@@ -53,7 +53,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   // Without a search or a group: the table of contents.
   if (!q && !kind && !url.searchParams.has('page')) return { ...shared, contents: getStoryContents(), list: null };
 
-  let filtered = all.filter((entry) => {
+  let filtered = getStoryTexts().filter((entry) => {
     if (kind && entry.kind !== kind) return false;
     if (q && !matchesQuery(haystack(entry), q)) return false;
     return true;

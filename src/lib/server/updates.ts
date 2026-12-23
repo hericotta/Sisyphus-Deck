@@ -86,6 +86,37 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'texts-and-speed',
+    date: '2026-12-23',
+    title: {
+      vi: 'Soát lại câu chữ cả trang, mở trang nhanh hơn',
+      en: 'Texts proofread across the site, pages open faster',
+      zh: '全站文本校对，页面打开更快'
+    },
+    points: [
+      {
+        vi: 'Kỹ năng, vật phẩm, công thức, thành tựu, nhiệm vụ, sự kiện, hướng dẫn, tin nhắn và các nhãn trên trang được đối chiếu lại với bản tiếng Trung. Hơn 400 chỗ dịch sai, thiếu ý hoặc dùng từ không thống nhất đã được sửa ở bản tiếng Việt, tiếng Anh và nhãn tiếng Trung.',
+        en: 'Skills, items, recipes, achievements, missions, events, guides, messages and the labels of the site were compared with the Chinese texts again. More than 400 places that were wrong, incomplete or inconsistent are corrected in Vietnamese, English and the Chinese labels.',
+        zh: '技能、物品、配方、成就、任务、活动、指南、消息以及站内标签均已重新对照中文原文校对，修正了越南语、英语文本及中文标签中 400 多处错译、漏译或用词不统一的地方。'
+      },
+      {
+        vi: 'Năm kỹ năng chỉ huy ở trang Thẻ Bài Boong Tàu từng hiện mã thay cho số, giờ hiện đúng số giây và hệ số.',
+        en: 'Five commander skills on the Deck Defense page showed codes in place of numbers. They now show the seconds and multipliers.',
+        zh: '甲板保卫战页面有五个指挥官技能曾显示代码而非数值，现已正确显示秒数和倍率。'
+      },
+      {
+        vi: 'Mở một nhân vật, Vết Triều, vật phẩm, màn chơi hay đoạn truyện từ danh sách nhanh hơn, rõ nhất trên điện thoại yếu và mạng chậm.',
+        en: 'Opening a character, Tidemark, item, stage or story script from its list is faster, most of all on slow phones and connections.',
+        zh: '从列表打开角色、汐痕、物品、关卡或剧情更快，在性能较弱的手机和较慢的网络上尤为明显。'
+      },
+      {
+        vi: 'Tìm kiếm nay khớp với đúng các chương truyện đang hiện ở trang nhân vật.',
+        en: 'Search now matches the story chapters as the character pages show them.',
+        zh: '搜索现在匹配角色页面实际显示的故事章节。'
+      }
+    ]
+  },
+  {
     id: 'story-proofread',
     date: '2026-12-23',
     title: {

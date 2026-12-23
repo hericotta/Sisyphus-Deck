@@ -9,15 +9,21 @@ export function buildDeckBattle({
   // ---- SDeck: "Sisyphus Deck Defense" 1v1 card battle mode
   function fillParams(loc, row) {
     if (!loc) return null;
-    const values = { Dur: row.DurMs ? String(row.DurMs / 1000) : '0' };
-    for (let i = 1; i <= 8; i++) values[`P${i}`] = String(row[`P${i}`] ?? 0);
-    const sub = (text) => (typeof text === 'string' ? text.replace(/\{(Dur|P[1-8])\}/g, (m, key) => values[key] ?? m) : text);
+    // {P1} is the number of the table, {P1s} milliseconds in seconds, {P1x} a percentage as a factor.
+    const PER = { '': 1, s: 1000, x: 100 };
+    const sub = (text, lang) =>
+      typeof text === 'string'
+        ? text.replace(/\{(?:Dur|P([1-8])([sx]?))\}/g, (_, slot, unit) => {
+            const value = String(slot ? (row[`P${slot}`] ?? 0) / PER[unit] : (row.DurMs ?? 0) / 1000);
+            return lang === 'vi' ? value.replace('.', ',') : value;
+          })
+        : text;
     return {
       ...loc,
-      zh: sub(loc.zh),
-      vi: sub(loc.vi),
-      en: sub(loc.en),
-      translations: Object.fromEntries(Object.entries(loc.translations || {}).map(([lang, text]) => [lang, sub(text)]))
+      zh: sub(loc.zh, 'zh'),
+      vi: sub(loc.vi, 'vi'),
+      en: sub(loc.en, 'en'),
+      translations: Object.fromEntries(Object.entries(loc.translations || {}).map(([lang, text]) => [lang, sub(text, lang)]))
     };
   }
   const sdEnemyIds = new Set(monsterRows.map((row) => row.ID));

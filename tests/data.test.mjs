@@ -110,3 +110,38 @@ test('stages expose unresolved monster notes instead of guessing', () => {
     }
   }
 });
+
+test('the lists and single records the server reads hold the same data as the whole files', () => {
+  // List row and own file together are the record, without the fields that only describe the source.
+  const joined = (row, file) => ({ ...row, ...(fs.existsSync(path.join(DATA, file)) ? read(file) : {}) });
+  const heroRows = read('split/characters.json');
+  assert.equal(heroRows.length, characters.length);
+  for (const [index, { raw, provenance, ...hero }] of characters.entries()) {
+    const row = heroRows[index];
+    for (const field of ['levels', 'voices', 'storyChapters', 'skillGroups', 'raw']) assert.ok(!(field in row), `${field} in the list`);
+    assert.deepEqual(joined(row, `split/characters/${hero.id}.json`), hero);
+  }
+  const storyRows = read('split/story.json');
+  assert.equal(storyRows.length, story.length);
+  for (const [index, { raw, provenance, ...entry }] of story.entries()) {
+    const { lineCount, ...row } = storyRows[index];
+    assert.ok(!('lines' in row), 'lines in the list');
+    assert.equal(lineCount, entry.lines.length);
+    assert.deepEqual({ lines: [], ...joined(row, `split/story/${entry.slug}.json`) }, entry);
+  }
+});
+
+test('a character with chapters is found by the words of the chapters', () => {
+  const docs = new Map(search.map((doc) => [doc.path, doc]));
+  for (const hero of characters) {
+    const chapters = hero.storyChapters.filter((chapter) => chapter.text?.vi);
+    if (!chapters.length) continue;
+    assert.equal(hero.story, null, `${hero.id} also has the old text in one piece`);
+    const text = JSON.stringify(docs.get(hero.path));
+    for (const chapter of chapters) {
+      // The first words of its first long line.
+      const words = chapter.text.vi.split('\n').map((line) => line.split('"').find((part) => part.length > 40)).find(Boolean);
+      if (words) assert.ok(text.includes(words.replace(/\s+/g, ' ').trim().slice(0, 40)), `${hero.id} chapter ${chapter.level}`);
+    }
+  }
+});
