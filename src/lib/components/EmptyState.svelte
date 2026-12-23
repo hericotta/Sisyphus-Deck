@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import ContourLines from './ContourLines.svelte';
   import Icon from './Icon.svelte';
 
   let {
@@ -18,12 +19,12 @@
 </script>
 
 <div class="empty-state relative overflow-hidden {tone === 'warning' ? 'border-brass-500/40' : ''}">
-  <div class="sonar-rings pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <ContourLines />
   <div class="relative flex flex-col items-center gap-2">
     <span
-      class="grid h-10 w-10 place-items-center rounded-full border {tone === 'warning'
+      class="crosshair grid h-10 w-10 place-items-center rounded-full border {tone === 'warning'
         ? 'border-brass-500/40 bg-brass-500/10 text-brass-300'
-        : 'border-tide-500/30 bg-tide-500/5 text-tide-400'}"
+        : 'border-hull-500 bg-hull-900 text-foam-300'}"
     >
       <Icon name={icon} size={18} />
     </span>

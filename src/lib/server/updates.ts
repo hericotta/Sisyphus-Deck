@@ -86,6 +86,38 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'official-look',
+    date: '2026-12-23',
+    title: {
+      vi: 'Giao diện gần hơn với trang chính thức',
+      en: 'A look closer to the official site',
+      zh: '界面更贴近官网风格'
+    },
+    points: [
+      {
+        vi: 'Trang nhân vật và Vết Triều có tên lớn mờ sau tranh, đĩa sáng, nét ngắm quanh tên và một chiếc vé ghi số thứ tự trong danh sách. Tranh nhân vật không còn bị phủ mờ.',
+        en: 'Character and Tidemark pages have a huge faint name behind the picture, a light disc, fine marks around the name and a ticket with the place in the list. The pictures of the characters are no longer veiled.',
+        zh: '角色与汐痕页面加入了画面后方的大字、明亮圆盘、名字周围的准线，以及标注列表序号的票券。角色立绘不再蒙上一层雾。'
+      },
+      {
+        vi: 'Đầu trang, chân trang và nền có đường đồng mức, chữ chìm và lưới có nút giao.',
+        en: 'Page headers, the footer and the background have contour lines, faint lettering and a grid with nodes.',
+        zh: '页眉、页脚和背景加入了等高线、淡色大字和带节点的网格。'
+      },
+      {
+        vi: 'Trang chủ đánh số các danh mục, còn tin tức có nhãn đỏ kèm ngày.',
+        en: 'The home page numbers its categories, and news entries have a red label with the date.',
+        zh: '首页的分类加上了编号，资讯条目配有红色标签和日期。'
+      },
+      {
+        vi: 'Dấu hoàn thành, thanh tiến độ và vé phần thưởng theo kiểu trang phần thưởng chính thức.',
+        en: 'Done marks, progress bars and reward tickets follow the official rewards page.',
+        zh: '完成标记、进度条和奖励票券采用官网奖励页的样式。'
+      }
+    ],
+    link: { href: '/characters', label: { vi: 'Xem các nhân vật', en: 'See the characters', zh: '查看角色' } }
+  },
+  {
     id: 'texts-and-speed',
     date: '2026-12-23',
     title: {

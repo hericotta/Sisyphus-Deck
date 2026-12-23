@@ -10,8 +10,12 @@
 <h2 class="section-title mb-3">{t(locale, 'mini.title')}</h2>
 <ul class="panel divide-y divide-hull-700/40 p-0">
   {#each items as item, index (index)}
-    <li class="grid items-center gap-2 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
-      <span class="text-foam-200">{tf(locale, `mini.${item.kind}`, { n: item.need ?? '' })}</span>
+    <li class="grid items-center gap-2 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,18rem)_auto_minmax(0,1fr)] sm:gap-4">
+      <span class="flex items-center gap-3 text-foam-200">
+        <span class="goal-stub ticket-red" aria-hidden="true">{item.need ?? ''}</span>
+        {tf(locale, `mini.${item.kind}`, { n: item.need ?? '' })}
+      </span>
+      <span class="chevrons max-sm:hidden" aria-hidden="true"></span>
       <RewardList rewards={item.rewards} {locale} />
     </li>
   {/each}

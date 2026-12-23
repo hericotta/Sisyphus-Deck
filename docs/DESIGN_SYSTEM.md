@@ -344,6 +344,26 @@ Recreated in CSS (no official UI images are copied):
 | light sections #f2f2f2 + blueprint grid | light `--color-hull-*`, body grid | 64px grid, `--grid-line` |
 | Archivo Black numerals | `--font-num`, `.font-num` | Latin only: digits/ASCII, never localized text |
 
+Added 2026-12-23, in `src/official.css` (components layer):
+
+| Official element | Wiki class or component | Where |
+| --- | --- | --- |
+| Name behind the character, half filled, half outlined | `GhostWord.svelte`, `.ghost-word` | character and Tidemark hero, page headers |
+| Map contour lines | `ContourLines.svelte`, `.contour-lines` | the same boxes; inline SVG drawn for this site, because `img-src` allows no `data:` picture |
+| Light disc with a rim | `.detail-hero-overlay` | character and Tidemark hero |
+| Fine crossed lines around the name, crimson name | `.crosshair`, `.title-crimson` | character hero |
+| "01/04 Character INFO" ticket | `.info-ticket` | place of the record in its list (`placeOf`) |
+| Red-to-orange info tag | `.tag-pair` | role, formation, damage type |
+| News label, numbered cards, "›››" | `.news-tag`, `.numeral`, `.chevrons` | home page, news, goals of the mini-games |
+| Red ring with the tick running out of it | `.check-box.check-done` | "I have done this" marks; an option (hide, count) keeps the square `.check-box` |
+| Thin rail with a node at its tip | `.progress-bar` | reading, checklists, planner |
+| Reward tickets, stub with a number | `.reward-ticket`, `.goal-stub` | star rewards of the abyss, goals of the mini-games |
+| Digits in the display face inside a sentence | `.digits` | counts such as 4/69; its font face covers "/" and the digits only |
+| Grid with nodes, line with a diamond | `body`, `.section-title::after` | background, section titles |
+
+Decorative words are Latin and drawn with `content: … / ''`, so they are not read out or found by a
+search in the page. Print and `forced-colors` leave the decoration out.
+
 ## Screens of every size (2026-12-23)
 
 Phone, tablet and desktop layouts use the Tailwind breakpoints. Everything outside that range is

@@ -20,7 +20,7 @@
   <div class="panel-flat mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:px-4">
     <div class="min-w-0 flex-1 basis-56">
       <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-foam-400">
-        {tf(locale, 'story.readCount', { n: done, total: scripts.length })}
+        <span class="digits">{tf(locale, 'story.readCount', { n: done, total: scripts.length })}</span>
         <button type="button" class="link-muted text-2xs {done || reading.last ? '' : 'invisible max-sm:hidden'}" onclick={() => reading.clear()}>{t(locale, 'story.readClear')}</button>
         <label class="-my-1.5 ml-auto flex cursor-pointer items-center gap-2 py-1.5"><input type="checkbox" class="check-box" bind:checked={reading.hideRead} />{t(locale, 'story.hideRead')}</label>
       </p>

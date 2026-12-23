@@ -11,6 +11,8 @@
   import BgmPlayer from '#lib/components/BgmPlayer.svelte';
   import { CONTACTS } from '#lib/contact';
   import BuiltWith from '#lib/components/BuiltWith.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
+  import GhostWord from '#lib/components/GhostWord.svelte';
   import { t } from '#lib/i18n';
   import { rememberVisit } from '#lib/recent';
   import { currentTheme, type Theme } from '#lib/theme';
@@ -144,6 +146,10 @@
       {@render children()}
     </main>
     <footer class="site-footer mt-8 px-[var(--page-x)] pt-4 text-2xs">
+      <div class="site-footer-art" aria-hidden="true">
+        <ContourLines />
+        <GhostWord word="ZEROERA" className="site-footer-word" />
+      </div>
       <nav class="mx-auto mb-3 flex max-w-[var(--content-max)] flex-wrap items-center gap-x-2 gap-y-1 text-xs" aria-labelledby="contact-title">
         <h2 id="contact-title" class="mr-1 font-bold text-white">{t(data.locale, 'footer.contact')}</h2>
         {#each CONTACTS as contact (contact.name)}

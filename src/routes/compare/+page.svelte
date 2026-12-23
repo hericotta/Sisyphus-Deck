@@ -97,7 +97,7 @@
             href={disabled ? undefined : toggleHref(hero.id)}
             aria-current={on ? 'true' : undefined}
             aria-disabled={disabled || undefined}
-            data-sveltekit-preload-code={disabled ? 'off' : undefined}
+            data-sveltekit-preload-code={disabled ? 'false' : undefined}
             data-sveltekit-noscroll
             class="pick-tile h-full w-full px-1 py-2 text-center sm:px-2 {disabled ? 'pointer-events-none opacity-40' : ''}"
           >

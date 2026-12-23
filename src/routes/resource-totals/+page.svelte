@@ -113,7 +113,7 @@
               {#each category.items as item (item.id)}
                 {@const done = isDone(item)}
                 <li class="flex items-start gap-2 py-1 pointer-coarse:py-2.5">
-                  <label class="check-hit"><input type="checkbox" class="check-box" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'rt.mark', { name: [itemLabel(item), text(item.sub), item.level && `Lv ${item.level}`].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(totalsMark(item.id), event.currentTarget.checked)} /></label>
+                  <label class="check-hit"><input type="checkbox" class="check-box check-done" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'rt.mark', { name: [itemLabel(item), text(item.sub), item.level && `Lv ${item.level}`].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(totalsMark(item.id), event.currentTarget.checked)} /></label>
                   <span class="min-w-0 flex-1 break-words {done ? 'line-through' : ''}">
                     {#if item.path}<a href={item.path} class="text-foam-200 hover:text-crimson-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
                     {#if text(item.sub)}<span class="text-foam-500"> · {text(item.sub)}</span>{/if}

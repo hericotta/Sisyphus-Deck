@@ -32,8 +32,11 @@
 <ol class="updates">
   {#each entries as entry (entry.id)}
     <li>
-      <article id={entry.id} class="anchor-target panel-flat p-4 sm:p-5" aria-labelledby={`${entry.id}-title`}>
-        <time datetime={entry.date} class="font-num text-sm text-crimson-300">{formatDay(entry.date, locale)}</time>
+      <article id={entry.id} class="anchor-target panel-flat news-card p-4 sm:p-5" aria-labelledby={`${entry.id}-title`}>
+        <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span class="news-tag">{title}</span>
+          <time datetime={entry.date} class="font-num text-sm text-crimson-300">{formatDay(entry.date, locale)}</time>
+        </p>
         <h2 id={`${entry.id}-title`} class="mt-1 font-display text-lg leading-snug text-foam-100">{textOf(entry.title, locale)}</h2>
         {#each entry.text ?? [] as paragraph, index (index)}
           <p class="mt-2 max-w-3xl text-sm leading-6 text-foam-200">{textOf(paragraph, locale)}</p>
@@ -78,6 +81,12 @@
     rotate: 45deg;
     background: var(--color-crimson-500);
     outline: 3px solid var(--color-hull-950);
+  }
+  /* level with the label, which starts lower in the wider card */
+  @media (width >= 40rem) {
+    .updates > li::before {
+      top: 1.6rem;
+    }
   }
   .update-point {
     position: relative;

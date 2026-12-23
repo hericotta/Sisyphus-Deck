@@ -23,7 +23,7 @@
 
 {#if totalPages > 1}
   <nav
-    class="mt-4 flex flex-col gap-2 border-t border-hull-600/50 pt-3 sm:flex-row sm:items-center sm:justify-between"
+    class="mt-4 flex flex-col items-center gap-2 border-t border-hull-600/50 pt-3 sm:grid sm:grid-cols-[1fr_auto_1fr]"
     aria-label={`${t(locale, 'common.page')} ${page} / ${totalPages}`}
   >
     <p class="text-xs font-medium text-foam-500">
@@ -31,16 +31,17 @@
       <span class="mx-1 text-hull-500" aria-hidden="true">/</span>
       <span>{t(locale, 'common.of')} {totalPages}</span>
     </p>
-    <div class="flex flex-wrap items-center gap-1">
+    <div class="flex flex-wrap items-center justify-center gap-1">
       <a
         href={page <= 1 ? undefined : href(page - 1)}
         role={page <= 1 ? 'link' : undefined}
         class="page-step {page <= 1 ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.prev')}
+        title={t(locale, 'common.prev')}
         aria-disabled={page <= 1}
-        data-sveltekit-preload-code={page <= 1 ? 'off' : undefined}
+        data-sveltekit-preload-code={page <= 1 ? 'false' : undefined}
         rel="prev"
-      ><Icon name="chevron-left" size={14} /><span class="hidden sm:inline">{t(locale, 'common.prev')}</span></a>
+      ><Icon name="chevron-left" size={20} strokeWidth={2.75} /></a>
       {#each pages as number}
         <a
           href={href(number)}
@@ -55,10 +56,11 @@
         role={page >= totalPages ? 'link' : undefined}
         class="page-step {page >= totalPages ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.next')}
+        title={t(locale, 'common.next')}
         aria-disabled={page >= totalPages}
-        data-sveltekit-preload-code={page >= totalPages ? 'off' : undefined}
+        data-sveltekit-preload-code={page >= totalPages ? 'false' : undefined}
         rel="next"
-      ><span class="hidden sm:inline">{t(locale, 'common.next')}</span><Icon name="chevron-right" size={14} /></a>
+      ><Icon name="chevron-right" size={20} strokeWidth={2.75} /></a>
     </div>
   </nav>
 {/if}

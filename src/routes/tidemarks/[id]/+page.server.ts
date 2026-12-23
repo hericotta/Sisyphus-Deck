@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { getTidemark, getTidemarks, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
-import { byRarity, neighbours } from '#lib/server/neighbours';
+import { byRarity, neighbours, placeOf } from '#lib/server/neighbours';
 
 const BASE_LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef'];
 
@@ -33,5 +33,5 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
   const exclusiveTalents = (talents ?? [])
     .filter((talent: any) => talent.raw?.BufflName && talent.raw.BufflName !== '0000_Test_Buff')
     .map((talent: any) => ({ id: talent.id, name: talent.name, description: talent.description }));
-  return { card: { ...rest, levels: slimLevels(levels), exclusiveTalents }, near: neighbours(getTidemarks(), full.id, byRarity) };
+  return { card: { ...rest, levels: slimLevels(levels), exclusiveTalents }, near: neighbours(getTidemarks(), full.id, byRarity), place: placeOf(getTidemarks(), full.id, byRarity) };
 });

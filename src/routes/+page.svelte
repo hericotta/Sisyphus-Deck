@@ -9,6 +9,8 @@
   import LinkTile from '#lib/components/LinkTile.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import SiteMark from '#lib/components/SiteMark.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
+  import GhostWord from '#lib/components/GhostWord.svelte';
   import { localDay, nextBirthdays } from '#lib/birthdays';
   import { cardSrcset } from '#lib/assets';
 
@@ -62,8 +64,16 @@
 </svelte:head>
 
 <section class="zr-hero zr-enter p-[var(--hero-pad)]">
+  <!-- Backdrop of the official site: map contours, the huge word and a few sparkles. -->
+  <div class="hero-backdrop" aria-hidden="true">
+    <ContourLines />
+    <GhostWord word="ZEROERA" className="hero-ghost" />
+    <span class="hero-spark"></span>
+    <span class="hero-spark"></span>
+    <span class="hero-spark"></span>
+    <span class="hero-spark"></span>
+  </div>
   <div class="chart-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="sonar-rings pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-tide-500/50 to-transparent" aria-hidden="true"></div>
 
   <div class="relative grid gap-6 sm:grid-cols-[minmax(0,1fr)_11.5rem] sm:items-center">
@@ -80,7 +90,7 @@
       </div>
     </div>
 
-    <h1 class="mt-4 max-w-3xl text-2xl text-foam-100 sm:text-3xl">{t(locale, 'home.title')}</h1>
+    <h1 class="hero-title crosshair mt-4 w-fit max-w-3xl text-2xl text-foam-100 sm:text-3xl">{t(locale, 'home.title')}</h1>
     <p class="mt-2 max-w-2xl text-sm leading-6 text-foam-300">{t(locale, 'home.desc')}</p>
 
     <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -124,13 +134,13 @@
       <ul class="grid gap-2.5 sm:grid-cols-2">
         {#each data.updates as update (update.kind)}
           <li>
-            <a href={`/${update.kind}#${update.id}`} class="panel-flat group flex h-full items-center gap-3 px-3.5 py-3 transition-colors hover:border-crimson-400">
+            <a href={`/${update.kind}#${update.id}`} class="panel-flat news-card group flex h-full items-center gap-3 px-3.5 py-3 transition-colors hover:border-crimson-400">
               <span class="min-w-0 flex-1">
                 <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <span class="tape-label">{t(locale, update.kind === 'devlog' ? 'nav.devlog' : 'nav.announcements')}</span>
+                  <span class="news-tag">{t(locale, update.kind === 'devlog' ? 'nav.devlog' : 'nav.announcements')}</span>
                   <time datetime={update.date} class="text-2xs text-foam-400">{formatDay(update.date, locale)}</time>
                 </span>
-                <span class="mt-1.5 block text-sm font-medium leading-5 text-foam-100 transition-colors group-hover:text-crimson-300">{display(update.title, locale).text}</span>
+                <span class="mt-1.5 block text-sm font-semibold leading-5 text-foam-100 transition-colors group-hover:text-crimson-300">{display(update.title, locale).text}</span>
               </span>
               <Icon name="arrow-right" size={13} className="shrink-0 text-foam-500" />
             </a>
@@ -144,19 +154,20 @@
         <h2 id="home-menu" class="section-title">{t(locale, 'home.menu')}</h2>
       </div>
       <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        {#each menuDomains as domain (domain.id)}
+        {#each menuDomains as domain, index (domain.id)}
           <a href={domain.href} class="menu-tile group max-sm:last-of-type:col-span-2">
-            <span class="flex items-start justify-between gap-2">
+            <span class="flex items-center gap-2">
               <span
-                class="grid h-10 w-10 place-items-center border border-hull-600/70 bg-hull-950/60 text-brass-400"
+                class="grid h-10 w-10 shrink-0 place-items-center border border-hull-600/70 bg-hull-950/60 text-brass-400"
                 style="clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)"
               >
                 <Icon name={domain.icon} size={18} />
               </span>
+              <span class="numeral ml-auto" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <Icon
                 name="arrow-right"
                 size={14}
-                className="mt-1 text-foam-500 transition-[transform,color] duration-[var(--duration-fast)] group-hover:translate-x-0.5 group-hover:text-tide-300"
+                className="shrink-0 text-foam-500 transition-[transform,color] duration-[var(--duration-fast)] group-hover:translate-x-0.5 group-hover:text-tide-300"
               />
             </span>
             <span class="mt-3 block min-w-0">

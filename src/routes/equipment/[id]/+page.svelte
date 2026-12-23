@@ -157,7 +157,7 @@
     <!-- On phones the chosen piece stands above the list, where a tap shows its effect. -->
     <div class="flex flex-col gap-3">
     {#if visiblePieces.length}
-      <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')} data-sveltekit-preload-data="off">
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')} data-sveltekit-preload-data="false">
         {#each visiblePieces as piece (piece.id)}
           {@const pieceName = displayName(piece, locale)}
           <a
