@@ -56,7 +56,7 @@
             {@const desc = display(entry.description, locale).text}
             {@const done = checklist.done.has(markOf(entry))}
             <li class="panel-flat ticket flex min-w-0 gap-3 p-3 pl-4">
-              <input type="checkbox" class="check-box mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: title ?? '' })} onchange={(event) => checklist.mark(markOf(entry), event.currentTarget.checked)} />
+              <label class="check-hit"><input type="checkbox" class="check-box mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: title ?? '' })} onchange={(event) => checklist.mark(markOf(entry), event.currentTarget.checked)} /></label>
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}">{title}</p>
                 {#if desc}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}

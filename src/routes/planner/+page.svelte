@@ -236,7 +236,7 @@
               </span>
             </button>
             <a href={hero.path} class="shrink-0 text-xs link">{t(locale, 'mplan.detail')}</a>
-            <button type="button" class="shrink-0 rounded p-1 text-foam-400 hover:text-crimson-300" aria-label={tf(locale, 'mplan.remove', { name: text(hero.name) ?? '' })} onclick={() => toggle(entry.key)}><Icon name="x" size={14} /></button>
+            <button type="button" class="shrink-0 rounded p-2 text-foam-400 hover:text-crimson-300" aria-label={tf(locale, 'mplan.remove', { name: text(hero.name) ?? '' })} onclick={() => toggle(entry.key)}><Icon name="x" size={14} /></button>
           </div>
           {#if entry.open && cost}
             {@const id = `mp-${entry.key.replace(':', '-')}`}

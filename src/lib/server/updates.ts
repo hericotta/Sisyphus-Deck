@@ -108,6 +108,11 @@ export const devlog: Update[] = [
         vi: 'Danh sách Màn chơi tìm được theo tên kẻ địch. Ô lọc ở các trang khớp từ đầu mỗi chữ, ít kết quả lạc hơn.',
         en: 'The Stages list can be searched by enemy. The filters of all pages match words from their beginning, with fewer stray results.',
         zh: '关卡列表可按敌人名称搜索。各页面的筛选框从词首开始匹配，减少无关结果。'
+      },
+      {
+        vi: 'Ô đánh dấu ở Nhiệm vụ, Thành tựu và Tổng tài nguyên có vùng bấm rộng hơn trên màn hình cảm ứng.',
+        en: 'The check boxes of Missions, Achievements and the resource totals are easier to hit on touch screens.',
+        zh: '任务、成就与资源总计页面的勾选框在触摸屏上更容易点中。'
       }
     ],
     link: { href: '/stages', label: { vi: 'Mở Màn chơi', en: 'Open Stages', zh: '打开关卡' } }
