@@ -972,7 +972,7 @@ const vi = {
   "planner.updatePlan": "Cập nhật Kế hoạch nuôi",
   "planner.savedToPlan": "Đã lưu vào kế hoạch.",
   "planner.openPlan": "Mở kế hoạch",
-  "cmp.skillNote": "Số liệu trong mô tả là ở cấp Kỹ Năng 1.",
+  "cmp.skillNote": "Số liệu trong mô tả là ở cấp Kỹ Năng 1. Hệ số là của cấp đang chọn, với cấp 1 là 100%.",
   "check.count": "Đã xong {n}/{total}",
   "check.hideDone": "Ẩn mục đã xong",
   "check.clear": "Bỏ hết dấu",

@@ -86,6 +86,28 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'compare-skill-levels',
+    date: '2026-12-23',
+    title: {
+      vi: 'So sánh nhân vật: chọn cấp Kỹ Năng để xem hệ số',
+      en: 'Compare characters: multipliers at any skill level',
+      zh: '角色对比：可选择技能等级查看倍率'
+    },
+    points: [
+      {
+        vi: 'Phần Kỹ Năng của trang so sánh có ô chọn cấp; mỗi Kỹ Năng hiện hệ số chính và hệ số phụ ở cấp đó.',
+        en: 'The skills of the comparison have a level to choose; each skill shows its main and secondary multiplier at that level.',
+        zh: '对比页面的技能部分可选择等级，每个技能显示该等级的主倍率与副倍率。'
+      },
+      {
+        vi: 'Trang có thanh chuyển nhanh tới chỉ số và Kỹ Năng; trên điện thoại ô chọn nhân vật xếp bốn cột.',
+        en: 'A bar jumps to the stats and the skills; on phones the characters stand in four columns.',
+        zh: '新增跳转栏，可直达属性与技能；手机上角色改为四列显示。'
+      }
+    ],
+    link: { href: '/compare', label: { vi: 'Mở So sánh nhân vật', en: 'Compare characters', zh: '打开角色对比' } }
+  },
+  {
     id: 'planner-list',
     date: '2026-12-23',
     title: {
