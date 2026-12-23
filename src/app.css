@@ -304,7 +304,8 @@
     touch-action: manipulation;
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  /* On request, and on screens that repaint slowly (electronic paper). */
+  @media (prefers-reduced-motion: reduce), (update: slow) {
     *,
     *::before,
     *::after {

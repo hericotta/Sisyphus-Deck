@@ -359,6 +359,9 @@ in `src/screens.css`, which is not in a cascade layer and therefore wins over th
 | Up to 248 px wide (watches) | One column, search box on its own line |
 | 680 to 1023 px wide | Art and level panel of a detail page side by side |
 | Folded devices (`horizontal-` / `vertical-viewport-segments: 2`) | Columns meet at the fold, dialogs stay on one side of it |
+| High contrast (`forced-colors: active`) | Slider bars, chosen items and the focus of sliders are drawn as lines |
+| Slow screens (`update: slow`) | Same as reduced motion |
+| Paper (`print`) | Light colours, no bars or menu |
 
 Running text stops at `--measure` (about 100 characters a line) at any width.
 

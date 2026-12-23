@@ -123,7 +123,7 @@
   aria-modal={mobileOpen ? 'true' : undefined}
   aria-label={t(locale, 'site.title')}
   onkeydown={trapFocus}
-  class="fixed inset-y-0 left-0 z-[var(--z-drawer)] flex w-[min(88vw,320px)] flex-col border-r border-hull-600/60 bg-hull-850/95 backdrop-blur duration-[var(--duration-base)] lg:sticky lg:top-0 lg:z-[var(--z-rail)] lg:h-dvh lg:translate-x-0 lg:visible {mobileOpen
+  class="vt-rail fixed inset-y-0 left-0 z-[var(--z-drawer)] flex w-[min(88vw,320px)] flex-col border-r border-hull-600/60 bg-hull-850/95 backdrop-blur duration-[var(--duration-base)] lg:sticky lg:top-0 lg:z-[var(--z-rail)] lg:h-dvh lg:translate-x-0 lg:visible {mobileOpen
     ? 'visible translate-x-0 transition-[width,transform]'
     : 'invisible -translate-x-full transition-[width,transform,visibility]'} lg:w-[var(--rail)]"
 >
