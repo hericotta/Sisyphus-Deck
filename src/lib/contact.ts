@@ -1,7 +1,7 @@
 /** Where visitors reach the owner of the site. The addresses are the owner's own (2026-12-22). */
 
 /** Bug reports and feedback; the form asks for the language itself. */
-export const REPORT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfQpRRWVNg1w6BGneLVV1YDg7LwKPX_Y5S1lnyjb-TzVvDIaw/viewform';
+export const REPORT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSci9IyE7Nv5-d6OcJga2ivG3aCpQzgJZUwW0JyOC-iCCIb2lg/viewform';
 
 // Logo paths from Simple Icons (CC0).
 export const CONTACTS = [
