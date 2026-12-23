@@ -1,5 +1,6 @@
 <script lang="ts">
   import Portrait from '#lib/components/Portrait.svelte';
+  import ChoiceList from '#lib/components/ChoiceList.svelte';
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -173,11 +174,7 @@
       <div class="mt-2 space-y-2 text-sm leading-6 text-foam-300">
         {#each lk.story?.ending ?? [] as line, index (index)}<p>{text(line)}</p>{/each}
         {#if lk.story?.choices?.length}
-          <ul class="space-y-1.5 tile text-xs leading-5">
-            {#each lk.story.choices as choice, index (index)}
-              <li><span class="font-semibold text-foam-200">{t(locale, 'lk.choice')} {index + 1}: {text(choice.option)}</span><span class="block text-foam-400">→ {text(choice.reply)}</span></li>
-            {/each}
-          </ul>
+          <div class="max-w-xl"><ChoiceList options={lk.story.choices.map((choice: any) => text(choice.option) ?? '')} replies={lk.story.choices.map((choice: any) => text(choice.reply))} {locale} label={t(locale, 'lk.choice')} /></div>
         {/if}
         {#if text(lk.story?.finale)}<p class="text-foam-200">{text(lk.story.finale)}</p>{/if}
       </div>

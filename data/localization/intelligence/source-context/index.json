@@ -7035,6 +7035,11 @@
         "trail": "[20].skills[2].description"
       },
       {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].skillGroups.ultimate.description"
+      },
+      {
         "file": "skills",
         "category": "skills",
         "trail": "[70].description"
@@ -38997,6 +39002,11 @@
         "file": "characters",
         "category": "characters",
         "trail": "[20].skills[2].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].skillGroups.ultimate.name"
       },
       {
         "file": "skills",

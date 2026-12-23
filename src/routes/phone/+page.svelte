@@ -3,10 +3,10 @@
   import { localDay, nextBirthdays } from '#lib/birthdays';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, rarityLabel, rarityStyle } from '#lib/format';
+  import ChoiceList from '#lib/components/ChoiceList.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
-  import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
 
@@ -153,7 +153,7 @@
             <a href={card.path} class="font-display text-sm text-foam-100 hover:text-crimson-300">{text(card.name)}</a>
             {#if card.hero}<a href={card.hero.path} class="text-foam-500 hover:text-crimson-300">{heroName(card.hero)}</a>{/if}
           </p>
-          <!-- Opening message as an incoming chat bubble, replies as a numbered choice list. -->
+          <!-- The opening message as an incoming bubble, then the replies to choose from. -->
           <div class="mt-3 flex gap-2">
             <Portrait src={card.iconSrc ?? card.hero?.iconSrc} size={36} round className="mt-1" />
             <div class="min-w-0">
@@ -162,19 +162,7 @@
             </div>
           </div>
           {#if card.topics.length}
-            <div class="mt-3 border-t border-dashed border-hull-600/60 pt-3">
-              <p class="mb-2 flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-brass-400">
-                <Icon name="arrow-right" size={11} />{t(locale, 'phone.replyChoices')}
-              </p>
-              <ol class="space-y-1.5">
-                {#each card.topics as topic, index (index)}
-                  <li class="flex items-center gap-2.5 rounded-lg border border-brass-500/30 bg-brass-500/5 px-3 py-2 text-sm text-foam-100">
-                    <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brass-500/20 text-2xs font-semibold tabular-nums text-brass-300">{index + 1}</span>
-                    <span>{text(topic)}</span>
-                  </li>
-                {/each}
-              </ol>
-            </div>
+            <div class="mt-3"><ChoiceList options={card.topics.map((topic: any) => text(topic) ?? '')} {locale} label={t(locale, 'phone.replyChoices')} /></div>
           {/if}
         </article>
       {/each}

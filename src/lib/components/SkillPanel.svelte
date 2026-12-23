@@ -26,6 +26,9 @@
   let level = $state(1);
   let selected = $derived(scalingLevels.find((row: any) => row.level === level) ?? scalingLevels[0] ?? null);
 
+  // Most skills scale one number only.
+  let hasSecond = $derived(scalingLevels.some((row: any) => row.skillRate2Mil !== null && row.skillRate2Mil !== undefined));
+
   function rate(value: number | null | undefined): string {
     if (value === null || value === undefined) return '—';
     return formatPermilleAsPercent(value, locale);
@@ -70,14 +73,16 @@
               <p class="text-base font-semibold tabular-nums text-ink-200">{rate(selected.skillRateMil)}</p>
             {/if}
           </div>
-          <div>
-            <p class="text-2xs text-foam-500">{t(locale, 'characters.secondaryRate')}</p>
-            {#if selected?.skillRate2Mil === null || selected?.skillRate2Mil === undefined}
-              <p class="text-base text-foam-500">—</p>
-            {:else}
-              <p class="text-base font-semibold tabular-nums text-ink-200">{rate(selected.skillRate2Mil)}</p>
-            {/if}
-          </div>
+          {#if hasSecond}
+            <div>
+              <p class="text-2xs text-foam-500">{t(locale, 'characters.secondaryRate')}</p>
+              {#if selected?.skillRate2Mil === null || selected?.skillRate2Mil === undefined}
+                <p class="text-base text-foam-500">—</p>
+              {:else}
+                <p class="text-base font-semibold tabular-nums text-ink-200">{rate(selected.skillRate2Mil)}</p>
+              {/if}
+            </div>
+          {/if}
         </div>
       </div>
     </div>
