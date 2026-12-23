@@ -27,7 +27,8 @@ export const load: PageServerLoad = localizedLoad(({ params, locals, url }) => {
         name: display(person.name, locals.locale).text,
         iconSrc: person.iconSrc,
         path: person.path,
-        player: person.player ?? false
+        player: person.player ?? false,
+        hidden: person.hidden ?? false
       })),
       blocks: scriptBlocks(entry, locals.locale),
       aside: scriptBlocks(entry, locals.locale, true),

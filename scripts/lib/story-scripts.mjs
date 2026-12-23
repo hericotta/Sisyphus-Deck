@@ -8,6 +8,7 @@
  */
 import { fillPlayer, navigatorName } from './placeholders.mjs';
 import { splashBase } from './art.mjs';
+import { hiddenSpeaker, NOBODY, PLAYER } from './story-speakers.mjs';
 
 /** The scripts put this sailor boy on screen for Lorenzo and for young Severin. */
 const STAND_IN = 'Npcsailor';
@@ -34,15 +35,20 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
   const heroByArt = new Map(characters.filter((hero) => hero.dataName).map((hero) => [splashBase(hero.dataName), hero]));
   const chapters = new Map([...(overlay?.chapters ?? []), ...(overlay?.extraChapters ?? [])].map((chapter) => [chapter.fileName, chapter]));
 
-  // A speaker keeps one portrait: the sprite lit most often for that name.
-  const spriteCounts = new Map();
-  for (const { lines } of chapters.values()) {
-    for (const { label, art: sprite } of lines) {
-      if (!label || !sprite || sprite === STAND_IN) continue;
-      const counts = spriteCounts.get(label) ?? spriteCounts.set(label, new Map()).get(label);
-      counts.set(sprite, (counts.get(sprite) ?? 0) + 1);
+  // A speaker keeps one portrait: the sprite lit most often for that name, in this script if it is
+  // lit there at all (a "crew member" is not the same person in every script).
+  function spritesOf(scripts) {
+    const byLabel = new Map();
+    for (const { lines } of scripts) {
+      for (const { label, art: sprite } of lines) {
+        if (!label || !sprite || sprite === STAND_IN) continue;
+        const counts = byLabel.get(label) ?? byLabel.set(label, new Map()).get(label);
+        counts.set(sprite, (counts.get(sprite) ?? 0) + 1);
+      }
     }
+    return byLabel;
   }
+  const spritesAnywhere = spritesOf(chapters.values());
   const portraitOf = (sprite) => (sprite ? heroByArt.get(sprite)?.assets?.avatarSrc ?? art.mediaSrc('head', sprite) ?? art.avatarSrc(sprite) : null);
   const sceneOf = (name) => art.mediaSrc('scenes', name) ?? art.mediaSrc('cg', name);
 
@@ -56,28 +62,32 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
     return fillPlayer(value?.vi || value?.en ? value : { key: null, zh });
   }
 
-  function speakerOf(line) {
-    if (line.type === 'OP' || line.label === '{Player}') {
-      return { key: 'player', name: navigatorName(), iconSrc: art.mediaSrc('head', 'Player'), path: null, player: true };
-    }
+  function speakerOf(line, { fileName, index, sprites }) {
+    const player = { iconSrc: art.mediaSrc('head', 'Player'), path: null, player: true };
+    if (line.type === 'OP' || line.label === '{Player}') return { key: 'player', name: navigatorName(), ...player };
     if (!line.label) return null;
     if (UNNAMED.test(line.label)) {
-      const sprite = line.art === STAND_IN ? null : line.art;
-      return { key: `${line.label}|${sprite ?? ''}`, name: textOf(line.label), iconSrc: portraitOf(sprite), path: null };
+      const known = hiddenSpeaker(fileName, index);
+      const name = textOf(line.label);
+      if (known === PLAYER) return { key: `${line.label}|${PLAYER}`, name, hidden: true, ...player };
+      const sprite = known ?? line.art;
+      const shown = sprite === STAND_IN || sprite === NOBODY ? null : sprite;
+      return { key: `${line.label}|${shown ?? ''}`, name, iconSrc: portraitOf(shown), path: null, hidden: true };
     }
     const hero = heroByName.get(line.label.split(',')[0]);
     if (hero) return { key: hero.path, name: hero.name, iconSrc: hero.assets?.avatarSrc ?? null, path: hero.path, hero };
     // "研究员,齐零科技" is a name with its title.
     const name = textOf(line.label);
-    return { key: line.label, name: { ...name, zh: line.label.replace(',', ' · ') }, iconSrc: portraitOf(mostCommon(spriteCounts.get(line.label) ?? [])), path: null };
+    return { key: line.label, name: { ...name, zh: line.label.replace(',', ' · ') }, iconSrc: portraitOf(mostCommon(sprites.get(line.label) ?? spritesAnywhere.get(line.label) ?? [])), path: null };
   }
 
   return function read(fileName) {
     const chapter = chapters.get(fileName);
     const cast = new Map();
     let scene = null;
-    const lines = (chapter?.lines ?? []).map((line) => {
-      const speaker = speakerOf(line);
+    const sprites = spritesOf(chapter ? [chapter] : []);
+    const lines = (chapter?.lines ?? []).map((line, index) => {
+      const speaker = speakerOf(line, { fileName, index, sprites });
       if (speaker && !cast.has(speaker.key)) cast.set(speaker.key, { index: cast.size, ...speaker });
       const next = line.bg ? sceneOf(line.bg) : null;
       const sceneSrc = next && next !== scene ? next : null;
@@ -101,7 +111,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
       bgSrc: chapter?.bg ? sceneOf(chapter.bg) : lines.find((line) => line.sceneSrc)?.sceneSrc ?? null,
       heroes: people.filter((speaker) => speaker.hero).map((speaker) => heroBrief(speaker.hero)),
       script: {
-        cast: people.map(({ name, iconSrc, path, player }) => ({ name, iconSrc, path, ...(player ? { player } : {}) })),
+        cast: people.map(({ name, iconSrc, path, player, hidden }) => ({ name, iconSrc, path, ...(player ? { player } : {}), ...(hidden ? { hidden } : {}) })),
         // "(AVG_bgm)Bgm_Avg_Intrigue"
         bgmSrc: art.mediaSrc('bgm', String(chapter?.bgm ?? '').replace(/^\([^)]*\)/, '')),
         part: partOf(fileName),

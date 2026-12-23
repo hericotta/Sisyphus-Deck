@@ -86,6 +86,32 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'right-face-for-every-line',
+    date: '2026-12-23',
+    title: {
+      vi: 'Cốt truyện: đúng người nói, đúng ảnh',
+      en: 'Story: the right face for every line',
+      zh: '剧情：台词、说话人与头像一致'
+    },
+    points: [
+      {
+        vi: 'Màn 0-1 luôn mang tên "Người Dẫn Lối", kể cả khi bạn đã đặt tên riêng trong hồ sơ.',
+        en: 'Stage 0-1 is always called "Navigator", also when your profile has a name of your own.',
+        zh: '关卡 0-1 始终显示为“领航者”，即使你在个人资料中设置了自己的名字。'
+      },
+      {
+        vi: 'Đã đối chiếu mọi câu của người chưa lộ tên ("???") trong 117 kịch bản. Vài câu ở màn 0-1, 1-1 và 1-14 mang ảnh của nhân vật khác, nay đã đúng.',
+        en: 'Every line of somebody still unnamed ("???") in the 117 scripts was checked. A few lines of stages 0-1, 1-1 and 1-14 had the portrait of another character; they are right now.',
+        zh: '核对了 117 份剧本中所有未露名者（“？？？”）的台词。0-1、1-1 和 1-14 有几句配了其他角色的头像，现已更正。'
+      },
+      {
+        vi: 'Ở màn 0-1, lời của bạn nằm bên phải với ảnh đại diện của bạn, ngay cả khi trò chơi còn ghi "???".',
+        en: 'In stage 0-1 your own lines stand on the right with your avatar, even while the game still calls you "???".',
+        zh: '在 0-1 中，你的台词显示在右侧并配上你的头像，即使游戏里还写着“？？？”。'
+      }
+    ]
+  },
+  {
     id: 'names-in-full',
     date: '2026-12-23',
     title: {

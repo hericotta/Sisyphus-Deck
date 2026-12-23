@@ -97,6 +97,19 @@ test('a profile survives its cookie, and a broken cookie is no profile', () => {
   assert.deepEqual(readPlayer('999999.Mo'), { name: 'Mo', avatar: null, avatarSrc: null });
 });
 
+test('stage 0-1 is called "Navigator" for every visitor, wherever its name stands', () => {
+  const player = readPlayer('999999.Mo');
+  const stage = read('stages.json').find((entry) => entry.name?.key === 'StageName.1001');
+  const script = read('story.json').find((entry) => entry.subtitle === '1001ps');
+  assert.equal(stage.stageIndex, '0-1');
+  for (const locale of ['zh', 'vi', 'en']) {
+    const page = { stage: { name: stage.name, description: stage.description }, title: script.titleValue, place: script.script.stage };
+    const personal = personalize(page, locale, player);
+    for (const name of [personal.stage.name, personal.title, personal.place.name]) assert.equal(name[locale], PLAYER_WORDS[locale]);
+    assert.match(personal.stage.description[locale], /Mo/, 'its description speaks to the visitor');
+  }
+});
+
 test('page data gets the name in its texts and the avatar on the lines of the player only', () => {
   const [avatar] = playerAvatars();
   const player = readPlayer(`${avatar.id}.Mo`);

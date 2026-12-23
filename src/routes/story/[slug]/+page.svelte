@@ -46,6 +46,18 @@
     return t(locale, group.kind === 'character' ? 'story.characterStories' : 'story.unused');
   });
 
+  // Somebody whose name the script hides is listed only while no name goes with that portrait.
+  let people = $derived.by(() => {
+    const named = new Set(entry.cast.filter((person: any) => !person.hidden).map((person: any) => person.iconSrc));
+    const seen = new Set<string | null>();
+    return entry.cast.filter(({ hidden, iconSrc }: any) => {
+      if (!hidden) return true;
+      if ((iconSrc && named.has(iconSrc)) || seen.has(iconSrc)) return false;
+      seen.add(iconSrc);
+      return true;
+    });
+  });
+
   // The script's own music plays through the site player while the page is open.
   let track = $derived(BGM_TRACKS.find((item) => item.src === script?.bgmSrc) ?? null);
   $effect(() => {
@@ -122,11 +134,11 @@
 {/snippet}
 
 {#snippet aside()}
-  {#if entry.cast.length}
+  {#if people.length}
     <section class="panel p-4">
       <h2 class="section-title mb-3">{t(locale, 'story.cast')}</h2>
       <ul class="grid gap-2">
-        {#each entry.cast as person, index (index)}
+        {#each people as person, index (index)}
           <li class="flex min-w-0 items-center gap-2.5 text-sm">
             <Portrait src={person.iconSrc} size={36} />
             {#if person.path}<a href={person.path} class="link-muted truncate font-medium">{person.name}</a>

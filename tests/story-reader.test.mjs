@@ -6,6 +6,7 @@ import { table } from './support/tables.mjs';
 import { register } from 'node:module';
 import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.mjs';
 import { storyScriptReader } from '../scripts/lib/story-scripts.mjs';
+import { correctedLines } from '../scripts/lib/story-speakers.mjs';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
@@ -149,6 +150,32 @@ test('stages and characters link to their scripts', () => {
   assert.deepEqual(zero.own.map((script) => script.part === 'chat'), [true, false, true, false, true, false]);
   assert.ok(zero.main.length > 0);
   assert.deepEqual(getCharacterScripts(1), { own: [], main: [] });
+});
+
+test('a line without a name never shows the portrait of somebody else', () => {
+  const { chapters, extraChapters } = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
+  const source = new Map([...chapters, ...extraChapters].map((chapter) => [chapter.fileName, chapter.lines]));
+  for (const { fileName, line } of correctedLines) {
+    assert.match(source.get(fileName)?.[line]?.label ?? '', /^[？?]+/, `${fileName} ${line}: not a hidden line any more`);
+  }
+  for (const { subtitle, lines, script } of scripts) {
+    // Once a name stands over somebody's lines, the script does not hide it again.
+    const named = new Set();
+    lines.forEach(({ who }, index) => {
+      if (who === null) return;
+      const { hidden, player, iconSrc } = script.cast[who];
+      if (!hidden) named.add(iconSrc);
+      else if (iconSrc && !player) assert.ok(!named.has(iconSrc), `${subtitle} ${index}: ${iconSrc}`);
+    });
+  }
+});
+
+test('in stage 0-1 the one without a name is the player, then Paracel', () => {
+  const { lines, script } = scripts.find((entry) => entry.subtitle === '1001ps');
+  const at = (zh) => script.cast[lines.find((line) => line.text === zh).who];
+  assert.deepEqual([at('我是……谁？').player, at('我是……谁？').name.zh], [true, '？？？']);
+  assert.match(at('起航？你就这么自信，这次能通过考核？').iconSrc, /Scorpion/);
+  assert.equal(at('这是你的使命。接受它。').iconSrc, null, 'the voice from elsewhere is nobody on screen');
 });
 
 test('grouping lines by speaker loses none of them', () => {
