@@ -21,9 +21,14 @@ type RegistryLanguage = EligibilityInput & {
 const { sourceLanguage, targetLanguages }: { sourceLanguage: RegistryLanguage; targetLanguages: RegistryLanguage[] } = registry.project;
 const phraseTotal = targetLanguages.find((entry) => typeof entry.phrases?.total === 'number')?.phrases?.total ?? null;
 
+/** Languages translated in this repository (data/localization/<code>) instead of on Crowdin, so its registry does not know them. */
+const repositoryLanguages: RegistryLanguage[] = [
+  { crowdinId: 'ja', websiteLocale: 'ja', nativeName: '日本語', shortCode: 'JA', htmlLang: 'ja', enabled: true, translationReady: true }
+];
+
 /** The translations that have usable text, then the source language. */
 export const languageOptions: LanguageOption[] = [
-  ...targetLanguages.filter((entry) => evaluateLanguageEligibility(entry, phraseTotal).selectable),
+  ...[...targetLanguages, ...repositoryLanguages].filter((entry) => evaluateLanguageEligibility(entry, phraseTotal).selectable),
   sourceLanguage
 ].map((entry) => ({
   code: entry.websiteLocale,

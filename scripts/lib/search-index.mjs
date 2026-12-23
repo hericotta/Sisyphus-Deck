@@ -9,7 +9,7 @@
  */
 import { plainText } from './localized.mjs';
 
-const LOCALES = ['zh', 'vi', 'en'];
+const LOCALES = ['zh', 'vi', 'en', 'ja'];
 const EXCERPT_LENGTH = 220;
 
 const squeeze = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();

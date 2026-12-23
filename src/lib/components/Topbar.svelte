@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
@@ -113,7 +114,7 @@
         title={player?.name || t(locale, player ? 'nav.profile' : 'profile.create')}
         aria-current={page.url.pathname === '/profile' ? 'page' : undefined}
       >
-        <span class="sr-only">{t(locale, player ? 'nav.profile' : 'profile.create')}{player?.name ? `: ${player.name}` : ''}</span>
+        <span class="sr-only"><RubyText text={t(locale, player ? 'nav.profile' : 'profile.create')} />{player?.name ? `: ${player.name}` : ''}</span>
         {#if player?.avatarSrc}<Portrait src={player.avatarSrc} size={34} round />{:else}<Icon name="user" size={17} />{/if}
       </a>
     </div>

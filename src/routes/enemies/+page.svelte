@@ -9,6 +9,7 @@
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -38,14 +39,14 @@
     <legend>{t(locale, 'enemies.rating')}</legend>
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="rating" value="" checked={!data.filters.rating} /><span>{t(locale, 'common.all')}</span></label>
-      {#each data.facets.ratings as rating}<label class="chip-option"><input type="radio" name="rating" value={rating} checked={String(rating) === data.filters.rating} /><span>{enemyTierLabel(locale, rating)}</span></label>{/each}
+      {#each data.facets.ratings as rating}<label class="chip-option"><input type="radio" name="rating" value={rating} checked={String(rating) === data.filters.rating} /><span><RubyText text={enemyTierLabel(locale, rating)} /></span></label>{/each}
     </div>
   </fieldset>
   <fieldset class="chip-group">
     <legend>{t(locale, 'characters.role')}</legend>
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="role" value="" checked={!data.filters.role} /><span>{t(locale, 'common.all')}</span></label>
-      {#each data.facets.roles as role (role.key)}<label class="chip-option"><input type="radio" name="role" value={role.key} checked={role.key === data.filters.role} /><span><RoleIcon role={role.key} className="mr-1.5" />{display(role.name, locale).text}</span></label>{/each}
+      {#each data.facets.roles as role (role.key)}<label class="chip-option"><input type="radio" name="role" value={role.key} checked={role.key === data.filters.role} /><span><RoleIcon role={role.key} className="mr-1.5" /><RubyText text={display(role.name, locale).text} /></span></label>{/each}
     </div>
   </fieldset>
   <fieldset class="chip-group">

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, rarityStyle } from '#lib/format';
@@ -78,7 +79,7 @@
             class="mat-tile"
             style={rarityStyle(mat.rare)}
           >
-            <span class="line-clamp-3 text-xs leading-4 text-foam-200">{mat.name}</span>
+            <span class="line-clamp-3 text-xs leading-4 text-foam-200"><RubyText text={mat.name} /></span>
             <span class="mt-auto flex items-center gap-1.5 font-display text-base tabular-nums text-foam-50">{#if mat.icon}<img src={mat.icon} alt="" width="28" height="28" loading="lazy" decoding="async" class="-my-1 -ml-0.5 h-7 w-7 shrink-0 object-contain" />{/if}×{formatNumber(mat.num, locale)}</span>
           </svelte:element>
         </li>
@@ -103,7 +104,7 @@
 
   {#if upgrade.skills.length || upgrade.major.length || upgrade.minor.length}
   <div>
-    <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'planner.skillMats')}</h3>
+    <h3 class="mb-2 text-sm font-semibold text-foam-100"><RubyText text={t(locale, 'planner.skillMats')} /></h3>
     {@render mats(skillList)}
     <div class="planner-grid mt-3">
       {#each upgrade.skills as skill, index (skill.slot)}
@@ -127,9 +128,9 @@
   </div>
   {/if}
   <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-    <button type="button" class="btn h-9" disabled={!ready} onclick={keep}><Icon name="list-check" size={14} />{t(locale, planned ? 'planner.updatePlan' : 'planner.addToPlan')}</button>
+    <button type="button" class="btn h-9" disabled={!ready} onclick={keep}><Icon name="list-check" size={14} /><RubyText text={t(locale, planned ? 'planner.updatePlan' : 'planner.addToPlan')} /></button>
     <p class="text-xs text-foam-300" role="status">{saved ? t(locale, 'planner.savedToPlan') : ''}</p>
     {#if planned}<a href="/planner" class="link text-xs">{t(locale, 'planner.openPlan')}</a>{/if}
   </div>
-  <p class="text-2xs leading-4 text-foam-500">{t(locale, kind === 'tidemark' ? 'planner.tidemarkNote' : 'planner.note')}</p>
+  <p class="text-2xs leading-4 text-foam-500"><RubyText text={t(locale, kind === 'tidemark' ? 'planner.tidemarkNote' : 'planner.note')} /></p>
 </div>

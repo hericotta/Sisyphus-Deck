@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /**
    * A search field that suggests records and pages while typing, and before that the records
    * opened last. Arrow keys choose, Enter opens;
@@ -213,7 +214,7 @@
           {:else}
             <Portrait src={result.icon} size={32} icon={SEARCH_TYPE_ICON[result.type]} />
           {/if}
-          <span class="min-w-0 flex-1 truncate" translate="no">{result.name}</span>
+          <span class="min-w-0 flex-1 truncate" translate="no"><RubyText text={result.name} /></span>
           <span class="shrink-0 text-2xs text-foam-400">{result.type === 'page' ? t(locale, 'search.page') : typeLabel(locale, result.type)}</span>
         </a>
       {/each}

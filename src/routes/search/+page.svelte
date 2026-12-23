@@ -8,6 +8,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -15,7 +16,7 @@
 
 <svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
-{#snippet marked(text: string)}{#each highlight(text, data.filters.q) as piece}{#if piece.hit}<mark class="search-hit">{piece.text}</mark>{:else}{piece.text}{/if}{/each}{/snippet}
+{#snippet marked(text: string)}{#each highlight(text, data.filters.q) as piece}{#if piece.hit}<mark class="search-hit"><RubyText text={piece.text} /></mark>{:else}<RubyText text={piece.text} />{/if}{/each}{/snippet}
 
 <PageHeader
   domain="codex"
@@ -40,7 +41,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="type" value="" checked={!data.filters.type} /><span>{t(locale, 'search.allTypes')}{data.filters.q ? ` (${data.matches})` : ''}</span></label>
       {#each data.types as type}
-        <label class="chip-option"><input type="radio" name="type" value={type.value} checked={type.value === data.filters.type} /><span>{typeLabel(locale, type.value)}{data.filters.q ? ` (${type.count})` : ''}</span></label>
+        <label class="chip-option"><input type="radio" name="type" value={type.value} checked={type.value === data.filters.type} /><span><RubyText text={typeLabel(locale, type.value)} />{data.filters.q ? ` (${type.count})` : ''}</span></label>
       {/each}
     </div>
   </fieldset>
@@ -51,7 +52,7 @@
 {:else if data.items.length}
   <p class="mb-2 text-xs text-foam-400" aria-live="polite">
     {t(locale, 'search.resultsFor')} <span class="text-foam-200">"{data.filters.q}"</span>
-    {#if data.truncated}<span class="ml-2 text-brass-400">{t(locale, 'search.limitNotice')}</span>{/if}
+    {#if data.truncated}<span class="ml-2 text-brass-400"><RubyText text={t(locale, 'search.limitNotice')} /></span>{/if}
   </p>
   <div class="space-y-2">
     {#each data.items as doc}
@@ -63,7 +64,7 @@
         <Portrait src={doc.iconSrc} size={48} icon={SEARCH_TYPE_ICON[doc.type]} />
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap items-center gap-2">
-            <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
+            <span class="chip {typeTone(doc.type)}"><RubyText text={typeLabel(locale, doc.type)} /></span>
             <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{@render marked(name)}</span>
           </span>
           {#if excerpt}<span class="mt-1 line-clamp-4 text-xs leading-5 text-foam-400">{@render marked(excerpt)}</span>{/if}

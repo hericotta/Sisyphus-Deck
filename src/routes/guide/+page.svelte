@@ -7,6 +7,7 @@
   import EmptyState from '#lib/components/EmptyState.svelte';
   import NoMatch from '#lib/components/NoMatch.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -55,19 +56,19 @@
   </label>
   <div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
     <p class="min-w-0 flex-1 basis-60 text-xs text-foam-500">{t(locale, 'guide.note')} · {total}</p>
-    <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => (openAll = !openAll)}>{t(locale, openAll ? 'common.closeAll' : 'common.openAll')}</button>
+    <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => (openAll = !openAll)}><RubyText text={t(locale, openAll ? 'common.closeAll' : 'common.openAll')} /></button>
   </div>
 
   <div class="space-y-8">
     {#each filtered as category (category.id)}
       <section id={`guide-${category.id}`} class="anchor-target" aria-labelledby={`guide-${category.id}-title`}>
-        <h2 id={`guide-${category.id}-title`} class="section-title mb-3">{titleOf(category.title)}</h2>
+        <h2 id={`guide-${category.id}-title`} class="section-title mb-3"><RubyText text={titleOf(category.title)} /></h2>
         <!-- Groups of very different length, read down each column. -->
         <div class="gap-4 lg:columns-2">
           {#each category.groups as group (group.id)}
             <details class="fold topic panel mb-3 break-inside-avoid" open={openAll || Boolean(query.trim())}>
               <summary class="cursor-pointer p-4">
-                <h3 class="min-w-0 flex-1 font-display text-base text-foam-100">{titleOf(group.title)}</h3>
+                <h3 class="min-w-0 flex-1 font-display text-base text-foam-100"><RubyText text={titleOf(group.title)} /></h3>
                 <span class="count justify-end">{group.items.length}</span>
               </summary>
               <div class="px-4 pb-4 sm:px-5 sm:pb-5">
@@ -75,14 +76,14 @@
                 <dl class="space-y-2 text-sm leading-6">
                   {#each group.items as item, index (index)}
                     <div>
-                      <dt class="font-semibold text-foam-100">{titleOf(item.title)}</dt>
-                      <dd class="whitespace-pre-line text-foam-300">{clean(item.text)}</dd>
+                      <dt class="font-semibold text-foam-100"><RubyText text={titleOf(item.title)} /></dt>
+                      <dd class="whitespace-pre-line text-foam-300"><RubyText text={clean(item.text)} /></dd>
                     </div>
                   {/each}
                 </dl>
               {:else}
                 <ol class="list-decimal space-y-1.5 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
-                  {#each group.items as item, index (index)}<li class="whitespace-pre-line">{clean(item.text)}</li>{/each}
+                  {#each group.items as item, index (index)}<li class="whitespace-pre-line"><RubyText text={clean(item.text)} /></li>{/each}
                 </ol>
               {/if}
               </div>

@@ -70,8 +70,8 @@ There is no admin console, database server, or write API.
 ### Code
 - Keep SvelteKit 3 conventions: no `svelte.config.js`; adapters in `vite.config.ts`
   (`DEPLOY_TARGET` / `VERCEL`); use `#lib` / `#lib/*`, not `$lib`.
-- UI text goes through `src/lib/messages/{en,vi,zh}.ts` (identical key sets; `t()`/`tf()`).
-  All three catalogs must stay structurally identical.
+- UI text goes through `src/lib/messages/{en,vi,ja,zh}.ts` (identical key sets; `t()`/`tf()`).
+  All four catalogs must stay structurally identical.
 - Preserve working features; no large refactors or dependency/framework swaps without a
   demonstrated benefit, acceptance criteria, and owner approval.
 - Do not hide failures by disabling tests or loosening validators.
@@ -102,15 +102,16 @@ Hard rules:
   `docs/localization/retranslation/vi-retranslation-inventory.md` must never be reused.
 - Where text lives: locale mirrors
   `data/crowdin/{en-US,vi-VN}/data/source/StringCn_zh-Hans.textmap.json` (read by
-  `scripts/build-data.mjs`), UI catalogues `src/lib/messages/{en,vi,zh}.ts`
-  (key-identical across en/vi/zh), story overrides
+  `scripts/build-data.mjs`), UI catalogues `src/lib/messages/{en,vi,ja,zh}.ts`
+  (key-identical), all Japanese texts of the data and their readings in
+  `data/localization/ja/` (`docs/JAPANESE.md`; the game has no Japanese), story overrides
   `data/localization/story-literal-translations.json`, candidate seeds under
   `data/localization/candidates/` (seed only; full retranslation not done there).
 - After touching any TextMap/language data, regenerate
   `data/localization/intelligence/*` with `scripts/localization/build-intelligence.mjs`
   and `build-multilingual-intelligence.mjs`, verify both `--check` scripts, then `npm test`.
 - Some facts inside the skills are stale (they cite 11 enabled locales from 2026-12-10;
-  current targets are only `en` and `vi` per `data/localization/languages.json`). Verify
+  the text maps have only `en` and `vi`, and the site adds its own Japanese). Verify
   lists/counts against repo data before relying on them.
 - Claude-era conventions (PRs #97–#213, see `docs/CLAUDE_WORK_REVIEW.md`): default site
   locale `en`, per-locale UI catalogues, Sisyphus naming, Ship's Bridge shell, R2-only

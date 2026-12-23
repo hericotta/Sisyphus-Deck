@@ -8,6 +8,7 @@
   import FilterBar from '#lib/components/FilterBar.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -23,7 +24,7 @@
 {#snippet tabs()}
   {#each data.groups as group (group.key)}
     <a href={`/recipes?tab=${group.key}`} class="tab-link" aria-current={data.filters.group === group.key ? 'page' : undefined}>
-      {display(group.name, locale).text} <span class="tabular-nums">{group.count}</span>
+      <RubyText text={display(group.name, locale).text} /> <span class="tabular-nums">{group.count}</span>
     </a>
   {/each}
 {/snippet}
@@ -54,7 +55,7 @@
       <div class="chip-row">
         <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
         {#each data.facets.rareLevels as rare}
-          <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare)}</span></label>
+          <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare, locale)}</span></label>
         {/each}
       </div>
     </fieldset>

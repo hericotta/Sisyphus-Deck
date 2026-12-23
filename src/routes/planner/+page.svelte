@@ -13,6 +13,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -210,11 +211,11 @@
 
 <div class="space-y-6">
   <section id="plan-pick" class="anchor-target" aria-labelledby="mp-pick">
-    <h2 id="mp-pick" class="section-title mb-1">{t(locale, 'mplan.pick')}</h2>
+    <h2 id="mp-pick" class="section-title mb-1"><RubyText text={t(locale, 'mplan.pick')} /></h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.pickDesc')}</p>
     <div class="chip-row mb-3" role="radiogroup" aria-labelledby="mp-pick">
       {#each [['hero', 'nav.characters'], ['tidemark', 'nav.tidemarks']] as const as [id, label] (id)}
-        <label class="chip-option"><input type="radio" name="kind" value={id} bind:group={tab} /><span>{t(locale, label)}</span></label>
+        <label class="chip-option"><input type="radio" name="kind" value={id} bind:group={tab} /><span><RubyText text={t(locale, label)} /></span></label>
       {/each}
     </div>
     <ul class="grid grid-cols-4 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] sm:gap-2">
@@ -232,7 +233,7 @@
               <Portrait src={item.image} size={56} rarity={item.rare} icon={item.kind === 'hero' ? 'users' : 'layers'} />
               {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-foam-100"><Icon name="check" size={18} /></span>{/if}
             </span>
-            <span class="line-clamp-3 text-xs leading-4 text-foam-100">{text(item.name)}</span>
+            <span class="line-clamp-3 text-xs leading-4 text-foam-100"><RubyText text={text(item.name)} /></span>
           </button>
         </li>
       {/each}
@@ -242,7 +243,7 @@
   <div role="status">
     {#if undo}
       <p class="panel-flat flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm text-foam-200">
-        <span class="min-w-0 flex-1 basis-48">{undo.note}</span>
+        <span class="min-w-0 flex-1 basis-48"><RubyText text={undo.note} /></span>
         <button type="button" class="btn h-8 text-xs" onclick={takeBack}>{t(locale, 'mplan.undo')}</button>
       </p>
     {/if}
@@ -264,7 +265,7 @@
               <Icon name="chevron-down" size={14} className="shrink-0 text-foam-400 transition {entry.open ? '' : '-rotate-90'}" />
               <Portrait src={hero.image} size={32} rarity={hero.rare} icon={hero.kind === 'hero' ? 'users' : 'layers'} />
               <span class="min-w-0">
-                <span class="block truncate font-semibold text-foam-100">{text(hero.name)}</span>
+                <span class="block truncate font-semibold text-foam-100"><RubyText text={text(hero.name)} /></span>
                 <span class="block truncate text-2xs text-foam-400">{hero.kind === 'tidemark' ? `${t(locale, 'mplan.tidemark')} · ` : ''}Lv.{entry.plan.levelFrom} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>
               </span>
             </button>
@@ -296,7 +297,7 @@
               </div>
               <ul class="flex flex-wrap gap-1.5" aria-label={tf(locale, 'mplan.costOf', { name: text(hero.name) ?? '' })}>
                 {#each costChips(cost) as mat (mat.key)}
-                  <li class="reward-chip reward-chip-rarity" style={rarityStyle(mat.rare)}>{@render picture(mat, 20)}<span>{mat.name}</span><span class="reward-num">×{number(mat.num)}</span></li>
+                  <li class="reward-chip reward-chip-rarity" style={rarityStyle(mat.rare)}>{@render picture(mat, 20)}<span><RubyText text={mat.name} /></span><span class="reward-num">×{number(mat.num)}</span></li>
                 {:else}
                   <li class="text-xs text-foam-500">{t(locale, 'planner.none')}</li>
                 {/each}
@@ -316,7 +317,7 @@
     </div>
     <div role="status">
       {#if copied && copied.list === listText}
-        <p class="mb-2 text-xs {copied.ok ? 'text-tide-400' : 'text-foam-300'}">{t(locale, copied.ok ? 'mplan.copied' : 'mplan.copyByHand')}</p>
+        <p class="mb-2 text-xs {copied.ok ? 'text-tide-400' : 'text-foam-300'}"><RubyText text={t(locale, copied.ok ? 'mplan.copied' : 'mplan.copyByHand')} /></p>
         {#if !copied.ok}<textarea bind:this={copyField} class="input mb-3 h-32 py-2 text-xs" readonly value={copied.list} aria-label={t(locale, 'mplan.copy')}></textarea>{/if}
       {/if}
     </div>
@@ -331,7 +332,7 @@
           {@const done = !pool.missing.size}
           <div class="panel p-3 sm:p-4">
             <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-              <h3 class="font-semibold text-foam-100">{t(locale, tidemarkExp.has(pool.items[0][0]) ? 'mplan.expTidemark' : 'mplan.expHero')}</h3>
+              <h3 class="font-semibold text-foam-100"><RubyText text={t(locale, tidemarkExp.has(pool.items[0][0]) ? 'mplan.expTidemark' : 'mplan.expHero')} /></h3>
               <p class="tabular-nums text-foam-300">{tf(locale, 'mplan.expOf', { have: number(Math.min(pool.stock, pool.exp)), need: number(pool.exp) })}</p>
             </div>
             <progress class="progress-bar mt-2" max={pool.exp} value={Math.min(pool.stock, pool.exp)} aria-label={t(locale, 'mplan.total')}></progress>
@@ -339,13 +340,13 @@
               {#each pool.items as [key, worth] (key)}
                 {@const item = material(key)}
                 <li class="tile space-y-1.5">
-                  <p class="flex items-center gap-1.5 text-xs">{@render picture(item, 24)}<a href={item.path} class="min-w-0 flex-1 truncate text-foam-100 hover:text-crimson-300">{item.name}</a><span class="shrink-0 text-2xs tabular-nums text-foam-400">{number(worth)} EXP</span></p>
+                  <p class="flex items-center gap-1.5 text-xs">{@render picture(item, 24)}<a href={item.path} class="min-w-0 flex-1 truncate text-foam-100 hover:text-crimson-300"><RubyText text={item.name} /></a><span class="shrink-0 text-2xs tabular-nums text-foam-400">{number(worth)} EXP</span></p>
                   {@render stockField(item)}
                 </li>
               {/each}
             </ul>
             <p class="mt-3 text-xs {done ? 'text-tide-400' : 'text-foam-300'}">
-              {#if done}<Icon name="check" size={13} className="mr-1 inline-block align-[-2px]" />{t(locale, 'mplan.covered')}
+              {#if done}<Icon name="check" size={13} className="mr-1 inline-block align-[-2px]" /><RubyText text={t(locale, 'mplan.covered')} />
               {:else}{t(locale, 'mplan.missing')}: <span class="font-semibold text-foam-50">{[...pool.missing].map(([key, num]) => `${material(key).name} ×${number(num)}`).join(' + ')}</span>{/if}
             </p>
           </div>
@@ -356,11 +357,11 @@
               <li class="mat-tile" style={rarityStyle(item.rare)}>
                 <span class="flex min-h-8 items-start gap-1.5">
                   {@render picture(item, 32)}
-                  <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="line-clamp-3 text-xs leading-4 text-foam-100 {item.path ? 'hover:text-crimson-300' : ''}">{item.name}</svelte:element>
+                  <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="line-clamp-3 text-xs leading-4 text-foam-100 {item.path ? 'hover:text-crimson-300' : ''}"><RubyText text={item.name} /></svelte:element>
                 </span>
                 <span class="mt-auto flex items-baseline justify-between gap-2">
                   <span class="font-display text-base tabular-nums text-foam-50">×{number(item.need)}</span>
-                  {#if !item.missing}<span class="inline-flex items-center gap-1 text-2xs font-semibold text-tide-400"><Icon name="check" size={12} />{t(locale, 'mplan.covered')}</span>
+                  {#if !item.missing}<span class="inline-flex items-center gap-1 text-2xs font-semibold text-tide-400"><Icon name="check" size={12} /><RubyText text={t(locale, 'mplan.covered')} /></span>
                   {:else if owned[item.key]}<span class="text-right text-2xs tabular-nums text-foam-300">{tf(locale, 'mplan.short', { n: number(item.missing) })}</span>{/if}
                 </span>
                 {@render stockField(item)}
@@ -380,8 +381,8 @@
         {#each places as place (place.id)}
           <div class="panel-flat news-card p-3 sm:p-4">
             <h3 class="text-sm font-semibold text-foam-100">
-              {#if place.path}<a href={place.path} class="hover:text-crimson-300">{place.name}</a>{:else}{place.name}{/if}
-              {#if place.note}<span class="ml-1 text-xs font-normal text-foam-400">{place.note}</span>{/if}
+              {#if place.path}<a href={place.path} class="hover:text-crimson-300"><RubyText text={place.name} /></a>{:else}<RubyText text={place.name} />{/if}
+              {#if place.note}<span class="ml-1 text-xs font-normal text-foam-400"><RubyText text={place.note} /></span>{/if}
             </h3>
             {#if place.farm}
               <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-foam-300">
@@ -394,7 +395,7 @@
                   {#if place.farm.unreachable.length}<span class="block text-2xs text-crimson-300">{tf(locale, 'mplan.outOfReach', { names: place.farm.unreachable.map(nameOfNeed).join(', ') })}</span>{/if}
                 </p>
                 <label class="flex items-center gap-1.5 text-2xs text-foam-400">
-                  {t(locale, 'mplan.topFloor')}<span class="sr-only"> ({place.name})</span>
+                  {t(locale, 'mplan.topFloor')}<span class="sr-only"> (<RubyText text={place.name} />)</span>
                   <select class="select h-8 w-auto text-xs" value={topOf(place)} onchange={(event) => (topFloor[place.id] = event.currentTarget.value)}>
                     {#each place.floors as floor (floor.index)}<option value={floor.index}>{tf(locale, 'res.floor', { n: floor.index })} · Lv.{floor.level}</option>{/each}
                   </select>
@@ -406,7 +407,7 @@
                 {@const item = material(key)}
                 <li>
                   <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="reward-chip reward-chip-rarity {item.path ? 'hover:text-crimson-300' : ''}" style={rarityStyle(item.rare)}>
-                    {@render picture(item, 20)}<span>{item.name}</span><span class="reward-num">×{number(missing.get(key) ?? 0)}</span>
+                    {@render picture(item, 20)}<span><RubyText text={item.name} /></span><span class="reward-num">×{number(missing.get(key) ?? 0)}</span>
                     {#if data.materials[key].stages}<span class="reward-chance">{tf(locale, 'res.floors', { n: data.materials[key].stages })}</span>{/if}
                   </svelte:element>
                 </li>
@@ -417,5 +418,5 @@
       </div>
     </section>
   {/if}
-  <p class="text-2xs leading-4 text-foam-500">{t(locale, 'mplan.note')}</p>
+  <p class="text-2xs leading-4 text-foam-500"><RubyText text={t(locale, 'mplan.note')} /></p>
 </div>

@@ -17,6 +17,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import ReadingBar from '#lib/components/ReadingBar.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data, form }: PageProps = $props();
   let locale = $derived(data.locale);
@@ -126,8 +127,8 @@
       <div class="mt-4 flex items-start gap-3">
         <Portrait src={data.sample.iconSrc} size={40} />
         <div class="min-w-0">
-          <p class="text-xs font-semibold text-foam-300">{display(data.sample.name, locale).text}</p>
-          <p class="tile mt-1 text-sm leading-6 text-foam-100">{withPlayerName(sample, locale, shownName)}</p>
+          <p class="text-xs font-semibold text-foam-300"><RubyText text={display(data.sample.name, locale).text} /></p>
+          <p class="tile mt-1 text-sm leading-6 text-foam-100"><RubyText text={withPlayerName(sample, locale, shownName)} /></p>
         </div>
       </div>
     {/if}
@@ -156,7 +157,7 @@
       <div class="space-y-4">
         {#each groups as group, index (group.id)}
           <div>
-            <h2 class="sub-head mb-2">{group.label}</h2>
+            <h2 class="sub-head mb-2"><RubyText text={group.label} /></h2>
             <div class="avatars">
               {#if index === 0}
                 <label class="avatar" title={t(locale, 'profile.avatarNone')}>
@@ -182,7 +183,7 @@
     <div class="flex flex-wrap items-center gap-3">
       <button type="submit" class="btn btn-primary h-10">{t(locale, 'profile.save')}</button>
       {#if data.profile}<button type="submit" formaction="?/remove" class="btn btn-ghost h-10">{t(locale, 'profile.remove')}</button>{/if}
-      <p class="text-sm {form?.result === 'empty' ? 'text-crimson-300' : 'text-foam-200'}" role="status">{form ? t(locale, `profile.${form.result}`) : ''}</p>
+      <p class="text-sm {form?.result === 'empty' ? 'text-crimson-300' : 'text-foam-200'}" role="status"><RubyText text={form ? t(locale, `profile.${form.result}`) : ''} /></p>
     </div>
     <p class="max-w-2xl text-xs leading-5 text-foam-400">{t(locale, 'profile.storage')}</p>
   </div>
@@ -192,8 +193,8 @@
 
 <section class="panel map-card mt-4 p-4 sm:p-5" aria-labelledby="profile-transfer">
   <ContourLines />
-  <h2 id="profile-transfer" class="section-title mb-1">{t(locale, 'profile.transfer')}</h2>
-  <p class="max-w-2xl text-xs leading-5 text-foam-400">{t(locale, 'profile.transferDesc')}</p>
+  <h2 id="profile-transfer" class="section-title mb-1"><RubyText text={t(locale, 'profile.transfer')} /></h2>
+  <p class="max-w-2xl text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'profile.transferDesc')} /></p>
   <noscript><p class="mt-2 text-sm text-foam-200">{t(locale, 'profile.noScript')}</p></noscript>
   <div class="transfer mt-4">
     <div class="min-w-0">
@@ -208,11 +209,11 @@
     <form onsubmit={restore} class="min-w-0">
       <label for="profile-paste" class="block text-xs font-medium text-foam-300">{t(locale, 'profile.paste')}</label>
       <textarea id="profile-paste" bind:value={pasted} class="input mt-1 h-24 resize-none break-all py-2 font-mono text-xs" placeholder="ZE1.…" autocomplete="off" spellcheck="false" aria-describedby="profile-paste-note"></textarea>
-      <p id="profile-paste-note" class="mt-1 text-xs leading-5 text-foam-400">{t(locale, 'profile.planNote')}</p>
+      <p id="profile-paste-note" class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'profile.planNote')} /></p>
       <button type="submit" class="btn mt-2" disabled={!ready || !pasted.trim()}>{t(locale, 'profile.restore')}</button>
     </form>
   </div>
-  <p class="mt-3 text-sm {transferNote === 'badCode' ? 'text-crimson-300' : 'text-foam-200'}" role="status">{transferNote ? t(locale, `profile.${transferNote}`) : ''}</p>
+  <p class="mt-3 text-sm {transferNote === 'badCode' ? 'text-crimson-300' : 'text-foam-200'}" role="status"><RubyText text={transferNote ? t(locale, `profile.${transferNote}`) : ''} /></p>
 </section>
 
 <style>

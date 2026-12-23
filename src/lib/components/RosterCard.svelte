@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /** Card of a character or Tidemark in a list: 3:4 art, name over a rarity-tinted foot. */
   import { cardSrc, cardSrcset as cardSrcsetOf } from '#lib/assets';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
@@ -82,7 +83,7 @@
     {/if}
   </span>
   <span class="roster-card-foot">
-    <span class="line-clamp-3 text-[0.8125rem] font-semibold leading-[1.15rem] text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{title}</span>
+    <span class="line-clamp-3 text-[0.8125rem] font-semibold leading-[1.15rem] text-foam-100 transition-colors group-hover:text-crimson-300" translate="no"><RubyText text={title} /></span>
   </span>
   <RarityStrip levels={rarityLevel} />
 </a>

@@ -14,7 +14,7 @@ const ROOT = process.cwd();
 const json = (...parts) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', ...parts), 'utf8'));
 const read = (name) => json('normalized', name);
 
-const LOCALES = ['zh', 'vi', 'en'];
+const LOCALES = ['zh', 'vi', 'en', 'ja'];
 const items = read('items.json');
 const inGame = new Map(items.filter((item) => item.inGame).map((item) => [item.id, item]));
 

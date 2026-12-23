@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getStory, getStoryTexts } from '#lib/server/data';
 import { getStoryContents, postCard } from '#lib/server/story';
 import { paginate } from '#lib/pagination';
-import { matchesQuery, searchText } from '#lib/search-text';
+import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
 import { display } from '#lib/format';
 import type { Locale } from '#lib/i18n';
 import { localizedLoad } from '#lib/server/locale-projection';
@@ -27,14 +27,12 @@ function haystack(entry: any): string {
     entry.id,
     entry.kind,
     entry.title,
-    entry.titleValue?.vi,
-    entry.titleValue?.en,
+    ...everyLanguage(entry.titleValue),
     entry.text,
-    entry.textValue?.vi,
-    entry.textValue?.en,
-    ...entry.lines.flatMap((line: any) => [line.label, line.text, line.textValue?.vi, line.textValue?.en]),
-    ...(entry.post?.comments ?? []).flatMap((comment: any) => [comment.text?.zh, comment.text?.vi, comment.text?.en]),
-    ...entry.heroes.flatMap((hero: any) => [hero.id, hero.name?.zh, hero.name?.vi, hero.name?.en])
+    ...everyLanguage(entry.textValue),
+    ...entry.lines.flatMap((line: any) => [line.label, line.text, ...everyLanguage(line.textValue)]),
+    ...(entry.post?.comments ?? []).flatMap((comment: any) => everyLanguage(comment.text)),
+    ...entry.heroes.flatMap((hero: any) => [hero.id, ...everyLanguage(hero.name)])
   ]);
 }
 

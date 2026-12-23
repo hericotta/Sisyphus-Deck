@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import '../screens.css';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import type { LayoutData } from './$types';
   import { page } from '$app/state';
@@ -14,11 +14,13 @@
   import ContourLines from '#lib/components/ContourLines.svelte';
   import ContourShape from '#lib/components/ContourShape.svelte';
   import GhostWord from '#lib/components/GhostWord.svelte';
+  import { setRuby } from '#lib/components/RubyText.svelte';
   import { t } from '#lib/i18n';
   import { rememberVisit } from '#lib/recent';
   import { currentTheme, type Theme } from '#lib/theme';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
+  setRuby(untrack(() => data.locale) === 'ja');
   let collapsed = $state(false);
   let mobileOpen = $state(false);
 
@@ -88,7 +90,7 @@
     localStorage.setItem('st-sidebar-collapsed', collapsed ? '1' : '0');
   }
 
-  const ogLocale: Record<string, string> = { vi: 'vi_VN', en: 'en_US', zh: 'zh_CN' };
+  const ogLocale: Record<string, string> = { vi: 'vi_VN', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN' };
   let shareDesc = $derived(`${t(data.locale, 'site.subtitle')} — ${t(data.locale, 'home.desc')}`);
 </script>
 

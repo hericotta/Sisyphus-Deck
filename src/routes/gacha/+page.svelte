@@ -9,6 +9,7 @@
   import ContourLines from '#lib/components/ContourLines.svelte';
   import GachaCalculator from '#lib/components/GachaCalculator.svelte';
   import GachaSimulator from '#lib/components/GachaSimulator.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -59,7 +60,7 @@
 {#snippet memberLink(member: any)}
   <a href={member.path} class="reward-chip py-1 pl-1 hover:border-crimson-500/50 hover:text-crimson-300">
     <Portrait src={member.image} size={26} rarity={member.rare} />
-    {display(member.name, locale).text ?? `#${member.id}`}
+    <RubyText text={display(member.name, locale).text ?? `#${member.id}`} />
   </a>
 {/snippet}
 
@@ -72,7 +73,7 @@
       <span class="map-card-number numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <div class="flex flex-wrap items-center gap-2 pr-10 sm:pr-16">
         <Icon name="star" size={18} className="text-brass-300" />
-        <h2 class="font-display text-lg text-foam-100">{name}</h2>
+        <h2 class="font-display text-lg text-foam-100"><RubyText text={name} /></h2>
         <span class="chip">{banner.kind === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</span>
       </div>
       {#if desc}<ClampText text={desc} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
@@ -80,7 +81,7 @@
         {#if banner.pity5}<span class="pity-ticket ticket-red">{tf(locale, 'gacha.pity5', { n: banner.pity5 })}</span>{/if}
         {#if banner.pity4}<span class="pity-ticket pity-ticket-gold">{tf(locale, 'gacha.pity4', { n: banner.pity4 })}</span>{/if}
         {#if banner.costItem}
-          <span class="chip">{t(locale, 'gacha.cost')}: {costText(banner.costItem)}{#if banner.costCrystal}{' / '}{costText(banner.costCrystal)}{/if}</span>
+          <span class="chip">{t(locale, 'gacha.cost')}: <RubyText text={costText(banner.costItem)} />{#if banner.costCrystal}{' / '}<RubyText text={costText(banner.costCrystal)} />{/if}</span>
         {/if}
       </div>
       {#if banner.featured.length}
@@ -113,7 +114,7 @@
       {#if coveredBy[banner.id]}
         <details class="fold mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
           <summary class="cursor-pointer text-xs text-foam-300">
-            {tf(locale, 'gacha.samePool', { names: coveredBy[banner.id].map((other) => display(other.name, locale).text ?? `#${other.id}`).join(' + ') })}
+            <RubyText text={tf(locale, 'gacha.samePool', { names: coveredBy[banner.id].map((other) => display(other.name, locale).text ?? `#${other.id}`).join(' + ') })} />
           </summary>
           {@render pools()}
         </details>
@@ -142,17 +143,17 @@
       <div class="grid gap-4 lg:grid-cols-2">
         {#each data.odds as curve (curve.id)}
           <div class="panel p-4">
-            <h3 id="odds-{curve.id}" class="font-display text-base text-foam-100">{curve.id === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</h3>
-            <p class="mt-0.5 text-2xs text-foam-500">{curve.banners.map((banner: any) => display(banner.name, locale).text).filter(Boolean).join(' · ')}</p>
+            <h3 id="odds-{curve.id}" class="font-display text-base text-foam-100"><RubyText text={curve.id === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')} /></h3>
+            <p class="mt-0.5 text-2xs text-foam-500"><RubyText text={curve.banners.map((banner: any) => display(banner.name, locale).text).filter(Boolean).join(' · ')} /></p>
             <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-3">
-              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.base')}</dt><dd class="text-foam-100 tabular-nums">{pct(curve.base)}</dd></div>
+              <div><dt class="text-foam-500"><RubyText text={t(locale, 'gacha.odds.base')} /></dt><dd class="text-foam-100 tabular-nums">{pct(curve.base)}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.soft')}</dt><dd class="text-foam-100 tabular-nums">{curve.softStart ? tf(locale, 'gacha.odds.softValue', { n: curve.softStart, step: pct(curve.step) }) : t(locale, 'gacha.odds.none')}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.hard')}</dt><dd class="text-foam-100 tabular-nums">{curve.hard}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.expected')}</dt><dd class="text-brass-300 tabular-nums">{numberFormat(locale, 1, 1).format(curve.expected)}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.rate')}</dt><dd class="text-foam-100 tabular-nums">{pct(curve.rate, 2)}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.median')}</dt><dd class="text-foam-100 tabular-nums">{curve.median}</dd></div>
             </dl>
-            <p class="mt-3 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'gacha.odds.reach')}</p>
+            <p class="mt-3 text-2xs font-semibold uppercase tracking-wide text-foam-500"><RubyText text={t(locale, 'gacha.odds.reach')} /></p>
             <ul class="mt-1 flex flex-wrap gap-x-1 gap-y-1.5 text-xs">
               {#each MARKS as mark, step (mark)}
                 <li class="flex items-center gap-1">{#if step}<span class="chevrons" aria-hidden="true"></span>{/if}<span class="chip">{pct(mark, 0)} · {tf(locale, 'gacha.odds.byPull', { n: reachBy(curve, mark) })}</span></li>

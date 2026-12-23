@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -24,10 +25,10 @@
 <div class="space-y-6">
   <section>
     <div class="mb-3 flex flex-wrap items-center gap-3">
-      <h2 class="section-title grow">{t(locale, 'tu.packs')} · {text(tu.currency)}</h2>
+      <h2 class="section-title grow">{t(locale, 'tu.packs')} · <RubyText text={text(tu.currency)} /></h2>
       <label class="ml-auto flex items-center gap-2 text-sm text-foam-200"><input type="checkbox" class="check-box" bind:checked={first} />{t(locale, 'tu.firstToggle')}</label>
     </div>
-    {#if text(tu.currencyDescription)}<p class="mb-2 text-xs italic text-foam-500">{text(tu.currencyDescription)}</p>{/if}
+    {#if text(tu.currencyDescription)}<p class="mb-2 text-xs italic text-foam-500"><RubyText text={text(tu.currencyDescription)} /></p>{/if}
     <div class="panel overflow-x-auto p-0">
       <table class="table-stack w-full text-sm">
         <thead class="tear-head text-2xs uppercase tracking-wide text-foam-500">
@@ -57,9 +58,9 @@
       </table>
     </div>
     {#if tu.coreToCrystal && tu.crystalPerKey}
-      <p class="mt-2 text-xs text-foam-400">{tf(locale, 'tu.conversion', { 0: text(tu.currency) ?? '', 1: tu.coreToCrystal.gain / tu.coreToCrystal.cost, 2: text(tu.crystal) ?? '', 3: tu.crystalPerKey })}</p>
+      <p class="mt-2 text-xs text-foam-400"><RubyText text={tf(locale, 'tu.conversion', { 0: text(tu.currency) ?? '', 1: tu.coreToCrystal.gain / tu.coreToCrystal.cost, 2: text(tu.crystal) ?? '', 3: tu.crystalPerKey })} /></p>
     {/if}
-    <p class="mt-1 text-xs text-foam-500">* {t(locale, 'tu.otherNote')}</p>
+    <p class="mt-1 text-xs text-foam-500">* <RubyText text={t(locale, 'tu.otherNote')} /></p>
   </section>
 
   <section class="grid gap-3 sm:grid-cols-3">
@@ -69,15 +70,15 @@
       <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.monthCard')}</p>
       <p class="mt-1 font-display text-base text-foam-100">{(tu.monthCard?.names ?? []).map(text).filter(Boolean).join(' / ')}</p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
-      <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.monthCardStatus')}</p>
+      <p class="mt-2 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'tu.monthCardStatus')} /></p>
     </div>
     <div class="panel map-card p-4">
       <ContourLines />
       <span class="map-card-number numeral top-3 h-6 text-[1.5rem] leading-none" aria-hidden="true">02</span>
       <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.pass')}</p>
-      <p class="mt-1 font-display text-base text-foam-100">{text(tu.pass?.name)}</p>
+      <p class="mt-1 font-display text-base text-foam-100"><RubyText text={text(tu.pass?.name)} /></p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
-      <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.passStatus')}</p>
+      <p class="mt-2 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'tu.passStatus')} /></p>
     </div>
     <div class="panel map-card p-4">
       <ContourLines />
@@ -85,7 +86,7 @@
       <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.status')}</p>
       <p class="mt-1 font-display text-base text-foam-100">{t(locale, 'tu.giftPacks')}</p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
-      <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.giftPacksStatus')}</p>
+      <p class="mt-2 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'tu.giftPacksStatus')} /></p>
     </div>
   </section>
 

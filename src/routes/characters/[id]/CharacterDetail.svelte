@@ -23,6 +23,7 @@
   import { attributeForType } from '#lib/attribute-registry';
   import { r2Src } from '#lib/assets';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { bgm } from '#lib/bgm.svelte';
 
   let { data }: { data: any } = $props();
@@ -240,15 +241,15 @@
     </dl>
     {#if infoEntry}
       <div id="hero-class-info" class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 px-3 py-2 backdrop-blur-sm" role="region" aria-label={t(locale, infoLabel[openInfo ?? 'role'])}>
-        <p class="text-2xs uppercase tracking-wide text-foam-400">{t(locale, infoLabel[openInfo ?? 'role'])} · <span class="text-foam-100">{display(infoEntry.name, locale).text}</span></p>
+        <p class="text-2xs uppercase tracking-wide text-foam-400"><RubyText text={t(locale, infoLabel[openInfo ?? 'role'])} /> · <span class="text-foam-100"><RubyText text={display(infoEntry.name, locale).text} /></span></p>
         {#if display(infoEntry.description, locale).text}
-          <p class="mt-0.5 text-xs leading-5 text-foam-300">{display(infoEntry.description, locale).text}</p>
+          <p class="mt-0.5 text-xs leading-5 text-foam-300"><RubyText text={display(infoEntry.description, locale).text} /></p>
         {/if}
       </div>
     {/if}
     {#if description.text}
       <div class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
-        <p class="whitespace-pre-line {descLong && !descOpen ? 'line-clamp-3' : ''}">{description.text}</p>
+        <p class="whitespace-pre-line {descLong && !descOpen ? 'line-clamp-3' : ''}"><RubyText text={description.text} /></p>
         {#if descLong}
           <button type="button" class="mt-1 text-xs font-medium text-crimson-300 hover:text-crimson-300" aria-expanded={descOpen} onclick={() => (descOpen = !descOpen)}>
             {descOpen ? t(locale, 'detail.showLess') : t(locale, 'detail.showMore')}
@@ -276,7 +277,7 @@
   {/snippet}
 
   {#snippet chips()}
-    <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}>{rarityLabel(character.rareLevel)}</span>
+    <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}>{rarityLabel(character.rareLevel, locale)}</span>
     {#each [{ id: 'role' as const, entry: character.role, label: 'characters.role' as const }, { id: 'formation' as const, entry: character.formation, label: 'characters.formation' as const }, { id: 'damage' as const, entry: character.damage, label: 'characters.damageType' as const }] as chip (chip.id)}
       {#if chip.entry}
         <button
@@ -287,9 +288,9 @@
           title={t(locale, chip.label)}
           onclick={() => (openInfo = openInfo === chip.id ? null : chip.id)}
         >
-          <span>{t(locale, chip.label)}</span>
+          <span><RubyText text={t(locale, chip.label)} /></span>
           <span class="inline-flex items-center gap-1">
-            {#if chip.id === 'role'}<RoleIcon role={chip.entry.key} size={14} />{/if}{display(chip.entry.name, locale).text}
+            {#if chip.id === 'role'}<RoleIcon role={chip.entry.key} size={14} />{/if}<RubyText text={display(chip.entry.name, locale).text} />
             <Icon name="chevron-down" className="h-3 w-3 transition-transform {openInfo === chip.id ? 'rotate-180' : ''}" />
           </span>
         </button>
@@ -350,14 +351,14 @@
   {#if talentGroups.length}
   <section id="talents" class="detail-section">
     <div class="mb-2 flex items-center justify-between gap-2">
-      <h2 class="section-title">{t(locale, 'characters.talents')}</h2>
+      <h2 class="section-title"><RubyText text={t(locale, 'characters.talents')} /></h2>
     </div>
     <div class="space-y-4">
       {#each talentGroups as group (group.type)}
         <details class="talent-group" open={group.open}>
           <summary class="flex cursor-pointer items-center gap-2 py-1 text-sm font-medium text-foam-400 hover:text-foam-200">
             <Icon name="chevron-down" size={14} className="talent-group-caret transition-transform" />
-            {t(locale, group.label)}
+            <RubyText text={t(locale, group.label)} />
           </summary>
           <ul class="mt-1.5 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
             {#each group.talents as talent}
@@ -401,11 +402,11 @@
               >
                 <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
                   <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
-                  <span class="font-medium text-foam-100">{chapter.titleText ?? `#${level}`}</span>
+                  <span class="font-medium text-foam-100"><RubyText text={chapter.titleText ?? `#${level}`} /></span>
                 </summary>
                 <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
                   {#if chapter.body}
-                    <div class="story-body">{chapter.body}</div>
+                    <div class="story-body"><RubyText text={chapter.body} /></div>
                   {:else if storyState === 'error'}
                     <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
                   {:else}
@@ -418,7 +419,7 @@
         {/each}
       </ol>
     {:else if story.text}
-      <div class="story-body panel-flat px-4 py-4 sm:px-6">{story.text}</div>
+      <div class="story-body panel-flat px-4 py-4 sm:px-6"><RubyText text={story.text} /></div>
     {/if}
     {#if scripts.main.length}
       <details class="story-chapter panel-flat mt-4">
@@ -450,7 +451,7 @@
         <span class="cg-zoom" aria-hidden="true"><Icon name="maximize" size={14} /></span>
       </button>
       <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-hull-600/50 px-4 py-2.5 text-xs text-foam-400">
-        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-300" />{tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })}</span>
+        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-300" /><RubyText text={tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })} /></span>
         <a href={favorCg.src} target="_blank" rel="noopener" class="text-foam-300 underline-offset-2 hover:text-crimson-300 hover:underline">{t(locale, 'characters.favorCgOriginal')}</a>
       </figcaption>
     </figure>
@@ -476,7 +477,7 @@
       {#each visibleVoices as voice (voice.id)}
         <li class="panel-flat min-w-0 p-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="min-w-0 text-2xs font-semibold uppercase tracking-wide text-crimson-300">{voice.label}</p>
+            <p class="min-w-0 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><RubyText text={voice.label} /></p>
             {#if voice.audio}
               <button
                 type="button"
@@ -490,8 +491,8 @@
               </button>
             {/if}
           </div>
-          {#if voice.line}<p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200">{voice.line}</p>{/if}
-          {#if voice.when}<p class="mt-1.5 flex gap-1.5 text-2xs leading-5 text-foam-500"><span class="shrink-0 font-semibold text-foam-400">{t(locale, 'characters.voiceWhen')}:</span><span>{voice.when}</span></p>{/if}
+          {#if voice.line}<p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200"><RubyText text={voice.line} /></p>{/if}
+          {#if voice.when}<p class="mt-1.5 flex gap-1.5 text-2xs leading-5 text-foam-500"><span class="shrink-0 font-semibold text-foam-400">{t(locale, 'characters.voiceWhen')}:</span><span><RubyText text={voice.when} /></span></p>{/if}
         </li>
       {/each}
     </ul>
@@ -528,8 +529,8 @@
     <ul class="fit-columns [--col:17rem] [--most:4]">
       {#each reactions as row (row.index)}
         <li class="panel-flat min-w-0 p-3">
-          <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400">{t(locale, `react.event.${row.event}` as any)}</p>
-          <p class="mt-1 break-words text-sm leading-6 text-foam-200">{row.line}</p>
+          <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400"><RubyText text={t(locale, `react.event.${row.event}` as any)} /></p>
+          <p class="mt-1 break-words text-sm leading-6 text-foam-200"><RubyText text={row.line} /></p>
         </li>
       {/each}
     </ul>
@@ -555,8 +556,8 @@
                 <img src={outfit.image} alt={outfit.name ?? ''} width="243" height="512" loading="lazy" decoding="async" class="h-36 w-auto shrink-0 rounded-sm object-contain" />
               {/if}
               <div class="min-w-0">
-                <p class="text-sm font-medium text-foam-100">{outfit.name}</p>
-                {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400">{outfit.description}</p>{/if}
+                <p class="text-sm font-medium text-foam-100"><RubyText text={outfit.name} /></p>
+                {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={outfit.description} /></p>{/if}
               </div>
             </li>
           {/each}
@@ -569,7 +570,7 @@
 
   {#if character.subcards.length}
   <section id="tidemarks" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.tidemarkSection')}</h2>
+    <h2 class="section-title mb-2"><RubyText text={t(locale, 'characters.tidemarkSection')} /></h2>
     <div class="fit-columns [--col:14rem]">
       {#each character.subcards as card}
         <LinkTile
@@ -599,7 +600,7 @@
         <ul class="space-y-1.5">
           {#each character.topics as topic}
             {@const topicName = display(topic.title, locale)}
-            <li><a href={`/story/crew-topic-${topic.id}`} class="link text-xs">{topicName.text ?? t(locale, 'story.kind.crew-topic')}</a></li>
+            <li><a href={`/story/crew-topic-${topic.id}`} class="link text-xs"><RubyText text={topicName.text ?? t(locale, 'story.kind.crew-topic')} /></a></li>
           {/each}
         </ul>
       </section>

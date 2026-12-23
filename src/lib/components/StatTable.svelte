@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Locale } from '#lib/i18n';
   import { formatNumber } from '#lib/format';
   import type { StatColumn } from './StatTables.svelte';
@@ -33,7 +34,7 @@
       {#each rows as row, index (index)}
         <tr class={highlight?.(row) ? 'bg-crimson-500/10' : ''}>
           {#each columns as column (column.field)}
-            <td class={column.field === 'text' ? 'min-w-[16rem] whitespace-normal text-2xs leading-5 text-foam-400' : ''}>{cell(column, row)}</td>
+            <td class={column.field === 'text' ? 'min-w-[16rem] whitespace-normal text-2xs leading-5 text-foam-400' : ''}><RubyText text={cell(column, row)} /></td>
           {/each}
         </tr>
       {/each}

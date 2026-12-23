@@ -1,0 +1,63 @@
+# Japanese
+
+The game has no Japanese version. The Japanese of the site is written in this repository, from the
+Chinese texts, and is not official. It was added on 2026-12-24.
+
+## Where it is
+
+| File | Holds |
+| --- | --- |
+| `src/lib/messages/ja.ts` | the interface, with the same keys as the other catalogues |
+| `data/localization/ja/texts.json` | every text of the records, by its Chinese |
+| `data/localization/ja/story-scripts.json` | the lines of the story scripts, in their order, each with its Chinese: a short line like "嗯。" is said differently by different people |
+| `data/localization/ja/readings.json` | how difficult words are read, one entry a word |
+| `data/localization/ja/common-kanji.json` | the kanji and words that go without a reading (used by the test only) |
+| `src/lib/server/updates.ts` | `ja` of every announcement and devlog entry |
+
+`scripts/lib/japanese.mjs` puts the texts into the records as `ja` when the data is built. When a
+Chinese text changes, its Japanese is no longer found: `tests/japanese.test.mjs` names it, and the
+build stops if a story script no longer matches.
+
+The files hold plain text without readings or markup. Quotation marks are 「」 and 『』, an ellipsis is
+`……`, a dash `――`, digits are half width.
+
+## Readings above kanji
+
+A text is shown through `RubyText.svelte`, which puts hiragana above difficult words with `<ruby>`.
+Other languages, and browsers in them, never load the list.
+
+- An entry is the word with the reading behind its kanji: `躊躇《ちゅうちょ》`, `微睡《まどろ》む`,
+  `汐痕《せきこん》`. The longest entry that fits decides, so a word that is read differently in some
+  place has a longer entry there: `縁《えん》` and `机の縁《ふち》`.
+- A reading belongs to all kanji before it. When the word follows another kanji, a `｜` tells where it
+  starts: `敵｜襲来《しゅうらい》`.
+- In one line only the first of the same words has its reading, as in print.
+- A title, an attribute, an `<option>` and the text of a control take the plain text. Buttons,
+  labels, chips, table headings and the sidebar hide readings (`src/app.css`): they are too small.
+- A selection leaves the readings out, so copied text is the sentence itself.
+
+Difficult is what is not in `common-kanji.json`. To write a text with a new difficult word, add an
+entry; the test lists the kanji that still need one.
+
+The list was made with a morphological analyser (not part of the repository). Every word was then
+read again in its sentences, because an analyser guesses wrong where a kanji has several readings.
+
+## Names and terms
+
+No official Japanese names are known apart from the title (赤潮ZeroERA), so these are the site's
+proposals. Use them as they are; ask the owner before changing one.
+
+- 赤潮 あかしお, 汐痕 せきこん (Tidemark), 失序者 しつじょしゃ, 災禍 さいか, 碑陣 ひじん, 赤晶 せきしょう,
+  再構築 (Reconstruction), 天賦 (talent), スカウト (Recruitment), 蒼海衛隊 (Blue Sea Guard),
+  シーシュポス号, ゼロアラインメント, 後方支援部 (logistics), 必殺技 (Ultimate).
+- Roles are アタック, ディフェンス, サポート. Stars are written in front: `★5`.
+- The player is ナビゲーター, has no gender, and is あなた in narration, where Japanese needs the word
+  at all. The name of the visitor's profile takes the place of ナビゲーター
+  (`src/lib/player-name.ts`).
+- Foreign names are katakana after the English spelling, Chinese names stay kanji (流烽, 崇蘭).
+- Everyone keeps his way of speaking: ゼロ says 僕, オプレイ 俺, セヴェリン この僕, リコシェ 俺様, ミコロロ
+  speaks politely and stammers, KPW-3 calls himself 当機.
+
+## Search
+
+`foldText` reads hiragana as katakana, so `らいどん` finds ライドン.

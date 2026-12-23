@@ -3,6 +3,7 @@
   import { r2Src } from '#lib/assets';
   import ChoiceList from '#lib/components/ChoiceList.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { ScriptBlock } from '#lib/server/story';
 
   // The lines of a script: a block per run of the same speaker, the player's
@@ -27,7 +28,7 @@
       {/if}
     {:else if block.who === null}
       <li class="script-narration">
-        {#each block.texts as text, line (line)}<p>{text}</p>{/each}
+        {#each block.texts as text, line (line)}<p><RubyText text={text} /></p>{/each}
       </li>
     {:else if block.type === 'choice'}
       <li class="script-choice"><ChoiceList options={block.texts} {locale} label={t(locale, 'story.choice')} who={cast[block.who]} number={alternatives ? numberOf(index) : 0} /></li>
@@ -37,10 +38,10 @@
         <Portrait src={person.iconSrc} size={44} />
         <div class="min-w-0">
           <p class="script-name">
-            {#if person.path}<a href={person.path}>{person.name}</a>{:else}{person.name}{/if}
+            {#if person.path}<a href={person.path}><RubyText text={person.name} /></a>{:else}<RubyText text={person.name} />{/if}
           </p>
           <div class="script-bubble">
-            {#each block.texts as text, line (line)}<p>{text}</p>{/each}
+            {#each block.texts as text, line (line)}<p><RubyText text={text} /></p>{/each}
           </div>
         </div>
       </li>

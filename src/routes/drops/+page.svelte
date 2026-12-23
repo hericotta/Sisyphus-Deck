@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardRows from '#lib/components/RewardRows.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -38,11 +39,11 @@
 <div class="space-y-8">
   <section id="drops-story" class="anchor-target">
     <h2 class="section-title">{t(locale, 'drops.story')}</h2>
-    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400">{t(locale, 'drops.storyNote')}</p>
+    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'drops.storyNote')} /></p>
     <div class="stage-stubs space-y-5">
       {#each data.chapters as chapter (chapter.id)}
         <div>
-          <h3 class="sub-head mb-2"><span class="tape-label shrink-0">{text(chapter.number)}</span><a href={`/stages?chapter=${chapter.id}`} class="link min-w-0">{text(chapter.name)}</a></h3>
+          <h3 class="sub-head mb-2"><span class="tape-label shrink-0"><RubyText text={text(chapter.number)} /></span><a href={`/stages?chapter=${chapter.id}`} class="link min-w-0"><RubyText text={text(chapter.name)} /></a></h3>
           <RewardRows
             {locale}
             rows={chapter.rows.map((row: any) => ({ from: row.from.map((stage: any) => ({ path: stage.path, label: stage.index, title: text(stage.name) })), rewards: row.rewards }))}
@@ -54,7 +55,7 @@
 
   <section id="drops-dungeons" class="anchor-target">
     <h2 class="section-title">{t(locale, 'nav.resDungeons')}</h2>
-    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400">{t(locale, 'drops.dungeonNote')}</p>
+    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'drops.dungeonNote')} /></p>
     <RewardRows rows={dungeonRows} {locale} />
   </section>
 

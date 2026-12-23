@@ -5,6 +5,7 @@ export type Localized = {
   zh?: string | null;
   vi?: string | null;
   en?: string | null;
+  ja?: string | null;
   viSource?: string | null;
   enSource?: string | null;
   translations?: Record<string, string>;
@@ -25,7 +26,7 @@ export function display(value: Localized | null | undefined, locale: Locale): Di
   if (generic && generic.trim()) {
     return { text: generic, fallback: false, missing: false, locale, resolvedLocale: locale };
   }
-  if (locale === 'vi' || locale === 'zh' || locale === 'en') {
+  if (locale === 'vi' || locale === 'zh' || locale === 'en' || locale === 'ja') {
     const direct = value[locale];
     if (direct && direct.trim()) {
       return { text: direct, fallback: false, missing: false, locale, resolvedLocale: locale };
@@ -48,7 +49,8 @@ export function localeTag(locale: Locale): string {
   if (locale === 'vi') return 'vi-VN';
   if (locale === 'zh') return 'zh-CN';
   if (locale === 'en') return 'en-US';
-  // Any other registry locale (de, fr, ja, pt-BR, …) is a valid BCP 47 tag on its own.
+  if (locale === 'ja') return 'ja-JP';
+  // Any other registry locale (de, fr, pt-BR, …) is a valid BCP 47 tag on its own.
   try {
     return Intl.getCanonicalLocales(locale)[0] ?? 'en-US';
   } catch {
@@ -57,7 +59,7 @@ export function localeTag(locale: Locale): string {
 }
 
 /** The mark between thousands and the decimal mark. */
-const NUMBER_MARKS: Record<string, [string, string]> = { vi: ['.', ','], en: [',', '.'], zh: [',', '.'] };
+const NUMBER_MARKS: Record<string, [string, string]> = { vi: ['.', ','], en: [',', '.'], ja: [',', '.'], zh: [',', '.'] };
 
 /** The digits of a plain decimal number, rounded half up at `max` decimals and grouped as `Intl` does it. */
 function writeNumber(value: number, [group, point]: [string, string], min: number, max: number): string | null {
@@ -79,7 +81,7 @@ const numberFormats = new Map<string, { format(value: number): string }>();
 /**
  * Number format of a language. The first `Intl.NumberFormat` of a page makes the browser load the
  * data of all its number formats, on a slow phone 35 ms in which the page does not answer. The
- * three languages of the site need two marks each, so they are written here; `Intl` does the rest.
+ * languages of the site need two marks each, so they are written here; `Intl` does the rest.
  */
 export function numberFormat(locale: Locale, minDigits = 0, maxDigits = 3): { format(value: number): string } {
   const key = `${locale}/${minDigits}/${maxDigits}`;
@@ -209,27 +211,29 @@ export function rarityStyle(value: number | string | null | undefined): string |
 }
 
 /**
- * Rarity as text: one compact "n★" label (5★), never a row of star glyphs.
+ * Rarity as text: one compact "n★" label (5★; Japanese puts the star first), never a row of star glyphs.
  * Cards show rarity as a coloured strip instead (RarityStrip). The numeric value
  * in data is unchanged; filters and sorting use the raw value.
  */
-export function rarityLabel(value: number | string | null | undefined): string {
+export function rarityLabel(value: number | string | null | undefined, locale: Locale): string {
   if (value === null || value === undefined || value === '') return '—';
   const count = Number(value);
   if (!Number.isFinite(count)) return String(value);
-  return `${Math.round(count)}★`;
+  return stars(String(Math.round(count)), locale);
 }
 
+const stars = (level: string, locale: Locale) => (locale === 'ja' ? `★${level}` : `${level}★`);
+
 /** Several levels: a run reads "1–5★", otherwise "3★ · 5★". */
-export function rarityLevelsLabel(levels: Array<number | string | null | undefined>): string {
+export function rarityLevelsLabel(levels: Array<number | string | null | undefined>, locale: Locale): string {
   const unique = [...new Set(levels.filter((v) => v !== null && v !== undefined && v !== '').map(Number))]
     .filter((v) => Number.isFinite(v))
     .map((v) => Math.round(v))
     .sort((a, b) => a - b);
   if (unique.length > 2 && unique[unique.length - 1] - unique[0] === unique.length - 1) {
-    return `${unique[0]}–${unique[unique.length - 1]}★`;
+    return stars(`${unique[0]}–${unique[unique.length - 1]}`, locale);
   }
-  return unique.map((level) => rarityLabel(level)).join(' · ');
+  return unique.map((level) => rarityLabel(level, locale)).join(' · ');
 }
 const storyKindKeys = {
   avg: 'story.kind.avg',
@@ -273,17 +277,22 @@ export function typeTone(type: string): string {
 
 export function typeLabel(locale: Locale, type: string): string {
   const labels: Record<string, Record<Locale, string>> = {
-    character: { vi: 'Nhân vật', en: 'Character', zh: '角色' },
-    'tidemark': { vi: 'Vết Triều', en: 'Tidemark', zh: '汐痕' },
-    equipment: { vi: 'Trang bị', en: 'Equipment', zh: '装备' },
-    item: { vi: 'Vật phẩm', en: 'Item', zh: '物品' },
-    enemy: { vi: 'Kẻ địch', en: 'Enemy', zh: '敌人' },
-    stage: { vi: 'Màn chơi', en: 'Stage', zh: '关卡' },
-    buff: { vi: 'Hiệu ứng', en: 'Buff', zh: '增益' },
-    recipe: { vi: 'Công thức', en: 'Recipe', zh: '配方' },
-    story: { vi: 'Cốt truyện', en: 'Story', zh: '剧情' }
+    character: { vi: 'Nhân vật', en: 'Character', ja: 'キャラクター', zh: '角色' },
+    'tidemark': { vi: 'Vết Triều', en: 'Tidemark', ja: '汐痕', zh: '汐痕' },
+    equipment: { vi: 'Trang bị', en: 'Equipment', ja: '装備', zh: '装备' },
+    item: { vi: 'Vật phẩm', en: 'Item', ja: 'アイテム', zh: '物品' },
+    enemy: { vi: 'Kẻ địch', en: 'Enemy', ja: '敵', zh: '敌人' },
+    stage: { vi: 'Màn chơi', en: 'Stage', ja: 'ステージ', zh: '关卡' },
+    buff: { vi: 'Hiệu ứng', en: 'Buff', ja: 'バフ', zh: '增益' },
+    recipe: { vi: 'Công thức', en: 'Recipe', ja: 'レシピ', zh: '配方' },
+    story: { vi: 'Cốt truyện', en: 'Story', ja: 'ストーリー', zh: '剧情' }
   };
   return labels[type]?.[locale] ?? type;
+}
+
+/** A quoted line, in the quotation marks of the language. */
+export function quoted(line: string, locale: Locale): string {
+  return locale === 'zh' || locale === 'ja' ? `「${line}」` : `"${line}"`;
 }
 
 /** Text of a value that may be a plain string or a localized object. */

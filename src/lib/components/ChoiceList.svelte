@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import Icon from './Icon.svelte';
   import Portrait from './Portrait.svelte';
@@ -28,7 +29,7 @@
 <div class="choice">
   <div class="choice-head">
     <span class="choice-label">{label}</span>
-    {#if who}<span class="choice-who"><Portrait src={who.iconSrc} size={20} round /><span class="truncate">{who.name}</span></span>{/if}
+    {#if who}<span class="choice-who"><Portrait src={who.iconSrc} size={20} round /><span class="truncate"><RubyText text={who.name} /></span></span>{/if}
     {#if options.length > 1}<span class="choice-count">{tf(locale, 'story.choiceOf', { count: options.length })}</span>{/if}
   </div>
   <ol>
@@ -37,9 +38,9 @@
         {#if index}<span class="choice-or">{t(locale, 'story.choiceOr')}</span>{/if}
         <span class="choice-option">
           <span class="choice-mark" aria-hidden="true">{#if number || options.length > 1}{(number || 1) + index}{:else}<Icon name="arrow-right" size={14} />{/if}</span>
-          <span class="choice-text">{text}</span>
+          <span class="choice-text"><RubyText text={text} /></span>
         </span>
-        {#if replies[index]}<span class="choice-reply">→ {replies[index]}</span>{/if}
+        {#if replies[index]}<span class="choice-reply">→ <RubyText text={replies[index]} /></span>{/if}
       </li>
     {/each}
   </ol>

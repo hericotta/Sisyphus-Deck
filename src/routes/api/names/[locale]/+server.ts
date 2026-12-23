@@ -17,7 +17,7 @@ function namesIn(locale: string): NameRow[] {
     const name = display(doc.name, locale).text;
     // A phone post has no name; a chat is called by its first line, which can be a whole paragraph.
     if (!name || name.length > LONGEST_NAME) continue;
-    const others = [...new Set<string>([doc.name.zh, doc.name.en, doc.name.vi].filter((other) => other && other !== name))];
+    const others = [...new Set<string>([doc.name.zh, doc.name.en, doc.name.vi, doc.name.ja].filter((other) => other && other !== name))];
     list.push([doc.type, doc.path, name, others, r2Src(doc.iconSrc)?.slice(R2_PUBLIC_BASE.length + 1) ?? 0]);
   }
   rows.set(locale, list);

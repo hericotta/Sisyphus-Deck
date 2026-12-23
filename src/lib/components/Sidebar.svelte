@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { MediaQuery } from 'svelte/reactivity';
   import { page } from '$app/state';
   import { REPORT_FORM } from '#lib/contact';
@@ -88,7 +89,7 @@
     aria-current={currentHref === link.href ? 'page' : undefined}
   >
     <Icon name={link.icon} size={depth > 2 ? 12 : 14} />
-    <span class="min-w-0 leading-4">{t(locale, link.labelKey)}</span>
+    <span class="min-w-0 leading-4"><RubyText text={t(locale, link.labelKey)} /></span>
   </a>
 {/snippet}
 
@@ -96,7 +97,7 @@
   {#if link.href}
     {@render navLink(link, depth)}
   {:else}
-    <p class="mt-2 px-2 pb-0.5 text-2xs font-medium tracking-wide text-foam-500">{t(locale, link.labelKey)}</p>
+    <p class="mt-2 px-2 pb-0.5 text-2xs font-medium tracking-wide text-foam-500"><RubyText text={t(locale, link.labelKey)} /></p>
   {/if}
   {#if link.children?.length}
     <ul class="space-y-0.5 {link.href ? 'ml-3 border-l border-hull-600/40 pl-2' : ''}">
@@ -170,7 +171,7 @@
             >
               <span class="flex min-w-0 items-center gap-3">
                 <Icon name={domain.icon} size={17} />
-                <span class="truncate {collapsed ? 'lg:hidden' : ''}">{t(locale, domain.labelKey)}</span>
+                <span class="truncate {collapsed ? 'lg:hidden' : ''}"><RubyText text={t(locale, domain.labelKey)} /></span>
               </span>
               <Icon
                 name="chevron-down"
@@ -200,7 +201,7 @@
               title={collapsed ? t(locale, domain.labelKey) : undefined}
             >
               <Icon name={domain.icon} size={17} />
-              <span class="truncate {collapsed ? 'lg:hidden' : ''}">{t(locale, domain.labelKey)}</span>
+              <span class="truncate {collapsed ? 'lg:hidden' : ''}"><RubyText text={t(locale, domain.labelKey)} /></span>
             </a>
           {/if}
         </li>

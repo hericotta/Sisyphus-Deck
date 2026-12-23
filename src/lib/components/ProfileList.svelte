@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Locale } from '#lib/i18n';
   import { display, type Localized } from '#lib/format';
 
@@ -10,8 +11,8 @@
 <dl class="profile-list">
   {#each rows as row (row.key)}
     <div>
-      <dt>{display(row.label, locale).text}</dt>
-      <dd>{display(row.value, locale).text}</dd>
+      <dt><RubyText text={display(row.label, locale).text} /></dt>
+      <dd><RubyText text={display(row.value, locale).text} /></dd>
     </div>
   {/each}
 </dl>

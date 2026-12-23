@@ -8,6 +8,7 @@
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -38,7 +39,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.rares as rare}
-        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare)}</span></label>
+        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare, locale)}</span></label>
       {/each}
     </div>
   </fieldset>
@@ -47,7 +48,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="hero" value="" checked={!data.filters.hero} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.heroes as hero}
-        <label class="chip-option"><input type="radio" name="hero" value={hero.id} checked={String(hero.id) === data.filters.hero} /><span>{display(hero.name, locale).text ?? t(locale, 'characters.title')}</span></label>
+        <label class="chip-option"><input type="radio" name="hero" value={hero.id} checked={String(hero.id) === data.filters.hero} /><span><RubyText text={display(hero.name, locale).text ?? t(locale, 'characters.title')} /></span></label>
       {/each}
     </div>
   </fieldset>

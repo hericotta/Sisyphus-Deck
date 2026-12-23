@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, numberFormat } from '#lib/format';
   import { chanceWithin, pullsFor } from '#lib/gacha-calc';
@@ -62,7 +63,7 @@
         <input class="input" type="number" inputmode="numeric" min="0" max={hard - 1} bind:value={pity} />
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
-        {t(locale, upRate ? 'gcalc.targetUp' : 'gcalc.target')}
+        <RubyText text={t(locale, upRate ? 'gcalc.targetUp' : 'gcalc.target')} />
         <input class="input" type="number" inputmode="numeric" min="1" max="7" bind:value={target} />
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
@@ -92,6 +93,6 @@
         </dl>
       {/if}
     </div>
-    <p class="mt-3 text-2xs leading-4 text-foam-500">{t(locale, upRate ? 'gcalc.noteUp' : 'gcalc.note')}</p>
+    <p class="mt-3 text-2xs leading-4 text-foam-500"><RubyText text={t(locale, upRate ? 'gcalc.noteUp' : 'gcalc.note')} /></p>
   </div>
 {/if}

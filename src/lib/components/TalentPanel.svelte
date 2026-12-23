@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import { attributeForType, formatAttributeType } from '#lib/attribute-registry';
@@ -10,9 +11,9 @@
 </script>
 
 <li class="px-3 py-2.5">
-  {#if name}<p class="text-sm font-medium text-foam-100">{name}</p>{/if}
+  {#if name}<p class="text-sm font-medium text-foam-100"><RubyText text={name} /></p>{/if}
   {#if description}
-    <p class="whitespace-pre-wrap text-sm leading-6 text-foam-300" class:mt-1={name}>{description}</p>
+    <p class="whitespace-pre-wrap text-sm leading-6 text-foam-300" class:mt-1={name}><RubyText text={description} /></p>
   {/if}
   {#if attrs.length}
     <p class="mt-1 flex flex-wrap gap-x-3 text-sm tabular-nums text-foam-200">

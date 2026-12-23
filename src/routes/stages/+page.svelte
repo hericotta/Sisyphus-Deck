@@ -8,6 +8,7 @@
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import ChecklistBar from '#lib/components/ChecklistBar.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { checklist } from '#lib/checklist.svelte';
 
   let { data }: { data: any } = $props();
@@ -43,7 +44,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="chapter" value="" checked={!data.filters.chapter} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.chapters as chapter}
-        <label class="chip-option"><input type="radio" name="chapter" value={chapter.id} checked={String(chapter.id) === data.filters.chapter} /><span>{display(chapter.name, locale).text ?? `#${chapter.id}`}</span></label>
+        <label class="chip-option"><input type="radio" name="chapter" value={chapter.id} checked={String(chapter.id) === data.filters.chapter} /><span><RubyText text={display(chapter.name, locale).text ?? `#${chapter.id}`} /></span></label>
       {/each}
     </div>
   </fieldset>
@@ -75,12 +76,12 @@
       <a href={stage.path} class="panel-flat link-tile flex-col items-stretch gap-2.5 p-3">
         <span class="flex items-center gap-2 pl-7">
           {#if stage.stageIndex}<span class="chip stage-stub">{stage.stageIndex}</span>{/if}
-          {#if stage.chapter}<span class="truncate text-2xs text-foam-500">{display(stage.chapter, locale).text}</span>{/if}
+          {#if stage.chapter}<span class="truncate text-2xs text-foam-500"><RubyText text={display(stage.chapter, locale).text} /></span>{/if}
           {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>Lv {stage.commentLevel}</span>{/if}
         </span>
         <span class="min-w-0">
-          <span class="link-tile-title {done ? 'line-through decoration-foam-500' : ''}">{name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}</span>
-          {#if description.text}<span class="line-clamp-2 text-2xs leading-4 text-foam-500">{description.text}</span>{/if}
+          <span class="link-tile-title {done ? 'line-through decoration-foam-500' : ''}"><RubyText text={name.text ?? `${t(locale, 'stage.title')} #${stage.id}`} /></span>
+          {#if description.text}<span class="line-clamp-2 text-2xs leading-4 text-foam-500"><RubyText text={description.text} /></span>{/if}
         </span>
         {#if stage.heads.length}
           <span class="mt-auto flex flex-wrap gap-1.5 {done ? 'opacity-50' : ''}">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>

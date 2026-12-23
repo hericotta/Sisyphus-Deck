@@ -8,6 +8,7 @@
   import NoMatch from '#lib/components/NoMatch.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
@@ -54,15 +55,15 @@
     {@const all = buyOut(shop.items)}
     <section id={`shop-${shop.id}`} class="anchor-target">
       <div class="mb-2 flex flex-wrap items-center gap-2">
-        <h2 class="section-title sm:grow">{text(shop.name)}</h2>
-        <span class="chip text-2xs">{t(locale, cycleKey[shop.cycle])}</span>
+        <h2 class="section-title sm:grow"><RubyText text={text(shop.name)} /></h2>
+        <span class="chip text-2xs"><RubyText text={t(locale, cycleKey[shop.cycle])} /></span>
         {#if shop.items.length}<span class="text-xs text-foam-500">{tf(locale, 'shop.count', { n: shop.items.length })}</span>{/if}
       </div>
       {#if all.length && !query}
-        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400">{t(locale, allKey[shop.cycle])} <span class="chevrons" aria-hidden="true"></span> <RewardList rewards={all} {locale} /></div>
+        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400"><RubyText text={t(locale, allKey[shop.cycle])} /> <span class="chevrons" aria-hidden="true"></span> <RewardList rewards={all} {locale} /></div>
       {/if}
       {#if !shop.items.length}
-        <p class="panel p-4 text-sm text-foam-400">{text(shop.note) ?? t(locale, 'shop.empty')}</p>
+        <p class="panel p-4 text-sm text-foam-400"><RubyText text={text(shop.note) ?? t(locale, 'shop.empty')} /></p>
       {:else}
         <div class="panel overflow-x-auto p-0">
           <table class="table-stack table-pairs w-full text-sm">
@@ -81,24 +82,24 @@
                     <span class="flex items-center gap-2.5">
                     <Portrait src={item.reward?.iconSrc} size={36} rarity={item.reward?.rareLevel} icon={item.reward?.skin ? 'image' : 'package'} />
                     <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      {#if item.reward?.path}<a href={item.reward.path} class="text-foam-100 hover:text-crimson-300">{name}</a>{:else}<span class="text-foam-100">{name}</span>{/if}
+                      {#if item.reward?.path}<a href={item.reward.path} class="text-foam-100 hover:text-crimson-300"><RubyText text={name} /></a>{:else}<span class="text-foam-100"><RubyText text={name} /></span>{/if}
                       {#if item.reward?.num > 1}<span class="text-foam-400">×{formatNumber(item.reward.num, locale)}</span>{/if}
-                      {#if item.reward?.skin && text(item.reward.owner)}<span class="text-xs text-foam-500">· {text(item.reward.owner)}</span>{/if}
+                      {#if item.reward?.skin && text(item.reward.owner)}<span class="text-xs text-foam-500">· <RubyText text={text(item.reward.owner)} /></span>{/if}
                       {#if item.test}<span class="chip chip-ember text-2xs">{t(locale, 'shop.test')}</span>{/if}
                     </span>
                     </span>
                   </td>
                   <td class="p-3 text-right max-sm:max-w-[11.5rem] max-sm:self-end sm:whitespace-nowrap">
                     <span class="text-foam-100">{item.prices ? item.prices.map((price: number) => formatNumber(price, locale)).join(' → ') : formatNumber(item.cost?.num ?? 0, locale)}</span>
-                    {#if item.cost?.path}<a href={item.cost.path} class="ml-1 text-xs link">{text(item.cost.name)}</a>{:else}<span class="ml-1 text-xs text-foam-400">{text(item.cost?.name)}</span>{/if}
+                    {#if item.cost?.path}<a href={item.cost.path} class="ml-1 text-xs link"><RubyText text={text(item.cost.name)} /></a>{:else}<span class="ml-1 text-xs text-foam-400"><RubyText text={text(item.cost?.name)} /></span>{/if}
                   </td>
-                  <td class="p-3 text-right text-foam-300 max-sm:self-start max-sm:text-xs">{item.limit ? tf(locale, limitKey[shop.cycle], { n: item.limit }) : '∞'}</td>
+                  <td class="p-3 text-right text-foam-300 max-sm:self-start max-sm:text-xs"><RubyText text={item.limit ? tf(locale, limitKey[shop.cycle], { n: item.limit }) : '∞'} /></td>
                 </tr>
               {/each}
             </tbody>
           </table>
         </div>
-        {#if shop.shown.some((item: any) => item.prices)}<p class="mt-1 text-xs text-foam-500"><Icon name="info" size={11} className="inline" /> {t(locale, 'shop.escalating')}</p>{/if}
+        {#if shop.shown.some((item: any) => item.prices)}<p class="mt-1 text-xs text-foam-500"><Icon name="info" size={11} className="inline" /> <RubyText text={t(locale, 'shop.escalating')} /></p>{/if}
       {/if}
     </section>
   {/each}

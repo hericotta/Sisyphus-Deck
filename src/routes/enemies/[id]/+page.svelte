@@ -9,6 +9,7 @@
   import { attributeColumns, attributeStats } from '#lib/components/StatTables.svelte';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
   import StatTable from '#lib/components/StatTable.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -60,18 +61,18 @@
   place={data.place}
 >
   {#snippet chips()}
-    {#if enemy.rating}<span class="chip {enemy.rating === 3 ? 'chip-ember' : enemy.rating === 2 ? 'chip-gold' : ''}">{enemyTierLabel(locale, enemy.rating)}</span>{/if}
-    {#if enemy.role}<span class="chip"><RoleIcon role={enemy.role.key} size={14} className="mr-1" />{display(enemy.role.name, locale).text}</span>{/if}
-    {#if enemy.mode}<span class="chip chip-jade">{modeLabel(enemy.mode)}</span>{/if}
+    {#if enemy.rating}<span class="chip {enemy.rating === 3 ? 'chip-ember' : enemy.rating === 2 ? 'chip-gold' : ''}"><RubyText text={enemyTierLabel(locale, enemy.rating)} /></span>{/if}
+    {#if enemy.role}<span class="chip"><RoleIcon role={enemy.role.key} size={14} className="mr-1" /><RubyText text={display(enemy.role.name, locale).text} /></span>{/if}
+    {#if enemy.mode}<span class="chip chip-jade"><RubyText text={modeLabel(enemy.mode)} /></span>{/if}
   {/snippet}
 
   <section id="overview" class="detail-section grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
     <div class="panel p-4 sm:p-5">
       <h2 class="section-title mb-2">{t(locale, 'detail.tab.overview')}</h2>
-      {#if description.text}<p class="text-sm leading-6 text-foam-300">{description.text}</p>{/if}
+      {#if description.text}<p class="text-sm leading-6 text-foam-300"><RubyText text={description.text} /></p>{/if}
       <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {#each facts as fact (fact.label)}
-          <div class="readout"><dt class="readout-label">{fact.label}</dt><dd class="readout-value text-base">{fact.value}</dd></div>
+          <div class="readout"><dt class="readout-label">{fact.label}</dt><dd class="readout-value text-base"><RubyText text={fact.value} /></dd></div>
         {/each}
       </dl>
     </div>
@@ -96,8 +97,8 @@
       <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
         {#each enemy.skills as skill (skill.id)}
           <div class="panel-flat p-3">
-            <h3 class="text-sm font-semibold text-foam-50">{display(skill.name, locale).text ?? '—'}</h3>
-            <p class="mt-1 text-xs leading-5 text-foam-300">{display(skill.description, locale).text ?? t(locale, 'common.noData')}</p>
+            <h3 class="text-sm font-semibold text-foam-50"><RubyText text={display(skill.name, locale).text ?? '—'} /></h3>
+            <p class="mt-1 text-xs leading-5 text-foam-300"><RubyText text={display(skill.description, locale).text ?? t(locale, 'common.noData')} /></p>
           </div>
         {/each}
       </div>
@@ -111,13 +112,13 @@
         {#each data.chapters as chapter (chapter.id)}
           <div class="gap-4 p-3 sm:grid sm:grid-cols-[13rem_minmax(0,1fr)] sm:px-4">
             <h3 class="mb-2 text-sm text-foam-300 sm:mb-0">
-              {#if chapter.number}<span class="block text-2xs text-foam-500">{display(chapter.number, locale).text}</span>{/if}{display(chapter.name, locale).text}
+              {#if chapter.number}<span class="block text-2xs text-foam-500"><RubyText text={display(chapter.number, locale).text} /></span>{/if}<RubyText text={display(chapter.name, locale).text} />
             </h3>
             <div class="flex flex-wrap gap-2">
               {#each chapter.stages as stage (stage.id)}
                 <a href={stage.path} class="chip self-start hover:border-crimson-400">
                   {#if chapter.plain && stage.stageIndex}<span class="tabular-nums text-foam-500">{stage.stageIndex}</span>{/if}
-                  {display(stage.name, locale).text ?? t(locale, 'stage.title')}
+                  <RubyText text={display(stage.name, locale).text ?? t(locale, 'stage.title')} />
                 </a>
               {/each}
             </div>

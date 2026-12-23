@@ -7,6 +7,7 @@
   import Portrait from '#lib/components/Portrait.svelte';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
@@ -85,7 +86,7 @@
     <div class="chip-row mb-3" role="radiogroup" aria-label={t(locale, 'characters.role')}>
       <label class="chip-option"><input type="radio" name="role" value="" bind:group={role} /><span>{t(locale, 'common.all')}</span></label>
       {#each roles as option (option.key)}
-        <label class="chip-option"><input type="radio" name="role" value={option.key} bind:group={role} /><span><RoleIcon role={option.key} className="mr-1.5" />{text(option.name)}</span></label>
+        <label class="chip-option"><input type="radio" name="role" value={option.key} bind:group={role} /><span><RoleIcon role={option.key} className="mr-1.5" /><RubyText text={text(option.name)} /></span></label>
       {/each}
     </div>
     <ul class="grid grid-cols-4 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] sm:gap-2">
@@ -105,7 +106,7 @@
               <Portrait src={hero.image} size={56} rarity={hero.rare} />
               {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-foam-100"><Icon name="check" size={18} /></span>{/if}
             </span>
-            <span class="line-clamp-1 text-xs text-foam-100">{text(hero.name)}</span>
+            <span class="line-clamp-1 text-xs text-foam-100"><RubyText text={text(hero.name)} /></span>
           </a>
         </li>
       {/each}
@@ -141,9 +142,9 @@
                 <th class="p-2 text-left align-top font-normal sm:p-3">
                   <a href={hero.path} class="flex items-center gap-2.5 font-display underline-offset-4 hover:underline max-sm:flex-col max-sm:items-start max-sm:gap-1.5">
                     <Portrait src={hero.image} size={44} rarity={hero.rare} />
-                    <span class="hero-name title-crimson">{text(hero.name)}</span>
+                    <span class="hero-name title-crimson"><RubyText text={text(hero.name)} /></span>
                   </a>
-                  <span class="mt-1 block text-2xs text-foam-400">{[text(hero.role), text(hero.formation), text(hero.damage)].filter(Boolean).join(' · ')}</span>
+                  <span class="mt-1 block text-2xs text-foam-400"><RubyText text={[text(hero.role), text(hero.formation), text(hero.damage)].filter(Boolean).join(' · ')} /></span>
                 </th>
               {/each}
             </tr>
@@ -170,7 +171,7 @@
           </tbody>
         </table>
       </div>
-      <p class="mt-2 text-xs text-foam-500">{t(locale, 'cmp.note')}</p>
+      <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'cmp.note')} /></p>
       <a href={planHref} class="btn mt-3 h-9"><Icon name="list-check" size={14} />{t(locale, 'planner.addToPlan')}</a>
     {/if}
   </section>
@@ -193,24 +194,24 @@
       </div>
       {#each skillRows as row (row.kind)}
         <div>
-          <h3 class="mb-2 text-sm font-semibold text-brass-300">{t(locale, row.label)}</h3>
+          <h3 class="mb-2 text-sm font-semibold text-brass-300"><RubyText text={t(locale, row.label)} /></h3>
           <ul class="skill-row">
             {#each data.compared as hero (hero.id)}
               {@const skill = hero.skills[row.kind]}
               <li class="tile">
-                <p class="flex items-center gap-2 text-xs text-foam-400"><Portrait src={hero.image} size={24} rarity={hero.rare} />{text(hero.name)}</p>
+                <p class="flex items-center gap-2 text-xs text-foam-400"><Portrait src={hero.image} size={24} rarity={hero.rare} /><RubyText text={text(hero.name)} /></p>
                 {#if skill}
                   <p class="mt-2 flex items-center gap-2 text-sm font-semibold text-foam-100">
                     {#if r2Src(skill.iconSrc)}<img src={r2Src(skill.iconSrc)} alt="" width="32" height="32" loading="lazy" decoding="async" class="h-8 w-8 shrink-0 rounded object-contain" />{/if}
-                    {text(skill.name) ?? '—'}
+                    <RubyText text={text(skill.name) ?? '—'} />
                   </p>
                   {#if skill.cooldown || skill.energy}
                     <p class="mt-1 text-2xs text-foam-400">{[skill.cooldown && tf(locale, 'characters.cooldown', { n: skill.cooldown }), skill.energy && tf(locale, 'characters.energy', { n: skill.energy })].filter(Boolean).join(' · ')}</p>
                   {/if}
                   {#if ratesOf(skill).length}
-                    <p class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each ratesOf(skill) as rate (rate.label)}<span class="chip tabular-nums">{t(locale, rate.label)} <strong class="font-semibold text-foam-50">{formatPermilleAsPercent(rate.value, locale)}</strong></span>{/each}</p>
+                    <p class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each ratesOf(skill) as rate (rate.label)}<span class="chip tabular-nums"><RubyText text={t(locale, rate.label)} /> <strong class="font-semibold text-foam-50">{formatPermilleAsPercent(rate.value, locale)}</strong></span>{/each}</p>
                   {/if}
-                  <p class="mt-1.5 whitespace-pre-line text-[0.8125rem] leading-[1.55] text-foam-300">{text(skill.description) ?? '—'}</p>
+                  <p class="mt-1.5 whitespace-pre-line text-[0.8125rem] leading-[1.55] text-foam-300"><RubyText text={text(skill.description) ?? '—'} /></p>
                 {:else}<p class="mt-2 text-sm text-foam-500">—</p>{/if}
               </li>
             {/each}

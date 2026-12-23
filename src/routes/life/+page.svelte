@@ -9,6 +9,7 @@
   import NoMatch from '#lib/components/NoMatch.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
@@ -78,7 +79,7 @@
   {#each sections as section (section.id)}
     <section id={`life-${section.id}`} class="panel anchor-target map-card p-4 sm:p-5">
       <ContourLines />
-      <h2 class="section-title">{t(locale, section.title)}</h2>
+      <h2 class="section-title"><RubyText text={t(locale, section.title)} /></h2>
       {#if section.id === 'crops' && life.farmLevels?.length}
         <p class="sub-head mt-2">{t(locale, 'life.farmLevels')}</p>
         <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
@@ -90,7 +91,7 @@
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each cut(section.id, section.list) as entry (entry.id)}
           <li class="tile">
-            <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={entry.iconSrc} icon="package" size={48} />{display(entry.name, locale).text}</p>
+            <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={entry.iconSrc} icon="package" size={48} /><RubyText text={display(entry.name, locale).text} /></p>
             {#if display(entry.description, locale).text}<ClampText text={display(entry.description, locale).text?.trim() ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs">
               {#each stats(entry, locale) as [label, value] (label)}
@@ -112,9 +113,9 @@
         {#each cut('furniture', furniture) as item (item.id)}
           <li class="tile">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-medium text-foam-100">{display(item.name, locale).text}</span>
-              {#if item.category}<span class="chip text-2xs">{display(item.category, locale).text}</span>{/if}
-              {#if item.theme}<span class="chip chip-gold text-2xs">{display(item.theme, locale).text}</span>{/if}
+              <span class="font-medium text-foam-100"><RubyText text={display(item.name, locale).text} /></span>
+              {#if item.category}<span class="chip text-2xs"><RubyText text={display(item.category, locale).text} /></span>{/if}
+              {#if item.theme}<span class="chip chip-gold text-2xs"><RubyText text={display(item.theme, locale).text} /></span>{/if}
             </div>
             {#if display(item.description, locale).text}<ClampText text={display(item.description, locale).text ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <p class="mt-2 text-2xs text-foam-500">{t(locale, 'life.size')}: {item.size[0]} × {item.size[1]}</p>

@@ -9,6 +9,7 @@
   import { attributeColumns, attributeStats } from '#lib/components/StatTables.svelte';
   import StatTable from '#lib/components/StatTable.svelte';
   import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -83,17 +84,17 @@
   {/snippet}
 
   {#snippet chips()}
-    <span class="chip chip-rarity" style={rarityStyle(card.rareLevel)}>{rarityLabel(card.rareLevel)}</span>
+    <span class="chip chip-rarity" style={rarityStyle(card.rareLevel)}>{rarityLabel(card.rareLevel, locale)}</span>
     {#if card.hero}
       <span class="text-xs text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
-      <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400">{heroName.text ?? t(locale, 'characters.title')}</a>
+      <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400"><RubyText text={heroName.text ?? t(locale, 'characters.title')} /></a>
     {/if}
   {/snippet}
 
   {#snippet heroBody()}
     <p class="rounded-lg border border-hull-600/50 bg-hull-900/70 p-4 text-sm leading-6 text-foam-200 backdrop-blur-sm">
       {#if description.text}
-        {description.text}
+        <RubyText text={description.text} />
       {:else}
         <span class="text-foam-500">{t(locale, 'common.noData')}</span>
       {/if}
@@ -118,15 +119,15 @@
 
   {#if card.exclusiveTalents?.length}
     <section id="talent" class="detail-section">
-      <h2 class="section-title mb-2">{t(locale, 'tidemarks.talent')}</h2>
+      <h2 class="section-title mb-2"><RubyText text={t(locale, 'tidemarks.talent')} /></h2>
       <div class="space-y-2">
         {#each card.exclusiveTalents as talent (talent.id)}
           {@const desc = display(talent.description, locale).text ?? ''}
           {@const lines = desc.split('\n')}
           <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3">
-            <p class="text-sm font-semibold text-foam-50">{display(talent.name, locale).text ?? '—'}</p>
-            {#if lines.length > 1}<p class="mt-1 text-xs italic text-foam-400">{lines[0]}</p>{/if}
-            <p class="mt-1 whitespace-pre-line text-sm leading-6 text-foam-200">{lines.length > 1 ? lines.slice(1).join('\n') : desc}</p>
+            <p class="text-sm font-semibold text-foam-50"><RubyText text={display(talent.name, locale).text ?? '—'} /></p>
+            {#if lines.length > 1}<p class="mt-1 text-xs italic text-foam-400"><RubyText text={lines[0]} /></p>{/if}
+            <p class="mt-1 whitespace-pre-line text-sm leading-6 text-foam-200"><RubyText text={lines.length > 1 ? lines.slice(1).join('\n') : desc} /></p>
           </div>
         {/each}
       </div>
@@ -135,13 +136,13 @@
 
   <section id="equip-effect" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
-    <p class="mb-2 text-xs text-foam-500">{t(locale, 'tidemarks.equipEffectDesc')}</p>
+    <p class="mb-2 text-xs text-foam-500"><RubyText text={t(locale, 'tidemarks.equipEffectDesc')} /></p>
     {#if card.equipDesc.length}
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
         <RangeControl id="equip-tier" label={t(locale, 'tidemarks.equipEffect')} min={0} max={maxTier} bind:value={tier} />
         <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3 text-sm leading-6 text-foam-200">
           {#if tierValue.text}
-            {tierValue.text}
+            <RubyText text={tierValue.text} />
           {:else}
             <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
           {/if}
@@ -161,8 +162,8 @@
 
   {#if story.text}
   <section id="story" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'tidemarks.story')}</h2>
-    <div class="panel-flat px-4 py-4 sm:px-6"><div class="story-body">{story.text}</div></div>
+    <h2 class="section-title mb-2"><RubyText text={t(locale, 'tidemarks.story')} /></h2>
+    <div class="panel-flat px-4 py-4 sm:px-6"><div class="story-body"><RubyText text={story.text} /></div></div>
   </section>
   {/if}
 </EntityDetailLayout>

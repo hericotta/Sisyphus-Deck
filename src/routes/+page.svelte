@@ -11,6 +11,7 @@
   import SiteMark from '#lib/components/SiteMark.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import GhostWord from '#lib/components/GhostWord.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { localDay, nextBirthdays } from '#lib/birthdays';
   import { cardSrcset } from '#lib/assets';
 
@@ -119,7 +120,7 @@
         {#if index}<span class="ticket-perf" aria-hidden="true"></span>{/if}
         <a href={stat.href} class="hero-ticket-row">
           <span class="font-num text-[2rem] leading-none">{formatNumber(stat.value, locale)}</span>
-          <span class="text-xs font-semibold uppercase tracking-wide text-white/85">{stat.label}</span>
+          <span class="text-xs font-semibold uppercase tracking-wide text-white/85"><RubyText text={stat.label} /></span>
         </a>
       {/each}
     </nav>
@@ -137,10 +138,10 @@
             <a href={`/${update.kind}#${update.id}`} class="panel-flat news-card group flex h-full items-center gap-3 px-3.5 py-3 transition-colors hover:border-crimson-400">
               <span class="min-w-0 flex-1">
                 <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <span class="news-tag">{t(locale, update.kind === 'devlog' ? 'nav.devlog' : 'nav.announcements')}</span>
+                  <span class="news-tag"><RubyText text={t(locale, update.kind === 'devlog' ? 'nav.devlog' : 'nav.announcements')} /></span>
                   <time datetime={update.date} class="text-2xs text-foam-400">{formatDay(update.date, locale)}</time>
                 </span>
-                <span class="mt-1.5 block text-sm font-semibold leading-5 text-foam-100 transition-colors group-hover:text-crimson-300">{display(update.title, locale).text}</span>
+                <span class="mt-1.5 block text-sm font-semibold leading-5 text-foam-100 transition-colors group-hover:text-crimson-300"><RubyText text={display(update.title, locale).text} /></span>
               </span>
               <Icon name="arrow-right" size={13} className="shrink-0 text-foam-500" />
             </a>
@@ -171,8 +172,8 @@
               />
             </span>
             <span class="mt-3 block min-w-0">
-              <span class="block font-display text-sm text-foam-100">{t(locale, menuTitle[domain.id])}</span>
-              <span class="mt-1 text-xs leading-5 text-foam-400 sm:line-clamp-2">{t(locale, menuDesc[domain.id])}</span>
+              <span class="block font-display text-sm text-foam-100"><RubyText text={t(locale, menuTitle[domain.id])} /></span>
+              <span class="mt-1 text-xs leading-5 text-foam-400 sm:line-clamp-2"><RubyText text={t(locale, menuDesc[domain.id])} /></span>
             </span>
           </a>
         {/each}
@@ -201,7 +202,7 @@
     {#if strip.items.length}
     <section aria-labelledby={strip.id}>
       <div class="mb-3 flex items-center justify-between gap-2">
-        <h2 id={strip.id} class="section-title">{strip.title}</h2>
+        <h2 id={strip.id} class="section-title"><RubyText text={strip.title} /></h2>
         <a href={strip.href} class="inline-flex items-center gap-1 text-xs text-brass-400 transition-colors hover:text-crimson-300">
           {t(locale, 'common.viewAll')}
           <Icon name="arrow-right" size={12} />

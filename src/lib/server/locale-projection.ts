@@ -1,6 +1,6 @@
 /**
  * Page payloads only need the visitor's language. A localized value
- * `{ key, zh, vi, en, translations }` is reduced to `{ key, zh, translations: { [locale]: text } }`,
+ * `{ key, zh, vi, en, ja, translations }` is reduced to `{ key, zh, translations: { [locale]: text } }`,
  * keeping zh as the fallback `display()` already uses. Switching language
  * reloads the page (/api/locale redirect), so nothing else is needed client-side.
  *
@@ -14,7 +14,7 @@
 import type { ServerLoadEvent } from '@sveltejs/kit';
 import { personalize } from './player';
 
-const LOCALIZED_FIELDS = new Set(['key', 'zh', 'vi', 'en', 'translations', 'viSource', 'enSource', 'translationSources']);
+const LOCALIZED_FIELDS = new Set(['key', 'zh', 'vi', 'en', 'ja', 'translations', 'viSource', 'enSource', 'translationSources']);
 const SERVER_ONLY_FIELDS = new Set(['raw', 'provenance', 'comment', 'Comment']);
 const memo = new Map<string, WeakMap<object, unknown>>();
 

@@ -81,7 +81,7 @@ export function itemEntryTile(locale: Locale, side: ItemSide, kind: string, entr
   const number = (value: number) => formatNumber(value, locale);
   const details: string[] = [];
   if (entry.tag) details.push(entry.tag);
-  if (entry.rarities?.length) details.push([...new Set([entry.rarities[0], entry.rarities.at(-1)])].map(rarityLabel).join('–'));
+  if (entry.rarities?.length) details.push([...new Set([entry.rarities[0], entry.rarities.at(-1)])].map((level) => rarityLabel(level, locale)).join('–'));
   if (entry.chance < 1) details.push(`${t(locale, 'drops.chance')} ${[entry.chance, entry.chanceMax].filter(Boolean).map((chance) => formatChance(chance, locale)).join('–')}`);
   if (entry.group) details.push(text(entry.group));
   if (entry.shop) details.push(text(entry.shop));

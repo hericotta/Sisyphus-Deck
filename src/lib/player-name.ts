@@ -1,7 +1,7 @@
 /**
  * The visitor's own name in the game's texts.
  *
- * The game calls the player by the title of the office: 领航者, "Người Dẫn Lối", "Navigator"
+ * The game calls the player by the title of the office: 领航者, "Người Dẫn Lối", "Navigator", ナビゲーター
  * (its own scripts have {player} there, which the build fills with the same word). A visitor with
  * a profile is called by the name they chose instead. The same word also names the office itself,
  * and there it has to stay: "become the Navigator", "the previous Navigator", "Navigator's
@@ -10,7 +10,7 @@
  */
 import type { Locale } from './i18n';
 
-export const PLAYER_WORDS: Record<string, string> = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator' };
+export const PLAYER_WORDS: Record<string, string> = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator', ja: 'ナビゲーター' };
 
 type Rule = {
   /** The word, with an article or a stammered first letter that belongs to it. */
@@ -69,6 +69,18 @@ const RULES: Record<string, Rule> = {
       [/(?:'re|'m) the $/i, /^(?:[,.!?…]|$)/],
       [/, not the $/, /^!/]
     ]
+  },
+  ja: {
+    word: /(?:ナ、)?ナビゲーター/g,
+    before:
+      /(?:歴代の?|前任の|(?:^|[^\p{L}])前の|新任の?|新しい|未来の「?|本物の|偉大な|素敵な|任命された|シーシュポス号の?|うちの|この「?|あの|俺の|僕の|私の|彼の|君たちの|すべての|どの|その|一人の|・ ?)$/u,
+    after:
+      /^(?:の?(?:針路|方向|資質|資格|就任|職務|日々の|試験|指令|ぬいぐるみ|道具|艦エネルギー|船員カード)|補|・?ハンドブック|ランク|選出|は船員カード|兼|にな[らりるれっろ]|とな[らりるれっ]|に(?:ふさわし|して(?:くれる|もらえ|おく))|として|を名乗|と(?:呼ば|お呼び|いう|は(?:何|、))|って(?:何|いう|い?うのは|呼|変)|って、みんなを|さんって呼|とボス|が何なのか|も、初めて耳|？面白い呼び名|で、この|なら、なおさら|の仕事に(?:慣れ|つい)|の仕事のうち)/,
+    around: [
+      [/「$/, /^」(?!っていう魔法)/],
+      [/号の、$/, /^……$/],
+      [/私は$/, /^(?:、|だ|です)/]
+    ]
   }
 };
 
@@ -96,9 +108,9 @@ export function withPlayerName(text: string, locale: Locale, name: string): stri
   for (const { index, match, office } of playerMentions(text, locale)) {
     if (office) continue;
     // "N-Navigator" stammers on the first letter of the name, too.
-    const stammer = /^(?:[Tt]he )?(N-|Ng-|领、)/.exec(match)?.[1];
+    const stammer = /^(?:[Tt]he )?(N-|Ng-|领、|ナ、)/.exec(match)?.[1];
     const first = [...name][0];
-    out += text.slice(end, index) + (stammer ? first + (locale === 'zh' ? '、' : '-') : '') + name;
+    out += text.slice(end, index) + (stammer ? first + (stammer.endsWith('、') ? '、' : '-') : '') + name;
     end = index + match.length;
   }
   return out + text.slice(end);

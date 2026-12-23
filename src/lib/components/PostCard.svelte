@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /** A post of the ship's feed, laid out like one of a social network: author, text, picture from
       edge to edge, how many comments, and the comments as bubbles. The game's posts have no hour
       and no number of likes. */
@@ -24,19 +25,19 @@
   <header class="post-head">
     <a href={post.hero?.path} class="post-ring" tabindex="-1" aria-hidden="true"><Portrait src={post.hero?.iconSrc} size={42} round /></a>
     <div class="min-w-0 flex-1">
-      <p class="truncate text-sm font-bold text-foam-100"><a href={post.hero?.path} class="link-muted">{nameOf(post.hero)}</a></p>
+      <p class="truncate text-sm font-bold text-foam-100"><a href={post.hero?.path} class="link-muted"><RubyText text={nameOf(post.hero)} /></a></p>
       <p class="flex flex-wrap items-center gap-x-1.5 text-2xs leading-4 text-foam-400">
-        <span>{reason}</span>
+        <span><RubyText text={reason} /></span>
         {#if post.private}<span class="flex items-center gap-1"><span aria-hidden="true">·</span><Icon name="lock" size={11} />{t(locale, 'story.post.private')}</span>{/if}
       </p>
     </div>
   </header>
-  <p class="post-text">{display(post.text, locale).text}</p>
+  <p class="post-text"><RubyText text={display(post.text, locale).text} /></p>
   {#if scene}<img class="post-picture" src={scene} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
   {#if post.item}
     <a href={post.item.path} class="post-item">
       <span class="post-item-picture">{#if itemIcon}<img src={itemIcon} alt="" width="32" height="32" loading="lazy" decoding="async" />{:else}<Icon name="image" size={18} />{/if}</span>
-      <span class="min-w-0 flex-1">{nameOf(post.item)}</span>
+      <span class="min-w-0 flex-1"><RubyText text={nameOf(post.item)} /></span>
       <Icon name="chevron-right" size={14} className="shrink-0" />
     </a>
   {/if}
@@ -53,9 +54,9 @@
         <li class:post-reply={answered}>
           <Portrait src={comment.hero?.iconSrc} size={answered ? 26 : 32} round />
           <p class="post-comment">
-            <a href={comment.hero?.path} class="link-muted font-bold text-foam-100">{nameOf(comment.hero)}</a>
+            <a href={comment.hero?.path} class="link-muted font-bold text-foam-100"><RubyText text={nameOf(comment.hero)} /></a>
             {#if answered}<span class="text-2xs text-foam-400">{tf(locale, 'story.post.reply', { name: answered })}</span>{/if}
-            <span class="block">{display(comment.text, locale).text}</span>
+            <span class="block"><RubyText text={display(comment.text, locale).text} /></span>
           </p>
         </li>
       {/each}

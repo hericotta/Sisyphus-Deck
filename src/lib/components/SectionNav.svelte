@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /**
    * Sticky in-page jump bar for long pages. Highlights the section in view, so a
    * page can grow to many sections without users losing their place.
@@ -34,7 +35,7 @@
             onclick={() => spy.choose(item.id)}
             class="section-nav-link"
           >
-            {item.label}
+            <RubyText text={item.label} />
             {#if item.count !== undefined && item.count !== null}<span class="text-foam-500">{item.count}</span>{/if}
           </a>
         </li>

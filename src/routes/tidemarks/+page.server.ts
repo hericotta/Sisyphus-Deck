@@ -1,25 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { getTidemarks, getUpcoming } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { matchesQuery, searchText } from '#lib/search-text';
+import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 import { byRarity } from '#lib/server/neighbours';
 
 function haystack(card: any): string {
-  return searchText([
-    card.id,
-    card.name?.zh,
-    card.name?.vi,
-    card.name?.en,
-    card.description?.zh,
-    card.description?.vi,
-    card.story?.zh,
-    card.story?.vi,
-    card.hero?.id,
-    card.hero?.name?.zh,
-    card.hero?.name?.vi,
-    card.hero?.name?.en
-  ]);
+  return searchText([card.id, card.hero?.id, ...[card.name, card.description, card.story, card.hero?.name].flatMap(everyLanguage)]);
 }
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {

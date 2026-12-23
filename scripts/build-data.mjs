@@ -4,6 +4,7 @@ import path from 'node:path';
 import { loadArt, splashBase } from './lib/art.mjs';
 import { dropRedirects } from './lib/drops.mjs';
 import { buildItems, itemRedirects, linkItems } from './lib/items.mjs';
+import { addJapanese } from './lib/japanese.mjs';
 import { buildMeta } from './lib/meta.mjs';
 import { loadProfiles } from './lib/profile.mjs';
 import { buildCharacters } from './lib/records/characters.mjs';
@@ -125,11 +126,6 @@ function main() {
     heroBrief, storyChapterById, stages
   });
 
-  console.log('Building search index...');
-  const searchDocs = buildSearchIndex({
-    characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, recipes, story: storyEntries
-  });
-
   const { achievementTypes, tasks } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
   const gachaBanners = buildGacha({ tableData, zhMap, tidemarks, characterById, rewardRef, textOrNull });
   addOutfits({ tableData, mediaSrc, characters, textOrNull });
@@ -162,6 +158,13 @@ function main() {
   };
 
   linkItems({ items, itemFor, itemOf, rewardItem, tables: tableData, stages, characters, tidemarks, enemies, recipes, systems });
+
+  addJapanese({ characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, recipes, story: storyEntries, systems }, ROOT);
+
+  console.log('Building search index...');
+  const searchDocs = buildSearchIndex({
+    characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, recipes, story: storyEntries
+  });
 
   const meta = buildMeta({
     verifiedSources, tableIndex, totalRecords, zhMap, viMap, zhRawKeyCount, languageRegistry, xliff, crowdinVi,

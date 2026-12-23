@@ -14,6 +14,7 @@
   import Portrait from '#lib/components/Portrait.svelte';
   import PostCard from '#lib/components/PostCard.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import ScriptView from './ScriptView.svelte';
   import TextSize from './TextSize.svelte';
 
@@ -125,12 +126,12 @@
 {#snippet chips()}
   {#if script?.stage}
     <a href={script.stage.path} class="chip stage-stub">{script.stage.index}</a>
-    <span class="chip">{part}</span>
+    <span class="chip"><RubyText text={part} /></span>
   {:else if script?.arc}
-    <span class="chip chip-gold">{script.arc}</span>
-    <span class="chip">{part}</span>
+    <span class="chip chip-gold"><RubyText text={script.arc} /></span>
+    <span class="chip"><RubyText text={part} /></span>
   {:else if group.hero}
-    <a href={group.hero.path} class="portrait-chip"><Portrait src={group.hero.iconSrc} size={24} />{display(group.hero.name, locale).text}</a>
+    <a href={group.hero.path} class="portrait-chip"><Portrait src={group.hero.iconSrc} size={24} /><RubyText text={display(group.hero.name, locale).text} /></a>
     <span class="chip">{tf(locale, 'story.level', { level: script.level })}</span>
   {/if}
   <span class="chip">{tf(locale, 'story.lineCount', { count: entry.lineCount })}</span>
@@ -149,8 +150,8 @@
         {#each people as person, index (index)}
           <li class="flex min-w-0 items-center gap-2.5 text-sm">
             <Portrait src={person.iconSrc} size={36} />
-            {#if person.path}<a href={person.path} class="link-muted truncate font-medium">{person.name}</a>
-            {:else}<span class="truncate text-foam-300">{person.name}</span>{/if}
+            {#if person.path}<a href={person.path} class="link-muted truncate font-medium"><RubyText text={person.name} /></a>
+            {:else}<span class="truncate text-foam-300"><RubyText text={person.name} /></span>{/if}
           </li>
         {/each}
       </ul>
@@ -159,7 +160,7 @@
   {#if group.scripts.length > 1}
     <section class="panel p-4">
       <h2 class="section-title mb-3">
-        {t(locale, group.kind === 'main' ? 'story.inChapter' : group.kind === 'character' ? 'story.characterStories' : group.kind === 'arc' ? 'story.arc' : 'story.unused')}
+        <RubyText text={t(locale, group.kind === 'main' ? 'story.inChapter' : group.kind === 'character' ? 'story.characterStories' : group.kind === 'arc' ? 'story.arc' : 'story.unused')} />
       </h2>
       <ScriptLinks scripts={group.scripts} {locale} current={page.url.pathname} />
     </section>
@@ -190,8 +191,8 @@
   {:else if hasText}
     <section class="surface-light rounded-md border p-5">
       {#if bodyText}
-        <h2 class="section-title mb-3">{t(locale, script || data.chapter ? 'story.summary' : 'common.description')}</h2>
-        <div class="story-body">{bodyText}</div>
+        <h2 class="section-title mb-3"><RubyText text={t(locale, script || data.chapter ? 'story.summary' : 'common.description')} /></h2>
+        <div class="story-body"><RubyText text={bodyText} /></div>
       {/if}
       {#if audio}
         <audio class="w-full max-w-md {bodyText ? 'mt-4' : ''}" controls preload="none" src={audio} aria-label={t(locale, 'characters.voicePlay')}></audio>
@@ -217,7 +218,7 @@
 
   {#if entry.aside.length}
     <section>
-      <h2 class="section-title mb-4">{script?.hours ? tf(locale, 'story.otherOpening', script.hours) : t(locale, 'story.cutIn')}</h2>
+      <h2 class="section-title mb-4"><RubyText text={script?.hours ? tf(locale, 'story.otherOpening', script.hours) : t(locale, 'story.cutIn')} /></h2>
       <ScriptView blocks={entry.aside} cast={entry.cast} {locale} alternatives={!script?.hours} />
     </section>
   {/if}
@@ -234,7 +235,7 @@
       <h2 class="section-title mb-2">{t(locale, 'story.heroes')}</h2>
       <div class="flex flex-wrap gap-2">
         {#each entry.heroes as hero (hero.id)}
-          <a href={hero.path} class="portrait-chip"><Portrait src={hero.iconSrc} size={32} />{display(hero.name, locale).text}</a>
+          <a href={hero.path} class="portrait-chip"><Portrait src={hero.iconSrc} size={32} /><RubyText text={display(hero.name, locale).text} /></a>
         {/each}
       </div>
     </section>
@@ -248,8 +249,8 @@
           <a href={step.item.path} rel={step.rel} data-sveltekit-preload-data={step.item.path === fetched ? 'false' : undefined} class="panel-flat link-tile {step.rel === 'next' ? 'flex-row-reverse text-right sm:col-start-2' : ''}">
             <Icon name={step.rel === 'next' ? 'arrow-right' : 'arrow-left'} size={16} className="shrink-0 text-crimson-300" />
             <span class="min-w-0 flex-1">
-              <span class="block text-2xs text-foam-500">{(step.rel === 'next' && display(script?.action, locale).text) || t(locale, step.key)}{step.item.stageIndex ? ` · ${step.item.stageIndex}` : ''}</span>
-              <span class="link-tile-title">{display(step.item.title, locale).text}</span>
+              <span class="block text-2xs text-foam-500"><RubyText text={(step.rel === 'next' && display(script?.action, locale).text) || t(locale, step.key)} />{step.item.stageIndex ? ` · ${step.item.stageIndex}` : ''}</span>
+              <span class="link-tile-title"><RubyText text={display(step.item.title, locale).text} /></span>
             </span>
           </a>
         {/if}

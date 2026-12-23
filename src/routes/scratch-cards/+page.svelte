@@ -5,6 +5,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -30,7 +31,7 @@
   <legend>{t(locale, 'scratch.kind')}</legend>
   <div class="chip-row">
     {#each tickets as entry (entry.id)}
-      <label class="chip-option"><input type="radio" name="ticket" value={entry.id} bind:group={chosenId} onchange={() => (run = null)} /><span>{text(entry.name)}</span></label>
+      <label class="chip-option"><input type="radio" name="ticket" value={entry.id} bind:group={chosenId} onchange={() => (run = null)} /><span><RubyText text={text(entry.name)} /></span></label>
     {/each}
   </div>
 </fieldset>
@@ -38,11 +39,11 @@
 <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
   <section class="panel self-start overflow-x-auto p-0">
     <table class="w-full text-sm tabular-nums">
-      <caption class="sr-only">{text(ticket.name)}</caption>
+      <caption class="sr-only"><RubyText text={text(ticket.name)} /></caption>
       <thead class="text-2xs uppercase tracking-wide text-foam-500">
         <tr class="border-b border-hull-600/60">
           <th class="p-3 text-left">{t(locale, 'scratch.prize')}</th>
-          <th class="p-3 text-right">{currency}</th>
+          <th class="p-3 text-right"><RubyText text={currency} /></th>
           <th class="p-3 text-right">{t(locale, 'drops.chance')}</th>
           {#if run}<th class="p-3 text-right">{t(locale, 'scratch.hits')}</th>{/if}
         </tr>
@@ -62,11 +63,11 @@
 
   <div class="grid content-start items-start gap-4 md:max-lg:grid-cols-2">
     <section class="torn-ticket">
-      <h2 class="ticket ticket-edge px-5 pb-3.5 pt-5 font-display text-xl">{text(ticket.name)}</h2>
+      <h2 class="ticket ticket-edge px-5 pb-3.5 pt-5 font-display text-xl"><RubyText text={text(ticket.name)} /></h2>
       <div class="ticket ticket-edge ticket-bonus px-5 pb-6 pt-4">
         <dl class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 text-sm">
           {#each [['scratch.price', `${formatNumber(ticket.price, locale)} ${currency}`], ['scratch.limit', formatNumber(ticket.dailyLimit, locale)], ['scratch.average', roundPercent(averageReturn(ticket))], ['scratch.profit', roundPercent(profitChance(ticket))]] as const as [label, value] (label)}
-            <dt>{t(locale, label)}</dt>
+            <dt><RubyText text={t(locale, label)} /></dt>
             <dd class="text-right font-bold tabular-nums">{value}</dd>
           {/each}
         </dl>

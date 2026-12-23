@@ -5,7 +5,7 @@
  */
 import { R2_PUBLIC_BASE } from '#lib/assets';
 
-/** title: official English title (shown in VI and EN); titleZh: official Chinese title. */
+/** title: official English title (shown in every language but Chinese); titleZh: official Chinese title. */
 export type BgmTrack = { id: string; title: string; titleZh: string; src: string; duration: number };
 
 // Game OST. The first two were supplied by the site owner (static/audio, AAC
@@ -58,7 +58,7 @@ const ARCHIVE_TRACKS: BgmTrack[] = [
 
 export const BGM_TRACKS: BgmTrack[] = [...CURATED_TRACKS, ...ARCHIVE_TRACKS];
 
-/** Chinese pages use the Chinese title; Vietnamese and English pages use the official English one. */
+/** Chinese pages use the Chinese title; all others the official English one. */
 export function trackTitle(track: BgmTrack, locale: string): { text: string; lang: string } {
   return locale === 'zh' && track.titleZh ? { text: track.titleZh, lang: 'zh-Hans' } : { text: track.title, lang: 'en' };
 }

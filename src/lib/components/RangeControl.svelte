@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { rangeFill } from '#lib/format';
 
   let {
@@ -38,7 +39,7 @@
   />
   <div class="range-scale">
     <span>{min}</span>
-    {#if hint}<span class="truncate px-2">{hint}</span>{/if}
+    {#if hint}<span class="truncate px-2"><RubyText text={hint} /></span>{/if}
     <span>{max}</span>
   </div>
 </div>

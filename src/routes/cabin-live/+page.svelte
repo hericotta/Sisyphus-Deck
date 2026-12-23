@@ -6,6 +6,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -81,11 +82,11 @@
         <div class="panel map-card p-4">
           <ContourLines />
           <p class="flex items-center justify-between gap-2">
-            <span class="news-tag">{cabin.plate}</span>
-            {#if text(cabin.deck)}<span class="chip text-2xs">{text(cabin.deck)}</span>{/if}
+            <span class="news-tag"><RubyText text={cabin.plate} /></span>
+            {#if text(cabin.deck)}<span class="chip text-2xs"><RubyText text={text(cabin.deck)} /></span>{/if}
           </p>
-          <p class="mt-1 font-display text-base text-foam-100">{text(cabin.name)}</p>
-          {#if text(cabin.description)}<p class="mt-1 text-xs leading-5 text-foam-400">{text(cabin.description)}</p>{/if}
+          <p class="mt-1 font-display text-base text-foam-100"><RubyText text={text(cabin.name)} /></p>
+          {#if text(cabin.description)}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(cabin.description)} /></p>{/if}
         </div>
       {/each}
     </div>
@@ -98,7 +99,7 @@
       {#each live.heroes as entry (entry.id)}
         <button type="button" class="pick-tile" aria-pressed={entry.id === heroId} onclick={() => (selected = entry.id)}>
           <Portrait src={entry.iconSrc} size={48} />
-          <span class="w-full truncate text-center text-2xs">{heroName(entry)}</span>
+          <span class="w-full truncate text-center text-2xs"><RubyText text={heroName(entry)} /></span>
           {#if entry.own}<span class="pick-tile-dot" title={t(locale, 'cl.ownSchedule')} aria-hidden="true"></span>{/if}
         </button>
       {/each}
@@ -107,7 +108,7 @@
       <div class="panel p-0">
         <div class="flex flex-wrap items-center gap-2.5 border-b border-hull-600/60 p-3">
           <Portrait src={hero.iconSrc} size={36} />
-          <a href={hero.path} class="font-display text-base text-foam-100 hover:text-crimson-300">{heroName(hero)}</a>
+          <a href={hero.path} class="font-display text-base text-foam-100 hover:text-crimson-300"><RubyText text={heroName(hero)} /></a>
           <span class="text-xs text-foam-500">{hero.own ? t(locale, 'cl.ownSchedule') : t(locale, 'cl.sharedSchedule')}</span>
         </div>
         <ol>
@@ -121,8 +122,8 @@
               <ul class="space-y-1">
                 {#each block.rows as row (row.id)}
                   <li class="flex flex-wrap items-baseline gap-x-2 text-sm">
-                    <span class="text-foam-100">{text(row.doing)}</span>
-                    <span class="text-xs text-foam-400">· {where(row) || t(locale, 'cl.offShip')}</span>
+                    <span class="text-foam-100"><RubyText text={text(row.doing)} /></span>
+                    <span class="text-xs text-foam-400">· <RubyText text={where(row) || t(locale, 'cl.offShip')} /></span>
                     {#if block.rows.length > 1}<span class="text-2xs tabular-nums text-foam-500">{share(row, block.rows)}%</span>{/if}
                   </li>
                 {/each}
@@ -134,21 +135,21 @@
       {#if onWatch && live.nightWatch}
         <p class="mt-2 flex items-center gap-1.5 text-xs text-foam-400">
           <Icon name="clock" size={12} />
-          {tf(locale, 'cl.nightWatch', { from: hh(live.nightWatch.from), to: hh(live.nightWatch.to), place: text((cabinById.get(live.nightWatch.cabin) as any)?.name) ?? '', doing: text(live.nightWatch.doing) ?? '' })}
+          <RubyText text={tf(locale, 'cl.nightWatch', { from: hh(live.nightWatch.from), to: hh(live.nightWatch.to), place: text((cabinById.get(live.nightWatch.cabin) as any)?.name) ?? '', doing: text(live.nightWatch.doing) ?? '' })} />
         </p>
       {/if}
     {/if}
-    <p class="mt-2 text-xs text-foam-500">{t(locale, 'cl.scheduleNote')}</p>
+    <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'cl.scheduleNote')} /></p>
   </section>
 
   <section id="cl-lines" class="anchor-target">
-    <h2 class="section-title mb-3">{t(locale, 'cl.lines')}{#if hero}{' · '}{heroName(hero)}{/if}</h2>
+    <h2 class="section-title mb-3">{t(locale, 'cl.lines')}{#if hero}{' · '}<RubyText text={heroName(hero)} />{/if}</h2>
     {#snippet lineList(lines: any[])}
       <ul class="divide-y divide-hull-700/40">
         {#each lines as line (line.id)}
           <li class="grid gap-1 p-3 sm:grid-cols-[11rem_1fr]">
-            <p class="text-2xs text-foam-500">{lineWhere(line)} · {periodLabel(line.period)}</p>
-            <p class="text-sm leading-6 text-foam-200">{text(line.text)}</p>
+            <p class="text-2xs text-foam-500"><RubyText text={lineWhere(line)} /> · <RubyText text={periodLabel(line.period)} /></p>
+            <p class="text-sm leading-6 text-foam-200"><RubyText text={text(line.text)} /></p>
           </li>
         {/each}
       </ul>

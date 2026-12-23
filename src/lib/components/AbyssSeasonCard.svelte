@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import { SEASON_STATUS_KEY, SEASON_STATUS_TONE, seasonStatus, seasonWindow } from '#lib/abyss';
@@ -14,11 +15,11 @@
   <span class="goal-stub ticket-red">{season.no}</span>
   <div class="min-w-0 flex-1">
     <div class="flex flex-wrap items-center gap-1.5">
-      <p class="link-tile-title">{tf(locale, 'abyss.season', { n: season.no })}{#if name}{' · '}{name}{/if}</p>
-      {#if status}<span class="chip text-2xs {SEASON_STATUS_TONE[status]}">{t(locale, SEASON_STATUS_KEY[status])}</span>{/if}
+      <p class="link-tile-title">{tf(locale, 'abyss.season', { n: season.no })}{#if name}{' · '}<RubyText text={name} />{/if}</p>
+      {#if status}<span class="chip text-2xs {SEASON_STATUS_TONE[status]}"><RubyText text={t(locale, SEASON_STATUS_KEY[status])} /></span>{/if}
     </div>
     <p class="mt-0.5 text-2xs text-foam-500">
-      {#if span}{span}{' · '}{/if}{tf(locale, 'abyss.stageCount', { n: season.stageCount })}
+      {#if span}<RubyText text={span} />{' · '}{/if}{tf(locale, 'abyss.stageCount', { n: season.stageCount })}
     </p>
   </div>
   <Icon name="arrow-right" size={13} className="shrink-0 text-foam-500" />

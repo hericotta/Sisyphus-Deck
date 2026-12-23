@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /** How many entries of a list are ticked off and what the others still give. */
   import { onMount, type Snippet } from 'svelte';
   import { t, tf, type Locale } from '#lib/i18n';
@@ -53,7 +54,7 @@
   </div>
   <progress class="progress-bar mt-2" max={entries.length} value={done} aria-label={count}></progress>
   {#if left.length}
-    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-foam-400">{t(locale, 'check.left')} <RewardList rewards={left} {locale} /></div>
+    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-foam-400"><RubyText text={t(locale, 'check.left')} /> <RewardList rewards={left} {locale} /></div>
   {/if}
-  <p class="mt-2 text-2xs leading-4 text-foam-500">{note} {t(locale, 'check.storage')}</p>
+  <p class="mt-2 text-2xs leading-4 text-foam-500"><RubyText text={note} /> {t(locale, 'check.storage')}</p>
 </div>

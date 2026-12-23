@@ -157,6 +157,7 @@ test('Vietnamese and English texts use straight quotation marks', () => {
   for (const name of builtFiles()) walk(read(`data/normalized/${name}`), name);
   assert.deepEqual(left, []);
   for (const locale of ['vi', 'en']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, `src/lib/messages/${locale}.ts`), 'utf8'), /[「」『』“”«»]/);
+  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'src/lib/messages/ja.ts'), 'utf8'), /[“”‘’«»]/);
 });
 
 test('translations use the punctuation of their own language', () => {

@@ -66,7 +66,7 @@ test('a story is found by any of its lines, in each language', () => {
   const longest = story.filter((entry) => entry.script).sort((a, b) => b.lines.length - a.lines.length).slice(0, 10);
   for (const entry of longest) {
     const line = entry.lines.findLast(({ textValue }) => textValue?.vi?.length > 40 && textValue.en?.length > 40);
-    for (const locale of ['zh', 'vi', 'en']) {
+    for (const locale of ['zh', 'vi', 'en', 'ja']) {
       assert.ok(search(line.textValue[locale]).some((doc) => doc.path === entry.path), `${entry.path} by its ${locale} line`);
     }
   }

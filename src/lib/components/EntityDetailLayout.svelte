@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Snippet } from 'svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
@@ -104,7 +105,7 @@
             aria-label={tf(locale, step.key, { name })}
           >
             <Icon name={step.icon} size={14} />
-            <span class="max-w-40 truncate max-sm:hidden">{name}</span>
+            <span class="max-w-40 truncate max-sm:hidden"><RubyText text={name} /></span>
           </a>
         {/if}
       {/each}
@@ -137,8 +138,8 @@
     <h1
       class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : 'lg:text-3xl'} {!large && !subtitle && !actions ? 'crosshair page-head-name' : large && archetype === 'dossier' ? 'crosshair' : ''}"
       translate="no"
-    >{#if large && archetype === 'dossier'}<span class="title-crimson">{title}</span>{:else}{title}{/if}</h1>
-    {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
+    >{#if large && archetype === 'dossier'}<span class="title-crimson"><RubyText text={title} /></span>{:else}<RubyText text={title} />{/if}</h1>
+    {#if subtitle}<span class="text-xs font-medium text-foam-500"><RubyText text={subtitle} /></span>{/if}
     {#if actions}<span class="ml-auto shrink-0">{@render actions()}</span>{/if}
   </div>
   {#if chips}
