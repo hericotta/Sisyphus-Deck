@@ -19,7 +19,9 @@
   let mobileOpen = $state(false);
 
   onMount(() => {
-    collapsed = localStorage.getItem('st-sidebar-collapsed') === '1';
+    // Until the visitor chooses, the rail is slim on a small device opened over two screens.
+    const twoScreens = matchMedia('(horizontal-viewport-segments: 2) and (max-width: 1199.98px)').matches;
+    collapsed = (localStorage.getItem('st-sidebar-collapsed') ?? (twoScreens ? '1' : '0')) === '1';
     document.documentElement.dataset.ready = ''; // the app runs (hooks.client.ts)
   });
 
@@ -101,9 +103,8 @@
 </a>
 
 <div
-  class="min-h-dvh lg:grid {collapsed
-    ? 'lg:grid-cols-[var(--rail-collapsed)_minmax(0,1fr)]'
-    : 'lg:grid-cols-[var(--rail-width)_minmax(0,1fr)]'}"
+  class="min-h-dvh lg:grid lg:grid-cols-[var(--rail)_minmax(0,1fr)]"
+  style:--rail={collapsed ? 'var(--rail-collapsed)' : 'var(--rail-width)'}
 >
   <Sidebar
     locale={data.locale}

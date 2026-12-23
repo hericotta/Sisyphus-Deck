@@ -110,6 +110,11 @@ export const devlog: Update[] = [
         zh: '折叠手机半折时：分栏和属性表会避开折痕。页面也能适配手表屏幕。'
       },
       {
+        vi: 'Máy gập đang mở, máy tính bảng và điện thoại xoay ngang: trang nhân vật và Vết Triều đặt tranh và bảng Cấp cạnh nhau.',
+        en: 'Opened folding phones, tablets and phones on their side: character and Tidemark pages show the art and the levels side by side.',
+        zh: '展开的折叠手机、平板和横屏手机：角色与汐痕页面将立绘和等级面板并排显示。'
+      },
+      {
         vi: 'Đoạn văn dừng ở khoảng 100 ký tự mỗi dòng để dễ đọc trên màn hình rộng. Bảng Cài Đặt không còn bị cắt mép trên điện thoại hẹp.',
         en: 'Running text stops at about 100 characters a line, easier to read on wide screens. The settings are no longer cut off on narrow phones.',
         zh: '正文每行约 100 个字符即换行，宽屏上更易阅读。设置面板在窄屏手机上不再被裁切。'

@@ -84,7 +84,7 @@
     <p class="mt-2 max-w-2xl text-sm leading-6 text-foam-300">{t(locale, 'home.desc')}</p>
 
     <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-      <a href="/characters" class="btn btn-primary h-10">{t(locale, 'home.setSail')}</a>
+      <a href="/characters" class="btn btn-primary h-10 shrink-0 whitespace-nowrap">{t(locale, 'home.setSail')}</a>
       <form action="/search" method="GET" class="relative w-full sm:max-w-sm" role="search" aria-label={t(locale, 'home.searchLabel')}>
         <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foam-500">
           <Icon name="search" size={16} />
