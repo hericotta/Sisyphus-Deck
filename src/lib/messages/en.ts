@@ -1027,6 +1027,8 @@ const en: typeof vi = {
   "mplan.copy": "Copy the missing list",
   "mplan.copied": "Copied.",
   "mplan.copyByHand": "The browser did not allow copying. Select the text below to copy it.",
+  "search.recent": "Recently viewed",
+  "search.recentClear": "Clear list",
 };
 
 export default en;

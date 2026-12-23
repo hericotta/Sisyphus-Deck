@@ -4,13 +4,14 @@
   import type { Snippet } from 'svelte';
   import type { LayoutData } from './$types';
   import { page } from '$app/state';
-  import { onNavigate } from '$app/navigation';
+  import { afterNavigate, onNavigate } from '$app/navigation';
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
   import BgmPlayer from '#lib/components/BgmPlayer.svelte';
   import { CONTACTS } from '#lib/contact';
   import BuiltWith from '#lib/components/BuiltWith.svelte';
   import { t } from '#lib/i18n';
+  import { rememberVisit } from '#lib/recent';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
   let collapsed = $state(false);
@@ -56,6 +57,11 @@
       // The next navigation can cut the animation short; the page change itself still happens.
       transition.ready.catch(() => {});
     });
+  });
+
+  // The page of one record (its route has a parameter); not one that was not found.
+  afterNavigate(({ to }) => {
+    if (to?.route.id?.includes('[') && page.status === 200) rememberVisit(to.url.pathname);
   });
 
   function toggleSidebar() {

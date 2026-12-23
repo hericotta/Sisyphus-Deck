@@ -110,7 +110,7 @@
             <li>
               <a href={domain.href} class="rail-link py-1.5 text-xs" onclick={close}>
                 <Icon name={domain.icon} size={14} />
-                <span class="truncate">{t(locale, domain.labelKey)}</span>
+                <span class="min-w-0 leading-4">{t(locale, domain.labelKey)}</span>
               </a>
             </li>
           {/each}
