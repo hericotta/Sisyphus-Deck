@@ -125,6 +125,11 @@ export const devlog: Update[] = [
         zh: '系统高对比度模式下，滑块和已选项目清晰可见。打印时页面使用浅色并省去导航栏。'
       },
       {
+        vi: 'So sánh nhân vật: bảng chỉ số của hai nhân vật vừa trọn màn hình điện thoại, không phải kéo ngang.',
+        en: 'Compare characters: the stat table of two characters fits a phone screen without scrolling sideways.',
+        zh: '角色对比：两名角色的属性表在手机上完整显示，无需左右滑动。'
+      },
+      {
         vi: 'Đoạn văn dừng ở khoảng 100 ký tự mỗi dòng để dễ đọc trên màn hình rộng. Bảng Cài Đặt không còn bị cắt mép trên điện thoại hẹp.',
         en: 'Running text stops at about 100 characters a line, easier to read on wide screens. The settings are no longer cut off on narrow phones.',
         zh: '正文每行约 100 个字符即换行，宽屏上更易阅读。设置面板在窄屏手机上不再被裁切。'
