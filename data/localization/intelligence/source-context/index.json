@@ -34563,7 +34563,7 @@
       {
         "file": "items",
         "category": "items",
-        "trail": "[16].sources[1].entries[1].name"
+        "trail": "[16].sources[2].entries[1].name"
       },
       {
         "file": "items",
@@ -35357,7 +35357,7 @@
       {
         "file": "items",
         "category": "items",
-        "trail": "[16].sources[1].entries[8].name"
+        "trail": "[16].sources[2].entries[8].name"
       },
       {
         "file": "items",
@@ -51602,7 +51602,7 @@
       {
         "file": "items",
         "category": "items",
-        "trail": "[16].sources[0].entries[0].name"
+        "trail": "[16].sources[1].entries[0].name"
       },
       {
         "file": "stages",

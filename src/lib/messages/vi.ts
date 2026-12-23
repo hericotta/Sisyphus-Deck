@@ -1001,6 +1001,7 @@ const vi = {
   "shop.all.week": "Mua hết hàng có giới hạn mỗi tuần:",
   "shop.all.month": "Mua hết hàng có giới hạn mỗi tháng:",
   "shop.all.total": "Mua hết:",
+  "items.way.dismantle": "Phân giải trang bị",
 };
 
 export default vi;
