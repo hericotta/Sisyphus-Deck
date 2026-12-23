@@ -8,6 +8,7 @@
   import AbyssTower from '#lib/components/AbyssTower.svelte';
   import AbyssSeasonCard from '#lib/components/AbyssSeasonCard.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -26,7 +27,7 @@
 <DetailBreadcrumb items={[{ label: t(locale, 'nav.abyss'), href: '/abyss' }, { label: title }]} />
 <PageHeader domain={route.kind === 'permanent' ? 'voyage' : 'modes'} microLabel={text(route.typeLabel) ?? t(locale, 'nav.abyss')} {title} description={text(route.description) ?? ''} />
 
-{#if text(route.detail)}<p class="mb-5 max-w-3xl text-sm leading-6 text-foam-400">{text(route.detail)}</p>{/if}
+{#if text(route.detail)}<p class="mb-5 max-w-3xl text-sm leading-6 text-foam-400"><RubyText text={text(route.detail)} /></p>{/if}
 <p class="mb-5 inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 px-3 py-1.5 text-sm text-foam-300"><Icon name="lock" size={14} className="text-brass-300" />{t(locale, 'abyss.unlockLevel')}</p>
 
 {#if route.kind === 'permanent'}

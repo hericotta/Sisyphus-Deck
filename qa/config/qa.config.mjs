@@ -60,7 +60,7 @@ export const config = {
     // What a visitor without a locale cookie gets.
     default: 'en',
     functional: process.env.QA_LOCALE || 'en',
-    supported: ['vi', 'zh', 'en']
+    supported: ['vi', 'zh', 'ja', 'en']
   },
   crawl: {
     // Every page of the navigation, a detail page of each kind and some discovered ones.

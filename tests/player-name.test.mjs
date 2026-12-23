@@ -30,8 +30,8 @@ function* texts(locale) {
 }
 
 test('the word for the player is the one the build puts into the scripts', () => {
-  const { zh, vi, en } = navigatorName();
-  assert.deepEqual(PLAYER_WORDS, { zh, vi, en });
+  const { zh, vi, en, ja } = navigatorName();
+  assert.deepEqual(PLAYER_WORDS, { zh, vi, en, ja });
 });
 
 test('the characters call the visitor by name', () => {
@@ -41,7 +41,10 @@ test('the characters call the visitor by name', () => {
     ['en', 'Thank you, Navigator!', 'Thank you, Minh!'],
     ['en', 'N-Navigator... hello.', 'M-Minh... hello.'],
     ['en', 'I told the Navigator about it.', 'I told Minh about it.'],
-    ['zh', '领航者，早上好。', 'Minh，早上好。']
+    ['zh', '领航者，早上好。', 'Minh，早上好。'],
+    ['ja', 'ありがとう、ナビゲーター！', 'ありがとう、Minh！'],
+    ['ja', 'ナビゲーターさんに報告します。', 'Minhさんに報告します。'],
+    ['ja', 'ナ、ナビゲーター様……', 'M、Minh様……']
   ]) {
     assert.equal(withPlayerName(text, locale, 'Minh'), expected);
   }
@@ -57,7 +60,10 @@ test('the office keeps its title', () => {
     ['en', 'The previous Navigator left a message.'],
     ['en', "Navigator's Handbook"],
     ['zh', '上一任领航者留下了口信。'],
-    ['zh', '领航者手册']
+    ['zh', '领航者手册'],
+    ['ja', '君はこの船のナビゲーターになる。'],
+    ['ja', '前任のナビゲーターが伝言を残した。'],
+    ['ja', 'ナビゲーター・ハンドブック']
   ]) {
     assert.equal(withPlayerName(text, locale, 'Minh'), text);
   }
@@ -65,7 +71,7 @@ test('the office keeps its title', () => {
 
 test('in the real texts the name and the office stay apart, the same way in every language', () => {
   const offices = {};
-  for (const locale of ['zh', 'vi', 'en']) {
+  for (const locale of ['zh', 'vi', 'en', 'ja']) {
     let names = 0;
     let office = 0;
     // "Navigators" are the people who have held the office, never the visitor.
@@ -102,7 +108,7 @@ test('stage 0-1 is called "Navigator" for every visitor, wherever its name stand
   const stage = read('stages.json').find((entry) => entry.name?.key === 'StageName.1001');
   const script = read('story.json').find((entry) => entry.subtitle === '1001ps');
   assert.equal(stage.stageIndex, '0-1');
-  for (const locale of ['zh', 'vi', 'en']) {
+  for (const locale of ['zh', 'vi', 'en', 'ja']) {
     const page = { stage: { name: stage.name, description: stage.description }, title: script.titleValue, place: script.script.stage };
     const personal = personalize(page, locale, player);
     for (const name of [personal.stage.name, personal.title, personal.place.name]) assert.equal(name[locale], PLAYER_WORDS[locale]);

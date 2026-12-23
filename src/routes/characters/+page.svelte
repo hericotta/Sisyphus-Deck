@@ -13,6 +13,7 @@
   import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import ActiveFilterChips from '#lib/components/ActiveFilterChips.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -28,7 +29,7 @@
         ? { label: t(locale, 'common.search'), value: data.filters.q, href: `${page.url.pathname}${buildQuery(page.url, { q: null, page: null })}` }
         : null,
       data.filters.rarity
-        ? { label: t(locale, 'characters.rarity'), value: rarityLabel(data.filters.rarity), href: `${page.url.pathname}${buildQuery(page.url, { rarity: null, page: null })}` }
+        ? { label: t(locale, 'characters.rarity'), value: rarityLabel(data.filters.rarity, locale), href: `${page.url.pathname}${buildQuery(page.url, { rarity: null, page: null })}` }
         : null,
       data.filters.role
         ? { label: t(locale, 'characters.role'), value: display(data.facets.roles.find((o: any) => o.key === data.filters.role)?.name, locale).text ?? data.filters.role, href: `${page.url.pathname}${buildQuery(page.url, { role: null, page: null })}` }
@@ -71,18 +72,18 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="rarity" value="" checked={!data.filters.rarity} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.rarities as rarity}
-        <label class="chip-option"><input type="radio" name="rarity" value={rarity} checked={String(rarity) === data.filters.rarity} /><span class="chip-rarity-text" style={rarityStyle(rarity)}>{rarityLabel(rarity)}</span></label>
+        <label class="chip-option"><input type="radio" name="rarity" value={rarity} checked={String(rarity) === data.filters.rarity} /><span class="chip-rarity-text" style={rarityStyle(rarity)}>{rarityLabel(rarity, locale)}</span></label>
       {/each}
     </div>
   </fieldset>
   {#each [{ name: 'role', label: t(locale, 'characters.role'), options: data.facets.roles, value: data.filters.role }, { name: 'formation', label: t(locale, 'characters.position'), options: data.facets.formations, value: data.filters.formation }, { name: 'damage', label: t(locale, 'characters.damageType'), options: data.facets.damages, value: data.filters.damage }] as group (group.name)}
     {#if group.options.length}
       <fieldset class="chip-group">
-        <legend>{group.label}</legend>
+        <legend><RubyText text={group.label} /></legend>
         <div class="chip-row">
           <label class="chip-option"><input type="radio" name={group.name} value="" checked={!group.value} /><span>{t(locale, 'common.all')}</span></label>
           {#each group.options as option (option.key)}
-            <label class="chip-option"><input type="radio" name={group.name} value={option.key} checked={option.key === group.value} /><span>{#if group.name === 'role'}<RoleIcon role={option.key} className="mr-1.5" />{/if}{display(option.name, locale).text}</span></label>
+            <label class="chip-option"><input type="radio" name={group.name} value={option.key} checked={option.key === group.value} /><span>{#if group.name === 'role'}<RoleIcon role={option.key} className="mr-1.5" />{/if}<RubyText text={display(option.name, locale).text} /></span></label>
           {/each}
         </div>
       </fieldset>

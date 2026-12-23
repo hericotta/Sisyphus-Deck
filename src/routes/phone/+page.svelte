@@ -2,13 +2,14 @@
   import { onMount } from 'svelte';
   import { localDay, nextBirthdays } from '#lib/birthdays';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, rarityLabel, rarityStyle } from '#lib/format';
+  import { display, quoted, rarityLabel, rarityStyle } from '#lib/format';
   import ChoiceList from '#lib/components/ChoiceList.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -82,10 +83,10 @@
               <td class="p-3">
                 <span class="flex items-center gap-2.5">
                   <Portrait src={gift.iconSrc} icon="gift" size={36} rarity={gift.rare} />
-                  {#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-crimson-300">{text(gift.name)}</a>{:else}{text(gift.name)}{/if}
+                  {#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-crimson-300"><RubyText text={text(gift.name)} /></a>{:else}<RubyText text={text(gift.name)} />{/if}
                 </span>
               </td>
-              <td class="p-3 text-right max-sm:self-center"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare) : '—'}</span></td>
+              <td class="p-3 text-right max-sm:self-center"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare, locale) : '—'}</span></td>
               <td class="p-3 text-right tabular-nums text-foam-200" data-label={t(locale, 'phone.bondPoints')}>+{gift.bond}<span class="ml-1 text-xs text-foam-500">/ +{gift.bond * 2}</span></td>
               <td class="p-3 max-sm:order-first max-sm:row-start-2" data-label={t(locale, 'phone.likedBy')}>
                 <span class="flex flex-wrap gap-1">
@@ -117,9 +118,9 @@
         <tbody>
           {#each heroes as hero (hero.id)}
             <tr class="grid-cols-[minmax(0,1fr)_auto] border-b border-hull-700/40 last:border-0">
-              <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-crimson-300"><Portrait src={hero.iconSrc} size={36} />{heroName(hero)}</a></td>
+              <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-crimson-300"><Portrait src={hero.iconSrc} size={36} /><RubyText text={heroName(hero)} /></a></td>
               <td class="whitespace-nowrap p-3 tabular-nums text-foam-300 max-sm:text-right" data-label={t(locale, 'phone.birthday')}>{hero.date}{#if hero.days !== undefined}<span class="block text-2xs text-foam-500">{countdown(hero.days)}</span>{/if}</td>
-              <td class="p-3 text-foam-300 max-sm:col-span-2" data-label={t(locale, 'phone.liked')}>{hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'}</td>
+              <td class="p-3 text-foam-300 max-sm:col-span-2" data-label={t(locale, 'phone.liked')}><RubyText text={hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'} /></td>
             </tr>
           {/each}
         </tbody>
@@ -135,8 +136,8 @@
         <div class="panel flex gap-3 p-4">
           <Portrait src={item.iconSrc} icon="package" size={44} rarity={item.rareLevel} />
           <div class="min-w-0">
-            {#if item.path}<a href={item.path} class="font-display text-base text-foam-100 hover:text-crimson-300">{text(item.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(item.name)}</p>{/if}
-            <p class="mt-1 text-xs leading-5 text-foam-400">{text(item.description)}</p>
+            {#if item.path}<a href={item.path} class="font-display text-base text-foam-100 hover:text-crimson-300"><RubyText text={text(item.name)} /></a>{:else}<p class="font-display text-base text-foam-100"><RubyText text={text(item.name)} /></p>{/if}
+            <p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(item.description)} /></p>
           </div>
         </div>
       {/each}
@@ -150,15 +151,15 @@
       {#each allOpeners ? phone.tidemarks : phone.tidemarks.slice(0, OPENER_LIMIT) as card (card.id)}
         <article class="panel p-4">
           <p class="flex flex-wrap items-baseline gap-x-2 text-xs">
-            <a href={card.path} class="font-display text-sm text-foam-100 hover:text-crimson-300">{text(card.name)}</a>
-            {#if card.hero}<a href={card.hero.path} class="text-foam-500 hover:text-crimson-300">{heroName(card.hero)}</a>{/if}
+            <a href={card.path} class="font-display text-sm text-foam-100 hover:text-crimson-300"><RubyText text={text(card.name)} /></a>
+            {#if card.hero}<a href={card.hero.path} class="text-foam-500 hover:text-crimson-300"><RubyText text={heroName(card.hero)} /></a>{/if}
           </p>
           <!-- The opening message as an incoming bubble, then the replies to choose from. -->
           <div class="mt-3 flex gap-2">
             <Portrait src={card.iconSrc ?? card.hero?.iconSrc} size={36} round className="mt-1" />
             <div class="min-w-0">
-              {#if card.hero}<p class="mb-1 text-2xs text-foam-500">{heroName(card.hero)}</p>{/if}
-              <p class="rounded-2xl rounded-tl-sm border border-hull-600/60 bg-hull-900/50 px-3 py-2 text-sm leading-6 text-foam-100">{text(card.open)}</p>
+              {#if card.hero}<p class="mb-1 text-2xs text-foam-500"><RubyText text={heroName(card.hero)} /></p>{/if}
+              <p class="rounded-2xl rounded-tl-sm border border-hull-600/60 bg-hull-900/50 px-3 py-2 text-sm leading-6 text-foam-100"><RubyText text={text(card.open)} /></p>
             </div>
           </div>
           {#if card.topics.length}
@@ -182,7 +183,7 @@
           <div class="mt-2 space-y-1 border-t border-hull-700/50 pt-2 sm:mt-0 sm:border-0 sm:pt-0">
             <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'react.generic')}</p>
             {#each (phone.reactionGeneric ?? []).filter((row: any) => row.event === ev.id) as row, index (index)}
-              <p class="text-sm leading-6 text-foam-200">{locale === 'zh' ? `「${reactionLine(row)}」` : `"${reactionLine(row)}"`}</p>
+              <p class="text-sm leading-6 text-foam-200"><RubyText text={quoted(reactionLine(row), locale)} /></p>
             {/each}
           </div>
         </li>

@@ -10,6 +10,7 @@
   import { matchesQuery } from '#lib/search-text';
   import { checklist } from '#lib/checklist.svelte';
   import ChecklistBar from '#lib/components/ChecklistBar.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -62,8 +63,8 @@
         {#if once}<label class="check-hit"><input type="checkbox" class="check-box check-done mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: [title, desc !== title && desc].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(markOf(task), event.currentTarget.checked)} /></label>{/if}
         <div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] sm:items-center">
           <div class="min-w-0">
-            <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}">{title}</p>
-            {#if desc && desc !== title}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}
+            <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}"><RubyText text={title} /></p>
+            {#if desc && desc !== title}<p class="mt-0.5 text-xs leading-5 text-foam-400"><RubyText text={desc} /></p>{/if}
           </div>
           <div class="sm:justify-self-end"><RewardList rewards={task.rewards} {locale} /></div>
         </div>
@@ -75,7 +76,7 @@
 <div class="space-y-6">
   {#each kinds as kind (kind.id)}
     <section id={`tasks-${kind.id}`} class="detail-section">
-      <h2 class="section-title mb-2">{t(locale, kind.label)}</h2>
+      <h2 class="section-title mb-2"><RubyText text={t(locale, kind.label)} /></h2>
       {#if kind.id === 'novice'}
         <div class="space-y-3">
           {#each noviceDays as day (day)}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /** Floating bar of the sections of a detail page; marks the one in view. */
   import { page } from '$app/state';
   import { ScrollSpy } from '#lib/scroll-spy.svelte';
@@ -25,7 +26,7 @@
       aria-current={spy.active === tab.id ? 'true' : undefined}
       onclick={() => spy.choose(tab.id)}
     >
-      <span>{tab.label}</span>
+      <span><RubyText text={tab.label} /></span>
     </a>
   {/each}
 </nav>

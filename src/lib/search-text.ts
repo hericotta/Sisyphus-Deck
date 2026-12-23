@@ -1,10 +1,16 @@
-/** Lower-case text without accents, so "thuy trieu" finds "Thủy Triều". CJK text passes through unchanged. */
+import type { Localized } from './format';
+
+/**
+ * Lower-case text without accents, so "thuy trieu" finds "Thủy Triều". Hiragana becomes katakana, so
+ * "ぜろ" finds "ゼロ", and keeps its voiced marks (か is not が); Chinese characters pass through unchanged.
+ */
 export function foldText(value: unknown): string {
   return String(value ?? '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/đ/g, 'd');
+    .replace(/(?![\u3099\u309a])\p{M}/gu, '')
+    .replace(/đ/g, 'd')
+    .replace(/[ぁ-ゖ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 0x60));
 }
 
 /** True when every word of `query` begins a word of `text` (see wordAt); case and accents do not matter. */
@@ -24,13 +30,18 @@ export function searchText(values: unknown[]): string {
   return values.filter(Boolean).join(' ');
 }
 
+/** A localized text in every language of the site, for searchText. */
+export function everyLanguage(value: Localized | null | undefined): (string | null | undefined)[] {
+  return value ? [value.zh, value.vi, value.en, value.ja] : [];
+}
+
 /**
  * Where `word` begins a word of `folded`, from `start` on; -1 if nowhere. Without accents, "ot" is
- * in every "một" and "lượt", so in running text only the beginning of a word counts. Chinese has
- * no spaces: there it counts anywhere.
+ * in every "một" and "lượt", so in running text only the beginning of a word counts. Chinese and
+ * Japanese have no spaces: there it counts anywhere.
  */
 export function wordAt(folded: string, word: string, start = 0): number {
-  const anywhere = /^\p{Script=Han}/u.test(word);
+  const anywhere = /^[\p{Script=Han}\p{Script=Katakana}]/u.test(word);
   for (let at = folded.indexOf(word, start); at >= 0; at = folded.indexOf(word, at + 1)) {
     if (anywhere || at === 0 || !/[\p{L}\p{N}]/u.test(folded[at - 1])) return at;
   }

@@ -17,6 +17,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import ReadingBar from '#lib/components/ReadingBar.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data, form }: PageProps = $props();
   let locale = $derived(data.locale);
@@ -126,8 +127,8 @@
       <div class="mt-4 flex items-start gap-3">
         <Portrait src={data.sample.iconSrc} size={40} />
         <div class="min-w-0">
-          <p class="text-xs font-semibold text-foam-300">{display(data.sample.name, locale).text}</p>
-          <p class="tile mt-1 text-sm leading-6 text-foam-100">{withPlayerName(sample, locale, shownName)}</p>
+          <p class="text-xs font-semibold text-foam-300"><RubyText text={display(data.sample.name, locale).text} /></p>
+          <p class="tile mt-1 text-sm leading-6 text-foam-100"><RubyText text={withPlayerName(sample, locale, shownName)} /></p>
         </div>
       </div>
     {/if}
@@ -156,7 +157,7 @@
       <div class="space-y-4">
         {#each groups as group, index (group.id)}
           <div>
-            <h2 class="sub-head mb-2">{group.label}</h2>
+            <h2 class="sub-head mb-2"><RubyText text={group.label} /></h2>
             <div class="avatars">
               {#if index === 0}
                 <label class="avatar" title={t(locale, 'profile.avatarNone')}>
@@ -170,7 +171,7 @@
                 <label class="avatar" title={label}>
                   <input type="radio" name="avatar" value={String(entry.id)} bind:group={avatar} class="sr-only" />
                   <span class="avatar-frame"><img src={r2Src(entry.iconSrc)} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
-                  <span class="sr-only">{label}</span>
+                  <span class="sr-only"><RubyText text={label} /></span>
                 </label>
               {/each}
             </div>

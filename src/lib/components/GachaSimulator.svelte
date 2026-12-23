@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, numberFormat, rarityLabel } from '#lib/format';
@@ -116,7 +117,7 @@
             {#each current.banner.featured as member (member.id)}
               <label class="chip-option">
                 <input type="radio" name="gsim-featured" value={member.id} checked={member.id === chosenId} onchange={() => (chosen[current.banner.id] = member.id)} />
-                <span>{nameOf(member)}</span>
+                <span><RubyText text={nameOf(member)} /></span>
               </label>
             {/each}
           </div>
@@ -136,24 +137,24 @@
         <ul class="sim-results" aria-label={t(locale, 'gsim.latest')}>
           {#each run.latest as entry, index (entry.key)}
             <li class="sim-card" style="--delay:{index * 45}ms">
-              <a href={entry.member.path} title={`${nameOf(entry.member)} · ${rarityLabel(entry.member.rare)}`}>
+              <a href={entry.member.path} title={`${nameOf(entry.member)} · ${rarityLabel(entry.member.rare, locale)}`}>
                 <span class="relative block w-fit">
                   <Portrait src={entry.member.image} size={64} rarity={entry.member.rare} icon={entry.member.path.startsWith('/tidemarks') ? 'layers' : 'users'} />
                   {#if entry.up}<span class="sim-up">{t(locale, 'gsim.up')}</span>{/if}
                 </span>
-                <span class="sim-name">{nameOf(entry.member)}</span>
+                <span class="sim-name"><RubyText text={nameOf(entry.member)} /></span>
               </a>
             </li>
           {/each}
         </ul>
       {:else}
-        <p class="flex items-center gap-2 py-6 text-sm text-foam-400"><Icon name="star" size={16} className="shrink-0 text-brass-300" />{t(locale, run.total ? 'gsim.continued' : 'gsim.empty')}</p>
+        <p class="flex items-center gap-2 py-6 text-sm text-foam-400"><Icon name="star" size={16} className="shrink-0 text-brass-300" /><RubyText text={t(locale, run.total ? 'gsim.continued' : 'gsim.empty')} /></p>
       {/if}
     </div>
 
     <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hull-700/50 pt-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.total')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total, locale)}</dd></div>
-      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × {keyName}</dd></div>
+      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × <RubyText text={keyName} /></dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.pity')}</dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.average')}</dt><dd class="tabular-nums text-foam-100">{average === null ? '—' : numberFormat(locale, 1, 1).format(average)}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.rate')}</dt><dd class="tabular-nums text-foam-100">{run.total ? pct(run.fives.length / run.total) : '—'} <span class="text-xs text-foam-400">{tf(locale, 'gsim.rateOf', { p: pct(current.curve.rate) })}</span></dd></div>
@@ -170,7 +171,7 @@
             <li>
               <span class="reward-chip py-1 pl-1">
                 <Portrait src={entry.member.image} size={26} rarity={5} />
-                {nameOf(entry.member)}
+                <RubyText text={nameOf(entry.member)} />
                 {#if entry.up}<span class="font-semibold text-brass-300">{t(locale, 'gsim.up')}</span>{/if}
                 <span class="tabular-nums text-foam-400">{tf(locale, 'gsim.at', { n: entry.at })}</span>
               </span>

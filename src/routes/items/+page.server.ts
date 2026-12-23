@@ -1,11 +1,11 @@
 import type { PageServerLoad } from './$types';
 import { redirect } from '@sveltejs/kit';
 import { getItems } from '#lib/server/data';
-import { matchesQuery, searchText } from '#lib/search-text';
+import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 const haystack = (item: any) =>
-  searchText([item.id, item.name.zh, item.name.vi, item.name.en, item.description?.zh, item.description?.vi, item.description?.en]);
+  searchText([item.id, ...everyLanguage(item.name), ...everyLanguage(item.description)]);
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   // The second item list of older versions; its entries are part of the one list now.

@@ -1,14 +1,14 @@
 import type { PageServerLoad } from './$types';
 import { getRecipes } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { matchesQuery, searchText } from '#lib/search-text';
+import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 const GROUPS = ['cooking', 'crafting', 'synthesis', 'dismantle'];
 
 function haystack(recipe: any): string {
   const names = [recipe.name, ...recipe.costs.map((cost: any) => cost.name), ...recipe.rewards.map((reward: any) => reward.name)];
-  return searchText([recipe.id, ...names.flatMap((name) => [name?.zh, name?.vi, name?.en])]);
+  return searchText([recipe.id, ...names.flatMap(everyLanguage)]);
 }
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {

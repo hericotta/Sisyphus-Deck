@@ -10,6 +10,7 @@
   import ListFilter from '#lib/components/ListFilter.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import NoMatch from '#lib/components/NoMatch.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
@@ -86,7 +87,7 @@
 <SectionNav items={sections} label={t(locale, 'common.onThisPage')} />
 
 <div class="space-y-6">
-  {#if gameTitle}<p class="font-display text-base text-brass-300">{gameTitle}</p>{/if}
+  {#if gameTitle}<p class="font-display text-base text-brass-300"><RubyText text={gameTitle} /></p>{/if}
 
   <!-- Sides -->
   <section class="versus" aria-label={t(locale, 'deck.sides')}>
@@ -96,10 +97,10 @@
         <ContourLines />
         <div class="versus-side-head flex flex-wrap items-center gap-x-2 gap-y-1">
           <Icon name={side === 'def' ? 'shield' : 'skull'} size={18} />
-          <h2 class="font-display text-lg">{txt(info?.name)}</h2>
-          <span class="chip">{txt(info?.role)}</span>
+          <h2 class="font-display text-lg"><RubyText text={txt(info?.name)} /></h2>
+          <span class="chip"><RubyText text={txt(info?.role)} /></span>
         </div>
-        <p class="mt-2 text-sm">{t(locale, 'deck.goal')}: <span class="font-semibold">{txt(info?.goal)}</span></p>
+        <p class="mt-2 text-sm">{t(locale, 'deck.goal')}: <span class="font-semibold"><RubyText text={txt(info?.goal)} /></span></p>
       </div>
     {/each}
     <span class="versus-mark" data-word="VS" aria-hidden="true"></span>
@@ -117,8 +118,8 @@
           class="rounded-md border px-3 py-1.5 text-left text-sm transition {activeMode === m.id ? 'border-crimson-500/60 bg-crimson-500/15 text-crimson-300' : 'border-hull-600/60 text-foam-300 hover:border-crimson-500/40'}"
           onclick={() => (activeMode = m.id)}
         >
-          <span class="block font-medium">{txt(m.name)}</span>
-          <span class="block text-2xs text-foam-500">{txt(m.sub)}</span>
+          <span class="block font-medium"><RubyText text={txt(m.name)} /></span>
+          <span class="block text-2xs text-foam-500"><RubyText text={txt(m.sub)} /></span>
         </button>
       {/each}
     </div>
@@ -126,14 +127,14 @@
       {#each rules as section, i (`${activeMode}-${i}`)}
         {#if section.title}
           <details class="fold rounded-lg border border-hull-600/60 bg-hull-900/40 px-3 py-2" open={i < 2}>
-            <summary class="cursor-pointer text-sm font-semibold text-brass-300">{section.title}<span class="text-2xs font-normal tabular-nums text-foam-500">{section.items.length}</span></summary>
+            <summary class="cursor-pointer text-sm font-semibold text-brass-300"><RubyText text={section.title} /><span class="text-2xs font-normal tabular-nums text-foam-500">{section.items.length}</span></summary>
             <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
-              {#each section.items as item, j (j)}<li>{item}</li>{/each}
+              {#each section.items as item, j (j)}<li><RubyText text={item} /></li>{/each}
             </ul>
           </details>
         {:else}
           <ul class="list-disc space-y-1 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
-            {#each section.items as item, j (j)}<li>{item}</li>{/each}
+            {#each section.items as item, j (j)}<li><RubyText text={item} /></li>{/each}
           </ul>
         {/if}
       {/each}
@@ -152,7 +153,7 @@
               type="button"
               aria-pressed={cardSide === id}
               class="rounded px-2.5 py-1 text-xs {cardSide === id ? 'bg-crimson-500/15 text-crimson-300' : 'text-foam-400 hover:text-foam-100'}"
-              onclick={() => (cardSide = id as typeof cardSide)}>{label}</button
+              onclick={() => (cardSide = id as typeof cardSide)}><RubyText text={label} /></button
             >
           {/each}
         </div>
@@ -176,15 +177,15 @@
                 <p class="flex items-center gap-1.5">
                   <span class="size-2 shrink-0 rounded-full {unit.side === 'def' ? 'bg-brass-400' : 'bg-crimson-400'}" title={txt(deck.sides?.[unit.side]?.name)}></span>
                   {#if unit.path}
-                    <a href={unit.path} class="font-medium text-foam-100 hover:text-crimson-300">{txt(unit.name)}</a>
+                    <a href={unit.path} class="font-medium text-foam-100 hover:text-crimson-300"><RubyText text={txt(unit.name)} /></a>
                   {:else}
-                    <span class="font-medium text-foam-100">{txt(unit.name)}</span>
+                    <span class="font-medium text-foam-100"><RubyText text={txt(unit.name)} /></span>
                   {/if}
                 </p>
-                {#if unit.role}<span class="chip mt-1 text-2xs">{txt(unit.role)}</span>{/if}
+                {#if unit.role}<span class="chip mt-1 text-2xs"><RubyText text={txt(unit.role)} /></span>{/if}
               </div>
             </div>
-            {#if unit.brief}<p class="mt-1.5 text-sm leading-6 text-foam-400">{txt(unit.brief)}</p>{:else}<p class="mt-1.5 text-xs italic text-foam-500">{t(locale, 'deck.newCards')}</p>{/if}
+            {#if unit.brief}<p class="mt-1.5 text-sm leading-6 text-foam-400"><RubyText text={txt(unit.brief)} /></p>{:else}<p class="mt-1.5 text-xs italic text-foam-500">{t(locale, 'deck.newCards')}</p>{/if}
             <dl class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-foam-400">
               <div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cost')}</dt><dd class="text-brass-300">{formatNumber(unit.cost, locale)}</dd></div>
               {#if unit.cdSec}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cooldown')}</dt><dd>{tf(locale, 'deck.seconds', { n: formatNumber(unit.cdSec, locale) })}</dd></div>{/if}
@@ -208,20 +209,20 @@
     <div class="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label={t(locale, 'deck.sides')}>
       {#each SIDES as side (side)}
         <button type="button" role="tab" aria-selected={cmdSide === side} class="chip {cmdSide === side ? 'chip-ember' : ''}" onclick={() => (cmdSide = side)}>
-          {txt(deck.sides?.[side]?.commandTitle) ?? txt(deck.sides?.[side]?.name)}<span class="ml-1 font-normal tabular-nums">{(deck.commanders ?? []).filter((c: any) => c.side === side && cmdMatches(c)).length}</span>
+          <RubyText text={txt(deck.sides?.[side]?.commandTitle) ?? txt(deck.sides?.[side]?.name)} /><span class="ml-1 font-normal tabular-nums">{(deck.commanders ?? []).filter((c: any) => c.side === side && cmdMatches(c)).length}</span>
         </button>
       {/each}
     </div>
     <div class="mt-4 space-y-5">
       {#each deck.tiers ?? [] as tier (tier.tier)}
         <div>
-          <h3 class="text-sm font-semibold text-brass-300">{txt(tier.name)}</h3>
-          <p class="text-xs text-foam-500">{txt(tier.sub)}</p>
+          <h3 class="text-sm font-semibold text-brass-300"><RubyText text={txt(tier.name)} /></h3>
+          <p class="text-xs text-foam-500"><RubyText text={txt(tier.sub)} /></p>
           <ul class="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
             {#each commandersOf(cmdSide, tier.tier) as cmd (cmd.id)}
               <li class="tile flex items-start gap-2.5">
                 <Portrait src={cmd.iconSrc} size={44} icon="zap" />
-                <p class="min-w-0 text-sm leading-5"><span class="block font-medium text-foam-100">{txt(cmd.name)}</span><span class="text-foam-400">{txt(cmd.description)}</span></p>
+                <p class="min-w-0 text-sm leading-5"><span class="block font-medium text-foam-100"><RubyText text={txt(cmd.name)} /></span><span class="text-foam-400"><RubyText text={txt(cmd.description)} /></span></p>
               </li>
             {:else}
               <li class="text-xs text-foam-500">—</li>
@@ -241,9 +242,9 @@
           <li class="flex items-start gap-2.5 text-sm leading-5">
             <Portrait src={event.iconSrc} size={44} icon="activity" />
             <div class="min-w-0">
-              <span class="font-medium text-foam-100">{txt(event.name)}</span>
-              {#if event.type >= 1 && event.type <= 3}<span class="chip ml-1 text-2xs {event.type === 2 ? 'chip-ember' : event.type === 1 ? 'chip-gold' : ''}">{t(locale, favorKey(event.type))}</span>{/if}
-              <p class="text-foam-400">{txt(event.description)}</p>
+              <span class="font-medium text-foam-100"><RubyText text={txt(event.name)} /></span>
+              {#if event.type >= 1 && event.type <= 3}<span class="chip ml-1 text-2xs {event.type === 2 ? 'chip-ember' : event.type === 1 ? 'chip-gold' : ''}"><RubyText text={t(locale, favorKey(event.type))} /></span>{/if}
+              <p class="text-foam-400"><RubyText text={txt(event.description)} /></p>
             </div>
           </li>
         {/each}
@@ -254,11 +255,11 @@
     <section id="deck-rewards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rewards-h">
       <h2 id="deck-rewards-h" class="section-title">{t(locale, 'deck.rewards')}</h2>
       {#each [false, true] as once (once)}
-        <h3 class="mt-4 text-sm font-semibold text-foam-200">{t(locale, once ? 'deck.rewardsTutorial' : 'deck.rewardsDaily')}</h3>
+        <h3 class="mt-4 text-sm font-semibold text-foam-200"><RubyText text={t(locale, once ? 'deck.rewardsTutorial' : 'deck.rewardsDaily')} /></h3>
         <dl class="mt-2 space-y-2.5 text-sm">
           {#each (deck.rewards ?? []).filter((entry: any) => entry.once === once) as entry (entry.id)}
             <div>
-              <dt class="mb-1 text-foam-400">{txt(entry.goal)}</dt>
+              <dt class="mb-1 text-foam-400"><RubyText text={txt(entry.goal)} /></dt>
               <dd><RewardList rewards={entry.rewards} {locale} /></dd>
             </div>
           {/each}
@@ -273,11 +274,11 @@
     <ul class="mt-3 grid gap-x-6 gap-y-3 md:grid-cols-2">
       {#each deck.presets ?? [] as preset (preset.id)}
         <li>
-          <p class="text-sm font-medium {preset.side === 'def' ? 'text-brass-300' : 'text-ember-300'}">{txt(preset.name)} <span class="text-xs text-foam-500">· {txt(deck.sides?.[preset.side]?.name)}</span></p>
+          <p class="text-sm font-medium {preset.side === 'def' ? 'text-brass-300' : 'text-ember-300'}"><RubyText text={txt(preset.name)} /> <span class="text-xs text-foam-500">· <RubyText text={txt(deck.sides?.[preset.side]?.name)} /></span></p>
           <ul class="mt-1 flex flex-wrap gap-1.5">
             {#each preset.units as unit (unit.id)}
               <li>
-                <svelte:element this={unit.path ? 'a' : 'span'} href={unit.path ?? undefined} class="reward-chip py-1 pl-1 {unit.path ? 'hover:text-crimson-300' : ''}"><Portrait src={unit.iconSrc} size={26} />{txt(unit.name)}</svelte:element>
+                <svelte:element this={unit.path ? 'a' : 'span'} href={unit.path ?? undefined} class="reward-chip py-1 pl-1 {unit.path ? 'hover:text-crimson-300' : ''}"><Portrait src={unit.iconSrc} size={26} /><RubyText text={txt(unit.name)} /></svelte:element>
               </li>
             {/each}
           </ul>

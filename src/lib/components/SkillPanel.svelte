@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatPermilleAsPercent } from '#lib/format';
@@ -44,7 +45,7 @@
         <EntityPlaceholder category="skill" />
       {/if}
     </span>
-    <span class="chip {tone}">{title}</span>
+    <span class="chip {tone}"><RubyText text={title} /></span>
     <span class="min-w-0 truncate text-sm font-medium text-foam-100">{name.text ?? t(locale, 'common.noData')}</span>
     {#if skill?.cooldown || skill?.energy}
       <span class="flex gap-3 text-2xs text-foam-500 sm:ml-auto">
@@ -55,10 +56,10 @@
   </div>
 
   <p class="mt-2 whitespace-pre-wrap text-[0.8125rem] leading-[1.55] text-foam-300">
-    {#if description.text}{description.text}{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
+    {#if description.text}<RubyText text={description.text} />{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
   </p>
 
-  {#if note}<p class="mt-1 text-2xs text-foam-500">{note}</p>{/if}
+  {#if note}<p class="mt-1 text-2xs text-foam-500"><RubyText text={note} /></p>{/if}
 
   {#if scalingLevels.length}
     <div class="mt-2 grid gap-2 sm:grid-cols-[220px_minmax(0,1fr)]">

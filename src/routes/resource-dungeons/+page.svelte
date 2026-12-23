@@ -8,6 +8,7 @@
   import RewardRows from '#lib/components/RewardRows.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -33,14 +34,14 @@
       <div class="flex flex-wrap items-center gap-2.5">
         <Portrait src={dungeon.bossSrc} size={56} icon="skull" />
         <div>
-          <h2 id={`res-${dungeon.id}-title`} class="font-display text-lg text-foam-100">{text(dungeon.name)}</h2>
-          <p class="text-xs text-foam-400">{text(dungeon.subtitle)}</p>
+          <h2 id={`res-${dungeon.id}-title`} class="font-display text-lg text-foam-100"><RubyText text={text(dungeon.name)} /></h2>
+          <p class="text-xs text-foam-400"><RubyText text={text(dungeon.subtitle)} /></p>
         </div>
         <span class="chip ml-auto text-2xs {dungeon.locked ? '' : 'chip-jade'}">
           <Icon name={dungeon.locked ? 'lock' : 'check'} size={11} />{dungeon.locked ? t(locale, 'res.locked') : tf(locale, 'res.unlockLevel', { n: dungeon.unlockLevel })}
         </span>
       </div>
-      {#if text(dungeon.description)}<p class="mt-2 text-sm text-foam-300">{text(dungeon.description)}</p>{/if}
+      {#if text(dungeon.description)}<p class="mt-2 text-sm text-foam-300"><RubyText text={text(dungeon.description)} /></p>{/if}
       <dl class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-foam-400">
         {#if first.cost}<div class="flex items-center gap-1.5"><dt>{t(locale, 'stage.consume')}</dt><dd><RewardList rewards={[first.cost]} {locale} /></dd></div>{/if}
         {#if first.timeLimit}<div class="flex items-center gap-1.5"><dt>{t(locale, 'res.timeLimit')}</dt><dd class="tabular-nums text-foam-200">{tf(locale, 'res.seconds', { 0: first.timeLimit })}</dd></div>{/if}

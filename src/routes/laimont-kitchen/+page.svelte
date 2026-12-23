@@ -2,13 +2,14 @@
   import Portrait from '#lib/components/Portrait.svelte';
   import ChoiceList from '#lib/components/ChoiceList.svelte';
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, quoted } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -43,23 +44,23 @@
 <div class="space-y-6">
   <section id="lk-overview" class="panel anchor-target map-card p-4 sm:p-5">
     <ContourLines />
-    {#if text(lk.time)}<p class="leading-none"><span class="news-tag">{text(lk.time)}</span></p>{/if}
-    {#if text(lk.slogan)}<p class="mt-2 font-display text-lg leading-7 text-foam-100">{text(lk.slogan)}</p>{/if}
+    {#if text(lk.time)}<p class="leading-none"><span class="news-tag"><RubyText text={text(lk.time)} /></span></p>{/if}
+    {#if text(lk.slogan)}<p class="mt-2 font-display text-lg leading-7 text-foam-100"><RubyText text={text(lk.slogan)} /></p>{/if}
     <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
       <div class="space-y-2 text-sm leading-6 text-foam-300">
-        {#if text(lk.intro)}<p class="text-foam-200">{text(lk.intro)}</p>{/if}
-        {#each lines(lk.rules) as line, index (index)}<p>{line}</p>{/each}
+        {#if text(lk.intro)}<p class="text-foam-200"><RubyText text={text(lk.intro)} /></p>{/if}
+        {#each lines(lk.rules) as line, index (index)}<p><RubyText text={line} /></p>{/each}
       </div>
       <div class="torn-ticket self-start">
         <div class="ticket ticket-edge px-4 pb-3.5 pt-3.5">
           <p class="text-2xs font-bold uppercase tracking-wide">{t(locale, 'lk.scoring')}</p>
-          <div class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each lk.scoring ?? [] as item, index (index)}<span class="chip">{text(item)}</span>{/each}</div>
+          <div class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each lk.scoring ?? [] as item, index (index)}<span class="chip"><RubyText text={text(item)} /></span>{/each}</div>
         </div>
         <div class="ticket ticket-edge px-4 pb-4 pt-3">
           <p class="text-2xs font-bold uppercase tracking-wide">{t(locale, 'lk.grades')}</p>
           <ol class="mt-1.5 space-y-1 text-sm">
             {#each [...(lk.grades ?? [])].reverse() as grade (grade.grade)}
-              <li class="flex items-center gap-2"><span class="w-11 shrink-0">{grade.grade ? '★'.repeat(grade.grade) : '—'}</span>{text(grade.name)}</li>
+              <li class="flex items-center gap-2"><span class="w-11 shrink-0">{grade.grade ? '★'.repeat(grade.grade) : '—'}</span><RubyText text={text(grade.name)} /></li>
             {/each}
           </ol>
         </div>
@@ -74,11 +75,11 @@
       {#each lk.stations ?? [] as station, index (station.id)}
         <li class="panel p-4">
           <p class="flex items-center gap-2 font-display text-base text-foam-100">
-            <span class="numeral order-last ml-auto h-9 w-14 shrink-0 text-right contain-strict">{String(index + 1).padStart(2, '0')}</span>{text(station.name)}
+            <span class="numeral order-last ml-auto h-9 w-14 shrink-0 text-right contain-strict">{String(index + 1).padStart(2, '0')}</span><RubyText text={text(station.name)} />
           </p>
           <ul class="mt-2 space-y-1.5 text-sm leading-6 text-foam-300">
             {#each tips(station.tip) as tip, tipIndex (tipIndex)}
-              <li class="flex items-start gap-2"><Icon name="check" size={14} className="mt-1 shrink-0 text-brass-300" />{tip}</li>
+              <li class="flex items-start gap-2"><Icon name="check" size={14} className="mt-1 shrink-0 text-brass-300" /><RubyText text={tip} /></li>
             {/each}
           </ul>
         </li>
@@ -91,11 +92,11 @@
     <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {#each lk.menu ?? [] as course (course.id)}
         <article class="panel p-4">
-          <h3 class="font-display text-base text-foam-100">{text(course.name)}</h3>
+          <h3 class="font-display text-base text-foam-100"><RubyText text={text(course.name)} /></h3>
           {#each course.groups as group (group.id)}
             <p class="mt-3 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, `lk.group.${group.id}` as TranslationKey)}</p>
             <div class="mt-1 flex flex-wrap gap-1.5 text-xs">
-              {#each group.items as item (item.id)}<span class="chip">{text(item.name)}</span>{/each}
+              {#each group.items as item (item.id)}<span class="chip"><RubyText text={text(item.name)} /></span>{/each}
             </div>
           {/each}
         </article>
@@ -106,25 +107,25 @@
   <section id="lk-shop" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'lk.shop')}</h2>
     {#if lk.shopTabs?.length}
-      <p class="mb-3 flex flex-wrap items-center gap-1.5 text-2xs"><span class="text-foam-500">{t(locale, 'lk.shopTabs')}:</span>{#each lk.shopTabs as tab, index (index)}<span class="chip">{text(tab)}</span>{/each}</p>
+      <p class="mb-3 flex flex-wrap items-center gap-1.5 text-2xs"><span class="text-foam-500">{t(locale, 'lk.shopTabs')}:</span>{#each lk.shopTabs as tab, index (index)}<span class="chip"><RubyText text={text(tab)} /></span>{/each}</p>
     {/if}
     {#each [{ label: 'lk.shopMain', items: saleGoods }, { label: 'lk.shopEvent', items: eventGoods }, { label: 'lk.shopNotSold', items: otherGoods }] as block (block.label)}
       {#if block.items.length}
-        <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{t(locale, block.label as TranslationKey)} <span class="text-foam-500 tabular-nums">· {block.items.length}</span></h3>
+        <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200"><RubyText text={t(locale, block.label as TranslationKey)} /> <span class="text-foam-500 tabular-nums">· {block.items.length}</span></h3>
         <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
           {#each block.items as good (good.id)}
             <li class="tile">
               {#if good.sale}
                 <RewardList rewards={good.sale.rewards} {locale} />
-                <p class="mt-2 flex flex-wrap gap-1.5 text-2xs"><span class="chip chip-gold">{tf(locale, 'lk.cost', { n: good.sale.cost })}</span><span class="chip">{tf(locale, good.sale.cycle === 'month' ? 'lk.perMonth' : 'lk.perWeek', { n: good.sale.limit })}</span></p>
-              {:else}<p class="font-medium text-foam-100">{text(good.name)}</p>{/if}
-              {#if text(good.description)}<p class="mt-1 text-xs leading-5 text-foam-400">{text(good.description)}</p>{/if}
+                <p class="mt-2 flex flex-wrap gap-1.5 text-2xs"><span class="chip chip-gold">{tf(locale, 'lk.cost', { n: good.sale.cost })}</span><span class="chip"><RubyText text={tf(locale, good.sale.cycle === 'month' ? 'lk.perMonth' : 'lk.perWeek', { n: good.sale.limit })} /></span></p>
+              {:else}<p class="font-medium text-foam-100"><RubyText text={text(good.name)} /></p>{/if}
+              {#if text(good.description)}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(good.description)} /></p>{/if}
             </li>
           {/each}
         </ul>
       {/if}
     {/each}
-    {#if text(lk.shopNote)}<p class="mt-2 flex items-center gap-1.5 text-xs text-foam-500"><Icon name="info" size={12} />{text(lk.shopNote)}</p>{/if}
+    {#if text(lk.shopNote)}<p class="mt-2 flex items-center gap-1.5 text-xs text-foam-500"><Icon name="info" size={12} /><RubyText text={text(lk.shopNote)} /></p>{/if}
   </section>
 
   <section id="lk-guests" class="anchor-target">
@@ -132,7 +133,7 @@
     {#if lk.tiers?.length}
       <p class="mb-3 flex flex-wrap items-center gap-1.5 text-2xs">
         <span class="text-foam-500">{t(locale, 'lk.tiers')}:</span>
-        {#each lk.tiers as tier, index (index)}{#if index}<span class="text-foam-600">→</span>{/if}<span class="chip">{text(tier)}</span>{/each}
+        {#each lk.tiers as tier, index (index)}{#if index}<span class="text-foam-600">→</span>{/if}<span class="chip"><RubyText text={text(tier)} /></span>{/each}
       </p>
     {/if}
     <h3 class="mb-2 text-sm font-semibold text-foam-200">{t(locale, 'lk.heroGuests')} <span class="text-foam-500 tabular-nums">· {lk.heroGuests?.length ?? 0}</span></h3>
@@ -141,21 +142,21 @@
         <li class="panel flex items-start gap-3 p-3.5">
           <Portrait src={guest.iconSrc} size={48} />
           <div class="min-w-0">
-            {#if guest.path}<a href={guest.path} class="font-display text-base text-foam-100 hover:text-crimson-300">{text(guest.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(guest.name)}</p>{/if}
-            <p class="mt-0.5 text-sm italic leading-5 text-foam-400">{locale === 'zh' ? `“${text(guest.line)}”` : `"${text(guest.line)}"`}</p>
+            {#if guest.path}<a href={guest.path} class="font-display text-base text-foam-100 hover:text-crimson-300"><RubyText text={text(guest.name)} /></a>{:else}<p class="font-display text-base text-foam-100"><RubyText text={text(guest.name)} /></p>{/if}
+            <p class="mt-0.5 text-sm italic leading-5 text-foam-400"><RubyText text={quoted(text(guest.line) ?? '', locale)} /></p>
           </div>
         </li>
       {/each}
     </ul>
     <h3 class="mb-2 mt-5 text-sm font-semibold text-foam-200">{t(locale, 'lk.enemyGuests')} <span class="text-foam-500 tabular-nums">· {lk.enemyGuests?.length ?? 0}</span></h3>
-    {#if text(lk.enemyGreet)}<p class="mb-2 text-sm text-brass-300">{text(lk.enemyGreet)}</p>{/if}
+    {#if text(lk.enemyGreet)}<p class="mb-2 text-sm text-brass-300"><RubyText text={text(lk.enemyGreet)} /></p>{/if}
     <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each allEnemies ? (lk.enemyGuests ?? []) : (lk.enemyGuests ?? []).slice(0, ENEMY_LIMIT) as guest (guest.id)}
         <li class="tile flex items-start gap-3">
           <Portrait src={guest.iconSrc} size={44} icon="skull" />
           <div class="min-w-0">
-            {#if guest.path}<a href={guest.path} class="font-medium text-foam-100 hover:text-crimson-300">{text(guest.name)}</a>{:else}<p class="font-medium text-foam-100">{text(guest.name)}</p>{/if}
-            {#if text(guest.line)}<p class="mt-1 text-xs italic leading-5 text-foam-400">{text(guest.line)}</p>{/if}
+            {#if guest.path}<a href={guest.path} class="font-medium text-foam-100 hover:text-crimson-300"><RubyText text={text(guest.name)} /></a>{:else}<p class="font-medium text-foam-100"><RubyText text={text(guest.name)} /></p>{/if}
+            {#if text(guest.line)}<p class="mt-1 text-xs italic leading-5 text-foam-400"><RubyText text={text(guest.line)} /></p>{/if}
           </div>
         </li>
       {/each}
@@ -167,16 +168,16 @@
     <h2 class="font-display text-lg text-foam-100">{t(locale, 'lk.story')}</h2>
     <details class="fold mt-3" open>
       <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'lk.storyIntro')}</summary>
-      <div class="mt-2 space-y-2 text-sm leading-6 text-foam-300">{#each lk.story?.intro ?? [] as line, index (index)}<p>{text(line)}</p>{/each}</div>
+      <div class="mt-2 space-y-2 text-sm leading-6 text-foam-300">{#each lk.story?.intro ?? [] as line, index (index)}<p><RubyText text={text(line)} /></p>{/each}</div>
     </details>
     <details class="fold mt-3">
-      <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'lk.storyEnding')}{#if text(lk.story?.endTitle)} · {text(lk.story.endTitle)}{/if}</summary>
+      <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'lk.storyEnding')}{#if text(lk.story?.endTitle)} · <RubyText text={text(lk.story.endTitle)} />{/if}</summary>
       <div class="mt-2 space-y-2 text-sm leading-6 text-foam-300">
-        {#each lk.story?.ending ?? [] as line, index (index)}<p>{text(line)}</p>{/each}
+        {#each lk.story?.ending ?? [] as line, index (index)}<p><RubyText text={text(line)} /></p>{/each}
         {#if lk.story?.choices?.length}
           <div class="max-w-xl"><ChoiceList options={lk.story.choices.map((choice: any) => text(choice.option) ?? '')} replies={lk.story.choices.map((choice: any) => text(choice.reply))} {locale} label={t(locale, 'lk.choice')} /></div>
         {/if}
-        {#if text(lk.story?.finale)}<p class="text-foam-200">{text(lk.story.finale)}</p>{/if}
+        {#if text(lk.story?.finale)}<p class="text-foam-200"><RubyText text={text(lk.story.finale)} /></p>{/if}
       </div>
     </details>
   </section>

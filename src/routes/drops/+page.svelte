@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardRows from '#lib/components/RewardRows.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -42,7 +43,7 @@
     <div class="stage-stubs space-y-5">
       {#each data.chapters as chapter (chapter.id)}
         <div>
-          <h3 class="sub-head mb-2"><span class="tape-label shrink-0">{text(chapter.number)}</span><a href={`/stages?chapter=${chapter.id}`} class="link min-w-0">{text(chapter.name)}</a></h3>
+          <h3 class="sub-head mb-2"><span class="tape-label shrink-0"><RubyText text={text(chapter.number)} /></span><a href={`/stages?chapter=${chapter.id}`} class="link min-w-0"><RubyText text={text(chapter.name)} /></a></h3>
           <RewardRows
             {locale}
             rows={chapter.rows.map((row: any) => ({ from: row.from.map((stage: any) => ({ path: stage.path, label: stage.index, title: text(stage.name) })), rewards: row.rewards }))}

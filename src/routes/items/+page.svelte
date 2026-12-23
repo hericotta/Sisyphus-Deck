@@ -8,6 +8,7 @@
   import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -45,7 +46,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="category" value="" checked={!data.filters.category} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets as facet (facet.id)}
-        <label class="chip-option"><input type="radio" name="category" value={facet.id} checked={facet.id === data.filters.category} /><span>{itemCategoryLabel(locale, facet.id)}</span></label>
+        <label class="chip-option"><input type="radio" name="category" value={facet.id} checked={facet.id === data.filters.category} /><span><RubyText text={itemCategoryLabel(locale, facet.id)} /></span></label>
       {/each}
     </div>
   </fieldset>
@@ -67,7 +68,7 @@
   <div class="space-y-5">
     {#each data.groups as group (group.id)}
       <section id={`items-${group.id}`} class="anchor-target" aria-labelledby={`items-${group.id}-title`}>
-        <h2 id={`items-${group.id}-title`} class="section-title mb-2">{itemCategoryLabel(locale, group.id)} <span class="count">{group.items.length}</span></h2>
+        <h2 id={`items-${group.id}-title`} class="section-title mb-2"><RubyText text={itemCategoryLabel(locale, group.id)} /> <span class="count">{group.items.length}</span></h2>
         <EntityGrid columns="pairs">
           {#each group.items as item (item.path)}
             <LinkTile

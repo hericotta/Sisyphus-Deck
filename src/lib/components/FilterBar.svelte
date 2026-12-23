@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Snippet } from 'svelte';
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
@@ -65,7 +66,7 @@
 >
   {#if title}
     <div class="flex w-full items-center justify-between gap-2 border-b border-hull-600/40 pb-2">
-      <span class="text-xs font-medium text-foam-500">{title}</span>
+      <span class="text-xs font-medium text-foam-500"><RubyText text={title} /></span>
     </div>
   {/if}
 

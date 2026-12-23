@@ -155,7 +155,7 @@ export async function createContext(browser, viewport, locale, baseUrl) {
     deviceScaleFactor: 1,
     isMobile: Boolean(viewport.isMobile),
     hasTouch: Boolean(viewport.hasTouch),
-    locale: locale === 'zh' ? 'zh-CN' : locale,
+    locale: { zh: 'zh-CN', ja: 'ja-JP' }[locale] ?? locale,
     colorScheme: 'dark',
     reducedMotion: 'reduce',
     serviceWorkers: 'block',

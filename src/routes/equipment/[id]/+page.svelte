@@ -9,6 +9,7 @@
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import { page } from '$app/state';
   import JsonLd from '#lib/components/JsonLd.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
@@ -77,7 +78,7 @@
   const stat = (type: number, value: number) => formatAttributeType(type, Math.round(value), locale);
 </script>
 
-<svelte:head><title>{name.text ? `${name.text} ${rarityLabel(selected.star)} · ` : ''}{setName} · {t(locale, 'equipment.title')}</title></svelte:head>
+<svelte:head><title>{name.text ? `${name.text} ${rarityLabel(selected.star, locale)} · ` : ''}{setName} · {t(locale, 'equipment.title')}</title></svelte:head>
 
 <JsonLd
   data={{
@@ -103,7 +104,7 @@
   {locale}
 >
   {#snippet chips()}
-    {#if setLevels.length}<span class="chip chip-gold">{rarityLevelsLabel(setLevels)}</span>{/if}
+    {#if setLevels.length}<span class="chip chip-gold">{rarityLevelsLabel(setLevels, locale)}</span>{/if}
     <span class="chip">{setPieces.length} {t(locale, 'equipment.pieces')}</span>
   {/snippet}
 
@@ -115,10 +116,10 @@
         {#each effects as effect (effect.required)}
           <div class="tile">
             <p class="mb-1 text-2xs font-semibold text-brass-300">
-              {t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}
+              <RubyText text={t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')} />
             </p>
             {#each effect.items as item, index (index)}
-              <p class="text-xs leading-5 text-foam-400">{item.label}: <span class="text-foam-100">{item.value}</span></p>
+              <p class="text-xs leading-5 text-foam-400"><RubyText text={item.label} />: <span class="text-foam-100">{item.value}</span></p>
             {/each}
           </div>
         {/each}
@@ -140,7 +141,7 @@
           <div class="chip-row">
             <label class="chip-option"><input type="radio" name="equip-position" value="" checked={positionFilter === ''} onchange={() => setFilter('position', '')} /><span>{t(locale, 'common.all')}</span></label>
             {#each positions as position (position)}
-              <label class="chip-option"><input type="radio" name="equip-position" value={String(position)} checked={positionFilter === String(position)} onchange={() => setFilter('position', String(position))} /><span>{equipmentPositionLabel(locale, position)}</span></label>
+              <label class="chip-option"><input type="radio" name="equip-position" value={String(position)} checked={positionFilter === String(position)} onchange={() => setFilter('position', String(position))} /><span><RubyText text={equipmentPositionLabel(locale, position)} /></span></label>
             {/each}
           </div>
         </fieldset>
@@ -149,7 +150,7 @@
           <div class="chip-row">
             <label class="chip-option"><input type="radio" name="equip-rare" value="" checked={rareFilter === ''} onchange={() => setFilter('rare', '')} /><span>{t(locale, 'common.all')}</span></label>
             {#each rarities as star (star)}
-              <label class="chip-option"><input type="radio" name="equip-rare" value={String(star)} checked={rareFilter === String(star)} onchange={() => setFilter('rare', String(star))} /><span class="chip-rarity-text" style={rarityStyle(star)}>{rarityLabel(star)}</span></label>
+              <label class="chip-option"><input type="radio" name="equip-rare" value={String(star)} checked={rareFilter === String(star)} onchange={() => setFilter('rare', String(star))} /><span class="chip-rarity-text" style={rarityStyle(star)}>{rarityLabel(star, locale)}</span></label>
             {/each}
           </div>
         </fieldset>
@@ -179,7 +180,7 @@
           >
             <Portrait src={piece.iconSrc} icon="shield" size={36} rarity={piece.star} />
             <span class="min-w-0 flex-1">
-              <span class="block text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
+              <span class="block text-2xs text-foam-500"><RubyText text={equipmentPositionLabel(locale, piece.position)} /></span>
               <span class="mt-0.5 line-clamp-2 text-xs leading-4 text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
             </span>
             <RarityStrip levels={piece.star} thin />
@@ -196,11 +197,11 @@
           <Portrait src={selected.iconSrc} icon="shield" size={64} rarity={selected.star} />
           <div class="flex min-w-0 flex-wrap items-center gap-2">
             <h3 class="min-w-0 break-words text-sm font-medium text-foam-100">{name.text ?? t(locale, 'equipment.title')}</h3>
-            <span class="chip chip-rarity" style={rarityStyle(selected.star)}>{rarityLabel(selected.star)}</span>
+            <span class="chip chip-rarity" style={rarityStyle(selected.star)}>{rarityLabel(selected.star, locale)}</span>
           </div>
         </div>
         <div class="mt-2 flex flex-wrap gap-1.5">
-          <span class="chip">{t(locale, 'equipment.position')}: {equipmentPositionLabel(locale, selected.position)}</span>
+          <span class="chip">{t(locale, 'equipment.position')}: <RubyText text={equipmentPositionLabel(locale, selected.position)} /></span>
           <span class="chip">{t(locale, 'equipment.maxLevel')}: +{selected.maxLevel ?? '—'}</span>
           {#if selected.baseExp != null}<span class="chip">{t(locale, 'equipment.baseExp')}: {selected.baseExp}</span>{/if}
         </div>

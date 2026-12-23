@@ -15,7 +15,7 @@ const {
   equipmentPositionLabel
 } = await import('../src/lib/enum-display.ts');
 const { t, registerMessages } = await import('../src/lib/i18n.ts');
-for (const code of ['vi', 'en', 'zh']) registerMessages(code, (await import(`../src/lib/messages/${code}.ts`)).default);
+for (const code of ['vi', 'en', 'zh', 'ja']) registerMessages(code, (await import(`../src/lib/messages/${code}.ts`)).default);
 
 test('permille converts to percent by /10 with trimmed zeros', () => {
   assert.equal(formatPermilleAsPercent(25, 'en'), '2.5%');
@@ -41,7 +41,7 @@ test('numbers respect the display locale grouping', () => {
 test('numbers are written as Intl writes them', () => {
   const values = [0, -0, 0.5, 1.005, 2.675, 0.0005, 0.00049, 9.9995, 999.9995, 999999.9999, -1234.5, -0.0001, 1e-6, 1e-7, 1e14, 1e15, 1e21, NaN, Infinity];
   for (let i = 1; i < 3000; i++) values.push((i * 7919) / 10 ** (i % 7), -i / 7, i * 1000.05);
-  for (const [locale, tag] of [['vi', 'vi-VN'], ['en', 'en-US'], ['zh', 'zh-CN']]) {
+  for (const [locale, tag] of [['vi', 'vi-VN'], ['en', 'en-US'], ['zh', 'zh-CN'], ['ja', 'ja-JP']]) {
     for (const [min, max] of [[0, 3], [0, 0], [0, 1], [0, 2], [0, 4], [1, 1], [2, 2]]) {
       const intl = new Intl.NumberFormat(tag, { minimumFractionDigits: min, maximumFractionDigits: max });
       const own = numberFormat(locale, min, max);
@@ -55,6 +55,7 @@ test('birthdays format month/day per locale without inventing a year', () => {
   assert.equal(formatBirthday('12.7', 'vi'), '7 tháng 12');
   assert.equal(formatBirthday('2.10', 'en'), 'February 10');
   assert.equal(formatBirthday('2.10', 'vi'), '10 tháng 2');
+  assert.equal(formatBirthday('2.10', 'ja'), '2月10日');
   assert.equal(formatBirthday('13.40', 'en'), '—');
   assert.equal(formatBirthday(null, 'en'), '—');
   assert.equal(formatBirthday('2', 'en'), '—');
@@ -124,18 +125,21 @@ test('missing translation keys never render the raw key (UX-021 F-01)', () => {
   assert.equal(t('en', 'attr.doesNotExist'), 'Unverified');
   assert.equal(t('vi', 'attr.doesNotExist'), 'Chưa xác minh');
   assert.equal(t('zh', 'attr.doesNotExist'), '未验证');
+  assert.equal(t('ja', 'attr.doesNotExist'), '未確認');
   assert.equal(t('fr', 'attr.doesNotExist'), '—');
   assert.equal(t('en', 'attr.hp'), 'HP');
 });
 
 test('rarity text is one compact "n★" label, never a row of star glyphs', () => {
   // Cards show rarity as a coloured strip (RarityStrip); text uses one glyph.
-  assert.equal(rarityLabel(1), '1★');
-  assert.equal(rarityLabel(5), '5★');
-  assert.equal(rarityLabel(6), '6★');
-  assert.equal(rarityLabel(null), '—');
-  assert.equal(rarityLevelsLabel([5, 1, 2, 3, 4]), '1–5★');
-  assert.equal(rarityLevelsLabel([3, 5]), '3★ · 5★');
+  assert.equal(rarityLabel(1, 'en'), '1★');
+  assert.equal(rarityLabel(5, 'vi'), '5★');
+  assert.equal(rarityLabel(6, 'ja'), '★6');
+  assert.equal(rarityLabel(null, 'en'), '—');
+  assert.equal(rarityLevelsLabel([5, 1, 2, 3, 4], 'en'), '1–5★');
+  assert.equal(rarityLevelsLabel([3, 5], 'zh'), '3★ · 5★');
+  assert.equal(rarityLevelsLabel([5, 1, 2, 3, 4], 'ja'), '★1–5');
+  assert.equal(rarityLevelsLabel([3, 5], 'ja'), '★3 · ★5');
 });
 
 test('ascension bonuses follow the active break milestone without interpolation', () => {

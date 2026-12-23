@@ -1,23 +1,15 @@
 import type { PageServerLoad } from './$types';
 import { getStages } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { matchesQuery, searchText } from '#lib/search-text';
+import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(stage: any): string {
   return searchText([
     stage.id,
     stage.stageIndex,
-    stage.chapter?.name?.zh,
-    stage.chapter?.name?.vi,
-    stage.chapter?.name?.en,
-    stage.name?.zh,
-    stage.name?.vi,
-    stage.name?.en,
-    stage.description?.zh,
-    stage.description?.vi,
-    stage.description?.en,
-    ...(stage.monsters ?? []).flatMap((monster: any) => [monster.name?.zh, monster.name?.vi, monster.name?.en])
+    ...[stage.chapter?.name, stage.name, stage.description].flatMap(everyLanguage),
+    ...(stage.monsters ?? []).flatMap((monster: any) => everyLanguage(monster.name))
   ]);
 }
 

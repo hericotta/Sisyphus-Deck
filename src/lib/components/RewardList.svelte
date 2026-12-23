@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /**
    * Rewards as a line of chips. `max` and `chance` are set where the amount or the drop itself varies.
    * Many rewards that share one chance ("one of 18 pieces of equipment") fold into one chip.
@@ -23,7 +24,7 @@
       style={rarityStyle(reward.rareLevel)}
     >
       {#if icon}<img src={icon} alt="" width="24" height="24" loading="lazy" decoding="async" class="reward-icon" />{/if}
-      <span class="line-clamp-2">{display(reward.name, locale).text ?? `#${reward.id ?? '?'}`}</span>
+      <span class="line-clamp-2"><RubyText text={display(reward.name, locale).text ?? `#${reward.id ?? '?'}`} /></span>
       {@render amounts(reward)}
     </svelte:element>
   </li>

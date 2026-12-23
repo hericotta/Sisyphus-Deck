@@ -1,11 +1,11 @@
 /**
  * News about the site: announcements for its visitors, and the devlog with what changed.
- * Newest first; to add one, put an entry at the top with its text in all three languages.
+ * Newest first; to add one, put an entry at the top with its text in all four languages.
  * Say what a visitor notices; tests/updates.test.mjs checks the rest.
  */
 import type { Localized } from '#lib/format';
 
-type Text = { vi: string; en: string; zh: string };
+type Text = { vi: string; en: string; ja: string; zh: string };
 
 export type Update = {
   /** Names the entry in its address: /devlog#story-reader. */
@@ -28,21 +28,24 @@ export const announcements: Update[] = [
     title: {
       vi: 'Đặt tên và chọn ảnh đại diện của bạn',
       en: 'Choose your name and avatar',
+      ja: '名前とアイコンを設定しよう',
       zh: '设置你的名字和头像'
     },
     text: [
       {
         vi: 'Giờ bạn có thể tạo hồ sơ trên trang mà không cần email hay mật khẩu. Hãy đặt một cái tên và chọn một ảnh đại diện trong game: các nhân vật sẽ gọi bạn bằng tên đó trong cốt truyện, tin nhắn và lời thoại.',
         en: 'You can now make a profile here without an email or a password. Pick a name and one of the avatars of the game, and the characters call you by that name in the story, in their messages and in their voice lines.',
+        ja: 'メールアドレスもパスワードも不要で、このサイトにプロフィールを作れるようになりました。名前を決めてゲーム内のアイコンを一つ選ぶと、ストーリー、メッセージ、ボイスの中で、キャラクターたちがその名前で呼んでくれます。',
         zh: '现在无需邮箱和密码即可在本站创建档案。取一个名字，再选一个游戏头像，角色们便会在剧情、消息和语音中用这个名字称呼你。'
       },
       {
         vi: 'Hồ sơ nằm trong trình duyệt của bạn, không có tài khoản nào trên máy chủ. Đổi máy thì dùng mã chuyển ở trang hồ sơ.',
         en: 'The profile stays in your browser; there is no account on a server. To move to another device, use the transfer code on the profile page.',
+        ja: 'プロフィールはお使いのブラウザに保存され、サーバー上にアカウントは作られません。別の端末に移すときは、プロフィールページの引き継ぎコードをご利用ください。',
         zh: '档案保存在你的浏览器中，服务器上没有账号。更换设备时，请使用档案页的转移码。'
       }
     ],
-    link: { href: '/profile', label: { vi: 'Mở hồ sơ', en: 'Open the profile', zh: '打开档案' } }
+    link: { href: '/profile', label: { vi: 'Mở hồ sơ', en: 'Open the profile', ja: 'プロフィールを開く', zh: '打开档案' } }
   },
   {
     id: 'test-data',
@@ -50,17 +53,20 @@ export const announcements: Update[] = [
     title: {
       vi: 'Dữ liệu là của bản thử nghiệm',
       en: 'The data comes from the test version',
+      ja: 'データはテスト版のものです',
       zh: '数据来自测试版本'
     },
     text: [
       {
         vi: 'Số liệu, lời thoại và hình ảnh ở đây thuộc bản thử nghiệm của game và có thể khác khi game phát hành. Nội dung mà game chưa mở được ghi rõ ngay tại chỗ.',
         en: 'Numbers, texts and pictures here belong to the test version of the game and may be different at release. Content the game has not opened yet says so where it is shown.',
+        ja: '当サイトの数値、テキスト、画像はすべてゲームのテスト版のもので、正式サービス開始時に変わる可能性があります。ゲーム内でまだ開放されていない内容には、その場所に注記があります。',
         zh: '本站的数值、文本和图片均属于游戏测试版本，正式上线时可能有所不同。游戏尚未开放的内容会在相应位置注明。'
       },
       {
         vi: 'Sisyphus là trang do người hâm mộ làm, không phải trang chính thức của ZeroERA.',
         en: 'Sisyphus is made by fans. It is not the official site of ZeroERA.',
+        ja: 'Sisyphusはファンが自主的に制作しているサイトで、ZeroERAの公式サイトではありません。',
         zh: 'Sisyphus 由玩家自发制作，并非 ZeroERA 官方网站。'
       }
     ]
@@ -71,16 +77,18 @@ export const announcements: Update[] = [
     title: {
       vi: 'Bốn mục đã được gỡ khỏi trang',
       en: 'Four sections have been removed',
+      ja: '4つのコーナーを終了しました',
       zh: '四个栏目已下线'
     },
     text: [
       {
         vi: 'Các mục Kỹ năng, Hệ thống trang bị, Kho âm thanh và Thư viện ảnh không còn nữa, nên liên kết cũ tới đó sẽ báo không tìm thấy. Kỹ năng vẫn xem được ở trang của từng nhân vật và kẻ địch, còn các bộ trang bị vẫn ở mục Trang bị.',
         en: 'The sections Skills, Equipment system, Audio archive and Image gallery are gone, so old links to them no longer work. Skills are still on the page of each character and enemy, and the equipment sets are still under Equipment.',
+        ja: 'スキル、装備システム、オーディオライブラリ、画像ギャラリーの4つのコーナーを終了しました。古いリンクは開けません。スキルは引き続き各キャラクターと敵のページで、装備セットは「装備」のコーナーで確認できます。',
         zh: '技能、装备系统、音频库和图库四个栏目已下线，旧链接将无法访问。技能仍可在各角色和敌人的页面查看，装备套装仍在“装备”栏目中。'
       }
     ],
-    link: { href: '/equipment', label: { vi: 'Xem trang bị', en: 'See the equipment', zh: '查看装备' } }
+    link: { href: '/equipment', label: { vi: 'Xem trang bị', en: 'See the equipment', ja: '装備を見る', zh: '查看装备' } }
   }
 ];
 
@@ -91,31 +99,36 @@ export const devlog: Update[] = [
     title: {
       vi: 'Khoảnh khắc như bài đăng, lựa chọn ra lựa chọn',
       en: 'Moments look like posts, choices like choices',
+      ja: 'モーメントは投稿らしく、選択肢は選択肢らしく',
       zh: '动态更像帖子，选项更像选项'
     },
     points: [
       {
         vi: 'Mỗi khoảnh khắc được trình bày như một bài đăng mạng xã hội: người đăng và dịp đăng ở trên, ảnh tràn hai mép, số bình luận, rồi các bình luận dạng bong bóng; câu trả lời nằm dưới bình luận mà nó đáp lại.',
         en: 'Every moment is laid out like a post of a social network: who posts and on what occasion at the top, the picture from edge to edge, the number of comments, and the comments as bubbles, with an answer under the comment it replies to.',
+        ja: 'モーメントを、SNSの投稿と同じレイアウトにしました。一番上に投稿者と投稿のきっかけ、続いて横幅いっぱいの画像、コメント数、吹き出し形式のコメントが並び、返信は元のコメントの下に表示されます。',
         zh: '每条动态都采用社交帖子的排版：顶部是发布者和发布契机，图片左右通栏，随后是评论数和气泡式评论，回复会挂在对应的评论下方。'
       },
       {
         vi: 'Những câu để bạn chọn trong cốt truyện, tin nhắn và lời mở đầu của Vết Triều nằm trong một khung riêng giữa cuộc trò chuyện, có đánh số và chữ "hoặc" ở giữa, không còn trông như hai câu nói liên tiếp.',
         en: 'The lines you choose from in stories, messages and Tidemark openers stand in a frame of their own in the middle of the conversation, numbered and with "or" between them. They no longer look like two lines said one after the other.',
+        ja: 'ストーリー、メッセージ、汐痕の冒頭の会話であなたが選ぶセリフは、会話の中央にある専用の枠にまとまり、番号が付いて「または」で区切られるようになりました。続けて話している二つのセリフのようには見えなくなっています。',
         zh: '剧情、短信和汐痕开场白中供你选择的台词，现在集中在对话中间的独立框内，带有编号，并以“或”隔开，不再像连续说出的两句话。'
       },
       {
         vi: 'Trang nhân vật xếp tin nhắn, truyện và hồ sơ theo từng cấp Độ Thân Thiết, bắt đầu từ cấp 1. Nhân vật nào chưa có truyện trong dữ liệu game thì có ghi rõ.',
         en: 'Character pages list messages, stories and archives by Affinity level, from level 1 on. Where the game data has no story for a character yet, the page says so.',
+        ja: 'キャラクターページでは、メッセージ、ストーリー、記録を好感度レベル1から順に並べています。ゲームデータにまだストーリーがないキャラクターには、その旨を表示します。',
         zh: '角色页面按好感度等级列出短信、剧情和档案，从1级开始。游戏数据中暂无剧情的角色会加以说明。'
       },
       {
         vi: 'Coviello đã có Tuyệt Kỹ, trước đây trang nhân vật và trang so sánh bỏ sót.',
         en: 'Coviello has his Ultimate, which his page and the comparison had left out.',
+        ja: 'キャラクターページと比較ページの両方で抜けていた、コヴィエロの必殺技を追加しました。',
         zh: '补上了科维耶洛的大招，此前角色页面和对比页面均有遗漏。'
       }
     ],
-    link: { href: '/story?kind=moment', label: { vi: 'Xem các khoảnh khắc', en: 'See the moments', zh: '查看动态' } }
+    link: { href: '/story?kind=moment', label: { vi: 'Xem các khoảnh khắc', en: 'See the moments', ja: 'モーメントを見る', zh: '查看动态' } }
   },
   {
     id: 'official-look',
@@ -123,46 +136,54 @@ export const devlog: Update[] = [
     title: {
       vi: 'Giao diện gần hơn với trang chính thức',
       en: 'A look closer to the official site',
+      ja: '公式サイトに近いデザインに',
       zh: '界面更贴近官网风格'
     },
     points: [
       {
         vi: 'Trang nhân vật và Vết Triều có tên lớn mờ sau tranh, đĩa sáng, nét ngắm quanh tên và một chiếc vé ghi số thứ tự trong danh sách. Tranh nhân vật không còn bị phủ mờ.',
         en: 'Character and Tidemark pages have a huge faint name behind the picture, a light disc, fine marks around the name and a ticket with the place in the list. The pictures of the characters are no longer veiled.',
+        ja: 'キャラクターと汐痕のページに、画像の背後の大きな文字、明るい円、名前を囲む細い目盛り線、一覧での番号を示すチケットを加えました。キャラクターの立ち絵にかかっていたもやもなくなりました。',
         zh: '角色与汐痕页面加入了画面后方的大字、明亮圆盘、名字周围的准线，以及标注列表序号的票券。角色立绘不再蒙上一层雾。'
       },
       {
         vi: 'Đầu trang, chân trang và nền có đường đồng mức, chữ chìm và lưới có nút giao.',
         en: 'Page headers, the footer and the background have contour lines, faint lettering and a grid with nodes.',
+        ja: 'ページのヘッダー、フッター、背景に、等高線、淡い大きな文字、節点のあるグリッドを加えました。',
         zh: '页眉、页脚和背景加入了等高线、淡色大字和带节点的网格。'
       },
       {
         vi: 'Trang chủ đánh số các danh mục, còn tin tức có nhãn đỏ kèm ngày.',
         en: 'The home page numbers its categories, and news entries have a red label with the date.',
+        ja: 'ホームのカテゴリに番号が付き、ニュースの各項目には赤いラベルと日付が付きました。',
         zh: '首页的分类加上了编号，资讯条目配有红色标签和日期。'
       },
       {
         vi: 'Dấu hoàn thành, thanh tiến độ và vé phần thưởng theo kiểu trang phần thưởng chính thức.',
         en: 'Done marks, progress bars and reward tickets follow the official rewards page.',
+        ja: '完了マーク、進行度バー、報酬チケットは、公式サイトの報酬ページにならったデザインです。',
         zh: '完成标记、进度条和奖励票券采用官网奖励页的样式。'
       },
       {
         vi: 'Các mục còn lại (trang bị, Liên Lạc, chiến đấu, sự kiện, cốt truyện, vật phẩm, hướng dẫn) dùng chung kiểu này; trang kẻ địch, màn chơi, vật phẩm, công thức, trang bị và đoạn truyện cũng có vé ghi số thứ tự.',
         en: 'The other sections (equipment, Recruitment, combat, events, story, items, guide) share this look, and the pages of enemies, stages, items, recipes, equipment and story parts have the ticket with the place in the list too.',
+        ja: 'ほかのコーナー（装備、スカウト、戦闘、イベント、ストーリー、アイテム、ガイド）も同じデザインにそろえました。敵、ステージ、アイテム、レシピ、装備、ストーリー各話のページにも、番号入りのチケットが付いています。',
         zh: '其余板块（装备、招募、战斗、活动、剧情、物品、指南）统一采用这一风格；敌人、关卡、物品、配方、装备和剧情段落页面同样配有标注序号的票券。'
       },
       {
         vi: 'Trên điện thoại, đầu trang giờ có tranh cảnh và vé ghi số thứ tự, trang chủ có chiếc vé đỏ, các danh sách có số 01, 02, 03 như trên máy tính.',
         en: 'On phones, page headers now have their scene and the ticket with the place in the list, the home page has its red ticket, and lists have the numbers 01, 02, 03, as on a computer.',
+        ja: 'スマホでも、ヘッダーの背景画と番号入りのチケット、ホームの赤いチケット、一覧の01、02、03という番号が、パソコンと同じように表示されるようになりました。',
         zh: '在手机上，页眉现在也有场景图和标注序号的票券，首页有红色票券，列表有 01、02、03 编号，与电脑端一致。'
       },
       {
         vi: 'Cửa sổ Cài đặt là một chiếc vé hai phần, còn thẻ của bạn ở trang hồ sơ có đường đồng mức và viền ảnh mới.',
         en: 'The Settings window is a ticket in two parts, and your card on the profile page has contour lines and a new frame for the avatar.',
+        ja: '設定ウィンドウは二つに分かれたチケットの形になり、プロフィールページにあるあなたのカードには等高線と新しいアイコン枠が付きました。',
         zh: '设置窗口变为两段式票券，档案页的个人卡片加入了等高线和新的头像边框。'
       }
     ],
-    link: { href: '/characters', label: { vi: 'Xem các nhân vật', en: 'See the characters', zh: '查看角色' } }
+    link: { href: '/characters', label: { vi: 'Xem các nhân vật', en: 'See the characters', ja: 'キャラクターを見る', zh: '查看角色' } }
   },
   {
     id: 'texts-and-speed',
@@ -170,32 +191,38 @@ export const devlog: Update[] = [
     title: {
       vi: 'Soát lại câu chữ cả trang, mở trang nhanh hơn',
       en: 'Texts proofread across the site, pages open faster',
+      ja: 'サイト全体の文章を校正、ページの表示も高速化',
       zh: '全站文本校对，页面打开更快'
     },
     points: [
       {
         vi: 'Kỹ năng, vật phẩm, công thức, thành tựu, nhiệm vụ, sự kiện, hướng dẫn, tin nhắn và các nhãn trên trang được đối chiếu lại với bản tiếng Trung. Hơn 400 chỗ dịch sai, thiếu ý hoặc dùng từ không thống nhất đã được sửa ở bản tiếng Việt, tiếng Anh và nhãn tiếng Trung.',
         en: 'Skills, items, recipes, achievements, missions, events, guides, messages and the labels of the site were compared with the Chinese texts again. More than 400 places that were wrong, incomplete or inconsistent are corrected in Vietnamese, English and the Chinese labels.',
+        ja: 'スキル、アイテム、レシピ、アチーブメント、任務、イベント、ガイド、メッセージ、サイト内のラベルを、中国語の原文ともう一度照らし合わせました。ベトナム語と英語の文章、中国語のラベルで、誤訳、訳し漏れ、用語の不統一など400か所以上を修正しています。',
         zh: '技能、物品、配方、成就、任务、活动、指南、消息以及站内标签均已重新对照中文原文校对，修正了越南语、英语文本及中文标签中 400 多处错译、漏译或用词不统一的地方。'
       },
       {
         vi: 'Năm kỹ năng chỉ huy ở trang Thẻ Bài Boong Tàu từng hiện mã thay cho số, giờ hiện đúng số giây và hệ số.',
         en: 'Five commander skills on the Deck Defense page showed codes in place of numbers. They now show the seconds and multipliers.',
+        ja: '甲板防衛戦のページで、指揮官スキル5つに数値ではなくコードが表示されていた問題を修正しました。秒数と倍率が正しく表示されます。',
         zh: '甲板保卫战页面有五个指挥官技能曾显示代码而非数值，现已正确显示秒数和倍率。'
       },
       {
         vi: 'Mở một nhân vật, Vết Triều, vật phẩm, màn chơi hay đoạn truyện từ danh sách nhanh hơn, rõ nhất trên điện thoại yếu và mạng chậm.',
         en: 'Opening a character, Tidemark, item, stage or story script from its list is faster, most of all on slow phones and connections.',
+        ja: '一覧からキャラクター、汐痕、アイテム、ステージ、ストーリーを開く速度が上がりました。性能が控えめなスマホや遅い回線では、特に違いを感じられます。',
         zh: '从列表打开角色、汐痕、物品、关卡或剧情更快，在性能较弱的手机和较慢的网络上尤为明显。'
       },
       {
         vi: 'Khi bạn đọc tới cuối một phần truyện, phần kế tiếp đã được tải sẵn nên mở ra gần như ngay. Máy bật chế độ tiết kiệm dữ liệu thì không tải trước.',
         en: 'When you reach the end of a story part, the next one is already loaded and opens almost at once. With data saver on, nothing is loaded ahead.',
+        ja: 'ストーリーを終わりまで読むと、次の話があらかじめ読み込まれ、ほぼ一瞬で開けます。データセーバーがオンのときは先読みしません。',
         zh: '读到一段剧情的结尾时，下一段已提前载入，几乎可以立即打开。开启省流量模式时不会提前载入。'
       },
       {
         vi: 'Tìm kiếm nay khớp với đúng các chương truyện đang hiện ở trang nhân vật.',
         en: 'Search now matches the story chapters as the character pages show them.',
+        ja: '検索でヒットするストーリーの章が、キャラクターページの表示と一致するようになりました。',
         zh: '搜索现在匹配角色页面实际显示的故事章节。'
       }
     ]
@@ -206,22 +233,26 @@ export const devlog: Update[] = [
     title: {
       vi: 'Cốt truyện được đọc soát lại từng câu',
       en: 'The story, proofread line by line',
+      ja: 'ストーリーを一文ずつ校正',
       zh: '剧情逐句校对'
     },
     points: [
       {
         vi: 'Toàn bộ 117 kịch bản, lời thoại nhân vật, tin nhắn, bài đăng và tóm tắt đã được đọc lại cùng bản tiếng Trung. Hơn 260 câu được sửa: sai nghĩa, sai người được nhắc tới, xưng hô không khớp và tên gọi chưa thống nhất.',
         en: 'All 117 scripts, the voice lines, messages, posts and summaries were read again next to the Chinese. More than 260 texts are corrected: wrong meanings, the wrong person meant, and names that differed from place to place.',
+        ja: '全117本のシナリオと、キャラクターボイス、メッセージ、モーメント、あらすじを、中国語と照らし合わせて読み直しました。誤訳、人物の取り違え、呼び方や訳名の不統一など、260か所以上の訳文を修正しています。',
         zh: '对照中文重新通读了全部 117 份剧本、角色语音、短信、动态和剧情摘要，修正 260 多处译文，包括误译、指代错误、称呼不一致和译名不统一。'
       },
       {
         vi: 'Năm chỗ ghi nhầm người nói đã đúng: câu "Vụ giết người?" ở màn 2-1 là của Severin, hai tin nhắn cuối về hộp thuốc của Joshua về đúng bên, người hỏi tên cậu bé ở màn 1-1 là bạn, câu đùa về chiều cao của Opray ở đoạn mở đầu cũ cũng là của bạn, và người kể truyền thuyết Atlas là Serval.',
         en: 'Five places with the wrong speaker are right now: "Murders?" in stage 2-1 is said by Severin, the last two messages about Joshua\'s first-aid kit are on the right sides, you are the one who asks the boy for his name in stage 1-1 and who jokes about Opray\'s height in the older opening, and Serval tells the legend of Atlas.',
+        ja: '話し手の誤りを5か所修正しました。2-1の「殺人事件？」はセヴェリンのセリフです。ジョシュアの薬箱についての最後のメッセージ2件は、正しい側に表示されます。1-1で少年に名前を尋ねるのも、旧版の冒頭でオプレイの身長をからかうのも、あなたです。アトラスの伝説を語るのはサーバルです。',
         zh: '更正了五处说话人：2-1 中的“凶杀案？”出自西维林；与约书亚关于医药箱的最后两条短信已归到正确的一方；1-1 中询问少年名字的是你；旧版开头调侃奥普雷身高的也是你；讲述阿特拉斯传说的是瑟瓦尔。'
       },
       {
         vi: 'Xưng hô với bạn đã thống nhất: Opray và bạn luôn là "tớ - cậu", còn bản tiếng Anh không gọi bạn là "he" nữa.',
         en: 'You are addressed the same way everywhere: Opray and you are close friends in every Vietnamese line, and the English no longer calls you "he".',
+        ja: 'あなたの呼ばれ方を統一しました。ベトナム語では、あなたとオプレイが常に親友らしい口調で話します。英語でも、あなたを「he」と呼ばなくなりました。',
         zh: '对你的称呼已统一：越南语中你与奥普雷始终以好友口吻相称，英语中也不再用“he”指代你。'
       }
     ]
@@ -232,22 +263,26 @@ export const devlog: Update[] = [
     title: {
       vi: 'Cốt truyện: đúng người nói, đúng ảnh',
       en: 'Story: the right face for every line',
+      ja: 'ストーリー：セリフ、話し手、アイコンが一致',
       zh: '剧情：台词、说话人与头像一致'
     },
     points: [
       {
         vi: 'Màn 0-1 luôn mang tên "Người Dẫn Lối", kể cả khi bạn đã đặt tên riêng trong hồ sơ.',
         en: 'Stage 0-1 is always called "Navigator", also when your profile has a name of your own.',
+        ja: 'ステージ0-1のタイトルは、プロフィールで自分の名前を設定していても、常に「ナビゲーター」と表示されます。',
         zh: '关卡 0-1 始终显示为“领航者”，即使你在个人资料中设置了自己的名字。'
       },
       {
         vi: 'Đã đối chiếu mọi câu của người chưa lộ tên ("???") trong 117 kịch bản. Vài câu ở màn 0-1, 1-1 và 1-14 mang ảnh của nhân vật khác, nay đã đúng.',
         en: 'Every line of somebody still unnamed ("???") in the 117 scripts was checked. A few lines of stages 0-1, 1-1 and 1-14 had the portrait of another character; they are right now.',
+        ja: '117本のシナリオで、名前がまだ明かされていない人物（「？？？」）のセリフをすべて確認しました。0-1、1-1、1-14の一部のセリフに別のキャラクターのアイコンが付いていたため、修正しました。',
         zh: '核对了 117 份剧本中所有未露名者（“？？？”）的台词。0-1、1-1 和 1-14 有几句配了其他角色的头像，现已更正。'
       },
       {
         vi: 'Ở màn 0-1, lời của bạn nằm bên phải với ảnh đại diện của bạn, ngay cả khi trò chơi còn ghi "???".',
         en: 'In stage 0-1 your own lines stand on the right with your avatar, even while the game still calls you "???".',
+        ja: '0-1では、ゲーム内の表記がまだ「？？？」のときでも、あなたのセリフが右側にあなたのアイコン付きで表示されます。',
         zh: '在 0-1 中，你的台词显示在右侧并配上你的头像，即使游戏里还写着“？？？”。'
       }
     ]
@@ -258,22 +293,26 @@ export const devlog: Update[] = [
     title: {
       vi: 'Tên hiện đủ, thẻ không còn bị bóp hẹp',
       en: 'Names in full, no more squeezed cards',
+      ja: '名前を省略せずに表示、カードも窮屈でなくなりました',
       zh: '名称完整显示，卡片不再过窄'
     },
     points: [
       {
         vi: 'Tên Vết Triều ở trang danh sách và trang chủ xuống dòng thay vì bị cắt bằng dấu ba chấm.',
         en: 'Tidemark names on the list and the home page wrap onto a new line instead of ending in an ellipsis.',
+        ja: '一覧ページとホームの汐痕の名前は、省略記号で途切れず、折り返して表示されるようになりました。',
         zh: '列表页和首页的汐痕名称会换行显示，不再以省略号截断。'
       },
       {
         vi: 'Dự tính nguyên liệu: tên nguyên liệu hiện đủ cả phần Sơ Cấp, Trung Cấp, Cao Cấp.',
         en: 'Material estimate: the names of the materials are shown in full, including their tier.',
+        ja: '素材の見積もり：素材の名前が、初級・中級・上級の区別も含めてすべて表示されます。',
         zh: '材料预估：材料名称完整显示，包括初级、中级、高级。'
       },
       {
         vi: 'Trang nhân vật trên máy tính bảng và laptop nhỏ: trang phục, lời thoại và truyện xếp số cột theo chỗ trống thật, dễ đọc hơn.',
         en: 'Character pages on tablets and small laptops: outfits, voice lines and stories use as many columns as there is room for, which is easier to read.',
+        ja: 'タブレットや小型ノートパソコンでのキャラクターページ：衣装、ボイス、ストーリーが画面の広さに合った列数で並び、読みやすくなりました。',
         zh: '平板和小屏笔记本上的角色页面：服装、语音和剧情按实际空间排列列数，更易阅读。'
       }
     ]
@@ -284,47 +323,56 @@ export const devlog: Update[] = [
     title: {
       vi: 'Giao diện vừa với nhiều loại màn hình hơn',
       en: 'The site fits many more kinds of screens',
+      ja: 'より多くの種類の画面に対応',
       zh: '界面适配更多类型的屏幕'
     },
     points: [
       {
         vi: 'Màn hình 2K, siêu rộng, 4K và cửa sổ trải hai màn hình: danh sách có thêm cột, chữ lớn hơn trên màn 4K và TV.',
         en: '2K, ultrawide and 4K screens and windows across two monitors: lists have more columns, and text is larger on 4K screens and televisions.',
+        ja: '2K、ウルトラワイド、4K、2台のモニターにまたがるウィンドウ：一覧の列数が増え、4K画面とテレビでは文字が大きくなりました。',
         zh: '2K、超宽屏、4K 以及横跨两台显示器的窗口：列表列数更多，4K 屏幕和电视上的文字更大。'
       },
       {
         vi: 'Màn hình thấp (điện thoại xoay ngang, màn ngoài của máy gập, màn phụ dẹt): thanh trên cùng và thanh mục không còn che nội dung khi cuộn.',
         en: 'Short screens (phones on their side, cover screens of folding phones, strip displays): the top bar and the section bars no longer cover the page while scrolling.',
+        ja: '高さの低い画面（横向きのスマホ、折りたたみスマホのカバー画面、細長いサブディスプレイ）：スクロール中に、上部のバーとセクションバーが内容を隠さなくなりました。',
         zh: '较矮的屏幕（横屏手机、折叠手机外屏、长条副屏）：滚动时顶栏和分区栏不再遮挡内容。'
       },
       {
         vi: 'Điện thoại gập đang gập nửa: các cột và bảng chỉ số tránh đường gập. Trang cũng vừa với màn hình đồng hồ.',
         en: 'Folding phones while half folded: columns and stat tables keep clear of the fold. Pages also fit on watches.',
+        ja: '半分に折った状態の折りたたみスマホ：段組みとステータス表が折り目を避けて表示されます。スマートウォッチの画面にも対応しました。',
         zh: '折叠手机半折时：分栏和属性表会避开折痕。页面也能适配手表屏幕。'
       },
       {
         vi: 'Máy gập đang mở, máy tính bảng và điện thoại xoay ngang: trang nhân vật và Vết Triều đặt tranh và bảng Cấp cạnh nhau.',
         en: 'Opened folding phones, tablets and phones on their side: character and Tidemark pages show the art and the levels side by side.',
+        ja: '開いた状態の折りたたみスマホ、タブレット、横向きのスマホ：キャラクターと汐痕のページで、イラストとレベルのパネルが横に並びます。',
         zh: '展开的折叠手机、平板和横屏手机：角色与汐痕页面将立绘和等级面板并排显示。'
       },
       {
         vi: 'Nhiệm vụ và Cửa hàng xếp hai hàng cạnh nhau trên màn hình siêu rộng, nên tên và giá trị không còn cách nhau quá xa. Hàng đang trỏ chuột trong bảng được tô nền.',
         en: 'Missions and Shops put two rows side by side on ultrawide screens, so a name and its value are no longer far apart. The table row under the pointer is highlighted.',
+        ja: 'ウルトラワイド画面では、任務とショップが1行に2件ずつ並び、名前と数値が離れすぎなくなりました。表では、マウスを重ねた行が強調表示されます。',
         zh: '超宽屏上，任务与商店每行并排显示两条，名称与数值不再相距过远。表格中鼠标所指的行会高亮。'
       },
       {
         vi: 'Chế độ tương phản cao của hệ điều hành: thanh kéo và mục đang chọn hiện rõ. Khi in, trang dùng nền sáng và bỏ các thanh điều hướng.',
         en: 'High-contrast mode of the operating system: sliders and chosen items are clearly visible. Printed pages use light colours and leave out the navigation bars.',
+        ja: 'OSのハイコントラストモードで、スライダーと選択中の項目がはっきり見えるようになりました。印刷時は明るい配色になり、ナビゲーションバーは省かれます。',
         zh: '系统高对比度模式下，滑块和已选项目清晰可见。打印时页面使用浅色并省去导航栏。'
       },
       {
         vi: 'So sánh nhân vật: bảng chỉ số của hai nhân vật vừa trọn màn hình điện thoại, không phải kéo ngang.',
         en: 'Compare characters: the stat table of two characters fits a phone screen without scrolling sideways.',
+        ja: 'キャラクター比較：2人のステータス表がスマホの画面に収まり、横にスクロールする必要がなくなりました。',
         zh: '角色对比：两名角色的属性表在手机上完整显示，无需左右滑动。'
       },
       {
         vi: 'Đoạn văn dừng ở khoảng 100 ký tự mỗi dòng để dễ đọc trên màn hình rộng. Bảng Cài Đặt không còn bị cắt mép trên điện thoại hẹp.',
         en: 'Running text stops at about 100 characters a line, easier to read on wide screens. The settings are no longer cut off on narrow phones.',
+        ja: '本文は1行およそ100文字で折り返され、広い画面でも読みやすくなりました。幅の狭いスマホで設定パネルが途切れることもなくなりました。',
         zh: '正文每行约 100 个字符即换行，宽屏上更易阅读。设置面板在窄屏手机上不再被裁切。'
       }
     ]
@@ -335,17 +383,20 @@ export const devlog: Update[] = [
     title: {
       vi: 'Ô tìm kiếm gợi lại các trang vừa xem',
       en: 'The search box remembers what you opened last',
+      ja: '検索ボックスに最近見た内容を表示',
       zh: '搜索框会显示最近浏览的内容'
     },
     points: [
       {
         vi: 'Bấm vào ô tìm kiếm khi chưa gõ gì sẽ thấy những nhân vật, vật phẩm, màn chơi... bạn vừa xem. Tìm kiếm nhanh (Ctrl+K) cũng vậy.',
         en: 'Click the search box before typing to see the characters, items, stages and so on you opened last. The quick search (Ctrl+K) does the same.',
+        ja: '文字を入力する前に検索ボックスをクリックすると、最近開いたキャラクター、アイテム、ステージなどが表示されます。クイック検索（Ctrl+K）でも同じです。',
         zh: '在输入前点击搜索框，即可看到最近打开的角色、物品、关卡等。快速搜索（Ctrl+K）也是如此。'
       },
       {
         vi: 'Danh sách chỉ lưu trên trình duyệt này và có nút xóa.',
         en: 'The list is kept in this browser only and has a button to clear it.',
+        ja: 'この一覧はこのブラウザだけに保存され、ボタン一つで消去できます。',
         zh: '该列表仅保存在此浏览器中，并可一键清空。'
       }
     ]
@@ -356,21 +407,24 @@ export const devlog: Update[] = [
     title: {
       vi: 'So sánh nhân vật: chọn cấp Kỹ Năng để xem hệ số',
       en: 'Compare characters: multipliers at any skill level',
+      ja: 'キャラクター比較：スキルレベルを選んで倍率を確認',
       zh: '角色对比：可选择技能等级查看倍率'
     },
     points: [
       {
         vi: 'Phần Kỹ Năng của trang so sánh có ô chọn cấp; mỗi Kỹ Năng hiện hệ số chính và hệ số phụ ở cấp đó.',
         en: 'The skills of the comparison have a level to choose; each skill shows its main and secondary multiplier at that level.',
+        ja: '比較ページのスキル欄でレベルを選べるようになりました。各スキルについて、そのレベルでの主倍率と副倍率が表示されます。',
         zh: '对比页面的技能部分可选择等级，每个技能显示该等级的主倍率与副倍率。'
       },
       {
         vi: 'Trang có thanh chuyển nhanh tới chỉ số và Kỹ Năng; trên điện thoại ô chọn nhân vật xếp bốn cột.',
         en: 'A bar jumps to the stats and the skills; on phones the characters stand in four columns.',
+        ja: 'ステータスとスキルへ直接移動できるジャンプバーを追加しました。スマホではキャラクターが4列で並びます。',
         zh: '新增跳转栏，可直达属性与技能；手机上角色改为四列显示。'
       }
     ],
-    link: { href: '/compare', label: { vi: 'Mở So sánh nhân vật', en: 'Compare characters', zh: '打开角色对比' } }
+    link: { href: '/compare', label: { vi: 'Mở So sánh nhân vật', en: 'Compare characters', ja: 'キャラクター比較を開く', zh: '打开角色对比' } }
   },
   {
     id: 'planner-list',
@@ -378,26 +432,30 @@ export const devlog: Update[] = [
     title: {
       vi: 'Kế hoạch nuôi: sao chép danh sách còn thiếu, gọn hơn trên điện thoại',
       en: 'Upgrade planner: copy the missing list, shorter on phones',
+      ja: '育成プラン：不足リストをコピー、スマホではよりコンパクトに',
       zh: '培养规划：复制所缺清单，手机上更紧凑'
     },
     points: [
       {
         vi: 'Nút sao chép ở phần Tổng nguyên liệu cho danh sách còn thiếu ở dạng chữ, tiện dán vào ghi chú hoặc tin nhắn.',
         en: 'A copy button at the material totals gives the missing list as plain text, ready for a note or a chat.',
+        ja: '素材の合計にあるコピーボタンで、不足分のリストをテキスト形式でコピーできます。メモやチャットにそのまま貼り付けられます。',
         zh: '材料总计处的复制按钮可将所缺清单复制为纯文本，方便粘贴到笔记或聊天中。'
       },
       {
         vi: 'Trang có thanh chuyển nhanh tới mục tiêu, tổng nguyên liệu và nơi lấy.',
         en: 'A bar jumps to the goals, the totals and the places to get materials.',
+        ja: '目標、素材の合計、入手場所へ直接移動できるジャンプバーを追加しました。',
         zh: '新增跳转栏，可直达目标、材料总计和获取地点。'
       },
       {
         vi: 'Trên điện thoại, ô chọn nhân vật xếp bốn cột và nguyên liệu xếp hai cột.',
         en: 'On phones the characters stand in four columns and the materials in two.',
+        ja: 'スマホでは、キャラクターが4列、素材が2列で並びます。',
         zh: '手机上角色改为四列、材料改为两列显示。'
       }
     ],
-    link: { href: '/planner', label: { vi: 'Mở Kế hoạch nuôi', en: 'Open the planner', zh: '打开培养规划' } }
+    link: { href: '/planner', label: { vi: 'Mở Kế hoạch nuôi', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
   },
   {
     id: 'empty-results',
@@ -405,26 +463,30 @@ export const devlog: Update[] = [
     title: {
       vi: 'Lọc không ra kết quả: có lối quay lại và tìm toàn trang',
       en: 'When a filter finds nothing: a way back and a site-wide search',
+      ja: '絞り込み結果が0件のとき：ワンタップで解除、またはサイト全体を検索',
       zh: '筛选无结果时：一键清除或全站搜索'
     },
     points: [
       {
         vi: 'Khi bộ lọc không khớp mục nào, trang có nút xóa bộ lọc và nút tìm chính từ đó trên toàn trang web.',
         en: 'When nothing matches a filter, the page offers a button to clear it and one to search the whole site for the same words.',
+        ja: '絞り込みに一致するものがない場合、条件を解除するボタンと、同じ言葉でサイト全体を検索するボタンが表示されます。',
         zh: '当筛选没有匹配项时，页面会提供清除筛选的按钮，以及用相同词语进行全站搜索的按钮。'
       },
       {
         vi: 'Tìm kiếm trong một loại mà không có kết quả sẽ cho biết các loại khác có bao nhiêu.',
         en: 'A search within one type that finds nothing tells you how many results the other types have.',
+        ja: '特定の種類に絞った検索で結果がない場合、ほかの種類に何件あるかをお知らせします。',
         zh: '在某一类型中搜索无结果时，会提示其他类型有多少条结果。'
       },
       {
         vi: 'Trên điện thoại và máy tính bảng, chân trang nằm sát đáy màn hình ở các trang ngắn.',
         en: 'On phones and tablets the footer of short pages now sits at the bottom of the screen.',
+        ja: 'スマホとタブレットで、短いページのフッターが画面の一番下に収まるようになりました。',
         zh: '在手机和平板上，较短页面的页脚现在紧贴屏幕底部。'
       }
     ],
-    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', zh: '打开搜索' } }
+    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', ja: '検索を開く', zh: '打开搜索' } }
   },
   {
     id: 'full-texts-on-phones',
@@ -432,31 +494,36 @@ export const devlog: Update[] = [
     title: {
       vi: 'Hết chữ bị cắt trên điện thoại, tìm màn theo kẻ địch',
       en: 'No more cut-off names on phones, find stages by enemy',
+      ja: 'スマホでも名前が途切れず、ステージを敵の名前で探せます',
       zh: '手机上名称不再被截断，可按敌人查找关卡'
     },
     points: [
       {
         vi: 'Tên nguyên liệu, trang bị, phần thưởng và đoạn trích tìm kiếm hiện đủ thay vì bị cắt giữa chừng.',
         en: 'Names of materials, equipment and rewards, and the lines quoted by the search, are shown in full instead of being cut off.',
+        ja: '素材、装備、報酬の名前と、検索結果に引用されるセリフが、途切れずすべて表示されるようになりました。',
         zh: '材料、装备、奖励的名称以及搜索引用的句子现在完整显示，不再被截断。'
       },
       {
         vi: 'Trang bộ trang bị trên điện thoại: món đang chọn nằm ngay trên danh sách, bấm là thấy chỉ số đổi.',
         en: 'Equipment sets on phones: the chosen piece stands above the list, so a tap shows its stats at once.',
+        ja: 'スマホの装備セットのページ：選んだ部位が一覧の上に表示され、タップするとすぐにステータスの変化がわかります。',
         zh: '手机上的装备套装页面：所选部件显示在列表上方，点击后立即看到属性变化。'
       },
       {
         vi: 'Danh sách Màn chơi tìm được theo tên kẻ địch. Ô lọc ở các trang khớp từ đầu mỗi chữ, ít kết quả lạc hơn.',
         en: 'The Stages list can be searched by enemy. The filters of all pages match words from their beginning, with fewer stray results.',
+        ja: 'ステージ一覧を敵の名前で検索できます。各ページの絞り込みは単語の先頭から照合するようになり、無関係な結果が減りました。',
         zh: '关卡列表可按敌人名称搜索。各页面的筛选框从词首开始匹配，减少无关结果。'
       },
       {
         vi: 'Ô đánh dấu ở Nhiệm vụ, Thành tựu và Tổng tài nguyên có vùng bấm rộng hơn trên màn hình cảm ứng.',
         en: 'The check boxes of Missions, Achievements and the resource totals are easier to hit on touch screens.',
+        ja: '任務、アチーブメント、全資源の合計ページのチェックボックスが、タッチ画面で押しやすくなりました。',
         zh: '任务、成就与资源总计页面的勾选框在触摸屏上更容易点中。'
       }
     ],
-    link: { href: '/stages', label: { vi: 'Mở Màn chơi', en: 'Open Stages', zh: '打开关卡' } }
+    link: { href: '/stages', label: { vi: 'Mở Màn chơi', en: 'Open Stages', ja: 'ステージを開く', zh: '打开关卡' } }
   },
   {
     id: 'shorter-lists',
@@ -464,26 +531,30 @@ export const devlog: Update[] = [
     title: {
       vi: 'Trang dài gọn lại, dễ tìm hơn trên điện thoại',
       en: 'Long pages are shorter and easier to scan on phones',
+      ja: '長いページを短くまとめ、スマホで見やすく',
       zh: '长页面更简短，手机上更易浏览'
     },
     points: [
       {
         vi: 'Hướng dẫn & cơ chế mở ra như một mục lục: bấm vào chủ đề để đọc, hoặc mở tất cả. Khi tìm kiếm, chủ đề khớp tự mở.',
         en: 'Guides & Mechanics now opens as an index: tap a topic to read it, or open them all. A search opens the topics it finds.',
+        ja: '「ガイド・仕組み」ページが目次形式になりました。項目をタップして読むことも、すべて展開することもできます。検索すると、一致した項目が自動で開きます。',
         zh: '引导与机制页面改为目录形式：点击主题即可阅读，也可全部展开。搜索时会自动展开匹配的主题。'
       },
       {
         vi: 'Vật phẩm có thanh chuyển nhanh tới từng nhóm. Danh sách Vật phẩm và Kẻ địch xếp hai cột trên điện thoại.',
         en: 'Items has a bar to jump to each group. The Items and Enemies lists have two columns on phones.',
+        ja: 'アイテムページに、各グループへのジャンプバーを追加しました。スマホでは、アイテムと敵の一覧が2列になります。',
         zh: '物品页面新增分组跳转栏；手机上物品与敌人列表改为两列显示。'
       },
       {
         vi: 'Ở trang màn chơi, các món trang bị rơi cùng tỷ lệ được gộp thành một dòng, bấm để xem đủ.',
         en: 'On stage pages, equipment that drops at the same chance is one line; tap it to see every piece.',
+        ja: 'ステージページでは、ドロップ率が同じ装備を1行にまとめました。タップするとすべて確認できます。',
         zh: '关卡页面将掉落概率相同的装备合并为一行，点击可查看全部。'
       }
     ],
-    link: { href: '/guide', label: { vi: 'Mở Hướng dẫn', en: 'Open the guides', zh: '打开引导与机制' } }
+    link: { href: '/guide', label: { vi: 'Mở Hướng dẫn', en: 'Open the guides', ja: 'ガイド・仕組みを開く', zh: '打开引导与机制' } }
   },
   {
     id: 'whole-script-search',
@@ -491,36 +562,42 @@ export const devlog: Update[] = [
     title: {
       vi: 'Tìm được mọi câu thoại, ẩn truyện đã đọc',
       en: 'Search every line of dialogue, hide what you have read',
+      ja: 'すべてのセリフを検索、既読のストーリーは非表示に',
       zh: '可搜索全部台词，可隐藏已读剧情'
     },
     points: [
       {
         vi: 'Tìm kiếm nay quét hết từng đoạn truyện (trước đây chỉ phần đầu của các đoạn dài) và trích đúng câu có từ khóa.',
         en: 'Search now reads every story script to the end (long ones used to be cut short) and quotes the line your words are in.',
+        ja: '検索がストーリーの全文を対象にするようになりました（以前は、長いストーリーは前半しか収録されていませんでした）。検索語を含む文もそのまま引用されます。',
         zh: '搜索现在覆盖每段剧情的全部内容（以前较长的剧情只收录前半部分），并直接引用关键词所在的句子。'
       },
       {
         vi: 'Từ khóa khớp từ đầu mỗi chữ, cụm từ liền nhau được xếp trước: gõ "tuong ot" ra ngay các câu có tương ớt.',
         en: 'Words match from their beginning and whole phrases come first, so short words no longer turn up inside longer ones.',
+        ja: '検索語は単語の先頭から照合され、語句がそのまま続けて出てくる結果が優先されます。短い言葉が、長い単語の途中に誤って一致することもなくなりました。',
         zh: '关键词从词首开始匹配，连续出现的短语优先显示，短词不再误中较长单词的中间部分。'
       },
       {
         vi: 'Trang Cốt truyện ẩn được các đoạn đã đọc và cho biết đã đọc bao nhiêu trong mỗi chương; thư của nhân vật có tên dễ hiểu.',
         en: 'The Story page can hide what you have read and shows your progress in each chapter; letters have readable titles.',
+        ja: 'ストーリーページで既読の内容を非表示にでき、章ごとにどこまで読んだかも表示されます。キャラクターからの手紙には、わかりやすいタイトルが付きました。',
         zh: '剧情页面可隐藏已读内容，并显示每章的阅读进度；角色来信有了清晰的标题。'
       },
       {
         vi: 'Trang nguyên liệu nâng cấp có ô nhập số đang có, dùng chung với Kế hoạch nuôi.',
         en: 'Pages of upgrade materials have a field for the amount you own, shared with the upgrade planner.',
+        ja: '育成素材のページに所持数を入力できます。入力した数は育成プランと共通です。',
         zh: '培养材料页面可填写持有数量，与培养规划共用。'
       },
       {
         vi: 'Trang Điện thoại xếp sinh nhật theo ngày gần nhất, kèm số ngày còn lại.',
         en: 'The Phone page lists birthdays by the next one to come, with the days left.',
+        ja: '通信機ページでは、誕生日が近い順に並び、残り日数が表示されます。',
         zh: '手机页面按最近的生日排序，并显示剩余天数。'
       }
     ],
-    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', zh: '打开搜索' } }
+    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', ja: '検索を開く', zh: '打开搜索' } }
   },
   {
     id: 'search-marks',
@@ -528,36 +605,42 @@ export const devlog: Update[] = [
     title: {
       vi: 'Tìm kiếm rõ hơn, đọc truyện tiếp từ chỗ dở',
       en: 'Clearer search, story scripts that remember your place',
+      ja: '検索がより見やすく、ストーリーは前回の続きから',
       zh: '搜索更清晰，剧情可从上次位置继续'
     },
     points: [
       {
         vi: 'Trang Tìm kiếm tô sáng phần khớp với từ khóa và không lặp lại câu thoại hai lần.',
         en: 'The Search page highlights what matches your words and no longer shows a line of dialogue twice.',
+        ja: '検索ページで検索語に一致する部分が強調表示され、同じセリフが重複して出ることもなくなりました。',
         zh: '搜索页面会高亮与关键词匹配的部分，台词也不再重复显示。'
       },
       {
         vi: 'Danh sách nhân vật có thêm bộ lọc loại sát thương; trang nhân vật có nút So sánh với nhân vật khác, giữ nguyên cấp đang xem.',
         en: 'The character list can be filtered by damage type; a character page has a button to compare with others at the level you are looking at.',
+        ja: 'キャラクター一覧に、ダメージタイプでの絞り込みを追加しました。キャラクターページには、表示中のレベルのまま比較できるボタンを追加しました。',
         zh: '角色列表新增伤害类型筛选；角色页面新增对比按钮，并保留当前查看的等级。'
       },
       {
         vi: 'Mở lại một đoạn truyện đang đọc dở sẽ có nút tới đúng chỗ đã dừng.',
         en: 'Opening a story script you left halfway offers a button to where you stopped.',
+        ja: '読みかけのストーリーをもう一度開くと、前回の位置へワンタップで移動できます。',
         zh: '重新打开未读完的剧情时，可一键跳到上次停下的位置。'
       },
       {
         vi: 'Trang Cấp người chơi tính thêm tổng Nguyên Khí nhận khi lên cấp trong khoảng đã chọn.',
         en: 'The Player Level page also adds up the Vigor you receive between the two levels you choose.',
+        ja: 'プレイヤーレベルのページで、選んだレベル区間のレベルアップでもらえる元気の合計もわかります。',
         zh: '玩家等级页面会合计所选等级区间内升级获得的元气值。'
       },
       {
         vi: 'Các mục gập mở dùng chung một kiểu mũi tên; trang Hướng dẫn và Thẻ Bài Boong Tàu không còn khung trống dài.',
         en: 'Everything that folds out has the same arrow; the Guides & Mechanics and Deck Defense pages no longer have long empty panels.',
+        ja: '開閉できる項目の矢印をすべて統一しました。「ガイド・仕組み」と甲板防衛戦のページから、大きな空白のパネルがなくなりました。',
         zh: '所有可展开内容使用统一箭头；引导与机制和甲板保卫战页面不再出现大片空白面板。'
       }
     ],
-    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', zh: '打开搜索' } }
+    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', ja: '検索を開く', zh: '打开搜索' } }
   },
   {
     id: 'stage-marks',
@@ -565,36 +648,42 @@ export const devlog: Update[] = [
     title: {
       vi: 'Đánh dấu màn đã qua, đọc truyện dễ hơn',
       en: 'Mark cleared stages, read the story more comfortably',
+      ja: 'クリア済みステージをチェック、ストーリーもより快適に',
       zh: '标记已通关关卡，剧情阅读更舒适'
     },
     points: [
       {
         vi: 'Trang Màn chơi có ô đánh dấu đã qua cho từng màn, kèm tiến độ và lối tắt tới màn chưa qua tiếp theo. Dấu dùng chung với trang Tổng tài nguyên toàn game.',
         en: 'The Stages page has a box to mark each stage as cleared, with your progress and a shortcut to the next stage you have not cleared. The marks are shared with the Whole-game Resource Totals page.',
+        ja: 'ステージページで、ステージごとにクリア済みのチェックを付けられます。進行状況と、次の未クリアステージへのショートカットも表示されます。チェックは「全資源の合計」ページと共通です。',
         zh: '关卡页面可以逐关标记已通关，并显示进度和前往下一个未通关关卡的快捷入口。标记与全游戏资源总计页面共用。'
       },
       {
         vi: 'Khi đọc truyện, bạn chỉnh được cỡ chữ và thấy mình đã đọc tới đâu.',
         en: 'While reading a story you can change the text size and see how far you have read.',
+        ja: 'ストーリーを読みながら文字の大きさを変えられ、どこまで読んだかもわかります。',
         zh: '阅读剧情时可以调整文字大小，并看到阅读进度。'
       },
       {
         vi: 'Trang chủ có thêm ô "Tiến độ của bạn": cốt truyện, kế hoạch nuôi, thành tựu và nhiệm vụ.',
         en: 'The home page shows "Your progress": the story, your upgrade plan, achievements and tasks.',
+        ja: 'ホームに「あなたの進行状況」を追加しました。ストーリー、育成プラン、アチーブメント、任務が対象です。',
         zh: '首页新增"你的进度"：剧情、养成计划、成就与任务。'
       },
       {
         vi: 'Trang nhân vật, Vết Triều, kẻ địch và màn chơi có nút sang mục trước và mục sau. Trang kẻ địch xếp các màn xuất hiện theo chương.',
         en: 'Character, Tidemark, enemy and stage pages have links to the previous and next entry. Enemy pages list the stages by chapter.',
+        ja: 'キャラクター、汐痕、敵、ステージのページに、前後の項目へのリンクを追加しました。敵のページでは、登場するステージが章ごとに並びます。',
         zh: '角色、汐痕、敌人和关卡页面新增上一个与下一个链接。敌人页面按章节列出出现的关卡。'
       },
       {
         vi: 'So sánh nhân vật có thanh dưới mỗi chỉ số. Các bảng ở Cửa hàng, Điện thoại và Nạp tiền vừa với màn hình điện thoại.',
         en: 'The character comparison has a bar under each stat. The tables of the shops, the phone and the top-up page fit a phone screen.',
+        ja: 'キャラクター比較で、各ステータスの下に比較バーを追加しました。ショップ、通信機、チャージのページの表は、スマホの画面に収まるようになりました。',
         zh: '角色对比在每项属性下方新增对比条。商店、手机与充值页面的表格已适配手机屏幕。'
       }
     ],
-    link: { href: '/stages', label: { vi: 'Mở trang Màn chơi', en: 'Open the stages', zh: '打开关卡页面' } }
+    link: { href: '/stages', label: { vi: 'Mở trang Màn chơi', en: 'Open the stages', ja: 'ステージを開く', zh: '打开关卡页面' } }
   },
   {
     id: 'planner-runs',
@@ -602,26 +691,30 @@ export const devlog: Update[] = [
     title: {
       vi: 'Kế hoạch nuôi tính được số lượt và Nguyên Khí cần dùng',
       en: 'The planner now counts the runs and the Vigor you need',
+      ja: '育成プランで必要な周回数と元気の目安がわかります',
       zh: '培养规划现可估算所需次数与元气值'
     },
     points: [
       {
         vi: 'Kế hoạch nuôi: mỗi phó bản tài nguyên cho biết cần khoảng bao nhiêu lượt và bao nhiêu Nguyên Khí để gom đủ phần còn thiếu, theo lượng rơi trung bình. Bạn có thể chọn tầng cao nhất mình vượt được.',
         en: 'Upgrade planner: each resource dungeon shows about how many runs and how much Vigor it takes to get what is missing, based on the average drops. You can choose the highest floor you are able to clear.',
+        ja: '育成プラン：不足分を集めるのに必要な周回数と元気を、資源ダンジョンごとに平均ドロップ数から見積もります。自分がクリアできる最高層も選べます。',
         zh: '培养规划：每个资源副本会按平均掉落估算补齐缺口所需的次数与元气值，并可选择自己能通关的最高层。'
       },
       {
         vi: 'Tổng tài nguyên toàn game: đánh dấu những phần thưởng đã nhận để biết còn nhận được bao nhiêu. Dấu dùng chung với trang Thành tựu và Nhiệm vụ.',
         en: 'Whole-game totals: tick off the rewards you have received to see how much is still to come. The ticks are shared with the Achievements and Missions pages.',
+        ja: '全資源の合計：受け取り済みの報酬にチェックを入れると、あとどれだけ入手できるかがわかります。チェックはアチーブメントと任務のページと共通です。',
         zh: '全游戏资源总计：勾选已领取的奖励，即可查看还能获得多少。勾选与成就、任务页面共用。'
       },
       {
         vi: 'Cửa hàng có thêm icon mặt hàng, ô lọc theo tên và tổng giá khi mua hết hàng có giới hạn trong mỗi kỳ.',
         en: 'The shops show the icons of their goods, can be filtered by name and tell what buying everything with a limit costs per cycle.',
+        ja: 'ショップに商品のアイコンと名前での絞り込み、さらに購入制限のある商品を1周期ですべて買った場合の合計額を追加しました。',
         zh: '商店新增商品图标、按名称筛选，以及每个周期买完全部限购商品的总价。'
       }
     ],
-    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', zh: '打开培养规划' } }
+    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
   },
   {
     id: 'better-tools',
@@ -629,41 +722,48 @@ export const devlog: Update[] = [
     title: {
       vi: 'Tìm kiếm có gợi ý, kế hoạch nuôi biết bạn còn thiếu gì',
       en: 'Search suggestions, and a planner that knows what you are missing',
+      ja: '検索候補の表示と、不足分を計算する育成プラン',
       zh: '搜索建议，以及会计算缺口的培养规划'
     },
     points: [
       {
         vi: 'Ô tìm kiếm gợi ý nhân vật, vật phẩm, màn chơi, cốt truyện và các trang ngay khi bạn gõ, không cần dấu. Bảng tìm nhanh (Ctrl+K) mở đúng ra giữa màn hình.',
         en: 'The search box suggests characters, items, stages, stories and pages while you type, with or without accents. Quick search (Ctrl+K) opens over the whole page as it should.',
+        ja: '検索ボックスに入力すると、キャラクター、アイテム、ステージ、ストーリー、ページの候補が表示されます。クイック検索（Ctrl+K）は、ページ全体に重なって正しく表示されるようになりました。',
         zh: '搜索框会在输入时提示角色、物品、关卡、剧情和页面。快速搜索（Ctrl+K）现在能正常覆盖整个页面显示。'
       },
       {
         vi: 'Kế hoạch nuôi: nhập nguyên liệu đang có để biết còn thiếu bao nhiêu và phó bản nào rơi ra chúng. Có nút Hoàn tác, và có thể thêm vào kế hoạch ngay từ trang nhân vật, Vết Triều hoặc trang so sánh.',
         en: 'Upgrade planner: enter the materials you own to see how much is missing and which dungeon drops it. Removals can be undone, and characters and Tidemarks can be added from their own page or from the comparison.',
+        ja: '育成プラン：所持している素材を入力すると、不足数と、どのダンジョンでドロップするかがわかります。削除した項目は元に戻せます。キャラクター、汐痕、比較のページから直接追加することもできます。',
         zh: '培养规划：填入已有材料，即可查看缺口以及由哪个副本掉落。移除后可以撤销，也可以从角色页、汐痕页或对比页直接加入规划。'
       },
       {
         vi: 'So sánh nhân vật có thêm phần Kỹ Năng đặt cạnh nhau và bộ lọc vai trò. Cấp cao nhất giờ là 80, đúng với mốc Đột Phá cuối của bản này, thay vì 100.',
         en: 'The character comparison also shows the skills side by side and can be filtered by role. The highest level is now 80, as the last Breakthrough of this version allows, instead of 100.',
+        ja: 'キャラクター比較で、スキルを並べて見られるようになり、ロールでの絞り込みも追加しました。最高レベルは、現在のバージョンで最後の突破による上限に合わせて、100から80に修正しました。',
         zh: '角色对比新增技能并排展示与职业筛选。最高等级由100更正为80，与当前版本最后一次突破的上限一致。'
       },
       {
         vi: 'Đánh dấu thành tựu, nhiệm vụ chính và nhiệm vụ tân thủ đã làm, xem phần thưởng còn lại.',
         en: 'Tick off the achievements, main tasks and beginner tasks you have done and see which rewards are left.',
+        ja: '達成したアチーブメント、メイン任務、初心者任務にチェックを入れ、残りの報酬を確認できます。',
         zh: '可以勾选已完成的成就、主线任务和新手任务，并查看剩余奖励。'
       },
       {
         vi: 'Quay thử Liên Lạc giữ kết quả khi tải lại trang, có nút quay tới 5★ và chuyển thẳng số đang quay sang máy tính xác suất.',
         en: 'The Recruitment simulator keeps your results after a reload, can pull until a 5★ and hands its count to the calculator.',
+        ja: 'スカウトシミュレーターの結果が、ページを再読み込みしても残るようになりました。★5が出るまで引き続けることも、現在のカウントを確率の計算に引き継ぐこともできます。',
         zh: '模拟招募会在刷新后保留结果，可一直抽到5★，并能把当前计数带入概率计算器。'
       },
       {
         vi: 'Mã chuyển trong hồ sơ mang theo cả nguyên liệu đang có và các mục đã đánh dấu.',
         en: 'The transfer code of your profile now carries the materials you own and what you ticked off as well.',
+        ja: 'プロフィールの引き継ぎコードに、所持素材とチェック済みの項目も含まれるようになりました。',
         zh: '档案的转移码现在也包含已有材料与已勾选的条目。'
       }
     ],
-    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', zh: '打开培养规划' } }
+    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
   },
   {
     id: 'your-name',
@@ -671,31 +771,36 @@ export const devlog: Update[] = [
     title: {
       vi: 'Câu chuyện gọi tên bạn',
       en: 'The story calls you by your name',
+      ja: 'ストーリーであなたの名前が呼ばれます',
       zh: '剧情会叫你的名字'
     },
     points: [
       {
         vi: 'Hồ sơ với tên và ảnh đại diện trong game. Tên bạn thay cho "Người Dẫn Lối" ở những chỗ nhân vật gọi bạn; chỗ nói về chức danh thì giữ nguyên.',
         en: 'A profile with a name and an avatar of the game. Your name takes the place of "Navigator" where the characters mean you; where the title is meant, it stays.',
+        ja: '名前とゲーム内アイコンを設定できるプロフィールを追加しました。キャラクターがあなたに呼びかけるとき、「ナビゲーター」があなたの名前に置き換わります。役職を指す場合はそのままです。',
         zh: '新增档案，可设置名字和游戏头像。角色称呼你时，“领航者”会换成你的名字；指代职务时保持不变。'
       },
       {
         vi: 'Lời dẫn truyện và phần tóm tắt giờ kể cho "bạn". Lời thoại của nhân vật không đổi.',
         en: 'The narration and the summaries now speak to "you". What the characters say has not changed.',
+        ja: 'ベトナム語版と英語版のナレーションとあらすじを、「あなた」に語りかける形に改めました。キャラクターのセリフは変更していません。',
         zh: '越南语和英语版的旁白与剧情概要改为以“你”来叙述，角色台词未作改动。'
       },
       {
         vi: 'Mã chuyển mang hồ sơ, các truyện đã đọc và kế hoạch nuôi sang thiết bị khác.',
         en: 'A transfer code takes the profile, the stories you have read and your upgrade plan to another device.',
+        ja: '引き継ぎコードを使えば、プロフィール、既読のストーリー、育成プランを別の端末に移せます。',
         zh: '转移码可将档案、已读剧情和培养规划带到其他设备。'
       },
       {
         vi: 'Trang thông báo và nhật ký phát triển này.',
         en: 'The announcements and this devlog.',
+        ja: 'お知らせと、この開発日誌を追加しました。',
         zh: '新增公告与本开发日志。'
       }
     ],
-    link: { href: '/profile', label: { vi: 'Mở hồ sơ', en: 'Open the profile', zh: '打开档案' } }
+    link: { href: '/profile', label: { vi: 'Mở hồ sơ', en: 'Open the profile', ja: 'プロフィールを開く', zh: '打开档案' } }
   },
   {
     id: 'later-data',
@@ -703,31 +808,36 @@ export const devlog: Update[] = [
     title: {
       vi: 'Dữ liệu mới hơn, Khoảnh khắc và thẻ cào',
       en: 'Later data, Moments and scratch cards',
+      ja: '新しいデータ、モーメント、スクラッチカード',
       zh: '更新的数据、动态与刮刮卡'
     },
     points: [
       {
         vi: 'Khoảng 1.800 văn bản của bản dựng mới hơn, kèm bản dịch tiếng Việt và tiếng Anh.',
         en: 'About 1,800 texts of a later build, with their Vietnamese and English translations.',
+        ja: 'より新しいバージョンのテキスト約1,800件を、ベトナム語訳と英語訳付きで収録しました。',
         zh: '收录较新版本的约 1,800 条文本，并附越南语和英语译文。'
       },
       {
         vi: 'Bảng tin Khoảnh khắc có 116 bài đăng kèm ảnh và bình luận.',
         en: 'The Moments feed has 116 posts with their pictures and comments.',
+        ja: 'モーメントのコーナーには、画像とコメント付きの投稿が全116件あります。',
         zh: '动态栏目共有 116 条帖子，附图片和评论。'
       },
       {
         vi: 'Trang thẻ cào: tỷ lệ, giá trị trung bình và bản chơi thử. Game chưa mở tính năng này.',
         en: 'A page for the scratch cards: odds, average return and a version to try. The game has not opened them yet.',
+        ja: 'スクラッチカードのページを追加しました。確率と平均還元率を確認でき、お試しプレイもできます。この機能は、ゲーム内ではまだ開放されていません。',
         zh: '新增刮刮卡页面：概率、平均收益和试玩。游戏尚未开放此功能。'
       },
       {
         vi: 'Biểu tượng vai trò lấy từ game, và nhiều câu tiếng Anh bị dịch từng chữ được viết lại.',
         en: 'The role emblems are those of the game, and many word-for-word English texts are rewritten.',
+        ja: 'ロールのアイコンをゲームの画像に差し替え、直訳調だった多くの英文を書き直しました。',
         zh: '职能图标改用游戏原图，并重写了许多逐字直译的英语文本。'
       }
     ],
-    link: { href: '/story?kind=moment', label: { vi: 'Xem Khoảnh khắc', en: 'See the Moments', zh: '查看动态' } }
+    link: { href: '/story?kind=moment', label: { vi: 'Xem Khoảnh khắc', en: 'See the Moments', ja: 'モーメントを見る', zh: '查看动态' } }
   },
   {
     id: 'pull-simulator',
@@ -735,31 +845,36 @@ export const devlog: Update[] = [
     title: {
       vi: 'Mô phỏng Liên Lạc, sinh nhật và đánh dấu đã đọc',
       en: 'Recruitment simulator, birthdays and reading marks',
+      ja: 'スカウトシミュレーター、誕生日、既読マーク',
       zh: '招募模拟、生日与已读标记'
     },
     points: [
       {
         vi: 'Mô phỏng Liên Lạc 1 lần và 10 lần trên mọi banner, theo tỷ lệ và bảo hiểm của game.',
         en: 'Single and ten-pull simulator on every banner, with the odds and guarantees of the game.',
+        ja: 'すべてのスカウトで、単発と10連を試せます。確率と天井はゲームのルールどおりです。',
         zh: '所有卡池均可模拟单抽和十连，概率与保底遵循游戏规则。'
       },
       {
         vi: 'Mục cốt truyện nhớ bạn đã đọc tới đâu.',
         en: 'The story section remembers how far you have read.',
+        ja: 'ストーリーのコーナーが、どこまで読んだかを記憶するようになりました。',
         zh: '剧情栏目会记住你的阅读进度。'
       },
       {
         vi: 'Trang chủ báo sinh nhật sắp tới của các nhân vật.',
         en: 'The home page shows whose birthday is next.',
+        ja: 'ホームに、もうすぐ誕生日を迎えるキャラクターが表示されます。',
         zh: '首页显示即将过生日的角色。'
       },
       {
         vi: 'Viết lại toàn bộ mô tả kỹ năng tiếng Anh của nhân vật.',
         en: 'All English skill descriptions of the characters are rewritten.',
+        ja: 'キャラクターの英語版スキル説明をすべて書き直しました。',
         zh: '重写了角色的全部英语技能描述。'
       }
     ],
-    link: { href: '/gacha', label: { vi: 'Thử mô phỏng', en: 'Try the simulator', zh: '试用模拟器' } }
+    link: { href: '/gacha', label: { vi: 'Thử mô phỏng', en: 'Try the simulator', ja: 'シミュレーターを試す', zh: '试用模拟器' } }
   },
   {
     id: 'story-reader',
@@ -767,26 +882,30 @@ export const devlog: Update[] = [
     title: {
       vi: 'Trình đọc cốt truyện',
       en: 'Story reader',
+      ja: 'ストーリーリーダー',
       zh: '剧情阅读器'
     },
     points: [
       {
         vi: 'Kịch bản có chân dung người nói, lựa chọn của bạn, cảnh nền và nhạc.',
         en: 'Scripts show who is speaking, your choices, the scenes and their music.',
+        ja: 'シナリオに、話し手のアイコン、あなたの選択肢、場面、音楽が表示されます。',
         zh: '剧本显示说话者头像、你的选项、场景与音乐。'
       },
       {
         vi: 'Tin nhắn hiện trọn cuộc trò chuyện thay vì mỗi câu một trang.',
         en: 'Text messages show the whole conversation instead of one page per line.',
+        ja: 'メッセージは1ページに1文ずつではなく、会話全体がまとめて表示されます。',
         zh: '消息以完整对话呈现，不再一句一页。'
       },
       {
         vi: 'Thêm 7 truyện của AXE, Mikololo và Oday, cùng một phiên bản khác của phần mở đầu.',
         en: 'Seven more stories of AXE, Mikololo and Oday, and another version of the opening.',
+        ja: 'AXE、ミコロロ、オデイのストーリー7話と、冒頭の別バージョンを追加しました。',
         zh: '新增 AXE、米可洛洛和咏昼的 7 篇故事，以及开篇的另一个版本。'
       }
     ],
-    link: { href: '/story', label: { vi: 'Đọc cốt truyện', en: 'Read the story', zh: '阅读剧情' } }
+    link: { href: '/story', label: { vi: 'Đọc cốt truyện', en: 'Read the story', ja: 'ストーリーを読む', zh: '阅读剧情' } }
   },
   {
     id: 'items-and-drops',
@@ -794,26 +913,30 @@ export const devlog: Update[] = [
     title: {
       vi: 'Vật phẩm lấy ở đâu, dùng làm gì',
       en: 'Where items come from and what they are for',
+      ja: 'アイテムの入手先と使い道',
       zh: '物品从哪里来、有什么用'
     },
     points: [
       {
         vi: 'Mỗi vật phẩm có một trang riêng ghi nguồn nhận và công dụng, kèm số lượng.',
         en: 'Every item has its own page with its sources and uses, with amounts.',
+        ja: 'アイテムごとに専用ページがあり、入手先、使い道、それぞれの数量を確認できます。',
         zh: '每件物品都有独立页面，列出来源、用途及数量。'
       },
       {
         vi: 'Phần thưởng ghi theo màn chơi, phó bản và kẻ địch, kèm tỷ lệ.',
         en: 'Rewards are listed by stage, dungeon and enemy, with their chances.',
+        ja: '報酬はステージ、ダンジョン、敵ごとに、確率付きで一覧になっています。',
         zh: '奖励按关卡、副本和敌人列出，并附概率。'
       },
       {
         vi: 'Kẻ địch có chỉ số thật theo từng cấp.',
         en: 'Enemies have their real stats for every level.',
+        ja: '敵の各レベルでの実際のステータスを確認できます。',
         zh: '敌人显示各等级的真实属性。'
       }
     ],
-    link: { href: '/items', label: { vi: 'Mở kho vật phẩm', en: 'Open the items', zh: '打开物品' } }
+    link: { href: '/items', label: { vi: 'Mở kho vật phẩm', en: 'Open the items', ja: 'アイテムを開く', zh: '打开物品' } }
   },
   {
     id: 'translations',
@@ -821,21 +944,24 @@ export const devlog: Update[] = [
     title: {
       vi: 'Dịch xong cốt truyện',
       en: 'The story is translated',
+      ja: 'ストーリーの翻訳が完了しました',
       zh: '剧情翻译完成'
     },
     points: [
       {
         vi: '83 kịch bản cốt truyện đọc được bằng tiếng Việt và tiếng Anh.',
         en: '83 story scripts can be read in Vietnamese and English.',
+        ja: 'ストーリーのシナリオ83本が、ベトナム語と英語で読めるようになりました。',
         zh: '83 篇剧情剧本已有越南语和英语译文。'
       },
       {
         vi: 'Thêm 40 chương tiểu sử còn thiếu của các nhân vật.',
         en: 'The 40 missing chapters of the character stories are in.',
+        ja: 'キャラクターストーリーで抜けていた40章を補いました。',
         zh: '补齐了角色故事中缺失的 40 个章节。'
       }
     ],
-    link: { href: '/characters', label: { vi: 'Xem nhân vật', en: 'See the characters', zh: '查看角色' } }
+    link: { href: '/characters', label: { vi: 'Xem nhân vật', en: 'See the characters', ja: 'キャラクターを見る', zh: '查看角色' } }
   }
 ];
 

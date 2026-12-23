@@ -230,7 +230,7 @@ try {
   checks.push('/resource-totals names its rows');
 
   // Suggestions of the search box: each language gets its own names, every one with a page.
-  for (const locale of ['vi', 'en', 'zh']) {
+  for (const locale of ['vi', 'en', 'zh', 'ja']) {
     const answer = await fetch(`${origin}/api/names/${locale}`);
     const rows = await answer.json();
     assert.equal(answer.status, 200, `/api/names/${locale}`);
@@ -263,6 +263,13 @@ try {
   });
   assert.equal(refused.status, 400, 'an empty profile is saved');
   checks.push('/profile keeps a name in a cookie, and the stories use it');
+
+  // Japanese: rare words carry their reading, the plain text stays the same without it.
+  const [japanese, chinese] = await Promise.all(['locale=ja', 'locale=zh'].map((cookie) => withCookie('/story/hobby-300101', cookie)));
+  assert.match(japanese, /<html lang="ja"/);
+  assert.match(spoken(japanese), /<ruby>[^<]*(?:<!--[^>]*-->)*[^<]*<rp>（<\/rp><rt>[\u3041-\u309fー]+<\/rt><rp>）<\/rp><\/ruby>/, 'a Japanese story shows no readings');
+  assert.doesNotMatch(chinese, /<ruby/, 'readings belong to the Japanese pages only');
+  checks.push('/story in Japanese has readings above rare kanji');
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');

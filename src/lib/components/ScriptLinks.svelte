@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import { reading } from '#lib/reading.svelte';
@@ -38,8 +39,8 @@
             {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null}{script.level}{:else}<Icon name="scroll" size={15} />{/if}
           </span>
           <span class="min-w-0 flex-1">
-            <span class="link-tile-title">{display(script.title, locale).text}</span>
-            <span class="block truncate text-2xs leading-4 text-foam-500">{detail(script)}</span>
+            <span class="link-tile-title"><RubyText text={display(script.title, locale).text} /></span>
+            <span class="block truncate text-2xs leading-4 text-foam-500"><RubyText text={detail(script)} /></span>
           </span>
           <span class="script-link-read">{#if reading.read.has(script.path)}<Icon name="check" size={14} /><span class="sr-only">{t(locale, 'story.read')}</span>{/if}</span>
         </a>

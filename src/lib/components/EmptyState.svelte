@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Snippet } from 'svelte';
   import ContourLines from './ContourLines.svelte';
   import Icon from './Icon.svelte';
@@ -28,8 +29,8 @@
     >
       <Icon name={icon} size={18} />
     </span>
-    {#if title}<p class="text-sm font-medium text-foam-200">{title}</p>{/if}
-    {#if message}<p class="max-w-lg text-xs leading-5 text-foam-500">{message}</p>{/if}
+    {#if title}<p class="text-sm font-medium text-foam-200"><RubyText text={title} /></p>{/if}
+    {#if message}<p class="max-w-lg text-xs leading-5 text-foam-500"><RubyText text={message} /></p>{/if}
     {#if action}<div class="mt-1">{@render action()}</div>{/if}
   </div>
 </div>

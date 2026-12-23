@@ -16,8 +16,6 @@
      diacritics, so it is used for digits and ASCII labels, never for localized text. */
   --font-num: 'Archivo Black', 'Noto Sans Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
-  --font-cjk-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', var(--font-sans);
-  --font-cjk-jp: 'Noto Sans JP', var(--font-sans);
 
   /* Hull — surfaces. 950 = official --zr-bg-dark, 850/800/700 = zr surface steps
      (800 = official --zr-bg-primary). 600/500 are derived hairlines. */
@@ -239,12 +237,18 @@
     color: var(--color-text);
   }
 
+  /* The Chinese and Japanese faces of the visitor's system: a font file with all their
+     characters would be megabytes. They come before the Latin face, whose … and — sit too
+     low between them, and the language decides the shape of the characters they share. */
   html:lang(zh) {
-    --font-sans: var(--font-cjk-zh);
+    --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans Variable', system-ui, sans-serif;
+    --font-display: 'Noto Sans Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
   }
 
   html:lang(ja) {
-    --font-sans: var(--font-cjk-jp);
+    --font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans Variable', system-ui, sans-serif;
+    --font-display: 'Noto Sans Variable', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', Meiryo, 'Noto Sans CJK JP', system-ui, sans-serif;
+    line-break: strict;
   }
 
   h1,
@@ -252,6 +256,24 @@
   h3,
   .font-display {
     text-wrap: balance;
+  }
+
+  /* Japanese headings break between phrases, where the browser can tell them apart. */
+  :lang(ja):is(h1, h2, h3, .font-display) {
+    word-break: auto-phrase;
+  }
+
+  /* Readings above rare Japanese words (RubyText). A selection leaves them out, so copied text
+     and the marks of the search stay the sentence itself. */
+  rt {
+    font-family: var(--font-sans);
+    font-size: 0.5em;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    user-select: none;
   }
 
   p,

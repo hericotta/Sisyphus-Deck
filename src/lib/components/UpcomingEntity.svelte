@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import EntityDetailLayout from './EntityDetailLayout.svelte';
@@ -43,7 +44,7 @@
     {#snippet heroBody()}
       <p class="flex items-start gap-1.5 rounded-lg border border-hull-600/50 bg-hull-900/60 px-3 py-2 text-xs leading-5 text-foam-300">
         <Icon name="info" size={14} className="mt-0.5 shrink-0 text-brass-400" />
-        {t(locale, isHero ? 'upcoming.noteHero' : 'upcoming.noteTidemark')}
+        <RubyText text={t(locale, isHero ? 'upcoming.noteHero' : 'upcoming.noteTidemark')} />
       </p>
     {/snippet}
 
@@ -57,8 +58,8 @@
         {/if}
         {#each blocks as block (block.label)}
           <section>
-            <h2 class="section-title mb-1.5">{block.label}</h2>
-            <p class="whitespace-pre-line text-sm leading-6 text-foam-200">{block.text}</p>
+            <h2 class="section-title mb-1.5"><RubyText text={block.label} /></h2>
+            <p class="whitespace-pre-line text-sm leading-6 text-foam-200"><RubyText text={block.text} /></p>
           </section>
         {/each}
       </div>

@@ -12,6 +12,7 @@
   import { matchesQuery } from '#lib/search-text';
   import { checklist } from '#lib/checklist.svelte';
   import ChecklistBar from '#lib/components/ChecklistBar.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -48,7 +49,7 @@
       <section id={`ach-${group.id}`} class="detail-section">
         <h2 class="section-title mb-2 flex items-center gap-2.5">
           {#if r2Src(group.iconSrc)}<span class="glyph-plate h-9 w-9"><img src={r2Src(group.iconSrc)} alt="" width="26" height="26" loading="lazy" decoding="async" /></span>{/if}
-          {display(group.name, locale).text ?? `#${group.id}`}
+          <RubyText text={display(group.name, locale).text ?? `#${group.id}`} />
           <span class="digits text-xs font-normal tabular-nums text-foam-400">{doneIn(group)}/{group.entries.length}</span>
         </h2>
         <ul class="grid gap-2 md:grid-cols-2">
@@ -59,8 +60,8 @@
             <li class="panel-flat ticket flex min-w-0 gap-3 p-3 pl-4">
               <label class="check-hit"><input type="checkbox" class="check-box check-done mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: title ?? '' })} onchange={(event) => checklist.mark(markOf(entry), event.currentTarget.checked)} /></label>
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}">{title}</p>
-                {#if desc}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}
+                <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}"><RubyText text={title} /></p>
+                {#if desc}<p class="mt-0.5 text-xs leading-5 text-foam-400"><RubyText text={desc} /></p>{/if}
                 {#if entry.rewards.length}<div class="mt-2"><RewardList rewards={entry.rewards} {locale} /></div>{/if}
               </div>
             </li>

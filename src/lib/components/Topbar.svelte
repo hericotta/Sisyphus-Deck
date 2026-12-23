@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
@@ -79,10 +80,10 @@
       <a
         href={domain.href}
         class="truncate text-crimson-300 transition-colors duration-[var(--duration-fast)] hover:text-foam-100"
-      >{domainLabel}</a>
+      ><RubyText text={domainLabel} /></a>
       {#if leafLabel}
         <span class="text-hull-500" aria-hidden="true">/</span>
-        <span class="truncate text-foam-200">{leafLabel}</span>
+        <span class="truncate text-foam-200"><RubyText text={leafLabel} /></span>
       {/if}
     </nav>
 
@@ -113,7 +114,7 @@
         title={player?.name || t(locale, player ? 'nav.profile' : 'profile.create')}
         aria-current={page.url.pathname === '/profile' ? 'page' : undefined}
       >
-        <span class="sr-only">{t(locale, player ? 'nav.profile' : 'profile.create')}{player?.name ? `: ${player.name}` : ''}</span>
+        <span class="sr-only"><RubyText text={t(locale, player ? 'nav.profile' : 'profile.create')} />{player?.name ? `: ${player.name}` : ''}</span>
         {#if player?.avatarSrc}<Portrait src={player.avatarSrc} size={34} round />{:else}<Icon name="user" size={17} />{/if}
       </a>
     </div>

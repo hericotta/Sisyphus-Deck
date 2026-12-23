@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { invalidateAll } from '$app/navigation';
@@ -163,7 +164,7 @@
               onclick={() => chooseTheme(option.id)}
             >
               <Icon name={option.icon} size={14} />
-              {t(locale, option.label)}
+              <RubyText text={t(locale, option.label)} />
             </button>
           {/each}
         </div>
@@ -180,7 +181,7 @@
             aria-labelledby="settings-music"
             onclick={() => (bgm.wanted ? bgm.turnOff() : (bgm.enabled = true))}
           >
-            <span class="settings-switch-text" aria-hidden="true">{t(locale, bgm.wanted ? 'settings.on' : 'settings.off')}</span>
+            <span class="settings-switch-text" aria-hidden="true"><RubyText text={t(locale, bgm.wanted ? 'settings.on' : 'settings.off')} /></span>
             <span class="settings-switch-track" aria-hidden="true"><span></span></span>
           </button>
         </div>

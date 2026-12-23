@@ -127,6 +127,43 @@ export const localeTests = [
     }
   },
   {
+    id: 'LOC-006',
+    name: 'Locale switch to Japanese exposes ja html lang and furigana',
+    suite: 'i18n',
+    tags: ['regression', 'i18n'],
+    severity: 'P2',
+    preconditions: 'The browser context is available.',
+    steps: [
+      'Navigate to /api/locale/ja?redirect=/characters/1001.',
+      'Assert html lang=ja and the Japanese language option is current.',
+      'Assert that rare words carry their reading in hiragana.',
+      'Open another page through the sidebar and assert it is Japanese with readings, too.',
+      'Restore English.'
+    ],
+    expected: 'Japanese pages use html lang=ja, the Japanese catalog, and hiragana above rare kanji, also after moving on inside the app.',
+    async run(ctx) {
+      const readings = () => ctx.page.locator('#main-content ruby rt').allInnerTexts();
+      try {
+        await ctx.page.goto(`${ctx.baseUrl}/api/locale/ja?redirect=/characters/1001`, { waitUntil: 'domcontentloaded' });
+        await ctx.page.waitForSelector('#main-content');
+        assertEqual(await ctx.page.getAttribute('html', 'lang'), 'ja', 'Japanese locale did not set html lang=ja');
+        const current = await selectedLanguage(ctx.page);
+        assertEqual(current.count, 1, 'Expected exactly one current language option');
+        assertIncludes(current.text, '日本語', 'Japanese language option is not marked current');
+        const first = await readings();
+        assert(first.length > 0 && first.every((text) => /^[\u3041-\u309fー]+$/.test(text.trim())), `Readings are missing or not in hiragana: ${first.slice(0, 5)}`);
+        await ctx.page.locator('#app-sidebar a[href="/tidemarks"]').first().click();
+        await ctx.page.waitForURL('**/tidemarks');
+        await ctx.page.locator('#main-content ruby rt').first().waitFor({ state: 'attached' });
+        assertIncludes(await mainHeading(ctx.page), '汐痕', 'The next page is not Japanese');
+        assertEqual(await localeCookie(ctx.context), 'ja', 'Locale cookie was not updated to ja');
+        ctx.setActual(`Japanese locale set html lang=ja with ${first.length} readings, kept on the next page.`);
+      } finally {
+        await setLocaleCookie(ctx.context, ctx.baseUrl, 'en');
+      }
+    }
+  },
+  {
     id: 'LOC-004',
     name: 'Invalid locale endpoint returns HTTP 400 without setting a locale',
     suite: 'i18n',

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /**
    * What this visitor has going, from the marks kept in this browser: story read, upgrade
    * plan, achievements and tasks. Same size for a new visitor, whose rows say where to start.
@@ -54,8 +55,8 @@
           <Icon name={row.icon} size={16} className="shrink-0 text-brass-400" />
           <span class="min-w-0 flex-1">
             <span class="flex flex-wrap items-baseline justify-between gap-x-2">
-              <span class="text-[0.8125rem] font-medium text-foam-100 transition-colors group-hover:text-crimson-300">{row.label}</span>
-              <span class="text-2xs tabular-nums text-foam-400">{row.text}</span>
+              <span class="text-[0.8125rem] font-medium text-foam-100 transition-colors group-hover:text-crimson-300"><RubyText text={row.label} /></span>
+              <span class="text-2xs tabular-nums text-foam-400"><RubyText text={row.text} /></span>
             </span>
             {#if row.total}<progress class="progress-bar mt-1.5" max={row.total} value={row.done} aria-label="{row.label}: {row.text}"></progress>{/if}
           </span>

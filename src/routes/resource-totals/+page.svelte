@@ -5,6 +5,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { checklist, totalsMark } from '#lib/checklist.svelte';
 
   let { data }: { data: any } = $props();
@@ -64,7 +65,7 @@
     {#each targets as target (target.id)}
       <div class="panel map-card p-4">
         <ContourLines />
-        <p class="tape-label">{text(target.name)}{#if received[target.id]} · {t(locale, 'rt.left')}{/if}</p>
+        <p class="tape-label"><RubyText text={text(target.name)} />{#if received[target.id]} · {t(locale, 'rt.left')}{/if}</p>
         <p class="font-display text-3xl tabular-nums text-foam-100">{fmt(grand[target.id] ?? 0)}</p>
         <p class="mt-1 text-xs text-foam-500">{t(locale, 'rt.total')}: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if received[target.id]} · {t(locale, 'rt.received')}: <span class="tabular-nums text-foam-300">{fmt(received[target.id])}</span>{/if}{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
         {#if !oneTime[target.id] && !recurringTotal[target.id] && !Object.values(excluded).some(Boolean)}<p class="mt-1 text-xs text-crimson-300">{t(locale, 'rt.noneFree')}</p>{/if}
@@ -106,12 +107,12 @@
                 <span class="ml-1 whitespace-nowrap text-2xs font-normal text-foam-500 tabular-nums">{doneIn[category.id] ? `${doneIn[category.id]}/` : ''}{category.items.length} {t(locale, 'rt.items')}</span>
               </span>
               <span class="ml-auto flex flex-wrap gap-1.5 text-xs">
-                {#each amountChips(categoryLeft[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>
+                {#each amountChips(categoryLeft[category.id]) as chip (chip.id)}<span class="chip tabular-nums"><RubyText text={shortName(chip.id)} /> {fmt(chip.value)}</span>
                 {:else}<span class="chip chip-jade"><Icon name="check" size={11} />{t(locale, 'rt.allReceived')}</span>{/each}
               </span>
             </summary>
             <div class="border-t border-hull-600/60 pl-1.5 pt-2">
-              <button type="button" class="link-muted text-xs" disabled={!checklist.ready} onclick={() => checklist.markAll(category.items.map((item: any) => totalsMark(item.id)), !all)}>{t(locale, all ? 'check.clear' : 'rt.markAll')}</button>
+              <button type="button" class="link-muted text-xs" disabled={!checklist.ready} onclick={() => checklist.markAll(category.items.map((item: any) => totalsMark(item.id)), !all)}><RubyText text={t(locale, all ? 'check.clear' : 'rt.markAll')} /></button>
             </div>
             <ul class="grid grid-cols-1 gap-x-4 pb-2 pl-1.5 pr-3 text-xs lg:grid-cols-2">
               {#each category.items as item (item.id)}
@@ -119,12 +120,12 @@
                 <li class="flex items-start gap-2 py-1 pointer-coarse:py-2.5">
                   <label class="check-hit"><input type="checkbox" class="check-box check-done" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'rt.mark', { name: [itemLabel(item), text(item.sub), item.level && `Lv ${item.level}`].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(totalsMark(item.id), event.currentTarget.checked)} /></label>
                   <span class="min-w-0 flex-1 break-words {done ? 'line-through' : ''}">
-                    {#if item.path}<a href={item.path} class="text-foam-200 hover:text-crimson-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
-                    {#if text(item.sub)}<span class="text-foam-500"> · {text(item.sub)}</span>{/if}
+                    {#if item.path}<a href={item.path} class="text-foam-200 hover:text-crimson-300"><RubyText text={itemLabel(item)} /></a>{:else}<span class="text-foam-200"><RubyText text={itemLabel(item)} /></span>{/if}
+                    {#if text(item.sub)}<span class="text-foam-500"> · <RubyText text={text(item.sub)} /></span>{/if}
                     {#if item.level}<span class="text-foam-500" title={t(locale, 'stage.level')}> · Lv {item.level}</span>{/if}
                     {#if item.levels}<span class="text-foam-500"> · {tf(locale, 'rt.levels', { 0: item.levels })}</span>{/if}
                   </span>
-                  <span class="max-w-[45%] text-right tabular-nums text-foam-400 sm:max-w-[60%]">{amountChips(item.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')}</span>
+                  <span class="max-w-[45%] text-right tabular-nums text-foam-400 sm:max-w-[60%]"><RubyText text={amountChips(item.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} /></span>
                 </li>
               {/each}
             </ul>
@@ -146,7 +147,7 @@
         <li class="flex flex-wrap items-center gap-2 pointer-coarse:py-2">
           <label class="check-hit"><input type="checkbox" class="check-box" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} /></label>
           <span class="text-foam-200">{t(locale, `rt.rec.${entry.id}` as TranslationKey)}</span>
-          <span class="ml-auto tabular-nums text-foam-400">{amountChips(entry.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} {t(locale, periodKey(entry.period))}</span>
+          <span class="ml-auto tabular-nums text-foam-400"><RubyText text={amountChips(entry.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} /> <RubyText text={t(locale, periodKey(entry.period))} /></span>
         </li>
       {/each}
     </ul>

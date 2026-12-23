@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
   import { t, type Locale } from '#lib/i18n';
   import { navDomains } from '#lib/domain';
@@ -110,7 +111,7 @@
             <li>
               <a href={domain.href} class="rail-link py-1.5 text-xs" onclick={close}>
                 <Icon name={domain.icon} size={14} />
-                <span class="min-w-0 leading-4">{t(locale, domain.labelKey)}</span>
+                <span class="min-w-0 leading-4"><RubyText text={t(locale, domain.labelKey)} /></span>
               </a>
             </li>
           {/each}

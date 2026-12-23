@@ -6,6 +6,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -44,11 +45,11 @@
         <Portrait src={avatar.iconSrc} size={56} round />
         <div class="min-w-0">
           {#if avatar.hero}
-            <a href={avatar.hero.path} class="block break-words text-xs font-semibold leading-4 text-foam-100 hover:text-crimson-300 sm:text-sm sm:leading-5">{avatarName(avatar, locale)}</a>
+            <a href={avatar.hero.path} class="block break-words text-xs font-semibold leading-4 text-foam-100 hover:text-crimson-300 sm:text-sm sm:leading-5"><RubyText text={avatarName(avatar, locale)} /></a>
           {:else}
-            <p class="break-words text-xs font-semibold leading-4 text-foam-100 sm:text-sm sm:leading-5">{avatarName(avatar, locale)}</p>
+            <p class="break-words text-xs font-semibold leading-4 text-foam-100 sm:text-sm sm:leading-5"><RubyText text={avatarName(avatar, locale)} /></p>
           {/if}
-          <p class="mt-0.5 text-2xs leading-4 text-foam-400 sm:text-xs sm:leading-5">{unlockText(avatar)}</p>
+          <p class="mt-0.5 text-2xs leading-4 text-foam-400 sm:text-xs sm:leading-5"><RubyText text={unlockText(avatar)} /></p>
         </div>
       </li>
     {/each}
@@ -63,7 +64,7 @@
     </div>
     {#each groups as group (group.id)}
       <div>
-        <h3 class="sub-head mb-2">{group.label} <span class="count">{group.avatars.length}</span></h3>
+        <h3 class="sub-head mb-2"><RubyText text={group.label} /> <span class="count">{group.avatars.length}</span></h3>
         {@render avatarGrid(group.avatars)}
         {#if group.id === 'affinity'}<p class="mt-2 text-xs text-foam-500">{t(locale, 'cust.affinityNote')}</p>{/if}
       </div>
@@ -79,12 +80,12 @@
         <article class="panel map-card p-4">
           <ContourLines />
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 class="font-display text-base text-foam-100">{text(bg.name)}</h3>
+            <h3 class="font-display text-base text-foam-100"><RubyText text={text(bg.name)} /></h3>
             <span class="chip chip-jade">{bg.unlock ? t(locale, 'cust.bg.locked') : t(locale, 'cust.unlock.default')}</span>
           </div>
-          {#if bg.description}<p class="mt-2 text-sm leading-6 text-foam-200">{text(bg.description)}</p>{/if}
+          {#if bg.description}<p class="mt-2 text-sm leading-6 text-foam-200"><RubyText text={text(bg.description)} /></p>{/if}
           <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-            {#if bg.music}<dt class="text-foam-500">{t(locale, 'cust.bg.music')}</dt><dd class="text-foam-200">{text(bg.music)}</dd>{/if}
+            {#if bg.music}<dt class="text-foam-500">{t(locale, 'cust.bg.music')}</dt><dd class="text-foam-200"><RubyText text={text(bg.music)} /></dd>{/if}
             <dt class="text-foam-500">{t(locale, 'cust.bg.type')}</dt><dd class="text-foam-200">{bg.animated ? t(locale, 'cust.bg.animated') : t(locale, 'cust.bg.static')}</dd>
           </dl>
         </article>

@@ -2,9 +2,9 @@
  * Runtime placeholders of the game's text, filled with the word a reader outside
  * the game would see. Every function takes a localized value ({ zh, vi, en, … }).
  */
-const LANGUAGES = ['zh', 'vi', 'en'];
-const NAVIGATOR = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator' };
-const CHARACTER = { zh: '角色', vi: 'nhân vật', en: 'the character' };
+const LANGUAGES = ['zh', 'vi', 'en', 'ja'];
+const NAVIGATOR = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator', ja: 'ナビゲーター' };
+const CHARACTER = { zh: '角色', vi: 'nhân vật', en: 'the character', ja: 'キャラクター' };
 
 function fill(value, pattern, words) {
   if (!value || typeof value !== 'object') return value;

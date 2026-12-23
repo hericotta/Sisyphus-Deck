@@ -9,6 +9,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -34,7 +35,7 @@
           <Portrait src={set.suit?.iconSrc} icon="shield" size={48} />
           <div class="min-w-0 flex-1 basis-24">
             <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[0.9375rem] font-semibold text-foam-100">
-              <a href={set.path} class="min-w-0 break-words hover:text-crimson-300">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</a>
+              <a href={set.path} class="min-w-0 break-words hover:text-crimson-300"><RubyText text={display(set.name, locale).text ?? t(locale, 'equipment.suit')} /></a>
             </h2>
             <p class="mt-0.5 text-[0.6875rem] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
@@ -45,11 +46,11 @@
           <div class="mt-3 grid gap-2 sm:grid-cols-2">
             {#each effects as effect}
               <div class="tile flex items-start gap-2.5">
-                <p class="tag-lead">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
+                <p class="tag-lead"><RubyText text={t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')} /></p>
                 <span class="chevrons leading-5" aria-hidden="true"></span>
                 <div class="min-w-0">
                   {#each effect.items as item}
-                    <p class="text-xs leading-5 text-foam-400">{item.label}: <span class="font-semibold text-foam-100">{item.value}</span></p>
+                    <p class="text-xs leading-5 text-foam-400"><RubyText text={item.label} />: <span class="font-semibold text-foam-100">{item.value}</span></p>
                   {/each}
                 </div>
               </div>

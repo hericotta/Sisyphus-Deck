@@ -7,6 +7,7 @@
   import ItemTiles from '#lib/components/ItemTiles.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -60,7 +61,7 @@
 >
   {#snippet chips()}
     {#if stage.stageIndex}<span class="chip stage-stub">{stage.stageIndex}</span>{/if}
-    {#if chapterLabel}<a href={data.parentPath} class="chip hover:border-crimson-500/60">{chapterLabel}</a>{/if}
+    {#if chapterLabel}<a href={data.parentPath} class="chip hover:border-crimson-500/60"><RubyText text={chapterLabel} /></a>{/if}
     <label class="-my-2 flex cursor-pointer items-center gap-2 p-2 text-sm text-foam-200" title={t(locale, 'check.storage')}>
       <input type="checkbox" class="check-box check-done" checked={checklist.done.has(mark)} disabled={!checklist.ready} onchange={(event) => checklist.mark(mark, event.currentTarget.checked)} />{t(locale, 'stage.cleared')}
     </label>
@@ -68,10 +69,10 @@
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">
     <h2 class="section-title mb-2">{t(locale, 'detail.tab.overview')}</h2>
-    {#if text(stage.description)}<p class="mb-4 max-w-3xl text-sm leading-5 text-foam-300">{text(stage.description)}</p>{/if}
+    {#if text(stage.description)}<p class="mb-4 max-w-3xl text-sm leading-5 text-foam-300"><RubyText text={text(stage.description)} /></p>{/if}
     <dl class="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {#each facts as fact (fact.label)}
-        <div class="readout"><dt class="readout-label">{fact.label}</dt><dd class="readout-value text-base">{fact.value}</dd></div>
+        <div class="readout"><dt class="readout-label"><RubyText text={fact.label} /></dt><dd class="readout-value text-base"><RubyText text={fact.value} /></dd></div>
       {/each}
     </dl>
   </section>
@@ -88,7 +89,7 @@
     <h2 class="section-title mb-2">{t(locale, 'drops.rewards')}</h2>
     {#each rewards as group (group.label)}
       <div>
-        <h3 class="mb-1.5 text-sm font-medium text-foam-200">{group.label}</h3>
+        <h3 class="mb-1.5 text-sm font-medium text-foam-200"><RubyText text={group.label} /></h3>
         <ItemTiles items={group.items} {locale} />
       </div>
     {/each}

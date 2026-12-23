@@ -37,7 +37,7 @@
     if (!('mediaSession' in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: trackTitle(bgm.track, locale).text,
-      artist: locale === 'zh' ? '赤潮：零纪元' : 'Scarlet Tide: ZeroERA',
+      artist: locale === 'zh' ? '赤潮：零纪元' : locale === 'ja' ? '赤潮ZeroERA' : 'Scarlet Tide: ZeroERA',
       album: 'OST'
     });
     navigator.mediaSession.setActionHandler('play', () => {

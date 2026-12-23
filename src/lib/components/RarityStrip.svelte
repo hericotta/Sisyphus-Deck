@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { rarityLevelsLabel } from '#lib/format';
 
   /**
@@ -34,5 +35,5 @@
     style:--rarity={`var(--color-rarity-${unique[unique.length - 1]})`}
     style:background
     data-rarity={unique.join(',')}
-  ><span class="sr-only">{rarityLevelsLabel(unique)}</span></span>
+  ><span class="sr-only">{rarityLevelsLabel(unique, page.data.locale)}</span></span>
 {/if}

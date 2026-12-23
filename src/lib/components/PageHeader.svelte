@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Snippet } from 'svelte';
   import { page } from '$app/state';
   import type { DomainId } from '#lib/domain';
@@ -47,14 +48,14 @@
         {#if domain || micro}
           <p class="tape-label mb-2 max-w-full">
             {#if domain}<Icon name={domainById(domain).icon} size={12} strokeWidth={2.4} />{/if}
-            <span class="truncate">{micro}</span>
+            <span class="truncate"><RubyText text={micro} /></span>
           </p>
         {/if}
         <h1 class="break-words font-display text-[clamp(1.5rem,2.8vw,2.125rem)] leading-[1.1] tracking-tight text-balance text-foam-100">
-          {title}
+          <RubyText text={title} />
         </h1>
       </div>
-      {#if description}<p class="mt-1.5 text-sm leading-5 text-foam-300">{description}</p>{/if}
+      {#if description}<p class="mt-1.5 text-sm leading-5 text-foam-300"><RubyText text={description} /></p>{/if}
     </div>
     {#if children || actions}
       <div class="flex shrink-0 flex-wrap items-center gap-2">

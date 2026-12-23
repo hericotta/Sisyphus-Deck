@@ -4,6 +4,7 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import { r2Src } from '#lib/assets';
   import ItemTiles from '#lib/components/ItemTiles.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import { unlockText } from '#lib/recipe-text';
 
   let { data }: { data: any } = $props();
@@ -27,15 +28,15 @@
   {locale}
 >
   {#snippet chips()}
-    <span class="chip chip-gold">{display(recipe.group.name, locale).text}</span>
-    {#if recipe.rareLevel !== null}<span class="chip chip-rarity" style={rarityStyle(recipe.rareLevel)}>{rarityLabel(recipe.rareLevel)}</span>{/if}
+    <span class="chip chip-gold"><RubyText text={display(recipe.group.name, locale).text} /></span>
+    {#if recipe.rareLevel !== null}<span class="chip chip-rarity" style={rarityStyle(recipe.rareLevel)}>{rarityLabel(recipe.rareLevel, locale)}</span>{/if}
   {/snippet}
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">
     <h2 class="section-title mb-2">{t(locale, 'detail.tab.overview')}</h2>
     <p class="max-w-3xl text-sm leading-5 text-foam-300">
       {#if description.text}
-        {description.text}
+        <RubyText text={description.text} />
       {:else}
         <span class="text-foam-500">{t(locale, 'common.noData')}</span>
       {/if}
@@ -44,12 +45,12 @@
     {#if recipe.building}
       <p class="mt-3 flex items-center gap-2.5 text-sm text-foam-200">
         {#if r2Src(recipe.building.iconSrc)}<span class="glyph-plate h-10 w-10"><img src={r2Src(recipe.building.iconSrc)} alt="" width="32" height="32" loading="lazy" decoding="async" /></span>{/if}
-        <span><span class="text-foam-500">{t(locale, 'recipes.madeAt')}:</span> {display(recipe.building.name, locale).text}</span>
+        <span><span class="text-foam-500">{t(locale, 'recipes.madeAt')}:</span> <RubyText text={display(recipe.building.name, locale).text} /></span>
       </p>
     {/if}
 
     {#if recipe.unlock.length}
-      <p class="mt-3 text-sm text-foam-200"><span class="text-foam-500">{t(locale, 'recipes.unlock')}:</span> {unlockText(recipe.unlock, locale)}</p>
+      <p class="mt-3 text-sm text-foam-200"><span class="text-foam-500">{t(locale, 'recipes.unlock')}:</span> <RubyText text={unlockText(recipe.unlock, locale)} /></p>
     {/if}
 
     {#if recipe.kind === 'recipe'}

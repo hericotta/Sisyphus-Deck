@@ -19,6 +19,7 @@
   import ReadingBar from '#lib/components/ReadingBar.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -63,7 +64,7 @@
   <a href="/story" class="tab-link" aria-current={contents ? 'page' : undefined}>{t(locale, 'story.title')}</a>
   {#each groups as kind (kind.value)}
     <a href={tabHref(kind.value)} class="tab-link" aria-current={data.filters.kind === kind.value ? 'page' : undefined}>
-      {storyKindLabel(locale, kind.value)}
+      <RubyText text={storyKindLabel(locale, kind.value)} />
     </a>
   {/each}
 {/snippet}
@@ -93,7 +94,7 @@
       <div class="chip-row">
         <label class="chip-option"><input type="radio" name="kind" value="" checked={!data.filters.kind} /><span>{t(locale, 'common.all')}</span></label>
         {#each data.kinds as kind (kind.value)}
-          <label class="chip-option"><input type="radio" name="kind" value={kind.value} checked={kind.value === data.filters.kind} /><span>{storyKindLabel(locale, kind.value)} ({kind.count})</span></label>
+          <label class="chip-option"><input type="radio" name="kind" value={kind.value} checked={kind.value === data.filters.kind} /><span><RubyText text={storyKindLabel(locale, kind.value)} /> ({kind.count})</span></label>
         {/each}
       </div>
     </fieldset>
@@ -121,8 +122,8 @@
           {#if r2Src(chapter.artSrc)}<img class="page-head-art" src={r2Src(chapter.artSrc)} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
           <ContourLines className="page-head-contour" />
           <div class="page-head-copy">
-            <p class="tape-label mb-2">{display(chapter.number, locale).text}</p>
-            <h3 class="font-display text-lg leading-tight text-foam-100 sm:text-xl"><a href={chapter.path} class="link-muted">{display(chapter.title, locale).text}</a></h3>
+            <p class="tape-label mb-2"><RubyText text={display(chapter.number, locale).text} /></p>
+            <h3 class="font-display text-lg leading-tight text-foam-100 sm:text-xl"><a href={chapter.path} class="link-muted"><RubyText text={display(chapter.title, locale).text} /></a></h3>
             <p class="mt-1 flex items-center gap-1.5 text-2xs tabular-nums text-foam-400">
               {tf(locale, 'story.readCount', { n: readIn(chapter.scripts), total: chapter.scripts.length })}
               <!-- the ring of "done": a picture of what the count says -->
@@ -143,11 +144,11 @@
         <article class="panel-flat flex min-w-0 items-center gap-3 p-2.5">
           <Portrait src={group.hero.iconSrc} rarity={group.hero.rareLevel} size={56} />
           <div class="min-w-0 flex-1">
-            <h3 class="truncate text-sm font-medium text-foam-100"><a href={group.hero.path} class="link-muted">{display(group.hero.name, locale).text}</a></h3>
+            <h3 class="truncate text-sm font-medium text-foam-100"><a href={group.hero.path} class="link-muted"><RubyText text={display(group.hero.name, locale).text} /></a></h3>
             <div class="mt-1.5 flex flex-wrap gap-1.5">
               {#each group.scripts as script (script.path)}
                 <a href={script.path} class="chip relative min-h-8 px-3 transition-colors hover:border-crimson-500 hover:text-crimson-300">
-                  {tf(locale, 'story.level', { level: script.level })}<span class="sr-only"> · {display(script.title, locale).text}</span>
+                  {tf(locale, 'story.level', { level: script.level })}<span class="sr-only"> · <RubyText text={display(script.title, locale).text} /></span>
                   {#if reading.read.has(script.path)}<span class="absolute -right-1 -top-1 rounded-full bg-hull-900 p-px text-jade-400"><Icon name="check" size={11} /><span class="sr-only">{t(locale, 'story.read')}</span></span>{/if}
                 </a>
               {/each}
@@ -187,14 +188,14 @@
       {#if entry.post}<PostCard post={entry.post} {locale} link />{:else}
       <a href={entry.path} class="transmission group block">
         <div class="flex min-h-7 items-center gap-2">
-          <span class="chip chip-ember shrink-0">{storyKindLabel(locale, entry.kind)}</span>
+          <span class="chip chip-ember shrink-0"><RubyText text={storyKindLabel(locale, entry.kind)} /></span>
           {#each entry.heroes as hero (hero.id)}<Portrait src={hero.iconSrc} size={28} round />{/each}
-          <span class="truncate text-2xs text-foam-500">{entry.heroes.map((hero: any) => display(hero.name, locale).text).filter(Boolean).join(', ')}</span>
+          <span class="truncate text-2xs text-foam-500"><RubyText text={entry.heroes.map((hero: any) => display(hero.name, locale).text).filter(Boolean).join(', ')} /></span>
         </div>
         <p class="mt-1.5 line-clamp-2 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300">
-          {display(entry.title, locale).text || storyKindLabel(locale, entry.kind)}
+          <RubyText text={display(entry.title, locale).text || storyKindLabel(locale, entry.kind)} />
         </p>
-        {#if entry.preview}<p class="mt-1 line-clamp-4 text-xs leading-5 text-foam-400 sm:line-clamp-2">{entry.preview}</p>{/if}
+        {#if entry.preview}<p class="mt-1 line-clamp-4 text-xs leading-5 text-foam-400 sm:line-clamp-2"><RubyText text={entry.preview} /></p>{/if}
       </a>
       {/if}
     {/each}

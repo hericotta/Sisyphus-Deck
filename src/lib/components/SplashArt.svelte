@@ -1,6 +1,8 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
   import { t, type Locale } from '#lib/i18n';
+  import { rarityLabel } from '#lib/format';
   import { r2Src } from '#lib/assets';
   import Icon from './Icon.svelte';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
@@ -136,7 +138,7 @@
         : 'border-dashed border-hull-500 bg-hull-950/80 text-foam-400'}"
     >
       <Icon name={liveSrc ? (isAnimated ? 'sparkles' : 'image') : 'image'} size={10} />
-      {modeLabel}
+      <RubyText text={modeLabel} />
     </span>
   {/if}
   {#if rarity !== null && rarity !== undefined}
@@ -144,6 +146,6 @@
     <span
       class="absolute bottom-1.5 right-1.5 rounded-sm border bg-hull-950/85 px-1.5 py-0.5 tabular-nums text-2xs leading-3"
       style={`border-color: color-mix(in oklab, var(--color-rarity-${level}) 55%, transparent); color: var(--color-rarity-${level})`}
-    >{level}★</span>
+    >{rarityLabel(level, locale)}</span>
   {/if}
 </figure>

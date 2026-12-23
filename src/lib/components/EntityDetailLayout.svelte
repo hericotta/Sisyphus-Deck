@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import type { Snippet } from 'svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
@@ -87,10 +88,10 @@
 <div class="mb-3 flex items-center justify-between gap-4 text-2xs">
   <nav class="flex min-w-0 items-center gap-1.5 text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
     {#if parentHref}
-      <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
+      <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200"><RubyText text={parentLabel} /></a>
       <Icon name="chevron-right" size={11} />
     {/if}
-    <span class="truncate text-foam-300" aria-current="page">{title}</span>
+    <span class="truncate text-foam-300" aria-current="page"><RubyText text={title} /></span>
   </nav>
   {#if near}
     <nav class="-my-2 flex shrink-0 gap-1" aria-label={t(locale, 'detail.near')}>
@@ -104,7 +105,7 @@
             aria-label={tf(locale, step.key, { name })}
           >
             <Icon name={step.icon} size={14} />
-            <span class="max-w-40 truncate max-sm:hidden">{name}</span>
+            <span class="max-w-40 truncate max-sm:hidden"><RubyText text={name} /></span>
           </a>
         {/if}
       {/each}
@@ -118,7 +119,7 @@
       <span class="ticket info-ticket">
         <span class="info-ticket-place">
           <b>{String(place.at).padStart(2, '0')}<span>/{String(place.of).padStart(2, '0')}</span></b>
-          <small>{label}</small>
+          <small><RubyText text={label} /></small>
         </span>
         <span class="info-ticket-word" data-word="INFO"></span>
       </span>
@@ -130,15 +131,15 @@
   {#if eyebrow}
     <p class="tape-label max-w-full {large ? 'mb-2.5' : 'mb-1'}">
       {#if entry}<Icon name={entry.icon} size={12} strokeWidth={2.4} />{/if}
-      <span class="line-clamp-2">{eyebrow}</span>
+      <span class="line-clamp-2"><RubyText text={eyebrow} /></span>
     </p>
   {/if}
   <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
     <h1
       class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : 'lg:text-3xl'} {!large && !subtitle && !actions ? 'crosshair page-head-name' : large && archetype === 'dossier' ? 'crosshair' : ''}"
       translate="no"
-    >{#if large && archetype === 'dossier'}<span class="title-crimson">{title}</span>{:else}{title}{/if}</h1>
-    {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
+    >{#if large && archetype === 'dossier'}<span class="title-crimson"><RubyText text={title} /></span>{:else}<RubyText text={title} />{/if}</h1>
+    {#if subtitle}<span class="text-xs font-medium text-foam-500"><RubyText text={subtitle} /></span>{/if}
     {#if actions}<span class="ml-auto shrink-0">{@render actions()}</span>{/if}
   </div>
   {#if chips}

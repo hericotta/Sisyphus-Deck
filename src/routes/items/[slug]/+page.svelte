@@ -5,6 +5,7 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import ItemLinks from '#lib/components/ItemLinks.svelte';
   import ItemTiles from '#lib/components/ItemTiles.svelte';
+  import RubyText from '#lib/components/RubyText.svelte';
   import OwnStock from './OwnStock.svelte';
 
   let { data }: { data: any } = $props();
@@ -39,14 +40,14 @@
   tabs={tabs.length > 1 ? tabs : []}
 >
   {#snippet chips()}
-    <a class="chip chip-gold" href={`/items?${item.inGame ? '' : 'tab=names&'}category=${item.category}`}>{itemCategoryLabel(locale, item.category)}</a>
-    {#if item.rareLevel}<span class="chip chip-rarity" style={rarityStyle(item.rareLevel)}>{rarityLabel(item.rareLevel)}</span>{/if}
-    {#if worth}<span class="chip chip-jade">{worth}</span>{/if}
+    <a class="chip chip-gold" href={`/items?${item.inGame ? '' : 'tab=names&'}category=${item.category}`}><RubyText text={itemCategoryLabel(locale, item.category)} /></a>
+    {#if item.rareLevel}<span class="chip chip-rarity" style={rarityStyle(item.rareLevel)}>{rarityLabel(item.rareLevel, locale)}</span>{/if}
+    {#if worth}<span class="chip chip-jade"><RubyText text={worth} /></span>{/if}
   {/snippet}
 
   {#if description || !item.inGame || !item.sources.length}
     <section class="panel space-y-2 p-4 text-sm leading-6 sm:p-5">
-      {#if description}<p class="max-w-3xl whitespace-pre-wrap text-foam-300">{description.trim()}</p>{/if}
+      {#if description}<p class="max-w-3xl whitespace-pre-wrap text-foam-300"><RubyText text={description.trim()} /></p>{/if}
       {#if !item.inGame}<p class="text-foam-500">{t(locale, 'items.unused')}</p>
       {:else if !item.sources.length}<p class="text-foam-500">{t(locale, 'items.noSource')}</p>{/if}
     </section>
@@ -65,7 +66,7 @@
 
   {#each sides as side (side)}
     <section id={side} class="detail-section">
-      <h2 class="section-title mb-2">{t(locale, side === 'sources' ? 'items.sources' : 'items.uses')}</h2>
+      <h2 class="section-title mb-2"><RubyText text={t(locale, side === 'sources' ? 'items.sources' : 'items.uses')} /></h2>
       <div class="space-y-4">
         {#each item[side] as group (group.kind)}
           <ItemLinks {side} {group} {locale} />

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   /** One Abyss tower (a permanent route or one Rift season): stages, supports and star rewards as tabs. */
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
@@ -21,13 +22,13 @@
 {#snippet stageName(stage: any)}
   {@const label = display(stage.name, locale).text ?? `#${stage.index}`}
   {@const parts = splitNumber(label)}
-  {#if parts}{parts[1]}{' '}<span class="goal-stub ticket-red">{parts[2]}</span>{:else}{label}{/if}
+  {#if parts}<RubyText text={parts[1]} />{' '}<span class="goal-stub ticket-red"><RubyText text={parts[2]} /></span>{:else}<RubyText text={label} />{/if}
 {/snippet}
 
 <div class="flex flex-wrap gap-1.5" role="tablist" aria-label={display(tower.name, locale).text}>
   {#each tabs as item (item.id)}
     <button type="button" role="tab" aria-selected={tab === item.id} class="chip {tab === item.id ? 'chip-ember' : ''}" onclick={() => (tab = item.id)}>
-      {item.label}<span class="ml-1 font-normal tabular-nums">{item.count}</span>
+      <RubyText text={item.label} /><span class="ml-1 font-normal tabular-nums">{item.count}</span>
     </button>
   {/each}
 </div>
@@ -49,14 +50,14 @@
       <p class="mt-2 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'abyss.goals')}</p>
       <ul class="mt-1 space-y-0.5 text-xs text-foam-300">
         {#each stage.goals as goal, index (index)}
-          <li class="flex items-start gap-1.5"><Icon name="star" size={12} className="mt-0.5 shrink-0 text-brass-300" />{display(goal.text, locale).text}</li>
+          <li class="flex items-start gap-1.5"><Icon name="star" size={12} className="mt-0.5 shrink-0 text-brass-300" /><RubyText text={display(goal.text, locale).text} /></li>
         {/each}
       </ul>
       {#if stage.enemies.length}
         <p class="mt-2 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'abyss.enemies')}</p>
         <ul class="mt-1 flex flex-wrap gap-1.5">
           {#each stage.enemies as enemy (enemy.id)}
-            <li><a href={enemy.path} class="portrait-chip"><Portrait src={enemy.iconSrc} size={28} icon="skull" />{display(enemy.name, locale).text ?? `#${enemy.id}`}</a></li>
+            <li><a href={enemy.path} class="portrait-chip"><Portrait src={enemy.iconSrc} size={28} icon="skull" /><RubyText text={display(enemy.name, locale).text ?? `#${enemy.id}`} /></a></li>
           {/each}
         </ul>
       {/if}
@@ -69,11 +70,11 @@
     {#each tower.buffs as buff (buff.id)}
       <li class="tile">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="font-medium text-foam-100">{display(buff.name, locale).text}</span>
-          {#if buff.effect}<span class={`chip text-2xs ${EFFECT_TONE[buff.effectKey] ?? ''}`}>{display(buff.effect, locale).text}</span>{/if}
-          {#if buff.condition}<span class="chip text-2xs">{display(buff.condition, locale).text}</span>{/if}
+          <span class="font-medium text-foam-100"><RubyText text={display(buff.name, locale).text} /></span>
+          {#if buff.effect}<span class={`chip text-2xs ${EFFECT_TONE[buff.effectKey] ?? ''}`}><RubyText text={display(buff.effect, locale).text} /></span>{/if}
+          {#if buff.condition}<span class="chip text-2xs"><RubyText text={display(buff.condition, locale).text} /></span>{/if}
         </div>
-        <p class="mt-1 text-xs leading-5 text-foam-300">{display(buff.description, locale).text}</p>
+        <p class="mt-1 text-xs leading-5 text-foam-300"><RubyText text={display(buff.description, locale).text} /></p>
       </li>
     {/each}
   </ul>
@@ -92,7 +93,7 @@
               {#each step.rewards as reward, index (index)}
                 {@const label = display(reward.name, locale).text ?? `#${reward.id ?? '?'}`}
                 <li>
-                  {#if reward.path}<a href={reward.path}>{label}</a>{:else}{label}{/if}
+                  {#if reward.path}<a href={reward.path}><RubyText text={label} /></a>{:else}<RubyText text={label} />{/if}
                   {#if reward.num}<span class="tabular-nums"> ×{formatNumber(reward.num, locale)}</span>{/if}
                 </li>
               {/each}
@@ -100,7 +101,7 @@
           </article>
         </div>
         <span class="ticket-node-row" aria-hidden="true"><span class="ticket-node"></span></span>
-        <span class="ticket-stop-label" aria-hidden="true">{starsLabel}</span>
+        <span class="ticket-stop-label" aria-hidden="true"><RubyText text={starsLabel} /></span>
       </li>
     {/each}
   </ol>

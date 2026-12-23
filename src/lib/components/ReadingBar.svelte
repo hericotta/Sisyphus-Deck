@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display } from '#lib/format';
@@ -24,9 +25,9 @@
         <button type="button" class="link-muted text-2xs {done || reading.last ? '' : 'invisible max-sm:hidden'}" onclick={() => reading.clear()}>{t(locale, 'story.readClear')}</button>
         <label class="-my-1.5 ml-auto flex cursor-pointer items-center gap-2 py-1.5"><input type="checkbox" class="check-box" bind:checked={reading.hideRead} />{t(locale, 'story.hideRead')}</label>
       </p>
-      <p class="mt-0.5 truncate text-sm font-medium text-foam-100">{next.stageIndex ? `${next.stageIndex} · ` : ''}{display(next.title, locale).text}</p>
+      <p class="mt-0.5 truncate text-sm font-medium text-foam-100">{next.stageIndex ? `${next.stageIndex} · ` : ''}<RubyText text={display(next.title, locale).text} /></p>
       <progress class="progress-bar mt-2" max={scripts.length} value={done} aria-label={tf(locale, 'story.readCount', { n: done, total: scripts.length })}></progress>
     </div>
-    <a href={next.path} class="btn btn-primary shrink-0">{t(locale, action)}</a>
+    <a href={next.path} class="btn btn-primary shrink-0"><RubyText text={t(locale, action)} /></a>
   </div>
 {/if}

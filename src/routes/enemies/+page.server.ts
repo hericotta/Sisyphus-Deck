@@ -1,11 +1,11 @@
 import type { PageServerLoad } from './$types';
 import { getEnemies } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
-import { matchesQuery, searchText } from '#lib/search-text';
+import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 function haystack(item: any): string {
-  return searchText([item.id, item.name?.zh, item.name?.vi, item.name?.en, item.description?.zh, item.description?.vi, item.description?.en]);
+  return searchText([item.id, ...everyLanguage(item.name), ...everyLanguage(item.description)]);
 }
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
