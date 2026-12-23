@@ -3,7 +3,7 @@
  *
  * The texts are plain; what is read how stands in data/localization/ja/readings.json, one entry a
  * word: "躊躇《ちゅうちょ》", "微睡《まどろ》む", "汐痕《せきこん》". A reading belongs to the Chinese
- * characters right before it. Words are looked up longest first, so a longer entry decides a word
+ * characters right before it, or to those after a "｜": "敵｜襲来《しゅうらい》". Words are looked up longest first, so a longer entry decides a word
  * that is read differently there ("赤潮《あかしお》" and "赤《あか》い"), and an entry without a
  * reading keeps one away. Only the first of the same words in a line gets its reading, as in print.
  *
@@ -14,7 +14,7 @@ export type RubyPart = { text: string; reading: string | null };
 
 type Word = { word: string; parts: RubyPart[] };
 
-const ENTRY = /([\p{Script=Han}々〆ヶ]+)《([^》]+)》/gu;
+const ENTRY = /｜?([\p{Script=Han}々〆ヶ]+)《([^》]+)》/gu;
 
 /** The entry's text without its readings, and its pieces with them. */
 export function parseReading(entry: string): Word {

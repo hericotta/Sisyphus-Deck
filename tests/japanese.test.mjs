@@ -81,7 +81,7 @@ test('readings are hiragana above kanji, one entry a word', () => {
     const { word, parts } = parseReading(entry);
     if (words.has(word)) problems.push(`${entry}: twice in the list`);
     words.add(word);
-    if (/[《》]/.test(word)) problems.push(`${entry}: a reading without its kanji`);
+    if (/[《》｜]/.test(word)) problems.push(`${entry}: a reading without its kanji`);
     for (const { text, reading } of parts) {
       if (reading !== null && !/^[ぁ-ゖー]+$/.test(reading)) problems.push(`${entry}: ${text} read as ${reading}`);
     }
@@ -118,4 +118,11 @@ test('a text is shown with its readings, the first of a word only', () => {
   assert.deepEqual(rubyParts('微睡む\n微睡む')?.filter((part) => part.reading).length, 2);
   assert.equal(rubyParts('赤潮')?.[0].reading, 'あかしお');
   assert.equal(rubyParts('ここには何もない'), null);
+  // "｜" tells where the word starts when a kanji stands before it
+  registerReadings(['敵｜襲来《しゅうらい》']);
+  assert.deepEqual(rubyParts('強敵襲来！'), [
+    { text: '強敵', reading: null },
+    { text: '襲来', reading: 'しゅうらい' },
+    { text: '！', reading: null }
+  ]);
 });

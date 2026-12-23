@@ -29,6 +29,8 @@ Other languages, and browsers in them, never load the list.
 - An entry is the word with the reading behind its kanji: `躊躇《ちゅうちょ》`, `微睡《まどろ》む`,
   `汐痕《せきこん》`. The longest entry that fits decides, so a word that is read differently in some
   place has a longer entry there: `縁《えん》` and `机の縁《ふち》`.
+- A reading belongs to all kanji before it. When the word follows another kanji, a `｜` tells where it
+  starts: `敵｜襲来《しゅうらい》`.
 - In one line only the first of the same words has its reading, as in print.
 - A title, an attribute, an `<option>` and the text of a control take the plain text. Buttons,
   labels, chips, table headings and the sidebar hide readings (`src/app.css`): they are too small.

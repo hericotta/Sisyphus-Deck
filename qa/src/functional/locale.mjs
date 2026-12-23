@@ -142,7 +142,8 @@ export const localeTests = [
     ],
     expected: 'Japanese pages use html lang=ja, the Japanese catalog, and hiragana above rare kanji, also after moving on inside the app.',
     async run(ctx) {
-      const readings = () => ctx.page.locator('#main-content ruby rt').allInnerTexts();
+      // the text itself: a part of the page that is not drawn yet has no inner text
+      const readings = () => ctx.page.locator('#main-content ruby rt').allTextContents();
       try {
         await ctx.page.goto(`${ctx.baseUrl}/api/locale/ja?redirect=/characters/5001`, { waitUntil: 'domcontentloaded' });
         await ctx.page.waitForSelector('#main-content');
