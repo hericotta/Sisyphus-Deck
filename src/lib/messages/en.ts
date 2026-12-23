@@ -1024,6 +1024,9 @@ const en: typeof vi = {
   "common.clearFilters": "Clear filters",
   "common.searchAll": "Search the whole site for \"{q}\"",
   "search.inAllTypes": "Show {n} results of other types",
+  "mplan.copy": "Copy the missing list",
+  "mplan.copied": "Copied.",
+  "mplan.copyByHand": "The browser did not allow copying. Select the text below to copy it.",
 };
 
 export default en;

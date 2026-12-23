@@ -4,7 +4,6 @@
    * page can grow to many sections without users losing their place.
    * Each target element needs the matching id and the `anchor-target` class.
    */
-  import { onMount } from 'svelte';
   import { ScrollSpy } from '#lib/scroll-spy.svelte';
 
   type Item = { id: string; label: string; count?: number | null };
@@ -12,7 +11,9 @@
   const spy = new ScrollSpy();
   let bar: HTMLElement | undefined = $state();
 
-  onMount(() => spy.watch(items.map((item) => item.id), '-120px 0px -55% 0px'));
+  // Sections come and go with a filter or with what the browser has stored.
+  let ids = $derived(items.map((item) => item.id).join(' '));
+  $effect(() => spy.watch(ids.split(' '), '-120px 0px -55% 0px'));
 
   // Keep the active chip visible when the bar scrolls horizontally (mobile).
   $effect(() => {

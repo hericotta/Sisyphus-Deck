@@ -1024,6 +1024,9 @@ const zh: typeof vi = {
   "common.clearFilters": "清除筛选",
   "common.searchAll": "在全站搜索“{q}”",
   "search.inAllTypes": "查看其他类型的 {n} 条结果",
+  "mplan.copy": "复制所缺清单",
+  "mplan.copied": "已复制。",
+  "mplan.copyByHand": "浏览器不允许自动复制，请选中下方文字手动复制。",
 };
 
 export default zh;

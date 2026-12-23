@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
   import { replaceState } from '$app/navigation';
   import { t, tf, type Locale } from '#lib/i18n';
@@ -9,6 +9,7 @@
   import { cleanAmount, loadFloors, loadOwned, loadPlans, OWNED_LIMIT, saveFloors, saveOwned, savePlans } from '#lib/planner-store';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RangePair from '#lib/components/RangePair.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
 
@@ -146,6 +147,35 @@
       ...own.exp.flatMap((pool) => [...pool.missing].map(([key, num]) => ({ ...material(key), num })))
     ];
   }
+  let navItems = $derived([
+    { id: 'plan-pick', label: t(locale, 'mplan.pick') },
+    ...(entries.length ? [{ id: 'plan-goals', label: t(locale, 'mplan.each'), count: entries.length }] : []),
+    { id: 'plan-total', label: t(locale, 'mplan.total') },
+    ...(places.length ? [{ id: 'plan-farm', label: t(locale, 'mplan.farm') }] : [])
+  ]);
+
+  // The missing materials as plain text, for a note or a chat.
+  let listText = $derived(
+    [
+      `${title}: ${entries.map((entry) => `${nameOf(entry.key)} Lv.${entry.plan.levelFrom} → ${entry.plan.levelTo}`).join(', ')}`,
+      `${t(locale, 'mplan.missing')}:`,
+      ...[...missing].map(([key, num]) => `- ${material(key).name} ×${number(num)}`)
+    ].join('\n')
+  );
+  let copied = $state<{ list: string; ok: boolean } | null>(null);
+  let copyField = $state<HTMLTextAreaElement>();
+  async function copyList() {
+    const list = listText;
+    try {
+      await navigator.clipboard.writeText(list);
+      copied = { list, ok: true };
+    } catch {
+      copied = { list, ok: false }; // not allowed: the text is shown for copying by hand
+      await tick();
+      copyField?.select();
+    }
+  }
+
   let fromTo = $derived({ fromLabel: t(locale, 'planner.from'), toLabel: t(locale, 'planner.to') });
   const SKILL_LABEL: Record<number, 'characters.normalAttack' | 'characters.skill'> = { 1: 'characters.normalAttack', 2: 'characters.skill' };
 </script>
@@ -153,6 +183,8 @@
 <svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
 
 <PageHeader domain="crew" microLabel={t(locale, 'domain.crew.micro')} {title} description={t(locale, 'mplan.subtitle')} />
+
+<SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
 
 {#snippet picture(item: ReturnType<typeof material>, size: number)}
   {#if item.icon}<img src={item.icon} alt="" width={size} height={size} loading="lazy" decoding="async" class="shrink-0 object-contain" style="width:{size}px;height:{size}px" />{/if}
@@ -176,7 +208,7 @@
 {/snippet}
 
 <div class="space-y-6">
-  <section aria-labelledby="mp-pick">
+  <section id="plan-pick" class="anchor-target" aria-labelledby="mp-pick">
     <h2 id="mp-pick" class="section-title mb-1">{t(locale, 'mplan.pick')}</h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.pickDesc')}</p>
     <div class="chip-row mb-3" role="radiogroup" aria-labelledby="mp-pick">
@@ -184,7 +216,7 @@
         <label class="chip-option"><input type="radio" name="kind" value={id} bind:group={tab} /><span>{t(locale, label)}</span></label>
       {/each}
     </div>
-    <ul class="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
+    <ul class="grid grid-cols-4 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] sm:gap-2">
       {#each pickList as key (key)}
         {@const item = byKey.get(key)}
         {@const on = chosen.has(key)}
@@ -193,7 +225,7 @@
             type="button"
             aria-pressed={on}
             onclick={() => toggle(key)}
-            class="pick-tile w-full p-2 text-center"
+            class="pick-tile h-full w-full px-1 py-2 text-center sm:px-2"
           >
             <span class="relative inline-grid overflow-hidden rounded-md">
               <Portrait src={item.image} size={56} rarity={item.rare} icon={item.kind === 'hero' ? 'users' : 'layers'} />
@@ -216,7 +248,7 @@
   </div>
 
   {#if entries.length}
-    <section aria-labelledby="mp-each" class="space-y-2">
+    <section id="plan-goals" aria-labelledby="mp-each" class="anchor-target space-y-2">
       <div class="mb-1 flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="mp-each" class="section-title">{t(locale, 'mplan.each')}</h2>
         <button type="button" class="btn btn-ghost h-8 text-xs" onclick={clear}>{t(locale, 'mplan.clear')}</button>
@@ -276,8 +308,17 @@
     </section>
   {/if}
 
-  <section aria-labelledby="mp-total">
-    <h2 id="mp-total" class="section-title mb-1">{t(locale, 'mplan.total')}</h2>
+  <section id="plan-total" class="anchor-target" aria-labelledby="mp-total">
+    <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+      <h2 id="mp-total" class="section-title">{t(locale, 'mplan.total')}</h2>
+      {#if missing.size}<button type="button" class="btn btn-ghost h-8 text-xs" onclick={copyList}><Icon name="clipboard" size={13} />{t(locale, 'mplan.copy')}</button>{/if}
+    </div>
+    <div role="status">
+      {#if copied && copied.list === listText}
+        <p class="mb-2 text-xs {copied.ok ? 'text-tide-400' : 'text-foam-300'}">{t(locale, copied.ok ? 'mplan.copied' : 'mplan.copyByHand')}</p>
+        {#if !copied.ok}<textarea bind:this={copyField} class="input mb-3 h-32 py-2 text-xs" readonly value={copied.list} aria-label={t(locale, 'mplan.copy')}></textarea>{/if}
+      {/if}
+    </div>
     {#if !entries.length}
       <p class="panel mt-3 p-4 text-sm text-foam-400">{t(locale, 'mplan.empty')}</p>
     {:else if !kinds}
@@ -309,7 +350,7 @@
           </div>
         {/each}
         {#if items.length}
-          <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-2">
+          <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">
             {#each items as item (item.key)}
               <li class="mat-tile" style={rarityStyle(item.rare)}>
                 <span class="flex min-h-8 items-start gap-1.5">
@@ -331,7 +372,7 @@
   </section>
 
   {#if places.length}
-    <section aria-labelledby="mp-farm">
+    <section id="plan-farm" class="anchor-target" aria-labelledby="mp-farm">
       <h2 id="mp-farm" class="section-title mb-1">{t(locale, 'mplan.farm')}</h2>
       <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.farmDesc')}{#if farmTotal.runs}{' '}<strong class="font-semibold text-foam-200" data-farm-total>{tf(locale, 'mplan.farmTotal', { runs: number(farmTotal.runs), cost: number(farmTotal.cost), vigor })}</strong>{/if}</p>
       <div class="grid gap-2 lg:grid-cols-2">

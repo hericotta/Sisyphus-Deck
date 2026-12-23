@@ -86,6 +86,33 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'planner-list',
+    date: '2026-12-23',
+    title: {
+      vi: 'Kế hoạch nuôi: sao chép danh sách còn thiếu, gọn hơn trên điện thoại',
+      en: 'Upgrade planner: copy the missing list, shorter on phones',
+      zh: '培养规划：复制所缺清单，手机上更紧凑'
+    },
+    points: [
+      {
+        vi: 'Nút sao chép ở phần Tổng nguyên liệu cho danh sách còn thiếu ở dạng chữ, tiện dán vào ghi chú hoặc tin nhắn.',
+        en: 'A copy button at the material totals gives the missing list as plain text, ready for a note or a chat.',
+        zh: '材料总计处的复制按钮可将所缺清单复制为纯文本，方便粘贴到笔记或聊天中。'
+      },
+      {
+        vi: 'Trang có thanh chuyển nhanh tới mục tiêu, tổng nguyên liệu và nơi lấy.',
+        en: 'A bar jumps to the goals, the totals and the places to get materials.',
+        zh: '新增跳转栏，可直达目标、材料总计和获取地点。'
+      },
+      {
+        vi: 'Trên điện thoại, ô chọn nhân vật xếp bốn cột và nguyên liệu xếp hai cột.',
+        en: 'On phones the characters stand in four columns and the materials in two.',
+        zh: '手机上角色改为四列、材料改为两列显示。'
+      }
+    ],
+    link: { href: '/planner', label: { vi: 'Mở Kế hoạch nuôi', en: 'Open the planner', zh: '打开培养规划' } }
+  },
+  {
     id: 'empty-results',
     date: '2026-12-23',
     title: {
