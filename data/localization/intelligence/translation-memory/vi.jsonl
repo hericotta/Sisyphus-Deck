@@ -263,8 +263,8 @@
 {"sourceKey":"BreakSting.dialog3001001","source":"诶？也就是说，我这段时间有帮上忙，对吗？太，太好了！谢谢您！","target":"Ơ? Nghĩa là thời gian qua tôi đã giúp được ngài, phải không ạ? T-tốt quá! Cảm ơn ngài!","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"BreakSting.dialog3002001","source":"权限提升了？那是不是意味着图书馆深处的那个小房间里的书我能借来看看了？啊？还不能啊？\n ","target":"Quyền hạn được nâng lên rồi sao? Vậy có nghĩa là tôi có thể mượn sách trong căn phòng nhỏ nằm sâu bên trong thư viện để đọc rồi ư? Hả? Vẫn chưa được sao?","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"BreakSting.dialog3003001","source":"喵？喵喵——喵！（开心的呼噜）","target":"Meo? Meo meo—meo! (Rừ rừ vui vẻ)","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"BreakSting.dialog3004001","source":"嗯？这是，奖章？是对我一直以来认真工作的表彰啊！谢谢你哦，领航员。领航员上任以来也一直干得非常棒呢！","target":"Hửm? Đây là… huy chương sao? Là phần thưởng cho sự chăm chỉ bấy lâu của tôi đây mà! Cảm ơn cậu nhé, Người Dẫn Lối. Từ khi nhậm chức, Người Dẫn Lối cũng luôn làm rất tuyệt đấy!","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"BreakSting.dialog3005001","source":"奖章？感谢您对我工作的认可。","target":"Huy chương? Cảm ơn ngài đã ghi nhận công việc của tôi.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"BreakSting.dialog3004001","source":"嗯？这是，奖章？是对我一直以来认真工作的表彰啊！谢谢你哦，领航员。领航员上任以来也一直干得非常棒呢！","target":"Hửm? Đây là… huân chương sao? Là phần thưởng cho sự chăm chỉ bấy lâu của tôi đây mà! Cảm ơn cậu nhé, Người Dẫn Lối. Từ khi nhậm chức, Người Dẫn Lối cũng luôn làm rất tuyệt đấy!","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"BreakSting.dialog3005001","source":"奖章？感谢您对我工作的认可。","target":"Huân chương? Cảm ơn ngài đã ghi nhận công việc của tôi.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"BreakSting.dialog4001001","source":"我就说嘛，成为保护阿特拉斯的英雄，才不是一个遥不可及的梦呢！","target":"Tôi nói rồi mà, trở thành người hùng bảo vệ Atlas đâu phải giấc mơ xa vời!","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"BreakSting.dialog4001002","source":"没有人受到伤害是理所应当的，如果一定要有战斗，就由我来了结它。","target":"Không ai bị thương mới là lẽ đương nhiên. Nếu nhất định phải chiến đấu, cứ để tôi kết thúc nó.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"BreakSting.dialog4002001","source":"呼，不错，感觉身体轻松了不少。","target":"Phù, tốt lắm, thấy người nhẹ nhõm hẳn.","origin":"repository-textmap-vi","state":"translated"}
@@ -2989,10 +2989,10 @@
 {"sourceKey":"NameMikololo_Attack_2","source":"后勤补给","target":"Dịch Vụ Dọn Dẹp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"NameMikololo_Ultimate","source":"胆小者守护","target":"Sự Bảo Vệ Của Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"NameMikololo_Ultimate_1","source":"泡澡时间","target":"Sự Bảo Vệ Của Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_2","source":"大扫除","target":"Bảo Vệ Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_3","source":"仓库清点","target":"Bảo Vệ Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_4","source":"满仓补给","target":"Bảo Vệ Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_5","source":"守护大家","target":"Bảo Vệ Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_2","source":"大扫除","target":"Sự Bảo Vệ Của Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_3","source":"仓库清点","target":"Sự Bảo Vệ Của Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_4","source":"满仓补给","target":"Sự Bảo Vệ Của Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_5","source":"守护大家","target":"Sự Bảo Vệ Của Kẻ Nhút Nhát","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"NameOday_Attack_1","source":"秒针","target":"Phi Mang","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"NameOday_Attack_2","source":"拨快时针","target":"Phép Chúc Phúc","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"NameOday_Ultimate","source":"请你们看极光！","target":"Hãy Xem Cực Quang Đi!","origin":"repository-textmap-vi","state":"translated"}
@@ -3483,13 +3483,13 @@
 {"sourceKey":"Set_Skip","source":"跳过","target":"Bỏ qua","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Set_Voice","source":"语音","target":"Giọng nói","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Set_VoiceSettings","source":"语音","target":"Giọng nói","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"ShipCabin.Name.1","source":"中控室","target":"Phòng điều khiển","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"ShipCabin.Name.2","source":"甲板","target":"Boong tàu","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"ShipCabin.Name.3","source":"观景休息室","target":"Phòng nghỉ ngắm cảnh","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"ShipCabin.Name.4","source":"餐厅","target":"Nhà ăn","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"ShipCabin.Name.5","source":"娱乐室","target":"Phòng giải trí","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"ShipCabin.Name.6","source":"医务室","target":"Phòng y tế","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"ShipCabin.Name.7","source":"宿舍区","target":"Khu ký túc","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"ShipCabin.Name.1","source":"中控室","target":"Phòng Điều Khiển","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"ShipCabin.Name.2","source":"甲板","target":"Boong Tàu","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"ShipCabin.Name.3","source":"观景休息室","target":"Phòng Nghỉ Ngắm Cảnh","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"ShipCabin.Name.4","source":"餐厅","target":"Nhà Ăn","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"ShipCabin.Name.5","source":"娱乐室","target":"Phòng Giải Trí","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"ShipCabin.Name.6","source":"医务室","target":"Phòng Y Tế","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"ShipCabin.Name.7","source":"宿舍区","target":"Khu Ký Túc","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Shoes","source":"鞋部","target":"Phần giày","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Shop","source":"商店","target":"Cửa hàng","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"ShopLocked","source":"通关1-4以解锁商店","target":"Hoàn thành 1-4 để mở khóa cửa hàng","origin":"repository-textmap-vi","state":"translated"}
@@ -9551,7 +9551,7 @@
 {"sourceKey":"VoiceDes.500515","source":"老实说，之前天天泡在实验室里，我的嗅觉都快死绝了，可你身上的味道，我却能瞬间就辨识出来……你到底为什么，会如此特别呢？","target":"Nói thật, trước đây ngày nào cũng ngâm mình trong phòng thí nghiệm, khứu giác của tôi gần như tê liệt rồi, vậy mà mùi hương trên người cậu tôi lại nhận ra ngay lập tức… Rốt cuộc tại sao cậu lại đặc biệt đến thế?","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"VoiceDes.500516","source":"你我立场不同，我已经可以想象得到，未来某天，我们彻底站在对立面的那个时刻……那一定很有趣，不是么？","target":"Cậu và tôi khác lập trường, tôi đã có thể hình dung ra khoảnh khắc trong tương lai, khi chúng ta hoàn toàn đứng ở hai phía đối địch… Hẳn sẽ thú vị lắm, phải không?","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"VoiceDes.500517","source":"凑合吧，还没我对自己的改造变化大。","target":"Tạm được, vẫn chưa thay đổi nhiều bằng những lần tôi tự cải tạo bản thân.","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"VoiceDes.500518","source":"我确实需要这样积极导向的变化，它能让我感到自己在向前迈进，而又不仅仅是在迈向死亡。","target":"Tôi thực sự cần một sự thay đổi tích cực như thế này. Nó khiến tôi cảm thấy bản thân đang tiến về phía trước, chứ không chỉ đơn thuần là tiến gần đến cái chết.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"VoiceDes.500518","source":"我确实需要这样积极导向的变化，它能让我感到自己在向前迈进，而又不仅仅是在迈向死亡。","target":"Tôi thật sự cần những thay đổi tích cực thế này, nó cho tôi cảm giác mình đang tiến về phía trước, chứ không chỉ đơn thuần là tiến về cái chết.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"VoiceDes.500519","source":"我倒要看看是什么了不得的工作，还要来拜托我。","target":"Để tôi xem là việc gì ghê gớm mà phải đến nhờ tôi.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"VoiceDes.500520","source":"正好，试试新材料够不够利。","target":"Vừa hay, thử xem vật liệu mới có đủ sắc không.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"VoiceDes.500521","source":"可别怕疼啊~","target":"Đừng sợ đau nhé~","origin":"repository-textmap-vi","state":"translated"}

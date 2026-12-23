@@ -286,7 +286,7 @@
 {"sourceKey":"BreakSting.dialog5003002","source":"思路从未如此清晰过……趁现在，做些有趣的事吧。","target":"My mind has never been this clear… Let's do something interesting while it lasts.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"BreakSting.dialog5004001","source":"没错，就是这样。那些等着看我笑话的家伙，要赏给他们的，就只有失望。","target":"Exactly. Those waiting to see me fail will get nothing but disappointment.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"BreakSting.dialog5004002","source":"很好，这样就暂时无需食用那种恶心的东西了。","target":"Good. Now I won't have to consume that disgusting stuff for a while.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"BreakSting.dialog5005001","source":"凑合吧，还没我对自己的改造变化大。","target":"Passable. It's still not as big a change as the modifications I've made to myself.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"BreakSting.dialog5005001","source":"凑合吧，还没我对自己的改造变化大。","target":"It'll do. Still not as big a change as the modifications I've made to myself.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"BreakSting.dialog5005002","source":"我确实需要这样积极导向的变化，它能让我感到自己在向前迈进，而又不仅仅是在迈向死亡。","target":"I do need positive change like this. It makes me feel I'm moving forward—not just moving toward death.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"BreakSting.dialog5007001","source":"熟悉的感觉……啧，又来了，该死的回忆……","target":"This familiar feeling… Tch, here it comes again. Damn memories…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"BreakSting.dialog5007002","source":"明明经历过很多次类似的实验，但还是没法习惯这种感觉……令人烦躁。","target":"I've been through so many experiments like this, but I still can't get used to it… It's infuriating.","origin":"repository-textmap-en","state":"translated"}
@@ -3008,11 +3008,11 @@
 {"sourceKey":"NameMikololo_Attack_1","source":"清扫","target":"Sweep","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"NameMikololo_Attack_2","source":"后勤补给","target":"Cleaning Service","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"NameMikololo_Ultimate","source":"胆小者守护","target":"The Timid One's Protection","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_1","source":"泡澡时间","target":"Guardian of the Timid","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_2","source":"大扫除","target":"Guardian of the Timid","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_3","source":"仓库清点","target":"Guardian of the Timid","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_4","source":"满仓补给","target":"Guardian of the Timid","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"NameMikololo_Ultimate_5","source":"守护大家","target":"Guardian of the Timid","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_1","source":"泡澡时间","target":"The Timid One's Protection","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_2","source":"大扫除","target":"The Timid One's Protection","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_3","source":"仓库清点","target":"The Timid One's Protection","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_4","source":"满仓补给","target":"The Timid One's Protection","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"NameMikololo_Ultimate_5","source":"守护大家","target":"The Timid One's Protection","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"NameOday_Attack_1","source":"秒针","target":"Flying Gleam","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"NameOday_Attack_2","source":"拨快时针","target":"Blessing Magic","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"NameOday_Ultimate","source":"请你们看极光！","target":"Behold the Aurora!","origin":"repository-textmap-en","state":"translated"}
@@ -3907,7 +3907,7 @@
 {"sourceKey":"SubCardDes.500301","source":"和你一起，很开心……","target":"Being with you… makes me happy…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"SubCardDes.500401","source":"不许看我现在的样子……","target":"Don't look at me like this…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"SubCardDes.500501","source":"今晚，也要睡得安心哦。","target":"Sleep soundly tonight, too.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"SubCardDes.500601","source":"哇——好像——使不上力了？！","target":"Whoa— I can't— use my strength?!","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"SubCardDes.500601","source":"哇——好像——使不上力了？！","target":"Whoa— I can't— get any strength in?!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"SubCardDes.500701","source":"科维耶洛汐痕描述","target":"Coviello: Tidemark description","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"SubCardDes.500801","source":"最绚烂的颜色，藏在阴影里。","target":"The most dazzling colors hide in the shadows.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"SubCardDes.500901","source":"攒了好久的点心钱，换来最甜的一口。","target":"Snack money saved for ages, spent on the sweetest bite.","origin":"repository-textmap-en","state":"translated"}
@@ -7512,7 +7512,7 @@
 {"sourceKey":"UI.SDeck.Cmd.Repair","source":"紧急维修","target":"Emergency Repair","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Cmd.Salvo","source":"舰炮齐射","target":"Naval Salvo","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Cmd.Smoke","source":"赤雾烟幕","target":"Scarlet Fog Screen","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Cmd.Stasis","source":"绯色迷局","target":"Crimson Snare","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Cmd.Stasis","source":"绯色迷局","target":"Crimson Gambit","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Cmd.Strike","source":"定点轰炸","target":"Precision Strike","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Cmd.Surge","source":"因子回流","target":"Factor Surge","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Cmd.Warp","source":"空间跃迁","target":"Spatial Warp","origin":"repository-textmap-en","state":"translated"}
@@ -9212,7 +9212,7 @@
 {"sourceKey":"VoiceDes.300414","source":"领航者就职时，便自动绑定了我的睡眠监测系统。如果你再熬夜，我会伤心的——解释词汇「伤心」——意思是，内部零件会变得破破烂烂的哦。","target":"When you took office, Navigator, my sleep-monitoring system was automatically linked to you. If you keep staying up late, I'll be heartbroken— Definition of \"heartbroken\": my internal parts will fall to pieces.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.300415","source":"作为机械，就算尽力维护，使用年限也不会延长，不知道还能陪你多久……不过，看到那个当年和我差不多高的孩子，如今顺利长成了健康的大人，我已经很开心了。","target":"As a machine, no amount of maintenance will extend my service life. I don't know how much longer I can stay with you… But seeing the child who was once about my height grow into a healthy adult has already made me very happy.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.300416","source":"因为也要承担心理方面的治疗工作，所以我的知识库内存入了大量的哲学内容，这不免让我在最初思考了很多关于「存在」的问题，尤其是我作为机械存在的意义……现在我彻底明白了，机械不会生病，不会让领航者担心，还能在有限的生命中，最大限度地帮助你，这便是最好的意义。","target":"Since I also provide psychological care, my knowledge base holds a great deal of philosophy. At first it made me ponder \"existence\" a lot—especially what it means for me to exist as a machine… Now I understand completely. Machines don't get sick or make the Navigator worry, and within a limited lifespan I can help you as much as possible. That is the best meaning there is.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"VoiceDes.300417","source":"嗯？这是，奖章？是对我一直以来认真工作的表彰啊！谢谢你哦，领航者。领航者上任以来也一直干得非常棒呢！","target":"Mm? This is a medal? It's recognition of my diligent work all along! Thank you, Navigator. Since taking office you've also done excellently!","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"VoiceDes.300417","source":"嗯？这是，奖章？是对我一直以来认真工作的表彰啊！谢谢你哦，领航者。领航者上任以来也一直干得非常棒呢！","target":"Mm? Is this… a medal? A commendation for all my hard work! Thank you, Navigator. You've been doing an excellent job ever since you took office, too!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.300418","source":"真不错，感觉又能多干几年了。","target":"Lovely. I feel like I could work a few more years.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.300419","source":"让我来帮忙吗？","target":"Need my help?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.300420","source":"RTW-5已就位。","target":"RTW-5 in position.","origin":"repository-textmap-en","state":"translated"}
@@ -9405,7 +9405,7 @@
 {"sourceKey":"VoiceDes.400515","source":"悄悄告诉你，我正在画一幅非常特别的画……可别小瞧我，有好几刊博物志的插图都是出自我的手笔哦，到时候你也一定会对自己的肖像画满意……哎呀，怎么不小心说出来了……","target":"Psst, I'm working on a very special painting… Don't underestimate me—I drew the illustrations for several natural history journals! I'm sure you'll love your portrait when it's done… Oops, did I just let that slip…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.400516","source":"除了和食物有关的事，我还有很多技能，也是可以站在领航者身边，不比任何人差的！就……就算有的地方可能差了一点点吧，但我会继续努力进步的，所以今后……你也可以，对我有更多期待吗？","target":"I have plenty of skills besides food, you know. I can stand by your side as well as anyone! Even… even if I'm a little behind in some areas, I'll keep working to improve. So from now on… could you expect a bit more from me?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.400517","source":"好奇怪，明明没有吃东西，却感觉肚子涨涨的……","target":"That's weird. I haven't eaten anything, but my stomach feels so full…","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"VoiceDes.400518","source":"正因为体会过被治愈的感觉，所以才想把这种美妙的感觉，带给更多人。","target":"Precisely because I've experienced being healed, I want to bring this wonderful feeling to more people.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"VoiceDes.400518","source":"正因为体会过被治愈的感觉，所以才想把这种美妙的感觉，带给更多人。","target":"Because I know what it feels like to be healed, I want to bring that wonderful feeling to more people.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.400519","source":"放心交给我吧，我一点都不讨厌工作，毕竟有了工作，休息日才特别宝贵，特别令人开心呢~","target":"Leave it to me! I don't mind work at all. After all, work is what makes days off so precious and fun~","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.400520","source":"只要能帮到领航者的忙，我会加油的！","target":"As long as I can help you, Navigator, I'll give it my all!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.400521","source":"不会让你们得逞的！","target":"I won't let you get away with this!","origin":"repository-textmap-en","state":"translated"}
@@ -9549,7 +9549,7 @@
 {"sourceKey":"VoiceDes.500515","source":"老实说，之前天天泡在实验室里，我的嗅觉都快死绝了，可你身上的味道，我却能瞬间就辨识出来……你到底为什么，会如此特别呢？","target":"Honestly, after spending every day shut in the lab, my sense of smell is all but dead. Yet I can pick out your scent instantly… What is it that makes you so special?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500516","source":"你我立场不同，我已经可以想象得到，未来某天，我们彻底站在对立面的那个时刻……那一定很有趣，不是么？","target":"We stand on different sides. I can already picture the day we end up as true opponents… That'll be fun, won't it?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500517","source":"凑合吧，还没我对自己的改造变化大。","target":"It'll do. Still not as big a change as the modifications I've made to myself.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"VoiceDes.500518","source":"我确实需要这样积极导向的变化，它能让我感到自己在向前迈进，而又不仅仅是在迈向死亡。","target":"I do need positive change like this. It makes me feel I'm moving forward — not merely moving toward death.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"VoiceDes.500518","source":"我确实需要这样积极导向的变化，它能让我感到自己在向前迈进，而又不仅仅是在迈向死亡。","target":"I do need positive change like this. It makes me feel I'm moving forward—not just moving toward death.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500519","source":"我倒要看看是什么了不得的工作，还要来拜托我。","target":"Let's see what job is so important that you had to come ask me.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500520","source":"正好，试试新材料够不够利。","target":"Perfect timing. Let's see if the new material is sharp enough.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500521","source":"可别怕疼啊~","target":"Try not to fear the pain~","origin":"repository-textmap-en","state":"translated"}
@@ -9596,7 +9596,7 @@
 {"sourceKey":"VoiceDes.500714","source":"经过这么长时间的考察，本大爷已经认可你了，以后在伍德街区，只要提本大爷的名字，就没人敢欺负你！","target":"After all this time sizing you up, I've decided you're alright. From now on, in the Wood District, just drop my name and no one will dare mess with you!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500715","source":"等攒够钱从齐零科技离开，我应该也会隐退吧，搬进一个安静也更安全的街区，悠闲自在地过日子，你，你怎么想？……算了，你这家伙根本什么都不懂！笨蛋！","target":"Once I've saved enough to leave Zero-Alignment Technologies, I'll probably retire too. Move to a quieter, safer neighborhood and take it easy. What, what do you think…? Forget it, you don't get anything! Idiot!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500716","source":"虽然被叫成「不良少年」，但我其实也没干什么坏事吧……知道了，你不喜欢的话，我以后就收敛点儿，行了吧？","target":"People call me a \"delinquent,\" but I haven't really done anything bad… Okay, okay. If you don't like it, I'll tone it down. Happy now?","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"VoiceDes.500717","source":"熟悉的感觉……啧，又来了，该死的回忆……","target":"This feeling… Tch, here it comes again. Damn memories…","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"VoiceDes.500717","source":"熟悉的感觉……啧，又来了，该死的回忆……","target":"This familiar feeling… Tch, here it comes again. Damn memories…","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500718","source":"明明经历过很多次类似的实验，但还是没法习惯这种感觉……令人烦躁。","target":"I went through so many experiments like this as a kid, but I still can't get used to the feeling… It's infuriating.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500719","source":"这点小事也要麻烦本大爷？呵，看我分分钟解决掉~","target":"You need me for something this small? Heh, watch me finish it in no time~","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"VoiceDes.500720","source":"又是哪些不怕死的家伙？再不跑，等会儿哭着求饶也没用。","target":"Who are these idiots with a death wish? Run now, or crying for mercy later won't help.","origin":"repository-textmap-en","state":"translated"}

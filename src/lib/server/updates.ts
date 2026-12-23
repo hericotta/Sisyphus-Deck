@@ -110,6 +110,11 @@ export const devlog: Update[] = [
         zh: '从列表打开角色、汐痕、物品、关卡或剧情更快，在性能较弱的手机和较慢的网络上尤为明显。'
       },
       {
+        vi: 'Khi bạn đọc tới cuối một phần truyện, phần kế tiếp đã được tải sẵn nên mở ra gần như ngay. Máy bật chế độ tiết kiệm dữ liệu thì không tải trước.',
+        en: 'When you reach the end of a story part, the next one is already loaded and opens almost at once. With data saver on, nothing is loaded ahead.',
+        zh: '读到一段剧情的结尾时，下一段已提前载入，几乎可以立即打开。开启省流量模式时不会提前载入。'
+      },
+      {
         vi: 'Tìm kiếm nay khớp với đúng các chương truyện đang hiện ở trang nhân vật.',
         en: 'Search now matches the story chapters as the character pages show them.',
         zh: '搜索现在匹配角色页面实际显示的故事章节。'
