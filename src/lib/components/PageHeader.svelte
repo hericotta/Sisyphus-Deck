@@ -39,7 +39,7 @@
 </script>
 
 <header class="mb-5">
-  <div class="page-head zr-enter">
+  <div class="page-head zr-enter {banner ? 'page-head-scene' : ''}">
     {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{:else}<GhostWord word="ZEROERA" className="page-head-word" />{/if}
     <ContourLines className="page-head-contour" />
     <div class="page-head-copy">

@@ -59,7 +59,7 @@
         {#if shop.items.length}<span class="text-xs text-foam-500">{tf(locale, 'shop.count', { n: shop.items.length })}</span>{/if}
       </div>
       {#if all.length && !query}
-        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400">{t(locale, allKey[shop.cycle])} <span class="chevrons max-sm:hidden" aria-hidden="true"></span> <RewardList rewards={all} {locale} /></div>
+        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400">{t(locale, allKey[shop.cycle])} <span class="chevrons" aria-hidden="true"></span> <RewardList rewards={all} {locale} /></div>
       {/if}
       {#if !shop.items.length}
         <p class="panel p-4 text-sm text-foam-400">{text(shop.note) ?? t(locale, 'shop.empty')}</p>

@@ -118,6 +118,16 @@ export const devlog: Update[] = [
         vi: 'Các mục còn lại (trang bị, Liên Lạc, chiến đấu, sự kiện, cốt truyện, vật phẩm, hướng dẫn) dùng chung kiểu này; trang kẻ địch, màn chơi, vật phẩm, công thức, trang bị và đoạn truyện cũng có vé ghi số thứ tự.',
         en: 'The other sections (equipment, Recruitment, combat, events, story, items, guide) share this look, and the pages of enemies, stages, items, recipes, equipment and story parts have the ticket with the place in the list too.',
         zh: '其余板块（装备、招募、战斗、活动、剧情、物品、指南）统一采用这一风格；敌人、关卡、物品、配方、装备和剧情段落页面同样配有标注序号的票券。'
+      },
+      {
+        vi: 'Trên điện thoại, đầu trang giờ có tranh cảnh và vé ghi số thứ tự, trang chủ có chiếc vé đỏ, các danh sách có số 01, 02, 03 như trên máy tính.',
+        en: 'On phones, page headers now have their scene and the ticket with the place in the list, the home page has its red ticket, and lists have the numbers 01, 02, 03, as on a computer.',
+        zh: '在手机上，页眉现在也有场景图和标注序号的票券，首页有红色票券，列表有 01、02、03 编号，与电脑端一致。'
+      },
+      {
+        vi: 'Cửa sổ Cài đặt là một chiếc vé hai phần, còn thẻ của bạn ở trang hồ sơ có đường đồng mức và viền ảnh mới.',
+        en: 'The Settings window is a ticket in two parts, and your card on the profile page has contour lines and a new frame for the avatar.',
+        zh: '设置窗口变为两段式票券，档案页的个人卡片加入了等高线和新的头像边框。'
       }
     ],
     link: { href: '/characters', label: { vi: 'Xem các nhân vật', en: 'See the characters', zh: '查看角色' } }

@@ -6,6 +6,7 @@
   import type { LanguageOption } from '#lib/languages';
   import { applyTheme, currentTheme, type Theme } from '#lib/theme';
   import { BGM_TRACKS, bgm, formatDuration, trackTitle } from '#lib/bgm.svelte';
+  import ContourLines from './ContourLines.svelte';
   import Icon from './Icon.svelte';
 
   let { locale, languages = [] }: { locale: Locale; languages?: LanguageOption[] } = $props();
@@ -117,11 +118,16 @@
       id="settings-panel"
       role="dialog"
       aria-labelledby="settings-title"
-      class="settings-panel pop-in absolute right-0 top-full z-40 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)]"
+      class="settings-panel pop-in absolute right-0 top-full z-40 mt-1.5 w-80"
     >
-      <!-- Official form frame: a perforated ticket; the shadow sits on the parent so the mask keeps it. -->
-      <div class="ticket ticket-edge border-x border-hull-600 bg-hull-900 py-1.5">
-      <p id="settings-title" class="tape-label m-3 mb-1">{t(locale, 'settings.title')}</p>
+      <!-- A ticket in two parts: the red head tears off from the options along the
+           notches. The shadow sits on the parent so the masks keep it. -->
+      <div class="ticket ticket-red settings-head">
+        <ContourLines />
+        <span class="ticket-word" data-word="SETTINGS" aria-hidden="true"></span>
+        <p id="settings-title" class="tape-label relative">{t(locale, 'settings.title')}</p>
+      </div>
+      <div class="ticket settings-body">
 
       <div class="settings-section">
         <p class="settings-label" id="settings-language">{t(locale, 'settings.language')}</p>
@@ -139,7 +145,7 @@
             >
               <span class="settings-code">{option.short}</span>
               <span class="min-w-0 flex-1 truncate">{option.label}</span>
-              {#if active}<Icon name="check" size={15} className="text-crimson-300" />{/if}
+              {#if active}<Icon name="check" size={15} />{/if}
             </a>
           {/each}
         </div>

@@ -14,7 +14,7 @@ Checked against the code on 2026-12-22 (sections 2, 3 and 5; the rest on 2026-12
 | Runtime | Node >= 22 (CI and hosts use 24) |
 | Data | Generated JSON read model in `data/normalized/` (git-ignored) |
 | Assets | Public Cloudflare R2 bucket `zeroera-assets` + small derived crops in `static/` |
-| Fonts | `@fontsource-variable/noto-sans`, `@fontsource/archivo-black`, declared in `src/fonts.css`; text fonts are preloaded in `src/hooks.server.ts` |
+| Fonts | `@fontsource-variable/noto-sans`, `@fontsource/archivo-black`, declared in `src/fonts.css`; the text fonts and the numerals are preloaded in `src/hooks.server.ts` |
 | Other deps | `pinyin-pro` (character CV pinyin) |
 | Rust tool | `tools/zeroera` (edition 2024, read-only audit/validation CLI) |
 
