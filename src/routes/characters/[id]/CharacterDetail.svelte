@@ -256,6 +256,7 @@
           {/if}
         {/snippet}
       </LevelStats>
+      <a href="/compare?ids={character.id}&level={level}" class="btn btn-ghost mt-3 h-9 w-full"><Icon name="table" size={14} />{t(locale, 'characters.compare')}</a>
     {:else}
       <p class="text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
     {/if}

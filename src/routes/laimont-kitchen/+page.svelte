@@ -160,11 +160,11 @@
 
   <section id="lk-story" class="panel anchor-target p-4 sm:p-5">
     <h2 class="font-display text-lg text-foam-100">{t(locale, 'lk.story')}</h2>
-    <details class="mt-3" open>
+    <details class="fold mt-3" open>
       <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'lk.storyIntro')}</summary>
       <div class="mt-2 space-y-2 text-sm leading-6 text-foam-300">{#each lk.story?.intro ?? [] as line, index (index)}<p>{text(line)}</p>{/each}</div>
     </details>
-    <details class="mt-3">
+    <details class="fold mt-3">
       <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'lk.storyEnding')}{#if text(lk.story?.endTitle)} · {text(lk.story.endTitle)}{/if}</summary>
       <div class="mt-2 space-y-2 text-sm leading-6 text-foam-300">
         {#each lk.story?.ending ?? [] as line, index (index)}<p>{text(line)}</p>{/each}

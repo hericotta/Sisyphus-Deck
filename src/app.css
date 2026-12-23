@@ -1563,6 +1563,32 @@ html[data-theme='light'] ::selection {
   }
 }
 
+/* The one arrow of everything that folds out and draws none of its own. */
+.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+}
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+.fold > summary::before {
+  content: '';
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 0.2rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  opacity: 0.7;
+  transform: rotate(-45deg);
+  transition: transform 120ms;
+}
+.fold[open] > summary::before {
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
 .talent-group > summary {
   list-style: none;
 }

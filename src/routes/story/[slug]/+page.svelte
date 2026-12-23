@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import { beforeNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, storyKindLabel } from '#lib/format';
@@ -52,17 +53,37 @@
     return () => (bgm.pageTrackId = null);
   });
 
-  // A script counts as read once its last line has been on screen.
+  // A script counts as read once its last line has been on screen. One left halfway keeps
+  // the place: the next visit offers to go on from there.
+  let lines = $state<HTMLElement | null>(null);
   let ending = $state<HTMLElement | null>(null);
+  let resumeAt = $state(0);
+  const blocksOf = () => [...(lines?.querySelectorAll('.script > li') ?? [])];
+  /** Below the top bar. */
+  const READING_LINE = 96;
+  function keepPlace() {
+    const path = page.url.pathname;
+    if (!group || !lines) return;
+    const at = blocksOf().findIndex((block) => block.getBoundingClientRect().bottom > READING_LINE);
+    reading.leave(path, reading.read.has(path) ? 0 : Math.max(at, 0));
+  }
+  beforeNavigate(keepPlace);
+  function resume() {
+    blocksOf()[resumeAt]?.scrollIntoView({ block: 'start' });
+    resumeAt = 0;
+  }
   $effect(() => {
     const path = page.url.pathname;
     if (!group || !ending) return;
-    untrack(() => reading.open(path));
+    resumeAt = untrack(() => reading.open(path));
     const observer = new IntersectionObserver(([seen]) => seen.isIntersecting && reading.finish(path));
     observer.observe(ending);
     return () => observer.disconnect();
   });
 </script>
+
+<!-- A phone may drop the page without leaving it. -->
+<svelte:document onvisibilitychange={() => document.visibilityState === 'hidden' && keepPlace()} />
 
 <svelte:head>
   <title>{[heading, part, t(locale, 'story.title')].filter(Boolean).join(' · ')}</title>
@@ -159,11 +180,14 @@
   {/if}
 
   {#if entry.blocks.length}
-    <section class="script-lines">
+    <section class="script-lines" bind:this={lines}>
       <div class="script-progress" aria-hidden="true"></div>
       <div class="mb-4 flex items-center justify-between gap-3">
         <h2 class="section-title">{t(locale, 'story.lines')}</h2>
-        <TextSize {locale} />
+        <span class="flex items-center gap-2">
+          {#if resumeAt}<button type="button" class="btn btn-ghost h-9 text-xs" onclick={resume}><Icon name="arrow-right" size={14} className="rotate-90" />{t(locale, 'story.resume')}</button>{/if}
+          <TextSize {locale} />
+        </span>
       </div>
       <ScriptView blocks={entry.blocks} cast={entry.cast} {locale} />
       <div bind:this={ending} class="h-px"></div>

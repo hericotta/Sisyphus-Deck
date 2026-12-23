@@ -157,7 +157,7 @@
       <p class="panel p-4 text-sm text-foam-400">{t(locale, 'cl.noOwnLines')}</p>
     {/if}
     {#if sharedLines.length}
-      <details class="panel mt-3 p-0">
+      <details class="fold panel mt-3 p-0">
         <summary class="cursor-pointer p-3 text-sm text-foam-200">{tf(locale, 'cl.sharedLines', { n: sharedLines.length })}</summary>
         <div class="border-t border-hull-600/60">{@render lineList(sharedLines)}</div>
       </details>

@@ -1014,6 +1014,8 @@ const zh: typeof vi = {
   "detail.next": "下一个：{name}",
   "story.textSmaller": "缩小文字",
   "story.textLarger": "放大文字",
+  "characters.compare": "与其他角色对比",
+  "story.resume": "回到上次读到的位置",
 };
 
 export default zh;

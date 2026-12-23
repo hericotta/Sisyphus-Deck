@@ -4,7 +4,8 @@
  */
 const STORAGE_KEY = 'st-story-read';
 
-type Stored = { read: string[]; last: string | null };
+/** `at`: how many blocks of the script opened last are behind the reader. */
+type Stored = { read: string[]; last: string | null; at: number };
 
 /** What is stored, whatever state it is in. */
 export function parseReading(text: string | null): Stored {
@@ -12,10 +13,11 @@ export function parseReading(text: string | null): Stored {
     const value = JSON.parse(text ?? '{}');
     return {
       read: Array.isArray(value?.read) ? [...new Set<string>(value.read.filter((path: unknown) => typeof path === 'string'))] : [],
-      last: typeof value?.last === 'string' ? value.last : null
+      last: typeof value?.last === 'string' ? value.last : null,
+      at: Number.isInteger(value?.at) && value.at > 0 ? value.at : 0
     };
   } catch {
-    return { read: [], last: null };
+    return { read: [], last: null, at: 0 };
   }
 }
 
@@ -28,6 +30,7 @@ export function nextToRead(paths: string[], read: ReadonlySet<string>, last: str
 class Reading {
   #read = $state<string[]>([]);
   last = $state<string | null>(null);
+  #at = 0;
   read: ReadonlySet<string> = $derived(new Set(this.#read));
 
   /** Call in the browser only: takes over what other tabs have marked, too. */
@@ -41,19 +44,31 @@ class Reading {
     const stored = parseReading(text);
     this.#read = [...new Set([...this.#read, ...stored.read])];
     this.last = stored.last ?? this.last;
+    this.#at = stored.at;
   }
 
   #save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ read: this.#read, last: this.last }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ read: this.#read, last: this.last, at: this.#at }));
     } catch {
       /* storage full or blocked: the marks just aren't kept */
     }
   }
 
-  open(path: string) {
+  /** Returns the block to go on from, 0 for the start. */
+  open(path: string): number {
     this.load();
+    if (this.last !== path) this.#at = 0;
     this.last = path;
+    this.#save();
+    return this.#at;
+  }
+
+  /** Keeps the place in the open script. */
+  leave(path: string, at: number) {
+    this.load();
+    if (this.last !== path) return;
+    this.#at = at;
     this.#save();
   }
 
@@ -65,9 +80,10 @@ class Reading {
   }
 
   /** Adds what another browser has marked. */
-  merge({ read, last }: Stored) {
+  merge({ read, last }: Omit<Stored, 'at'>) {
     this.load();
     this.#read = [...new Set([...this.#read, ...read])];
+    if (last && last !== this.last) this.#at = 0;
     this.last = last ?? this.last;
     this.#save();
   }
@@ -75,6 +91,7 @@ class Reading {
   clear() {
     this.#read = [];
     this.last = null;
+    this.#at = 0;
     this.#save();
   }
 }

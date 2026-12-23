@@ -86,6 +86,43 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'search-marks',
+    date: '2026-12-23',
+    title: {
+      vi: 'Tìm kiếm rõ hơn, đọc truyện tiếp từ chỗ dở',
+      en: 'Clearer search, story scripts that remember your place',
+      zh: '搜索更清晰，剧情可从上次位置继续'
+    },
+    points: [
+      {
+        vi: 'Trang Tìm kiếm tô sáng phần khớp với từ khóa và không lặp lại câu thoại hai lần.',
+        en: 'The Search page highlights what matches your words and no longer shows a line of dialogue twice.',
+        zh: '搜索页面会高亮与关键词匹配的部分，台词也不再重复显示。'
+      },
+      {
+        vi: 'Danh sách nhân vật có thêm bộ lọc loại sát thương; trang nhân vật có nút So sánh với nhân vật khác, giữ nguyên cấp đang xem.',
+        en: 'The character list can be filtered by damage type; a character page has a button to compare with others at the level you are looking at.',
+        zh: '角色列表新增伤害类型筛选；角色页面新增对比按钮，并保留当前查看的等级。'
+      },
+      {
+        vi: 'Mở lại một đoạn truyện đang đọc dở sẽ có nút tới đúng chỗ đã dừng.',
+        en: 'Opening a story script you left halfway offers a button to where you stopped.',
+        zh: '重新打开未读完的剧情时，可一键跳到上次停下的位置。'
+      },
+      {
+        vi: 'Trang Cấp người chơi tính thêm tổng Nguyên Khí nhận khi lên cấp trong khoảng đã chọn.',
+        en: 'The Player Level page also adds up the Vigor you receive between the two levels you choose.',
+        zh: '玩家等级页面会合计所选等级区间内升级获得的元气值。'
+      },
+      {
+        vi: 'Các mục gập mở dùng chung một kiểu mũi tên; trang Hướng dẫn và Thẻ Bài Boong Tàu không còn khung trống dài.',
+        en: 'Everything that folds out has the same arrow; the Guides & Mechanics and Deck Defense pages no longer have long empty panels.',
+        zh: '所有可展开内容使用统一箭头；引导与机制和甲板保卫战页面不再出现大片空白面板。'
+      }
+    ],
+    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', zh: '打开搜索' } }
+  },
+  {
     id: 'stage-marks',
     date: '2026-12-23',
     title: {

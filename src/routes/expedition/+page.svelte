@@ -97,11 +97,13 @@
           <h3 class="mt-1 font-display text-lg text-foam-100">{text(challenge.name)}</h3>
           {#if text(challenge.mechanic)}<p class="mt-1 text-xs text-brass-300">{text(challenge.mechanic)}</p>{/if}
           {#if text(challenge.intro)}<ClampText text={text(challenge.intro) ?? ''} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
-          <details class="mt-3 rounded-lg border border-crimson-500/30 bg-crimson-500/5 p-3">
+          <details class="fold mt-3 rounded-lg border border-crimson-500/30 bg-crimson-500/5 p-3">
             <summary class="cursor-pointer">
-              <span class="inline-flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="skull" size={12} />{t(locale, 'expedition.boss')}</span>
-              <span class="ml-1 font-medium text-foam-100">{text(challenge.boss?.name)}</span>
-              {#if challenge.boss?.phases?.length}<span class="ml-1 text-2xs tabular-nums text-foam-500">· {challenge.boss.phases.length}</span>{/if}
+              <span class="min-w-0">
+                <span class="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="skull" size={12} />{t(locale, 'expedition.boss')}</span>
+                <span class="block font-medium text-foam-100">{text(challenge.boss?.name)}</span>
+              </span>
+              {#if challenge.boss?.phases?.length}<span class="ml-auto text-2xs tabular-nums text-foam-500">{t(locale, 'expedition.phases')} · {challenge.boss.phases.length}</span>{/if}
             </summary>
             <ol class="mt-2 space-y-2">
               {#each challenge.boss?.phases ?? [] as phase, index (index)}
@@ -113,7 +115,7 @@
             </ol>
           </details>
           {#if challenge.hints?.length}
-            <details class="mt-3 text-sm">
+            <details class="fold mt-3 text-sm">
               <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'expedition.hints')}</summary>
               <div class="mt-2 space-y-2 text-xs leading-5 text-foam-400">
                 {#each challenge.hints as hint, index (index)}<p>{text(hint)}</p>{/each}
@@ -172,7 +174,7 @@
           {#if text(enemy.quip)}<p class="mt-1 text-sm italic leading-6 text-foam-400">{text(enemy.quip)}</p>{/if}
           {#if text(enemy.tip)}<p class="mt-1.5 flex items-start gap-1.5 text-xs leading-5 text-brass-300"><Icon name="info" size={12} className="mt-0.5 shrink-0" />{text(enemy.tip)}</p>{/if}
           {#if enemy.phases?.length}
-            <details class="mt-1.5 text-xs">
+            <details class="fold mt-1.5 text-xs">
               <summary class="cursor-pointer text-2xs font-semibold text-foam-300">{t(locale, 'expedition.phases')} · {enemy.phases.length}</summary>
               <ul class="mt-1 space-y-1 leading-5 text-foam-400">
                 {#each enemy.phases as phase, index (index)}<li>{text(phase)}</li>{/each}

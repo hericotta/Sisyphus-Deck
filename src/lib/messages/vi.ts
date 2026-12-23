@@ -1013,6 +1013,8 @@ const vi = {
   "detail.next": "Tiếp: {name}",
   "story.textSmaller": "Chữ nhỏ hơn",
   "story.textLarger": "Chữ lớn hơn",
+  "characters.compare": "So sánh với nhân vật khác",
+  "story.resume": "Tới chỗ đọc dở",
 };
 
 export default vi;
