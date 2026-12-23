@@ -1,6 +1,6 @@
 <script lang="ts">
   /** How many entries of a list are ticked off and what the others still give. */
-  import { onMount } from 'svelte';
+  import { onMount, type Snippet } from 'svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { checklist } from '#lib/checklist.svelte';
   import RewardList from './RewardList.svelte';
@@ -8,9 +8,19 @@
   let {
     entries,
     hideDone = $bindable(false),
+    hideable = true,
     note = '',
-    locale
-  }: { entries: { mark: string; rewards: any[] }[]; hideDone?: boolean; note?: string; locale: Locale } = $props();
+    locale,
+    children
+  }: {
+    entries: { mark: string; rewards: any[] }[];
+    hideDone?: boolean;
+    /** Offers to hide what is ticked off; the page does it with `hideDone`. */
+    hideable?: boolean;
+    note?: string;
+    locale: Locale;
+    children?: Snippet;
+  } = $props();
 
   onMount(() => checklist.load());
 
@@ -33,9 +43,12 @@
 <div class="panel-flat mb-4 p-3 sm:px-4">
   <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
     <p class="text-sm font-medium text-foam-100">{count}</p>
-    <label class="flex items-center gap-2 text-xs text-foam-300">
-      <input type="checkbox" class="check-box" bind:checked={hideDone} disabled={!checklist.ready} />{t(locale, 'check.hideDone')}
-    </label>
+    {#if hideable}
+      <label class="flex items-center gap-2 text-xs text-foam-300">
+        <input type="checkbox" class="check-box" bind:checked={hideDone} disabled={!checklist.ready} />{t(locale, 'check.hideDone')}
+      </label>
+    {/if}
+    {@render children?.()}
     <button type="button" class="link-muted text-xs {done ? '' : 'invisible'}" onclick={() => checklist.clear(entries.map((entry) => entry.mark))}>{t(locale, 'check.clear')}</button>
   </div>
   <progress class="progress-bar mt-2" max={entries.length} value={done} aria-label={count}></progress>

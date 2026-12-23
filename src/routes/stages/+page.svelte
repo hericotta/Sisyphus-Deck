@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, type Locale } from '#lib/i18n';
+  import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -7,10 +7,14 @@
   import Portrait from '#lib/components/Portrait.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
+  import ChecklistBar from '#lib/components/ChecklistBar.svelte';
+  import { checklist } from '#lib/checklist.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let chapter = $derived(data.chapter);
+  const markOf = (id: number) => `stage:${id}`;
+  let nextOpen = $derived(data.ids.find((id: number) => !checklist.done.has(markOf(id))));
   let chapterTitle = $derived(chapter ? [display(chapter.number, locale).text, display(chapter.name, locale).text].filter(Boolean).join(' · ') : '');
 </script>
 
@@ -55,24 +59,34 @@
 </FilterBar>
 
 {#if data.items.length}
+  <ChecklistBar entries={data.ids.map((id: number) => ({ mark: markOf(id), rewards: [] }))} hideable={false} note={t(locale, 'stage.checkNote')} {locale}>
+    {#if nextOpen}<a href="/stages/{nextOpen}" class="link text-xs">{t(locale, 'stage.nextOpen')}</a>{/if}
+  </ChecklistBar>
   <EntityGrid>
     {#each data.items as stage (stage.id)}
       {@const name = display(stage.name, locale)}
       {@const description = display(stage.description, locale)}
+      {@const done = checklist.done.has(markOf(stage.id))}
+      <div class="relative grid">
+      <!-- beside the link, not in it: the first line leaves room for the box -->
+      <label class="absolute top-0 left-0 z-10 grid size-11 cursor-pointer place-items-center">
+        <input type="checkbox" class="check-box" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'stage.clearedMark', { name: [stage.stageIndex, name.text].filter(Boolean).join(' ') })} onchange={(event) => checklist.mark(markOf(stage.id), event.currentTarget.checked)} />
+      </label>
       <a href={stage.path} class="panel-flat link-tile flex-col items-stretch gap-2.5 p-3">
-        <span class="flex items-center gap-2">
+        <span class="flex items-center gap-2 pl-7">
           {#if stage.stageIndex}<span class="chip chip-gold shrink-0">{stage.stageIndex}</span>{/if}
           {#if stage.chapter}<span class="truncate text-2xs text-foam-500">{display(stage.chapter, locale).text}</span>{/if}
           {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>Lv {stage.commentLevel}</span>{/if}
         </span>
         <span class="min-w-0">
-          <span class="link-tile-title">{name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}</span>
+          <span class="link-tile-title {done ? 'line-through decoration-foam-500' : ''}">{name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}</span>
           {#if description.text}<span class="block truncate text-2xs leading-4 text-foam-500">{description.text}</span>{/if}
         </span>
         {#if stage.heads.length}
-          <span class="mt-auto flex gap-1.5">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>
+          <span class="mt-auto flex gap-1.5 {done ? 'opacity-50' : ''}">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>
         {/if}
       </a>
+      </div>
     {/each}
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />

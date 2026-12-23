@@ -1005,6 +1005,15 @@ const en: typeof vi = {
   "items.way.dismantle": "Dismantling equipment",
   "home.progress": "Your progress",
   "home.progress.plans": "{n} in plan",
+  "stage.cleared": "Cleared",
+  "stage.clearedMark": "Mark as cleared: {name}",
+  "stage.nextOpen": "Next stage not cleared",
+  "stage.checkNote": "The marks are shared with the Whole-game Resource Totals page.",
+  "detail.near": "Previous and next",
+  "detail.previous": "Previous: {name}",
+  "detail.next": "Next: {name}",
+  "story.textSmaller": "Smaller text",
+  "story.textLarger": "Larger text",
 };
 
 export default en;

@@ -3,6 +3,7 @@ import { getTidemarks, getUpcoming } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { matchesQuery, searchText } from '#lib/search-text';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { byRarity } from '#lib/server/neighbours';
 
 function haystack(card: any): string {
   return searchText([
@@ -47,8 +48,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     if (sort === 'name') return String(a.name?.[locals.locale] ?? a.name?.en ?? a.name?.zh ?? '').localeCompare(String(b.name?.[locals.locale] ?? b.name?.en ?? b.name?.zh ?? ''), locals.locale);
     if (sort === 'hero') return Number(a.hero?.id ?? 0) - Number(b.hero?.id ?? 0) || b.id - a.id;
     if (sort === 'id') return b.id - a.id;
-    return Number(b.rareLevel ?? 0) - Number(a.rareLevel ?? 0) || b.id - a.id;
-    return a.id - b.id;
+    return byRarity(a, b);
   });
 
   const page = paginate(filtered, url.searchParams.get('page'), 24);

@@ -1004,6 +1004,15 @@ const vi = {
   "items.way.dismantle": "Phân giải trang bị",
   "home.progress": "Tiến độ của bạn",
   "home.progress.plans": "{n} mục",
+  "stage.cleared": "Đã qua",
+  "stage.clearedMark": "Đánh dấu đã qua: {name}",
+  "stage.nextOpen": "Màn chưa qua tiếp theo",
+  "stage.checkNote": "Dấu dùng chung với trang Tổng tài nguyên toàn game.",
+  "detail.near": "Mục trước và sau",
+  "detail.previous": "Trước: {name}",
+  "detail.next": "Tiếp: {name}",
+  "story.textSmaller": "Chữ nhỏ hơn",
+  "story.textLarger": "Chữ lớn hơn",
 };
 
 export default vi;

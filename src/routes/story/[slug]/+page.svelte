@@ -14,6 +14,7 @@
   import PostCard from '#lib/components/PostCard.svelte';
   import ScriptLinks from '#lib/components/ScriptLinks.svelte';
   import ScriptView from './ScriptView.svelte';
+  import TextSize from './TextSize.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -158,8 +159,12 @@
   {/if}
 
   {#if entry.blocks.length}
-    <section>
-      <h2 class="section-title mb-4">{t(locale, 'story.lines')}</h2>
+    <section class="script-lines">
+      <div class="script-progress" aria-hidden="true"></div>
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <h2 class="section-title">{t(locale, 'story.lines')}</h2>
+        <TextSize {locale} />
+      </div>
       <ScriptView blocks={entry.blocks} cast={entry.cast} {locale} />
       <div bind:this={ending} class="h-px"></div>
     </section>
@@ -212,6 +217,39 @@
 </EntityDetailLayout>
 
 <style>
+  /* How far the lines have been scrolled, under the top bar; browsers without scroll
+     timelines leave it out. */
+  .script-progress {
+    display: none;
+  }
+  @supports (animation-timeline: view()) {
+    .script-lines {
+      view-timeline: --script-lines block;
+    }
+    .script-progress {
+      display: block;
+      position: sticky;
+      top: var(--topbar-height);
+      z-index: 10;
+      height: 3px;
+      margin-bottom: -3px;
+      background: var(--color-crimson-500);
+      transform-origin: 0 50%;
+      animation: script-progress linear both;
+      animation-timeline: --script-lines;
+      animation-range: contain;
+    }
+  }
+  @media (min-width: 64rem) {
+    .script-progress {
+      top: var(--topbar-height-lg);
+    }
+  }
+  @keyframes script-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
   .script-music {
     cursor: pointer;
   }

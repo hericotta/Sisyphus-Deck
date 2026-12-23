@@ -1,10 +1,12 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { t, type Locale } from '#lib/i18n';
+  import { t, tf, type Locale } from '#lib/i18n';
+  import { display } from '#lib/format';
   import { page } from '$app/state';
   import { domainById, type DomainId } from '#lib/domain';
   import { pageArt } from '#lib/page-art';
   import { r2Src } from '#lib/assets';
+  import type { Neighbour } from '#lib/server/neighbours';
   import Icon from './Icon.svelte';
   import DetailTabs from './DetailTabs.svelte';
   import Portrait from './Portrait.svelte';
@@ -28,6 +30,7 @@
     art = null,
     actions,
     tabs = [],
+    near = null,
     aside,
     heroBody,
     heroSide,
@@ -54,6 +57,8 @@
     art?: string | null;
     actions?: Snippet;
     tabs?: Tab[];
+    /** The records before and after this one in their list. */
+    near?: { previous: Neighbour | null; next: Neighbour | null } | null;
     aside?: Snippet;
     /** Extra hero content (summary, key stats) shown under the chips. */
     heroBody?: Snippet;
@@ -69,13 +74,33 @@
   let banner = $derived(r2Src(art) ?? pageArt(page.url.pathname));
 </script>
 
-<nav class="mb-3 flex items-center gap-1.5 text-2xs text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
-  {#if parentHref}
-    <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
-    <Icon name="chevron-right" size={11} />
+<div class="mb-3 flex items-center justify-between gap-4 text-2xs">
+  <nav class="flex min-w-0 items-center gap-1.5 text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
+    {#if parentHref}
+      <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
+      <Icon name="chevron-right" size={11} />
+    {/if}
+    <span class="truncate text-foam-300" aria-current="page">{title}</span>
+  </nav>
+  {#if near}
+    <nav class="-my-2 flex shrink-0 gap-1" aria-label={t(locale, 'detail.near')}>
+      {#each [{ item: near.previous, rel: 'prev', key: 'detail.previous', icon: 'arrow-left' }, { item: near.next, rel: 'next', key: 'detail.next', icon: 'arrow-right' }] as const as step (step.rel)}
+        {#if step.item}
+          {@const name = [step.item.index, display(step.item.name, locale).text].filter(Boolean).join(' ')}
+          <a
+            href={step.item.path}
+            rel={step.rel}
+            class="flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-md px-2 text-foam-400 transition-colors hover:bg-hull-800 hover:text-foam-100 {step.rel === 'next' ? 'flex-row-reverse' : ''}"
+            aria-label={tf(locale, step.key, { name })}
+          >
+            <Icon name={step.icon} size={14} />
+            <span class="max-w-40 truncate max-sm:hidden">{name}</span>
+          </a>
+        {/if}
+      {/each}
+    </nav>
   {/if}
-  <span class="truncate text-foam-300" aria-current="page">{title}</span>
-</nav>
+</div>
 
 {#snippet identity(large: boolean)}
   {#if eyebrow}

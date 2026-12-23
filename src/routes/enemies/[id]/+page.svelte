@@ -56,6 +56,7 @@
   thumbIcon="skull"
   {locale}
   {tabs}
+  near={data.near}
 >
   {#snippet chips()}
     {#if enemy.rating}<span class="chip {enemy.rating === 3 ? 'chip-ember' : enemy.rating === 2 ? 'chip-gold' : ''}">{enemyTierLabel(locale, enemy.rating)}</span>{/if}

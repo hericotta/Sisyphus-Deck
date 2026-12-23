@@ -205,6 +205,7 @@
   title={name.text ?? t(locale, 'characters.title')}
   {locale}
   {tabs}
+  near={data.near}
 >
   {#snippet media()}
     <SplashArt

@@ -65,6 +65,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     })),
     // Title, summary and scene of the chosen chapter for the page header.
     chapter: chapter ? (all.find((stage) => String(stage.chapter?.id) === chapter)?.chapter ?? null) : null,
+    // Every stage of the list, also those of the other pages.
+    ids: filtered.map((stage) => stage.id),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, chapter, sort },
     facets: { chapters },

@@ -6,14 +6,15 @@
     <meta name="theme-color" content="#0d0f14" />
     <script>
       (function () {
-        var theme;
-        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        var theme, size;
+        try { theme = localStorage.getItem('theme'); size = localStorage.getItem('st-text-size'); } catch (e) {}
         if (theme !== 'light' && theme !== 'dark') {
           theme = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         }
         var root = document.documentElement;
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
+        if (/^(14|15|17|19|22)$/.test(size)) root.style.setProperty('--script-size', size / 16 + 'rem');
         if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f2f2f2');
       })();
     </script>

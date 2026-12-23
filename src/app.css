@@ -1587,7 +1587,7 @@ html[data-theme='light'] ::selection {
   white-space: pre-line;
   overflow-wrap: anywhere;
   max-width: 72ch;
-  font-size: 0.9375rem;
+  font-size: var(--script-size, 0.9375rem);
   line-height: 1.85;
   color: var(--color-foam-200, inherit);
 }
