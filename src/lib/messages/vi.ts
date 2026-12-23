@@ -1018,6 +1018,8 @@ const vi = {
   "story.hideRead": "Ẩn đoạn đã đọc",
   "story.allRead": "Đã đọc hết phần này.",
   "items.stockNote": "Lưu trong trình duyệt này, dùng chung với Kế hoạch nuôi.",
+  "common.openAll": "Mở tất cả",
+  "common.closeAll": "Thu gọn tất cả",
 };
 
 export default vi;

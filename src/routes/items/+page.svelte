@@ -7,6 +7,7 @@
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
+  import SectionNav from '#lib/components/SectionNav.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -59,11 +60,15 @@
 </FilterBar>
 
 {#if data.groups.length}
+  <SectionNav
+    label={t(locale, 'common.onThisPage')}
+    items={data.groups.map((group: any) => ({ id: `items-${group.id}`, label: itemCategoryLabel(locale, group.id), count: group.items.length }))}
+  />
   <div class="space-y-5">
     {#each data.groups as group (group.id)}
-      <section>
-        <h2 class="section-title mb-2">{itemCategoryLabel(locale, group.id)} <span class="tabular-nums text-foam-500">{group.items.length}</span></h2>
-        <EntityGrid>
+      <section id={`items-${group.id}`} class="anchor-target" aria-labelledby={`items-${group.id}-title`}>
+        <h2 id={`items-${group.id}-title`} class="section-title mb-2">{itemCategoryLabel(locale, group.id)} <span class="tabular-nums text-foam-500">{group.items.length}</span></h2>
+        <EntityGrid columns="pairs">
           {#each group.items as item (item.path)}
             <LinkTile
               href={item.path}

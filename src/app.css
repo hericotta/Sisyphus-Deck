@@ -1050,6 +1050,20 @@
   a.link-tile:hover .link-tile-title {
     @apply text-crimson-300;
   }
+  @media (width < 40rem) {
+    .tile-pairs .link-tile {
+      @apply gap-2 p-2;
+    }
+    .tile-pairs .link-tile-title {
+      @apply line-clamp-3 text-xs leading-4;
+    }
+    .tile-pairs .link-tile > svg {
+      display: none;
+    }
+    .tile-pairs .link-tile-title + span {
+      @apply whitespace-normal!;
+    }
+  }
 
   /* Rows of a character's profile card (ProfileList.svelte). */
   .profile-list {

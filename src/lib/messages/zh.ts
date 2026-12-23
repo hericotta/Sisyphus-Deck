@@ -1019,6 +1019,8 @@ const zh: typeof vi = {
   "story.hideRead": "隐藏已读",
   "story.allRead": "本部分已全部读完。",
   "items.stockNote": "保存在此浏览器中，与培养规划共用。",
+  "common.openAll": "全部展开",
+  "common.closeAll": "全部收起",
 };
 
 export default zh;
