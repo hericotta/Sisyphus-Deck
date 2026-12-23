@@ -343,3 +343,22 @@ Recreated in CSS (no official UI images are copied):
 | `ft/frame.webp` dark footer | `.site-footer` | |
 | light sections #f2f2f2 + blueprint grid | light `--color-hull-*`, body grid | 64px grid, `--grid-line` |
 | Archivo Black numerals | `--font-num`, `.font-num` | Latin only: digits/ASCII, never localized text |
+
+## Screens of every size (2026-12-23)
+
+Phone, tablet and desktop layouts use the Tailwind breakpoints. Everything outside that range is
+in `src/screens.css`, which is not in a cascade layer and therefore wins over the utilities.
+
+| Screen | Rule |
+| --- | --- |
+| From 2200 px (`3xl`) and 3000 px (`4xl`) | Wider content column (`--content-max`), more grid columns |
+| Large in both directions (from 2400 × 1300, 3200 × 1800) | Larger root size; write sizes in rem so they follow |
+| Televisions (`html[data-tv]`, set from the user agent in `app.html`) | Larger root size, thick focus marks for a remote control |
+| Up to 500 px high | The top bar and section bars scroll away; menu and settings scroll as a whole |
+| Up to 368 px wide | Settings panel lined up with the screen edge |
+| Up to 248 px wide (watches) | One column, search box on its own line |
+| Folded devices (`horizontal-` / `vertical-viewport-segments: 2`) | Columns meet at the fold, dialogs stay on one side of it |
+
+Running text stops at `--measure` (about 100 characters a line) at any width.
+
+Checked in Chromium with emulated viewports, display features and user agents, not on the devices.

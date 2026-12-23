@@ -126,7 +126,7 @@
 {/snippet}
 
 {#if heroSide}
-  <div class="zr-enter grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+  <div class="hero-split zr-enter grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
     <header class="detail-hero detail-hero-overlay" data-detail-header data-archetype={archetype}>
       {#if media}
         <div class="detail-hero-art">{@render media()}</div>
@@ -154,7 +154,7 @@
 {/if}
 
 {#if tabs.length}
-  <div class="pointer-events-none mt-4 flex justify-center lg:sticky lg:top-[calc(var(--topbar-height-lg)+0.5rem)] lg:z-20">
+  <div class="detail-tabs-bar pointer-events-none mt-4 flex justify-center lg:sticky lg:top-[calc(var(--topbar-height-lg)+0.5rem)] lg:z-20">
     <DetailTabs {tabs} label={t(locale, 'detail.sections')} />
   </div>
 {/if}
@@ -173,5 +173,5 @@
 
 {#if tabs.length}
   <!-- room for the floating section bar on phones -->
-  <div class="h-16 lg:hidden" aria-hidden="true"></div>
+  <div class="detail-tabs-room h-16 lg:hidden" aria-hidden="true"></div>
 {/if}

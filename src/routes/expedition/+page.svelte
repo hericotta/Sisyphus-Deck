@@ -168,7 +168,7 @@
 
   <section id="ex-enemies" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'expedition.enemies')}</h2>
-    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each allEnemies ? (ex.enemies ?? []) : (ex.enemies ?? []).slice(0, ENEMY_LIMIT) as enemy (enemy.id)}
         <li class="panel p-3.5">
           <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={enemy.iconSrc} size={44} icon="skull" />{text(enemy.name)}</p>
@@ -200,7 +200,7 @@
       </div>
     </div>
     <div class="mb-3"><ListFilter bind:value={query} placeholder={t(locale, 'expedition.filter')} shown={shownBreakthroughs.length} total={breakthroughs.length} /></div>
-    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each visibleBreakthroughs as item (item.id)}
         <li class="tile">
           <div class="flex flex-wrap items-center gap-2">

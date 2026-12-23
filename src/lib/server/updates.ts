@@ -86,6 +86,37 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'every-screen',
+    date: '2026-12-23',
+    title: {
+      vi: 'Giao diện vừa với nhiều loại màn hình hơn',
+      en: 'The site fits many more kinds of screens',
+      zh: '界面适配更多类型的屏幕'
+    },
+    points: [
+      {
+        vi: 'Màn hình 2K, siêu rộng, 4K và cửa sổ trải hai màn hình: danh sách có thêm cột, chữ lớn hơn trên màn 4K và TV.',
+        en: '2K, ultrawide and 4K screens and windows across two monitors: lists have more columns, and text is larger on 4K screens and televisions.',
+        zh: '2K、超宽屏、4K 以及横跨两台显示器的窗口：列表列数更多，4K 屏幕和电视上的文字更大。'
+      },
+      {
+        vi: 'Màn hình thấp (điện thoại xoay ngang, màn ngoài của máy gập, màn phụ dẹt): thanh trên cùng và thanh mục không còn che nội dung khi cuộn.',
+        en: 'Short screens (phones on their side, cover screens of folding phones, strip displays): the top bar and the section bars no longer cover the page while scrolling.',
+        zh: '较矮的屏幕（横屏手机、折叠手机外屏、长条副屏）：滚动时顶栏和分区栏不再遮挡内容。'
+      },
+      {
+        vi: 'Điện thoại gập đang gập nửa: các cột và bảng chỉ số tránh đường gập. Trang cũng vừa với màn hình đồng hồ.',
+        en: 'Folding phones while half folded: columns and stat tables keep clear of the fold. Pages also fit on watches.',
+        zh: '折叠手机半折时：分栏和属性表会避开折痕。页面也能适配手表屏幕。'
+      },
+      {
+        vi: 'Đoạn văn dừng ở khoảng 100 ký tự mỗi dòng để dễ đọc trên màn hình rộng. Bảng Cài Đặt không còn bị cắt mép trên điện thoại hẹp.',
+        en: 'Running text stops at about 100 characters a line, easier to read on wide screens. The settings are no longer cut off on narrow phones.',
+        zh: '正文每行约 100 个字符即换行，宽屏上更易阅读。设置面板在窄屏手机上不再被裁切。'
+      }
+    ]
+  },
+  {
     id: 'recently-viewed',
     date: '2026-12-23',
     title: {

@@ -64,7 +64,7 @@
 </script>
 
 {#if open}
-  <div class="fixed inset-0 z-[var(--z-dialog)] flex items-start justify-center overflow-y-auto overscroll-contain bg-hull-950/70 p-4 backdrop-blur-sm sm:pt-[12vh]">
+  <div class="search-palette fixed inset-0 z-[var(--z-dialog)] flex items-start justify-center overflow-y-auto overscroll-contain bg-hull-950/70 p-4 backdrop-blur-sm sm:pt-[12vh]">
     <button
       type="button"
       class="absolute inset-0 cursor-default"

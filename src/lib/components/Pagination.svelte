@@ -31,7 +31,7 @@
       <span class="mx-1 text-hull-500" aria-hidden="true">/</span>
       <span>{t(locale, 'common.of')} {totalPages}</span>
     </p>
-    <div class="flex items-center gap-1">
+    <div class="flex flex-wrap items-center gap-1">
       <a
         href={page <= 1 ? undefined : href(page - 1)}
         role={page <= 1 ? 'link' : undefined}

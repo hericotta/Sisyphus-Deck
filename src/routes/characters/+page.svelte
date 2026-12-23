@@ -62,7 +62,7 @@
   resetLabel={t(locale, 'common.reset')}
   resetHref="/characters"
 >
-  <label class="min-w-[200px] flex-1">
+  <label class="min-w-[min(12.5rem,100%)] flex-1">
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'characters.search')} />
   </label>

@@ -31,12 +31,12 @@
         <div class="flex flex-wrap items-start gap-3">
           <Portrait src={set.suit?.iconSrc} icon="shield" size={48} />
           <div class="min-w-0 flex-1">
-            <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[15px] font-semibold text-foam-100">
+            <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[0.9375rem] font-semibold text-foam-100">
               <a href={set.path} class="min-w-0 break-words hover:text-crimson-300">{display(set.name, locale).text ?? t(locale, 'equipment.suit')}</a>
             </h2>
-            <p class="mt-0.5 text-[11px] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
+            <p class="mt-0.5 text-[0.6875rem] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>
-          <a href={set.path} class="btn btn-ghost h-8 text-[11px]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
+          <a href={set.path} class="btn btn-ghost h-8 text-[0.6875rem]">{t(locale, 'common.details')}<Icon name="arrow-right" size={12} /></a>
         </div>
 
         {#if effects.length}
@@ -45,13 +45,13 @@
               <div class="tile">
                 <p class="mb-1 text-2xs font-semibold text-brass-300">{t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')}</p>
                 {#each effect.items as item}
-                  <p class="text-[11px] leading-5 text-foam-400">{item.label}: <span class="text-foam-100">{item.value}</span></p>
+                  <p class="text-[0.6875rem] leading-5 text-foam-400">{item.label}: <span class="text-foam-100">{item.value}</span></p>
                 {/each}
               </div>
             {/each}
           </div>
         {:else}
-          <p class="mt-3 text-[11px] text-foam-500">{t(locale, 'common.noData')}</p>
+          <p class="mt-3 text-[0.6875rem] text-foam-500">{t(locale, 'common.noData')}</p>
         {/if}
 
         <RarityStrip levels={set.rarityLevels} />

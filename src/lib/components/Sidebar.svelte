@@ -139,7 +139,7 @@
           <span class="h-3 w-[3px] -skew-x-[18deg] bg-foam-100"></span>
           <span class="h-3 w-[3px] -skew-x-[18deg] bg-foam-100"></span>
           <span class="ml-0.5 -skew-x-[18deg] bg-foam-100 px-1.5 leading-3">
-            <span class="inline-block skew-x-[18deg] truncate text-[9px] font-semibold italic tracking-[0.14em] text-hull-950">{t(locale, 'site.subtitle')}</span>
+            <span class="inline-block skew-x-[18deg] truncate text-[0.5625rem] font-semibold italic tracking-[0.14em] text-hull-950">{t(locale, 'site.subtitle')}</span>
           </span>
         </span>
       </span>

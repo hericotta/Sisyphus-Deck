@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../app.css';
+  import '../screens.css';
   import { onMount } from 'svelte';
   import type { Snippet } from 'svelte';
   import type { LayoutData } from './$types';

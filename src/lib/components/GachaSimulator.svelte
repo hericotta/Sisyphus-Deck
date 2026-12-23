@@ -101,7 +101,7 @@
 {#if current}
   <div class="panel p-4 sm:p-5">
     <div class="flex flex-wrap items-end gap-3">
-      <label class="flex min-w-48 flex-1 flex-col gap-1 text-xs text-foam-400 sm:max-w-72">
+      <label class="flex min-w-[min(12rem,100%)] flex-1 flex-col gap-1 text-xs text-foam-400 sm:max-w-72">
         {t(locale, 'gcalc.banner')}
         <select class="select w-full" bind:value={bannerId}>
           {#each options as option (option.banner.id)}

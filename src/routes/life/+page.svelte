@@ -85,7 +85,7 @@
           {/each}
         </ul>
       {/if}
-      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each cut(section.id, section.list) as entry (entry.id)}
           <li class="tile">
             <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={entry.iconSrc} icon="package" size={48} />{display(entry.name, locale).text}</p>
@@ -105,7 +105,7 @@
   {#if furniture.length}
     <section id="life-furniture" class="panel anchor-target p-4 sm:p-5">
       <h2 class="font-display text-lg text-foam-100">{t(locale, 'life.furniture')}</h2>
-      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each cut('furniture', furniture) as item (item.id)}
           <li class="tile">
             <div class="flex flex-wrap items-center gap-1.5">

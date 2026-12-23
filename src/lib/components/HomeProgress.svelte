@@ -54,7 +54,7 @@
           <Icon name={row.icon} size={16} className="shrink-0 text-brass-400" />
           <span class="min-w-0 flex-1">
             <span class="flex items-baseline justify-between gap-2">
-              <span class="truncate text-[13px] font-medium text-foam-100 transition-colors group-hover:text-crimson-300">{row.label}</span>
+              <span class="truncate text-[0.8125rem] font-medium text-foam-100 transition-colors group-hover:text-crimson-300">{row.label}</span>
               <span class="shrink-0 text-2xs tabular-nums text-foam-400">{row.text}</span>
             </span>
             {#if row.total}<progress class="progress-bar mt-1.5" max={row.total} value={row.done} aria-label="{row.label}: {row.text}"></progress>{/if}

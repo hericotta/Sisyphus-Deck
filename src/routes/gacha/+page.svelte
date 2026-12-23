@@ -62,7 +62,7 @@
   </a>
 {/snippet}
 
-<div class="space-y-5">
+<div class="grid grid-cols-1 gap-5 3xl:grid-cols-2">
   {#each data.banners as banner (banner.id)}
     {@const name = display(banner.name, locale).text ?? `#${banner.id}`}
     {@const desc = display(banner.description, locale).text}

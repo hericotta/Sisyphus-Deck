@@ -17,7 +17,7 @@
     {itemGroupLabel(locale, side, group.kind)}
     {#if group.entries.length > 1}<span class="tabular-nums text-foam-500">{group.entries.length}</span>{/if}
   </h3>
-  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
     {#each entries as entry, index (index)}
       <LinkTile {...itemEntryTile(locale, side, group.kind, entry)} />
     {/each}

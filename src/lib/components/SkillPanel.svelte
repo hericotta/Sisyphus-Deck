@@ -51,7 +51,7 @@
     {/if}
   </div>
 
-  <p class="mt-2 whitespace-pre-wrap text-[13px] leading-[1.55] text-foam-300">
+  <p class="mt-2 whitespace-pre-wrap text-[0.8125rem] leading-[1.55] text-foam-300">
     {#if description.text}{description.text}{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
   </p>
 

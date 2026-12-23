@@ -30,7 +30,7 @@
 
 <span
   class="portrait {round ? 'portrait-round' : ''} {rarity ? 'portrait-rarity' : ''} {className}"
-  style="--size:{size}px;{rarity ? rarityStyle(rarity) : ''}"
+  style="--size:{size / 16}rem;{rarity ? rarityStyle(rarity) : ''}"
   role={label ? 'img' : undefined}
   aria-label={label || undefined}
   aria-hidden={label ? undefined : 'true'}
