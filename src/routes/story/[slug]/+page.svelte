@@ -241,7 +241,8 @@
 
   {#if group?.previous || group?.next}
     <nav class="grid gap-2 border-t border-hull-600/60 pt-4 sm:grid-cols-2" aria-label={t(locale, 'story.title')}>
-      {#each [{ item: group.previous, rel: 'prev', key: 'story.previous' }, { item: group.next, rel: 'next', key: 'story.next' }] as const as step (step.rel)}
+      <!-- A new link for each part: one used again would have the touch that opened this part fetch the one after it. -->
+      {#each [{ item: group.previous, rel: 'prev', key: 'story.previous' }, { item: group.next, rel: 'next', key: 'story.next' }] as const as step (step.rel + step.item?.path)}
         {#if step.item}
           <a href={step.item.path} rel={step.rel} data-sveltekit-preload-data={step.item.path === fetched ? 'off' : undefined} class="panel-flat link-tile {step.rel === 'next' ? 'flex-row-reverse text-right sm:col-start-2' : ''}">
             <Icon name={step.rel === 'next' ? 'arrow-right' : 'arrow-left'} size={16} className="shrink-0 text-crimson-300" />
