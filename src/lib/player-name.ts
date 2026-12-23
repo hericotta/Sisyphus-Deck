@@ -60,7 +60,7 @@ const RULES: Record<string, Rule> = {
     // "the" is part of the word, but the tests below still see it on its left.
     word: /(?:\b[Tt]he )?(?:N-)?\bNavigator\b/g,
     before:
-      /(?:\b(?:(?:become|becoming|became|be|outlines|part of|proficient at|grow into|Sisyphus or|live combat exercise for) (?:the )?|(?:a|an|new|previous|past|every|this|my|your|his|our|its|great|real|true|appointed|best|Sisyphus|Sisyphus's|call you|calling you|Reach) )|\*my\* |· (?:the )?)$/i,
+      /(?:\b(?:(?:become|becoming|became|be|outlines|part of|proficient at|grow into|Sisyphus or|live combat exercise for) (?:the )?|(?:a|an|new|previous|past|every|this|my|your|his|our|its|great|real|true|appointed|best|Sisyphus|Sisyphus's|call you|calling you|Reach) )|· (?:the )?)$/i,
     after:
       /^(?:-to-be|'s Handbook|'s Course$|'s Ship\b|'s assessment\b|'s selection and| of the "?Sisyphus| Rank\b| Orders\b| Qualification\b| inauguration\b| tools:| plushie| \d+ crew| better fulfill| Navigator\b)/,
     around: [

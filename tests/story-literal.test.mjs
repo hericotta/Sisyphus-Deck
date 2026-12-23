@@ -42,7 +42,7 @@ function problemsFor(zh, target, where, lang) {
   return problems;
 }
 
-const entries = JSON.parse(fs.readFileSync('data/localization/story-literal-translations.json', 'utf8')).entries;
+const { entries, lines: ownLines } = JSON.parse(fs.readFileSync('data/localization/story-literal-translations.json', 'utf8'));
 
 test('every story literal translation keeps placeholders, numbers and script', () => {
   const problems = [];
@@ -50,6 +50,22 @@ test('every story literal translation keeps placeholders, numbers and script', (
     for (const lang of ['vi', 'en']) {
       const target = translation[lang];
       if (target) problems.push(...problemsFor(zh, target, `${lang} "${zh.slice(0, 40)}"`, lang));
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('a line with its own wording is the line it was written for, and needs it', () => {
+  const chapters = new Map([...script.chapters, ...script.extraChapters].map((chapter) => [chapter.fileName, chapter.lines]));
+  const problems = [];
+  for (const [at, { zh, ...own }] of Object.entries(ownLines)) {
+    const [fileName, line] = at.split(':');
+    assert.equal(chapters.get(fileName)?.[line]?.text, zh, `${at}: another line stands here now`);
+    assert.ok(Object.keys(own).length > 0, `${at}: no translation`);
+    for (const [lang, target] of Object.entries(own)) {
+      assert.ok(['vi', 'en'].includes(lang), `${at}: ${lang}`);
+      assert.notEqual(target, entries[zh][lang], `${at}: the same as the shared ${lang} text`);
+      problems.push(...problemsFor(zh, target, `${lang} ${at}`, lang));
     }
   }
   assert.deepEqual(problems, []);

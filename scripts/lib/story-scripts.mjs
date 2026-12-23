@@ -8,7 +8,7 @@
  */
 import { fillPlayer, navigatorName } from './placeholders.mjs';
 import { splashBase } from './art.mjs';
-import { hiddenSpeaker, NOBODY, PLAYER } from './story-speakers.mjs';
+import { hiddenSpeaker, namedSpeaker, NOBODY, PLAYER } from './story-speakers.mjs';
 
 /** The scripts put this sailor boy on screen for Lorenzo and for young Severin. */
 const STAND_IN = 'Npcsailor';
@@ -27,10 +27,11 @@ function mostCommon(counts) {
 }
 
 /**
- * localize(zh): localized value of a literal; heroBrief(hero): the short record
+ * localize(zh): localized value of a literal; lineTranslations: { "3001ps:73": { zh, vi, en } } for a
+ * line whose Chinese somebody else says too, in another tone; heroBrief(hero): the short record
  * other pages use; art: loadArt() of scripts/lib/art.mjs.
  */
-export function storyScriptReader({ overlay, characters, stages, affinityRows, localize, heroBrief, art }) {
+export function storyScriptReader({ overlay, characters, stages, affinityRows, localize, lineTranslations = {}, heroBrief, art }) {
   const heroByName = new Map(characters.filter((hero) => hero.name?.zh).map((hero) => [hero.name.zh, hero]));
   const heroByArt = new Map(characters.filter((hero) => hero.dataName).map((hero) => [splashBase(hero.dataName), hero]));
   const chapters = new Map([...(overlay?.chapters ?? []), ...(overlay?.extraChapters ?? [])].map((chapter) => [chapter.fileName, chapter]));
@@ -86,13 +87,15 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
     const cast = new Map();
     let scene = null;
     const sprites = spritesOf(chapter ? [chapter] : []);
-    const lines = (chapter?.lines ?? []).map((line, index) => {
+    const lines = (chapter?.lines ?? []).map((source, index) => {
+      const line = { ...source, label: namedSpeaker(fileName, index) ?? source.label };
       const speaker = speakerOf(line, { fileName, index, sprites });
       if (speaker && !cast.has(speaker.key)) cast.set(speaker.key, { index: cast.size, ...speaker });
       const next = line.bg ? sceneOf(line.bg) : null;
       const sceneSrc = next && next !== scene ? next : null;
       scene = next ?? scene;
-      const textValue = textOf(line.text);
+      const { vi, en } = lineTranslations[`${fileName}:${index}`] ?? {};
+      const textValue = { ...textOf(line.text), ...(vi ? { vi } : {}), ...(en ? { en } : {}) };
       return {
         type: line.type === 'OP' ? 'choice' : speaker ? 'speech' : 'narration',
         who: speaker ? cast.get(speaker.key).index : null,

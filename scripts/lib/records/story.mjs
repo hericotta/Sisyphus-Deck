@@ -39,7 +39,8 @@ export function buildStory({
   }
   // Story text the game ships only as literal Chinese, translated in-repo.
   const storyLiteralFile = path.join(ROOT, 'data', 'localization', 'story-literal-translations.json');
-  const storyLiteral = new Map(Object.entries(fs.existsSync(storyLiteralFile) ? readJson(storyLiteralFile).entries : {}));
+  const storyTranslations = fs.existsSync(storyLiteralFile) ? readJson(storyLiteralFile) : { entries: {} };
+  const storyLiteral = new Map(Object.entries(storyTranslations.entries));
   function storyLocalized(keyOrText) {
     if (keyOrText === null || keyOrText === undefined || keyOrText === '') return null;
     if (typeof keyOrText === 'string' && !zhMap.has(keyOrText) && storyLiteral.has(keyOrText)) {
@@ -149,6 +150,7 @@ export function buildStory({
     stages,
     affinityRows,
     localize: storyLocalized,
+    lineTranslations: storyTranslations.lines,
     heroBrief,
     art: { mediaSrc, avatarSrc }
   });

@@ -6,7 +6,7 @@ import { table } from './support/tables.mjs';
 import { register } from 'node:module';
 import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.mjs';
 import { storyScriptReader } from '../scripts/lib/story-scripts.mjs';
-import { correctedLines } from '../scripts/lib/story-speakers.mjs';
+import { correctedLines, renamedLines } from '../scripts/lib/story-speakers.mjs';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
@@ -49,6 +49,7 @@ test('a script is read into speakers, scenes, music and its place in the game', 
     stages: [{ id: 1002, path: '/stages/1002', stageIndex: '1-2', name: text('stage'), chapter: { id: 7 }, avgIds: ['1002bb'] }],
     affinityRows: [{ Story: 'JiaHobbyLevel1', HeroID: 1, Level: 1 }],
     localize: text,
+    lineTranslations: { '1002bb:3': { zh: 'four', vi: 'vi:other' } },
     heroBrief: ({ id }) => ({ id }),
     art: { mediaSrc: (family, name) => (!name || name === 'Missing' ? null : `${family}/${name}`) }
   });
@@ -69,6 +70,7 @@ test('a script is read into speakers, scenes, music and its place in the game', 
   assert.equal(script.cast[3].name.zh, '乙 · 研究员');
   assert.deepEqual(lines.map((line) => line.sceneSrc ?? null).filter(Boolean), ['scenes/Deck', 'scenes/Cabin'], 'a scene is shown once');
   assert.equal(lines[8].textValue.en, 'en:nine Navigator');
+  assert.deepEqual([lines[3].textValue.vi, lines[3].textValue.en], ['vi:other', 'en:four'], 'a line can have a wording of its own');
   assert.equal(bgSrc, 'scenes/Deck');
   assert.deepEqual(heroes, [{ id: 1 }]);
   assert.equal(script.bgmSrc, 'bgm/Theme');
@@ -168,6 +170,31 @@ test('a line without a name never shows the portrait of somebody else', () => {
       else if (iconSrc && !player) assert.ok(!named.has(iconSrc), `${subtitle} ${index}: ${iconSrc}`);
     });
   }
+});
+
+test('a line under the wrong name goes to the one who says it, with his portrait', () => {
+  const { chapters, extraChapters } = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
+  const source = new Map([...chapters, ...extraChapters].map((chapter) => [chapter.fileName, chapter.lines]));
+  assert.ok(renamedLines.length > 0);
+  for (const { fileName, line, speaker } of renamedLines) {
+    const lines = source.get(fileName);
+    assert.ok(lines?.[line]?.label && !/^[？?]/.test(lines[line].label), `${fileName} ${line}: no named line any more`);
+    assert.notEqual(lines[line].label, speaker, `${fileName} ${line}: the name is right now, drop the correction`);
+    assert.ok(lines.some(({ label }) => label === speaker), `${fileName}: nobody is called ${speaker}`);
+    const entry = scripts.find(({ subtitle }) => subtitle === fileName);
+    const voice = (index) => entry.lines[index].who;
+    assert.equal(voice(line), voice(lines.findIndex(({ label }) => label === speaker)), `${fileName} ${line}`);
+  }
+  const { lines, script } = scripts.find(({ subtitle }) => subtitle === '3001ps');
+  const asks = lines.findIndex(({ text }) => text === '凶杀案？');
+  assert.deepEqual([asks, asks + 1].map((index) => script.cast[lines[index].who].name.en), ['Severin', 'Yuri']);
+});
+
+test('the player finds the first-aid kit, and Joshua waits for it', () => {
+  const chat = story.find(({ path: at }) => at === '/story/hobby-400604');
+  const at = (part) => chat.cast[chat.lines.find((line) => line.text.includes(part)).who];
+  assert.equal(at('居然真的在这').player, true);
+  assert.equal(at('我已经等困了').name.en, 'Joshua');
 });
 
 test('in stage 0-1 the one without a name is the player, then Paracel', () => {
