@@ -11,6 +11,7 @@ Chinese texts, and is not official. It was added on 2026-12-24.
 | `data/localization/ja/texts.json` | every text of the records, by its Chinese |
 | `data/localization/ja/story-scripts.json` | the lines of the story scripts, in their order, each with its Chinese: a short line like "嗯。" is said differently by different people |
 | `data/localization/ja/readings.json` | how difficult words are read, one entry a word |
+| `data/localization/ja/search-readings.json` | how the other words are read, for the search only |
 | `data/localization/ja/common-kanji.json` | the kanji and words that go without a reading (used by the test only) |
 | `src/lib/server/updates.ts` | `ja` of every announcement and devlog entry |
 
@@ -61,3 +62,14 @@ proposals. Use them as they are; ask the owner before changing one.
 ## Search
 
 `foldText` reads hiragana as katakana, so `らいどん` finds ライドン.
+
+Words typed in hiragana also find the kanji that are read so: `せきこん` finds 汐痕, `まほう` finds 魔法. This
+works in the suggestions, on the search page and in the filters of the lists (`src/lib/search-text.ts`).
+A word typed in katakana does not: whoever types it means it.
+
+- `search-readings.json` adds the words that go without furigana. Nobody sees these readings, so they
+  were checked less: every name of a record by eye, the words of longer texts by the analyser only
+  (about 2% of the places in them are read differently there).
+- `tests/suggest.test.mjs` fails when a name has a kanji without a reading. Add the word to
+  `search-readings.json`, or to `readings.json` if it is a difficult one.
+- A browser loads the list (36 KB) when a visitor of the Japanese site types hiragana for the first time.

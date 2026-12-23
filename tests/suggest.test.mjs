@@ -71,3 +71,27 @@ test('a story is found by any of its lines, in each language', () => {
     }
   }
 });
+
+test('Japanese names are found by their reading, on the search page every one of them', async () => {
+  const { registerReadings, registerSearchReadings, spokenParts } = await import('../src/lib/ruby.ts');
+  const list = (name) => JSON.parse(fs.readFileSync(`data/localization/ja/${name}.json`, 'utf8')).readings;
+  registerReadings(list('readings'));
+  registerSearchReadings(list('search-readings'));
+
+  const japanese = nameIndex([['tidemark', '/tidemarks', '汐痕', ['汐痕'], 0], ['item', '/items/2', '魔法の本', [], 0], ['item', '/items/3', 'ゼロの写真', [], 0]], 'https://r2.example');
+  const found = (query) => suggest(japanese, query, 8).map((entry) => entry.path);
+  assert.deepEqual(found('せきこん'), ['/tidemarks']);
+  assert.deepEqual(found('まほうのほん'), ['/items/2']);
+  assert.deepEqual(found('ぜろのしゃ'), ['/items/3']);
+
+  const problems = [];
+  for (const doc of getSearchIndex()) {
+    const name = doc.name.ja;
+    if (!name || name.length > 40 || !/\p{Script=Han}/u.test(name)) continue;
+    const reading = spokenParts(name).map((part) => part.reading ?? part.text).join('');
+    if (/\p{Script=Han}/u.test(reading)) problems.push(`${name}: ${reading}`);
+    else if (!search(reading).includes(doc)) problems.push(`${name} is not found by ${reading}`);
+  }
+  assert.deepEqual(problems.slice(0, 20), [], `${problems.length} problems`);
+  assert.equal(search('せきこん')[0].name.ja.includes('汐痕'), true);
+});

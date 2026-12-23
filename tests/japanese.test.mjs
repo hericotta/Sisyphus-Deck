@@ -15,6 +15,7 @@ const read = (name) => JSON.parse(fs.readFileSync(path.join('data/localization/j
 const { texts } = read('texts.json');
 const { scripts } = read('story-scripts.json');
 const { readings } = read('readings.json');
+const { readings: searchReadings } = read('search-readings.json');
 const common = read('common-kanji.json');
 
 const news = [];
@@ -76,16 +77,21 @@ test('Japanese texts are Japanese: characters, placeholders, no Chinese left', (
 
 test('readings are hiragana above kanji, one entry a word', () => {
   const problems = [];
-  const words = new Set();
-  for (const entry of readings) {
-    const { word, parts } = parseReading(entry);
-    if (words.has(word)) problems.push(`${entry}: twice in the list`);
-    words.add(word);
-    if (/[《》｜]/.test(word)) problems.push(`${entry}: a reading without its kanji`);
-    for (const { text, reading } of parts) {
-      if (reading !== null && !/^[ぁ-ゖー]+$/.test(reading)) problems.push(`${entry}: ${text} read as ${reading}`);
+  for (const list of [readings, searchReadings]) {
+    const words = new Set();
+    for (const entry of list) {
+      const { word, parts } = parseReading(entry);
+      if (words.has(word)) problems.push(`${entry}: twice in the list`);
+      words.add(word);
+      if (/[《》｜]/.test(word)) problems.push(`${entry}: a reading without its kanji`);
+      for (const { text, reading } of parts) {
+        if (reading !== null && !/^[ぁ-ゖー]+$/.test(reading)) problems.push(`${entry}: ${text} read as ${reading}`);
+      }
     }
   }
+  // Furigana says what is shown; the list of the search adds to it and never repeats it.
+  const both = searchReadings.filter((entry) => readings.includes(entry));
+  if (both.length) problems.push(`in both lists: ${both.slice(0, 5)}`);
   shown(problems);
 });
 

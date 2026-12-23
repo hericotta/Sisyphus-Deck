@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getSearchIndex, search } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { localizedLoad } from '#lib/server/locale-projection';
-import { bestLine, cutAround } from '#lib/search-text';
+import { bestLine, cutAround, writtenAs } from '#lib/search-text';
 import type { Locale } from '#lib/i18n';
 
 const LIMIT = 300;
@@ -16,6 +16,9 @@ function excerpt(doc: any, q: string, locale: Locale) {
   return { ...doc.snippet, [locale]: cutAround(line, q, EXCERPT_LENGTH) };
 }
 
+/** What to mark in a result: the words as typed and, for Japanese typed in hiragana, as the text writes them. */
+const wanted = (doc: any, q: string, locale: Locale) => (locale === 'ja' ? [q, ...writtenAs(doc.text.ja ?? '', q)].join(' ') : q);
+
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const type = (url.searchParams.get('type') ?? '').trim();
@@ -27,7 +30,10 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const page = paginate(results, url.searchParams.get('page'), 30);
   return {
     ...page,
-    items: page.items.map((doc) => ({ type: doc.type, path: doc.path, name: doc.name, snippet: excerpt(doc, q, locals.locale), iconSrc: doc.iconSrc })),
+    items: page.items.map((doc) => {
+      const marks = wanted(doc, q, locals.locale);
+      return { type: doc.type, path: doc.path, name: doc.name, snippet: excerpt(doc, marks, locals.locale), iconSrc: doc.iconSrc, marks };
+    }),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, type },
     types: [...typeCounts.entries()]

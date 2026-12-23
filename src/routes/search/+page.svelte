@@ -16,7 +16,7 @@
 
 <svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
-{#snippet marked(text: string)}{#each highlight(text, data.filters.q) as piece}{#if piece.hit}<mark class="search-hit"><RubyText text={piece.text} /></mark>{:else}<RubyText text={piece.text} />{/if}{/each}{/snippet}
+{#snippet marked(text: string, words: string)}{#each highlight(text, words) as piece}{#if piece.hit}<mark class="search-hit"><RubyText text={piece.text} /></mark>{:else}<RubyText text={piece.text} />{/if}{/each}{/snippet}
 
 <PageHeader
   domain="codex"
@@ -65,9 +65,9 @@
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap items-center gap-2">
             <span class="chip {typeTone(doc.type)}"><RubyText text={typeLabel(locale, doc.type)} /></span>
-            <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{@render marked(name)}</span>
+            <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{@render marked(name, doc.marks)}</span>
           </span>
-          {#if excerpt}<span class="mt-1 line-clamp-4 text-xs leading-5 text-foam-400">{@render marked(excerpt)}</span>{/if}
+          {#if excerpt}<span class="mt-1 line-clamp-4 text-xs leading-5 text-foam-400">{@render marked(excerpt, doc.marks)}</span>{/if}
         </span>
       </a>
     {/each}
