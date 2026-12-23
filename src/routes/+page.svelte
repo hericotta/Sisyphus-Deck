@@ -161,7 +161,7 @@
             </span>
             <span class="mt-3 block min-w-0">
               <span class="block font-display text-sm text-foam-100">{t(locale, menuTitle[domain.id])}</span>
-              <span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{t(locale, menuDesc[domain.id])}</span>
+              <span class="mt-1 text-xs leading-5 text-foam-400 sm:line-clamp-2">{t(locale, menuDesc[domain.id])}</span>
             </span>
           </a>
         {/each}

@@ -18,6 +18,10 @@ test('matching ignores case and Vietnamese accents and needs every word', () => 
   assert.ok(matchesQuery('Người Dẫn Lối của Sisyphus', 'SISYPHUS lối'));
   assert.ok(!matchesQuery('Người Dẫn Lối của Sisyphus', 'sisyphus zero'));
   assert.ok(matchesQuery('西西弗斯号', '西弗'));
+  // Words count from their beginning, as in the site search.
+  assert.ok(matchesQuery('Lính Đánh Thuê', 'linh th'));
+  assert.ok(!matchesQuery('Lính Đánh Thuê', 'inh'));
+  assert.ok(matchesQuery('RTW-5 (Tầng 05)', '5 tang'));
   assert.ok(matchesQuery('anything', '  '));
 });
 

@@ -526,7 +526,7 @@ const en: typeof vi = {
   "home.menu.voyage.desc": "Stages, resource dungeons, the Abyss and enemies.",
   "home.menu.comms.desc": "Main story, life and daily routines aboard the Sisyphus.",
   "home.menu.cargo.desc": "Items, drop packages and crafting recipes.",
-  "stage.search": "Search by name or stage index",
+  "stage.search": "Search by name, stage index or enemy",
   "detail.tab.overview": "Overview",
   "detail.tab.skills": "Skills",
   "detail.tab.talents": "Talents",

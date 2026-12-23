@@ -80,7 +80,7 @@
         </span>
         <span class="min-w-0">
           <span class="link-tile-title {done ? 'line-through decoration-foam-500' : ''}">{name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}</span>
-          {#if description.text}<span class="block truncate text-2xs leading-4 text-foam-500">{description.text}</span>{/if}
+          {#if description.text}<span class="line-clamp-2 text-2xs leading-4 text-foam-500">{description.text}</span>{/if}
         </span>
         {#if stage.heads.length}
           <span class="mt-auto flex gap-1.5 {done ? 'opacity-50' : ''}">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>

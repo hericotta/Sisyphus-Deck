@@ -7,12 +7,12 @@ export function foldText(value: unknown): string {
     .replace(/đ/g, 'd');
 }
 
-/** True when every word of `query` occurs in `text`; case and accents do not matter. */
+/** True when every word of `query` begins a word of `text` (see wordAt); case and accents do not matter. */
 export function matchesQuery(text: string, query: string): boolean {
   const words = foldText(query).split(/\s+/).filter(Boolean);
   if (!words.length) return true;
   const folded = foldText(text);
-  return words.every((word) => folded.includes(word));
+  return words.every((word) => wordAt(folded, word) >= 0);
 }
 
 /**
