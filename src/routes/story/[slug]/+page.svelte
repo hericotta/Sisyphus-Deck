@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { beforeNavigate } from '$app/navigation';
+  import { beforeNavigate, preloadData } from '$app/navigation';
   import { page } from '$app/state';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, storyKindLabel } from '#lib/format';
@@ -70,6 +70,8 @@
   let lines = $state<HTMLElement | null>(null);
   let ending = $state<HTMLElement | null>(null);
   let resumeAt = $state(0);
+  /** The part that is already here; its link then need not ask for it on hover or touch. */
+  let fetched = $state('');
   const blocksOf = () => [...(lines?.querySelectorAll('.script > li') ?? [])];
   /** Below the top bar. */
   const READING_LINE = 96;
@@ -88,7 +90,13 @@
     const path = page.url.pathname;
     if (!group || !ending) return;
     resumeAt = untrack(() => reading.open(path));
-    const observer = new IntersectionObserver(([seen]) => seen.isIntersecting && reading.finish(path));
+    const next = group.next?.path;
+    const observer = new IntersectionObserver(([seen]) => {
+      if (!seen.isIntersecting) return;
+      reading.finish(path);
+      // Most readers go on from here: the next part is fetched while the last lines are read.
+      if (next && !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) preloadData(next).then(() => (fetched = next), () => {});
+    });
     observer.observe(ending);
     return () => observer.disconnect();
   });
@@ -235,7 +243,7 @@
     <nav class="grid gap-2 border-t border-hull-600/60 pt-4 sm:grid-cols-2" aria-label={t(locale, 'story.title')}>
       {#each [{ item: group.previous, rel: 'prev', key: 'story.previous' }, { item: group.next, rel: 'next', key: 'story.next' }] as const as step (step.rel)}
         {#if step.item}
-          <a href={step.item.path} rel={step.rel} class="panel-flat link-tile {step.rel === 'next' ? 'flex-row-reverse text-right sm:col-start-2' : ''}">
+          <a href={step.item.path} rel={step.rel} data-sveltekit-preload-data={step.item.path === fetched ? 'off' : undefined} class="panel-flat link-tile {step.rel === 'next' ? 'flex-row-reverse text-right sm:col-start-2' : ''}">
             <Icon name={step.rel === 'next' ? 'arrow-right' : 'arrow-left'} size={16} className="shrink-0 text-crimson-300" />
             <span class="min-w-0 flex-1">
               <span class="block text-2xs text-foam-500">{(step.rel === 'next' && display(script?.action, locale).text) || t(locale, step.key)}{step.item.stageIndex ? ` · ${step.item.stageIndex}` : ''}</span>
