@@ -24,8 +24,10 @@ test('the story goes on where the reader stopped', () => {
 });
 
 test('reading marks survive whatever is stored', () => {
-  assert.deepEqual(parsed(null), { read: [], last: null });
-  assert.deepEqual(parsed('not json'), { read: [], last: null });
-  assert.deepEqual(parsed('null'), { read: [], last: null });
-  assert.deepEqual(parsed('{"read":["a",1,"a",null],"last":5}'), { read: ['a'], last: null });
+  assert.deepEqual(parsed(null), { read: [], last: null, at: 0 });
+  assert.deepEqual(parsed('not json'), { read: [], last: null, at: 0 });
+  assert.deepEqual(parsed('null'), { read: [], last: null, at: 0 });
+  assert.deepEqual(parsed('{"read":["a",1,"a",null],"last":5}'), { read: ['a'], last: null, at: 0 });
+  assert.deepEqual(parsed('{"read":[],"last":"b","at":12}'), { read: [], last: 'b', at: 12 });
+  for (const at of ['-3', '1.5', '"7"', 'null']) assert.equal(parsed(`{"last":"b","at":${at}}`).at, 0, at);
 });

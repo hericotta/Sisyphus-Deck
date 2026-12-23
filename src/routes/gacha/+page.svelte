@@ -108,7 +108,7 @@
         </div>
       {/snippet}
       {#if coveredBy[banner.id]}
-        <details class="mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
+        <details class="fold mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
           <summary class="cursor-pointer text-xs text-foam-300">
             {tf(locale, 'gacha.samePool', { names: coveredBy[banner.id].map((other) => display(other.name, locale).text ?? `#${other.id}`).join(' + ') })}
           </summary>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display, typeLabel, typeTone } from '#lib/format';
+  import { highlight } from '#lib/search-text';
   import { SEARCH_TYPE_ICON } from '#lib/search-types';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -13,6 +14,8 @@
 </script>
 
 <svelte:head><title>{t(locale, 'search.title')} · {t(locale, 'site.title')}</title></svelte:head>
+
+{#snippet marked(text: string)}{#each highlight(text, data.filters.q) as piece}{#if piece.hit}<mark class="search-hit">{piece.text}</mark>{:else}{piece.text}{/if}{/each}{/snippet}
 
 <PageHeader
   domain="codex"
@@ -52,15 +55,18 @@
   </p>
   <div class="space-y-2">
     {#each data.items as doc}
-      {@const excerpt = display(doc.snippet, locale).text}
+      {@const name = display(doc.name, locale).text ?? typeLabel(locale, doc.type)}
+      {@const snippet = display(doc.snippet, locale).text}
+      <!-- A line of dialogue is its own title. -->
+      {@const excerpt = snippet && name.startsWith(snippet.slice(0, 80)) ? null : snippet}
       <a href={doc.path} class="transmission group flex gap-3">
         <Portrait src={doc.iconSrc} size={48} icon={SEARCH_TYPE_ICON[doc.type]} />
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap items-center gap-2">
             <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
-            <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{display(doc.name, locale).text ?? typeLabel(locale, doc.type)}</span>
+            <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{@render marked(name)}</span>
           </span>
-          {#if excerpt}<span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{excerpt}</span>{/if}
+          {#if excerpt}<span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{@render marked(excerpt)}</span>{/if}
         </span>
       </a>
     {/each}
@@ -69,3 +75,11 @@
 {:else}
   <EmptyState icon="search" title={t(locale, 'search.noResults')} message={t(locale, 'search.try')} />
 {/if}
+
+<style>
+  .search-hit {
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--color-brass-400) 30%, transparent);
+    color: inherit;
+  }
+</style>

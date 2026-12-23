@@ -56,9 +56,10 @@
     {#each filtered as category (category.id)}
       <section id={`guide-${category.id}`} class="anchor-target" aria-labelledby={`guide-${category.id}-title`}>
         <h2 id={`guide-${category.id}-title`} class="section-title mb-3">{titleOf(category.title)}</h2>
-        <div class="grid gap-4 lg:grid-cols-2">
+        <!-- Groups of very different length, read down each column. -->
+        <div class="gap-4 lg:columns-2">
           {#each category.groups as group (group.id)}
-            <article class="panel p-4 sm:p-5" data-guide-group={`${category.id}.${group.id}`}>
+            <article class="panel mb-4 break-inside-avoid p-4 sm:p-5" data-guide-group={`${category.id}.${group.id}`}>
               <h3 class="mb-2 font-display text-base text-foam-100">{titleOf(group.title)} <span class="text-xs text-foam-500">({group.items.length})</span></h3>
               {#if group.items.some((item: any) => item.title)}
                 <dl class="space-y-2 text-sm leading-6">

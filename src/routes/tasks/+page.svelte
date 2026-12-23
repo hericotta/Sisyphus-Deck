@@ -79,7 +79,7 @@
       {#if kind.id === 'novice'}
         <div class="space-y-3">
           {#each noviceDays as day (day)}
-            <details class="talent-group" open={day === noviceDays[0] || Boolean(query)}>
+            <details class="fold" open={day === noviceDays[0] || Boolean(query)}>
               <summary class="cursor-pointer py-1 text-sm font-medium text-foam-300 hover:text-foam-100">{tf(locale, 'tasks.day', { day: String(day ?? '—') })}</summary>
               <div class="mt-1.5">{@render taskList(filtered.novice.filter((task: any) => task.day === day), true)}</div>
             </details>

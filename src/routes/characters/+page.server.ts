@@ -23,8 +23,9 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const sort = url.searchParams.get('sort') || 'rarity';
   const role = url.searchParams.get('role') ?? '';
   const formation = url.searchParams.get('formation') ?? '';
+  const damage = url.searchParams.get('damage') ?? '';
   const all = getCharacters();
-  const facetOf = (field: 'role' | 'formation') => {
+  const facetOf = (field: 'role' | 'formation' | 'damage') => {
     const byKey = new Map<string, any>();
     for (const item of all as any[]) {
       const entry = item[field];
@@ -41,6 +42,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     if (rarity && String(item.rareLevel) !== rarity) return false;
     if (role && (item as any).role?.key !== role) return false;
     if (formation && (item as any).formation?.key !== formation) return false;
+    if (damage && (item as any).damage?.key !== damage) return false;
     return true;
   });
 
@@ -55,7 +57,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const page = paginate(filtered, url.searchParams.get('page'), 24);
   // Upcoming entries (named in the textmap, not in this beta) close the unfiltered list.
   const upcoming =
-    !q && !rarity && !role && !formation && page.page >= page.totalPages
+    !q && !rarity && !role && !formation && !damage && page.page >= page.totalPages
       ? getUpcoming().characters.map((entry: any) => ({
           id: entry.id,
           path: entry.path,
@@ -77,8 +79,8 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
       imageSrc: item.assets?.cardSrc ?? item.assets?.staticSrc ?? null
     })),
     baseUrl: `${url.pathname}${url.search}`,
-    filters: { q, rarity, sort, role, formation },
-    facets: { rarities: facetRarities, roles: facetOf('role'), formations: facetOf('formation') },
+    filters: { q, rarity, sort, role, formation, damage },
+    facets: { rarities: facetRarities, roles: facetOf('role'), formations: facetOf('formation'), damages: facetOf('damage') },
     totalAll: all.length
   };
 });

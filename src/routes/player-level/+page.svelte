@@ -13,6 +13,8 @@
   let maxLevel = $derived(pl.levels.length || 100);
   // EXP from level `from` to level `to`: the rows from..to-1 hold the EXP to reach the next level.
   let expNeeded = $derived(pl.levels.filter((row: any) => row.level >= from && row.level < to).reduce((sum: number, row: any) => sum + (row.exp ?? 0), 0));
+  // Reaching a level gives the Vigor of the row before it.
+  let vigor = $derived(pl.levels.filter((row: any) => row.level >= from && row.level < to).reduce((sum: number, row: any) => sum + (row.staminaReward ?? 0), 0));
   // The page of a feature, by its row in the game's feature table.
   const FEATURE_PAGE: Record<number, string> = { 1: '/cabin-live', 3: '/tasks', 5: '/shops', 7: '/phone', 10: '/expedition', 13: '/achievements', 21: '/resource-dungeons', 22: '/abyss' };
   let staminaName = $derived(text(pl.stamina) ?? '');
@@ -29,6 +31,7 @@
       <label class="flex flex-col gap-1 text-xs text-foam-400">{t(locale, 'pl.from')}<input type="number" class="input h-9 w-24" min="1" max={maxLevel} bind:value={from} /></label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">{t(locale, 'pl.to')}<input type="number" class="input h-9 w-24" min="1" max={maxLevel} bind:value={to} /></label>
       <p class="pb-2 text-foam-200">{t(locale, 'pl.expNeeded')}: <span class="font-display text-lg text-brass-300 tabular-nums">{formatNumber(expNeeded, locale)}</span></p>
+      <p class="pb-2 text-foam-200">{tf(locale, 'pl.reward', { stamina: staminaName })}: <span class="font-display text-lg text-brass-300 tabular-nums">+{formatNumber(vigor, locale)}</span></p>
     </div>
     <p class="mt-2 text-xs text-foam-500">{tf(locale, 'pl.total', { n: formatNumber(pl.totalExp ?? 0, locale) })}</p>
   </section>

@@ -95,10 +95,12 @@
             onchange={(event) => (excluded = { ...excluded, [category.id]: !(event.currentTarget as HTMLInputElement).checked })}
             aria-label={t(locale, `rt.cat.${category.id}` as TranslationKey)}
           />
-          <details class="min-w-0 flex-1">
+          <details class="fold min-w-0 flex-1">
             <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3 pl-1.5">
-              <span class="font-medium text-foam-100">{t(locale, `rt.cat.${category.id}` as TranslationKey)}</span>
-              <span class="text-2xs text-foam-500 tabular-nums">{doneIn[category.id] ? `${doneIn[category.id]}/` : ''}{category.items.length} {t(locale, 'rt.items')}</span>
+              <span class="min-w-0 flex-1 basis-40 font-medium text-foam-100">
+                {t(locale, `rt.cat.${category.id}` as TranslationKey)}
+                <span class="ml-1 whitespace-nowrap text-2xs font-normal text-foam-500 tabular-nums">{doneIn[category.id] ? `${doneIn[category.id]}/` : ''}{category.items.length} {t(locale, 'rt.items')}</span>
+              </span>
               <span class="ml-auto flex flex-wrap gap-1.5 text-xs">
                 {#each amountChips(categoryLeft[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>
                 {:else}<span class="chip chip-jade"><Icon name="check" size={11} />{t(locale, 'rt.allReceived')}</span>{/each}

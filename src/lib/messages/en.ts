@@ -1014,6 +1014,8 @@ const en: typeof vi = {
   "detail.next": "Next: {name}",
   "story.textSmaller": "Smaller text",
   "story.textLarger": "Larger text",
+  "characters.compare": "Compare with other characters",
+  "story.resume": "Go to where you stopped",
 };
 
 export default en;

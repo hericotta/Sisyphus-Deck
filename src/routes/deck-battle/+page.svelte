@@ -122,8 +122,8 @@
     <div class="mt-4 grid items-start gap-3 lg:grid-cols-2">
       {#each rules as section, i (`${activeMode}-${i}`)}
         {#if section.title}
-          <details class="rounded-lg border border-hull-600/60 bg-hull-900/40 px-3 py-2" open={i < 2}>
-            <summary class="cursor-pointer text-sm font-semibold text-brass-300">{section.title}<span class="ml-1.5 text-2xs font-normal tabular-nums text-foam-500">{section.items.length}</span></summary>
+          <details class="fold rounded-lg border border-hull-600/60 bg-hull-900/40 px-3 py-2" open={i < 2}>
+            <summary class="cursor-pointer text-sm font-semibold text-brass-300">{section.title}<span class="text-2xs font-normal tabular-nums text-foam-500">{section.items.length}</span></summary>
             <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-6 text-foam-300 marker:text-foam-500">
               {#each section.items as item, j (j)}<li>{item}</li>{/each}
             </ul>
@@ -229,7 +229,7 @@
     </div>
   </section>
 
-  <div class="grid gap-6 lg:grid-cols-2">
+  <div class="grid items-start gap-6 lg:grid-cols-2">
     <!-- Events -->
     <section id="deck-events" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-events-h">
       <h2 id="deck-events-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.events')}</h2>
@@ -247,41 +247,39 @@
       </ul>
     </section>
 
-    <div class="space-y-6">
-      <!-- Rewards -->
-      <section id="deck-rewards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rewards-h">
-        <h2 id="deck-rewards-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.rewards')}</h2>
-        {#each [false, true] as once (once)}
-          <h3 class="mt-4 text-sm font-semibold text-foam-200">{t(locale, once ? 'deck.rewardsTutorial' : 'deck.rewardsDaily')}</h3>
-          <dl class="mt-2 space-y-2.5 text-sm">
-            {#each (deck.rewards ?? []).filter((entry: any) => entry.once === once) as entry (entry.id)}
-              <div>
-                <dt class="mb-1 text-foam-400">{txt(entry.goal)}</dt>
-                <dd><RewardList rewards={entry.rewards} {locale} /></dd>
-              </div>
-            {/each}
-          </dl>
-        {/each}
-      </section>
-
-      <!-- Presets -->
-      <section id="deck-presets" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-presets-h">
-        <h2 id="deck-presets-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.presets')}</h2>
-        <ul class="mt-3 space-y-3">
-          {#each deck.presets ?? [] as preset (preset.id)}
-            <li>
-              <p class="text-sm font-medium {preset.side === 'def' ? 'text-brass-300' : 'text-ember-300'}">{txt(preset.name)} <span class="text-xs text-foam-500">· {txt(deck.sides?.[preset.side]?.name)}</span></p>
-              <ul class="mt-1 flex flex-wrap gap-1.5">
-                {#each preset.units as unit (unit.id)}
-                  <li>
-                    <svelte:element this={unit.path ? 'a' : 'span'} href={unit.path ?? undefined} class="reward-chip py-1 pl-1 {unit.path ? 'hover:text-crimson-300' : ''}"><Portrait src={unit.iconSrc} size={26} />{txt(unit.name)}</svelte:element>
-                  </li>
-                {/each}
-              </ul>
-            </li>
+    <!-- Rewards -->
+    <section id="deck-rewards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rewards-h">
+      <h2 id="deck-rewards-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.rewards')}</h2>
+      {#each [false, true] as once (once)}
+        <h3 class="mt-4 text-sm font-semibold text-foam-200">{t(locale, once ? 'deck.rewardsTutorial' : 'deck.rewardsDaily')}</h3>
+        <dl class="mt-2 space-y-2.5 text-sm">
+          {#each (deck.rewards ?? []).filter((entry: any) => entry.once === once) as entry (entry.id)}
+            <div>
+              <dt class="mb-1 text-foam-400">{txt(entry.goal)}</dt>
+              <dd><RewardList rewards={entry.rewards} {locale} /></dd>
+            </div>
           {/each}
-        </ul>
-      </section>
-    </div>
+        </dl>
+      {/each}
+    </section>
   </div>
+
+  <!-- Presets -->
+  <section id="deck-presets" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-presets-h">
+    <h2 id="deck-presets-h" class="font-display text-lg text-foam-100">{t(locale, 'deck.presets')}</h2>
+    <ul class="mt-3 grid gap-x-6 gap-y-3 md:grid-cols-2">
+      {#each deck.presets ?? [] as preset (preset.id)}
+        <li>
+          <p class="text-sm font-medium {preset.side === 'def' ? 'text-brass-300' : 'text-ember-300'}">{txt(preset.name)} <span class="text-xs text-foam-500">· {txt(deck.sides?.[preset.side]?.name)}</span></p>
+          <ul class="mt-1 flex flex-wrap gap-1.5">
+            {#each preset.units as unit (unit.id)}
+              <li>
+                <svelte:element this={unit.path ? 'a' : 'span'} href={unit.path ?? undefined} class="reward-chip py-1 pl-1 {unit.path ? 'hover:text-crimson-300' : ''}"><Portrait src={unit.iconSrc} size={26} />{txt(unit.name)}</svelte:element>
+              </li>
+            {/each}
+          </ul>
+        </li>
+      {/each}
+    </ul>
+  </section>
 </div>

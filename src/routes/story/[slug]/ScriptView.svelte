@@ -47,6 +47,9 @@
     display: grid;
     gap: 1rem;
   }
+  .script > li {
+    scroll-margin-top: calc(var(--topbar-height-lg) + 1rem);
+  }
   .script > li:not(.script-scene) {
     width: min(100%, 46rem);
     margin-inline: auto;

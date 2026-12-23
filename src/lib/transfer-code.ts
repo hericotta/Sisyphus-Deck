@@ -76,10 +76,11 @@ export async function readTransfer(code: string): Promise<Transfer | null> {
     const slug = (part: unknown) => (typeof part === 'string' && /^[\w-]{1,80}$/.test(part) ? STORY + part : null);
     const name = cleanName(value.n);
     const avatar = Number.isSafeInteger(value.a) && value.a > 0 ? value.a : null;
-    const read = Array.isArray(value.r) ? value.r.map(slug).filter(Boolean) : [];
+    // The place in the open script stays behind: it only matters where the reading goes on.
+    const { read, last } = parseReading(JSON.stringify({ read: Array.isArray(value.r) ? value.r.map(slug).filter(Boolean) : [], last: slug(value.l) }));
     return {
       player: name || avatar ? { name, avatar } : null,
-      reading: parseReading(JSON.stringify({ read, last: slug(value.l) })),
+      reading: { read, last },
       plan: parsePlans(value.p),
       owned: parseOwned(value.o),
       done: parseChecklist(value.c)

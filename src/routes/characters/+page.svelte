@@ -36,6 +36,9 @@
       data.filters.formation
         ? { label: t(locale, 'characters.position'), value: display(data.facets.formations.find((o: any) => o.key === data.filters.formation)?.name, locale).text ?? data.filters.formation, href: `${page.url.pathname}${buildQuery(page.url, { formation: null, page: null })}` }
         : null,
+      data.filters.damage
+        ? { label: t(locale, 'characters.damageType'), value: display(data.facets.damages.find((o: any) => o.key === data.filters.damage)?.name, locale).text ?? data.filters.damage, href: `${page.url.pathname}${buildQuery(page.url, { damage: null, page: null })}` }
+        : null,
       data.filters.sort !== 'rarity'
         ? { label: t(locale, 'common.sort'), value: sortLabels[data.filters.sort] ?? data.filters.sort, href: `${page.url.pathname}${buildQuery(page.url, { sort: null, page: null })}` }
         : null
@@ -72,7 +75,7 @@
       {/each}
     </div>
   </fieldset>
-  {#each [{ name: 'role', label: t(locale, 'characters.role'), options: data.facets.roles, value: data.filters.role }, { name: 'formation', label: t(locale, 'characters.position'), options: data.facets.formations, value: data.filters.formation }] as group (group.name)}
+  {#each [{ name: 'role', label: t(locale, 'characters.role'), options: data.facets.roles, value: data.filters.role }, { name: 'formation', label: t(locale, 'characters.position'), options: data.facets.formations, value: data.filters.formation }, { name: 'damage', label: t(locale, 'characters.damageType'), options: data.facets.damages, value: data.filters.damage }] as group (group.name)}
     {#if group.options.length}
       <fieldset class="chip-group">
         <legend>{group.label}</legend>
