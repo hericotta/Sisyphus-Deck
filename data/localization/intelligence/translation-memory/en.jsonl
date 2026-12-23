@@ -1413,8 +1413,8 @@
 {"sourceKey":"Gacha.GachaTabDes4","source":"汐痕频段","target":"Tidemark Banner","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Gacha.GachaTabDes5","source":"专属汐痕频段","target":"Exclusive Tidemark Banner","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Gacha.GachaTabEn11","source":"Dark Glimmer Rhapsody","target":"Dark Glimmer Rhapsom","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Gacha.button1","source":"联络一次","target":"Contact ×1","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Gacha.button2","source":"联络十次","target":"Contact ×10","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Gacha.button1","source":"联络一次","target":"Recruit ×1","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Gacha.button2","source":"联络十次","target":"Recruit ×10","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Gacha.main1","source":"以上概率提升","target":"Rate up for the above","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Gacha.main2","source":"结束时间：{0}天{1}时{2}分","target":"Ends in: {0}d {1}h {2}m","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Gacha.main3","source":"结束时间：{0}时{1}分{2}秒","target":"End time: {0}h {1}m {2}s","origin":"repository-textmap-en","state":"translated"}
@@ -1424,11 +1424,11 @@
 {"sourceKey":"Gacha.note4","source":"占4星伙伴的50%","target":"50% of 4-star Partners","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Gacha.note5","source":"全部可能出现的伙伴","target":"All possible Partners","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Gacha.note6","source":"详细说明","target":"Details","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Gacha.note7","source":"联络说明","target":"Contact Rules","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Gacha.note7","source":"联络说明","target":"Recruitment Rules","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"GachaAllCard","source":"全部可能出现的卡牌","target":"All possible cards","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"GachaCountDeficiency","source":"抽卡次数不足","target":"Not enough pulls","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"GachaDissatisfy","source":"抽卡道具不足","target":"Not enough pull items","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"GachaNumberInsufficient","source":"您的联络次数不足{0}，不能领取自选伙伴","target":"You need at least {0} contacts to claim a Partner of your choice","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"GachaNumberInsufficient","source":"您的联络次数不足{0}，不能领取自选伙伴","target":"You need at least {0} recruitments to claim a Partner of your choice","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"GachaProbabilityIncrease","source":"以下概率提升","target":"Rate up for the following","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"GatherDispatch","source":"当前采集派遣人数","target":"Gatherers currently dispatched","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"GetCaptcha","source":"获取验证码","target":"Get verification code","origin":"repository-textmap-en","state":"translated"}
@@ -2557,8 +2557,8 @@
 {"sourceKey":"Material.250005","source":"汐痕普通招募道具","target":"Tidemark Standard Recruitment Item","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.250006","source":"汐痕限时招募道具","target":"Tidemark Limited Recruitment Item","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.250007","source":"启航纪念币","target":"Departure Commemorative Coin","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.250008","source":"联络积分","target":"Contact Points","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.250009","source":"联络珍藏积分","target":"Contact Collection Points","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.250008","source":"联络积分","target":"Recruitment Points","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.250009","source":"联络珍藏积分","target":"Recruitment Collection Points","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.263001","source":"弹痕汐痕的回念","target":"Remembrance: Ricochet's Tidemark","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.263002","source":"玩闹逃逸的回念","target":"Remembrance: Playful Escape","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.263003","source":"有求必应的回念","target":"Remembrance: Every Wish Granted","origin":"repository-textmap-en","state":"translated"}
@@ -2688,15 +2688,15 @@
 {"sourceKey":"MaterialDes.230030","source":"稀有天然纤维，透气抗菌，是制作创口贴的最佳材料。","target":"Rare natural fiber, breathable and antibacterial—the best material for making bandages.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.230031","source":"并非粗制滥造，只是为了提高效率，魔法效果打了点小小的折扣。","target":"Not carelessly made—just, to increase efficiency, the magical effect was discounted a little.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.230032","source":"凝练了高纯度魔法的药水，注意用量，过犹不及。","target":"A potion condensed with high-purity magic. Mind the dosage—too much is as bad as too little.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"MaterialDes.250001","source":"用于联络的道具，在仪器上扫寻过后，可寻觅到附近的同伴。","target":"An item used for Contact. Scan it on the device to find companions nearby.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"MaterialDes.250002","source":"用于联络的道具，在仪器上扫寻过后，有机会寻觅到更强大的同伴。","target":"An item used for Contact. Scan it on the device for a chance to find more powerful companions.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"MaterialDes.250001","source":"用于联络的道具，在仪器上扫寻过后，可寻觅到附近的同伴。","target":"An item used for Recruitment. Scan it on the device to find companions nearby.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"MaterialDes.250002","source":"用于联络的道具，在仪器上扫寻过后，有机会寻觅到更强大的同伴。","target":"An item used for Recruitment. Scan it on the device for a chance to find more powerful companions.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.250003","source":"如火焰燃烧般颜色艳丽的珊瑚，收集起来或许有别的用途。","target":"A coral as brilliant as a burning flame. Used in the \"Source Crystal Exchange\".","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.250004","source":"散发着绮丽光芒的水晶体，收集起来或许有别的用途。","target":"A crystal that gives off a gorgeous light. Used in the \"Source Crystal Exchange\".","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.250005","source":"汐痕普通招募道具","target":"Standard Tidemark recruitment item","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.250006","source":"汐痕限定招募道具","target":"Limited Tidemark recruitment item","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.250007","source":"纪念「西西弗斯号」启航的限定纪念币，可在商城「启航兑换」中兑换物资。11月28日5:00到期，到期后自动清除。","target":"Limited commemorative coin for the Sisyphus maiden voyage, exchangeable for supplies in the \"Sail Exchange\" shop. Expires 11/28 at 5:00; auto-clears after expiry.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"MaterialDes.250008","source":"每次联络都会获得的积分，可用于兑换（兑换功能待开放）。","target":"Points earned with every Contact. They can be exchanged for rewards (exchange not yet available).","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"MaterialDes.250009","source":"联络到高星角色或汐痕时额外获得的积分（兑换功能待开放）。","target":"Extra points earned when a Contact brings in a high-star partner or Tidemark (exchange not yet available).","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"MaterialDes.250008","source":"每次联络都会获得的积分，可用于兑换（兑换功能待开放）。","target":"Points earned with every recruitment. They can be exchanged for rewards (exchange not yet available).","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"MaterialDes.250009","source":"联络到高星角色或汐痕时额外获得的积分（兑换功能待开放）。","target":"Extra points earned when a recruitment brings in a high-star partner or Tidemark (exchange not yet available).","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.263001","source":"用于提升弹痕汐痕的突破等级。","target":"Used to raise the Breakthrough level of Ricochet's Tidemark.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.263002","source":"用于提升玩闹逃逸的突破等级。","target":"Used to raise the Breakthrough level of Playful Escape.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"MaterialDes.263003","source":"用于提升有求必应的突破等级。","target":"Used to raise the Breakthrough level of Every Wish Granted.","origin":"repository-textmap-en","state":"translated"}
@@ -4345,8 +4345,8 @@
 {"sourceKey":"TaskDes_210604","source":"1个角色突破2次","target":"Any Outlier completes 2 Breakthroughs","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskDes_210605","source":"1个汐痕60级","target":"Unlock all Talents of 1 Outlier","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskDes_210606","source":"1个伙伴点亮所有天赋","target":"Raise any gear piece to Lv. 12","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"TaskDes_210607","source":"1个装备满级","target":"Perform a total of 50 Contacts","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"TaskDes_210608","source":"累计联络50次","target":"Perform a total of 50 Contacts","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"TaskDes_210607","source":"1个装备满级","target":"Recruit 50 times in total","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"TaskDes_210608","source":"累计联络50次","target":"Recruit 50 times in total","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskDes_210701","source":"玩家15级","target":"Clear main stage 2-16","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskDes_210702","source":"通关2-16","target":"Clear the Abyss · Shallow Survey 10","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskDes_210703","source":"通关深渊秘境第10关","target":"Reach max Affinity with any 1 Outlier","origin":"repository-textmap-en","state":"translated"}
@@ -4541,8 +4541,8 @@
 {"sourceKey":"TaskTitle_210604","source":"1个角色突破2次","target":"Any Outlier completes 2 Breakthroughs","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskTitle_210605","source":"1个汐痕60级","target":"Unlock all Talents of 1 Outlier","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskTitle_210606","source":"1个伙伴点亮所有天赋","target":"Raise any gear piece to Lv. 12","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"TaskTitle_210607","source":"1个装备满级","target":"Perform a total of 50 Contacts","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"TaskTitle_210608","source":"累计联络50次","target":"Perform a total of 50 Contacts","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"TaskTitle_210607","source":"1个装备满级","target":"Recruit 50 times in total","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"TaskTitle_210608","source":"累计联络50次","target":"Recruit 50 times in total","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskTitle_210701","source":"玩家15级","target":"Clear main stage 2-16","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskTitle_210702","source":"通关2-16","target":"Clear the Abyss · Shallow Survey 10","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TaskTitle_210703","source":"通关深渊秘境第10关","target":"Reach max Affinity with any 1 Outlier","origin":"repository-textmap-en","state":"translated"}
@@ -4796,7 +4796,7 @@
 {"sourceKey":"UI.Achievement.Des.2011","source":"拥有10个汐痕","target":"Own 10 Tidemarks","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Achievement.Des.2012","source":"拥有15个汐痕","target":"Own 15 Tidemarks","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Achievement.Des.2013","source":"拥有20个汐痕","target":"Own 20 Tidemarks","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Achievement.Des.2014","source":"累计联络100次","target":"Make 100 contacts in total","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Achievement.Des.2014","source":"累计联络100次","target":"Recruit 100 times in total","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Achievement.Des.3015","source":"和任意伙伴自由聊天共10句","target":"Send 10 free-chat messages to any Outliers","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Achievement.Des.3016","source":"和任意伙伴自由聊天共50句","target":"Send 50 free-chat messages to any Outliers","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Achievement.Des.3017","source":"和任意伙伴自由聊天共200句","target":"Send 200 free-chat messages to any Outliers","origin":"repository-textmap-en","state":"translated"}
@@ -5600,24 +5600,24 @@
 {"sourceKey":"UI.Gacha.BootConfirmed","source":"已读取角色信息","target":"Character info loaded","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.BootPrompt","source":"请确认您的身份！！！","target":"Please confirm your identity!!!","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.CharacterSelection","source":"五星角色自选","target":"5-Star Character Selector","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.Detail","source":"联络详情","target":"Contact Details","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.Detail","source":"联络详情","target":"Recruitment Details","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.DetailTitle","source":"卡池详情","target":"Banner Details","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.HarPityProgress","source":"联络次数达到<color=#d17d4b>{0}</color>次后可以选择一名角色加入(<color=#d17d4b>{1}/{2}</color>)","target":"After <color=#d17d4b>{0}</color> contacts, you can choose a character to join (<color=#d17d4b>{1}/{2}</color>)","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.HarPityProgress","source":"联络次数达到<color=#d17d4b>{0}</color>次后可以选择一名角色加入(<color=#d17d4b>{1}/{2}</color>)","target":"After <color=#d17d4b>{0}</color> recruitments, you can choose a character to join (<color=#d17d4b>{1}/{2}</color>)","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.MultiUp.ChooseFirst","source":"请先选择一位UP角色","target":"Select a rate-up character first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.MultiUp.Chosen","source":"已选择{0}作为UP","target":"{0} selected for rate-up","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.MultiUp.Current","source":"目前UP选择：<color=#FBE673>{0}</color>","target":"Current rate-up: <color=#FBE673>{0}</color>","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.MultiUp.CurrentNone","source":"请<color=#FBE673>点击</color>上方角色，任选其一进行<color=#FBE673>up</color>","target":"<color=#FBE673>Tap</color> a character above and pick one for <color=#FBE673>rate-up</color>","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.MultiUp.Guarantee","source":"每<color=#FBE673>10次</color>联络必出<color=#FBE673>4星</color>或以上失序者","target":"Every <color=#FBE673>10 contacts</color> guarantees a <color=#FBE673>4-star</color> or higher Outlier","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.MultiUp.Guarantee","source":"每<color=#FBE673>10次</color>联络必出<color=#FBE673>4星</color>或以上失序者","target":"Every <color=#FBE673>10 recruitments</color> guarantees a <color=#FBE673>4-star</color> or higher Outlier","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.MultiUp.Title","source":"任选其一<color=#ff5a4a>UP</color>，获取概率提升{0}%","target":"Pick one for <color=#ff5a4a>rate-up</color>: drop rate +{0}%","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.NormalChar.Context","source":"新手特惠，<color=#ffbb5a>{0}</color>次联络后可以自选一张<color=#ff8034>{1}</color>伙伴","target":"Beginner offer: after <color=#ffbb5a>{0}</color> contacts, choose a <color=#ff8034>{1}</color> Partner","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.OneTime","source":"联络一次","target":"Contact ×1","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.NormalChar.Context","source":"新手特惠，<color=#ffbb5a>{0}</color>次联络后可以自选一张<color=#ff8034>{1}</color>伙伴","target":"Beginner offer: after <color=#ffbb5a>{0}</color> recruitments, choose a <color=#ff8034>{1}</color> Partner","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.OneTime","source":"联络一次","target":"Recruit ×1","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.ReacquireAdd","source":"重复获得<size=30> +{0}</size>","target":"Duplicate<size=30> +{0}</size>","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.RemainDiscountTime","source":"剩余十连优惠次数<color=#ffbb5a>{0}</color>/{1}","target":"10-pull discounts left <color=#ffbb5a>{0}</color>/{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.RemainTime","source":"剩余联络次数  <color=#ff8034>{0}</color>/{1}","target":"Remaining contacts  <color=#ff8034>{0}</color>/{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.RemainTimeToday","source":"今日剩余联络次数 <color=#ff8034>{0}</color>/{1}","target":"Remaining contacts today <color=#ff8034>{0}</color>/{1}","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Gacha.TenTimes","source":"联络十次","target":"Contact ×10","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.RemainTime","source":"剩余联络次数  <color=#ff8034>{0}</color>/{1}","target":"Remaining recruitments  <color=#ff8034>{0}</color>/{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.RemainTimeToday","source":"今日剩余联络次数 <color=#ff8034>{0}</color>/{1}","target":"Remaining recruitments today <color=#ff8034>{0}</color>/{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Gacha.TenTimes","source":"联络十次","target":"Recruit ×10","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gacha.WatchPrologue","source":"观看故事","target":"Watch Story","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.GachaItemExchange","source":"高级联络道具兑换","target":"Advanced Contact Item Exchange","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.GachaItemExchange","source":"高级联络道具兑换","target":"Advanced Recruitment Item Exchange","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Gather.CropDetail","source":"作物详情","target":"Crop Details","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GiftSending","source":"礼物赠送","target":"Give Gift","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.GooseGame.ActGo","source":"前往","target":"Go","origin":"repository-textmap-en","state":"translated"}
@@ -5814,7 +5814,7 @@
 {"sourceKey":"UI.HeroWarehouse.SubCard.EnhanceAttr","source":"强化后提升","target":"Gains After Enhancement","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.SubCard.EnhanceMat","source":"强化材料","target":"Enhancement Materials","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.SubCard.Equip","source":"装配汐痕","target":"Equip Tidemark","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.HeroWarehouse.SubCard.GoGacha","source":"去联络","target":"Go to Contact","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.HeroWarehouse.SubCard.GoGacha","source":"去联络","target":"Go to Recruitment","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.SubCard.InUse","source":"装配中","target":"Equipped","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.SubCard.ListEmpty","source":"还没有获得汐痕","target":"No Tidemarks obtained yet","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.HeroWarehouse.SubCard.OwnedBy","source":"正由{0}装配","target":"Equipped by {0}","origin":"repository-textmap-en","state":"translated"}

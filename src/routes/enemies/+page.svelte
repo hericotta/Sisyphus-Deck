@@ -4,7 +4,7 @@
   import { enemyTierLabel } from '#lib/enum-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
@@ -73,5 +73,5 @@
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="skull" title={t(locale, 'common.noMatch')} />
+  <NoMatch {locale} icon="skull" query={data.filters.q} resetHref="/enemies" />
 {/if}

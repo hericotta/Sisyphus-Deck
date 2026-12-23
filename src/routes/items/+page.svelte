@@ -3,7 +3,7 @@
   import { display } from '#lib/format';
   import { itemCategoryLabel, itemWorth } from '#lib/item-text';
   import PageHeader from '#lib/components/PageHeader.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
@@ -85,5 +85,5 @@
     {/each}
   </div>
 {:else}
-  <EmptyState icon="package" title={t(locale, 'common.noMatch')} />
+  <NoMatch {locale} icon="package" query={data.filters.q} resetHref={names ? '/items?tab=names' : '/items'} />
 {/if}

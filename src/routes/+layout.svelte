@@ -107,7 +107,7 @@
     onclose={() => (mobileOpen = false)}
   />
 
-  <div class="flex min-w-0 flex-col">
+  <div class="flex min-w-0 flex-col max-lg:min-h-dvh">
     <Topbar locale={data.locale} languages={data.languages} player={data.player} {mobileOpen} onmenu={() => (mobileOpen = true)} />
     <BgmPlayer locale={data.locale} />
     <main

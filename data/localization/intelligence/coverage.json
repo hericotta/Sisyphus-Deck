@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T20:25:07.205Z",
+  "generatedAt": "2026-12-23T01:52:42.509Z",
   "description": "Coverage evidence from the API registry, the committed XLIFF export and the pruned repository locale exports. Exports are not a live API read.",
   "inputs": {
     "languages": "data/localization/languages.json",
@@ -132,7 +132,7 @@
       "textmap": {
         "keys": 10396,
         "nonEmpty": 10396,
-        "sha256": "03233409cd070905c21746348430e5c0c7b953ba19f91ccb54d243214a8eef4a"
+        "sha256": "01d49d27ff3001745671a0370048a7ca67f1e5b9ad1f2f5dac45df541cfaf2b9"
       },
       "gameTables": {
         "files": [

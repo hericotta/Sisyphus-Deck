@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, type Locale } from '#lib/i18n';
+  import { t, tf, type Locale } from '#lib/i18n';
   import { display, typeLabel, typeTone } from '#lib/format';
   import { highlight } from '#lib/search-text';
   import { SEARCH_TYPE_ICON } from '#lib/search-types';
@@ -73,7 +73,13 @@
   </div>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="search" title={t(locale, 'search.noResults')} message={t(locale, 'search.try')} />
+  <div role="status">
+    <EmptyState icon="search" title={t(locale, 'search.noResults')} message={data.matches ? '' : t(locale, 'search.try')}>
+      {#snippet action()}
+        {#if data.matches}<a class="btn h-9 text-xs" href={`/search?q=${encodeURIComponent(data.filters.q)}`}>{tf(locale, 'search.inAllTypes', { n: data.matches })}</a>{/if}
+      {/snippet}
+    </EmptyState>
+  </div>
 {/if}
 
 <style>

@@ -7,6 +7,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
@@ -210,7 +211,7 @@
           <p class="mt-1 text-xs leading-5 text-foam-400">{text(item.description)}</p>
         </li>
       {:else}
-        <li class="text-sm text-foam-500">{t(locale, 'common.noMatch')}</li>
+        <li class="col-span-full"><NoMatch {locale} {query} onreset={() => (query = '')} /></li>
       {/each}
     </ul>
     {#if !query}<ShowMore bind:expanded={allShown} total={breakthroughs.length} limit={LIMIT} {locale} />{/if}

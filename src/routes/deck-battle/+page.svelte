@@ -8,7 +8,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
@@ -193,7 +193,7 @@
       </ul>
       {#if !cardQuery}<ShowMore bind:expanded={allUnitsShown} total={shownUnits.length} limit={UNIT_LIMIT} {locale} />{/if}
     {:else}
-      <div class="mt-3"><EmptyState icon="search" title={t(locale, 'common.noMatch')} /></div>
+      <div class="mt-3"><NoMatch {locale} query={cardQuery} onreset={() => (cardQuery = '')} /></div>
     {/if}
   </section>
 

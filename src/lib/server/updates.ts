@@ -86,6 +86,33 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'empty-results',
+    date: '2026-12-23',
+    title: {
+      vi: 'Lọc không ra kết quả: có lối quay lại và tìm toàn trang',
+      en: 'When a filter finds nothing: a way back and a site-wide search',
+      zh: '筛选无结果时：一键清除或全站搜索'
+    },
+    points: [
+      {
+        vi: 'Khi bộ lọc không khớp mục nào, trang có nút xóa bộ lọc và nút tìm chính từ đó trên toàn trang web.',
+        en: 'When nothing matches a filter, the page offers a button to clear it and one to search the whole site for the same words.',
+        zh: '当筛选没有匹配项时，页面会提供清除筛选的按钮，以及用相同词语进行全站搜索的按钮。'
+      },
+      {
+        vi: 'Tìm kiếm trong một loại mà không có kết quả sẽ cho biết các loại khác có bao nhiêu.',
+        en: 'A search within one type that finds nothing tells you how many results the other types have.',
+        zh: '在某一类型中搜索无结果时，会提示其他类型有多少条结果。'
+      },
+      {
+        vi: 'Trên điện thoại và máy tính bảng, chân trang nằm sát đáy màn hình ở các trang ngắn.',
+        en: 'On phones and tablets the footer of short pages now sits at the bottom of the screen.',
+        zh: '在手机和平板上，较短页面的页脚现在紧贴屏幕底部。'
+      }
+    ],
+    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', zh: '打开搜索' } }
+  },
+  {
     id: 'full-texts-on-phones',
     date: '2026-12-23',
     title: {

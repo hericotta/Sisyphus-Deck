@@ -5,7 +5,7 @@
   import RewardList from '#lib/components/RewardList.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import { matchesQuery } from '#lib/search-text';
   import { checklist } from '#lib/checklist.svelte';
@@ -50,7 +50,7 @@
 <SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
 <ChecklistBar entries={marked} bind:hideDone note={t(locale, 'tasks.checkNote')} {locale} />
 <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'tasks.filterPlaceholder')} shown={shownCount} total={total} /></div>
-{#if !kinds.length}<EmptyState icon="search" title={t(locale, 'common.noMatch')} />{/if}
+{#if !kinds.length}<NoMatch {locale} {query} onreset={() => ((query = ''), (hideDone = false))} />{/if}
 
 {#snippet taskList(list: any[], once: boolean)}
   <ul class="divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">

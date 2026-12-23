@@ -3,7 +3,7 @@
   import { display, rarityLabel, rarityStyle } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import RosterCard from '#lib/components/RosterCard.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
@@ -78,7 +78,7 @@
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="layers" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
+  <NoMatch {locale} icon="layers" query={data.filters.q} resetHref="/tidemarks" />
 {/if}
 
 {#if data.upcoming?.length}

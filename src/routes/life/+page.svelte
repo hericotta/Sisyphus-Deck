@@ -5,7 +5,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
   import { matchesQuery } from '#lib/search-text';
@@ -71,7 +71,7 @@
 <div class="mb-4">
   <ListFilter bind:value={query} placeholder={t(locale, 'life.filterPlaceholder')} shown={sections.reduce((n, s) => n + s.list.length, 0) + furniture.length} {total} />
 </div>
-{#if !sections.length && !furniture.length}<EmptyState icon="search" title={t(locale, 'common.noMatch')} />{/if}
+{#if !sections.length && !furniture.length}<NoMatch {locale} {query} onreset={() => (query = '')} />{/if}
 
 <div class="space-y-6">
   {#each sections as section (section.id)}

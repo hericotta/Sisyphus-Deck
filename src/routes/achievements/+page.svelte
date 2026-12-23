@@ -4,6 +4,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import { r2Src } from '#lib/assets';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
@@ -41,7 +42,7 @@
   <SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
   <ChecklistBar entries={marked} bind:hideDone {locale} />
   <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'achievements.filterPlaceholder')} shown={shownCount} total={total} /></div>
-  {#if !groups.length}<EmptyState icon={hideDone && !query ? 'trophy' : 'search'} title={t(locale, hideDone && !query ? 'check.allDone' : 'common.noMatch')} />{/if}
+  {#if !groups.length}{#if hideDone && !query}<EmptyState icon="trophy" title={t(locale, 'check.allDone')} />{:else}<NoMatch {locale} {query} onreset={() => ((query = ''), (hideDone = false))} />{/if}{/if}
   <div class="space-y-6">
     {#each groups as group (group.id)}
       <section id={`ach-${group.id}`} class="detail-section">
