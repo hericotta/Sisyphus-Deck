@@ -7,15 +7,18 @@
 
 <script lang="ts">
   /**
-   * A search field that suggests records and pages while typing. Arrow keys choose, Enter opens;
+   * A search field that suggests records and pages while typing, and before that the records
+   * opened last. Arrow keys choose, Enter opens;
    * without a choice (or without JavaScript) it sends the words to the search page.
    */
   import { afterNavigate, goto } from '$app/navigation';
+  import { page } from '$app/state';
   import { R2_PUBLIC_BASE } from '#lib/assets';
   import { domainPageLinks, domains } from '#lib/domain';
   import { typeLabel } from '#lib/format';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { nameIndex, suggest } from '#lib/suggest';
+  import { forgetVisits, loadRecent } from '#lib/recent';
+  import { nameIndex, suggest, type Suggestion } from '#lib/suggest';
   import { foldText } from '#lib/search-text';
   import { SEARCH_TYPE_ICON } from '#lib/search-types';
   import Icon from './Icon.svelte';
@@ -40,6 +43,7 @@
   } = $props();
 
   const LIMIT = 8;
+  const RECENT_LIMIT = 6;
   // The language is switched without leaving the page, so the names remember theirs.
   let loaded = $state.raw<{ locale?: Locale; names: NameIndex }>({ names: [] });
   let index = $derived(loaded.locale === locale ? loaded.names : []);
@@ -56,11 +60,20 @@
   );
   let everything = $derived([...pages, ...index]);
   let words = $derived(query.trim());
-  let results = $derived(suggest(everything, words, LIMIT));
+  let visited = $state.raw<string[]>([]);
+  let entryAt = $derived(new Map(index.map(({ entry }) => [entry.path, entry])));
+  let recent = $derived(
+    visited
+      .filter((path) => path !== page.url.pathname)
+      .map((path) => entryAt.get(path))
+      .filter((entry): entry is Suggestion => Boolean(entry))
+      .slice(0, RECENT_LIMIT)
+  );
+  let results = $derived(words ? suggest(everything, words, LIMIT) : recent);
   let allHref = $derived(`/search?q=${encodeURIComponent(words)}`);
-  let shown = $derived(open && Boolean(words) && (index.length > 0 || results.length > 0));
+  let shown = $derived(open && (results.length > 0 || (Boolean(words) && index.length > 0)));
   // The results, then the link to the search page.
-  let options = $derived(shown ? [...results.map((result) => result.path), allHref] : []);
+  let options = $derived(shown ? [...results.map((result) => result.path), ...(words ? [allHref] : [])] : []);
 
   async function load() {
     const wanted = locale;
@@ -79,6 +92,18 @@
     } catch {
       indexes.delete(wanted); // no suggestions this time; Enter still searches
     }
+  }
+
+  function onfocus() {
+    void load();
+    visited = loadRecent();
+    if (!words) open = true;
+  }
+
+  function forget() {
+    forgetVisits();
+    visited = [];
+    input?.focus();
   }
 
   function close() {
@@ -159,7 +184,7 @@
       aria-controls="{id}-list"
       aria-autocomplete="list"
       aria-activedescendant={shown && active >= 0 ? `${id}-${active}` : undefined}
-      onfocus={() => void load()}
+      {onfocus}
       oninput={() => {
         open = true;
         active = -1;
@@ -172,7 +197,14 @@
     {/if}
   </div>
 
-  <div id="{id}-list" role="listbox" aria-label={t(locale, 'search.suggestions')} hidden={!shown} class="search-list {inline ? 'mt-2' : 'search-float'}">
+  <div hidden={!shown} class="search-list {inline ? 'mt-2' : 'search-float'}">
+    {#if shown && !words}
+      <p class="flex items-center justify-between gap-2 px-2 pb-1 text-xs font-medium text-foam-400">
+        {t(locale, 'search.recent')}
+        <button type="button" class="link-muted -my-1 px-1 py-1.5 text-2xs" onclick={forget}>{t(locale, 'search.recentClear')}</button>
+      </p>
+    {/if}
+    <div id="{id}-list" role="listbox" aria-label={t(locale, words ? 'search.suggestions' : 'search.recent')}>
     {#if shown}
       {#each results as result, at (result.path)}
         <a id="{id}-{at}" role="option" aria-selected={at === active} tabindex="-1" href={result.path} class="search-option" onclick={opened}>
@@ -185,11 +217,14 @@
           <span class="shrink-0 text-2xs text-foam-400">{result.type === 'page' ? t(locale, 'search.page') : typeLabel(locale, result.type)}</span>
         </a>
       {/each}
-      <a id="{id}-{results.length}" role="option" aria-selected={active === results.length} tabindex="-1" href={allHref} class="search-option search-all" onclick={onopen}>
-        <Icon name="search" size={14} />
-        <span class="min-w-0 truncate">{tf(locale, 'search.all', { q: words })}</span>
-      </a>
+      {#if words}
+        <a id="{id}-{results.length}" role="option" aria-selected={active === results.length} tabindex="-1" href={allHref} class="search-option search-all" onclick={onopen}>
+          <Icon name="search" size={14} />
+          <span class="min-w-0 truncate">{tf(locale, 'search.all', { q: words })}</span>
+        </a>
+      {/if}
     {/if}
+    </div>
   </div>
 </form>
 

@@ -1026,6 +1026,8 @@ const vi = {
   "mplan.copy": "Sao chép danh sách còn thiếu",
   "mplan.copied": "Đã sao chép.",
   "mplan.copyByHand": "Trình duyệt không cho sao chép tự động. Chọn đoạn chữ dưới đây để chép.",
+  "search.recent": "Xem gần đây",
+  "search.recentClear": "Xóa danh sách",
 };
 
 export default vi;

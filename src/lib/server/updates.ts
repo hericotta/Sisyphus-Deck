@@ -86,6 +86,27 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'recently-viewed',
+    date: '2026-12-23',
+    title: {
+      vi: 'Ô tìm kiếm gợi lại các trang vừa xem',
+      en: 'The search box remembers what you opened last',
+      zh: '搜索框会显示最近浏览的内容'
+    },
+    points: [
+      {
+        vi: 'Bấm vào ô tìm kiếm khi chưa gõ gì sẽ thấy những nhân vật, vật phẩm, màn chơi... bạn vừa xem. Tìm kiếm nhanh (Ctrl+K) cũng vậy.',
+        en: 'Click the search box before typing to see the characters, items, stages and so on you opened last. The quick search (Ctrl+K) does the same.',
+        zh: '在输入前点击搜索框，即可看到最近打开的角色、物品、关卡等。快速搜索（Ctrl+K）也是如此。'
+      },
+      {
+        vi: 'Danh sách chỉ lưu trên trình duyệt này và có nút xóa.',
+        en: 'The list is kept in this browser only and has a button to clear it.',
+        zh: '该列表仅保存在此浏览器中，并可一键清空。'
+      }
+    ]
+  },
+  {
     id: 'compare-skill-levels',
     date: '2026-12-23',
     title: {

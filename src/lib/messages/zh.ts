@@ -1027,6 +1027,8 @@ const zh: typeof vi = {
   "mplan.copy": "复制所缺清单",
   "mplan.copied": "已复制。",
   "mplan.copyByHand": "浏览器不允许自动复制，请选中下方文字手动复制。",
+  "search.recent": "最近浏览",
+  "search.recentClear": "清空列表",
 };
 
 export default zh;
