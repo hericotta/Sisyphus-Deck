@@ -4,7 +4,8 @@ import { register } from 'node:module';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
-const { bestLine, cutAround, foldText, highlight, matchesQuery, searchText } = await import('../src/lib/search-text.ts');
+const { bestLine, cutAround, foldSpoken, foldText, highlight, matchesQuery, rowMatcher, searchText, writtenAs } = await import('../src/lib/search-text.ts');
+const { registerReadings, registerSearchReadings } = await import('../src/lib/ruby.ts');
 
 test('searchText joins defined fields and skips falsy values', () => {
   assert.equal(searchText([1, 'Alpha', undefined, null, '', 'Beta']), '1 Alpha Beta');
@@ -63,4 +64,38 @@ test('an excerpt is the line that fits best, cut around the match', () => {
   assert.match(cutAround(text, 'zero', 120), /^mở đầu/);
   assert.match(cutAround(text, 'ket thuc', 120), /^…đầu .*kết thúc kết thúc|^…mở .*kết thúc kết thúc/);
   assert.match(cutAround(`${'前'.repeat(300)}红色大门${'后'.repeat(300)}`, '大门', 90), /^…前+红色大门后+…$/);
+});
+
+test('kanji are found by their reading in hiragana', () => {
+  assert.ok(!matchesQuery('汐痕図鑑', 'せきこん'), 'nothing is read before the lists are there');
+  assert.deepEqual(writtenAs('汐痕図鑑', 'せきこん'), []);
+
+  // As shown on the page, and the rest for the search only; an entry without a reading only keeps furigana away.
+  registerReadings(['汐痕《せきこん》', '碑守《ひもり》', '、嫌い', '待ち伏《ぶ》せ']);
+  registerSearchReadings(['図鑑《ずかん》', '嫌《きら》い', '見守《みまも》', '者《もの》', '日《にち》', 'の日《ひ》', '待《ま》ち伏《ぶ》せ']);
+  assert.equal(foldSpoken('汐痕図鑑'), foldText('せきこんずかん'));
+  assert.equal(foldSpoken('待ち伏せ、嫌い'), foldText('まちぶせ、きらい'));
+
+  for (const query of ['せきこん', 'せきこんずかん', 'ずかん', '汐痕ずかん', 'せきこん zero', 'きこん']) assert.ok(matchesQuery('汐痕図鑑 Zero', query), query);
+  for (const query of ['せきこんき', 'せきこん nero', 'セキコン', 'sekikon']) assert.ok(!matchesQuery('汐痕図鑑 Zero', query), query);
+  let asked = 0;
+  const rows = [{ name: '汐痕図鑑' }, { name: '碑守' }];
+  const matchesRow = rowMatcher((row) => ((asked += 1), row.name));
+  assert.deepEqual(rows.filter((row) => matchesRow(row, 'せきこん')), [rows[0]]);
+  assert.deepEqual(rows.filter((row) => matchesRow(row, 'ひもり')), [rows[1]]);
+  assert.deepEqual(rows.filter((row) => matchesRow(row, '碑')), [rows[1]]);
+  assert.equal(asked, 2, 'a row is put into words once');
+
+  // Read differently by itself than in the text: found as it is written.
+  assert.ok(matchesQuery('こどもの日のうた', '日のうた'));
+  assert.ok(matchesQuery('らいどん ライドン', 'らいどん'));
+
+  assert.deepEqual(writtenAs('汐痕図鑑、汐痕と碑守', 'せきこん'), ['汐痕']);
+  assert.deepEqual(writtenAs('汐痕図鑑', 'こんず'), ['汐痕図鑑']);
+  assert.deepEqual(writtenAs('最後まで見守る者', 'みまもる もの'), ['見守る', '者']);
+  assert.deepEqual(writtenAs('見守る', 'み'), [], 'one syllable is in every other word');
+  const marks = (text, query) => highlight(text, [query, ...writtenAs(text, query)].join(' ')).map(({ text, hit }) => (hit ? `[${text}]` : text)).join('');
+  assert.equal(marks('ゼロの汐痕図鑑', 'せきこん'), 'ゼロの[汐痕]図鑑');
+  const story = `${'前'.repeat(300)}見守る者${'後'.repeat(300)}`;
+  assert.match(cutAround(story, `みまもる ${writtenAs(story, 'みまもる')}`, 90), /^…前+見守る者後+…$/);
 });

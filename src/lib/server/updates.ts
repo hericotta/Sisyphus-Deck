@@ -116,10 +116,10 @@ export const devlog: Update[] = [
         zh: '较难的汉字上方标有平假名注音。'
       },
       {
-        vi: 'Tìm kiếm không phân biệt hiragana và katakana: gõ tên nhân vật bằng chữ nào cũng ra.',
-        en: 'The search takes hiragana and katakana alike: a name is found in either script.',
-        ja: '検索はひらがなとカタカナを区別しません。「らいどん」でも「ライドン」が見つかります。',
-        zh: '搜索不区分平假名和片假名：输入“らいどん”也能找到“ライドン”。'
+        vi: 'Tìm kiếm không phân biệt hiragana và katakana, và tìm được cả kanji theo cách đọc: chỉ cần gõ bằng hiragana.',
+        en: 'The search takes hiragana and katakana alike, and finds kanji by their reading: just type it in hiragana.',
+        ja: '検索はひらがなとカタカナを区別しません。漢字は読みでも探せます。「せきこん」で「汐痕」が見つかります。',
+        zh: '搜索不区分平假名和片假名，汉字也可以按读音查找：输入“せきこん”即可找到“汐痕”。'
       },
       {
         vi: 'Game chưa có bản tiếng Nhật, nên phần này do trang tự dịch từ tiếng Trung. Tên riêng và thuật ngữ có thể khác bản chính thức sau này; nếu thấy chỗ sai, hãy báo cho chúng tôi.',

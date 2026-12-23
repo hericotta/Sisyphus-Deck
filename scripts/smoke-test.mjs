@@ -271,6 +271,11 @@ try {
   assert.match(spoken(japanese), /<ruby>災禍<rp>（<\/rp><rt>さいか<\/rt>/, 'a word of the game has the wrong reading or none');
   assert.doesNotMatch(chinese, /<ruby/, 'readings belong to the Japanese pages only');
   checks.push('/story in Japanese has readings above rare kanji');
+  // Hiragana finds the kanji that are read so, in the search and in a list, and marks them as they are written.
+  const [spelled, spelledList] = await Promise.all(['/search', '/items'].map((route) => withCookie(`${route}?q=${encodeURIComponent('せきこん')}`, 'locale=ja')));
+  assert.match(spelled, /<mark class="search-hit[^>]*>(?:<!--[^>]*-->|<bdi[^>]*>)*<ruby>汐痕<rp>/, 'the search does not find 汐痕 by its reading');
+  assert.match(spoken(spelledList), /href="\/items\/\d+"/, 'a list does not find 汐痕 by its reading');
+  checks.push('/search finds Japanese by its reading');
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');

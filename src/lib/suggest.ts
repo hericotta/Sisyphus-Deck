@@ -1,9 +1,9 @@
 /**
  * Suggestions while typing in a search box: records found by their name, in any language and
- * without accents. The names come once from /api/names/<locale>; the search itself runs in the
+ * without accents, and a Japanese name by how it is read. The names come once from /api/names/<locale>; the search itself runs in the
  * browser. The search page looks through the full texts as well (#lib/server/data).
  */
-import { foldText } from './search-text';
+import { foldSpoken, foldText, isSpelled } from './search-text';
 
 /** Between equal matches: a character comes before the items and story lines that mention them. */
 const TYPE_WEIGHT: Record<string, number> = { page: 10, character: 9, tidemark: 8, enemy: 7, equipment: 6, stage: 5, item: 4, recipe: 3 };
@@ -30,14 +30,24 @@ export function nameIndex(rows: NameRow[], imageBase: string): NameIndex {
   }));
 }
 
+/** nameScore, or -1 if a word of the phrase is in none of the names. */
+function match(type: string, names: string[], phrase: string): number {
+  const words = phrase.split(/\s+/);
+  return words.every((word) => names.some((name) => name.includes(word))) ? nameScore(type, names, phrase, words) : -1;
+}
+
 /** The best matches for what has been typed; records that would look the same are listed once. */
 export function suggest(index: NameIndex, query: string, limit: number): Suggestion[] {
   const phrase = foldText(query).trim();
   if (!phrase) return [];
-  const words = phrase.split(/\s+/);
+  const aloud = isSpelled(query) ? foldSpoken(query).trim() : null;
   const found = index
-    .filter(({ names }) => words.every((word) => names.some((name) => name.includes(word))))
-    .map(({ entry, names }, order) => ({ entry, order, score: nameScore(entry.type, names, phrase, words) }))
+    .map(({ entry, names }, order) => {
+      const written = match(entry.type, names, phrase);
+      const read = aloud === null ? -1 : match(entry.type, [...names, foldSpoken(entry.name)], aloud);
+      return { entry, order, score: Math.max(written, read) };
+    })
+    .filter(({ score }) => score >= 0)
     .sort((a, b) => b.score - a.score || a.order - b.order);
   const seen = new Set<string>();
   const out: Suggestion[] = [];

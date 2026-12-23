@@ -1,4 +1,5 @@
 import type { Localized } from './format';
+import { canReadAloud, spokenParts } from './ruby';
 
 /**
  * Lower-case text without accents, so "thuy trieu" finds "Thủy Triều". Hiragana becomes katakana, so
@@ -13,12 +14,72 @@ export function foldText(value: unknown): string {
     .replace(/[ぁ-ゖ]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 0x60));
 }
 
-/** True when every word of `query` begins a word of `text` (see wordAt); case and accents do not matter. */
+/** Words typed in hiragana may spell a kanji: "せきこん" is 汐痕. Whoever types katakana means katakana. */
+export const isSpelled = (query: string) => /[ぁ-ゖ]/.test(query) && canReadAloud();
+
+/** `text` folded as it is read aloud: 汐痕図鑑 is セキコンズカン. */
+export function foldSpoken(text: string): string {
+  return foldText(spokenParts(text).map((part) => part.reading ?? part.text).join(''));
+}
+
+/** A text to look in, folded as it is written and, once somebody asks, as it is read. */
+type Haystack = { text: string; folded: string; spoken?: string };
+
+function matches(hay: Haystack, query: string): boolean {
+  const words = query.trim().split(/\s+/).filter(Boolean);
+  const written = words.map((word) => wordAt(hay.folded, foldText(word)) >= 0);
+  if (!written.includes(false)) return true;
+  if (!isSpelled(query)) return false;
+  const spoken = (hay.spoken ??= foldSpoken(hay.text));
+  return words.every((word, index) => written[index] || wordAt(spoken, foldSpoken(word)) >= 0);
+}
+
+/** True when every word of `query` begins a word of `text` (see wordAt), as written or as read; case and accents do not matter. */
 export function matchesQuery(text: string, query: string): boolean {
-  const words = foldText(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return true;
-  const folded = foldText(text);
-  return words.every((word) => wordAt(folded, word) >= 0);
+  return matches({ text, folded: foldText(text) }, query);
+}
+
+/** matchesQuery for long rows that stay the same: `text` is asked for once a row, and its folded form kept. */
+export function rowMatcher<Row extends object>(text: (row: Row) => string): (row: Row, query: string) => boolean {
+  const known = new WeakMap<Row, Haystack>();
+  return (row, query) => {
+    let hay = known.get(row);
+    if (!hay) {
+      const written = text(row);
+      known.set(row, (hay = { text: written, folded: foldText(written) }));
+    }
+    return matches(hay, query);
+  };
+}
+
+/** The words of `text` that are read as a word of `query`, as they are written there: 汐痕 for "せきこん". */
+export function writtenAs(text: string, query: string): string[] {
+  if (!isSpelled(query)) return [];
+  let spoken = '';
+  /** Where each piece begins, read aloud and written. */
+  const pieces: { at: number; from: number; to: number }[] = [];
+  let from = 0;
+  for (const part of spokenParts(text)) {
+    // A reading stands for its word as a whole, other text for itself, letter by letter.
+    for (const piece of part.reading === null ? part.text : [part.text]) {
+      pieces.push({ at: spoken.length, from, to: from + piece.length });
+      spoken += foldText(part.reading ?? piece);
+      from += piece.length;
+    }
+  }
+  const found = new Set<string>();
+  for (const word of query.trim().split(/\s+/).map(foldSpoken)) {
+    // One syllable is in every other word.
+    if (word.length < 2) continue;
+    let piece = 0;
+    for (let at = spoken.indexOf(word); at >= 0; at = spoken.indexOf(word, at + word.length)) {
+      while (pieces[piece + 1]?.at <= at) piece += 1;
+      let last = piece;
+      while (pieces[last + 1]?.at < at + word.length) last += 1;
+      found.add(text.slice(pieces[piece].from, pieces[last].to));
+    }
+  }
+  return [...found];
 }
 
 /**

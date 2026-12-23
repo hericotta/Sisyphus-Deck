@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types';
 import { getStory, getStoryTexts } from '#lib/server/data';
 import { getStoryContents, postCard } from '#lib/server/story';
 import { paginate } from '#lib/pagination';
-import { everyLanguage, matchesQuery, searchText } from '#lib/search-text';
+import { everyLanguage, rowMatcher, searchText } from '#lib/search-text';
 import { display } from '#lib/format';
 import type { Locale } from '#lib/i18n';
 import { localizedLoad } from '#lib/server/locale-projection';
@@ -22,8 +22,8 @@ function preview(entry: any, locale: Locale): string {
   return text.length > PREVIEW_LENGTH ? `${text.slice(0, PREVIEW_LENGTH).trimEnd()}…` : text;
 }
 
-function haystack(entry: any): string {
-  return searchText([
+const matchesEntry = rowMatcher((entry: any) =>
+  searchText([
     entry.id,
     entry.kind,
     entry.title,
@@ -33,8 +33,8 @@ function haystack(entry: any): string {
     ...entry.lines.flatMap((line: any) => [line.label, line.text, ...everyLanguage(line.textValue)]),
     ...(entry.post?.comments ?? []).flatMap((comment: any) => everyLanguage(comment.text)),
     ...entry.heroes.flatMap((hero: any) => [hero.id, ...everyLanguage(hero.name)])
-  ]);
-}
+  ])
+);
 
 export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
@@ -53,7 +53,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
 
   let filtered = getStoryTexts().filter((entry) => {
     if (kind && entry.kind !== kind) return false;
-    if (q && !matchesQuery(haystack(entry), q)) return false;
+    if (q && !matchesEntry(entry, q)) return false;
     return true;
   });
 

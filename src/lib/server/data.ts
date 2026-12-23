@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { foldText, wordAt } from '#lib/search-text';
+import { foldSpoken, foldText, isSpelled, wordAt } from '#lib/search-text';
 import { nameScore } from '#lib/suggest';
 
 const DATA_DIR = process.env.DATA_DIR
@@ -177,6 +177,8 @@ type SearchableDoc = {
   names: string[];
   /** Folded names and full texts. */
   text: string;
+  /** Both with the Japanese as it is read, made when the first words in hiragana ask for it. */
+  spoken?: { names: string[]; text: string };
 };
 
 let searchableIndex: SearchableDoc[] | null = null;
@@ -192,22 +194,35 @@ function getSearchableIndex(): SearchableDoc[] {
 
 /**
  * Search documents with every word of the query, in the name or at the beginning of words of the
- * text; best match first. Accents are optional: "nhan vat" finds "Nhân vật".
+ * text; best match first. Accents are optional: "nhan vat" finds "Nhân vật", and hiragana finds
+ * the kanji that are read so: "せきこん" finds "汐痕".
  */
 export function search(query: string): any[] {
   const phrase = foldText(query).trim();
   if (!phrase) return [];
-  const tokens = phrase.split(/\s+/);
   const typed = query.trim().toLowerCase();
+  const aloud = isSpelled(query) ? foldSpoken(query).trim() : null;
+
+  /** How well a document answers `words`, or -1 if it has not all of them. */
+  const score = (doc: any, names: string[], text: string, words: string): number => {
+    const tokens = words.split(/\s+/);
+    if (!tokens.every((token) => names.some((name) => name.includes(token))) && !tokens.every((token) => wordAt(text, token) >= 0)) return -1;
+    let points = nameScore(doc.type, names, words, tokens);
+    // The words next to each other beat the same words scattered over a name; best of all with the accents as typed.
+    if (tokens.length > 1 && wordAt(text, words) >= 0) points += 20 + 12 * tokens.length;
+    if (Object.values<string>(doc.text).some((lines) => lines.toLowerCase().includes(typed))) points += 10;
+    return points;
+  };
 
   const results: Array<{ doc: any; score: number }> = [];
-  for (const { doc, names, text } of getSearchableIndex()) {
-    if (!tokens.every((token) => names.some((name) => name.includes(token))) && !tokens.every((token) => wordAt(text, token) >= 0)) continue;
-    let score = nameScore(doc.type, names, phrase, tokens);
-    // The words next to each other beat the same words scattered over a name; best of all with the accents as typed.
-    if (tokens.length > 1 && wordAt(text, phrase) >= 0) score += 20 + 12 * tokens.length;
-    if (Object.values<string>(doc.text).some((lines) => lines.toLowerCase().includes(typed))) score += 10;
-    results.push({ doc, score });
+  for (const entry of getSearchableIndex()) {
+    const { doc, names, text } = entry;
+    let best = score(doc, names, text, phrase);
+    if (aloud !== null) {
+      entry.spoken ??= { names: [...names, foldSpoken(doc.name.ja ?? '')], text: `${text}\n${foldSpoken(doc.text.ja ?? '')}` };
+      best = Math.max(best, score(doc, entry.spoken.names, entry.spoken.text, aloud));
+    }
+    if (best >= 0) results.push({ doc, score: best });
   }
 
   return results
