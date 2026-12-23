@@ -1,11 +1,12 @@
 /**
- * Quotation marks of a Vietnamese or English text: "…" where the game writes 「…」 or 『…』,
+ * Quotation marks of a Vietnamese or English text: "…" where the text has 「…」, 『…』, “…” or «…»,
  * and '…' for a 『…』 inside another quotation (owner decision, 2026-12-22). The full-width
  * marks carry their own space, so one is added where a word, a comma or a dash touches them:
  * của「Bí Cảnh」là -> của "Bí Cảnh" là.
  */
 export function plainQuotes(text) {
   if (typeof text !== 'string') return text;
+  text = text.replace(/[“«]/g, '「').replace(/[”»]/g, '」');
   let open = 0;
   let inner = '"';
   // A line of speech in straight marks is a quotation too: "After『Basic Magic』, read this."
@@ -56,7 +57,9 @@ function plainMarks(text, locale) {
       if (before === '\n') return '— ';
       return locale === 'vi' && starts(whole, at + dash.length) ? ' — ' : '—';
     })
-    .replace(/…{2,}/g, '…');
+    .replace(/…{2,}/g, '…')
+    // "4.5 giây" is 4,5 in Vietnamese; other numbers with a dot (versions, stages) stay.
+    .replace(/(?<![\d.,])(\d+)\.(\d{1,2})(?=\s?(?:%|℃|giây|phút|lần))/g, locale === 'vi' ? '$1,$2' : '$&');
 }
 
 /** A Vietnamese or English text as the site writes it. */

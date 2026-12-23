@@ -29,7 +29,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const sort = url.searchParams.get('sort') || 'rare';
   const all = getTidemarks();
 
-  const rares = [...new Set(all.map((card) => card.rareLevel).filter((value) => value !== null))].sort((a, b) => Number(a) - Number(b));
+  const rares = [...new Set(all.map((card) => card.rareLevel).filter((value) => value !== null))].sort((a, b) => Number(b) - Number(a));
   const heroMap = new Map();
   for (const card of all) {
     if (card.hero) heroMap.set(String(card.hero.id), card.hero);

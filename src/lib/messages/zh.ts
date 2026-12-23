@@ -1003,6 +1003,8 @@ const zh: typeof vi = {
   "shop.all.month": "每月买完全部限购商品：",
   "shop.all.total": "全部买完：",
   "items.way.dismantle": "分解装备",
+  "home.progress": "你的进度",
+  "home.progress.plans": "{n} 项",
 };
 
 export default zh;

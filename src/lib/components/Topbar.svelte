@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import type { LanguageOption } from '#lib/languages';
@@ -24,6 +25,9 @@
   } = $props();
 
   let paletteOpen = $state(false);
+  // The server can't know the keyboard; most visitors have a Ctrl key.
+  let apple = $state(false);
+  onMount(() => (apple = /Mac|iPhone|iPad/.test(navigator.platform)));
 
   let query = $derived(page.url.searchParams.get('q') ?? '');
   let domain = $derived(domainById(activeDomain(page.url.pathname)));
@@ -97,7 +101,7 @@
     >
       <Icon name="search" size={11} />
       <span class="sr-only">{t(locale, 'search.palette.open')}</span>
-      <span aria-hidden="true">⌘K</span>
+      <span aria-hidden="true">{apple ? '⌘K' : 'Ctrl K'}</span>
     </button>
 
     <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">

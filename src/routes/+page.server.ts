@@ -1,7 +1,8 @@
 import type { PageServerLoad } from './$types';
-import { getCharacters, getEquipment, getTidemarks } from '#lib/server/data';
+import { getCharacters, getEquipment, getSystems, getTidemarks } from '#lib/server/data';
 import { formatBirthday } from '#lib/format';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { getStoryContents } from '#lib/server/story';
 import { latestUpdates } from '#lib/server/updates';
 
 const STRIP = 6;
@@ -43,6 +44,15 @@ export const load: PageServerLoad = localizedLoad(({ locals }) => {
       birthday: character.birthday,
       date: formatBirthday(character.birthday, locals.locale)
     }));
+  // What the visitor's own marks are counted against: the addresses of the scripts and the marks
+  // of the one-time achievements and tasks, in the order of their pages.
+  const { chapters, characters: stories, arcs, unused } = getStoryContents();
+  const { achievements, tasks } = getSystems();
+  const progress = {
+    scripts: [...[...chapters, ...stories, ...arcs].flatMap((group: any) => group.scripts), ...unused].map((script: any) => script.path),
+    achievements: achievements.flatMap((group: any) => group.entries.map((entry: any) => `ach:${entry.id}`)),
+    tasks: [...tasks.main, ...tasks.novice].map((task: any) => `task:${task.id}`)
+  };
   // The page switches to the visitor's own calendar day once it runs in the browser.
-  return { characters, tidemarks, counts, birthdays, updates: latestUpdates(), today: new Date().toISOString().slice(0, 10) };
+  return { progress, characters, tidemarks, counts, birthdays, updates: latestUpdates(), today: new Date().toISOString().slice(0, 10) };
 });

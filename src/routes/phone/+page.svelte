@@ -52,7 +52,7 @@
   <section id="ph-gifts" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'phone.gifts')}</h2>
     <div class="panel overflow-x-auto p-0">
-      <table class="w-full min-w-[36rem] text-sm">
+      <table class="table-stack w-full text-sm">
         <thead class="text-2xs uppercase tracking-wide text-foam-500">
           <tr class="border-b border-hull-600/60">
             <th class="p-3 text-left">{t(locale, 'phone.gift')}</th>
@@ -63,16 +63,16 @@
         </thead>
         <tbody>
           {#each phone.gifts as gift (gift.id)}
-            <tr class="border-b border-hull-700/40 last:border-0">
+            <tr class="grid-cols-[minmax(0,1fr)_auto] border-b border-hull-700/40 last:border-0">
               <td class="p-3">
                 <span class="flex items-center gap-2.5">
                   <Portrait src={gift.iconSrc} icon="gift" size={36} rarity={gift.rare} />
                   {#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-crimson-300">{text(gift.name)}</a>{:else}{text(gift.name)}{/if}
                 </span>
               </td>
-              <td class="p-3 text-right"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare) : '—'}</span></td>
-              <td class="p-3 text-right tabular-nums text-foam-200">+{gift.bond}<span class="ml-1 text-xs text-foam-500">/ +{gift.bond * 2}</span></td>
-              <td class="p-3">
+              <td class="p-3 text-right max-sm:self-center"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare) : '—'}</span></td>
+              <td class="p-3 text-right tabular-nums text-foam-200" data-label={t(locale, 'phone.bondPoints')}>+{gift.bond}<span class="ml-1 text-xs text-foam-500">/ +{gift.bond * 2}</span></td>
+              <td class="p-3 max-sm:order-first max-sm:row-start-2" data-label={t(locale, 'phone.likedBy')}>
                 <span class="flex flex-wrap gap-1">
                   {#each gift.likedBy as id (id)}
                     {@const hero = heroById.get(id) as any}
@@ -91,7 +91,7 @@
   <section id="ph-heroes" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'phone.heroes')}</h2>
     <div class="panel overflow-x-auto p-0">
-      <table class="w-full min-w-[30rem] text-sm">
+      <table class="table-stack w-full text-sm">
         <thead class="text-2xs uppercase tracking-wide text-foam-500">
           <tr class="border-b border-hull-600/60">
             <th class="p-3 text-left">{t(locale, 'nav.characters')}</th>
@@ -101,10 +101,10 @@
         </thead>
         <tbody>
           {#each phone.heroes as hero (hero.id)}
-            <tr class="border-b border-hull-700/40 last:border-0">
+            <tr class="grid-cols-[minmax(0,1fr)_auto] border-b border-hull-700/40 last:border-0">
               <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-crimson-300"><Portrait src={hero.iconSrc} size={36} />{heroName(hero)}</a></td>
-              <td class="whitespace-nowrap p-3 tabular-nums text-foam-300">{hero.birthday}</td>
-              <td class="p-3 text-foam-300">{hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'}</td>
+              <td class="whitespace-nowrap p-3 tabular-nums text-foam-300 max-sm:text-right" data-label={t(locale, 'phone.birthday')}>{hero.birthday}</td>
+              <td class="p-3 text-foam-300 max-sm:col-span-2" data-label={t(locale, 'phone.liked')}>{hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'}</td>
             </tr>
           {/each}
         </tbody>

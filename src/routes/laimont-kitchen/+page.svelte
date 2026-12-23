@@ -137,7 +137,7 @@
           <Portrait src={guest.iconSrc} size={48} />
           <div class="min-w-0">
             {#if guest.path}<a href={guest.path} class="font-display text-base text-foam-100 hover:text-crimson-300">{text(guest.name)}</a>{:else}<p class="font-display text-base text-foam-100">{text(guest.name)}</p>{/if}
-            <p class="mt-0.5 text-sm italic leading-5 text-foam-400">“{text(guest.line)}”</p>
+            <p class="mt-0.5 text-sm italic leading-5 text-foam-400">{locale === 'zh' ? `“${text(guest.line)}”` : `"${text(guest.line)}"`}</p>
           </div>
         </li>
       {/each}

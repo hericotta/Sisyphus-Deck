@@ -65,7 +65,7 @@
         <p class="panel p-4 text-sm text-foam-400">{text(shop.note) ?? t(locale, 'shop.empty')}</p>
       {:else}
         <div class="panel overflow-x-auto p-0">
-          <table class="w-full min-w-[34rem] text-sm">
+          <table class="table-stack w-full text-sm">
             <thead class="text-2xs uppercase tracking-wide text-foam-500">
               <tr class="border-b border-hull-600/60">
                 <th class="p-3 text-left">{t(locale, 'shop.item')}</th>
@@ -76,8 +76,8 @@
             <tbody class="tabular-nums">
               {#each shop.shown as item (item.id)}
                 {@const name = nameOf(item)}
-                <tr class="border-b border-hull-700/40 last:border-0">
-                  <td class="px-3 py-1.5">
+                <tr class="grid-cols-[minmax(0,1fr)_auto] items-center border-b max-sm:gap-y-0.5 border-hull-700/40 last:border-0">
+                  <td class="px-3 py-1.5 max-sm:row-span-2">
                     <span class="flex items-center gap-2.5">
                     <Portrait src={item.reward?.iconSrc} size={36} rarity={item.reward?.rareLevel} icon={item.reward?.skin ? 'image' : 'package'} />
                     <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -88,11 +88,11 @@
                     </span>
                     </span>
                   </td>
-                  <td class="p-3 text-right whitespace-nowrap">
+                  <td class="p-3 text-right max-sm:max-w-[11.5rem] max-sm:self-end sm:whitespace-nowrap">
                     <span class="text-foam-100">{item.prices ? item.prices.map((price: number) => formatNumber(price, locale)).join(' → ') : formatNumber(item.cost?.num ?? 0, locale)}</span>
                     {#if item.cost?.path}<a href={item.cost.path} class="ml-1 text-xs link">{text(item.cost.name)}</a>{:else}<span class="ml-1 text-xs text-foam-400">{text(item.cost?.name)}</span>{/if}
                   </td>
-                  <td class="p-3 text-right text-foam-300">{item.limit ? tf(locale, limitKey[shop.cycle], { n: item.limit }) : '∞'}</td>
+                  <td class="p-3 text-right text-foam-300 max-sm:self-start max-sm:text-xs">{item.limit ? tf(locale, limitKey[shop.cycle], { n: item.limit }) : '∞'}</td>
                 </tr>
               {/each}
             </tbody>

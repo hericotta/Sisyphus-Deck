@@ -1002,6 +1002,8 @@ const vi = {
   "shop.all.month": "Mua hết hàng có giới hạn mỗi tháng:",
   "shop.all.total": "Mua hết:",
   "items.way.dismantle": "Phân giải trang bị",
+  "home.progress": "Tiến độ của bạn",
+  "home.progress.plans": "{n} mục",
 };
 
 export default vi;

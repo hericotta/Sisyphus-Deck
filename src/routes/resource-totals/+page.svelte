@@ -90,7 +90,7 @@
         <li class="panel flex items-start gap-1 p-0">
           <input
             type="checkbox"
-            class="ml-3 mt-4 size-4 shrink-0 accent-current"
+            class="check-box ml-3 mt-4"
             checked={!excluded[category.id]}
             onchange={(event) => (excluded = { ...excluded, [category.id]: !(event.currentTarget as HTMLInputElement).checked })}
             aria-label={t(locale, `rt.cat.${category.id}` as TranslationKey)}
@@ -138,7 +138,7 @@
     <ul class="mt-3 space-y-1.5 text-sm">
       {#each recurring as entry (entry.id)}
         <li class="flex flex-wrap items-center gap-2">
-          <input type="checkbox" class="size-4" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} />
+          <input type="checkbox" class="check-box" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} />
           <span class="text-foam-200">{t(locale, `rt.rec.${entry.id}` as TranslationKey)}</span>
           <span class="ml-auto tabular-nums text-foam-400">{amountChips(entry.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} {t(locale, periodKey(entry.period))}</span>
         </li>

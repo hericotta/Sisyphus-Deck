@@ -139,6 +139,9 @@ test('Vietnamese and English texts use straight quotation marks', () => {
     ['"Mind the『beasts』- they bite."', '"Mind the \'beasts\' - they bite."'],
     ['"Zero"(formerly『Lighthouse』) was founded', '"Zero"(formerly "Lighthouse") was founded'],
     ['"Yes."\nThe『beasts』left', '"Yes."\nThe "beasts" left'],
+    ['một tiếng “tinh” giòn tan', 'một tiếng "tinh" giòn tan'],
+    ['about this“trial” - a newcomer', 'about this "trial" - a newcomer'],
+    ['Nhấn «Gọi Sớm» để', 'Nhấn "Gọi Sớm" để'],
     ['không có dấu', 'không có dấu'],
     [null, null]
   ]) assert.equal(plainQuotes(text), expected);
@@ -146,12 +149,12 @@ test('Vietnamese and English texts use straight quotation marks', () => {
   const left = [];
   const walk = (value, where) => {
     if (!value || typeof value !== 'object') return;
-    if ('zh' in value) for (const text of [value.vi, value.en, value.translations?.vi, value.translations?.en]) if (/[「」『』]/.test(text ?? '')) left.push(`${where}: ${text.slice(0, 60)}`);
+    if ('zh' in value) for (const text of [value.vi, value.en, value.translations?.vi, value.translations?.en]) if (/[「」『』“”«»]/.test(text ?? '')) left.push(`${where}: ${text.slice(0, 60)}`);
     for (const child of Object.values(value)) walk(child, where);
   };
   for (const name of fs.readdirSync(path.join(ROOT, 'data/normalized'))) walk(read(`data/normalized/${name}`), name);
   assert.deepEqual(left, []);
-  for (const locale of ['vi', 'en']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, `src/lib/messages/${locale}.ts`), 'utf8'), /[「」『』]/);
+  for (const locale of ['vi', 'en']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, `src/lib/messages/${locale}.ts`), 'utf8'), /[「」『』“”«»]/);
 });
 
 test('translations use the punctuation of their own language', () => {
@@ -168,7 +171,9 @@ test('translations use the punctuation of their own language', () => {
     ['"After『Basic Magic』, read this one. They\'re『people』and more."', 'en', '"After \'Basic Magic\', read this one. They\'re \'people\' and more."'],
     ['(formerly『Lighthouse』)', 'en', '(formerly "Lighthouse")'],
     ['Meo——! ————————^^', 'vi', 'Meo—! ————————^^'],
-    ['Ừm…… để xem', 'vi', 'Ừm… để xem']
+    ['Ừm…… để xem', 'vi', 'Ừm… để xem'],
+    ['trong 4.5 giây (99.8%), bản 0.7', 'vi', 'trong 4,5 giây (99,8%), bản 0.7'],
+    ['for 4.5 seconds (99.8%)', 'en', 'for 4.5 seconds (99.8%)']
   ]) assert.equal(plainText(text, locale), expected);
   const marks = /[「」『』【】《》，、。；：！？（）＋％]/;
   for (const file of ['characters', 'tidemarks', 'items', 'stages', 'story', 'systems', 'search-index']) {

@@ -85,7 +85,7 @@
       </div>
       {#if plan}
         <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
-          <div><dt class="text-2xs text-foam-500">{t(locale, 'gcalc.expected')}</dt><dd class="tabular-nums text-foam-100">{plan.expected.toFixed(1)}</dd></div>
+          <div><dt class="text-2xs text-foam-500">{t(locale, 'gcalc.expected')}</dt><dd class="tabular-nums text-foam-100">{numberFormat(locale, 1, 1).format(plan.expected)}</dd></div>
           <div><dt class="text-2xs text-foam-500">{tf(locale, 'gcalc.for', { p: '50%' })}</dt><dd class="tabular-nums text-foam-100">{plan.marks.get(0.5) ?? '—'}</dd></div>
           <div><dt class="text-2xs text-foam-500">{tf(locale, 'gcalc.for', { p: '90%' })}</dt><dd class="tabular-nums text-foam-100">{plan.marks.get(0.9) ?? '—'}</dd></div>
           <div><dt class="text-2xs text-foam-500">{t(locale, 'gcalc.worst')}</dt><dd class="tabular-nums text-foam-100">{plan.worst}</dd></div>
