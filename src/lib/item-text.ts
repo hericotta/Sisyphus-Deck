@@ -15,6 +15,7 @@ const WAYS: Record<string, TranslationKey> = {
   deckDaily: 'rt.rec.deckDaily',
   guildDonate: 'items.way.guildDonate',
   spareCopies: 'items.way.spareCopies',
+  dismantle: 'items.way.dismantle',
   plants: 'life.plants',
   insects: 'life.insects',
   crops: 'life.crops',

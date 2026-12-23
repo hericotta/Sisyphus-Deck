@@ -340,6 +340,10 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
     const rarities = copies.map((row) => (heroById.get(row.ID) ?? cardById.get(row.ID))?.rareLevel).filter(Boolean);
     add(itemOf('Goods', id), 'sources', 'repeat', { way: 'spareCopies', path: '/gacha', num: copies[0].DisassembleItemNum, rarities: [...new Set(rarities)].sort() });
   }
+  // Named only in the items' own SourceList, which gives no amounts.
+  for (const row of rows('EquipMaterial')) add(itemById.get(String(row.ID)), 'sources', 'repeat', { way: 'dismantle', path: '/equipment' });
+  add(itemOf('Goods', 390101), 'sources', 'repeat', { way: 'daily', path: '/tasks#tasks-daily' });
+  add(itemOf('Goods', 390102), 'sources', 'repeat', { way: 'weekly', path: '/tasks#tasks-weekly' });
   for (const hero of rows('Hero')) if (hero.SameItemIDs && heroById.has(hero.ID)) add(itemById.get(String(hero.SameItemIDs)), 'sources', 'duplicate', portrait(heroById.get(hero.ID)));
   for (const card of tidemarks) {
     for (const row of rows('SubCardBreak', (entry) => entry.SubCardID === card.id)) {

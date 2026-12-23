@@ -94,6 +94,12 @@ test('every source and use has a label, and a page when it links to one', () => 
   }
 });
 
+test('dismantled equipment gives its upgrade materials, and tasks give the activity points', () => {
+  const waysOf = (id) => (inGame.get(id).sources.find((group) => group.kind === 'repeat')?.entries ?? []).map((entry) => entry.way);
+  for (const { ID } of table('EquipMaterial')) assert.ok(waysOf(ID).includes('dismantle'), `item ${ID}`);
+  assert.deepEqual([waysOf(390101), waysOf(390102)], [['daily'], ['weekly']]);
+});
+
 test('a dungeon counts every run by floor, and the first clears of its floors added up', () => {
   const stageById = new Map(read('stages.json').map((stage) => [stage.id, stage]));
   let checked = 0;

@@ -1002,6 +1002,7 @@ const zh: typeof vi = {
   "shop.all.week": "每周买完全部限购商品：",
   "shop.all.month": "每月买完全部限购商品：",
   "shop.all.total": "全部买完：",
+  "items.way.dismantle": "分解装备",
 };
 
 export default zh;

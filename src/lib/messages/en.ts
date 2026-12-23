@@ -1002,6 +1002,7 @@ const en: typeof vi = {
   "shop.all.week": "Buying everything with a limit, per week:",
   "shop.all.month": "Buying everything with a limit, per month:",
   "shop.all.total": "Buying everything:",
+  "items.way.dismantle": "Dismantling equipment",
 };
 
 export default en;
