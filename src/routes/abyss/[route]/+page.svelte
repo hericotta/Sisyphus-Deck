@@ -42,7 +42,7 @@
       {#if route.seasons.length}<span class="text-xs text-foam-500">{tf(locale, 'abyss.seasonCount', { n: route.seasons.length })}</span>{/if}
     </div>
     {#if route.seasons.length}
-      <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each seasons as season (season.id)}<li><AbyssSeasonCard {season} {locale} /></li>{/each}
       </ul>
       <ShowMore bind:expanded={allSeasons} total={route.seasons.length} limit={LIMIT} {locale} />

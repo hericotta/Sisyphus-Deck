@@ -67,7 +67,7 @@
 
   <section id="lk-stations" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'lk.stations')}</h2>
-    <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each lk.stations ?? [] as station, index (station.id)}
         <li class="panel p-4">
           <p class="flex items-center gap-2 font-display text-base text-foam-100"><span class="chip chip-gold text-2xs tabular-nums">{index + 1}</span>{text(station.name)}</p>
@@ -106,7 +106,7 @@
     {#each [{ label: 'lk.shopMain', items: saleGoods }, { label: 'lk.shopEvent', items: eventGoods }, { label: 'lk.shopNotSold', items: otherGoods }] as block (block.label)}
       {#if block.items.length}
         <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{t(locale, block.label as TranslationKey)} <span class="text-foam-500 tabular-nums">· {block.items.length}</span></h3>
-        <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+        <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
           {#each block.items as good (good.id)}
             <li class="tile">
               {#if good.sale}
@@ -144,7 +144,7 @@
     </ul>
     <h3 class="mb-2 mt-5 text-sm font-semibold text-foam-200">{t(locale, 'lk.enemyGuests')} <span class="text-foam-500 tabular-nums">· {lk.enemyGuests?.length ?? 0}</span></h3>
     {#if text(lk.enemyGreet)}<p class="mb-2 text-sm text-brass-300">{text(lk.enemyGreet)}</p>{/if}
-    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each allEnemies ? (lk.enemyGuests ?? []) : (lk.enemyGuests ?? []).slice(0, ENEMY_LIMIT) as guest (guest.id)}
         <li class="tile flex items-start gap-3">
           <Portrait src={guest.iconSrc} size={44} icon="skull" />

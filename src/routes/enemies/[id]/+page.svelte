@@ -137,7 +137,7 @@
     <section id="versions" class="detail-section">
       <h2 class="section-title mb-1">{t(locale, 'enemies.versions')}</h2>
       <p class="mb-2 text-xs leading-5 text-foam-500">{t(locale, 'enemies.versionsDesc')}</p>
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each enemy.versions as version (version.id)}
           <LinkTile
             href={version.path}

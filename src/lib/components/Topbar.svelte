@@ -61,7 +61,7 @@
 <header
   class="vt-topbar sticky top-0 z-[var(--z-topbar)] border-b border-hull-600/60 bg-hull-950/80 shadow-(--shadow-nav) backdrop-blur-xl"
 >
-  <div class="flex h-[var(--topbar-height)] items-center gap-2 px-3 sm:h-[var(--topbar-height-lg)] sm:gap-3 sm:px-6 lg:px-8">
+  <div class="topbar-row flex h-[var(--topbar-height)] items-center gap-2 px-3 sm:h-[var(--topbar-height-lg)] sm:gap-3 sm:px-6 lg:px-8">
     <button
       class="rounded-md p-2 text-foam-300 hover:bg-hull-800 hover:text-foam-100 lg:hidden"
       onclick={onmenu}
@@ -86,7 +86,7 @@
       {/if}
     </nav>
 
-    <div class="min-w-0 flex-1 lg:max-w-xl">
+    <div class="topbar-search min-w-0 flex-1 lg:max-w-xl">
       <SearchBox id="global-search" {locale} bind:query bind:input={searchInput} />
     </div>
 

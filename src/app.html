@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Apple Watch: use the real width, not a phone page shrunk to fit -->
+    <meta name="disabled-adaptations" content="watch" />
     <meta name="theme-color" content="#0d0f14" />
     <script>
       (function () {
@@ -14,6 +16,8 @@
         var root = document.documentElement;
         root.dataset.theme = theme;
         root.style.colorScheme = theme;
+        // Televisions report a desktop screen; larger text and focus marks in screens.css.
+        if (/SMART-?TV|Tizen.*TV|Web0S|BRAVIA|Google ?TV|Android TV|\bAFT[A-Z]|HbbTV|VIDAA|NetCast|\bRoku\b/i.test(navigator.userAgent)) root.dataset.tv = '';
         if (/^(14|15|17|19|22)$/.test(size)) root.style.setProperty('--script-size', size / 16 + 'rem');
         if (theme === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f2f2f2');
       })();

@@ -82,7 +82,7 @@
   resetLabel={t(locale, 'common.reset')}
   resetHref="/story"
 >
-  <label class="min-w-[220px] flex-1">
+  <label class="min-w-[min(13.75rem,100%)] flex-1">
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'story.search')} />
   </label>
@@ -125,7 +125,7 @@
             {#if summary}<ClampText text={summary} lines={3} {locale} class="mt-1.5 text-sm leading-5 text-foam-300" />{/if}
           </div>
         </div>
-        <ScriptLinks scripts={chapter.scripts} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3" />
+        <ScriptLinks scripts={chapter.scripts} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5" />
       </article>
     {/each}
   </section>
@@ -157,7 +157,7 @@
     <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.arcNote')}</p>
     {#each contents.arcs as group (group.part)}
       <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{tf(locale, 'story.arcPart', { part: group.part })}</h3>
-      <ScriptLinks scripts={group.scripts} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3" />
+      <ScriptLinks scripts={group.scripts} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5" />
     {/each}
   </section>
 
@@ -173,7 +173,7 @@
   <section id="unused" class="anchor-target mt-8">
     <h2 class="section-title">{t(locale, 'story.unused')}</h2>
     <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.unusedNote')}</p>
-    <ScriptLinks scripts={contents.unused} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3" />
+    <ScriptLinks scripts={contents.unused} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5" />
   </section>
 {:else if list.items.length}
   <div class={list.items.every((entry: any) => entry.post) ? 'post-feed' : 'grid gap-2 md:grid-cols-2'}>

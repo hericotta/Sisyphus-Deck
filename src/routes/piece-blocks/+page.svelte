@@ -29,7 +29,7 @@
     <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'event.sourceNote')}</p>
   </section>
 
-  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
     <section class="panel p-4">
       <h2 class="font-display text-base text-foam-100">{t(locale, 'bg.props')}</h2>
       <div class="mt-2 flex flex-wrap gap-1.5 text-xs">{#each game.props ?? [] as prop, index (index)}<span class="chip">{text(prop)}</span>{/each}</div>

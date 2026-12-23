@@ -403,7 +403,7 @@
     {/if}
     {#if scripts.own.length}
       <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-100">{t(locale, 'story.characterStories')}</h3>
-      <ScriptLinks scripts={scripts.own} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+      <ScriptLinks scripts={scripts.own} {locale} className="sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5" />
     {/if}
     {#if scripts.main.length}
       <details class="story-chapter panel-flat mt-4">
@@ -413,7 +413,7 @@
           <span class="ml-auto text-2xs tabular-nums text-foam-500">{scripts.main.length}</span>
         </summary>
         <div class="border-t border-hull-600/50 p-3">
-          <ScriptLinks scripts={scripts.main} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+          <ScriptLinks scripts={scripts.main} {locale} className="sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5" />
         </div>
       </details>
     {/if}

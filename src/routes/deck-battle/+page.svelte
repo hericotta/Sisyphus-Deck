@@ -164,7 +164,7 @@
       </div>
     </div>
     {#if shownUnits.length}
-      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each allUnitsShown || cardQuery ? shownUnits : shownUnits.slice(0, UNIT_LIMIT) as unit (unit.id)}
           <li class="tile flex flex-col">
             <div class="flex items-center gap-2.5">
@@ -214,7 +214,7 @@
         <div>
           <h3 class="text-sm font-semibold text-brass-300">{txt(tier.name)}</h3>
           <p class="text-xs text-foam-500">{txt(tier.sub)}</p>
-          <ul class="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          <ul class="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
             {#each commandersOf(cmdSide, tier.tier) as cmd (cmd.id)}
               <li class="tile flex items-start gap-2.5">
                 <Portrait src={cmd.iconSrc} size={44} icon="zap" />

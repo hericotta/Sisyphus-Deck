@@ -34,7 +34,7 @@
   resetLabel={t(locale, 'common.reset')}
   resetHref="/stages"
 >
-  <label class="min-w-[220px] flex-1">
+  <label class="min-w-[min(13.75rem,100%)] flex-1">
     <span class="mb-1 block text-xs font-medium text-foam-400">{t(locale, 'common.search')}</span>
     <input class="input" name="q" value={data.filters.q} placeholder={t(locale, 'stage.search')} />
   </label>
@@ -83,7 +83,7 @@
           {#if description.text}<span class="line-clamp-2 text-2xs leading-4 text-foam-500">{description.text}</span>{/if}
         </span>
         {#if stage.heads.length}
-          <span class="mt-auto flex gap-1.5 {done ? 'opacity-50' : ''}">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>
+          <span class="mt-auto flex flex-wrap gap-1.5 {done ? 'opacity-50' : ''}">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>
         {/if}
       </a>
       </div>

@@ -2,6 +2,10 @@
 @import 'tailwindcss';
 
 @theme {
+  /* 2K and ultrawide, then 4K and two monitors (see screens.css). */
+  --breakpoint-3xl: 137.5rem;
+  --breakpoint-4xl: 187.5rem;
+
   /* Official site: display 'ZR Noto Black' (a Noto Sans Black cut), body Noto Sans.
      Self-hosted Noto Sans Variable carries the full Vietnamese subset, so diacritics
      never fall back to another face. */
@@ -158,6 +162,7 @@
   --topbar-height: 3.5rem; /* 56px mobile */
   --topbar-height-lg: 4rem; /* 64px desktop */
   --content-max: 97.5rem; /* 1560px */
+  --measure: 90ch;
   --page-x: clamp(1rem, 2.5vw, 2rem);
   --hero-pad: clamp(1.25rem, 3vw, 2.5rem);
 
@@ -200,6 +205,15 @@
     color-scheme: dark;
     scrollbar-color: var(--color-hull-600) var(--color-hull-950);
     scrollbar-gutter: stable;
+  }
+
+  /* Running text stops at about 100 characters a line, however wide its panel is. */
+  main :is(p, dd):where(:not([class*='flex'], [class*='grid'], [class*='panel'], [class*='tile'], [class*='border'], [class*='text-center'])) {
+    max-width: var(--measure);
+  }
+  main p[class~='flex'][class~='items-start'],
+  main :is(ul, ol)[class*='list-d'] > li {
+    max-width: var(--measure);
   }
 
   body {
@@ -668,7 +682,7 @@
   }
   /* Official "✦ REWARD ✦" pill. */
   .reward-pill {
-    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-1.5 py-px text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#1b1b1d];
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-1.5 py-px text-[0.625rem] font-extrabold uppercase tracking-[0.06em] text-[#1b1b1d];
   }
   .reward-pill::before,
   .reward-pill::after {
@@ -699,7 +713,7 @@
     @apply relative flex items-center justify-center gap-1 text-[2.1rem] leading-none text-white;
   }
   .reward-ticket-lines {
-    @apply mt-2 space-y-0.5 text-[11px] font-semibold leading-4 text-white;
+    @apply mt-2 space-y-0.5 text-[0.6875rem] font-semibold leading-4 text-white;
   }
   .reward-ticket-lines a:hover {
     @apply underline decoration-white/60 underline-offset-2;

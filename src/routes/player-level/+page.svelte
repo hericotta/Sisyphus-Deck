@@ -38,7 +38,7 @@
 
   <section>
     <h2 class="section-title mb-3">{t(locale, 'pl.unlocks')}</h2>
-    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each pl.unlocks ?? [] as entry (entry.id)}
         <li class="tile flex items-center justify-between gap-3 text-sm">
           {#if FEATURE_PAGE[entry.id]}<a href={FEATURE_PAGE[entry.id]} class="min-w-0 font-medium text-foam-100 hover:text-crimson-300">{text(entry.name)}</a>

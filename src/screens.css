@@ -1,0 +1,209 @@
+/* Screens outside the usual phone-to-desktop range. Unlayered: these rules win over the
+   utilities. The columns of wide screens are the 3xl/4xl breakpoints of app.css. */
+
+/* ---- Wide and very large ------------------------------------------------ */
+
+/* 2K, ultrawide and windows over two monitors: more columns, not longer lines. */
+@media (min-width: 137.5rem) {
+  :root {
+    --content-max: 128rem;
+  }
+}
+@media (min-width: 187.5rem) {
+  :root {
+    --content-max: 144rem;
+  }
+}
+
+/* Large in both directions (a short ultrawide keeps the normal size): everything grows with
+   the root size, as all measures are in rem. */
+@media (min-width: 2400px) and (min-height: 1300px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 2000px) and (min-height: 3000px) {
+  html {
+    font-size: 125%;
+  }
+}
+@media (min-width: 3200px) and (min-height: 1800px) {
+  html {
+    font-size: 150%;
+  }
+}
+
+/* A television (set in app.html) is read from the sofa and used with a remote control. */
+@media (min-width: 1200px) {
+  html[data-tv] {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 1800px) {
+  html[data-tv] {
+    font-size: 125%;
+  }
+}
+@media (min-width: 3200px) and (min-height: 1800px) {
+  html[data-tv] {
+    font-size: 200%;
+  }
+}
+html[data-tv] :focus-visible {
+  outline: 4px solid var(--color-ember-400);
+  outline-offset: 3px;
+}
+
+/* Small laptops, tablets on their side, opened dual-screen devices: a slimmer rail. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  :root {
+    --rail-width: 15.25rem;
+  }
+}
+
+/* ---- Short: phones on their side, cover screens, strips under or beside a monitor ---- */
+
+@media (max-height: 500px) {
+  /* Bars that stay in place would cover up to a third of the page. The top bar stays while
+     its search box or menu is in use. */
+  .vt-topbar:not(:focus-within),
+  .section-nav,
+  .detail-tabs-bar {
+    position: static;
+  }
+  .detail-section,
+  .anchor-target {
+    scroll-margin-top: 0.75rem;
+  }
+  .settings-panel {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+  .page-head {
+    min-height: 0;
+    padding-block: 0.75rem;
+  }
+  .page-head-copy {
+    max-width: none;
+  }
+  .detail-hero-overlay:not([data-archetype='collectible']) {
+    min-height: 0;
+  }
+
+  /* The menu scrolls as a whole: its foot leaves no room for the links otherwise. */
+  #app-sidebar {
+    overflow-y: auto;
+  }
+  #app-sidebar > * {
+    flex: none;
+  }
+  #app-sidebar > nav {
+    overflow: visible;
+  }
+}
+/* Below the desktop layout the section bar of a detail page floats at the bottom edge. */
+@media (max-height: 500px) and (max-width: 1023.98px) {
+  .detail-tabs {
+    position: static;
+    max-width: 100%;
+  }
+  .detail-tabs-room {
+    display: none;
+  }
+  body:has(.detail-tabs) footer.site-footer {
+    padding-bottom: 1rem;
+  }
+}
+
+/* ---- Narrow phones and cover screens ------------------------------------ */
+
+/* The settings open from a button that is not the last one: line them up with the edge. */
+@media (max-width: 23rem) {
+  .settings-panel {
+    right: -2.5rem;
+    max-width: calc(100vw - 2.5rem);
+  }
+}
+
+/* ---- Watches and other tiny screens ------------------------------------- */
+
+@media (max-width: 15.5rem) {
+  :root {
+    --page-x: 0.625rem;
+    --hero-pad: 0.875rem;
+  }
+  #main-content {
+    overflow-wrap: anywhere;
+  }
+  #main-content h1 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  /* The search box gets a line of its own under the buttons. */
+  .topbar-row {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.375rem 0.625rem;
+  }
+  .topbar-search {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .search-float {
+    inset-inline: 0.25rem;
+  }
+  #main-content :is(ul, ol, div, section, article) > * {
+    min-width: 0;
+  }
+  #main-content [class*='grid-cols-2'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .link-tile {
+    gap: 0.5rem;
+  }
+  .panel,
+  .panel-flat,
+  .tile,
+  .filter-console {
+    padding: 0.625rem;
+  }
+}
+
+/* ---- Folding and dual-screen devices ------------------------------------ */
+
+/* Open like a book: two columns that meet at the fold, and dialogs on one side of it. */
+@media (horizontal-viewport-segments: 2) {
+  :root {
+    --fold: max(1.5rem, calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0)));
+  }
+  dialog.stat-dialog {
+    left: env(viewport-segment-left 1 0);
+    width: calc(env(viewport-segment-width 1 0) - 1.5rem);
+  }
+  .search-palette {
+    left: env(viewport-segment-left 1 0);
+  }
+}
+@media (horizontal-viewport-segments: 2) and (max-width: 1023.98px) {
+  .hero-split,
+  .entity-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--fold);
+  }
+}
+/* Large folding laptops: the menu and the first column share the left half. */
+@media (horizontal-viewport-segments: 2) and (min-width: 1200px) {
+  .hero-split {
+    grid-template-columns: calc(env(viewport-segment-right 0 0) - var(--rail-width) - var(--page-x) - var(--fold) / 2) minmax(0, 1fr);
+    column-gap: var(--fold);
+  }
+}
+/* Half folded like a laptop: dialogs stay on the upper half, the hands are on the lower one. */
+@media (vertical-viewport-segments: 2) {
+  dialog.stat-dialog {
+    bottom: auto;
+    height: fit-content;
+    max-height: calc(env(viewport-segment-height 0 0) - 1rem);
+    margin-top: 0.5rem !important;
+  }
+}

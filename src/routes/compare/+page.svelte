@@ -206,7 +206,7 @@
                   {#if ratesOf(skill).length}
                     <p class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each ratesOf(skill) as rate (rate.label)}<span class="chip tabular-nums">{t(locale, rate.label)} <strong class="font-semibold text-foam-50">{formatPermilleAsPercent(rate.value, locale)}</strong></span>{/each}</p>
                   {/if}
-                  <p class="mt-1.5 whitespace-pre-line text-[13px] leading-[1.55] text-foam-300">{text(skill.description) ?? '—'}</p>
+                  <p class="mt-1.5 whitespace-pre-line text-[0.8125rem] leading-[1.55] text-foam-300">{text(skill.description) ?? '—'}</p>
                 {:else}<p class="mt-2 text-sm text-foam-500">—</p>{/if}
               </li>
             {/each}

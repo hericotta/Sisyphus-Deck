@@ -2,10 +2,10 @@
   import type { Snippet } from 'svelte';
 
   const columnPresets = {
-    tiles: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4',
+    tiles: 'entity-tiles grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 4xl:grid-cols-6',
     /** Two short tiles side by side on phones, for long lists of names. */
-    pairs: 'tile-pairs grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4',
-    roster: 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8'
+    pairs: 'tile-pairs entity-tiles grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 4xl:grid-cols-6',
+    roster: 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8 3xl:grid-cols-10 4xl:grid-cols-12'
   };
 
   let { children, columns = 'tiles' }: { children: Snippet; columns?: keyof typeof columnPresets } = $props();
