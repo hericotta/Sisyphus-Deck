@@ -65,10 +65,10 @@
         <!-- Groups of very different length, read down each column. -->
         <div class="gap-4 lg:columns-2">
           {#each category.groups as group (group.id)}
-            <details class="fold panel mb-3 break-inside-avoid" open={openAll || Boolean(query.trim())}>
+            <details class="fold topic panel mb-3 break-inside-avoid" open={openAll || Boolean(query.trim())}>
               <summary class="cursor-pointer p-4">
                 <h3 class="min-w-0 flex-1 font-display text-base text-foam-100">{titleOf(group.title)}</h3>
-                <span class="text-xs tabular-nums text-foam-500">{group.items.length}</span>
+                <span class="count justify-end">{group.items.length}</span>
               </summary>
               <div class="px-4 pb-4 sm:px-5 sm:pb-5">
               {#if group.items.some((item: any) => item.title)}

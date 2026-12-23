@@ -6,6 +6,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import GachaCalculator from '#lib/components/GachaCalculator.svelte';
   import GachaSimulator from '#lib/components/GachaSimulator.svelte';
 
@@ -63,19 +64,21 @@
 {/snippet}
 
 <div class="grid grid-cols-1 gap-5 3xl:grid-cols-2">
-  {#each data.banners as banner (banner.id)}
+  {#each data.banners as banner, index (banner.id)}
     {@const name = display(banner.name, locale).text ?? `#${banner.id}`}
     {@const desc = display(banner.description, locale).text}
-    <section id={`banner-${banner.id}`} class="panel anchor-target p-4 sm:p-5">
-      <div class="flex flex-wrap items-center gap-2">
+    <section id={`banner-${banner.id}`} class="panel map-card anchor-target p-4 sm:p-5">
+      <ContourLines />
+      <span class="map-card-number numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <div class="flex flex-wrap items-center gap-2 sm:pr-16">
         <Icon name="star" size={18} className="text-brass-300" />
         <h2 class="font-display text-lg text-foam-100">{name}</h2>
         <span class="chip">{banner.kind === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</span>
       </div>
       {#if desc}<ClampText text={desc} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
-      <div class="mt-3 flex flex-wrap gap-2 text-xs">
-        {#if banner.pity5}<span class="chip chip-ember">{tf(locale, 'gacha.pity5', { n: banner.pity5 })}</span>{/if}
-        {#if banner.pity4}<span class="chip chip-gold">{tf(locale, 'gacha.pity4', { n: banner.pity4 })}</span>{/if}
+      <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs sm:gap-2">
+        {#if banner.pity5}<span class="pity-ticket ticket-red">{tf(locale, 'gacha.pity5', { n: banner.pity5 })}</span>{/if}
+        {#if banner.pity4}<span class="pity-ticket pity-ticket-gold">{tf(locale, 'gacha.pity4', { n: banner.pity4 })}</span>{/if}
         {#if banner.costItem}
           <span class="chip">{t(locale, 'gacha.cost')}: {costText(banner.costItem)}{#if banner.costCrystal}{' / '}{costText(banner.costCrystal)}{/if}</span>
         {/if}
@@ -150,8 +153,10 @@
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.median')}</dt><dd class="text-foam-100 tabular-nums">{curve.median}</dd></div>
             </dl>
             <p class="mt-3 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'gacha.odds.reach')}</p>
-            <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
-              {#each MARKS as mark (mark)}<li class="chip">{pct(mark, 0)} · {tf(locale, 'gacha.odds.byPull', { n: reachBy(curve, mark) })}</li>{/each}
+            <ul class="mt-1 flex flex-wrap gap-x-1 gap-y-1.5 text-xs">
+              {#each MARKS as mark, step (mark)}
+                <li class="flex items-center gap-1">{#if step}<span class="chevrons" aria-hidden="true"></span>{/if}<span class="chip">{pct(mark, 0)} · {tf(locale, 'gacha.odds.byPull', { n: reachBy(curve, mark) })}</span></li>
+              {/each}
             </ul>
             <!-- svelte-ignore a11y_no_noninteractive_tabindex (keyboard users scroll it) -->
             <div class="mt-3 max-h-72 overflow-y-auto rounded border border-hull-600/50" role="region" aria-labelledby="odds-{curve.id}" tabindex="0">

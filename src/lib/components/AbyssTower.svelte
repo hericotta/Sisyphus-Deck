@@ -13,8 +13,16 @@
     ...(tower.buffs.length ? [{ id: 'supports', label: t(locale, 'abyss.supports'), count: tower.buffs.length }] : []),
     ...(tower.progress.length ? [{ id: 'progress', label: t(locale, 'abyss.progress'), count: tower.progress.length }] : [])
   ]);
+  // "Ải 01": the number stands on the stub of a ticket, the word before it stays plain text.
+  const splitNumber = (label: string) => label.match(/^(.*?)\s*(\d{1,3})$/);
   const EFFECT_TONE: Record<string, string> = { Output: 'chip-ember', Survive: 'chip-gold', Control: '' };
 </script>
+
+{#snippet stageName(stage: any)}
+  {@const label = display(stage.name, locale).text ?? `#${stage.index}`}
+  {@const parts = splitNumber(label)}
+  {#if parts}{parts[1]}{' '}<span class="goal-stub ticket-red">{parts[2]}</span>{:else}{label}{/if}
+{/snippet}
 
 <div class="flex flex-wrap gap-1.5" role="tablist" aria-label={display(tower.name, locale).text}>
   {#each tabs as item (item.id)}
@@ -27,11 +35,11 @@
 <ol class="mt-3 grid gap-3 lg:grid-cols-2">
   {#each tower.stages as stage (stage.id)}
     <li class="tile">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         {#if stage.path}
-          <a href={stage.path} class="font-medium text-foam-100 hover:text-crimson-300">{display(stage.name, locale).text ?? `#${stage.index}`}</a>
+          <a href={stage.path} class="inline-flex items-center gap-2 font-medium text-foam-100 hover:text-crimson-300">{@render stageName(stage)}</a>
         {:else}
-          <span class="font-medium text-foam-100">{display(stage.name, locale).text ?? `#${stage.index}`}</span>
+          <span class="inline-flex items-center gap-2 font-medium text-foam-100">{@render stageName(stage)}</span>
         {/if}
         <div class="flex flex-wrap gap-1.5 text-2xs">
           {#if stage.recommendedLevel}<span class="chip">{t(locale, 'abyss.recommended')}: {stage.recommendedLevel}</span>{/if}

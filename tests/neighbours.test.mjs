@@ -46,4 +46,5 @@ test('the counter ticket gives the place in the same order as the links', () => 
   ];
   assert.deepEqual([3, 2, 1].map((id) => placeOf(list, id, byRarity)), [1, 2, 3].map((at) => ({ at, of: 3 })));
   assert.equal(placeOf(list, 9, byRarity), null);
+  assert.deepEqual(placeOf(list, 2), { at: 2, of: 3 }, 'a list in its own order needs no sorting');
 });

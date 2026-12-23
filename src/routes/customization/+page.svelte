@@ -2,6 +2,7 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import { avatarGroups, avatarName } from '#lib/avatars';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
@@ -62,7 +63,7 @@
     </div>
     {#each groups as group (group.id)}
       <div>
-        <h3 class="mb-2 text-sm font-semibold text-brass-300">{group.label} <span class="text-foam-500">· {group.avatars.length}</span></h3>
+        <h3 class="sub-head mb-2">{group.label} <span class="count">{group.avatars.length}</span></h3>
         {@render avatarGrid(group.avatars)}
         {#if group.id === 'affinity'}<p class="mt-2 text-xs text-foam-500">{t(locale, 'cust.affinityNote')}</p>{/if}
       </div>
@@ -75,7 +76,8 @@
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'cust.backgroundsDesc')}</p>
     <div class="grid gap-3 md:grid-cols-2">
       {#each custom.backgrounds as bg (bg.id)}
-        <article class="panel p-4">
+        <article class="panel map-card p-4">
+          <ContourLines />
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h3 class="font-display text-base text-foam-100">{text(bg.name)}</h3>
             <span class="chip chip-jade">{bg.unlock ? t(locale, 'cust.bg.locked') : t(locale, 'cust.unlock.default')}</span>

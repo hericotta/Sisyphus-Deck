@@ -124,7 +124,7 @@
 
 {#snippet chips()}
   {#if script?.stage}
-    <a href={script.stage.path} class="chip chip-gold hover:border-crimson-500/60">{script.stage.index}</a>
+    <a href={script.stage.path} class="chip stage-stub">{script.stage.index}</a>
     <span class="chip">{part}</span>
   {:else if script?.arc}
     <span class="chip chip-gold">{script.arc}</span>
@@ -173,6 +173,7 @@
   backHref="/story"
   backLabel={t(locale, 'story.title')}
   art={group ? group.chapter?.artSrc : entry.bgSrc}
+  place={group?.place}
   title={heading}
   {locale}
   chips={script ? chips : undefined}

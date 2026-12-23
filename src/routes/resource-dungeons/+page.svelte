@@ -2,6 +2,7 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import RewardRows from '#lib/components/RewardRows.svelte';
@@ -27,7 +28,8 @@
   {#each dungeons as dungeon (dungeon.id)}
     <!-- Every floor of a dungeon costs the same and has the same time limit (tests/drops.test.mjs). -->
     {@const first = dungeon.stages[0]}
-    <section id={`res-${dungeon.id}`} class="panel anchor-target p-4 sm:p-5" aria-labelledby={`res-${dungeon.id}-title`}>
+    <section id={`res-${dungeon.id}`} class="panel anchor-target map-card p-4 sm:p-5" aria-labelledby={`res-${dungeon.id}-title`}>
+      <ContourLines />
       <div class="flex flex-wrap items-center gap-2.5">
         <Portrait src={dungeon.bossSrc} size={56} icon="skull" />
         <div>
@@ -44,7 +46,7 @@
         {#if first.timeLimit}<div class="flex items-center gap-1.5"><dt>{t(locale, 'res.timeLimit')}</dt><dd class="tabular-nums text-foam-200">{tf(locale, 'res.seconds', { 0: first.timeLimit })}</dd></div>{/if}
       </dl>
 
-      <div class="mt-3">
+      <div class="stage-stubs floor-stubs mt-3">
         <RewardRows
           {locale}
           rows={dungeon.stages.map((stage: any) => ({

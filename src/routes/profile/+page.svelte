@@ -153,7 +153,7 @@
       <div class="space-y-4">
         {#each groups as group, index (group.id)}
           <div>
-            <h2 class="mb-2 text-sm font-semibold text-brass-300">{group.label}</h2>
+            <h2 class="sub-head mb-2">{group.label}</h2>
             <div class="avatars">
               {#if index === 0}
                 <label class="avatar" title={t(locale, 'profile.avatarNone')}>

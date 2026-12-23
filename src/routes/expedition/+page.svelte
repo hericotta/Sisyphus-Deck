@@ -5,6 +5,7 @@
   import Portrait from '#lib/components/Portrait.svelte';
   import Milestones from '#lib/components/Milestones.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
   import NoMatch from '#lib/components/NoMatch.svelte';
@@ -52,19 +53,20 @@
 />
 
 <div class="space-y-6">
-  <section id="ex-overview" class="panel anchor-target p-4 sm:p-5">
-    {#if text(ex.kicker)}<p class="text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(ex.kicker)}</p>{/if}
-    {#if text(ex.slogan)}<p class="mt-1 font-display text-lg leading-7 text-foam-100">{text(ex.slogan)}</p>{/if}
+  <section id="ex-overview" class="panel anchor-target map-card p-4 sm:p-5">
+    <ContourLines />
+    {#if text(ex.kicker)}<p class="leading-none"><span class="news-tag">{text(ex.kicker)}</span></p>{/if}
+    {#if text(ex.slogan)}<p class="mt-2 font-display text-lg leading-7 text-foam-100">{text(ex.slogan)}</p>{/if}
     <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
       <div class="space-y-2 text-sm leading-6 text-foam-300">
         {#each lines(ex.rules) as line, index (index)}<p>{line}</p>{/each}
         {#if text(ex.levelRules)}<p class="text-foam-400">{text(ex.levelRules)}</p>{/if}
       </div>
-      <div class="tile">
-        <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'expedition.stars')}</p>
-        <ul class="mt-1.5 space-y-1 text-sm text-foam-200">
+      <div class="torn-ticket self-start">
+        <p class="ticket ticket-edge px-4 pb-2.5 pt-3.5 text-2xs font-bold uppercase tracking-wide">{t(locale, 'expedition.stars')}</p>
+        <ul class="ticket ticket-edge space-y-1 px-4 pb-4 pt-3 text-sm">
           {#each ex.stars ?? [] as star (star.stars)}
-            <li class="flex items-center gap-2"><span class="text-brass-300 tabular-nums">{'★'.repeat(star.stars)}</span>{text(star.condition)}</li>
+            <li class="flex items-center gap-2"><span class="w-11 shrink-0">{'★'.repeat(star.stars)}</span>{text(star.condition)}</li>
           {/each}
         </ul>
       </div>
@@ -78,8 +80,11 @@
       {#each ex.stages ?? [] as stage (stage.no)}
         <li class="panel overflow-hidden p-3.5">
           {#if r2Src(stage.mapSrc)}<img src={stage.mapSrc} alt="" width="2048" height="1152" loading="lazy" decoding="async" class="-mx-3.5 -mt-3.5 mb-3 aspect-video w-[calc(100%+1.75rem)] max-w-none border-b border-hull-600/60 object-cover" />{/if}
-          <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{tf(locale, 'expedition.stageNo', { 0: stage.no })}</p>
-          <p class="mt-0.5 font-display text-base text-foam-100">{text(stage.name)}</p>
+          <div class="numbered-head">
+            <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{tf(locale, 'expedition.stageNo', { 0: stage.no })}</p>
+            <p class="mt-0.5 font-display text-base text-foam-100">{text(stage.name)}</p>
+            <span class="numeral" aria-hidden="true">{String(stage.no).padStart(2, '0')}</span>
+          </div>
           {#if text(stage.intro)}<ClampText text={text(stage.intro) ?? ''} lines={2} {locale} class="mt-1.5 text-sm leading-6 text-foam-400" />{/if}
         </li>
       {/each}
@@ -128,7 +133,8 @@
     </div>
   </section>
 
-  <section id="ex-endless" class="panel anchor-target p-4 sm:p-5">
+  <section id="ex-endless" class="panel anchor-target map-card p-4 sm:p-5">
+    <ContourLines />
     <div class="flex flex-wrap items-center gap-2">
       <Icon name="activity" size={18} className="text-brass-300" />
       <h2 class="font-display text-lg text-foam-100">{text(ex.endless?.name) ?? t(locale, 'expedition.endless')}</h2>

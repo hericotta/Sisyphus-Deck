@@ -5,8 +5,9 @@ export const byId = (a: any, b: any) => a.id - b.id;
 export type Place = { at: number; of: number };
 export type Neighbour = { path: string; name: any; index: string | null };
 
-/** Where `id` stands in its list, from 1, for the counter ticket of a detail page. */
-export function placeOf(list: any[], id: number, order: (a: any, b: any) => number): Place | null {
+/** Where `id` stands in its list, from 1, for the counter ticket of a detail page. Without `order`
+    the list is in its own order already. */
+export function placeOf(list: any[], id: number, order: (a: any, b: any) => number = () => 0): Place | null {
   const at = list.slice().sort(order).findIndex((entry) => entry.id === id);
   return at < 0 ? null : { at: at + 1, of: list.length };
 }

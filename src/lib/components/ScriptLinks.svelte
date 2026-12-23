@@ -80,18 +80,38 @@
   .script-link:hover :global(.link-tile-title) {
     color: var(--color-crimson-300);
   }
-  /* The number sits on a slanted plate, like the official site's tabs. */
+  /* The number sits on a slanted plate, like the official site's tabs, that is the stub of a
+     ticket: serrated on the left, a tear line along the slant. Its width is fixed, for the late
+     font of the numerals. */
   .script-link-mark {
+    position: relative;
     display: grid;
-    min-width: 3rem;
+    flex: none;
+    width: 3.5rem;
     place-items: center;
     background: color-mix(in oklab, var(--color-hull-700) 80%, transparent);
     clip-path: polygon(0 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+    mask: radial-gradient(circle 2px at 0 50%, #0000 94%, #000) 0 0 / 100% 7px round;
     padding: 0 0.75rem 0 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+    font: 400 0.8125rem/1 var(--font-num);
     color: var(--color-foam-200);
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+  .script-link-mark::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    right: 0.625rem;
+    border-right: 1px dashed color-mix(in oklab, currentColor 40%, transparent);
+    transform: skewX(-9.5deg);
+  }
+  @media (hover: hover) {
+    .script-link:hover .script-link-mark {
+      background: var(--color-crimson-500);
+      color: #fff;
+    }
   }
   .script-link[aria-current] {
     border-color: var(--color-crimson-500);

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
@@ -75,10 +76,11 @@
 
 <div class="space-y-6">
   {#each sections as section (section.id)}
-    <section id={`life-${section.id}`} class="panel anchor-target p-4 sm:p-5">
-      <h2 class="font-display text-lg text-foam-100">{t(locale, section.title)}</h2>
+    <section id={`life-${section.id}`} class="panel anchor-target map-card p-4 sm:p-5">
+      <ContourLines />
+      <h2 class="section-title">{t(locale, section.title)}</h2>
       {#if section.id === 'crops' && life.farmLevels?.length}
-        <p class="mt-2 text-xs font-semibold text-brass-300">{t(locale, 'life.farmLevels')}</p>
+        <p class="sub-head mt-2">{t(locale, 'life.farmLevels')}</p>
         <ul class="mt-1 flex flex-wrap gap-1.5 text-xs">
           {#each life.farmLevels as level (level.level)}
             <li class="chip">{tf(locale, 'life.farmLevel', { n: level.level })}: {tf(locale, 'life.plots', { n: level.plots })}</li>
@@ -103,8 +105,9 @@
   {/each}
 
   {#if furniture.length}
-    <section id="life-furniture" class="panel anchor-target p-4 sm:p-5">
-      <h2 class="font-display text-lg text-foam-100">{t(locale, 'life.furniture')}</h2>
+    <section id="life-furniture" class="panel anchor-target map-card p-4 sm:p-5">
+      <ContourLines />
+      <h2 class="section-title">{t(locale, 'life.furniture')}</h2>
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each cut('furniture', furniture) as item (item.id)}
           <li class="tile">

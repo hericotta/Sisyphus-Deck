@@ -3,6 +3,7 @@
   import { display, numberFormat } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -23,14 +24,14 @@
 <div class="space-y-6">
   <section>
     <div class="mb-3 flex flex-wrap items-center gap-3">
-      <h2 class="section-title">{t(locale, 'tu.packs')} · {text(tu.currency)}</h2>
+      <h2 class="section-title grow">{t(locale, 'tu.packs')} · {text(tu.currency)}</h2>
       <label class="ml-auto flex items-center gap-2 text-sm text-foam-200"><input type="checkbox" class="check-box" bind:checked={first} />{t(locale, 'tu.firstToggle')}</label>
     </div>
     {#if text(tu.currencyDescription)}<p class="mb-2 text-xs italic text-foam-500">{text(tu.currencyDescription)}</p>{/if}
     <div class="panel overflow-x-auto p-0">
       <table class="table-stack w-full text-sm">
-        <thead class="text-2xs uppercase tracking-wide text-foam-500">
-          <tr class="border-b border-hull-600/60">
+        <thead class="tear-head text-2xs uppercase tracking-wide text-foam-500">
+          <tr>
             <th class="p-3 text-left">{t(locale, 'tu.priceCny')}</th>
             <th class="p-3 text-left">{t(locale, 'tu.priceOther')}*</th>
             <th class="p-3 text-right">{t(locale, 'tu.base')}</th>
@@ -62,20 +63,26 @@
   </section>
 
   <section class="grid gap-3 sm:grid-cols-3">
-    <div class="panel p-4">
-      <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.monthCard')}</p>
+    <div class="panel map-card p-4">
+      <ContourLines />
+      <span class="map-card-number numeral top-3 h-6 text-[1.5rem] leading-none" aria-hidden="true">01</span>
+      <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.monthCard')}</p>
       <p class="mt-1 font-display text-base text-foam-100">{(tu.monthCard?.names ?? []).map(text).filter(Boolean).join(' / ')}</p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
       <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.monthCardStatus')}</p>
     </div>
-    <div class="panel p-4">
-      <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.pass')}</p>
+    <div class="panel map-card p-4">
+      <ContourLines />
+      <span class="map-card-number numeral top-3 h-6 text-[1.5rem] leading-none" aria-hidden="true">02</span>
+      <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.pass')}</p>
       <p class="mt-1 font-display text-base text-foam-100">{text(tu.pass?.name)}</p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
       <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.passStatus')}</p>
     </div>
-    <div class="panel p-4">
-      <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.status')}</p>
+    <div class="panel map-card p-4">
+      <ContourLines />
+      <span class="map-card-number numeral top-3 h-6 text-[1.5rem] leading-none" aria-hidden="true">03</span>
+      <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.status')}</p>
       <p class="mt-1 font-display text-base text-foam-100">{t(locale, 'tu.giftPacks')}</p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
       <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.giftPacksStatus')}</p>
@@ -87,8 +94,8 @@
       <h2 class="section-title mb-3">{t(locale, 'tu.limits')}</h2>
       <div class="panel overflow-x-auto p-0">
         <table class="w-full text-sm">
-          <thead class="text-2xs uppercase tracking-wide text-foam-500">
-            <tr class="border-b border-hull-600/60"><th class="p-3 text-left">{t(locale, 'tu.age')}</th><th class="p-3 text-right">{t(locale, 'tu.single')}</th><th class="p-3 text-right">{t(locale, 'tu.monthly')}</th></tr>
+          <thead class="tear-head text-2xs uppercase tracking-wide text-foam-500">
+            <tr><th class="p-3 text-left">{t(locale, 'tu.age')}</th><th class="p-3 text-right">{t(locale, 'tu.single')}</th><th class="p-3 text-right">{t(locale, 'tu.monthly')}</th></tr>
           </thead>
           <tbody class="tabular-nums">
             {#each tu.limits as limit (limit.id)}

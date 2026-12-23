@@ -3,6 +3,7 @@
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -39,24 +40,25 @@
 />
 
 <div class="space-y-6">
-  <section id="lk-overview" class="panel anchor-target p-4 sm:p-5">
-    {#if text(lk.time)}<p class="text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(lk.time)}</p>{/if}
-    {#if text(lk.slogan)}<p class="mt-1 font-display text-lg leading-7 text-foam-100">{text(lk.slogan)}</p>{/if}
-    {#if text(lk.intro)}<p class="mt-2 text-sm leading-6 text-foam-200">{text(lk.intro)}</p>{/if}
+  <section id="lk-overview" class="panel anchor-target map-card p-4 sm:p-5">
+    <ContourLines />
+    {#if text(lk.time)}<p class="leading-none"><span class="news-tag">{text(lk.time)}</span></p>{/if}
+    {#if text(lk.slogan)}<p class="mt-2 font-display text-lg leading-7 text-foam-100">{text(lk.slogan)}</p>{/if}
     <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
       <div class="space-y-2 text-sm leading-6 text-foam-300">
+        {#if text(lk.intro)}<p class="text-foam-200">{text(lk.intro)}</p>{/if}
         {#each lines(lk.rules) as line, index (index)}<p>{line}</p>{/each}
       </div>
-      <div class="space-y-3 tile">
-        <div>
-          <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'lk.scoring')}</p>
+      <div class="torn-ticket self-start">
+        <div class="ticket ticket-edge px-4 pb-3.5 pt-3.5">
+          <p class="text-2xs font-bold uppercase tracking-wide">{t(locale, 'lk.scoring')}</p>
           <div class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each lk.scoring ?? [] as item, index (index)}<span class="chip">{text(item)}</span>{/each}</div>
         </div>
-        <div>
-          <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'lk.grades')}</p>
-          <ol class="mt-1.5 space-y-1 text-sm text-foam-200">
+        <div class="ticket ticket-edge px-4 pb-4 pt-3">
+          <p class="text-2xs font-bold uppercase tracking-wide">{t(locale, 'lk.grades')}</p>
+          <ol class="mt-1.5 space-y-1 text-sm">
             {#each [...(lk.grades ?? [])].reverse() as grade (grade.grade)}
-              <li class="flex items-center gap-2"><span class="w-10 text-brass-300 tabular-nums">{grade.grade ? '★'.repeat(grade.grade) : '—'}</span>{text(grade.name)}</li>
+              <li class="flex items-center gap-2"><span class="w-11 shrink-0">{grade.grade ? '★'.repeat(grade.grade) : '—'}</span>{text(grade.name)}</li>
             {/each}
           </ol>
         </div>
@@ -70,7 +72,9 @@
     <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each lk.stations ?? [] as station, index (station.id)}
         <li class="panel p-4">
-          <p class="flex items-center gap-2 font-display text-base text-foam-100"><span class="chip chip-gold text-2xs tabular-nums">{index + 1}</span>{text(station.name)}</p>
+          <p class="flex items-center gap-2 font-display text-base text-foam-100">
+            <span class="numeral order-last ml-auto h-9 w-14 shrink-0 text-right contain-strict">{String(index + 1).padStart(2, '0')}</span>{text(station.name)}
+          </p>
           <ul class="mt-2 space-y-1.5 text-sm leading-6 text-foam-300">
             {#each tips(station.tip) as tip, tipIndex (tipIndex)}
               <li class="flex items-start gap-2"><Icon name="check" size={14} className="mt-1 shrink-0 text-brass-300" />{tip}</li>

@@ -12,6 +12,7 @@
   import { CONTACTS } from '#lib/contact';
   import BuiltWith from '#lib/components/BuiltWith.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
+  import ContourShape from '#lib/components/ContourShape.svelte';
   import GhostWord from '#lib/components/GhostWord.svelte';
   import { t } from '#lib/i18n';
   import { rememberVisit } from '#lib/recent';
@@ -119,6 +120,7 @@
   {t(data.locale, 'nav.skipToContent')}
 </a>
 
+<ContourShape />
 <div
   class="min-h-dvh lg:grid lg:grid-cols-[var(--rail)_minmax(0,1fr)]"
   style:--rail={collapsed ? 'var(--rail-collapsed)' : 'var(--rail-width)'}

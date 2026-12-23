@@ -35,6 +35,7 @@
   thumb={item.iconSrc}
   thumbIcon="package"
   rarity={item.rareLevel}
+  place={data.place}
   tabs={tabs.length > 1 ? tabs : []}
 >
   {#snippet chips()}

@@ -3,6 +3,7 @@
   import { display } from '#lib/format';
   import Milestones from '#lib/components/Milestones.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import Icon from '#lib/components/Icon.svelte';
 
   let { data }: { data: any } = $props();
@@ -18,13 +19,18 @@
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} {title} description={t(locale, 'bg.subtitle')} />
 
 <div class="space-y-6">
-  <section class="panel p-4 sm:p-5">
-    {#if text(game.time)}<p class="text-2xs font-semibold uppercase tracking-wide text-brass-300">{text(game.time)}</p>{/if}
-    {#if text(game.intro)}<p class="mt-1 font-display text-lg leading-7 text-foam-100">{text(game.intro)}</p>{/if}
-    <h2 class="mt-4 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'bg.rules')}</h2>
-    <div class="mt-1 space-y-2 text-sm leading-6 text-foam-300">
-      {#each lines(game.rules) as line, index (index)}<p>{line}</p>{/each}
-      {#if text(game.startTip)}<p class="text-foam-400">{text(game.startTip)}</p>{/if}
+  <section class="panel map-card p-4 sm:p-5">
+    <ContourLines />
+    {#if text(game.time)}<p class="leading-none"><span class="news-tag">{text(game.time)}</span></p>{/if}
+    {#if text(game.intro)}<p class="mt-2 font-display text-lg leading-7 text-foam-100">{text(game.intro)}</p>{/if}
+    <div class="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+      <div>
+        <h2 class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'bg.rules')}</h2>
+        <div class="mt-1 space-y-2 text-sm leading-6 text-foam-300">
+          {#each lines(game.rules) as line, index (index)}<p>{line}</p>{/each}
+        </div>
+      </div>
+      {#if text(game.startTip)}<div class="torn-ticket self-start"><p class="ticket ticket-edge px-5 py-4 text-balance text-sm font-semibold leading-6">{text(game.startTip)}</p></div>{/if}
     </div>
     <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'event.sourceNote')}</p>
   </section>

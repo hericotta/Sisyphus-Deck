@@ -115,6 +115,7 @@ export function getScriptGroup(entry: any) {
     arc: arc?.part ?? null,
     hero: character?.hero ?? null,
     scripts: chapter?.scripts ?? character?.order ?? arc?.scripts ?? unused,
+    place: at < 0 ? null : { at: at + 1, of: order.length },
     previous: order[at - 1] ?? null,
     next: order[at + 1] ?? null
   };

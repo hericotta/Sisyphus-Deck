@@ -294,4 +294,10 @@ html[data-tv] :focus-visible {
   .ticket {
     animation: none !important;
   }
+  /* Paper leaves the red or black ground out, and white words with it. */
+  .tape-label,
+  .news-tag {
+    background: none;
+    color: inherit;
+  }
 }

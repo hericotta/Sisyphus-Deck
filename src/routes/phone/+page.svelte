@@ -3,6 +3,7 @@
   import { localDay, nextBirthdays } from '#lib/birthdays';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, rarityLabel, rarityStyle } from '#lib/format';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -51,10 +52,11 @@
 <div class="space-y-6">
   <section id="ph-bond" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'phone.bond')}</h2>
-    <div class="panel p-4 sm:p-5">
-      <ul class="grid gap-2 text-sm sm:grid-cols-2">
+    <div class="panel map-card p-4 sm:p-5">
+      <ContourLines />
+      <ul class="point-list grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         {#each BOND_WAYS as way (way)}
-          <li class="flex gap-2 text-foam-200"><Icon name="sparkles" size={14} className="mt-1 shrink-0 text-brass-400" />{t(locale, `phone.way.${way}` as any)}</li>
+          <li class="text-foam-200">{t(locale, `phone.way.${way}` as any)}</li>
         {/each}
       </ul>
       <p class="mt-3 text-sm text-foam-300">{tf(locale, 'phone.letters', { days: phone.letterDays.join(', ') })} <a href="/story" class="link">{t(locale, 'phone.lettersLink')}</a></p>
@@ -66,8 +68,8 @@
     <h2 class="section-title mb-3">{t(locale, 'phone.gifts')}</h2>
     <div class="panel overflow-x-auto p-0">
       <table class="table-stack w-full text-sm">
-        <thead class="text-2xs uppercase tracking-wide text-foam-500">
-          <tr class="border-b border-hull-600/60">
+        <thead class="tear-head text-2xs uppercase tracking-wide text-foam-400">
+          <tr>
             <th class="p-3 text-left">{t(locale, 'phone.gift')}</th>
             <th class="p-3 text-right">{t(locale, 'phone.rare')}</th>
             <th class="p-3 text-right">{t(locale, 'phone.bondPoints')}</th>
@@ -105,8 +107,8 @@
     <h2 class="section-title mb-3">{t(locale, 'phone.heroes')}</h2>
     <div class="panel overflow-x-auto p-0">
       <table class="table-stack w-full text-sm">
-        <thead class="text-2xs uppercase tracking-wide text-foam-500">
-          <tr class="border-b border-hull-600/60">
+        <thead class="tear-head text-2xs uppercase tracking-wide text-foam-400">
+          <tr>
             <th class="p-3 text-left">{t(locale, 'nav.characters')}</th>
             <th class="p-3 text-left">{t(locale, 'phone.birthday')}</th>
             <th class="p-3 text-left">{t(locale, 'phone.liked')}</th>

@@ -113,6 +113,11 @@ export const devlog: Update[] = [
         vi: 'Dấu hoàn thành, thanh tiến độ và vé phần thưởng theo kiểu trang phần thưởng chính thức.',
         en: 'Done marks, progress bars and reward tickets follow the official rewards page.',
         zh: '完成标记、进度条和奖励票券采用官网奖励页的样式。'
+      },
+      {
+        vi: 'Các mục còn lại (trang bị, Liên Lạc, chiến đấu, sự kiện, cốt truyện, vật phẩm, hướng dẫn) dùng chung kiểu này; trang kẻ địch, màn chơi, vật phẩm, công thức, trang bị và đoạn truyện cũng có vé ghi số thứ tự.',
+        en: 'The other sections (equipment, Recruitment, combat, events, story, items, guide) share this look, and the pages of enemies, stages, items, recipes, equipment and story parts have the ticket with the place in the list too.',
+        zh: '其余板块（装备、招募、战斗、活动、剧情、物品、指南）统一采用这一风格；敌人、关卡、物品、配方、装备和剧情段落页面同样配有标注序号的票券。'
       }
     ],
     link: { href: '/characters', label: { vi: 'Xem các nhân vật', en: 'See the characters', zh: '查看角色' } }

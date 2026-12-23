@@ -11,7 +11,7 @@
 </script>
 
 <a href={season.path} class="panel-flat link-tile">
-  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-hull-600 bg-hull-800 font-display text-sm tabular-nums text-brass-300">{season.no}</span>
+  <span class="goal-stub ticket-red">{season.no}</span>
   <div class="min-w-0 flex-1">
     <div class="flex flex-wrap items-center gap-1.5">
       <p class="link-tile-title">{tf(locale, 'abyss.season', { n: season.no })}{#if name}{' · '}{name}{/if}</p>
