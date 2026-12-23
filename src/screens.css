@@ -61,6 +61,13 @@ html[data-tv] :focus-visible {
   }
 }
 
+/* Opened folds, tablets upright, phones on their side: the art and the levels side by side. */
+@media (min-width: 42.5rem) and (max-width: 63.99rem) {
+  .hero-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ---- Short: phones on their side, cover screens, strips under or beside a monitor ---- */
 
 @media (max-height: 500px) {
@@ -191,10 +198,12 @@ html[data-tv] :focus-visible {
     column-gap: var(--fold);
   }
 }
-/* Large folding laptops: the menu and the first column share the left half. */
-@media (horizontal-viewport-segments: 2) and (min-width: 1200px) {
+/* Beside the rail, the first column takes the rest of the left half. A gap between two
+   screens is the fold itself; on one bending screen the gap is centred on it. */
+@media (horizontal-viewport-segments: 2) and (min-width: 1024px) {
   .hero-split {
-    grid-template-columns: calc(env(viewport-segment-right 0 0) - var(--rail-width) - var(--page-x) - var(--fold) / 2) minmax(0, 1fr);
+    --gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    grid-template-columns: calc(env(viewport-segment-right 0 0) - var(--rail) - var(--page-x) - (var(--fold) - var(--gap)) / 2) minmax(0, 1fr);
     column-gap: var(--fold);
   }
 }

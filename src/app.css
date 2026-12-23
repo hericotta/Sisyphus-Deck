@@ -1014,6 +1014,9 @@
   .page-head-copy {
     @apply min-w-0 max-w-xl;
   }
+  .page-head-copy p {
+    text-wrap: pretty;
+  }
   .page-head-art {
     @apply absolute inset-y-0 right-0 -z-10 hidden h-full w-[62%] object-cover opacity-35 sm:block;
     mask-image: linear-gradient(to right, transparent 12%, #000 80%);
