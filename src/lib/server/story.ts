@@ -1,7 +1,7 @@
 /** Story scripts in reading order, and the scenes of one script ready to render. */
 import { display } from '#lib/format';
 import type { Locale } from '#lib/i18n';
-import { getCharacter, getStages, getStory } from './data';
+import { getCharacterRow, getStages, getStory } from './data';
 
 export type ScriptBlock =
   | { type: 'scene'; src: string }
@@ -18,12 +18,12 @@ function reference(entry: any) {
     part,
     stageIndex: stage?.index ?? arc ?? null,
     level: affinity?.level ?? null,
-    lines: entry.lines.length
+    lines: entry.lineCount
   };
 }
 
 function buildIndex() {
-  const scripts = getStory().filter((entry) => entry.script && entry.lines.length);
+  const scripts = getStory().filter((entry) => entry.script && entry.lineCount);
   const main = scripts
     .filter((entry) => entry.script.stage)
     .sort((a, b) => a.script.stage.id - b.script.stage.id || PART_ORDER[a.script.part] - PART_ORDER[b.script.part]);
@@ -43,7 +43,7 @@ function buildIndex() {
   const chatBefore = new Map(getStory().filter((entry) => entry.chat).map((entry) => [entry.chat.storyPath, entry]));
   const characters = [...Map.groupBy(affinity, (entry) => entry.script.affinity.heroId)]
     .map(([heroId, entries]) => {
-      const { id, name, path, rareLevel, assets } = getCharacter(heroId);
+      const { id, name, path, rareLevel, assets } = getCharacterRow(heroId);
       const stories = entries.sort((a, b) => a.script.affinity.level - b.script.affinity.level);
       return {
         hero: { id, name, path, rareLevel, iconSrc: assets?.avatarSrc ?? null },
@@ -126,7 +126,7 @@ export function getScriptGroup(entry: any) {
  */
 export function scriptBlocks(entry: any, locale: Locale, aside = false): ScriptBlock[] {
   const blocks: ScriptBlock[] = [];
-  for (const line of entry.lines) {
+  for (const line of entry.lines ?? []) {
     if (Boolean(line.aside) !== aside) continue;
     const text = display(line.textValue, locale).text;
     if (line.sceneSrc) blocks.push({ type: 'scene', src: line.sceneSrc });

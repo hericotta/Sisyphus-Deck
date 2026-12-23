@@ -233,6 +233,16 @@ test('the star-upgrade system uses the beta name 重构 / Tái Cấu Trúc / Rec
   }
 });
 
+test('the deck skills show their numbers, not the slots of the table', () => {
+  assert.doesNotMatch(JSON.stringify(systems.sdeck), /\{(?:P\d[a-z]?|Dur)\}/);
+  const text = JSON.stringify(systems.sdeck);
+  // 2500 milliseconds and 150 percent, with the decimal mark of the language.
+  assert.match(text, /quái hạng nặng chỉ bị 2,5 giây/);
+  assert.match(text, /heavy units only for 2\.5s/);
+  assert.match(text, /quái bị mê hoặc có tấn công ×1,5/);
+  assert.match(text, /×3 HP, ×2 attack/);
+});
+
 test('deck rewards give what the table of the game holds for each goal', () => {
   // The lines of the text map ("赤晶×100、贝里×20000…") still name the rewards of an earlier build.
   const goals = new Map(table('SdReward').map((row) => [row.ID, row]));

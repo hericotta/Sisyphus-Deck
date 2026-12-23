@@ -290,7 +290,8 @@ export function buildCharacters({
       minor: heroNodes.filter((row) => row.NodeType === 2).sort(byUnlock).map((row) => ({ at: row.UnlockList?.[0]?.Num ?? null, cost: nodeCost(row, 1) })),
       materials: upgradeMaterials
     };
-    // Story chapters unlock with affinity levels (HobbyLevel.Archive); Cstory is the full text.
+    // Story chapters unlock with affinity levels (HobbyLevel.Archive); Cstory is the full text,
+    // for a character without chapters.
     const chapterRows = hobbyLevelRows
       .filter((row) => row.HeroID === hero.ID && row.Archive && zhMap.has(row.Archive))
       .sort((a, b) => a.Level - b.Level);
@@ -320,7 +321,7 @@ export function buildCharacters({
       path: entityPath('characters', hero.ID),
       name,
       description,
-      story,
+      story: storyChapters.some((chapter) => chapter.text.zh) ? null : story,
       storyChapters,
       reactions,
       profile: profile.rows,

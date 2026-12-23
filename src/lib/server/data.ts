@@ -53,8 +53,12 @@ export function getSystems(): any {
   return normalized('systems.json');
 }
 
+/**
+ * Every character with what the lists show: see LIST_FIELDS in scripts/build-data.mjs.
+ * The rest of one is in getCharacter().
+ */
 export function getCharacters(): any[] {
-  return normalized('characters.json');
+  return normalized('split/characters.json');
 }
 
 export function getTidemarks(): any[] {
@@ -74,8 +78,25 @@ export function getUpcomingEntry(kind: 'characters' | 'tidemarks', id: string | 
   return getUpcoming()[kind].find((entry: any) => String(entry.id) === String(id)) ?? null;
 }
 
-export function getCharacter(id: string | number): any | null {
+/** Records put together from their list row and their own file, once each. */
+const wholeRecords = new Map<any, any>();
+function whole(row: any | null, file: () => string | null): any | null {
+  if (!row) return null;
+  if (!wholeRecords.has(row)) {
+    const name = file();
+    wholeRecords.set(row, name ? { ...row, ...normalized<any>(name) } : row);
+  }
+  return wholeRecords.get(row);
+}
+
+/** A character's row of the list, for a name, a picture or a link. */
+export function getCharacterRow(id: string | number): any | null {
   return lookup('Characters', getCharacters(), 'id', id);
+}
+
+export function getCharacter(id: string | number): any | null {
+  const row = getCharacterRow(id);
+  return whole(row, () => `split/characters/${row.id}.json`);
 }
 
 export function getEquipment(): any[] {
@@ -123,12 +144,19 @@ export function getStage(id: string | number): any | null {
   return lookup('Stages', getStages(), 'id', id);
 }
 
+/** Every story entry without its lines: `lineCount` says how many there are. */
 export function getStory(): any[] {
+  return normalized('split/story.json');
+}
+
+/** Every story entry with its lines, for searching in them. */
+export function getStoryTexts(): any[] {
   return normalized('story.json');
 }
 
 export function getStoryEntry(slug: string): any | null {
-  return lookup('Story', getStory(), 'slug', slug);
+  const row = lookup('Story', getStory(), 'slug', slug);
+  return whole(row, () => (row.lineCount ? `split/story/${row.slug}.json` : null));
 }
 
 let materialKeys: Map<string, string> | null = null;

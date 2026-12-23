@@ -32,6 +32,22 @@ export function writeJson(name, value) {
   return fs.statSync(path.join(OUT_DIR, name)).size;
 }
 
+/**
+ * A file of records in two forms for the server, under split/: `NAME.json` with what the lists
+ * show of every record, and NAME/KEY.json with the rest of one. A server that has just started
+ * then reads a tenth of the largest files. The whole file stays for the tools and the tests.
+ */
+export function writeSplit(name, rows, { key, list, part }) {
+  const dir = path.join(OUT_DIR, 'split', name);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  writeJson(path.join('split', `${name}.json`), rows.map(list));
+  for (const row of rows) {
+    const rest = part(row);
+    if (rest) writeJson(path.join('split', name, `${row[key]}.json`), rest);
+  }
+}
+
 export function sha256(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }

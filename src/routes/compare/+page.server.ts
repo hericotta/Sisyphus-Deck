@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getCharacters } from '#lib/server/data';
+import { getCharacter, getCharacters } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 
 const MAX = 4;
@@ -7,7 +7,7 @@ const statFields = (row: any) =>
   Object.fromEntries(Object.entries(row ?? {}).filter(([field, value]) => /^AttrType/.test(field) && typeof value === 'number'));
 
 /** The highest level a breakthrough opens; the level table itself goes on past it. */
-const levelCap = (hero: any): number => hero?.upgrade?.maxLevel ?? hero?.levels.length ?? 1;
+const levelCap = (hero: any): number => hero?.upgrade?.maxLevel ?? hero?.levelRange?.max ?? 1;
 const skillOf = (skill: any) =>
   skill && {
     name: skill.name,
@@ -28,7 +28,7 @@ function activeBreak(breaks: any[], level: number) {
 
 export const load: PageServerLoad = localizedLoad(({ url }) => {
   const all = (getCharacters() as any[])
-    .filter((hero) => hero.levels?.length)
+    .filter((hero) => hero.levelRange)
     .sort((a, b) => (b.rareLevel ?? 0) - (a.rareLevel ?? 0) || b.id - a.id);
   const byId = new Map(all.map((hero) => [hero.id, hero]));
   const ids = [...new Set((url.searchParams.get('ids') ?? '').split(',').map(Number).filter((id) => byId.has(id)))].slice(0, MAX);
@@ -37,7 +37,7 @@ export const load: PageServerLoad = localizedLoad(({ url }) => {
   const level = Number.isFinite(asked) && asked >= 1 ? Math.min(Math.round(asked), maxLevel) : maxLevel;
   const heroes = all.map((hero) => ({ id: hero.id, role: hero.role ?? null, name: hero.name, rare: hero.rareLevel ?? null, image: hero.assets?.avatarSrc ?? null }));
   const compared = ids.map((id) => {
-    const hero = byId.get(id);
+    const hero = getCharacter(id);
     const row = hero.levels.find((entry: any) => entry.Level === level) ?? hero.levels[hero.levels.length - 1];
     const ascension = activeBreak(hero.breaks, level);
     return {

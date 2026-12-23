@@ -38,6 +38,7 @@
         class="page-step {page <= 1 ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.prev')}
         aria-disabled={page <= 1}
+        data-sveltekit-preload-code={page <= 1 ? 'off' : undefined}
         rel="prev"
       ><Icon name="chevron-left" size={14} /><span class="hidden sm:inline">{t(locale, 'common.prev')}</span></a>
       {#each pages as number}
@@ -55,6 +56,7 @@
         class="page-step {page >= totalPages ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.next')}
         aria-disabled={page >= totalPages}
+        data-sveltekit-preload-code={page >= totalPages ? 'off' : undefined}
         rel="next"
       ><span class="hidden sm:inline">{t(locale, 'common.next')}</span><Icon name="chevron-right" size={14} /></a>
     </div>

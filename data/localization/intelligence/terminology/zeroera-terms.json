@@ -1356,7 +1356,7 @@
       "sourceKey": "Enum.TowerGoalTypeDeadMax",
       "observed": {
         "zh-CN": "阵亡伙伴不超过{0}人",
-        "en": "No more than {0} partners fall",
+        "en": "Fallen partners: no more than {0}",
         "vi": "Không quá {0} đồng đội gục ngã"
       },
       "origin": "source-enum",
@@ -1444,7 +1444,7 @@
     },
     {
       "term": "Physical DMG",
-      "occurrencesInEn": 81,
+      "occurrencesInEn": 80,
       "examples": [
         {
           "sourceKey": "AbyssBuffDes.90005",
@@ -1559,7 +1559,7 @@
     },
     {
       "term": "Scarlet Crystal",
-      "occurrencesInEn": 38,
+      "occurrencesInEn": 37,
       "examples": [
         {
           "sourceKey": "AvgSummary.1002bb",
@@ -1650,6 +1650,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Control Room",
+      "occurrencesInEn": 25,
+      "examples": [
+        {
+          "sourceKey": "HeroState.Place.1006",
+          "source": "中控室",
+          "target": "Control Room"
+        },
+        {
+          "sourceKey": "HeroState.Place.1011",
+          "source": "中控室",
+          "target": "Control Room"
+        },
+        {
+          "sourceKey": "HeroState.Place.1012",
+          "source": "中控室",
+          "target": "Control Room"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Nova Empire",
       "occurrencesInEn": 24,
       "examples": [
@@ -1667,29 +1690,6 @@
           "sourceKey": "HeroDes.5006",
           "source": "在各种作品中扮演「英雄」的角色，几乎是诺瓦帝国人民心目中「英雄」的代名词，是正义与希望的化身。而为了成为自己心中真正的英",
           "target": "Playing the role of a \"hero\" in all kinds of works, almost synonymous with \"hero"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Control Room",
-      "occurrencesInEn": 24,
-      "examples": [
-        {
-          "sourceKey": "HeroState.Place.1006",
-          "source": "中控室",
-          "target": "Control Room"
-        },
-        {
-          "sourceKey": "HeroState.Place.1011",
-          "source": "中控室",
-          "target": "Control Room"
-        },
-        {
-          "sourceKey": "HeroState.Place.1012",
-          "source": "中控室",
-          "target": "Control Room"
         }
       ],
       "origin": "frequency-observation-en",
@@ -1949,6 +1949,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Dining Hall",
+      "occurrencesInEn": 19,
+      "examples": [
+        {
+          "sourceKey": "HeroState.Place.1003",
+          "source": "餐厅",
+          "target": "Dining Hall"
+        },
+        {
+          "sourceKey": "HeroState.Place.1017",
+          "source": "餐厅",
+          "target": "Dining Hall"
+        },
+        {
+          "sourceKey": "HeroState.Place.1033",
+          "source": "餐厅",
+          "target": "Dining Hall"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Recreation Room",
       "occurrencesInEn": 19,
       "examples": [
@@ -2180,7 +2203,7 @@
     },
     {
       "term": "Deals Physical DMG",
-      "occurrencesInEn": 13,
+      "occurrencesInEn": 14,
       "examples": [
         {
           "sourceKey": "DesFang_Attack_1",
@@ -2311,29 +2334,6 @@
           "sourceKey": "Guide.Tip.3015.1",
           "source": "下面，我们来制造一个医疗站，西西弗斯号的海边还会有怪物出没，医疗站会帮助在作战中受伤的伙伴回复",
           "target": "Next, let's build a Medical Station. Monsters still roam the shore by the Sisyph"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "CRIT Rate",
-      "occurrencesInEn": 12,
-      "examples": [
-        {
-          "sourceKey": "DesOpray_Ultimate",
-          "source": "通过广播传遍全队：全体友方攻击力提高20%、暴击率提高15%，持续10秒",
-          "target": "Broadcasts to the whole team, increasing all allies' ATK by 20% and CRIT Rate by"
-        },
-        {
-          "sourceKey": "DesOpray_Ultimate_1",
-          "source": "通过广播传遍全队：全体友方攻击力提高25%、暴击率提高15%，持续10秒",
-          "target": "Broadcasts to the whole team, increasing all allies' ATK by 25% and CRIT Rate by"
-        },
-        {
-          "sourceKey": "DesOpray_Ultimate_2",
-          "source": "通过广播传遍全队：全体友方攻击力提高25%、暴击率提高15%，持续10秒；大招期间，全体友方暴击伤害提高30%",
-          "target": "Broadcasts to the whole team, increasing all allies' ATK by 25% and CRIT Rate by"
         }
       ],
       "origin": "frequency-observation-en",

@@ -9,6 +9,8 @@ import { cvPinyin, localized } from '../scripts/lib/textmap.mjs';
 const ROOT = process.cwd();
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 
+/** The built files; split/ holds the same records once more (see data.test.mjs). */
+const builtFiles = () => fs.readdirSync(path.join(ROOT, 'data', 'normalized')).filter((name) => name.endsWith('.json'));
 const localization = read('data/normalized/localization.json');
 const meta = read('data/normalized/meta.json');
 const shipped = read('data/source/StringCn_zh-Hans.textmap.json');
@@ -73,7 +75,7 @@ test('documented VI name corrections replace non-canonical hero names', () => {
   assert.equal(vi['CV.5004'], 'Diêm Yêu Yêu');
   assert.equal(vi['CV.5005'], 'Lộc Âm');
   // Old readings of two heroes' names, in the text of any generated file (the item list once had them).
-  for (const file of fs.readdirSync(path.join(ROOT, 'data', 'normalized'))) {
+  for (const file of builtFiles()) {
     const left = fs.readFileSync(path.join(ROOT, 'data', 'normalized', file), 'utf8').match(/"(vi|en)":\s*"[^"]*(Yongzhou|Lưu Phong)/);
     assert.equal(left?.[0], undefined, file);
   }
@@ -152,7 +154,7 @@ test('Vietnamese and English texts use straight quotation marks', () => {
     if ('zh' in value) for (const text of [value.vi, value.en, value.translations?.vi, value.translations?.en]) if (/[「」『』“”«»]/.test(text ?? '')) left.push(`${where}: ${text.slice(0, 60)}`);
     for (const child of Object.values(value)) walk(child, where);
   };
-  for (const name of fs.readdirSync(path.join(ROOT, 'data/normalized'))) walk(read(`data/normalized/${name}`), name);
+  for (const name of builtFiles()) walk(read(`data/normalized/${name}`), name);
   assert.deepEqual(left, []);
   for (const locale of ['vi', 'en']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, `src/lib/messages/${locale}.ts`), 'utf8'), /[「」『』“”«»]/);
 });

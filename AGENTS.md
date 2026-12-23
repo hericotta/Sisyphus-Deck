@@ -121,7 +121,7 @@ Hard rules:
 
 ```bash
 npm install
-npm run data:build        # verify hashes, regenerate data/normalized/ (18 files)
+npm run data:build        # verify hashes, regenerate data/normalized/ (17 files and split/)
 npm run data:validate     # counts, links, provenance, localization invariants
 npm run skills:validate
 npm run check             # svelte-kit sync + svelte-check
