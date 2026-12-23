@@ -359,6 +359,14 @@
     border-color: var(--rarity, #9ca3af);
   }
 
+  /* As many equal columns as the block itself has room for (not the screen): each at least
+     --col wide, --most of them. For blocks that stand beside an aside. */
+  .fit-columns {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(max(min(var(--col, 16rem), 100%), 100% / var(--most, 5) - 0.5rem), 1fr));
+  }
+
   .detail-section {
     @apply min-w-0;
   }
@@ -1267,7 +1275,7 @@
   }
 
   .roster-card-foot {
-    @apply block border-t border-hull-600/50 px-2 pb-2.5 pt-1.5;
+    @apply block flex-1 border-t border-hull-600/50 px-2 pb-2.5 pt-1.5;
     background: linear-gradient(180deg, color-mix(in oklab, var(--rarity) 14%, var(--color-hull-850)), var(--color-hull-850));
   }
 

@@ -403,7 +403,7 @@
     {/if}
     {#if scripts.own.length}
       <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-100">{t(locale, 'story.characterStories')}</h3>
-      <ScriptLinks scripts={scripts.own} {locale} className="sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5" />
+      <ScriptLinks scripts={scripts.own} {locale} columns />
     {/if}
     {#if scripts.main.length}
       <details class="story-chapter panel-flat mt-4">
@@ -413,7 +413,7 @@
           <span class="ml-auto text-2xs tabular-nums text-foam-500">{scripts.main.length}</span>
         </summary>
         <div class="border-t border-hull-600/50 p-3">
-          <ScriptLinks scripts={scripts.main} {locale} className="sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5" />
+          <ScriptLinks scripts={scripts.main} {locale} columns />
         </div>
       </details>
     {/if}
@@ -457,7 +457,7 @@
   <section id="voices" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.voices')}</h2>
     {#if hasVoiceAudio}<p class="-mt-1 mb-2 text-2xs text-foam-500">{t(locale, 'characters.voiceAudioNote')}</p>{/if}
-    <ul class="grid gap-2 md:grid-cols-2">
+    <ul class="fit-columns [--col:17rem] [--most:4]">
       {#each visibleVoices as voice (voice.id)}
         <li class="panel-flat min-w-0 p-3">
           <div class="flex items-center justify-between gap-2">
@@ -510,7 +510,7 @@
   <section id="reactions" class="detail-section">
     <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>
     <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="link">{t(locale, 'nav.phone')}</a></p>
-    <ul class="grid gap-2 md:grid-cols-2">
+    <ul class="fit-columns [--col:17rem] [--most:4]">
       {#each reactions as row (row.index)}
         <li class="panel-flat min-w-0 p-3">
           <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400">{t(locale, `react.event.${row.event}` as any)}</p>
@@ -533,7 +533,7 @@
         </figure>
       {/if}
       {#if outfits.length}
-        <ul class="grid min-w-0 flex-1 gap-2 md:grid-cols-2">
+        <ul class="fit-columns min-w-0 flex-1 [--col:15rem] [--most:4]">
           {#each outfits as outfit (outfit.id)}
             <li class="panel-flat flex min-w-0 gap-3 p-3">
               {#if outfit.image}
@@ -555,7 +555,7 @@
   {#if character.subcards.length}
   <section id="tidemarks" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'characters.tidemarkSection')}</h2>
-    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <div class="fit-columns [--col:14rem]">
       {#each character.subcards as card}
         <LinkTile
           href={card.path}

@@ -226,7 +226,7 @@
                 {/if}
               </span>
               <span class="block p-2.5">
-                <span class="block truncate text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">
+                <span class="line-clamp-3 text-sm font-medium leading-5 text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">
                   {name.text ?? t(locale, 'common.unknown')}
                 </span>
               </span>
