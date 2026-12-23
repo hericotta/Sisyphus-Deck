@@ -1,7 +1,8 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getEnemy, getStage } from '#lib/server/data';
+import { getEnemies, getEnemy, getStage } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { byId, neighbours } from '#lib/server/neighbours';
 
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const full = getEnemy(params.id);
@@ -12,5 +13,7 @@ export const load: PageServerLoad = localizedLoad(({ params }) => {
     const { chapter, stageType } = getStage(list[0].id) ?? {};
     return { id, number: chapter?.number ?? null, name: chapter?.name ?? null, plain: stageType === 1 || stageType === 6, stages: list };
   });
-  return { chapters, enemy: { name, description, iconSrc, rating, role, mode, unit, cooldowns, levels, skills, stages, drops, versions } };
+  // Other versions of an enemy are not in the list: they have the neighbours of the original.
+  const near = neighbours(getEnemies().filter((enemy) => !enemy.copyOf), full.copyOf ?? full.id, byId);
+  return { chapters, near, enemy: { name, description, iconSrc, rating, role, mode, unit, cooldowns, levels, skills, stages, drops, versions } };
 });

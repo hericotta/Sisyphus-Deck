@@ -1,6 +1,8 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
+  import { onMount } from 'svelte';
   import { display, formatNumber } from '#lib/format';
+  import { checklist } from '#lib/checklist.svelte';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import ItemTiles from '#lib/components/ItemTiles.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
@@ -10,6 +12,8 @@
   let locale: Locale = $derived(data.locale);
   let stage = $derived(data.stage);
   const text = (value: any) => display(value, locale).text;
+  let mark = $derived(`stage:${stage.id}`);
+  onMount(() => checklist.load());
   let title = $derived(text(stage.name) ?? t(locale, 'stage.title'));
   // A dungeon floor has the name of its dungeon as title.
   let chapterLabel = $derived(
@@ -51,10 +55,14 @@
   {title}
   {locale}
   {tabs}
+  near={data.near}
 >
   {#snippet chips()}
     {#if stage.stageIndex}<span class="chip chip-gold">{stage.stageIndex}</span>{/if}
     {#if chapterLabel}<a href={data.parentPath} class="chip hover:border-crimson-500/60">{chapterLabel}</a>{/if}
+    <label class="-my-2 flex cursor-pointer items-center gap-2 p-2 text-sm text-foam-200" title={t(locale, 'check.storage')}>
+      <input type="checkbox" class="check-box" checked={checklist.done.has(mark)} disabled={!checklist.ready} onchange={(event) => checklist.mark(mark, event.currentTarget.checked)} />{t(locale, 'stage.cleared')}
+    </label>
   {/snippet}
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">

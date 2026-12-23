@@ -63,6 +63,7 @@
   title={name.text ?? t(locale, 'tidemarks.title')}
   {locale}
   {tabs}
+  near={data.near}
 >
   {#snippet media()}
     <SplashArt

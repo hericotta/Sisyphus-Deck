@@ -78,7 +78,7 @@
     gap: 0.625rem;
     border-left: 2px solid var(--color-hull-600);
     padding: 0.125rem 0 0.125rem 1rem;
-    font-size: 0.9375rem;
+    font-size: var(--script-size, 0.9375rem);
     font-style: italic;
     line-height: 1.7;
     color: var(--color-foam-300);
@@ -112,7 +112,7 @@
     border-radius: 0 0.625rem 0.625rem;
     background: color-mix(in oklab, var(--color-hull-850) 80%, transparent);
     padding: 0.625rem 0.875rem;
-    font-size: 0.9375rem;
+    font-size: var(--script-size, 0.9375rem);
     line-height: 1.7;
     color: var(--color-foam-100);
   }

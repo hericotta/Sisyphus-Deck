@@ -86,6 +86,43 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'stage-marks',
+    date: '2026-12-23',
+    title: {
+      vi: 'Đánh dấu màn đã qua, đọc truyện dễ hơn',
+      en: 'Mark cleared stages, read the story more comfortably',
+      zh: '标记已通关关卡，剧情阅读更舒适'
+    },
+    points: [
+      {
+        vi: 'Trang Màn chơi có ô đánh dấu đã qua cho từng màn, kèm tiến độ và lối tắt tới màn chưa qua tiếp theo. Dấu dùng chung với trang Tổng tài nguyên toàn game.',
+        en: 'The Stages page has a box to mark each stage as cleared, with your progress and a shortcut to the next stage you have not cleared. The marks are shared with the Whole-game Resource Totals page.',
+        zh: '关卡页面可以逐关标记已通关，并显示进度和前往下一个未通关关卡的快捷入口。标记与全游戏资源总计页面共用。'
+      },
+      {
+        vi: 'Khi đọc truyện, bạn chỉnh được cỡ chữ và thấy mình đã đọc tới đâu.',
+        en: 'While reading a story you can change the text size and see how far you have read.',
+        zh: '阅读剧情时可以调整文字大小，并看到阅读进度。'
+      },
+      {
+        vi: 'Trang chủ có thêm ô "Tiến độ của bạn": cốt truyện, kế hoạch nuôi, thành tựu và nhiệm vụ.',
+        en: 'The home page shows "Your progress": the story, your upgrade plan, achievements and tasks.',
+        zh: '首页新增"你的进度"：剧情、养成计划、成就与任务。'
+      },
+      {
+        vi: 'Trang nhân vật, Vết Triều, kẻ địch và màn chơi có nút sang mục trước và mục sau. Trang kẻ địch xếp các màn xuất hiện theo chương.',
+        en: 'Character, Tidemark, enemy and stage pages have links to the previous and next entry. Enemy pages list the stages by chapter.',
+        zh: '角色、汐痕、敌人和关卡页面新增上一个与下一个链接。敌人页面按章节列出出现的关卡。'
+      },
+      {
+        vi: 'So sánh nhân vật có thanh dưới mỗi chỉ số. Các bảng ở Cửa hàng, Điện thoại và Nạp tiền vừa với màn hình điện thoại.',
+        en: 'The character comparison has a bar under each stat. The tables of the shops, the phone and the top-up page fit a phone screen.',
+        zh: '角色对比在每项属性下方新增对比条。商店、手机与充值页面的表格已适配手机屏幕。'
+      }
+    ],
+    link: { href: '/stages', label: { vi: 'Mở trang Màn chơi', en: 'Open the stages', zh: '打开关卡页面' } }
+  },
+  {
     id: 'planner-runs',
     date: '2026-12-23',
     title: {

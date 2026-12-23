@@ -1005,6 +1005,15 @@ const zh: typeof vi = {
   "items.way.dismantle": "分解装备",
   "home.progress": "你的进度",
   "home.progress.plans": "{n} 项",
+  "stage.cleared": "已通关",
+  "stage.clearedMark": "标记为已通关：{name}",
+  "stage.nextOpen": "下一个未通关的关卡",
+  "stage.checkNote": "标记与“全游戏资源总计”页面共用。",
+  "detail.near": "上一个与下一个",
+  "detail.previous": "上一个：{name}",
+  "detail.next": "下一个：{name}",
+  "story.textSmaller": "缩小文字",
+  "story.textLarger": "放大文字",
 };
 
 export default zh;

@@ -1,8 +1,9 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { formatBirthday } from '#lib/format';
-import { getCharacter, getUpcomingEntry } from '#lib/server/data';
+import { getCharacter, getCharacters, getUpcomingEntry } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { byRarity, neighbours } from '#lib/server/neighbours';
 import { getCharacterPosts, getCharacterScripts } from '#lib/server/story';
 
 const LEVEL_FIELDS = ['Level', 'AttrTypeHp', 'AttrTypeAtt', 'AttrTypeDef'] as const;
@@ -33,5 +34,5 @@ export const load: PageServerLoad = localizedLoad(({ params, locals }) => {
     storyChapters: chapters,
     levels: (levels ?? []).map((row: any) => Object.fromEntries(LEVEL_FIELDS.map((field) => [field, row[field] ?? null])))
   };
-  return { character, scripts: getCharacterScripts(full.id), posts: getCharacterPosts(full.id) };
+  return { character, near: neighbours(getCharacters(), full.id, byRarity), scripts: getCharacterScripts(full.id), posts: getCharacterPosts(full.id) };
 });

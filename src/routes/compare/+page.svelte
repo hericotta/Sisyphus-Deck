@@ -53,7 +53,7 @@
       const best = Math.max(...cells.map((cell: any) => cell.total));
       // Highlight only where the values differ.
       const differs = cells.some((cell: any) => cell.total !== best);
-      return { field, label: formatAttributeField(field, 0, locale).label, cells, best: differs ? best : null };
+      return { field, max: best, label: formatAttributeField(field, 0, locale).label, cells, best: differs ? best : null };
     }).filter((row) => row.cells.some((cell: any) => cell.total !== 0))
   );
   const fmt = (field: string, value: number) => formatAttributeField(field, value, locale).value;
@@ -114,10 +114,10 @@
       <p class="panel p-4 text-sm text-foam-400">{t(locale, 'cmp.empty')}</p>
     {:else}
       <div class="panel overflow-x-auto p-0">
-        <table class="w-full text-sm" style="min-width: {10 + data.compared.length * 8}rem">
+        <table class="w-full table-fixed text-sm" style="min-width: {7 + data.compared.length * 7.5}rem">
           <thead>
             <tr class="border-b border-hull-600/60 align-bottom">
-              <th class="sticky left-0 bg-hull-900/95 p-3 text-left text-2xs uppercase tracking-wide text-foam-500">Lv.{data.level}</th>
+              <th class="sticky left-0 w-28 bg-hull-900/95 p-3 text-left text-2xs uppercase tracking-wide text-foam-500 sm:w-40">Lv.{data.level}</th>
               {#each data.compared as hero (hero.id)}
                 <th class="p-3 text-left font-normal">
                   <a href={hero.path} class="flex items-center gap-2.5 font-semibold text-foam-100 hover:text-crimson-300">
@@ -137,6 +137,9 @@
                   <td class="p-3 tabular-nums {cell.total === row.best ? 'font-semibold text-brass-200' : 'text-foam-100'}">
                     {fmt(row.field, cell.total)}
                     {#if cell.bonus}<span class="ml-1 text-2xs font-normal text-foam-500">(+{fmt(row.field, cell.bonus)})</span>{/if}
+                    {#if row.best !== null}
+                      <span class="progress-bar mt-1.5" aria-hidden="true"><span class="stat-bar {cell.total === row.best ? 'bg-brass-300' : 'bg-foam-500'}" style="width: {(100 * cell.total) / row.max}%"></span></span>
+                    {/if}
                   </td>
                 {/each}
               </tr>
@@ -187,6 +190,10 @@
 </div>
 
 <style>
+  .stat-bar {
+    display: block;
+    height: 100%;
+  }
   .skill-row {
     display: grid;
     gap: 0.5rem;
