@@ -5,6 +5,7 @@
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import Icon from '#lib/components/Icon.svelte';
 
   let { data }: { data: any } = $props();
@@ -90,7 +91,7 @@
         </div>
       </section>
     {:else}
-      <EmptyState icon="search" title={t(locale, 'common.noData')} />
+      <NoMatch {locale} {query} onreset={() => (query = '')} />
     {/each}
   </div>
 {:else}

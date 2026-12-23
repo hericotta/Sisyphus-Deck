@@ -232,7 +232,7 @@ const vi = {
   "common.defaultOrder": "Mặc định",
   "common.noData": "Không có dữ liệu trong nguồn.",
   "common.unknown": "Chưa xác định",
-  "common.noMatch": "Không có bản ghi phù hợp với bộ lọc.",
+  "common.noMatch": "Không có mục nào khớp với bộ lọc.",
   "common.level": "Cấp",
   "common.rarity": "Độ hiếm",
   "home.kicker": "Cơ sở dữ liệu ZeroERA",
@@ -1020,6 +1020,9 @@ const vi = {
   "items.stockNote": "Lưu trong trình duyệt này, dùng chung với Kế hoạch nuôi.",
   "common.openAll": "Mở tất cả",
   "common.closeAll": "Thu gọn tất cả",
+  "common.clearFilters": "Xóa bộ lọc",
+  "common.searchAll": "Tìm \"{q}\" trên toàn trang web",
+  "search.inAllTypes": "Xem {n} kết quả ở loại khác",
 };
 
 export default vi;

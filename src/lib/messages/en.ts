@@ -233,7 +233,7 @@ const en: typeof vi = {
   "common.defaultOrder": "Default",
   "common.noData": "No data in source.",
   "common.unknown": "Unknown",
-  "common.noMatch": "No records match the current filters.",
+  "common.noMatch": "Nothing matches the filter.",
   "common.level": "Level",
   "common.rarity": "Rarity",
   "home.kicker": "ZeroERA database",
@@ -1021,6 +1021,9 @@ const en: typeof vi = {
   "items.stockNote": "Kept in this browser and shared with the upgrade planner.",
   "common.openAll": "Open all",
   "common.closeAll": "Close all",
+  "common.clearFilters": "Clear filters",
+  "common.searchAll": "Search the whole site for \"{q}\"",
+  "search.inAllTypes": "Show {n} results of other types",
 };
 
 export default en;

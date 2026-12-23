@@ -6,7 +6,7 @@
   import { r2Src } from '#lib/assets';
   import { reading } from '#lib/reading.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -195,5 +195,5 @@
   </div>
   <Pagination page={list.page} totalPages={list.totalPages} baseUrl={list.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="scroll" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
+  <NoMatch {locale} icon="scroll" query={data.filters.q} resetHref="/story" />
 {/if}

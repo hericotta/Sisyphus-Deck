@@ -4,7 +4,7 @@
   import { unlockText } from '#lib/recipe-text';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
@@ -85,5 +85,5 @@
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="flask" title={t(locale, 'common.noMatch')} />
+  <NoMatch {locale} icon="flask" query={data.filters.q} resetHref={`/recipes?tab=${data.filters.group}`} />
 {/if}

@@ -233,7 +233,7 @@ const zh: typeof vi = {
   "common.defaultOrder": "默认",
   "common.noData": "源数据中没有内容。",
   "common.unknown": "未知",
-  "common.noMatch": "没有符合筛选条件的记录。",
+  "common.noMatch": "没有符合筛选条件的条目。",
   "common.level": "等级",
   "common.rarity": "稀有度",
   "home.kicker": "ZeroERA 数据库",
@@ -1021,6 +1021,9 @@ const zh: typeof vi = {
   "items.stockNote": "保存在此浏览器中，与培养规划共用。",
   "common.openAll": "全部展开",
   "common.closeAll": "全部收起",
+  "common.clearFilters": "清除筛选",
+  "common.searchAll": "在全站搜索“{q}”",
+  "search.inAllTypes": "查看其他类型的 {n} 条结果",
 };
 
 export default zh;

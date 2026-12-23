@@ -5,7 +5,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import ListFilter from '#lib/components/ListFilter.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import RewardList from '#lib/components/RewardList.svelte';
   import { matchesQuery } from '#lib/search-text';
@@ -47,7 +47,7 @@
 <SectionNav items={shops.map((shop: any) => ({ id: `shop-${shop.id}`, label: text(shop.name) ?? `#${shop.id}` }))} label={t(locale, 'common.onThisPage')} />
 
 <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'shop.filter')} {shown} {total} /></div>
-{#if !shops.length}<EmptyState icon="search" title={t(locale, 'common.noMatch')} />{/if}
+{#if !shops.length}<NoMatch {locale} {query} onreset={() => (query = '')} />{/if}
 
 <div class="space-y-5">
   {#each shops as shop (shop.id)}

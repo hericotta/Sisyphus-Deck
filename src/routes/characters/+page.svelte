@@ -5,7 +5,7 @@
   import { buildQuery } from '#lib/pagination';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
   import RosterCard from '#lib/components/RosterCard.svelte';
@@ -118,7 +118,7 @@
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="users" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
+  <NoMatch {locale} icon="users" query={data.filters.q} resetHref="/characters" />
 {/if}
 
 {#if data.upcoming?.length}

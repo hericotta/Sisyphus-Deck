@@ -4,9 +4,9 @@
   "sourceLanguage": "zh-CN",
   "inputs": {
     "data/source/StringCn_zh-Hans.textmap.json": "917b8a021a8de696d8d601b337ca663364df331b4c9f2debca015db96fecd0a2",
-    "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "03233409cd070905c21746348430e5c0c7b953ba19f91ccb54d243214a8eef4a",
+    "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "01d49d27ff3001745671a0370048a7ca67f1e5b9ad1f2f5dac45df541cfaf2b9",
     "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json": "cb33203f38d5c79b94940b0c8e9e26c2c3e6ef84c34f11347a9098e21715b861",
-    "data/localization/intelligence/vi-corpus.json": "68e30e8e57bb09e42779c7f222196467de23034008504d0744cb94af2066c53b"
+    "data/localization/intelligence/vi-corpus.json": "7e09366a8487f53c3da48954161508a00bde5be165e62a800146dafaec210644"
   },
   "counts": {
     "en": 10223,

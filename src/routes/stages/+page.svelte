@@ -3,7 +3,7 @@
   import { display } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import EntityGrid from '#lib/components/EntityGrid.svelte';
   import FilterBar from '#lib/components/FilterBar.svelte';
@@ -91,5 +91,5 @@
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="map" title={t(locale, 'common.noMatch')} message={t(locale, 'search.try')} />
+  <NoMatch {locale} icon="map" query={data.filters.q} resetHref="/stages" />
 {/if}
