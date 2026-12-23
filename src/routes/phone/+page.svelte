@@ -1,10 +1,13 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { localDay, nextBirthdays } from '#lib/birthdays';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, rarityLabel, rarityStyle } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -14,6 +17,16 @@
   let title = $derived(t(locale, 'nav.phone'));
   let heroById = $derived(new Map(phone.heroes.map((hero: any) => [hero.id, hero])));
   let giftById = $derived(new Map(phone.gifts.map((gift: any) => [gift.id, gift])));
+  // The next birthday first, by the visitor's own calendar once the page runs; no date comes last.
+  let localToday = $state<string | null>(null);
+  onMount(() => (localToday = localDay(new Date())));
+  let heroes = $derived.by(() => {
+    const soonest = nextBirthdays<any>(phone.heroes, localToday ?? data.today, phone.heroes.length);
+    return [...soonest, ...phone.heroes.filter((hero: any) => !soonest.some((other) => other.id === hero.id))];
+  });
+  const countdown = (days: number) => (days === 0 ? t(locale, 'home.birthdayToday') : tf(locale, days === 1 ? 'home.birthdayTomorrow' : 'home.birthdayIn', { n: days }));
+  const OPENER_LIMIT = 6;
+  let allOpeners = $state(false);
   const heroName = (hero: any) => text(hero?.name) ?? `#${hero?.id}`;
   // Item descriptions name the character as {0}.
   const BOND_WAYS = ['chat', 'gift', 'letter', 'date', 'theater', 'touch'] as const;
@@ -100,10 +113,10 @@
           </tr>
         </thead>
         <tbody>
-          {#each phone.heroes as hero (hero.id)}
+          {#each heroes as hero (hero.id)}
             <tr class="grid-cols-[minmax(0,1fr)_auto] border-b border-hull-700/40 last:border-0">
               <td class="p-3"><a href={hero.path} class="flex items-center gap-2.5 text-foam-100 hover:text-crimson-300"><Portrait src={hero.iconSrc} size={36} />{heroName(hero)}</a></td>
-              <td class="whitespace-nowrap p-3 tabular-nums text-foam-300 max-sm:text-right" data-label={t(locale, 'phone.birthday')}>{hero.birthday}</td>
+              <td class="whitespace-nowrap p-3 tabular-nums text-foam-300 max-sm:text-right" data-label={t(locale, 'phone.birthday')}>{hero.date}{#if hero.days !== undefined}<span class="block text-2xs text-foam-500">{countdown(hero.days)}</span>{/if}</td>
               <td class="p-3 text-foam-300 max-sm:col-span-2" data-label={t(locale, 'phone.liked')}>{hero.liked.map((id: number) => text((giftById.get(id) as any)?.name)).filter(Boolean).join(' · ') || '—'}</td>
             </tr>
           {/each}
@@ -132,7 +145,7 @@
     <h2 class="section-title mb-1">{t(locale, 'phone.tidemarks')}</h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'phone.tidemarksDesc')}</p>
     <div class="grid gap-3 lg:grid-cols-2">
-      {#each phone.tidemarks as card (card.id)}
+      {#each allOpeners ? phone.tidemarks : phone.tidemarks.slice(0, OPENER_LIMIT) as card (card.id)}
         <article class="panel p-4">
           <p class="flex flex-wrap items-baseline gap-x-2 text-xs">
             <a href={card.path} class="font-display text-sm text-foam-100 hover:text-crimson-300">{text(card.name)}</a>
@@ -164,6 +177,7 @@
         </article>
       {/each}
     </div>
+    <ShowMore bind:expanded={allOpeners} total={phone.tidemarks.length} limit={OPENER_LIMIT} {locale} />
   </section>
   <section id="ph-reactions" class="anchor-target">
     <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>

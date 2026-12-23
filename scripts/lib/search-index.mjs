@@ -2,27 +2,28 @@
  * Documents behind /search: one for every page about a game record.
  *
  * A document holds what a result shows (name, excerpt and picture, in each
- * language) and `text`, the words it is found by: names and full texts in all
- * three languages, plus the ID. The designers' comments and table names are in
- * neither: they are internal notes, and matching on them gave results nobody
- * could explain.
+ * language) and `text`, the words it is found by: names and full texts, one per
+ * line and by language, and the ID under `any`. The designers' comments and table
+ * names are in neither: they are internal notes, and matching on them gave results
+ * nobody could explain.
  */
 import { plainText } from './localized.mjs';
 
 const LOCALES = ['zh', 'vi', 'en'];
 const EXCERPT_LENGTH = 220;
-const TEXT_LENGTH = 6000;
 
 const squeeze = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
 const perLocale = (value, fn) => Object.fromEntries(LOCALES.map((locale) => [locale, fn(squeeze(value?.[locale])) || null]));
 
 function excerpt(value) {
-  const cut = perLocale(value, (text) => text.slice(0, EXCERPT_LENGTH));
+  const cut = perLocale(value, (text) => (text.length > EXCERPT_LENGTH ? `${text.slice(0, EXCERPT_LENGTH).replace(/\s\S{0,20}$/, '')}…` : text));
   return LOCALES.some((locale) => cut[locale]) ? cut : null;
 }
 
 function createDoc(type, key, path, { name, excerptOf = null, iconSrc = null, words = [] }) {
-  const all = [name, excerptOf, ...words].flatMap((value) => (value && typeof value === 'object' ? LOCALES.map((locale) => plainText(value[locale], locale)) : [value]));
+  const all = [name, excerptOf, ...words];
+  const isText = (value) => value !== null && typeof value === 'object';
+  const lines = (values) => [...new Set(values.map(squeeze).filter(Boolean))].join('\n');
   return {
     key: `${type}:${key}`,
     type,
@@ -30,7 +31,10 @@ function createDoc(type, key, path, { name, excerptOf = null, iconSrc = null, wo
     name: perLocale(name, (text) => text),
     snippet: excerpt(excerptOf),
     iconSrc,
-    text: [...new Set(all.map(squeeze).filter(Boolean))].join(' · ').slice(0, TEXT_LENGTH)
+    text: {
+      ...Object.fromEntries(LOCALES.map((locale) => [locale, lines(all.filter(isText).map((value) => plainText(value[locale], locale)))])),
+      any: lines(all.filter((value) => !isText(value)))
+    }
   };
 }
 

@@ -19,9 +19,10 @@
 {#if next}
   <div class="panel-flat mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:px-4">
     <div class="min-w-0 flex-1 basis-56">
-      <p class="flex items-baseline gap-2 text-xs text-foam-400">
+      <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-foam-400">
         {tf(locale, 'story.readCount', { n: done, total: scripts.length })}
         <button type="button" class="link-muted text-2xs {done || reading.last ? '' : 'invisible'}" onclick={() => reading.clear()}>{t(locale, 'story.readClear')}</button>
+        <label class="ml-auto flex items-center gap-2"><input type="checkbox" class="check-box" bind:checked={reading.hideRead} />{t(locale, 'story.hideRead')}</label>
       </p>
       <p class="mt-0.5 truncate text-sm font-medium text-foam-100">{next.stageIndex ? `${next.stageIndex} · ` : ''}{display(next.title, locale).text}</p>
       <progress class="progress-bar mt-2" max={scripts.length} value={done} aria-label={tf(locale, 'story.readCount', { n: done, total: scripts.length })}></progress>

@@ -3,6 +3,8 @@
  * localStorage only; without it the marks last as long as the page.
  */
 const STORAGE_KEY = 'st-story-read';
+/** '1': the table of contents leaves out what is read. */
+const HIDE_KEY = 'st-story-hide';
 
 /** `at`: how many blocks of the script opened last are behind the reader. */
 type Stored = { read: string[]; last: string | null; at: number };
@@ -32,12 +34,28 @@ class Reading {
   last = $state<string | null>(null);
   #at = 0;
   read: ReadonlySet<string> = $derived(new Set(this.#read));
+  #hideRead = $state(false);
+
+  /** Whether the table of contents leaves out what is read. */
+  get hideRead() {
+    return this.#hideRead;
+  }
+  set hideRead(value: boolean) {
+    this.#hideRead = value;
+    try {
+      if (value) localStorage.setItem(HIDE_KEY, '1');
+      else localStorage.removeItem(HIDE_KEY);
+    } catch {
+      /* storage blocked: it lasts as long as the page */
+    }
+  }
 
   /** Call in the browser only: takes over what other tabs have marked, too. */
   load() {
     let text: string | null = null;
     try {
       text = localStorage.getItem(STORAGE_KEY);
+      this.#hideRead = localStorage.getItem(HIDE_KEY) === '1';
     } catch {
       return;
     }

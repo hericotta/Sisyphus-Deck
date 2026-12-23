@@ -1016,6 +1016,9 @@ const zh: typeof vi = {
   "story.textLarger": "放大文字",
   "characters.compare": "与其他角色对比",
   "story.resume": "回到上次读到的位置",
+  "story.hideRead": "隐藏已读",
+  "story.allRead": "本部分已全部读完。",
+  "items.stockNote": "保存在此浏览器中，与培养规划共用。",
 };
 
 export default zh;

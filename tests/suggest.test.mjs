@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { register } from 'node:module';
 import test from 'node:test';
 
@@ -46,5 +47,27 @@ test('pictures get their address back', () => {
 test('the search page puts each character first for its own name', () => {
   for (const doc of getSearchIndex().filter((entry) => entry.type === 'character')) {
     assert.equal(search(doc.name.en)[0].type, 'character', doc.name.en);
+  }
+});
+
+test('words count from their beginning, and side by side before apart', () => {
+  const found = search('tương ớt');
+  assert.ok(found.length > 5);
+  const asTyped = found.map((doc) => JSON.stringify(doc.text).toLowerCase().includes('tương ớt'));
+  assert.deepEqual(asTyped, [...asTyped].sort((a, b) => Number(b) - Number(a)), 'the phrase as typed comes first');
+  assert.ok(asTyped[0]);
+  // "ot" alone is not found inside "một" or "lượt".
+  for (const doc of search('ot')) assert.match(JSON.stringify([doc.name, doc.text]).normalize('NFD').replace(/\p{M}/gu, ''), /(^|[^\p{L}\p{N}])ot|"[^"]*ot[^"]*"/iu);
+});
+
+test('a story is found by any of its lines, in each language', () => {
+  const story = JSON.parse(fs.readFileSync('data/normalized/story.json', 'utf8'));
+  // The last long line of the longest scripts.
+  const longest = story.filter((entry) => entry.script).sort((a, b) => b.lines.length - a.lines.length).slice(0, 10);
+  for (const entry of longest) {
+    const line = entry.lines.findLast(({ textValue }) => textValue?.vi?.length > 40 && textValue.en?.length > 40);
+    for (const locale of ['zh', 'vi', 'en']) {
+      assert.ok(search(line.textValue[locale]).some((doc) => doc.path === entry.path), `${entry.path} by its ${locale} line`);
+    }
   }
 });

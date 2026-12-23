@@ -1015,6 +1015,9 @@ const vi = {
   "story.textLarger": "Chữ lớn hơn",
   "characters.compare": "So sánh với nhân vật khác",
   "story.resume": "Tới chỗ đọc dở",
+  "story.hideRead": "Ẩn đoạn đã đọc",
+  "story.allRead": "Đã đọc hết phần này.",
+  "items.stockNote": "Lưu trong trình duyệt này, dùng chung với Kế hoạch nuôi.",
 };
 
 export default vi;

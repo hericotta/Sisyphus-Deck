@@ -1016,6 +1016,9 @@ const en: typeof vi = {
   "story.textLarger": "Larger text",
   "characters.compare": "Compare with other characters",
   "story.resume": "Go to where you stopped",
+  "story.hideRead": "Hide what I have read",
+  "story.allRead": "You have read all of these.",
+  "items.stockNote": "Kept in this browser and shared with the upgrade planner.",
 };
 
 export default en;

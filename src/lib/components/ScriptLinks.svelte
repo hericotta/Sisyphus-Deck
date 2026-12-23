@@ -13,8 +13,11 @@
     scripts,
     locale,
     current = '',
+    hideRead = false,
     className = ''
-  }: { scripts: Script[]; locale: Locale; /** Path of the open script. */ current?: string; className?: string } = $props();
+  }: { scripts: Script[]; locale: Locale; /** Path of the open script. */ current?: string; /** Leaves out what is read. */ hideRead?: boolean; className?: string } = $props();
+
+  let shown = $derived(hideRead ? scripts.filter((script) => !reading.read.has(script.path)) : scripts);
 
   function detail(script: Script): string {
     return [
@@ -26,22 +29,26 @@
   }
 </script>
 
-<ol class="grid gap-1.5 {className}">
-  {#each scripts as script (script.path)}
-    <li class="min-w-0">
-      <a href={script.path} class="script-link" aria-current={script.path === current ? 'page' : undefined}>
-        <span class="script-link-mark">
-          {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null}{script.level}{:else}<Icon name="scroll" size={15} />{/if}
-        </span>
-        <span class="min-w-0 flex-1">
-          <span class="link-tile-title">{display(script.title, locale).text}</span>
-          <span class="block truncate text-2xs leading-4 text-foam-500">{detail(script)}</span>
-        </span>
-        <span class="script-link-read">{#if reading.read.has(script.path)}<Icon name="check" size={14} /><span class="sr-only">{t(locale, 'story.read')}</span>{/if}</span>
-      </a>
-    </li>
-  {/each}
-</ol>
+{#if shown.length}
+  <ol class="grid gap-1.5 {className}">
+    {#each shown as script (script.path)}
+      <li class="min-w-0">
+        <a href={script.path} class="script-link" aria-current={script.path === current ? 'page' : undefined}>
+          <span class="script-link-mark">
+            {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null}{script.level}{:else}<Icon name="scroll" size={15} />{/if}
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="link-tile-title">{display(script.title, locale).text}</span>
+            <span class="block truncate text-2xs leading-4 text-foam-500">{detail(script)}</span>
+          </span>
+          <span class="script-link-read">{#if reading.read.has(script.path)}<Icon name="check" size={14} /><span class="sr-only">{t(locale, 'story.read')}</span>{/if}</span>
+        </a>
+      </li>
+    {/each}
+  </ol>
+{:else}
+  <p class="flex items-center gap-1.5 text-xs text-foam-400"><Icon name="check" size={13} className="text-jade-400" />{t(locale, 'story.allRead')}</p>
+{/if}
 
 <style>
   .script-link {

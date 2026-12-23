@@ -2,10 +2,21 @@ import type { PageServerLoad } from './$types';
 import { getSearchIndex, search } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { localizedLoad } from '#lib/server/locale-projection';
+import { bestLine, cutAround } from '#lib/search-text';
+import type { Locale } from '#lib/i18n';
 
 const LIMIT = 300;
+const EXCERPT_LENGTH = 220;
 
-export const load: PageServerLoad = localizedLoad(({ url }) => {
+/** The passage the words were found in; the opening of the text if that was the name or another language. */
+function excerpt(doc: any, q: string, locale: Locale) {
+  const lines = String(doc.text[locale] ?? '').split('\n');
+  const line = lines[bestLine(lines, q)];
+  if (!line || line === doc.name[locale]) return doc.snippet;
+  return { ...doc.snippet, [locale]: cutAround(line, q, EXCERPT_LENGTH) };
+}
+
+export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const q = (url.searchParams.get('q') ?? '').trim();
   const type = (url.searchParams.get('type') ?? '').trim();
   // With a query, the types that have a match and how many; without one, every type in the index.
@@ -16,7 +27,7 @@ export const load: PageServerLoad = localizedLoad(({ url }) => {
   const page = paginate(results, url.searchParams.get('page'), 30);
   return {
     ...page,
-    items: page.items.map(({ type, path, name, snippet, iconSrc }) => ({ type, path, name, snippet, iconSrc })),
+    items: page.items.map((doc) => ({ type: doc.type, path: doc.path, name: doc.name, snippet: excerpt(doc, q, locals.locale), iconSrc: doc.iconSrc })),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, type },
     types: [...typeCounts.entries()]
