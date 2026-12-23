@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { foldText } from '#lib/search-text';
+import { foldText, wordAt } from '#lib/search-text';
 import { nameScore } from '#lib/suggest';
 
 const DATA_DIR = process.env.DATA_DIR
@@ -131,6 +131,14 @@ export function getStoryEntry(slug: string): any | null {
   return lookup('Story', getStory(), 'slug', slug);
 }
 
+let materialKeys: Map<string, string> | null = null;
+
+/** The key the upgrade planner counts an item by ("cree", "300003"), or null if no upgrade costs it. */
+export function getMaterialKey(itemPath: string): string | null {
+  materialKeys ??= new Map([...getCharacters(), ...getTidemarks()].flatMap(({ upgrade }) => Object.entries<any>(upgrade?.materials ?? {}).map(([key, item]) => [item.path, key] as [string, string])));
+  return materialKeys.get(itemPath) ?? null;
+}
+
 export function getSearchIndex(): any[] {
   return normalized('search-index.json');
 }
@@ -149,21 +157,29 @@ function getSearchableIndex(): SearchableDoc[] {
   searchableIndex ??= getSearchIndex().map((doc) => ({
     doc,
     names: Object.values(doc.name as Record<string, string | null>).filter(Boolean).map((name) => foldText(name as string)),
-    text: foldText(doc.text)
+    text: foldText(Object.values(doc.text).join('\n'))
   }));
   return searchableIndex;
 }
 
-/** Search documents with every word of the query, best match first. Accents are optional: "nhan vat" finds "Nhân vật". */
+/**
+ * Search documents with every word of the query, in the name or at the beginning of words of the
+ * text; best match first. Accents are optional: "nhan vat" finds "Nhân vật".
+ */
 export function search(query: string): any[] {
   const phrase = foldText(query).trim();
   if (!phrase) return [];
   const tokens = phrase.split(/\s+/);
+  const typed = query.trim().toLowerCase();
 
   const results: Array<{ doc: any; score: number }> = [];
   for (const { doc, names, text } of getSearchableIndex()) {
-    if (!tokens.every((token) => text.includes(token))) continue;
-    results.push({ doc, score: nameScore(doc.type, names, phrase, tokens) });
+    if (!tokens.every((token) => names.some((name) => name.includes(token))) && !tokens.every((token) => wordAt(text, token) >= 0)) continue;
+    let score = nameScore(doc.type, names, phrase, tokens);
+    // The words next to each other beat the same words scattered over a name; best of all with the accents as typed.
+    if (tokens.length > 1 && wordAt(text, phrase) >= 0) score += 20 + 12 * tokens.length;
+    if (Object.values<string>(doc.text).some((lines) => lines.toLowerCase().includes(typed))) score += 10;
+    results.push({ doc, score });
   }
 
   return results

@@ -223,12 +223,17 @@ export function buildStory({
     });
     for (const row of chat.rows) storyRedirects[`/story/hobby-${row.ID}`] = storyEntries.at(-1).path;
   }
+  // Letters have no title in the game: named after the day they come on, and marked as shared if
+  // the table names no character.
+  const letterTitle = (row) => {
+    const title = row.Day ? { zh: `第 ${row.Day} 天的信`, vi: `Thư ngày thứ ${row.Day}`, en: `Day ${row.Day} letter` } : { zh: '生日信', vi: 'Thư sinh nhật', en: 'Birthday letter' };
+    return row.HeroId ? { key: null, ...title } : { key: null, zh: `${title.zh}（通用）`, vi: `${title.vi} (chung)`, en: `${title.en} (shared)` };
+  };
   for (let i = 0; i < letterRows.length; i += 1) {
     const row = letterRows[i];
     addStory('letter', row, i, {
       table: 'LetterTemplate',
-      title: `Letter #${row.ID}`,
-      subtitle: `Day ${row.Day ?? '—'}`,
+      title: letterTitle(row),
       text: storyLocalized(row.TextKey) || storyLocalized(row.Text) || null,
       heroes: heroRefs([row.HeroId]),
       section: 'Letters'

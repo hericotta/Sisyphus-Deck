@@ -5,6 +5,7 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import ItemLinks from '#lib/components/ItemLinks.svelte';
   import ItemTiles from '#lib/components/ItemTiles.svelte';
+  import OwnStock from './OwnStock.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -48,6 +49,10 @@
       {#if !item.inGame}<p class="text-foam-500">{t(locale, 'items.unused')}</p>
       {:else if !item.sources.length}<p class="text-foam-500">{t(locale, 'items.noSource')}</p>{/if}
     </section>
+  {/if}
+
+  {#if data.stockKey}
+    {#key data.stockKey}<OwnStock stockKey={data.stockKey} {name} {locale} />{/key}
   {/if}
 
   {#if item.choices}

@@ -86,6 +86,43 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'whole-script-search',
+    date: '2026-12-23',
+    title: {
+      vi: 'Tìm được mọi câu thoại, ẩn truyện đã đọc',
+      en: 'Search every line of dialogue, hide what you have read',
+      zh: '可搜索全部台词，可隐藏已读剧情'
+    },
+    points: [
+      {
+        vi: 'Tìm kiếm nay quét hết từng đoạn truyện (trước đây chỉ phần đầu của các đoạn dài) và trích đúng câu có từ khóa.',
+        en: 'Search now reads every story script to the end (long ones used to be cut short) and quotes the line your words are in.',
+        zh: '搜索现在覆盖每段剧情的全部内容（以前较长的剧情只收录前半部分），并直接引用关键词所在的句子。'
+      },
+      {
+        vi: 'Từ khóa khớp từ đầu mỗi chữ, cụm từ liền nhau được xếp trước: gõ "tuong ot" ra ngay các câu có tương ớt.',
+        en: 'Words match from their beginning and whole phrases come first, so short words no longer turn up inside longer ones.',
+        zh: '关键词从词首开始匹配，连续出现的短语优先显示，短词不再误中较长单词的中间部分。'
+      },
+      {
+        vi: 'Trang Cốt truyện ẩn được các đoạn đã đọc và cho biết đã đọc bao nhiêu trong mỗi chương; thư của nhân vật có tên dễ hiểu.',
+        en: 'The Story page can hide what you have read and shows your progress in each chapter; letters have readable titles.',
+        zh: '剧情页面可隐藏已读内容，并显示每章的阅读进度；角色来信有了清晰的标题。'
+      },
+      {
+        vi: 'Trang nguyên liệu nâng cấp có ô nhập số đang có, dùng chung với Kế hoạch nuôi.',
+        en: 'Pages of upgrade materials have a field for the amount you own, shared with the upgrade planner.',
+        zh: '培养材料页面可填写持有数量，与培养规划共用。'
+      },
+      {
+        vi: 'Trang Điện thoại xếp sinh nhật theo ngày gần nhất, kèm số ngày còn lại.',
+        en: 'The Phone page lists birthdays by the next one to come, with the days left.',
+        zh: '手机页面按最近的生日排序，并显示剩余天数。'
+      }
+    ],
+    link: { href: '/search', label: { vi: 'Mở Tìm kiếm', en: 'Open Search', zh: '打开搜索' } }
+  },
+  {
     id: 'search-marks',
     date: '2026-12-23',
     title: {

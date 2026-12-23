@@ -18,7 +18,7 @@ test('page payloads carry one language and none of the internal fields', () => {
 test('the search index holds no developer comments', () => {
   const docs = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'search-index.json'), 'utf8'));
   const internal = /待写|飞书|照抄/;
-  assert.deepEqual(docs.filter((doc) => internal.test(doc.text)).map((doc) => doc.key), []);
+  assert.deepEqual(docs.filter((doc) => internal.test(JSON.stringify(doc.text))).map((doc) => doc.key), []);
   for (const doc of docs) assert.ok(doc.name.zh || doc.snippet, `${doc.key} has nothing to show`);
 });
 

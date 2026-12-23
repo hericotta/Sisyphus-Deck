@@ -49,6 +49,8 @@
       : []
   );
 
+  const readIn = (scripts: { path: string }[]) => scripts.filter((script) => reading.read.has(script.path)).length;
+
   function tabHref(kind: string | null): string {
     return `${page.url.pathname}${buildQuery(page.url, { kind, page: null })}`;
   }
@@ -119,10 +121,11 @@
           <div class="page-head-copy">
             <p class="tape-label mb-2">{display(chapter.number, locale).text}</p>
             <h3 class="font-display text-lg leading-tight text-foam-100 sm:text-xl"><a href={chapter.path} class="link-muted">{display(chapter.title, locale).text}</a></h3>
+            <p class="mt-1 text-2xs tabular-nums text-foam-400">{tf(locale, 'story.readCount', { n: readIn(chapter.scripts), total: chapter.scripts.length })}</p>
             {#if summary}<ClampText text={summary} lines={3} {locale} class="mt-1.5 text-sm leading-5 text-foam-300" />{/if}
           </div>
         </div>
-        <ScriptLinks scripts={chapter.scripts} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+        <ScriptLinks scripts={chapter.scripts} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3" />
       </article>
     {/each}
   </section>
@@ -130,7 +133,7 @@
   <section id="characters" class="anchor-target mt-8">
     <h2 class="section-title mb-3">{t(locale, 'story.characterStories')}</h2>
     <EntityGrid>
-      {#each contents.characters as group (group.hero.id)}
+      {#each contents.characters.filter((group: any) => !reading.hideRead || readIn(group.scripts) < group.scripts.length) as group (group.hero.id)}
         <article class="panel-flat flex min-w-0 items-center gap-3 p-2.5">
           <Portrait src={group.hero.iconSrc} rarity={group.hero.rareLevel} size={56} />
           <div class="min-w-0 flex-1">
@@ -154,7 +157,7 @@
     <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.arcNote')}</p>
     {#each contents.arcs as group (group.part)}
       <h3 class="mb-2 mt-4 text-sm font-semibold text-foam-200">{tf(locale, 'story.arcPart', { part: group.part })}</h3>
-      <ScriptLinks scripts={group.scripts} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+      <ScriptLinks scripts={group.scripts} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3" />
     {/each}
   </section>
 
@@ -170,7 +173,7 @@
   <section id="unused" class="anchor-target mt-8">
     <h2 class="section-title">{t(locale, 'story.unused')}</h2>
     <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.unusedNote')}</p>
-    <ScriptLinks scripts={contents.unused} {locale} className="sm:grid-cols-2 xl:grid-cols-3" />
+    <ScriptLinks scripts={contents.unused} {locale} hideRead={reading.hideRead} className="sm:grid-cols-2 xl:grid-cols-3" />
   </section>
 {:else if list.items.length}
   <div class={list.items.every((entry: any) => entry.post) ? 'post-feed' : 'grid gap-2 md:grid-cols-2'}>
