@@ -61,7 +61,7 @@
     {#if stage.stageIndex}<span class="chip chip-gold">{stage.stageIndex}</span>{/if}
     {#if chapterLabel}<a href={data.parentPath} class="chip hover:border-crimson-500/60">{chapterLabel}</a>{/if}
     <label class="-my-2 flex cursor-pointer items-center gap-2 p-2 text-sm text-foam-200" title={t(locale, 'check.storage')}>
-      <input type="checkbox" class="check-box" checked={checklist.done.has(mark)} disabled={!checklist.ready} onchange={(event) => checklist.mark(mark, event.currentTarget.checked)} />{t(locale, 'stage.cleared')}
+      <input type="checkbox" class="check-box check-done" checked={checklist.done.has(mark)} disabled={!checklist.ready} onchange={(event) => checklist.mark(mark, event.currentTarget.checked)} />{t(locale, 'stage.cleared')}
     </label>
   {/snippet}
 

@@ -42,7 +42,7 @@
 
 <div class="panel-flat mb-4 p-3 sm:px-4">
   <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-    <p class="text-sm font-medium text-foam-100">{count}</p>
+    <p class="digits text-sm font-medium text-foam-100">{count}</p>
     {#if hideable}
       <label class="-my-1.5 flex cursor-pointer items-center gap-2 py-1.5 text-xs text-foam-300">
         <input type="checkbox" class="check-box" bind:checked={hideDone} disabled={!checklist.ready} />{t(locale, 'check.hideDone')}

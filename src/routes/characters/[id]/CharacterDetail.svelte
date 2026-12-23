@@ -206,6 +206,9 @@
   {locale}
   {tabs}
   near={data.near}
+  place={data.place}
+  ghost={/^[ -~]+$/.test(name.text ?? '') ? (name.text ?? '') : 'ZeroERA'}
+  ghostCaption="Character"
 >
   {#snippet media()}
     <SplashArt

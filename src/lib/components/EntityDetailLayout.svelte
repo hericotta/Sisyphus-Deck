@@ -6,9 +6,11 @@
   import { domainById, type DomainId } from '#lib/domain';
   import { pageArt } from '#lib/page-art';
   import { r2Src } from '#lib/assets';
-  import type { Neighbour } from '#lib/server/neighbours';
+  import type { Neighbour, Place } from '#lib/server/neighbours';
   import Icon from './Icon.svelte';
+  import ContourLines from './ContourLines.svelte';
   import DetailTabs from './DetailTabs.svelte';
+  import GhostWord from './GhostWord.svelte';
   import Portrait from './Portrait.svelte';
 
   type Tab = { id: string; label: string; count?: number | string | null };
@@ -31,6 +33,9 @@
     actions,
     tabs = [],
     near = null,
+    place = null,
+    ghost = '',
+    ghostCaption = '',
     aside,
     heroBody,
     heroSide,
@@ -59,6 +64,11 @@
     tabs?: Tab[];
     /** The records before and after this one in their list. */
     near?: { previous: Neighbour | null; next: Neighbour | null } | null;
+    /** Its number in that list, on the small ticket of the hero. */
+    place?: Place | null;
+    /** Huge faint word behind the splash art, and the small one above it. Decoration only. */
+    ghost?: string;
+    ghostCaption?: string;
     aside?: Snippet;
     /** Extra hero content (summary, key stats) shown under the chips. */
     heroBody?: Snippet;
@@ -104,16 +114,16 @@
 
 {#snippet identity(large: boolean)}
   {#if eyebrow}
-    <p class="tape-label mb-1 max-w-full">
+    <p class="tape-label max-w-full {large ? 'mb-2.5' : 'mb-1'}">
       {#if entry}<Icon name={entry.icon} size={12} strokeWidth={2.4} />{/if}
       <span class="line-clamp-2">{eyebrow}</span>
     </p>
   {/if}
   <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
     <h1
-      class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : 'lg:text-3xl'}"
+      class="min-w-0 font-display text-xl leading-tight text-balance text-foam-100 sm:text-2xl {large ? 'sm:text-4xl lg:text-5xl' : 'lg:text-3xl'} {large && archetype === 'dossier' ? 'crosshair' : ''}"
       translate="no"
-    >{title}</h1>
+    >{#if large && archetype === 'dossier'}<span class="title-crimson">{title}</span>{:else}{title}{/if}</h1>
     {#if subtitle}<span class="text-xs font-medium text-foam-500">{subtitle}</span>{/if}
     {#if actions}<span class="ml-auto shrink-0">{@render actions()}</span>{/if}
   </div>
@@ -128,9 +138,23 @@
 {#if heroSide}
   <div class="hero-split zr-enter grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
     <header class="detail-hero detail-hero-overlay" data-detail-header data-archetype={archetype}>
+      <div class="hero-behind" aria-hidden="true">
+        <ContourLines />
+        {#if ghost}<GhostWord word={ghost} caption={ghostCaption} />{/if}
+      </div>
       {#if media}
         <div class="detail-hero-art">{@render media()}</div>
-        <div class="detail-hero-scrim"></div>
+      {/if}
+      {#if place}
+        <p class="hero-place">
+          <span class="ticket info-ticket">
+            <span class="info-ticket-place">
+              <b>{String(place.at).padStart(2, '0')}<span>/{String(place.of).padStart(2, '0')}</span></b>
+              <small>{eyebrow}</small>
+            </span>
+            <span class="info-ticket-word" data-word="INFO"></span>
+          </span>
+        </p>
       {/if}
       <div class="detail-hero-copy">
         {@render identity(true)}

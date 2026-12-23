@@ -5,6 +5,8 @@
   import { domainById } from '#lib/domain';
   import { r2Src } from '#lib/assets';
   import { pageArt } from '#lib/page-art';
+  import ContourLines from './ContourLines.svelte';
+  import GhostWord from './GhostWord.svelte';
   import Icon from './Icon.svelte';
 
   let {
@@ -38,17 +40,20 @@
 
 <header class="mb-5">
   <div class="page-head zr-enter">
-    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
+    {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{:else}<GhostWord word="ZEROERA" className="page-head-word" />{/if}
+    <ContourLines className="page-head-contour" />
     <div class="page-head-copy">
-      {#if domain || micro}
-        <p class="tape-label mb-2 max-w-full">
-          {#if domain}<Icon name={domainById(domain).icon} size={12} strokeWidth={2.4} />{/if}
-          <span class="truncate">{micro}</span>
-        </p>
-      {/if}
-      <h1 class="break-words font-display text-[clamp(1.5rem,2.8vw,2.125rem)] leading-[1.1] tracking-tight text-balance text-foam-100">
-        {title}
-      </h1>
+      <div class="crosshair page-head-name">
+        {#if domain || micro}
+          <p class="tape-label mb-2 max-w-full">
+            {#if domain}<Icon name={domainById(domain).icon} size={12} strokeWidth={2.4} />{/if}
+            <span class="truncate">{micro}</span>
+          </p>
+        {/if}
+        <h1 class="break-words font-display text-[clamp(1.5rem,2.8vw,2.125rem)] leading-[1.1] tracking-tight text-balance text-foam-100">
+          {title}
+        </h1>
+      </div>
       {#if description}<p class="mt-1.5 text-sm leading-5 text-foam-300">{description}</p>{/if}
     </div>
     {#if children || actions}

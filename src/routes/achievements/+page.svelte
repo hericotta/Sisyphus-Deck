@@ -49,7 +49,7 @@
         <h2 class="section-title mb-2 flex items-center gap-2.5">
           {#if r2Src(group.iconSrc)}<span class="glyph-plate h-9 w-9"><img src={r2Src(group.iconSrc)} alt="" width="26" height="26" loading="lazy" decoding="async" /></span>{/if}
           {display(group.name, locale).text ?? `#${group.id}`}
-          <span class="text-xs font-normal tabular-nums text-foam-400">{doneIn(group)}/{group.entries.length}</span>
+          <span class="digits text-xs font-normal tabular-nums text-foam-400">{doneIn(group)}/{group.entries.length}</span>
         </h2>
         <ul class="grid gap-2 md:grid-cols-2">
           {#each expanded[group.id] || query ? group.shown : group.shown.slice(0, LIMIT) as entry (entry.id)}
@@ -57,7 +57,7 @@
             {@const desc = display(entry.description, locale).text}
             {@const done = checklist.done.has(markOf(entry))}
             <li class="panel-flat ticket flex min-w-0 gap-3 p-3 pl-4">
-              <label class="check-hit"><input type="checkbox" class="check-box mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: title ?? '' })} onchange={(event) => checklist.mark(markOf(entry), event.currentTarget.checked)} /></label>
+              <label class="check-hit"><input type="checkbox" class="check-box check-done mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: title ?? '' })} onchange={(event) => checklist.mark(markOf(entry), event.currentTarget.checked)} /></label>
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}">{title}</p>
                 {#if desc}<p class="mt-0.5 text-xs leading-5 text-foam-400">{desc}</p>{/if}

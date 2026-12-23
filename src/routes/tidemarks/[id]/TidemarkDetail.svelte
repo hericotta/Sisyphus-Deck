@@ -64,6 +64,8 @@
   {locale}
   {tabs}
   near={data.near}
+  place={data.place}
+  ghost="Tidemark"
 >
   {#snippet media()}
     <SplashArt

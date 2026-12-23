@@ -1,0 +1,658 @@
+/* Motifs of the official site (zeroera.global), recreated in CSS; none of its pictures is used.
+   Imported by app.css into the components layer. docs/DESIGN_SYSTEM.md lists what stands where. */
+
+/* ---- Backgrounds --------------------------------------------------------- */
+
+/* Decoration only: colours come from the theme, and nothing here takes a click. */
+:root {
+  --ghost: rgb(246 236 227 / 0.055);
+  --ghost-line: rgb(246 236 227 / 0.11);
+  --contour: rgb(246 236 227 / 0.07);
+  --crosshair: rgb(246 236 227 / 0.4);
+}
+html[data-theme='light'] {
+  --ghost: rgb(49 49 51 / 0.07);
+  --ghost-line: rgb(49 49 51 / 0.13);
+  --contour: rgb(49 49 51 / 0.09);
+  --crosshair: rgb(49 49 51 / 0.45);
+}
+
+/* ContourLines.svelte: put it into a positioned box that hides what sticks out. */
+.contour-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--contour);
+  stroke-width: 1;
+  pointer-events: none;
+}
+.contour-lines path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* GhostWord.svelte: as wide as its box whatever the length of the word (--len, in letters). The
+   box around it needs `container-type: inline-size`. */
+.ghost-word {
+  --ghost-size: min(calc(100cqi / (var(--len) * 0.74)), 11rem);
+  position: absolute;
+  z-index: -1;
+  display: grid;
+  font-family: var(--font-num);
+  font-size: var(--ghost-size);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.ghost-word::before,
+.ghost-word::after {
+  content: attr(data-word) / '';
+}
+.ghost-word::before,
+.ghost-word::after {
+  grid-area: 2 / 1;
+}
+.ghost-word::before {
+  color: var(--ghost);
+  clip-path: inset(-10% 50% -10% 0);
+}
+.ghost-word::after {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ghost-line);
+  paint-order: stroke;
+  clip-path: inset(-10% -5% -10% 50%);
+}
+.ghost-word-caption {
+  grid-area: 1 / 1;
+  margin-bottom: 0.9em;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 1.6em;
+  color: var(--ghost-line);
+}
+.ghost-word-caption::before {
+  content: attr(data-word) / '';
+}
+
+/* Hero of a character or Tidemark: the official page stands on a huge light disc with a fine rim. */
+.detail-hero-overlay {
+  isolation: isolate;
+  background: radial-gradient(
+    circle 33rem at 52% -1%,
+    var(--disc) calc(100% - 9px),
+    var(--disc-rim) calc(100% - 8px) calc(100% - 7px),
+    var(--disc) calc(100% - 6px) calc(100% - 1px),
+    var(--disc-around) 100%
+  );
+}
+:root {
+  --disc: #1c1d22;
+  --disc-rim: rgb(246 236 227 / 0.16);
+  --disc-around: #121318;
+}
+html[data-theme='light'] {
+  --disc: #f5f5f5;
+  --disc-rim: #fff;
+  --disc-around: #dedede;
+}
+/* Layers of their own size: when the display font arrives, only they are laid out again and not
+   the long page around them. */
+.hero-behind,
+.hero-place {
+  position: absolute;
+  inset: 0;
+  contain: strict;
+  pointer-events: none;
+}
+.hero-behind {
+  z-index: -1;
+  container-type: inline-size;
+}
+.hero-behind > .ghost-word {
+  --ghost-size: min(calc(90cqi / (var(--len) * 0.74)), 13rem);
+  top: 4.5rem;
+  right: 5%;
+}
+
+/* The picture itself fades where the text begins; a veil over the hero would hide the disc and
+   the word behind it. */
+.detail-hero-overlay[data-archetype='dossier'] > .detail-hero-art img {
+  mask-image: linear-gradient(#000 11rem, rgb(0 0 0 / 0.3) 19rem);
+}
+@media (max-width: 1023.98px) {
+  /* The picture of a Tidemark fills the head of the box. */
+  .detail-hero-overlay[data-archetype='collectible'] .ghost-word {
+    display: none;
+  }
+  .detail-hero-overlay[data-archetype='collectible'] > .detail-hero-art img {
+    mask-image: linear-gradient(#000 60%, rgb(0 0 0 / 0.35));
+  }
+}
+@media (min-width: 1024px) {
+  .hero-behind > .ghost-word {
+    --ghost-size: min(calc(90cqi / (var(--len) * 0.74)), 8.5rem);
+  }
+  .detail-hero-overlay[data-archetype='dossier'] > .detail-hero-art img {
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.25) 8%, #000 42%);
+  }
+  .detail-hero-overlay[data-archetype='collectible'] > .detail-hero-art img {
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.12) 15%, rgb(0 0 0 / 0.4) 55%, #000 90%), linear-gradient(#000 48%, rgb(0 0 0 / 0.45) 78%);
+    mask-composite: intersect;
+  }
+}
+/* Words that may lie on the picture. Not the crimson name: a shadow would show through it. */
+.detail-hero-overlay[data-archetype='collectible'] h1,
+.detail-hero-overlay dl {
+  text-shadow:
+    0 0 2px var(--disc),
+    0 0 4px var(--disc),
+    0 0 10px var(--disc);
+}
+.hero-place {
+  z-index: 10;
+  padding: 1rem;
+}
+.hero-place > .ticket {
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.22));
+}
+/* A watch or the cover of a flip phone: the button of the picture needs the room. */
+@media (max-width: 299.98px) {
+  .hero-place {
+    display: none;
+  }
+}
+
+/* ---- Marks around a title ------------------------------------------------ */
+
+/* Two pairs of fine crossed lines, off the top right and the bottom left corner of a name. */
+.crosshair {
+  position: relative;
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, var(--crosshair) 30% 70%, transparent) 0 var(--cross-y) / 100% 1px no-repeat,
+    linear-gradient(transparent, var(--crosshair) 30% 70%, transparent) var(--cross-x) 0 / 1px 100% no-repeat;
+}
+.crosshair::before {
+  --cross-x: 78%;
+  --cross-y: 34%;
+  right: -2.5rem;
+  top: -0.9rem;
+  width: 4.5rem;
+  height: 2.25rem;
+}
+.crosshair::after {
+  --cross-x: 10%;
+  --cross-y: 46%;
+  left: -1.1rem;
+  bottom: -1.4rem;
+  width: 5rem;
+  height: 2.25rem;
+}
+
+/* Name in the red of the official character page, lighter towards the foot. */
+.title-crimson {
+  color: var(--color-crimson-400);
+  background: linear-gradient(180deg, var(--title-from, #e2334f) 20%, var(--title-to, #ff5a74) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Marked text needs a colour of its own. */
+.title-crimson::selection {
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme='light'] .title-crimson {
+  --title-from: #c4122f;
+  --title-to: #d92b4b;
+}
+
+/* ---- Labels and counters -------------------------------------------------- */
+
+/* "01/04 Character INFO": a small ticket with the place of a record in its list. Give the box
+   around it `filter: drop-shadow(...)`: the mask cuts a shadow of its own. */
+.info-ticket {
+  --notch: 0px;
+  --perf-gap: 6px;
+  --perf-r: 1.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem 0.375rem 1rem;
+  background: var(--color-foam-100);
+  color: var(--color-hull-950);
+}
+html[data-theme='light'] .info-ticket {
+  background: #fff;
+  color: #313133;
+}
+.info-ticket-place {
+  display: grid;
+  line-height: 1;
+}
+.info-ticket-place b {
+  font: 400 0.875rem/1 var(--font-num);
+}
+.info-ticket-place b > span {
+  opacity: 0.75;
+}
+.info-ticket-place small {
+  margin-top: 0.1875rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+.info-ticket-word::before {
+  content: attr(data-word) / '';
+  font: 400 1.625rem/1 var(--font-num);
+  letter-spacing: -0.02em;
+  opacity: 0.22;
+}
+
+/* Small red label before a date ("NEWS", "NOTICE"). */
+.news-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.1875rem;
+  background: var(--color-crimson-500);
+  padding: 0.125rem 0.4375rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* 01, 02, 03 …: tall numerals that fade towards the foot. Digits only (Archivo Black). */
+.numeral {
+  font: 400 2.25rem/1 var(--font-num);
+  letter-spacing: -0.04em;
+  color: var(--color-foam-500);
+  background: linear-gradient(180deg, var(--color-foam-300) 25%, transparent 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* "›››" between two stops. */
+.chevrons::before {
+  content: '\203A\203A\203A' / '';
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.1em;
+  color: var(--color-foam-500);
+}
+
+/* The system's own colours and paper: no decoration. */
+@media (forced-colors: active) {
+  .ghost-word,
+  .contour-lines,
+  .crosshair::before,
+  .crosshair::after {
+    display: none;
+  }
+  .title-crimson,
+  .numeral {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media print {
+  .ghost-word,
+  .contour-lines,
+  .crosshair::before,
+  .crosshair::after {
+    display: none;
+  }
+}
+
+/* ---- Home and news ------------------------------------------------------- */
+
+/* Behind everything in the home hero; a box of its own, so that the word can measure it. */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  contain: strict;
+  container-type: inline-size;
+  pointer-events: none;
+}
+/* Densest behind the ticket, fading out towards the text. */
+.hero-backdrop .contour-lines {
+  left: auto;
+  right: 0;
+  width: 68%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+}
+/* From the end of the title to the ticket and on behind it. */
+.hero-ghost {
+  --ghost-size: min(9.75cqi, 9rem);
+  top: 1.5rem;
+  right: 1.25rem;
+}
+
+/* Four-point sparkles of the official key visual, in the gaps around text and ticket. */
+.hero-spark {
+  position: absolute;
+  top: var(--y);
+  right: var(--x);
+  width: var(--size, 0.625rem);
+  aspect-ratio: 1;
+  background: var(--color-foam-100);
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  opacity: 0.45;
+}
+html[data-theme='light'] .hero-spark {
+  background: var(--color-crimson-500);
+}
+.hero-spark:nth-last-child(4) {
+  --x: 2.25%;
+  --y: 86%;
+  --size: 0.875rem;
+}
+.hero-spark:nth-last-child(3) {
+  --x: 26%;
+  --y: 60%;
+}
+.hero-spark:nth-last-child(2) {
+  --x: 33%;
+  --y: 84%;
+  --size: 0.5rem;
+}
+.hero-spark:nth-last-child(1) {
+  --x: 24%;
+  --y: 10%;
+  --size: 0.75rem;
+}
+/* Title and ticket close together (tablet, or next to the open side bar): a smaller word, and
+   only the sparkles that still have a gap of their own. */
+@container (width < 60rem) {
+  .hero-ghost {
+    --ghost-size: 8cqi;
+  }
+  .hero-spark:nth-last-child(4),
+  .hero-spark:nth-last-child(2) {
+    display: none;
+  }
+  .hero-spark:nth-last-child(3) {
+    --x: 31%;
+    --y: 62%;
+  }
+  .hero-spark:nth-last-child(1) {
+    --x: 29%;
+    --y: 40%;
+    --size: 0.5rem;
+  }
+}
+/* On a phone the text fills the hero: no word, and only the corner next to the name is free. */
+@media (width < 40rem) {
+  .hero-ghost,
+  .hero-spark:nth-last-child(n + 3) {
+    display: none;
+  }
+  .hero-spark:nth-last-child(2) {
+    --x: 7%;
+    --y: 16%;
+    display: block;
+  }
+  .hero-spark:nth-last-child(1) {
+    --x: 14%;
+    --y: 7%;
+    --size: 0.75rem;
+  }
+}
+/* On the narrowest phones the title breaks into two lines and its upper cross would hang in the air. */
+@media (width < 23rem) {
+  .hero-title::before {
+    display: none;
+  }
+}
+/* They twinkle twice after the page opens and then rest: nothing keeps moving next to the text. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-spark {
+    animation: hero-spark 2.2s ease-in-out 2;
+  }
+  .hero-spark:nth-last-child(even) {
+    animation-delay: 0.5s;
+  }
+}
+@keyframes hero-spark {
+  50% {
+    opacity: 0.9;
+    transform: scale(1.4);
+  }
+}
+@media (forced-colors: active) {
+  .hero-spark {
+    display: none;
+  }
+}
+@media print {
+  .hero-spark {
+    display: none;
+  }
+}
+
+/* Corners of the official news cards: large at the top right and the bottom left. */
+.panel-flat.news-card {
+  border-radius: var(--radius-panel);
+}
+
+/* ---- Frame of the pages --------------------------------------------------- */
+
+:root {
+  --grid-node: rgb(169 166 162 / 0.13);
+}
+html[data-theme='light'] {
+  --grid-node: rgb(49 49 51 / 0.11);
+}
+
+/* Page banner: the lines lie under the scene and show where it fades out (and until it has loaded). */
+.contour-lines.page-head-contour {
+  left: auto;
+  right: 0;
+  z-index: -20;
+  width: 72%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+/* A page without a scene: the word stands low at the right, clear of the title. */
+.ghost-word.page-head-word {
+  --ghost-size: min(calc(48cqi / (var(--len) * 0.74)), 7rem);
+  right: 1.5rem;
+  bottom: -0.14em;
+}
+/* One pair of crossed lines, right of the longer one of label and title. The second pair would
+   run through the description. */
+.page-head-name {
+  width: fit-content;
+  max-width: 100%;
+}
+.page-head-name::before {
+  --cross-x: 38%;
+  --cross-y: 60%;
+  top: auto;
+  right: auto;
+  left: calc(100% + 0.125rem);
+  bottom: 0.9rem;
+}
+.page-head-name::after {
+  content: none;
+}
+@media (max-width: 639.98px) {
+  .page-head-word,
+  .page-head-name::before {
+    display: none;
+  }
+}
+
+/* The rest of a title's row: a fine line that ends in a small diamond. The box asks for no width
+   (the margin takes back the gap of the row), so it is empty next to a button or a link; under
+   4.5rem of free space nothing is drawn. */
+.section-title::after {
+  content: '';
+  --rule-tip: clamp(0px, (100% - 4.5rem) * 999, 7px);
+  --rule-line: clamp(0px, (100% - 4.5rem) * 999, 100% - 1.25rem - 11px);
+  flex: 1 1 0;
+  min-width: 0;
+  height: 7px;
+  margin-left: -0.5rem;
+  background:
+    conic-gradient(from 135deg at 50% 0, var(--rule-color, var(--color-hull-500)) 90deg, transparent 0) 100% 0 / var(--rule-tip) 4px no-repeat,
+    conic-gradient(from -45deg at 50% 100%, var(--rule-color, var(--color-hull-500)) 90deg, transparent 0) 100% 100% / var(--rule-tip) 4px no-repeat,
+    linear-gradient(90deg, var(--rule-color, var(--color-hull-500)), var(--rule-color, var(--color-hull-600))) 1.25rem 50% / var(--rule-line) 1px no-repeat;
+}
+/* Panels that stay light in the dark theme. */
+.surface-light .section-title {
+  --rule-color: var(--color-zr-border-light);
+}
+/* Alone in a row made for a title and a button: it takes the whole row, and the line with it. */
+.section-title:only-child {
+  flex-grow: 1;
+}
+/* A legend is only as wide as its words. */
+legend.section-title {
+  width: 100%;
+}
+
+/* The dark band at the foot looks the same in both themes. Its decoration is drawn once it comes
+   near the screen, so the font of the word is not fetched for the top of a page. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+}
+.site-footer-art {
+  --ghost-line: rgb(246 236 227 / 0.1);
+  --contour: rgb(246 236 227 / 0.06);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  container-type: inline-size;
+  content-visibility: auto;
+  pointer-events: none;
+}
+.ghost-word.site-footer-word {
+  --ghost-size: min(calc(96cqi / (var(--len) * 0.74)), 9rem);
+  right: 0.12em;
+  bottom: -0.2em;
+}
+.site-footer-word::before {
+  color: transparent;
+}
+.site-footer-word::after {
+  clip-path: none;
+}
+
+/* Number of an error: the red of the big names, over the foot of the sticker. */
+.error-code {
+  width: fit-content;
+  font: 400 5rem/1 var(--font-num);
+  letter-spacing: -0.02em;
+}
+
+@media (forced-colors: active) {
+  .section-title::after,
+  .site-footer-art {
+    display: none;
+  }
+}
+@media print {
+  .section-title::after,
+  .site-footer-art {
+    display: none;
+  }
+}
+
+/* ---- Rewards and progress ------------------------------------------------ */
+
+/* Digits and "/" in the display numerals, whatever the words around them. */
+@font-face {
+  font-family: 'ZR Digits';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+2F-39;
+}
+.digits {
+  font-family: 'ZR Digits', var(--font-sans);
+}
+
+/* Reward tickets are torn off by hand: some bites go deeper than the others. */
+.ticket.reward-ticket {
+  mask:
+    radial-gradient(circle 2.5px at 31% 1.5px, #0000 92%, #000) 0 0 / 37px 100% round,
+    radial-gradient(circle 2.5px at 67% calc(100% - 1.5px), #0000 92%, #000) 0 0 / 43px 100% round,
+    var(--ticket-mask);
+  mask-composite: intersect, intersect, intersect, intersect, add, add, add;
+}
+/* The name of the series in small letters along the tear line. */
+.reward-ticket .ticket-perf {
+  background: none;
+}
+.reward-ticket .ticket-perf::before {
+  content: 'Z \00B7  E \00B7  R \00B7  O \00B7  E \00B7  R \00B7  A' / '';
+  position: absolute;
+  inset: 0 0.125rem auto;
+  font: 400 0.375rem/1 var(--font-num);
+  text-align-last: justify;
+  color: rgb(255 255 255 / 0.72);
+  translate: 0 -50%;
+}
+
+/* Goal of a mini-game: the stub of a red ticket with the number on it. */
+.goal-stub {
+  display: grid;
+  width: 2.5rem;
+  height: 1.5rem;
+  flex: none;
+  place-items: center;
+  border-right: 1px dashed rgb(255 255 255 / 0.6);
+  mask:
+    radial-gradient(circle 4px at 100% 0, #0000 94%, #000),
+    radial-gradient(circle 4px at 100% 100%, #0000 94%, #000),
+    radial-gradient(circle 1.6px at 0 50%, #0000 94%, #000) 0 0 / 100% 5px round;
+  mask-composite: intersect;
+  font: 400 0.875rem/1 var(--font-num);
+}
+/* No number: the four-pointed star of the official reward label. */
+.goal-stub:empty::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  background: currentColor;
+  clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+}
+
+/* Nothing to show: map lines at both ends, clear of the words, and the crossed lines at the ring. */
+.empty-state {
+  isolation: isolate;
+}
+.empty-state > .contour-lines {
+  mask: linear-gradient(90deg, #000, #0000 32% 64%, #000 92%);
+}
+.empty-state .crosshair::before {
+  right: -1.875rem;
+  top: -0.75rem;
+  width: 3.25rem;
+  height: 1.75rem;
+}
+.empty-state .crosshair::after {
+  left: -1.375rem;
+  bottom: -0.375rem;
+  width: 3.25rem;
+  height: 1.5rem;
+  --cross-x: 24%;
+  --cross-y: 62%;
+}

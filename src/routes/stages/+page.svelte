@@ -70,7 +70,7 @@
       <div class="relative grid">
       <!-- beside the link, not in it: the first line leaves room for the box -->
       <label class="absolute top-0 left-0 z-10 grid size-11 cursor-pointer place-items-center">
-        <input type="checkbox" class="check-box" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'stage.clearedMark', { name: [stage.stageIndex, name.text].filter(Boolean).join(' ') })} onchange={(event) => checklist.mark(markOf(stage.id), event.currentTarget.checked)} />
+        <input type="checkbox" class="check-box check-done" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'stage.clearedMark', { name: [stage.stageIndex, name.text].filter(Boolean).join(' ') })} onchange={(event) => checklist.mark(markOf(stage.id), event.currentTarget.checked)} />
       </label>
       <a href={stage.path} class="panel-flat link-tile flex-col items-stretch gap-2.5 p-3">
         <span class="flex items-center gap-2 pl-7">
