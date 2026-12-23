@@ -115,6 +115,11 @@ export const devlog: Update[] = [
         zh: '展开的折叠手机、平板和横屏手机：角色与汐痕页面将立绘和等级面板并排显示。'
       },
       {
+        vi: 'Nhiệm vụ và Cửa hàng xếp hai hàng cạnh nhau trên màn hình siêu rộng, nên tên và giá trị không còn cách nhau quá xa. Hàng đang trỏ chuột trong bảng được tô nền.',
+        en: 'Missions and Shops put two rows side by side on ultrawide screens, so a name and its value are no longer far apart. The table row under the pointer is highlighted.',
+        zh: '超宽屏上，任务与商店每行并排显示两条，名称与数值不再相距过远。表格中鼠标所指的行会高亮。'
+      },
+      {
         vi: 'Đoạn văn dừng ở khoảng 100 ký tự mỗi dòng để dễ đọc trên màn hình rộng. Bảng Cài Đặt không còn bị cắt mép trên điện thoại hẹp.',
         en: 'Running text stops at about 100 characters a line, easier to read on wide screens. The settings are no longer cut off on narrow phones.',
         zh: '正文每行约 100 个字符即换行，宽屏上更易阅读。设置面板在窄屏手机上不再被裁切。'

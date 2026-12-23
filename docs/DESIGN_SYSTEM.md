@@ -351,7 +351,7 @@ in `src/screens.css`, which is not in a cascade layer and therefore wins over th
 
 | Screen | Rule |
 | --- | --- |
-| From 2200 px (`3xl`) and 3000 px (`4xl`) | Wider content column (`--content-max`), more grid columns |
+| From 2200 px (`3xl`) and 3000 px (`4xl`) | Wider content column (`--content-max`), more grid columns; lists of a name and a value in two columns (`row-pairs`, `table-pairs`) |
 | Large in both directions (from 2400 × 1300, 3200 × 1800) | Larger root size; write sizes in rem so they follow |
 | Televisions (`html[data-tv]`, set from the user agent in `app.html`) | Larger root size, thick focus marks for a remote control |
 | Up to 500 px high | The top bar and section bars scroll away; menu and settings scroll as a whole |

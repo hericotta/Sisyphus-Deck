@@ -128,7 +128,7 @@
 
   <section id="ph-items" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'phone.items')}</h2>
-    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each phone.items as item (item.id)}
         <div class="panel flex gap-3 p-4">
           <Portrait src={item.iconSrc} icon="package" size={44} rarity={item.rareLevel} />

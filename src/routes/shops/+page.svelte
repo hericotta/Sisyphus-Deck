@@ -65,7 +65,7 @@
         <p class="panel p-4 text-sm text-foam-400">{text(shop.note) ?? t(locale, 'shop.empty')}</p>
       {:else}
         <div class="panel overflow-x-auto p-0">
-          <table class="table-stack w-full text-sm">
+          <table class="table-stack table-pairs w-full text-sm">
             <thead class="text-2xs uppercase tracking-wide text-foam-500">
               <tr class="border-b border-hull-600/60">
                 <th class="p-3 text-left">{t(locale, 'shop.item')}</th>

@@ -131,7 +131,7 @@
       </p>
     {/if}
     <h3 class="mb-2 text-sm font-semibold text-foam-200">{t(locale, 'lk.heroGuests')} <span class="text-foam-500 tabular-nums">· {lk.heroGuests?.length ?? 0}</span></h3>
-    <ul class="grid gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
+    <ul class="grid gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each lk.heroGuests ?? [] as guest (guest.id)}
         <li class="panel flex items-start gap-3 p-3.5">
           <Portrait src={guest.iconSrc} size={48} />
