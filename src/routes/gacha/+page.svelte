@@ -70,7 +70,7 @@
     <section id={`banner-${banner.id}`} class="panel map-card anchor-target p-4 sm:p-5">
       <ContourLines />
       <span class="map-card-number numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-      <div class="flex flex-wrap items-center gap-2 sm:pr-16">
+      <div class="flex flex-wrap items-center gap-2 pr-10 sm:pr-16">
         <Icon name="star" size={18} className="text-brass-300" />
         <h2 class="font-display text-lg text-foam-100">{name}</h2>
         <span class="chip">{banner.kind === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</span>

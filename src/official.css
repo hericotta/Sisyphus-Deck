@@ -270,6 +270,29 @@ html[data-theme='light'] .info-ticket {
   color: #fff;
 }
 
+/* A Latin word at the foot of a red ticket, cut off by its edge (settings, crew card). */
+.ticket-word {
+  position: absolute;
+  right: 0.75rem;
+  bottom: -0.375rem;
+  width: 14rem;
+  height: 2.5rem;
+  contain: strict;
+  text-align: right;
+  font: 400 2.5rem/1 var(--font-num);
+  letter-spacing: -0.03em;
+  color: rgb(255 255 255 / 0.16);
+  pointer-events: none;
+}
+.ticket-word::before {
+  content: attr(data-word) / '';
+}
+@media print, (forced-colors: active) {
+  .ticket-word {
+    display: none;
+  }
+}
+
 /* 01, 02, 03 …: tall numerals that fade towards the foot. Digits only (Archivo Black). */
 .numeral {
   font: 400 2.25rem/1 var(--font-num);
@@ -398,20 +421,26 @@ html[data-theme='light'] .hero-spark {
     --size: 0.5rem;
   }
 }
-/* On a phone the text fills the hero: no word, and only the corner next to the name is free. */
+/* On a phone the text fills the hero: the word stands at its foot, behind the ticket, and only
+   the corner next to the name is free for sparkles. */
 @media (width < 40rem) {
-  .hero-ghost,
+  .hero-ghost {
+    --ghost-size: 17cqi;
+    top: auto;
+    right: 0;
+    bottom: -0.12em;
+  }
   .hero-spark:nth-last-child(n + 3) {
     display: none;
   }
   .hero-spark:nth-last-child(2) {
-    --x: 7%;
-    --y: 16%;
+    --x: 3.25rem;
+    --y: 0.875rem;
     display: block;
   }
   .hero-spark:nth-last-child(1) {
-    --x: 14%;
-    --y: 7%;
+    --x: 1.25rem;
+    --y: 1.625rem;
     --size: 0.75rem;
   }
 }
@@ -494,9 +523,12 @@ html[data-theme='light'] {
   content: none;
 }
 @media (max-width: 639.98px) {
-  .page-head-word,
-  .page-head-name::before {
+  .page-head-word {
     display: none;
+  }
+  /* Only where a short title leaves the room (the title is as wide as its longest line). */
+  .page-head-name::before {
+    width: clamp(0px, (100vw - 100% - 12rem) * 999, 4.5rem);
   }
 }
 
@@ -583,6 +615,32 @@ legend.section-title {
 .page-head > .hero-place {
   display: none;
 }
+/* On a phone the scene is a band across the top that fades into the box, as on the official
+   pages: the title stands below it, on the plain ground. */
+@media (min-width: 15.5rem) and (max-width: 39.99rem) and (min-height: 31.26rem) {
+  .page-head.page-head-scene {
+    padding-top: 5.25rem;
+  }
+  .page-head-scene > .page-head-art {
+    display: block;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 8rem;
+    opacity: 0.95;
+    mask-image: linear-gradient(#000 35%, rgb(0 0 0 / 0.55) 62%, transparent);
+  }
+  .page-head-scene > .page-head-contour {
+    top: auto;
+    height: 60%;
+  }
+  .page-head-scene > .hero-place {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+}
+
 @container (min-width: 38rem) {
   .page-head > .hero-place {
     display: flex;
@@ -708,10 +766,9 @@ legend.section-title {
   contain: strict;
   text-align: right;
 }
-/* Phones keep the room for the name, and do not fetch the font of the numerals for this. */
 @media (width < 40rem) {
   .map-card-number {
-    display: none;
+    font-size: 1.625rem;
   }
 }
 /* On a dark card the black tape would not be seen. */

@@ -63,7 +63,7 @@
   <title>{t(locale, 'site.title')} · {t(locale, 'site.subtitle')}</title>
 </svelte:head>
 
-<section class="zr-hero zr-enter p-[var(--hero-pad)]">
+<section class="zr-hero zr-enter p-[var(--hero-pad)] max-sm:pb-10">
   <!-- Backdrop of the official site: map contours, the huge word and a few sparkles. -->
   <div class="hero-backdrop" aria-hidden="true">
     <ContourLines />
@@ -111,7 +111,7 @@
   </div>
 
   <!-- Official red ticket (login panel / reward ticket), recreated in CSS: the database at a glance. -->
-  <div class="hero-ticket hidden sm:block">
+  <div class="hero-ticket">
     <nav class="ticket ticket-red hero-ticket-card" aria-label={t(locale, 'site.subtitle')}>
       <span class="ticket-watermark" aria-hidden="true">ZEROERA</span>
       <p class="tape-label relative">{t(locale, 'site.title')}</p>

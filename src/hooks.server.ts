@@ -22,11 +22,13 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   const vietnamese = event.locals.locale === 'vi';
   const response = await resolve(event, {
-    // Load the text fonts together with the style sheet instead of after it.
+    // Load the fonts together with the style sheet instead of after it: the display numerals are
+    // on every page, and a font that comes late makes the browser lay the page out again.
     preload: ({ type, path }) =>
       type === 'js' ||
       type === 'css' ||
       path.includes('noto-sans-latin-wght') ||
+      path.includes('archivo-black-latin-400') ||
       (vietnamese && path.includes('noto-sans-vietnamese-wght')),
     transformPageChunk: ({ html }) => withShareTitle(html.replace('%lang%', htmlLangForLocale(event.locals.locale)))
   });

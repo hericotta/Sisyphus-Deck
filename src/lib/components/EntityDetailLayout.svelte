@@ -172,7 +172,7 @@
     <div class="relative p-4 sm:p-5">{@render identity(false)}</div>
   </header>
 {:else}
-  <header class="page-head zr-enter" data-detail-header data-archetype={archetype}>
+  <header class="page-head zr-enter {banner ? 'page-head-scene' : ''}" data-detail-header data-archetype={archetype}>
     {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{:else}<GhostWord word="ZEROERA" className="page-head-word" />{/if}
     <ContourLines className="page-head-contour" />
     {@render ticket(archetype === 'document' ? parentLabel : eyebrow)}

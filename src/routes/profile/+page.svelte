@@ -12,6 +12,7 @@
   import { loadOwned, loadPlans, saveOwned, savePlans } from '#lib/planner-store';
   import { reading } from '#lib/reading.svelte';
   import { readTransfer, writeTransfer } from '#lib/transfer-code';
+  import ContourLines from '#lib/components/ContourLines.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
@@ -105,8 +106,9 @@
   <div class="profile-side">
     <!-- The visitor's crew card, as the official red ticket. -->
     <section class="profile-ticket" aria-label={t(locale, 'profile.preview')}>
-      <div class="ticket ticket-red flex flex-col items-center px-5 pb-6 pt-6 text-center">
-        <span class="ticket-watermark" aria-hidden="true">ZEROERA</span>
+      <div class="ticket ticket-red profile-card">
+        <ContourLines />
+        <span class="ticket-word" data-word="PROFILE" aria-hidden="true"></span>
         <p class="tape-label relative">{t(locale, 'site.title')}</p>
         <span class="profile-avatar">
           {#if r2Src(chosen?.iconSrc)}
@@ -115,7 +117,7 @@
             <Icon name="user" size={48} />
           {/if}
         </span>
-        <p class="mt-3 max-w-full break-words font-display text-xl leading-tight text-white" translate="no">{shownName}</p>
+        <p class="profile-name crosshair" translate="no">{shownName}</p>
         <span class="ticket-perf w-full" aria-hidden="true"></span>
         <p class="text-xs font-semibold uppercase tracking-wide text-white/85">{t(locale, 'profile.role')}</p>
       </div>
@@ -131,7 +133,8 @@
     {/if}
   </div>
 
-  <div class="min-w-0 space-y-5">
+  <div class="panel map-card min-w-0 space-y-5 p-4 sm:p-5">
+    <ContourLines />
     <div>
       <label for="profile-name" class="section-title mb-2">{t(locale, 'profile.name')}</label>
       <input
@@ -187,11 +190,12 @@
 
 <ReadingBar scripts={data.scripts} {locale} />
 
-<section class="panel-flat mt-4 p-4 sm:p-5" aria-labelledby="profile-transfer">
+<section class="panel map-card mt-4 p-4 sm:p-5" aria-labelledby="profile-transfer">
+  <ContourLines />
   <h2 id="profile-transfer" class="section-title mb-1">{t(locale, 'profile.transfer')}</h2>
   <p class="max-w-2xl text-xs leading-5 text-foam-400">{t(locale, 'profile.transferDesc')}</p>
   <noscript><p class="mt-2 text-sm text-foam-200">{t(locale, 'profile.noScript')}</p></noscript>
-  <div class="mt-4 grid gap-5 md:grid-cols-2">
+  <div class="transfer mt-4">
     <div class="min-w-0">
       <button type="button" class="btn" disabled={!ready} onclick={makeCode}>{t(locale, 'profile.makeCode')}</button>
       {#if code}
@@ -200,6 +204,7 @@
         <button type="button" class="btn mt-2" onclick={copyCode}>{t(locale, 'profile.copy')}</button>
       {/if}
     </div>
+    <span class="chevrons text-lg max-md:hidden" aria-hidden="true"></span>
     <form onsubmit={restore} class="min-w-0">
       <label for="profile-paste" class="block text-xs font-medium text-foam-300">{t(locale, 'profile.paste')}</label>
       <textarea id="profile-paste" bind:value={pasted} class="input mt-1 h-24 resize-none break-all py-2 font-mono text-xs" placeholder="ZE1.…" autocomplete="off" spellcheck="false" aria-describedby="profile-paste-note"></textarea>
@@ -227,24 +232,103 @@
     }
   }
   .profile-ticket {
-    width: min(100%, 15rem);
+    width: min(100%, 26rem);
     margin-inline: auto;
     filter: drop-shadow(0 10px 16px rgb(196 29 59 / 0.28));
   }
-  .profile-ticket .ticket {
-    --notch-y: calc(100% - 3.6rem);
+  /* Phones: the card lies flat, the picture beside the name. */
+  .profile-card {
+    --notch-y: 50%;
+    --contour: rgb(255 255 255 / 0.14);
+    --crosshair: rgb(255 255 255 / 0.6);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.25rem;
+    justify-items: start;
+    overflow: hidden;
+    padding: 1.375rem 1.375rem 1.5rem;
   }
+  .profile-card > :global(*) {
+    grid-column: 2;
+  }
+  .profile-name {
+    margin-top: 0.75rem;
+    max-width: 100%;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 900;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    color: #fff;
+  }
+  /* A light disc with a rim, as behind the characters. */
   .profile-avatar {
     display: grid;
+    grid-area: 1 / 1 / span 4;
     place-items: center;
+    align-self: center;
     overflow: hidden;
-    width: 7rem;
-    height: 7rem;
-    margin-top: 1rem;
+    width: 6.5rem;
+    height: 6.5rem;
     border: 3px solid #fff;
     border-radius: 50%;
+    outline: 1px solid rgb(255 255 255 / 0.5);
+    outline-offset: 4px;
     background: rgb(0 0 0 / 0.25);
     color: #fff;
+  }
+  @media (max-width: 23rem) {
+    .profile-card {
+      column-gap: 1rem;
+      padding-inline: 1.25rem 1rem;
+    }
+    .profile-avatar {
+      width: 5rem;
+      height: 5rem;
+    }
+    .profile-name {
+      font-size: 1.1875rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .profile-ticket {
+      width: 15rem;
+    }
+    .profile-card {
+      --notch-y: calc(100% - 3.6rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 7rem;
+      height: 7rem;
+      margin-top: 1.25rem;
+      align-self: auto;
+    }
+    .profile-name {
+      margin-top: 1.125rem;
+    }
+  }
+  /* Two steps: make the code here, paste it there. */
+  .transfer {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .transfer > form {
+    border-top: 1px dashed color-mix(in oklab, var(--color-foam-500) 70%, transparent);
+    padding-top: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .transfer {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    .transfer > form {
+      border: 0;
+      padding: 0;
+    }
   }
   .profile-avatar img {
     width: 100%;
@@ -258,9 +342,29 @@
     gap: 0.625rem;
   }
   .avatar {
+    position: relative;
     display: block;
     width: 4rem;
     cursor: pointer;
+  }
+  /* A red seal with a tick on the chosen one. */
+  .avatar:has(input:checked)::before,
+  .avatar:has(input:checked)::after {
+    content: '';
+    position: absolute;
+    right: -0.125rem;
+    bottom: -0.125rem;
+    z-index: 1;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 2px solid var(--color-hull-850);
+    border-radius: 50%;
+    background: var(--color-crimson-500);
+  }
+  .avatar:has(input:checked)::after {
+    border-color: transparent;
+    background: #fff content-box;
+    clip-path: polygon(28% 52%, 36% 44%, 46% 54%, 66% 32%, 74% 40%, 46% 70%);
   }
   .avatar-frame {
     display: grid;

@@ -32,7 +32,7 @@
     <div class="flex flex-wrap items-end gap-3 text-sm">
       <label class="flex flex-col gap-1 text-xs text-foam-400">{t(locale, 'pl.from')}<input type="number" class="input h-9 w-24" min="1" max={maxLevel} bind:value={from} /></label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">{t(locale, 'pl.to')}<input type="number" class="input h-9 w-24" min="1" max={maxLevel} bind:value={to} /></label>
-      <span class="chevrons flex h-9 items-center text-lg max-sm:hidden"></span>
+      <span class="chevrons flex h-9 items-center text-lg"></span>
       <p class="result">{t(locale, 'pl.expNeeded')}<span>{formatNumber(expNeeded, locale)}</span></p>
       <p class="result">{tf(locale, 'pl.reward', { stamina: staminaName })}<span>+{formatNumber(vigor, locale)}</span></p>
     </div>

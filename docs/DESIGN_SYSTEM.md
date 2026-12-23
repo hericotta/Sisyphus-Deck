@@ -352,7 +352,7 @@ Added 2026-12-23, in `src/official.css` (components layer):
 | Map contour lines | `ContourLines.svelte`, `.contour-lines` | the same boxes and single cards; inline SVG drawn for this site, because `img-src` allows no `data:` picture. The shape is on the page once (`ContourShape.svelte` in the layout), every copy points to it |
 | Light disc with a rim | `.detail-hero-overlay` | character and Tidemark hero |
 | Fine crossed lines around the name, crimson name | `.crosshair`, `.title-crimson` | character hero |
-| "01/04 Character INFO" ticket | `.info-ticket` in `.hero-place` | every detail page: place of the record in its list (`placeOf`); on a banner only where it has 38rem |
+| "01/04 Character INFO" ticket | `.info-ticket` in `.hero-place` | every detail page: place of the record in its list (`placeOf`); on a phone over the scene of the header |
 | Red-to-orange info tag | `.tag-pair` | role, formation, damage type |
 | News label, numbered cards, "›››" | `.news-tag`, `.numeral`, `.chevrons` | home page, news, goals of the mini-games |
 | Red ring with the tick running out of it | `.check-box.check-done` | "I have done this" marks; an option (hide, count) keeps the square `.check-box` |
@@ -367,6 +367,12 @@ Added 2026-12-23, in `src/official.css` (components layer):
 | Two sides over a slanted cut | `.versus` | the two armies of Deck Defense |
 | Small red diamond, red triangles, red foot bar | `.sub-head`, `.point-list`, `.topic` | headings under a section title, points of a list, boxes that fold out |
 | Counts in the display digits | `.count` | behind section titles; a box of fixed size, because its font comes late |
+| Ticket in two parts, torn between the notches | `.settings-head`, `.settings-body` | settings window; the option in use is a red stub like the current link of the side bar |
+| Latin word cut off by the edge of a red ticket | `.ticket-word` | settings window, crew card of the profile |
+
+Phones show the same elements as a desktop, arranged for the width: the scene of a header is a band
+across its top with the ticket on it (`.page-head-scene`), the red ticket of the home page and the
+crew card of the profile lie flat. Do not hide one of them on phones without a reason.
 
 Decorative words are Latin and drawn with `content: … / ''`, so they are not read out or found by a
 search in the page. Print and `forced-colors` leave the decoration out.
@@ -382,7 +388,8 @@ in `src/screens.css`, which is not in a cascade layer and therefore wins over th
 | Large in both directions (from 2400 × 1300, 3200 × 1800) | Larger root size; write sizes in rem so they follow |
 | Televisions (`html[data-tv]`, set from the user agent in `app.html`) | Larger root size, thick focus marks for a remote control |
 | Up to 500 px high | The top bar and section bars scroll away; menu and settings scroll as a whole |
-| Up to 368 px wide | Settings panel lined up with the screen edge |
+| Up to 639 px wide | Settings window as wide as the page (`app.css`) |
+| Up to 368 px wide | Settings window lined up with the screen edge |
 | Up to 248 px wide (watches) | One column, search box on its own line |
 | 680 to 1023 px wide | Art and level panel of a detail page side by side |
 | Folded devices (`horizontal-` / `vertical-viewport-segments: 2`) | Columns meet at the fold, dialogs stay on one side of it |
