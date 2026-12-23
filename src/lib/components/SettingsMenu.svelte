@@ -119,7 +119,7 @@
       id="settings-panel"
       role="dialog"
       aria-labelledby="settings-title"
-      class="settings-panel pop-in absolute right-0 top-full z-40 mt-1.5 w-80"
+      class="settings-panel pop-in absolute right-0 top-full z-40 mt-1.5 w-86"
     >
       <!-- A ticket in two parts: the red head tears off from the options along the
            notches. The shadow sits on the parent so the masks keep it. -->
@@ -146,13 +146,13 @@
             >
               <span class="settings-code">{option.short}</span>
               <span class="min-w-0 flex-1 truncate">{option.label}</span>
-              {#if active}<Icon name="check" size={15} />{/if}
+              {#if active}<Icon name="check" size={14} className="settings-check" />{/if}
             </a>
           {/each}
         </div>
       </div>
 
-      <div class="settings-section">
+      <div class="settings-section settings-row">
         <p class="settings-label" id="settings-theme">{t(locale, 'settings.theme')}</p>
         <div class="settings-seg" role="radiogroup" aria-labelledby="settings-theme" tabindex="-1" onkeydown={onRadioKeydown}>
           {#each [{ id: 'light' as const, icon: 'sun', label: 'settings.light' as const }, { id: 'dark' as const, icon: 'moon', label: 'settings.dark' as const }] as option (option.id)}
@@ -171,8 +171,8 @@
       </div>
 
       <div class="settings-section">
-        <div class="flex items-center justify-between gap-3">
-          <p class="settings-label mb-0" id="settings-music">{t(locale, 'settings.music')}</p>
+        <div class="settings-row">
+          <p class="settings-label" id="settings-music">{t(locale, 'settings.music')}</p>
           <button
             type="button"
             role="switch"
@@ -185,14 +185,18 @@
             <span class="settings-switch-track" aria-hidden="true"><span></span></span>
           </button>
         </div>
-        <label class="settings-label mt-2 block" for="settings-track">{t(locale, 'settings.track')}</label>
-        <div class="relative mt-1">
+        <label class="sr-only" for="settings-track">{t(locale, 'settings.track')}</label>
+        <div class="relative mt-1.5">
           <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foam-500">
-            <Icon name="music" size={14} />
+            {#if bgm.playing}
+              <span class="settings-eq settings-eq-inline" aria-hidden="true"><i></i><i></i><i></i></span>
+            {:else}
+              <Icon name="music" size={14} />
+            {/if}
           </span>
           <select
             id="settings-track"
-            class="input w-full appearance-none pl-9 pr-9"
+            class="input h-9 w-full appearance-none pl-9 pr-9"
             value={bgm.trackId}
             onchange={(event) => chooseTrack(event.currentTarget.value)}
           >
@@ -207,12 +211,6 @@
             <Icon name="chevron-down" size={14} />
           </span>
         </div>
-        {#if bgm.playing}
-          <p class="mt-1 flex items-center gap-2 text-2xs text-foam-400" aria-live="polite">
-            <span class="settings-eq settings-eq-inline" aria-hidden="true"><i></i><i></i><i></i></span>
-            <RubyText text={trackTitle(bgm.track, locale).text} />
-          </p>
-        {/if}
         {#if bgm.blocked}
           <p class="mt-2 text-2xs leading-4 text-foam-400" role="status">{t(locale, 'settings.musicBlocked')}</p>
         {/if}

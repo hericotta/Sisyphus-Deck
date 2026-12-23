@@ -114,6 +114,12 @@ html[data-tv] :focus-visible {
     max-height: calc(100dvh - 4rem);
     overflow-y: auto;
   }
+  .settings-head {
+    height: 2.5rem;
+  }
+  .settings-panel::before {
+    top: 2rem;
+  }
   .page-head {
     min-height: 0;
     padding-block: 0.75rem;
@@ -158,6 +164,15 @@ html[data-tv] :focus-visible {
     right: -2.5rem;
     max-width: calc(100vw - 2.5rem);
   }
+  .settings-section {
+    padding-inline: 0.75rem;
+  }
+}
+/* No room for the tick: the language in use stays red, bold and cut like a ticket. */
+@media (max-width: 22rem) {
+  .settings-check {
+    display: none;
+  }
 }
 
 /* ---- Watches and other tiny screens ------------------------------------- */
@@ -166,6 +181,9 @@ html[data-tv] :focus-visible {
   :root {
     --page-x: 0.625rem;
     --hero-pad: 0.875rem;
+  }
+  .settings-list {
+    grid-template-columns: minmax(0, 1fr);
   }
   #main-content {
     overflow-wrap: anywhere;
