@@ -34,6 +34,9 @@ export function keepPlayer(cookies: Cookies, url: URL, player: Player): PlayerPr
   return readPlayer(text);
 }
 
+/** Names of the game's own that stay as they are: stage 0-1 is called "Navigator". */
+const FIXED_NAMES = /^StageName\./;
+
 /**
  * Page data as this visitor gets it: their name in the texts, and their name and avatar on the
  * player's own lines. What nothing changes in is passed on as it is, not copied.
@@ -46,6 +49,8 @@ export function personalize<T>(value: T, locale: Locale, player: PlayerProfile):
       const copy = node.map(walk);
       return copy.some((item, index) => item !== node[index]) ? copy : node;
     }
+    const textKey = (node as { key?: unknown }).key;
+    if (typeof textKey === 'string' && FIXED_NAMES.test(textKey)) return node;
     let copy: Record<string, unknown> | null = null;
     for (const [key, child] of Object.entries(node)) {
       const next = walk(child);

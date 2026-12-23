@@ -56,7 +56,8 @@
     return new Promise((resolve) => {
       const transition = document.startViewTransition(async () => {
         resolve();
-        await navigation.complete;
+        // A quick second click cuts this navigation off; the next one has its own transition.
+        await navigation.complete.catch(() => {});
       });
       // The next navigation can cut the animation short; the page change itself still happens.
       transition.ready.catch(() => {});
