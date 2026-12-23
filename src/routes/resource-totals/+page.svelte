@@ -88,13 +88,13 @@
       {#each categories as category (category.id)}
         {@const all = doneIn[category.id] === category.items.length}
         <li class="panel flex items-start gap-1 p-0">
-          <input
+          <label class="check-hit"><input
             type="checkbox"
             class="check-box ml-3 mt-4"
             checked={!excluded[category.id]}
             onchange={(event) => (excluded = { ...excluded, [category.id]: !(event.currentTarget as HTMLInputElement).checked })}
             aria-label={t(locale, `rt.cat.${category.id}` as TranslationKey)}
-          />
+          /></label>
           <details class="fold min-w-0 flex-1">
             <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3 pl-1.5">
               <span class="min-w-0 flex-1 basis-40 font-medium text-foam-100">
@@ -112,8 +112,8 @@
             <ul class="grid grid-cols-1 gap-x-4 pb-2 pl-1.5 pr-3 text-xs lg:grid-cols-2">
               {#each category.items as item (item.id)}
                 {@const done = isDone(item)}
-                <li class="flex items-start gap-2 py-1">
-                  <input type="checkbox" class="check-box" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'rt.mark', { name: [itemLabel(item), text(item.sub), item.level && `Lv ${item.level}`].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(totalsMark(item.id), event.currentTarget.checked)} />
+                <li class="flex items-start gap-2 py-1 pointer-coarse:py-2.5">
+                  <label class="check-hit"><input type="checkbox" class="check-box" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'rt.mark', { name: [itemLabel(item), text(item.sub), item.level && `Lv ${item.level}`].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(totalsMark(item.id), event.currentTarget.checked)} /></label>
                   <span class="min-w-0 flex-1 break-words {done ? 'line-through' : ''}">
                     {#if item.path}<a href={item.path} class="text-foam-200 hover:text-crimson-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
                     {#if text(item.sub)}<span class="text-foam-500"> · {text(item.sub)}</span>{/if}
@@ -139,8 +139,8 @@
     </label>
     <ul class="mt-3 space-y-1.5 text-sm">
       {#each recurring as entry (entry.id)}
-        <li class="flex flex-wrap items-center gap-2">
-          <input type="checkbox" class="check-box" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} />
+        <li class="flex flex-wrap items-center gap-2 pointer-coarse:py-2">
+          <label class="check-hit"><input type="checkbox" class="check-box" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} /></label>
           <span class="text-foam-200">{t(locale, `rt.rec.${entry.id}` as TranslationKey)}</span>
           <span class="ml-auto tabular-nums text-foam-400">{amountChips(entry.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} {t(locale, periodKey(entry.period))}</span>
         </li>

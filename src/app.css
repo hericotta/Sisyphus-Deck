@@ -352,6 +352,19 @@
   .check-box:disabled {
     cursor: default;
   }
+  /* Around a check box without words of its own: on a touch screen, room for a finger. The layout
+     keeps the size of the box, so rows closer than 2.375rem need padding of their own. */
+  .check-hit {
+    display: inline-flex;
+    flex: none;
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .check-hit {
+      margin: -0.625rem;
+      padding: 0.625rem;
+    }
+  }
 
   /* On a phone a wide table becomes a list: each row a small grid the page lays out with
      `max-sm:` classes, each cell under its own label (data-label). */
@@ -1583,6 +1596,11 @@ html[data-theme='light'] ::selection {
   align-items: center;
   gap: 0.5rem;
   list-style: none;
+}
+@media (pointer: coarse) {
+  .fold > summary {
+    min-height: 2.25rem;
+  }
 }
 .fold > summary::-webkit-details-marker {
   display: none;

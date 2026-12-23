@@ -23,7 +23,7 @@
 <span class="inline-flex items-center gap-2">
   {t(locale, 'footer.built')}
   {#each TOOLS as tool (tool.name)}
-    <a href={tool.href} target="_blank" rel="noopener noreferrer" title={tool.name} aria-label={tool.name} class="inline-flex rounded p-0.5 opacity-80 transition hover:opacity-100 focus-visible:opacity-100">
+    <a href={tool.href} target="_blank" rel="noopener noreferrer" title={tool.name} aria-label={tool.name} class="inline-flex rounded p-1.5 opacity-80 transition hover:opacity-100 focus-visible:opacity-100">
       <svg viewBox="0 0 24 24" width="14" height="14" fill={tool.color} aria-hidden="true"><path d={tool.path} /></svg>
     </a>
   {/each}

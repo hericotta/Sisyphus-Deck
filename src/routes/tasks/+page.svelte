@@ -59,7 +59,7 @@
       {@const desc = display(task.description, locale).text}
       {@const done = once && checklist.done.has(markOf(task))}
       <li class="flex items-start gap-3 p-3">
-        {#if once}<input type="checkbox" class="check-box mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: [title, desc !== title && desc].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(markOf(task), event.currentTarget.checked)} />{/if}
+        {#if once}<label class="check-hit"><input type="checkbox" class="check-box mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: [title, desc !== title && desc].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(markOf(task), event.currentTarget.checked)} /></label>{/if}
         <div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] sm:items-center">
           <div class="min-w-0">
             <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}">{title}</p>
