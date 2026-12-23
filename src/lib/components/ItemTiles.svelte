@@ -10,7 +10,7 @@
 </script>
 
 {#snippet tiles(entries: any[], pooled: boolean)}
-  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
+  <div class="fit-columns [--col:15rem]">
     {#each entries as item, index (index)}
       <LinkTile
         href={item.path}

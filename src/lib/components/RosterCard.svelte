@@ -82,7 +82,7 @@
     {/if}
   </span>
   <span class="roster-card-foot">
-    <span class="block truncate text-[0.8125rem] font-semibold leading-5 text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{title}</span>
+    <span class="line-clamp-3 text-[0.8125rem] font-semibold leading-[1.15rem] text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{title}</span>
   </span>
   <RarityStrip levels={rarityLevel} />
 </a>

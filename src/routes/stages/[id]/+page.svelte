@@ -78,7 +78,7 @@
   {#if data.scripts.length}
   <section id="story" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'detail.tab.story')}</h2>
-    <ScriptLinks scripts={data.scripts} {locale} className="sm:grid-cols-2" />
+    <ScriptLinks scripts={data.scripts} {locale} columns />
   </section>
   {/if}
 

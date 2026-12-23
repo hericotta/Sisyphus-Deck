@@ -14,8 +14,8 @@
     locale,
     current = '',
     hideRead = false,
-    className = ''
-  }: { scripts: Script[]; locale: Locale; /** Path of the open script. */ current?: string; /** Leaves out what is read. */ hideRead?: boolean; className?: string } = $props();
+    columns = false
+  }: { scripts: Script[]; locale: Locale; /** Path of the open script. */ current?: string; /** Leaves out what is read. */ hideRead?: boolean; /** Side by side where there is room. */ columns?: boolean } = $props();
 
   let shown = $derived(hideRead ? scripts.filter((script) => !reading.read.has(script.path)) : scripts);
 
@@ -30,7 +30,7 @@
 </script>
 
 {#if shown.length}
-  <ol class="grid gap-1.5 {className}">
+  <ol class="{columns ? 'fit-columns' : 'grid'} gap-1.5">
     {#each shown as script (script.path)}
       <li class="min-w-0">
         <a href={script.path} class="script-link" aria-current={script.path === current ? 'page' : undefined}>

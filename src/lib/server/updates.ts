@@ -86,6 +86,32 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'names-in-full',
+    date: '2026-12-23',
+    title: {
+      vi: 'Tên hiện đủ, thẻ không còn bị bóp hẹp',
+      en: 'Names in full, no more squeezed cards',
+      zh: '名称完整显示，卡片不再过窄'
+    },
+    points: [
+      {
+        vi: 'Tên Vết Triều ở trang danh sách và trang chủ xuống dòng thay vì bị cắt bằng dấu ba chấm.',
+        en: 'Tidemark names on the list and the home page wrap onto a new line instead of ending in an ellipsis.',
+        zh: '列表页和首页的汐痕名称会换行显示，不再以省略号截断。'
+      },
+      {
+        vi: 'Dự tính nguyên liệu: tên nguyên liệu hiện đủ cả phần Sơ Cấp, Trung Cấp, Cao Cấp.',
+        en: 'Material estimate: the names of the materials are shown in full, including their tier.',
+        zh: '材料预估：材料名称完整显示，包括初级、中级、高级。'
+      },
+      {
+        vi: 'Trang nhân vật trên máy tính bảng và laptop nhỏ: trang phục, lời thoại và truyện xếp số cột theo chỗ trống thật, dễ đọc hơn.',
+        en: 'Character pages on tablets and small laptops: outfits, voice lines and stories use as many columns as there is room for, which is easier to read.',
+        zh: '平板和小屏笔记本上的角色页面：服装、语音和剧情按实际空间排列列数，更易阅读。'
+      }
+    ]
+  },
+  {
     id: 'every-screen',
     date: '2026-12-23',
     title: {

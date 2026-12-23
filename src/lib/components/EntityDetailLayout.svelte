@@ -106,7 +106,7 @@
   {#if eyebrow}
     <p class="tape-label mb-1 max-w-full">
       {#if entry}<Icon name={entry.icon} size={12} strokeWidth={2.4} />{/if}
-      <span class="truncate">{eyebrow}</span>
+      <span class="line-clamp-2">{eyebrow}</span>
     </p>
   {/if}
   <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -159,7 +159,7 @@
   </div>
 {/if}
 
-<div class="mt-4 grid gap-4 {aside ? 'lg:grid-cols-[minmax(0,1fr)_19rem]' : ''}">
+<div class="mt-4 grid gap-4 {aside ? 'lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,1fr)_19rem]' : ''}">
   <div class="min-w-0 space-y-4">
     {@render children()}
   </div>

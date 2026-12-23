@@ -36,7 +36,8 @@
 />
 
 {#snippet avatarGrid(list: any[])}
-  <ul class="grid grid-cols-2 gap-2 lg:grid-cols-3 3xl:grid-cols-5">
+  <!-- outfit avatars have long names: two of them side by side only where both have room -->
+  <ul class="fit-columns {list.some((avatar) => avatar.kind === 'outfit') ? '[--col:13rem]' : '[--col:9rem]'} sm:[--col:15rem]">
     {#each list as avatar (avatar.id)}
       <li class="panel-flat flex min-w-0 items-center gap-2 p-2 sm:gap-3 sm:p-2.5">
         <Portrait src={avatar.iconSrc} size={56} round />

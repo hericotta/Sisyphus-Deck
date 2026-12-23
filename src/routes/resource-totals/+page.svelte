@@ -120,7 +120,7 @@
                     {#if item.level}<span class="text-foam-500" title={t(locale, 'stage.level')}> · Lv {item.level}</span>{/if}
                     {#if item.levels}<span class="text-foam-500"> · {tf(locale, 'rt.levels', { 0: item.levels })}</span>{/if}
                   </span>
-                  <span class="max-w-[60%] text-right tabular-nums text-foam-400">{amountChips(item.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')}</span>
+                  <span class="max-w-[45%] text-right tabular-nums text-foam-400 sm:max-w-[60%]">{amountChips(item.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')}</span>
                 </li>
               {/each}
             </ul>

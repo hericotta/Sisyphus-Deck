@@ -88,7 +88,7 @@
     aria-current={currentHref === link.href ? 'page' : undefined}
   >
     <Icon name={link.icon} size={depth > 2 ? 12 : 14} />
-    <span class="truncate">{t(locale, link.labelKey)}</span>
+    <span class="min-w-0 leading-4">{t(locale, link.labelKey)}</span>
   </a>
 {/snippet}
 
