@@ -27,7 +27,14 @@ const HIDDEN = {
 /** Lines that stand under the other speaker's name: the same table for named lines, label by label. */
 const NAMED = {
   // Severin repeats what Yuri has just said; Yuri answers "嗯。" and explains.
-  '3001ps': { '西维林,兰卡斯特家家主': [90] }
+  '3001ps': { '西维林,兰卡斯特家家主': [90] },
+  // The three below read wrong under the name the game gives; the owner chose who says them (2026-12-23).
+  // About Opray, who then asks "你有说什么吗？".
+  '03before': { '{Player}': [8] },
+  // 2004ps tells that it was the Navigator who asked the boy for his name.
+  '2001ps': { '{Player}': [29] },
+  // The legend of the island, told by the one from the island.
+  '01001007bb': { '瑟瓦尔': [8] }
 };
 
 const byLineOf = (table) => new Map(

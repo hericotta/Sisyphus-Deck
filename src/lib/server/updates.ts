@@ -100,9 +100,9 @@ export const devlog: Update[] = [
         zh: '对照中文重新通读了全部 117 份剧本、角色语音、短信、动态和剧情摘要，修正 260 多处译文，包括误译、指代错误、称呼不一致和译名不统一。'
       },
       {
-        vi: 'Hai chỗ ghi nhầm người nói đã đúng: câu "Vụ giết người?" ở màn 2-1 là của Severin, và hai tin nhắn cuối về hộp thuốc của Joshua nay về đúng bên.',
-        en: 'Two places with the wrong speaker are right now: "Murders?" in stage 2-1 is said by Severin, and the last two messages about Joshua\'s first-aid kit are on the right sides.',
-        zh: '更正了两处说话人：2-1 中的“凶杀案？”出自西维林；与约书亚关于医药箱的最后两条短信也已归到正确的一方。'
+        vi: 'Năm chỗ ghi nhầm người nói đã đúng: câu "Vụ giết người?" ở màn 2-1 là của Severin, hai tin nhắn cuối về hộp thuốc của Joshua về đúng bên, người hỏi tên cậu bé ở màn 1-1 là bạn, câu đùa về chiều cao của Opray ở đoạn mở đầu cũ cũng là của bạn, và người kể truyền thuyết Atlas là Serval.',
+        en: 'Five places with the wrong speaker are right now: "Murders?" in stage 2-1 is said by Severin, the last two messages about Joshua\'s first-aid kit are on the right sides, you are the one who asks the boy for his name in stage 1-1 and who jokes about Opray\'s height in the older opening, and Serval tells the legend of Atlas.',
+        zh: '更正了五处说话人：2-1 中的“凶杀案？”出自西维林；与约书亚关于医药箱的最后两条短信已归到正确的一方；1-1 中询问少年名字的是你；旧版开头调侃奥普雷身高的也是你；讲述阿特拉斯传说的是瑟瓦尔。'
       },
       {
         vi: 'Xưng hô với bạn đã thống nhất: Opray và bạn luôn là "tớ - cậu", còn bản tiếng Anh không gọi bạn là "he" nữa.',
