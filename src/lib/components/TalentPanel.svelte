@@ -19,7 +19,7 @@
     <p class="mt-1 flex flex-wrap gap-x-3 text-sm tabular-nums text-foam-200">
       {#each attrs as attr}
         {@const entry = formatAttributeType(attr.Type, attr.Val, locale)}
-        <span><span class="text-foam-500"><RubyText text={entry.label} /></span> +<RubyText text={entry.value} /></span>
+        <span><span class="text-foam-500">{entry.label}</span> +{entry.value}</span>
       {/each}
     </p>
   {/if}

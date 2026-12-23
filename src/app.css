@@ -245,9 +245,28 @@
     --font-display: 'Noto Sans Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
   }
 
+  /* … and ― of the Japanese face the visitor's system has. For systems that only offer it as a
+     fallback (Android), where the Latin face above would draw them low on the line. Nothing is
+     downloaded: a system without any of these skips the rule. */
+  @font-face {
+    font-family: 'Japanese marks';
+    src:
+      local('Noto Sans CJK JP'),
+      local('NotoSansCJKjp-Regular'),
+      local('Noto Sans CJK JP Regular'),
+      local('Hiragino Sans W3'),
+      local('HiraginoSans-W3'),
+      local('BIZ UDPGothic'),
+      local('Yu Gothic Regular'),
+      local('YuGothic-Regular'),
+      local('Meiryo'),
+      local('IPAPGothic');
+    unicode-range: U+2014-2015, U+2025-2026;
+  }
+
   html:lang(ja) {
-    --font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans Variable', system-ui, sans-serif;
-    --font-display: 'Noto Sans Variable', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', Meiryo, 'Noto Sans CJK JP', system-ui, sans-serif;
+    --font-sans: 'Japanese marks', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans Variable', system-ui, sans-serif;
+    --font-display: 'Japanese marks', 'Noto Sans Variable', 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'BIZ UDPGothic', Meiryo, 'Noto Sans CJK JP', system-ui, sans-serif;
     line-break: strict;
   }
 
@@ -267,13 +286,31 @@
      and the marks of the search stay the sentence itself. */
   rt {
     font-family: var(--font-sans);
-    font-size: 0.5em;
+    font-size: max(0.5em, 0.375rem);
     font-weight: 500;
     font-style: normal;
     line-height: 1;
     letter-spacing: 0;
     text-transform: none;
     user-select: none;
+  }
+  ruby {
+    ruby-align: center;
+  }
+  /* The lines of a paragraph stay evenly apart, with and without readings on them. */
+  :is(p, dd, li, td, blockquote) > .ruby-text {
+    line-height: 2;
+  }
+  /* A large heading: smaller readings, and room for them under what stands above it. */
+  :is(h1, h2, .font-display):has(rt) {
+    padding-top: 0.3em;
+  }
+  h1 rt {
+    font-size: 0.36em;
+  }
+  /* Too small for readings, or a control: the word alone. */
+  :is(.chip, .sr-only, button, label, legend, th, #app-sidebar) :is(rt, rp) {
+    display: none;
   }
 
   p,

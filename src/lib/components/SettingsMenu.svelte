@@ -210,7 +210,7 @@
         {#if bgm.playing}
           <p class="mt-1 flex items-center gap-2 text-2xs text-foam-400" aria-live="polite">
             <span class="settings-eq settings-eq-inline" aria-hidden="true"><i></i><i></i><i></i></span>
-            {trackTitle(bgm.track, locale).text}
+            <RubyText text={trackTitle(bgm.track, locale).text} />
           </p>
         {/if}
         {#if bgm.blocked}

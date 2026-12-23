@@ -48,7 +48,7 @@
     {/each}
   </ol>
 {:else}
-  <p class="flex items-center gap-1.5 text-xs text-foam-400"><Icon name="check" size={13} className="text-jade-400" />{t(locale, 'story.allRead')}</p>
+  <p class="flex items-center gap-1.5 text-xs text-foam-400"><Icon name="check" size={13} className="text-jade-400" /><RubyText text={t(locale, 'story.allRead')} /></p>
 {/if}
 
 <style>

@@ -153,7 +153,7 @@
               type="button"
               aria-pressed={cardSide === id}
               class="rounded px-2.5 py-1 text-xs {cardSide === id ? 'bg-crimson-500/15 text-crimson-300' : 'text-foam-400 hover:text-foam-100'}"
-              onclick={() => (cardSide = id as typeof cardSide)}><RubyText text={label} /></button
+              onclick={() => (cardSide = id as typeof cardSide)}>{label}</button
             >
           {/each}
         </div>
@@ -190,7 +190,7 @@
               <div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cost')}</dt><dd class="text-brass-300">{formatNumber(unit.cost, locale)}</dd></div>
               {#if unit.cdSec}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cooldown')}</dt><dd>{tf(locale, 'deck.seconds', { n: formatNumber(unit.cdSec, locale) })}</dd></div>{/if}
               {#if unit.hp}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.hp')}</dt><dd>{formatNumber(unit.hp, locale)}</dd></div>{/if}
-              {#if unit.stormCost !== null}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.stormCost')}</dt><dd>{formatNumber(unit.stormCost, locale)}</dd></div>{/if}
+              {#if unit.stormCost !== null}<div class="flex gap-1"><dt class="text-foam-500"><RubyText text={t(locale, 'deck.stormCost')} /></dt><dd>{formatNumber(unit.stormCost, locale)}</dd></div>{/if}
             </dl>
           </li>
         {/each}
@@ -204,7 +204,7 @@
   <!-- Commander skills -->
   <section id="deck-cmd" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-cmd-h">
     <h2 id="deck-cmd-h" class="section-title">{t(locale, 'deck.commanders')}</h2>
-    <p class="mt-1 text-xs text-foam-500">{t(locale, 'deck.commandersNote')}</p>
+    <p class="mt-1 text-xs text-foam-500"><RubyText text={t(locale, 'deck.commandersNote')} /></p>
     <div class="mt-3"><ListFilter bind:value={cmdQuery} placeholder={t(locale, 'deck.cmdFilterPlaceholder')} shown={(deck.commanders ?? []).filter(cmdMatches).length} total={(deck.commanders ?? []).length} /></div>
     <div class="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label={t(locale, 'deck.sides')}>
       {#each SIDES as side (side)}
@@ -236,7 +236,7 @@
   <div class="grid items-start gap-6 lg:grid-cols-2">
     <!-- Events -->
     <section id="deck-events" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-events-h">
-      <h2 id="deck-events-h" class="section-title">{t(locale, 'deck.events')}</h2>
+      <h2 id="deck-events-h" class="section-title"><RubyText text={t(locale, 'deck.events')} /></h2>
       <ul class="mt-3 space-y-2">
         {#each deck.events ?? [] as event (event.id)}
           <li class="flex items-start gap-2.5 text-sm leading-5">
@@ -253,7 +253,7 @@
 
     <!-- Rewards -->
     <section id="deck-rewards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rewards-h">
-      <h2 id="deck-rewards-h" class="section-title">{t(locale, 'deck.rewards')}</h2>
+      <h2 id="deck-rewards-h" class="section-title"><RubyText text={t(locale, 'deck.rewards')} /></h2>
       {#each [false, true] as once (once)}
         <h3 class="mt-4 text-sm font-semibold text-foam-200"><RubyText text={t(locale, once ? 'deck.rewardsTutorial' : 'deck.rewardsDaily')} /></h3>
         <dl class="mt-2 space-y-2.5 text-sm">

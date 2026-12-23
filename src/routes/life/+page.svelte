@@ -95,7 +95,7 @@
             {#if display(entry.description, locale).text}<ClampText text={display(entry.description, locale).text?.trim() ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs">
               {#each stats(entry, locale) as [label, value] (label)}
-                <dt class="text-foam-500"><RubyText text={label} /></dt><dd class="text-right text-foam-200">{value}</dd>
+                <dt class="text-foam-500">{label}</dt><dd class="text-right text-foam-200">{value}</dd>
               {/each}
             </dl>
           </li>

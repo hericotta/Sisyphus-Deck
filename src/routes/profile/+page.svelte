@@ -171,7 +171,7 @@
                 <label class="avatar" title={label}>
                   <input type="radio" name="avatar" value={String(entry.id)} bind:group={avatar} class="sr-only" />
                   <span class="avatar-frame"><img src={r2Src(entry.iconSrc)} alt="" width="64" height="64" loading="lazy" decoding="async" /></span>
-                  <span class="sr-only"><RubyText text={label} /></span>
+                  <span class="sr-only">{label}</span>
                 </label>
               {/each}
             </div>
@@ -183,7 +183,7 @@
     <div class="flex flex-wrap items-center gap-3">
       <button type="submit" class="btn btn-primary h-10">{t(locale, 'profile.save')}</button>
       {#if data.profile}<button type="submit" formaction="?/remove" class="btn btn-ghost h-10">{t(locale, 'profile.remove')}</button>{/if}
-      <p class="text-sm {form?.result === 'empty' ? 'text-crimson-300' : 'text-foam-200'}" role="status">{form ? t(locale, `profile.${form.result}`) : ''}</p>
+      <p class="text-sm {form?.result === 'empty' ? 'text-crimson-300' : 'text-foam-200'}" role="status"><RubyText text={form ? t(locale, `profile.${form.result}`) : ''} /></p>
     </div>
     <p class="max-w-2xl text-xs leading-5 text-foam-400">{t(locale, 'profile.storage')}</p>
   </div>
@@ -193,8 +193,8 @@
 
 <section class="panel map-card mt-4 p-4 sm:p-5" aria-labelledby="profile-transfer">
   <ContourLines />
-  <h2 id="profile-transfer" class="section-title mb-1">{t(locale, 'profile.transfer')}</h2>
-  <p class="max-w-2xl text-xs leading-5 text-foam-400">{t(locale, 'profile.transferDesc')}</p>
+  <h2 id="profile-transfer" class="section-title mb-1"><RubyText text={t(locale, 'profile.transfer')} /></h2>
+  <p class="max-w-2xl text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'profile.transferDesc')} /></p>
   <noscript><p class="mt-2 text-sm text-foam-200">{t(locale, 'profile.noScript')}</p></noscript>
   <div class="transfer mt-4">
     <div class="min-w-0">
@@ -209,11 +209,11 @@
     <form onsubmit={restore} class="min-w-0">
       <label for="profile-paste" class="block text-xs font-medium text-foam-300">{t(locale, 'profile.paste')}</label>
       <textarea id="profile-paste" bind:value={pasted} class="input mt-1 h-24 resize-none break-all py-2 font-mono text-xs" placeholder="ZE1.…" autocomplete="off" spellcheck="false" aria-describedby="profile-paste-note"></textarea>
-      <p id="profile-paste-note" class="mt-1 text-xs leading-5 text-foam-400">{t(locale, 'profile.planNote')}</p>
+      <p id="profile-paste-note" class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'profile.planNote')} /></p>
       <button type="submit" class="btn mt-2" disabled={!ready || !pasted.trim()}>{t(locale, 'profile.restore')}</button>
     </form>
   </div>
-  <p class="mt-3 text-sm {transferNote === 'badCode' ? 'text-crimson-300' : 'text-foam-200'}" role="status">{transferNote ? t(locale, `profile.${transferNote}`) : ''}</p>
+  <p class="mt-3 text-sm {transferNote === 'badCode' ? 'text-crimson-300' : 'text-foam-200'}" role="status"><RubyText text={transferNote ? t(locale, `profile.${transferNote}`) : ''} /></p>
 </section>
 
 <style>

@@ -134,7 +134,7 @@ export const localeTests = [
     severity: 'P2',
     preconditions: 'The browser context is available.',
     steps: [
-      'Navigate to /api/locale/ja?redirect=/characters/1001.',
+      'Navigate to /api/locale/ja?redirect=/characters/5001.',
       'Assert html lang=ja and the Japanese language option is current.',
       'Assert that rare words carry their reading in hiragana.',
       'Open another page through the sidebar and assert it is Japanese with readings, too.',
@@ -144,7 +144,7 @@ export const localeTests = [
     async run(ctx) {
       const readings = () => ctx.page.locator('#main-content ruby rt').allInnerTexts();
       try {
-        await ctx.page.goto(`${ctx.baseUrl}/api/locale/ja?redirect=/characters/1001`, { waitUntil: 'domcontentloaded' });
+        await ctx.page.goto(`${ctx.baseUrl}/api/locale/ja?redirect=/characters/5001`, { waitUntil: 'domcontentloaded' });
         await ctx.page.waitForSelector('#main-content');
         assertEqual(await ctx.page.getAttribute('html', 'lang'), 'ja', 'Japanese locale did not set html lang=ja');
         const current = await selectedLanguage(ctx.page);

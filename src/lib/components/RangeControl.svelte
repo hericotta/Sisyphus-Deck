@@ -23,7 +23,7 @@
 
 <div class="range-box">
   <div class="flex items-center justify-between gap-2">
-    <label class="text-xs font-medium text-foam-300" for={id}><RubyText text={label} /></label>
+    <label class="text-xs font-medium text-foam-300" for={id}>{label}</label>
     <output for={id} class="chip chip-gold tabular-nums text-2xs">{value}</output>
   </div>
   <input

@@ -72,7 +72,7 @@
       {#if description.text}<p class="text-sm leading-6 text-foam-300"><RubyText text={description.text} /></p>{/if}
       <dl class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {#each facts as fact (fact.label)}
-          <div class="readout"><dt class="readout-label"><RubyText text={fact.label} /></dt><dd class="readout-value text-base"><RubyText text={fact.value} /></dd></div>
+          <div class="readout"><dt class="readout-label">{fact.label}</dt><dd class="readout-value text-base"><RubyText text={fact.value} /></dd></div>
         {/each}
       </dl>
     </div>

@@ -50,7 +50,7 @@
                 <span class="chevrons leading-5" aria-hidden="true"></span>
                 <div class="min-w-0">
                   {#each effect.items as item}
-                    <p class="text-xs leading-5 text-foam-400"><RubyText text={item.label} />: <span class="font-semibold text-foam-100">{item.value}</span></p>
+                    <p class="text-xs leading-5 text-foam-400">{item.label}: <span class="font-semibold text-foam-100">{item.value}</span></p>
                   {/each}
                 </div>
               </div>

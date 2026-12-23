@@ -211,7 +211,7 @@
 
 <div class="space-y-6">
   <section id="plan-pick" class="anchor-target" aria-labelledby="mp-pick">
-    <h2 id="mp-pick" class="section-title mb-1">{t(locale, 'mplan.pick')}</h2>
+    <h2 id="mp-pick" class="section-title mb-1"><RubyText text={t(locale, 'mplan.pick')} /></h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'mplan.pickDesc')}</p>
     <div class="chip-row mb-3" role="radiogroup" aria-labelledby="mp-pick">
       {#each [['hero', 'nav.characters'], ['tidemark', 'nav.tidemarks']] as const as [id, label] (id)}
@@ -346,7 +346,7 @@
               {/each}
             </ul>
             <p class="mt-3 text-xs {done ? 'text-tide-400' : 'text-foam-300'}">
-              {#if done}<Icon name="check" size={13} className="mr-1 inline-block align-[-2px]" />{t(locale, 'mplan.covered')}
+              {#if done}<Icon name="check" size={13} className="mr-1 inline-block align-[-2px]" /><RubyText text={t(locale, 'mplan.covered')} />
               {:else}{t(locale, 'mplan.missing')}: <span class="font-semibold text-foam-50">{[...pool.missing].map(([key, num]) => `${material(key).name} ×${number(num)}`).join(' + ')}</span>{/if}
             </p>
           </div>
@@ -361,7 +361,7 @@
                 </span>
                 <span class="mt-auto flex items-baseline justify-between gap-2">
                   <span class="font-display text-base tabular-nums text-foam-50">×{number(item.need)}</span>
-                  {#if !item.missing}<span class="inline-flex items-center gap-1 text-2xs font-semibold text-tide-400"><Icon name="check" size={12} />{t(locale, 'mplan.covered')}</span>
+                  {#if !item.missing}<span class="inline-flex items-center gap-1 text-2xs font-semibold text-tide-400"><Icon name="check" size={12} /><RubyText text={t(locale, 'mplan.covered')} /></span>
                   {:else if owned[item.key]}<span class="text-right text-2xs tabular-nums text-foam-300">{tf(locale, 'mplan.short', { n: number(item.missing) })}</span>{/if}
                 </span>
                 {@render stockField(item)}
@@ -418,5 +418,5 @@
       </div>
     </section>
   {/if}
-  <p class="text-2xs leading-4 text-foam-500">{t(locale, 'mplan.note')}</p>
+  <p class="text-2xs leading-4 text-foam-500"><RubyText text={t(locale, 'mplan.note')} /></p>
 </div>

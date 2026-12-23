@@ -88,10 +88,10 @@
 <div class="mb-3 flex items-center justify-between gap-4 text-2xs">
   <nav class="flex min-w-0 items-center gap-1.5 text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
     {#if parentHref}
-      <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200"><RubyText text={parentLabel} /></a>
+      <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
       <Icon name="chevron-right" size={11} />
     {/if}
-    <span class="truncate text-foam-300" aria-current="page"><RubyText text={title} /></span>
+    <span class="truncate text-foam-300" aria-current="page">{title}</span>
   </nav>
   {#if near}
     <nav class="-my-2 flex shrink-0 gap-1" aria-label={t(locale, 'detail.near')}>
@@ -119,7 +119,7 @@
       <span class="ticket info-ticket">
         <span class="info-ticket-place">
           <b>{String(place.at).padStart(2, '0')}<span>/{String(place.of).padStart(2, '0')}</span></b>
-          <small><RubyText text={label} /></small>
+          <small>{label}</small>
         </span>
         <span class="info-ticket-word" data-word="INFO"></span>
       </span>
@@ -131,7 +131,7 @@
   {#if eyebrow}
     <p class="tape-label max-w-full {large ? 'mb-2.5' : 'mb-1'}">
       {#if entry}<Icon name={entry.icon} size={12} strokeWidth={2.4} />{/if}
-      <span class="line-clamp-2"><RubyText text={eyebrow} /></span>
+      <span class="line-clamp-2">{eyebrow}</span>
     </p>
   {/if}
   <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">

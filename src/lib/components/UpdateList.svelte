@@ -35,7 +35,7 @@
     <li>
       <article id={entry.id} class="anchor-target panel-flat news-card p-4 sm:p-5" aria-labelledby={`${entry.id}-title`}>
         <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span class="news-tag"><RubyText text={title} /></span>
+          <span class="news-tag">{title}</span>
           <time datetime={entry.date} class="font-num text-sm text-crimson-300">{formatDay(entry.date, locale)}</time>
         </p>
         <h2 id={`${entry.id}-title`} class="mt-1 font-display text-lg leading-snug text-foam-100"><RubyText text={textOf(entry.title, locale)} /></h2>

@@ -41,7 +41,6 @@
 </script>
 
 <script lang="ts">
-  import RubyText from '#lib/components/RubyText.svelte';
   import type { Snippet } from 'svelte';
   import Icon from './Icon.svelte';
 
@@ -85,7 +84,7 @@
         <div class="flex min-w-0 flex-wrap gap-1" role="tablist">
           {#each tabs as tab (tab.id)}
             <button type="button" role="tab" aria-selected={current === tab.id} class="chip {current === tab.id ? 'chip-ember' : ''}" onclick={() => (active = tab.id)}>
-              <RubyText text={tab.label} />{#if tab.count}<span class="ml-1 font-normal tabular-nums">{tab.count}</span>{/if}
+              {tab.label}{#if tab.count}<span class="ml-1 font-normal tabular-nums">{tab.count}</span>{/if}
             </button>
           {/each}
         </div>

@@ -351,7 +351,7 @@
   {#if talentGroups.length}
   <section id="talents" class="detail-section">
     <div class="mb-2 flex items-center justify-between gap-2">
-      <h2 class="section-title">{t(locale, 'characters.talents')}</h2>
+      <h2 class="section-title"><RubyText text={t(locale, 'characters.talents')} /></h2>
     </div>
     <div class="space-y-4">
       {#each talentGroups as group (group.type)}
@@ -402,7 +402,7 @@
               >
                 <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
                   <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
-                  <span class="font-medium text-foam-100">{chapter.titleText ?? `#${level}`}</span>
+                  <span class="font-medium text-foam-100"><RubyText text={chapter.titleText ?? `#${level}`} /></span>
                 </summary>
                 <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
                   {#if chapter.body}
@@ -451,7 +451,7 @@
         <span class="cg-zoom" aria-hidden="true"><Icon name="maximize" size={14} /></span>
       </button>
       <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-hull-600/50 px-4 py-2.5 text-xs text-foam-400">
-        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-300" />{tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })}</span>
+        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-300" /><RubyText text={tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })} /></span>
         <a href={favorCg.src} target="_blank" rel="noopener" class="text-foam-300 underline-offset-2 hover:text-crimson-300 hover:underline">{t(locale, 'characters.favorCgOriginal')}</a>
       </figcaption>
     </figure>
@@ -529,7 +529,7 @@
     <ul class="fit-columns [--col:17rem] [--most:4]">
       {#each reactions as row (row.index)}
         <li class="panel-flat min-w-0 p-3">
-          <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400">{t(locale, `react.event.${row.event}` as any)}</p>
+          <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400"><RubyText text={t(locale, `react.event.${row.event}` as any)} /></p>
           <p class="mt-1 break-words text-sm leading-6 text-foam-200"><RubyText text={row.line} /></p>
         </li>
       {/each}
@@ -570,7 +570,7 @@
 
   {#if character.subcards.length}
   <section id="tidemarks" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.tidemarkSection')}</h2>
+    <h2 class="section-title mb-2"><RubyText text={t(locale, 'characters.tidemarkSection')} /></h2>
     <div class="fit-columns [--col:14rem]">
       {#each character.subcards as card}
         <LinkTile
@@ -600,7 +600,7 @@
         <ul class="space-y-1.5">
           {#each character.topics as topic}
             {@const topicName = display(topic.title, locale)}
-            <li><a href={`/story/crew-topic-${topic.id}`} class="link text-xs">{topicName.text ?? t(locale, 'story.kind.crew-topic')}</a></li>
+            <li><a href={`/story/crew-topic-${topic.id}`} class="link text-xs"><RubyText text={topicName.text ?? t(locale, 'story.kind.crew-topic')} /></a></li>
           {/each}
         </ul>
       </section>

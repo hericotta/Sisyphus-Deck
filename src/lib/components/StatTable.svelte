@@ -28,8 +28,8 @@
 
 <div class="max-h-[70vh] overflow-auto rounded-lg border border-hull-600/70">
   <table class="data-table">
-    <caption class="sr-only"><RubyText text={caption} /></caption>
-    <thead class="sticky top-0"><tr>{#each columns as column (column.field)}<th><RubyText text={column.label} /></th>{/each}</tr></thead>
+    <caption class="sr-only">{caption}</caption>
+    <thead class="sticky top-0"><tr>{#each columns as column (column.field)}<th>{column.label}</th>{/each}</tr></thead>
     <tbody>
       {#each rows as row, index (index)}
         <tr class={highlight?.(row) ? 'bg-crimson-500/10' : ''}>

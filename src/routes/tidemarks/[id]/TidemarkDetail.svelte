@@ -87,7 +87,7 @@
     <span class="chip chip-rarity" style={rarityStyle(card.rareLevel)}>{rarityLabel(card.rareLevel, locale)}</span>
     {#if card.hero}
       <span class="text-xs text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
-      <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400">{heroName.text ?? t(locale, 'characters.title')}</a>
+      <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400"><RubyText text={heroName.text ?? t(locale, 'characters.title')} /></a>
     {/if}
   {/snippet}
 
@@ -119,7 +119,7 @@
 
   {#if card.exclusiveTalents?.length}
     <section id="talent" class="detail-section">
-      <h2 class="section-title mb-2">{t(locale, 'tidemarks.talent')}</h2>
+      <h2 class="section-title mb-2"><RubyText text={t(locale, 'tidemarks.talent')} /></h2>
       <div class="space-y-2">
         {#each card.exclusiveTalents as talent (talent.id)}
           {@const desc = display(talent.description, locale).text ?? ''}
@@ -136,7 +136,7 @@
 
   <section id="equip-effect" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
-    <p class="mb-2 text-xs text-foam-500">{t(locale, 'tidemarks.equipEffectDesc')}</p>
+    <p class="mb-2 text-xs text-foam-500"><RubyText text={t(locale, 'tidemarks.equipEffectDesc')} /></p>
     {#if card.equipDesc.length}
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
         <RangeControl id="equip-tier" label={t(locale, 'tidemarks.equipEffect')} min={0} max={maxTier} bind:value={tier} />
@@ -162,7 +162,7 @@
 
   {#if story.text}
   <section id="story" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'tidemarks.story')}</h2>
+    <h2 class="section-title mb-2"><RubyText text={t(locale, 'tidemarks.story')} /></h2>
     <div class="panel-flat px-4 py-4 sm:px-6"><div class="story-body"><RubyText text={story.text} /></div></div>
   </section>
   {/if}

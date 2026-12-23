@@ -67,7 +67,7 @@
         <ContourLines />
         <p class="tape-label"><RubyText text={text(target.name)} />{#if received[target.id]} · {t(locale, 'rt.left')}{/if}</p>
         <p class="font-display text-3xl tabular-nums text-foam-100">{fmt(grand[target.id] ?? 0)}</p>
-        <p class="mt-1 text-xs text-foam-500">{t(locale, 'rt.total')}: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if received[target.id]} · {t(locale, 'rt.received')}: <span class="tabular-nums text-foam-300">{fmt(received[target.id])}</span>{/if}{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
+        <p class="mt-1 text-xs text-foam-500"><RubyText text={t(locale, 'rt.total')} />: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if received[target.id]} · {t(locale, 'rt.received')}: <span class="tabular-nums text-foam-300">{fmt(received[target.id])}</span>{/if}{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
         {#if !oneTime[target.id] && !recurringTotal[target.id] && !Object.values(excluded).some(Boolean)}<p class="mt-1 text-xs text-crimson-300">{t(locale, 'rt.noneFree')}</p>{/if}
       </div>
     {/each}
@@ -79,7 +79,7 @@
       <p class="text-sm text-foam-300">{t(locale, 'rt.pulls')}</p>
       <span class="chevrons" aria-hidden="true"></span>
       <p class="title-crimson font-display text-2xl tabular-nums">≈ {fmt(pulls(grand))}</p>
-      <p class="w-full text-xs text-foam-500">{tf(locale, 'rt.pullsNote', { 0: totals.crystalPerKey })}</p>
+      <p class="w-full text-xs text-foam-500"><RubyText text={tf(locale, 'rt.pullsNote', { 0: totals.crystalPerKey })} /></p>
     </section>
   {/if}
 
@@ -88,7 +88,7 @@
       <h2 class="section-title grow">{t(locale, 'rt.sources')}</h2>
       <button type="button" class="chip text-2xs" onclick={() => (excluded = {})}>{t(locale, 'rt.selectAll')}</button>
     </div>
-    <p class="mb-3 text-xs text-foam-400">{t(locale, 'rt.markNote')} {t(locale, 'check.storage')}</p>
+    <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'rt.markNote')} /> {t(locale, 'check.storage')}</p>
     <ul class="space-y-2">
       {#each categories as category (category.id)}
         {@const all = doneIn[category.id] === category.items.length}
@@ -103,7 +103,7 @@
           <details class="fold min-w-0 flex-1">
             <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3 pl-1.5">
               <span class="min-w-0 flex-1 basis-40 font-medium text-foam-100">
-                {t(locale, `rt.cat.${category.id}` as TranslationKey)}
+                <RubyText text={t(locale, `rt.cat.${category.id}` as TranslationKey)} />
                 <span class="ml-1 whitespace-nowrap text-2xs font-normal text-foam-500 tabular-nums">{doneIn[category.id] ? `${doneIn[category.id]}/` : ''}{category.items.length} {t(locale, 'rt.items')}</span>
               </span>
               <span class="ml-auto flex flex-wrap gap-1.5 text-xs">
@@ -146,12 +146,12 @@
       {#each recurring as entry (entry.id)}
         <li class="flex flex-wrap items-center gap-2 pointer-coarse:py-2">
           <label class="check-hit"><input type="checkbox" class="check-box" checked={!recurringOff[entry.id]} onchange={(event) => (recurringOff = { ...recurringOff, [entry.id]: !(event.currentTarget as HTMLInputElement).checked })} aria-label={t(locale, `rt.rec.${entry.id}` as TranslationKey)} /></label>
-          <span class="text-foam-200">{t(locale, `rt.rec.${entry.id}` as TranslationKey)}</span>
+          <span class="text-foam-200"><RubyText text={t(locale, `rt.rec.${entry.id}` as TranslationKey)} /></span>
           <span class="ml-auto tabular-nums text-foam-400"><RubyText text={amountChips(entry.amounts).map((chip) => `${fmt(chip.value)} ${shortName(chip.id)}`).join(' · ')} /> <RubyText text={t(locale, periodKey(entry.period))} /></span>
         </li>
       {/each}
     </ul>
   </section>
 
-  <p class="flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'rt.method')}</p>
+  <p class="flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" /><RubyText text={t(locale, 'rt.method')} /></p>
 </div>

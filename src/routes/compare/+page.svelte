@@ -152,7 +152,7 @@
           <tbody>
             {#each rows as row (row.field)}
               <tr class="border-b border-hull-700/50 last:border-0">
-                <th scope="row" class="sticky left-0 bg-hull-900/95 p-2 text-left sm:p-3 font-normal text-foam-300"><RubyText text={row.label} /></th>
+                <th scope="row" class="sticky left-0 bg-hull-900/95 p-2 text-left sm:p-3 font-normal text-foam-300">{row.label}</th>
                 {#each row.cells as cell, index (index)}
                   <td class="p-2 sm:p-3 tabular-nums {cell.total === row.best ? 'font-semibold text-brass-200' : 'text-foam-100'}">
                     {fmt(row.field, cell.total)}
@@ -171,7 +171,7 @@
           </tbody>
         </table>
       </div>
-      <p class="mt-2 text-xs text-foam-500">{t(locale, 'cmp.note')}</p>
+      <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'cmp.note')} /></p>
       <a href={planHref} class="btn mt-3 h-9"><Icon name="list-check" size={14} />{t(locale, 'planner.addToPlan')}</a>
     {/if}
   </section>

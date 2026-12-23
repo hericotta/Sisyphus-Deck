@@ -119,7 +119,7 @@
               <RubyText text={t(locale, effect.required === 2 ? 'equipment.suit2pc' : 'equipment.suit4pc')} />
             </p>
             {#each effect.items as item, index (index)}
-              <p class="text-xs leading-5 text-foam-400"><RubyText text={item.label} />: <span class="text-foam-100">{item.value}</span></p>
+              <p class="text-xs leading-5 text-foam-400">{item.label}: <span class="text-foam-100">{item.value}</span></p>
             {/each}
           </div>
         {/each}

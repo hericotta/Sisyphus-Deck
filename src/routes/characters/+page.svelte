@@ -79,7 +79,7 @@
   {#each [{ name: 'role', label: t(locale, 'characters.role'), options: data.facets.roles, value: data.filters.role }, { name: 'formation', label: t(locale, 'characters.position'), options: data.facets.formations, value: data.filters.formation }, { name: 'damage', label: t(locale, 'characters.damageType'), options: data.facets.damages, value: data.filters.damage }] as group (group.name)}
     {#if group.options.length}
       <fieldset class="chip-group">
-        <legend><RubyText text={group.label} /></legend>
+        <legend>{group.label}</legend>
         <div class="chip-row">
           <label class="chip-option"><input type="radio" name={group.name} value="" checked={!group.value} /><span>{t(locale, 'common.all')}</span></label>
           {#each group.options as option (option.key)}

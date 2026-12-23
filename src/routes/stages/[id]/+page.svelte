@@ -72,7 +72,7 @@
     {#if text(stage.description)}<p class="mb-4 max-w-3xl text-sm leading-5 text-foam-300"><RubyText text={text(stage.description)} /></p>{/if}
     <dl class="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {#each facts as fact (fact.label)}
-        <div class="readout"><dt class="readout-label"><RubyText text={fact.label} /></dt><dd class="readout-value text-base"><RubyText text={fact.value} /></dd></div>
+        <div class="readout"><dt class="readout-label">{fact.label}</dt><dd class="readout-value text-base"><RubyText text={fact.value} /></dd></div>
       {/each}
     </dl>
   </section>
@@ -86,7 +86,7 @@
 
   {#if rewards.length}
   <section id="rewards" class="detail-section space-y-3">
-    <h2 class="section-title mb-2">{t(locale, 'drops.rewards')}</h2>
+    <h2 class="section-title mb-2"><RubyText text={t(locale, 'drops.rewards')} /></h2>
     {#each rewards as group (group.label)}
       <div>
         <h3 class="mb-1.5 text-sm font-medium text-foam-200"><RubyText text={group.label} /></h3>

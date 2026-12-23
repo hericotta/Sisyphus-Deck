@@ -66,7 +66,7 @@
         </div>
       </div>
     </div>
-    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'event.sourceNote')}</p>
+    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" /><RubyText text={t(locale, 'event.sourceNote')} /></p>
   </section>
 
   <section id="lk-stations" class="anchor-target">

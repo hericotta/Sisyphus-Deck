@@ -52,16 +52,16 @@
 
 <div class="space-y-6">
   <section id="ph-bond" class="anchor-target">
-    <h2 class="section-title mb-3">{t(locale, 'phone.bond')}</h2>
+    <h2 class="section-title mb-3"><RubyText text={t(locale, 'phone.bond')} /></h2>
     <div class="panel map-card p-4 sm:p-5">
       <ContourLines />
       <ul class="point-list grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         {#each BOND_WAYS as way (way)}
-          <li class="text-foam-200">{t(locale, `phone.way.${way}` as any)}</li>
+          <li class="text-foam-200"><RubyText text={t(locale, `phone.way.${way}` as any)} /></li>
         {/each}
       </ul>
       <p class="mt-3 text-sm text-foam-300">{tf(locale, 'phone.letters', { days: phone.letterDays.join(', ') })} <a href="/story" class="link">{t(locale, 'phone.lettersLink')}</a></p>
-      <p class="mt-2 text-xs text-foam-500">{t(locale, 'phone.aiNote')}</p>
+      <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'phone.aiNote')} /></p>
     </div>
   </section>
 
@@ -101,7 +101,7 @@
         </tbody>
       </table>
     </div>
-    <p class="mt-1 text-xs text-foam-500">{t(locale, 'phone.giftNote')}</p>
+    <p class="mt-1 text-xs text-foam-500"><RubyText text={t(locale, 'phone.giftNote')} /></p>
   </section>
 
   <section id="ph-heroes" class="anchor-target">
@@ -145,8 +145,8 @@
   </section>
 
   <section id="ph-tidemarks" class="anchor-target">
-    <h2 class="section-title mb-1">{t(locale, 'phone.tidemarks')}</h2>
-    <p class="mb-3 text-xs text-foam-400">{t(locale, 'phone.tidemarksDesc')}</p>
+    <h2 class="section-title mb-1"><RubyText text={t(locale, 'phone.tidemarks')} /></h2>
+    <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'phone.tidemarksDesc')} /></p>
     <div class="grid gap-3 lg:grid-cols-2">
       {#each allOpeners ? phone.tidemarks : phone.tidemarks.slice(0, OPENER_LIMIT) as card (card.id)}
         <article class="panel p-4">
@@ -177,8 +177,8 @@
       {#each phone.reactionEvents ?? [] as ev (ev.id)}
         <li class="panel-flat p-3 sm:grid sm:grid-cols-[14rem_1fr] sm:gap-4">
           <div>
-            <p class="text-sm font-semibold text-foam-100">{t(locale, `react.event.${ev.id}` as any)}</p>
-            <p class="mt-0.5 text-xs text-foam-400">{tf(locale, `react.eventDesc.${ev.id}` as any, { n: ev.param ?? '' })}</p>
+            <p class="text-sm font-semibold text-foam-100"><RubyText text={t(locale, `react.event.${ev.id}` as any)} /></p>
+            <p class="mt-0.5 text-xs text-foam-400"><RubyText text={tf(locale, `react.eventDesc.${ev.id}` as any, { n: ev.param ?? '' })} /></p>
           </div>
           <div class="mt-2 space-y-1 border-t border-hull-700/50 pt-2 sm:mt-0 sm:border-0 sm:pt-0">
             <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'react.generic')}</p>

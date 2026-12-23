@@ -80,10 +80,10 @@
       <a
         href={domain.href}
         class="truncate text-crimson-300 transition-colors duration-[var(--duration-fast)] hover:text-foam-100"
-      ><RubyText text={domainLabel} /></a>
+      >{domainLabel}</a>
       {#if leafLabel}
         <span class="text-hull-500" aria-hidden="true">/</span>
-        <span class="truncate text-foam-200"><RubyText text={leafLabel} /></span>
+        <span class="truncate text-foam-200">{leafLabel}</span>
       {/if}
     </nav>
 

@@ -154,10 +154,10 @@
 
     <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hull-700/50 pt-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.total')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total, locale)}</dd></div>
-      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × <RubyText text={keyName} /></dd></div>
+      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × {keyName}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.pity')}</dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.average')}</dt><dd class="tabular-nums text-foam-100">{average === null ? '—' : numberFormat(locale, 1, 1).format(average)}</dd></div>
-      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.rate')}</dt><dd class="tabular-nums text-foam-100">{run.total ? pct(run.fives.length / run.total) : '—'} <span class="text-xs text-foam-400">{tf(locale, 'gsim.rateOf', { p: pct(current.curve.rate) })}</span></dd></div>
+      <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.rate')} /></dt><dd class="tabular-nums text-foam-100">{run.total ? pct(run.fives.length / run.total) : '—'} <span class="text-xs text-foam-400">{tf(locale, 'gsim.rateOf', { p: pct(current.curve.rate) })}</span></dd></div>
     </dl>
 
     <div class="mt-4">
@@ -184,7 +184,7 @@
     </div>
 
     <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
-      <p class="max-w-3xl flex-1 basis-64 text-2xs leading-4 text-foam-500">{t(locale, 'gsim.note')}</p>
+      <p class="max-w-3xl flex-1 basis-64 text-2xs leading-4 text-foam-500"><RubyText text={t(locale, 'gsim.note')} /></p>
       <div class="flex flex-wrap gap-2">
         <button type="button" class="btn" disabled={!run.total} onclick={() => onuse({ bannerId: current.banner.id, pity: run.state.since5, guaranteed: run.state.guaranteed })}>{t(locale, 'gsim.use')}</button>
         <button type="button" class="btn btn-ghost" disabled={!run.total} onclick={reset}>{t(locale, 'gsim.reset')}</button>

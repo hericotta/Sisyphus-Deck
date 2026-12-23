@@ -60,7 +60,7 @@
     {#if tu.coreToCrystal && tu.crystalPerKey}
       <p class="mt-2 text-xs text-foam-400"><RubyText text={tf(locale, 'tu.conversion', { 0: text(tu.currency) ?? '', 1: tu.coreToCrystal.gain / tu.coreToCrystal.cost, 2: text(tu.crystal) ?? '', 3: tu.crystalPerKey })} /></p>
     {/if}
-    <p class="mt-1 text-xs text-foam-500">* {t(locale, 'tu.otherNote')}</p>
+    <p class="mt-1 text-xs text-foam-500">* <RubyText text={t(locale, 'tu.otherNote')} /></p>
   </section>
 
   <section class="grid gap-3 sm:grid-cols-3">
@@ -70,7 +70,7 @@
       <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.monthCard')}</p>
       <p class="mt-1 font-display text-base text-foam-100">{(tu.monthCard?.names ?? []).map(text).filter(Boolean).join(' / ')}</p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
-      <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.monthCardStatus')}</p>
+      <p class="mt-2 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'tu.monthCardStatus')} /></p>
     </div>
     <div class="panel map-card p-4">
       <ContourLines />
@@ -78,7 +78,7 @@
       <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.pass')}</p>
       <p class="mt-1 font-display text-base text-foam-100"><RubyText text={text(tu.pass?.name)} /></p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
-      <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.passStatus')}</p>
+      <p class="mt-2 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'tu.passStatus')} /></p>
     </div>
     <div class="panel map-card p-4">
       <ContourLines />
@@ -86,7 +86,7 @@
       <p class="pr-12 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'tu.status')}</p>
       <p class="mt-1 font-display text-base text-foam-100">{t(locale, 'tu.giftPacks')}</p>
       <span class="chip chip-ember mt-2 text-2xs">{t(locale, 'tu.notInData')}</span>
-      <p class="mt-2 text-xs leading-5 text-foam-400">{t(locale, 'tu.giftPacksStatus')}</p>
+      <p class="mt-2 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'tu.giftPacksStatus')} /></p>
     </div>
   </section>
 

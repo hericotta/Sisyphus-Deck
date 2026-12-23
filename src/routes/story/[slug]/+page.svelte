@@ -218,7 +218,7 @@
 
   {#if entry.aside.length}
     <section>
-      <h2 class="section-title mb-4">{script?.hours ? tf(locale, 'story.otherOpening', script.hours) : t(locale, 'story.cutIn')}</h2>
+      <h2 class="section-title mb-4"><RubyText text={script?.hours ? tf(locale, 'story.otherOpening', script.hours) : t(locale, 'story.cutIn')} /></h2>
       <ScriptView blocks={entry.aside} cast={entry.cast} {locale} alternatives={!script?.hours} />
     </section>
   {/if}

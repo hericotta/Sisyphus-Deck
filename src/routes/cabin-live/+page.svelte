@@ -139,7 +139,7 @@
         </p>
       {/if}
     {/if}
-    <p class="mt-2 text-xs text-foam-500">{t(locale, 'cl.scheduleNote')}</p>
+    <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'cl.scheduleNote')} /></p>
   </section>
 
   <section id="cl-lines" class="anchor-target">

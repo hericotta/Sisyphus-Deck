@@ -25,7 +25,7 @@
       {#if row.first}
         <dl class="grid gap-x-3 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline">
           {#each [[t(locale, 'drops.first'), row.first], [t(locale, 'drops.run'), row.rewards]] as const as [label, rewards] (label)}
-            <dt class="text-2xs text-foam-500"><RubyText text={label} /></dt>
+            <dt class="text-2xs text-foam-500">{label}</dt>
             <dd><RewardList {rewards} {locale} /></dd>
           {/each}
         </dl>

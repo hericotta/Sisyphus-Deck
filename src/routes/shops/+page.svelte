@@ -99,7 +99,7 @@
             </tbody>
           </table>
         </div>
-        {#if shop.shown.some((item: any) => item.prices)}<p class="mt-1 text-xs text-foam-500"><Icon name="info" size={11} className="inline" /> {t(locale, 'shop.escalating')}</p>{/if}
+        {#if shop.shown.some((item: any) => item.prices)}<p class="mt-1 text-xs text-foam-500"><Icon name="info" size={11} className="inline" /> <RubyText text={t(locale, 'shop.escalating')} /></p>{/if}
       {/if}
     </section>
   {/each}

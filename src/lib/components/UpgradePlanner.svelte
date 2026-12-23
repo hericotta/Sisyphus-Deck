@@ -104,7 +104,7 @@
 
   {#if upgrade.skills.length || upgrade.major.length || upgrade.minor.length}
   <div>
-    <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'planner.skillMats')}</h3>
+    <h3 class="mb-2 text-sm font-semibold text-foam-100"><RubyText text={t(locale, 'planner.skillMats')} /></h3>
     {@render mats(skillList)}
     <div class="planner-grid mt-3">
       {#each upgrade.skills as skill, index (skill.slot)}

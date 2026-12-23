@@ -48,7 +48,7 @@
         {#if domain || micro}
           <p class="tape-label mb-2 max-w-full">
             {#if domain}<Icon name={domainById(domain).icon} size={12} strokeWidth={2.4} />{/if}
-            <span class="truncate"><RubyText text={micro} /></span>
+            <span class="truncate">{micro}</span>
           </p>
         {/if}
         <h1 class="break-words font-display text-[clamp(1.5rem,2.8vw,2.125rem)] leading-[1.1] tracking-tight text-balance text-foam-100">

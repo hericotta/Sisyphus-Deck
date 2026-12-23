@@ -125,7 +125,7 @@
             <p class="tape-label mb-2"><RubyText text={display(chapter.number, locale).text} /></p>
             <h3 class="font-display text-lg leading-tight text-foam-100 sm:text-xl"><a href={chapter.path} class="link-muted"><RubyText text={display(chapter.title, locale).text} /></a></h3>
             <p class="mt-1 flex items-center gap-1.5 text-2xs tabular-nums text-foam-400">
-              {tf(locale, 'story.readCount', { n: readIn(chapter.scripts), total: chapter.scripts.length })}
+              <RubyText text={tf(locale, 'story.readCount', { n: readIn(chapter.scripts), total: chapter.scripts.length })} />
               <!-- the ring of "done": a picture of what the count says -->
               {#if readIn(chapter.scripts) === chapter.scripts.length}<input type="checkbox" class="check-box check-done pointer-events-none size-3.5 disabled:opacity-100" checked disabled aria-hidden="true" />{/if}
             </p>
@@ -161,7 +161,7 @@
 
   <section id="arc" class="anchor-target mt-8">
     <h2 class="section-title">{t(locale, 'story.arc')}</h2>
-    <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.arcNote')}</p>
+    <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400"><RubyText text={t(locale, 'story.arcNote')} /></p>
     {#each contents.arcs as group (group.part)}
       <h3 class="sub-head mb-2 mt-4">{tf(locale, 'story.arcPart', { part: group.part })}</h3>
       <ScriptLinks scripts={group.scripts} {locale} hideRead={reading.hideRead} columns />

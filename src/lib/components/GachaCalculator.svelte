@@ -82,7 +82,7 @@
       <div>
         <p class="tape-label">{tf(locale, 'gcalc.chanceIn', { n: formatNumber(clampInt(pulls, 0, 3000), locale) })}</p>
         <p class="title-crimson w-fit font-display text-4xl tabular-nums">{pct(chance)}</p>
-        <p class="mt-0.5 text-2xs text-foam-500">{formatNumber(clampInt(pulls, 0, 3000) * perPull, locale)} × <RubyText text={keyName} /></p>
+        <p class="mt-0.5 text-2xs text-foam-500">{formatNumber(clampInt(pulls, 0, 3000) * perPull, locale)} × {keyName}</p>
       </div>
       {#if plan}
         <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">

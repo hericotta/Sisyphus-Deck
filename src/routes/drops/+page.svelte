@@ -39,7 +39,7 @@
 <div class="space-y-8">
   <section id="drops-story" class="anchor-target">
     <h2 class="section-title">{t(locale, 'drops.story')}</h2>
-    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400">{t(locale, 'drops.storyNote')}</p>
+    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'drops.storyNote')} /></p>
     <div class="stage-stubs space-y-5">
       {#each data.chapters as chapter (chapter.id)}
         <div>
@@ -55,7 +55,7 @@
 
   <section id="drops-dungeons" class="anchor-target">
     <h2 class="section-title">{t(locale, 'nav.resDungeons')}</h2>
-    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400">{t(locale, 'drops.dungeonNote')}</p>
+    <p class="mb-3 mt-1 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'drops.dungeonNote')} /></p>
     <RewardRows rows={dungeonRows} {locale} />
   </section>
 

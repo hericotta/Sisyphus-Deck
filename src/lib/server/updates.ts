@@ -94,6 +94,42 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'japanese',
+    date: '2026-12-24',
+    title: {
+      vi: 'Trang có thêm tiếng Nhật',
+      en: 'The site speaks Japanese',
+      ja: '日本語に対応しました',
+      zh: '新增日语'
+    },
+    points: [
+      {
+        vi: 'Chọn tiếng Nhật trong Cài đặt: toàn bộ giao diện, dữ liệu, cốt truyện, tin nhắn và lời thoại chuyển sang tiếng Nhật.',
+        en: 'Choose Japanese in the settings, and the interface, the data, the story, the messages and the texts of the voice lines are all in Japanese.',
+        ja: '設定で「日本語」を選ぶと、画面の表示、データ、ストーリー、メッセージ、ボイスのテキストがすべて日本語になります。',
+        zh: '在设置中选择“日本語”，界面、数据、剧情、消息和语音文本都会以日语显示。'
+      },
+      {
+        vi: 'Các chữ kanji khó có furigana (hiragana nhỏ) ở phía trên.',
+        en: 'Difficult kanji have their reading in small hiragana above them.',
+        ja: '難しい漢字には、ひらがなのふりがなが付きます。',
+        zh: '较难的汉字上方标有平假名注音。'
+      },
+      {
+        vi: 'Tìm kiếm không phân biệt hiragana và katakana: gõ tên nhân vật bằng chữ nào cũng ra.',
+        en: 'The search takes hiragana and katakana alike: a name is found in either script.',
+        ja: '検索はひらがなとカタカナを区別しません。「らいどん」でも「ライドン」が見つかります。',
+        zh: '搜索不区分平假名和片假名：输入“らいどん”也能找到“ライドン”。'
+      },
+      {
+        vi: 'Game chưa có bản tiếng Nhật, nên phần này do trang tự dịch từ tiếng Trung. Tên riêng và thuật ngữ có thể khác bản chính thức sau này; nếu thấy chỗ sai, hãy báo cho chúng tôi.',
+        en: 'The game has no Japanese version yet, so this translation is our own, made from the Chinese. Names and terms may differ from an official one later; if you find a mistake, please tell us.',
+        ja: 'ゲームにはまだ日本語版がないため、この翻訳は中国語版をもとに当サイトが独自に作成したものです。固有名詞や用語は、今後の公式の表記と異なる場合があります。誤りを見つけた際は、ぜひお知らせください。',
+        zh: '游戏目前没有日语版，因此这些译文由本站依据中文自行翻译。名称和术语可能与日后的官方译法不同；如发现错误，欢迎告诉我们。'
+      }
+    ]
+  },
+  {
     id: 'posts-and-choices',
     date: '2026-12-23',
     title: {
@@ -112,7 +148,7 @@ export const devlog: Update[] = [
       {
         vi: 'Những câu để bạn chọn trong cốt truyện, tin nhắn và lời mở đầu của Vết Triều nằm trong một khung riêng giữa cuộc trò chuyện, có đánh số và chữ "hoặc" ở giữa, không còn trông như hai câu nói liên tiếp.',
         en: 'The lines you choose from in stories, messages and Tidemark openers stand in a frame of their own in the middle of the conversation, numbered and with "or" between them. They no longer look like two lines said one after the other.',
-        ja: 'ストーリー、メッセージ、汐痕の冒頭の会話であなたが選ぶセリフは、会話の中央にある専用の枠にまとまり、番号が付いて「または」で区切られるようになりました。続けて話している二つのセリフのようには見えなくなっています。',
+        ja: 'ストーリー、メッセージ、汐痕の冒頭の会話であなたが選ぶセリフは、会話の中央にある専用の枠にまとまり、番号が付いて「または」で区切られるようになりました。二つのセリフを続けて話しているように見えることもなくなりました。',
         zh: '剧情、短信和汐痕开场白中供你选择的台词，现在集中在对话中间的独立框内，带有编号，并以“或”隔开，不再像连续说出的两句话。'
       },
       {
@@ -216,7 +252,7 @@ export const devlog: Update[] = [
       {
         vi: 'Khi bạn đọc tới cuối một phần truyện, phần kế tiếp đã được tải sẵn nên mở ra gần như ngay. Máy bật chế độ tiết kiệm dữ liệu thì không tải trước.',
         en: 'When you reach the end of a story part, the next one is already loaded and opens almost at once. With data saver on, nothing is loaded ahead.',
-        ja: 'ストーリーを終わりまで読むと、次の話があらかじめ読み込まれ、ほぼ一瞬で開けます。データセーバーがオンのときは先読みしません。',
+        ja: 'ストーリーを終わりまで読むころには次の話が読み込み済みになっていて、ほぼ一瞬で開けます。データセーバーがオンのときは先読みしません。',
         zh: '读到一段剧情的结尾时，下一段已提前载入，几乎可以立即打开。开启省流量模式时不会提前载入。'
       },
       {
@@ -246,7 +282,7 @@ export const devlog: Update[] = [
       {
         vi: 'Năm chỗ ghi nhầm người nói đã đúng: câu "Vụ giết người?" ở màn 2-1 là của Severin, hai tin nhắn cuối về hộp thuốc của Joshua về đúng bên, người hỏi tên cậu bé ở màn 1-1 là bạn, câu đùa về chiều cao của Opray ở đoạn mở đầu cũ cũng là của bạn, và người kể truyền thuyết Atlas là Serval.',
         en: 'Five places with the wrong speaker are right now: "Murders?" in stage 2-1 is said by Severin, the last two messages about Joshua\'s first-aid kit are on the right sides, you are the one who asks the boy for his name in stage 1-1 and who jokes about Opray\'s height in the older opening, and Serval tells the legend of Atlas.',
-        ja: '話し手の誤りを5か所修正しました。2-1の「殺人事件？」はセヴェリンのセリフです。ジョシュアの薬箱についての最後のメッセージ2件は、正しい側に表示されます。1-1で少年に名前を尋ねるのも、旧版の冒頭でオプレイの身長をからかうのも、あなたです。アトラスの伝説を語るのはサーバルです。',
+        ja: '話し手の誤りを5か所修正しました。2-1の「殺人事件？」はセヴェリンのセリフです。ジョシュアの救急箱についての最後のメッセージ2件は、正しい側に表示されます。1-1で少年に名前を尋ねるのも、旧版の冒頭でオプレイの身長をからかうのも、あなたです。アトラスの伝説を語るのはサーバルです。',
         zh: '更正了五处说话人：2-1 中的“凶杀案？”出自西维林；与约书亚关于医药箱的最后两条短信已归到正确的一方；1-1 中询问少年名字的是你；旧版开头调侃奥普雷身高的也是你；讲述阿特拉斯传说的是瑟瓦尔。'
       },
       {
@@ -336,7 +372,7 @@ export const devlog: Update[] = [
       {
         vi: 'Màn hình thấp (điện thoại xoay ngang, màn ngoài của máy gập, màn phụ dẹt): thanh trên cùng và thanh mục không còn che nội dung khi cuộn.',
         en: 'Short screens (phones on their side, cover screens of folding phones, strip displays): the top bar and the section bars no longer cover the page while scrolling.',
-        ja: '高さの低い画面（横向きのスマホ、折りたたみスマホのカバー画面、細長いサブディスプレイ）：スクロール中に、上部のバーとセクションバーが内容を隠さなくなりました。',
+        ja: '高さの低い画面（横向きのスマホ、折りたたみスマホのカバー画面、細長いサブディスプレイ）：スクロール中に、内容が上部のバーやセクションバーに隠れなくなりました。',
         zh: '较矮的屏幕（横屏手机、折叠手机外屏、长条副屏）：滚动时顶栏和分区栏不再遮挡内容。'
       },
       {

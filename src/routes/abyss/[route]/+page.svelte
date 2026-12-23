@@ -28,7 +28,7 @@
 <PageHeader domain={route.kind === 'permanent' ? 'voyage' : 'modes'} microLabel={text(route.typeLabel) ?? t(locale, 'nav.abyss')} {title} description={text(route.description) ?? ''} />
 
 {#if text(route.detail)}<p class="mb-5 max-w-3xl text-sm leading-6 text-foam-400"><RubyText text={text(route.detail)} /></p>{/if}
-<p class="mb-5 inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 px-3 py-1.5 text-sm text-foam-300"><Icon name="lock" size={14} className="text-brass-300" />{t(locale, 'abyss.unlockLevel')}</p>
+<p class="mb-5 inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 px-3 py-1.5 text-sm text-foam-300"><Icon name="lock" size={14} className="text-brass-300" /><RubyText text={t(locale, 'abyss.unlockLevel')} /></p>
 
 {#if route.kind === 'permanent'}
   {#if route.tower}

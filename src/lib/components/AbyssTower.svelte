@@ -28,7 +28,7 @@
 <div class="flex flex-wrap gap-1.5" role="tablist" aria-label={display(tower.name, locale).text}>
   {#each tabs as item (item.id)}
     <button type="button" role="tab" aria-selected={tab === item.id} class="chip {tab === item.id ? 'chip-ember' : ''}" onclick={() => (tab = item.id)}>
-      <RubyText text={item.label} /><span class="ml-1 font-normal tabular-nums">{item.count}</span>
+      {item.label}<span class="ml-1 font-normal tabular-nums">{item.count}</span>
     </button>
   {/each}
 </div>
@@ -65,7 +65,7 @@
   {/each}
 </ol>
 {:else if tab === 'supports'}
-  <p class="mt-3 text-xs text-foam-500">{t(locale, 'abyss.supportsNote')}</p>
+  <p class="mt-3 text-xs text-foam-500"><RubyText text={t(locale, 'abyss.supportsNote')} /></p>
   <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4">
     {#each tower.buffs as buff (buff.id)}
       <li class="tile">
@@ -88,7 +88,7 @@
             <span class="ticket-watermark" aria-hidden="true">ZEROERA</span>
             <p class="reward-ticket-value font-num" aria-hidden="true">{formatNumber(step.stars, locale)}<Icon name="star" size={22} /></p>
             <span class="ticket-perf" aria-hidden="true"></span>
-            <span class="reward-pill mx-auto">{t(locale, 'common.rewards')}</span>
+            <span class="reward-pill mx-auto"><RubyText text={t(locale, 'common.rewards')} /></span>
             <ul class="reward-ticket-lines">
               {#each step.rewards as reward, index (index)}
                 {@const label = display(reward.name, locale).text ?? `#${reward.id ?? '?'}`}
@@ -101,7 +101,7 @@
           </article>
         </div>
         <span class="ticket-node-row" aria-hidden="true"><span class="ticket-node"></span></span>
-        <span class="ticket-stop-label" aria-hidden="true"><RubyText text={starsLabel} /></span>
+        <span class="ticket-stop-label" aria-hidden="true">{starsLabel}</span>
       </li>
     {/each}
   </ol>

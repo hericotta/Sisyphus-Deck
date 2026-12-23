@@ -72,7 +72,7 @@
         </ul>
       </div>
     </div>
-    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" />{t(locale, 'event.sourceNote')}</p>
+    <p class="mt-4 flex items-start gap-2 text-xs text-foam-500"><Icon name="info" size={14} className="mt-0.5 shrink-0" /><RubyText text={t(locale, 'event.sourceNote')} /></p>
   </section>
 
   <section id="ex-stages" class="anchor-target">
@@ -196,7 +196,7 @@
   </section>
 
   <section id="ex-breakthroughs" class="anchor-target">
-    <h2 class="section-title mb-3">{t(locale, 'expedition.breakthroughs')}</h2>
+    <h2 class="section-title mb-3"><RubyText text={t(locale, 'expedition.breakthroughs')} /></h2>
     <div class="panel mb-3 space-y-2 p-4 text-sm leading-6 text-foam-300">
       {#each ex.breakthroughs?.guide ?? [] as line, index (index)}<p><RubyText text={text(line)} /></p>{/each}
       <div class="flex flex-wrap items-center gap-1.5 pt-1 text-2xs">

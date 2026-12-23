@@ -1,6 +1,7 @@
 <!--
   A text of the page; on Japanese pages with the readings of rare words above them (#lib/ruby).
   For text between tags only: a title, an attribute or an <option> takes the plain text.
+  The <bdi> keeps the pieces together in a flex box; no rule of the site means it, as many mean <span>.
 -->
 <script lang="ts" module>
   import { getContext, setContext } from 'svelte';
@@ -21,6 +22,6 @@
   let parts = $derived(on && text ? rubyParts(String(text)) : null);
 </script>
 
-{#if parts}<span class="ruby-text"
-    >{#each parts as part}{#if part.reading}<ruby>{part.text}<rp>（</rp><rt>{part.reading}</rt><rp>）</rp></ruby>{:else}{part.text}{/if}{/each}</span
+{#if parts}<bdi class="ruby-text"
+    >{#each parts as part}{#if part.reading}<ruby>{part.text}<rp>（</rp><rt>{part.reading}</rt><rp>）</rp></ruby>{:else}{part.text}{/if}{/each}</bdi
   >{:else}{text}{/if}

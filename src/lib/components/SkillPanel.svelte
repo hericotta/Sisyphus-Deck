@@ -45,8 +45,8 @@
         <EntityPlaceholder category="skill" />
       {/if}
     </span>
-    <span class="chip {tone}"><RubyText text={title} /></span>
-    <span class="min-w-0 truncate text-sm font-medium text-foam-100">{name.text ?? t(locale, 'common.noData')}</span>
+    <span class="chip {tone}">{title}</span>
+    <span class="min-w-0 truncate text-sm font-medium text-foam-100"><RubyText text={name.text ?? t(locale, 'common.noData')} /></span>
     {#if skill?.cooldown || skill?.energy}
       <span class="flex gap-3 text-2xs text-foam-500 sm:ml-auto">
         {#if skill.cooldown}<span>{tf(locale, 'characters.cooldown', { n: skill.cooldown })}</span>{/if}

@@ -28,7 +28,7 @@
 
 <div class="choice">
   <div class="choice-head">
-    <span class="choice-label"><RubyText text={label} /></span>
+    <span class="choice-label">{label}</span>
     {#if who}<span class="choice-who"><Portrait src={who.iconSrc} size={20} round /><span class="truncate"><RubyText text={who.name} /></span></span>{/if}
     {#if options.length > 1}<span class="choice-count">{tf(locale, 'story.choiceOf', { count: options.length })}</span>{/if}
   </div>

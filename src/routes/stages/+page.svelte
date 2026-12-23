@@ -80,7 +80,7 @@
           {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>Lv {stage.commentLevel}</span>{/if}
         </span>
         <span class="min-w-0">
-          <span class="link-tile-title {done ? 'line-through decoration-foam-500' : ''}">{name.text ?? `${t(locale, 'stage.title')} #${stage.id}`}</span>
+          <span class="link-tile-title {done ? 'line-through decoration-foam-500' : ''}"><RubyText text={name.text ?? `${t(locale, 'stage.title')} #${stage.id}`} /></span>
           {#if description.text}<span class="line-clamp-2 text-2xs leading-4 text-foam-500"><RubyText text={description.text} /></span>{/if}
         </span>
         {#if stage.heads.length}

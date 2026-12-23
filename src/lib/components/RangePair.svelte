@@ -1,5 +1,4 @@
 <script lang="ts">
-  import RubyText from '#lib/components/RubyText.svelte';
   import { rangeFill } from '#lib/format';
 
   /**
@@ -32,7 +31,7 @@
 
 <div class="range-box" role="group" aria-labelledby="{id}-label">
   <div class="flex items-center justify-between gap-2">
-    <span id="{id}-label" class="text-xs font-medium text-foam-300"><RubyText text={label} /></span>
+    <span id="{id}-label" class="text-xs font-medium text-foam-300">{label}</span>
     <output class="chip chip-gold tabular-nums text-2xs" for="{id}-from {id}-to">{from} → {to}</output>
   </div>
   <div class="range-dual" style:--from={rangeFill(from, min, max)} style:--to={rangeFill(to, min, max)}>
