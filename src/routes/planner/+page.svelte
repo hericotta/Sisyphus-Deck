@@ -199,7 +199,7 @@
               <Portrait src={item.image} size={56} rarity={item.rare} icon={item.kind === 'hero' ? 'users' : 'layers'} />
               {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-foam-100"><Icon name="check" size={18} /></span>{/if}
             </span>
-            <span class="line-clamp-2 text-xs leading-4 text-foam-100">{text(item.name)}</span>
+            <span class="line-clamp-3 text-xs leading-4 text-foam-100">{text(item.name)}</span>
           </button>
         </li>
       {/each}
@@ -314,7 +314,7 @@
               <li class="mat-tile" style={rarityStyle(item.rare)}>
                 <span class="flex min-h-8 items-start gap-1.5">
                   {@render picture(item, 32)}
-                  <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="line-clamp-2 text-xs leading-4 text-foam-100 {item.path ? 'hover:text-crimson-300' : ''}">{item.name}</svelte:element>
+                  <svelte:element this={item.path ? 'a' : 'span'} href={item.path ?? undefined} class="line-clamp-3 text-xs leading-4 text-foam-100 {item.path ? 'hover:text-crimson-300' : ''}">{item.name}</svelte:element>
                 </span>
                 <span class="mt-auto flex items-baseline justify-between gap-2">
                   <span class="font-display text-base tabular-nums text-foam-50">×{number(item.need)}</span>

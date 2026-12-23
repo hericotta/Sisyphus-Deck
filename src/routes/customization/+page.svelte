@@ -36,17 +36,17 @@
 />
 
 {#snippet avatarGrid(list: any[])}
-  <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="grid grid-cols-2 gap-2 lg:grid-cols-3">
     {#each list as avatar (avatar.id)}
-      <li class="panel-flat flex min-w-0 items-center gap-3 p-2.5">
+      <li class="panel-flat flex min-w-0 items-center gap-2 p-2 sm:gap-3 sm:p-2.5">
         <Portrait src={avatar.iconSrc} size={56} round />
         <div class="min-w-0">
           {#if avatar.hero}
-            <a href={avatar.hero.path} class="block truncate text-sm font-semibold text-foam-100 hover:text-crimson-300">{avatarName(avatar, locale)}</a>
+            <a href={avatar.hero.path} class="block break-words text-xs font-semibold leading-4 text-foam-100 hover:text-crimson-300 sm:text-sm sm:leading-5">{avatarName(avatar, locale)}</a>
           {:else}
-            <p class="truncate text-sm font-semibold text-foam-100">{avatarName(avatar, locale)}</p>
+            <p class="break-words text-xs font-semibold leading-4 text-foam-100 sm:text-sm sm:leading-5">{avatarName(avatar, locale)}</p>
           {/if}
-          <p class="text-xs leading-5 text-foam-400">{unlockText(avatar)}</p>
+          <p class="mt-0.5 text-2xs leading-4 text-foam-400 sm:text-xs sm:leading-5">{unlockText(avatar)}</p>
         </div>
       </li>
     {/each}

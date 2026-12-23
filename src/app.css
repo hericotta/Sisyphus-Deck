@@ -1055,7 +1055,7 @@
       @apply gap-2 p-2;
     }
     .tile-pairs .link-tile-title {
-      @apply line-clamp-3 text-xs leading-4;
+      @apply line-clamp-4 text-xs leading-4;
     }
     .tile-pairs .link-tile > svg {
       display: none;

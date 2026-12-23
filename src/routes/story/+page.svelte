@@ -188,7 +188,7 @@
         <p class="mt-1.5 line-clamp-2 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300">
           {display(entry.title, locale).text || storyKindLabel(locale, entry.kind)}
         </p>
-        {#if entry.preview}<p class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{entry.preview}</p>{/if}
+        {#if entry.preview}<p class="mt-1 line-clamp-4 text-xs leading-5 text-foam-400 sm:line-clamp-2">{entry.preview}</p>{/if}
       </a>
       {/if}
     {/each}

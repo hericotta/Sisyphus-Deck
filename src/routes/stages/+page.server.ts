@@ -16,7 +16,8 @@ function haystack(stage: any): string {
     stage.name?.en,
     stage.description?.zh,
     stage.description?.vi,
-    stage.description?.en
+    stage.description?.en,
+    ...(stage.monsters ?? []).flatMap((monster: any) => [monster.name?.zh, monster.name?.vi, monster.name?.en])
   ]);
 }
 

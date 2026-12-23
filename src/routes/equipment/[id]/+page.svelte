@@ -154,6 +154,8 @@
         </fieldset>
       </div>
     {/if}
+    <!-- On phones the chosen piece stands above the list, where a tap shows its effect. -->
+    <div class="flex flex-col gap-3">
     {#if visiblePieces.length}
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="listbox" aria-label={t(locale, 'equipment.parts')} data-sveltekit-preload-data="off">
         {#each visiblePieces as piece (piece.id)}
@@ -177,7 +179,7 @@
             <Portrait src={piece.iconSrc} icon="shield" size={36} rarity={piece.star} />
             <span class="min-w-0 flex-1">
               <span class="block text-2xs text-foam-500">{equipmentPositionLabel(locale, piece.position)}</span>
-              <span class="mt-0.5 block truncate text-xs text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
+              <span class="mt-0.5 line-clamp-2 text-xs leading-4 text-foam-200" title={pieceName.text ?? undefined}>{pieceName.text ?? t(locale, 'equipment.title')}</span>
             </span>
             <RarityStrip levels={piece.star} thin />
           </a>
@@ -187,7 +189,7 @@
       <p class="text-xs text-foam-500">{t(locale, 'common.noMatch')}</p>
     {/if}
 
-    <div class="mt-3 grid gap-4 rounded-lg border border-hull-600/70 bg-hull-900/40 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" data-equip-selected>
+    <div class="grid gap-4 rounded-lg border border-hull-600/70 bg-hull-900/40 p-3 max-md:order-first sm:p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" data-equip-selected>
       <div>
         <div class="flex items-center gap-3">
           <Portrait src={selected.iconSrc} icon="shield" size={64} rarity={selected.star} />
@@ -217,6 +219,7 @@
           <p class="mt-2 text-2xs leading-4 text-foam-500">{tf(locale, 'equipment.mainStatsNote', { max: selected.maxLevel ?? '?' })}</p>
         </div>
       {/if}
+    </div>
     </div>
   </section>
 </section>

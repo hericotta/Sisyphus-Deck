@@ -23,7 +23,7 @@
       style={rarityStyle(reward.rareLevel)}
     >
       {#if icon}<img src={icon} alt="" width="24" height="24" loading="lazy" decoding="async" class="reward-icon" />{/if}
-      <span class="truncate">{display(reward.name, locale).text ?? `#${reward.id ?? '?'}`}</span>
+      <span class="line-clamp-2">{display(reward.name, locale).text ?? `#${reward.id ?? '?'}`}</span>
       {@render amounts(reward)}
     </svelte:element>
   </li>

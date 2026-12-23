@@ -66,7 +66,7 @@
             <span class="chip {typeTone(doc.type)}">{typeLabel(locale, doc.type)}</span>
             <span class="min-w-0 text-sm font-medium text-foam-100 transition-colors group-hover:text-crimson-300" translate="no">{@render marked(name)}</span>
           </span>
-          {#if excerpt}<span class="mt-1 line-clamp-2 text-xs leading-5 text-foam-400">{@render marked(excerpt)}</span>{/if}
+          {#if excerpt}<span class="mt-1 line-clamp-4 text-xs leading-5 text-foam-400">{@render marked(excerpt)}</span>{/if}
         </span>
       </a>
     {/each}

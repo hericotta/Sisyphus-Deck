@@ -526,7 +526,7 @@ const zh: typeof vi = {
   "home.menu.voyage.desc": "关卡、资源副本、深渊与敌人。",
   "home.menu.comms.desc": "主线剧情、生活与西西弗斯号上的作息。",
   "home.menu.cargo.desc": "物品、掉落包与制作配方。",
-  "stage.search": "按名称或关卡索引搜索",
+  "stage.search": "按名称、关卡索引或敌人搜索",
   "detail.tab.overview": "概览",
   "detail.tab.skills": "技能",
   "detail.tab.talents": "天赋",

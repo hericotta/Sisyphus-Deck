@@ -525,7 +525,7 @@ const vi = {
   "home.menu.voyage.desc": "Màn chơi, phó bản tài nguyên, Vực Thẳm và kẻ địch.",
   "home.menu.comms.desc": "Cốt truyện chính, đời sống và lịch sinh hoạt trên tàu Sisyphus.",
   "home.menu.cargo.desc": "Vật phẩm, gói vật phẩm rơi và công thức chế tạo.",
-  "stage.search": "Tìm theo tên hoặc chỉ số màn",
+  "stage.search": "Tìm theo tên, chỉ số màn hoặc kẻ địch",
   "detail.tab.overview": "Tổng quan",
   "detail.tab.skills": "Kỹ Năng",
   "detail.tab.talents": "Thiên Phú",

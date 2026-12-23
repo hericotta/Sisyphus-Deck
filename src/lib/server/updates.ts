@@ -86,6 +86,33 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'full-texts-on-phones',
+    date: '2026-12-23',
+    title: {
+      vi: 'Hết chữ bị cắt trên điện thoại, tìm màn theo kẻ địch',
+      en: 'No more cut-off names on phones, find stages by enemy',
+      zh: '手机上名称不再被截断，可按敌人查找关卡'
+    },
+    points: [
+      {
+        vi: 'Tên nguyên liệu, trang bị, phần thưởng và đoạn trích tìm kiếm hiện đủ thay vì bị cắt giữa chừng.',
+        en: 'Names of materials, equipment and rewards, and the lines quoted by the search, are shown in full instead of being cut off.',
+        zh: '材料、装备、奖励的名称以及搜索引用的句子现在完整显示，不再被截断。'
+      },
+      {
+        vi: 'Trang bộ trang bị trên điện thoại: món đang chọn nằm ngay trên danh sách, bấm là thấy chỉ số đổi.',
+        en: 'Equipment sets on phones: the chosen piece stands above the list, so a tap shows its stats at once.',
+        zh: '手机上的装备套装页面：所选部件显示在列表上方，点击后立即看到属性变化。'
+      },
+      {
+        vi: 'Danh sách Màn chơi tìm được theo tên kẻ địch. Ô lọc ở các trang khớp từ đầu mỗi chữ, ít kết quả lạc hơn.',
+        en: 'The Stages list can be searched by enemy. The filters of all pages match words from their beginning, with fewer stray results.',
+        zh: '关卡列表可按敌人名称搜索。各页面的筛选框从词首开始匹配，减少无关结果。'
+      }
+    ],
+    link: { href: '/stages', label: { vi: 'Mở Màn chơi', en: 'Open Stages', zh: '打开关卡' } }
+  },
+  {
     id: 'shorter-lists',
     date: '2026-12-23',
     title: {
