@@ -188,6 +188,14 @@ test('a line under the wrong name goes to the one who says it, with his portrait
   const { lines, script } = scripts.find(({ subtitle }) => subtitle === '3001ps');
   const asks = lines.findIndex(({ text }) => text === '凶杀案？');
   assert.deepEqual([asks, asks + 1].map((index) => script.cast[lines[index].who].name.en), ['Severin', 'Yuri']);
+  const says = (fileName, zh) => {
+    const entry = scripts.find(({ subtitle }) => subtitle === fileName);
+    return entry.script.cast[entry.lines.find(({ text }) => text.startsWith(zh)).who];
+  };
+  assert.equal(says('03before', '就算没摸头').player, true);
+  assert.equal(says('03before', '啊？你有说什么吗').name.en, 'Opray');
+  assert.equal(says('2001ps', '……你叫什么名字').player, true);
+  assert.equal(says('01001007bb', '据说阿特拉斯当年').name.en, 'Serval');
 });
 
 test('the player finds the first-aid kit, and Joshua waits for it', () => {
