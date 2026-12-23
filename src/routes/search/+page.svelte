@@ -35,7 +35,7 @@
   <fieldset class="chip-group">
     <legend>{t(locale, 'search.filterType')}</legend>
     <div class="chip-row">
-      <label class="chip-option"><input type="radio" name="type" value="" checked={!data.filters.type} /><span>{t(locale, 'search.allTypes')}</span></label>
+      <label class="chip-option"><input type="radio" name="type" value="" checked={!data.filters.type} /><span>{t(locale, 'search.allTypes')}{data.filters.q ? ` (${data.matches})` : ''}</span></label>
       {#each data.types as type}
         <label class="chip-option"><input type="radio" name="type" value={type.value} checked={type.value === data.filters.type} /><span>{typeLabel(locale, type.value)}{data.filters.q ? ` (${type.count})` : ''}</span></label>
       {/each}

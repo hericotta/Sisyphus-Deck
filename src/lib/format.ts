@@ -95,9 +95,9 @@ export function formatChance(chance: number, locale: Locale): string {
 export type ValueUnit = 'flat' | 'percent' | 'permille' | 'ratio';
 
 /** Trim trailing zeros while keeping exact permille/ratio results (25‰ → 2.5, 100‰ → 10). */
-export function trimDecimal(value: number): string {
-  const rounded = Math.round(value * 100) / 100;
-  return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace(/0+$/, '').replace(/\.$/, '');
+/** Up to two decimals, as the language writes them: "4.4" or "4,4". */
+function shortDecimal(value: number, locale: Locale): string {
+  return numberFormat(locale, 0, 2).format(Math.round(value * 100) / 100);
 }
 
 /**
@@ -113,9 +113,9 @@ export function formatTypedValue(
   if (value === null || value === undefined || value === '') return '—';
   const numeric = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(numeric)) return String(value);
-  if (unit === 'permille') return `${trimDecimal(numeric / 10)}%`;
-  if (unit === 'ratio') return `${trimDecimal(numeric * 100)}%`;
-  if (unit === 'percent') return `${trimDecimal(numeric)}%`;
+  if (unit === 'permille') return `${shortDecimal(numeric / 10, locale)}%`;
+  if (unit === 'ratio') return `${shortDecimal(numeric * 100, locale)}%`;
+  if (unit === 'percent') return `${shortDecimal(numeric, locale)}%`;
   return formatNumber(numeric, locale);
 }
 

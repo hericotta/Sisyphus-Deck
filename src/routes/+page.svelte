@@ -4,6 +4,7 @@
   import { display, displayName, formatDay, formatNumber } from '#lib/format';
   import { navDomains } from '#lib/domain';
   import Icon from '#lib/components/Icon.svelte';
+  import HomeProgress from '#lib/components/HomeProgress.svelte';
   import EntityPlaceholder from '#lib/components/EntityPlaceholder.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
@@ -144,7 +145,7 @@
       </div>
       <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         {#each menuDomains as domain (domain.id)}
-          <a href={domain.href} class="menu-tile group">
+          <a href={domain.href} class="menu-tile group max-sm:last-of-type:col-span-2">
             <span class="flex items-start justify-between gap-2">
               <span
                 class="grid h-10 w-10 place-items-center border border-hull-600/70 bg-hull-950/60 text-brass-400"
@@ -164,6 +165,8 @@
             </span>
           </a>
         {/each}
+        <!-- fills the rest of the last row -->
+        <HomeProgress {...data.progress} {locale} className="col-span-2" />
       </div>
     </section>
 

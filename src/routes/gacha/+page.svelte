@@ -145,7 +145,7 @@
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.base')}</dt><dd class="text-foam-100 tabular-nums">{pct(curve.base)}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.soft')}</dt><dd class="text-foam-100 tabular-nums">{curve.softStart ? tf(locale, 'gacha.odds.softValue', { n: curve.softStart, step: pct(curve.step) }) : t(locale, 'gacha.odds.none')}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.hard')}</dt><dd class="text-foam-100 tabular-nums">{curve.hard}</dd></div>
-              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.expected')}</dt><dd class="text-brass-300 tabular-nums">{curve.expected.toFixed(1)}</dd></div>
+              <div><dt class="text-foam-500">{t(locale, 'gacha.odds.expected')}</dt><dd class="text-brass-300 tabular-nums">{numberFormat(locale, 1, 1).format(curve.expected)}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.rate')}</dt><dd class="text-foam-100 tabular-nums">{pct(curve.rate, 2)}</dd></div>
               <div><dt class="text-foam-500">{t(locale, 'gacha.odds.median')}</dt><dd class="text-foam-100 tabular-nums">{curve.median}</dd></div>
             </dl>

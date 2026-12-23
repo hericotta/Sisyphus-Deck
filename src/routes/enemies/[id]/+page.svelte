@@ -105,12 +105,21 @@
   {#if enemy.stages.length}
     <section id="stages" class="detail-section">
       <h2 class="section-title mb-2">{t(locale, 'enemies.stages')}</h2>
-      <div class="flex flex-wrap gap-2">
-        {#each enemy.stages as stage (stage.id)}
-          <a href={stage.path} class="chip hover:border-crimson-400">
-            {#if stage.stageIndex}<span class="tabular-nums text-foam-500">{stage.stageIndex}</span>{/if}
-            {display(stage.name, locale).text ?? t(locale, 'stage.title')}
-          </a>
+      <div class="panel divide-y divide-hull-700/50 p-0">
+        {#each data.chapters as chapter (chapter.id)}
+          <div class="gap-4 p-3 sm:grid sm:grid-cols-[13rem_minmax(0,1fr)] sm:px-4">
+            <h3 class="mb-2 text-sm text-foam-300 sm:mb-0">
+              {#if chapter.number}<span class="block text-2xs text-foam-500">{display(chapter.number, locale).text}</span>{/if}{display(chapter.name, locale).text}
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {#each chapter.stages as stage (stage.id)}
+                <a href={stage.path} class="chip self-start hover:border-crimson-400">
+                  {#if chapter.plain && stage.stageIndex}<span class="tabular-nums text-foam-500">{stage.stageIndex}</span>{/if}
+                  {display(stage.name, locale).text ?? t(locale, 'stage.title')}
+                </a>
+              {/each}
+            </div>
+          </div>
         {/each}
       </div>
     </section>

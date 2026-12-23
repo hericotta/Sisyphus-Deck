@@ -24,11 +24,11 @@
   <section>
     <div class="mb-3 flex flex-wrap items-center gap-3">
       <h2 class="section-title">{t(locale, 'tu.packs')} · {text(tu.currency)}</h2>
-      <label class="ml-auto flex items-center gap-2 text-sm text-foam-200"><input type="checkbox" class="size-4" bind:checked={first} />{t(locale, 'tu.firstToggle')}</label>
+      <label class="ml-auto flex items-center gap-2 text-sm text-foam-200"><input type="checkbox" class="check-box" bind:checked={first} />{t(locale, 'tu.firstToggle')}</label>
     </div>
     {#if text(tu.currencyDescription)}<p class="mb-2 text-xs italic text-foam-500">{text(tu.currencyDescription)}</p>{/if}
     <div class="panel overflow-x-auto p-0">
-      <table class="w-full min-w-[40rem] text-sm">
+      <table class="table-stack w-full text-sm">
         <thead class="text-2xs uppercase tracking-wide text-foam-500">
           <tr class="border-b border-hull-600/60">
             <th class="p-3 text-left">{t(locale, 'tu.priceCny')}</th>
@@ -42,14 +42,14 @@
         </thead>
         <tbody class="tabular-nums">
           {#each tu.packs ?? [] as pack (pack.id)}
-            <tr class="border-b border-hull-700/40 last:border-0">
-              <td class="p-3 font-medium text-foam-100">¥{pack.priceCny}</td>
-              <td class="p-3 text-foam-400">{pack.priceOther != null ? `$${fmt(pack.priceOther / 100, 2)}` : '—'}</td>
-              <td class="p-3 text-right text-foam-300">{fmt(pack.base)}</td>
-              <td class="p-3 text-right text-brass-300">+{fmt(first ? pack.firstBonus : pack.bonus)}</td>
-              <td class="p-3 text-right font-medium text-foam-100">{fmt(received(pack))}</td>
-              <td class="p-3 text-right text-foam-200">{fmt(pulls(pack), 1)}</td>
-              <td class="p-3 text-right text-foam-400">{pulls(pack) ? fmt(pack.priceCny / pulls(pack), 2) : '—'}</td>
+            <tr class="grid-cols-12 border-b border-hull-700/40 last:border-0">
+              <td class="p-3 font-medium text-foam-100 max-sm:col-span-4" data-label={t(locale, 'tu.priceCny')}>¥{pack.priceCny}</td>
+              <td class="p-3 text-foam-400 max-sm:col-span-4" data-label="{t(locale, 'tu.priceOther')}*">{pack.priceOther != null ? `$${fmt(pack.priceOther / 100, 2)}` : '—'}</td>
+              <td class="p-3 text-right text-foam-300 max-sm:order-2 max-sm:col-span-3 max-sm:text-left" data-label={t(locale, 'tu.base')}>{fmt(pack.base)}</td>
+              <td class="p-3 text-right text-brass-300 max-sm:order-2 max-sm:col-span-3 max-sm:text-left" data-label={t(locale, first ? 'tu.first' : 'tu.later')}>+{fmt(first ? pack.firstBonus : pack.bonus)}</td>
+              <td class="p-3 text-right font-medium text-foam-100 max-sm:order-2 max-sm:col-span-3 max-sm:text-left" data-label={t(locale, 'tu.total')}>{fmt(received(pack))}</td>
+              <td class="p-3 text-right text-foam-200 max-sm:order-2 max-sm:col-span-3" data-label={t(locale, 'tu.pulls')}>{fmt(pulls(pack), 1)}</td>
+              <td class="p-3 text-right text-foam-400 max-sm:order-1 max-sm:col-span-4" data-label={t(locale, 'tu.perPull')}>{pulls(pack) ? fmt(pack.priceCny / pulls(pack), 2) : '—'}</td>
             </tr>
           {/each}
         </tbody>
