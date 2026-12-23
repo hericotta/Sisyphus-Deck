@@ -9,6 +9,7 @@ export type StoredPlan = { key: string; plan: Partial<PlanState> };
 
 const PLAN_KEY = 'planner.v1';
 const OWNED_KEY = 'planner.owned.v1';
+const FLOORS_KEY = 'planner.floors.v1';
 export const OWNED_LIMIT = 999_999_999;
 
 export function parsePlans(value: unknown): StoredPlan[] {
@@ -29,6 +30,12 @@ export function parseOwned(value: unknown): Map<string, number> {
       .map(([key, amount]) => [key, cleanAmount(amount)] as [string, number])
       .filter(([key, amount]) => /^(cree|\d{1,9})$/.test(key) && amount > 0)
   );
+}
+
+/** Dungeon id → the highest floor ("03") this player can clear. The page checks it against the tables. */
+export function parseFloors(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([id, floor]) => /^\d{1,9}$/.test(id) && typeof floor === 'string' && /^\d{1,3}$/.test(floor)));
 }
 
 export function cleanAmount(value: unknown): number {
@@ -55,3 +62,5 @@ export const loadPlans = () => parsePlans(read(PLAN_KEY));
 export const savePlans = (plans: StoredPlan[]) => write(PLAN_KEY, plans.map(({ key, plan }) => ({ key, plan })));
 export const loadOwned = () => parseOwned(read(OWNED_KEY));
 export const saveOwned = (owned: ReadonlyMap<string, number>) => write(OWNED_KEY, Object.fromEntries(owned));
+export const loadFloors = () => parseFloors(read(FLOORS_KEY));
+export const saveFloors = (floors: Record<string, string>) => write(FLOORS_KEY, floors);

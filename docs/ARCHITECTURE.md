@@ -113,8 +113,9 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   as in "become the Navigator", it stays) and the avatar on records with `player: true`.
   Without a profile the data goes out unchanged. A page whose texts must keep the game's word
   passes `{ names: false }` (search, news).
-- `src/lib/planner-store.ts` (upgrade plans and owned materials) and `src/lib/checklist.svelte.ts`
-  (achievements and tasks ticked off) keep their data in `localStorage` only.
+- `src/lib/planner-store.ts` (upgrade plans, owned materials, highest dungeon floors) and
+  `src/lib/checklist.svelte.ts` (achievements, tasks and the other rewards of `/resource-totals`
+  ticked off) keep their data in `localStorage` only.
 - `src/lib/transfer-code.ts`: the profile, the read marks, the upgrade plan with the owned
   materials and the ticked entries as a text for another browser. Made and read in the browser only.
 - `src/lib/server/updates.ts`: the announcements and the devlog. To add one, put an entry at the

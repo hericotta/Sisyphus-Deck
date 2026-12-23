@@ -1,8 +1,10 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import { checklist, totalsMark } from '#lib/checklist.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -17,19 +19,25 @@
   let excluded = $state<Record<string, boolean>>({});
   let recurringOff = $state<Record<string, boolean>>({});
   let days = $state(0);
+  // What this visitor has ticked off here, on /achievements or on /tasks no longer counts.
+  onMount(() => checklist.load());
+  const isDone = (item: any) => checklist.done.has(totalsMark(item.id));
 
   const sum = (list: any[]) => {
     const out: Record<string, number> = {};
     for (const entry of list) for (const [key, value] of Object.entries(entry.amounts ?? {})) out[key] = (out[key] ?? 0) + (value as number);
     return out;
   };
-  let categoryTotals = $derived(Object.fromEntries(categories.map((category) => [category.id, sum(category.items)])));
-  let oneTime = $derived(sum(categories.filter((category) => !excluded[category.id]).map((category) => ({ amounts: categoryTotals[category.id] }))));
+  let counted = $derived(categories.filter((category) => !excluded[category.id]).flatMap((category) => category.items));
+  let oneTime = $derived(sum(counted));
+  let received = $derived(sum(counted.filter(isDone)));
+  let categoryLeft = $derived(Object.fromEntries(categories.map((category) => [category.id, sum(category.items.filter((item: any) => !isDone(item)))])));
+  let doneIn = $derived(Object.fromEntries(categories.map((category) => [category.id, category.items.filter(isDone).length])));
   const periodsIn = (period: string, d: number) => (period === 'day' ? d : period === 'week' ? Math.floor(d / 7) : Math.floor(d / 30));
   let recurringTotal = $derived(
     sum(recurring.filter((entry) => !recurringOff[entry.id]).map((entry) => ({ amounts: Object.fromEntries(Object.entries(entry.amounts).map(([key, value]) => [key, (value as number) * periodsIn(entry.period, days || 0)])) })))
   );
-  let grand = $derived(sum([{ amounts: oneTime }, { amounts: days > 0 ? recurringTotal : {} }]));
+  let grand = $derived(sum([...counted.filter((item) => !isDone(item)), { amounts: days > 0 ? recurringTotal : {} }]));
   const pulls = (amounts: Record<string, number>) => (amounts.keyStandard ?? 0) + (totals.crystalPerKey ? Math.floor((amounts.crystal ?? 0) / totals.crystalPerKey) : 0);
 
   const itemLabel = (item: any) => {
@@ -54,10 +62,10 @@
   <section class="grid gap-3 sm:grid-cols-3">
     {#each targets as target (target.id)}
       <div class="panel p-4">
-        <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{text(target.name)}</p>
+        <p class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{text(target.name)}{#if received[target.id]} · {t(locale, 'rt.left')}{/if}</p>
         <p class="mt-1 font-display text-3xl tabular-nums text-foam-100">{fmt(grand[target.id] ?? 0)}</p>
-        <p class="mt-1 text-xs text-foam-500">{t(locale, 'rt.total')}: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
-        {#if !(grand[target.id] ?? 0)}<p class="mt-1 text-xs text-crimson-300">{t(locale, 'rt.noneFree')}</p>{/if}
+        <p class="mt-1 text-xs text-foam-500">{t(locale, 'rt.total')}: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if received[target.id]} · {t(locale, 'rt.received')}: <span class="tabular-nums text-foam-300">{fmt(received[target.id])}</span>{/if}{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
+        {#if !oneTime[target.id] && !recurringTotal[target.id] && !Object.values(excluded).some(Boolean)}<p class="mt-1 text-xs text-crimson-300">{t(locale, 'rt.noneFree')}</p>{/if}
       </div>
     {/each}
   </section>
@@ -71,12 +79,14 @@
   {/if}
 
   <section>
-    <div class="mb-3 flex flex-wrap items-center gap-2">
+    <div class="mb-1 flex flex-wrap items-center gap-2">
       <h2 class="section-title">{t(locale, 'rt.sources')}</h2>
       <button type="button" class="chip ml-auto text-2xs" onclick={() => (excluded = {})}>{t(locale, 'rt.selectAll')}</button>
     </div>
+    <p class="mb-3 text-xs text-foam-400">{t(locale, 'rt.markNote')} {t(locale, 'check.storage')}</p>
     <ul class="space-y-2">
       {#each categories as category (category.id)}
+        {@const all = doneIn[category.id] === category.items.length}
         <li class="panel flex items-start gap-1 p-0">
           <input
             type="checkbox"
@@ -88,15 +98,21 @@
           <details class="min-w-0 flex-1">
             <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3 pl-1.5">
               <span class="font-medium text-foam-100">{t(locale, `rt.cat.${category.id}` as TranslationKey)}</span>
-              <span class="text-2xs text-foam-500 tabular-nums">{category.items.length} {t(locale, 'rt.items')}</span>
+              <span class="text-2xs text-foam-500 tabular-nums">{doneIn[category.id] ? `${doneIn[category.id]}/` : ''}{category.items.length} {t(locale, 'rt.items')}</span>
               <span class="ml-auto flex flex-wrap gap-1.5 text-xs">
-                {#each amountChips(categoryTotals[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>{/each}
+                {#each amountChips(categoryLeft[category.id]) as chip (chip.id)}<span class="chip tabular-nums">{shortName(chip.id)} {fmt(chip.value)}</span>
+                {:else}<span class="chip chip-jade"><Icon name="check" size={11} />{t(locale, 'rt.allReceived')}</span>{/each}
               </span>
             </summary>
-            <ul class="grid grid-cols-1 gap-x-4 border-t border-hull-600/60 py-2 pl-1.5 pr-3 text-xs lg:grid-cols-2">
+            <div class="border-t border-hull-600/60 pl-1.5 pt-2">
+              <button type="button" class="link-muted text-xs" disabled={!checklist.ready} onclick={() => checklist.markAll(category.items.map((item: any) => totalsMark(item.id)), !all)}>{t(locale, all ? 'check.clear' : 'rt.markAll')}</button>
+            </div>
+            <ul class="grid grid-cols-1 gap-x-4 pb-2 pl-1.5 pr-3 text-xs lg:grid-cols-2">
               {#each category.items as item (item.id)}
-                <li class="flex items-baseline gap-2 py-1">
-                  <span class="min-w-0 flex-1 break-words">
+                {@const done = isDone(item)}
+                <li class="flex items-start gap-2 py-1">
+                  <input type="checkbox" class="check-box" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'rt.mark', { name: [itemLabel(item), text(item.sub), item.level && `Lv ${item.level}`].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(totalsMark(item.id), event.currentTarget.checked)} />
+                  <span class="min-w-0 flex-1 break-words {done ? 'line-through' : ''}">
                     {#if item.path}<a href={item.path} class="text-foam-200 hover:text-crimson-300">{itemLabel(item)}</a>{:else}<span class="text-foam-200">{itemLabel(item)}</span>{/if}
                     {#if text(item.sub)}<span class="text-foam-500"> · {text(item.sub)}</span>{/if}
                     {#if item.level}<span class="text-foam-500" title={t(locale, 'stage.level')}> · Lv {item.level}</span>{/if}

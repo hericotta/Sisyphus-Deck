@@ -1,12 +1,16 @@
 /**
- * Achievements and tasks this visitor has ticked off, kept in this browser only.
- * Ids are "ach:1071" and "task:1001".
+ * Achievements, tasks and other one-time rewards this visitor has ticked off, kept in this
+ * browser only. Ids are "ach:1071", "task:1001", and on /resource-totals also "stage:1002",
+ * "pb:30102" (progress boxes), "hobby:3001", "login:2001" and "init:2".
  */
 const STORAGE_KEY = 'checklist.v1';
 
 export function parseChecklist(value: unknown): string[] {
-  return Array.isArray(value) ? [...new Set<string>(value.filter((id) => typeof id === 'string' && /^(ach|task):\d{1,9}$/.test(id)))] : [];
+  return Array.isArray(value) ? [...new Set<string>(value.filter((id) => typeof id === 'string' && /^(ach|task|stage|pb|hobby|login|init):\d{1,9}$/.test(id)))] : [];
 }
+
+/** The mark of a row of /resource-totals: its achievements and tasks are those of their own pages. */
+export const totalsMark = (id: string) => id.replace('ta-', 'ach:').replace('tn-', 'task:').replace('-', ':');
 
 class Checklist {
   #done = $state<string[]>([]);
@@ -42,6 +46,11 @@ class Checklist {
   /** Adds what another browser has ticked off. */
   merge(ids: string[]) {
     this.#change((done) => ids.forEach((id) => done.add(id)));
+  }
+  /** Ticks off a whole list. */
+  markAll(ids: string[], on: boolean) {
+    if (on) this.merge(ids);
+    else this.clear(ids);
   }
   clear(ids: string[]) {
     this.#change((done) => ids.forEach((id) => done.delete(id)));

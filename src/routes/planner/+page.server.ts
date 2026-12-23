@@ -26,10 +26,23 @@ export const load: PageServerLoad = localizedLoad(() => {
         for (const [key, item] of Object.entries<any>(own)) materials[key] ??= { ...item, ...origin(key) };
         return { id: entry.id, name: entry.name, path: entry.path, rare: entry.rareLevel ?? null, image: image(entry) ?? null, upgrade };
       });
+  /** What one run of a floor gives on average, by the keys of `materials`. */
+  const floorsOf = (stages: any[]) => {
+    const keyOf = new Map(Object.entries(materials).map(([key, item]) => [item.path, key]));
+    return stages.map(({ index, cost, recommendedLevel, averages }) => ({
+      index,
+      cost: cost?.num ?? 0,
+      level: recommendedLevel,
+      yields: Object.fromEntries(Object.entries<number>(averages).flatMap(([path, amount]) => (keyOf.has(path) ? [[keyOf.get(path), amount]] : [])))
+    }));
+  };
+  const dungeons = getSystems().resDungeons as any[];
   return {
     heroes: entries(getCharacters(), (hero) => hero.assets?.avatarSrc),
     tidemarks: entries(getTidemarks(), (card) => card.assets?.subAvatarSrc),
     materials,
-    dungeons: (getSystems().resDungeons as any[]).map(({ id, name, subtitle }) => ({ id, name, subtitle, path: `/resource-dungeons#res-${id}` }))
+    // A dungeon that is not open yet has no floors to run.
+    dungeons: dungeons.map(({ id, name, subtitle, locked, stages }) => ({ id, name, subtitle, path: `/resource-dungeons#res-${id}`, floors: locked ? [] : floorsOf(stages) })),
+    vigor: dungeons.flatMap(({ stages }) => stages).find(({ cost }) => cost)?.cost.name ?? null
   };
 });

@@ -10,6 +10,10 @@ export function buildResourceDungeons({
   const CLOSED = 999;
   const levelOf = (row) => Number((row.UnlockList || []).find((rule) => rule.EventType === 1)?.Num) || null;
   const resStageById = new Map(stages.map((stage) => [stage.id, stage]));
+  const stageRowById = new Map((tableData.Stage || []).map((stage) => [stage.ID, stage]));
+  // For the upgrade planner: item page → what one run gives of it on average.
+  const averages = (stageId) =>
+    Object.fromEntries(packContents(stageRowById.get(stageId).RepeatDropID).map((drop) => [dropRef(drop).path, drop.average]));
   const packsOf = (row, field) => (tableData.Stage || []).filter((stage) => row.StageList?.includes(stage.ID)).map((stage) => stage[field]);
   const resDungeons = (tableData.ResDungeon || [])
     .slice()
@@ -37,7 +41,8 @@ export function buildResourceDungeons({
           recommendedLevel: stage.commentLevel,
           cost: stage.cost,
           timeLimit: stage.limitTime,
-          rewards: stage.rewards
+          rewards: stage.rewards,
+          averages: averages(stage.id)
         }))
     }));
 

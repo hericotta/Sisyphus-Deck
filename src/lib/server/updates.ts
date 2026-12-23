@@ -86,6 +86,33 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'planner-runs',
+    date: '2026-12-23',
+    title: {
+      vi: 'Kế hoạch nuôi tính được số lượt và Nguyên Khí cần dùng',
+      en: 'The planner now counts the runs and the Vigor you need',
+      zh: '培养规划现可估算所需次数与元气值'
+    },
+    points: [
+      {
+        vi: 'Kế hoạch nuôi: mỗi phó bản tài nguyên cho biết cần khoảng bao nhiêu lượt và bao nhiêu Nguyên Khí để gom đủ phần còn thiếu, theo lượng rơi trung bình. Bạn có thể chọn tầng cao nhất mình vượt được.',
+        en: 'Upgrade planner: each resource dungeon shows about how many runs and how much Vigor it takes to get what is missing, based on the average drops. You can choose the highest floor you are able to clear.',
+        zh: '培养规划：每个资源副本会按平均掉落估算补齐缺口所需的次数与元气值，并可选择自己能通关的最高层。'
+      },
+      {
+        vi: 'Tổng tài nguyên toàn game: đánh dấu những phần thưởng đã nhận để biết còn nhận được bao nhiêu. Dấu dùng chung với trang Thành tựu và Nhiệm vụ.',
+        en: 'Whole-game totals: tick off the rewards you have received to see how much is still to come. The ticks are shared with the Achievements and Missions pages.',
+        zh: '全游戏资源总计：勾选已领取的奖励，即可查看还能获得多少。勾选与成就、任务页面共用。'
+      },
+      {
+        vi: 'Cửa hàng có thêm icon mặt hàng, ô lọc theo tên và tổng giá khi mua hết hàng có giới hạn trong mỗi kỳ.',
+        en: 'The shops show the icons of their goods, can be filtered by name and tell what buying everything with a limit costs per cycle.',
+        zh: '商店新增商品图标、按名称筛选，以及每个周期买完全部限购商品的总价。'
+      }
+    ],
+    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', zh: '打开培养规划' } }
+  },
+  {
     id: 'better-tools',
     date: '2026-12-23',
     title: {

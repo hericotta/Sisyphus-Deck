@@ -103,6 +103,14 @@ test('what the pages say once for a whole dungeon holds for each of its floors',
       }
     }
     for (const floor of dungeon.stages) assert.deepEqual(floor.rewards, byId.get(floor.id).rewards, `floor ${floor.id}`);
+    // What the planner counts with: the average over every outcome of a run.
+    for (const floor of dungeon.stages) {
+      const expected = outcomes(stageRows.get(floor.id).RepeatDropID);
+      const averages = [...expected.values()].map((amounts) => [...amounts].reduce((sum, [amount, chance]) => sum + amount * chance, 0));
+      const given = Object.values(floor.averages);
+      assert.equal(given.length, averages.length, `floor ${floor.id}`);
+      averages.forEach((average, index) => assert.ok(Math.abs(average - given[index]) < 1e-6 * average, `floor ${floor.id}: ${given[index]} instead of ${average}`));
+    }
   }
 });
 
