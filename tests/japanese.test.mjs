@@ -75,6 +75,42 @@ test('Japanese texts are Japanese: characters, placeholders, no Chinese left', (
   shown(problems);
 });
 
+// docs/JAPANESE.md, "Combat texts": the wording on the right is the one to use.
+const COMBAT_WORDING = [
+  [/味方全員/, '味方全体'],
+  [/ただちに/, '即座に'],
+  [/HPの割合/, 'HP割合'],
+  [/ヘイト/, '現在の対象'],
+  [/与えるダメージ/, '与ダメージ'],
+  [/(?:自身|味方[^。、]*)が受けるダメージ|被ダメージ[^。]*軽減/, '被ダメージが…減少する'],
+  [/アップ|増加させ/, '上昇'],
+  [/秒間続く|秒間持続する/, 'N秒間持続。'],
+  [/重複する|1層ごとに/, '累積する, 1層につき'],
+  [/必殺技の(?:発動|終了)/, '必殺技発動時, 必殺技終了時'],
+  [/以内にいる|以内の敵全体/, 'Nm以内の, Nm以内のすべての敵'],
+  [/%分のHPを回復/, 'HPを…%分回復する'],
+  [/を下回って/, 'HPがN%未満のとき'],
+  [/[一二三四五](?:名|回連続|番目)/, 'arabic numerals']
+];
+
+test('skills, talents, Tidemarks, enemies and buffs say the same thing in the same words', () => {
+  const built = (name) => JSON.parse(fs.readFileSync(path.join('data/normalized', name), 'utf8'));
+  const combat = [
+    ...built('skills.json').map((skill) => skill.description),
+    ...built('characters.json').flatMap((character) => (character.talents ?? []).map((talent) => talent.description)),
+    ...built('tidemarks.json').flatMap((card) => [...(card.equipDesc ?? []).map((row) => row.value), ...(card.talents ?? []).map((talent) => talent.description)]),
+    ...built('enemies.json').flatMap((enemy) => (enemy.skills ?? []).map((skill) => skill.description)),
+    ...built('buffs.json').map((buff) => buff.description)
+  ].filter((text) => text?.ja);
+  assert.ok(combat.length > 500, `${combat.length} combat texts`);
+  const problems = new Set();
+  for (const { ja: text } of combat) {
+    for (const [wrong, right] of COMBAT_WORDING) if (wrong.test(text)) problems.add(`"${text.match(wrong)[0]}" instead of ${right}: ${text.slice(0, 60)}`);
+    if (!text.includes('{0}') && !text.endsWith('。')) problems.add(`no full stop: ${text.slice(-30)}`);
+  }
+  shown([...problems]);
+});
+
 test('readings are hiragana above kanji, one entry a word', () => {
   const problems = [];
   for (const list of [readings, searchReadings]) {

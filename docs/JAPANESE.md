@@ -59,6 +59,29 @@ proposals. Use them as they are; ask the owner before changing one.
 - Everyone keeps his way of speaking: ゼロ says 僕, オプレイ 俺, セヴェリン この僕, リコシェ 俺様, ミコロロ
   speaks politely and stammers, KPW-3 calls himself 当機.
 
+## Combat texts
+
+Skills, talents, Tidemarks, enemies and buffs are written in sentences that end with `。`, and the same
+effect has the same words everywhere (`tests/japanese.test.mjs` checks the most common slips):
+
+| Meaning | Wording |
+| --- | --- |
+| damage | `攻撃力のN%分の物理ダメージ` / `魔法ダメージを与える` |
+| damage dealt, taken | `与ダメージがN%上昇する`, `〜への与ダメージ`; `被ダメージがN%減少する` |
+| a stat goes up, down | `N%上昇する`, `N%低下する` |
+| how long | a sentence of its own: `…上昇する。5秒間持続。`; in brackets with the limit: `（最大3層、8秒間持続）` |
+| healing | `HPを攻撃力のN%分回復する`, each second `HPを毎秒攻撃力のN%分回復する` |
+| shield | `シールドを付与する` (others), `シールドを獲得する` (oneself), `シールド量` |
+| the whole team, all enemies | `味方全体`, `敵全体`; within a range `Nm以内のすべての敵` |
+| the target | `現在の対象`, `HP割合が最も低い味方` |
+| HP limits | `HPがN%未満の対象` / `のとき`, `HPがN%を超える`; the moment it is crossed: `HPがN%を下回ったとき` |
+| at once, each time | `即座に`; `〜するたびに`, with a number `1層につき`, `1回ごとに` |
+| Ultimate | `必殺技発動時`, `必殺技発動後N秒間`, `必殺技終了時` |
+| counting | arabic numerals: allies `名`, enemies and summons `体`, stacks `層` (`最大N層まで累積する`) |
+
+The tower-defense expedition and the card mode have a short style of their own (`ダメージ+20%`), without
+a full stop at the end.
+
 ## Search
 
 `foldText` reads hiragana as katakana, so `らいどん` finds ライドン.
