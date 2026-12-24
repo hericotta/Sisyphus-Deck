@@ -26,13 +26,14 @@ import type { loadTables } from './tables.ts';
 import type { TextMap } from './textmap.ts';
 import type { loadTexts } from './texts.ts';
 
-/** A text by language: Chinese is the game's, `ja` is added last (japanese.ts). */
+/** A text by language: Chinese is the game's, `ja` and `ru` are added last (repository-languages.ts). */
 export interface Text {
   key?: string | null;
   zh: string | null;
   vi?: string | null;
   en?: string | null;
   ja?: string;
+  ru?: string;
 }
 
 /** A text of the game or the site with its key in the text map and where each translation comes from. */

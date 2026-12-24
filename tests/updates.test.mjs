@@ -18,7 +18,7 @@ for (const [name, entries] of Object.entries({ announcements, devlog })) {
       assert.ok(text.length + points.length, `${id} says nothing`);
       if (link) assert.match(link.href, /^\/[\w?=&#/-]*$/, `${id} leads off the site`);
       for (const words of [title, ...text, ...points, ...(link ? [link.label] : [])]) {
-        for (const locale of ['vi', 'en', 'zh', 'ja']) assert.ok(words[locale]?.trim(), `${id} lacks a text in ${locale}`);
+        for (const locale of ['vi', 'en', 'zh', 'ja', 'ru']) assert.ok(words[locale]?.trim(), `${id} lacks a text in ${locale}`);
         for (const locale of ['vi', 'en']) {
           assert.doesNotMatch(words[locale], CJK, `${id}: Chinese in ${locale}`);
           assert.doesNotMatch(words[locale], /[“”‘’]/, `${id}: ${locale} uses straight quotation marks`);

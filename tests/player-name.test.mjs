@@ -30,8 +30,8 @@ function* texts(locale) {
 }
 
 test('the word for the player is the one the build puts into the scripts', () => {
-  const { zh, vi, en, ja } = navigatorName();
-  assert.deepEqual(PLAYER_WORDS, { zh, vi, en, ja });
+  const { zh, vi, en, ja, ru } = navigatorName();
+  assert.deepEqual(PLAYER_WORDS, { zh, vi, en, ja, ru });
 });
 
 test('a script that gives title and name in a row shows the word once', () => {
@@ -63,7 +63,12 @@ test('the characters call the visitor by name', () => {
     ['ja', 'ナビゲーターさんに報告します。', 'Minhさんに報告します。'],
     ['ja', 'ナ、ナビゲーター様……', 'M、Minh様……'],
     ['ja', '戦闘の指揮はナビゲーターの仕事だろ！', '戦闘の指揮はMinhの仕事だろ！'],
-    ['ja', 'ナビゲーターの試験結果を拝見しました。', 'Minhの試験結果を拝見しました。']
+    ['ja', 'ナビゲーターの試験結果を拝見しました。', 'Minhの試験結果を拝見しました。'],
+    ['ru', 'Спасибо, Навигатор!', 'Спасибо, Minh!'],
+    ['ru', 'Н-Навигатор, сегодня годовщина.', 'M-Minh, сегодня годовщина.'],
+    ['ru', 'Больше всех мне нравится Навигатор!', 'Больше всех мне нравится Minh!'],
+    ['ru', 'Навигатор на связи, говорите.', 'Minh на связи, говорите.'],
+    ['ru', 'Я Навигатор, новый Навигатор.', 'Я Minh, новый Навигатор.']
   ]) {
     assert.equal(withPlayerName(text, locale, 'Minh'), expected);
   }
@@ -100,14 +105,22 @@ test('the office keeps its title', () => {
     ['ja', '先代のナビゲーターですか？もちろん……'],
     ['ja', '君は就任したばかりのナビゲーターだし。'],
     ['ja', '俺は通信士だぞ、ナビゲーターじゃない！'],
-    ['ja', 'ナビゲーター・ハンドブック']
+    ['ja', 'ナビゲーター・ハンドブック'],
+    ['ru', 'Здравствуйте, я Навигатор «Сизифа».'],
+    ['ru', 'Ты станешь Навигатором этого корабля.'],
+    ['ru', 'Скандал… Прошлый Навигатор…'],
+    ['ru', 'Навигатор… Что это такое?'],
+    ['ru', 'Навигатор… Я… Навигатор? Кто я… такой… …кто?'],
+    ['ru', 'Я связист, а не Навигатор!'],
+    ['ru', 'Это же будущий «Навигатор» «Сизифа»!'],
+    ['ru', 'Руководство Навигатора']
   ]) {
     assert.equal(withPlayerName(text, locale, 'Minh'), text);
   }
 });
 
 test('where the Chinese speaks of the office only, no translation puts the name', () => {
-  for (const locale of ['vi', 'en', 'ja']) {
+  for (const locale of ['vi', 'en', 'ja', 'ru']) {
     let compared = 0;
     for (const { key, zh, text } of texts(locale)) {
       const original = zh ? playerMentions(zh, 'zh') : [];
@@ -122,11 +135,12 @@ test('where the Chinese speaks of the office only, no translation puts the name'
 
 test('in the real texts the name and the office stay apart, the same way in every language', () => {
   const offices = {};
-  for (const locale of ['zh', 'vi', 'en', 'ja']) {
+  for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) {
     let names = 0;
     let office = 0;
-    // "Navigators" are the people who have held the office, never the visitor.
-    const word = new RegExp(`${PLAYER_WORDS[locale]}(?!s\\b)`, 'g');
+    // "Navigators" are the people who have held the office, never the visitor; a declined Russian
+    // "Навигатора" cannot be replaced by a name.
+    const word = new RegExp(`${PLAYER_WORDS[locale]}(?!s\\b|\\p{Script=Cyrillic})`, 'gu');
     const count = (text) => text.match(word)?.length ?? 0;
     for (const { text } of texts(locale)) {
       const found = playerMentions(text, locale);
@@ -159,7 +173,7 @@ test('stage 0-1 and the rules of the board games keep the title for every visito
   const stage = read('stages.json').find((entry) => entry.name?.key === 'StageName.1001');
   const script = read('story.json').find((entry) => entry.subtitle === '1001ps');
   assert.equal(stage.stageIndex, '0-1');
-  for (const locale of ['zh', 'vi', 'en', 'ja']) {
+  for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) {
     const page = { stage: { name: stage.name, description: stage.description }, title: script.titleValue, place: script.script.stage };
     const personal = personalize(page, locale, player);
     for (const name of [personal.stage.name, personal.title, personal.place.name]) assert.equal(name[locale], PLAYER_WORDS[locale]);

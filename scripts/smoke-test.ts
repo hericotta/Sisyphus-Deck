@@ -235,7 +235,7 @@ try {
   checks.push('/resource-totals names its rows');
 
   // Suggestions of the search box: each language gets its own names, every one with a page.
-  for (const locale of ['vi', 'en', 'zh', 'ja']) {
+  for (const locale of ['vi', 'en', 'zh', 'ja', 'ru']) {
     const answer = await fetch(`${origin}/api/names/${locale}`);
     const rows: [string, string, string][] = await answer.json();
     assert.equal(answer.status, 200, `/api/names/${locale}`);
@@ -281,6 +281,26 @@ try {
   assert.match(spelled, /<mark class="search-hit[^>]*>(?:<!--[^>]*-->|<bdi[^>]*>)*<ruby>汐痕<rp>/, 'the search does not find 汐痕 by its reading');
   assert.match(spoken(spelledList), /href="\/items\/\d+"/, 'a list does not find 汐痕 by its reading');
   checks.push('/search finds Japanese by its reading');
+
+  // Russian: its own names and marks, numbers with a decimal comma, and the player's name in the nominative only.
+  const [russian, russianNamed, russianCharacter, russianSearch] = await Promise.all([
+    withCookie('/story/hobby-300101', 'locale=ru'),
+    withCookie('/story/hobby-300101', `locale=ru; player=${encodeURIComponent('1.Mo')}`),
+    withCookie('/characters/5001', 'locale=ru'),
+    withCookie(`/search?q=${encodeURIComponent('зеро')}`, 'locale=ru')
+  ]);
+  assert.match(russian, /<html lang="ru"/);
+  assert.match(spoken(russian), /Здравствуйте, Навигатор/, 'a Russian conversation does not name the player');
+  assert.match(spoken(russianNamed), /Здравствуйте, Mo/, 'a name in the profile does not reach a Russian conversation');
+  assert.match(spoken(russianCharacter), /<h1[^>]*>(?:<[^>]*>)*Зеро/, 'a character has no Russian name');
+  assert.match(spoken(russianSearch), /«зеро»/, 'the search does not quote the Russian way');
+  assert.match(spoken(russianSearch), /href="\/characters\/5001"/, 'the search does not find a Russian name');
+  for (const html of [russian, russianCharacter]) {
+    const words = [...spoken(html).matchAll(/>([^<]+)/g)].map((match) => match[1]).join(' ');
+    assert.match(words, /[а-я]{4}/);
+    assert.doesNotMatch(words, /[\u3040-\u30ff\u3400-\u9fff]/, 'Chinese or Japanese is left on a Russian page');
+  }
+  checks.push('/story, /characters and /search in Russian');
 
   await expectStatus(origin, '/not-a-route', 404);
   checks.push('/not-a-route 404');

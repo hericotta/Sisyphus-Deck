@@ -117,7 +117,7 @@ test('the site never names the archive (owner decision, see CLAUDE.md)', () => {
     fs.readdirSync(dir, { recursive: true }).map((name) => path.join(dir, name)).filter((file) => /\.(?:svelte|ts|js|css|html|json|txt|svg)$/.test(file)));
   assert.ok(files.length > 100);
   assert.deepEqual(files.filter((file) => fs.readFileSync(file, 'utf8').includes('612346')), []);
-  for (const locale of ['vi', 'en', 'zh', 'ja']) {
-    assert.doesNotMatch(fs.readFileSync(`src/lib/messages/${locale}.ts`, 'utf8'), /fan[- ]?archive|kho tư liệu|kho lưu trữ|资料站|アーカイブサイト|ファンアーカイブ/i, locale);
+  for (const locale of ['vi', 'en', 'zh', 'ja', 'ru']) {
+    assert.doesNotMatch(fs.readFileSync(`src/lib/messages/${locale}.ts`, 'utf8'), /fan[- ]?archive|kho tư liệu|kho lưu trữ|资料站|アーカイブサイト|ファンアーカイブ|фан-?архив|архив фанатов|фанатск\p{L}+ (?:архив|баз)/iu, locale);
   }
 });

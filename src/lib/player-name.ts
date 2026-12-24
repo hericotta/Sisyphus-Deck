@@ -1,7 +1,7 @@
 /**
  * The visitor's own name in the game's texts.
  *
- * The game calls the player by the title of the office: 领航者, "Người Dẫn Lối", "Navigator", ナビゲーター
+ * The game calls the player by the title of the office: 领航者, "Người Dẫn Lối", "Navigator", ナビゲーター, Навигатор
  * (its own scripts have {player} there, which the build fills with the same word). A visitor with
  * a profile is called by the name they chose instead. The same word also names the office itself,
  * and there it has to stay: "become the Navigator", "the previous Navigator", "Navigator's
@@ -10,7 +10,7 @@
  */
 import type { Locale } from './i18n';
 
-export const PLAYER_WORDS: Record<string, string> = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator', ja: 'ナビゲーター' };
+export const PLAYER_WORDS: Record<string, string> = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator', ja: 'ナビゲーター', ru: 'Навигатор' };
 
 type Rule = {
   /** The word, with an article or a stammered first letter that belongs to it. */
@@ -84,6 +84,19 @@ const RULES: Record<string, Rule> = {
       [/いくら$/, /^様でも/],
       [/シーシュポス号通信士、$/, /^のアシスタント$/]
     ]
+  },
+  ru: {
+    // Only the nominative: a name chosen by the visitor cannot be declined, so the Russian texts
+    // have the word in this form wherever the player is meant (docs/RUSSIAN.md).
+    word: /(?<!\p{L})(?:Н-|На… )?Навигатор(?!\p{L})/gu,
+    before:
+      /(?:(?<!\p{L})(?:нов(?:ый|оиспечённый)|прежний|прошлый|предыдущий|будущий|следующий|великий|лучший|настоящий|каждый|любой|этот|мой|твой|ваш|наш|его|официально|кто такой|[Нн]едаром (?:ты|вы)|(?<!\p{L})а не) |игрушка-|· )$/iu,
+    after:
+      /^(?:…? «Сизифа»| (?:всего экипажа|должен (?:подавать|знать)|ты без году|или босс|ведёт экипаж в оборону)|, (?:— капитан|на чьих плечах|а этот противный)| — это тот|… (?:Что это|Я… Навигатор)|\? (?:Какое странное|Занятно|В моей жизни))/u,
+    around: [
+      [/[«„]$/, /^[»“]/],
+      [/(?<!\p{L})Я… $/u, /^\? Кто/]
+    ]
   }
 };
 
@@ -111,7 +124,7 @@ export function withPlayerName(text: string, locale: Locale, name: string): stri
   for (const { index, match, office } of playerMentions(text, locale)) {
     if (office) continue;
     // "N-Navigator" (or "Người, Người Dẫn Lối") stammers on the first letter of the name, too.
-    const stammer = /^(?:[Tt]he )?(N-|Ng-|Người[,…] |领、|ナ、)/.exec(match)?.[1];
+    const stammer = /^(?:[Tt]he )?(N-|Ng-|Người[,…] |领、|ナ、|Н-|На… )/.exec(match)?.[1];
     const first = [...name][0];
     out += text.slice(end, index) + (stammer ? first + (stammer.endsWith('、') ? '、' : '-') : '') + name;
     end = index + match.length;

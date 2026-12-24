@@ -2,7 +2,7 @@ import type { Localized } from './format';
 import { canReadAloud, spokenParts } from './ruby';
 
 /**
- * Lower-case text without accents, so "thuy trieu" finds "Thủy Triều". Hiragana becomes katakana, so
+ * Lower-case text without accents, so "thuy trieu" finds "Thủy Triều" and "елка" finds "ёлка". Hiragana becomes katakana, so
  * "ぜろ" finds "ゼロ", and keeps its voiced marks (か is not が); Chinese characters pass through unchanged.
  */
 export function foldText(value: unknown): string {
@@ -93,7 +93,7 @@ export function searchText(values: unknown[]): string {
 
 /** A localized text in every language of the site, for searchText. */
 export function everyLanguage(value: Localized | null | undefined): (string | null | undefined)[] {
-  return value ? [value.zh, value.vi, value.en, value.ja] : [];
+  return value ? [value.zh, value.vi, value.en, value.ja, value.ru] : [];
 }
 
 /**

@@ -23,7 +23,8 @@ const phraseTotal = targetLanguages.find((entry) => typeof entry.phrases?.total 
 
 /** Languages translated in this repository (data/localization/<code>) instead of on Crowdin, so its registry does not know them. */
 const repositoryLanguages: RegistryLanguage[] = [
-  { crowdinId: 'ja', websiteLocale: 'ja', nativeName: '日本語', shortCode: 'JA', htmlLang: 'ja', enabled: true, translationReady: true }
+  { crowdinId: 'ja', websiteLocale: 'ja', nativeName: '日本語', shortCode: 'JA', htmlLang: 'ja', enabled: true, translationReady: true },
+  { crowdinId: 'ru', websiteLocale: 'ru', nativeName: 'Русский', shortCode: 'RU', htmlLang: 'ru', enabled: true, translationReady: true }
 ];
 
 /** The translations that have usable text, then the source language. */

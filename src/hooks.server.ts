@@ -20,7 +20,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   // Browsers drop a cookie after 400 days: each visit starts the count again.
   if (player && event.request.headers.get('sec-fetch-dest') === 'document') keepPlayer(event.cookies, event.url, player);
 
-  const vietnamese = event.locals.locale === 'vi';
+  const { locale } = event.locals;
   const response = await resolve(event, {
     // Load the fonts together with the style sheet instead of after it: the display numerals are
     // on every page, and a font that comes late makes the browser lay the page out again.
@@ -29,7 +29,8 @@ export const handle: Handle = async ({ event, resolve }) => {
       type === 'css' ||
       path.includes('noto-sans-latin-wght') ||
       path.includes('archivo-black-latin-400') ||
-      (vietnamese && path.includes('noto-sans-vietnamese-wght')),
+      (locale === 'vi' && path.includes('noto-sans-vietnamese-wght')) ||
+      (locale === 'ru' && path.includes('noto-sans-cyrillic-wght')),
     transformPageChunk: ({ html }) => withShareTitle(html.replace('%lang%', htmlLangForLocale(event.locals.locale)))
   });
 

@@ -10,7 +10,7 @@
 import { plainText } from './localized.ts';
 import type { Needs, Src, StoryEntry, Text } from './types.ts';
 
-const LOCALES = ['zh', 'vi', 'en', 'ja'] as const;
+const LOCALES = ['zh', 'vi', 'en', 'ja', 'ru'] as const;
 type MaybeText = Text | null | undefined;
 type PerLocale = Record<(typeof LOCALES)[number], string | null>;
 const EXCERPT_LENGTH = 220;

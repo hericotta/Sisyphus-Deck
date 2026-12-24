@@ -4,7 +4,7 @@ import path from 'node:path';
 import { loadArt, splashBase } from './lib/art.ts';
 import { dropRedirects } from './lib/drops.ts';
 import { buildItems, itemRedirects, linkItems } from './lib/items.ts';
-import { addJapanese } from './lib/japanese.ts';
+import { addRepositoryLanguages } from './lib/repository-languages.ts';
 import { buildMeta } from './lib/meta.ts';
 import { loadProfiles } from './lib/profile.ts';
 import { buildCharacters } from './lib/records/characters.ts';
@@ -160,7 +160,7 @@ function main() {
 
   linkItems({ items, itemFor, itemOf, rewardItem, tables: tableData, stages, characters, tidemarks, enemies, recipes, systems });
 
-  addJapanese({ characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, recipes, story: storyEntries, systems }, ROOT);
+  addRepositoryLanguages({ characters, tidemarks, upcoming, skills, equipment, items, enemies, stages, buffs, recipes, story: storyEntries, systems }, ROOT);
 
   console.log('Building search index...');
   const searchDocs = buildSearchIndex({

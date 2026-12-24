@@ -12,6 +12,8 @@ type Fields = Record<string, unknown>;
 
 /** "{SkillCdMs/1000}" or "{Trashcan.P2}": a field of the card's row or of another card's, then *, / and + from left to right. */
 const FIELD = /\{(?:([A-Z]\w*)\.)?(\w+)((?:[*/+](?:\d+|[A-Z]\w*))*)\}/g;
+/** Vietnamese and Russian write 1,5 where the others write 1.5. */
+const decimal = (value: string, language: string) => (language === 'vi' || language === 'ru' ? value.replace('.', ',') : value);
 const APPLY: Record<string, (a: number, b: number) => number> = { '*': (a, b) => a * b, '/': (a, b) => a / b, '+': (a, b) => a + b };
 
 function fillFields(text: Record<string, string>, row: Unit, rowByKind: Map<string, Unit>) {
@@ -21,7 +23,7 @@ function fillFields(text: Record<string, string>, row: Unit, rowByKind: Map<stri
     if (!Number.isFinite(value) || value === 0) throw new Error(`data/localization/deck-card-rules.json: ${row.Kind} has no ${kind ?? row.Kind}.${field}`);
     return String(Math.round(value * 100) / 100);
   };
-  return Object.fromEntries(Object.entries(text).map(([language, line]) => [language, line.replace(FIELD, (...match: Parameters<typeof number>) => (language === 'vi' ? number(...match).replace('.', ',') : number(...match)))]));
+  return Object.fromEntries(Object.entries(text).map(([language, line]) => [language, line.replace(FIELD, (...match: Parameters<typeof number>) => decimal(number(...match), language))]));
 }
 
 export function buildDeckBattle({
@@ -39,7 +41,7 @@ export function buildDeckBattle({
       typeof text === 'string'
         ? text.replace(/\{(?:Dur|P([1-8])([sx]?))\}/g, (_, slot, unit) => {
             const value = String(slot ? ((row as Fields)[`P${slot}`] as number ?? 0) / PER[unit] : (row.DurMs ?? 0) / 1000);
-            return lang === 'vi' ? value.replace('.', ',') : value;
+            return decimal(value, lang);
           })
         : text;
     return {

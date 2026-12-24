@@ -24,8 +24,9 @@ Text that is not in the text map has its own files:
   translation per Chinese text; `lines` holds the few lines (`"3001ps:73"`) whose Chinese somebody
   else says too, in another tone
 - character archives taken over from the archive site: `data/archive-overlay/`
-- all of the Japanese, which the game does not have: `data/localization/ja/` ([`JAPANESE.md`](JAPANESE.md))
-- the website's own wording: `src/lib/messages/{vi,en,ja,zh}.ts`
+- all of the Japanese and Russian, which the game does not have: `data/localization/ja/`
+  ([`JAPANESE.md`](JAPANESE.md)) and `data/localization/ru/` ([`RUSSIAN.md`](RUSSIAN.md))
+- the website's own wording: `src/lib/messages/{vi,en,ja,ru,zh}.ts`
 
 `data/secondary/game_items_vi.json` and `game_items.json` are kept and hash-checked, but no
 longer read by the build: the text maps cover every item name.

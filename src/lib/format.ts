@@ -6,6 +6,7 @@ export type Localized = {
   vi?: string | null;
   en?: string | null;
   ja?: string | null;
+  ru?: string | null;
   viSource?: string | null;
   enSource?: string | null;
   translations?: Record<string, string>;
@@ -26,7 +27,7 @@ export function display(value: Localized | null | undefined, locale: Locale): Di
   if (generic && generic.trim()) {
     return { text: generic, fallback: false, missing: false, locale, resolvedLocale: locale };
   }
-  if (locale === 'vi' || locale === 'zh' || locale === 'en' || locale === 'ja') {
+  if (locale === 'vi' || locale === 'zh' || locale === 'en' || locale === 'ja' || locale === 'ru') {
     const direct = value[locale];
     if (direct && direct.trim()) {
       return { text: direct, fallback: false, missing: false, locale, resolvedLocale: locale };
@@ -50,6 +51,7 @@ export function localeTag(locale: Locale): string {
   if (locale === 'zh') return 'zh-CN';
   if (locale === 'en') return 'en-US';
   if (locale === 'ja') return 'ja-JP';
+  if (locale === 'ru') return 'ru-RU';
   // Any other registry locale (de, fr, pt-BR, …) is a valid BCP 47 tag on its own.
   try {
     return Intl.getCanonicalLocales(locale)[0] ?? 'en-US';
@@ -59,7 +61,7 @@ export function localeTag(locale: Locale): string {
 }
 
 /** The mark between thousands and the decimal mark. */
-const NUMBER_MARKS: Record<string, [string, string]> = { vi: ['.', ','], en: [',', '.'], ja: [',', '.'], zh: [',', '.'] };
+const NUMBER_MARKS: Record<string, [string, string]> = { vi: ['.', ','], en: [',', '.'], ja: [',', '.'], ru: ['\u00a0', ','], zh: [',', '.'] };
 
 /** The digits of a plain decimal number, rounded half up at `max` decimals and grouped as `Intl` does it. */
 function writeNumber(value: number, [group, point]: [string, string], min: number, max: number): string | null {
@@ -110,6 +112,11 @@ export function formatNumber(
   const numeric = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(numeric)) return String(value);
   return numberFormat(locale).format(numeric);
+}
+
+/** A level next to a name: "Lv.80", in Russian "Ур. 80". A few places write "Lv 80". */
+export function levelText(level: number | string, locale: Locale, mark = 'Lv.'): string {
+  return `${locale === 'ru' ? 'Ур. ' : mark}${level}`;
 }
 
 /** How many of an item: "×5", or "×17–59" where the amount varies. */
@@ -196,7 +203,9 @@ export function formatTimestamp(value: string | number | Date | null | undefined
   if (value === null || value === undefined || value === '') return null;
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat(localeTag(locale), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+  const written = new Intl.DateTimeFormat(localeTag(locale), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+  // Next to a month name the year needs no "г." in Russian; the line stays short.
+  return locale === 'ru' ? written.replace(/\s+г\./, '') : written;
 }
 
 /**
@@ -277,15 +286,15 @@ export function typeTone(type: string): string {
 
 export function typeLabel(locale: Locale, type: string): string {
   const labels: Record<string, Record<Locale, string>> = {
-    character: { vi: 'Nhân vật', en: 'Character', ja: 'キャラクター', zh: '角色' },
-    'tidemark': { vi: 'Vết Triều', en: 'Tidemark', ja: '汐痕', zh: '汐痕' },
-    equipment: { vi: 'Trang bị', en: 'Equipment', ja: '装備', zh: '装备' },
-    item: { vi: 'Vật phẩm', en: 'Item', ja: 'アイテム', zh: '物品' },
-    enemy: { vi: 'Kẻ địch', en: 'Enemy', ja: '敵', zh: '敌人' },
-    stage: { vi: 'Màn chơi', en: 'Stage', ja: 'ステージ', zh: '关卡' },
-    buff: { vi: 'Hiệu ứng', en: 'Buff', ja: 'バフ', zh: '增益' },
-    recipe: { vi: 'Công thức', en: 'Recipe', ja: 'レシピ', zh: '配方' },
-    story: { vi: 'Cốt truyện', en: 'Story', ja: 'ストーリー', zh: '剧情' }
+    character: { vi: 'Nhân vật', en: 'Character', ja: 'キャラクター', ru: 'Персонаж', zh: '角色' },
+    'tidemark': { vi: 'Vết Triều', en: 'Tidemark', ja: '汐痕', ru: 'След прилива', zh: '汐痕' },
+    equipment: { vi: 'Trang bị', en: 'Equipment', ja: '装備', ru: 'Снаряжение', zh: '装备' },
+    item: { vi: 'Vật phẩm', en: 'Item', ja: 'アイテム', ru: 'Предмет', zh: '物品' },
+    enemy: { vi: 'Kẻ địch', en: 'Enemy', ja: '敵', ru: 'Враг', zh: '敌人' },
+    stage: { vi: 'Màn chơi', en: 'Stage', ja: 'ステージ', ru: 'Этап', zh: '关卡' },
+    buff: { vi: 'Hiệu ứng', en: 'Buff', ja: 'バフ', ru: 'Эффект', zh: '增益' },
+    recipe: { vi: 'Công thức', en: 'Recipe', ja: 'レシピ', ru: 'Рецепт', zh: '配方' },
+    story: { vi: 'Cốt truyện', en: 'Story', ja: 'ストーリー', ru: 'Сюжет', zh: '剧情' }
   };
   return labels[type]?.[locale] ?? type;
 }
@@ -302,6 +311,7 @@ export function opening(text: string, locale: Locale): string {
 
 /** A quoted line, in the quotation marks of the language. */
 export function quoted(line: string, locale: Locale): string {
+  if (locale === 'ru') return `«${line}»`;
   return locale === 'zh' || locale === 'ja' ? `「${line}」` : `"${line}"`;
 }
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatPermilleAsPercent } from '#lib/format';
+  import { display, formatPermilleAsPercent, levelText } from '#lib/format';
   import { ATTRIBUTE_FIELDS, formatAttributeField } from '#lib/attribute-registry';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -121,7 +121,7 @@
           <input type="hidden" name="ids" value={data.ids.join(',')} />
           <label for="cmp-level" class="text-foam-400">{t(locale, 'common.level')}</label>
           <select id="cmp-level" name="level" class="select" onchange={(event) => (event.currentTarget.form as HTMLFormElement).requestSubmit()}>
-            {#each levelOptions as value (value)}<option {value} selected={value === data.level}>Lv.{value}</option>{/each}
+            {#each levelOptions as value (value)}<option {value} selected={value === data.level}>{levelText(value, locale)}</option>{/each}
           </select>
           <noscript><button type="submit" class="btn btn-ghost h-8 text-xs">OK</button></noscript>
         </form>
@@ -137,7 +137,7 @@
         >
           <thead>
             <tr class="border-b border-hull-600/60 align-bottom">
-              <th class="sticky left-0 w-24 bg-hull-900/95 p-2 text-left sm:p-3 text-2xs uppercase tracking-wide text-foam-500 sm:w-40">Lv.{data.level}</th>
+              <th class="sticky left-0 w-24 bg-hull-900/95 p-2 text-left sm:p-3 text-2xs uppercase tracking-wide text-foam-500 sm:w-40">{levelText(data.level, locale)}</th>
               {#each data.compared as hero (hero.id)}
                 <th class="p-2 text-left align-top font-normal sm:p-3">
                   <a href={hero.path} class="flex items-center gap-2.5 font-display underline-offset-4 hover:underline max-sm:flex-col max-sm:items-start max-sm:gap-1.5">

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, levelText } from '#lib/format';
   import { r2Src } from '#lib/assets';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
@@ -83,7 +83,7 @@
         <span class="flex items-center gap-2 pl-7">
           {#if stage.stageIndex}<span class="chip stage-stub">{stage.stageIndex}</span>{/if}
           {#if stage.chapter}<span class="truncate text-2xs text-foam-500"><RubyText text={display(stage.chapter, locale).text} /></span>{/if}
-          {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>Lv {stage.commentLevel}</span>{/if}
+          {#if stage.commentLevel}<span class="ml-auto shrink-0 text-2xs tabular-nums text-foam-400" title={t(locale, 'stage.level')}>{levelText(stage.commentLevel, locale, 'Lv ')}</span>{/if}
         </span>
         <span class="min-w-0">
           <span class="link-tile-title {done ? 'line-through decoration-foam-500' : ''}"><RubyText text={name.text ?? `${t(locale, 'stage.title')} #${stage.id}`} /></span>

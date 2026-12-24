@@ -29,7 +29,7 @@ test('every character has all skills: attack, skill, Ultimate and five Reconstru
     assert.equal(resonance.length, 5, `${id}`);
     for (const entry of [normal, skill, ultimate, ...resonance]) {
       assert.ok(entry?.skillId && entry.iconSrc, `${id}: a skill is missing`);
-      for (const locale of ['zh', 'vi', 'en', 'ja']) assert.ok(entry.name[locale] && entry.description[locale], `${entry.dataName} ${locale}`);
+      for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) assert.ok(entry.name[locale] && entry.description[locale], `${entry.dataName} ${locale}`);
     }
     assert.equal(new Set([normal, skill, ultimate, ...resonance].map((entry) => entry.skillId)).size, 8, `${id}: a skill is listed twice`);
     assert.deepEqual(skills.filter((entry) => entry.category === 'ultimate').map((entry) => entry.skillId), [ultimate.skillId]);

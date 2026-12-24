@@ -16,7 +16,8 @@ searchable, structured read model.
 - Repository: `https://github.com/hericotta/Sisyphus-Deck` (public, default branch `main`).
 - Package name in `package.json`: `scarlet-tide-wiki` (historical; the product name is Sisyphus).
 - Languages: Vietnamese (`vi`) and English (`en`) targets, Simplified Chinese (`zh`) source, and
-  Japanese (`ja`), which the game does not have and this repository writes itself ([`JAPANESE.md`](JAPANESE.md));
+  Japanese (`ja`) and Russian (`ru`), which the game does not have and this repository writes itself
+  ([`JAPANESE.md`](JAPANESE.md), [`RUSSIAN.md`](RUSSIAN.md));
   content keys are `zh-Hans` TextMap keys.
 - No user accounts, no admin console, no write API, no database server. The site is a
   read-only SSR application over generated JSON.

@@ -4,11 +4,11 @@ import type { Text } from './types.ts';
  * Runtime placeholders of the game's text, filled with the word a reader outside
  * the game would see. Every function takes a localized value ({ zh, vi, en, … }).
  */
-const LANGUAGES = ['zh', 'vi', 'en', 'ja'] as const;
+const LANGUAGES = ['zh', 'vi', 'en', 'ja', 'ru'] as const;
 type Words = Record<string, string>;
 type Translated = Text & { translations?: Words };
-const NAVIGATOR = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator', ja: 'ナビゲーター' };
-const CHARACTER = { zh: '角色', vi: 'nhân vật', en: 'the character', ja: 'キャラクター' };
+const NAVIGATOR = { zh: '领航者', vi: 'Người Dẫn Lối', en: 'Navigator', ja: 'ナビゲーター', ru: 'Навигатор' };
+const CHARACTER = { zh: '角色', vi: 'nhân vật', en: 'the character', ja: 'キャラクター', ru: 'персонаж' };
 
 function fill<T extends Translated | null | undefined>(value: T, pattern: RegExp, words: Words): T {
   if (!value || typeof value !== 'object') return value;

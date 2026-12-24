@@ -1,7 +1,7 @@
 # Sisyphus · ZeroERA Database
 
-A community database for **Thủy Triều Đỏ: ZeroERA** in English, Vietnamese, Japanese and
-Simplified Chinese: characters, Tidemarks, equipment, items, enemies, stages, story and game modes. It is
+A community database for **Thủy Triều Đỏ: ZeroERA** in English, Vietnamese, Japanese,
+Russian and Simplified Chinese: characters, Tidemarks, equipment, items, enemies, stages, story and game modes. It is
 built from the game's own tables and text map and is not an official site.
 
 Live: <https://sisyphus-ze.vercel.app>
@@ -79,6 +79,7 @@ There is no database, no login and no write API. Every page is rendered on the s
 | Colours, type, layout patterns | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) |
 | Translation layers and their order | [`docs/TRANSLATION_POLICY.md`](docs/TRANSLATION_POLICY.md) |
 | Japanese texts, readings above kanji, terms | [`docs/JAPANESE.md`](docs/JAPANESE.md) |
+| Russian texts, the player's name, terms | [`docs/RUSSIAN.md`](docs/RUSSIAN.md) |
 | Pictures, voices and the R2 bucket | [`docs/ASSET_R2_PIPELINE.md`](docs/ASSET_R2_PIPELINE.md) |
 | Story scripts and chapters of the fan archive | [`docs/ARCHIVE_612346_INTEGRATION.md`](docs/ARCHIVE_612346_INTEGRATION.md) |
 | Game source files and their fields | [`docs/SOURCE_INVENTORY.md`](docs/SOURCE_INVENTORY.md), [`docs/SOURCE_TABLE_SCHEMA_INVENTORY.md`](docs/SOURCE_TABLE_SCHEMA_INVENTORY.md) |

@@ -62,7 +62,8 @@ data/
   crowdin/                       the Vietnamese and English text maps, corrected here
   archive-overlay/               story scripts and character chapters of the fan archive
   localization/                  language registry, intelligence, candidates, story literals,
-                                 ja/ (the Japanese of the site, docs/JAPANESE.md)
+                                 ja/ and ru/ (the Japanese and Russian of the site,
+                                 docs/JAPANESE.md, docs/RUSSIAN.md)
   assets/                        R2 listings + registries
   normalized/                    generated read model (git-ignored, 17 files)
   reference/                     reference archive only
@@ -124,7 +125,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 - `src/lib/transfer-code.ts`: the profile, the read marks, the upgrade plan with the owned
   materials and the ticked entries as a text for another browser. Made and read in the browser only.
 - `src/lib/server/updates.ts`: the announcements and the devlog. To add one, put an entry at the
-  top of its list, in all four languages; the home page shows the first of each list.
+  top of its list, in all five languages; the home page shows the first of each list.
   `src/lib/news-read.ts` and `NewsPopup.svelte`: the newest announcement opens in a window once,
   over the first page a visitor opens. The layout load sends it only while the cookie does not
   name it, and the code of the window is loaded only then.
@@ -190,9 +191,9 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.ts`.
 
 ## 6. Localization (i18n)
 
-- Content locales: `zh` source + `en`, `vi` (the two configured in `languages.json`) + `ja`, which
-  the site adds itself (`src/lib/languages.ts`, [`JAPANESE.md`](JAPANESE.md)). UI catalogues exist for
-  these four; `loadMessages()` falls back to `en`, `t()` falls back locale → en → vi → `"Unverified"`/`"Chưa xác minh"` → `—`.
+- Content locales: `zh` source + `en`, `vi` (the two configured in `languages.json`) + `ja` and `ru`,
+  which the site adds itself (`src/lib/languages.ts`, [`JAPANESE.md`](JAPANESE.md), [`RUSSIAN.md`](RUSSIAN.md)).
+  UI catalogues exist for these five; `loadMessages()` falls back to `en`, `t()` falls back locale → en → vi → `"Unverified"`/`"Chưa xác minh"` → `—`.
 - Locale state lives in a `locale` cookie (not in the URL), set by `LanguagePicker.svelte` or
   `/api/locale/[locale]`. `defaultLocale()` prefers `en`.
 - Japanese pages show the readings of difficult kanji: `RubyText.svelte` asks `src/lib/ruby.ts`,

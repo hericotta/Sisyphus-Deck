@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { isTranslationKey, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
-  import { display, displayName, formatNumber, rarityLabel, rarityStyle } from '#lib/format';
+  import { display, displayName, formatNumber, levelText, rarityLabel, rarityStyle } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
@@ -405,7 +405,7 @@
               <LinkTile
                 href={card.path}
                 title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
-                subtitle={`Lv ${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`}
+                subtitle={levelText(`${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`, locale, 'Lv ')}
                 src={card.iconSrc}
                 icon="cards"
                 size={52}

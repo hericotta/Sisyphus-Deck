@@ -2,7 +2,7 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatNumber, rarityStyle } from '#lib/format';
+  import { display, formatNumber, levelText, rarityStyle } from '#lib/format';
   import { onMount } from 'svelte';
   import { addCosts, cleanPlan, expToItems, levelCosts, skillCosts, sortedEntries } from '#lib/planner';
   import { loadPlans, savePlans } from '#lib/planner-store';
@@ -97,7 +97,7 @@
   <div>
     <div class="mb-2 flex flex-wrap items-baseline justify-between gap-2">
       <h3 class="text-sm font-semibold text-foam-100">{t(locale, 'planner.levelMats')}</h3>
-      <span class="text-2xs text-foam-400">Lv.{levelFrom} → Lv.{levelTo} · {tf(locale, 'planner.ascensions', { n: ascensionCount })}</span>
+      <span class="text-2xs text-foam-400">{levelText(levelFrom, locale)} → {levelText(levelTo, locale)} · {tf(locale, 'planner.ascensions', { n: ascensionCount })}</span>
     </div>
     {@render mats(levelList)}
     <div class="mt-3">
