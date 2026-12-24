@@ -61,6 +61,20 @@
           <li class="text-foam-200"><RubyText text={t(locale, `phone.way.${way}` as any)} /></li>
         {/each}
       </ul>
+      {#if phone.tiers?.length}
+        <h3 class="sub-head mt-4">{t(locale, 'phone.tiers')}</h3>
+        <ol class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {#each phone.tiers as tier (tier.level)}
+            <li class="tile">
+              <p class="flex items-baseline justify-between gap-2">
+                <span class="font-display text-sm text-foam-100"><RubyText text={text(tier.name)} /></span>
+                <span class="text-2xs tabular-nums text-foam-500">{tf(locale, 'phone.tierFrom', { level: tier.level })}</span>
+              </p>
+              {#if text(tier.heart)}<p class="mt-1 text-xs leading-5 text-foam-300"><RubyText text={quoted(text(tier.heart) ?? '', locale)} /></p>{/if}
+            </li>
+          {/each}
+        </ol>
+      {/if}
       <p class="mt-3 text-sm text-foam-300">{tf(locale, 'phone.letters', { days: phone.letterDays.join(', ') })} <a href="/story" class="link">{t(locale, 'phone.lettersLink')}</a></p>
       <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'phone.aiNote')} /></p>
     </div>
@@ -128,6 +142,21 @@
       </table>
     </div>
     <p class="mt-1 text-xs text-foam-500">{t(locale, 'phone.birthdayNote')}</p>
+    {#if phone.birthdayReplies?.length}
+      <h3 class="sub-head mt-4">{t(locale, 'phone.birthdayReply')}</h3>
+      <ul class="mt-2 grid gap-2 lg:grid-cols-2">
+        {#each phone.birthdayReplies as reply (reply.hero)}
+          {@const hero = heroById.get(reply.hero) as any}
+          <li class="panel-flat flex items-start gap-2.5 p-3">
+            {#if hero}<Portrait src={hero.iconSrc} size={36} round />{/if}
+            <div class="min-w-0">
+              <p class="text-2xs text-foam-500">{#if hero}<RubyText text={heroName(hero)} />{:else}{t(locale, 'react.generic')}{/if}</p>
+              <p class="mt-0.5 text-sm leading-6 text-foam-200"><RubyText text={quoted(text(reply.text) ?? '', locale)} /></p>
+            </div>
+          </li>
+        {/each}
+      </ul>
+    {/if}
   </section>
 
   <section id="ph-items" class="anchor-target">

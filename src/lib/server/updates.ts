@@ -62,6 +62,37 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'card-rules-and-relationship-texts',
+    date: '2026-12-24',
+    title: {
+      vi: 'Bổ sung văn bản game còn thiếu: luật từng thẻ bài, bậc quan hệ, lời đáp sinh nhật',
+      en: 'Missing game texts added: card rules, relationship tiers, birthday replies',
+      ja: '不足していたゲーム内テキストを追加：カードの効果、関係の段階、誕生日の返事',
+      zh: '补充缺失的游戏文本：卡牌规则、关系阶段、生日回复'
+    },
+    points: [
+      {
+        vi: '38 trên 41 thẻ của Thẻ Bài Boong Tàu có thêm mục "Chi tiết": tầm đánh, nhịp ra đòn, điều kiện kích hoạt. Mọi con số lấy thẳng từ bảng của game, vì mô tả gốc còn giữ nhiều số cũ. Ba thẻ còn lại chưa có mô tả trong dữ liệu.',
+        en: '38 of the 41 cards of Deck Defense have a new "Details" fold: range, attack interval, what triggers them. Every number comes straight from the game table, because many of the original descriptions still carry old numbers. The other three cards have no description in the data.',
+        ja: '甲板防衛戦のカード41枚のうち38枚に「詳細」を追加しました。射程、攻撃の間隔、発動の条件が分かります。もとの説明文には古い数値が多く残っているため、数値はすべてゲームのデータから直接取っています。残りの3枚は、データに説明文がありません。',
+        zh: '甲板保卫战的 41 张卡牌中有 38 张新增“详情”：射程、攻击间隔、触发条件。原说明里不少数值已过时，因此所有数字都直接取自游戏数据表。其余 3 张在数据中没有说明。'
+      },
+      {
+        vi: 'Trang Điện thoại có tên năm bậc quan hệ theo cấp Độ Thân Thiết kèm lời tâm sự, và câu trả lời khi bạn chúc mừng sinh nhật.',
+        en: 'The Phone page shows the five relationship tiers by Affinity level with the thought that comes with each, and the replies to your birthday wishes.',
+        ja: '通信機のページに、好感度レベルごとの五つの関係とその気持ち、誕生日を祝ったときの返事を追加しました。',
+        zh: '通讯器页面新增按好感度等级划分的五个关系阶段及心声，以及送上生日祝福后的回复。'
+      },
+      {
+        vi: 'Trực Tiếp Khoang Tàu có thêm ba địa điểm ngoài tàu; mục kịch bản không dùng của Cốt truyện có thêm hai cảnh hướng dẫn.',
+        en: 'Cabin Live lists three places off the ship, and the unused scripts of the Story page gain two tutorial scenes.',
+        ja: '船室ライブに船の外の場所を三つ、ストーリーの未使用スクリプトにチュートリアルの場面を二つ追加しました。',
+        zh: '舱内实况新增三处船外地点；剧情页的未使用剧本新增两段教学场景。'
+      }
+    ],
+    link: { href: '/deck-battle', label: { vi: 'Xem thẻ bài', en: 'See the cards', ja: 'カードを見る', zh: '查看卡牌' } }
+  },
+  {
     id: 'separate-dialogue-lines',
     date: '2026-12-24',
     title: {

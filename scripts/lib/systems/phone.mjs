@@ -28,6 +28,13 @@ export function buildPhone({ tableData, zhMap, tidemarks, characterById, heroBri
     reactionGeneric: (tableData.PlayEventLine || [])
       .filter((row) => row.Review !== 2 && row.ID < 10000 && zhMap.has(row.TextKey))
       .map((row) => ({ event: row.Event, text: textOrNull(row.TextKey) })),
+    // What the bond is called from each Affinity level on, with the thought that comes with it.
+    tiers: (tableData.RelationTier || [])
+      .filter((row) => !row.HeroId)
+      .sort((a, b) => a.Level - b.Level)
+      .map((row) => ({ level: row.Level, name: textOrNull(row.Name), heart: textOrNull(row.Heart) })),
+    // Row 0 answers for everyone without an answer of their own.
+    birthdayReplies: (tableData.BirthdayReply || []).map((row) => ({ hero: row.ID || null, text: textOrNull(row.Text) })).filter((row) => row.text),
     letterDays: [...new Set((tableData.LetterTemplate || []).map((row) => row.Day).filter((day) => day > 0))].sort((a, b) => a - b),
     tidemarks: tidemarks
       .map((card) => {

@@ -3360,20 +3360,20 @@
 {"sourceKey":"RelationTier.Call.500104","source":"领航者","target":"Navigator","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"RelationTier.Call.500105","source":"领航者","target":"Navigator","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"RelationTier.Call.500107","source":"领航者","target":"Navigator","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Heart.3","source":"和领航者在一起的时候，好像越来越自在了。","target":"When I'm with the Navigator, I seem more and more at ease.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Heart.4","source":"有什么事的时候，我第一个想到的就是领航者。","target":"Whenever something happens, the first person I think of is the Navigator.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Heart.5","source":"以后也想一直和领航者一起出航。","target":"From now on I also want to always sail together with the Navigator.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Heart.7","source":"能遇到领航者，真好。","target":"Meeting the Navigator—truly wonderful.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.1","source":"初识","target":"First Acquaintance","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Heart.3","source":"和领航者在一起的时候，好像越来越自在了。","target":"Being around the Navigator feels more and more natural.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Heart.4","source":"有什么事的时候，我第一个想到的就是领航者。","target":"Whenever something comes up, the Navigator is the first person I think of.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Heart.5","source":"以后也想一直和领航者一起出航。","target":"From here on out, I want to keep setting sail with the Navigator.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Heart.7","source":"能遇到领航者，真好。","target":"I'm so glad I met the Navigator.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.1","source":"初识","target":"Acquaintance","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"RelationTier.Name.3","source":"熟悉","target":"Familiar","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.4","source":"信赖","target":"Trust","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.5","source":"亲近","target":"Closeness","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.500101","source":"初识","target":"First Acquaintance","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.4","source":"信赖","target":"Trusted","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.5","source":"亲近","target":"Close","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.500101","source":"初识","target":"Acquaintance","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"RelationTier.Name.500103","source":"熟悉","target":"Familiar","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.500104","source":"信赖","target":"Trust","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.500105","source":"亲近","target":"Closeness","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.500107","source":"羁绊","target":"Bond","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"RelationTier.Name.7","source":"羁绊","target":"Bond","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.500104","source":"信赖","target":"Trusted","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.500105","source":"亲近","target":"Close","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.500107","source":"羁绊","target":"Bonded","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"RelationTier.Name.7","source":"羁绊","target":"Bonded","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"RemainingAmount","source":"剩余数量 <color=#DE6E37>{0}</color>","target":"Remaining <color=#DE6E37>{0}</color>","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"ResDeficiency","source":"赤晶资源不足，是否购买","target":"Not enough Scarlet Crystal. Buy more?","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"ResetAllSettings","source":"将所有设置选项重置为初始状态","target":"Reset all settings to default","origin":"repository-textmap-en","state":"translated"}
@@ -4578,7 +4578,7 @@
 {"sourceKey":"TheaterScene.Desc.9002","source":"西西弗斯号的中控室，大窗外是一望无际的海。","target":"The Sisyphus's control room. Beyond the big window lies an endless sea.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9003","source":"船上的观景休息室，沙发对着落地窗，能看到海天交界。","target":"The ship's observation lounge. The sofas face floor-to-ceiling windows where the sea meets the sky.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9004","source":"船上的娱乐室，有台球桌和飞镖靶，晚上常有人来放松。","target":"The ship's recreation room, with a billiard table and a dartboard. People often come here to unwind at night.","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"TheaterScene.Desc.9005","source":"靠港城市的中央大街，高楼和霓虹招牌，人来人往。","target":"The central avenue of the port city, with its high-rises, neon signs and crowds coming and going.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"TheaterScene.Desc.9005","source":"靠港城市的中央大街，高楼和霓虹招牌，人来人往。","target":"The central avenue of a port city, lined with high-rises and neon signs, where the crowds never stop.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9006","source":"西西弗斯号的甲板海滩，白沙、椰树，远处能望见灯塔。","target":"The beach on the Sisyphus's deck: white sand, palm trees, and a lighthouse in the distance.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9007","source":"玻璃穹顶下的温室花房，种满了花草，阳光很好。","target":"A greenhouse under a glass dome, full of flowers and plants and flooded with sunlight.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9008","source":"街角一家暖黄灯光的杂货小店，货架上摆满了小玩意。","target":"A little corner shop glowing with warm yellow light, its shelves crammed with knickknacks.","origin":"repository-textmap-en","state":"translated"}

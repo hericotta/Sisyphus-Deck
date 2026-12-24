@@ -1,6 +1,22 @@
 /** Deck Defense, the 1v1 card battle mode (tables Sd*). */
 import { splashBase } from '../art.mjs';
 import { entityPath, fillLocalized } from '../textmap.mjs';
+import path from 'node:path';
+import { ROOT, readJson } from '../sources.mjs';
+
+/** "{SkillCdMs/1000}" or "{Trashcan.P2}": a field of the card's row or of another card's, then *, / and + from left to right. */
+const FIELD = /\{(?:([A-Z]\w*)\.)?(\w+)((?:[*/+](?:\d+|[A-Z]\w*))*)\}/g;
+const APPLY = { '*': (a, b) => a * b, '/': (a, b) => a / b, '+': (a, b) => a + b };
+
+function fillFields(text, row, rowByKind) {
+  const number = (_, kind, field, steps) => {
+    const source = kind ? rowByKind.get(kind) : row;
+    const value = [...steps.matchAll(/([*/+])(\w+)/g)].reduce((sum, [, sign, term]) => APPLY[sign](sum, /^\d/.test(term) ? Number(term) : source?.[term]), source?.[field]);
+    if (!Number.isFinite(value) || value === 0) throw new Error(`data/localization/deck-card-rules.json: ${row.Kind} has no ${kind ?? row.Kind}.${field}`);
+    return String(Math.round(value * 100) / 100);
+  };
+  return Object.fromEntries(Object.entries(text).map(([language, line]) => [language, line.replace(FIELD, (...match) => (language === 'vi' ? number(...match).replace('.', ',') : number(...match)))]));
+}
 
 export function buildDeckBattle({
   tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
@@ -33,10 +49,12 @@ export function buildDeckBattle({
     if (!stormOverrides.has(row.UnitId)) stormOverrides.set(row.UnitId, {});
     stormOverrides.get(row.UnitId)[row.Field] = row.Value;
   }
+  const cardTexts = readJson(path.join(ROOT, 'data', 'localization', 'deck-card-rules.json'));
+  const rowByKind = new Map((tableData.SdUnit || []).map((row) => [row.Kind, row]));
   const sdUnitName = (row) => {
     if (row.HeroId) return heroName.get(row.HeroId) || textOrNull(`Heroname.${row.HeroId}`);
-    if (row.MonsterId) return textOrNull(`Monstername.${row.MonsterId}`);
-    return textOrNull(`UI.SDeck.Name.${row.Kind}`);
+    if (row.MonsterId && !cardTexts.names[row.Kind]) return textOrNull(`Monstername.${row.MonsterId}`);
+    return textOrNull(`UI.SDeck.Name.${row.Kind}`) ?? cardTexts.names[row.Kind] ?? null;
   };
   // Unit portraits: the mode's own heads (SDeckHead_*) first, then the crew
   // member's avatar or the head of the monster the unit is based on.
@@ -64,6 +82,7 @@ export function buildDeckBattle({
             : null,
         role: textOrNull(`UI.SDeck.Role.${row.Kind}`),
         brief: textOrNull(`UI.SDeck.Brief.${row.Kind}`),
+        rules: cardTexts.rules[row.Kind] ? fillFields(cardTexts.rules[row.Kind], row, rowByKind) : null,
         cost: row.Cost,
         cdSec: row.CdMs ? row.CdMs / 1000 : 0,
         hp: row.Hp,
