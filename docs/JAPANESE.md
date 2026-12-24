@@ -15,7 +15,7 @@ Chinese texts, and is not official. It was added on 2026-12-24.
 | `data/localization/ja/common-kanji.json` | the kanji and words that go without a reading (used by the test only) |
 | `src/lib/server/updates.ts` | `ja` of every announcement and devlog entry |
 
-`scripts/lib/japanese.ts` puts the texts into the records as `ja` when the data is built. When a
+`scripts/lib/repository-languages.ts` puts the texts into the records as `ja` when the data is built. When a
 Chinese text changes, its Japanese is no longer found: `tests/japanese.test.mjs` names it, and the
 build stops if a story script no longer matches.
 

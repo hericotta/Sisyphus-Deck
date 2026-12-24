@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import { replaceState } from '$app/navigation';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatNumber, rarityStyle } from '#lib/format';
+  import { display, formatNumber, levelText, rarityStyle } from '#lib/format';
   import { r2Src } from '#lib/assets';
   import { balance, cleanPlan, farmRuns, fullPlan, planCost, spend, type Floor, type PlanCost, type PlanState } from '#lib/planner';
   import { cleanAmount, loadFloors, loadOwned, loadPlans, OWNED_LIMIT, saveFloors, saveOwned, savePlans } from '#lib/planner-store';
@@ -159,7 +159,7 @@
   // The missing materials as plain text, for a note or a chat.
   let listText = $derived(
     [
-      `${title}: ${entries.map((entry) => `${nameOf(entry.key)} Lv.${entry.plan.levelFrom} → ${entry.plan.levelTo}`).join(', ')}`,
+      `${title}: ${entries.map((entry) => `${nameOf(entry.key)} ${levelText(entry.plan.levelFrom, locale)} → ${entry.plan.levelTo}`).join(', ')}`,
       `${t(locale, 'mplan.missing')}:`,
       ...[...missing].map(([key, num]) => `- ${material(key).name} ×${number(num)}`)
     ].join('\n')
@@ -266,7 +266,7 @@
               <Portrait src={hero.image} size={32} rarity={hero.rare} icon={hero.kind === 'hero' ? 'users' : 'cards'} />
               <span class="min-w-0">
                 <span class="block truncate font-semibold text-foam-100"><RubyText text={text(hero.name)} /></span>
-                <span class="block truncate text-2xs text-foam-400">{hero.kind === 'tidemark' ? `${t(locale, 'mplan.tidemark')} · ` : ''}Lv.{entry.plan.levelFrom} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>
+                <span class="block truncate text-2xs text-foam-400">{hero.kind === 'tidemark' ? `${t(locale, 'mplan.tidemark')} · ` : ''}{levelText(entry.plan.levelFrom, locale)} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>
               </span>
             </button>
             <a href={hero.path} class="shrink-0 text-xs link">{t(locale, 'mplan.detail')}</a>
@@ -397,7 +397,7 @@
                 <label class="flex items-center gap-1.5 text-2xs text-foam-400">
                   {t(locale, 'mplan.topFloor')}<span class="sr-only"> (<RubyText text={place.name} />)</span>
                   <select class="select h-8 w-auto text-xs" value={topOf(place)} onchange={(event) => (topFloor[place.id] = event.currentTarget.value)}>
-                    {#each place.floors as floor (floor.index)}<option value={floor.index}>{tf(locale, 'res.floor', { n: floor.index })} · Lv.{floor.level}</option>{/each}
+                    {#each place.floors as floor (floor.index)}<option value={floor.index}>{tf(locale, 'res.floor', { n: floor.index })} · {levelText(floor.level, locale)}</option>{/each}
                   </select>
                 </label>
               </div>

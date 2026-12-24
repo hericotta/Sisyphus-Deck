@@ -90,7 +90,7 @@
     localStorage.setItem('st-sidebar-collapsed', collapsed ? '1' : '0');
   }
 
-  const ogLocale: Record<string, string> = { vi: 'vi_VN', en: 'en_US', ja: 'ja_JP', zh: 'zh_CN' };
+  const ogLocale: Record<string, string> = { vi: 'vi_VN', en: 'en_US', ja: 'ja_JP', ru: 'ru_RU', zh: 'zh_CN' };
   let shareDesc = $derived(`${t(data.locale, 'site.subtitle')} — ${t(data.locale, 'home.desc')}`);
 </script>
 

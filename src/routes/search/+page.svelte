@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, typeLabel, typeTone } from '#lib/format';
+  import { display, quoted, typeLabel, typeTone } from '#lib/format';
   import { highlight } from '#lib/search-text';
   import { SEARCH_TYPE_ICON } from '#lib/search-types';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -51,7 +51,7 @@
   <EmptyState icon="search" title={t(locale, 'search.noQuery')} message={t(locale, 'search.try')} />
 {:else if data.items.length}
   <p class="mb-2 text-xs text-foam-400" aria-live="polite">
-    {t(locale, 'search.resultsFor')} <span class="text-foam-200">"<RubyText text={data.filters.q} readings={false} />"</span>
+    {t(locale, 'search.resultsFor')} <span class="text-foam-200"><RubyText text={quoted(data.filters.q, locale)} readings={false} /></span>
     {#if data.truncated}<span class="ml-2 text-brass-400"><RubyText text={t(locale, 'search.limitNotice')} /></span>{/if}
   </p>
   <div class="space-y-2">

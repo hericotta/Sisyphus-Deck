@@ -170,6 +170,46 @@ export const localeTests = [
     }
   },
   {
+    id: 'LOC-007',
+    name: 'Locale switch to Russian exposes ru html lang and Russian pages',
+    suite: 'i18n',
+    tags: ['regression', 'i18n'],
+    severity: 'P2',
+    preconditions: 'The browser context is available.',
+    steps: [
+      'Navigate to /api/locale/ru?redirect=/characters/5001.',
+      'Assert html lang=ru, the Russian language option is current and the name is Russian.',
+      'Open another page through the sidebar and assert it is Russian, too.',
+      'Assert that neither page shows Chinese or Japanese text.',
+      'Restore English.'
+    ],
+    expected: 'Russian pages use html lang=ru and the Russian catalog, also after moving on inside the app, and leave no Chinese or Japanese behind.',
+    async run(ctx) {
+      const assertNoHan = async (page) => {
+        const left = (await ctx.page.locator('#main-content').innerText()).match(/[\u3040-\u30ff\u3400-\u9fff]+/g);
+        assert(!left, `${page} shows untranslated text: ${left?.slice(0, 5)}`);
+      };
+      try {
+        await ctx.page.goto(`${ctx.baseUrl}/api/locale/ru?redirect=/characters/5001`, { waitUntil: 'domcontentloaded' });
+        await ctx.page.waitForSelector('#main-content');
+        assertEqual(await ctx.page.getAttribute('html', 'lang'), 'ru', 'Russian locale did not set html lang=ru');
+        const current = await selectedLanguage(ctx.page);
+        assertEqual(current.count, 1, 'Expected exactly one current language option');
+        assertIncludes(current.text, 'Русский', 'Russian language option is not marked current');
+        assertIncludes(await mainHeading(ctx.page), 'Зеро', 'The character has no Russian name');
+        await assertNoHan('The character page');
+        await ctx.page.locator('#app-sidebar a[href="/tidemarks"]').first().click();
+        await ctx.page.waitForURL('**/tidemarks');
+        await ctx.page.locator('h1', { hasText: 'Следы прилива' }).waitFor();
+        await assertNoHan('The next page');
+        assertEqual(await localeCookie(ctx.context), 'ru', 'Locale cookie was not updated to ru');
+        ctx.setActual('Russian locale set html lang=ru with Russian names, kept on the next page.');
+      } finally {
+        await setLocaleCookie(ctx.context, ctx.baseUrl, 'en');
+      }
+    }
+  },
+  {
     id: 'LOC-004',
     name: 'Invalid locale endpoint returns HTTP 400 without setting a locale',
     suite: 'i18n',

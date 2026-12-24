@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'node:module';
-import { needsJapanese } from '../scripts/lib/japanese.ts';
+import { needsTranslation } from '../scripts/lib/repository-languages.ts';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 const { default: ja } = await import('../src/lib/messages/ja.ts');
@@ -42,7 +42,7 @@ test('every Chinese text of the built data has its Japanese', () => {
   const visit = (value, file) => {
     if (!value || typeof value !== 'object' || seen.has(value)) return;
     seen.add(value);
-    if (needsJapanese(value.zh) && ('vi' in value || 'en' in value) && !value.ja) missing.add(`${file}: ${value.zh.slice(0, 40)}`);
+    if (needsTranslation(value.zh) && ('vi' in value || 'en' in value) && !value.ja) missing.add(`${file}: ${value.zh.slice(0, 40)}`);
     for (const child of Object.values(value)) visit(child, file);
   };
   for (const file of fs.readdirSync('data/normalized').filter((name) => name.endsWith('.json'))) {

@@ -6,11 +6,13 @@ import { registerReadings, registerSearchReadings } from '#lib/ruby';
 import vi from '#lib/messages/vi';
 import en from '#lib/messages/en';
 import ja from '#lib/messages/ja';
+import ru from '#lib/messages/ru';
 import zh from '#lib/messages/zh';
 
 registerMessages('vi', vi);
 registerMessages('en', en);
 registerMessages('ja', ja);
+registerMessages('ru', ru);
 registerMessages('zh', zh);
 registerReadings(readings.readings);
 registerSearchReadings(searchReadings.readings);

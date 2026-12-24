@@ -126,7 +126,7 @@ test('phone page has gifts with liked characters and translated Tidemark openers
   assert.deepEqual(phone.tiers.map((tier) => [tier.level, Boolean(tier.heart)]), [[1, false], [3, true], [4, true], [5, true], [7, true]]);
   assert.deepEqual(phone.birthdayReplies.map((reply) => reply.hero), [null, 5001]);
   for (const value of [...phone.tiers.flatMap((tier) => [tier.name, tier.heart]), ...phone.birthdayReplies.map((reply) => reply.text)].filter(Boolean)) {
-    for (const locale of ['vi', 'en', 'ja']) assert.ok(value[locale], `${value.zh} lacks ${locale}`);
+    for (const locale of ['vi', 'en', 'ja', 'ru']) assert.ok(value[locale], `${value.zh} lacks ${locale}`);
   }
   assert.equal(phone.tidemarks.length, 20);
   for (const card of phone.tidemarks) {
@@ -246,7 +246,7 @@ test('the deck skills show their numbers, not the slots of the table', () => {
   assert.equal(cards.length, 41);
   assert.equal(cards.filter((card) => card.rules).length, 38);
   for (const { name, rules } of cards.filter((card) => card.rules)) {
-    for (const locale of ['zh', 'vi', 'en', 'ja']) assert.ok(rules[locale] && !/[{}]|NaN|undefined/.test(rules[locale]), `${name.zh}: ${locale} rules`);
+    for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) assert.ok(rules[locale] && !/[{}]|NaN|undefined/.test(rules[locale]), `${name.zh}: ${locale} rules`);
   }
   const text = JSON.stringify(systems.sdeck);
   // 2500 milliseconds and 150 percent, with the decimal mark of the language.

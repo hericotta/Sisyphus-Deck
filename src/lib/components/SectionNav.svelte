@@ -82,7 +82,7 @@
         {@render step(steps[0])}
         <button bind:this={toggle} type="button" class="section-toggle" aria-expanded={open} aria-controls={listId} onclick={() => (open = !open)}>
           <Icon name="list" size={15} className="shrink-0 text-crimson-300" />
-          <span class="min-w-0 truncate"><RubyText text={items[at].label} /></span>
+          <span class="line-clamp-2 min-w-0 text-left leading-[1.1rem]"><RubyText text={items[at].label} /></span>
           <span class="ml-auto shrink-0 text-2xs font-normal tabular-nums text-foam-400">{at + 1}/{items.length}</span>
           <Icon name="chevron-down" size={14} className="shrink-0 transition-transform {open ? 'rotate-180' : ''}" />
         </button>
