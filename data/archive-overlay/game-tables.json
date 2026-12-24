@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "source": "https://612346.xyz/zeroera/config/",
- "note": "Rows of the later build that differ from data/source. Built by scripts/archive/import-config.mjs.",
+ "note": "Rows of the later build that differ from data/source. Built by scripts/archive/import-config.ts.",
  "tables": {
 "AvgConfig": {"add": [
 {"FileName":"AXEHobbyLevel0","ID":51,"SummaryKey":"HobbyStoryDes.500601","TitleKey":"HobbyStoryTitle.500601"},

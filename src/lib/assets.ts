@@ -1,6 +1,6 @@
 /**
  * Every image the site shows comes from the public Cloudflare R2 bucket
- * `zeroera-assets` (see scripts/assets/r2-index.mjs). The data build writes
+ * `zeroera-assets` (see scripts/assets/r2-index.ts). The data build writes
  * absolute R2 URLs into entity `assets`; anything else is ignored so no
  * repository-local or third-party image can slip back in.
  *

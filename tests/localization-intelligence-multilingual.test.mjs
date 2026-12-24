@@ -93,7 +93,7 @@ test('VI style profile is machine-readable with evidence-linked rules', () => {
 });
 
 test('intelligence and candidate builds are reproducible', () => {
-  for (const script of ['scripts/localization/build-multilingual-intelligence.mjs', 'scripts/localization/build-candidate-seed.mjs']) {
+  for (const script of ['scripts/localization/build-multilingual-intelligence.ts', 'scripts/localization/build-candidate-seed.ts']) {
     const result = spawnSync(process.execPath, [path.join(ROOT, script), '--check'], { cwd: ROOT, encoding: 'utf8' });
     assert.equal(result.status, 0, `${script} --check failed: ${result.stderr || result.stdout}`);
   }

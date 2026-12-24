@@ -11,7 +11,7 @@
 | `data/source/StringCn_zh-Hans.textmap.json` | Source TextMap | `917b8a021a8de696d8d601b337ca663364df331b4c9f2debca015db96fecd0a2` |
 | `data/localization/intelligence/coverage.json` | Generated reconciliation record | — |
 
-Generated at `2026-12-09T22:17:23.840Z` by `scripts/localization/build-intelligence.mjs`.
+Generated at `2026-12-09T22:17:23.840Z` by `scripts/localization/build-intelligence.ts`.
 
 ## API language coverage
 
@@ -103,8 +103,8 @@ String `953` is the preferred pilot candidate because it is a complete dialogue 
 ## Reproduction
 
 ```bash
-node scripts/localization/build-intelligence.mjs
-node scripts/localization/build-intelligence.mjs --check
+node scripts/localization/build-intelligence.ts
+node scripts/localization/build-intelligence.ts --check
 node --test tests/localization-intelligence.test.mjs
 ```
 

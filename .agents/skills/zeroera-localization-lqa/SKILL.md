@@ -14,7 +14,7 @@ Activate on every candidate set before review. Passing one layer never implies p
 - Candidate file(s) under `data/localization/candidates/<locale>/`.
 - `data/localization/intelligence/quality-rules/zeroera-quality-rules.json` (TECH-001…009, LING-001…004, SEM-001…005, scoring weights/bands).
 - Source TextMap + context brief + locale profile + terminology.
-- QA harness patterns: `qa/src/functional/presentation.mjs` (site-level presentation regressions) and `scripts/localization/build-intelligence.mjs` (VI corpus evidence).
+- QA harness patterns: `qa/src/functional/presentation.mjs` (site-level presentation regressions) and `scripts/localization/build-intelligence.ts` (VI corpus evidence).
 
 ## Output contract
 

@@ -34,7 +34,7 @@ Data currently uses Attack/Heal/Auxiliary (+ null). Unknown/null → `skillType.
 
 ### Item groups
 
-`scripts/lib/items.mjs` puts every item in one of the groups of `ITEM_CATEGORIES`, by its
+`scripts/lib/items.ts` puts every item in one of the groups of `ITEM_CATEGORIES`, by its
 table and `ItemType`; names no table uses yet go by the prefix of their name key. The labels
 are `itemCat.*` in `src/lib/messages/*`, read through `itemCategoryLabel` in
 `src/lib/item-text.ts`.

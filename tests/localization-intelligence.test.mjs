@@ -14,7 +14,7 @@ function readJson(relativePath) {
 test('intelligence generator check mode matches committed artifacts', () => {
   const result = spawnSync(
     process.execPath,
-    ['scripts/localization/build-intelligence.mjs', '--check'],
+    ['scripts/localization/build-intelligence.ts', '--check'],
     {
       cwd: ROOT,
       encoding: 'utf8',

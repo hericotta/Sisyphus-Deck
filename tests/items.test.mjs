@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { laterTexts, table } from './support/tables.mjs';
 import { register } from 'node:module';
-import { plainText } from '../scripts/lib/localized.mjs';
+import { plainText } from '../scripts/lib/localized.ts';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 

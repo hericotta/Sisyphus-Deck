@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { plainQuotes, plainText } from '../scripts/lib/localized.mjs';
-import { cvPinyin, localized } from '../scripts/lib/textmap.mjs';
+import { plainQuotes, plainText } from '../scripts/lib/localized.ts';
+import { cvPinyin, localized } from '../scripts/lib/textmap.ts';
 
 const ROOT = process.cwd();
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -27,7 +27,7 @@ test('Crowdin remains the primary direct translation source', () => {
   assert.ok(stats.crowdinUsableKeys >= 1164, `Crowdin usable keys: ${stats.crowdinUsableKeys}`);
   assert.equal(stats.conflicts, 4);
   // The texts the later build rewrote (data/archive-overlay/game-texts.json), the 17 it no longer
-  // has where 共鸣 became 重构 and the deck rules with Piece's present number (scripts/lib/texts.mjs),
+  // has where 共鸣 became 重构 and the deck rules with Piece's present number (scripts/lib/texts.ts),
   // and 2 upstream mismatches it left alone.
   const rewritten = Object.keys(later).filter((key) => shipped[key] !== undefined && shipped[key] !== later[key]);
   assert.ok(rewritten.length > 800, `${rewritten.length} rewritten texts`);

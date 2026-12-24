@@ -32,7 +32,7 @@ These principles are the project's identity and must be preserved:
    Translations are never fabricated.
 3. **Completeness** — cover every table and entity the supplied sources contain.
 4. **Consistency** — JSON database, registries, generated read model and UI must agree.
-5. **Scalability** — new tables/entities should flow through `scripts/build-data.mjs` and
+5. **Scalability** — new tables/entities should flow through `scripts/build-data.ts` and
    `src/lib/server/data.ts`, not ad-hoc pages.
 6. **Preservation** — do not delete or rewrite working features while evolving them.
 7. **Maintainability** — small, validated steps with reproducible commands.
@@ -89,7 +89,7 @@ dashboard. Vercel dashboard/logs/env/domains remain unreachable from this host
 - **R2 is the single asset origin.** No game images are committed under `static/`; the only
   local images are derived UI crops (`static/cards/**`, `static/og.jpg`, placeholder SVGs)
   enforced by `tests/assets.test.mjs`. Never upload from the website back to R2
-  (`scripts/assets/r2-upload.mjs` exists but must not be run without explicit approval). Never PUT/DELETE/overwrite objects in `zeroera-assets`.
+  (`scripts/assets/r2-upload.ts` exists but must not be run without explicit approval). Never PUT/DELETE/overwrite objects in `zeroera-assets`.
 - **No fabricated translations.** Crowdin approved/translated targets first, then
   hash-verified secondary item files, then exact-source-text reuse, then Chinese fallback.
   Conflicts (`DesIgna_Attack_1`, `DesServal_Ultimate_1`, `NameIgna_Attack_1`,

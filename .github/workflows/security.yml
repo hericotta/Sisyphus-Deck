@@ -38,7 +38,7 @@ jobs:
         run: npm ci
 
       - name: Secret scan (working tree)
-        run: node scripts/security/secret-scan.mjs
+        run: node scripts/security/secret-scan.ts
 
       - name: Dependency audit (production dependencies)
         run: npm audit --omit=dev --audit-level=high

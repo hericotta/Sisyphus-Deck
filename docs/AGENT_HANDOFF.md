@@ -13,7 +13,7 @@ removed on purpose in [`CLAUDE.md`](../CLAUDE.md), open gaps in
 
 ## Things that cost time when you do not know them
 
-- `npm run build` does not rebuild the data. After a change to `scripts/build-data.mjs`,
+- `npm run build` does not rebuild the data. After a change to `scripts/build-data.ts`,
   `scripts/lib/`, the text maps or an overlay run `npm run data:build` first.
 - After a change to the text maps or the shape of the data, rebuild the localization artifacts
   in the order given in [`CI.md`](CI.md). If only their timestamps change, restore them.
@@ -24,7 +24,7 @@ removed on purpose in [`CLAUDE.md`](../CLAUDE.md), open gaps in
   field with designers' notes belongs in `SERVER_ONLY_FIELDS`.
 - A new outside host, inline script or handler needs an entry in the content security policy
   in `vite.config.ts`, or the page breaks silently in production.
-- An ID alone does not identify an item. Use the type as well (`scripts/lib/records/rewards.mjs`).
+- An ID alone does not identify an item. Use the type as well (`scripts/lib/records/rewards.ts`).
 - Vercel answers scripts and fast browsers with a challenge page (403). Check production with
   one slow browser, a few pages at a time.
 - Pictures come from the bucket's lists in `data/assets`. `npm run assets:r2-index` refreshes

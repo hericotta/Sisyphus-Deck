@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-24T02:56:46.922Z",
-  "generatedBy": "scripts/assets/r2-index.mjs",
+  "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "policy": "R2 is the only asset source; paths are public R2 URLs.",

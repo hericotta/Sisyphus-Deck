@@ -54,7 +54,7 @@ export function getSystems(): any {
 }
 
 /**
- * Every character with what the lists show: see LIST_FIELDS in scripts/build-data.mjs.
+ * Every character with what the lists show: see LIST_FIELDS in scripts/build-data.ts.
  * The rest of one is in getCharacter().
  */
 export function getCharacters(): any[] {

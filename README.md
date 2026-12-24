@@ -8,7 +8,7 @@ Live: <https://sisyphus-ze.vercel.app>
 
 ## Quick start
 
-Needs Node.js 22 or newer (CI uses 24).
+Needs Node.js 22.18 or newer (CI uses 24).
 
 ```bash
 npm install
@@ -41,7 +41,7 @@ ORIGIN=http://127.0.0.1:4173 HOST=127.0.0.1 PORT=4173 node build
 data/source, data/secondary      the game's tables and texts, never edited (checksums)
 data/crowdin, data/archive-overlay   translations and archive chapters, edited here
         │
-        ▼  scripts/build-data.mjs, with its steps in scripts/lib/
+        ▼  scripts/build-data.ts, with its steps in scripts/lib/
 data/normalized/*.json
         │
         ▼  src/lib/server/, one language per page

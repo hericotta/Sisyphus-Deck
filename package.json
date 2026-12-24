@@ -9,15 +9,15 @@
     "build:netlify": "DEPLOY_TARGET=netlify vite build",
     "preview": "vite preview",
     "start": "node build",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "data:build": "node scripts/build-data.mjs",
-    "data:validate": "node scripts/validate-data.mjs",
-    "skills:validate": "node scripts/validate-skill-descriptions.mjs",
-    "assets:r2-index": "node scripts/assets/r2-index.mjs",
-    "archive:crawl": "node scripts/archive/crawl-612346.mjs",
-    "archive:config": "node scripts/archive/import-config.mjs",
-    "archive:import": "node scripts/archive/import-to-r2.mjs",
-    "archive:story-overlay": "node scripts/archive/build-story-overlay.mjs",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p scripts",
+    "data:build": "node scripts/build-data.ts",
+    "data:validate": "node scripts/validate-data.ts",
+    "skills:validate": "node scripts/validate-skill-descriptions.ts",
+    "assets:r2-index": "node scripts/assets/r2-index.ts",
+    "archive:crawl": "node scripts/archive/crawl-612346.ts",
+    "archive:config": "node scripts/archive/import-config.ts",
+    "archive:import": "node scripts/archive/import-to-r2.ts",
+    "archive:story-overlay": "node scripts/archive/build-story-overlay.ts",
     "rust:build": "cargo build --release --manifest-path tools/zeroera/Cargo.toml",
     "rust:test": "cargo test --manifest-path tools/zeroera/Cargo.toml",
     "rust:source-verify": "cargo run --quiet --manifest-path tools/zeroera/Cargo.toml -- source verify",
@@ -28,20 +28,20 @@
     "rust:version-diff": "cargo run --quiet --manifest-path tools/zeroera/Cargo.toml -- version diff",
     "rust:assets-inventory": "cargo run --quiet --manifest-path tools/zeroera/Cargo.toml -- assets inventory --manifest docs/asset-manifest.json",
     "rust:localization-audit": "cargo run --quiet --manifest-path tools/zeroera/Cargo.toml -- localization audit",
-    "rust:parity": "node scripts/check-rust-parity.mjs",
-    "translations:gaps": "node scripts/export-translation-gaps.mjs",
-    "crowdin:validate": "node scripts/crowdin/validate-translations.mjs",
-    "ops:status": "node scripts/operations/ops-status.mjs",
+    "rust:parity": "node scripts/check-rust-parity.ts",
+    "translations:gaps": "node scripts/export-translation-gaps.ts",
+    "crowdin:validate": "node scripts/crowdin/validate-translations.ts",
+    "ops:status": "node scripts/operations/ops-status.ts",
     "test:crowdin": "node --test tests/crowdin-validation.test.mjs",
     "host:up": "bash scripts/zeroera-local-hosting.sh up",
     "host:down": "bash scripts/zeroera-local-hosting.sh down",
     "host:status": "bash scripts/zeroera-local-hosting.sh status",
     "host:health": "bash scripts/zeroera-local-hosting.sh health",
     "host:logs": "bash scripts/zeroera-local-hosting.sh logs",
-    "host:check": "node scripts/check-public-access.mjs",
+    "host:check": "node scripts/check-public-access.ts",
     "test": "node --test tests/*.test.mjs",
-    "security:scan": "node scripts/security/secret-scan.mjs",
-    "test:e2e": "node scripts/smoke-test.mjs"
+    "security:scan": "node scripts/security/secret-scan.ts",
+    "test:e2e": "node scripts/smoke-test.ts"
   },
   "devDependencies": {
     "@sveltejs/adapter-netlify": "^7.1.1",
@@ -67,7 +67,7 @@
     "#lib/*": "./src/lib/*"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "overrides": {
     "tar": "^8.1.12"

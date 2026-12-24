@@ -22,7 +22,7 @@ Sisyphus — ZeroERA Database is a community database/wiki for **Thủy Triều 
 It is a read-only SvelteKit 3 / Svelte 5 / TypeScript / Tailwind 4 SSR app
 (`@sveltejs/adapter-node` locally, `adapter-vercel` / `adapter-netlify` for hosting) that
 renders generated JSON from `data/normalized/`. Data is built from immutable game sources in
-`data/source/` and `data/secondary/` by `scripts/build-data.mjs`. Game art is served from
+`data/source/` and `data/secondary/` by `scripts/build-data.ts`. Game art is served from
 the public Cloudflare R2 bucket `zeroera-assets`; the repository ships no game images.
 There is no admin console, database server, or write API.
 
@@ -30,7 +30,7 @@ There is no admin console, database server, or write API.
 
 ### Data
 - Never edit `data/source/*` or `data/secondary/*`; they are hash-pinned by `SHA256SUMS`.
-  Corrections are applied by the data build (`scripts/lib/texts.mjs`, `scripts/lib/textmap.mjs`)
+  Corrections are applied by the data build (`scripts/lib/texts.ts`, `scripts/lib/textmap.ts`)
   and documented in `localization.json`.
 - Never fabricate translations, names, stats, or relationships. Missing data is shown as
   missing (Chinese fallback badge). Provenance (`provenance`, `viSource`, `enSource`) stays.
@@ -39,12 +39,12 @@ There is no admin console, database server, or write API.
   `docs/ARCHIVE_612346_INTEGRATION.md` and in the header of `data/archive-overlay/*.json`.
 - Normalized JSON (`data/normalized/*.json`) is generated and git-ignored. Change the
   generator, not the output. A fresh checkout must run `npm run data:build` first.
-- `scripts/validate-data.mjs` hard-codes exact record counts. If a change legitimately
+- `scripts/validate-data.ts` hard-codes exact record counts. If a change legitimately
   changes counts, update the validator in the same commit and say why.
 
 ### Assets and Cloudflare R2
 - R2 bucket `zeroera-assets` is **read-only for agents**. No PUT, DELETE, overwrite, rename.
-  Do not run `scripts/assets/r2-upload.mjs`.
+  Do not run `scripts/assets/r2-upload.ts`.
 - Import direction is R2 → website registries → normalized data. Never upload website files
   back to R2.
 - Do not add game images under `static/`; only derived UI crops are allowed
@@ -72,6 +72,10 @@ There is no admin console, database server, or write API.
   (`DEPLOY_TARGET` / `VERCEL`); use `#lib` / `#lib/*`, not `$lib`.
 - UI text goes through `src/lib/messages/{en,vi,ja,zh}.ts` (identical key sets; `t()`/`tf()`).
   All four catalogs must stay structurally identical.
+- Languages: the site and `scripts/**` are TypeScript (Node runs the scripts as they are: only syntax
+  that can be erased, imports with `.ts`), `tools/zeroera` is Rust, the hosting scripts are bash, and
+  `scripts/assets/card-thumbs.py` is Python. A step of the data build says what it takes with
+  `Needs<…>` (`scripts/lib/types.ts`); a new field of a game table goes into `scripts/lib/game-tables.ts`.
 - Preserve working features; no large refactors or dependency/framework swaps without a
   demonstrated benefit, acceptance criteria, and owner approval.
 - Do not hide failures by disabling tests or loosening validators.
@@ -102,14 +106,14 @@ Hard rules:
   `docs/localization/retranslation/vi-retranslation-inventory.md` must never be reused.
 - Where text lives: locale mirrors
   `data/crowdin/{en-US,vi-VN}/data/source/StringCn_zh-Hans.textmap.json` (read by
-  `scripts/build-data.mjs`), UI catalogues `src/lib/messages/{en,vi,ja,zh}.ts`
+  `scripts/build-data.ts`), UI catalogues `src/lib/messages/{en,vi,ja,zh}.ts`
   (key-identical), all Japanese texts of the data and their readings in
   `data/localization/ja/` (`docs/JAPANESE.md`; the game has no Japanese), story overrides
   `data/localization/story-literal-translations.json`, candidate seeds under
   `data/localization/candidates/` (seed only; full retranslation not done there).
 - After touching any TextMap/language data, regenerate
-  `data/localization/intelligence/*` with `scripts/localization/build-intelligence.mjs`
-  and `build-multilingual-intelligence.mjs`, verify both `--check` scripts, then `npm test`.
+  `data/localization/intelligence/*` with `scripts/localization/build-intelligence.ts`
+  and `build-multilingual-intelligence.ts`, verify both `--check` scripts, then `npm test`.
 - Some facts inside the skills are stale (they cite 11 enabled locales from 2026-12-10;
   the text maps have only `en` and `vi`, and the site adds its own Japanese). Verify
   lists/counts against repo data before relying on them.
@@ -125,12 +129,12 @@ npm install
 npm run data:build        # verify hashes, regenerate data/normalized/ (17 files and split/)
 npm run data:validate     # counts, links, provenance, localization invariants
 npm run skills:validate
-npm run check             # svelte-kit sync + svelte-check
+npm run check             # svelte-kit sync + svelte-check, then tsc -p scripts
 npm test                  # node --test tests/*.test.mjs (needs data:build)
 npm run build             # adapter-node build
 npm run test:e2e          # spawn built server, HTTP smoke checks
-node scripts/localization/build-intelligence.mjs --check
-node scripts/localization/build-multilingual-intelligence.mjs --check
+node scripts/localization/build-intelligence.ts --check
+node scripts/localization/build-multilingual-intelligence.ts --check
 cd qa && node run-qa.mjs --suite=production --target=production   # read-only prod probe
 ```
 
@@ -174,10 +178,10 @@ first. UI changes need a before/after check at desktop and mobile viewports when
 | Shared UI | `src/lib/components/*.svelte` |
 | Formatting / helpers | `src/lib/*.ts` |
 | Server data access | `src/lib/server/data.ts`, `locale-projection.ts`, `abyss.ts`, `messages.ts` |
-| Normalization | `scripts/build-data.mjs` (order of the steps), `scripts/lib/{records,systems}/*` (the steps), `scripts/validate-data.mjs` |
+| Normalization | `scripts/build-data.ts` (order of the steps), `scripts/lib/{records,systems}/*` (the steps), `scripts/validate-data.ts` |
 | Localization | `scripts/localization/*`, `scripts/crowdin/*`, `data/localization/*`, `data/crowdin/*` |
 | Assets | `scripts/assets/*`, `data/assets/*`, `src/lib/assets.ts`, `docs/ASSET_R2_PIPELINE.md` |
-| Tests | `tests/*.test.mjs`, `scripts/smoke-test.mjs`, `qa/` |
+| Tests | `tests/*.test.mjs`, `scripts/smoke-test.ts`, `qa/` |
 | CI/CD | `.github/workflows/{ci,qa}.yml`, `vercel.json`, `netlify.toml` |
 | Self-hosting | `scripts/production-auto-deploy.sh`, `scripts/operations/*`, `docs/SELF_HOSTING.md` |
 | Rust audit tool | `tools/zeroera/` (`cargo test`, `npm run rust:parity`) |
