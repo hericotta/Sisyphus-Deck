@@ -1,6 +1,7 @@
 @import './fonts.css';
 @import 'tailwindcss';
 @import './official.css' layer(components);
+@import './game.css' layer(components);
 
 @theme {
   /* 2K and ultrawide, then 4K and two monitors (see screens.css). */
@@ -408,9 +409,14 @@
     flex-direction: column;
     gap: 0.25rem;
     border-radius: 0.5rem;
-    border: 1px solid color-mix(in srgb, var(--rarity, #6b7280) 70%, transparent);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--rarity, #6b7280) 16%, transparent), transparent 70%);
-    padding: 0.5rem 0.625rem;
+    border: 1px solid color-mix(in oklab, var(--rarity, #6b7280) 45%, var(--color-hull-600));
+    /* Bar and dot at the foot, rings in the corner, and the ground that takes the colour of the rarity. */
+    background:
+      linear-gradient(var(--rarity, #6b7280) 0 0) 50% calc(100% - 2px) / calc(100% - 8px) 3px no-repeat,
+      radial-gradient(circle at 7px calc(100% - 10px), var(--rarity, #6b7280) 1.2px, transparent 1.7px),
+      repeating-radial-gradient(circle at 0 0, transparent 0 5px, color-mix(in oklab, var(--rarity, #6b7280) 14%, transparent) 5px 6px) 0 0 / 2.25rem 2.25rem no-repeat,
+      linear-gradient(180deg, var(--frame-ground) 35%, color-mix(in oklab, var(--rarity, #6b7280) 38%, var(--frame-ground)));
+    padding: 0.5rem 0.625rem 0.75rem;
     transition: border-color 0.15s;
   }
   .planner-grid {
@@ -570,22 +576,22 @@
     overflow: hidden;
     background: color-mix(in oklab, var(--color-hull-600) 70%, transparent);
   }
-  /* A thin rail; the red part is cut at a slant and has a node at its tip. */
+  /* The round red bar of the tasks in the game. */
   progress.progress-bar {
-    --bar-fill:
-      radial-gradient(circle at calc(100% - 2.5px) 50%, var(--color-crimson-400) 2.1px, transparent 2.6px),
-      linear-gradient(125deg, var(--color-crimson-500), var(--color-crimson-400) calc(100% - 9px), transparent calc(100% - 8.5px));
-    height: 5px;
-    border-radius: 0;
-    background: linear-gradient(color-mix(in oklab, var(--color-hull-500) 75%, transparent) 0 0) 0 50% / 100% 2px no-repeat;
+    --bar-fill: linear-gradient(180deg, var(--color-crimson-400), var(--color-crimson-500) 70%);
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-hull-500) 60%, transparent);
   }
   .progress-bar::-webkit-progress-bar {
     background: transparent;
   }
   .progress-bar::-webkit-progress-value {
+    border-radius: 999px;
     background: var(--bar-fill);
   }
   .progress-bar::-moz-progress-bar {
+    border-radius: 999px;
     background: var(--bar-fill);
   }
   @media (forced-colors: active) {
@@ -604,8 +610,11 @@
   .range {
     --range-track: color-mix(in srgb, var(--color-foam-500) 35%, transparent);
     --range-accent: var(--color-crimson-500);
-    --range-thumb: 1rem;
-    --range-bar: 0.375rem;
+    --range-ring: rgb(255 255 255 / 0.4);
+    --range-thumb: 1.125rem;
+    --range-bar: 0.25rem;
+    /* The knob of the game: a red dot in a dark ring. */
+    --range-knob: radial-gradient(circle, var(--range-accent) 43%, #262223 48%);
     appearance: none;
     display: block;
     width: 100%;
@@ -636,18 +645,18 @@
     height: var(--range-thumb);
     margin-top: calc((var(--range-bar) - var(--range-thumb)) / 2);
     border-radius: 50%;
-    border: 2px solid var(--color-hull-950);
-    background: var(--range-accent);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+    border: 0;
+    background: var(--range-knob);
+    box-shadow: 0 0 0 1.5px var(--range-ring);
     transition: transform var(--duration-fast, 120ms), box-shadow var(--duration-fast, 120ms);
   }
   .range::-moz-range-thumb {
     width: var(--range-thumb);
     height: var(--range-thumb);
     border-radius: 50%;
-    border: 2px solid var(--color-hull-950);
-    background: var(--range-accent);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+    border: 0;
+    background: var(--range-knob);
+    box-shadow: 0 0 0 1.5px var(--range-ring);
   }
   .range:hover::-webkit-slider-thumb,
   .range:active::-webkit-slider-thumb {
@@ -670,8 +679,8 @@
 
   .range-dual {
     position: relative;
-    height: calc(var(--range-thumb, 1rem) + 0.5rem);
-    --range-thumb: 1rem;
+    height: calc(var(--range-thumb, 1.125rem) + 0.5rem);
+    --range-thumb: 1.125rem;
   }
   @media (pointer: coarse) {
     .range-dual {
@@ -1017,7 +1026,7 @@
   }
 
   .stat-dialog {
-    @apply w-[min(56rem,calc(100vw-1.5rem))] max-w-none rounded-xl border border-hull-600/70 bg-hull-900 p-0 text-foam-200 shadow-2xl;
+    @apply w-[min(56rem,calc(100vw-1.5rem))] max-w-none overflow-hidden border border-hull-600/70 bg-hull-900 p-0 text-foam-200 shadow-2xl;
     position: fixed;
     inset: 0;
     /* Parent space-y-* would otherwise set block margins and pin it to the top. */
@@ -1088,32 +1097,60 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-hull-600 bg-hull-800 px-3 py-2 text-sm font-medium text-foam-100 transition-[color,background-color,border-color,transform] duration-[var(--duration-fast)] hover:border-hull-500 hover:bg-hull-700 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,transform] duration-[var(--duration-fast)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+    /* The dark pill of the game, in both themes. */
+    border-color: var(--pill-line);
+    background-color: var(--pill);
+    color: #f6ece3;
+  }
+  .btn:hover {
+    border-color: #c9b79f;
+    background-color: #403b3d;
   }
 
-  /* Official "PRE-REGISTER" button: crimson pill, thin white inner ring, trailing arrow. */
+  /* The main button of the game: a red pill with a thin cream line inside, a faint compass and
+     three chevrons that point on. */
   .btn-primary {
-    @apply rounded-full border-crimson-500 bg-crimson-500 pl-4 pr-3 font-semibold text-white hover:border-crimson-400 hover:bg-crimson-400;
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), transparent 55%);
+    @apply relative overflow-clip border-crimson-500 bg-crimson-500 pl-5 pr-4 font-semibold text-white hover:border-crimson-400 hover:bg-crimson-400;
+    isolation: isolate;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.1), transparent 55%);
     box-shadow:
       inset 0 0 0 2px var(--color-crimson-500),
-      inset 0 0 0 3px rgb(255 255 255 / 0.7),
+      inset 0 0 0 3px rgb(246 224 190 / 0.8),
       0 6px 16px rgb(196 29 59 / 0.28);
   }
-
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    right: -0.375rem;
+    top: 50%;
+    z-index: -1;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: rgb(246 224 190 / 0.3);
+    mask: url('./drawings/compass.svg?no-inline') center / contain no-repeat;
+    transform: translateY(-50%) rotate(12deg);
+    pointer-events: none;
+  }
   .btn-primary::after {
     content: '';
-    width: 0;
-    height: 0;
-    margin-left: 0.25rem;
-    border-block: 4px solid transparent;
-    border-left: 6px solid currentColor;
-    background: none;
-    opacity: 0.85;
+    width: 1.125rem;
+    height: 0.625rem;
+    flex: none;
+    background: currentColor;
+    mask: url('./drawings/chevrons.svg?no-inline') center / contain no-repeat;
+  }
+
+  /* What has just been done: beige with dots, as "received" in the game. */
+  .btn-done,
+  .btn-done:hover {
+    border-color: var(--plate-on-line);
+    background: var(--plate-on-dots), var(--plate-on);
+    color: #2c2729;
   }
 
   .btn-ghost {
-    @apply border-transparent bg-transparent text-foam-300 hover:border-hull-600 hover:bg-hull-800 hover:text-foam-100;
+    @apply rounded-md border-transparent bg-transparent px-3 text-foam-300 hover:border-hull-600 hover:bg-hull-800 hover:text-foam-100;
   }
 
   .input {
@@ -1239,12 +1276,13 @@
     @apply rounded-full;
   }
   .portrait-rarity {
-    background: linear-gradient(160deg, var(--color-hull-800), color-mix(in oklab, var(--rarity) 45%, var(--color-hull-900)));
-    border-color: color-mix(in oklab, var(--rarity) 55%, var(--color-hull-600));
+    background: linear-gradient(180deg, var(--frame-ground) 25%, color-mix(in oklab, var(--rarity) 58%, var(--frame-ground)));
+    border-color: color-mix(in oklab, var(--rarity) 50%, var(--color-hull-600));
   }
   .portrait-rarity:not(.portrait-round)::after {
     content: '';
-    @apply absolute inset-x-0 bottom-0 h-0.5;
+    @apply absolute inset-x-0.5 bottom-0.5 rounded-full;
+    height: clamp(2px, calc(var(--size) * 0.06), 4px);
     background: var(--rarity);
   }
 
@@ -1262,6 +1300,13 @@
     @apply inline-block shrink-0 object-contain;
   }
   html[data-theme='light'] .role-icon {
+    filter: brightness(0) opacity(0.8);
+  }
+  /* On the plates of the choices: light on the dark one, dark on the cream one. */
+  html .chip-option input:not(:checked) + span .role-icon {
+    filter: none;
+  }
+  html .chip-option input:checked + span .role-icon {
     filter: brightness(0) opacity(0.8);
   }
 
@@ -1566,21 +1611,33 @@
     @apply pointer-events-none absolute inset-0 opacity-0;
   }
 
+  /* The game's choices: a dark plate with a grid of dots; the chosen one is cream with a red edge. */
   .chip-option span {
-    @apply inline-flex min-h-9 items-center rounded-md border border-transparent bg-hull-800 px-3 text-sm font-medium text-foam-300 transition-[color,background-color,border-color] duration-[var(--duration-fast)];
+    @apply inline-flex min-h-9 items-center px-3 text-sm font-medium;
   }
-
-  .chip-option:hover span {
-    @apply bg-hull-700 text-foam-100;
+  .chip-option span,
+  .floor-picker > button {
+    border: 1px solid var(--plate-line);
+    border-radius: 0.25rem;
+    background: var(--plate-dots), var(--plate);
+    color: var(--plate-text);
+    transition: background-color var(--duration-fast), border-color var(--duration-fast);
   }
-
+  .chip-option:hover span,
+  .floor-picker > button:hover {
+    border-color: #c9b79f;
+  }
+  .chip-option input:checked + span,
+  .floor-picker > button[aria-pressed='true'] {
+    border-color: var(--plate-on-line);
+    background:
+      linear-gradient(var(--color-crimson-500) 0 0) 100% 0 / 5px 100% no-repeat,
+      var(--plate-on-dots),
+      var(--plate-on);
+    color: #2c2729;
+  }
   .chip-option input:checked + span {
-    @apply border-crimson-500/60 bg-crimson-500/15 text-crimson-300;
-  }
-
-  .chip-option input:checked + span::before {
-    content: '';
-    @apply mr-1.5 h-1.5 w-1.5 rounded-full bg-crimson-400;
+    padding-right: 1.125rem;
   }
 
   .chip-option input:focus-visible + span {
@@ -1650,7 +1707,12 @@
     }
   }
   .section-nav-link {
-    @apply inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 bg-hull-900/60 px-2.5 py-1 text-xs text-foam-300 transition-colors;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs;
+    border: 1px solid var(--plate-line);
+    border-radius: 0.25rem;
+    background: var(--plate-dots), var(--plate);
+    color: var(--plate-text);
+    transition: border-color var(--duration-fast);
   }
   .section-list {
     @apply flex gap-1.5 py-2 [scrollbar-width:none];
@@ -1659,10 +1721,16 @@
     @apply shrink-0;
   }
   .section-nav-link:hover {
-    @apply border-crimson-500/50 text-foam-100;
+    border-color: #c9b79f;
   }
   .section-nav-link[aria-current='location'] {
-    @apply border-crimson-500/60 bg-crimson-500/15 text-crimson-300;
+    border-color: var(--plate-on-line);
+    background:
+      linear-gradient(var(--color-crimson-500) 0 0) 100% 0 / 4px 100% no-repeat,
+      var(--plate-on-dots),
+      var(--plate-on);
+    padding-right: 0.875rem;
+    color: #2c2729;
   }
 
   /* Instrument readout */
@@ -1924,6 +1992,8 @@ html[data-theme='light'] ::selection {
 }
 /* The rarity colour along the foot, as on cards and portraits. */
 .reward-chip-rarity {
+  border-color: color-mix(in oklab, var(--rarity) 35%, var(--color-hull-600));
+  background: linear-gradient(180deg, var(--frame-ground) 30%, color-mix(in oklab, var(--rarity) 24%, var(--frame-ground)));
   box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--rarity) 75%, transparent);
 }
 .reward-num {
@@ -2123,7 +2193,7 @@ dialog::backdrop {
 }
 
 /* Settings panel (topbar): language, theme, background music. A ticket in two parts, torn off
-   between the notches: the red head with the title, the body with the options. */
+   between the notches: the black band with the title, the body with the options. */
 .settings-panel {
   isolation: isolate;
   max-width: calc(100vw - 1.5rem);
@@ -2135,7 +2205,7 @@ dialog::backdrop {
   inset: 2.5rem 0.75rem auto;
   z-index: -1;
   height: 1rem;
-  background: #7d1023;
+  background: #0e0e10;
 }
 /* Phones: as wide as the page. The button is not the last one of the bar. */
 @media (width < 40rem) {
@@ -2148,6 +2218,10 @@ dialog::backdrop {
 .settings-head {
   --notch-y: 100%;
   --contour: rgb(255 255 255 / 0.16);
+  /* The black band of a dialog, with its red line (game.css). */
+  background:
+    linear-gradient(90deg, var(--color-crimson-500) 66%, rgb(246 236 227 / 0.25) 66%) 0 100% / 100% 2px no-repeat,
+    linear-gradient(180deg, #17171a, #232326);
   display: flex;
   align-items: center;
   height: 3rem;

@@ -35,8 +35,10 @@
   let planKey = $derived(`${kind === 'tidemark' ? 'tidemark' : 'hero'}:${id}`);
   let ready = $state(false);
   let planned = $state(false);
-  let saved = $state(false);
   let ranges = $derived({ levelFrom, levelTo, skillFrom, skillTo, majorFrom, majorTo, minorFrom, minorTo });
+  // The ranges as last kept, so that the button is "done" only while nothing has changed since.
+  let kept = $state('');
+  let saved = $derived(kept !== '' && kept === JSON.stringify(ranges));
   onMount(() => {
     const found = loadPlans().find((entry) => entry.key === planKey);
     if (found) {
@@ -52,7 +54,8 @@
     if (at < 0) plans.push({ key: planKey, plan });
     else plans[at] = { key: planKey, plan };
     savePlans(plans);
-    planned = saved = true;
+    planned = true;
+    kept = JSON.stringify(plan);
   }
 
   function entries(sum: Map<string, number>) {
@@ -128,7 +131,7 @@
   </div>
   {/if}
   <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-    <button type="button" class="btn h-9" disabled={!ready} onclick={keep}><Icon name="list-check" size={14} /><RubyText text={t(locale, planned ? 'planner.updatePlan' : 'planner.addToPlan')} /></button>
+    <button type="button" class="btn h-9" class:btn-done={saved} disabled={!ready} onclick={keep}><Icon name="list-check" size={14} /><RubyText text={t(locale, planned ? 'planner.updatePlan' : 'planner.addToPlan')} /></button>
     <p class="text-xs text-foam-300" role="status">{saved ? t(locale, 'planner.savedToPlan') : ''}</p>
     {#if planned}<a href="/planner" class="link text-xs">{t(locale, 'planner.openPlan')}</a>{/if}
   </div>

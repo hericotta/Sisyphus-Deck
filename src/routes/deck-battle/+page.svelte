@@ -116,11 +116,11 @@
           type="button"
           role="tab"
           aria-selected={activeMode === m.id}
-          class="rounded-md border px-3 py-1.5 text-left text-sm transition {activeMode === m.id ? 'border-crimson-500/60 bg-crimson-500/15 text-crimson-300' : 'border-hull-600/60 text-foam-300 hover:border-crimson-500/40'}"
+          class="plate text-left text-sm"
           onclick={() => (activeMode = m.id)}
         >
           <span class="block font-medium"><RubyText text={txt(m.name)} /></span>
-          <span class="block text-2xs text-foam-500"><RubyText text={txt(m.sub)} /></span>
+          <span class="block text-2xs"><RubyText text={txt(m.sub)} /></span>
         </button>
       {/each}
     </div>
@@ -149,12 +149,12 @@
     <div class="mt-3 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
       <ListFilter bind:value={cardQuery} placeholder={t(locale, 'deck.filterPlaceholder')} shown={shownUnits.length} total={allUnits.length} />
       <div class="flex flex-wrap items-center gap-2">
-        <div class="flex rounded-md border border-hull-600/70 p-0.5" role="group" aria-label={t(locale, 'deck.sides')}>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label={t(locale, 'deck.sides')}>
           {#each [['all', t(locale, 'common.all')], ['def', txt(deck.sides?.def?.name)], ['atk', txt(deck.sides?.atk?.name)]] as [id, label] (id)}
             <button
               type="button"
               aria-pressed={cardSide === id}
-              class="rounded px-2.5 py-1 text-xs {cardSide === id ? 'bg-crimson-500/15 text-crimson-300' : 'text-foam-400 hover:text-foam-100'}"
+              class="plate text-xs font-medium"
               onclick={() => (cardSide = id as typeof cardSide)}>{label}</button
             >
           {/each}
@@ -210,7 +210,7 @@
     <div class="mt-3"><ListFilter bind:value={cmdQuery} placeholder={t(locale, 'deck.cmdFilterPlaceholder')} shown={(deck.commanders ?? []).filter(cmdMatches).length} total={(deck.commanders ?? []).length} /></div>
     <div class="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label={t(locale, 'deck.sides')}>
       {#each SIDES as side (side)}
-        <button type="button" role="tab" aria-selected={cmdSide === side} class="chip {cmdSide === side ? 'chip-ember' : ''}" onclick={() => (cmdSide = side)}>
+        <button type="button" role="tab" aria-selected={cmdSide === side} class="plate text-xs font-medium" onclick={() => (cmdSide = side)}>
           <RubyText text={txt(deck.sides?.[side]?.commandTitle) ?? txt(deck.sides?.[side]?.name)} /><span class="ml-1 font-normal tabular-nums">{(deck.commanders ?? []).filter((c: any) => c.side === side && cmdMatches(c)).length}</span>
         </button>
       {/each}

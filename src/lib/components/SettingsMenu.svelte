@@ -121,7 +121,7 @@
       aria-labelledby="settings-title"
       class="settings-panel pop-in absolute right-0 top-full z-40 mt-1.5 w-86"
     >
-      <!-- A ticket in two parts: the red head tears off from the options along the
+      <!-- A ticket in two parts: the black band tears off from the options along the
            notches. The shadow sits on the parent so the masks keep it. -->
       <div class="ticket ticket-red settings-head">
         <ContourLines />

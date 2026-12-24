@@ -94,6 +94,37 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'game-style',
+    date: '2026-12-24',
+    title: {
+      vi: 'Giao diện gần với trong game hơn',
+      en: 'A look closer to the game',
+      ja: 'ゲームに近いデザインに',
+      zh: '界面更贴近游戏'
+    },
+    points: [
+      {
+        vi: 'Khung vật phẩm và ảnh đại diện chuyển dần sang màu độ hiếm, có vạch màu ở chân như trong túi đồ.',
+        en: 'Frames of items and portraits fade into the colour of the rarity, with a bar at the foot as in the bag.',
+        ja: 'アイテムとアイコンの枠は、バッグと同じように下へ向かってレアリティの色になり、一番下に色の線が入ります。',
+        zh: '物品和头像的边框会向下渐变为稀有度颜色，底部有色条，与背包中一致。'
+      },
+      {
+        vi: 'Nút, bộ lọc, thanh kéo và đầu các cửa sổ được vẽ lại theo kiểu của game. Lựa chọn đang bật có nền kem và cạnh đỏ.',
+        en: 'Buttons, filters, sliders and the heads of windows are redrawn in the style of the game. What is chosen is cream with a red edge.',
+        ja: 'ボタン、絞り込み、スライダー、ウィンドウの見出しをゲーム風に描き直しました。選択中の項目はクリーム色に赤い縁で表示されます。',
+        zh: '按钮、筛选、滑块和窗口标题栏按游戏风格重新绘制，选中的选项为米色底、红色边。'
+      },
+      {
+        vi: 'Mỗi nhiệm vụ và thành tựu là một tấm vé, phần thưởng nằm ở cuống vé; việc đã xong chuyển sang màu be.',
+        en: 'Each mission and achievement is a ticket with the reward on its stub; what you have done turns beige.',
+        ja: '任務とアチーブメントは一件ずつチケットになり、報酬は半券に載っています。済んだものはベージュに変わります。',
+        zh: '每个任务和成就都是一张票券，奖励写在票根上，已完成的会变为米色。'
+      }
+    ],
+    link: { href: '/tasks', label: { vi: 'Mở Nhiệm vụ', en: 'Open Missions', ja: '任務を開く', zh: '打开任务' } }
+  },
+  {
     id: 'shorter-pages',
     date: '2026-12-24',
     title: {
