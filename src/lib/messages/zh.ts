@@ -926,7 +926,7 @@ const zh: typeof vi = {
   "nav.devlog": "开发日志",
   "nav.profile": "档案",
   "profile.role": "领航者",
-  "news.announcementsDesc": "面向访客的站点消息：新功能、变更与说明。",
+  "news.announcementsDesc": "关于本站运营与素材版权的声明。",
   "news.devlogDesc": "站点新增与修改的内容，最新的在最上方。",
   "news.latest": "最新消息",
   "home.welcome": "欢迎回来，{name}",

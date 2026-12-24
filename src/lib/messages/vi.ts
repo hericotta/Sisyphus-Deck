@@ -925,7 +925,7 @@ const vi = {
   "nav.devlog": "Nhật ký phát triển",
   "nav.profile": "Hồ sơ",
   "profile.role": "Người Dẫn Lối",
-  "news.announcementsDesc": "Tin về trang dành cho bạn: tính năng mới, thay đổi và lưu ý.",
+  "news.announcementsDesc": "Tuyên bố về vận hành trang và bản quyền tài nguyên.",
   "news.devlogDesc": "Những gì đã thêm và sửa trên trang, mới nhất ở trên.",
   "news.latest": "Tin mới",
   "home.welcome": "Chào mừng trở lại, {name}",

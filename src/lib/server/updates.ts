@@ -23,72 +23,40 @@ export type Update = {
 
 export const announcements: Update[] = [
   {
-    id: 'your-profile',
-    date: '2026-12-23',
+    id: 'operation-and-copyright',
+    date: '2026-12-24',
     title: {
-      vi: 'Đặt tên và chọn ảnh đại diện của bạn',
-      en: 'Choose your name and avatar',
-      ja: '名前とアイコンを設定しよう',
-      zh: '设置你的名字和头像'
+      vi: 'Tuyên bố về vận hành trang và bản quyền tài nguyên',
+      en: 'Statement on the operation of this site and asset copyright',
+      ja: 'サイトの運営とゲーム素材の著作権について',
+      zh: '关于本站运营与素材版权的声明'
     },
     text: [
       {
-        vi: 'Giờ bạn có thể tạo hồ sơ trên trang mà không cần email hay mật khẩu. Hãy đặt một cái tên và chọn một ảnh đại diện trong game: các nhân vật sẽ gọi bạn bằng tên đó trong cốt truyện, tin nhắn và lời thoại.',
-        en: 'You can now make a profile here without an email or a password. Pick a name and one of the avatars of the game, and the characters call you by that name in the story, in their messages and in their voice lines.',
-        ja: 'メールアドレスもパスワードも不要で、このサイトにプロフィールを作れるようになりました。名前を決めてゲーム内のアイコンを一つ選ぶと、ストーリー、メッセージ、ボイスの中で、キャラクターたちがその名前で呼んでくれます。',
-        zh: '现在无需邮箱和密码即可在本站创建档案。取一个名字，再选一个游戏头像，角色们便会在剧情、消息和语音中用这个名字称呼你。'
+        vi: 'Sisyphus là trang tra cứu không chính thức về ZeroERA, do người hâm mộ lập ra và vận hành. Trang không đại diện cho nhà phát triển hay nhà phát hành của game.',
+        en: 'Sisyphus is an unofficial reference site for ZeroERA, made and run by fans. It does not represent the developer or the publisher of the game.',
+        ja: 'Sisyphusは、ファンが制作・運営しているZeroERAの非公式データベースです。ゲームの開発元や運営元を代表するものではありません。',
+        zh: 'Sisyphus 是由玩家自发制作并运营的 ZeroERA 非官方资料站，不代表游戏的开发商或发行商。'
       },
       {
-        vi: 'Hồ sơ nằm trong trình duyệt của bạn, không có tài khoản nào trên máy chủ. Đổi máy thì dùng mã chuyển ở trang hồ sơ.',
-        en: 'The profile stays in your browser; there is no account on a server. To move to another device, use the transfer code on the profile page.',
-        ja: 'プロフィールはお使いのブラウザに保存され、サーバー上にアカウントは作られません。別の端末に移すときは、プロフィールページの引き継ぎコードをご利用ください。',
-        zh: '档案保存在你的浏览器中，服务器上没有账号。更换设备时，请使用档案页的转移码。'
-      }
-    ],
-    link: { href: '/profile', label: { vi: 'Mở hồ sơ', en: 'Open the profile', ja: 'プロフィールを開く', zh: '打开档案' } }
-  },
-  {
-    id: 'test-data',
-    date: '2026-12-23',
-    title: {
-      vi: 'Dữ liệu là của bản thử nghiệm',
-      en: 'The data comes from the test version',
-      ja: 'データはテスト版のものです',
-      zh: '数据来自测试版本'
-    },
-    text: [
-      {
-        vi: 'Số liệu, lời thoại và hình ảnh ở đây thuộc bản thử nghiệm của game và có thể khác khi game phát hành. Nội dung mà game chưa mở được ghi rõ ngay tại chỗ.',
-        en: 'Numbers, texts and pictures here belong to the test version of the game and may be different at release. Content the game has not opened yet says so where it is shown.',
-        ja: '当サイトの数値、テキスト、画像はすべてゲームのテスト版のもので、正式サービス開始時に変わる可能性があります。ゲーム内でまだ開放されていない内容には、その場所に注記があります。',
-        zh: '本站的数值、文本和图片均属于游戏测试版本，正式上线时可能有所不同。游戏尚未开放的内容会在相应位置注明。'
+        vi: 'Trang mở miễn phí cho mọi người: không bán gì, không có quảng cáo và không yêu cầu đăng ký tài khoản. Nội dung dựa trên bản thử nghiệm của game nên có thể khác khi game phát hành.',
+        en: 'The site is free for everyone: it sells nothing, shows no advertising and asks for no account. Its content is based on the test version of the game and may differ at release.',
+        ja: '当サイトはどなたでも無料でご利用いただけます。商品の販売や広告の掲載は行っておらず、アカウント登録も必要ありません。掲載内容はゲームのテスト版に基づいているため、正式サービス開始後の内容とは異なる場合があります。',
+        zh: '本站向所有人免费开放，不出售任何商品，不投放广告，也无需注册账号。内容基于游戏测试版本，正式上线时可能有所不同。'
       },
       {
-        vi: 'Sisyphus là trang do người hâm mộ làm, không phải trang chính thức của ZeroERA.',
-        en: 'Sisyphus is made by fans. It is not the official site of ZeroERA.',
-        ja: 'Sisyphusはファンが自主的に制作しているサイトで、ZeroERAの公式サイトではありません。',
-        zh: 'Sisyphus 由玩家自发制作，并非 ZeroERA 官方网站。'
+        vi: 'Tên gọi, nhân vật, hình ảnh, âm thanh, lời thoại và các tài nguyên khác của game thuộc bản quyền của nhà phát triển, nhà phát hành ZeroERA và các chủ sở hữu tương ứng. Trang chỉ dùng chúng để giới thiệu và tra cứu, không nhận quyền sở hữu với bất kỳ tài nguyên nào.',
+        en: 'The names, characters, pictures, audio, dialogue and other assets of the game are the copyright of the developer and publisher of ZeroERA and their respective owners. The site uses them only for introduction and reference and claims no ownership of any of them.',
+        ja: 'ゲームの名称、キャラクター、画像、音声、台詞、その他の素材の著作権は、ZeroERAの開発元・運営元および各権利者に帰属します。当サイトは紹介と情報提供のためにのみ使用しており、いかなる素材についても権利を主張するものではありません。',
+        zh: '游戏的名称、角色、图片、音频、台词及其他素材，版权均归 ZeroERA 的开发商、发行商及相应权利人所有。本站仅将其用于介绍与资料查询，不对任何素材主张所有权。'
+      },
+      {
+        vi: 'Nếu bạn là chủ sở hữu quyền và muốn chỉnh sửa hoặc gỡ một nội dung, hãy liên hệ qua Facebook hoặc Discord ở cuối mỗi trang.',
+        en: 'If you hold the rights to something here and would like it corrected or removed, please get in touch through Facebook or Discord at the foot of every page.',
+        ja: '権利者の方で、掲載内容の修正や削除をご希望の場合は、各ページ下部のFacebookまたはDiscordからご連絡ください。',
+        zh: '如果你是相关权利人，希望更正或移除某项内容，请通过每页底部的 Facebook 或 Discord 与我们联系。'
       }
     ]
-  },
-  {
-    id: 'removed-sections',
-    date: '2026-12-22',
-    title: {
-      vi: 'Bốn mục đã được gỡ khỏi trang',
-      en: 'Four sections have been removed',
-      ja: '4つのコーナーを終了しました',
-      zh: '四个栏目已下线'
-    },
-    text: [
-      {
-        vi: 'Các mục Kỹ năng, Hệ thống trang bị, Kho âm thanh và Thư viện ảnh không còn nữa, nên liên kết cũ tới đó sẽ báo không tìm thấy. Kỹ năng vẫn xem được ở trang của từng nhân vật và kẻ địch, còn các bộ trang bị vẫn ở mục Trang bị.',
-        en: 'The sections Skills, Equipment system, Audio archive and Image gallery are gone, so old links to them no longer work. Skills are still on the page of each character and enemy, and the equipment sets are still under Equipment.',
-        ja: 'スキル、装備システム、オーディオライブラリ、画像ギャラリーの4つのコーナーを終了しました。古いリンクは開けません。スキルは引き続き各キャラクターと敵のページで、装備セットは「装備」のコーナーで確認できます。',
-        zh: '技能、装备系统、音频库和图库四个栏目已下线，旧链接将无法访问。技能仍可在各角色和敌人的页面查看，装备套装仍在“装备”栏目中。'
-      }
-    ],
-    link: { href: '/equipment', label: { vi: 'Xem trang bị', en: 'See the equipment', ja: '装備を見る', zh: '查看装备' } }
   }
 ];
 

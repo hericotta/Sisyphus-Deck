@@ -926,7 +926,7 @@ const en: typeof vi = {
   "nav.devlog": "Devlog",
   "nav.profile": "Profile",
   "profile.role": "Navigator",
-  "news.announcementsDesc": "News about the site for its visitors: new features, changes and notes.",
+  "news.announcementsDesc": "How this site is run, and who owns the assets of the game.",
   "news.devlogDesc": "What has been added and changed on the site, newest first.",
   "news.latest": "Latest news",
   "home.welcome": "Welcome back, {name}",
