@@ -259,7 +259,7 @@
   {/if}
 
   {#if !data.post && !hasText && !entry.blocks.length && !data.chapter}
-    <EmptyState icon="scroll" />
+    <EmptyState icon="notebook" />
   {/if}
 </EntityDetailLayout>
 

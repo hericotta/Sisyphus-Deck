@@ -110,7 +110,7 @@
       <!-- the visitor's own avatar once they have a profile -->
       <a
         href="/profile"
-        class="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full border border-hull-600 bg-hull-900 text-foam-300 transition-colors duration-[var(--duration-fast)] hover:border-crimson-400 hover:text-foam-100"
+        class="disc overflow-hidden"
         title={player?.name || t(locale, player ? 'nav.profile' : 'profile.create')}
         aria-current={page.url.pathname === '/profile' ? 'page' : undefined}
       >

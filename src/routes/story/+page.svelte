@@ -33,8 +33,8 @@
     hobby: 'heart',
     letter: 'mail',
     moment: 'image',
-    voice: 'mic',
-    'npc-voice': 'mic'
+    voice: 'speaker',
+    'npc-voice': 'speaker'
   };
 
   let scripts = $derived(contents ? [...[...contents.chapters, ...contents.characters, ...contents.arcs].flatMap((group: any) => group.scripts), ...contents.unused] : []);
@@ -185,7 +185,7 @@
     <h2 class="section-title mb-3">{t(locale, 'story.more')}</h2>
     <EntityGrid>
       {#each groups as kind (kind.value)}
-        <LinkTile href={tabHref(kind.value)} title={storyKindLabel(locale, kind.value)} icon={GROUP_ICON[kind.value] ?? 'scroll'} amount={formatNumber(kind.count, locale)} />
+        <LinkTile href={tabHref(kind.value)} title={storyKindLabel(locale, kind.value)} icon={GROUP_ICON[kind.value] ?? 'notebook'} amount={formatNumber(kind.count, locale)} />
       {/each}
     </EntityGrid>
   </section>
@@ -216,5 +216,5 @@
   </div>
   <Pagination page={list.page} totalPages={list.totalPages} baseUrl={list.baseUrl} {locale} />
 {:else}
-  <NoMatch {locale} icon="scroll" query={data.filters.q} resetHref="/story" />
+  <NoMatch {locale} icon="notebook" query={data.filters.q} resetHref="/story" />
 {/if}

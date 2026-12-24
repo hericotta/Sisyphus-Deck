@@ -36,7 +36,7 @@
       <li class="min-w-0">
         <a href={script.path} class="script-link" aria-current={script.path === current ? 'page' : undefined}>
           <span class="script-link-mark">
-            {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null}{script.level}{:else}<Icon name="scroll" size={15} />{/if}
+            {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null}{script.level}{:else}<Icon name="notebook" size={15} />{/if}
           </span>
           <span class="min-w-0 flex-1">
             <span class="link-tile-title"><RubyText text={display(script.title, locale).text} /></span>

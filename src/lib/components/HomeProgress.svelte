@@ -32,16 +32,16 @@
   let rows = $derived([
     {
       href: (begun && nextToRead(scripts, reading.read, reading.last)) || '/story',
-      icon: 'scroll',
+      icon: 'notebook',
       label: t(locale, begun && read < scripts.length ? 'story.readOn' : 'nav.story'),
       text: tf(locale, 'story.readCount', { n: read, total: scripts.length }),
       done: read,
       total: scripts.length
     },
-    { href: '/planner', icon: 'list-check', label: t(locale, 'nav.planner'), text: plans ? tf(locale, 'home.progress.plans', { n: plans }) : t(locale, 'mplan.empty'), done: 0, total: 0 },
+    { href: '/planner', icon: 'clipboard-check', label: t(locale, 'nav.planner'), text: plans ? tf(locale, 'home.progress.plans', { n: plans }) : t(locale, 'mplan.empty'), done: 0, total: 0 },
     ...[
       { href: '/achievements', icon: 'trophy', label: t(locale, 'nav.achievements'), marks: achievements },
-      { href: '/tasks', icon: 'list-check', label: t(locale, 'nav.tasks'), marks: tasks }
+      { href: '/tasks', icon: 'clipboard', label: t(locale, 'nav.tasks'), marks: tasks }
     ].map(({ marks, ...row }) => ({ ...row, text: tf(locale, 'check.count', { n: ticked(marks), total: marks.length }), done: ticked(marks), total: marks.length }))
   ]);
 </script>

@@ -403,7 +403,7 @@
                 title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
                 subtitle={`Lv ${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`}
                 src={card.iconSrc}
-                icon="layers"
+                icon="cards"
                 size={52}
                 rarity={card.rareLevel}
               />
@@ -497,8 +497,8 @@
             onclick={() => cgDialog?.close()}
           >
             <img src={favorCg.src} alt="" width={favorCg.w} height={favorCg.h} loading="lazy" class="max-h-[92vh] max-w-[96vw] object-contain" />
-            <button type="button" class="cg-close" aria-label={t(locale, 'common.close')} onclick={() => cgDialog?.close()}>
-              <Icon name="x" className="h-5 w-5" />
+            <button type="button" class="disc disc-close cg-close" aria-label={t(locale, 'common.close')} onclick={() => cgDialog?.close()}>
+              <Icon name="x" size={18} />
             </button>
           </dialog>
         </section>
@@ -567,13 +567,13 @@
                   {#if voice.audio}
                     <button
                       type="button"
-                      class="voice-play"
+                      class="voice-play disc"
                       aria-pressed={playingVoice === voice.id}
                       aria-label={`${playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}: ${voice.label}`}
                       title={playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}
                       onclick={() => toggleVoice(voice)}
                     >
-                      <Icon name={playingVoice === voice.id ? 'stop' : 'play'} size={12} strokeWidth={2.2} />
+                      <Icon name={playingVoice === voice.id ? 'stop' : 'play'} size={11} />
                     </button>
                   {/if}
                 </div>

@@ -94,6 +94,31 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'game-icons',
+    date: '2026-12-24',
+    title: {
+      vi: 'Biểu tượng và nút bấm theo kiểu trong game',
+      en: 'Icons and buttons after the game',
+      ja: 'アイコンとボタンもゲーム風に',
+      zh: '图标与按钮采用游戏风格'
+    },
+    points: [
+      {
+        vi: 'Toàn bộ biểu tượng trên trang được vẽ lại thành hình đặc như trong game: vé cho Liên Lạc, ba lô cho Vật phẩm, bánh lái cho Viễn Chinh Phòng Thủ Tháp, quái vật cho Kẻ địch…',
+        en: 'Every icon of the site is redrawn as a solid shape like those in the game: a ticket for Recruitment, a backpack for Items, a helm for Tower Defense Expedition, a monster for Enemies and more.',
+        ja: 'サイトのアイコンをすべて、ゲームと同じ塗りつぶしの形に描き直しました。スカウトはチケット、アイテムはバックパック、タワーディフェンス遠征は舵輪、敵はモンスターなどです。',
+        zh: '全站图标重新绘制为与游戏一致的实心造型：招募为票券，物品为背包，塔防远征为船舵，敌人为怪物等。'
+      },
+      {
+        vi: 'Nút cài đặt, hồ sơ, chuyển trang, trước/sau, nghe lời thoại, đóng cửa sổ và công tắc nhạc nền có kiểu nút tròn, nút vuông của game, giống nhau trên điện thoại và máy tính.',
+        en: 'The buttons for settings, profile, pages, previous and next, voice lines and closing a window, and the music switch, follow the round and square buttons of the game, the same on phones and computers.',
+        ja: '設定、プロフィール、ページ送り、前後の移動、ボイス再生、閉じるボタンと音楽のスイッチを、ゲームの丸型・角型ボタンに合わせました。スマートフォンでもパソコンでも同じです。',
+        zh: '设置、个人资料、翻页、上一个与下一个、语音播放、关闭窗口的按钮以及音乐开关，均采用游戏中的圆形与方形按钮样式，手机与电脑一致。'
+      }
+    ],
+    link: { href: '/', label: { vi: 'Mở Trang chủ', en: 'Open the home page', ja: 'ホームを開く', zh: '打开首页' } }
+  },
+  {
     id: 'rarity-star',
     date: '2026-12-24',
     title: {

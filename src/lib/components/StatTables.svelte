@@ -64,13 +64,13 @@
 {#if tabs.length}
   <button
     type="button"
-    class="grid h-8 w-8 shrink-0 place-items-center rounded-md border border-hull-600/70 text-foam-300 transition-colors hover:border-crimson-400/60 hover:text-crimson-300"
+    class="key"
     title={label}
     aria-label={label}
     aria-haspopup="dialog"
     onclick={() => open()}
   >
-    <Icon name="table" className="h-4 w-4" />
+    <Icon name="table" size={16} />
   </button>
 
   <dialog
@@ -88,8 +88,8 @@
             </button>
           {/each}
         </div>
-        <button type="button" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-current hover:text-crimson-300" aria-label={t(locale, 'common.close')} onclick={() => dialog?.close()}>
-          <Icon name="x" className="h-4 w-4" />
+        <button type="button" class="disc disc-close" aria-label={t(locale, 'common.close')} onclick={() => dialog?.close()}>
+          <Icon name="x" size={14} />
         </button>
       </div>
       <div class="min-h-0 flex-1 overflow-auto p-3">

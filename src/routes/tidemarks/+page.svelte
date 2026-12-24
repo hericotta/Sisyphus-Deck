@@ -79,7 +79,7 @@
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <NoMatch {locale} icon="layers" query={data.filters.q} resetHref="/tidemarks" />
+  <NoMatch {locale} icon="cards" query={data.filters.q} resetHref="/tidemarks" />
 {/if}
 
 {#if data.upcoming?.length}
@@ -93,7 +93,7 @@
           title={display(entry.name, locale).text ?? `#${entry.id}`}
           subtitle={t(locale, 'upcoming.badge')}
           src={entry.iconSrc}
-          icon="layers"
+          icon="cards"
           size={60}
         />
       {/each}

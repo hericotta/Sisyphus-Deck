@@ -101,7 +101,7 @@
     <h2 class="section-title mb-2">{t(locale, 'stage.monsters')}</h2>
     <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each monsters as preview}
-        <LinkTile href={preview.path} title={display(preview.name, locale).text ?? t(locale, 'enemies.title')} src={preview.iconSrc} icon="skull" />
+        <LinkTile href={preview.path} title={display(preview.name, locale).text ?? t(locale, 'enemies.title')} src={preview.iconSrc} icon="monster" />
       {/each}
     </div>
   </section>

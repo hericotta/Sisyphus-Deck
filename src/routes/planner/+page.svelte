@@ -230,7 +230,7 @@
             class="pick-tile h-full w-full px-1 py-2 text-center sm:px-2"
           >
             <span class="relative inline-grid overflow-hidden rounded-md">
-              <Portrait src={item.image} size={56} rarity={item.rare} icon={item.kind === 'hero' ? 'users' : 'layers'} />
+              <Portrait src={item.image} size={56} rarity={item.rare} icon={item.kind === 'hero' ? 'users' : 'cards'} />
               {#if on}<span class="absolute inset-0 grid place-items-center bg-hull-950/50 text-foam-100"><Icon name="check" size={18} /></span>{/if}
             </span>
             <span class="line-clamp-3 text-xs leading-4 text-foam-100"><RubyText text={text(item.name)} /></span>
@@ -263,7 +263,7 @@
           <div class="flex items-center gap-2 p-3">
             <button type="button" class="flex min-w-0 flex-1 items-center gap-2 text-left" aria-expanded={entry.open} onclick={() => (entry.open = !entry.open)}>
               <Icon name="chevron-down" size={14} className="shrink-0 text-foam-400 transition {entry.open ? '' : '-rotate-90'}" />
-              <Portrait src={hero.image} size={32} rarity={hero.rare} icon={hero.kind === 'hero' ? 'users' : 'layers'} />
+              <Portrait src={hero.image} size={32} rarity={hero.rare} icon={hero.kind === 'hero' ? 'users' : 'cards'} />
               <span class="min-w-0">
                 <span class="block truncate font-semibold text-foam-100"><RubyText text={text(hero.name)} /></span>
                 <span class="block truncate text-2xs text-foam-400">{hero.kind === 'tidemark' ? `${t(locale, 'mplan.tidemark')} · ` : ''}Lv.{entry.plan.levelFrom} → {entry.plan.levelTo} · {tf(locale, 'planner.ascensions', { n: cost?.breaks ?? 0 })}</span>

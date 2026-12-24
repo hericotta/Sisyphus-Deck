@@ -35,10 +35,10 @@ export const domains: Domain[] = [
     microKey: 'domain.crew.micro',
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
-      { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'layers' },
-      { href: '/equipment', labelKey: 'nav.equipment', icon: 'sword' },
-      { href: '/planner', labelKey: 'nav.planner', icon: 'list-check' },
-      { href: '/compare', labelKey: 'nav.compare', icon: 'table' }
+      { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'cards' },
+      { href: '/equipment', labelKey: 'nav.equipment', icon: 'shield' },
+      { href: '/planner', labelKey: 'nav.planner', icon: 'clipboard-check' },
+      { href: '/compare', labelKey: 'nav.compare', icon: 'swap' }
     ]
   },
   {
@@ -46,37 +46,37 @@ export const domains: Domain[] = [
     // currency the game hands out, and paid top-up packs.
     id: 'recruit',
     href: '/gacha',
-    icon: 'star',
+    icon: 'ticket',
     labelKey: 'nav.recruit',
     microKey: 'domain.recruit.micro',
     links: [
-      { href: '/gacha', labelKey: 'nav.gacha', icon: 'star' },
+      { href: '/gacha', labelKey: 'nav.gacha', icon: 'ticket' },
       { href: '/resource-totals', labelKey: 'nav.resourceTotals', icon: 'sparkles' },
-      { href: '/shops', labelKey: 'nav.shops', icon: 'package' },
+      { href: '/shops', labelKey: 'nav.shops', icon: 'cart' },
       { href: '/top-up', labelKey: 'nav.topUp', icon: 'gift' }
     ]
   },
   {
     id: 'voyage',
     href: '/stages',
-    icon: 'map',
+    icon: 'swords',
     labelKey: 'nav.voyage',
     microKey: 'domain.voyage.micro',
     links: [
-      { href: '/stages', labelKey: 'nav.stages', icon: 'map' },
-      { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'gauge' },
+      { href: '/stages', labelKey: 'nav.stages', icon: 'pin' },
+      { href: '/resource-dungeons', labelKey: 'nav.resDungeons', icon: 'calendar' },
       {
         // Both routes live here: the permanent Shallow Survey and the seasonal
         // (limited-time) Perilous Rift.
         href: '/abyss',
         labelKey: 'nav.abyss',
-        icon: 'skull',
+        icon: 'abyss',
         children: [
-          { href: '/abyss/shallow-survey', labelKey: 'nav.abyssPermanent', icon: 'layers' },
-          { href: '/abyss/perilous-rift', labelKey: 'nav.abyssLimited', icon: 'skull' }
+          { href: '/abyss/shallow-survey', labelKey: 'nav.abyssPermanent', icon: 'abyss' },
+          { href: '/abyss/perilous-rift', labelKey: 'nav.abyssLimited', icon: 'monster' }
         ]
       },
-      { href: '/enemies', labelKey: 'nav.enemies', icon: 'skull' }
+      { href: '/enemies', labelKey: 'nav.enemies', icon: 'monster' }
     ]
   },
   {
@@ -85,7 +85,7 @@ export const domains: Domain[] = [
     // the right heading. The group has no overview page of its own.
     id: 'modes',
     href: '/expedition',
-    icon: 'layers',
+    icon: 'event',
     labelKey: 'nav.modes',
     microKey: 'domain.modes.micro',
     links: [
@@ -93,10 +93,10 @@ export const domains: Domain[] = [
         labelKey: 'nav.eventsPermanent',
         icon: 'clock',
         children: [
-          { href: '/expedition', labelKey: 'nav.expedition', icon: 'ship' },
+          { href: '/expedition', labelKey: 'nav.expedition', icon: 'helm' },
           { href: '/deck-battle', labelKey: 'nav.deckBattle', icon: 'shield' },
           { href: '/laimont-kitchen', labelKey: 'nav.laimontKitchen', icon: 'flask' },
-          { href: '/piece-blocks', labelKey: 'nav.blockGame', icon: 'layers' }
+          { href: '/piece-blocks', labelKey: 'nav.blockGame', icon: 'cube' }
         ]
       },
       {
@@ -109,25 +109,25 @@ export const domains: Domain[] = [
   {
     id: 'comms',
     href: '/story',
-    icon: 'scroll',
+    icon: 'notebook',
     labelKey: 'nav.comms',
     microKey: 'domain.comms.micro',
     links: [
-      { href: '/story', labelKey: 'nav.story', icon: 'scroll' },
+      { href: '/story', labelKey: 'nav.story', icon: 'notebook' },
       { href: '/life', labelKey: 'nav.life', icon: 'home' },
-      { href: '/cabin-live', labelKey: 'nav.cabinLive', icon: 'ship' },
-      { href: '/phone', labelKey: 'nav.phone', icon: 'scroll' }
+      { href: '/cabin-live', labelKey: 'nav.cabinLive', icon: 'boat' },
+      { href: '/phone', labelKey: 'nav.phone', icon: 'phone' }
     ]
   },
   {
     id: 'cargo',
     href: '/items',
-    icon: 'package',
+    icon: 'backpack',
     labelKey: 'nav.cargo',
     microKey: 'domain.cargo.micro',
     links: [
-      { href: '/items', labelKey: 'nav.items', icon: 'package' },
-      { href: '/drops', labelKey: 'nav.drops', icon: 'gift' },
+      { href: '/items', labelKey: 'nav.items', icon: 'backpack' },
+      { href: '/drops', labelKey: 'nav.drops', icon: 'package' },
       { href: '/recipes', labelKey: 'nav.recipes', icon: 'flask' }
     ]
   },
@@ -138,10 +138,10 @@ export const domains: Domain[] = [
     labelKey: 'nav.systems',
     microKey: 'domain.systems.micro',
     links: [
-      { href: '/player-level', labelKey: 'nav.playerLevel', icon: 'gauge' },
-      { href: '/tasks', labelKey: 'nav.tasks', icon: 'list-check' },
+      { href: '/player-level', labelKey: 'nav.playerLevel', icon: 'level' },
+      { href: '/tasks', labelKey: 'nav.tasks', icon: 'clipboard' },
       { href: '/achievements', labelKey: 'nav.achievements', icon: 'trophy' },
-      { href: '/customization', labelKey: 'nav.customization', icon: 'image' },
+      { href: '/customization', labelKey: 'nav.customization', icon: 'gallery' },
       { href: '/guide', labelKey: 'nav.guide', icon: 'info' }
     ]
   },
@@ -149,12 +149,12 @@ export const domains: Domain[] = [
     // About the site itself, not the game.
     id: 'news',
     href: '/announcements',
-    icon: 'megaphone',
+    icon: 'notice',
     labelKey: 'nav.news',
     microKey: 'domain.news.micro',
     links: [
-      { href: '/announcements', labelKey: 'nav.announcements', icon: 'megaphone' },
-      { href: '/devlog', labelKey: 'nav.devlog', icon: 'wrench' }
+      { href: '/announcements', labelKey: 'nav.announcements', icon: 'notice' },
+      { href: '/devlog', labelKey: 'nav.devlog', icon: 'tools' }
     ]
   },
   // The profile and the search are reached from the top bar; these entries only give

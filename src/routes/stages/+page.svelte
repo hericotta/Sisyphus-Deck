@@ -84,7 +84,7 @@
           {#if description.text}<span class="line-clamp-2 text-2xs leading-4 text-foam-500"><RubyText text={description.text} /></span>{/if}
         </span>
         {#if stage.heads.length}
-          <span class="mt-auto flex flex-wrap gap-1.5 {done ? 'opacity-50' : ''}">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="skull" />{/each}</span>
+          <span class="mt-auto flex flex-wrap gap-1.5 {done ? 'opacity-50' : ''}">{#each stage.heads as head, index (index)}<Portrait src={head} size={34} icon="monster" />{/each}</span>
         {/if}
       </a>
       </div>
@@ -92,5 +92,5 @@
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <NoMatch {locale} icon="map" query={data.filters.q} resetHref="/stages" />
+  <NoMatch {locale} icon="pin" query={data.filters.q} resetHref="/stages" />
 {/if}

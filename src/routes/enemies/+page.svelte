@@ -67,12 +67,12 @@
         title={displayName(enemy, locale).text ?? t(locale, 'enemies.title')}
         subtitle={[enemyTierLabel(locale, enemy.rating), display(enemy.role, locale).text].filter(Boolean).join(' · ')}
         src={enemy.iconSrc}
-        icon="skull"
+        icon="monster"
         size={52}
       />
     {/each}
   </EntityGrid>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <NoMatch {locale} icon="skull" query={data.filters.q} resetHref="/enemies" />
+  <NoMatch {locale} icon="monster" query={data.filters.q} resetHref="/enemies" />
 {/if}

@@ -44,7 +44,7 @@
     </section>
     <section class="panel p-4">
       <h2 class="font-display text-base text-foam-100">{t(locale, 'bg.fail')}</h2>
-      <ul class="mt-2 space-y-1 text-sm text-foam-300">{#each game.fail ?? [] as item, index (index)}<li class="flex items-center gap-2"><Icon name="skull" size={12} className="text-crimson-300" /><RubyText text={text(item)} /></li>{/each}</ul>
+      <ul class="mt-2 space-y-1 text-sm text-foam-300">{#each game.fail ?? [] as item, index (index)}<li class="flex items-center gap-2"><Icon name="monster" size={12} className="text-crimson-300" /><RubyText text={text(item)} /></li>{/each}</ul>
     </section>
     <section class="panel p-4">
       <h2 class="font-display text-base text-foam-100">{t(locale, 'bg.help')}</h2>

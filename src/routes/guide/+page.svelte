@@ -96,5 +96,5 @@
     {/each}
   </div>
 {:else}
-  <EmptyState icon="scroll" title={t(locale, 'common.noData')} />
+  <EmptyState icon="notebook" title={t(locale, 'common.noData')} />
 {/if}

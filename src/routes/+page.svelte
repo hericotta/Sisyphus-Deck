@@ -198,7 +198,7 @@
       </ul>
     </section>
 
-    {#each [{ id: 'home-crew', title: t(locale, 'home.featuredCharacters'), href: '/characters', items: data.characters, icon: 'users' }, { id: 'home-tidemarks', title: t(locale, 'home.featuredTidemarks'), href: '/tidemarks', items: data.tidemarks, icon: 'layers' }] as strip (strip.id)}
+    {#each [{ id: 'home-crew', title: t(locale, 'home.featuredCharacters'), href: '/characters', items: data.characters, icon: 'users' }, { id: 'home-tidemarks', title: t(locale, 'home.featuredTidemarks'), href: '/tidemarks', items: data.tidemarks, icon: 'cards' }] as strip (strip.id)}
     {#if strip.items.length}
     <section aria-labelledby={strip.id}>
       <div class="mb-3 flex items-center justify-between gap-2">

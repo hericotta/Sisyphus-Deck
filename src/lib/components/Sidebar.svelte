@@ -146,12 +146,12 @@
       </span>
     </a>
     <button
-      class="ml-auto rounded p-1.5 text-foam-400 hover:bg-hull-800 hover:text-foam-100 lg:hidden"
+      class="disc ml-auto h-8 w-8 lg:hidden"
       onclick={onclose}
       aria-label={t(locale, 'nav.close')}
       data-autofocus
     >
-      <Icon name="x" size={18} />
+      <Icon name="x" size={14} />
     </button>
   </div>
 

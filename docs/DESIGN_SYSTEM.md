@@ -397,6 +397,16 @@ drawings, `src/drawings/compass.svg` and `chevrons.svg`, are our own and serve a
 | Black band with a red line, one large corner | `.dialog-band`, `.dialog-corner`, `.settings-head` | level tables, quick search, settings |
 | Red dot in a dark ring | `.range` | sliders |
 | Tilted star with two cuts | `.star` | every ★ in a text shown with `RubyText` |
+| Round dark button with a thin ring | `.disc` | settings, profile, pages, previous and next, voice lines (`aria-pressed`) |
+| White disc with a dark cross | `.disc.disc-close` | closing a window or a picture |
+| Dark square button | `.key` | a button inside a panel; `.section-step` has the same ground |
+| Red dot of a setting that is on | `.settings-switch` | music |
+| Solid icons | `Icon.svelte`, drawn in `src/lib/icons.ts` | everywhere |
+
+The icons are vector paths of our own on a 24 × 24 grid, solid like those of the game and coloured by
+`currentColor`. To add one, write its path in `src/lib/icons.ts`; `tests/icons.test.mjs` fails when the
+code names an icon that is not drawn, and when a drawing is no longer used. A section takes the icon
+the game shows for the same feature (`src/lib/domain.ts`).
 
 Never print a text that can hold ★ as `{text}`: use `<RubyText text={…} />`, which draws the star over
 the character and keeps "5★" on one line. The character stays in the text for screen readers, search

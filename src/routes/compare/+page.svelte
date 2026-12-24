@@ -172,7 +172,7 @@
         </table>
       </div>
       <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'cmp.note')} /></p>
-      <a href={planHref} class="btn mt-3 h-9"><Icon name="list-check" size={14} />{t(locale, 'planner.addToPlan')}</a>
+      <a href={planHref} class="btn mt-3 h-9"><Icon name="clipboard-check" size={14} />{t(locale, 'planner.addToPlan')}</a>
     {/if}
   </section>
 

@@ -4,9 +4,9 @@
 
   let { category, label = '' }: { category: 'character' | 'tidemark' | 'skill'; label?: string } = $props();
 
-  const ICON = { character: 'users', tidemark: 'layers', skill: 'sparkles' };
+  const ICON = { character: 'users', tidemark: 'cards', skill: 'sparkles' };
 </script>
 
 <span class="entity-placeholder" role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
-  <Icon name={ICON[category]} size={48} strokeWidth={1.5} />
+  <Icon name={ICON[category]} size={48} />
 </span>

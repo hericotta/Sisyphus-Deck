@@ -30,7 +30,7 @@
       <div class="numbered-head">
         <p class="mb-1 leading-none">{#if route.typeLabel}<span class="news-tag"><RubyText text={text(route.typeLabel)} /></span>{/if}</p>
         <h3 class="flex items-center gap-2 font-display text-lg text-foam-100">
-          <Icon name={route.kind === 'seasonal' ? 'activity' : 'skull'} size={18} className="shrink-0 text-brass-300" />
+          <Icon name={route.kind === 'seasonal' ? 'monster' : 'abyss'} size={18} className="shrink-0 text-brass-300" />
           <a href={route.path} class="hover:text-crimson-300"><RubyText text={text(route.name)} /></a>
         </h3>
         <span class="numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>

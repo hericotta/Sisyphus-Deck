@@ -35,13 +35,13 @@
       <a
         href={page <= 1 ? undefined : href(page - 1)}
         role={page <= 1 ? 'link' : undefined}
-        class="page-step {page <= 1 ? 'pointer-events-none opacity-40' : ''}"
+        class="disc h-8 w-8 {page <= 1 ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.prev')}
         title={t(locale, 'common.prev')}
         aria-disabled={page <= 1}
         data-sveltekit-preload-code={page <= 1 ? 'false' : undefined}
         rel="prev"
-      ><Icon name="chevron-left" size={20} strokeWidth={2.75} /></a>
+      ><Icon name="arrow-left" size={15} /></a>
       {#each pages as number}
         <a
           href={href(number)}
@@ -54,13 +54,13 @@
       <a
         href={page >= totalPages ? undefined : href(page + 1)}
         role={page >= totalPages ? 'link' : undefined}
-        class="page-step {page >= totalPages ? 'pointer-events-none opacity-40' : ''}"
+        class="disc h-8 w-8 {page >= totalPages ? 'pointer-events-none opacity-40' : ''}"
         aria-label={t(locale, 'common.next')}
         title={t(locale, 'common.next')}
         aria-disabled={page >= totalPages}
         data-sveltekit-preload-code={page >= totalPages ? 'false' : undefined}
         rel="next"
-      ><Icon name="chevron-right" size={20} strokeWidth={2.75} /></a>
+      ><Icon name="arrow-right" size={15} /></a>
     </div>
   </nav>
 {/if}
