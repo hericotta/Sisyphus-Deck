@@ -10,6 +10,7 @@ export const load: PageServerLoad = localizedLoad(() => {
     slug: route.slug,
     path: route.path,
     kind: route.kind,
+    artSrc: route.artSrc,
     typeLabel: route.typeLabel,
     name: route.name,
     description: route.description,

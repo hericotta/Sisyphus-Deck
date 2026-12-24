@@ -1,7 +1,7 @@
 /** Abyss floors, goals and support buffs. */
 import { fillLocalized } from '../textmap.mjs';
 
-export function buildAbyss({ tableData, zhMap, rewardsOf, stages, textOrNull }) {
+export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, textOrNull }) {
   // ---- Abyss (深渊秘境): Tower + TowerStage + ProgressBox + Buff ----
   // Goal types (TowerGoalType): 1 clear, 2 time limit (s), 3 max fallen partners, 4 team HP % left
   function towerGoal(type, num) {
@@ -23,6 +23,7 @@ export function buildAbyss({ tableData, zhMap, rewardsOf, stages, textOrNull }) 
     if (!row) return null;
     return {
       id,
+      iconSrc: iconSrc(row.Icon),
       name: textOrNull(row.Name),
       description: textOrNull(row.Des),
       condition: textOrNull(row.Cond),
@@ -77,9 +78,10 @@ export function buildAbyss({ tableData, zhMap, rewardsOf, stages, textOrNull }) 
   // Assumption until the game ships a season table: every limited Tower row
   // (Type 2, with StartTime/EndTime) is one Rift season. The 1002 stage rows in
   // TowerStage are placeholders (占位) and are not shown.
+  // Pictures: Tower.Banner. The one of 1002 (AbyssTower_1002) is on R2 as ui/abyss_bg_tower_dock.
   const ABYSS_ROUTES = [
-    { id: 1001, slug: 'shallow-survey', kind: 'permanent' },
-    { id: 1002, slug: 'perilous-rift', kind: 'seasonal' }
+    { id: 1001, slug: 'shallow-survey', kind: 'permanent', artSrc: mediaSrc('scenes', 'AbyssTower_1001') },
+    { id: 1002, slug: 'perilous-rift', kind: 'seasonal', artSrc: mediaSrc('ui', 'abyss_bg_tower_dock') }
   ];
   const abyssRoutes = ABYSS_ROUTES.filter(
     (route) => abyssTowers.some((tower) => tower.id === route.id) || zhMap.has(`AbyssTowerName.${route.id}`)
@@ -89,6 +91,7 @@ export function buildAbyss({ tableData, zhMap, rewardsOf, stages, textOrNull }) 
       slug: route.slug,
       path: `/abyss/${route.slug}`,
       kind: route.kind,
+      artSrc: route.artSrc,
       typeLabel: textOrNull(route.kind === 'seasonal' ? 'Enum.TowerTypeLimited' : 'Enum.TowerTypePermanent'),
       name: textOrNull(`AbyssTowerName.${route.id}`),
       description: textOrNull(`AbyssTowerDes.${route.id}`),

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T23:25:02.968Z",
+  "generatedAt": "2026-12-24T00:01:39.563Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -1531,6 +1531,26 @@
     {
       "objectKey": "live2d/Tachine_NPCYoung/Tachine_NPCYoung.motion3.json",
       "reason": "not a readable PNG/WebP (format: data)"
+    },
+    {
+      "objectKey": "mail_btn_hong.png",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "mail_btn_hui.png",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "mail_btn_lingqu_hui.png",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "mail_btn_lingqu.png",
+      "reason": "no naming rule"
+    },
+    {
+      "objectKey": "mail_icon_he_bai.png",
+      "reason": "no naming rule"
     },
     {
       "objectKey": "Opray_Affinity_Up_01.wav",

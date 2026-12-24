@@ -112,10 +112,10 @@ When a slot has both a PNG and a WebP, the PNG is used.
 
 | File | Contents |
 | --- | --- |
-| `r2-objects.json` | Listing snapshot (2,850 objects, 2026-12-21) |
-| `splash-registry.json` | schemaVersion 2; 75 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 730 objects no naming rule covers (`unmapped`) |
+| `r2-objects.json` | Listing snapshot (2,932 objects, 2026-12-24), and under `packages` how many files each unpacked game package has |
+| `splash-registry.json` | schemaVersion 2; 75 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 735 objects no naming rule covers (`unmapped`) |
 | `skill-icon-registry.json` | **38 icons** |
-| `media-registry.json` | sections: `icons` 242, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 86, `cg` 19, `skins` 46, `tachie` 16, `head` 221, `roles` 137, `role` 22, `other` 120, `activity` 120, `ui` 120 |
+| `media-registry.json` | sections: `icons` 304, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 92, `cg` 19, `skins` 49, `tachie` 16, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 120, `ui` 120 |
 | `card-focus.json` | face boxes the card crops are framed by: heroes 22, tidemarks 16 |
 
 `scripts/build-data.mjs` copies registry URLs into each entity's `assets` (R2 URLs
@@ -123,6 +123,17 @@ only; missing slots fall back to placeholders). No `mediaSrc('cg'|'scenes'…)` 
 so the new `cg/` and `scenes/` objects are not consumed. `scenes/AVG_SCENE_*` IDs appear
 in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropped during
 `cabinLive` normalization.
+
+### Unpacked game packages
+
+`clean_0.1.3/` and `backfill_0.1.2/` (10,695 files, uploaded on 2026-12-23) are whole game
+versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.mjs`
+names the 77 pictures the site takes from them: talent icons, Abyss supports, dungeon and
+route pictures, currencies, gifts, and the portraits and outfits that were missing. They only
+fill names the bucket's own folders do not have. The rest is counted, not listed.
+
+Most other pictures there are already on the site in a lighter format (the 2560x1080 scenes
+are 3 MB as PNG and 100 KB as WebP), so nothing in use was replaced.
 
 ## Refreshing after an upload (by the owner)
 
@@ -173,14 +184,16 @@ Other asset scripts:
 
 1. **Unused asset families**: `spine/` and `live2d/` need a viewer (their runtimes have
    their own licences); `textures3d/` and `fx/` have no use on the site.
-2. **`unmapped` 730**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
+2. **`unmapped` 735**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
    `Opray_*.wav` files, which are copies of `voice/`.
-3. **Game icons with no file in the bucket**: the trait icons (`Trait_Icon_*`), the abyss
-   buffs (`AbyssBuff_9000x`), furniture, 16 recipe icons and about 85 item icons.
-4. **Stale docs**: older layout paths (`characters/static_splashart/…`,
+3. **No file in the bucket**: furniture, the art of the upcoming characters 4007, 4008, 5008
+   and 5009, and the icons of 29 recipes and 56 items that are in the game.
+4. **Pictures nothing in the data points to**: the dishes `icon_cook_*` (16) in the 0.1.3
+   package. No table says which dish each belongs to, so they are not shown.
+5. **Stale docs**: older layout paths (`characters/static_splashart/…`,
    `tidemarks/static_splashart_tm/…`, `skills/{basic_attack,skill,ultimate}/…`) no
    longer match the bucket; the live bucket is flat-key (see §Live bucket inventory).
-5. **612346.xyz fan archive**: the import is complete (2,620 files inventoried,
+6. **612346.xyz fan archive**: the import is complete (2,620 files inventoried,
    1,871 imported into R2, 1 source file 404s, archive branding excluded).
    Tooling and additive-only rules:
    [ARCHIVE_612346_INTEGRATION.md](ARCHIVE_612346_INTEGRATION.md).

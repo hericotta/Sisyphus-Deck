@@ -94,6 +94,37 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'new-game-pictures',
+    date: '2026-12-24',
+    title: {
+      vi: 'Thêm ảnh gốc của game vào những chỗ còn trống',
+      en: 'Original game pictures where there were none',
+      ja: '画像がなかった場所にゲームの画像を追加',
+      zh: '为缺图的位置补上游戏原图'
+    },
+    points: [
+      {
+        vi: 'Thiên Phú Lớn của từng nhân vật có icon riêng.',
+        en: "Every character's Major Talents have their own icons.",
+        ja: 'キャラクターごとの大天賦に、それぞれのアイコンが付きました。',
+        zh: '每位角色的大天赋都有了各自的图标。'
+      },
+      {
+        vi: 'Phó bản tài nguyên, hai lộ trình của Bí Cảnh Vực Thẳm và hình nền sảnh chính có ảnh ở đầu thẻ; hiệu ứng hỗ trợ trong Vực Thẳm có icon.',
+        en: 'Resource Dungeons, the two routes of the Abyss and the home backgrounds show their picture on the card, and the Abyss supports have icons.',
+        ja: '資源ダンジョン、深淵秘境の二つのルート、ホーム画面の背景のカードに画像が入り、深淵秘境のサポート効果にもアイコンが付きました。',
+        zh: '资源副本、深渊秘境的两条路线和主界面背景的卡片都有了配图，深渊秘境的支援效果也有了图标。'
+      },
+      {
+        vi: 'Cree, Nguyên Khí và 10 món quà tặng có icon; trang phục và ảnh đại diện còn thiếu của Ricochet, RTW-5, KPW-3, AXE và Mikololo đã đủ.',
+        en: 'Cree, Vigor and the 10 gifts have icons, and the missing outfits and avatars of Ricochet, RTW-5, KPW-3, AXE and Mikololo are in place.',
+        ja: 'クリー、元気、10種類のプレゼントにアイコンが付き、リコシェ、RTW-5、KPW-3、AXE、ミコロロの足りなかった衣装やアイコンもそろいました。',
+        zh: '贝里、元气值和 10 种礼物都有了图标，弹痕、医疗5号、防卫3号、AXE 和米可洛洛缺少的时装与头像也已补齐。'
+      }
+    ],
+    link: { href: '/resource-dungeons', label: { vi: 'Mở Phó bản tài nguyên', en: 'Open Resource Dungeons', ja: '資源ダンジョンを開く', zh: '打开资源副本' } }
+  },
+  {
     id: 'japanese',
     date: '2026-12-24',
     title: {

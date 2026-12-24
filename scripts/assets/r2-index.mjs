@@ -23,7 +23,9 @@
  * {Base} is the hero DataName without "_Data". An upcoming character or Tidemark
  * with no DataName yet uses its game ID as {Base} ({HeroId}_FullArt-T.webp,
  * {TidemarkId}_idle.webp); six digits read as a Tidemark. Objects that match no game
- * entity are listed under `unmapped` and not used.
+ * entity are listed under `unmapped` and not used. Of the unpacked game packages
+ * (clean_*, backfill_*) only the files named in r2-packages.mjs are taken; the rest
+ * are counted in the snapshot, not listed.
  *
  * Auth: set CLOUDFLARE_API_TOKEN (R2 read) or run behind a proxy that injects
  * it. Requests go through curl so HTTPS_PROXY settings apply.
@@ -35,6 +37,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
+
+import { isReport, packageOf, packagePick } from './r2-packages.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const ASSETS_DIR = path.join(ROOT, 'data', 'assets');
@@ -195,6 +199,11 @@ export function buildLibrary(snapshot) {
     // Sub-folders stay in the key ("voice/zero/zero_greet_day") only where names would collide.
     sections[prefix][stemKey(rel.includes('/') ? rel.split('/').pop() : rel)] = entry;
   }
+  for (const object of snapshot.objects) {
+    const pick = packagePick(object.key);
+    if (!pick || !['PNG', 'WebP'].includes(object.format)) continue;
+    sections[pick.section][stemKey(pick.name)] ??= { path: publicUrl(object.key), bytes: object.size, width: object.width, height: object.height };
+  }
   for (const prefix of LIBRARY_PREFIXES) {
     sections[prefix] = Object.fromEntries(Object.entries(sections[prefix]).sort(([a], [b]) => a.localeCompare(b)));
   }
@@ -215,7 +224,7 @@ export function buildRegistries(snapshot, { heroes, subCards, skills }) {
   const unmapped = [];
   for (const object of snapshot.objects) {
     if (object.key.endsWith('/') || object.size === 0) continue;
-    if (libraryPrefix(object.key)) continue; // indexed by buildLibrary()
+    if (libraryPrefix(object.key) || packageOf(object.key)) continue; // indexed by buildLibrary()
     if (!['PNG', 'WebP', 'Animated WebP'].includes(object.format)) {
       // e.g. an upload that stored only zero bytes: never link a broken file.
       unmapped.push({ objectKey: object.key, reason: `not a readable PNG/WebP (format: ${object.format ?? 'unknown'})` });
@@ -295,7 +304,18 @@ async function main() {
     if (!snapshot) throw new Error('No snapshot; run without --offline first.');
   } else {
     const previous = new Map((readJson(snapshotFile, { objects: [] }).objects ?? []).map((o) => [o.key, o]));
-    const objects = await mapLimit(listBucket(), HEADER_READS, async (object) => {
+    const listed = listBucket().filter((object) => !isReport(object.key));
+    const packages = {};
+    for (const object of listed) {
+      const name = packageOf(object.key);
+      if (!name) continue;
+      packages[name] ??= { files: 0, bytes: 0, used: 0 };
+      packages[name].files += 1;
+      packages[name].bytes += object.size;
+      if (packagePick(object.key)) packages[name].used += 1;
+    }
+    const kept = listed.filter((object) => !packageOf(object.key) || packagePick(object.key));
+    const objects = await mapLimit(kept, HEADER_READS, async (object) => {
       const out = { key: object.key, size: object.size, etag: object.etag, contentType: object.http_metadata?.contentType ?? null, lastModified: object.last_modified };
       if (object.size === 0 || object.key.endsWith('/')) return out;
       if (AUDIO_EXT.test(object.key)) return { ...out, format: 'audio' };
@@ -306,7 +326,7 @@ async function main() {
       const info = await readHeader(object.key);
       return { ...out, width: info.width, height: info.height, format: info.format };
     });
-    snapshot = { listedAt: new Date().toISOString(), bucket: BUCKET, publicBaseUrl: PUBLIC_BASE, objects };
+    snapshot = { listedAt: new Date().toISOString(), bucket: BUCKET, publicBaseUrl: PUBLIC_BASE, packages, objects };
     writeJson(snapshotFile, snapshot);
   }
   const load = (name) => JSON.parse(fs.readFileSync(path.join(TABLES, `${name}.json`), 'utf8'));

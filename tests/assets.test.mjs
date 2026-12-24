@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { buildRegistries, imageInfo } from '../scripts/assets/r2-index.mjs';
+import { buildLibrary, buildRegistries, imageInfo } from '../scripts/assets/r2-index.mjs';
+import { packageOf, packagePick } from '../scripts/assets/r2-packages.mjs';
 
 // Policy: every image the site shows is served from the public R2 bucket.
 const ROOT = process.cwd();
@@ -75,6 +76,50 @@ test('flat R2 file names map to the right slot', () => {
     'AXE_FavorCG_HQ.png': 'AXE|character|favor-cg'
   });
   assert.deepEqual(skillIconRegistry.icons.map((i) => i.kind), ['basic_attack', 'skill']);
+});
+
+test('of the unpacked game packages only the named pictures are taken, and only where one is missing', () => {
+  const at = (folder, file, kind = 'Sprite') => `clean_0.1.3/hot_update/x/bundles/${folder}/${kind}/${file}`;
+  const legacy = 'sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy';
+  const keys = [
+    at('window-herolist_assets_all', 'Trait_Icon_Heal.png'),
+    at('window-herolist_assets_all', 'Trait_Icon_Heal.png', 'Texture2D'),
+    at('ui-sprite-common_assets_all', 'farewell_photo_Zero.png'),
+    at(legacy, 'Role_List2_RicochetSub1_1.png'),
+    at(legacy, 'Role_List2_RicochetSub1_1_-1007056053708988529.png'),
+    at('ui-sprite-common_assets_all', 'cree.png'),
+    'icons/cree.webp'
+  ];
+  const objects = keys.map((key, i) => ({ key, size: 10, etag: String(i), format: key.endsWith('.webp') ? 'WebP' : 'PNG', width: 2, height: 1 }));
+  const snapshot = { listedAt: 'x', bucket: 'b', publicBaseUrl: R2.slice(0, -1), objects };
+  const { sections } = buildLibrary(snapshot);
+  const found = Object.entries(sections).flatMap(([section, entries]) => Object.entries(entries).map(([name, entry]) => [section, name, entry.path.slice(R2.length)]));
+  assert.deepEqual(found, [
+    ['icons', 'cree', 'icons/cree.webp'],
+    ['icons', 'trait_icon_heal', keys[0]],
+    ['roles', 'role_list2_ricochetsub1_1', keys[4]]
+  ]);
+  const { splashRegistry } = buildRegistries(snapshot, { heroes: [{ ID: 5001, DataName: 'Zero_Data' }], subCards: [], skills: [] });
+  assert.deepEqual([splashRegistry.assets, splashRegistry.unmapped], [[], []], 'a package file is no splash');
+  const listed = readAssetJson('r2-objects.json').objects.map((object) => object.key).filter(packageOf);
+  assert.ok(listed.length > 0);
+  assert.deepEqual(listed.filter((key) => !packagePick(key)), [], 'the snapshot lists only what is used');
+});
+
+test('every picture the game tables name for a talent, an Abyss support, a dungeon or a home background is shown', () => {
+  const { abyss, resDungeons, customization } = readNormalized('systems.json');
+  const talents = readNormalized('characters.json').flatMap((hero) => hero.talents.filter((talent) => talent.NodeType === 3));
+  assert.ok(talents.length > 0);
+  for (const [what, sources] of Object.entries({
+    talents: talents.map((talent) => talent.iconSrc),
+    supports: abyss.routes.flatMap((route) => route.tower?.buffs ?? []).map((buff) => buff.iconSrc),
+    routes: abyss.routes.map((route) => route.artSrc),
+    dungeons: resDungeons.map((dungeon) => dungeon.artSrc),
+    backgrounds: customization.backgrounds.map((background) => background.imageSrc)
+  })) {
+    assert.ok(sources.length > 0, `no ${what}`);
+    assert.deepEqual(sources.filter((src) => !src?.startsWith(R2)), [], what);
+  }
 });
 
 test('image headers are parsed, and all-zero uploads are rejected', () => {

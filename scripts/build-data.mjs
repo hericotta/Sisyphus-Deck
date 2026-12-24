@@ -103,7 +103,7 @@ function main() {
   });
 
   const { unitById, HERO_ROLE, classEntry, characters, characterById, heroBrief } = buildCharacters({
-    tableData, zhMap, gameText, profileOf, skillByDataName, skillIconSrc, voiceSrc, splashForBase, tidemarks, itemOf
+    tableData, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc, splashForBase, tidemarks, itemOf
   });
   const upcoming = buildUpcoming({ tableData, zhMap, gameText, profileOf, splashForBase });
   const skills = buildSkills({ tableData, gameText, skillByDataName, skillIconSrc, characterById, heroBrief });
@@ -129,7 +129,7 @@ function main() {
   const { achievementTypes, tasks } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
   const gachaBanners = buildGacha({ tableData, zhMap, tidemarks, characterById, rewardRef, textOrNull });
   addOutfits({ tableData, mediaSrc, characters, textOrNull });
-  const abyss = buildAbyss({ tableData, zhMap, rewardsOf, stages, textOrNull });
+  const abyss = buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, textOrNull });
   const life = buildLife({ tableData, zhMap, iconSrc, textOrNull });
   const sdeck = buildDeckBattle({
     tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
@@ -139,7 +139,7 @@ function main() {
   const blockGame = buildBlockGame({ tableData, rewardsOf, textOrNull });
   const scratchCards = buildScratchCards({ tableData, rewardRef, textOrNull });
   const resDungeons = buildResourceDungeons({
-    tableData, avatarSrc, packContents, dropRef, stages, textOrNull
+    tableData, avatarSrc, mediaSrc, packContents, dropRef, stages, textOrNull
   });
   const { keyShopRow, resourceTotals } = buildResourceTotals({
     tableData, characterById, packContents, storyChapterById, stages, textOrNull, resDungeons, achievementTypes

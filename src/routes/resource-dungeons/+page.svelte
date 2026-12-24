@@ -7,8 +7,8 @@
   import RewardList from '#lib/components/RewardList.svelte';
   import RewardRows from '#lib/components/RewardRows.svelte';
   import Icon from '#lib/components/Icon.svelte';
-  import Portrait from '#lib/components/Portrait.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
+  import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -31,8 +31,8 @@
     {@const first = dungeon.stages[0]}
     <section id={`res-${dungeon.id}`} class="panel anchor-target map-card p-4 sm:p-5" aria-labelledby={`res-${dungeon.id}-title`}>
       <ContourLines />
+      {#if r2Src(dungeon.artSrc)}<img class="card-scene card-scene-side" src={r2Src(dungeon.artSrc)} alt="" width="512" height="250" loading="lazy" decoding="async" />{/if}
       <div class="flex flex-wrap items-center gap-2.5">
-        <Portrait src={dungeon.bossSrc} size={56} icon="skull" />
         <div>
           <h2 id={`res-${dungeon.id}-title`} class="font-display text-lg text-foam-100"><RubyText text={text(dungeon.name)} /></h2>
           <p class="text-xs text-foam-400"><RubyText text={text(dungeon.subtitle)} /></p>
@@ -47,7 +47,7 @@
         {#if first.timeLimit}<div class="flex items-center gap-1.5"><dt>{t(locale, 'res.timeLimit')}</dt><dd class="tabular-nums text-foam-200">{tf(locale, 'res.seconds', { 0: first.timeLimit })}</dd></div>{/if}
       </dl>
 
-      <div class="stage-stubs floor-stubs mt-3">
+      <div class="stage-stubs floor-stubs clear-both mt-3">
         <RewardRows
           {locale}
           rows={dungeon.stages.map((stage: any) => ({

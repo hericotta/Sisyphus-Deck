@@ -27,6 +27,9 @@ export function addOutfits({ tableData, mediaSrc, characters, textOrNull }) {
   }
 }
 
+// BoardBg.Bg names the 3 MB original; the same rooms are on R2 as story scenes of 70 KB.
+const BOARD_SCENE = { board_bridge: 'AVG_SCENE_004', board_quarters_video: 'AVG_SCENE_019' };
+
 export function buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull }) {
   // ---- Customization: player avatars (HeadIcon) and home-screen backgrounds (BoardBg) ----
   // HeadIcon.EventType: 0 owned by default, 11 own the character (Cond1 = hero),
@@ -67,6 +70,7 @@ export function buildCustomization({ tableData, mediaSrc, characters, characterB
         id: row.ID,
         name: textOrNull(row.Name),
         description: textOrNull(row.Des),
+        imageSrc: mediaSrc('scenes', BOARD_SCENE[/([^/]+)\.png$/.exec(row.Bg || '')?.[1]]),
         music: textOrNull(row.BgmName),
         animated: Boolean(row.Spine || row.Video),
         unlock: row.UnlockType ? { type: row.UnlockType, param: row.UnlockParam ?? null } : null

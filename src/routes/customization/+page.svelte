@@ -7,6 +7,7 @@
   import SectionNav from '#lib/components/SectionNav.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
+  import { r2Src } from '#lib/assets';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -77,8 +78,9 @@
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'cust.backgroundsDesc')}</p>
     <div class="grid gap-3 md:grid-cols-2">
       {#each custom.backgrounds as bg (bg.id)}
-        <article class="panel map-card p-4">
+        <article class="panel map-card p-4 sm:p-5">
           <ContourLines />
+          {#if r2Src(bg.imageSrc)}<img class="card-scene" src={r2Src(bg.imageSrc)} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <h3 class="font-display text-base text-foam-100"><RubyText text={text(bg.name)} /></h3>
             <span class="chip chip-jade">{bg.unlock ? t(locale, 'cust.bg.locked') : t(locale, 'cust.unlock.default')}</span>

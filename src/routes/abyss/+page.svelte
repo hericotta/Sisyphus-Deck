@@ -6,6 +6,7 @@
   import ContourLines from '#lib/components/ContourLines.svelte';
   import AbyssSeasonCard from '#lib/components/AbyssSeasonCard.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
+  import { r2Src } from '#lib/assets';
   import { seasonStatus } from '#lib/abyss';
 
   let { data }: { data: any } = $props();
@@ -25,6 +26,7 @@
   {#each data.routes as route, index (route.id)}
     <article class="panel map-card flex flex-col p-4 sm:p-5">
       <ContourLines />
+      {#if r2Src(route.artSrc)}<img class="card-scene" src={r2Src(route.artSrc)} alt="" width="1600" height="670" loading="lazy" decoding="async" />{/if}
       <div class="numbered-head">
         <p class="mb-1 leading-none">{#if route.typeLabel}<span class="news-tag"><RubyText text={text(route.typeLabel)} /></span>{/if}</p>
         <h3 class="flex items-center gap-2 font-display text-lg text-foam-100">

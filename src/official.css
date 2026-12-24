@@ -755,6 +755,36 @@ legend.section-title {
     linear-gradient(#000 55%, #0000);
   mask-composite: intersect;
 }
+/* The place a card is about, as a band across its top that fades into it, like the scene of a page
+   banner on a phone. */
+.card-scene {
+  --pad: 1rem;
+  display: block;
+  width: calc(100% + 2 * var(--pad));
+  max-width: none;
+  height: clamp(6.5rem, 30vw, 9.5rem);
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0.25rem;
+  object-fit: cover;
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+@media (width < 15.5rem) {
+  .card-scene {
+    display: none;
+  }
+}
+@media (min-width: 40rem) {
+  .card-scene {
+    --pad: 1.25rem;
+  }
+  /* A card as wide as the page: beside the words, fading out towards them. */
+  .card-scene-side {
+    float: left;
+    width: 19rem;
+    height: 9.25rem;
+    margin-right: 1.25rem;
+    mask-image: linear-gradient(to right, #000 60%, transparent);
+  }
+}
 /* 01, 02 … of a few cards in a fixed order. A layer of its own size, so that only the number is
    drawn again when its font arrives. */
 .map-card-number {
