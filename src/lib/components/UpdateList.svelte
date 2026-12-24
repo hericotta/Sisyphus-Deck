@@ -6,6 +6,7 @@
   import type { Update } from '#lib/server/updates';
   import PageHeader from './PageHeader.svelte';
   import Icon from './Icon.svelte';
+  import UpdateText from './UpdateText.svelte';
 
   // The announcements or the devlog in full, newest first, each entry with its own address (#id).
   let { kind, entries, locale }: { kind: 'announcements' | 'devlog'; entries: Update[]; locale: Locale } = $props();
@@ -38,25 +39,6 @@
   {/snippet}
 </PageHeader>
 
-{#snippet body(entry: Update)}
-  {#each entry.text ?? [] as paragraph, index (index)}
-    <p class="mt-2 max-w-3xl text-sm leading-6 text-foam-200"><RubyText text={textOf(paragraph, locale)} /></p>
-  {/each}
-  {#if entry.points?.length}
-    <ul class="mt-2 max-w-3xl space-y-1.5 text-sm leading-6 text-foam-200">
-      {#each entry.points as point, index (index)}<li class="update-point"><RubyText text={textOf(point, locale)} /></li>{/each}
-    </ul>
-  {/if}
-  {#if entry.link}
-    <p class="mt-3">
-      <a href={entry.link.href} class="inline-flex items-center gap-1 text-sm font-medium text-brass-400 transition-colors hover:text-crimson-300">
-        <RubyText text={textOf(entry.link.label, locale)} />
-        <Icon name="arrow-right" size={13} />
-      </a>
-    </p>
-  {/if}
-{/snippet}
-
 <ol class="updates">
   {#each entries as entry, index (entry.id)}
     <li>
@@ -67,14 +49,14 @@
             <time datetime={entry.date} class="font-num text-sm text-crimson-300">{formatDay(entry.date, locale)}</time>
           </p>
           <h2 id={`${entry.id}-title`} class="mt-1 font-display text-lg leading-snug text-foam-100"><RubyText text={textOf(entry.title, locale)} /></h2>
-          {@render body(entry)}
+          <UpdateText {entry} {locale} />
         {:else}
           <details class="fold update-fold" open={entry.id === named}>
             <summary class="cursor-pointer">
               <time datetime={entry.date} class="shrink-0 font-num text-xs text-crimson-300">{formatDay(entry.date, locale)}</time>
               <h2 id={`${entry.id}-title`} class="min-w-0 flex-1 text-sm font-semibold leading-5 text-foam-100"><RubyText text={textOf(entry.title, locale)} /></h2>
             </summary>
-            {@render body(entry)}
+            <UpdateText {entry} {locale} />
           </details>
         {/if}
       </article>
@@ -113,19 +95,5 @@
   }
   .updates > li:has(> .update-old)::before {
     top: 0.95rem;
-  }
-  .update-point {
-    position: relative;
-    padding-left: 1rem;
-  }
-  .update-point::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.6rem;
-    width: 6px;
-    height: 6px;
-    background: var(--color-crimson-500);
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 </style>
