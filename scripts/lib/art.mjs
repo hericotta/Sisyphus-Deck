@@ -69,7 +69,8 @@ export function loadArt(root) {
   };
   /** Icon field of an item, equipment, recipe, Tidemark talent... */
   function iconSrc(name) {
-    if (!name) return null;
+    // "Item_1" is a sheet of many small icons, not the picture of item 1 (Metal).
+    if (!name || stem(name) === 'item_1') return null;
     // A Tidemark's own talent uses its portrait: "FangSub1".
     return mediaSrc('icons', name) ?? mediaSrc('other', name) ?? (/Sub\d$/.test(name) ? mediaSrc('roles', `Role_List2_${name}_1`) : null);
   }

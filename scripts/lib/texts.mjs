@@ -24,6 +24,9 @@ export function loadTexts({ tableData }) {
   // follow the new name here. Skills and items with 共鸣 in their own name keep it.
   const RECONSTRUCTION = /^(?:MaterialDes\.21[345]|HeroWarehouse\.|UI\.Hero(?:Talent|Warehouse)\.|Heroino\.Star$|Enhance\.Noitem$)/;
   for (const [key, zh] of zhMap) if (RECONSTRUCTION.test(key)) zhMap.set(key, String(zh).replaceAll('共鸣', '重构'));
+  // Piece's card makes 50 Ship Energy since a balance change (SdUnit); the rules still give the old number.
+  const deckRules = zhMap.get('UI.SDeck.Rules');
+  if (deckRules) zhMap.set('UI.SDeck.Rules', deckRules.replace('额外 +55（终极时刻 +110）', '额外 +50（终极时刻 +100）'));
 
   // The item dump carries the old names; rename its rows so they still match their
   // game-table rows (and so their reviewed translations).

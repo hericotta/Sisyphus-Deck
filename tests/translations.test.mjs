@@ -27,10 +27,11 @@ test('Crowdin remains the primary direct translation source', () => {
   assert.ok(stats.crowdinUsableKeys >= 1164, `Crowdin usable keys: ${stats.crowdinUsableKeys}`);
   assert.equal(stats.conflicts, 4);
   // The texts the later build rewrote (data/archive-overlay/game-texts.json), the 17 it no longer
-  // has where 共鸣 became 重构 (scripts/lib/texts.mjs), and 2 upstream mismatches it left alone.
+  // has where 共鸣 became 重构 and the deck rules with Piece's present number (scripts/lib/texts.mjs),
+  // and 2 upstream mismatches it left alone.
   const rewritten = Object.keys(later).filter((key) => shipped[key] !== undefined && shipped[key] !== later[key]);
   assert.ok(rewritten.length > 800, `${rewritten.length} rewritten texts`);
-  assert.equal(stats.sourceMismatches, rewritten.length + 17 + 2);
+  assert.equal(stats.sourceMismatches, rewritten.length + 17 + 1 + 2);
 });
 
 test('exact-reuse and legacy layers are additive, not overwriting Crowdin', () => {
