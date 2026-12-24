@@ -534,6 +534,7 @@ const en: typeof vi = {
   "detail.tab.overview": "Overview",
   "detail.tab.skills": "Skills",
   "detail.tab.talents": "Talents",
+  "detail.tab.build": "Build",
   "detail.tab.tidemarks": "Tidemarks",
   "detail.tab.story": "Story",
   "detail.tab.stages": "Stages",

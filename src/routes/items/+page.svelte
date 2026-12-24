@@ -13,6 +13,8 @@
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let names = $derived(data.tab === 'names');
+  // A search shows every match at once.
+  let paged = $derived(!data.filters.q);
 </script>
 
 <svelte:head><title>{t(locale, 'items.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -62,14 +64,15 @@
 
 {#if data.groups.length}
   <SectionNav
+    {paged}
     label={t(locale, 'common.onThisPage')}
     items={data.groups.map((group: any) => ({ id: `items-${group.id}`, label: itemCategoryLabel(locale, group.id), count: group.items.length }))}
   />
-  <div class="space-y-5">
+  <div class="{paged ? 'parts' : ''} space-y-5">
     {#each data.groups as group (group.id)}
       <section id={`items-${group.id}`} class="anchor-target" aria-labelledby={`items-${group.id}-title`}>
         <h2 id={`items-${group.id}-title`} class="section-title mb-2"><RubyText text={itemCategoryLabel(locale, group.id)} /> <span class="count">{group.items.length}</span></h2>
-        <EntityGrid columns="pairs">
+        <EntityGrid columns="bag">
           {#each group.items as item (item.path)}
             <LinkTile
               href={item.path}

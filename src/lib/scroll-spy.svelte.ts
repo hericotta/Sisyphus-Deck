@@ -1,3 +1,5 @@
+import { sectionAt } from './parts';
+
 /**
  * Marks the section of a long page the reader is at, for a bar of in-page links.
  *
@@ -45,15 +47,22 @@ export class ScrollSpy {
       }
     };
     addEventListener('scroll', onscroll, { passive: true });
+    // Back, forward, and links elsewhere on the page.
+    const onhash = () => {
+      const named = sectionAt(ids, location.hash);
+      if (named) this.choose(named);
+    };
+    addEventListener('hashchange', onhash);
 
     // The address names a section only for the opening of the page, not for a list that changes later.
-    const linked = this.#opened ? undefined : ids.find((id) => `#${id}` === location.hash);
+    const linked = this.#opened ? undefined : sectionAt(ids, location.hash);
     this.#opened = true;
     if (linked) this.choose(linked);
 
     return () => {
       observer.disconnect();
       removeEventListener('scroll', onscroll);
+      removeEventListener('hashchange', onhash);
       clearTimeout(this.#travelling);
       this.#travelling = undefined;
       this.#chosen = false;

@@ -204,5 +204,79 @@ export const responsiveTests = [
       await assertNoRootOverflow(ctx.page, 'character detail');
       ctx.setActual(`Mobile splash toggle switched ${result.initial} -> ${result.toggled} with a stable bounding box.`);
     }
+  },
+  {
+    id: 'RSP-006',
+    name: 'Long pages show one section at a time on mobile, and links to a section open it',
+    suite: 'responsive',
+    tags: ['regression', 'mobile'],
+    severity: 'P1',
+    viewport: 'mobile',
+    preconditions: 'The mobile viewport is active (390x844).',
+    steps: [
+      'Open /phone and assert only the first section is visible.',
+      'Open the list of sections, choose the third and assert only that one is visible.',
+      'Go back in the history and assert the section before is visible again.',
+      'Open pages at an address that names a section and assert the section is visible below the bars.',
+      'Open a character page and assert each of its parts shows alone and none stays out of reach.'
+    ],
+    expected: 'One section is shown at a time, every section can be reached, and links to a section still work.',
+    async run(ctx) {
+      const { page } = ctx;
+      const shown = (selector) =>
+        page.locator(selector).evaluateAll((parts) => parts.filter((part) => part.getClientRects().length > 0).map((part) => part.id));
+
+      await ctx.goto('/phone');
+      const sections = await page.locator('.parts > .anchor-target').evaluateAll((parts) => parts.map((part) => part.id));
+      assert(sections.length > 3, `Expected several sections on /phone, found ${sections.length}`);
+      const toggle = page.locator('.section-toggle');
+      await page.waitForFunction(() => document.querySelector('.parts')?.hasAttribute('data-at'));
+      assertEqual((await shown('.parts > .anchor-target')).join(), sections[0], 'The first section is not the only one shown');
+
+      const choose = async (id) => {
+        await toggle.click();
+        assertEqual(await toggle.getAttribute('aria-expanded'), 'true', 'The list of sections did not open');
+        await page.locator(`.section-list a[href="#${id}"]`).click();
+        await page.waitForURL(`**/phone#${id}`);
+        await page.waitForTimeout(150);
+        assertEqual(await toggle.getAttribute('aria-expanded'), 'false', 'The list of sections stayed open');
+        assertEqual((await shown('.parts > .anchor-target')).join(), id, `#${id} is not the only section shown`);
+      };
+      await choose(sections[1]);
+      await choose(sections[2]);
+      await page.goBack();
+      await page.waitForTimeout(250);
+      assertEqual((await shown('.parts > .anchor-target')).join(), sections[1], 'Back did not return to the section before');
+
+      const character = ctx.fixtures.character?.path;
+      const links = ['/phone#ph-reactions', '/deck-battle#deck-rewards', '/life#life-crops', ...(character ? [`${character}#story`] : [])];
+      for (const link of links) {
+        // A page of its own, not a jump within the one that is open.
+        await ctx.goto('/guide');
+        await ctx.goto(link);
+        await page.waitForTimeout(300);
+        const top = await page.locator(`[id="${link.split('#')[1]}"]`).evaluate((section) => (section.getClientRects().length ? section.getBoundingClientRect().top : null));
+        assert(top !== null, `${link} opened with its section hidden`);
+        assert(top >= 0 && top < 420, `${link} opened with its section at ${Math.round(top)}px`);
+      }
+
+      let parts = 0;
+      if (character) {
+        await ctx.goto(character);
+        const tabs = page.locator('.detail-tab-part');
+        const all = await page.locator('.parts-wide > [id]').evaluateAll((list) => list.map((part) => part.id));
+        const seen = new Set();
+        parts = await tabs.count();
+        for (let index = 0; index < parts; index += 1) {
+          await tabs.nth(index).click();
+          await page.waitForTimeout(200);
+          const visible = await shown('.parts-wide > [id]');
+          assertEqual(visible.length, 1, `Part ${index + 1} does not show alone (${visible.join()})`);
+          seen.add(visible[0]);
+        }
+        assertEqual(seen.size, all.length, `Some parts cannot be reached: ${all.filter((id) => !seen.has(id)).join()}`);
+      }
+      ctx.setActual(`${sections.length} sections and ${parts} character parts show one at a time; ${links.length} links opened their section.`);
+    }
   }
 ];

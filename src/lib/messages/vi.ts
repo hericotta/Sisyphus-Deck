@@ -533,6 +533,7 @@ const vi = {
   "detail.tab.overview": "Tổng quan",
   "detail.tab.skills": "Kỹ Năng",
   "detail.tab.talents": "Thiên Phú",
+  "detail.tab.build": "Nuôi",
   "detail.tab.tidemarks": "Vết Triều",
   "detail.tab.story": "Cốt truyện",
   "detail.tab.stages": "Màn chơi",

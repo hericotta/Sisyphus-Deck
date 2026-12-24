@@ -13,6 +13,8 @@
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let dungeons: any[] = $derived(data.dungeons ?? []);
+  /** The floor shown of each dungeon: its first until another is picked. */
+  let picked = $state<Record<string, string>>({});
   const text = (value: any) => display(value, locale).text;
 </script>
 
@@ -29,6 +31,7 @@
   {#each dungeons as dungeon (dungeon.id)}
     <!-- Every floor of a dungeon costs the same and has the same time limit (tests/drops.test.mjs). -->
     {@const first = dungeon.stages[0]}
+    {@const stage = dungeon.stages.find((entry: any) => entry.path === picked[dungeon.id]) ?? first}
     <section id={`res-${dungeon.id}`} class="panel anchor-target map-card p-4 sm:p-5" aria-labelledby={`res-${dungeon.id}-title`}>
       <ContourLines />
       {#if r2Src(dungeon.artSrc)}<img class="card-scene card-scene-side" src={r2Src(dungeon.artSrc)} alt="" width="512" height="250" loading="lazy" decoding="async" />{/if}
@@ -47,15 +50,22 @@
         {#if first.timeLimit}<div class="flex items-center gap-1.5"><dt>{t(locale, 'res.timeLimit')}</dt><dd class="tabular-nums text-foam-200">{tf(locale, 'res.seconds', { 0: first.timeLimit })}</dd></div>{/if}
       </dl>
 
-      <div class="stage-stubs floor-stubs clear-both mt-3">
+      <div class="floor-picker clear-both mt-3" role="group" aria-label={tf(locale, 'res.floors', { n: `${first.index}–${dungeon.stages.at(-1).index}` })}>
+        {#each dungeon.stages as entry (entry.path)}
+          <button type="button" aria-pressed={entry === stage} aria-label={tf(locale, 'res.floor', { n: entry.index })} onclick={() => (picked[dungeon.id] = entry.path)}>{entry.index}</button>
+        {/each}
+      </div>
+      <div class="stage-stubs floor-stubs">
         <RewardRows
           {locale}
-          rows={dungeon.stages.map((stage: any) => ({
-            from: [{ path: stage.path, label: tf(locale, 'res.floor', { n: stage.index }) }],
-            note: stage.recommendedLevel ? `${t(locale, 'stage.level')} ${stage.recommendedLevel}` : '',
-            first: stage.rewards.first,
-            rewards: stage.rewards.repeat
-          }))}
+          rows={[
+            {
+              from: [{ path: stage.path, label: tf(locale, 'res.floor', { n: stage.index }) }],
+              note: stage.recommendedLevel ? `${t(locale, 'stage.level')} ${stage.recommendedLevel}` : '',
+              first: stage.rewards.first,
+              rewards: stage.rewards.repeat
+            }
+          ]}
         />
       </div>
     </section>

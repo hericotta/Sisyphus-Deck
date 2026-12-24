@@ -619,13 +619,13 @@ legend.section-title {
    pages: the title stands below it, on the plain ground. */
 @media (min-width: 15.5rem) and (max-width: 39.99rem) and (min-height: 31.26rem) {
   .page-head.page-head-scene {
-    padding-top: 5.25rem;
+    padding-top: 2.75rem;
   }
   .page-head-scene > .page-head-art {
     display: block;
     inset: 0 0 auto;
     width: 100%;
-    height: 8rem;
+    height: 5.75rem;
     opacity: 0.95;
     mask-image: linear-gradient(#000 35%, rgb(0 0 0 / 0.55) 62%, transparent);
   }
@@ -649,6 +649,219 @@ legend.section-title {
   }
   .page-head > .hero-place ~ div {
     padding-right: 9rem;
+  }
+}
+
+/* ---- Long pages on small screens ------------------------------------------ */
+
+.section-steps {
+  display: none;
+}
+@media (max-width: 39.99rem) {
+  .section-list {
+    flex-wrap: wrap;
+  }
+  .section-nav-index .section-steps {
+    display: flex;
+    gap: 0.375rem;
+    padding-block: 0.375rem;
+  }
+  .section-step,
+  .section-toggle {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    border: 1px solid color-mix(in oklab, var(--color-hull-600) 70%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--color-hull-900);
+    color: var(--color-foam-200);
+  }
+  .section-step {
+    width: 2.75rem;
+    flex: none;
+    justify-content: center;
+  }
+  span.section-step {
+    opacity: 0.35;
+  }
+  .section-toggle {
+    min-width: 0;
+    flex: 1;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .section-toggle[aria-expanded='true'] {
+    border-color: var(--color-crimson-500);
+  }
+  /* The list hangs from the bar, over the page. */
+  .section-nav-index .section-list {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    max-height: min(60dvh, 26rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+    border: 1px solid color-mix(in oklab, var(--color-hull-600) 80%, transparent);
+    border-top: 2px solid var(--color-crimson-500);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background: var(--color-hull-900);
+    padding: 0.5rem;
+    box-shadow: var(--shadow-nav);
+  }
+  .section-nav-index .section-list[data-open] {
+    display: grid;
+  }
+  .section-nav-index .section-nav-link {
+    width: 100%;
+    min-height: 2.5rem;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+}
+
+/* A part of a character's page: two columns that fill the width of a computer. */
+.part-columns {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 64rem) {
+  .part-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem 1.25rem;
+  }
+}
+
+/* The bag of the game on phones: the picture over the name, four in a row. */
+@media (max-width: 39.99rem) {
+  .tile-bag .link-tile,
+  .bag-pick {
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.375rem 0.25rem;
+    text-align: center;
+  }
+  .tile-bag .link-tile > svg {
+    display: none;
+  }
+  .tile-bag .link-tile > span {
+    flex: none;
+    width: 100%;
+  }
+  .tile-bag .link-tile-title,
+  .bag-pick > span {
+    display: block;
+    overflow: visible;
+    font-size: 0.6875rem;
+    line-height: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .tile-bag .link-tile-title + span {
+    white-space: normal;
+    line-height: 0.875rem;
+  }
+  /* A row of tiles, then the details of the open one across it. */
+  .bag-list {
+    grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+    grid-auto-flow: row dense;
+    gap: 0.5rem;
+  }
+  .bag-item {
+    display: contents;
+  }
+  .bag-pick {
+    display: flex;
+    border: 1px solid color-mix(in oklab, var(--color-hull-600) 60%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--color-hull-900) 40%, transparent);
+    color: var(--color-foam-100);
+  }
+  .bag-item[data-open] .bag-pick {
+    border-color: var(--color-crimson-500);
+    box-shadow: inset 0 -2px var(--color-crimson-500);
+  }
+  .bag-body {
+    grid-column: 1 / -1;
+    border: 1px solid color-mix(in oklab, var(--color-hull-600) 60%, transparent);
+    border-left: 3px solid var(--color-crimson-500);
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--color-hull-850) 70%, transparent);
+    padding: 0.625rem 0.75rem;
+  }
+}
+@media (max-width: 39.99rem) and (scripting: enabled) {
+  .bag-item:not([data-open]) > .bag-body {
+    display: none;
+  }
+}
+@media (min-width: 40rem) {
+  .bag-pick {
+    display: none;
+  }
+}
+
+/* The floors of a dungeon, one shown at a time. */
+.floor-picker {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+.floor-picker > button {
+  min-width: 0;
+  height: 2.25rem;
+  max-width: 4rem;
+  flex: 1;
+  border: 1px solid color-mix(in oklab, var(--color-hull-600) 80%, transparent);
+  background: var(--color-hull-800);
+  font: 400 0.875rem/1 var(--font-num);
+  color: var(--color-foam-300);
+}
+.floor-picker > button:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+.floor-picker > button:last-child {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.floor-picker > button[aria-pressed='true'] {
+  border-color: var(--color-crimson-500);
+  background: var(--color-crimson-500);
+  color: #fff;
+}
+
+/* One part of the page at a time (parts.ts). Until the page runs, the part that the address
+   names, or else the first. Paper always gets everything. */
+@media screen and (max-width: 39.99rem) {
+  .parts [data-off] {
+    display: none;
+  }
+  /* Room for the open list of sections, however short the part is. */
+  .section-nav-index ~ .parts {
+    min-height: 65dvh;
+  }
+}
+@media screen and (max-width: 63.99rem) {
+  .parts-wide > [data-off] {
+    display: none;
+  }
+}
+@media screen and (max-width: 39.99rem) and (scripting: enabled) {
+  .parts:not([data-at], :has(:target)) > .anchor-target ~ *,
+  .parts:not([data-at]):has(:target) > :not(:target, :has(:target)),
+  /* Two sections side by side on wide screens share a wrapper. */
+  .parts:not([data-at]):has(:target) > :not([id]) > :not(:target, :has(:target)) {
+    display: none !important;
+  }
+}
+@media screen and (max-width: 63.99rem) and (scripting: enabled) {
+  .parts-wide:not([data-at], :has(:target)) > * ~ *,
+  .parts-wide:not([data-at]):has(:target) > :not(:target, :has(:target)) {
+    display: none;
   }
 }
 

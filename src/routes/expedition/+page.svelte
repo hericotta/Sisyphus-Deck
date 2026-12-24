@@ -40,6 +40,7 @@
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} {title} description={t(locale, 'expedition.subtitle')} />
 
 <SectionNav
+  paged
   label={t(locale, 'common.onThisPage')}
   items={[
     { id: 'ex-overview', label: t(locale, 'expedition.overview') },
@@ -53,7 +54,7 @@
   ]}
 />
 
-<div class="space-y-6">
+<div class="parts space-y-6">
   <section id="ex-overview" class="panel anchor-target map-card p-4 sm:p-5">
     <ContourLines />
     {#if text(ex.kicker)}<p class="leading-none"><span class="news-tag"><RubyText text={text(ex.kicker)} /></span></p>{/if}

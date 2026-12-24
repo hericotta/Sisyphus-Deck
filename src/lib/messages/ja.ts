@@ -534,6 +534,7 @@ const ja: typeof vi = {
   "detail.tab.overview": "概要",
   "detail.tab.skills": "スキル",
   "detail.tab.talents": "天賦",
+  "detail.tab.build": "育成",
   "detail.tab.tidemarks": "汐痕",
   "detail.tab.story": "ストーリー",
   "detail.tab.stages": "ステージ",

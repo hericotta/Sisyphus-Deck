@@ -34,21 +34,26 @@
 
 <PageHeader domain="cargo" microLabel={t(locale, 'domain.cargo.micro')} title={t(locale, 'drops.title')} description={t(locale, 'drops.desc')} />
 
-<SectionNav label={t(locale, 'common.onThisPage')} items={sections} />
+<SectionNav label={t(locale, 'common.onThisPage')} items={sections} paged />
 
-<div class="space-y-8">
+<div class="parts space-y-8">
   <section id="drops-story" class="anchor-target">
     <h2 class="section-title">{t(locale, 'drops.story')}</h2>
     <p class="mb-3 mt-1 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'drops.storyNote')} /></p>
-    <div class="stage-stubs space-y-5">
-      {#each data.chapters as chapter (chapter.id)}
-        <div>
-          <h3 class="sub-head mb-2"><span class="tape-label shrink-0"><RubyText text={text(chapter.number)} /></span><a href={`/stages?chapter=${chapter.id}`} class="link min-w-0"><RubyText text={text(chapter.name)} /></a></h3>
+    <div class="stage-stubs space-y-2">
+      {#each data.chapters as chapter, index (chapter.id)}
+        <details class="fold panel-flat" open={index === 0}>
+          <summary class="cursor-pointer px-3 py-2">
+            <span class="tape-label shrink-0"><RubyText text={text(chapter.number)} /></span>
+            <h3 class="min-w-0 flex-1 text-sm font-semibold text-foam-100"><RubyText text={text(chapter.name)} /></h3>
+          </summary>
           <RewardRows
             {locale}
+            inset
             rows={chapter.rows.map((row: any) => ({ from: row.from.map((stage: any) => ({ path: stage.path, label: stage.index, title: text(stage.name) })), rewards: row.rewards }))}
           />
-        </div>
+          <p class="border-t border-hull-600/60 px-3 py-2 text-xs"><a href={`/stages?chapter=${chapter.id}`} class="link">{t(locale, 'nav.stages')}</a></p>
+        </details>
       {/each}
     </div>
   </section>

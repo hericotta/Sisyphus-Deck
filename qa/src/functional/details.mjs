@@ -458,19 +458,20 @@ export const detailTests = [
       const page = ctx.page;
       const bar = page.getByRole('navigation', { name: 'Sections', exact: true });
       await bar.waitFor({ state: 'visible', timeout: 15000 });
-      const ids = await bar.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+      // Smaller screens get the links of the four parts instead (RSP-006).
+      const ids = await bar.locator('a:visible').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
       assertAtLeast(ids.length, 3, 'The bar has fewer than three sections');
       assert(ids.every((id) => /^#[a-z-]+$/.test(id)), `The bar has links that leave the page: ${ids.join(', ')}`);
       for (const id of ids) {
         assertEqual(await page.locator(`main section${id}`).count(), 1, `The section ${id} does not exist`);
         assertAtLeast(await page.locator(`main section${id} h2`).count(), 1, `The section ${id} has no heading`);
       }
-      const current = bar.locator('a[aria-current="true"]');
+      const current = bar.locator('a[aria-current="true"]:visible');
       await current.first().waitFor({ state: 'attached', timeout: 15000 });
       assertEqual(await current.count(), 1, 'Expected exactly one current section');
 
       const target = ids.at(-1);
-      const link = bar.locator(`a[href="${target}"]`);
+      const link = bar.locator(`a[href="${target}"]:visible`);
       await link.focus();
       assert(await link.evaluate((element) => element === document.activeElement), `The link ${target} cannot be focused`);
       await page.keyboard.press('Enter');
