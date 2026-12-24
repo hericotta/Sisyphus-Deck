@@ -25,9 +25,10 @@
 <SectionNav
   label={t(locale, 'common.onThisPage')}
   items={dungeons.map((dungeon) => ({ id: `res-${dungeon.id}`, label: text(dungeon.name) ?? '', count: dungeon.stages.length }))}
+  paged
 />
 
-<div class="space-y-5">
+<div class="parts space-y-5">
   {#each dungeons as dungeon (dungeon.id)}
     <!-- Every floor of a dungeon costs the same and has the same time limit (tests/drops.test.mjs). -->
     {@const first = dungeon.stages[0]}

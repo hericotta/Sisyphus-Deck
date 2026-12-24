@@ -42,8 +42,10 @@
   });
 
   let calculator = $state<ReturnType<typeof GachaCalculator>>();
+  let bar = $state<ReturnType<typeof SectionNav>>();
   function calculate(count: Parameters<NonNullable<typeof calculator>['take']>[0]) {
     calculator?.take(count);
+    bar?.go('gacha-calc');
     document.getElementById('gacha-calc')?.scrollIntoView();
   }
 </script>
@@ -53,6 +55,8 @@
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} title={t(locale, 'gacha.title')} description={t(locale, 'gacha.subtitle')} />
 
 <SectionNav
+  bind:this={bar}
+  paged
   items={[...data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` })), ...(data.odds.length ? [{ id: 'gacha-sim', label: t(locale, 'gsim.title') }, { id: 'gacha-calc', label: t(locale, 'gcalc.title') }, { id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
   label={t(locale, 'common.onThisPage')}
 />
@@ -64,7 +68,7 @@
   </a>
 {/snippet}
 
-<div class="grid grid-cols-1 gap-5 3xl:grid-cols-2">
+<div class="parts grid grid-cols-1 content-start gap-5 3xl:grid-cols-2">
   {#each data.banners as banner, index (banner.id)}
     {@const name = display(banner.name, locale).text ?? `#${banner.id}`}
     {@const desc = display(banner.description, locale).text}

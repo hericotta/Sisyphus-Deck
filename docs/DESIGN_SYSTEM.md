@@ -446,10 +446,14 @@ only marks those that are not shown, and wide screens and paper get the whole pa
 | Show one section at a time | `paged` on `SectionNav`, and the class `parts` on the element whose children are the sections (`.anchor-target` with an `id`) |
 | Group the sections of a detail page | `parts` on `EntityDetailLayout`, and a `part` on each tab; the parts are the children with these ids |
 | Link to a section | `/page#id` as before; the section, or the part that holds it, opens |
-| List many small things | `columns="bag"` on `EntityGrid`: picture over the name, four in a row on phones |
+| List many small things | `columns="bag"` on `EntityGrid`: square picture over the name, four in a row on phones |
+| Show a long table of numbers | Rows in steps with `.floor-picker` on phones (`/player-level`) |
+| Open a section from a button | `go(id)` of the `SectionNav`, then scroll to the section (`/gacha`) |
 | Fold a long list | `<details class="fold">`, with the entry the reader needs next open |
 
 A bar of more than three sections is a button with the list behind it on phones, not a row to swipe.
+Two or three sections share one row; a long name takes two lines. Pictures keep their square in every
+list: a width in a phone rule goes to `span:not(.portrait)`, not to every `span` of a tile.
 Without JavaScript the first section shows, and the list opens the others.
 
 Running text stops at `--measure` (about 100 characters a line) at any width.

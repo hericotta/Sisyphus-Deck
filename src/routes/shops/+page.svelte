@@ -45,12 +45,12 @@
 
 <PageHeader domain="recruit" microLabel={t(locale, 'domain.recruit.micro')} {title} description={t(locale, 'shop.subtitle')} />
 
-<SectionNav items={shops.map((shop: any) => ({ id: `shop-${shop.id}`, label: text(shop.name) ?? `#${shop.id}` }))} label={t(locale, 'common.onThisPage')} />
+<SectionNav items={shops.map((shop: any) => ({ id: `shop-${shop.id}`, label: text(shop.name) ?? `#${shop.id}` }))} label={t(locale, 'common.onThisPage')} paged={!query} />
 
 <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'shop.filter')} {shown} {total} /></div>
 {#if !shops.length}<NoMatch {locale} {query} onreset={() => (query = '')} />{/if}
 
-<div class="space-y-5">
+<div class="{query ? '' : 'parts'} space-y-5">
   {#each shops as shop (shop.id)}
     {@const all = buyOut(shop.items)}
     <section id={`shop-${shop.id}`} class="anchor-target">
@@ -60,7 +60,7 @@
         {#if shop.items.length}<span class="text-xs text-foam-500">{tf(locale, 'shop.count', { n: shop.items.length })}</span>{/if}
       </div>
       {#if all.length && !query}
-        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400"><RubyText text={t(locale, allKey[shop.cycle])} /> <span class="chevrons" aria-hidden="true"></span> <RewardList rewards={all} {locale} /></div>
+        <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-foam-400"><RubyText text={t(locale, allKey[shop.cycle])} /> <span class="chevrons max-sm:hidden" aria-hidden="true"></span> <RewardList rewards={all} {locale} /></div>
       {/if}
       {#if !shop.items.length}
         <p class="panel p-4 text-sm text-foam-400"><RubyText text={text(shop.note) ?? t(locale, 'shop.empty')} /></p>

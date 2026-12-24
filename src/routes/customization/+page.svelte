@@ -17,6 +17,7 @@
   const heroName = (hero: any) => text(hero?.name) ?? '—';
 
   let groups = $derived(avatarGroups<any>(custom.avatars, locale));
+  const groupId = (group: any, index: number) => (index ? `cu-${group.id}` : 'cu-avatars');
 
   function unlockText(avatar: any): string {
     if (avatar.kind === 'default') return t(locale, 'cust.unlock.default');
@@ -32,10 +33,11 @@
 
 <SectionNav
   items={[
-    { id: 'cu-avatars', label: t(locale, 'cust.avatars'), count: custom.avatars.length },
+    ...groups.map((group, index) => ({ id: groupId(group, index), label: group.label, count: group.avatars.length })),
     { id: 'cu-backgrounds', label: t(locale, 'cust.backgrounds'), count: custom.backgrounds.length }
   ]}
   label={t(locale, 'common.onThisPage')}
+  paged
 />
 
 {#snippet avatarGrid(list: any[])}
@@ -57,21 +59,20 @@
   </ul>
 {/snippet}
 
-<div class="space-y-6">
-  <section id="cu-avatars" class="anchor-target space-y-4">
-    <div>
-      <h2 class="section-title mb-1">{t(locale, 'cust.avatars')}</h2>
-      <p class="text-xs text-foam-400">{t(locale, 'cust.avatarsDesc')}</p>
-    </div>
-    {#each groups as group (group.id)}
-      <div>
-        <h3 class="sub-head mb-2"><RubyText text={group.label} /> <span class="count">{group.avatars.length}</span></h3>
-        {@render avatarGrid(group.avatars)}
-        {#if group.id === 'affinity'}<p class="mt-2 text-xs text-foam-500">{t(locale, 'cust.affinityNote')}</p>{/if}
-      </div>
-    {/each}
-    <p class="text-xs text-foam-500">{t(locale, 'cust.thumbNote')}</p>
-  </section>
+<div class="parts space-y-6">
+  {#each groups as group, index (group.id)}
+    <section id={groupId(group, index)} class="anchor-target">
+      {#if !index}
+        <h2 class="section-title mb-1">{t(locale, 'cust.avatars')}</h2>
+        <p class="mb-4 text-xs text-foam-400">{t(locale, 'cust.avatarsDesc')}</p>
+      {/if}
+      <!-- A level 2 heading: on phones the group shows without the title above. -->
+      <h2 class="sub-head mb-2"><RubyText text={group.label} /> <span class="count">{group.avatars.length}</span></h2>
+      {@render avatarGrid(group.avatars)}
+      {#if group.id === 'affinity'}<p class="mt-2 text-xs text-foam-500">{t(locale, 'cust.affinityNote')}</p>{/if}
+      {#if index === groups.length - 1}<p class="mt-2 text-xs text-foam-500">{t(locale, 'cust.thumbNote')}</p>{/if}
+    </section>
+  {/each}
 
   <section id="cu-backgrounds" class="anchor-target">
     <h2 class="section-title mb-1">{t(locale, 'cust.backgrounds')}</h2>

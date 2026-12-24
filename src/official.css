@@ -687,8 +687,18 @@ legend.section-title {
   display: none;
 }
 @media (max-width: 39.99rem) {
-  .section-list {
-    flex-wrap: wrap;
+  /* Two or three sections share one row; a long name takes two lines instead of a row of its own. */
+  .section-nav:not(.section-nav-index) .section-list > li {
+    flex: 0 1 auto;
+  }
+  .section-nav:not(.section-nav-index) .section-nav-link {
+    height: 100%;
+    padding-inline: 0.5rem;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .section-nav:not(.section-nav-index) .section-nav-link[aria-current='location'] {
+    padding-right: 0.75rem;
   }
   .section-nav-index .section-steps {
     display: flex;
@@ -782,12 +792,24 @@ legend.section-title {
   .tile-bag .link-tile > svg {
     display: none;
   }
-  .tile-bag .link-tile > span {
+  /* The picture is a square as wide as its tile. */
+  .tile-bag .link-tile > .portrait,
+  .bag-pick > .portrait {
+    width: 100%;
+    max-width: 5rem;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  :is(.tile-bag .link-tile, .bag-pick) > .portrait > svg {
+    width: 40%;
+    height: 40%;
+  }
+  .tile-bag .link-tile > span:not(.portrait) {
     flex: none;
     width: 100%;
   }
   .tile-bag .link-tile-title,
-  .bag-pick > span {
+  .bag-pick > span:not(.portrait) {
     display: block;
     overflow: visible;
     font-size: 0.6875rem;
@@ -858,8 +880,12 @@ legend.section-title {
   .parts [data-off] {
     display: none;
   }
-  /* Room for the open list of sections, however short the part is. */
+  /* However short the part is, the bar stays where it is while you step on… */
   .section-nav-index ~ .parts {
+    min-height: calc(100dvh - 26rem);
+  }
+  /* …and the open list of sections has room. */
+  .section-nav-index:has([data-open]) ~ .parts {
     min-height: 65dvh;
   }
 }

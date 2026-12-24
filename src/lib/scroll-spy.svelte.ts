@@ -22,8 +22,11 @@ export class ScrollSpy {
   watch(ids: string[], band: string): () => void {
     const inBand = new Set<string>();
     const mark = () => {
+      if (this.#chosen) return;
       const first = ids.find((id) => inBand.has(id));
-      if (first && !this.#chosen) this.active = first;
+      if (first) this.active = first;
+      // Back above all of them (Home key, a jump to the top): the mark goes with the reader.
+      else if (this.active && (document.getElementById(ids[0])?.getBoundingClientRect().top ?? 0) > 0) this.active = ids[0];
     };
     const observer = new IntersectionObserver(
       (entries) => {

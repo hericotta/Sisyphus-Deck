@@ -217,6 +217,7 @@ export const responsiveTests = [
       'Open /phone and assert only the first section is visible.',
       'Open the list of sections, choose the third and assert only that one is visible.',
       'Go back in the history and assert the section before is visible again.',
+      'Step on and back with the arrows of the bar and assert each step moves by one section.',
       'Open pages at an address that names a section and assert the section is visible below the bars.',
       'Open a character page and assert each of its parts shows alone and none stays out of reach.'
     ],
@@ -247,6 +248,14 @@ export const responsiveTests = [
       await page.goBack();
       await page.waitForTimeout(250);
       assertEqual((await shown('.parts > .anchor-target')).join(), sections[1], 'Back did not return to the section before');
+
+      const steps = page.locator('.section-step');
+      for (const [arrow, at] of [[1, 2], [1, 3], [0, 2]]) {
+        await steps.nth(arrow).click();
+        await page.waitForTimeout(250);
+        assertEqual(new URL(page.url()).hash, `#${sections[at]}`, `An arrow of the bar did not move the address to section ${at + 1}`);
+        assertEqual((await shown('.parts > .anchor-target')).join(), sections[at], `An arrow of the bar did not show section ${at + 1}`);
+      }
 
       const character = ctx.fixtures.character?.path;
       const links = ['/phone#ph-reactions', '/deck-battle#deck-rewards', '/life#life-crops', ...(character ? [`${character}#story`] : [])];
