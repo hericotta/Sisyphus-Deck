@@ -60,13 +60,13 @@ const RULES: Record<string, Rule> = {
     // "the" is part of the word, but the tests below still see it on its left.
     word: /(?:\b[Tt]he )?(?:N-)?\bNavigator\b/g,
     before:
-      /(?:\b(?:(?:become|becoming|became|be|outlines|part of|proficient at|grow into|Sisyphus or|live combat exercise for|impersonating) (?:the )?|(?:a|an|new|previous|past|every|this|my|your|his|our|its|great|real|true|appointed|best|Sisyphus|Sisyphus's|call you|calling you|Reach) )|· (?:the )?)$/i,
+      /(?:\b(?:(?:become|becoming|became|be|being|outlines|part of|proficient at|grow into|Sisyphus or|(?:combat training|final assessment|(?<=That's )only) for|and assess|impersonating) (?:the )?|(?:a|an|new|previous|last|past|every|this|my|your|his|our|its|great|real|true|appointed|best|Sisyphus|Sisyphus's|call you|calling you|Reach) )|· (?:the )?)$/i,
     after:
-      /^(?:-to-be|'s Handbook|'s Course$|'s Ship\b|'s assessment\b|'s selection and|'s (?:work|job|final assessment|requirements)\b| of the "?Sisyphus| Rank\b| Orders\b| Qualification\b| inauguration\b| tools:| plushie| \d+ crew| who bears| better fulfill| Navigator\b|, are the captain|\? (?:Interesting\. Then|My life's all|You are…)|… (?:assessment\?|what is that|You are…))/,
+      /^(?:-to-be|'s Handbook|'s Course$|'s Ship\b|'s assessment\b|'s selection and|'s (?:work|job|final assessment|requirements)\b| of the "?Sisyphus| Rank\b| Orders\b| Qualification\b| inauguration\b| tools:| plushie| \d+ crew| who bears| better fulfill| Navigator\b|, are the captain|\? (?:Interesting\. Then|My life's all)|… (?:assessment\?|what is that|You're…|These were words))/,
     around: [
       [/(?<!magic called )["“](?:the )?$/i, /^\.?["”]/],
-      [/(?<!same )\bas (?:the )?$/i, /^(?!'s assistant)/],
-      [/(?:'re|'m) the $/i, /^(?:[,.!?…]|$)/],
+      [/(?<!\b(?:same|long|soon|far) )\bas (?:the )?$/i, /^(?!'s assistant)/],
+      [/(?:'re|'m)…? the $/i, /^(?:[,.!?…]|$)/],
       [/, not the $/, /^!/],
       [/Communications Officer, $/, /^'s Assistant$/]
     ]

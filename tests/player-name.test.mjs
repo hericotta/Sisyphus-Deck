@@ -23,7 +23,7 @@ function* texts(locale) {
     const text = node.translations?.[locale] ?? node[locale];
     if (typeof text === 'string' && text.includes(PLAYER_WORDS[locale]) && !seen.has(text)) {
       seen.add(text);
-      yield { zh: node.zh, text };
+      yield { key: node.key, zh: node.zh, text };
     }
     stack.push(...Object.values(node));
   }
@@ -55,6 +55,7 @@ test('the characters call the visitor by name', () => {
     ['en', 'Thank you, Navigator!', 'Thank you, Minh!'],
     ['en', 'N-Navigator... hello.', 'M-Minh... hello.'],
     ['en', 'I told the Navigator about it.', 'I told Minh about it.'],
+    ['en', "As long as the Navigator's going to be safe, I'm happy.", "As long as Minh's going to be safe, I'm happy."],
     ['zh', '领航者，早上好。', 'Minh，早上好。'],
     ['ja', 'ありがとう、ナビゲーター！', 'ありがとう、Minh！'],
     ['ja', 'ナビゲーターさんに報告します。', 'Minhさんに報告します。'],
@@ -85,6 +86,9 @@ test('the office keeps its title', () => {
     ['en', 'Navigator… what is that?'],
     ['en', "The Navigator's work means so much to you."],
     ['en', 'Impersonating the Navigator - for what?'],
+    ['en', 'It was the last Navigator… What a shame.'],
+    ['en', 'Being the Navigator means the world to you.'],
+    ['en', "The Navigator… You're… the Navigator? Who… are you?"],
     ['zh', '上一任领航者留下了口信。'],
     ['zh', '最重要的是……领航者的工作对你来说意义重大。'],
     ['zh', '你冒充领航者，有何居心？'],
@@ -97,6 +101,20 @@ test('the office keeps its title', () => {
     ['ja', 'ナビゲーター・ハンドブック']
   ]) {
     assert.equal(withPlayerName(text, locale, 'Minh'), text);
+  }
+});
+
+test('where the Chinese speaks of the office only, no translation puts the name', () => {
+  for (const locale of ['vi', 'en', 'ja']) {
+    let compared = 0;
+    for (const { key, zh, text } of texts(locale)) {
+      const original = zh ? playerMentions(zh, 'zh') : [];
+      if (!original.length || original.some((mention) => !mention.office)) continue;
+      compared += 1;
+      const shown = personalize({ key, text }, locale, { name: 'Mo', avatar: null, avatarSrc: null });
+      assert.equal(shown.text, text, `the name stands for the office: ${zh.slice(0, 60)}`);
+    }
+    assert.ok(compared > 50, `${locale}: ${compared} texts compared`);
   }
 });
 

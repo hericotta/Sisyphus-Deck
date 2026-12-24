@@ -62,6 +62,40 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'english-character-stories-rewrite',
+    date: '2026-12-24',
+    title: {
+      vi: 'Viết lại lời thoại tiếng Anh của truyện nhân vật',
+      en: 'Character stories rewritten in English',
+      ja: 'キャラクターストーリーの英語台詞を書き直し',
+      zh: '重写角色剧情的英文台词'
+    },
+    points: [
+      {
+        vi: 'Tiếp theo cốt truyện chính, hơn 2.000 câu tiếng Anh trong truyện nhân vật và mục "Kịch bản không dùng" được viết lại theo văn nói tự nhiên, đối chiếu từng câu với bản tiếng Trung.',
+        en: 'After the main story, more than 2,000 English lines in the character stories and in "Unused Scripts" now read like natural speech, each one checked against the Chinese.',
+        ja: 'メインストーリーに続き、キャラクターストーリーと「未使用スクリプト」の英語の台詞2,000行以上を、中国語の原文と一文ずつ照らし合わせながら自然な話し言葉に書き直しました。',
+        zh: '继主线剧情之后，角色剧情与“未使用剧本”中的 2000 余句英文台词也已逐句对照中文重写，读起来更像自然的口语。'
+      },
+      {
+        vi: 'Tiếng động, tiếng thở dài và lựa chọn của bạn được viết cùng một kiểu ở mọi truyện; phần tóm tắt tiếng Anh dùng cùng một loại dấu ngoặc kép.',
+        en: 'Sounds, sighs and your own choices are written the same way in every story, and the English summaries use one kind of quotation mark.',
+        ja: '物音やため息、あなたの選択肢の書き方をすべてのストーリーでそろえ、英語のあらすじの引用符も統一しました。',
+        zh: '所有剧情中的音效、叹息和你的选项都采用统一写法，英文梗概的引号也已统一。'
+      },
+      {
+        vi: 'Nếu bạn đã đặt tên trong hồ sơ, bản tiếng Anh không còn thay nhầm tên bạn vào những chỗ nói về chức danh, ví dụ "the last Navigator" hay "being the Navigator".',
+        en: 'If you have set a name in your profile, English texts no longer put it where the office itself is meant, as in "the last Navigator" or "being the Navigator".',
+        ja: 'プロフィールで名前を設定している場合に、「the last Navigator」や「being the Navigator」など、役職を指す英語の部分まで名前に置き換わることがなくなりました。',
+        zh: '如果你在个人资料中设置了名字，英文文本中指代职务的地方（例如“the last Navigator”“being the Navigator”）不会再被误换成你的名字。'
+      }
+    ],
+    link: {
+      href: '/story',
+      label: { vi: 'Mở trang Cốt truyện', en: 'Open Story', ja: 'ストーリーを開く', zh: '前往剧情' }
+    }
+  },
+  {
     id: 'english-main-story-rewrite',
     date: '2026-12-24',
     title: {
