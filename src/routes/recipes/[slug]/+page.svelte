@@ -14,7 +14,8 @@
   let description = $derived(display(recipe.description, locale));
 </script>
 
-<svelte:head><title>{name.text ?? t(locale, 'recipes.title')} · {t(locale, 'recipes.title')}</title></svelte:head>
+<!-- An item can be put together, taken apart and crafted: the group tells the three pages apart. -->
+<svelte:head><title>{[name.text, display(recipe.group.name, locale).text, t(locale, 'recipes.title')].filter(Boolean).join(' · ')}</title></svelte:head>
 
 <EntityDetailLayout
   archetype="ledger"

@@ -290,6 +290,16 @@ export function typeLabel(locale: Locale, type: string): string {
   return labels[type]?.[locale] ?? type;
 }
 
+/** The first words of a text, for a page title. */
+export function opening(text: string, locale: Locale): string {
+  const length = locale === 'zh' || locale === 'ja' ? 24 : 48;
+  const letters = [...text.replace(/\s+/g, ' ').trim()];
+  if (letters.length <= length) return letters.join('');
+  const cut = letters.slice(0, length).join('');
+  const space = cut.lastIndexOf(' ');
+  return `${(space > length / 2 ? cut.slice(0, space) : cut).replace(/[\s\p{P}]+$/u, '')}…`;
+}
+
 /** A quoted line, in the quotation marks of the language. */
 export function quoted(line: string, locale: Locale): string {
   return locale === 'zh' || locale === 'ja' ? `「${line}」` : `"${line}"`;

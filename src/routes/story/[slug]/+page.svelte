@@ -3,7 +3,7 @@
   import { beforeNavigate, preloadData } from '$app/navigation';
   import { page } from '$app/state';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, storyKindLabel } from '#lib/format';
+  import { display, opening, storyKindLabel } from '#lib/format';
   import { BGM_TRACKS, bgm } from '#lib/bgm.svelte';
   import { r2Src } from '#lib/assets';
   import { reading } from '#lib/reading.svelte';
@@ -36,8 +36,10 @@
 
   let part = $derived.by(() => {
     if (script && (group.kind === 'main' || group.kind === 'arc')) return t(locale, `story.part.${script.part as 'before' | 'after' | 'story'}`);
+    // The posts of a character are told apart by how they begin.
+    if (data.post) return opening(body.text ?? '', locale);
     // Every character has a "Greeting": say whose it is.
-    return !script && !data.post && entry.heroes.length === 1 ? (display(entry.heroes[0].name, locale).text ?? '') : '';
+    return !script && entry.heroes.length === 1 ? (display(entry.heroes[0].name, locale).text ?? '') : '';
   });
   let eyebrow = $derived.by(() => {
     if (data.chapter) return display(data.chapter.number, locale).text ?? '';

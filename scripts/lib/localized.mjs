@@ -31,8 +31,8 @@ const PLAIN = {
 /**
  * Full-width marks a translation kept from the Chinese text, as the marks Vietnamese and
  * English use. They carry their own space, so one is added where a word follows or precedes.
- * A double dash becomes one: with spaces between words in Vietnamese, without in English;
- * a double ellipsis becomes one as well.
+ * A double dash, or a hyphen between spaces, becomes a dash: with spaces between words in
+ * Vietnamese, without in English; a double ellipsis and three dots become one ellipsis.
  */
 function plainMarks(text, locale) {
   if (typeof text !== 'string') return text;
@@ -57,7 +57,12 @@ function plainMarks(text, locale) {
       if (before === '\n') return '— ';
       return locale === 'vi' && starts(whole, at + dash.length) ? ' — ' : '—';
     })
-    .replace(/…{2,}/g, '…')
+    // A hyphen between words stands for a dash; after a date or a number it only divides.
+    .replace(/(?<=[^\s\d]|[A-Z]-\d) - (?=\S)/g, locale === 'vi' ? ' — ' : '—')
+    // A line that is broken off ends with a dash as well: "The Stele Array -".
+    .replace(/(?<=\p{L}[^\s\w]?|\d) -(?=\n|$|["”])/gu, locale === 'vi' ? ' —' : '—')
+    .replace(/(?<=\S) — (?=\S)/g, locale === 'vi' ? ' — ' : '—')
+    .replace(/\.{3,}|…{2,}/g, '…')
     // "4.5 giây" is 4,5 in Vietnamese; other numbers with a dot (versions, stages) stay.
     .replace(/(?<![\d.,])(\d+)\.(\d{1,2})(?=\s?(?:%|℃|giây|phút|lần))/g, locale === 'vi' ? '$1,$2' : '$&');
 }

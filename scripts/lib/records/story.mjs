@@ -301,13 +301,32 @@ export function buildStory({
       section: 'Voices'
     });
   }
+  // The game has no names for these lines yet; the file name says who speaks and when:
+  // "(NPCVoices)Mikololo_Shop_Welcome_01".
+  const NPC_VOICE_TITLES = {
+    Shop_Welcome: { zh: '进店问候', vi: 'Chào khi vào cửa hàng', en: 'Shop Greeting' },
+    Shop_Thanks: { zh: '购买道谢', vi: 'Cảm ơn khi mua hàng', en: 'Thanks for Buying' },
+    Shop_Interaction: { zh: '商店互动', vi: 'Tương tác ở cửa hàng', en: 'Shop Interaction' }
+  };
+  function npcVoice(fileName) {
+    const [, speaker, moment, number] = /^\(NPCVoices\)([^_]+)_(.+)_(\d+)$/.exec(fileName ?? '') ?? [];
+    const title = NPC_VOICE_TITLES[moment];
+    const numbered = (text) => `${text} ${Number(number)}`;
+    return {
+      title: title ? { key: null, zh: numbered(title.zh), vi: numbered(title.vi), en: numbered(title.en) } : null,
+      heroIds: characters.filter((character) => character.name.en === speaker).map((character) => character.id)
+    };
+  }
   for (let i = 0; i < npcVoiceRows.length; i += 1) {
     const row = npcVoiceRows[i];
+    const { title, heroIds } = npcVoice(row.FileName);
+    const name = storyLocalized(row.VoiceName);
     addStory('npc-voice', row, i, {
       table: 'NPCVoice',
-      title: storyLocalized(row.VoiceName),
+      title: name?.zh ? name : title,
       subtitle: row.FileName || null,
       text: storyLocalized(row.VoiceDes),
+      heroes: heroRefs(heroIds),
       audioSrc: voiceSrc(row.FileName),
       section: 'Voices'
     });

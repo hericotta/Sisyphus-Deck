@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { register } from 'node:module';
-import { navigatorName } from '../scripts/lib/placeholders.mjs';
+import { fillPlayer, navigatorName } from '../scripts/lib/placeholders.mjs';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
@@ -34,17 +34,33 @@ test('the word for the player is the one the build puts into the scripts', () =>
   assert.deepEqual(PLAYER_WORDS, { zh, vi, en, ja });
 });
 
+test('a script that gives title and name in a row shows the word once', () => {
+  for (const [zh, expected] of [
+    ['我是西西弗斯号领航者{Player}，这位是奥普雷。', '我是西西弗斯号领航者，这位是奥普雷。'],
+    ['你好，我是西西弗斯号领航者，{player}。', '你好，我是西西弗斯号领航者。'],
+    ['领航者，{Player}在哪？', '领航者，领航者在哪？'],
+    ['{Player}，打起精神来！', '领航者，打起精神来！'],
+    ['玩家醒了。', '领航者醒了。']
+  ]) {
+    assert.deepEqual(fillPlayer({ key: null, zh, vi: '{Player} ơi' }), { key: null, zh: expected, vi: 'Người Dẫn Lối ơi' });
+  }
+});
+
 test('the characters call the visitor by name', () => {
   for (const [locale, text, expected] of [
     ['vi', 'Cảm ơn Người Dẫn Lối!', 'Cảm ơn Minh!'],
     ['vi', 'Ng-Người Dẫn Lối, xin chào.', 'M-Minh, xin chào.'],
+    ['vi', 'Người, Người Dẫn Lối, hôm nay là, là ngày kỷ niệm.', 'M-Minh, hôm nay là, là ngày kỷ niệm.'],
+    ['vi', 'Chỉ huy chẳng phải là việc của cậu sao, Người Dẫn Lối!', 'Chỉ huy chẳng phải là việc của cậu sao, Minh!'],
     ['en', 'Thank you, Navigator!', 'Thank you, Minh!'],
     ['en', 'N-Navigator... hello.', 'M-Minh... hello.'],
     ['en', 'I told the Navigator about it.', 'I told Minh about it.'],
     ['zh', '领航者，早上好。', 'Minh，早上好。'],
     ['ja', 'ありがとう、ナビゲーター！', 'ありがとう、Minh！'],
     ['ja', 'ナビゲーターさんに報告します。', 'Minhさんに報告します。'],
-    ['ja', 'ナ、ナビゲーター様……', 'M、Minh様……']
+    ['ja', 'ナ、ナビゲーター様……', 'M、Minh様……'],
+    ['ja', '戦闘の指揮はナビゲーターの仕事だろ！', '戦闘の指揮はMinhの仕事だろ！'],
+    ['ja', 'ナビゲーターの試験結果を拝見しました。', 'Minhの試験結果を拝見しました。']
   ]) {
     assert.equal(withPlayerName(text, locale, 'Minh'), expected);
   }
@@ -53,16 +69,31 @@ test('the characters call the visitor by name', () => {
 
 test('the office keeps its title', () => {
   for (const [locale, text] of [
+    ['vi', 'Tóm lại, đây là tàu Sisyphus, tôi là Người Dẫn Lối, còn cái tên đáng ghét này là Opray.'],
+    ['zh', '总之，这里是西西弗斯号，我是领航者，这个讨厌鬼是船上的联络员奥普雷。'],
+    ['zh', '顺利回归领航者任务主线。'],
+    ['ja', 'いくらナビゲーター様でも、これ以上からかわないでください。'],
     ['vi', 'Cậu sẽ trở thành Người Dẫn Lối của con tàu này.'],
     ['vi', 'Người Dẫn Lối tiền nhiệm đã để lại lời nhắn.'],
     ['vi', 'Sổ Tay Người Dẫn Lối'],
+    ['vi', 'Người Dẫn Lối… là gì?'],
+    ['vi', 'Công việc của Người Dẫn Lối có ý nghĩa rất lớn với cậu.'],
+    ['vi', 'Cậu mạo danh Người Dẫn Lối là có ý đồ gì?'],
     ['en', 'You will become the Navigator of this ship.'],
     ['en', 'The previous Navigator left a message.'],
     ['en', "Navigator's Handbook"],
+    ['en', 'Navigator… what is that?'],
+    ['en', "The Navigator's work means so much to you."],
+    ['en', 'Impersonating the Navigator - for what?'],
     ['zh', '上一任领航者留下了口信。'],
+    ['zh', '最重要的是……领航者的工作对你来说意义重大。'],
+    ['zh', '你冒充领航者，有何居心？'],
     ['zh', '领航者手册'],
     ['ja', '君はこの船のナビゲーターになる。'],
     ['ja', '前任のナビゲーターが伝言を残した。'],
+    ['ja', '先代のナビゲーターですか？もちろん……'],
+    ['ja', '君は就任したばかりのナビゲーターだし。'],
+    ['ja', '俺は通信士だぞ、ナビゲーターじゃない！'],
     ['ja', 'ナビゲーター・ハンドブック']
   ]) {
     assert.equal(withPlayerName(text, locale, 'Minh'), text);
@@ -103,7 +134,7 @@ test('a profile survives its cookie, and a broken cookie is no profile', () => {
   assert.deepEqual(readPlayer('999999.Mo'), { name: 'Mo', avatar: null, avatarSrc: null });
 });
 
-test('stage 0-1 is called "Navigator" for every visitor, wherever its name stands', () => {
+test('stage 0-1 and the rules of the board games keep the title for every visitor', () => {
   const player = readPlayer('999999.Mo');
   const stage = read('stages.json').find((entry) => entry.name?.key === 'StageName.1001');
   const script = read('story.json').find((entry) => entry.subtitle === '1001ps');
@@ -112,8 +143,12 @@ test('stage 0-1 is called "Navigator" for every visitor, wherever its name stand
     const page = { stage: { name: stage.name, description: stage.description }, title: script.titleValue, place: script.script.stage };
     const personal = personalize(page, locale, player);
     for (const name of [personal.stage.name, personal.title, personal.place.name]) assert.equal(name[locale], PLAYER_WORDS[locale]);
-    assert.match(personal.stage.description[locale], /Mo/, 'its description speaks to the visitor');
+    assert.equal(personal.stage.description[locale], stage.description[locale], '"the Navigator who … is that you?" asks about the title');
   }
+  const { expedition, sdeck } = read('systems.json');
+  const rules = [...Object.values(expedition), ...sdeck.modes].filter((node) => /^UI\.(?:TDGame|SDeck)\./.test(node?.key ?? node?.rules?.key));
+  assert.ok(rules.length > 2);
+  for (const rule of rules) assert.equal(personalize(rule, 'vi', player), rule);
 });
 
 test('page data gets the name in its texts and the avatar on the lines of the player only', () => {
