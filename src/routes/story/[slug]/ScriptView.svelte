@@ -6,8 +6,8 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import type { ScriptBlock } from '#lib/server/story';
 
-  // The lines of a script: a block per run of the same speaker, the player's
-  // own lines on the right, what the player may choose to say in the middle, and
+  // The lines of a script: a turn per run of the same speaker with a bubble for
+  // each line, as the game shows one at a time, the player's own lines on the right, what the player may choose to say in the middle, and
   // the scene picture where the background changes.
   type Person = { name: string; iconSrc: string | null; path: string | null; player: boolean };
   let {
@@ -40,8 +40,8 @@
           <p class="script-name">
             {#if person.path}<a href={person.path}><RubyText text={person.name} /></a>{:else}<RubyText text={person.name} />{/if}
           </p>
-          <div class="script-bubble">
-            {#each block.texts as text, line (line)}<p><RubyText text={text} /></p>{/each}
+          <div class="script-turn">
+            {#each block.texts as text, line (line)}<p class="script-bubble"><RubyText text={text} /></p>{/each}
           </div>
         </div>
       </li>
@@ -113,11 +113,13 @@
   .script-name a:hover {
     color: var(--color-crimson-300);
   }
-  .script-bubble {
+  .script-turn {
     display: grid;
-    width: fit-content;
-    max-width: 100%;
+    justify-items: start;
     gap: 0.5rem;
+  }
+  .script-bubble {
+    max-width: 100%;
     border: 1px solid color-mix(in oklab, var(--color-hull-600) 60%, transparent);
     border-radius: 0 0.625rem 0.625rem;
     background: color-mix(in oklab, var(--color-hull-850) 80%, transparent);
@@ -125,6 +127,10 @@
     font-size: var(--script-size, 0.9375rem);
     line-height: 1.7;
     color: var(--color-foam-100);
+  }
+  /* Only the first bubble of a turn points at the speaker. */
+  .script-speech .script-bubble + .script-bubble {
+    border-radius: 0.625rem;
   }
 
   .script-player {
@@ -143,8 +149,10 @@
   .script-player .script-name {
     justify-content: flex-end;
   }
+  .script-player .script-turn {
+    justify-items: end;
+  }
   .script-player .script-bubble {
-    margin-left: auto;
     border-color: color-mix(in oklab, var(--color-crimson-500) 40%, transparent);
     border-radius: 0.625rem 0 0.625rem 0.625rem;
     background: color-mix(in oklab, var(--color-crimson-500) 10%, var(--color-hull-900));
