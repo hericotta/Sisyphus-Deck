@@ -8,6 +8,7 @@ import { apiTests } from './functional/api.mjs';
 import { accessibilityTests } from './functional/accessibility.mjs';
 import { performanceTests } from './functional/performance.mjs';
 import { presentationTests } from './functional/presentation.mjs';
+import { newsTests } from './functional/news.mjs';
 import { visualTests } from './visual/visual.mjs';
 
 const withDefaults = (test) => ({
@@ -29,6 +30,7 @@ export const allTests = [
   ...accessibilityTests,
   ...performanceTests,
   ...presentationTests,
+  ...newsTests,
   ...visualTests
 ].map(withDefaults);
 

@@ -933,6 +933,8 @@ const en: typeof vi = {
   "news.announcementsDesc": "How this site is run, and who owns the assets of the game.",
   "news.devlogDesc": "What has been added and changed on the site, newest first.",
   "news.latest": "Latest news",
+  "news.markRead": "Read, don't show again",
+  "news.later": "Later",
   "home.welcome": "Welcome back, {name}",
   "profile.create": "Create a profile",
   "profile.subtitle": "Choose a name and an avatar of the game. No email or password needed.",

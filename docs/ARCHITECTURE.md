@@ -125,6 +125,9 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   materials and the ticked entries as a text for another browser. Made and read in the browser only.
 - `src/lib/server/updates.ts`: the announcements and the devlog. To add one, put an entry at the
   top of its list, in all four languages; the home page shows the first of each list.
+  `src/lib/news-read.ts` and `NewsPopup.svelte`: the announcements the visitor has not read (of the
+  three newest) open in a window over the first page. The layout load reads the two cookies and
+  sends only those; the code of the window is loaded only then.
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
   index, systems, characters, tidemarks, upcoming, equipment, items, redirects, enemies,
   buffs, recipes, stages, story, search index, localization, raw tables (unused
@@ -230,8 +233,9 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.ts`.
 
 ## 9. Security posture
 
-- Public read-only app: no auth, no sessions, nothing stored on the server. There are two
-  cookies: `locale` (non-HttpOnly) and `player` (HttpOnly), the visitor's own profile. The only
+- Public read-only app: no auth, no sessions, nothing stored on the server. There are four
+  cookies: `locale`, `player` (HttpOnly, the visitor's own profile), and `news-read` and
+  `news-later`, the ids of the announcements read for good or put off for a day. The only
   form actions are the two of `/profile`, which set or delete that cookie; SvelteKit refuses them
   from other origins. The name is cleaned on every read and written into pages as text only.
 - Security headers from `hooks.server.ts`, the CSP of pages from `vite.config.ts` (see §3). No

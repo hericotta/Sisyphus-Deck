@@ -62,6 +62,31 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'announcement-window',
+    date: '2026-12-24',
+    title: {
+      vi: 'Thông báo mới hiện thành cửa sổ',
+      en: 'New announcements open in a window',
+      ja: '新しいお知らせをポップアップで表示',
+      zh: '新公告以弹窗显示'
+    },
+    points: [
+      {
+        vi: 'Khi có thông báo bạn chưa đọc, nội dung hiện ngay trên trang đầu tiên bạn mở. Chọn "Đã đọc, không hiện lại" để tắt hẳn, hoặc "Để sau" để xem lại sau một ngày.',
+        en: 'An announcement you have not read opens over the first page you visit. Choose "Read, don\'t show again" to put it away for good, or "Later" to see it again after a day.',
+        ja: 'まだ読んでいないお知らせがあると、最初に開いたページの上に表示されます。「既読にして今後表示しない」を選ぶと表示されなくなり、「あとで読む」を選ぶと1日後にもう一度表示されます。',
+        zh: '有未读公告时，会在你打开的第一个页面上弹出。选择「已读，不再显示」后不再弹出，选择「稍后再看」则一天后再次显示。'
+      },
+      {
+        vi: 'Dấu đã đọc được lưu trong trình duyệt này. Nếu bạn đổi thiết bị hoặc xóa dữ liệu trình duyệt, thông báo sẽ hiện lại.',
+        en: 'What you have read is remembered in this browser. On another device, or after you clear the browser data, the announcement shows again.',
+        ja: '既読の情報はこのブラウザに保存されます。別の端末で開いた場合や、ブラウザのデータを削除した場合は、もう一度表示されます。',
+        zh: '已读记录保存在当前浏览器中。更换设备或清除浏览器数据后，公告会再次显示。'
+      }
+    ],
+    link: { href: '/announcements', label: { vi: 'Xem thông báo', en: 'See the announcements', ja: 'お知らせを見る', zh: '查看公告' } }
+  },
+  {
     id: 'japanese-combat-wording',
     date: '2026-12-24',
     title: {

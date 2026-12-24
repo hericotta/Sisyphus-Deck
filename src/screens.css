@@ -229,7 +229,7 @@ html[data-tv] :focus-visible {
   :root {
     --fold: max(1.5rem, calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0)));
   }
-  dialog.stat-dialog {
+  dialog:is(.stat-dialog, .news-dialog)[open] {
     left: env(viewport-segment-left 1 0);
     width: calc(env(viewport-segment-width 1 0) - 1.5rem);
   }
@@ -255,7 +255,7 @@ html[data-tv] :focus-visible {
 }
 /* Half folded like a laptop: dialogs stay on the upper half, the hands are on the lower one. */
 @media (vertical-viewport-segments: 2) {
-  dialog.stat-dialog {
+  dialog:is(.stat-dialog, .news-dialog)[open] {
     bottom: auto;
     height: fit-content;
     max-height: calc(env(viewport-segment-height 0 0) - 1rem);

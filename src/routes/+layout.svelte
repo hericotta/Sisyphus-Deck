@@ -185,3 +185,10 @@
     </footer>
   </div>
 </div>
+
+<!-- Its code is loaded only for a visitor with something to read. -->
+{#if data.news.length}
+  {#await import('#lib/components/NewsPopup.svelte') then { default: NewsPopup }}
+    <NewsPopup entries={data.news} locale={data.locale} />
+  {/await}
+{/if}

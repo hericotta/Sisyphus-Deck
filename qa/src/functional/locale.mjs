@@ -38,7 +38,7 @@ export const localeTests = [
     severity: 'P2',
     preconditions: 'No locale cookie is set in the browser context.',
     steps: [
-      'Clear browser cookies.',
+      'Clear the locale cookie.',
       'Open / and assert html lang=en and the document title.',
       'Open the settings panel and assert exactly one language is marked current.',
       'Restore the functional-test locale cookie.'
@@ -46,7 +46,7 @@ export const localeTests = [
     expected: 'Without a cookie the app serves English and marks it as the current language.',
     async run(ctx) {
       try {
-        await ctx.context.clearCookies();
+        await ctx.context.clearCookies({ name: 'locale' });
         await ctx.goto('/');
         const locale = config.locales.default;
         assertEqual(await ctx.page.getAttribute('html', 'lang'), locale, `Default html lang is not ${locale}`);

@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import { config } from '../../config/qa.config.mjs';
 import { ensureDir } from './fs-utils.mjs';
+import { announcementIds } from './news.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -168,6 +169,14 @@ export async function createContext(browser, viewport, locale, baseUrl) {
       {
         name: 'locale',
         value: locale,
+        url: baseUrl,
+        sameSite: 'Lax'
+      },
+      {
+        // A returning visitor: the announcements would pop up over every page under test.
+        // news.mjs takes this mark away to test the pop-up itself.
+        name: 'news-read',
+        value: announcementIds.join('.'),
         url: baseUrl,
         sameSite: 'Lax'
       }

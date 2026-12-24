@@ -932,6 +932,8 @@ const vi = {
   "news.announcementsDesc": "Tuyên bố về vận hành trang và bản quyền tài nguyên.",
   "news.devlogDesc": "Những gì đã thêm và sửa trên trang, mới nhất ở trên.",
   "news.latest": "Tin mới",
+  "news.markRead": "Đã đọc, không hiện lại",
+  "news.later": "Để sau",
   "home.welcome": "Chào mừng trở lại, {name}",
   "profile.create": "Tạo hồ sơ",
   "profile.subtitle": "Đặt tên và chọn ảnh đại diện trong game. Không cần email hay mật khẩu.",

@@ -933,6 +933,8 @@ const ja: typeof vi = {
   "news.announcementsDesc": "サイトの運営とゲーム素材の著作権についてのお知らせです。",
   "news.devlogDesc": "サイトに追加・変更した内容を、新しい順に掲載しています。",
   "news.latest": "最新ニュース",
+  "news.markRead": "既読にして今後表示しない",
+  "news.later": "あとで読む",
   "home.welcome": "おかえりなさい、{name}",
   "profile.create": "プロフィールを作成",
   "profile.subtitle": "名前を決めて、ゲームのアイコンを選びましょう。メールアドレスやパスワードは不要です。",
