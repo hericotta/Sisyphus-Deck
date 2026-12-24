@@ -66,7 +66,7 @@ const RULES: Record<string, Rule> = {
     around: [
       [/(?<!magic called )["“](?:the )?$/i, /^\.?["”]/],
       [/(?<!\b(?:same|long|soon|far) )\bas (?:the )?$/i, /^(?!'s assistant)/],
-      [/(?:'re|'m)…? the $/i, /^(?:[,.!?…]|$)/],
+      [/(?:'re|'m)…? the $/i, /^(?:,(?! the new Navigator)|[.!?…]|$)/],
       [/, not the $/, /^!/],
       [/Communications Officer, $/, /^'s Assistant$/]
     ]

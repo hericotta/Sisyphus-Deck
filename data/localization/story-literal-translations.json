@@ -4073,7 +4073,7 @@
   },
   "你们好，因为这次行动比较突然，还没来得及和大家打招呼……我是{player}，新任领航者，今后还请多多指教。": {
    "vi": "Chào mọi người. Vì lần hành động này khá đột ngột nên tôi chưa kịp chào hỏi… Tôi là {player}, Người Dẫn Lối mới nhậm chức, từ nay mong được mọi người giúp đỡ.",
-   "en": "Hello, everyone. This all happened so suddenly that I haven't had a chance to say hello… I'm {player}, the new Navigator. I look forward to working with you all."
+   "en": "Hello, everyone. This all happened so suddenly that I haven't had a chance to say hello… I'm the {player}, the new Navigator. I look forward to working with you all."
   },
   "你们好？能不能理理我呀，我感觉……": {
    "vi": "Xin chào? Để ý đến tôi chút được không, tôi cảm thấy…",
@@ -14505,7 +14505,7 @@
   },
   "我，{Player}在此宣誓。": {
    "vi": "Tôi, {Player}, xin tuyên thệ tại đây.",
-   "en": "I, {Player}, hereby swear"
+   "en": "I, the {Player}, hereby swear"
   },
   "我？我当然是在工作了！": {
    "vi": "Tôi á? Tất nhiên là tôi đang làm việc rồi!",

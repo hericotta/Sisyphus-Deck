@@ -55,6 +55,8 @@ test('the characters call the visitor by name', () => {
     ['en', 'Thank you, Navigator!', 'Thank you, Minh!'],
     ['en', 'N-Navigator... hello.', 'M-Minh... hello.'],
     ['en', 'I told the Navigator about it.', 'I told Minh about it.'],
+    ['en', "I'm the Navigator, the new Navigator.", "I'm Minh, the new Navigator."],
+    ['en', 'I, the Navigator, hereby swear', 'I, Minh, hereby swear'],
     ['en', "As long as the Navigator's going to be safe, I'm happy.", "As long as Minh's going to be safe, I'm happy."],
     ['zh', '领航者，早上好。', 'Minh，早上好。'],
     ['ja', 'ありがとう、ナビゲーター！', 'ありがとう、Minh！'],
