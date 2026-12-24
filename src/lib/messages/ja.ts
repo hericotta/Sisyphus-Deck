@@ -358,7 +358,7 @@ const ja: typeof vi = {
   "enemies.tier.elite": "エリート",
   "enemies.tier.boss": "ボス",
   "enemies.versions": "別バージョン",
-  "enemies.versionsDesc": "ほかのモードに登場する同じ敵です。能力値はそれぞれ異なります。",
+  "enemies.versionsDesc": "ほかのモードに登場する同じ敵です。ステータスはそれぞれ異なります。",
   "enemies.version.tutorial": "チュートリアル",
   "enemies.version.idle": "フィールド戦",
   "enemies.version.dungeon": "資源ダンジョン",
