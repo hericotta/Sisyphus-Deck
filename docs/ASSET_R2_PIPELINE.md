@@ -23,7 +23,7 @@ https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/<object key>
 
 - **Read-only.** The bucket is the source of truth for art. Do **not** PUT, DELETE,
   or overwrite objects in this repo's workflows.
-- Forbidden commands/scripts: `scripts/assets/r2-upload.mjs`, or any ad-hoc upload.
+- Forbidden commands/scripts: `scripts/assets/r2-upload.ts`, or any ad-hoc upload.
 - Do not upload website assets (`static/`, placeholders, OG image) to R2.
 - Do not delete local assets. Asset import direction is strictly **R2 → website**.
 - Listing via the Cloudflare API or public HTTP GET is allowed.
@@ -118,7 +118,7 @@ When a slot has both a PNG and a WebP, the PNG is used.
 | `media-registry.json` | sections: `icons` 304, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 92, `cg` 19, `skins` 49, `tachie` 16, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 120, `ui` 120 |
 | `card-focus.json` | face boxes the card crops are framed by: heroes 22, tidemarks 16 |
 
-`scripts/build-data.mjs` copies registry URLs into each entity's `assets` (R2 URLs
+`scripts/build-data.ts` copies registry URLs into each entity's `assets` (R2 URLs
 only; missing slots fall back to placeholders). No `mediaSrc('cg'|'scenes'…)` exists,
 so the new `cg/` and `scenes/` objects are not consumed. `scenes/AVG_SCENE_*` IDs appear
 in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropped during
@@ -127,7 +127,7 @@ in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropp
 ### Unpacked game packages
 
 `clean_0.1.3/` and `backfill_0.1.2/` (10,695 files, uploaded on 2026-12-23) are whole game
-versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.mjs`
+versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.ts`
 names the 255 pictures the site takes from them: talent icons, Abyss supports, dungeon and
 route pictures, currencies, gifts, the portraits and outfits that were missing, and the pictures
 of the event pages (breakthroughs, maps, kitchen, scratch cards, figures, emotes, banners). A pick
@@ -150,7 +150,7 @@ npm run assets:r2-index -- --offline    # rebuild registries from the saved list
 npm run data:build
 ```
 
-`scripts/assets/r2-index.mjs` works in three steps:
+`scripts/assets/r2-index.ts` works in three steps:
 
 1. It lists the bucket through the Cloudflare API with `curl`. When
    `CLOUDFLARE_API_TOKEN` is set, it sends that token. A read-only R2 token is enough.
@@ -163,12 +163,12 @@ npm run data:build
 
 Other asset scripts:
 
-- `scripts/assets/r2-upload.mjs` — **forbidden** (PUTs to R2).
+- `scripts/assets/r2-upload.ts` — **forbidden** (PUTs to R2).
 - `scripts/assets/card-thumbs.py` — reads the splash art from the public bucket and
   writes the 3:4 card crops of `static/cards/` (plus `sm/` copies) and, for people of the story
   without a portrait, the 160x160 heads of `static/cards/cast/` (`card-focus.json`, `cast`).
   It never uploads.
-- `scripts/assets/og-image.mjs` — local derivative generator.
+- `scripts/assets/og-image.ts` — local derivative generator.
 
 ## Runtime
 
@@ -179,7 +179,7 @@ Other asset scripts:
   has both a still and an animated file, a toggle switches between them. The toggle
   choice is not stored, so every visit starts on the still image.
 - Icons are resolved through `mediaSection('icons')`; voice lines through `voice/`.
-- `scripts/lib/art.mjs` turns game names into bucket files (portraits in `head/`, enemy
+- `scripts/lib/art.ts` turns game names into bucket files (portraits in `head/`, enemy
   heads, outfit and Tidemark images). It returns nothing when a name has no file, so a
   page shows the category placeholder and never a guessed picture.
 - `src/lib/page-art.ts` names the scene behind each page banner; `Portrait.svelte`,

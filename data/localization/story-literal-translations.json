@@ -1,5 +1,5 @@
 {
- "_comment": "Vietnamese and English for story text the game ships only as literal Chinese (HobbyDialogue lines, AvgConfig summaries). Keyed by the exact zh text; read by scripts/lib/records/story.mjs storyLocalized(). Translated in-repo; not from Crowdin. \"lines\" holds the few lines that share their Chinese text with other speakers but need another wording: \"script:line\" (as in story-lines.json).",
+ "_comment": "Vietnamese and English for story text the game ships only as literal Chinese (HobbyDialogue lines, AvgConfig summaries). Keyed by the exact zh text; read by scripts/lib/records/story.ts storyLocalized(). Translated in-repo; not from Crowdin. \"lines\" holds the few lines that share their Chinese text with other speakers but need another wording: \"script:line\" (as in story-lines.json).",
  "lines": {
   "3001ps:73": {
    "zh": "嗯。",

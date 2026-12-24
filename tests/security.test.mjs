@@ -53,7 +53,7 @@ test('the source has no raw-HTML or code-execution sinks', () => {
 });
 
 test('no credential-shaped strings are tracked in the working tree', () => {
-  const result = execFileSync('node', ['scripts/security/secret-scan.mjs'], { encoding: 'utf8' });
+  const result = execFileSync('node', ['scripts/security/secret-scan.ts'], { encoding: 'utf8' });
   assert.match(result, /working tree: 0 hit/);
 });
 
@@ -75,7 +75,7 @@ test('the shell sets the core security headers', () => {
   assert.match(hooks, /object-src 'none'/);
   assert.match(hooks, /base-uri 'self'/);
   assert.match(hooks, /form-action 'self'/);
-  // The full policy of pages; scripts/smoke-test.mjs checks it on the built site.
+  // The full policy of pages; scripts/smoke-test.ts checks it on the built site.
   const config = fs.readFileSync('vite.config.ts', 'utf8');
   assert.match(config, /'default-src': \['self'\]/);
   assert.doesNotMatch(config.match(/'script-src': .*/)[0], /unsafe|https?:|\*/);

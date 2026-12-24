@@ -1,7 +1,7 @@
 /** The game tables and texts as the site uses them: the shipped files plus what the later build changed. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { patchTable } from '../../scripts/lib/tables.mjs';
+import { patchTable } from '../../scripts/lib/tables.ts';
 
 const DATA = path.join(process.cwd(), 'data');
 const read = (...parts) => JSON.parse(fs.readFileSync(path.join(DATA, ...parts), 'utf8'));

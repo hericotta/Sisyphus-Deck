@@ -11,7 +11,7 @@ Checked against the code on 2026-12-22 (sections 2, 3 and 5; the rest on 2026-12
 | Language | TypeScript `^6.0.3`, `node:test` for tests |
 | Build | Vite `^8.4.1` |
 | Adapters | `@sveltejs/adapter-node` (default), `adapter-vercel` (`VERCEL=1`), `adapter-netlify` (`DEPLOY_TARGET=netlify`) |
-| Runtime | Node >= 22 (CI and hosts use 24) |
+| Runtime | Node >= 22.18, which runs `.ts` files as they are (CI and hosts use 24) |
 | Data | Generated JSON read model in `data/normalized/` (git-ignored) |
 | Assets | Public Cloudflare R2 bucket `zeroera-assets` + small derived crops in `static/` |
 | Fonts | `@fontsource-variable/noto-sans`, `@fontsource/archivo-black`, declared in `src/fonts.css`; the text fonts and the numerals are preloaded in `src/hooks.server.ts` |
@@ -38,17 +38,20 @@ src/
                                  player (profile cookie), player-name, avatars, transfer-code
   routes/**                     44 pages (see §4)
 scripts/
-  build-data.mjs                 the data build: runs the steps below in order, writes the files
+  build-data.ts                  the data build: runs the steps below in order, writes the files
+  tsconfig.json                  types of this folder, checked by `npm run check` (tsc -p scripts)
   lib/                           sources, tables, texts, textmap, xliff (loading); records/
                                  (characters, Tidemarks, enemies, stages, story…); systems/
-                                 (mode and progression pages); items, drops, search-index, meta…
-  validate-data.mjs              read-model validator (hard-coded counts + invariants)
-  validate-skill-descriptions.mjs
-  smoke-test.mjs                 built-server HTTP smoke test (`npm run test:e2e`)
+                                 (mode and progression pages); items, drops, search-index, meta…;
+                                 game-tables.ts (the fields the build reads of each game table),
+                                 types.ts (what the steps hand to each other)
+  validate-data.ts               read-model validator (hard-coded counts + invariants)
+  validate-skill-descriptions.ts
+  smoke-test.ts                  built-server HTTP smoke test (`npm run test:e2e`)
   localization/*                 intelligence, translation layers, language registry, status report
-  crowdin/validate-translations.mjs  checks the translation files (`npm run test:crowdin`)
+  crowdin/validate-translations.ts  checks the translation files (`npm run test:crowdin`)
   archive/*                      crawl of the fan archive, story and chapter overlays
-  security/secret-scan.mjs       secret scan of the working tree or the history
+  security/secret-scan.ts        secret scan of the working tree or the history
   assets/*                       r2-index, r2-upload, card-thumbs, og-image
   operations/*                   Termux supervisor, boot, watchdog, ops-status
   production-auto-deploy.sh      Termux deploy watcher
@@ -78,8 +81,8 @@ security/                        audit, hardening notes, testing, response playb
 ```text
 data/source + data/secondary + data/crowdin + data/localization + data/assets
         │
-        ▼  node scripts/build-data.mjs
-data/normalized/*.json (17 files, ~26 MB; slimLocalized() of scripts/lib/localized.mjs
+        ▼  node scripts/build-data.ts
+data/normalized/*.json (17 files, ~26 MB; slimLocalized() of scripts/lib/localized.ts
         │  leaves out translations that repeat vi/en), and split/: characters and story as
         │  a list plus one file per record, which is what the server reads of these two
         │  readJson() at runtime: DATA_DIR or ./data/normalized (module-level Map cache)
@@ -162,25 +165,25 @@ Skills are shown inline on character and enemy pages only.
 
 ## 5. Data build pipeline (summary)
 
-`scripts/build-data.mjs` runs the steps in order and hands each one the results it needs:
+`scripts/build-data.ts` runs the steps in order and hands each one the results it needs:
 
 1. Verifies `data/source/SHA256SUMS` (5 files) and `data/secondary/SHA256SUMS` (3 files)
-   (`scripts/lib/sources.mjs`).
-2. Loads the tables (`tables.mjs`) and texts (`texts.mjs`) with the overlays of the later build
+   (`scripts/lib/sources.ts`).
+2. Loads the tables (`tables.ts`) and texts (`texts.ts`) with the overlays of the later build
    (`data/archive-overlay/game-tables.json`, `game-texts.json`), the item catalog, Crowdin exports, language registry
    (`data/localization/languages.json`), and asset registries (`data/assets/*`).
-3. Resolves VI/EN translations in `scripts/localization/crowdin-translations.mjs` with
+3. Resolves VI/EN translations in `scripts/localization/crowdin-translations.ts` with
    precedence Crowdin → exact-text reuse → legacy-dist-v30 → zh fallback, tracking
    per-key provenance. Deterministic name corrections are applied and counted.
 4. Builds the records in `scripts/lib/records/` and the modes in `scripts/lib/systems/`
-   (items in `scripts/lib/items.mjs`, rewards and drops in `scripts/lib/drops.mjs`), then
+   (items in `scripts/lib/items.ts`, rewards and drops in `scripts/lib/drops.ts`), then
    `upcoming.json`, `systems.json`, `search-index.json`, `redirects.json`, `tables-index.json`,
    `localization.json` and `meta.json`, which lists how many records each file holds.
 5. Writes 17 JSON files to `data/normalized/`.
 
 Details, schemas, counts and gaps: `docs/DATA_DICTIONARY.md`. Validation:
-`scripts/validate-data.mjs` (exact counts, unique keys, link targets, localization
-provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
+`scripts/validate-data.ts` (exact counts, unique keys, link targets, localization
+provenance, source hashes) and `scripts/validate-skill-descriptions.ts`.
 
 ## 6. Localization (i18n)
 
@@ -193,8 +196,8 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
   whose list is loaded in Japanese only. Text between tags goes through `RubyText`.
 - `data/localization/intelligence/*` holds observation-layer artifacts (VI corpus 1,370
   segments, style metrics, terminology observations, coverage, translation-memory, quality
-  rules, 12 locale profiles) generated by `scripts/localization/build-intelligence.mjs` and
-  `build-multilingual-intelligence.mjs`; both support `--check` (used by tests/CI).
+  rules, 12 locale profiles) generated by `scripts/localization/build-intelligence.ts` and
+  `build-multilingual-intelligence.ts`; both support `--check` (used by tests/CI).
 - There is no Crowdin sync: it was removed on 2026-12-19, and the text maps in `data/crowdin`
   are corrected in the repository.
 - Because locale is cookie-only, pages are not per-locale addressable and there is no
@@ -274,8 +277,7 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.mjs`.
   `.env.example` (`ADMIN_*`, `npm run admin:hash`); no code uses them.
 - Skill records and `search-index.json` still carry `/skills/...` paths even though the
   public section was removed; skills are filtered out of public search at runtime.
-- `validate-data.mjs` hard-codes counts; it warns about `meta.verifiedAssets === 0` which the
-  builder never sets (permanent warning); `systems.json` and `upcoming.json` are not validated.
+- `validate-data.ts` hard-codes counts; `systems.json` and `upcoming.json` are not validated.
 - Duplicated `activeBreak()` logic in `routes/compare/+page.server.ts`; unreachable code in
   `routes/tidemarks/+page.server.ts`; unused exports in `src/lib/server/data.ts`.
 - `search/+page.server.ts` bypasses `localizedLoad` and mixes raw search-index fields.

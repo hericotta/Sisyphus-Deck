@@ -20,7 +20,7 @@ npm run data:build && npm run data:validate
 npm run check
 npm test
 npm run build && npm run test:e2e
-node scripts/security/secret-scan.mjs
+node scripts/security/secret-scan.ts
 npm run rust:test
 ```
 
@@ -36,6 +36,6 @@ For the browser suite see [`qa/README.md`](../qa/README.md).
 this order, because the second script reads what the first one writes:
 
 ```bash
-node scripts/localization/build-intelligence.mjs
-node scripts/localization/build-multilingual-intelligence.mjs
+node scripts/localization/build-intelligence.ts
+node scripts/localization/build-multilingual-intelligence.ts
 ```

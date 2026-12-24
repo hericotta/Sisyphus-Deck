@@ -12,7 +12,7 @@ import {
   sha256,
   validateFilePair,
   validateValue
-} from '../scripts/crowdin/validate-translations.mjs';
+} from '../scripts/crowdin/validate-translations.ts';
 
 function codes(result) {
   return result.issues.map((item) => item.code);
@@ -142,7 +142,7 @@ test('validates English and Vietnamese independently and fails on either locale'
   const script = path.join(
     path.dirname(fileURLToPath(import.meta.url)),
     '..',
-    'scripts/crowdin/validate-translations.mjs'
+    'scripts/crowdin/validate-translations.ts'
   );
   const result = spawnSync(process.execPath, [script, '--report', 'report.json'], {
     cwd: root,

@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { table } from './support/tables.mjs';
 import { register } from 'node:module';
-import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.mjs';
-import { storyScriptReader } from '../scripts/lib/story-scripts.mjs';
-import { correctedLines, renamedLines } from '../scripts/lib/story-speakers.mjs';
+import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.ts';
+import { storyScriptReader } from '../scripts/lib/story-scripts.ts';
+import { correctedLines, renamedLines } from '../scripts/lib/story-speakers.ts';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 

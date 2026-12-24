@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { buildLibrary, buildRegistries, imageInfo } from '../scripts/assets/r2-index.mjs';
-import { packageOf, packagePick } from '../scripts/assets/r2-packages.mjs';
+import { buildLibrary, buildRegistries, imageInfo } from '../scripts/assets/r2-index.ts';
+import { packageOf, packagePick } from '../scripts/assets/r2-packages.ts';
 
 // Policy: every image the site shows is served from the public R2 bucket.
 const ROOT = process.cwd();
@@ -152,7 +152,7 @@ test('the repository ships no game images except the card crops', () => {
   const files = walk(path.join(ROOT, 'static')).map((file) => path.relative(ROOT, file));
   for (const card of known) assert.ok(files.includes(card), `${card} missing: run scripts/assets/card-thumbs.py`);
   const isCard = (file) => known.has(file);
-  // static/og.jpg is the link-preview image built from card crops by scripts/assets/og-image.mjs.
+  // static/og.jpg is the link-preview image built from card crops by scripts/assets/og-image.ts.
   const isShare = (file) => file === 'static/og.jpg';
   const images = files.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file) && !isCard(file) && !isShare(file));
   assert.deepEqual(images, [], `local images found: ${images.join(', ')}`);

@@ -1,5 +1,5 @@
 {
-  "note": "Rules texts of the cards of Deck Defense (UI.SDeck.Desc.*). The texts of the game were written for older balance: here every number is a field of SdUnit, {Field} or {Kind.Field}, with *, / and + where the table counts in thousandths. scripts/lib/systems/deck-battle.mjs fills them in. `names`: cards the text map gives no name.",
+  "note": "Rules texts of the cards of Deck Defense (UI.SDeck.Desc.*). The texts of the game were written for older balance: here every number is a field of SdUnit, {Field} or {Kind.Field}, with *, / and + where the table counts in thousandths. scripts/lib/systems/deck-battle.ts fills them in. `names`: cards the text map gives no name.",
   "names": {
     "Fluff": {
       "zh": "小毛球",

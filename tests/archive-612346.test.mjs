@@ -14,7 +14,7 @@ import {
   parseStoryLines,
   parseStoryMeta,
   targetKey
-} from '../scripts/archive/lib.mjs';
+} from '../scripts/archive/lib.ts';
 
 // 612346.xyz archive parsing: pure helpers, no network.
 const STORY = `<!doctype html><html><head><title>序章 01 前 · 剧情台词 · 赤潮：零纪元</title></head>

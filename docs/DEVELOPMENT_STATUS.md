@@ -34,6 +34,6 @@ ones after `npm run data:build`.
 - Some pages load large pictures on phones (`/expedition` 2.9 MB): the bucket has no smaller
   versions.
 - The language is a cookie, so a page has one address for all languages and no `hreflang`.
-- `scripts/validate-data.mjs` holds exact counts: a change of the data changes them too.
+- `scripts/validate-data.ts` holds exact counts: a change of the data changes them too.
 - `spine/`, `live2d/`, `textures3d/` and `fx/` in the bucket have no viewer.
 - Pull requests #40, #63 and #64 are older than the current structure and still open.

@@ -1,6 +1,6 @@
 # Translation policy
 
-Implemented in `scripts/lib/texts.mjs` and `scripts/localization/crowdin-translations.mjs`.
+Implemented in `scripts/lib/texts.ts` and `scripts/localization/crowdin-translations.ts`.
 Last verified: 2026-12-22.
 
 ## Where a text comes from
@@ -18,8 +18,8 @@ key the build takes the first translation it finds:
 
 Text that is not in the text map has its own files:
 
-- names of the few things the text map leaves unnamed: `WORKING_NAME` in `scripts/lib/items.mjs`
-  and `devName` in `scripts/lib/records/enemies.mjs`
+- names of the few things the text map leaves unnamed: `WORKING_NAME` in `scripts/lib/items.ts`
+  and `devName` in `scripts/lib/records/enemies.ts`
 - lines of the story scripts: `data/localization/story-literal-translations.json`. `entries` holds one
   translation per Chinese text; `lines` holds the few lines (`"3001ps:73"`) whose Chinese somebody
   else says too, in another tone
@@ -51,7 +51,7 @@ on 2026-12-22: 10,269 of 10,396 keys in Vietnamese (10,221 from the text map, 47
 
 ## Name corrections
 
-`VI_CORRECTIONS` in `scripts/lib/textmap.mjs` corrects three misread names of voice actors
+`VI_CORRECTIONS` in `scripts/lib/textmap.ts` corrects three misread names of voice actors
 after the layers above. The rules and how often each applied are in `localization.json`
 under `corrections`. A test keeps two older misreadings of hero names (Liufeng, Oday) from
 coming back.

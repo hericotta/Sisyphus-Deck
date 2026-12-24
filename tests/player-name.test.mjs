@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { register } from 'node:module';
-import { fillPlayer, navigatorName } from '../scripts/lib/placeholders.mjs';
+import { fillPlayer, navigatorName } from '../scripts/lib/placeholders.ts';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 

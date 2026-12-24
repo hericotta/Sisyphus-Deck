@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "https://612346.xyz/zeroera/characters/",
-  "note": "Profile card rows of the archive's build of the game, which is later than the textmap here (Heroinfo.*). The zh values are the card text; vi and en are in-repo translations that follow the site glossary and have not been reviewed by the owner yet. rows only fill what the textmap's card leaves empty; laterRows are facts the later card changed, so they replace the textmap's row. replacesGame drops the textmap's card altogether. Consumer: scripts/lib/profile.mjs.",
+  "note": "Profile card rows of the archive's build of the game, which is later than the textmap here (Heroinfo.*). The zh values are the card text; vi and en are in-repo translations that follow the site glossary and have not been reviewed by the owner yet. rows only fill what the textmap's card leaves empty; laterRows are facts the later card changed, so they replace the textmap's row. replacesGame drops the textmap's card altogether. Consumer: scripts/lib/profile.ts.",
   "fetchedAt": "2026-12-21",
   "labels": {
     "birthplace": {

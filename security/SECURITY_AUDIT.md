@@ -63,7 +63,7 @@ Severity uses P0 (critical) … P3 (low). Only confirmed, reproduced findings ar
 
 ### F-04 - No automated security regression gate (P3, CONFIRMED, FIXED)
 
-- Remediation: `scripts/security/secret-scan.mjs`, `tests/security.test.mjs` and
+- Remediation: `scripts/security/secret-scan.ts`, `tests/security.test.mjs` and
   `.github/workflows/security.yml` (secret scan, production dependency audit,
   security tests, full suite, production build).
 

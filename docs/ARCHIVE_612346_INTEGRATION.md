@@ -31,7 +31,7 @@ the archive (owner decision, 2026-12-22; see [CLAUDE.md](../CLAUDE.md)).
 
 ## 2. What was crawled (PASS)
 
-`scripts/archive/crawl-612346.mjs` (read-only, polite 120 ms delay, HTML cached):
+`scripts/archive/crawl-612346.ts` (read-only, polite 120 ms delay, HTML cached):
 
 | Result | Value |
 | --- | --- |
@@ -49,7 +49,7 @@ Generated outputs (git-ignored): `data/archive/inventory.json`,
 ## 3. Gap against the live R2 bucket (PASS, read-only)
 
 Compared with the live listing (965 objects, 2026-12-17T11:12Z) via
-`scripts/archive/import-to-r2.mjs`:
+`scripts/archive/import-to-r2.ts`:
 
 - Archive files already in R2: **747** (all 545 voice lines, all 16 tachie, CG,
   40 scenes, most skins and icons).
@@ -90,7 +90,7 @@ well inside the R2 free tier.
   profile card in this build's TextMap. `data/archive-overlay/character-profile.json`
   fills their 90 rows (birthplace, faction, ability, identity, likes…) from the archive,
   with VI/EN translations. The game's own card wins over `rows`; `laterRows` hold the facts the
-  later build changed and win over the card. A row the archive leaves unknown stays unknown (`scripts/lib/profile.mjs`, `tests/profile.test.mjs`).
+  later build changed and win over the card. A row the archive leaves unknown stays unknown (`scripts/lib/profile.ts`, `tests/profile.test.mjs`).
 - **Config viewer**: the archive serves the tables and texts of a later build. `data/source/`
   stays immutable; what differs comes in as an overlay on top of it (§5b).
 - **Visual assets with no local consumer**: spine, live2d, SFX, role icons, archive UI
@@ -101,35 +101,35 @@ well inside the R2 free tier.
 
 | File | Purpose |
 | --- | --- |
-| `scripts/archive/lib.mjs` | Pure parsers: story lines/meta, asset URL extraction, file-path extraction, family/key mapping, Spine atlas textures, Live2D file refs |
-| `scripts/archive/crawl-612346.mjs` | Read-only crawl → `data/archive/inventory.json` (+ `--story` → `story-lines.json`) |
-| `scripts/archive/import-config.mjs` | Tables of the later build → `data/archive-overlay/game-tables.json` |
-| `scripts/archive/import-to-r2.mjs` | Dry-run gap report; `--download` stages files with sha256; `--upload --confirm I_UNDERSTAND` writes only missing keys (HEAD before PUT, never overwrite, never delete) |
+| `scripts/archive/lib.ts` | Pure parsers: story lines/meta, asset URL extraction, file-path extraction, family/key mapping, Spine atlas textures, Live2D file refs |
+| `scripts/archive/crawl-612346.ts` | Read-only crawl → `data/archive/inventory.json` (+ `--story` → `story-lines.json`) |
+| `scripts/archive/import-config.ts` | Tables of the later build → `data/archive-overlay/game-tables.json` |
+| `scripts/archive/import-to-r2.ts` | Dry-run gap report; `--download` stages files with sha256; `--upload --confirm I_UNDERSTAND` writes only missing keys (HEAD before PUT, never overwrite, never delete) |
 | `tests/archive-612346.test.mjs` | 8 offline tests of the parsers and key mapping |
 
 npm scripts: `archive:crawl`, `archive:config`, `archive:story-overlay`, `archive:import`.
 
 ## 5a. Story-lines overlay (implemented, PASS)
 
-- `crawl-612346.mjs --scripts` fetches `/zeroera/story/<AvgConfig.FileName>.json` for the
+- `crawl-612346.ts --scripts` fetches `/zeroera/story/<AvgConfig.FileName>.json` for the
   union of the 83 local AvgConfig names and the 86 reader chapters (119 of 120 fetched;
   one reader-only Chinese-named test script is 404). Each JSON has
   `{file, slug, code, title, bg, bgFile, bgm, lines:[{type, speaker, text, bg, sprites}]}`;
   `sprites` are the figures on screen, `dim` marks those who are not talking.
-- `scripts/archive/build-story-overlay.mjs` keeps only exact `FileName` matches against
+- `scripts/archive/build-story-overlay.ts` keeps only exact `FileName` matches against
   `AvgConfig` (with the rows of the later build) and writes `data/archive-overlay/story-lines.json`
   (committed; **90 chapters, 5,145 lines**, plus `bg`/`bgFile`/`bgm` references). A line
   carries `bg` only where the background changes (150) and `art`, the sprite of the one
   figure who is lit (3,166).
 - `extraChapters` in the same file holds the 27 scripts `01001001bb` … `01002009ps` (797 lines): another version of
-  the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.mjs` gives them
+  the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.ts` gives them
   ids, places (`1-1` … `2-9`) and titles; the titles are this site's own. The builder takes
   out their colour tags and unifies `{{Player}}` and `领航者`. Only the scenes on deck have a
   picture and none of their music is on the bucket. The same list gives `TutorialSequenceAvg1` and `TutorialSequenceAvg2`
   (6 lines, no scene of their own) an id and a title; they stand among the unused scripts of `/story`.
 - Not used: `3002ab`, `3010ab`, `3015ab` (the same lines as `3004ab`, `3012ab`, `3016ab`),
   the copies and the test scripts.
-- `scripts/lib/story-scripts.mjs` turns them into the lines, cast, scenes, music and place
+- `scripts/lib/story-scripts.ts` turns them into the lines, cast, scenes, music and place
   (stage or affinity level) of the matching AVG records; see `story.json` in
   `DATA_DICTIONARY.md`. A name keeps the portrait of the sprite lit most often for it, a
   hidden name ("？？？") links to nobody, and pictures come from the bucket or stay empty.
@@ -137,7 +137,7 @@ npm scripts: `archive:crawl`, `archive:config`, `archive:story-overlay`, `archiv
   one shows its Chinese text.
 - The merge is optional and reversible: delete the overlay file (or don't commit it) and
   the build output is unchanged.
-- `node scripts/archive/build-story-overlay.mjs --check` fails on drift.
+- `node scripts/archive/build-story-overlay.ts --check` fails on drift.
 - Verified: `data:build` PASS (all 83 AVG records now carry 4,785 lines),
   `data:validate` PASS with the same 2 warnings, 28/28 targeted tests PASS.
 
@@ -148,7 +148,7 @@ the archive serves:
 
 - `data/archive-overlay/game-tables.json` (46 tables) lists changed fields, new rows and new
   tables. `npm run archive:config -- --fetch` downloads the tables and rebuilds it, `--check`
-  compares. Notes of the developers and layout fields are left out. `scripts/lib/tables.mjs`
+  compares. Notes of the developers and layout fields are left out. `scripts/lib/tables.ts`
   applies it, so every reader of `loadTables()` sees the later build.
 - `data/archive-overlay/game-texts.json` (about 1,800 texts) is edited by hand: a text the later
   build changed or added, with its Vietnamese and English. A changed text that is also in

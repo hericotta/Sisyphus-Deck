@@ -17,7 +17,7 @@ The owner asked for these public sections to be removed from the site on 2026-12
 - **Image Gallery** — `/gallery` page, navigation entry, sitemap entry, generated library,
   and library build script.
 
-These routes are intentionally 404 and are checked as 404 by `scripts/smoke-test.mjs`.
+These routes are intentionally 404 and are checked as 404 by `scripts/smoke-test.ts`.
 Do not re-add these pages, their navigation entries, their message keys, or their generated
 libraries unless the owner explicitly asks.
 

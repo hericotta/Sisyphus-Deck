@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { evaluateLanguageEligibility } from '../src/lib/language-availability.ts';
-import { computeStatus } from '../scripts/localization/status-report.mjs';
+import { computeStatus } from '../scripts/localization/status-report.ts';
 
 const TOTAL = 13229;
 

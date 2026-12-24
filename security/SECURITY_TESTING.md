@@ -9,7 +9,7 @@ file, following the repo's evidence rule (PASS / FAIL / BLOCKED / NOT TESTED).
 
 | Purpose | Tool | Notes |
 | --- | --- | --- |
-| Secret scanning | `scripts/security/secret-scan.mjs` (new) | Working tree + full Git history; values never printed |
+| Secret scanning | `scripts/security/secret-scan.ts` (new) | Working tree + full Git history; values never printed |
 | Dependency scanning | `npm audit` | Registry reached through a `proot` hosts override (host DNS is down); 1 dev-only high |
 | Static review | `grep`-based review of sinks and server code | No Semgrep/ESLint-security on the host |
 | Browser checks | Playwright over Termux headless Chromium (CDP) | QA suites: search 11/11, navigation 8/8, API 4/4 PASS |

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'node:module';
-import { needsJapanese } from '../scripts/lib/japanese.mjs';
+import { needsJapanese } from '../scripts/lib/japanese.ts';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 const { default: ja } = await import('../src/lib/messages/ja.ts');

@@ -17,7 +17,7 @@ function bashSyntax(script) {
 test('operations scripts are syntactically valid bash/node', () => {
   bashSyntax(SUPERVISOR);
   bashSyntax(path.join(ROOT, 'scripts/operations/termux-boot-zeroera.sh'));
-  const opsCheck = spawnSync(process.execPath, ['--check', path.join(ROOT, 'scripts/operations/ops-status.mjs')], { encoding: 'utf8' });
+  const opsCheck = spawnSync(process.execPath, ['--check', path.join(ROOT, 'scripts/operations/ops-status.ts')], { encoding: 'utf8' });
   assert.equal(opsCheck.status, 0, opsCheck.stderr);
 });
 
@@ -50,7 +50,7 @@ test('boot script resolves supervisor by existence and pins production state', (
 });
 
 test('status command never prints credential-like values', () => {
-  const text = fs.readFileSync(path.join(ROOT, 'scripts/operations/ops-status.mjs'), 'utf8');
+  const text = fs.readFileSync(path.join(ROOT, 'scripts/operations/ops-status.ts'), 'utf8');
   assert.doesNotMatch(text, /CROWDIN_PERSONAL_TOKEN\s*=/);
   assert.doesNotMatch(text, /ghp_[A-Za-z0-9]{20,}/);
 });

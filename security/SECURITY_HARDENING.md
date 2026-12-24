@@ -21,7 +21,7 @@ Implemented in this audit (see `SECURITY_AUDIT.md` for findings).
 
 ## Automated security gates
 
-- `scripts/security/secret-scan.mjs` (`npm run security:scan`): scans every tracked
+- `scripts/security/secret-scan.ts` (`npm run security:scan`): scans every tracked
   file for Cloudflare/GitHub/AWS-style tokens, R2 key assignments, private-key headers
   and long bearer literals; `--history` also scans all Git history. It never prints the
   matched value, and honours `gitleaks:allow` / `security:allow-secret` markers.

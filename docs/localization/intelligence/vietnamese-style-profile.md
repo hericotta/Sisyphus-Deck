@@ -6,7 +6,7 @@
 
 | Item | Value |
 |------|-------|
-| Generator | `scripts/localization/build-intelligence.mjs` |
+| Generator | `scripts/localization/build-intelligence.ts` |
 | Generated at | `2026-12-09T22:17:23.840Z` |
 | XLIFF | `data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff` |
 | XLIFF SHA-256 | `0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef` |
@@ -168,8 +168,8 @@ The 183 source-equal segments must not be mass-edited. They are dominated by int
 ## Reproduction
 
 ```bash
-node scripts/localization/build-intelligence.mjs
-node scripts/localization/build-intelligence.mjs --check
+node scripts/localization/build-intelligence.ts
+node scripts/localization/build-intelligence.ts --check
 node --test tests/localization-intelligence.test.mjs
 ```
 

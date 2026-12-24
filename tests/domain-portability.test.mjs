@@ -9,9 +9,9 @@ import {
   parseEnvFile,
   redactSecrets,
   LEGACY_PUBLIC_BASE_URL
-} from '../scripts/domain-config.mjs';
-import { buildTunnelPlan } from '../scripts/tunnel-adapter.mjs';
-import { toCloudflarePayloads, validateRecordFile } from '../scripts/dns-adapter.mjs';
+} from '../scripts/domain-config.ts';
+import { buildTunnelPlan } from '../scripts/tunnel-adapter.ts';
+import { toCloudflarePayloads, validateRecordFile } from '../scripts/dns-adapter.ts';
 
 test('defaults fall back to the legacy zrok hostname and flag it', () => {
   const cfg = loadDomainConfig({});

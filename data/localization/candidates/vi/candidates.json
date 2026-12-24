@@ -4,7 +4,7 @@
   "languageName": "vi",
   "sourceLanguage": "zh-CN",
   "description": "Seeded candidate set produced by the ZeroERA localization skills. Not approved, not uploaded. Technical layers are computed; semantic/linguistic/terminology layers are agent self-assessment pending human/native review.",
-  "generatedBy": "scripts/localization/build-candidate-seed.mjs",
+  "generatedBy": "scripts/localization/build-candidate-seed.ts",
   "candidates": [
     {
       "stringId": 15117,

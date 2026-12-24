@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { gameProfileRows, loadProfiles } from '../scripts/lib/profile.mjs';
+import { gameProfileRows, loadProfiles } from '../scripts/lib/profile.ts';
 
 const read = (name) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', name), 'utf8'));
 const characters = read('characters.json');

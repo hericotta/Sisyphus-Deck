@@ -100,7 +100,7 @@ Health check:
 
 ```sh
 scripts/zeroera-local-hosting.sh health
-node scripts/check-public-access.mjs
+node scripts/check-public-access.ts
 ```
 
 The second command checks HTTPS, public routes and a static asset.
@@ -460,7 +460,7 @@ checked in the zrok console.
 ## Tunnel Adapter Architecture
 
 
-Implementation: `scripts/tunnel-adapter.mjs` (+ shared config in `scripts/domain-config.mjs`).
+Implementation: `scripts/tunnel-adapter.ts` (+ shared config in `scripts/domain-config.ts`).
 
 ### Interface
 
@@ -485,7 +485,7 @@ Every provider implements the same verbs:
 
 - Binary: `cloudflared` (verified present on the production device: version 2026.12.0). Path overridable via `CLOUDFLARE_TUNNEL_BINARY`.
 - Credentials: tunnel token file referenced by `TUNNEL_CREDENTIALS_FILE` (outside repo). Without it, `start` correctly reports BLOCKED.
-- Public hostname: a proxied CNAME in the Cloudflare zone pointing at `<tunnel-id>.cfargotunnel.com`, managed via `scripts/dns-adapter.mjs`. TLS terminates at the Cloudflare edge (see TLS doc); the origin stays loopback HTTP.
+- Public hostname: a proxied CNAME in the Cloudflare zone pointing at `<tunnel-id>.cfargotunnel.com`, managed via `scripts/dns-adapter.ts`. TLS terminates at the Cloudflare edge (see TLS doc); the origin stays loopback HTTP.
 - Readiness gate: **not production-ready until** (a) a real tunnel exists under owner credentials, (b) the custom hostname resolves + TLS validates, and (c) external-device HTTPS/asset tests pass. Until then it is a staged adapter, exercised only via dry-run plans.
 
 #### Adding a provider
@@ -530,12 +530,12 @@ Users ──> https://<stable hostname>            (PUBLIC_BASE_URL)
 | `CLOUDFLARE_API_TOKEN_FILE` | Path to scoped API token file (outside repo) | — |
 | `CLOUDFLARE_ZONE_ID` | Zone id of the custom domain | — |
 
-Resolution lives in `scripts/domain-config.mjs` (`loadDomainConfig`): PUBLIC_* fall back to PUBLIC_BASE_URL; PUBLIC_BASE_URL falls back to the legacy zrok URL with an explicit warning so current production is unchanged until migration.
+Resolution lives in `scripts/domain-config.ts` (`loadDomainConfig`): PUBLIC_* fall back to PUBLIC_BASE_URL; PUBLIC_BASE_URL falls back to the legacy zrok URL with an explicit warning so current production is unchanged until migration.
 
 ### Current-state audit findings (2026-12-10)
 
-- **No hardcoded provider URLs in `src/`** (grep-verified; `scripts/check-domain-portability.mjs` now regression-guards this).
-- Ops scripts (`zeroera-supervisor.sh`, `production-auto-deploy.sh`, `ops-status.mjs`) previously hardcoded the zrok URL; they now read `PUBLIC_BASE_URL` with the legacy default — behavior identical until the env is set.
+- **No hardcoded provider URLs in `src/`** (grep-verified; `scripts/check-domain-portability.ts` now regression-guards this).
+- Ops scripts (`zeroera-supervisor.sh`, `production-auto-deploy.sh`, `ops-status.ts`) previously hardcoded the zrok URL; they now read `PUBLIC_BASE_URL` with the legacy default — behavior identical until the env is set.
 - SvelteKit is configured inline in `vite.config.ts` (adapter-node; dev server loopback only). No `paths.base`, so assets are relative (`./_app/...`) and host-independent.
 - **CORS:** none configured — the app is same-origin only; no cross-origin API consumers exist to re-point.
 - **CSP (vite.config.ts):** the only outside origin is the asset bucket, `R2_PUBLIC_BASE` in `src/lib/assets.ts`. HSTS is emitted (meaningful on HTTPS).
@@ -554,8 +554,8 @@ Owner-operated steps are marked **OWNER**. Everything else can be scripted/dry-r
 
 ### 0. Preconditions
 
-- [ ] Repo checks green: `npm run check`, `npm test`, `node scripts/check-domain-portability.mjs`
-- [ ] Current production healthy locally: `node scripts/check-tunnel-health.mjs` (origin 200)
+- [ ] Repo checks green: `npm run check`, `npm test`, `node scripts/check-domain-portability.ts`
+- [ ] Current production healthy locally: `node scripts/check-tunnel-health.ts` (origin 200)
 - [ ] Backups: export current DNS/tunnel state (step 4 of migration doc) before any change
 
 ### 1. Domain (OWNER)
@@ -567,16 +567,16 @@ Owner-operated steps are marked **OWNER**. Everything else can be scripted/dry-r
 ### 2. DNS (OWNER credentials, scripted apply)
 
 4. Write records JSON (apex CNAME → `<tunnel-id>.cfargotunnel.com`, proxied) — tunnel must exist first (step 3) or use a staging hostname.
-5. `node scripts/dns-adapter.mjs validate records.json` → `plan records.json` (review payloads).
-6. Export backup: `node scripts/dns-adapter.mjs export > dns-backup-pre-domain.json` (token via `CLOUDFLARE_API_TOKEN_FILE`, outside repo).
-7. Apply: `DOMAIN_DNS_MUTATION_CONFIRM=1 node scripts/dns-adapter.mjs apply records.json --apply`.
+5. `node scripts/dns-adapter.ts validate records.json` → `plan records.json` (review payloads).
+6. Export backup: `node scripts/dns-adapter.ts export > dns-backup-pre-domain.json` (token via `CLOUDFLARE_API_TOKEN_FILE`, outside repo).
+7. Apply: `DOMAIN_DNS_MUTATION_CONFIRM=1 node scripts/dns-adapter.ts apply records.json --apply`.
 
 ### 3. Tunnel (OWNER credentials, staged first)
 
 8. Create tunnel in Cloudflare Zero Trust; save token to the credentials file outside the repo (`TUNNEL_CREDENTIALS_FILE`).
-9. Stage on a **test hostname** first: `TUNNEL_PROVIDER=cloudflare node scripts/tunnel-adapter.mjs diagnostics`, then guarded `start --apply` with `DOMAIN_TUNNEL_MUTATION_CONFIRM=1`.
-10. `node scripts/check-dns-health.mjs` (with staging PUBLIC_BASE_URL) — resolution + TLS must pass.
-11. `node scripts/check-tunnel-health.mjs` — origin/public/CSS must classify `ok` repeatedly (≥3 runs, ≥10 min apart).
+9. Stage on a **test hostname** first: `TUNNEL_PROVIDER=cloudflare node scripts/tunnel-adapter.ts diagnostics`, then guarded `start --apply` with `DOMAIN_TUNNEL_MUTATION_CONFIRM=1`.
+10. `node scripts/check-dns-health.ts` (with staging PUBLIC_BASE_URL) — resolution + TLS must pass.
+11. `node scripts/check-tunnel-health.ts` — origin/public/CSS must classify `ok` repeatedly (≥3 runs, ≥10 min apart).
 
 ### 4. External verification (OWNER — required)
 
@@ -602,7 +602,7 @@ DNS export file · `check-dns-health` output (TLS authorized, SAN includes hostn
 ## DNS Provider Migration
 
 
-Provider-independent records live in a small JSON schema (validated by `scripts/dns-adapter.mjs`):
+Provider-independent records live in a small JSON schema (validated by `scripts/dns-adapter.ts`):
 
 ```json
 { "zone": "wiki.example.eu.org",
@@ -616,12 +616,12 @@ The domain **registry** (EU.org delegation) and the DNS **provider** (Cloudflare
 1. **OWNER — EU.org registration:** create Handle at nic.eu.org; choose a ≥4-character name (direct `eu.org` or an open subdomain such as `NET.eu.org`); obtain Cloudflare nameservers first (step 2), then submit the EU.org request with them; wait for validation email. *Do not submit before nameservers answer for the zone.*
 2. **OWNER — Cloudflare zone:** add the domain as a site (free plan). Cloudflare assigns two nameservers. Add the zone even before EU.org approval completes.
 3. **Records (dry-run first):** write records JSON (apex CNAME → tunnel hostname, proxied). Validate + plan:
-   - `node scripts/dns-adapter.mjs validate records.json`
-   - `node scripts/dns-adapter.mjs plan records.json` (prints API payloads, sends nothing)
-4. **Backup/export (before every change):** `CLOUDFLARE_API_TOKEN_FILE=… CLOUDFLARE_ZONE_ID=… node scripts/dns-adapter.mjs export > backup-$(date +%F).json`
-5. **Apply (guarded):** `DOMAIN_DNS_MUTATION_CONFIRM=1 node scripts/dns-adapter.mjs apply records.json --apply` — upserts by name+type+content. Token file stays outside the repo; token should be zone-scoped (Zone.DNS Edit + Zone.Zone Read only).
+   - `node scripts/dns-adapter.ts validate records.json`
+   - `node scripts/dns-adapter.ts plan records.json` (prints API payloads, sends nothing)
+4. **Backup/export (before every change):** `CLOUDFLARE_API_TOKEN_FILE=… CLOUDFLARE_ZONE_ID=… node scripts/dns-adapter.ts export > backup-$(date +%F).json`
+5. **Apply (guarded):** `DOMAIN_DNS_MUTATION_CONFIRM=1 node scripts/dns-adapter.ts apply records.json --apply` — upserts by name+type+content. Token file stays outside the repo; token should be zone-scoped (Zone.DNS Edit + Zone.Zone Read only).
 6. **Delegate:** ensure EU.org request carries exactly the two Cloudflare nameservers; wait for approval + propagation.
-7. **Verify:** `node scripts/check-dns-health.mjs` (resolution + TLS), `node scripts/check-tunnel-health.mjs` (origin/public/assets).
+7. **Verify:** `node scripts/check-dns-health.ts` (resolution + TLS), `node scripts/check-tunnel-health.ts` (origin/public/assets).
 8. **Cut over app env:** set `PUBLIC_BASE_URL`, `TUNNEL_PROVIDER=cloudflare`, `DNS_PROVIDER=cloudflare` in the *runtime* environment of the supervisors (not in git); restart supervisors via their normal mechanism.
 9. **Rollback:** restore previous records from the step-4 backup (re-apply), unset `PUBLIC_BASE_URL` (legacy zrok fallback resumes), restart supervisors. DNS TTL for proxied records is automatic (Cloudflare proxy) — rollback is record-level, no propagation wait beyond edge refresh.
 
@@ -636,7 +636,7 @@ The domain **registry** (EU.org delegation) and the DNS **provider** (Cloudflare
 
 ### Today (zrok)
 
-- Edge TLS is terminated by zrok/OpenZiti. Verified live 2026-12-10 with `scripts/check-dns-health.mjs`:
+- Edge TLS is terminated by zrok/OpenZiti. Verified live 2026-12-10 with `scripts/check-dns-health.ts`:
   - Certificate authorized, issuer Amazon, `validTo: Feb 26 23:59:59 2027 GMT`, SANs `*.share.zrok.io`, `*.shares.zrok.io`, `*.zrok.io`.
   - This is a **provider-managed shared certificate** for the branded hostname — it cannot be reused for a custom hostname.
 - Origin is plain HTTP on loopback (`127.0.0.1:3001`) with adapter-node forwarded-header trust (`PROTOCOL_HEADER=x-forwarded-proto`, `HOST_HEADER=host`, `ADDRESS_HEADER=X-Forwarded-For`, `XFF_DEPTH=1`). The app also emits HSTS (effective once served over HTTPS).
@@ -644,14 +644,14 @@ The domain **registry** (EU.org delegation) and the DNS **provider** (Cloudflare
 ### Target (custom domain on Cloudflare)
 
 - Cloudflare issues and renews the edge certificate for the zone automatically (Universal SSL) once the hostname is proxied to the tunnel. No certificate files to manage on the device, no ACME client needed.
-- Validation steps per hostname: DNS resolves to Cloudflare edge → TLS `[authorized]` true via `check-dns-health.mjs` → SAN list contains the custom hostname → external browser shows no warning (owner/external test).
+- Validation steps per hostname: DNS resolves to Cloudflare edge → TLS `[authorized]` true via `check-dns-health.ts` → SAN list contains the custom hostname → external browser shows no warning (owner/external test).
 - Origin remains loopback HTTP; `ORIGIN` env = `PUBLIC_BASE_URL`; forwarded-header settings unchanged. Do **not** expose port 3000/3001 beyond loopback.
 - If a future provider requires origin-side TLS (mTLS/origin certs), that is a provider-adapter change, documented then — never by exposing the dev port.
 
 ### Rules
 
 - Never disable TLS verification, HSTS, CSP, or auth to "make it load" (hard constraint).
-- Certificate problems are diagnosed with `check-dns-health.mjs` output (issuer/validity/SANs), not by weakening settings.
+- Certificate problems are diagnosed with `check-dns-health.ts` output (issuer/validity/SANs), not by weakening settings.
 - Cookie note: admin session + locale cookies are host-scoped; after hostname migration users authenticate again on the new host (expected, documented in runbook).
 
 ## Deployment Automation Investigation

@@ -28,7 +28,7 @@ Total seed candidates: **66** (6 representative strings × 11 locales, including
 
 ## Resume instructions
 
-1. `node scripts/localization/build-multilingual-intelligence.mjs --check` and `node scripts/localization/build-candidate-seed.mjs --check` must pass.
+1. `node scripts/localization/build-multilingual-intelligence.ts --check` and `node scripts/localization/build-candidate-seed.ts --check` must pass.
 2. Read the locale manifest, skip keys whose checksum is already completed.
 3. Translate in deterministic category batches with the skills; store under `data/localization/candidates/<locale>/`.
 4. Never write to Crowdin without owner authorization.
