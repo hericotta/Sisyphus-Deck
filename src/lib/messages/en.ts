@@ -916,6 +916,7 @@ const en: typeof vi = {
   "home.searchLabel": "Quick search from the home page",
   "settings.title": "Settings",
   "settings.language": "Language",
+  "settings.confirm": "Confirm",
   "settings.theme": "Appearance",
   "settings.light": "Light",
   "settings.dark": "Dark",

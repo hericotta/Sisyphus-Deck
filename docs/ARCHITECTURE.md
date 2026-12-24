@@ -193,7 +193,7 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.ts`.
 - Content locales: `zh` source + `en`, `vi` (the two configured in `languages.json`) + `ja`, which
   the site adds itself (`src/lib/languages.ts`, [`JAPANESE.md`](JAPANESE.md)). UI catalogues exist for
   these four; `loadMessages()` falls back to `en`, `t()` falls back locale → en → vi → `"Unverified"`/`"Chưa xác minh"` → `—`.
-- Locale state lives in a `locale` cookie (not in the URL), set by `SettingsMenu.svelte` or
+- Locale state lives in a `locale` cookie (not in the URL), set by `LanguagePicker.svelte` or
   `/api/locale/[locale]`. `defaultLocale()` prefers `en`.
 - Japanese pages show the readings of difficult kanji: `RubyText.svelte` asks `src/lib/ruby.ts`,
   whose list is loaded in Japanese only. Text between tags goes through `RubyText`.

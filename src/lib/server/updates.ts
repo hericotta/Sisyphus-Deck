@@ -62,6 +62,24 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'language-wheel',
+    date: '2026-12-25',
+    title: {
+      vi: 'Chọn ngôn ngữ bằng danh sách cuộn',
+      en: 'Languages on a scrolling list',
+      ja: '言語をスクロールで選択',
+      zh: '滚动选择语言'
+    },
+    points: [
+      {
+        vi: 'Trong Cài Đặt, cuộn hoặc chọn một ngôn ngữ rồi bấm "Xác nhận" ở bên cạnh. Trang chỉ đổi ngôn ngữ sau khi bạn xác nhận.',
+        en: 'In Settings, scroll to a language or select it, then press "Confirm" beside the list. The site changes only once you confirm.',
+        ja: '「設定」で言語をスクロールまたはタップして選び、横の「決定」を押してください。決定するまで表示言語は変わりません。',
+        zh: '在「设置」中滚动或点选语言，再按旁边的「确认」。确认后网站才会切换语言。'
+      }
+    ]
+  },
+  {
     id: 'announcement-window',
     date: '2026-12-25',
     title: {

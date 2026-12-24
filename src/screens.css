@@ -168,22 +168,12 @@ html[data-tv] :focus-visible {
     padding-inline: 0.75rem;
   }
 }
-/* No room for the tick: the language in use stays red, bold and cut like a ticket. */
-@media (max-width: 22rem) {
-  .settings-check {
-    display: none;
-  }
-}
-
 /* ---- Watches and other tiny screens ------------------------------------- */
 
 @media (max-width: 15.5rem) {
   :root {
     --page-x: 0.625rem;
     --hero-pad: 0.875rem;
-  }
-  .settings-list {
-    grid-template-columns: minmax(0, 1fr);
   }
   #main-content {
     overflow-wrap: anywhere;
