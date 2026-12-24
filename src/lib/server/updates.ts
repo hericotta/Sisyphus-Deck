@@ -62,6 +62,25 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'separate-dialogue-lines',
+    date: '2026-12-24',
+    title: {
+      vi: 'Mỗi câu thoại trong cốt truyện là một ô riêng',
+      en: 'Every line of story dialogue has its own bubble',
+      ja: 'ストーリーのセリフを一つずつ表示',
+      zh: '剧情对话逐句分开显示'
+    },
+    points: [
+      {
+        vi: 'Khi một người nói nhiều câu liền nhau, các câu không còn dính vào một khung lớn; ảnh và tên chỉ hiện một lần ở câu đầu.',
+        en: 'When somebody says several lines in a row, they no longer run together in one large box; the portrait and the name stand once, by the first line.',
+        ja: '同じ人物が続けて話すとき、セリフが一つの大きな枠にまとまらなくなりました。顔と名前は最初のセリフにだけ表示します。',
+        zh: '同一人物连续说多句时，不再挤在一个大框里；头像和名字只在第一句旁显示一次。'
+      }
+    ],
+    link: { href: '/story', label: { vi: 'Đọc cốt truyện', en: 'Read the story', ja: 'ストーリーを読む', zh: '阅读剧情' } }
+  },
+  {
     id: 'vietnamese-game-texts',
     date: '2026-12-24',
     title: {
