@@ -57,7 +57,7 @@ test('Russian texts are Russian: letters, placeholders, quotation marks', () => 
     // A Latin "c" or "o" inside a Russian word looks right, and no search finds the word.
     const mixed = text.match(/\p{L}*(?:\p{Script=Cyrillic}\p{Script=Latin}|\p{Script=Latin}\p{Script=Cyrillic})\p{L}*/u);
     if (mixed) problems.push(`${where}: "${mixed[0]}" mixes Cyrillic and Latin letters`);
-    if (/["”]/.test(text.replace(/<[^>]+>/g, ''))) problems.push(`${where}: quotation marks other than «» and „“`);
+    if (text.split(/<[^>]+>/).some((part) => /["”]/.test(part))) problems.push(`${where}: quotation marks other than «» and „“`);
     if ((text.match(/«/g)?.length ?? 0) !== (text.match(/»/g)?.length ?? 0)) problems.push(`${where}: « without »`);
     if (/\.\.\./.test(text)) problems.push(`${where}: three dots instead of an ellipsis`);
     if (/ [-–] /.test(text)) problems.push(`${where}: a dash is " — "`);

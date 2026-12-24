@@ -295,7 +295,11 @@ try {
   assert.match(spoken(russianCharacter), /<h1[^>]*>(?:<[^>]*>)*Зеро/, 'a character has no Russian name');
   assert.match(spoken(russianSearch), /«зеро»/, 'the search does not quote the Russian way');
   assert.match(spoken(russianSearch), /href="\/characters\/5001"/, 'the search does not find a Russian name');
-  for (const html of [russian, russianCharacter]) assert.doesNotMatch(spoken(html).replace(/<[^>]+>/g, ''), /[\u3040-\u30ff\u3400-\u9fff]/, 'Chinese or Japanese is left on a Russian page');
+  for (const html of [russian, russianCharacter]) {
+    const words = [...spoken(html).matchAll(/>([^<]+)/g)].map((match) => match[1]).join(' ');
+    assert.match(words, /[а-я]{4}/);
+    assert.doesNotMatch(words, /[\u3040-\u30ff\u3400-\u9fff]/, 'Chinese or Japanese is left on a Russian page');
+  }
   checks.push('/story, /characters and /search in Russian');
 
   await expectStatus(origin, '/not-a-route', 404);
