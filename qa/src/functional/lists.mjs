@@ -1,7 +1,7 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes } from '../lib/assert.mjs';
 import { loadData } from '../lib/fixtures.mjs';
 import { probe } from '../lib/http.mjs';
-import { abyssSupports, abyssTowers, cards, mainHeading, pickFilter, resultLinks, rosterCards, submitForm } from './helpers.mjs';
+import { at, abyssSupports, abyssTowers, cards, mainHeading, pickFilter, resultLinks, rosterCards, submitForm } from './helpers.mjs';
 
 /** Equipment sets of the dataset: id → name, pieces and the rarity levels of the pieces. */
 function equipmentSets() {
@@ -193,7 +193,7 @@ export const listTests = [
       const setName = (await link.innerText()).trim();
       const href = await link.getAttribute('href');
       await link.click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
+      await ctx.page.waitForURL(at(href), { timeout: 15000 });
       assertEqual(await mainHeading(ctx.page), setName, 'The set page does not carry the name of the set');
       ctx.setActual(`${entries.length} sets listed once each with all rarity levels; ${href} opened with H1 "${setName}".`);
     }
@@ -248,7 +248,7 @@ export const listTests = [
       assert(headings[0].includes(label), `The group heading "${headings[0]}" does not name "${label}"`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
+      await ctx.page.waitForURL(at(href), { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Item detail H1 is empty');
       ctx.setActual(`Group ${group} returned ${count} of ${total} cards; ${href} opened with H1 "${heading}".`);
@@ -398,7 +398,7 @@ export const listTests = [
       assertEqual(invalid.length, 0, `${invalid.length} enemy card(s) do not show the rating "${label}"`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
+      await ctx.page.waitForURL(at(href), { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Enemy detail H1 is empty');
       ctx.setActual(`Rating "${label}" returned ${count} enemies; ${href} opened with H1 "${heading}".`);
@@ -434,7 +434,7 @@ export const listTests = [
       const tab = ctx.page.locator('main a.tab-link:not([aria-current])').first();
       const tabHref = await tab.getAttribute('href');
       await tab.click();
-      await ctx.page.waitForURL(`**${tabHref}`, { timeout: 15000 });
+      await ctx.page.waitForURL(at(tabHref), { timeout: 15000 });
       assertAtLeast(await resultLinks(ctx.page).count(), 1, `${tabHref} rendered no entries`);
 
       const { value: kind, label } = await pickFilter(ctx.page, 'kind', 'voice');
@@ -448,7 +448,7 @@ export const listTests = [
       assertEqual(invalid.length, 0, `${invalid.length} entries are not of the kind "${kindLabel}": ${invalid.slice(0, 4).join(', ')}`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
+      await ctx.page.waitForURL(at(href), { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Story detail H1 is empty');
       ctx.setActual(`The contents link all ${scripts.length} scripts and chapters; kind ${kind} returned ${count} entries; ${href} opened with H1 "${heading}".`);
@@ -533,7 +533,7 @@ export const listTests = [
       }
       const href = await recipeCards.first().getAttribute('href');
       await recipeCards.first().click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
+      await ctx.page.waitForURL(at(href), { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Recipe detail H1 is empty');
       ctx.setActual(`Recipe tabs rendered their cards (${seen.join(', ')}); ${href} opened with H1 "${heading}".`);
@@ -562,7 +562,7 @@ export const listTests = [
       assertEqual(count, expected, `${label} has ${expected} Tidemarks, the list shows ${count}`);
       const href = await filtered.first().getAttribute('href');
       await filtered.first().click();
-      await ctx.page.waitForURL(`**${href}`, { timeout: 15000 });
+      await ctx.page.waitForURL(at(href), { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Tidemark detail H1 is empty');
       ctx.setActual(`${label} returned ${count} cards; ${href} opened with H1 "${heading}".`);

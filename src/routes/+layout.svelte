@@ -16,6 +16,7 @@
   import GhostWord from '#lib/components/GhostWord.svelte';
   import { setRuby } from '#lib/components/RubyText.svelte';
   import { t } from '#lib/i18n';
+  import { showLang, withLang } from '#lib/link-language';
   import { rememberVisit } from '#lib/recent';
   import { currentTheme, type Theme } from '#lib/theme';
 
@@ -74,6 +75,15 @@
     if (to?.route.id?.includes('[') && page.status === 200) rememberVisit(to.url.pathname);
   });
 
+  // The address bar names the language, so that a copied link opens in it.
+  afterNavigate(() => showLang(data.locale));
+  let shownLocale = untrack(() => data.locale);
+  $effect(() => {
+    if (data.locale === shownLocale) return;
+    shownLocale = data.locale;
+    showLang(shownLocale);
+  });
+
   // Paper gets the light colours; the visitor's theme comes back afterwards.
   let screenTheme: Theme | undefined;
   function setPrintTheme(printing: boolean) {
@@ -100,7 +110,7 @@
   <meta name="description" content={shareDesc} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={t(data.locale, 'site.title')} />
-  <meta property="og:url" content={page.url.origin + page.url.pathname} />
+  <meta property="og:url" content={withLang(page.url.origin + page.url.pathname, data.locale)} />
   <meta property="og:description" content={shareDesc} />
   <meta property="og:locale" content={ogLocale[data.locale] ?? 'en_US'} />
   <meta property="og:image" content={page.url.origin + '/og.jpg'} />

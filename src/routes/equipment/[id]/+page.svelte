@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { withLang } from '#lib/link-language';
   import { t, tf, type Locale } from '#lib/i18n';
   import { displayName, rarityLabel, rarityStyle, rarityLevelsLabel } from '#lib/format';
   import { formatAttributeType } from '#lib/attribute-registry';
@@ -55,7 +56,7 @@
   function select(piece: any) {
     selectedId = piece.id;
     // Keep the URL shareable without a full navigation.
-    history.replaceState(history.state, '', pieceHref(piece));
+    history.replaceState(history.state, '', withLang(pieceHref(piece), locale));
   }
   /** A plain click selects in place; a new tab or window opens the piece's own page. */
   function pick(event: MouseEvent, piece: any) {

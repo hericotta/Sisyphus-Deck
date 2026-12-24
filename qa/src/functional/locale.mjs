@@ -1,7 +1,7 @@
 import { assert, assertEqual, assertIncludes } from '../lib/assert.mjs';
 import { probe } from '../lib/http.mjs';
 import { config } from '../../config/qa.config.mjs';
-import { clickUntil, mainHeading } from './helpers.mjs';
+import { at, clickUntil, mainHeading } from './helpers.mjs';
 
 async function setLocaleCookie(context, baseUrl, locale) {
   await context.addCookies([{ name: 'locale', value: locale, url: baseUrl, sameSite: 'Lax' }]);
@@ -159,13 +159,65 @@ export const localeTests = [
         const first = await readings();
         assert(first.length > 0 && first.every((text) => /^[\u3041-\u309fー]+$/.test(text.trim())), `Readings are missing or not in hiragana: ${first.slice(0, 5)}`);
         await ctx.page.locator('#app-sidebar a[href="/tidemarks"]').first().click();
-        await ctx.page.waitForURL('**/tidemarks');
+        await ctx.page.waitForURL(at('/tidemarks'));
         await ctx.page.locator('#main-content ruby rt').first().waitFor({ state: 'attached' });
         assertIncludes(await mainHeading(ctx.page), '汐痕', 'The next page is not Japanese');
         assertEqual(await localeCookie(ctx.context), 'ja', 'Locale cookie was not updated to ja');
         ctx.setActual(`Japanese locale set html lang=ja with ${first.length} readings, kept on the next page.`);
       } finally {
         await setLocaleCookie(ctx.context, ctx.baseUrl, 'en');
+      }
+    }
+  },
+  {
+    id: 'LOC-008',
+    name: 'A shared link opens in the language it names',
+    suite: 'i18n',
+    tags: ['regression', 'i18n'],
+    severity: 'P1',
+    preconditions: 'The browser context is available.',
+    steps: [
+      'Without a language cookie, open /characters/5001?lang=vi: the page is Vietnamese.',
+      'Open another page through the sidebar: still Vietnamese, and its address names the language.',
+      'Switch to Russian in Settings: the address follows.',
+      'Open a link in English while Russian is stored: the page is English.',
+      'Open a link with an unknown language: the stored one stays.',
+      'Restore English.'
+    ],
+    expected: 'The language in a link decides how the page opens, the site stays in it, and the address bar always names the language on the page.',
+    async run(ctx) {
+      const { page, context, baseUrl } = ctx;
+      const lang = () => page.getAttribute('html', 'lang');
+      const named = (code) => page.waitForURL((url) => url.searchParams.get('lang') === code, { timeout: 10000 });
+      try {
+        await context.clearCookies({ name: 'locale' });
+        await ctx.goto('/characters/5001?lang=vi');
+        assertEqual(await lang(), 'vi', 'The link did not open in Vietnamese');
+        assertEqual(await localeCookie(context), 'vi', 'The language of the link was not kept');
+        assertIncludes(await page.getAttribute('meta[property="og:url"]', 'content'), '/characters/5001?lang=vi', 'Previews lose the language');
+        await page.waitForSelector('html[data-ready]');
+        await page.locator('#app-sidebar a[href="/tidemarks"]').first().click();
+        await page.waitForURL(at('/tidemarks'));
+        await named('vi');
+        await page.locator('h1', { hasText: 'Vết Triều' }).waitFor();
+
+        const languages = await openLanguageMenu(page);
+        await languages.locator('[role="option"]').filter({ hasText: 'Русский' }).click();
+        await languages.locator('[role="option"][aria-selected="true"]').filter({ hasText: 'Русский' }).waitFor();
+        await page.locator('#settings-panel .lang-confirm').click();
+        await named('ru');
+        await page.locator('h1', { hasText: 'Следы прилива' }).waitFor();
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        assertEqual(await lang(), 'ru', 'A reload brought the old language back');
+
+        await ctx.goto('/tidemarks?lang=en');
+        assertEqual(await lang(), 'en', 'The stored language won over the link');
+        await ctx.goto('/tidemarks?lang=xx');
+        assertEqual(await lang(), 'en', 'An unknown language changed the page');
+        await named('en');
+        ctx.setActual('Links opened in the language they name; the address bar followed the language of the page.');
+      } finally {
+        await setLocaleCookie(context, baseUrl, 'en');
       }
     }
   },
@@ -199,7 +251,7 @@ export const localeTests = [
         assertIncludes(await mainHeading(ctx.page), 'Зеро', 'The character has no Russian name');
         await assertNoHan('The character page');
         await ctx.page.locator('#app-sidebar a[href="/tidemarks"]').first().click();
-        await ctx.page.waitForURL('**/tidemarks');
+        await ctx.page.waitForURL(at('/tidemarks'));
         await ctx.page.locator('h1', { hasText: 'Следы прилива' }).waitFor();
         await assertNoHan('The next page');
         assertEqual(await localeCookie(ctx.context), 'ru', 'Locale cookie was not updated to ru');

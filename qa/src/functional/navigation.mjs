@@ -1,5 +1,5 @@
 import { assert, assertEqual, assertIncludes, assertMatch } from '../lib/assert.mjs';
-import { mainHeading } from './helpers.mjs';
+import { at, mainHeading } from './helpers.mjs';
 
 async function sidebarBox(page) {
   const box = await page.locator('#app-sidebar').boundingBox();
@@ -63,7 +63,7 @@ export const navigationTests = [
       const link = ctx.page.locator('#app-sidebar a[href="/characters"]').first();
       assert(await link.isVisible(), 'Characters sidebar link is not visible');
       await link.click();
-      await ctx.page.waitForURL('**/characters', { timeout: 15000 });
+      await ctx.page.waitForURL(at('/characters'), { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Characters page H1 is empty');
       const current = ctx.page.locator('#app-sidebar a[href="/characters"]').first();
@@ -146,7 +146,7 @@ export const navigationTests = [
       const back = ctx.page.locator('main nav a[href="/characters"]').first();
       assert(await back.isVisible(), 'Characters breadcrumb link is missing');
       await back.click();
-      await ctx.page.waitForURL('**/characters', { timeout: 15000 });
+      await ctx.page.waitForURL(at('/characters'), { timeout: 15000 });
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Character list H1 is empty after breadcrumb navigation');
       ctx.setActual(`Breadcrumb navigated to ${ctx.page.url()}.`);

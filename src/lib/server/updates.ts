@@ -104,6 +104,26 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'link-language',
+    date: '2026-12-25',
+    title: {
+      vi: 'Link chia sẻ giữ đúng ngôn ngữ',
+      en: 'Shared links keep their language',
+      ja: '共有リンクが言語を引き継ぐように',
+      ru: 'Ссылки сохраняют язык',
+      zh: '分享链接会保留语言'
+    },
+    points: [
+      {
+        vi: 'Địa chỉ trang nay có mã ngôn ngữ, ví dụ "?lang=vi". Người nhận link sẽ thấy trang bằng đúng ngôn ngữ của người gửi.',
+        en: 'The address of a page now names its language, for example "?lang=en". Whoever gets the link sees the page in the language of the sender.',
+        ja: 'ページのアドレスに「?lang=ja」のような言語コードが付くようになりました。リンクを受け取った方にも、送った方と同じ言語で表示されます。',
+        ru: 'В адресе страницы теперь указан язык, например «?lang=ru». Получатель ссылки увидит страницу на языке отправителя.',
+        zh: '页面地址现在带有语言代码，例如「?lang=zh」。收到链接的人会看到与分享者相同的语言。'
+      }
+    ]
+  },
+  {
     id: 'announcement-again',
     date: '2026-12-25',
     title: {

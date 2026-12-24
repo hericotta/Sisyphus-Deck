@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { withLang } from '#lib/link-language';
   import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
   import { replaceState } from '$app/navigation';
@@ -46,7 +47,7 @@
     // /planner?add=hero:5001,hero:5004 comes from the comparison page.
     const added = (page.url.searchParams.get('add') ?? '').split(',').filter((key) => byKey.has(key));
     for (const key of new Set(added)) if (!chosen.has(key)) toggle(key);
-    if (page.url.search) queueMicrotask(() => replaceState(page.url.pathname, {}));
+    if (page.url.search) queueMicrotask(() => replaceState(withLang(page.url.pathname, locale), {}));
     loaded = true;
   });
   $effect(() => {

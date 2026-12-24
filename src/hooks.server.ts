@@ -2,6 +2,7 @@ import '#lib/server/messages';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { redirect } from '@sveltejs/kit';
 import { defaultLocale, htmlLangForLocale, isAvailableLocale } from '#lib/languages';
+import { LANG_PARAM } from '#lib/link-language';
 import { PLAYER_COOKIE } from '#lib/player';
 import { keepPlayer, readPlayer } from '#lib/server/player';
 
@@ -14,6 +15,20 @@ export const handle: Handle = async ({ event, resolve }) => {
 
   const cookie = event.cookies.get('locale');
   event.locals.locale = isAvailableLocale(cookie) ? cookie : defaultLocale();
+
+  // A shared link names its language, and the site stays in it from there on. Only when a page is
+  // opened: inside the app the cookie counts, as an address can be older than the last choice.
+  const asked = event.request.method === 'GET' && !event.isDataRequest && !pathname.startsWith('/api/') ? event.url.searchParams.get(LANG_PARAM) : null;
+  if (isAvailableLocale(asked) && asked !== cookie) {
+    event.locals.locale = asked;
+    event.cookies.set('locale', asked, {
+      path: '/',
+      httpOnly: false,
+      sameSite: 'lax',
+      secure: event.url.protocol === 'https:',
+      maxAge: 60 * 60 * 24 * 365
+    });
+  }
 
   const player = readPlayer(event.cookies.get(PLAYER_COOKIE));
   event.locals.player = player;

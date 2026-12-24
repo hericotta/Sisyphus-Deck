@@ -1,5 +1,5 @@
 import { assert, assertEqual, assertIncludes } from '../lib/assert.mjs';
-import { assertNoRootOverflow, brokenVisibleImages, mainHeading, exerciseSplashToggle } from './helpers.mjs';
+import { at, assertNoRootOverflow, brokenVisibleImages, mainHeading, exerciseSplashToggle } from './helpers.mjs';
 
 function keyPaths(fixtures) {
   return [
@@ -60,7 +60,7 @@ export const responsiveTests = [
       if ((await group.getAttribute('aria-expanded')) !== 'true') await group.click();
       const link = ctx.page.locator('#app-sidebar a[href="/characters"]').first();
       await link.click();
-      await ctx.page.waitForURL('**/characters', { timeout: 15000 });
+      await ctx.page.waitForURL(at('/characters'), { timeout: 15000 });
       await ctx.page.waitForTimeout(450);
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Character list H1 is empty after mobile navigation');
@@ -238,7 +238,7 @@ export const responsiveTests = [
         await toggle.click();
         assertEqual(await toggle.getAttribute('aria-expanded'), 'true', 'The list of sections did not open');
         await page.locator(`.section-list a[href="#${id}"]`).click();
-        await page.waitForURL(`**/phone#${id}`);
+        await page.waitForURL(at(`/phone#${id}`));
         await page.waitForTimeout(150);
         assertEqual(await toggle.getAttribute('aria-expanded'), 'false', 'The list of sections stayed open');
         assertEqual((await shown('.parts > .anchor-target')).join(), id, `#${id} is not the only section shown`);

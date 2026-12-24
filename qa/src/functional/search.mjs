@@ -1,5 +1,5 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes } from '../lib/assert.mjs';
-import { resultLinks, submitForm } from './helpers.mjs';
+import { at, resultLinks, submitForm } from './helpers.mjs';
 
 export const searchTests = [
   {
@@ -139,7 +139,7 @@ export const searchTests = [
       const reset = form.locator('a[href="/search"]').first();
       assert(await reset.isVisible(), 'Search reset link is not visible');
       await reset.click();
-      await ctx.page.waitForURL('**/search', { timeout: 15000 });
+      await ctx.page.waitForURL(at('/search'), { timeout: 15000 });
       await ctx.page.waitForSelector('#main-content');
       assertEqual(new URL(ctx.page.url()).searchParams.get('q'), null, 'Reset did not clear q');
       assertEqual(await resultLinks(ctx.page).count(), 0, 'Reset left result cards visible');
