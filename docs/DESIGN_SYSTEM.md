@@ -415,6 +415,17 @@ and copying. Page titles, tooltips, `aria-label` and `<option>` hold plain text 
 These replace the rail with a node, the red head of the settings window and the crimson chips
 described above.
 
+### Festive windows (2026-12-25)
+
+The window of an announcement can carry a theme (`theme` in `src/lib/server/updates.ts`). It stays the
+ticket in two parts, and only adds to it. For `christmas`: snow on the upper edge, a string of lights along
+the tear line, a red ticket ground with the map lines, and a gift that opens on a ticket.
+
+- Everything is drawn in `ChristmasScene.svelte` and `NewsPopup.svelte`; no pictures.
+- What moves for good moves by `transform` and `opacity` only, and not under a `filter`.
+- The end of every animation is the still picture, which is what visitors with reduced motion get.
+- The decoration is `aria-hidden`, lets presses through, and says nothing the text does not.
+
 ## Screens of every size (2026-12-23)
 
 Phone, tablet and desktop layouts use the Tailwind breakpoints. Everything outside that range is

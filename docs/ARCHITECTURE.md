@@ -128,7 +128,9 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   top of its list, in all five languages; the home page shows the first of each list.
   `src/lib/news-read.ts` and `NewsPopup.svelte`: the newest announcement opens in a window once,
   over the first page a visitor opens. The layout load sends it only while the cookie does not
-  name it, and the code of the window is loaded only then.
+  name it, and the code of the window is loaded only then. On `/announcements` every entry has a
+  button that opens its window again; that does not touch the cookie. An announcement with a
+  `theme` gets a window with decorations of its own (`christmas`: `ChristmasScene.svelte`).
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
   index, systems, characters, tidemarks, upcoming, equipment, items, redirects, enemies,
   buffs, recipes, stages, story, search index, localization, raw tables (unused

@@ -17,11 +17,48 @@ export type Update = {
   text?: Text[];
   /** What changed, one point each. */
   points?: Text[];
+  /** The look of its window (NewsPopup.svelte), where it has one of its own. */
+  theme?: 'christmas';
   /** The page it is about. */
   link?: { href: string; label: Text };
 };
 
 export const announcements: Update[] = [
+  {
+    id: 'christmas-2026',
+    date: '2026-12-25',
+    theme: 'christmas',
+    title: {
+      vi: 'Giáng Sinh an lành! Quà năm nay: tiếng Nga',
+      en: 'Merry Christmas! This year\'s gift: Russian',
+      ja: 'メリークリスマス！今年の贈り物はロシア語です',
+      ru: 'С Рождеством! Наш подарок — русский язык',
+      zh: '圣诞快乐！今年的礼物：俄语'
+    },
+    text: [
+      {
+        vi: 'Chúc bạn và những người thân yêu một mùa Giáng Sinh ấm áp, bình an và nhiều niềm vui. Cảm ơn bạn đã đồng hành cùng Sisyphus.',
+        en: 'We wish you and those dear to you a warm, peaceful and joyful Christmas. Thank you for travelling with Sisyphus.',
+        ja: '皆さまと大切な方々にとって、温かく、穏やかで、喜びに満ちたクリスマスとなりますように。いつもSisyphusをご利用いただき、ありがとうございます。',
+        ru: 'Желаем вам и вашим близким тёплого, спокойного и радостного Рождества. Спасибо, что путешествуете вместе с Sisyphus.',
+        zh: '祝您和您珍视的人度过一个温暖、平安、充满欢乐的圣诞节。感谢您一路与 Sisyphus 同行。'
+      },
+      {
+        vi: 'Món quà của trang là tiếng Nga, ngôn ngữ thứ năm: giao diện, dữ liệu, cốt truyện, tin nhắn và lời thoại nay đều có bản tiếng Nga. Đây là bản dịch không chính thức, do trang tự dịch từ tiếng Trung.',
+        en: 'Our gift is Russian, the fifth language of the site: the interface, the data, the story, the messages and the texts of the voice lines can now all be read in it. The translation is unofficial; we made it ourselves from the Chinese.',
+        ja: '当サイトからの贈り物は、5つ目の言語となるロシア語です。画面の表示、データ、ストーリー、メッセージ、ボイスのテキストを、すべてロシア語でお読みいただけます。翻訳は中国語版をもとに当サイトが独自に作成した非公式のものです。',
+        ru: 'Наш подарок — русский, пятый язык сайта: на нём теперь можно читать интерфейс, данные, сюжет, сообщения и тексты реплик. Перевод неофициальный: мы сделали его сами с китайского.',
+        zh: '本站的礼物是第五种语言——俄语：界面、数据、剧情、消息和语音文本现在都有俄语版。译文并非官方版本，由本站依据中文自行翻译。'
+      },
+      {
+        vi: 'Để mở quà, hãy vào Cài Đặt ở góc trên bên phải, cuộn tới "Русский" rồi bấm "Xác nhận".',
+        en: 'To open it, go to Settings in the top right corner, scroll to "Русский" and press "Confirm".',
+        ja: '右上の「設定」を開き、「Русский」までスクロールして「決定」を押すと切り替わります。',
+        ru: 'Чтобы открыть подарок, зайдите в «Настройки» в правом верхнем углу, прокрутите список до пункта «Русский» и нажмите «Применить».',
+        zh: '想要打开礼物，请点击右上角的「设置」，滚动到「Русский」，再按「确认」。'
+      }
+    ]
+  },
   {
     id: 'operation-and-copyright',
     date: '2026-12-25',
@@ -66,6 +103,33 @@ export const announcements: Update[] = [
 ];
 
 export const devlog: Update[] = [
+  {
+    id: 'announcement-again',
+    date: '2026-12-25',
+    title: {
+      vi: 'Xem lại pop-up của từng thông báo',
+      en: 'Open the pop-up of an announcement again',
+      ja: 'お知らせのポップアップをもう一度表示',
+      ru: 'Окно объявления можно открыть снова',
+      zh: '可以重新查看公告弹窗'
+    },
+    points: [
+      {
+        vi: 'Ở trang Thông báo, mỗi thông báo có nút "Xem lại pop-up" để mở lại cửa sổ đã hiện lúc đầu.',
+        en: 'On the Announcements page, every announcement has a "Show pop-up again" button that opens the window it first came in.',
+        ja: '「お知らせ」ページの各お知らせに「ポップアップをもう一度見る」ボタンを追加しました。最初に表示されたウィンドウをいつでも開けます。',
+        ru: 'На странице «Объявления» у каждого объявления есть кнопка «Показать окно снова»: она открывает то самое окно, которое появлялось вначале.',
+        zh: '在「公告」页面，每条公告都有「重看弹窗」按钮，可以再次打开最初出现的窗口。'
+      },
+      {
+        vi: 'Pop-up Giáng Sinh có tuyết rơi, dây đèn và hộp quà tự mở. Nếu thiết bị của bạn đang giảm chuyển động, các hình này đứng yên.',
+        en: 'The Christmas pop-up has falling snow, a string of lights and a gift that opens by itself. If your device is set to reduce motion, they stand still.',
+        ja: 'クリスマスのポップアップでは、雪が降り、電飾が光り、プレゼントの箱がひとりでに開きます。端末で視差効果などの動きを減らす設定にしている場合は、静止した絵で表示されます。',
+        ru: 'В рождественском окне идёт снег, горит гирлянда и сам собой открывается подарок. Если на устройстве включено уменьшение движения, картинка остаётся неподвижной.',
+        zh: '圣诞弹窗里有飘落的雪、闪烁的彩灯和自动打开的礼物盒。如果您的设备开启了减少动态效果，画面会保持静止。'
+      }
+    ]
+  },
   {
     id: 'russian',
     date: '2026-12-25',
