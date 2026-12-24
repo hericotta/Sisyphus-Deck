@@ -141,7 +141,7 @@
   @media (width < 40rem) {
     .news-word {
       width: 7.75rem;
-      font-size: 2rem;
+      font-size: 1.75rem;
     }
     .news-scroll {
       padding-inline: 1rem;
