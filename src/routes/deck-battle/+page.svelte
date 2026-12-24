@@ -140,6 +140,15 @@
         {/if}
       {/each}
     </div>
+    {#if deck.emotes?.items?.length}
+      <h3 class="sub-head mt-4">{t(locale, 'deck.emotes')}</h3>
+      <p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={tf(locale, 'deck.emotesNote', { n: deck.emotes.perMatch, s: deck.emotes.cooldownSec })} /></p>
+      <ul class="mt-2 flex flex-wrap gap-1.5 text-xs">
+        {#each deck.emotes.items as emote (emote.id)}
+          <li class="reward-chip py-1 pl-1"><Portrait src={emote.iconSrc} size={34} round /><RubyText text={txt(emote.name)} /></li>
+        {/each}
+      </ul>
+    {/if}
   </section>
   </div>
 

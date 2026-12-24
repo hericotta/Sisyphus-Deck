@@ -94,6 +94,43 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'missing-pictures',
+    date: '2026-12-24',
+    title: {
+      vi: 'Bổ sung ảnh và lời thoại còn thiếu',
+      en: 'Missing pictures and voice lines added',
+      ja: '不足していた画像とボイスを追加',
+      zh: '补全缺失的图片与语音'
+    },
+    points: [
+      {
+        vi: 'Các trang sự kiện có đủ ảnh: Đột Phá Tiềm Năng và bản đồ thử thách của Viễn Chinh Phòng Thủ Tháp, các quầy và món ăn trong Tiệm Ăn Của Laimont, vé cào, bộ sưu tập hình QQ và biểu cảm trong trận thẻ bài.',
+        en: "The event pages have their pictures: the Potential Breakthroughs and challenge maps of the Tower Defense Expedition, the stations and dishes of Laimont's Kitchen, the scratch cards, the QQ Figure Collection and the emotes of the deck battles.",
+        ja: 'イベントページの画像がそろいました。タワーディフェンス遠征の潜在能力突破とチャレンジマップ、ライモントのキッチンの調理場と料理、スクラッチカード、QQフィギュア図鑑、甲板防衛戦のスタンプです。',
+        zh: '活动页面补全图片：塔防远征的潜能突破与挑战地图、莱蒙的美食店的工作台与菜品、刮刮乐票面、QQ人图鉴，以及甲板保卫战的表情。'
+      },
+      {
+        vi: 'Trực Tiếp Khoang Tàu có ảnh của sáu khoang, Đời sống trên tàu có thêm mục Công trình, các ải của Phó bản tài nguyên và Bí Cảnh Vực Thẳm có ảnh nơi diễn ra.',
+        en: 'Cabin Live shows six of the cabins, Life Aboard has a new section for the buildings, and the stages of the Resource Dungeons and the Abyss show the place they are set in.',
+        ja: '船室ライブに六つの船室の画像を、船上生活に「施設」の項目を追加しました。資源ダンジョンと深淵秘境の各ステージには、その舞台の画像が表示されます。',
+        zh: '舱内实况新增六个舱室的图片，船上生活新增“建筑”栏目，资源副本与深渊秘境的关卡显示所在场景。'
+      },
+      {
+        vi: 'Trang nhân vật có thêm 33 lời thoại nghe được, ảnh chụp, biểu tượng hàng đứng và loại sát thương, huy hiệu vai trò sau phần Thiên Phú.',
+        en: 'The character pages gain 33 more voice lines to listen to, a photo, icons for the row and the kind of damage, and the emblem of the role behind the talents.',
+        ja: 'キャラクターページに、再生できるボイス33件、写真、隊列とダメージ種別のアイコン、天賦の背景となる役割の紋章を追加しました。',
+        zh: '角色页面新增33条可播放的语音、照片、站位与伤害类型图标，以及天赋栏目背后的职业徽记。'
+      },
+      {
+        vi: 'Mỗi chương cốt truyện có huy hiệu riêng, Chương 2 và Chương 3 có ảnh nền, 15 người trước đây chưa có ảnh đại diện nay đã có. Trang Liên Lạc có ảnh của bốn đợt.',
+        en: 'Every story chapter carries its emblem, Chapters 2 and 3 have their scenes, and 15 people who had no portrait now do. The Recruitment page shows the pictures of four banners.',
+        ja: 'ストーリーの各章に紋章を付け、第2章と第3章に背景画像を追加しました。これまでアイコンのなかった15人にもアイコンが付きました。スカウトページでは四つのバナーの画像を見られます。',
+        zh: '每个剧情章节配有徽记，第二章与第三章新增场景图，15位此前没有头像的人物现已补上。招募页面显示四个卡池的图片。'
+      }
+    ],
+    link: { href: '/cabin-live', label: { vi: 'Xem các khoang tàu', en: 'See the cabins', ja: '船室を見る', zh: '查看舱室' } }
+  },
+  {
     id: 'square-tiles',
     date: '2026-12-24',
     title: {

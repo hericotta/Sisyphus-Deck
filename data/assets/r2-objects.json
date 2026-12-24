@@ -1,17 +1,17 @@
 {
-  "listedAt": "2026-12-24T00:01:39.563Z",
+  "listedAt": "2026-12-24T02:56:46.922Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
     "backfill_0.1.2": {
       "files": 4882,
       "bytes": 1170018266,
-      "used": 16
+      "used": 24
     },
     "clean_0.1.3": {
       "files": 5813,
       "bytes": 1398218556,
-      "used": 61
+      "used": 231
     }
   },
   "objects": [
@@ -4738,6 +4738,36 @@
       "format": "audio"
     },
     {
+      "key": "backfill_0.1.2/bundles/commonart_assets_assets/remote/sprite/countryicon/Sprite/country_nova.png",
+      "size": 43789,
+      "etag": "3259a87f839ecdb51f3bf6b7934f54df",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:33:47.770Z",
+      "width": 432,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/commonart_assets_assets/remote/sprite/countryicon/Sprite/country_ship.png",
+      "size": 34516,
+      "etag": "eab749fbfa1d794c5df2ef5f2344e7c3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:33:49.967Z",
+      "width": 488,
+      "height": 493,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/commonart_assets_assets/remote/sprite/countryicon/Sprite/country_victoria.png",
+      "size": 44022,
+      "etag": "f3f444d3b33d16345b7516e0d01dc08b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:33:51.824Z",
+      "width": 468,
+      "height": 481,
+      "format": "PNG"
+    },
+    {
       "key": "backfill_0.1.2/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_KPW-3Sub1_1.png",
       "size": 79584,
       "etag": "659b4fe8e19f709ce0c5ed1ef7862da1",
@@ -4825,6 +4855,56 @@
       "lastModified": "2026-12-23T16:35:44.103Z",
       "width": 131,
       "height": 134,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_fashu_bai.png",
+      "size": 4474,
+      "etag": "55fdbd2c1246c992284c3183ffff7c07",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:40:26.153Z",
+      "width": 112,
+      "height": 108,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_houpai.png",
+      "size": 1290,
+      "etag": "08f18bf7c108b147e4c45f2d9007a68e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:40:26.561Z",
+      "width": 60,
+      "height": 34,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_qianpai.png",
+      "size": 1374,
+      "etag": "371f9f8daa180ef55ec4a882b30bdd09",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:40:27.150Z",
+      "width": 60,
+      "height": 34,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_wuli_bai.png",
+      "size": 3495,
+      "etag": "280bac021765edd7b1d886aabba6f7e3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:40:28.316Z",
+      "width": 115,
+      "height": 115,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_zhongpai.png",
+      "size": 1386,
+      "etag": "10743257d181e484ba60f6a0855afa03",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:40:29.642Z",
+      "width": 60,
+      "height": 34,
       "format": "PNG"
     },
     {
@@ -5306,6 +5386,146 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_AXE.png",
+      "size": 600236,
+      "etag": "587f0d4342c7bdfed919565b6fb675ee",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:11.065Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Andoni.png",
+      "size": 532553,
+      "etag": "38907cf42c9ddcc6d9be4e2394e2c159",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:13.507Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Coviello.png",
+      "size": 514412,
+      "etag": "04f08d01d0c4b501f73254d1821c3513",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:16.015Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Fang.png",
+      "size": 488442,
+      "etag": "efee93cc35c3297db110b832a5594799",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:17.739Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Heming.png",
+      "size": 531923,
+      "etag": "fcac384bac6c15ba062defe7a8ca7be7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:18.711Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Joshua.png",
+      "size": 509802,
+      "etag": "94a6a191698eb6623d4a8acdf9f5100f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:21.607Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Liufeng.png",
+      "size": 609574,
+      "etag": "30cc41d54968bca5657b3a2e119c86f2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:23.959Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Oday.png",
+      "size": 512293,
+      "etag": "da98edfce5919f16182b40ab7af785d3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:25.735Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Opray.png",
+      "size": 499112,
+      "etag": "e395bc54dca3df9ae1da9a15598ad9eb",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:27.230Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Ricochet.png",
+      "size": 573551,
+      "etag": "419ea60a26b16745040010b216e4746c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:30.275Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Sacador.png",
+      "size": 526788,
+      "etag": "5efbee8bc5e5bd48c64ecece1e47b188",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:31.470Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Scorpion.png",
+      "size": 518855,
+      "etag": "425c1ee6e2d7c5034898b7fda9cfef0a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:31.944Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Serval.png",
+      "size": 464494,
+      "etag": "b8f4ce0a875ed019f6d11f2a956f6f7d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:32.686Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Severin.png",
+      "size": 542783,
+      "etag": "442ce161834db3f9e29b6559b282d08c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:34.465Z",
+      "width": 600,
+      "height": 600,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/psyche.png",
       "size": 18951,
       "etag": "7d14a9bf38ed04578f1681b735186c53",
@@ -5313,6 +5533,456 @@
       "lastModified": "2026-12-23T17:16:26.440Z",
       "width": 109,
       "height": 110,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseCocoa_2.png",
+      "size": 159063,
+      "etag": "6e673314aa8f35c2efb003aaf09db71a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:55:15.754Z",
+      "width": 503,
+      "height": 199,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseDarkChoco_2.png",
+      "size": 155730,
+      "etag": "93775c1a742d33507ce3b54905982988",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:55:28.497Z",
+      "width": 503,
+      "height": 199,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseMatcha_2.png",
+      "size": 182501,
+      "etag": "44016f13a90bd127db7a134997caec5b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:55:45.426Z",
+      "width": 503,
+      "height": 199,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseVanilla_2.png",
+      "size": 120428,
+      "etag": "4be6831c4ebb4cb1a66f41450709698d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:55:55.256Z",
+      "width": 503,
+      "height": 199,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerBlueberry_b.png",
+      "size": 139198,
+      "etag": "691489b8e6e5b5385cb9bca5f80fb35e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:19.438Z",
+      "width": 503,
+      "height": 157,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerCream_b.png",
+      "size": 82956,
+      "etag": "22c26780c3144c4511f32efa8d1cef39",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:21.423Z",
+      "width": 503,
+      "height": 157,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerHoney_b.png",
+      "size": 73628,
+      "etag": "7737874f5c38d65c28e9921522a100b9",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:22.780Z",
+      "width": 503,
+      "height": 144,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerJam_b.png",
+      "size": 81342,
+      "etag": "17b601193d6a4a53edebb129bf8afce9",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:23.326Z",
+      "width": 503,
+      "height": 147,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerStrawberry_b.png",
+      "size": 126301,
+      "etag": "afee30b987df2e152fb7c7063850ae07",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:27.972Z",
+      "width": 503,
+      "height": 157,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandBacon_b.png",
+      "size": 87757,
+      "etag": "296b1a71a5f1f3ec42d78e76970e4524",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:28.305Z",
+      "width": 503,
+      "height": 132,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandCheese_b.png",
+      "size": 61502,
+      "etag": "318a9618c421d18082ef221d65405fb0",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:36.882Z",
+      "width": 503,
+      "height": 168,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandEgg_2.png",
+      "size": 71311,
+      "etag": "4ed4d1b3928d88f8161ed77f4761b23d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:39.932Z",
+      "width": 503,
+      "height": 145,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandHam_b.png",
+      "size": 69154,
+      "etag": "71ffb500e1060a8d4fe728f03b11298e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:40.686Z",
+      "width": 503,
+      "height": 134,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandLettuce_b.png",
+      "size": 98981,
+      "etag": "807161af761209d1fb5c1aa03536195c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:44.242Z",
+      "width": 503,
+      "height": 140,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandToast_2.png",
+      "size": 94522,
+      "etag": "43b58009c55bd73b2efee63287298f2c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:50.135Z",
+      "width": 503,
+      "height": 161,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandTomato_b.png",
+      "size": 79271,
+      "etag": "386f200780155a9d1ed024d83673f3aa",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:53.334Z",
+      "width": 503,
+      "height": 133,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_swirl.png",
+      "size": 26376,
+      "etag": "fd347ae5f03cff7ed491d4a78bc2a5c7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:56:55.286Z",
+      "width": 144,
+      "height": 144,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_sc_coconut.png",
+      "size": 13985,
+      "etag": "24728643f049a0bd530fb877785ae55d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:58:15.926Z",
+      "width": 96,
+      "height": 87,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_sc_foam.png",
+      "size": 20793,
+      "etag": "c6cdb16b6decc8bbdd3e3b2cbce1350e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:58:20.018Z",
+      "width": 180,
+      "height": 87,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_sc_pearl.png",
+      "size": 12865,
+      "etag": "c1e27462f5b8b8bd89600199157685b1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:58:38.361Z",
+      "width": 96,
+      "height": 87,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_blueberry.png",
+      "size": 43971,
+      "etag": "2c15e07e321b43ec3cf73f22f87444e3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:58:45.415Z",
+      "width": 192,
+      "height": 192,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_cranberry.png",
+      "size": 47114,
+      "etag": "1c63f56c442c90344244058dc6b13b4f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:58:50.070Z",
+      "width": 192,
+      "height": 192,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_honeyBalls.png",
+      "size": 52031,
+      "etag": "af3d978c5a1280529f8512d7d74a0efe",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:58:55.479Z",
+      "width": 192,
+      "height": 192,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_strawberry.png",
+      "size": 39105,
+      "etag": "8467eb3f3e631f7da53dd872bc4b97ac",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:59:06.358Z",
+      "width": 192,
+      "height": 192,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_chili_0.png",
+      "size": 2097,
+      "etag": "928e602b5d7c5dfc3fadd9c37c474558",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:59:23.929Z",
+      "width": 34,
+      "height": 32,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_cinnamon_0.png",
+      "size": 2516,
+      "etag": "73c58b7e6db523dd0ff2ccc477750d8d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:59:27.093Z",
+      "width": 33,
+      "height": 34,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_nori_0.png",
+      "size": 2155,
+      "etag": "cc0afd86bc5a2f6e097f5208a8da2f47",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:59:30.287Z",
+      "width": 34,
+      "height": 28,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_sugar_0.png",
+      "size": 1834,
+      "etag": "8884450c7445add648119cdfe04b213d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:59:33.256Z",
+      "width": 34,
+      "height": 28,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v7_sandBeef_2.png",
+      "size": 115888,
+      "etag": "9123a655bf355c28aedd364d94568608",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:59:41.163Z",
+      "width": 503,
+      "height": 152,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v7_sandPepperBeef_2.png",
+      "size": 94027,
+      "etag": "d8db9693fb58f55cfe49b7106a74c9ab",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:59:45.991Z",
+      "width": 503,
+      "height": 152,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgBake.png",
+      "size": 994337,
+      "etag": "d1bd375ea4849b33cd53d463bf5bd8f2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:00:31.027Z",
+      "width": 2048,
+      "height": 922,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgBuild.png",
+      "size": 1691267,
+      "etag": "91dc9c5f1cb4beedae237b2d71e34fb1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:01:01.828Z",
+      "width": 2048,
+      "height": 922,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgCounter.png",
+      "size": 1346837,
+      "etag": "5c00ea952395ada607253a93b1648e75",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:00:46.614Z",
+      "width": 2048,
+      "height": 922,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgDrink.png",
+      "size": 1382837,
+      "etag": "7a40caa17cfcfa5b77447f462573bf3a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:01:33.091Z",
+      "width": 2048,
+      "height": 922,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgFry.png",
+      "size": 1247877,
+      "etag": "c1b2c973878bdf85ed0c3dd473023354",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:01:41.516Z",
+      "width": 2048,
+      "height": 922,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_donut.png",
+      "size": 46824,
+      "etag": "1d237111a779399f6ebdedbcf754b14d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:01:57.942Z",
+      "width": 196,
+      "height": 166,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_fries.png",
+      "size": 35020,
+      "etag": "ab5e23f4f36559e9431740822e423854",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:01:59.386Z",
+      "width": 196,
+      "height": 138,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_nuggets.png",
+      "size": 33909,
+      "etag": "b342546d32a3b3737de5fde2d95de409",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:02:01.971Z",
+      "width": 196,
+      "height": 138,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_tart.png",
+      "size": 40230,
+      "etag": "c9cf1eacbc20e500916f7a108d4f6d1e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T18:02:04.045Z",
+      "width": 196,
+      "height": 146,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D/Tachie_Cangqi.png",
+      "size": 1847338,
+      "etag": "cc5f6c8dc4be11262a502f0ef295dc6b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:01:54.347Z",
+      "width": 2048,
+      "height": 2048,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D/Tachie_LuWuyuan.png",
+      "size": 686886,
+      "etag": "9234664d8a2d64ccf9da72eaf80d4d49",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:05:23.558Z",
+      "width": 2048,
+      "height": 1024,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_ckbannerzx01.png",
+      "size": 79915,
+      "etag": "001b4ad4159cbc0adfee079026c849b2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T23:01:38.930Z",
+      "width": 271,
+      "height": 165,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_ckbannerzx02.png",
+      "size": 88877,
+      "etag": "0ef1793f01d421c2221d023dd3d3dd78",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T23:01:38.168Z",
+      "width": 262,
+      "height": 173,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_cktab_11.png",
+      "size": 71948,
+      "etag": "f91a3511830beb38c8aa71c562541d56",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T23:02:19.687Z",
+      "width": 310,
+      "height": 123,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_cktab_12.png",
+      "size": 74211,
+      "etag": "10cb2d7bc387e402264375e276397836",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T23:02:19.928Z",
+      "width": 310,
+      "height": 123,
       "format": "PNG"
     },
     {
@@ -5413,6 +6083,1116 @@
       "lastModified": "2026-12-23T19:01:45.614Z",
       "width": 320,
       "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/AXE.png",
+      "size": 66681,
+      "etag": "50c4f0d1b22450b147d0f437219bb03d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:43:03.786Z",
+      "width": 234,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Andoni.png",
+      "size": 42165,
+      "etag": "c6fcd5e80044ae6bea350012afa9582c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:43:03.236Z",
+      "width": 140,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Cangqi.png",
+      "size": 70015,
+      "etag": "8647f0b3289d0bd34f0382ac79c2fb85",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:43:09.810Z",
+      "width": 224,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Fang.png",
+      "size": 57451,
+      "etag": "480200bbf4b7523969d30143faac680d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:44:18.697Z",
+      "width": 181,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Guiyi.png",
+      "size": 57848,
+      "etag": "0edd379d9659a417acf8ea077c9e02db",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:44:34.944Z",
+      "width": 214,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Heming.png",
+      "size": 51146,
+      "etag": "7bcf413003e18959daa9ea323aecf866",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:44:36.202Z",
+      "width": 163,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Igna.png",
+      "size": 43803,
+      "etag": "79c297ed432eb717775290634e5ff55e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:00.433Z",
+      "width": 132,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Joshua.png",
+      "size": 51611,
+      "etag": "8d9d281bc1b0b521a73085e8cdc39471",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:01.653Z",
+      "width": 143,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/KPW-3.png",
+      "size": 58393,
+      "etag": "8bfb56a3c8b878ba04125fe10d82525c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:02.480Z",
+      "width": 256,
+      "height": 213,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Laimont.png",
+      "size": 58304,
+      "etag": "5080748f7ad1d115a65b1bbbcb356097",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:03.139Z",
+      "width": 158,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Liufeng.png",
+      "size": 58788,
+      "etag": "dd687ef81f0b7c8be5ea1c5317f10eb5",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:06.704Z",
+      "width": 178,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/LuWuyuan.png",
+      "size": 43922,
+      "etag": "01c81587c8a347fbf5d5154d7409ee0f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:20.898Z",
+      "width": 256,
+      "height": 215,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Mikololo.png",
+      "size": 46302,
+      "etag": "787425bfdafc27847ea812657eeef8c0",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:41.033Z",
+      "width": 184,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Oday.png",
+      "size": 65578,
+      "etag": "78d11f9b9ae3539802934c33f7aeb3ec",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:42.555Z",
+      "width": 217,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Opray.png",
+      "size": 50659,
+      "etag": "b30c53514f37a2cfbb809c4e2b98de2d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:43.141Z",
+      "width": 149,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Piece.png",
+      "size": 50907,
+      "etag": "ab0cd3f0cb8cb997fe6c499c9265d019",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:44.555Z",
+      "width": 205,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/RTW-5.png",
+      "size": 57907,
+      "etag": "03ee8fc7da6e0f87e5e5f923b615c77c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:45.807Z",
+      "width": 256,
+      "height": 219,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Ricochet.png",
+      "size": 49234,
+      "etag": "49fc40163c34860396e16f0601c4a3d6",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:46.438Z",
+      "width": 146,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Rydon.png",
+      "size": 45999,
+      "etag": "08831d6c442831e6736919465a6b1c9a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:49.078Z",
+      "width": 171,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Sacador.png",
+      "size": 71930,
+      "etag": "348d23ac4e70a90b6e7bd1b116650cc7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:54.730Z",
+      "width": 180,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Scorpion.png",
+      "size": 52033,
+      "etag": "44e99babc47b76f19a3ed5db6a3e10b4",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:54.749Z",
+      "width": 161,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Serval.png",
+      "size": 43899,
+      "etag": "5e02c301709894213a90abf32246bc78",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:55.434Z",
+      "width": 122,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Serverin.png",
+      "size": 62488,
+      "etag": "eb552230f620b71e63e9ceba506c47d1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:45:57.881Z",
+      "width": 229,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Zero.png",
+      "size": 46919,
+      "etag": "741e140598d766b12a0e685975b19847",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:46:11.472Z",
+      "width": 130,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_1.png",
+      "size": 89482,
+      "etag": "b0f4fe54ece7f4e6850f0d5d4b368c69",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:47:18.171Z",
+      "width": 242,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_2_-2231806805259208453.png",
+      "size": 87978,
+      "etag": "4bda7c237aebf71c2478a4afe5e40707",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:47:24.986Z",
+      "width": 250,
+      "height": 255,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_3_4319179630024571621.png",
+      "size": 95011,
+      "etag": "735a01821b91275783f756e9e4cfa19d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:47:27.187Z",
+      "width": 254,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_4_8113103923747910163.png",
+      "size": 93025,
+      "etag": "458b835ccfc3781c4c83f20dae23da9e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:47:30.157Z",
+      "width": 250,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/heibanglaoda.png",
+      "size": 50020,
+      "etag": "e83e323635a86cd2c8017615d9562379",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:08.276Z",
+      "width": 172,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AltarResonance.png",
+      "size": 27479,
+      "etag": "c759bf12201df34ea9c4fe325bdda008",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:07.685Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AltarWard.png",
+      "size": 25603,
+      "etag": "8788160e1efa38d9ed41e11084e23700",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:08.093Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AndoniJackpot.png",
+      "size": 25140,
+      "etag": "82b69d9b38ade199fcea8ab195b9034b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:08.793Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Arcane.png",
+      "size": 18849,
+      "etag": "c63ed66c13c69d9c3d1f47bb724c60bd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:09.271Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ArmorPierce.png",
+      "size": 19681,
+      "etag": "36d146882d436af05dc33417fb3846d2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:09.480Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AttackGold.png",
+      "size": 25970,
+      "etag": "59413483ce7432c5e4d83d2e31319651",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:09.751Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_BeltReverse.png",
+      "size": 20591,
+      "etag": "75bfe46e422a324d767169a1d4e97351",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:10.169Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_BlackHole.png",
+      "size": 28748,
+      "etag": "4edc766333ce8f994cea6a6a708f880a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:10.429Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Bounty.png",
+      "size": 20341,
+      "etag": "5d8ba5ba20f2d58b3b75c11994293d79",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:11.062Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Brazier.png",
+      "size": 20783,
+      "etag": "987ba51036ac2562bc8123a4d861a28c",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:11.138Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_BuyNowPayLater.png",
+      "size": 18903,
+      "etag": "4effad90c6d17c375e6e54442fe7bc6b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:11.544Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ChainLightning.png",
+      "size": 20233,
+      "etag": "1d78539f3beebaf57584cce4cc1e0a0e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:12.083Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ChainReaction.png",
+      "size": 22246,
+      "etag": "bbbc9eec9cb2c4bc3f2539e96c3baacc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:12.501Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Clearing.png",
+      "size": 23565,
+      "etag": "c6b61bc411fe30d5bbb87acb1a37756d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:12.613Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Clone.png",
+      "size": 22446,
+      "etag": "9147212cb8b983fa13379536792ea6de",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:12.950Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Closer.png",
+      "size": 21214,
+      "etag": "e156ce75ba902d50a606fb82abffde87",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:13.267Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Compound.png",
+      "size": 26320,
+      "etag": "e52b60fabec50058f49d8b77ecbf4486",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:14.375Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Crit.png",
+      "size": 24906,
+      "etag": "c237efca5ef3c3496d0c90ee0bbe02e2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:14.954Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Crossfire.png",
+      "size": 18434,
+      "etag": "ef80630b6ada67bf09b362ba76c3b569",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:15.694Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Decoy.png",
+      "size": 24002,
+      "etag": "bc4a0eda6211cb0f10d139bdd94e0c88",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:15.734Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_DigOut.png",
+      "size": 22914,
+      "etag": "b40919831d1483f1b836bc0321f2dcfd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:16.436Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_EarlyBird.png",
+      "size": 20669,
+      "etag": "bca58c9c0fb59c212ed2e192241e3f45",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:17.099Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Elder.png",
+      "size": 19886,
+      "etag": "c54265d45e2f18dde45c2f46110ebbae",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:17.118Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_EliteHunter.png",
+      "size": 28009,
+      "etag": "bf4a8701434f029104a273072083df4e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:17.616Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_EndlessTide.png",
+      "size": 24949,
+      "etag": "17a976373cfa21ceb11e1958df886eb5",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:17.882Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Execute.png",
+      "size": 20217,
+      "etag": "30ae0c8a0a5d8179b690d632d9028e15",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:18.192Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Explosive.png",
+      "size": 16832,
+      "etag": "7117cb396883484db2082ad22c2b6a11",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:18.370Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Focus.png",
+      "size": 26269,
+      "etag": "270e48cec6edb8eda1b6188934b6a852",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:18.936Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_FocusOrder.png",
+      "size": 22151,
+      "etag": "98ab0fc56533f82165ee0beb9cfd51db",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:19.222Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Fortify.png",
+      "size": 18991,
+      "etag": "39640c2ea42ac81fe729f39e22df9287",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:19.462Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_FrostRounds.png",
+      "size": 17885,
+      "etag": "4f3c2870794963172944e20f9301cb81",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:19.730Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_FullRefund.png",
+      "size": 22771,
+      "etag": "c2762ac189da065b0d09eb115c113e82",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:20.210Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Fusion.png",
+      "size": 19007,
+      "etag": "826cbfc9e8cc7728086240a308475609",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:20.568Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_GateTrap.png",
+      "size": 21842,
+      "etag": "f95329b949b0c251885a56270bfa25ca",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:20.791Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Giant.png",
+      "size": 22672,
+      "etag": "2fd24d5438c30ca97ce101f554eba097",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:21.672Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_GoldRain.png",
+      "size": 22697,
+      "etag": "806c7ce4c0bdf0f0c301322a9246b5da",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:21.605Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_HawkEye.png",
+      "size": 19375,
+      "etag": "7f4ac7e8c04288cc06f0497fb15053c3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:22.013Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_HeavyCaliber.png",
+      "size": 24087,
+      "etag": "b70012292a37141aaed42d6435aee7e3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:22.197Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_IceHammer.png",
+      "size": 24612,
+      "etag": "8c070ba35b877fd9bc79334a393fb220",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:22.904Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Industry.png",
+      "size": 17348,
+      "etag": "7ead57387c3d54a3606d4e3308659b61",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:22.968Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Inhuman.png",
+      "size": 19440,
+      "etag": "f0e4f6a02a8959ecd870f70d2f9bd186",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:23.310Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Insurance.png",
+      "size": 21728,
+      "etag": "9147fc3bb423241bba0a33b613592d91",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:23.540Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LaimontTea.png",
+      "size": 20171,
+      "etag": "6fae5dbdfaa1fb88bbe0362f8601daef",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:24.144Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LastStand.png",
+      "size": 18359,
+      "etag": "4f57e1050c17f03325c3faa478212d52",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:24.373Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LavaVent.png",
+      "size": 22369,
+      "etag": "a260571bf814bfad10e199c35c747dd3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:24.802Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LevelOne.png",
+      "size": 20560,
+      "etag": "a5dd223d7504f80d2647df3812c4fde8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:25.225Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Loan.png",
+      "size": 21632,
+      "etag": "19ee6ea492e130245bb000461e98bcde",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:25.407Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LoneHero.png",
+      "size": 14745,
+      "etag": "3aa10a277bcb47b5613ee6d083f1756b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:25.552Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LoneWolf.png",
+      "size": 20131,
+      "etag": "f44f7734dfc6a3a163b17d77212dabfb",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:26.223Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Meteor.png",
+      "size": 22261,
+      "etag": "bfb7bb4a77f45237ab6e4f99d2a6340d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:26.530Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_MikoFreeze.png",
+      "size": 26148,
+      "etag": "fb2efca616a83c8f5d6db5806d3702a1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:26.805Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Minefield.png",
+      "size": 19058,
+      "etag": "f4d6adb9ceb70f0d81c62500fd247ab3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:27.848Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_MoneyPower.png",
+      "size": 20589,
+      "etag": "6dd2828e5514e208594fa649350ea3ba",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:28.164Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_OprayQuake.png",
+      "size": 28239,
+      "etag": "10d1f36d519f7de83e48591ed9c654a7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:28.401Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_OprayStun.png",
+      "size": 22716,
+      "etag": "759eaf995ca9e225d4013503f3061235",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:29.295Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Overdrive.png",
+      "size": 22282,
+      "etag": "4bffe76f852659bf7db55401dd46bddb",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:29.773Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Pierce.png",
+      "size": 19159,
+      "etag": "f5d4bce1fbf0b4055a05830c887c848e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:29.713Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_PiggyBank.png",
+      "size": 19112,
+      "etag": "7c60f5f83a8a243a76447e95790cd439",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:30.003Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_QuickReload.png",
+      "size": 14906,
+      "etag": "356a8f3070946985d2fcd43bd142b8db",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:30.435Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Recruit.png",
+      "size": 20786,
+      "etag": "300b9e72163d150d913cce9f5719ee61",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:30.645Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_RedPacket.png",
+      "size": 19103,
+      "etag": "0f87bba7216c9d5442c012f6bccdc73b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:30.632Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Rewind.png",
+      "size": 27628,
+      "etag": "d181fe2e79658118e7cef38c8ce7d007",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:31.921Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_RicoRage.png",
+      "size": 24738,
+      "etag": "d02d40d0e9a17a3a1141aa0adccc23b5",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:32.283Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ScorpionFever.png",
+      "size": 27414,
+      "etag": "e1e1aa3c5e129004b7884da69c747206",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:32.546Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_SeverinStorm.png",
+      "size": 15864,
+      "etag": "2302dbbcec804a77a6832ac01e2ad49b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:32.978Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Sharpen.png",
+      "size": 18522,
+      "etag": "f2e808e5314a4c72b3edd78217cc2446",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:33.164Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ShieldCharge.png",
+      "size": 19253,
+      "etag": "d950a7444b3092d770837ac99013b3ba",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:33.593Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Supply.png",
+      "size": 21522,
+      "etag": "cf936f1e9656738caed3cfcd472248bf",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:34.512Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_TimeRift.png",
+      "size": 25884,
+      "etag": "27e147582ae4de38c0912921be3ef6d0",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:34.813Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_UpgradeRebate.png",
+      "size": 19766,
+      "etag": "b63be03186632079d6d7a06eaa64c9a7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:35.549Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Veteran.png",
+      "size": 18971,
+      "etag": "aec228d738d4f565f65af39343677b0a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:35.684Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Wholesale.png",
+      "size": 18354,
+      "etag": "18d4b64d9d974ddbce8e0101ad503d5f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:36.580Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ZeroFive.png",
+      "size": 22282,
+      "etag": "2adaf6e098a0f1b4bf2b03819a116ada",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:36.461Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ZeroJudgement.png",
+      "size": 22197,
+      "etag": "0feb5feb5f0560aa851f246dc02b9e47",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:36.805Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/lemon_entry_card.png",
+      "size": 249919,
+      "etag": "8048393a6b18c68375e998e75f1e3971",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:50:02.723Z",
+      "width": 620,
+      "height": 246,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_c1.png",
+      "size": 331354,
+      "etag": "600a105cb7cab49029270cf8bc198744",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:56:00.341Z",
+      "width": 616,
+      "height": 360,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_c2.png",
+      "size": 336297,
+      "etag": "1449ced6fb05471feaf62b7d84bca35b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:56:01.519Z",
+      "width": 616,
+      "height": 360,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_c3.png",
+      "size": 330786,
+      "etag": "c5334d46fa2114ee03816a32c627874d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:56:01.151Z",
+      "width": 616,
+      "height": 360,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_endless.png",
+      "size": 322061,
+      "etag": "37bc33c0ea9dc403bcad04daac4b4eff",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:56:04.619Z",
+      "width": 616,
+      "height": 360,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Bg_Output.png",
+      "size": 512904,
+      "etag": "721f5f23fd799997e2fff4b18b0486ff",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:36:16.811Z",
+      "width": 1168,
+      "height": 1155,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Bg_Support.png",
+      "size": 314882,
+      "etag": "00fcdef49bc5b08fab1d7fe2f143e95b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:10.005Z",
+      "width": 1044,
+      "height": 1028,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Bg_Warrior.png",
+      "size": 408194,
+      "etag": "c6ba9a35c5984e32554e5a753e9dbb08",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:19.521Z",
+      "width": 1044,
+      "height": 1032,
       "format": "PNG"
     },
     {

@@ -13,9 +13,14 @@ and its centre placed at (FACE_X, FACE_Y). Opaque art (a scene) always covers
 the card; cut-out art may leave empty background. Art without a face box falls
 back to the top of its visible pixels.
 
+People of the story without a portrait of their own get the head of their
+figure (Tachie_{name}.png of the game package, up to 2.4 MB each; card-focus.json, "cast").
+
 Outputs, 600x800 plus a 300x400 copy for srcset:
   static/cards/{Base}.webp      static/cards/sm/{Base}.webp       characters
   static/cards/tm/{Base}.webp   static/cards/sm/tm/{Base}.webp    Tidemarks
+and 160x160:
+  static/cards/cast/{name}.webp                                   people of the story
 
     python3 -I scripts/assets/card-thumbs.py              # cards that are missing
     python3 -I scripts/assets/card-thumbs.py Zero Rydon   # redo these (character and Tidemark)
@@ -38,6 +43,9 @@ SMALL = (300, 400)
 FACE_W, FACE_X, FACE_Y = 0.36, 0.5, 0.42
 # The game's list card has rounded corners and a dark rim: cut this much off each side.
 LIST_CARD_INSET = 0.03
+CAST_SIZE = 160
+R2 = 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev'
+FIGURES = f'{R2}/clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D'
 
 
 def asset_json(name):
@@ -134,6 +142,21 @@ def build(job):
     return f'{os.path.join(subdir, base)}: {url.rsplit("/", 1)[1]} {im.width}x{im.height} -> {sizes[0]} + {sizes[1]} bytes'
 
 
+def cast_head(job):
+    """The head of a story figure. The sheets were squeezed to powers of two: stretch them back first."""
+    name, spec = job
+    _, im = load([f'{FIGURES}/Tachie_{name}.png'])
+    x, y, w, h = spec['box']
+    im = im.resize(spec['sheet'], Image.LANCZOS).crop((x, y, x + w, y + h))
+    if spec.get('turned'):
+        im = im.transpose(Image.Transpose.ROTATE_270)
+    left, top, side = (round(part * im.width) for part in spec['head'])
+    path = os.path.join(CARDS, 'cast', f'{name}.webp')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    im.crop((left, top, left + side, top + side)).resize((CAST_SIZE, CAST_SIZE), Image.LANCZOS).save(path, 'WEBP', quality=84, method=6)
+    return f'cast/{name}: {os.path.getsize(path)} bytes'
+
+
 def main():
     argv = sys.argv[1:]
     names = {arg for arg in argv if not arg.startswith('--')}
@@ -143,10 +166,16 @@ def main():
         missing = not os.path.exists(os.path.join(CARDS, subdir, f'{base}.webp'))
         if base in names or (not names and (missing or '--all' in argv)):
             jobs.append(((subdir, base), urls, focus['tidemarks' if subdir else 'heroes'].get(base)))
-    with ThreadPoolExecutor(8) as pool:
-        for line in pool.map(build, jobs):
+    heads = []
+    for name, spec in focus['cast'].items():
+        missing = not os.path.exists(os.path.join(CARDS, 'cast', f'{name}.webp'))
+        if name != '_comment' and (name in names or (not names and (missing or '--all' in argv))):
+            heads.append((name, spec))
+    # The public address answers 429 to too many requests at once, for visitors of the site as well.
+    with ThreadPoolExecutor(4) as pool:
+        for line in [*pool.map(build, jobs), *pool.map(cast_head, heads)]:
             print(line)
-    print(f'{len(jobs)} cards written')
+    print(f'{len(jobs)} cards and {len(heads)} heads written')
 
 
 if __name__ == '__main__':

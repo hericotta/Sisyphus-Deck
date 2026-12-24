@@ -1,6 +1,12 @@
 /** Recruitment banners and their odds. */
 
-export function buildGacha({ tableData, zhMap, tidemarks, characterById, rewardRef, textOrNull }) {
+/**
+ * Pictures of the banners in the menu's list. The two limited ones carry the banner's number and show
+ * its two characters; of the others one shows the crew, one a Tidemark.
+ */
+const BANNER_ART = { 2: 'img_ckbannerzx02', 4: 'img_ckbannerzx01', 11: 'img_cktab_11', 12: 'img_cktab_12' };
+
+export function buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterById, rewardRef, textOrNull }) {
   const gachaPoolById = new Map((tableData.GachaPool || []).map((pool) => [pool.ID, pool]));
   const gachaTypeByType = new Map((tableData.GachaType || []).map((row) => [row.GachaType, row]));
   function poolMember(id) {
@@ -34,6 +40,7 @@ export function buildGacha({ tableData, zhMap, tidemarks, characterById, rewardR
       id: row.ID,
       kind: row.GachaType === 2 ? 'tidemark' : 'character',
       name: textOrNull(row.GachaTabDes) || textOrNull(row.GachaBgDes),
+      artSrc: mediaSrc('activity', BANNER_ART[row.ID]),
       description: textOrNull(row.GachaDescription),
       rates: {
         5: textOrNull(row.Gacha5StarHeroOddDes),

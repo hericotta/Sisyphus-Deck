@@ -7,16 +7,18 @@ import { ROOT, readJson } from '../sources.mjs';
 import { storyScriptReader } from '../story-scripts.mjs';
 import { collapse, genericTranslations, pickTextTranslation, safeText } from '../textmap.mjs';
 import { atlasTitle } from '../atlas-arc.mjs';
+import { readVoiceRows } from '../voices.mjs';
 
 export function buildStory({
-  tableData, earlierRows, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items,
+  tableData, earlierRows, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, castSrc, voiceSrc, items,
   characters, characterById, heroBrief, storyChapterById, stages
 }) {
   const {
     HobbyLevel: hobbyLevelRows, AvgConfig: avgRows, CrewTopic: crewTopicRows, CrewLine: crewLineRows,
     CrewReply: crewReplyRows, HobbyDialogue: hobbyRows, LetterTemplate: letterRows,
-    MomentPost: momentRows, TouchLine: touchRows, Voice: voiceRows, NPCVoice: npcVoiceRows
+    MomentPost: momentRows, TouchLine: touchRows, NPCVoice: npcVoiceRows
   } = tableData;
+  const voiceRows = readVoiceRows({ tableData, earlierRows });
   console.log('Building story archive...');
   // The later build closed the second and third story of some characters and moved the first
   // to a higher level. Theirs stay as they were, so all of them are here and in order.
@@ -152,7 +154,7 @@ export function buildStory({
     localize: storyLocalized,
     lineTranslations: storyTranslations.lines,
     heroBrief,
-    art: { mediaSrc, avatarSrc }
+    art: { mediaSrc, avatarSrc, castSrc }
   });
   avgRows.forEach((row, index) => {
     addStory('avg', row, index, {
@@ -283,6 +285,7 @@ export function buildStory({
       title: storyLocalized(row.Text),
       subtitle: row.ProfileKey || `Zone ${row.Zone ?? '—'}`,
       text: storyLocalized(row.Text),
+      audioSrc: voiceSrc(row.Voice),
       section: 'Touch lines'
     });
   }

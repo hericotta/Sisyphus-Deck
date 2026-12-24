@@ -83,7 +83,7 @@
         <div class="chip-row">
           <label class="chip-option"><input type="radio" name={group.name} value="" checked={!group.value} /><span>{t(locale, 'common.all')}</span></label>
           {#each group.options as option (option.key)}
-            <label class="chip-option"><input type="radio" name={group.name} value={option.key} checked={option.key === group.value} /><span>{#if group.name === 'role'}<RoleIcon role={option.key} className="mr-1.5" />{/if}<RubyText text={display(option.name, locale).text} /></span></label>
+            <label class="chip-option"><input type="radio" name={group.name} value={option.key} checked={option.key === group.value} /><span><RoleIcon role={option.key} className="mr-1.5" /><RubyText text={display(option.name, locale).text} /></span></label>
           {/each}
         </div>
       </fieldset>

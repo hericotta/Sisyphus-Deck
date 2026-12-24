@@ -201,5 +201,23 @@
       "cy": 0.3585,
       "s": 0.125
     }
+  },
+  "cast": {
+    "_comment": "People of the story without a portrait of their own: their figure Tachie_{name}.png, from its .atlas (sheet size and box in the pixels of the original, box turned a quarter to the left where marked; the one the .skel draws, if the sheet holds two) and the square around the head (left, top, side), as fractions of the figure's width, set by eye.",
+    "Chorus_m": {"sheet": [3796, 1319], "box": [1989, 2, 1805, 1315], "turned": true, "head": [0.375, 0.02, 0.3]},
+    "Guard_a": {"sheet": [2008, 1846], "box": [2, 53, 1281, 1791], "head": [0.26, 0.09, 0.34]},
+    "Guard_b": {"sheet": [899, 1918], "box": [2, 2, 895, 1914], "head": [0.2, 0, 0.35]},
+    "Guard_c": {"sheet": [677, 1893], "box": [2, 2, 673, 1889], "head": [0.28, 0, 0.42]},
+    "Hurricane": {"sheet": [1024, 2015], "box": [2, 2, 1020, 2011], "head": [0.4, 0.33, 0.5]},
+    "Katharsis": {"sheet": [466, 1135], "box": [2, 2, 462, 1131], "head": [0.22, 0.6, 0.66]},
+    "Mechanic": {"sheet": [946, 1897], "box": [2, 2, 942, 1893], "head": [0.25, 0.03, 0.41]},
+    "Merchant": {"sheet": [1852, 1921], "box": [2, 2, 1848, 1101], "turned": true, "head": [0.28, 0.02, 0.38]},
+    "Sailor_c": {"sheet": [1766, 1744], "box": [884, 2, 880, 1740], "head": [0.36, 0, 0.4]},
+    "Ululare_a": {"sheet": [1299, 872], "box": [2, 2, 1295, 868], "head": [0.27, 0.04, 0.56]},
+    "Vendor_fa": {"sheet": [1865, 1540], "box": [2, 2, 1842, 771], "turned": true, "head": [0.18, 0.02, 0.5]},
+    "Vendor_fb": {"sheet": [607, 1887], "box": [2, 2, 603, 1883], "head": [0.28, 0, 0.54]},
+    "Vendor_ma": {"sheet": [731, 1866], "box": [2, 2, 727, 1862], "head": [0.48, 0.01, 0.39]},
+    "Vendor_mb": {"sheet": [585, 1948], "box": [2, 2, 581, 1944], "head": [0.24, 0, 0.5]},
+    "Yphalos": {"sheet": [3612, 1846], "box": [2, 63, 2004, 1781], "head": [0.4, 0.03, 0.21]}
   }
 }

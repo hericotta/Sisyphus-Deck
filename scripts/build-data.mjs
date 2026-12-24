@@ -80,7 +80,7 @@ function main() {
     if (skill.DataName && !skillByDataName.has(skill.DataName)) skillByDataName.set(skill.DataName, skill);
   }
   const profileOf = loadProfiles(ROOT);
-  const { splashCount, splashForBase, mediaSrc, iconSrc, avatarSrc, skillIconSrc, voiceSrc } = loadArt(ROOT);
+  const { splashCount, splashForBase, mediaSrc, iconSrc, avatarSrc, castSrc, skillIconSrc, voiceSrc } = loadArt(ROOT);
 
   const { tidemarks, tidemarkById } = buildTidemarks({ tableData, gameText, heroById, heroName, iconSrc, splashForBase });
 
@@ -103,9 +103,9 @@ function main() {
   });
 
   const { unitById, HERO_ROLE, classEntry, characters, characterById, heroBrief } = buildCharacters({
-    tableData, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc, splashForBase, tidemarks, itemOf
+    tableData, earlierRows, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc, mediaSrc, splashForBase, tidemarks, itemOf
   });
-  const upcoming = buildUpcoming({ tableData, zhMap, gameText, profileOf, splashForBase });
+  const upcoming = buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase });
   const skills = buildSkills({ tableData, gameText, skillByDataName, skillIconSrc, characterById, heroBrief });
   const equipment = buildEquipment({ tableData, gameText, iconSrc });
   const { devName, monsterHeadSrc, monsterById, enemies, enemyById } = buildEnemies({
@@ -122,22 +122,22 @@ function main() {
     tableData, zhMap, gameText, textOrNull, mediaSrc, enemyById, rewardRef, packContents, dropRef
   });
   const { storyEntries, storyRedirects } = buildStory({
-    tableData, earlierRows, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, voiceSrc, items, characters, characterById,
+    tableData, earlierRows, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, castSrc, voiceSrc, items, characters, characterById,
     heroBrief, storyChapterById, stages
   });
 
   const { achievementTypes, tasks } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
-  const gachaBanners = buildGacha({ tableData, zhMap, tidemarks, characterById, rewardRef, textOrNull });
+  const gachaBanners = buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterById, rewardRef, textOrNull });
   addOutfits({ tableData, mediaSrc, characters, textOrNull });
   const abyss = buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, textOrNull });
-  const life = buildLife({ tableData, zhMap, iconSrc, textOrNull });
+  const life = buildLife({ tableData, zhMap, mediaSrc, iconSrc, textOrNull });
   const sdeck = buildDeckBattle({
     tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
   });
   const expedition = buildExpedition({ tableData, zhMap, mediaSrc, characterById, heroBrief, rewardsOf, textOrNull });
-  const lemonKitchen = buildKitchen({ tableData, zhMap, characterById, enemyById, rewardsOf, textOrNull });
-  const blockGame = buildBlockGame({ tableData, rewardsOf, textOrNull });
-  const scratchCards = buildScratchCards({ tableData, rewardRef, textOrNull });
+  const lemonKitchen = buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyById, rewardsOf, textOrNull });
+  const blockGame = buildBlockGame({ tableData, mediaSrc, characterById, enemyById, upcoming, rewardsOf, textOrNull });
+  const scratchCards = buildScratchCards({ tableData, mediaSrc, rewardRef, textOrNull });
   const resDungeons = buildResourceDungeons({
     tableData, avatarSrc, mediaSrc, packContents, dropRef, stages, textOrNull
   });
@@ -148,7 +148,7 @@ function main() {
   const gachaOdds = buildGachaOdds({ tableData, gachaBanners });
   const shops = buildShops({ tableData, tidemarks, characterById, rewardRef, textOrNull });
   const playerLevel = buildPlayerLevel({ tableData, stages, textOrNull });
-  const cabinLive = buildCabinLive({ tableData, characters, heroBrief, textOrNull });
+  const cabinLive = buildCabinLive({ tableData, characters, heroBrief, textOrNull, mediaSrc });
   const phone = buildPhone({ tableData, zhMap, tidemarks, characterById, heroBrief, rewardRef, textOrNull });
   const customization = buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull });
   const guides = buildGuides({ zhMap, textOrNull });

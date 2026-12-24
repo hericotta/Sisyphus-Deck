@@ -69,9 +69,9 @@
   );
   let hasStory = $derived(chapters.length > 0 || Boolean(story.text) || scripts.own.length > 0 || scripts.main.length > 0);
   // Voice IDs end in the VoiceRule type (e.g. 300121 -> 21, Ultimate); the
-  // trigger text comes from VoiceRule, rewritten as voice.trigger.<type>.
-  function voiceTrigger(id: number): string | null {
-    const key = `voice.trigger.${id % 100}` as TranslationKey;
+  // trigger text comes from VoiceRule, rewritten as voice.trigger.<type>. A second take is "300221-2".
+  function voiceTrigger(id: number | string): string | null {
+    const key = `voice.trigger.${Number.parseInt(String(id), 10) % 100}` as TranslationKey;
     return isTranslationKey(key) ? t(locale, key) : null;
   }
   // Phone reaction messages; {0} is the stage (event 1) or the level (event 2).
@@ -92,14 +92,14 @@
   );
   // One clip at a time; the background music is lowered while a clip plays.
   let voiceAudio: HTMLAudioElement | null = null;
-  let playingVoice = $state<number | null>(null);
+  let playingVoice = $state<number | string | null>(null);
   let hasVoiceAudio = $derived(voices.some((voice: any) => voice.audio));
   function stopVoice() {
     voiceAudio?.pause();
     playingVoice = null;
     bgm.ducked = false;
   }
-  function toggleVoice(voice: { id: number; audio: string | null }) {
+  function toggleVoice(voice: { id: number | string; audio: string | null }) {
     if (!voice.audio) return;
     if (playingVoice === voice.id) return stopVoice();
     voiceAudio ??= new Audio();
@@ -131,6 +131,9 @@
   // Affinity CG: a wide illustration shown inline, full screen on demand.
   let favorCg = $derived(character.assets?.favorCg ?? null);
   let fullBody = $derived(r2Src(character.assets?.fullBodySrc));
+  // Without splash art the photo already stands at the top of the page.
+  let photo = $derived(character.assets?.photoSrc === character.assets?.staticSrc ? null : r2Src(character.assets?.photoSrc));
+  let figures = $derived([{ key: 'characters.photo' as const, src: photo }, { key: 'characters.fullBody' as const, src: fullBody }].filter((figure) => figure.src));
   let cgDialog = $state<HTMLDialogElement | null>(null);
   let tableTabs = $derived([
     ...(character.levels.length ? [{ id: 'levels', label: t(locale, 'characters.levelTable') }] : []),
@@ -190,7 +193,7 @@
     ...(character.subcards.length ? [{ id: 'tidemarks', part: 'part-build', label: t(locale, 'detail.tab.tidemarks') }] : []),
     ...(hasStory ? [{ id: 'story', part: 'part-story', label: t(locale, 'characters.story') }] : []),
     ...(favorCg ? [{ id: 'affinity-cg', part: 'part-story', label: t(locale, 'characters.favorCg') }] : []),
-    ...(outfits.length || fullBody ? [{ id: 'outfits', part: 'part-story', label: t(locale, 'characters.outfits') }] : []),
+    ...(outfits.length || figures.length ? [{ id: 'outfits', part: 'part-story', label: t(locale, 'characters.outfits') }] : []),
     ...(voices.length ? [{ id: 'voices', part: 'part-voices', label: t(locale, 'characters.voices') }] : []),
     ...(posts.length ? [{ id: 'posts', part: 'part-voices', label: t(locale, 'story.kind.moment') }] : []),
     ...(reactions.length ? [{ id: 'reactions', part: 'part-voices', label: t(locale, 'react.title') }] : [])
@@ -298,7 +301,7 @@
         >
           <span><RubyText text={t(locale, chip.label)} /></span>
           <span class="inline-flex items-center gap-1">
-            {#if chip.id === 'role'}<RoleIcon role={chip.entry.key} size={14} />{/if}<RubyText text={display(chip.entry.name, locale).text} />
+            <RoleIcon role={chip.entry.key} size={14} /><RubyText text={display(chip.entry.name, locale).text} />
             <Icon name="chevron-down" className="h-3 w-3 transition-transform {openInfo === chip.id ? 'rotate-180' : ''}" />
           </span>
         </button>
@@ -358,7 +361,8 @@
       </section>
 
       {#if talentGroups.length}
-        <section id="talents" class="detail-section">
+        <section id="talents" class="detail-section talent-ground">
+          {#if r2Src(character.talentArtSrc)}<img class="talent-emblem" src={r2Src(character.talentArtSrc)} alt="" width="240" height="238" loading="lazy" decoding="async" />{/if}
           <div class="mb-2 flex items-center justify-between gap-2">
             <h2 class="section-title"><RubyText text={t(locale, 'characters.talents')} /></h2>
           </div>
@@ -504,15 +508,19 @@
         </section>
       {/if}
 
-      {#if outfits.length || fullBody}
+      {#if outfits.length || figures.length}
         <section id="outfits" class="detail-section">
           <h2 class="section-title mb-2">{t(locale, 'characters.outfits')}</h2>
           <div class="flex flex-col gap-2 sm:flex-row sm:items-start">
-            {#if fullBody}
-              <figure class="panel-flat flex shrink-0 flex-col items-center p-2 sm:w-44" data-full-body>
-                <img src={fullBody} alt={`${t(locale, 'characters.fullBody')} · ${name.text ?? ''}`} width="512" height="512" loading="lazy" decoding="async" class="aspect-square w-40 object-contain" />
-                <figcaption class="mt-1 text-2xs text-foam-500">{t(locale, 'characters.fullBody')}</figcaption>
-              </figure>
+            {#if figures.length}
+              <div class="grid shrink-0 gap-2 {figures.length > 1 ? 'grid-cols-2 sm:grid-cols-1' : ''}">
+                {#each figures as figure (figure.key)}
+                  <figure class="panel-flat flex flex-col items-center p-2 sm:w-44" data-figure={figure.key}>
+                    <img src={figure.src} alt={`${t(locale, figure.key)} · ${name.text ?? ''}`} width="600" height="600" loading="lazy" decoding="async" class="aspect-square w-40 max-w-full rounded-sm object-contain" />
+                    <figcaption class="mt-1 text-2xs text-foam-500">{t(locale, figure.key)}</figcaption>
+                  </figure>
+                {/each}
+              </div>
             {/if}
             {#if outfits.length}
               <ul class="fit-columns min-w-0 flex-1 [--col:15rem] [--most:4]">

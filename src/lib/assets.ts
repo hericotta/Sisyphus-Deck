@@ -5,7 +5,8 @@
  * repository-local or third-party image can slip back in.
  *
  * One exception: list cards of characters (static/cards/{Base}.webp, served
- * at /cards/…) and Tidemarks (static/cards/tm/). They are crops of the R2 splash art made by
+ * at /cards/…) and Tidemarks (static/cards/tm/), and the heads of story figures
+ * (static/cards/cast/). They are crops of the R2 art made by
  * scripts/assets/card-thumbs.py and kept in the repo by the user's choice.
  */
 export const R2_PUBLIC_BASE = 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev';
@@ -19,7 +20,7 @@ export function r2Src(value: string | null | undefined): string | null {
   return isR2Url(value) ? value : null;
 }
 
-const CARD_PATH = /^\/cards\/(sm\/)?(tm\/)?[A-Za-z0-9_-]+\.webp$/;
+const CARD_PATH = /^\/cards\/(sm\/)?((tm|cast)\/)?[A-Za-z0-9_-]+\.webp$/;
 
 /** srcset for a 600x800 repo card crop: its 300x400 copy in sm/ and itself. */
 export function cardSrcset(value: string | null | undefined): string | undefined {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T00:01:39.563Z",
+  "generatedAt": "2026-12-24T02:56:46.922Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -282,6 +282,24 @@
         "width": 256,
         "height": 256
       },
+      "country_nova": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/commonart_assets_assets/remote/sprite/countryicon/Sprite/country_nova.png",
+        "bytes": 43789,
+        "width": 432,
+        "height": 512
+      },
+      "country_ship": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/commonart_assets_assets/remote/sprite/countryicon/Sprite/country_ship.png",
+        "bytes": 34516,
+        "width": 488,
+        "height": 493
+      },
+      "country_victoria": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/commonart_assets_assets/remote/sprite/countryicon/Sprite/country_victoria.png",
+        "bytes": 44022,
+        "width": 468,
+        "height": 481
+      },
       "cree": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/cree.png",
         "bytes": 93016,
@@ -335,6 +353,30 @@
         "bytes": 1474,
         "width": 36,
         "height": 36
+      },
+      "emote_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_1.png",
+        "bytes": 89482,
+        "width": 242,
+        "height": 256
+      },
+      "emote_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_2_-2231806805259208453.png",
+        "bytes": 87978,
+        "width": 250,
+        "height": 255
+      },
+      "emote_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_3_4319179630024571621.png",
+        "bytes": 95011,
+        "width": 254,
+        "height": 256
+      },
+      "emote_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/emote_4_8113103923747910163.png",
+        "bytes": 93025,
+        "width": 250,
+        "height": 256
       },
       "equip_cl_cap": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/equip_cl_cap.webp",
@@ -575,6 +617,36 @@
         "bytes": 12872,
         "width": 256,
         "height": 256
+      },
+      "icon_fashu_bai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_fashu_bai.png",
+        "bytes": 4474,
+        "width": 112,
+        "height": 108
+      },
+      "icon_houpai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_houpai.png",
+        "bytes": 1290,
+        "width": 60,
+        "height": 34
+      },
+      "icon_qianpai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_qianpai.png",
+        "bytes": 1374,
+        "width": 60,
+        "height": 34
+      },
+      "icon_wuli_bai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_wuli_bai.png",
+        "bytes": 3495,
+        "width": 115,
+        "height": 115
+      },
+      "icon_zhongpai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/icon_zhongpai.png",
+        "bytes": 1386,
+        "width": 60,
+        "height": 34
       },
       "ie_archives_10k": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/ie_archives_10k.webp",
@@ -5770,6 +5842,12 @@
         "width": 2560,
         "height": 1080
       },
+      "lemon_entry_card": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/lemon_entry_card.png",
+        "bytes": 249919,
+        "width": 620,
+        "height": 246
+      },
       "livingcabin": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/LivingCabin.webp",
         "bytes": 232766,
@@ -6328,11 +6406,157 @@
         "width": 512,
         "height": 512
       },
+      "tachie_cangqi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D/Tachie_Cangqi.png",
+        "bytes": 1847338,
+        "width": 2048,
+        "height": 2048
+      },
+      "tachie_luwuyuan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D/Tachie_LuWuyuan.png",
+        "bytes": 686886,
+        "width": 2048,
+        "height": 1024
+      },
       "zero": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/tachie/Zero.webp",
         "bytes": 16884,
         "width": 512,
         "height": 512
+      }
+    },
+    "photos": {
+      "farewell_photo_andoni": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Andoni.png",
+        "bytes": 532553,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_axe": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_AXE.png",
+        "bytes": 600236,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_coviello": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Coviello.png",
+        "bytes": 514412,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_fang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Fang.png",
+        "bytes": 488442,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_heming": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Heming.png",
+        "bytes": 531923,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_igna": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Igna.webp",
+        "bytes": 95986,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_joshua": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Joshua.png",
+        "bytes": 509802,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_kpw_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_KPW-3.webp",
+        "bytes": 60882,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_laimont": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Laimont.webp",
+        "bytes": 95930,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_liufeng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Liufeng.png",
+        "bytes": 609574,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_mikololo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Mikololo.webp",
+        "bytes": 76652,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_oday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Oday.png",
+        "bytes": 512293,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_opray": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Opray.png",
+        "bytes": 499112,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_piece": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Piece.webp",
+        "bytes": 58422,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_ricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Ricochet.png",
+        "bytes": 573551,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_rtw_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_RTW-5.webp",
+        "bytes": 60096,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_rydon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Rydon.webp",
+        "bytes": 116498,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_sacador": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Sacador.png",
+        "bytes": 526788,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_scorpion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Scorpion.png",
+        "bytes": 518855,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_serval": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Serval.png",
+        "bytes": 464494,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_severin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/farewell_photo_Severin.png",
+        "bytes": 542783,
+        "width": 600,
+        "height": 600
+      },
+      "farewell_photo_zero": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/photos/farewell_photo_Zero.webp",
+        "bytes": 71354,
+        "width": 600,
+        "height": 600
       }
     },
     "head": {
@@ -9380,6 +9604,240 @@
       }
     },
     "activity": {
+      "ai_a_basecocoa_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseCocoa_2.png",
+        "bytes": 159063,
+        "width": 503,
+        "height": 199
+      },
+      "ai_a_basedarkchoco_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseDarkChoco_2.png",
+        "bytes": 155730,
+        "width": 503,
+        "height": 199
+      },
+      "ai_a_basematcha_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseMatcha_2.png",
+        "bytes": 182501,
+        "width": 503,
+        "height": 199
+      },
+      "ai_a_basevanilla_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_baseVanilla_2.png",
+        "bytes": 120428,
+        "width": 503,
+        "height": 199
+      },
+      "ai_a_layerblueberry_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerBlueberry_b.png",
+        "bytes": 139198,
+        "width": 503,
+        "height": 157
+      },
+      "ai_a_layercream_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerCream_b.png",
+        "bytes": 82956,
+        "width": 503,
+        "height": 157
+      },
+      "ai_a_layerhoney_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerHoney_b.png",
+        "bytes": 73628,
+        "width": 503,
+        "height": 144
+      },
+      "ai_a_layerjam_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerJam_b.png",
+        "bytes": 81342,
+        "width": 503,
+        "height": 147
+      },
+      "ai_a_layerstrawberry_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_layerStrawberry_b.png",
+        "bytes": 126301,
+        "width": 503,
+        "height": 157
+      },
+      "ai_a_sandbacon_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandBacon_b.png",
+        "bytes": 87757,
+        "width": 503,
+        "height": 132
+      },
+      "ai_a_sandcheese_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandCheese_b.png",
+        "bytes": 61502,
+        "width": 503,
+        "height": 168
+      },
+      "ai_a_sandegg_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandEgg_2.png",
+        "bytes": 71311,
+        "width": 503,
+        "height": 145
+      },
+      "ai_a_sandham_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandHam_b.png",
+        "bytes": 69154,
+        "width": 503,
+        "height": 134
+      },
+      "ai_a_sandlettuce_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandLettuce_b.png",
+        "bytes": 98981,
+        "width": 503,
+        "height": 140
+      },
+      "ai_a_sandtoast_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandToast_2.png",
+        "bytes": 94522,
+        "width": 503,
+        "height": 161
+      },
+      "ai_a_sandtomato_b": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_sandTomato_b.png",
+        "bytes": 79271,
+        "width": 503,
+        "height": 133
+      },
+      "ai_a_swirl": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_a_swirl.png",
+        "bytes": 26376,
+        "width": 144,
+        "height": 144
+      },
+      "ai_sc_coconut": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_sc_coconut.png",
+        "bytes": 13985,
+        "width": 96,
+        "height": 87
+      },
+      "ai_sc_foam": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_sc_foam.png",
+        "bytes": 20793,
+        "width": 180,
+        "height": 87
+      },
+      "ai_sc_pearl": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_sc_pearl.png",
+        "bytes": 12865,
+        "width": 96,
+        "height": 87
+      },
+      "ai_ui_blueberry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_blueberry.png",
+        "bytes": 43971,
+        "width": 192,
+        "height": 192
+      },
+      "ai_ui_cranberry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_cranberry.png",
+        "bytes": 47114,
+        "width": 192,
+        "height": 192
+      },
+      "ai_ui_honeyballs": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_honeyBalls.png",
+        "bytes": 52031,
+        "width": 192,
+        "height": 192
+      },
+      "ai_ui_strawberry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_ui_strawberry.png",
+        "bytes": 39105,
+        "width": 192,
+        "height": 192
+      },
+      "ai_v6_season_chili_0": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_chili_0.png",
+        "bytes": 2097,
+        "width": 34,
+        "height": 32
+      },
+      "ai_v6_season_cinnamon_0": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_cinnamon_0.png",
+        "bytes": 2516,
+        "width": 33,
+        "height": 34
+      },
+      "ai_v6_season_nori_0": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_nori_0.png",
+        "bytes": 2155,
+        "width": 34,
+        "height": 28
+      },
+      "ai_v6_season_sugar_0": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v6_season_sugar_0.png",
+        "bytes": 1834,
+        "width": 34,
+        "height": 28
+      },
+      "ai_v7_sandbeef_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v7_sandBeef_2.png",
+        "bytes": 115888,
+        "width": 503,
+        "height": 152
+      },
+      "ai_v7_sandpepperbeef_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v7_sandPepperBeef_2.png",
+        "bytes": 94027,
+        "width": 503,
+        "height": 152
+      },
+      "ai_v8_bgbake": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgBake.png",
+        "bytes": 994337,
+        "width": 2048,
+        "height": 922
+      },
+      "ai_v8_bgbuild": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgBuild.png",
+        "bytes": 1691267,
+        "width": 2048,
+        "height": 922
+      },
+      "ai_v8_bgcounter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgCounter.png",
+        "bytes": 1346837,
+        "width": 2048,
+        "height": 922
+      },
+      "ai_v8_bgdrink": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgDrink.png",
+        "bytes": 1382837,
+        "width": 2048,
+        "height": 922
+      },
+      "ai_v8_bgfry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v8_bgFry.png",
+        "bytes": 1247877,
+        "width": 2048,
+        "height": 922
+      },
+      "ai_v9_plateicon_donut": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_donut.png",
+        "bytes": 46824,
+        "width": 196,
+        "height": 166
+      },
+      "ai_v9_plateicon_fries": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_fries.png",
+        "bytes": 35020,
+        "width": 196,
+        "height": 138
+      },
+      "ai_v9_plateicon_nuggets": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_nuggets.png",
+        "bytes": 33909,
+        "width": 196,
+        "height": 138
+      },
+      "ai_v9_plateicon_tart": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/window-lemonkitchenai_assets_all/Sprite/ai_v9_plateIcon_tart.png",
+        "bytes": 40230,
+        "width": 196,
+        "height": 146
+      },
       "andoni": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/activity/Andoni.webp",
         "bytes": 11946,
@@ -10099,6 +10557,624 @@
         "bytes": 25126,
         "width": 512,
         "height": 512
+      },
+      "guiyi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Guiyi.png",
+        "bytes": 57848,
+        "width": 214,
+        "height": 256
+      },
+      "heibanglaoda": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/heibanglaoda.png",
+        "bytes": 50020,
+        "width": 172,
+        "height": 256
+      },
+      "heming": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Heming.png",
+        "bytes": 51146,
+        "width": 163,
+        "height": 256
+      },
+      "hex_altarresonance": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AltarResonance.png",
+        "bytes": 27479,
+        "width": 254,
+        "height": 254
+      },
+      "hex_altarward": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AltarWard.png",
+        "bytes": 25603,
+        "width": 254,
+        "height": 254
+      },
+      "hex_andonijackpot": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AndoniJackpot.png",
+        "bytes": 25140,
+        "width": 254,
+        "height": 254
+      },
+      "hex_arcane": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Arcane.png",
+        "bytes": 18849,
+        "width": 254,
+        "height": 254
+      },
+      "hex_armorpierce": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ArmorPierce.png",
+        "bytes": 19681,
+        "width": 254,
+        "height": 254
+      },
+      "hex_attackgold": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_AttackGold.png",
+        "bytes": 25970,
+        "width": 254,
+        "height": 254
+      },
+      "hex_beltreverse": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_BeltReverse.png",
+        "bytes": 20591,
+        "width": 254,
+        "height": 254
+      },
+      "hex_blackhole": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_BlackHole.png",
+        "bytes": 28748,
+        "width": 254,
+        "height": 254
+      },
+      "hex_bounty": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Bounty.png",
+        "bytes": 20341,
+        "width": 254,
+        "height": 254
+      },
+      "hex_brazier": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Brazier.png",
+        "bytes": 20783,
+        "width": 254,
+        "height": 254
+      },
+      "hex_buynowpaylater": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_BuyNowPayLater.png",
+        "bytes": 18903,
+        "width": 254,
+        "height": 254
+      },
+      "hex_chainlightning": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ChainLightning.png",
+        "bytes": 20233,
+        "width": 254,
+        "height": 254
+      },
+      "hex_chainreaction": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ChainReaction.png",
+        "bytes": 22246,
+        "width": 254,
+        "height": 254
+      },
+      "hex_clearing": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Clearing.png",
+        "bytes": 23565,
+        "width": 254,
+        "height": 254
+      },
+      "hex_clone": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Clone.png",
+        "bytes": 22446,
+        "width": 254,
+        "height": 254
+      },
+      "hex_closer": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Closer.png",
+        "bytes": 21214,
+        "width": 254,
+        "height": 254
+      },
+      "hex_compound": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Compound.png",
+        "bytes": 26320,
+        "width": 254,
+        "height": 254
+      },
+      "hex_crit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Crit.png",
+        "bytes": 24906,
+        "width": 254,
+        "height": 254
+      },
+      "hex_crossfire": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Crossfire.png",
+        "bytes": 18434,
+        "width": 254,
+        "height": 254
+      },
+      "hex_decoy": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Decoy.png",
+        "bytes": 24002,
+        "width": 254,
+        "height": 254
+      },
+      "hex_digout": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_DigOut.png",
+        "bytes": 22914,
+        "width": 254,
+        "height": 254
+      },
+      "hex_earlybird": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_EarlyBird.png",
+        "bytes": 20669,
+        "width": 254,
+        "height": 254
+      },
+      "hex_elder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Elder.png",
+        "bytes": 19886,
+        "width": 254,
+        "height": 254
+      },
+      "hex_elitehunter": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_EliteHunter.png",
+        "bytes": 28009,
+        "width": 254,
+        "height": 254
+      },
+      "hex_endlesstide": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_EndlessTide.png",
+        "bytes": 24949,
+        "width": 254,
+        "height": 254
+      },
+      "hex_execute": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Execute.png",
+        "bytes": 20217,
+        "width": 254,
+        "height": 254
+      },
+      "hex_explosive": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Explosive.png",
+        "bytes": 16832,
+        "width": 254,
+        "height": 254
+      },
+      "hex_focus": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Focus.png",
+        "bytes": 26269,
+        "width": 254,
+        "height": 254
+      },
+      "hex_focusorder": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_FocusOrder.png",
+        "bytes": 22151,
+        "width": 254,
+        "height": 254
+      },
+      "hex_fortify": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Fortify.png",
+        "bytes": 18991,
+        "width": 254,
+        "height": 254
+      },
+      "hex_frostrounds": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_FrostRounds.png",
+        "bytes": 17885,
+        "width": 254,
+        "height": 254
+      },
+      "hex_fullrefund": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_FullRefund.png",
+        "bytes": 22771,
+        "width": 254,
+        "height": 254
+      },
+      "hex_fusion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Fusion.png",
+        "bytes": 19007,
+        "width": 254,
+        "height": 254
+      },
+      "hex_gatetrap": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_GateTrap.png",
+        "bytes": 21842,
+        "width": 254,
+        "height": 254
+      },
+      "hex_giant": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Giant.png",
+        "bytes": 22672,
+        "width": 254,
+        "height": 254
+      },
+      "hex_goldrain": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_GoldRain.png",
+        "bytes": 22697,
+        "width": 254,
+        "height": 254
+      },
+      "hex_hawkeye": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_HawkEye.png",
+        "bytes": 19375,
+        "width": 254,
+        "height": 254
+      },
+      "hex_heavycaliber": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_HeavyCaliber.png",
+        "bytes": 24087,
+        "width": 254,
+        "height": 254
+      },
+      "hex_icehammer": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_IceHammer.png",
+        "bytes": 24612,
+        "width": 254,
+        "height": 254
+      },
+      "hex_industry": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Industry.png",
+        "bytes": 17348,
+        "width": 254,
+        "height": 254
+      },
+      "hex_inhuman": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Inhuman.png",
+        "bytes": 19440,
+        "width": 254,
+        "height": 254
+      },
+      "hex_insurance": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Insurance.png",
+        "bytes": 21728,
+        "width": 254,
+        "height": 254
+      },
+      "hex_laimonttea": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LaimontTea.png",
+        "bytes": 20171,
+        "width": 254,
+        "height": 254
+      },
+      "hex_laststand": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LastStand.png",
+        "bytes": 18359,
+        "width": 254,
+        "height": 254
+      },
+      "hex_lavavent": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LavaVent.png",
+        "bytes": 22369,
+        "width": 254,
+        "height": 254
+      },
+      "hex_levelone": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LevelOne.png",
+        "bytes": 20560,
+        "width": 254,
+        "height": 254
+      },
+      "hex_loan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Loan.png",
+        "bytes": 21632,
+        "width": 254,
+        "height": 254
+      },
+      "hex_lonehero": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LoneHero.png",
+        "bytes": 14745,
+        "width": 254,
+        "height": 254
+      },
+      "hex_lonewolf": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LoneWolf.png",
+        "bytes": 20131,
+        "width": 254,
+        "height": 254
+      },
+      "hex_meteor": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Meteor.png",
+        "bytes": 22261,
+        "width": 254,
+        "height": 254
+      },
+      "hex_mikofreeze": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_MikoFreeze.png",
+        "bytes": 26148,
+        "width": 254,
+        "height": 254
+      },
+      "hex_minefield": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Minefield.png",
+        "bytes": 19058,
+        "width": 254,
+        "height": 254
+      },
+      "hex_moneypower": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_MoneyPower.png",
+        "bytes": 20589,
+        "width": 254,
+        "height": 254
+      },
+      "hex_oprayquake": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_OprayQuake.png",
+        "bytes": 28239,
+        "width": 254,
+        "height": 254
+      },
+      "hex_opraystun": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_OprayStun.png",
+        "bytes": 22716,
+        "width": 254,
+        "height": 254
+      },
+      "hex_overdrive": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Overdrive.png",
+        "bytes": 22282,
+        "width": 254,
+        "height": 254
+      },
+      "hex_pierce": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Pierce.png",
+        "bytes": 19159,
+        "width": 254,
+        "height": 254
+      },
+      "hex_piggybank": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_PiggyBank.png",
+        "bytes": 19112,
+        "width": 254,
+        "height": 254
+      },
+      "hex_quickreload": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_QuickReload.png",
+        "bytes": 14906,
+        "width": 254,
+        "height": 254
+      },
+      "hex_recruit": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Recruit.png",
+        "bytes": 20786,
+        "width": 254,
+        "height": 254
+      },
+      "hex_redpacket": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_RedPacket.png",
+        "bytes": 19103,
+        "width": 254,
+        "height": 254
+      },
+      "hex_rewind": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Rewind.png",
+        "bytes": 27628,
+        "width": 254,
+        "height": 254
+      },
+      "hex_ricorage": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_RicoRage.png",
+        "bytes": 24738,
+        "width": 254,
+        "height": 254
+      },
+      "hex_scorpionfever": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ScorpionFever.png",
+        "bytes": 27414,
+        "width": 254,
+        "height": 254
+      },
+      "hex_severinstorm": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_SeverinStorm.png",
+        "bytes": 15864,
+        "width": 254,
+        "height": 254
+      },
+      "hex_sharpen": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Sharpen.png",
+        "bytes": 18522,
+        "width": 254,
+        "height": 254
+      },
+      "hex_shieldcharge": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ShieldCharge.png",
+        "bytes": 19253,
+        "width": 254,
+        "height": 254
+      },
+      "hex_supply": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Supply.png",
+        "bytes": 21522,
+        "width": 254,
+        "height": 254
+      },
+      "hex_timerift": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_TimeRift.png",
+        "bytes": 25884,
+        "width": 254,
+        "height": 254
+      },
+      "hex_upgraderebate": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_UpgradeRebate.png",
+        "bytes": 19766,
+        "width": 254,
+        "height": 254
+      },
+      "hex_veteran": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Veteran.png",
+        "bytes": 18971,
+        "width": 254,
+        "height": 254
+      },
+      "hex_wholesale": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Wholesale.png",
+        "bytes": 18354,
+        "width": 254,
+        "height": 254
+      },
+      "hex_zerofive": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ZeroFive.png",
+        "bytes": 22282,
+        "width": 254,
+        "height": 254
+      },
+      "hex_zerojudgement": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ZeroJudgement.png",
+        "bytes": 22197,
+        "width": 254,
+        "height": 254
+      },
+      "igna": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Igna.png",
+        "bytes": 43803,
+        "width": 132,
+        "height": 256
+      },
+      "img_ckbannerzx01": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_ckbannerzx01.png",
+        "bytes": 79915,
+        "width": 271,
+        "height": 165
+      },
+      "img_ckbannerzx02": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_ckbannerzx02.png",
+        "bytes": 88877,
+        "width": 262,
+        "height": 173
+      },
+      "img_cktab_11": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_cktab_11.png",
+        "bytes": 71948,
+        "width": 310,
+        "height": 123
+      },
+      "img_cktab_12": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/gacha/Sprite/img_cktab_12.png",
+        "bytes": 74211,
+        "width": 310,
+        "height": 123
+      },
+      "joshua": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Joshua.png",
+        "bytes": 51611,
+        "width": 143,
+        "height": 256
+      },
+      "kpw_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/KPW-3.png",
+        "bytes": 58393,
+        "width": 256,
+        "height": 213
+      },
+      "laimont": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Laimont.png",
+        "bytes": 58304,
+        "width": 158,
+        "height": 256
+      },
+      "liufeng": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Liufeng.png",
+        "bytes": 58788,
+        "width": 178,
+        "height": 256
+      },
+      "luwuyuan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/LuWuyuan.png",
+        "bytes": 43922,
+        "width": 256,
+        "height": 215
+      },
+      "mikololo": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Mikololo.png",
+        "bytes": 46302,
+        "width": 184,
+        "height": 256
+      },
+      "oday": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Oday.png",
+        "bytes": 65578,
+        "width": 217,
+        "height": 256
+      },
+      "opray": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Opray.png",
+        "bytes": 50659,
+        "width": 149,
+        "height": 256
+      },
+      "piece": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Piece.png",
+        "bytes": 50907,
+        "width": 205,
+        "height": 256
+      },
+      "ricochet": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Ricochet.png",
+        "bytes": 49234,
+        "width": 146,
+        "height": 256
+      },
+      "rtw_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/RTW-5.png",
+        "bytes": 57907,
+        "width": 256,
+        "height": 219
+      },
+      "rydon": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Rydon.png",
+        "bytes": 45999,
+        "width": 171,
+        "height": 256
+      },
+      "sacador": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Sacador.png",
+        "bytes": 71930,
+        "width": 180,
+        "height": 256
+      },
+      "scorpion": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Scorpion.png",
+        "bytes": 52033,
+        "width": 161,
+        "height": 256
+      },
+      "serval": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Serval.png",
+        "bytes": 43899,
+        "width": 122,
+        "height": 256
+      },
+      "serverin": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Serverin.png",
+        "bytes": 62488,
+        "width": 229,
+        "height": 256
+      },
+      "thumb_c1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_c1.png",
+        "bytes": 331354,
+        "width": 616,
+        "height": 360
+      },
+      "thumb_c2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_c2.png",
+        "bytes": 336297,
+        "width": 616,
+        "height": 360
+      },
+      "thumb_c3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_c3.png",
+        "bytes": 330786,
+        "width": 616,
+        "height": 360
+      },
+      "thumb_endless": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/thumb_endless.png",
+        "bytes": 322061,
+        "width": 616,
+        "height": 360
+      },
+      "zero": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/Zero.png",
+        "bytes": 46919,
+        "width": 130,
+        "height": 256
       }
     },
     "ui": {
@@ -10125,6 +11201,24 @@
         "bytes": 196886,
         "width": 1920,
         "height": 1080
+      },
+      "bg_output": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Bg_Output.png",
+        "bytes": 512904,
+        "width": 1168,
+        "height": 1155
+      },
+      "bg_support": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Bg_Support.png",
+        "bytes": 314882,
+        "width": 1044,
+        "height": 1028
+      },
+      "bg_warrior": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Bg_Warrior.png",
+        "bytes": 408194,
+        "width": 1044,
+        "height": 1032
       },
       "checkin_30d_board_diban": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/checkin_30d_board_diban.webp",

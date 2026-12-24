@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, formatNumber } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -24,7 +25,8 @@
   const entryText = (e: any) => [display(e.name, locale).text, display(e.description, locale).text, e.name?.zh, display(e.category, locale).text, display(e.theme, locale).text].join(' ');
   const keep = (list: any[]) => list.filter((e) => matchesQuery(entryText(e), query));
   let furniture: any[] = $derived(keep(life.furniture ?? []));
-  let total = $derived(['plants', 'insects', 'crops', 'pests', 'furniture'].reduce((n, k) => n + (life[k]?.length ?? 0), 0));
+  let buildings: any[] = $derived(keep(life.buildings ?? []));
+  let total = $derived(['plants', 'insects', 'crops', 'pests', 'furniture', 'buildings'].reduce((n, k) => n + (life[k]?.length ?? 0), 0));
 
   let sections: { id: string; title: TranslationKey; list: any[] }[] = $derived(([
     { id: 'plants', title: 'life.plants', list: keep(life.plants ?? []) },
@@ -68,15 +70,16 @@
 <SectionNav
   items={[
     ...sections.map((section) => ({ id: `life-${section.id}`, label: t(locale, section.title), count: section.list.length })),
-    ...(furniture.length ? [{ id: 'life-furniture', label: t(locale, 'life.furniture'), count: furniture.length }] : [])
+    ...(furniture.length ? [{ id: 'life-furniture', label: t(locale, 'life.furniture'), count: furniture.length }] : []),
+    ...(buildings.length ? [{ id: 'life-buildings', label: t(locale, 'life.buildings'), count: buildings.length }] : [])
   ]}
   label={t(locale, 'common.onThisPage')}
   paged={!query}
 />
 <div class="mb-4">
-  <ListFilter bind:value={query} placeholder={t(locale, 'life.filterPlaceholder')} shown={sections.reduce((n, s) => n + s.list.length, 0) + furniture.length} {total} />
+  <ListFilter bind:value={query} placeholder={t(locale, 'life.filterPlaceholder')} shown={sections.reduce((n, s) => n + s.list.length, 0) + furniture.length + buildings.length} {total} />
 </div>
-{#if !sections.length && !furniture.length}<NoMatch {locale} {query} onreset={() => (query = '')} />{/if}
+{#if !sections.length && !furniture.length && !buildings.length}<NoMatch {locale} {query} onreset={() => (query = '')} />{/if}
 
 <div class="{query ? '' : 'parts'} space-y-6">
   {#each sections as section (section.id)}
@@ -134,6 +137,24 @@
         {/each}
       </ul>
       {#if !query}<ShowMore bind:expanded={() => expanded.furniture ?? false, (v) => (expanded.furniture = v)} total={furniture.length} limit={LIMIT} {locale} />{/if}
+    </section>
+  {/if}
+
+  {#if buildings.length}
+    <section id="life-buildings" class="panel anchor-target map-card p-4 sm:p-5">
+      <ContourLines />
+      <h2 class="section-title">{t(locale, 'life.buildings')}</h2>
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
+        {#each buildings as building (building.id)}
+          <li class="tile flex items-center gap-3">
+            {#if r2Src(building.iconSrc)}<span class="glyph-plate size-14"><img src={building.iconSrc} alt="" width="48" height="48" loading="lazy" decoding="async" /></span>{/if}
+            <div class="min-w-0">
+              <p class="font-medium text-foam-100"><RubyText text={display(building.name, locale).text} /></p>
+              {#if display(building.description, locale).text}<p class="mt-0.5 text-xs leading-5 text-foam-400"><RubyText text={display(building.description, locale).text} /></p>{/if}
+            </div>
+          </li>
+        {/each}
+      </ul>
     </section>
   {/if}
 </div>

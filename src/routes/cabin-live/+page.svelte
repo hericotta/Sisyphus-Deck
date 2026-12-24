@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
@@ -94,6 +95,12 @@
       {#each live.cabins as cabin (cabin.id)}
         <div class="panel map-card p-4">
           <ContourLines />
+          {#if r2Src(cabin.artSrc)}
+            <div class="cabin-scene">
+              <img class="card-scene" src={r2Src(cabin.artSrc)} alt="" width="1600" height="675" loading="lazy" decoding="async" />
+              {#if r2Src(cabin.nightSrc)}<img class="card-scene cabin-night" src={r2Src(cabin.nightSrc)} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
+            </div>
+          {/if}
           <p class="flex items-center justify-between gap-2">
             <span class="news-tag"><RubyText text={cabin.plate} /></span>
             {#if text(cabin.deck)}<span class="chip text-2xs"><RubyText text={text(cabin.deck)} /></span>{/if}

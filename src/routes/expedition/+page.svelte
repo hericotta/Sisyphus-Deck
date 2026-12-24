@@ -97,7 +97,8 @@
     <h2 class="section-title mb-3">{t(locale, 'expedition.challenges')}</h2>
     <div class="grid gap-4 xl:grid-cols-3">
       {#each ex.challenges ?? [] as challenge (challenge.no)}
-        <article class="panel flex flex-col p-4">
+        <article class="panel flex flex-col overflow-hidden p-4">
+          {#if r2Src(challenge.mapSrc)}<img src={challenge.mapSrc} alt="" width="616" height="360" loading="lazy" decoding="async" class="-mx-4 -mt-4 mb-3 aspect-video w-[calc(100%+2rem)] max-w-none border-b border-hull-600/60 object-cover" />{/if}
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-2xs font-semibold uppercase tracking-wide text-foam-500">{tf(locale, 'expedition.challengeNo', { 0: challenge.no })}</span>
             {#if text(challenge.difficulty)}<span class="chip chip-gold ml-auto text-2xs"><RubyText text={text(challenge.difficulty)} /></span>{/if}
@@ -141,7 +142,10 @@
       <Icon name="helm" size={18} className="text-brass-300" />
       <h2 class="font-display text-lg text-foam-100"><RubyText text={text(ex.endless?.name) ?? t(locale, 'expedition.endless')} /></h2>
     </div>
-    <ul class="mt-2 space-y-1.5 text-sm leading-6 text-foam-300">
+    <div class={r2Src(ex.endless?.mapSrc) ? 'mt-3 grid items-start gap-4 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]' : ''}>
+    {#if r2Src(ex.endless?.mapSrc)}<img src={ex.endless.mapSrc} alt="" width="616" height="360" loading="lazy" decoding="async" class="w-full rounded-md border border-hull-600/60" />{/if}
+    <div>
+    <ul class="space-y-1.5 text-sm leading-6 text-foam-300">
       {#each lines(ex.endless?.rules) as line, index (index)}
         <li class="flex items-start gap-2"><Icon name="check" size={14} className="mt-1 shrink-0 text-brass-300" /><RubyText text={line} /></li>
       {/each}
@@ -150,6 +154,8 @@
       {#each [ex.endless?.unlock, ex.endless?.attempts, ex.endless?.reset] as note, index (index)}
         {#if text(note)}<span class="chip"><RubyText text={text(note)} /></span>{/if}
       {/each}
+    </div>
+    </div>
     </div>
   </section>
 
@@ -212,8 +218,8 @@
       {#each visibleBreakthroughs as item (item.id)}
         <li class="tile">
           <div class="flex flex-wrap items-center gap-2">
-            {#if item.hero}<Portrait src={item.hero.iconSrc} size={28} />{/if}
-            <span class="font-medium text-foam-100"><RubyText text={text(item.name)} /></span>
+            {#if item.iconSrc}<Portrait src={item.iconSrc} size={40} />{/if}
+            <span class="min-w-0 font-medium text-foam-100"><RubyText text={text(item.name)} /></span>
             {#if item.hero}<a href={item.hero.path} class="chip chip-ember ml-auto text-2xs">{t(locale, 'expedition.crewOnly')}: <RubyText text={text(item.hero.name)} /></a>{/if}
           </div>
           <p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(item.description)} /></p>

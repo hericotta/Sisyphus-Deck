@@ -24,7 +24,7 @@ export const PAGE_ART: Record<string, string> = {
   '/enemies': 'scenes/LoadingBg_SisyphusDock.webp',
   '/expedition': 'ui/panel_banner05.webp',
   '/deck-battle': 'scenes/deckbg.webp',
-  '/laimont-kitchen': 'scenes/bg_zdjz.webp',
+  '/laimont-kitchen': 'clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/lemon_entry_card.png',
   '/piece-blocks': 'scenes/board_room.webp',
   '/scratch-cards': 'scenes/bg_zhhd.webp',
   '/story': 'scenes/AVG_SCENE_010.webp',

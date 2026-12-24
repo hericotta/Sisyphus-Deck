@@ -1,16 +1,18 @@
 /** Playable characters (table Hero and the tables around it). */
 import { splashBase } from '../art.mjs';
 import { cvPinyin, entityPath } from '../textmap.mjs';
+import { OTHER_TAKES, readVoiceRows } from '../voices.mjs';
 
 export function buildCharacters({
-  tableData, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc,
-  splashForBase, tidemarks, itemOf
+  tableData, earlierRows, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc,
+  mediaSrc, splashForBase, tidemarks, itemOf
 }) {
   const {
     HeroTalentLevel: heroTalentLevelRows, Unit: unitRows, Hero: heroRows, HeroStar: heroStarRows,
     HeroLevel: heroLevelRows, HeroBreak: heroBreakRows, CrewTopic: crewTopicRows,
-    HeroTalentNode: heroTalentRows, HobbyLevel: hobbyLevelRows, Voice: voiceRows
+    HeroTalentNode: heroTalentRows, HobbyLevel: hobbyLevelRows
   } = tableData;
+  const voiceRows = readVoiceRows({ tableData, earlierRows });
   console.log('Building characters...');
   const talentLevelsByGroup = new Map();
   for (const row of heroTalentLevelRows) {
@@ -310,13 +312,12 @@ export function buildCharacters({
       .map((row) => ({ event: row.Event, text: gameText(row.TextKey) }));
     const voices = voiceRows
       .filter((row) => row.HeroID === hero.ID)
-      .map((row) => ({
-        ...row,
-        name: gameText(row.VoiceName),
-        description: gameText(row.VoiceDes),
+      .flatMap((row) => {
         // Chinese voice clip on R2 (voice/{File}.mp3; FileName is "(HeroVoices_X)File").
-        audioSrc: voiceSrc(row.FileName)
-      }));
+        const line = { ...row, name: gameText(row.VoiceName), description: gameText(row.VoiceDes), audioSrc: voiceSrc(row.FileName) };
+        const take = voiceSrc(OTHER_TAKES[row.ID]);
+        return take ? [line, { ID: `${row.ID}-2`, name: line.name, description: null, audioSrc: take }] : [line];
+      });
 
     const card = {
       kind: 'character',
@@ -339,6 +340,7 @@ export function buildCharacters({
       formation: classEntry(HERO_POSITION, unitById.get(hero.UnitID)?.Position),
       damage: classEntry(HERO_DAMAGE, HERO_DAMAGE_FIX[hero.ID] ?? unitById.get(hero.UnitID)?.DamageType),
       assets: splashForBase(splashBase(hero.DataName)),
+      talentArtSrc: mediaSrc('ui', (tableData.HeroTalentLayout || []).find((row) => row.ID === unitById.get(hero.UnitID)?.Occupation)?.Bg),
       skillUnlocks: skillEntries,
       skills: [...uniqueSkills.values()],
       skillGroups,

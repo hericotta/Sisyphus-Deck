@@ -1042,6 +1042,33 @@ legend.section-title {
     mask-image: linear-gradient(to right, #000 60%, transparent);
   }
 }
+/* A cabin aboard: its door plate stands on the picture; the galley also has one of the night,
+   beyond a slanted edge. */
+.cabin-scene {
+  position: relative;
+  margin-bottom: -2.25rem;
+}
+.cabin-scene + p {
+  position: relative;
+}
+.cabin-scene + p > .chip {
+  background: var(--color-hull-900);
+}
+.cabin-scene > .card-scene {
+  height: clamp(5.5rem, 24vw, 8.5rem);
+  margin-bottom: 0;
+}
+.cabin-scene > .cabin-night {
+  position: absolute;
+  inset: 0 auto auto 0;
+  clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%);
+}
+@media (min-width: 40rem) {
+  /* These cards keep the narrow edge. */
+  .cabin-scene > .card-scene {
+    --pad: 1rem;
+  }
+}
 /* 01, 02 … of a few cards in a fixed order. A layer of its own size, so that only the number is
    drawn again when its font arrives. */
 .map-card-number {

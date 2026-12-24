@@ -1,4 +1,5 @@
 /** Event modes: the expedition, the kitchen, the block puzzle (told by the text map) and the scratch cards. */
+import { splashBase } from '../art.mjs';
 import { literal } from '../textmap.mjs';
 
 /** What the mini-games hand out in the main game (MiniGameReward), by the game's own key. */
@@ -13,13 +14,14 @@ function milestones({ tableData, rewardsOf }, game) {
 }
 
 /** Lucky scratch cards: price, prizes and what a card gives back on average. */
-export function buildScratchCards({ tableData, rewardRef, textOrNull }) {
+export function buildScratchCards({ tableData, mediaSrc, rewardRef, textOrNull }) {
   const tickets = tableData.ScratchTicket.map((row) => {
     const prizes = tableData.ScratchPrize.filter((prize) => prize.Tier === row.ID);
     const weight = prizes.reduce((sum, prize) => sum + prize.Weight, 0);
     return {
       id: row.ID,
       name: textOrNull(row.NameKey),
+      imageSrc: mediaSrc('activity', `card_${row.ID}`),
       price: row.Price,
       dailyLimit: row.DailyLimit,
       bonus: rewardRef({ Type: row.BonusType, ID: row.BonusID, Num: row.BonusNum }),
@@ -55,11 +57,11 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
     artSrc: mediaSrc('ui', 'td_keyart'),
     stages: Array.from({ length: 7 }, (_, i) => ({ no: i + 1, name: td(`Level${i + 1}`), intro: td(`Intro${i + 1}`), mapSrc: mediaSrc('ui', `td_kr_bg_l${i + 1}`) })),
     challenges: [
-      { no: 1, name: td('Level8V2'), intro: td('Intro8'), mechanic: td('ChallengeMech1V2'), difficulty: td('ChallengeDiff1'), boss: { name: td('MonFinalBoss'), phases: tdPhases('Boss') }, hints: [td('HexGuide05'), td('HexGuide06')].filter(Boolean) },
-      { no: 2, name: td('Level9'), intro: td('Intro9'), mechanic: td('ChallengeMech2'), difficulty: td('ChallengeDiff2'), boss: { name: td('MonFrostBoss'), phases: tdPhases('Frost') }, hints: [] },
-      { no: 3, name: td('Level10'), intro: td('Intro10'), mechanic: td('ChallengeMech3'), difficulty: td('ChallengeDiff3'), boss: { name: td('MonFactoryBoss'), phases: tdPhases('Factory') }, hints: [] }
+      { no: 1, name: td('Level8V2'), intro: td('Intro8'), mapSrc: mediaSrc('activity', 'thumb_c1'), mechanic: td('ChallengeMech1V2'), difficulty: td('ChallengeDiff1'), boss: { name: td('MonFinalBoss'), phases: tdPhases('Boss') }, hints: [td('HexGuide05'), td('HexGuide06')].filter(Boolean) },
+      { no: 2, name: td('Level9'), intro: td('Intro9'), mapSrc: mediaSrc('activity', 'thumb_c2'), mechanic: td('ChallengeMech2'), difficulty: td('ChallengeDiff2'), boss: { name: td('MonFrostBoss'), phases: tdPhases('Frost') }, hints: [] },
+      { no: 3, name: td('Level10'), intro: td('Intro10'), mapSrc: mediaSrc('activity', 'thumb_c3'), mechanic: td('ChallengeMech3'), difficulty: td('ChallengeDiff3'), boss: { name: td('MonFactoryBoss'), phases: tdPhases('Factory') }, hints: [] }
     ],
-    endless: { name: td('LevelEndless'), rules: td('EndRules'), unlock: td('EndLocked'), attempts: td('EndStarRule2'), reset: td('EndResetAt') },
+    endless: { name: td('LevelEndless'), mapSrc: mediaSrc('activity', 'thumb_endless'), rules: td('EndRules'), unlock: td('EndLocked'), attempts: td('EndStarRule2'), reset: td('EndResetAt') },
     milestones: milestones({ tableData, rewardsOf }, 'td'),
     crew: [
       tdHero(5001, 'DescZero2'),
@@ -94,6 +96,7 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
       items: hexIds
         .map((id) => ({
           id,
+          iconSrc: mediaSrc('activity', `hex_${id}`),
           name: td(`Hex.${id}`),
           // Desc2 is the "Potential Breakthrough" (V2) wording; a few have only Desc.
           description: td(`Hex.${id}.Desc2`) ?? td(`Hex.${id}.Desc`),
@@ -106,12 +109,25 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
   return expedition;
 }
 
-export function buildKitchen({ tableData, zhMap, characterById, enemyById, rewardsOf, textOrNull }) {
+export function buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyById, rewardsOf, textOrNull }) {
   const { Hero: heroRows } = tableData;
   // ---- Laimont's Kitchen event (UI.LemonKitchen.*): defined only by TextMap strings ----
   const lk = (key) => textOrNull(`UI.LemonKitchen.${key}`);
   const lkKeys = (prefix) => [...zhMap.keys()].filter((key) => key.startsWith(`UI.LemonKitchen.${prefix}.`) && key.split('.').length === 4).map((key) => key.split('.')[3]);
-  const lkList = (prefix) => lkKeys(prefix).map((id) => ({ id, name: lk(`${prefix}.${id}`) })).filter((entry) => entry.name);
+  // Pictures of what goes into the dishes (ai_{name}). The sauces and the drinks have none: the game
+  // pours them in a colour of its code.
+  const LK_ART = {
+    Batter: (id) => `a_base${id}_2`,
+    Layer: (id) => `a_layer${id}_b`,
+    Decor: (id) => ({ Blueberry: 'ui_blueberry', Cranberry: 'ui_cranberry', HoneyBall: 'ui_honeyBalls', Strawberry: 'ui_strawberry', Swirl: 'a_swirl' })[id],
+    Sand: (id) => ({ Beef: 'v7_sandBeef_2', PepperBeef: 'v7_sandPepperBeef_2', Egg: 'a_sandEgg_2', Toast: 'a_sandToast_2' })[id] ?? `a_sand${id}_b`,
+    Side: (id) => `v9_plateIcon_${id.toLowerCase()}`,
+    Season: (id) => ({ Cinnamon: 'v6_season_cinnamon_0', Fire: 'v6_season_chili_0', Salt: 'v6_season_nori_0', Sugar: 'v6_season_sugar_0' })[id],
+    Topping: (id) => `sc_${id.toLowerCase()}`
+  };
+  const lkArt = (name) => (name ? mediaSrc('activity', `ai_${name}`) : null);
+  const lkList = (prefix) =>
+    lkKeys(prefix).map((id) => ({ id, name: lk(`${prefix}.${id}`), iconSrc: lkArt(LK_ART[prefix]?.(id)) })).filter((entry) => entry.name);
   const heroByEngName = new Map(heroRows.filter((row) => row.NameEng).map((row) => [String(row.NameEng).toLowerCase(), row.ID]));
   heroByEngName.set('andoni', 3006);
   // The goods for the main game are sold as the table says; the numbers in their names are older.
@@ -147,7 +163,7 @@ export function buildKitchen({ tableData, zhMap, characterById, enemyById, rewar
       ['Fry', 'FryHint3'],
       ['Build', 'BuildTip2'],
       ['Drink', 'DrinkTip2']
-    ].map(([id, tip]) => ({ id, name: lk(`Station.${id}`), tip: lk(tip) })).filter((station) => station.name),
+    ].map(([id, tip]) => ({ id, name: lk(`Station.${id}`), tip: lk(tip), sceneSrc: lkArt(`v8_bg${id}`) })).filter((station) => station.name),
     scoring: ['ScoreBake', 'ScoreGrill', 'ScoreSide', 'ScoreCake', 'ScoreDrink', 'ScoreWait'].map(lk).filter(Boolean),
     grades: [0, 1, 2, 3].map((grade) => ({ grade, name: lk(`Grade${grade}`) })).filter((grade) => grade.name),
     menu: [
@@ -186,9 +202,20 @@ export function buildKitchen({ tableData, zhMap, characterById, enemyById, rewar
   return lemonKitchen;
 }
 
-export function buildBlockGame({ tableData, rewardsOf, textOrNull }) {
+export function buildBlockGame({ tableData, mediaSrc, characterById, enemyById, upcoming, rewardsOf, textOrNull }) {
   // ---- Piece's block puzzle event (UI.GooseGame.*): defined only by TextMap strings ----
   const gg = (key) => textOrNull(`UI.GooseGame.${key}`);
+  // The figures of the collection ("QQ人") have no list in the tables: these are the ones with a
+  // picture that are a crew member or a monster of the site. Files are named by the hero's
+  // DataName, one of them misspelt, the upcoming ones by the pinyin of the name.
+  const FILE = { Severin: 'Serverin' };
+  const figure = (entity, file) => ({ id: entity.id, name: entity.name, path: entity.path, iconSrc: mediaSrc('activity', file) });
+  const figures = [
+    ...[...characterById.values()].map((hero) => [hero, splashBase(hero.dataName)]).map(([hero, base]) => figure(hero, FILE[base] ?? base)),
+    ...upcoming.characters.map((hero) => figure(hero, { 5008: 'Cangqi', 5009: 'LuWuyuan' }[hero.id])),
+    figure(enemyById.get('2007'), 'heibanglaoda'),
+    figure(enemyById.get('2014'), 'Guiyi')
+  ].filter((entry) => entry.iconSrc);
   const blockGame = {
     name: gg('ActName'),
     intro: gg('ActIntro'),
@@ -198,7 +225,7 @@ export function buildBlockGame({ tableData, rewardsOf, textOrNull }) {
     loseTip: gg('LoseTip'),
     reward: { title: gg('ActReward'), text: gg('ActRewardDesc') },
     milestones: milestones({ tableData, rewardsOf }, 'goose'),
-    collection: { title: gg('Collection'), how: gg('CollectHow') },
+    collection: { title: gg('Collection'), how: gg('CollectHow'), figures },
     modes: { title: gg('ModeTitle'), items: ['ModeQQ', 'ModeToy'].map(gg).filter(Boolean) },
     props: ['PropGather', 'PropMoveOut', 'PropShuffle'].map(gg).filter(Boolean),
     fail: ['FailFull', 'FailTime'].map(gg).filter(Boolean),

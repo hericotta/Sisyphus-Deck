@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, numberFormat } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import { averageReturn, profitChance, scratch } from '#lib/scratch';
   import Icon from '#lib/components/Icon.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
@@ -63,7 +64,10 @@
 
   <div class="grid content-start items-start gap-4 md:max-lg:grid-cols-2">
     <section class="torn-ticket">
-      <h2 class="ticket ticket-edge px-5 pb-3.5 pt-5 font-display text-xl"><RubyText text={text(ticket.name)} /></h2>
+      <div class="ticket ticket-edge flex items-center gap-4 px-5 pb-3.5 pt-5">
+        {#if r2Src(ticket.imageSrc)}<img src={ticket.imageSrc} alt="" width="336" height="436" decoding="async" class="h-28 w-auto shrink-0" />{/if}
+        <h2 class="font-display text-xl"><RubyText text={text(ticket.name)} /></h2>
+      </div>
       <div class="ticket ticket-edge ticket-bonus px-5 pb-6 pt-4">
         <dl class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 text-sm">
           {#each [['scratch.price', `${formatNumber(ticket.price, locale)} ${currency}`], ['scratch.limit', formatNumber(ticket.dailyLimit, locale)], ['scratch.average', roundPercent(averageReturn(ticket))], ['scratch.profit', roundPercent(profitChance(ticket))]] as const as [label, value] (label)}

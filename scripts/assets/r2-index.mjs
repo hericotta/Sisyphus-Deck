@@ -47,8 +47,9 @@ const ACCOUNT_ID = process.env.R2_ACCOUNT_ID || '3478f2ed71c91d9101439bc17afe031
 const BUCKET = process.env.R2_BUCKET || 'zeroera-assets';
 const PUBLIC_BASE = (process.env.R2_PUBLIC_BASE_URL || 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev').replace(/\/$/, '');
 const OFFLINE = process.argv.includes('--offline');
-/** Image headers read at the same time (each is one 1 KB range request). */
-const HEADER_READS = 16;
+/** Image headers read at the same time (each is one 1 KB range request). The public address
+    answers 429 to some 20 requests a second, for the site's visitors as well: keep it low. */
+const HEADER_READS = 4;
 
 function curl(url, extra = []) {
   const args = ['-sS', '--fail-with-body', '-m', '60', ...extra];
@@ -164,7 +165,7 @@ function matchSplash(key) {
 // buildLibrary): icons, audio and art taken over from the game client. Keys
 // are matched case- and separator-insensitively (stemKey).
 export const LIBRARY_PREFIXES = [
-  'icons', 'voice', 'bgm', 'ambient', 'audio', 'scenes', 'cg', 'skins', 'tachie',
+  'icons', 'voice', 'bgm', 'ambient', 'audio', 'scenes', 'cg', 'skins', 'tachie', 'photos',
   // Portraits (head: AVG, battle and monster heads; roles/role: list cards) and
   // the art of the game's own menus and events.
   'head', 'roles', 'role', 'other', 'activity', 'ui'
@@ -224,7 +225,9 @@ export function buildRegistries(snapshot, { heroes, subCards, skills }) {
   const unmapped = [];
   for (const object of snapshot.objects) {
     if (object.key.endsWith('/') || object.size === 0) continue;
-    if (libraryPrefix(object.key) || packageOf(object.key)) continue; // indexed by buildLibrary()
+    // Indexed by buildLibrary(); a photo also stands in for splash art that is missing.
+    const prefix = libraryPrefix(object.key);
+    if ((prefix && prefix !== 'photos') || packageOf(object.key)) continue;
     if (!['PNG', 'WebP', 'Animated WebP'].includes(object.format)) {
       // e.g. an upload that stored only zero bytes: never link a broken file.
       unmapped.push({ objectKey: object.key, reason: `not a readable PNG/WebP (format: ${object.format ?? 'unknown'})` });

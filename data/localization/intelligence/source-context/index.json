@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8169,
+  "keyCount": 8211,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -2719,6 +2719,13 @@
         "trail": "guides[1].groups[0].items[1].title"
       }
     ],
+    "Buildings.ArmorStore": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[2].name"
+      }
+    ],
     "Buildings.Cookbench": [
       {
         "file": "recipes",
@@ -2823,11 +2830,107 @@
         "trail": "[32].building.name"
       }
     ],
+    "Buildings.EnhanceHall": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[5].name"
+      }
+    ],
+    "Buildings.Farmland": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[6].name"
+      }
+    ],
+    "Buildings.Hall": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[0].name"
+      }
+    ],
     "Buildings.Hospital": [
       {
         "file": "recipes",
         "category": "recipes",
         "trail": "[0].building.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[3].name"
+      }
+    ],
+    "Buildings.OrnamentStore": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[4].name"
+      }
+    ],
+    "Buildings.Sawmill": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[1].name"
+      }
+    ],
+    "BuildingsDes.ArmorStore": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[2].description"
+      }
+    ],
+    "BuildingsDes.Cookbench": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[7].description"
+      }
+    ],
+    "BuildingsDes.Craftbench": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[8].description"
+      }
+    ],
+    "BuildingsDes.Farmland": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[6].description"
+      }
+    ],
+    "BuildingsDes.Hall": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[0].description"
+      }
+    ],
+    "BuildingsDes.Hospital": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[3].description"
+      }
+    ],
+    "BuildingsDes.OrnamentStore": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[4].description"
+      }
+    ],
+    "BuildingsDes.Sawmill": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.buildings[1].description"
       }
     ],
     "CabinLine.Text.1": [
@@ -18228,12 +18331,22 @@
     ],
     "Heroname.5008": [
       {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.collection.figures[22].name"
+      },
+      {
         "file": "upcoming",
         "category": "upcoming",
         "trail": "characters[1].name"
       }
     ],
     "Heroname.5009": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.collection.figures[21].name"
+      },
       {
         "file": "upcoming",
         "category": "upcoming",
@@ -35251,6 +35364,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "sdeck.presets[6].units[6].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.collection.figures[23].name"
       }
     ],
     "Monstername.2008": [
@@ -35431,6 +35549,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "abyss.routes[0].tower.stages[9].enemies[3].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "blockGame.collection.figures[24].name"
       }
     ],
     "Monstername.2015": [
@@ -72157,6 +72280,34 @@
         "trail": "sdeck.tiers[2].sub"
       }
     ],
+    "UI.SDeck.Emote.1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.emotes.items[0].name"
+      }
+    ],
+    "UI.SDeck.Emote.2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.emotes.items[1].name"
+      }
+    ],
+    "UI.SDeck.Emote.3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.emotes.items[2].name"
+      }
+    ],
+    "UI.SDeck.Emote.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "sdeck.emotes.items[3].name"
+      }
+    ],
     "UI.SDeck.Evt.Airdrop": [
       {
         "file": "systems",
@@ -75340,6 +75491,30 @@
         "trail": "[322].textValue"
       }
     ],
+    "VoiceDes.300106": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[324].textValue"
+      }
+    ],
+    "VoiceDes.300107": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[325].textValue"
+      }
+    ],
     "VoiceDes.300108": [
       {
         "file": "characters",
@@ -75628,6 +75803,30 @@
         "trail": "[349].textValue"
       }
     ],
+    "VoiceDes.300205": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].voices[4].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[350].textValue"
+      }
+    ],
+    "VoiceDes.300207": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[352].textValue"
+      }
+    ],
     "VoiceDes.300208": [
       {
         "file": "characters",
@@ -75800,7 +75999,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[21].description"
+        "trail": "[1].voices[22].description"
       },
       {
         "file": "story",
@@ -75812,7 +76011,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[22].description"
+        "trail": "[1].voices[23].description"
       },
       {
         "file": "story",
@@ -75824,7 +76023,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[23].description"
+        "trail": "[1].voices[24].description"
       },
       {
         "file": "story",
@@ -75836,7 +76035,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[24].description"
+        "trail": "[1].voices[25].description"
       },
       {
         "file": "story",
@@ -75848,7 +76047,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[25].description"
+        "trail": "[1].voices[26].description"
       },
       {
         "file": "story",
@@ -75860,7 +76059,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[26].description"
+        "trail": "[1].voices[27].description"
       },
       {
         "file": "story",
@@ -76204,6 +76403,30 @@
         "trail": "[400].textValue"
       }
     ],
+    "VoiceDes.300405": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].voices[4].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[401].textValue"
+      }
+    ],
+    "VoiceDes.300407": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[403].textValue"
+      }
+    ],
     "VoiceDes.300408": [
       {
         "file": "characters",
@@ -76492,6 +76715,30 @@
         "trail": "[427].textValue"
       }
     ],
+    "VoiceDes.300506": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[429].textValue"
+      }
+    ],
+    "VoiceDes.300507": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[430].textValue"
+      }
+    ],
     "VoiceDes.300508": [
       {
         "file": "characters",
@@ -76766,6 +77013,30 @@
         "file": "story",
         "category": "story",
         "trail": "[454].textValue"
+      }
+    ],
+    "VoiceDes.300605": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].voices[4].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[455].textValue"
+      }
+    ],
+    "VoiceDes.300606": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[456].textValue"
       }
     ],
     "VoiceDes.300608": [
@@ -77056,6 +77327,30 @@
         "trail": "[481].textValue"
       }
     ],
+    "VoiceDes.300705": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].voices[4].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[482].textValue"
+      }
+    ],
+    "VoiceDes.300707": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[484].textValue"
+      }
+    ],
     "VoiceDes.300708": [
       {
         "file": "characters",
@@ -77342,6 +77637,30 @@
         "file": "story",
         "category": "story",
         "trail": "[508].textValue"
+      }
+    ],
+    "VoiceDes.400105": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].voices[4].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[509].textValue"
+      }
+    ],
+    "VoiceDes.400106": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[510].textValue"
       }
     ],
     "VoiceDes.400108": [
@@ -77632,6 +77951,30 @@
         "trail": "[535].textValue"
       }
     ],
+    "VoiceDes.400206": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[537].textValue"
+      }
+    ],
+    "VoiceDes.400207": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[538].textValue"
+      }
+    ],
     "VoiceDes.400208": [
       {
         "file": "characters",
@@ -77918,6 +78261,30 @@
         "file": "story",
         "category": "story",
         "trail": "[562].textValue"
+      }
+    ],
+    "VoiceDes.400306": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[564].textValue"
+      }
+    ],
+    "VoiceDes.400307": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[565].textValue"
       }
     ],
     "VoiceDes.400308": [
@@ -78208,6 +78575,30 @@
         "trail": "[589].textValue"
       }
     ],
+    "VoiceDes.400406": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[591].textValue"
+      }
+    ],
+    "VoiceDes.400407": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[592].textValue"
+      }
+    ],
     "VoiceDes.400408": [
       {
         "file": "characters",
@@ -78496,6 +78887,18 @@
         "trail": "[616].textValue"
       }
     ],
+    "VoiceDes.400505": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].voices[4].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[617].textValue"
+      }
+    ],
     "VoiceDes.400508": [
       {
         "file": "characters",
@@ -78782,6 +79185,30 @@
         "file": "story",
         "category": "story",
         "trail": "[643].textValue"
+      }
+    ],
+    "VoiceDes.400606": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[645].textValue"
+      }
+    ],
+    "VoiceDes.400607": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].voices[6].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[646].textValue"
       }
     ],
     "VoiceDes.400608": [
@@ -80584,6 +81011,18 @@
         "trail": "[800].textValue"
       }
     ],
+    "VoiceDes.500506": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].voices[5].description"
+      },
+      {
+        "file": "story",
+        "category": "story",
+        "trail": "[801].textValue"
+      }
+    ],
     "VoiceDes.500507": [
       {
         "file": "characters",
@@ -81392,7 +81831,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[7].description"
+        "trail": "[19].voices[8].description"
       },
       {
         "file": "story",
@@ -81404,7 +81843,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[8].description"
+        "trail": "[19].voices[9].description"
       },
       {
         "file": "story",
@@ -81416,7 +81855,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[9].description"
+        "trail": "[19].voices[10].description"
       },
       {
         "file": "story",
@@ -81428,7 +81867,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[10].description"
+        "trail": "[19].voices[11].description"
       },
       {
         "file": "story",
@@ -81440,7 +81879,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[11].description"
+        "trail": "[19].voices[12].description"
       },
       {
         "file": "story",
@@ -81452,7 +81891,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[12].description"
+        "trail": "[19].voices[13].description"
       },
       {
         "file": "story",
@@ -81464,7 +81903,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[13].description"
+        "trail": "[19].voices[14].description"
       },
       {
         "file": "story",
@@ -81476,7 +81915,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[14].description"
+        "trail": "[19].voices[15].description"
       },
       {
         "file": "story",
@@ -81488,7 +81927,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[15].description"
+        "trail": "[19].voices[16].description"
       },
       {
         "file": "story",
@@ -81500,7 +81939,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[16].description"
+        "trail": "[19].voices[17].description"
       },
       {
         "file": "story",
@@ -81512,7 +81951,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[17].description"
+        "trail": "[19].voices[18].description"
       },
       {
         "file": "story",
@@ -81524,7 +81963,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[18].description"
+        "trail": "[19].voices[19].description"
       },
       {
         "file": "story",
@@ -81536,7 +81975,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[19].description"
+        "trail": "[19].voices[20].description"
       },
       {
         "file": "story",
@@ -81548,7 +81987,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[20].description"
+        "trail": "[19].voices[21].description"
       },
       {
         "file": "story",
@@ -81560,7 +81999,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[21].description"
+        "trail": "[19].voices[22].description"
       },
       {
         "file": "story",
@@ -81572,7 +82011,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[22].description"
+        "trail": "[19].voices[23].description"
       },
       {
         "file": "story",
@@ -81584,7 +82023,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[23].description"
+        "trail": "[19].voices[24].description"
       },
       {
         "file": "story",
@@ -81596,7 +82035,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[24].description"
+        "trail": "[19].voices[25].description"
       },
       {
         "file": "story",
@@ -81608,7 +82047,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[25].description"
+        "trail": "[19].voices[26].description"
       },
       {
         "file": "story",
@@ -81620,7 +82059,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[26].description"
+        "trail": "[19].voices[27].description"
       },
       {
         "file": "story",
@@ -81632,7 +82071,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[27].description"
+        "trail": "[19].voices[28].description"
       },
       {
         "file": "story",
@@ -81644,7 +82083,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[28].description"
+        "trail": "[19].voices[29].description"
       },
       {
         "file": "story",
@@ -81656,7 +82095,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[29].description"
+        "trail": "[19].voices[30].description"
       },
       {
         "file": "story",
@@ -81668,7 +82107,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[30].description"
+        "trail": "[19].voices[31].description"
       },
       {
         "file": "story",
@@ -82364,7 +82803,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[21].description"
+        "trail": "[21].voices[22].description"
       },
       {
         "file": "story",
@@ -82376,7 +82815,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[22].description"
+        "trail": "[21].voices[23].description"
       },
       {
         "file": "story",
@@ -82388,7 +82827,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[23].description"
+        "trail": "[21].voices[24].description"
       },
       {
         "file": "story",
@@ -82400,7 +82839,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[24].description"
+        "trail": "[21].voices[25].description"
       },
       {
         "file": "story",
@@ -82412,7 +82851,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[25].description"
+        "trail": "[21].voices[26].description"
       },
       {
         "file": "story",
@@ -82424,7 +82863,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[26].description"
+        "trail": "[21].voices[27].description"
       },
       {
         "file": "story",
@@ -82436,7 +82875,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[27].description"
+        "trail": "[21].voices[28].description"
       },
       {
         "file": "story",
@@ -82448,7 +82887,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[28].description"
+        "trail": "[21].voices[29].description"
       },
       {
         "file": "story",
@@ -82460,7 +82899,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[29].description"
+        "trail": "[21].voices[30].description"
       },
       {
         "file": "story",
@@ -82472,7 +82911,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[30].description"
+        "trail": "[21].voices[31].description"
       },
       {
         "file": "story",
@@ -82484,7 +82923,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[31].description"
+        "trail": "[21].voices[32].description"
       },
       {
         "file": "story",
@@ -82496,7 +82935,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[32].description"
+        "trail": "[21].voices[33].description"
       },
       {
         "file": "story",
@@ -82508,7 +82947,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[33].description"
+        "trail": "[21].voices[34].description"
       },
       {
         "file": "story",
@@ -82520,7 +82959,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[34].description"
+        "trail": "[21].voices[35].description"
       },
       {
         "file": "story",
@@ -82532,7 +82971,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[35].description"
+        "trail": "[21].voices[36].description"
       },
       {
         "file": "story",
@@ -83174,6 +83613,11 @@
         "trail": "[1].voices[20].name"
       },
       {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].voices[21].name"
+      },
+      {
         "file": "story",
         "category": "story",
         "trail": "[366].titleValue"
@@ -83183,7 +83627,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[21].name"
+        "trail": "[1].voices[22].name"
       },
       {
         "file": "story",
@@ -83195,7 +83639,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[22].name"
+        "trail": "[1].voices[23].name"
       },
       {
         "file": "story",
@@ -83207,7 +83651,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[23].name"
+        "trail": "[1].voices[24].name"
       },
       {
         "file": "story",
@@ -83219,7 +83663,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[24].name"
+        "trail": "[1].voices[25].name"
       },
       {
         "file": "story",
@@ -83231,7 +83675,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[25].name"
+        "trail": "[1].voices[26].name"
       },
       {
         "file": "story",
@@ -83243,7 +83687,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[1].voices[26].name"
+        "trail": "[1].voices[27].name"
       },
       {
         "file": "story",
@@ -89210,6 +89654,11 @@
         "trail": "[19].voices[6].name"
       },
       {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].voices[7].name"
+      },
+      {
         "file": "story",
         "category": "story",
         "trail": "[869].titleValue"
@@ -89219,7 +89668,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[7].name"
+        "trail": "[19].voices[8].name"
       },
       {
         "file": "story",
@@ -89231,7 +89680,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[8].name"
+        "trail": "[19].voices[9].name"
       },
       {
         "file": "story",
@@ -89243,7 +89692,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[9].name"
+        "trail": "[19].voices[10].name"
       },
       {
         "file": "story",
@@ -89255,7 +89704,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[10].name"
+        "trail": "[19].voices[11].name"
       },
       {
         "file": "story",
@@ -89267,7 +89716,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[11].name"
+        "trail": "[19].voices[12].name"
       },
       {
         "file": "story",
@@ -89279,7 +89728,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[12].name"
+        "trail": "[19].voices[13].name"
       },
       {
         "file": "story",
@@ -89291,7 +89740,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[13].name"
+        "trail": "[19].voices[14].name"
       },
       {
         "file": "story",
@@ -89303,7 +89752,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[14].name"
+        "trail": "[19].voices[15].name"
       },
       {
         "file": "story",
@@ -89315,7 +89764,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[15].name"
+        "trail": "[19].voices[16].name"
       },
       {
         "file": "story",
@@ -89327,7 +89776,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[16].name"
+        "trail": "[19].voices[17].name"
       },
       {
         "file": "story",
@@ -89339,7 +89788,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[17].name"
+        "trail": "[19].voices[18].name"
       },
       {
         "file": "story",
@@ -89351,7 +89800,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[18].name"
+        "trail": "[19].voices[19].name"
       },
       {
         "file": "story",
@@ -89363,7 +89812,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[19].name"
+        "trail": "[19].voices[20].name"
       },
       {
         "file": "story",
@@ -89375,7 +89824,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[20].name"
+        "trail": "[19].voices[21].name"
       },
       {
         "file": "story",
@@ -89387,7 +89836,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[21].name"
+        "trail": "[19].voices[22].name"
       },
       {
         "file": "story",
@@ -89399,7 +89848,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[22].name"
+        "trail": "[19].voices[23].name"
       },
       {
         "file": "story",
@@ -89411,7 +89860,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[23].name"
+        "trail": "[19].voices[24].name"
       },
       {
         "file": "story",
@@ -89423,7 +89872,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[24].name"
+        "trail": "[19].voices[25].name"
       },
       {
         "file": "story",
@@ -89435,7 +89884,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[25].name"
+        "trail": "[19].voices[26].name"
       },
       {
         "file": "story",
@@ -89447,7 +89896,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[26].name"
+        "trail": "[19].voices[27].name"
       },
       {
         "file": "story",
@@ -89459,7 +89908,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[27].name"
+        "trail": "[19].voices[28].name"
       },
       {
         "file": "story",
@@ -89471,7 +89920,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[28].name"
+        "trail": "[19].voices[29].name"
       },
       {
         "file": "story",
@@ -89483,7 +89932,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[29].name"
+        "trail": "[19].voices[30].name"
       },
       {
         "file": "story",
@@ -89495,7 +89944,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[19].voices[30].name"
+        "trail": "[19].voices[31].name"
       },
       {
         "file": "story",
@@ -90182,6 +90631,11 @@
         "trail": "[21].voices[20].name"
       },
       {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].voices[21].name"
+      },
+      {
         "file": "story",
         "category": "story",
         "trail": "[950].titleValue"
@@ -90191,7 +90645,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[21].name"
+        "trail": "[21].voices[22].name"
       },
       {
         "file": "story",
@@ -90203,7 +90657,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[22].name"
+        "trail": "[21].voices[23].name"
       },
       {
         "file": "story",
@@ -90215,7 +90669,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[23].name"
+        "trail": "[21].voices[24].name"
       },
       {
         "file": "story",
@@ -90227,7 +90681,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[24].name"
+        "trail": "[21].voices[25].name"
       },
       {
         "file": "story",
@@ -90239,7 +90693,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[25].name"
+        "trail": "[21].voices[26].name"
       },
       {
         "file": "story",
@@ -90251,7 +90705,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[26].name"
+        "trail": "[21].voices[27].name"
       },
       {
         "file": "story",
@@ -90263,7 +90717,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[27].name"
+        "trail": "[21].voices[28].name"
       },
       {
         "file": "story",
@@ -90275,7 +90729,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[28].name"
+        "trail": "[21].voices[29].name"
       },
       {
         "file": "story",
@@ -90287,7 +90741,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[29].name"
+        "trail": "[21].voices[30].name"
       },
       {
         "file": "story",
@@ -90299,7 +90753,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[30].name"
+        "trail": "[21].voices[31].name"
       },
       {
         "file": "story",
@@ -90311,7 +90765,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[31].name"
+        "trail": "[21].voices[32].name"
       },
       {
         "file": "story",
@@ -90323,7 +90777,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[32].name"
+        "trail": "[21].voices[33].name"
       },
       {
         "file": "story",
@@ -90335,7 +90789,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[33].name"
+        "trail": "[21].voices[34].name"
       },
       {
         "file": "story",
@@ -90347,7 +90801,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[34].name"
+        "trail": "[21].voices[35].name"
       },
       {
         "file": "story",
@@ -90359,7 +90813,7 @@
       {
         "file": "characters",
         "category": "characters",
-        "trail": "[21].voices[35].name"
+        "trail": "[21].voices[36].name"
       },
       {
         "file": "story",

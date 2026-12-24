@@ -2,6 +2,7 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import EntityDetailLayout from './EntityDetailLayout.svelte';
   import ProfileList from './ProfileList.svelte';
   import Icon from './Icon.svelte';
@@ -13,6 +14,7 @@
   let isHero = $derived(entity.kind === 'character');
   let section = $derived(isHero ? 'characters' : 'tidemarks');
   let sectionTitle = $derived(t(locale, isHero ? 'characters.title' : 'tidemarks.title'));
+  let figure = $derived(r2Src(entity.assets?.figure?.src) ? entity.assets.figure : null);
   let name = $derived(display(entity.name, locale).text ?? `#${entity.id}`);
   let blocks = $derived(
     [
@@ -48,6 +50,14 @@
       </p>
     {/snippet}
 
+    {#if figure}
+      <!-- The sheet can hold more than the figure: its left share is shown, stretched back to its true shape. -->
+      <figure class="panel mb-4 overflow-hidden p-0" data-figure="characters.fullBody">
+        <div class="mx-auto max-h-[70svh] max-w-full overflow-hidden" style:aspect-ratio="{figure.w} / {figure.h}">
+          <img src={figure.src} alt={`${t(locale, 'characters.fullBody')} · ${name}`} width={figure.w} height={figure.h} loading="lazy" decoding="async" class="h-full max-w-none" style:width="{100 / figure.share}%" />
+        </div>
+      </figure>
+    {/if}
     {#if blocks.length || entity.profile?.length}
       <div class="panel space-y-5 p-4 sm:p-5">
         {#if entity.profile?.length}
