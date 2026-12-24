@@ -54,20 +54,20 @@
 {#if !kinds.length}<NoMatch {locale} {query} onreset={() => ((query = ''), (hideDone = false))} />{/if}
 
 {#snippet taskList(list: any[], once: boolean)}
-  <ul class="row-pairs divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
+  <ul class="slips row-pairs">
     {#each list as task (task.id)}
       {@const title = display(task.title, locale).text}
       {@const desc = display(task.description, locale).text}
       {@const done = once && checklist.done.has(markOf(task))}
-      <li class="flex items-start gap-3 p-3">
-        {#if once}<label class="check-hit"><input type="checkbox" class="check-box check-done mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: [title, desc !== title && desc].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(markOf(task), event.currentTarget.checked)} /></label>{/if}
-        <div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] sm:items-center">
-          <div class="min-w-0">
+      <li class="slip slip-wide" class:slip-done={done}>
+        <div class="slip-main">
+          {#if once}<label class="check-hit"><input type="checkbox" class="check-box check-done mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: [title, desc !== title && desc].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(markOf(task), event.currentTarget.checked)} /></label>{/if}
+          <div class="min-w-0 flex-1">
             <p class="text-sm font-medium {done ? 'text-foam-400 line-through' : 'text-foam-100'}"><RubyText text={title} /></p>
             {#if desc && desc !== title}<p class="mt-0.5 text-xs leading-5 text-foam-400"><RubyText text={desc} /></p>{/if}
           </div>
-          <div class="sm:justify-self-end"><RewardList rewards={task.rewards} {locale} /></div>
         </div>
+        {#if task.rewards?.length}<div class="slip-stub"><RewardList rewards={task.rewards} {locale} /></div>{/if}
       </li>
     {/each}
   </ul>

@@ -75,20 +75,20 @@
 
   <dialog
     bind:this={dialog}
-    class="stat-dialog"
+    class="stat-dialog dialog-corner"
     aria-label={label}
     onclick={(event) => { if (event.target === dialog) dialog?.close(); }}
   >
     <div class="flex max-h-[85vh] flex-col">
-      <div class="flex items-center justify-between gap-2 border-b border-hull-600/60 px-4 py-3">
+      <div class="dialog-band flex items-center justify-between gap-2 px-4 py-3">
         <div class="flex min-w-0 flex-wrap gap-1" role="tablist">
           {#each tabs as tab (tab.id)}
-            <button type="button" role="tab" aria-selected={current === tab.id} class="chip {current === tab.id ? 'chip-ember' : ''}" onclick={() => (active = tab.id)}>
+            <button type="button" role="tab" aria-selected={current === tab.id} class="plate text-xs font-medium" onclick={() => (active = tab.id)}>
               {tab.label}{#if tab.count}<span class="ml-1 font-normal tabular-nums">{tab.count}</span>{/if}
             </button>
           {/each}
         </div>
-        <button type="button" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-foam-300 hover:text-crimson-300" aria-label={t(locale, 'common.close')} onclick={() => dialog?.close()}>
+        <button type="button" class="grid h-8 w-8 shrink-0 place-items-center rounded-md text-current hover:text-crimson-300" aria-label={t(locale, 'common.close')} onclick={() => dialog?.close()}>
           <Icon name="x" className="h-4 w-4" />
         </button>
       </div>

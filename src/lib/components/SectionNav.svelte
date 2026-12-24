@@ -98,7 +98,7 @@
             class="section-nav-link"
           >
             <span><RubyText text={item.label} /></span>
-            {#if item.count !== undefined && item.count !== null}<span class="text-foam-500">{item.count}</span>{/if}
+            {#if item.count !== undefined && item.count !== null}<span class="opacity-75">{item.count}</span>{/if}
           </a>
         </li>
       {/each}

@@ -817,21 +817,7 @@ legend.section-title {
   height: 2.25rem;
   max-width: 4rem;
   flex: 1;
-  border: 1px solid color-mix(in oklab, var(--color-hull-600) 80%, transparent);
-  background: var(--color-hull-800);
   font: 400 0.875rem/1 var(--font-num);
-  color: var(--color-foam-300);
-}
-.floor-picker > button:first-child {
-  border-radius: var(--radius-md) 0 0 var(--radius-md);
-}
-.floor-picker > button:last-child {
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-}
-.floor-picker > button[aria-pressed='true'] {
-  border-color: var(--color-crimson-500);
-  background: var(--color-crimson-500);
-  color: #fff;
 }
 
 /* One part of the page at a time (parts.ts). Until the page runs, the part that the address

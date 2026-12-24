@@ -379,6 +379,27 @@ crew card of the profile lie flat. Do not hide one of them on phones without a r
 Decorative words are Latin and drawn with `content: … / ''`, so they are not read out or found by a
 search in the page. Print and `forced-colors` leave the decoration out.
 
+## Drawn after the game (2026-12-24)
+
+Drawn in CSS after screenshots of the interface of the game; none of its pictures are copied. The two
+drawings, `src/drawings/compass.svg` and `chevrons.svg`, are our own and serve as masks. The colours
+(`--frame-ground`, `--pill`, `--plate*`, `--slip*`) are in `src/game.css`, for both themes.
+
+| Element of the game | Wiki class | Where |
+| --- | --- | --- |
+| Frame whose ground takes the colour of the rarity, bar at the foot | `.mat-tile`, `.portrait-rarity`, `.reward-chip-rarity` | materials, portraits, rewards |
+| Red pill with a cream line, compass and chevrons | `.btn-primary` | the one main action of a view |
+| Dark pill | `.btn` | other actions; `.btn-ghost` stays plain |
+| Beige with dots: received | `.btn-done`, `.slip-done` | what has just been saved or is marked as done |
+| Dark plate with dots; chosen: cream with a red right edge | `.chip-option`, `.floor-picker`, `.section-nav-link`, `.plate` | filters, floors, section bar, tabs. Use `.plate` on a button with `aria-selected` or `aria-pressed` |
+| Ticket with a red edge and the reward on its stub | `.slips` > `.slip` > `.slip-main` + `.slip-stub` | missions, achievements. `.slip-row`: stub always at the right; `.slip-wide`: from 640 px |
+| Round red bar | `.progress-bar` | reading, checklists, planner |
+| Black band with a red line, one large corner | `.dialog-band`, `.dialog-corner`, `.settings-head` | level tables, quick search, settings |
+| Red dot in a dark ring | `.range` | sliders |
+
+These replace the rail with a node, the red head of the settings window and the crimson chips
+described above.
+
 ## Screens of every size (2026-12-23)
 
 Phone, tablet and desktop layouts use the Tailwind breakpoints. Everything outside that range is

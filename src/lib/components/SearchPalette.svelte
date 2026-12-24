@@ -80,17 +80,17 @@
       aria-modal="true"
       aria-labelledby="search-palette-title"
       tabindex="-1"
-      class="relative w-full max-w-xl overflow-hidden rounded-md border border-hull-600 bg-hull-850 shadow-(--shadow-panel) overscroll-contain"
+      class="relative w-full max-w-xl dialog-corner overflow-hidden border border-hull-600 bg-hull-850 shadow-(--shadow-panel) overscroll-contain"
       onkeydown={trapFocus}
     >
-      <div class="flex items-center gap-2 border-b border-hull-600/50 px-3 py-2">
+      <div class="dialog-band flex items-center gap-2 px-3 py-2">
         <Icon name="search" size={15} />
-        <h2 id="search-palette-title" class="text-xs font-medium text-foam-500">
+        <h2 id="search-palette-title" class="text-xs font-medium">
           {t(locale, 'search.palette.title')}
         </h2>
         <button
           type="button"
-          class="ml-auto rounded p-1.5 text-foam-500 transition-colors hover:bg-hull-800 hover:text-foam-100"
+          class="ml-auto rounded p-1.5 text-current transition-colors hover:text-crimson-300"
           aria-label={t(locale, 'search.palette.close')}
           onclick={close}
         >
