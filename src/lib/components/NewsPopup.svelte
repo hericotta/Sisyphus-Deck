@@ -5,36 +5,46 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import { formatDay, textOf } from '#lib/format';
   import { t, type Locale } from '#lib/i18n';
-  import { hideNews } from '#lib/news-read';
+  import { markSeen } from '#lib/news-read';
   import type { Update } from '#lib/server/updates';
   import ContourLines from './ContourLines.svelte';
   import Icon from './Icon.svelte';
   import UpdateText from './UpdateText.svelte';
 
-  // The announcements this visitor has not read, over the first page they open. "Read" puts them
-  // away for good; every other way to close the window brings them back the next day.
-  let { entries, locale }: { entries: Update[]; locale: Locale } = $props();
+  // The newest announcement, once, over the first page the visitor opens.
+  let { entry, locale }: { entry: Update; locale: Locale } = $props();
 
   let dialog: HTMLDialogElement | undefined = $state();
-  let done = false;
+  let words: HTMLDivElement | undefined = $state();
+  /** Phones show the beginning; the rest waits behind "show more" (the style sheet below cuts it). */
+  let whole = $state(false);
+  let cut = $state(false);
 
   onMount(() => {
     // The page of the announcements says the same.
-    if (page.url.pathname === '/announcements') return;
-    dialog?.showModal();
-    dialog?.focus(); // not the close button, which an early press of a key would set off
+    if (page.url.pathname !== '/announcements') {
+      dialog?.showModal();
+      dialog?.focus(); // not the close button, which an early press of a key would set off
+    }
+    // A tab opened in the background has not been seen yet.
+    const mark = () => {
+      if (!document.hidden) markSeen(entry.id);
+    };
+    mark();
+    document.addEventListener('visibilitychange', mark);
+    return () => document.removeEventListener('visibilitychange', mark);
   });
-  onNavigate(() => {
-    if (dialog?.open) putAway(false);
-  });
+  onNavigate(() => dialog?.close());
 
-  /** Marked before the window closes: its close event comes too late for a visitor who leaves at once. */
-  function putAway(read: boolean) {
-    if (done) return;
-    done = true;
-    hideNews(entries.map((entry) => entry.id), read);
-    dialog?.close();
-  }
+  $effect(() => {
+    if (!words) return;
+    const box = words;
+    const observer = new ResizeObserver(() => {
+      if (!whole) cut = box.scrollHeight > box.clientHeight + 1;
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  });
 </script>
 
 <!-- Keys stay in the window: the search box and the search palette of the page listen for some. -->
@@ -44,15 +54,13 @@
   aria-labelledby="news-popup-title"
   tabindex="-1"
   onkeydown={(event) => event.stopPropagation()}
-  onclick={(event) => { if (event.target === dialog) putAway(false); }}
-  oncancel={() => putAway(false)}
-  onclose={() => putAway(false)}
+  onclick={(event) => { if (event.target === dialog) dialog?.close(); }}
 >
   <div class="ticket ticket-red settings-head">
     <ContourLines />
     <span class="ticket-word news-word" data-word="NOTICE" aria-hidden="true"></span>
     <h2 id="news-popup-title" class="tape-label relative">{t(locale, 'nav.announcements')}</h2>
-    <button type="button" class="disc disc-close relative ml-auto" aria-label={t(locale, 'common.close')} onclick={() => putAway(false)}>
+    <button type="button" class="disc disc-close relative ml-auto" aria-label={t(locale, 'common.close')} onclick={() => dialog?.close()}>
       <Icon name="x" size={14} />
     </button>
   </div>
@@ -60,17 +68,20 @@
     <!-- It scrolls, so the keyboard has to reach it. -->
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div class="news-scroll" role="region" aria-labelledby="news-popup-title" tabindex="0">
-      {#each entries as entry (entry.id)}
-        <article aria-labelledby={`popup-${entry.id}`}>
-          <time datetime={entry.date} class="font-num text-sm text-crimson-300">{formatDay(entry.date, locale)}</time>
-          <h3 id={`popup-${entry.id}`} class="mt-0.5 font-display text-lg leading-snug text-foam-100"><RubyText text={textOf(entry.title, locale)} /></h3>
-          <UpdateText {entry} {locale} />
-        </article>
-      {/each}
+      <time datetime={entry.date} class="font-num text-sm text-crimson-300">{formatDay(entry.date, locale)}</time>
+      <h3 class="mt-0.5 font-display text-lg leading-snug text-foam-100"><RubyText text={textOf(entry.title, locale)} /></h3>
+      <div bind:this={words} id="news-popup-text" class="news-text" class:whole class:cut={cut && !whole}>
+        <UpdateText {entry} {locale} />
+      </div>
+      {#if cut}
+        <button type="button" class="news-more" aria-expanded={whole} aria-controls="news-popup-text" onclick={() => (whole = !whole)}>
+          {t(locale, whole ? 'detail.showLess' : 'detail.showMore')}
+          <Icon name="chevron-down" size={14} className={whole ? 'rotate-180' : ''} />
+        </button>
+      {/if}
     </div>
     <div class="news-actions">
-      <button type="button" class="btn" onclick={() => putAway(false)}>{t(locale, 'news.later')}</button>
-      <button type="button" class="btn btn-primary" onclick={() => putAway(true)}>{t(locale, 'news.markRead')}</button>
+      <button type="button" class="btn" onclick={() => dialog?.close()}>{t(locale, 'common.close')}</button>
     </div>
   </div>
 </dialog>
@@ -123,38 +134,57 @@
     outline: 2px solid var(--color-foam-100);
     outline-offset: -3px;
   }
-  article + article {
-    margin-top: 1.25rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-hull-500) 80%, transparent);
-    padding-top: 1rem;
+  .news-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    margin-bottom: -0.75rem;
+    padding-right: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-crimson-300);
   }
   .news-actions {
     display: flex;
     flex: none;
-    flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 0.5rem;
     border-top: 1px solid color-mix(in srgb, var(--color-hull-500) 80%, transparent);
     padding: 0.75rem 1.25rem 1.125rem;
   }
-  /* Phones: the buttons fill the row and are easy to hit. */
+  .news-actions > .btn {
+    min-width: 7rem;
+  }
+  /* Phones, upright or on their side: the beginning of the text, and a button that is easy to hit. */
+  @media (width < 40rem), (height < 30rem) {
+    .news-text:not(.whole) {
+      max-height: 9rem;
+      overflow: hidden;
+    }
+    .news-text.cut {
+      mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+    }
+    .news-actions > .btn {
+      flex: 1;
+      min-height: 2.75rem;
+    }
+  }
+  @media (height < 30rem) {
+    .news-text:not(.whole) {
+      max-height: 5.25rem;
+    }
+  }
   @media (width < 40rem) {
     .news-word {
       width: 7.75rem;
       font-size: 1.75rem;
     }
-    .news-scroll {
-      padding-inline: 1rem;
-    }
+    .news-scroll,
     .news-actions {
       padding-inline: 1rem;
     }
-    .news-actions > .btn {
-      flex: 1 1 auto;
-      min-height: 2.75rem;
-    }
   }
-  /* Watches and cover screens: the buttons scroll with the text, or they leave it no room. */
+  /* Watches and cover screens: the button scrolls with the text, or it leaves it no room. */
   @media (height < 20rem) {
     .news-body {
       display: block;

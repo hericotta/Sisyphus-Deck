@@ -933,8 +933,6 @@ const zh: typeof vi = {
   "news.announcementsDesc": "关于本站运营与素材版权的声明。",
   "news.devlogDesc": "站点新增与修改的内容，最新的在最上方。",
   "news.latest": "最新消息",
-  "news.markRead": "已读，不再显示",
-  "news.later": "稍后再看",
   "home.welcome": "欢迎回来，{name}",
   "profile.create": "创建档案",
   "profile.subtitle": "设置名字并选择游戏头像，无需邮箱或密码。",

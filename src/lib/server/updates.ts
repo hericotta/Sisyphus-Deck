@@ -72,16 +72,16 @@ export const devlog: Update[] = [
     },
     points: [
       {
-        vi: 'Khi có thông báo bạn chưa đọc, nội dung hiện ngay trên trang đầu tiên bạn mở. Chọn "Đã đọc, không hiện lại" để tắt hẳn, hoặc "Để sau" để xem lại sau một ngày.',
-        en: 'An announcement you have not read opens over the first page you visit. Choose "Read, don\'t show again" to put it away for good, or "Later" to see it again after a day.',
-        ja: 'まだ読んでいないお知らせがあると、最初に開いたページの上に表示されます。「既読にして今後表示しない」を選ぶと表示されなくなり、「あとで読む」を選ぶと1日後にもう一度表示されます。',
-        zh: '有未读公告时，会在你打开的第一个页面上弹出。选择「已读，不再显示」后不再弹出，选择「稍后再看」则一天后再次显示。'
+        vi: 'Thông báo mới nhất hiện một lần trên trang đầu tiên bạn mở. Trên điện thoại, nội dung dài được rút gọn; chọn "Xem thêm" để đọc hết.',
+        en: 'The newest announcement opens once, over the first page you visit. On a phone a long text is shortened; choose "Show more" to read all of it.',
+        ja: '最新のお知らせが、最初に開いたページの上に一度だけ表示されます。スマホでは長い文章が省略され、「もっと見る」を選ぶと全文を読めます。',
+        zh: '最新公告会在你打开的第一个页面上弹出一次。手机上较长的内容会折叠，点击「展开」即可阅读全文。'
       },
       {
-        vi: 'Dấu đã đọc được lưu trong trình duyệt này. Nếu bạn đổi thiết bị hoặc xóa dữ liệu trình duyệt, thông báo sẽ hiện lại.',
-        en: 'What you have read is remembered in this browser. On another device, or after you clear the browser data, the announcement shows again.',
-        ja: '既読の情報はこのブラウザに保存されます。別の端末で開いた場合や、ブラウザのデータを削除した場合は、もう一度表示されます。',
-        zh: '已读记录保存在当前浏览器中。更换设备或清除浏览器数据后，公告会再次显示。'
+        vi: 'Muốn đọc lại, bạn mở trang Thông báo. Trình duyệt ghi nhớ thông báo đã hiện, nên nếu bạn đổi thiết bị hoặc xóa dữ liệu trình duyệt, thông báo sẽ hiện lại.',
+        en: 'To read it again, open the announcements page. The browser remembers what it has shown, so the announcement opens again on another device or after you clear the browser data.',
+        ja: 'もう一度読みたいときは、お知らせページを開いてください。表示済みかどうかはブラウザに保存されるため、別の端末で開いた場合や、ブラウザのデータを削除した場合は、もう一度表示されます。',
+        zh: '想再次阅读时，请打开公告页面。浏览器会记住已显示的公告，更换设备或清除浏览器数据后会再次弹出。'
       }
     ],
     link: { href: '/announcements', label: { vi: 'Xem thông báo', en: 'See the announcements', ja: 'お知らせを見る', zh: '查看公告' } }

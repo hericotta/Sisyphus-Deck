@@ -1,38 +1,33 @@
 /**
- * Which announcements this visitor has dealt with. Two cookies hold their ids: `news-read` those
- * read for good, `news-later` those put off for a day. The server reads them to send only what
- * the pop-up still has to show; there is nothing to keep on the server.
+ * The newest announcement opens in a window once per browser. The cookie `news-seen` holds the ids
+ * of those already shown, so the server sends one only while it is new to this visitor; there is
+ * nothing to keep on the server.
  */
-export const READ_COOKIE = 'news-read';
-export const LATER_COOKIE = 'news-later';
+export const SEEN_COOKIE = 'news-seen';
 
-const DAY = 60 * 60 * 24;
-/** The longest a browser keeps a cookie. */
-const FOR_GOOD = DAY * 400;
-const LIMIT = 50;
-/** How many of the newest announcements the pop-up may show: a new visitor does not get the whole list. */
-const IN_POPUP = 3;
+/** The longest a browser keeps a cookie: 400 days. */
+const MAX_AGE = 60 * 60 * 24 * 400;
+/** Older ids are of no use: only the newest announcement is ever shown. */
+const LIMIT = 10;
 
-/** The ids in a cookie, whatever state it is in. */
-export function parseNewsIds(text: string | null | undefined): string[] {
+/** The ids in the cookie, whatever state it is in. */
+export function parseSeen(text: string | null | undefined): string[] {
   const ids = (text ?? '').split('.').filter((id) => /^[a-z][a-z0-9-]{0,63}$/.test(id));
   return [...new Set(ids)].slice(0, LIMIT);
 }
 
-export function withNewsIds(text: string | null | undefined, ids: string[]): string {
-  return parseNewsIds([...ids, ...parseNewsIds(text)].join('.')).join('.');
+export function withSeen(text: string | null | undefined, id: string): string {
+  return parseSeen([id, ...parseSeen(text)].join('.')).join('.');
 }
 
-/** What the pop-up still has to show of a list, newest first, given the visitor's two cookies. */
-export function unreadNews<T extends { id: string }>(entries: T[], ...cookies: (string | undefined)[]): T[] {
-  const done = new Set(cookies.flatMap(parseNewsIds));
-  return entries.slice(0, IN_POPUP).filter((entry) => !done.has(entry.id));
+/** The first of a list that starts with the newest, unless this visitor has seen it. */
+export function newestUnseen<T extends { id: string }>(entries: T[], cookie: string | undefined): T | null {
+  const newest = entries[0];
+  return newest && !parseSeen(cookie).includes(newest.id) ? newest : null;
 }
 
-/** Not to be shown again: ever, once read, or until tomorrow. */
-export function hideNews(ids: string[], read: boolean): void {
-  const name = read ? READ_COOKIE : LATER_COOKIE;
-  const old = document.cookie.split('; ').find((pair) => pair.startsWith(`${name}=`))?.slice(name.length + 1);
+export function markSeen(id: string): void {
+  const old = document.cookie.split('; ').find((pair) => pair.startsWith(`${SEEN_COOKIE}=`))?.slice(SEEN_COOKIE.length + 1);
   const secure = location.protocol === 'https:' ? '; secure' : '';
-  document.cookie = `${name}=${withNewsIds(old, ids)}; path=/; max-age=${read ? FOR_GOOD : DAY}; samesite=lax${secure}`;
+  document.cookie = `${SEEN_COOKIE}=${withSeen(old, id)}; path=/; max-age=${MAX_AGE}; samesite=lax${secure}`;
 }

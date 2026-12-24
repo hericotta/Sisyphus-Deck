@@ -186,9 +186,9 @@
   </div>
 </div>
 
-<!-- Its code is loaded only for a visitor with something to read. -->
-{#if data.news.length}
+<!-- Its code is loaded only for a visitor it is new to. -->
+{#if data.news}
   {#await import('#lib/components/NewsPopup.svelte') then { default: NewsPopup }}
-    <NewsPopup entries={data.news} locale={data.locale} />
+    <NewsPopup entry={data.news} locale={data.locale} />
   {/await}
 {/if}
