@@ -256,6 +256,15 @@ test('the deck skills show their numbers, not the slots of the table', () => {
   assert.match(text, /×3 HP, ×2 attack/);
 });
 
+test('the deck rules give the Ship Energy that the card of Piece makes', () => {
+  const { P1: energy } = table('SdUnit').find((row) => row.Kind === 'Piece');
+  const { rules } = systems.sdeck.modes.find((mode) => mode.id === 'normal');
+  for (const [locale, name] of Object.entries({ zh: '皮皮', vi: 'Piece', en: 'Piece', ja: 'ピース' })) {
+    const line = rules[locale].split('\n').find((text) => text.includes(name) && text.includes('+'));
+    assert.deepEqual(line.slice(line.indexOf(name)).match(/\+\d+/g), [`+${energy}`, `+${energy * 2}`], `${locale}: ${line}`);
+  }
+});
+
 test('deck rewards give what the table of the game holds for each goal', () => {
   // The lines of the text map ("赤晶×100、贝里×20000…") still name the rewards of an earlier build.
   const goals = new Map(table('SdReward').map((row) => [row.ID, row]));

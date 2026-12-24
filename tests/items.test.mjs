@@ -18,6 +18,10 @@ const LOCALES = ['zh', 'vi', 'en', 'ja'];
 const items = read('items.json');
 const inGame = new Map(items.filter((item) => item.inGame).map((item) => [item.id, item]));
 
+test('no item shows a sheet of icons as its picture', () => {
+  assert.deepEqual(items.filter((item) => /\/Item_1\.webp$/.test(item.iconSrc ?? '')).map((item) => item.id), []);
+});
+
 test('items use the names of the text map, in every language', () => {
   const textmaps = { vi: json('crowdin', 'vi-VN', 'data', 'source', 'StringCn_zh-Hans.textmap.json'), en: json('crowdin', 'en-US', 'data', 'source', 'StringCn_zh-Hans.textmap.json') };
   for (const item of items) {

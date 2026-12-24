@@ -62,6 +62,34 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'piece-energy-and-metal-picture',
+    date: '2026-12-24',
+    title: {
+      vi: 'Sửa năng lượng của Piece trong luật Thẻ Bài Boong Tàu và ảnh của Kim loại',
+      en: 'Corrected: the energy of Piece in the Deck Defense rules, the picture of Metal',
+      ja: '甲板防衛戦のルールにあるピースのエネルギーと、「金属」の画像を修正',
+      zh: '修正甲板保卫战规则中皮皮的舰能与“金属”的图片'
+    },
+    points: [
+      {
+        vi: 'Luật chơi nay ghi Piece cho thêm 50 Năng lượng tàu mỗi 9 giây, 100 trong Giai đoạn cuối, đúng với số liệu thẻ hiện tại của game. Số cũ là 55 và 110.',
+        en: 'The rules now say that Piece adds 50 Ship Energy every 9s and 100 in the Final Phase, as the card does in the current game data. The old numbers were 55 and 110.',
+        ja: 'ルールの説明を、現在のゲームデータに合わせて「ピースは9秒ごとに艦エネルギー+50、最終局面では+100」に直しました。以前の数値は55と110でした。',
+        zh: '规则现在写明皮皮每 9 秒额外提供 50 舰能，终极时刻为 100，与游戏当前的卡牌数据一致。旧数值为 55 和 110。'
+      },
+      {
+        vi: 'Vật phẩm Kim loại không còn hiện một tấm ghép nhiều icon. Dữ liệu chưa có ảnh riêng của vật phẩm này.',
+        en: 'The item Metal no longer shows a sheet of many icons. The data has no picture of its own for it yet.',
+        ja: 'アイテム「金属」に、多数のアイコンを並べた画像が表示されないようにしました。このアイテム専用の画像は、まだデータにありません。',
+        zh: '物品“金属”不再显示由多个图标拼成的图片。数据中目前还没有它自己的图片。'
+      }
+    ],
+    link: {
+      href: '/deck-battle',
+      label: { vi: 'Mở trang Thẻ Bài Boong Tàu', en: 'Open Deck Defense', ja: '甲板防衛戦を開く', zh: '前往甲板保卫战' }
+    }
+  },
+  {
     id: 'english-character-stories-rewrite',
     date: '2026-12-24',
     title: {
