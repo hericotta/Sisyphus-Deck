@@ -78,6 +78,9 @@ export function loadArt(root) {
   const avatarSrc = (base) => (base ? mediaSrc('roles', `Role_List2_${UPCOMING_PORTRAIT[base] ?? base}_1`) : null);
   const subAvatarSrc = (base) => (base ? mediaSrc('roles', `Role_List2_${base}Sub1_1`) ?? mediaSrc('head', `Fight_Role_Head_${base}Sub1_1`) : null);
 
+  /** Head cut from a story figure, for the people the game has no portrait of (card-thumbs.py). */
+  const castSrc = (sprite) => (inRepo(`cards/cast/${sprite}.webp`) ? `/cards/cast/${sprite}.webp` : null);
+
   function splashForBase(base) {
     if (!base) return { ...EMPTY_SPLASH };
     const entries = splashByBase.get(base) ?? [];
@@ -112,6 +115,7 @@ export function loadArt(root) {
     mediaSrc,
     iconSrc,
     avatarSrc,
+    castSrc,
     skillIconSrc: (skill) => skillIconById.get(skill.ID) ?? iconSrc(skill.Icon),
     // Voice FileName is "(HeroVoices_X)File"; the clip is voice/File.mp3.
     voiceSrc: (fileName) => mediaSrc('voice', String(fileName || '').replace(/^\([^)]*\)/, ''))

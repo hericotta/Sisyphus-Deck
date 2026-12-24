@@ -30,9 +30,6 @@
     eager?: boolean;
   } = $props();
 
-  // Formation rows as three columns, front on the right (the enemy side).
-  const formationColumn: Record<string, number> = { back: 0, middle: 1, front: 2 };
-
   let broken = $state(false);
   let resolvedSrc = $derived(broken ? null : cardSrc(imageSrc));
   // Card WebPs (scripts/assets/card-thumbs.py) put the face box at 36% of the width, 42% down.
@@ -72,13 +69,9 @@
         <RoleIcon role={role.key} size={18} />
       </span>
     {/if}
-    {#if formation && formation.key in formationColumn}
+    {#if formation}
       <span class="roster-card-badge bottom-1.5" title={formation.label} aria-label={formation.label} role="img">
-        <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
-          {#each [0, 1, 2] as col (col)}
-            <rect x={1 + col * 4.5} y="2" width="3" height="10" rx="1" fill="currentColor" opacity={col === formationColumn[formation.key] ? 1 : 0.28} />
-          {/each}
-        </svg>
+        <RoleIcon role={formation.key} size={14} />
       </span>
     {/if}
   </span>

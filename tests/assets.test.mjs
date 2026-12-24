@@ -88,7 +88,9 @@ test('of the unpacked game packages only the named pictures are taken, and only 
     at(legacy, 'Role_List2_RicochetSub1_1.png'),
     at(legacy, 'Role_List2_RicochetSub1_1_-1007056053708988529.png'),
     at('ui-sprite-common_assets_all', 'cree.png'),
-    'icons/cree.webp'
+    'icons/cree.webp',
+    at('commonart_assets_assets/remote/spineasset/tachiespine', 'Tachie_Cangqi.png', 'Texture2D'),
+    at('commonart_assets_assets/remote/spineasset/tachiespine', 'Tachie_Cangqi.png')
   ];
   const objects = keys.map((key, i) => ({ key, size: 10, etag: String(i), format: key.endsWith('.webp') ? 'WebP' : 'PNG', width: 2, height: 1 }));
   const snapshot = { listedAt: 'x', bucket: 'b', publicBaseUrl: R2.slice(0, -1), objects };
@@ -97,6 +99,7 @@ test('of the unpacked game packages only the named pictures are taken, and only 
   assert.deepEqual(found, [
     ['icons', 'cree', 'icons/cree.webp'],
     ['icons', 'trait_icon_heal', keys[0]],
+    ['tachie', 'tachie_cangqi', keys[7]],
     ['roles', 'role_list2_ricochetsub1_1', keys[4]]
   ]);
   const { splashRegistry } = buildRegistries(snapshot, { heroes: [{ ID: 5001, DataName: 'Zero_Data' }], subCards: [], skills: [] });
@@ -133,12 +136,19 @@ test('image headers are parsed, and all-zero uploads are rejected', () => {
 
 test('the repository ships no game images except the card crops', () => {
   // static/cards/{Base}.webp (characters) and static/cards/tm/{Base}.webp (Tidemarks) are crops of
-  // R2 art, static/cards/sm/... their 300w copies: all made by scripts/assets/card-thumbs.py.
+  // R2 art, static/cards/sm/... their 300w copies, static/cards/cast/{name}.webp the heads of story
+  // figures: all made by scripts/assets/card-thumbs.py.
   const cards = [
     ...readNormalized('characters.json').map((row) => row.assets.cardSrc),
     ...readNormalized('tidemarks.json').map((row) => row.assets.subCardSrc)
   ];
-  const known = new Set(cards.flatMap((src) => [`static${src}`, `static${src.replace('/cards/', '/cards/sm/')}`]));
+  const heads = Object.keys(readAssetJson('card-focus.json').cast).filter((name) => name !== '_comment');
+  const known = new Set([
+    ...cards.flatMap((src) => [`static${src}`, `static${src.replace('/cards/', '/cards/sm/')}`]),
+    ...heads.map((name) => `static/cards/cast/${name}.webp`)
+  ]);
+  const script = fs.readFileSync(path.join(ROOT, 'data', 'normalized', 'story.json'), 'utf8');
+  assert.deepEqual([...new Set([...script.matchAll(/"\/cards\/cast\/([^"]+)\.webp"/g)].map((match) => match[1]))].sort(), heads.sort(), 'every head belongs to someone of the story');
   const files = walk(path.join(ROOT, 'static')).map((file) => path.relative(ROOT, file));
   for (const card of known) assert.ok(files.includes(card), `${card} missing: run scripts/assets/card-thumbs.py`);
   const isCard = (file) => known.has(file);
@@ -226,4 +236,33 @@ test('the class emblems and stickers used by components exist on R2', () => {
   const keys = new Set(readAssetJson('r2-objects.json').objects.map((object) => object.key));
   const wanted = [...[1, 2, 4].map((n) => `icons/role_class_icon_${n}.webp`), ...[5, 7].map((n) => `activity/emote_${n}.webp`)];
   assert.deepEqual(wanted.filter((key) => !keys.has(key)), []);
+});
+
+test('the pictures of the events, the workshops and the crew that the bucket has are shown', () => {
+  const { expedition, lemonKitchen, scratchCards, blockGame, sdeck, life, gacha, cabinLive } = readNormalized('systems.json');
+  for (const [what, sources] of Object.entries({
+    breakthroughs: expedition.breakthroughs.items.map((item) => item.iconSrc),
+    maps: [...expedition.challenges, expedition.endless].map((map) => map.mapSrc),
+    stations: lemonKitchen.stations.map((station) => station.sceneSrc),
+    tickets: scratchCards.tickets.map((ticket) => ticket.imageSrc),
+    figures: blockGame.collection.figures.map((figure) => figure.iconSrc),
+    emotes: sdeck.emotes.items.map((emote) => emote.iconSrc),
+    buildings: life.buildings.map((building) => building.iconSrc),
+    banners: gacha.map((banner) => banner.artSrc),
+    photos: readNormalized('characters.json').map((hero) => hero.assets.photoSrc),
+    talents: readNormalized('characters.json').map((hero) => hero.talentArtSrc),
+    // The quarters (7) are the one cabin whose picture the bucket does not have.
+    cabins: cabinLive.cabins.filter((cabin) => cabin.id !== 7).map((cabin) => cabin.artSrc),
+    stages: readNormalized('stages.json').map((stage) => stage.chapter.artSrc),
+    chapters: readNormalized('stages.json').filter((stage) => stage.chapter.number).map((stage) => stage.chapter.iconSrc)
+  })) {
+    assert.ok(sources.length > 0, what);
+    assert.deepEqual(sources.filter((src) => !src?.startsWith(R2)), [], what);
+  }
+  const keys = new Set(readAssetJson('r2-objects.json').objects.map((object) => object.key));
+  const icons = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'components', 'RoleIcon.svelte'), 'utf8');
+  const list = icons.match(/const LIST = '([^']+)'/)[1];
+  const emblems = [...icons.matchAll(/^    \w+: (['`])(.+)\1,?$/gm)].map((match) => match[2].replace('${LIST}', list));
+  assert.equal(emblems.length, 8);
+  assert.deepEqual(emblems.filter((key) => !keys.has(key)), []);
 });

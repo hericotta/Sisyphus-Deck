@@ -10,7 +10,7 @@ export function buildStages({
   // Story chapters: Stage.Chapter is the ID of a StageChapter row (number, title,
   // summary). ChaperIcon names the chapter's country, whose select screens on R2
   // are numbered in chapter order.
-  const COUNTRY_SCENE = { country_nova: 'bg_chapter_nova', country_ship: 'bg_chapter_sisyphus' };
+  const COUNTRY_SCENE = { country_nova: 'bg_chapter_nova', country_ship: 'bg_chapter_sisyphus', country_victoria: 'bg_chapter_victoria' };
   const storyChapterById = new Map();
   for (const rows of Map.groupBy(tableData.StageChapter || [], (row) => row.ChaperIcon).values()) {
     rows.forEach((row, index) =>
@@ -19,7 +19,8 @@ export function buildStages({
         number: gameText(row.StageChapterNumber),
         name: gameText(row.StageChapterName),
         description: gameText(row.StageChapterDes),
-        artSrc: mediaSrc('scenes', `${COUNTRY_SCENE[row.ChaperIcon]}_${index + 1}`)
+        artSrc: mediaSrc('scenes', `${COUNTRY_SCENE[row.ChaperIcon]}_${index + 1}`),
+        iconSrc: mediaSrc('icons', row.ChaperIcon)
       })
     );
   }
@@ -30,8 +31,19 @@ export function buildStages({
     if (zhMap.has(tower)) return gameText(tower);
     return resDungeonName(id);
   }
+  // Their places (Tower.Background, ResDungeon.Background). The files of those names weigh up to
+  // 2.4 MB; the same places are on R2 as lighter pictures.
+  const MODE_SCENE = {
+    1001: mediaSrc('ui', 'abyss_bg_tower_dock'),
+    1002: mediaSrc('scenes', 'abyss_tower'),
+    2001: mediaSrc('scenes', 'AVG_SCENE_007'),
+    2002: mediaSrc('scenes', 'AVG_SCENE_008'),
+    2003: mediaSrc('scenes', 'AVG_SCENE_023'),
+    2004: mediaSrc('scenes', 'AVG_SCENE_020'),
+    2005: mediaSrc('scenes', 'AVG_SCENE_033')
+  };
   const stages = stageRows.map((stage) => {
-    const chapter = storyChapterById.get(stage.Chapter) ?? { id: stage.Chapter, number: null, name: modeLabel(stage.Chapter), description: null, artSrc: null };
+    const chapter = storyChapterById.get(stage.Chapter) ?? { id: stage.Chapter, number: null, name: modeLabel(stage.Chapter), description: null, artSrc: MODE_SCENE[stage.Chapter] ?? null, iconSrc: null };
     const previewIds = Array.isArray(stage.MonsterPreview) ? stage.MonsterPreview : [];
     const monsters = previewIds.map((previewId) => {
       const enemy = enemyById.get(String(previewId)) || null;

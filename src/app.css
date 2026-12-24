@@ -1298,6 +1298,25 @@
   html[data-theme='light'] .role-icon {
     filter: brightness(0) opacity(0.8);
   }
+  /* The class's emblem behind its talents, as on the game's talent screen. */
+  .talent-ground {
+    position: relative;
+    isolation: isolate;
+  }
+  .talent-emblem {
+    position: absolute;
+    top: -0.5rem;
+    right: 0;
+    z-index: -1;
+    width: 15rem;
+    height: auto;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  html[data-theme='light'] .talent-emblem {
+    filter: brightness(0);
+    opacity: 0.28;
+  }
   /* On the plates of the choices: light on the dark one, dark on the cream one. */
   html .chip-option input:not(:checked) + span .role-icon {
     filter: none;

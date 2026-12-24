@@ -139,7 +139,10 @@
           {#if r2Src(chapter.artSrc)}<img class="page-head-art" src={r2Src(chapter.artSrc)} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
           <ContourLines className="page-head-contour" />
           <div class="page-head-copy">
-            <p class="tape-label mb-2"><RubyText text={display(chapter.number, locale).text} /></p>
+            <div class="mb-2 flex items-center gap-2">
+              {#if r2Src(chapter.iconSrc)}<span class="glyph-plate size-9"><img src={chapter.iconSrc} alt="" width="28" height="28" loading="lazy" decoding="async" class="size-7 object-contain" /></span>{/if}
+              <p class="tape-label"><RubyText text={display(chapter.number, locale).text} /></p>
+            </div>
             <h3 class="font-display text-lg leading-tight text-foam-100 sm:text-xl"><a href={chapter.path} class="link-muted"><RubyText text={display(chapter.title, locale).text} /></a></h3>
             {#if summary}<ClampText text={summary} lines={3} {locale} class="mt-1.5 text-sm leading-5 text-foam-300" />{/if}
           </div>

@@ -50,7 +50,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
     return byLabel;
   }
   const spritesAnywhere = spritesOf(chapters.values());
-  const portraitOf = (sprite) => (sprite ? heroByArt.get(sprite)?.assets?.avatarSrc ?? art.mediaSrc('head', sprite) ?? art.avatarSrc(sprite) : null);
+  const portraitOf = (sprite) => (sprite ? heroByArt.get(sprite)?.assets?.avatarSrc ?? art.mediaSrc('head', sprite) ?? art.avatarSrc(sprite) ?? art.castSrc(sprite) : null);
   const sceneOf = (name) => art.mediaSrc('scenes', name) ?? art.mediaSrc('cg', name);
 
   const stageOf = new Map();

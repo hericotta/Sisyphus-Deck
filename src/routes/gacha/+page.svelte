@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, numberFormat } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -75,6 +76,7 @@
     <section id={`banner-${banner.id}`} class="panel map-card anchor-target p-4 sm:p-5">
       <ContourLines />
       <span class="map-card-number numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      {#if r2Src(banner.artSrc)}<img src={banner.artSrc} alt="" width="310" height="123" loading={index ? 'lazy' : 'eager'} decoding="async" class="mb-3 h-24 w-auto rounded-md sm:float-left sm:mb-2 sm:mr-4" />{/if}
       <div class="flex flex-wrap items-center gap-2 pr-10 sm:pr-16">
         <Icon name="ticket" size={18} className="text-brass-300" />
         <h2 class="font-display text-lg text-foam-100"><RubyText text={name} /></h2>
@@ -95,7 +97,7 @@
         </div>
       {/if}
       {#snippet pools()}
-        <div class="mt-4 grid gap-3 lg:grid-cols-3">
+        <div class="mt-4 grid clear-left gap-3 lg:grid-cols-3">
           {#each RARES as rare (rare)}
             {@const members = banner.pools[rare] ?? []}
             {@const rate = display(banner.rates[rare], locale).text}
@@ -116,7 +118,7 @@
         </div>
       {/snippet}
       {#if coveredBy[banner.id]}
-        <details class="fold mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
+        <details class="fold clear-left mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
           <summary class="cursor-pointer text-xs text-foam-300">
             <RubyText text={tf(locale, 'gacha.samePool', { names: coveredBy[banner.id].map((other) => display(other.name, locale).text ?? `#${other.id}`).join(' + ') })} />
           </summary>

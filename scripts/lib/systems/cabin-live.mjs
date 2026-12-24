@@ -1,6 +1,6 @@
 /** Cabin Live: who is where aboard, and when. */
 
-export function buildCabinLive({ tableData, characters, heroBrief, textOrNull }) {
+export function buildCabinLive({ tableData, characters, heroBrief, textOrNull, mediaSrc }) {
   // ---- Cabin Live (舱内实况): ShipCabin / HeroState / CabinLine / TheaterScene ----
   // HeroState rows place a character in a cabin for an hour range [From, To)
   // (wrapping past midnight; 0–0 is an all-day fallback). HeroId 0 rows are the
@@ -16,6 +16,9 @@ export function buildCabinLive({ tableData, characters, heroBrief, textOrNull })
       name: textOrNull(row.NameKey),
       plate: row.En || null,
       deck: textOrNull(deckKey[row.Deck]),
+      // The quarters (ShipDorm) have no file on R2.
+      artSrc: mediaSrc('scenes', row.Bg),
+      nightSrc: mediaSrc('scenes', row.BgNight),
       description: theaterById.has(row.Theater) ? textOrNull(theaterById.get(row.Theater).DescKey) : null
     }));
   // Source 9 is the everyday schedule. Other sources are situational and left

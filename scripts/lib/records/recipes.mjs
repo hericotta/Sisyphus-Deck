@@ -16,28 +16,33 @@ export function buildRecipes({ tableData, zhMap, gameText, mediaSrc, iconSrc, it
     if (event === 2 && craftBuilding.has(target)) return { building: craftBuilding.get(target).name, level };
     return null;
   }
-  const recipeEntities = recipeRows.map((recipe) => ({
-    kind: 'recipe',
-    id: recipe.ID,
-    path: `/recipes/recipe-${recipe.ID}`,
-    slug: `recipe-${recipe.ID}`,
-    name: gameText(recipe.StringID),
-    description: gameText(recipe.DesStringID),
-    comment: recipe.Comment || null,
-    // The one medical recipe (LifeSkillType 5) pays crafting EXP like the crafting ones.
-    group: recipeGroup(recipe.LifeSkillType === 3 ? 'cooking' : 'crafting'),
-    iconSrc: iconSrc(recipe.Icon),
-    rareLevel: recipe.RareLevel ?? null,
-    building: craftBuilding.get(recipe.Building) ?? null,
-    timeCost: recipe.Timecost ?? null,
-    coinCost: recipe.CoinCost ?? null,
-    exp: recipe.Exp ?? null,
-    rewards: rewardsOf(recipe.RewardList),
-    costs: rewardsOf(recipe.DeductList),
-    unlock: (recipe.UnlockList || []).map(recipeUnlock).filter(Boolean),
-    provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Recipe', originalId: recipe.ID },
-    raw: recipe
-  }));
+  const recipeEntities = recipeRows.map((recipe) => {
+    const name = gameText(recipe.StringID);
+    const rewards = rewardsOf(recipe.RewardList);
+    return {
+      kind: 'recipe',
+      id: recipe.ID,
+      path: `/recipes/recipe-${recipe.ID}`,
+      slug: `recipe-${recipe.ID}`,
+      name,
+      description: gameText(recipe.DesStringID),
+      comment: recipe.Comment || null,
+      // The one medical recipe (LifeSkillType 5) pays crafting EXP like the crafting ones.
+      group: recipeGroup(recipe.LifeSkillType === 3 ? 'cooking' : 'crafting'),
+      // The gifts' recipes name a picture the bucket has only as the gift's own (item_82xxxx).
+      iconSrc: iconSrc(recipe.Icon) ?? rewards.find((reward) => reward.name?.zh === name.zh)?.iconSrc ?? null,
+      rareLevel: recipe.RareLevel ?? null,
+      building: craftBuilding.get(recipe.Building) ?? null,
+      timeCost: recipe.Timecost ?? null,
+      coinCost: recipe.CoinCost ?? null,
+      exp: recipe.Exp ?? null,
+      rewards,
+      costs: rewardsOf(recipe.DeductList),
+      unlock: (recipe.UnlockList || []).map(recipeUnlock).filter(Boolean),
+      provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Recipe', originalId: recipe.ID },
+      raw: recipe
+    };
+  });
 
   // Mode 1 makes ItemID from three of the tier below, Mode 2 takes it apart again.
   const composeEntities = composeRows.map((compose) => {

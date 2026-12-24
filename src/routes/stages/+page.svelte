@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import NoMatch from '#lib/components/NoMatch.svelte';
@@ -21,12 +22,17 @@
 
 <svelte:head><title>{t(locale, 'nav.stages')} · {t(locale, 'site.title')}</title></svelte:head>
 
+{#snippet emblem()}
+  <span class="glyph-plate size-14 sm:size-16"><img src={r2Src(chapter?.iconSrc)} alt="" width="48" height="48" decoding="async" class="size-11 object-contain sm:size-12" /></span>
+{/snippet}
+
 <PageHeader
   domain="voyage"
   microLabel={t(locale, 'domain.voyage.micro')}
   title={chapterTitle || t(locale, 'nav.stages')}
   description={display(chapter?.description, locale).text ?? t(locale, 'stage.desc')}
   art={chapter?.artSrc}
+  actions={r2Src(chapter?.iconSrc) ? emblem : undefined}
 />
 
 <FilterBar

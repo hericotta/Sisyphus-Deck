@@ -23,7 +23,10 @@ export function addOutfits({ tableData, mediaSrc, characters, textOrNull }) {
     hero.outfits = outfits
       .filter((outfit) => outfit.heroId === hero.id)
       .map((outfit, index) => ({ ...outfit, imageSrc: outfitArt(base, outfit.id, index) }));
-    if (hero.assets) hero.assets.fullBodySrc = base ? mediaSrc('tachie', base) : null;
+    if (hero.assets) {
+      hero.assets.fullBodySrc = base ? mediaSrc('tachie', base) : null;
+      hero.assets.photoSrc = base ? mediaSrc('photos', `farewell_photo_${base}`) : null;
+    }
   }
 }
 

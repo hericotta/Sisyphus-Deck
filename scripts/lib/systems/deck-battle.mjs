@@ -119,6 +119,17 @@ export function buildDeckBattle({
         .map((unit) => ({ id: unit.id, name: unit.name, path: unit.path, iconSrc: unit.iconSrc }))
     }))
     .filter((preset) => preset.name && preset.units.length);
+  // The faces both players can send. SdRule counts eight, the texts name four of them.
+  const sdRule = (key) => tableData.SdRule.find((row) => row.Key === key)?.Value ?? 0;
+  const sdEmotes = {
+    cooldownSec: sdRule('EmoteCdMs') / 1000,
+    perMatch: sdRule('EmoteMax'),
+    items: Array.from({ length: sdRule('EmoteCount') }, (_, i) => ({
+      id: i + 1,
+      name: textOrNull(`UI.SDeck.Emote.${i + 1}`),
+      iconSrc: mediaSrc('icons', `emote_${i + 1}`)
+    })).filter((emote) => emote.name)
+  };
   const sdeck = {
     title: textOrNull('UI.SDeck.TitleTwoLine'),
     modes: [
@@ -133,6 +144,7 @@ export function buildDeckBattle({
     units: sdUnits,
     commanders: sdCommanders,
     events: sdEvents,
+    emotes: sdEmotes,
     rewards: sdRewards,
     presets: sdPresets
   };

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { r2Src } from '#lib/assets';
   import Portrait from '#lib/components/Portrait.svelte';
   import ChoiceList from '#lib/components/ChoiceList.svelte';
   import { t, tf, type Locale, type TranslationKey } from '#lib/i18n';
@@ -74,7 +75,8 @@
     <h2 class="section-title mb-3">{t(locale, 'lk.stations')}</h2>
     <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each lk.stations ?? [] as station, index (station.id)}
-        <li class="panel p-4">
+        <li class="panel overflow-hidden p-4">
+          {#if r2Src(station.sceneSrc)}<img src={station.sceneSrc} alt="" width="2048" height="922" loading="lazy" decoding="async" class="-mx-4 -mt-4 mb-3 h-auto w-[calc(100%+2rem)] max-w-none border-b border-hull-600/60" />{/if}
           <p class="flex items-center gap-2 font-display text-base text-foam-100">
             <span class="numeral order-last ml-auto h-9 w-14 shrink-0 text-right contain-strict">{String(index + 1).padStart(2, '0')}</span><RubyText text={text(station.name)} />
           </p>
@@ -96,8 +98,8 @@
           <h3 class="font-display text-base text-foam-100"><RubyText text={text(course.name)} /></h3>
           {#each course.groups as group (group.id)}
             <p class="mt-3 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, `lk.group.${group.id}` as TranslationKey)}</p>
-            <div class="mt-1 flex flex-wrap gap-1.5 text-xs">
-              {#each group.items as item (item.id)}<span class="chip"><RubyText text={text(item.name)} /></span>{/each}
+            <div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+              {#each group.items as item (item.id)}<span class={r2Src(item.iconSrc) ? 'reward-chip py-1 pl-1' : 'chip'}>{#if r2Src(item.iconSrc)}<span class="dish"><img src={item.iconSrc} alt="" width="30" height="30" loading="lazy" decoding="async" /></span>{/if}<RubyText text={text(item.name)} /></span>{/each}
             </div>
           {/each}
         </article>
@@ -183,3 +185,19 @@
     </details>
   </section>
 </div>
+
+<style>
+  /* Cut-out food of every shape: shown whole, not cropped to a square. */
+  .dish {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+  .dish img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

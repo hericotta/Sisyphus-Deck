@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { r2Src } from '#lib/assets';
+  import { cardSrc } from '#lib/assets';
   import { rarityStyle } from '#lib/format';
   import Icon from './Icon.svelte';
 
   // Square portrait of the game itself (crew, Tidemark or monster head) from
-  // R2, with the rarity colour along its foot. Decorative unless `label` is set.
+  // R2 (or the head of a story figure, /cards/cast/), with the rarity colour along its foot. Decorative unless `label` is set.
   let {
     src = null,
     label = '',
@@ -25,7 +25,7 @@
     className?: string;
   } = $props();
 
-  let image = $derived(r2Src(src));
+  let image = $derived(cardSrc(src));
 </script>
 
 <span

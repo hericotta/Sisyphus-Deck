@@ -149,9 +149,10 @@ export function localized(key, zhMap, viMap, enMap = new Map()) {
 }
 
 /** The same text with {0} filled in, in every language. */
-export function fillLocalized(text, value) {
+/** A text with the value put in for {0}, or for the slot of that number. */
+export function fillLocalized(text, value, slot = 0) {
   if (!text) return null;
-  const fill = (part) => (typeof part === 'string' ? part.replaceAll('{0}', String(value)) : part);
+  const fill = (part) => (typeof part === 'string' ? part.replaceAll(`{${slot}}`, String(value)) : part);
   return {
     ...text,
     zh: fill(text.zh),

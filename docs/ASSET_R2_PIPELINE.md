@@ -67,7 +67,7 @@ Snapshot after the 612346.xyz import (2026-12-17T22:35Z, read-only listing):
 | `role/` | 22 | role icons (small) — unused |
 | `cg/` | 19 | `cg/avg_cg_*` — unused |
 | `tachie/` | 16 | `tachie/{Base}.webp` → `hero.assets.fullBodySrc` |
-| `photos/` | 8 | `photos/farewell_photo_{Base}.webp` |
+| `photos/` | 8 | `photos/farewell_photo_{Base}.webp` → `hero.assets.photoSrc`; the other photos come from the packages |
 | `ambient/` | 5 | ambient loops — unused |
 | `fx/` | 2 | effect images — unused |
 
@@ -128,9 +128,16 @@ in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropp
 
 `clean_0.1.3/` and `backfill_0.1.2/` (10,695 files, uploaded on 2026-12-23) are whole game
 versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.mjs`
-names the 77 pictures the site takes from them: talent icons, Abyss supports, dungeon and
-route pictures, currencies, gifts, and the portraits and outfits that were missing. They only
-fill names the bucket's own folders do not have. The rest is counted, not listed.
+names the 255 pictures the site takes from them: talent icons, Abyss supports, dungeon and
+route pictures, currencies, gifts, the portraits and outfits that were missing, and the pictures
+of the event pages (breakthroughs, maps, kitchen, scratch cards, figures, emotes, banners). A pick
+is a cut-out picture (`Sprite/`) unless its `kind` says `Texture2D`. Picks only fill names the
+bucket's own folders do not have. The rest is counted, not listed.
+
+To find pictures a page still lacks, compare the text columns of the game tables with the file
+names of the bucket: a column such as `ShipCabin.Bg` or `ResDungeon.Background` names its file.
+Pictures no table, text or story script names (menu parts, effects, scenery of the mini-games)
+stay unused.
 
 Most other pictures there are already on the site in a lighter format (the 2560x1080 scenes
 are 3 MB as PNG and 100 KB as WebP), so nothing in use was replaced.
@@ -158,7 +165,9 @@ Other asset scripts:
 
 - `scripts/assets/r2-upload.mjs` — **forbidden** (PUTs to R2).
 - `scripts/assets/card-thumbs.py` — reads the splash art from the public bucket and
-  writes the 3:4 card crops of `static/cards/` (plus `sm/` copies). It never uploads.
+  writes the 3:4 card crops of `static/cards/` (plus `sm/` copies) and, for people of the story
+  without a portrait, the 160x160 heads of `static/cards/cast/` (`card-focus.json`, `cast`).
+  It never uploads.
 - `scripts/assets/og-image.mjs` — local derivative generator.
 
 ## Runtime

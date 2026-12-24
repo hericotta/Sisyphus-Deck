@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
+  import { r2Src } from '#lib/assets';
   import Milestones from '#lib/components/Milestones.svelte';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
@@ -57,7 +58,6 @@
     <section class="panel p-4">
       <h2 class="font-display text-base text-foam-100"><RubyText text={text(game.reward?.title)} /></h2>
       {#if text(game.reward?.text)}<p class="mt-2 text-sm leading-6 text-foam-300"><RubyText text={text(game.reward.text)} /></p>{/if}
-      {#if text(game.collection?.title)}<p class="mt-2 text-xs text-foam-400"><span class="chip text-2xs"><RubyText text={text(game.collection.title)} /></span> <RubyText text={text(game.collection?.how)} /></p>{/if}
     </section>
     <section class="panel p-4">
       <h2 class="font-display text-base text-foam-100"><RubyText text={text(game.modes?.title) ?? t(locale, 'bg.modes')} /></h2>
@@ -65,6 +65,23 @@
       {#if text(game.shake?.name)}<p class="mt-3 text-xs leading-5 text-foam-400"><span class="font-semibold text-foam-200"><RubyText text={text(game.shake.name)} />:</span> <RubyText text={text(game.shake.tip)} /></p>{/if}
     </section>
   </div>
+
+  {#if game.collection?.figures?.length}
+    <section class="panel p-4 sm:p-5">
+      <h2 class="section-title"><RubyText text={text(game.collection.title)} /> <span class="text-sm font-normal tabular-nums text-foam-500">· {game.collection.figures.length}</span></h2>
+      {#if text(game.collection.how)}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(game.collection.how)} /></p>{/if}
+      <ul class="mt-3 grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]">
+        {#each game.collection.figures as figure (figure.id)}
+          <li>
+            <a href={figure.path} class="tile grid h-full content-start justify-items-center gap-1 p-1.5 text-center text-2xs leading-4 sm:p-2 sm:text-xs text-foam-200 transition-colors hover:border-crimson-500/50 hover:text-crimson-300">
+              <img src={r2Src(figure.iconSrc)} alt="" width="171" height="256" loading="lazy" decoding="async" class="h-16 w-full object-contain sm:h-24" />
+              <RubyText text={text(figure.name)} />
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
 
   <section><Milestones items={game.milestones ?? []} {locale} /></section>
 </div>

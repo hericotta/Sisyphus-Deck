@@ -27,13 +27,14 @@ function buildIndex() {
   const main = scripts
     .filter((entry) => entry.script.stage)
     .sort((a, b) => a.script.stage.id - b.script.stage.id || PART_ORDER[a.script.part] - PART_ORDER[b.script.part]);
-  const numbers = new Map(getStages().map((stage) => [stage.chapter?.id, stage.chapter?.number]));
+  const stageChapters = new Map(getStages().map((stage) => [stage.chapter?.id, stage.chapter]));
   const chapters = getStory()
     .filter((entry) => entry.kind === 'chapter')
     .map((entry) => ({
       id: entry.id,
       path: entry.path,
-      number: numbers.get(entry.id) ?? null,
+      number: stageChapters.get(entry.id)?.number ?? null,
+      iconSrc: stageChapters.get(entry.id)?.iconSrc ?? null,
       title: entry.titleValue,
       summary: entry.textValue,
       artSrc: entry.bgSrc,
