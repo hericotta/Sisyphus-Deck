@@ -62,6 +62,31 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'japanese-proofread',
+    date: '2026-12-24',
+    title: {
+      vi: 'Đọc lại toàn bộ bản tiếng Nhật, trang thông báo gọn lại',
+      en: 'The Japanese text proofread, and a single announcement',
+      ja: '日本語の文章をすべて読み直し、お知らせを一つに整理',
+      zh: '日语文本全文校对，公告精简为一条'
+    },
+    points: [
+      {
+        vi: 'Bản tiếng Nhật: cốt truyện, kỹ năng, vật phẩm và chữ trên giao diện được đọc lại từng dòng cạnh bản tiếng Trung. Vài câu thoại được sửa, mô tả kỹ năng dùng chung một cách viết.',
+        en: 'Japanese: the story, skills, items and interface were read line by line beside the Chinese. A few lines of dialogue were corrected, and the skill descriptions share one wording.',
+        ja: 'ストーリー、スキル、アイテム、画面の表示を、中国語の原文と一行ずつ照らし合わせて読み直しました。会話の一部を修正し、スキル説明の書き方をそろえています。',
+        zh: '日语：剧情、技能、物品与界面文字均已对照中文逐行重读，修正了几句对话，并统一了技能描述的写法。'
+      },
+      {
+        vi: 'Trang Thông báo giờ chỉ còn một mục: tuyên bố về vận hành trang và bản quyền tài nguyên của game.',
+        en: 'The Announcements page now holds one entry: the statement on the operation of this site and the copyright of the game assets.',
+        ja: 'お知らせのページは、サイトの運営とゲーム素材の著作権についての一件だけになりました。',
+        zh: '公告页面现在只保留一条：关于本站运营与游戏素材版权的声明。'
+      }
+    ],
+    link: { href: '/announcements', label: { vi: 'Xem thông báo', en: 'Read the announcement', ja: 'お知らせを見る', zh: '查看公告' } }
+  },
+  {
     id: 'translation-review',
     date: '2026-12-24',
     title: {
@@ -105,7 +130,7 @@ export const devlog: Update[] = [
       {
         vi: 'Các trang sự kiện có đủ ảnh: Đột Phá Tiềm Năng và bản đồ thử thách của Viễn Chinh Phòng Thủ Tháp, các quầy và món ăn trong Tiệm Ăn Của Laimont, vé cào, bộ sưu tập hình QQ và biểu cảm trong trận thẻ bài.',
         en: "The event pages have their pictures: the Potential Breakthroughs and challenge maps of the Tower Defense Expedition, the stations and dishes of Laimont's Kitchen, the scratch cards, the QQ Figure Collection and the emotes of the deck battles.",
-        ja: 'イベントページの画像がそろいました。タワーディフェンス遠征の潜在能力突破とチャレンジマップ、ライモントのキッチンの調理場と料理、スクラッチカード、QQフィギュア図鑑、甲板防衛戦のスタンプです。',
+        ja: 'イベントページの画像がそろいました。タワーディフェンス遠征の潜在能力突破とチャレンジマップ、ライモントのキッチンの作業台と料理、スクラッチカード、QQフィギュア図鑑、甲板防衛戦のエモートです。',
         zh: '活动页面补全图片：塔防远征的潜能突破与挑战地图、莱蒙的美食店的工作台与菜品、刮刮乐票面、QQ人图鉴，以及甲板保卫战的表情。'
       },
       {
@@ -117,7 +142,7 @@ export const devlog: Update[] = [
       {
         vi: 'Trang nhân vật có thêm 33 lời thoại nghe được, ảnh chụp, biểu tượng hàng đứng và loại sát thương, huy hiệu vai trò sau phần Thiên Phú.',
         en: 'The character pages gain 33 more voice lines to listen to, a photo, icons for the row and the kind of damage, and the emblem of the role behind the talents.',
-        ja: 'キャラクターページに、再生できるボイス33件、写真、隊列とダメージ種別のアイコン、天賦の背景となる役割の紋章を追加しました。',
+        ja: 'キャラクターページに、再生できるボイス33件、写真、ポジションとダメージタイプのアイコン、天賦の背景となるロールの紋章を追加しました。',
         zh: '角色页面新增33条可播放的语音、照片、站位与伤害类型图标，以及天赋栏目背后的职业徽记。'
       },
       {
@@ -135,26 +160,26 @@ export const devlog: Update[] = [
     title: {
       vi: 'Ô vật phẩm vuông trở lại, thêm nhiều trang ngắn hơn trên điện thoại',
       en: 'Square item tiles again, more short pages on phones',
-      ja: 'アイテム枠を正方形に戻し、スマートフォンで短いページを追加',
+      ja: 'アイテム枠を正方形に戻し、スマホで短いページを追加',
       zh: '物品格恢复正方形，手机端更多页面变短'
     },
     points: [
       {
         vi: 'Ảnh vật phẩm trên điện thoại hiện trong ô vuông, không còn bị ép dẹt và cắt mất hai đầu.',
         en: 'On phones the picture of an item stands in a square again, no longer flattened with its top and bottom cut off.',
-        ja: 'スマートフォンのアイテム画像は再び正方形の枠に収まり、上下が切れてつぶれることがなくなりました。',
+        ja: 'スマホのアイテム画像は再び正方形の枠に収まり、上下が切れてつぶれることがなくなりました。',
         zh: '手机端的物品图片重新显示在正方形格子中，不再被压扁、裁掉上下两端。'
       },
       {
         vi: 'Cửa hàng, Nhiệm vụ, Thành tựu, Liên Lạc, Phó bản tài nguyên, Trực Tiếp Khoang Tàu và Tùy Chỉnh hiện từng mục một trên điện thoại; bảng Cấp người chơi hiện 20 cấp mỗi lần.',
         en: 'Shops, Missions, Achievements, Recruitment, Resource Dungeons, Cabin Live and Customization show one section at a time on phones, and the Player Level table 20 levels at a time.',
-        ja: 'ショップ、任務、アチーブメント、スカウト、資源ダンジョン、船室ライブ、カスタマイズは、スマートフォンで一項目ずつ表示します。プレイヤーレベルの表は20レベルずつです。',
+        ja: 'ショップ、任務、アチーブメント、スカウト、資源ダンジョン、船室ライブ、カスタマイズは、スマホで一項目ずつ表示します。プレイヤーレベルの表は20レベルずつです。',
         zh: '商店、任务、成就、招募、资源副本、舱内实况与个性化页面在手机端每次显示一个栏目，玩家等级表每次显示20级。'
       },
       {
         vi: 'Sửa lỗi hai mũi tên trên thanh mục lục nhảy cách một mục trên điện thoại.',
         en: 'Fixed: the two arrows beside the list of sections skipped a section on phones.',
-        ja: 'スマートフォンで、目次の両側の矢印が項目を一つ飛ばしてしまう不具合を修正しました。',
+        ja: 'スマホで、目次の両側の矢印が項目を一つ飛ばしてしまう不具合を修正しました。',
         zh: '修复手机端目录两侧箭头会跳过一个栏目的问题。'
       }
     ],
@@ -179,7 +204,7 @@ export const devlog: Update[] = [
       {
         vi: 'Nút cài đặt, hồ sơ, chuyển trang, trước/sau, nghe lời thoại, đóng cửa sổ và công tắc nhạc nền có kiểu nút tròn, nút vuông của game, giống nhau trên điện thoại và máy tính.',
         en: 'The buttons for settings, profile, pages, previous and next, voice lines and closing a window, and the music switch, follow the round and square buttons of the game, the same on phones and computers.',
-        ja: '設定、プロフィール、ページ送り、前後の移動、ボイス再生、閉じるボタンと音楽のスイッチを、ゲームの丸型・角型ボタンに合わせました。スマートフォンでもパソコンでも同じです。',
+        ja: '設定、プロフィール、ページ送り、前後の移動、ボイス再生、閉じるボタンと音楽のスイッチを、ゲームの丸型・角型ボタンに合わせました。スマホでもパソコンでも同じです。',
         zh: '设置、个人资料、翻页、上一个与下一个、语音播放、关闭窗口的按钮以及音乐开关，均采用游戏中的圆形与方形按钮样式，手机与电脑一致。'
       }
     ],
@@ -204,7 +229,7 @@ export const devlog: Update[] = [
       {
         vi: 'Trên điện thoại và máy tính bảng, thẻ số thứ tự ở trang nhân vật và Vết Triều nằm ngay trên tên, không còn che mặt nhân vật.',
         en: 'On phones and tablets, the number ticket of a character or Tidemark stands right above the name and no longer covers the face.',
-        ja: 'スマートフォンとタブレットでは、キャラクターと汐痕の番号チケットが名前のすぐ上に移り、顔を隠さなくなりました。',
+        ja: 'スマホとタブレットでは、キャラクターと汐痕の番号チケットが名前のすぐ上に移り、顔を隠さなくなりました。',
         zh: '在手机和平板上，角色与汐痕页面的编号票券移到名字上方，不再遮住脸部。'
       }
     ],
@@ -254,7 +279,7 @@ export const devlog: Update[] = [
       {
         vi: 'Trên điện thoại, trang nhân vật chia thành bốn phần: Kỹ Năng, Nuôi, Cốt truyện, Lời thoại. Bấm phần nào thì xem phần đó.',
         en: 'On phones, a character page has four parts: Skills, Build, Story and Voice lines. Tap one to see it.',
-        ja: 'スマートフォンでは、キャラクターページが「スキル」「育成」「ストーリー」「ボイス」の四つに分かれ、タップした部分だけが表示されます。',
+        ja: 'スマホでは、キャラクターページが「スキル」「育成」「ストーリー」「ボイス」の四つに分かれ、タップした部分だけが表示されます。',
         zh: '在手机上，角色页分为技能、养成、剧情、语音四个部分，点哪个就看哪个。'
       },
       {
