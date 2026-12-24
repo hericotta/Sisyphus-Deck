@@ -62,6 +62,34 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'english-main-story-rewrite',
+    date: '2026-12-24',
+    title: {
+      vi: 'Viết lại lời thoại tiếng Anh của cốt truyện chính, thống nhất cách viết chiến đấu',
+      en: 'Main story dialogue rewritten in English, combat texts use one wording',
+      ja: 'メインストーリーの英語台詞を書き直し、戦闘テキストの表記を統一',
+      zh: '重写主线剧情的英文台词，统一战斗文本用词'
+    },
+    points: [
+      {
+        vi: 'Hơn 2.000 câu tiếng Anh ở chương 1 đến chương 4 được viết lại theo văn nói tự nhiên, đối chiếu từng câu với bản tiếng Trung. Mỗi nhân vật giữ giọng riêng: Severin kiêu kỳ, Anthony lém lỉnh, KPW-3 trang trọng, Zero trẻ con.',
+        en: 'More than 2,000 English lines in chapters 1 to 4 now read like natural speech, each one checked against the Chinese. Every character keeps a voice of their own: Severin is haughty, Anthony cheeky, KPW-3 formal, Zero childlike.',
+        ja: '第1章から第4章までの英語の台詞2,000行以上を、中国語の原文と一文ずつ照らし合わせながら自然な話し言葉に書き直しました。プライドの高いセヴェリン、お調子者のアンソニー、堅い口調のKPW-3、子どもらしいゼロなど、それぞれの話し方も生かしています。',
+        zh: '第一章至第四章的 2000 余句英文台词已逐句对照中文重写，读起来更像自然的口语，并保留了每个角色的语气：西维林的傲气、安多尼的油滑、防卫3号的正式、零的孩子气。'
+      },
+      {
+        vi: 'Mô tả Kỹ Năng, Thiên Phú và Vết Triều bằng tiếng Việt và tiếng Anh dùng cùng một cách viết cho cùng một hiệu ứng, ví dụ thời gian hồi chiêu, xác suất kích hoạt và xua tan hiệu ứng.',
+        en: 'Skill, Talent and Tidemark descriptions in Vietnamese and English use the same wording for the same effect, such as cooldowns, trigger chances and dispelling.',
+        ja: 'ベトナム語と英語のスキル、天賦、汐痕の説明で、クールタイム、発動確率、効果の解除など、同じ効果には同じ表現を使うようにしました。',
+        zh: '越南语和英语的技能、天赋、汐痕描述中，相同的效果统一使用相同的写法，例如冷却时间、触发概率和驱散效果。'
+      }
+    ],
+    link: {
+      href: '/story',
+      label: { vi: 'Mở trang Cốt truyện', en: 'Open Story', ja: 'ストーリーを開く', zh: '前往剧情' }
+    }
+  },
+  {
     id: 'card-rules-and-relationship-texts',
     date: '2026-12-24',
     title: {
