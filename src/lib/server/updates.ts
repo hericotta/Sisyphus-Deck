@@ -45,7 +45,7 @@ export const announcements: Update[] = [
         zh: '本站向所有人免费开放，不出售任何商品，不投放广告，也无需注册账号。内容基于游戏测试版本，正式上线时可能有所不同。'
       },
       {
-        vi: 'Tên gọi, nhân vật, hình ảnh, âm thanh, lời thoại và các tài nguyên khác của game thuộc bản quyền của nhà phát triển, nhà phát hành ZeroERA và các chủ sở hữu tương ứng. Trang chỉ dùng chúng để giới thiệu và tra cứu, không nhận quyền sở hữu với bất kỳ tài nguyên nào.',
+        vi: 'Tên gọi, nhân vật, hình ảnh, âm thanh, lời thoại và các tài nguyên khác của game thuộc bản quyền của nhà phát triển, nhà phát hành ZeroERA và các chủ sở hữu tương ứng. Trang chỉ dùng chúng để giới thiệu và tra cứu, không nhận quyền sở hữu đối với bất kỳ tài nguyên nào.',
         en: 'The names, characters, pictures, audio, dialogue and other assets of the game are the copyright of the developer and publisher of ZeroERA and their respective owners. The site uses them only for introduction and reference and claims no ownership of any of them.',
         ja: 'ゲームの名称、キャラクター、画像、音声、台詞、その他の素材の著作権は、ZeroERAの開発元・運営元および各権利者に帰属します。当サイトは紹介と情報提供のためにのみ使用しており、いかなる素材についても権利を主張するものではありません。',
         zh: '游戏的名称、角色、图片、音频、台词及其他素材，版权均归 ZeroERA 的开发商、发行商及相应权利人所有。本站仅将其用于介绍与资料查询，不对任何素材主张所有权。'
@@ -61,6 +61,31 @@ export const announcements: Update[] = [
 ];
 
 export const devlog: Update[] = [
+  {
+    id: 'vietnamese-wording',
+    date: '2026-12-24',
+    title: {
+      vi: 'Kế hoạch bồi dưỡng và câu chữ tiếng Việt mượt hơn',
+      en: 'Smoother Vietnamese wording',
+      ja: 'ベトナム語の文章をより自然に',
+      zh: '越南语文字更加通顺'
+    },
+    points: [
+      {
+        vi: '"Kế hoạch nuôi" đổi tên thành "Kế hoạch bồi dưỡng", phần "Nuôi" ở trang nhân vật thành "Bồi dưỡng".',
+        en: 'In Vietnamese, the planner and the Build part of the character pages have a better name.',
+        ja: 'ベトナム語版で、育成プランとキャラクターページの「育成」の名称を改めました。',
+        zh: '越南语版的“培养规划”和角色页“养成”部分换用了更合适的名称。'
+      },
+      {
+        vi: 'Hơn 100 câu mô tả và ghi chú trên giao diện được viết lại cho rõ và tự nhiên hơn.',
+        en: 'More than 100 Vietnamese descriptions and notes of the interface were rewritten to read more clearly.',
+        ja: 'ベトナム語の画面説明と注記を100件以上、読みやすく書き直しました。',
+        zh: '重写了 100 多条越南语界面说明与注释，读起来更清楚自然。'
+      }
+    ],
+    link: { href: '/planner', label: { vi: 'Mở Kế hoạch bồi dưỡng', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
+  },
   {
     id: 'japanese-proofread',
     date: '2026-12-24',
@@ -277,7 +302,7 @@ export const devlog: Update[] = [
     },
     points: [
       {
-        vi: 'Trên điện thoại, trang nhân vật chia thành bốn phần: Kỹ Năng, Nuôi, Cốt truyện, Lời thoại. Bấm phần nào thì xem phần đó.',
+        vi: 'Trên điện thoại, trang nhân vật chia thành bốn phần: Kỹ Năng, Bồi dưỡng, Cốt truyện, Lời thoại. Bấm phần nào thì xem phần đó.',
         en: 'On phones, a character page has four parts: Skills, Build, Story and Voice lines. Tap one to see it.',
         ja: 'スマホでは、キャラクターページが「スキル」「育成」「ストーリー」「ボイス」の四つに分かれ、タップした部分だけが表示されます。',
         zh: '在手机上，角色页分为技能、养成、剧情、语音四个部分，点哪个就看哪个。'
@@ -374,7 +399,7 @@ export const devlog: Update[] = [
     id: 'posts-and-choices',
     date: '2026-12-23',
     title: {
-      vi: 'Khoảnh khắc như bài đăng, lựa chọn ra lựa chọn',
+      vi: 'Khoảnh khắc như bài đăng, lựa chọn của bạn dễ nhận ra hơn',
       en: 'Moments look like posts, choices like choices',
       ja: 'モーメントは投稿らしく、選択肢は選択肢らしく',
       zh: '动态更像帖子，选项更像选项'
@@ -707,7 +732,7 @@ export const devlog: Update[] = [
     id: 'planner-list',
     date: '2026-12-23',
     title: {
-      vi: 'Kế hoạch nuôi: sao chép danh sách còn thiếu, gọn hơn trên điện thoại',
+      vi: 'Kế hoạch bồi dưỡng: sao chép danh sách còn thiếu, gọn hơn trên điện thoại',
       en: 'Upgrade planner: copy the missing list, shorter on phones',
       ja: '育成プラン：不足リストをコピー、スマホではよりコンパクトに',
       zh: '培养规划：复制所缺清单，手机上更紧凑'
@@ -732,7 +757,7 @@ export const devlog: Update[] = [
         zh: '手机上角色改为四列、材料改为两列显示。'
       }
     ],
-    link: { href: '/planner', label: { vi: 'Mở Kế hoạch nuôi', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
+    link: { href: '/planner', label: { vi: 'Mở Kế hoạch bồi dưỡng', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
   },
   {
     id: 'empty-results',
@@ -862,7 +887,7 @@ export const devlog: Update[] = [
         zh: '剧情页面可隐藏已读内容，并显示每章的阅读进度；角色来信有了清晰的标题。'
       },
       {
-        vi: 'Trang nguyên liệu nâng cấp có ô nhập số đang có, dùng chung với Kế hoạch nuôi.',
+        vi: 'Trang nguyên liệu nâng cấp có ô nhập số đang có, dùng chung với Kế hoạch bồi dưỡng.',
         en: 'Pages of upgrade materials have a field for the amount you own, shared with the upgrade planner.',
         ja: '育成素材のページに所持数を入力できます。入力した数は育成プランと共通です。',
         zh: '培养材料页面可填写持有数量，与培养规划共用。'
@@ -942,7 +967,7 @@ export const devlog: Update[] = [
         zh: '阅读剧情时可以调整文字大小，并看到阅读进度。'
       },
       {
-        vi: 'Trang chủ có thêm ô "Tiến độ của bạn": cốt truyện, kế hoạch nuôi, thành tựu và nhiệm vụ.',
+        vi: 'Trang chủ có thêm ô "Tiến độ của bạn": cốt truyện, kế hoạch bồi dưỡng, thành tựu và nhiệm vụ.',
         en: 'The home page shows "Your progress": the story, your upgrade plan, achievements and tasks.',
         ja: 'ホームに「あなたの進行状況」を追加しました。ストーリー、育成プラン、アチーブメント、任務が対象です。',
         zh: '首页新增"你的进度"：剧情、养成计划、成就与任务。'
@@ -966,14 +991,14 @@ export const devlog: Update[] = [
     id: 'planner-runs',
     date: '2026-12-23',
     title: {
-      vi: 'Kế hoạch nuôi tính được số lượt và Nguyên Khí cần dùng',
+      vi: 'Kế hoạch bồi dưỡng tính được số lượt và Nguyên Khí cần dùng',
       en: 'The planner now counts the runs and the Vigor you need',
       ja: '育成プランで必要な周回数と元気の目安がわかります',
       zh: '培养规划现可估算所需次数与元气值'
     },
     points: [
       {
-        vi: 'Kế hoạch nuôi: mỗi phó bản tài nguyên cho biết cần khoảng bao nhiêu lượt và bao nhiêu Nguyên Khí để gom đủ phần còn thiếu, theo lượng rơi trung bình. Bạn có thể chọn tầng cao nhất mình vượt được.',
+        vi: 'Kế hoạch bồi dưỡng: mỗi phó bản tài nguyên cho biết cần khoảng bao nhiêu lượt và bao nhiêu Nguyên Khí để gom đủ phần còn thiếu, theo lượng rơi trung bình. Bạn có thể chọn tầng cao nhất mình vượt được.',
         en: 'Upgrade planner: each resource dungeon shows about how many runs and how much Vigor it takes to get what is missing, based on the average drops. You can choose the highest floor you are able to clear.',
         ja: '育成プラン：不足分を集めるのに必要な周回数と元気を、資源ダンジョンごとに平均ドロップ数から見積もります。自分がクリアできる最高層も選べます。',
         zh: '培养规划：每个资源副本会按平均掉落估算补齐缺口所需的次数与元气值，并可选择自己能通关的最高层。'
@@ -991,13 +1016,13 @@ export const devlog: Update[] = [
         zh: '商店新增商品图标、按名称筛选，以及每个周期买完全部限购商品的总价。'
       }
     ],
-    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
+    link: { href: '/planner', label: { vi: 'Mở kế hoạch bồi dưỡng', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
   },
   {
     id: 'better-tools',
     date: '2026-12-23',
     title: {
-      vi: 'Tìm kiếm có gợi ý, kế hoạch nuôi biết bạn còn thiếu gì',
+      vi: 'Tìm kiếm có gợi ý, kế hoạch bồi dưỡng biết bạn còn thiếu gì',
       en: 'Search suggestions, and a planner that knows what you are missing',
       ja: '検索候補の表示と、不足分を計算する育成プラン',
       zh: '搜索建议，以及会计算缺口的培养规划'
@@ -1010,7 +1035,7 @@ export const devlog: Update[] = [
         zh: '搜索框会在输入时提示角色、物品、关卡、剧情和页面。快速搜索（Ctrl+K）现在能正常覆盖整个页面显示。'
       },
       {
-        vi: 'Kế hoạch nuôi: nhập nguyên liệu đang có để biết còn thiếu bao nhiêu và phó bản nào rơi ra chúng. Có nút Hoàn tác, và có thể thêm vào kế hoạch ngay từ trang nhân vật, Vết Triều hoặc trang so sánh.',
+        vi: 'Kế hoạch bồi dưỡng: nhập nguyên liệu đang có để biết còn thiếu bao nhiêu và phó bản nào rơi ra chúng. Có nút Hoàn tác, và có thể thêm vào kế hoạch ngay từ trang nhân vật, Vết Triều hoặc trang so sánh.',
         en: 'Upgrade planner: enter the materials you own to see how much is missing and which dungeon drops it. Removals can be undone, and characters and Tidemarks can be added from their own page or from the comparison.',
         ja: '育成プラン：所持している素材を入力すると、不足数と、どのダンジョンでドロップするかがわかります。削除した項目は元に戻せます。キャラクター、汐痕、比較のページから直接追加することもできます。',
         zh: '培养规划：填入已有材料，即可查看缺口以及由哪个副本掉落。移除后可以撤销，也可以从角色页、汐痕页或对比页直接加入规划。'
@@ -1028,7 +1053,7 @@ export const devlog: Update[] = [
         zh: '可以勾选已完成的成就、主线任务和新手任务，并查看剩余奖励。'
       },
       {
-        vi: 'Quay thử Liên Lạc giữ kết quả khi tải lại trang, có nút quay tới 5★ và chuyển thẳng số đang quay sang máy tính xác suất.',
+        vi: 'Quay thử Liên Lạc giữ kết quả khi tải lại trang, có nút quay tới 5★ và chuyển thẳng số lượt đang quay sang máy tính xác suất.',
         en: 'The Recruitment simulator keeps your results after a reload, can pull until a 5★ and hands its count to the calculator.',
         ja: 'スカウトシミュレーターの結果が、ページを再読み込みしても残るようになりました。★5が出るまで引き続けることも、現在のカウントを確率の計算に引き継ぐこともできます。',
         zh: '模拟招募会在刷新后保留结果，可一直抽到5★，并能把当前计数带入概率计算器。'
@@ -1040,7 +1065,7 @@ export const devlog: Update[] = [
         zh: '档案的转移码现在也包含已有材料与已勾选的条目。'
       }
     ],
-    link: { href: '/planner', label: { vi: 'Mở kế hoạch nuôi', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
+    link: { href: '/planner', label: { vi: 'Mở kế hoạch bồi dưỡng', en: 'Open the planner', ja: '育成プランを開く', zh: '打开培养规划' } }
   },
   {
     id: 'your-name',
@@ -1065,7 +1090,7 @@ export const devlog: Update[] = [
         zh: '越南语和英语版的旁白与剧情概要改为以“你”来叙述，角色台词未作改动。'
       },
       {
-        vi: 'Mã chuyển mang hồ sơ, các truyện đã đọc và kế hoạch nuôi sang thiết bị khác.',
+        vi: 'Mã chuyển mang hồ sơ, các truyện đã đọc và kế hoạch bồi dưỡng sang thiết bị khác.',
         en: 'A transfer code takes the profile, the stories you have read and your upgrade plan to another device.',
         ja: '引き継ぎコードを使えば、プロフィール、既読のストーリー、育成プランを別の端末に移せます。',
         zh: '转移码可将档案、已读剧情和培养规划带到其他设备。'
@@ -1083,7 +1108,7 @@ export const devlog: Update[] = [
     id: 'later-data',
     date: '2026-12-23',
     title: {
-      vi: 'Dữ liệu mới hơn, Khoảnh khắc và thẻ cào',
+      vi: 'Dữ liệu mới hơn, Khoảnh khắc và vé cào',
       en: 'Later data, Moments and scratch cards',
       ja: '新しいデータ、モーメント、スクラッチカード',
       zh: '更新的数据、动态与刮刮卡'
@@ -1102,7 +1127,7 @@ export const devlog: Update[] = [
         zh: '动态栏目共有 116 条帖子，附图片和评论。'
       },
       {
-        vi: 'Trang thẻ cào: tỷ lệ, giá trị trung bình và bản chơi thử. Game chưa mở tính năng này.',
+        vi: 'Trang vé cào: tỷ lệ, giá trị trung bình và bản chơi thử. Game chưa mở tính năng này.',
         en: 'A page for the scratch cards: odds, average return and a version to try. The game has not opened them yet.',
         ja: 'スクラッチカードのページを追加しました。確率と平均還元率を確認でき、お試しプレイもできます。この機能は、ゲーム内ではまだ開放されていません。',
         zh: '新增刮刮卡页面：概率、平均收益和试玩。游戏尚未开放此功能。'
@@ -1127,7 +1152,7 @@ export const devlog: Update[] = [
     },
     points: [
       {
-        vi: 'Mô phỏng Liên Lạc 1 lần và 10 lần trên mọi banner, theo tỷ lệ và bảo hiểm của game.',
+        vi: 'Mô phỏng Liên Lạc 1 lần và 10 lần trên mọi kênh, theo tỷ lệ và bảo hiểm của game.',
         en: 'Single and ten-pull simulator on every banner, with the odds and guarantees of the game.',
         ja: 'すべてのスカウトで、単発と10連を試せます。確率と天井はゲームのルールどおりです。',
         zh: '所有卡池均可模拟单抽和十连，概率与保底遵循游戏规则。'
