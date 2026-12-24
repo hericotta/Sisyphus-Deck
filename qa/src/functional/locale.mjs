@@ -12,17 +12,17 @@ async function localeCookie(context) {
   return cookies.find((cookie) => cookie.name === 'locale')?.value ?? '';
 }
 
-/** Opens the settings panel of the top bar and returns its group of languages. */
+/** Opens the settings panel of the top bar and returns its wheel of languages. */
 async function openLanguageMenu(page) {
   const trigger = page.locator('header button[aria-controls="settings-panel"]');
   const panel = page.locator('#settings-panel');
   await clickUntil(page, trigger, () => panel.isVisible(), 'The settings panel did not open');
-  return panel.locator('[role="radiogroup"][aria-labelledby="settings-language"]');
+  return panel.locator('[role="listbox"][aria-labelledby="settings-language"]');
 }
 
 async function selectedLanguage(page) {
   const languages = await openLanguageMenu(page);
-  const selected = languages.locator('[role="radio"][aria-checked="true"]');
+  const selected = languages.locator('[role="option"][aria-current="true"][aria-selected="true"]');
   const count = await selected.count();
   const text = count ? await selected.first().innerText() : '';
   await page.keyboard.press('Escape');
@@ -71,18 +71,23 @@ export const localeTests = [
     preconditions: 'The browser context starts in Vietnamese.',
     steps: [
       'Set locale=vi and open /characters.',
-      'Open the settings panel in the top bar and pick English.',
+      'Open the settings panel in the top bar and turn the language wheel to English.',
+      'Assert that the page is still Vietnamese, then press the confirm button beside the wheel.',
       'Assert html lang=en and cookie persistence after reload.'
     ],
-    expected: 'Switching to English changes the document language, navigation labels and persists via cookie.',
+    expected: 'The language changes only when it is confirmed: then the document language and the navigation labels are English, and the choice persists via cookie.',
     async run(ctx) {
       try {
         await setLocaleCookie(ctx.context, ctx.baseUrl, 'vi');
         await ctx.goto('/characters');
         assertEqual(await ctx.page.getAttribute('html', 'lang'), 'vi', 'Precondition failed: page is not vi');
-        const english = (await openLanguageMenu(ctx.page)).locator('a[role="radio"]').filter({ hasText: 'English' }).first();
-        assert(await english.isVisible(), 'English locale link is not visible');
-        await english.click();
+        const languages = await openLanguageMenu(ctx.page);
+        await languages.locator('[role="option"]').filter({ hasText: 'English' }).click();
+        await languages.locator('[role="option"][aria-selected="true"]').filter({ hasText: 'English' }).waitFor();
+        await ctx.page.waitForTimeout(500);
+        assertEqual(await ctx.page.getAttribute('html', 'lang'), 'vi', 'The language changed before it was confirmed');
+        assertEqual(await localeCookie(ctx.context), 'vi', 'The locale cookie changed before the language was confirmed');
+        await ctx.page.locator('#settings-panel .lang-confirm').click();
         await ctx.page.waitForFunction(() => document.documentElement.lang === 'en', null, { timeout: 15000 });
         assertEqual(await localeCookie(ctx.context), 'en', 'Locale cookie was not updated to en');
         const heading = await mainHeading(ctx.page);

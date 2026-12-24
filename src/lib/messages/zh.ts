@@ -916,6 +916,7 @@ const zh: typeof vi = {
   "home.searchLabel": "从首页快速搜索",
   "settings.title": "设置",
   "settings.language": "语言",
+  "settings.confirm": "确认",
   "settings.theme": "外观",
   "settings.light": "浅色",
   "settings.dark": "深色",

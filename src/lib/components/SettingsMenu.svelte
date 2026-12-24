@@ -1,51 +1,24 @@
 <script lang="ts">
   import RubyText from '#lib/components/RubyText.svelte';
   import { onMount } from 'svelte';
-  import { page } from '$app/state';
-  import { invalidateAll } from '$app/navigation';
   import { t, type Locale } from '#lib/i18n';
   import type { LanguageOption } from '#lib/languages';
   import { applyTheme, currentTheme, type Theme } from '#lib/theme';
   import { BGM_TRACKS, bgm, formatDuration, trackTitle } from '#lib/bgm.svelte';
   import ContourLines from './ContourLines.svelte';
   import Icon from './Icon.svelte';
+  import LanguagePicker from './LanguagePicker.svelte';
 
   let { locale, languages = [] }: { locale: Locale; languages?: LanguageOption[] } = $props();
 
   let open = $state(false);
-  let switching = $state(false);
   let theme = $state<Theme>('dark');
   let root: HTMLDivElement | undefined = $state();
   let trigger: HTMLButtonElement | undefined = $state();
 
-  let currentUrl = $derived(`${page.url.pathname}${page.url.search}`);
-
   onMount(() => {
     theme = currentTheme();
   });
-
-  /** No-JS fallback: the server sets the cookie and redirects back. */
-  function hrefFor(option: LanguageOption): string {
-    return `/api/locale/${encodeURIComponent(option.code)}?redirect=${encodeURIComponent(currentUrl)}`;
-  }
-
-  /** Switch language in place (cookie + reload data) so the music keeps playing. */
-  async function chooseLanguage(event: MouseEvent, option: LanguageOption) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    event.preventDefault();
-    if (option.code === locale || switching) return;
-    switching = true;
-    const secure = location.protocol === 'https:' ? '; secure' : '';
-    document.cookie = `locale=${encodeURIComponent(option.code)}; path=/; max-age=31536000; samesite=lax${secure}`;
-    document.documentElement.lang = option.htmlLang;
-    try {
-      await invalidateAll();
-    } catch {
-      location.href = hrefFor(option);
-    } finally {
-      switching = false;
-    }
-  }
 
   function chooseTheme(next: Theme) {
     theme = next;
@@ -132,24 +105,7 @@
 
       <div class="settings-section">
         <p class="settings-label" id="settings-language">{t(locale, 'settings.language')}</p>
-        <div class="settings-list" role="radiogroup" aria-labelledby="settings-language" tabindex="-1" onkeydown={onRadioKeydown}>
-          {#each languages as option (option.code)}
-            {@const active = option.code === locale}
-            <a
-              href={hrefFor(option)}
-              role="radio"
-              aria-checked={active}
-              tabindex={active ? 0 : -1}
-              lang={option.htmlLang}
-              class="settings-option"
-              onclick={(event) => chooseLanguage(event, option)}
-            >
-              <span class="settings-code">{option.short}</span>
-              <span class="min-w-0 flex-1 truncate">{option.label}</span>
-              {#if active}<Icon name="check" size={14} className="settings-check" />{/if}
-            </a>
-          {/each}
-        </div>
+        <LanguagePicker {locale} {languages} labelledby="settings-language" />
       </div>
 
       <div class="settings-section settings-row">

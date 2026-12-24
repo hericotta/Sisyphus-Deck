@@ -916,6 +916,7 @@ const ja: typeof vi = {
   "home.searchLabel": "ホームからクイック検索",
   "settings.title": "設定",
   "settings.language": "言語",
+  "settings.confirm": "決定",
   "settings.theme": "外観",
   "settings.light": "ライト",
   "settings.dark": "ダーク",

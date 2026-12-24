@@ -915,6 +915,7 @@ const vi = {
   "home.searchLabel": "Tìm nhanh từ trang chủ",
   "settings.title": "Cài Đặt",
   "settings.language": "Ngôn ngữ",
+  "settings.confirm": "Xác nhận",
   "settings.theme": "Giao diện",
   "settings.light": "Sáng",
   "settings.dark": "Tối",
