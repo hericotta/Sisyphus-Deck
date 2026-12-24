@@ -1,11 +1,47 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T23:25:02.968Z",
+  "generatedAt": "2026-12-24T00:01:39.563Z",
   "generatedBy": "scripts/assets/r2-index.mjs",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "sections": {
     "icons": {
+      "abyssbuff_90001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90001.png",
+        "bytes": 25066,
+        "width": 254,
+        "height": 254
+      },
+      "abyssbuff_90002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90002.png",
+        "bytes": 33026,
+        "width": 254,
+        "height": 254
+      },
+      "abyssbuff_90003": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90003.png",
+        "bytes": 32159,
+        "width": 254,
+        "height": 254
+      },
+      "abyssbuff_90004": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90004.png",
+        "bytes": 37737,
+        "width": 254,
+        "height": 254
+      },
+      "abyssbuff_90005": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90005.png",
+        "bytes": 29192,
+        "width": 254,
+        "height": 254
+      },
+      "abyssbuff_90006": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90006.png",
+        "bytes": 32800,
+        "width": 254,
+        "height": 254
+      },
       "achievement_icon_armament": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/achievement_icon_armament.webp",
         "bytes": 17348,
@@ -245,6 +281,12 @@
         "bytes": 9430,
         "width": 256,
         "height": 256
+      },
+      "cree": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/cree.png",
+        "bytes": 93016,
+        "width": 221,
+        "height": 222
       },
       "debuff_attackdown": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Debuff_AttackDown.webp",
@@ -684,6 +726,66 @@
         "width": 256,
         "height": 128
       },
+      "item_820001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820001.png",
+        "bytes": 27234,
+        "width": 320,
+        "height": 135
+      },
+      "item_820002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820002.png",
+        "bytes": 29537,
+        "width": 320,
+        "height": 135
+      },
+      "item_820003": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820003.png",
+        "bytes": 27602,
+        "width": 320,
+        "height": 135
+      },
+      "item_820004": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820004.png",
+        "bytes": 27204,
+        "width": 320,
+        "height": 135
+      },
+      "item_820005": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820005.png",
+        "bytes": 23995,
+        "width": 320,
+        "height": 135
+      },
+      "item_820006": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820006.png",
+        "bytes": 21085,
+        "width": 320,
+        "height": 135
+      },
+      "item_820007": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820007.png",
+        "bytes": 32806,
+        "width": 320,
+        "height": 135
+      },
+      "item_820008": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820008.png",
+        "bytes": 25914,
+        "width": 320,
+        "height": 135
+      },
+      "item_820009": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820009.png",
+        "bytes": 17827,
+        "width": 320,
+        "height": 135
+      },
+      "item_820010": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820010.png",
+        "bytes": 21766,
+        "width": 320,
+        "height": 135
+      },
       "item_andonisub1_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Item_AndoniSub1_1.webp",
         "bytes": 23024,
@@ -821,6 +923,12 @@
         "bytes": 364,
         "width": 128,
         "height": 128
+      },
+      "psyche": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/psyche.png",
+        "bytes": 18951,
+        "width": 109,
+        "height": 110
       },
       "role_attribute_icon_dark": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/role_attribute_icon_dark.webp",
@@ -1451,6 +1559,270 @@
         "bytes": 2982,
         "width": 256,
         "height": 256
+      },
+      "trait_icon_chaoyi_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ChaoYi_1.png",
+        "bytes": 4488,
+        "width": 172,
+        "height": 147
+      },
+      "trait_icon_chaoyi_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ChaoYi_2.png",
+        "bytes": 13091,
+        "width": 215,
+        "height": 201
+      },
+      "trait_icon_chaoyi_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ChaoYi_3.png",
+        "bytes": 14976,
+        "width": 224,
+        "height": 216
+      },
+      "trait_icon_dmgtakendown": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_DmgTakenDown.png",
+        "bytes": 8987,
+        "width": 220,
+        "height": 229
+      },
+      "trait_icon_dmgup": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_DmgUp.png",
+        "bytes": 6149,
+        "width": 218,
+        "height": 237
+      },
+      "trait_icon_fenglei_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_FengLei_1.png",
+        "bytes": 7318,
+        "width": 197,
+        "height": 211
+      },
+      "trait_icon_fenglei_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_FengLei_2.png",
+        "bytes": 8112,
+        "width": 200,
+        "height": 211
+      },
+      "trait_icon_fenglei_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_FengLei_3.png",
+        "bytes": 11274,
+        "width": 201,
+        "height": 217
+      },
+      "trait_icon_heal": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_Heal.png",
+        "bytes": 7521,
+        "width": 241,
+        "height": 224
+      },
+      "trait_icon_jianren_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JianRen_1.png",
+        "bytes": 7798,
+        "width": 178,
+        "height": 187
+      },
+      "trait_icon_jianren_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JianRen_2.png",
+        "bytes": 11199,
+        "width": 204,
+        "height": 214
+      },
+      "trait_icon_jianren_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JianRen_3.png",
+        "bytes": 14001,
+        "width": 229,
+        "height": 214
+      },
+      "trait_icon_jiazhu_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JiaZhu_1.png",
+        "bytes": 9881,
+        "width": 201,
+        "height": 222
+      },
+      "trait_icon_jiazhu_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JiaZhu_2.png",
+        "bytes": 5316,
+        "width": 214,
+        "height": 224
+      },
+      "trait_icon_jiazhu_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JiaZhu_3.png",
+        "bytes": 18634,
+        "width": 250,
+        "height": 250
+      },
+      "trait_icon_jinyu": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JinYu.png",
+        "bytes": 10505,
+        "width": 200,
+        "height": 236
+      },
+      "trait_icon_jufu": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JuFu.png",
+        "bytes": 11673,
+        "width": 176,
+        "height": 217
+      },
+      "trait_icon_kantou_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KanTou_1.png",
+        "bytes": 7337,
+        "width": 242,
+        "height": 136
+      },
+      "trait_icon_kantou_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KanTou_2.png",
+        "bytes": 10483,
+        "width": 224,
+        "height": 195
+      },
+      "trait_icon_kantou_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KanTou_3.png",
+        "bytes": 12350,
+        "width": 224,
+        "height": 223
+      },
+      "trait_icon_kuangxiang_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KuangXiang_1.png",
+        "bytes": 4618,
+        "width": 177,
+        "height": 152
+      },
+      "trait_icon_kuangxiang_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KuangXiang_2.png",
+        "bytes": 6786,
+        "width": 191,
+        "height": 173
+      },
+      "trait_icon_kuangxiang_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KuangXiang_3.png",
+        "bytes": 13495,
+        "width": 226,
+        "height": 243
+      },
+      "trait_icon_niepan_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_NiePan_1.png",
+        "bytes": 9471,
+        "width": 208,
+        "height": 213
+      },
+      "trait_icon_niepan_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_NiePan_3.png",
+        "bytes": 12559,
+        "width": 208,
+        "height": 211
+      },
+      "trait_icon_qinshi_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_QinShi_1.png",
+        "bytes": 5791,
+        "width": 187,
+        "height": 166
+      },
+      "trait_icon_qinshi_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_QinShi_2.png",
+        "bytes": 10692,
+        "width": 210,
+        "height": 211
+      },
+      "trait_icon_qinshi_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_QinShi_3.png",
+        "bytes": 13478,
+        "width": 239,
+        "height": 231
+      },
+      "trait_icon_shanxing_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShanXing_1.png",
+        "bytes": 8963,
+        "width": 189,
+        "height": 175
+      },
+      "trait_icon_shanxing_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShanXing_3.png",
+        "bytes": 13737,
+        "width": 224,
+        "height": 203
+      },
+      "trait_icon_shaxue_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShaXue_1.png",
+        "bytes": 6781,
+        "width": 197,
+        "height": 152
+      },
+      "trait_icon_shaxue_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShaXue_2.png",
+        "bytes": 9852,
+        "width": 209,
+        "height": 188
+      },
+      "trait_icon_tianlin_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TianLin_1.png",
+        "bytes": 4753,
+        "width": 176,
+        "height": 136
+      },
+      "trait_icon_tianlin_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TianLin_2.png",
+        "bytes": 7528,
+        "width": 193,
+        "height": 159
+      },
+      "trait_icon_tiwang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TiWang.png",
+        "bytes": 10337,
+        "width": 215,
+        "height": 211
+      },
+      "trait_icon_tonggui_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TongGui_1.png",
+        "bytes": 12842,
+        "width": 226,
+        "height": 209
+      },
+      "trait_icon_tonggui_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TongGui_3.png",
+        "bytes": 15840,
+        "width": 244,
+        "height": 232
+      },
+      "trait_icon_wansheng_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_WanSheng_1.png",
+        "bytes": 7425,
+        "width": 229,
+        "height": 198
+      },
+      "trait_icon_wansheng_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_WanSheng_2.png",
+        "bytes": 9535,
+        "width": 229,
+        "height": 198
+      },
+      "trait_icon_wansheng_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_WanSheng_3.png",
+        "bytes": 14471,
+        "width": 235,
+        "height": 214
+      },
+      "trait_icon_yuhui_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_YuHui_1.png",
+        "bytes": 7081,
+        "width": 158,
+        "height": 186
+      },
+      "trait_icon_yuhui_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_YuHui_3.png",
+        "bytes": 11360,
+        "width": 212,
+        "height": 213
+      },
+      "trait_icon_zhuore_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ZhuoRe_2.png",
+        "bytes": 8200,
+        "width": 194,
+        "height": 215
+      },
+      "trait_icon_zhuore_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ZhuoRe_3.png",
+        "bytes": 13278,
+        "width": 217,
+        "height": 220
       },
       "zero": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/icons/Zero.webp",
@@ -4912,6 +5284,12 @@
         "width": 1600,
         "height": 675
       },
+      "abysstower_1001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssTower_1001.png",
+        "bytes": 233239,
+        "width": 439,
+        "height": 512
+      },
       "avg_scene_001": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/scenes/AVG_SCENE_001.webp",
         "bytes": 58884,
@@ -5415,6 +5793,36 @@
         "bytes": 283230,
         "width": 2560,
         "height": 1080
+      },
+      "resdungeonbanner_2001": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2001.png",
+        "bytes": 156646,
+        "width": 512,
+        "height": 250
+      },
+      "resdungeonbanner_2002": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2002.png",
+        "bytes": 142012,
+        "width": 512,
+        "height": 250
+      },
+      "resdungeonbanner_2003": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2003.png",
+        "bytes": 69896,
+        "width": 512,
+        "height": 250
+      },
+      "resdungeonbanner_2004": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2004.png",
+        "bytes": 150538,
+        "width": 512,
+        "height": 250
+      },
+      "resdungeonbanner_2005": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2005.png",
+        "bytes": 62749,
+        "width": 512,
+        "height": 250
       }
     },
     "cg": {
@@ -5660,6 +6068,12 @@
         "width": 243,
         "height": 512
       },
+      "skin_list_kpw_3sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_KPW-3Sub1_1.png",
+        "bytes": 79584,
+        "width": 243,
+        "height": 512
+      },
       "skin_list_laimont_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_Laimont_1.webp",
         "bytes": 25884,
@@ -5732,9 +6146,21 @@
         "width": 243,
         "height": 512
       },
+      "skin_list_ricochetsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_RicochetSub1_1.png",
+        "bytes": 182193,
+        "width": 243,
+        "height": 512
+      },
       "skin_list_rtw_5_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/skins/Skin_List_RTW-5_1.webp",
         "bytes": 13866,
+        "width": 243,
+        "height": 512
+      },
+      "skin_list_rtw_5sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_RTW-5Sub1_1.png",
+        "bytes": 99198,
         "width": 243,
         "height": 512
       },
@@ -6329,6 +6755,12 @@
         "bytes": 7154,
         "width": 140,
         "height": 140
+      },
+      "monster_square_head_coviello": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/spritemonster_assets_assets/remote/sprite/mosterheadicon/Sprite/Monster_Square_Head_Coviello.png",
+        "bytes": 34328,
+        "width": 131,
+        "height": 134
       },
       "monster_square_head_cutterfish": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/head/Monster_Square_Head_Cutterfish.webp",
@@ -7802,9 +8234,21 @@
         "width": 256,
         "height": 256
       },
+      "role_list2_favoraxe_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_FavorAXE_1_4417176335275382578.png",
+        "bytes": 130076,
+        "width": 256,
+        "height": 256
+      },
       "role_list2_favorfang_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_FavorFang_1.webp",
         "bytes": 18392,
+        "width": 256,
+        "height": 256
+      },
+      "role_list2_favormikololo_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_FavorMikololo_1_-1863602403834177145.png",
+        "bytes": 104567,
         "width": 256,
         "height": 256
       },
@@ -7886,6 +8330,12 @@
         "width": 256,
         "height": 256
       },
+      "role_list2_kpw_3sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_KPW-3Sub1_1.png",
+        "bytes": 87647,
+        "width": 238,
+        "height": 234
+      },
       "role_list2_laimont_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Laimont_1.webp",
         "bytes": 22866,
@@ -7964,11 +8414,23 @@
         "width": 256,
         "height": 256
       },
+      "role_list2_ricochetsub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_RicochetSub1_1_-1007056053708988529.png",
+        "bytes": 135476,
+        "width": 256,
+        "height": 256
+      },
       "role_list2_rtw_5_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_RTW-5_1.webp",
         "bytes": 17616,
         "width": 256,
         "height": 256
+      },
+      "role_list2_rtw_5sub1_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_RTW-5Sub1_1.png",
+        "bytes": 85292,
+        "width": 256,
+        "height": 213
       },
       "role_list2_rydon_1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/roles/Role_List2_Rydon_1.webp",

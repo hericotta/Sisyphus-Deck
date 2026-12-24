@@ -1,7 +1,19 @@
 {
-  "listedAt": "2026-12-21T23:25:02.968Z",
+  "listedAt": "2026-12-24T00:01:39.563Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
+  "packages": {
+    "backfill_0.1.2": {
+      "files": 4882,
+      "bytes": 1170018266,
+      "used": 16
+    },
+    "clean_0.1.3": {
+      "files": 5813,
+      "bytes": 1398218556,
+      "used": 61
+    }
+  },
   "objects": [
     {
       "key": "102_Joshua_Attack_1__Thought_Bind__.webp",
@@ -4726,6 +4738,166 @@
       "format": "audio"
     },
     {
+      "key": "backfill_0.1.2/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_KPW-3Sub1_1.png",
+      "size": 79584,
+      "etag": "659b4fe8e19f709ce0c5ed1ef7862da1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:17:15.460Z",
+      "width": 243,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_RTW-5Sub1_1.png",
+      "size": 99198,
+      "etag": "2ddfe6c6fda55c0733d91ad13f08b395",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:17:21.784Z",
+      "width": 243,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/sprite-hero_assets_assets/remote/sprite/herosprite/heroskinlist/Sprite/Skin_List_RicochetSub1_1.png",
+      "size": 182193,
+      "etag": "2a919ec208b3914e825eb577211e977b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:17:24.676Z",
+      "width": 243,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_FavorAXE_1_4417176335275382578.png",
+      "size": 130076,
+      "etag": "034c07c92f64c6386b70d83b383f4df4",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:49:36.207Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_FavorMikololo_1_-1863602403834177145.png",
+      "size": 104567,
+      "etag": "9c876a5b61d4d90f913e7b16d3378c96",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:49:37.464Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_KPW-3Sub1_1.png",
+      "size": 87647,
+      "etag": "43f9ec5ac41fffed3862c3f926a4712d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:49:46.500Z",
+      "width": 238,
+      "height": 234,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_RTW-5Sub1_1.png",
+      "size": 85292,
+      "etag": "d7dcfaeea6f752f06fcb06d9c7ffe411",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:49:54.370Z",
+      "width": 256,
+      "height": 213,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/sprite-subcard_assets_assets/remote/sprite/subcardsprite/legacy/Sprite/Role_List2_RicochetSub1_1_-1007056053708988529.png",
+      "size": 135476,
+      "etag": "5932b54f06ae25c8dbd0f56e5e3e23e4",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:50:01.573Z",
+      "width": 256,
+      "height": 256,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/spritemonster_assets_assets/remote/sprite/mosterheadicon/Sprite/Monster_Square_Head_Coviello.png",
+      "size": 34328,
+      "etag": "23bd4a4c00392803be328021149eeae8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:35:44.103Z",
+      "width": 131,
+      "height": 134,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90001.png",
+      "size": 25066,
+      "etag": "2b6bfc0a9fc9299fc1b2741e5f9f5c7a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:47:35.477Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90002.png",
+      "size": 33026,
+      "etag": "4a97601d07fdd4439969896e455df721",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:47:34.107Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90003.png",
+      "size": 32159,
+      "etag": "3027788f863f002b223956e0cbbd0bfa",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:47:33.919Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90004.png",
+      "size": 37737,
+      "etag": "fc657758115ed8c3c668ad2a129cac64",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:47:35.389Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90005.png",
+      "size": 29192,
+      "etag": "863d055198293eb2b8b7ada078111ede",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:47:34.562Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssBuff_90006.png",
+      "size": 32800,
+      "etag": "fc2f7ab829db16658421e7d4227d2990",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:47:36.293Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/abyss/Sprite/AbyssTower_1001.png",
+      "size": 233239,
+      "etag": "5bfb56b663c1fa7ed1cca4a141121c53",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T16:47:40.915Z",
+      "width": 439,
+      "height": 512,
+      "format": "PNG"
+    },
+    {
       "key": "bgm/Bgm_Avg_Comedy.mp3",
       "size": 1929261,
       "etag": "ca928040944895728231d74163ea880f",
@@ -5122,6 +5294,616 @@
       "width": 1600,
       "height": 675,
       "format": "WebP"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/cree.png",
+      "size": 93016,
+      "etag": "2020ac78a02a26ce5a4086680efc7b65",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:15:07.299Z",
+      "width": 221,
+      "height": 222,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite-common_assets_all/Sprite/psyche.png",
+      "size": 18951,
+      "etag": "7d14a9bf38ed04578f1681b735186c53",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:16:26.440Z",
+      "width": 109,
+      "height": 110,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820001.png",
+      "size": 27234,
+      "etag": "6bb02bbe9d871f38b0a048b1c405b032",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:43.022Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820002.png",
+      "size": 29537,
+      "etag": "f2ef99d3ad5bd64394b4a2054ca160d2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:43.208Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820003.png",
+      "size": 27602,
+      "etag": "c96ccff9281730fa851827960213502b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:43.100Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820004.png",
+      "size": 27204,
+      "etag": "1d5a9dbe792e822ab5282830f5ed121f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:43.893Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820005.png",
+      "size": 23995,
+      "etag": "d53192695a58dd467972faafc2914023",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:44.037Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820006.png",
+      "size": 21085,
+      "etag": "d56328a591789a147f9eb8afe7163ecf",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:44.338Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820007.png",
+      "size": 32806,
+      "etag": "7ab510dfddc9bf90e1a86204b89e50ef",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:44.654Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820008.png",
+      "size": 25914,
+      "etag": "ac20dc21c4dfcde2b95a84ec59e44c49",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:45.146Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820009.png",
+      "size": 17827,
+      "etag": "e79e8a426640047d40ea221888c9fe6a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:45.897Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820010.png",
+      "size": 21766,
+      "etag": "91a89220f5eeb04d596f78d1ce7d3bbd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:45.614Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ChaoYi_1.png",
+      "size": 4488,
+      "etag": "74b110b3fb1349a23ac1765d76e3d39b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:17.202Z",
+      "width": 172,
+      "height": 147,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ChaoYi_2.png",
+      "size": 13091,
+      "etag": "a11d2da1a5cc5815229ac63147b558ce",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:20.859Z",
+      "width": 215,
+      "height": 201,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ChaoYi_3.png",
+      "size": 14976,
+      "etag": "45318188611114dfc60a793505026bc4",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:23.007Z",
+      "width": 224,
+      "height": 216,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_DmgTakenDown.png",
+      "size": 8987,
+      "etag": "7d3656b61566501aeb77c47c4b5c19dc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:24.415Z",
+      "width": 220,
+      "height": 229,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_DmgUp.png",
+      "size": 6149,
+      "etag": "dcd27f6d2e78c314971e1703e40e350f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:26.343Z",
+      "width": 218,
+      "height": 237,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_FengLei_1.png",
+      "size": 7318,
+      "etag": "30434f2a706aa9f483b2e62c34c9a1dc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:27.967Z",
+      "width": 197,
+      "height": 211,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_FengLei_2.png",
+      "size": 8112,
+      "etag": "1024aeb3c6b73a247d4c00491e717a51",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:30.049Z",
+      "width": 200,
+      "height": 211,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_FengLei_3.png",
+      "size": 11274,
+      "etag": "548580c6b2b1c35668dbf526a469ce8b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:32.610Z",
+      "width": 201,
+      "height": 217,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_Heal.png",
+      "size": 7521,
+      "etag": "565ec80cb3d8db7fbc75bcd53e610603",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:34.267Z",
+      "width": 241,
+      "height": 224,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JiaZhu_1.png",
+      "size": 9881,
+      "etag": "6b97f96d9c170fe4f4bb74f3522116a8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:37.588Z",
+      "width": 201,
+      "height": 222,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JiaZhu_2.png",
+      "size": 5316,
+      "etag": "3a08c1704253fb1bb7e6fe26b73eb35d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:39.363Z",
+      "width": 214,
+      "height": 224,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JiaZhu_3.png",
+      "size": 18634,
+      "etag": "083182b6452449ac67f2f18107f9866b",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:41.969Z",
+      "width": 250,
+      "height": 250,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JianRen_1.png",
+      "size": 7798,
+      "etag": "75f7f9aa4dc8c0e51412d1068af80854",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:43.126Z",
+      "width": 178,
+      "height": 187,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JianRen_2.png",
+      "size": 11199,
+      "etag": "8fc0e463e291afb7c396b8b665e097bf",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:45.782Z",
+      "width": 204,
+      "height": 214,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JianRen_3.png",
+      "size": 14001,
+      "etag": "d725d6543040422eac52f12a0010c169",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:46.698Z",
+      "width": 229,
+      "height": 214,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JinYu.png",
+      "size": 10505,
+      "etag": "33af0a5975a12a16c6abe818fd6314ef",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:49.210Z",
+      "width": 200,
+      "height": 236,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_JuFu.png",
+      "size": 11673,
+      "etag": "482d58d21721ac2f8546c3be3005862f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:50.524Z",
+      "width": 176,
+      "height": 217,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KanTou_1.png",
+      "size": 7337,
+      "etag": "4b4b992310c6e062e064f081b08c4cf9",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:52.944Z",
+      "width": 242,
+      "height": 136,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KanTou_2.png",
+      "size": 10483,
+      "etag": "f0cbcd3a66d5f3d8c35a49da000f60fa",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:54.240Z",
+      "width": 224,
+      "height": 195,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KanTou_3.png",
+      "size": 12350,
+      "etag": "9f00e87dcfa60d6592eb5cbd97d3a8bb",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:58.723Z",
+      "width": 224,
+      "height": 223,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KuangXiang_1.png",
+      "size": 4618,
+      "etag": "d4baa3f66f94ea1a15bcb32190328fb5",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:37:58.132Z",
+      "width": 177,
+      "height": 152,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KuangXiang_2.png",
+      "size": 6786,
+      "etag": "2356f2048dedc074b08759282a4390a2",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:02.309Z",
+      "width": 191,
+      "height": 173,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_KuangXiang_3.png",
+      "size": 13495,
+      "etag": "7abaff1a0dd8dfe68eb34bdc650ddb4e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:04.631Z",
+      "width": 226,
+      "height": 243,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_NiePan_1.png",
+      "size": 9471,
+      "etag": "7299ac43fa499ea62cb0acf55358e2e1",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:06.921Z",
+      "width": 208,
+      "height": 213,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_NiePan_3.png",
+      "size": 12559,
+      "etag": "ffc782c8c20c3441d27329006e7b43c7",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:08.814Z",
+      "width": 208,
+      "height": 211,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_QinShi_1.png",
+      "size": 5791,
+      "etag": "70335ccdbdb8602772f930379b6bac07",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:10.187Z",
+      "width": 187,
+      "height": 166,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_QinShi_2.png",
+      "size": 10692,
+      "etag": "6598cf42236358944413a9f1f01c9404",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:12.665Z",
+      "width": 210,
+      "height": 211,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_QinShi_3.png",
+      "size": 13478,
+      "etag": "aa014e69c3114f9e5f8c23dac6160316",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:14.263Z",
+      "width": 239,
+      "height": 231,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShaXue_1.png",
+      "size": 6781,
+      "etag": "0bf4bc8b60ebb0f3fabc835b1bce9564",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:16.348Z",
+      "width": 197,
+      "height": 152,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShaXue_2.png",
+      "size": 9852,
+      "etag": "932ce80a6e87ec9eb740ed38a21c5f0e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:18.592Z",
+      "width": 209,
+      "height": 188,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShanXing_1.png",
+      "size": 8963,
+      "etag": "2e6f61729acb280227f5d071de2e6f22",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:20.562Z",
+      "width": 189,
+      "height": 175,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ShanXing_3.png",
+      "size": 13737,
+      "etag": "68e887bd2920bd0d4e80eb4e7096bf0f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:22.902Z",
+      "width": 224,
+      "height": 203,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TiWang.png",
+      "size": 10337,
+      "etag": "8561910602a197a623e5be6cd31ed700",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:25.433Z",
+      "width": 215,
+      "height": 211,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TianLin_1.png",
+      "size": 4753,
+      "etag": "a4cbdb092bfd9ba4c666282d6497b186",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:27.284Z",
+      "width": 176,
+      "height": 136,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TianLin_2.png",
+      "size": 7528,
+      "etag": "b0dd7dbebd7516a93195c0ad173813f8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:29.444Z",
+      "width": 193,
+      "height": 159,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TongGui_1.png",
+      "size": 12842,
+      "etag": "23c6fc86e4f7a7f2b963291464948111",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:31.847Z",
+      "width": 226,
+      "height": 209,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_TongGui_3.png",
+      "size": 15840,
+      "etag": "27570d8cb673a135c78129c72d8aa0bd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:34.606Z",
+      "width": 244,
+      "height": 232,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_WanSheng_1.png",
+      "size": 7425,
+      "etag": "bbb09c1a24663bd00ce9f84d7cbaa96e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:35.908Z",
+      "width": 229,
+      "height": 198,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_WanSheng_2.png",
+      "size": 9535,
+      "etag": "910d479e321e24ad7d7f59a83fc74682",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:38.459Z",
+      "width": 229,
+      "height": 198,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_WanSheng_3.png",
+      "size": 14471,
+      "etag": "6436c61965ff6080fcf08666e0564ade",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:39.637Z",
+      "width": 235,
+      "height": 214,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_YuHui_1.png",
+      "size": 7081,
+      "etag": "38583159dfbe41e4d6e7dc8e205025a4",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:41.218Z",
+      "width": 158,
+      "height": 186,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_YuHui_3.png",
+      "size": 11360,
+      "etag": "5b8ea3d540741eb98c1366d9ac925e76",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:41.604Z",
+      "width": 212,
+      "height": 213,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ZhuoRe_2.png",
+      "size": 8200,
+      "etag": "80b991c673a5362a391c9388f9e4819e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:41.644Z",
+      "width": 194,
+      "height": 215,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/Trait_Icon_ZhuoRe_3.png",
+      "size": 13278,
+      "etag": "660bf98ef1b3a5aa520ab21fa1365362",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:38:42.033Z",
+      "width": 217,
+      "height": 220,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2001.png",
+      "size": 156646,
+      "etag": "1ee783c0f7ce1e26281df2455d803e89",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:51:28.200Z",
+      "width": 512,
+      "height": 250,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2002.png",
+      "size": 142012,
+      "etag": "3390f95925d0630c1a57383a32241274",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:51:29.662Z",
+      "width": 512,
+      "height": 250,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2003.png",
+      "size": 69896,
+      "etag": "81445116fd22709985e978b5b60fd15d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:51:30.691Z",
+      "width": 512,
+      "height": 250,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2004.png",
+      "size": 150538,
+      "etag": "f8ee2e1386d9c75ecc7375c8c0f5e25a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:51:32.058Z",
+      "width": 512,
+      "height": 250,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-stage_assets_all/Sprite/ResDungeonBanner_2005.png",
+      "size": 62749,
+      "etag": "d44226db7abff6b85835fcce0de33209",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T20:51:32.187Z",
+      "width": 512,
+      "height": 250,
+      "format": "PNG"
     },
     {
       "key": "fx/Ring_0061.webp",
@@ -10438,6 +11220,56 @@
       "contentType": "application/json",
       "lastModified": "2026-12-17T18:39:15.997Z",
       "format": "data"
+    },
+    {
+      "key": "mail_btn_hong.png",
+      "size": 18002,
+      "etag": "1fda9d536d2cc81f65e65584972bdbf3",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T07:09:00.352Z",
+      "width": 271,
+      "height": 74,
+      "format": "PNG"
+    },
+    {
+      "key": "mail_btn_hui.png",
+      "size": 11200,
+      "etag": "58207f5ac29ef4ae7ab5a3ec8ad0ebfc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T07:09:00.312Z",
+      "width": 271,
+      "height": 74,
+      "format": "PNG"
+    },
+    {
+      "key": "mail_btn_lingqu.png",
+      "size": 22244,
+      "etag": "f13410612c78bd8e357e21311ef2f711",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T07:09:00.702Z",
+      "width": 420,
+      "height": 75,
+      "format": "PNG"
+    },
+    {
+      "key": "mail_btn_lingqu_hui.png",
+      "size": 11545,
+      "etag": "a337f5b0832b1267ee36365665e394b8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T07:09:00.406Z",
+      "width": 420,
+      "height": 75,
+      "format": "PNG"
+    },
+    {
+      "key": "mail_icon_he_bai.png",
+      "size": 1120,
+      "etag": "22bdd2cc6e5cd07799ef34ce2a372cf8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T07:09:00.399Z",
+      "width": 64,
+      "height": 42,
+      "format": "PNG"
     },
     {
       "key": "other/LkAi_0.webp",

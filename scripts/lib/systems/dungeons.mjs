@@ -2,7 +2,7 @@
 import { dropRanges } from '../drops.mjs';
 
 export function buildResourceDungeons({
-  tableData, avatarSrc, packContents, dropRef, stages, textOrNull
+  tableData, avatarSrc, mediaSrc, packContents, dropRef, stages, textOrNull
 }) {
   // The boss is named only in the table's comments.
   const BOSS = { 2001: 'Ricochet', 2002: 'Scorpion', 2004: 'Coviello' };
@@ -23,6 +23,7 @@ export function buildResourceDungeons({
       name: textOrNull(row.Name),
       subtitle: textOrNull(row.SubTitle),
       bossSrc: avatarSrc(BOSS[row.ID]),
+      artSrc: mediaSrc('scenes', row.BannerIcon),
       description: textOrNull(row.Des),
       locked: levelOf(row) >= CLOSED,
       unlockLevel: levelOf(row) < CLOSED ? levelOf(row) : null,

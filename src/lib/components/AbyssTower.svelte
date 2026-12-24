@@ -2,6 +2,7 @@
   import RubyText from '#lib/components/RubyText.svelte';
   /** One Abyss tower (a permanent route or one Rift season): stages, supports and star rewards as tabs. */
   import { t, tf, type Locale } from '#lib/i18n';
+  import { r2Src } from '#lib/assets';
   import { display, formatNumber } from '#lib/format';
   import Icon from './Icon.svelte';
   import Portrait from './Portrait.svelte';
@@ -68,13 +69,16 @@
   <p class="mt-3 text-xs text-foam-500"><RubyText text={t(locale, 'abyss.supportsNote')} /></p>
   <ul class="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4">
     {#each tower.buffs as buff (buff.id)}
-      <li class="tile">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="font-medium text-foam-100"><RubyText text={display(buff.name, locale).text} /></span>
-          {#if buff.effect}<span class={`chip text-2xs ${EFFECT_TONE[buff.effectKey] ?? ''}`}><RubyText text={display(buff.effect, locale).text} /></span>{/if}
-          {#if buff.condition}<span class="chip text-2xs"><RubyText text={display(buff.condition, locale).text} /></span>{/if}
+      <li class="tile flex items-start gap-3">
+        {#if r2Src(buff.iconSrc)}<img src={r2Src(buff.iconSrc)} alt="" width="48" height="48" loading="lazy" decoding="async" class="size-12 shrink-0" />{/if}
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-medium text-foam-100"><RubyText text={display(buff.name, locale).text} /></span>
+            {#if buff.effect}<span class={`chip text-2xs ${EFFECT_TONE[buff.effectKey] ?? ''}`}><RubyText text={display(buff.effect, locale).text} /></span>{/if}
+            {#if buff.condition}<span class="chip text-2xs"><RubyText text={display(buff.condition, locale).text} /></span>{/if}
+          </div>
+          <p class="mt-1 text-xs leading-5 text-foam-300"><RubyText text={display(buff.description, locale).text} /></p>
         </div>
-        <p class="mt-1 text-xs leading-5 text-foam-300"><RubyText text={display(buff.description, locale).text} /></p>
       </li>
     {/each}
   </ul>

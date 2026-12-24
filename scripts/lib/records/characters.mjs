@@ -3,7 +3,7 @@ import { splashBase } from '../art.mjs';
 import { cvPinyin, entityPath } from '../textmap.mjs';
 
 export function buildCharacters({
-  tableData, zhMap, gameText, profileOf, skillByDataName, skillIconSrc, voiceSrc,
+  tableData, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc,
   splashForBase, tidemarks, itemOf
 }) {
   const {
@@ -249,6 +249,7 @@ export function buildCharacters({
         ...row,
         name: gameText(row.Name),
         description: gameText(row.Des),
+        ...(row.Icon ? { iconSrc: iconSrc(row.Icon) } : {}),
         levels: (talentLevelsByGroup.get(row.LevelGroup) || []).map((level) => ({
           level: level.Level,
           skillRateMil: level.SkillRateMil ?? null,

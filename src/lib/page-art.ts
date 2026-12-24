@@ -17,8 +17,10 @@ export const PAGE_ART: Record<string, string> = {
   '/top-up': 'scenes/bg_sd.webp',
   '/stages': 'scenes/bg_ct01.webp',
   '/resource-dungeons': 'scenes/bg_gkzd02.webp',
-  '/abyss': 'scenes/abyss_tower.webp',
-  '/abyss/perilous-rift': 'scenes/abyss_dock.webp',
+  '/abyss': 'scenes/abyss_dock.webp',
+  // Tower.Background of the two routes (AbyssTowerBg_1001, AbyssTowerBg_1002).
+  '/abyss/shallow-survey': 'ui/abyss_bg_tower_dock.webp',
+  '/abyss/perilous-rift': 'scenes/abyss_tower.webp',
   '/enemies': 'scenes/LoadingBg_SisyphusDock.webp',
   '/expedition': 'ui/panel_banner05.webp',
   '/deck-battle': 'scenes/deckbg.webp',

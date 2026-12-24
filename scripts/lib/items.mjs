@@ -116,7 +116,8 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc })
         description: isStub(text) ? null : text,
         category: TABLE_CATEGORY[table] ?? goodsCategory(id) ?? 'special',
         inGame: true,
-        iconSrc: iconSrc(row.Icon) ?? portraitSrc(table, row.ID),
+        // Gifts have no Icon in the table; their pictures are named by ID.
+        iconSrc: iconSrc(row.Icon) ?? iconSrc(`item_${row.ID}`) ?? portraitSrc(table, row.ID),
         rareLevel: row.RareLevel ?? null,
         // What one of it is worth: EXP, Affinity for a gift.
         exp: row.ItemType === 3 ? row.RestoreNum ?? null : exp.get(row.ID) ?? null,
