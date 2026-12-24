@@ -35,7 +35,7 @@ export const announcements: Update[] = [
       {
         vi: 'Sisyphus là trang thông tin không chính thức về Scarlet Tide: ZeroERA, do người hâm mộ xây dựng và vận hành độc lập. Trang không trực thuộc và không đại diện cho YoMio BeYoung, công ty chủ quản của trò chơi.',
         en: 'Sisyphus is an unofficial information site for Scarlet Tide: ZeroERA, created and operated independently by fans. It is not part of, and does not represent, YoMio BeYoung, the company behind the game.',
-        ja: 'Sisyphusは、ファンが独自に制作・運営している『赤潮：零紀元』（Scarlet Tide: ZeroERA）の非公式情報サイトです。本作を手がけるYoMio BeYoung（悠喵必映）に属するものではなく、同社を代表するものでもありません。',
+        ja: 'Sisyphusは、ファンが独自に制作・運営している『赤潮：零紀元』（Scarlet Tide: ZeroERA）の非公式情報サイトです。本作を手がけるYoMio BeYoungに属するものではなく、同社を代表するものでもありません。',
         zh: 'Sisyphus 是由玩家独立制作并运营的《赤潮：零纪元》非官方资料站，不隶属于游戏所属公司北京悠喵必映传媒有限公司（YoMio BeYoung），亦不代表该公司。'
       },
       {
