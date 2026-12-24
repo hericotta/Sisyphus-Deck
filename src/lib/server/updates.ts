@@ -62,6 +62,34 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'japanese-combat-wording',
+    date: '2026-12-24',
+    title: {
+      vi: 'Mô tả chiến đấu tiếng Nhật dùng chung một cách viết',
+      en: 'Japanese combat descriptions now share one wording',
+      ja: '日本語の戦闘に関する説明文の書き方を統一',
+      zh: '统一日语战斗说明的写法'
+    },
+    points: [
+      {
+        vi: 'Trong bản tiếng Nhật, cùng một hiệu ứng nay được viết giống nhau ở Kỹ Năng, Thiên Phú, Vết Triều, kẻ địch và hiệu ứng: thời gian kéo dài, sát thương gây ra và phải chịu, hồi HP, Khiên, số tầng, mục tiêu.',
+        en: 'In Japanese, the same effect now has the same words in Skills, Talents, Tidemarks, enemies and buffs: duration, damage dealt and taken, healing, Shield, stacks and targets.',
+        ja: 'スキル、天賦、汐痕、敵、バフの説明で、同じ効果は同じ言い方になりました。持続時間、与ダメージと被ダメージ、HPの回復、シールド、層数、対象の書き方をそろえています。',
+        zh: '日语版的技能、天赋、汐痕、敌人和增益说明中，相同的效果现在使用相同的写法，包括持续时间、造成与受到的伤害、生命恢复、护盾、层数和目标。'
+      },
+      {
+        vi: 'Chỉ câu chữ thay đổi, số liệu giữ nguyên.',
+        en: 'Only the wording changed; the numbers are the same.',
+        ja: '変わったのは文章だけで、数値はそのままです。',
+        zh: '只调整了文字，数值没有变化。'
+      }
+    ],
+    link: {
+      href: '/characters',
+      label: { vi: 'Xem nhân vật', en: 'See the characters', ja: 'キャラクターを見る', zh: '查看角色' }
+    }
+  },
+  {
     id: 'piece-energy-and-metal-picture',
     date: '2026-12-24',
     title: {
