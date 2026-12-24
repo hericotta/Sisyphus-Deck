@@ -46,11 +46,13 @@
     bar.querySelector<HTMLElement>(`[data-target="${spy.active}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
 
-  function go(id: string) {
+  /** Opens a section; the page may call it too, before it scrolls there. */
+  export function go(id: string) {
     open = false;
-    spy.choose(id);
     // At once: the browser goes to the section right after this click.
     if (paged) showPart(ids.split(' '), id);
+    // After it: the mark gives the steps their next address, and the browser would follow that one.
+    setTimeout(() => spy.choose(id));
   }
 </script>
 

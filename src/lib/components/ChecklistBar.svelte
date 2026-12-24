@@ -50,7 +50,7 @@
       </label>
     {/if}
     {@render children?.()}
-    <button type="button" class="link-muted text-xs {done ? '' : 'invisible'}" onclick={() => checklist.clear(entries.map((entry) => entry.mark))}>{t(locale, 'check.clear')}</button>
+    <button type="button" class="link-muted text-xs {done ? '' : 'max-sm:hidden sm:invisible'}" onclick={() => checklist.clear(entries.map((entry) => entry.mark))}>{t(locale, 'check.clear')}</button>
   </div>
   <progress class="progress-bar mt-2" max={entries.length} value={done} aria-label={count}></progress>
   {#if left.length}

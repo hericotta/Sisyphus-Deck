@@ -1150,7 +1150,7 @@
   }
 
   .input {
-    @apply h-9 w-full rounded-md border border-foam-500/70 bg-hull-950/70 px-3 text-sm text-foam-100 placeholder:text-foam-500 focus:border-crimson-400;
+    @apply h-9 w-full rounded-md border border-foam-500/70 bg-hull-950/70 px-3 text-ellipsis text-sm text-foam-100 placeholder:text-foam-500 focus:border-crimson-400;
   }
 
   .select {
@@ -1375,6 +1375,12 @@
     background: var(--color-zr-bg-light);
     border-color: var(--color-zr-border-light);
     color: var(--color-zr-text-dark);
+  }
+
+  /* On a dark page the cream of the game's plates, not a white block. */
+  :root:not([data-theme='light']) .surface-light {
+    border-color: var(--plate-on-line);
+    background: var(--plate-on-dots), var(--plate-on);
   }
 
   .surface-light .section-title {
@@ -2440,12 +2446,13 @@ dialog::backdrop {
 /* Equalizer bars: music is playing (on the settings button and the active track). */
 .settings-eq {
   position: absolute;
-  right: 3px;
-  bottom: 3px;
+  /* Under the cog, inside the ring of the button. */
+  inset: auto 0 5px;
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   gap: 1px;
-  height: 8px;
+  height: 5px;
 }
 .settings-eq > i {
   display: block;

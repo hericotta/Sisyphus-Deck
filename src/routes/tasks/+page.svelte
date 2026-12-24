@@ -48,7 +48,7 @@
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'tasks.title')} description={t(locale, 'tasks.subtitle')} />
 
-<SectionNav items={navItems} label={t(locale, 'common.onThisPage')} />
+<SectionNav items={navItems} label={t(locale, 'common.onThisPage')} paged={!query} />
 <ChecklistBar entries={marked} bind:hideDone note={t(locale, 'tasks.checkNote')} {locale} />
 <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'tasks.filterPlaceholder')} shown={shownCount} total={total} /></div>
 {#if !kinds.length}<NoMatch {locale} {query} onreset={() => ((query = ''), (hideDone = false))} />{/if}
@@ -73,9 +73,9 @@
   </ul>
 {/snippet}
 
-<div class="space-y-6">
+<div class="{query ? '' : 'parts'} space-y-6">
   {#each kinds as kind (kind.id)}
-    <section id={`tasks-${kind.id}`} class="detail-section">
+    <section id={`tasks-${kind.id}`} class="anchor-target min-w-0">
       <h2 class="section-title mb-2"><RubyText text={t(locale, kind.label)} /></h2>
       {#if kind.id === 'novice'}
         <div class="space-y-3">

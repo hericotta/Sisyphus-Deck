@@ -94,6 +94,37 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'square-tiles',
+    date: '2026-12-24',
+    title: {
+      vi: 'Ô vật phẩm vuông trở lại, thêm nhiều trang ngắn hơn trên điện thoại',
+      en: 'Square item tiles again, more short pages on phones',
+      ja: 'アイテム枠を正方形に戻し、スマートフォンで短いページを追加',
+      zh: '物品格恢复正方形，手机端更多页面变短'
+    },
+    points: [
+      {
+        vi: 'Ảnh vật phẩm trên điện thoại hiện trong ô vuông, không còn bị ép dẹt và cắt mất hai đầu.',
+        en: 'On phones the picture of an item stands in a square again, no longer flattened with its top and bottom cut off.',
+        ja: 'スマートフォンのアイテム画像は再び正方形の枠に収まり、上下が切れてつぶれることがなくなりました。',
+        zh: '手机端的物品图片重新显示在正方形格子中，不再被压扁、裁掉上下两端。'
+      },
+      {
+        vi: 'Cửa hàng, Nhiệm vụ, Thành tựu, Liên Lạc, Phó bản tài nguyên, Trực Tiếp Khoang Tàu và Tùy Chỉnh hiện từng mục một trên điện thoại; bảng Cấp người chơi hiện 20 cấp mỗi lần.',
+        en: 'Shops, Missions, Achievements, Recruitment, Resource Dungeons, Cabin Live and Customization show one section at a time on phones, and the Player Level table 20 levels at a time.',
+        ja: 'ショップ、任務、アチーブメント、スカウト、資源ダンジョン、船室ライブ、カスタマイズは、スマートフォンで一項目ずつ表示します。プレイヤーレベルの表は20レベルずつです。',
+        zh: '商店、任务、成就、招募、资源副本、舱内实况与个性化页面在手机端每次显示一个栏目，玩家等级表每次显示20级。'
+      },
+      {
+        vi: 'Sửa lỗi hai mũi tên trên thanh mục lục nhảy cách một mục trên điện thoại.',
+        en: 'Fixed: the two arrows beside the list of sections skipped a section on phones.',
+        ja: 'スマートフォンで、目次の両側の矢印が項目を一つ飛ばしてしまう不具合を修正しました。',
+        zh: '修复手机端目录两侧箭头会跳过一个栏目的问题。'
+      }
+    ],
+    link: { href: '/items', label: { vi: 'Xem vật phẩm', en: 'See the items', ja: 'アイテムを見る', zh: '查看物品' } }
+  },
+  {
     id: 'game-icons',
     date: '2026-12-24',
     title: {

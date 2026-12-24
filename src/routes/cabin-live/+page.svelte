@@ -72,9 +72,22 @@
     { id: 'cl-lines', label: t(locale, 'cl.lines') }
   ]}
   label={t(locale, 'common.onThisPage')}
+  paged
 />
 
-<div class="space-y-6">
+{#snippet picker(className: string)}
+  <div class="{className} grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-1.5" role="group" aria-label={t(locale, 'cl.pickHero')}>
+    {#each live.heroes as entry (entry.id)}
+      <button type="button" class="pick-tile" aria-pressed={entry.id === heroId} onclick={() => (selected = entry.id)}>
+        <Portrait src={entry.iconSrc} size={48} />
+        <span class="w-full truncate text-center text-2xs"><RubyText text={heroName(entry)} /></span>
+        {#if entry.own}<span class="pick-tile-dot" title={t(locale, 'cl.ownSchedule')} aria-hidden="true"></span>{/if}
+      </button>
+    {/each}
+  </div>
+{/snippet}
+
+<div class="parts space-y-6">
   <section id="cl-cabins" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'cl.cabins')}</h2>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
@@ -95,15 +108,7 @@
   <section id="cl-schedule" class="anchor-target">
     <h2 class="section-title mb-1">{t(locale, 'cl.schedule')}</h2>
     <p class="mb-3 text-xs text-foam-400">{t(locale, 'cl.scheduleDesc')}</p>
-    <div class="mb-3 grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-1.5" role="group" aria-label={t(locale, 'cl.pickHero')}>
-      {#each live.heroes as entry (entry.id)}
-        <button type="button" class="pick-tile" aria-pressed={entry.id === heroId} onclick={() => (selected = entry.id)}>
-          <Portrait src={entry.iconSrc} size={48} />
-          <span class="w-full truncate text-center text-2xs"><RubyText text={heroName(entry)} /></span>
-          {#if entry.own}<span class="pick-tile-dot" title={t(locale, 'cl.ownSchedule')} aria-hidden="true"></span>{/if}
-        </button>
-      {/each}
-    </div>
+    {@render picker('mb-3')}
     {#if hero}
       <div class="panel p-0">
         <div class="flex flex-wrap items-center gap-2.5 border-b border-hull-600/60 p-3">
@@ -144,6 +149,8 @@
 
   <section id="cl-lines" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'cl.lines')}{#if hero}{' · '}<RubyText text={heroName(hero)} />{/if}</h2>
+    <!-- Phones show this section without the one above, so the choice comes along. -->
+    {@render picker('mb-3 sm:hidden')}
     {#snippet lineList(lines: any[])}
       <ul class="divide-y divide-hull-700/40">
         {#each lines as line (line.id)}

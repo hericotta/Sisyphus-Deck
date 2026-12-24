@@ -26,9 +26,9 @@
   {#if parts}<RubyText text={parts[1]} />{' '}<span class="goal-stub ticket-red"><RubyText text={parts[2]} /></span>{:else}<RubyText text={label} />{/if}
 {/snippet}
 
-<div class="flex flex-wrap gap-1.5" role="tablist" aria-label={display(tower.name, locale).text}>
+<div class="flex gap-1.5 sm:flex-wrap" role="tablist" aria-label={display(tower.name, locale).text}>
   {#each tabs as item (item.id)}
-    <button type="button" role="tab" aria-selected={tab === item.id} class="plate text-xs font-medium" onclick={() => (tab = item.id)}>
+    <button type="button" role="tab" aria-selected={tab === item.id} class="plate text-xs font-medium max-sm:px-2 max-sm:leading-4 max-sm:first:shrink-0" onclick={() => (tab = item.id)}>
       {item.label}<span class="ml-1 font-normal tabular-nums">{item.count}</span>
     </button>
   {/each}
