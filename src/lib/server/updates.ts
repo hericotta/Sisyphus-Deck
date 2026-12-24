@@ -24,7 +24,7 @@ export type Update = {
 export const announcements: Update[] = [
   {
     id: 'operation-and-copyright',
-    date: '2026-12-24',
+    date: '2026-12-25',
     title: {
       vi: 'Tuyên bố về việc vận hành trang và bản quyền tài nguyên',
       en: 'Statement on site operation and asset copyright',
@@ -63,7 +63,7 @@ export const announcements: Update[] = [
 export const devlog: Update[] = [
   {
     id: 'announcement-window',
-    date: '2026-12-24',
+    date: '2026-12-25',
     title: {
       vi: 'Thông báo mới hiện thành cửa sổ',
       en: 'New announcements open in a window',
