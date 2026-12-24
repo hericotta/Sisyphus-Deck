@@ -47,10 +47,11 @@
     { id: 'ph-tidemarks', label: t(locale, 'phone.tidemarks') },
     { id: 'ph-reactions', label: t(locale, 'react.title') }
   ]}
+  paged
   label={t(locale, 'common.onThisPage')}
 />
 
-<div class="space-y-6">
+<div class="parts space-y-6">
   <section id="ph-bond" class="anchor-target">
     <h2 class="section-title mb-3"><RubyText text={t(locale, 'phone.bond')} /></h2>
     <div class="panel map-card p-4 sm:p-5">

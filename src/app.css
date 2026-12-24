@@ -372,7 +372,9 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      /* Exactly 0: any longer, and the first frame still has the browser's own sizes, which
+         sends a page opened at one of its sections too far down. */
+      transition-duration: 0s !important;
       scroll-behavior: auto !important;
     }
 
@@ -1649,6 +1651,12 @@
   }
   .section-nav-link {
     @apply inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 bg-hull-900/60 px-2.5 py-1 text-xs text-foam-300 transition-colors;
+  }
+  .section-list {
+    @apply flex gap-1.5 overflow-x-auto py-2 [scrollbar-width:none];
+  }
+  .section-list > li {
+    @apply shrink-0;
   }
   .section-nav-link:hover {
     @apply border-crimson-500/50 text-foam-100;

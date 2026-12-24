@@ -30,6 +30,7 @@
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} {title} description={t(locale, 'lk.subtitle')} />
 
 <SectionNav
+  paged
   label={t(locale, 'common.onThisPage')}
   items={[
     { id: 'lk-overview', label: t(locale, 'event.overview') },
@@ -41,7 +42,7 @@
   ]}
 />
 
-<div class="space-y-6">
+<div class="parts space-y-6">
   <section id="lk-overview" class="panel anchor-target map-card p-4 sm:p-5">
     <ContourLines />
     {#if text(lk.time)}<p class="leading-none"><span class="news-tag"><RubyText text={text(lk.time)} /></span></p>{/if}

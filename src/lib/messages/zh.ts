@@ -534,6 +534,7 @@ const zh: typeof vi = {
   "detail.tab.overview": "概览",
   "detail.tab.skills": "技能",
   "detail.tab.talents": "天赋",
+  "detail.tab.build": "养成",
   "detail.tab.tidemarks": "汐痕",
   "detail.tab.story": "剧情",
   "detail.tab.stages": "关卡",

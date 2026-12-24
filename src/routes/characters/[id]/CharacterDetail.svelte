@@ -111,10 +111,10 @@
     voiceAudio.play().catch(stopVoice);
   }
   $effect(() => () => stopVoice());
-  const VOICE_PREVIEW = 8;
+  const VOICE_PREVIEW = 6;
   let showAllVoices = $state(false);
   let visibleVoices = $derived(showAllVoices ? voices : voices.slice(0, VOICE_PREVIEW));
-  const POST_PREVIEW = 4;
+  const POST_PREVIEW = 3;
   let posts = $derived(data.posts ?? []);
   let showAllPosts = $state(false);
   let descOpen = $state(false);
@@ -181,18 +181,25 @@
     })).filter((group) => group.talents.length)
   );
 
+  // In the order of the page. Small screens show one part of them at a time.
   let tabs = $derived([
-    { id: 'skills', label: t(locale, 'detail.tab.skills'), count: character.skillCount },
-    { id: 'resonance', label: t(locale, 'characters.resonance') },
-    ...(talentGroups.length ? [{ id: 'talents', label: t(locale, 'detail.tab.talents') }] : []),
-    ...(character.upgrade?.levels?.length ? [{ id: 'planner', label: t(locale, 'planner.title') }] : []),
-    ...(hasStory ? [{ id: 'story', label: t(locale, 'characters.story'), count: chapters.length || null }] : []),
-    ...(favorCg ? [{ id: 'affinity-cg', label: t(locale, 'characters.favorCg') }] : []),
-    ...(voices.length ? [{ id: 'voices', label: t(locale, 'characters.voices'), count: voices.length }] : []),
-    ...(posts.length ? [{ id: 'posts', label: t(locale, 'story.kind.moment'), count: posts.length }] : []),
-    ...(reactions.length ? [{ id: 'reactions', label: t(locale, 'react.title'), count: reactions.length }] : []),
-    ...(outfits.length || fullBody ? [{ id: 'outfits', label: t(locale, 'characters.outfits'), count: outfits.length }] : []),
-    ...(character.subcards.length ? [{ id: 'tidemarks', label: t(locale, 'detail.tab.tidemarks'), count: character.subcards.length }] : [])
+    { id: 'skills', part: 'part-skills', label: t(locale, 'detail.tab.skills') },
+    { id: 'resonance', part: 'part-skills', label: t(locale, 'characters.resonance') },
+    ...(talentGroups.length ? [{ id: 'talents', part: 'part-skills', label: t(locale, 'detail.tab.talents') }] : []),
+    ...(character.upgrade?.levels?.length ? [{ id: 'planner', part: 'part-build', label: t(locale, 'planner.title') }] : []),
+    ...(character.subcards.length ? [{ id: 'tidemarks', part: 'part-build', label: t(locale, 'detail.tab.tidemarks') }] : []),
+    ...(hasStory ? [{ id: 'story', part: 'part-story', label: t(locale, 'characters.story') }] : []),
+    ...(favorCg ? [{ id: 'affinity-cg', part: 'part-story', label: t(locale, 'characters.favorCg') }] : []),
+    ...(outfits.length || fullBody ? [{ id: 'outfits', part: 'part-story', label: t(locale, 'characters.outfits') }] : []),
+    ...(voices.length ? [{ id: 'voices', part: 'part-voices', label: t(locale, 'characters.voices') }] : []),
+    ...(posts.length ? [{ id: 'posts', part: 'part-voices', label: t(locale, 'story.kind.moment') }] : []),
+    ...(reactions.length ? [{ id: 'reactions', part: 'part-voices', label: t(locale, 'react.title') }] : [])
+  ]);
+  let parts = $derived([
+    { id: 'part-skills', label: t(locale, 'detail.tab.skills') },
+    { id: 'part-build', label: t(locale, 'detail.tab.build') },
+    { id: 'part-story', label: t(locale, 'detail.tab.story') },
+    { id: 'part-voices', label: t(locale, 'characters.voices') }
   ]);
 </script>
 
@@ -216,6 +223,7 @@
   title={name.text ?? t(locale, 'characters.title')}
   {locale}
   {tabs}
+  {parts}
   near={data.near}
   place={data.place}
   ghost={/^[ -~]+$/.test(name.text ?? '') ? (name.text ?? '') : 'ZeroERA'}
@@ -298,312 +306,322 @@
     {/each}
   {/snippet}
 
-  <section id="skills" class="detail-section">
-    <div class="mb-2 flex items-center justify-between gap-2">
-      <h2 class="section-title">{t(locale, 'characters.skills')}</h2>
-    </div>
-    <div class="space-y-2">
-      {#if character.skillGroups.normal}
-        <SkillPanel skill={character.skillGroups.normal} {locale} title={t(locale, 'characters.normalAttack')} tone="chip" />
-      {/if}
-      {#if character.skillGroups.skill}
-        <SkillPanel skill={character.skillGroups.skill} {locale} title={t(locale, 'characters.skill')} tone="chip-jade" />
-      {/if}
-      {#if character.skillGroups.ultimate}
-        <SkillPanel skill={character.skillGroups.ultimate} {locale} title={t(locale, 'characters.ultimate')} tone="chip-ember" />
-      {/if}
-    </div>
-  </section>
-
-  <section id="resonance" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.resonance')}</h2>
-    <p class="mb-2 text-xs leading-5 text-foam-500">{t(locale, 'characters.resonanceDesc')}</p>
-    {#if character.skillGroups.resonance.length}
-      <RangeControl
-        id="resonance-level"
-        label={t(locale, 'characters.resonance')}
-        min={1}
-        max={character.skillGroups.resonance.length}
-        bind:value={resonanceLevel}
-      />
-      {#if selectedResonance?.skillId}
-        <div class="mt-2">
-          <SkillPanel
-            skill={{
-              ...selectedResonance,
-              skillId: selectedResonance.skillId,
-              name: selectedResonance.name,
-              description: selectedResonance.description,
-              scaling: selectedResonance.scaling,
-              category: `resonance-${selectedResonance.level}`
-            }}
-            {locale}
-            title={`${t(locale, 'characters.resonance')} ${selectedResonance.level}`}
-            tone="chip-gold"
-          />
-        </div>
-      {/if}
-    {:else}
-      <EmptyState icon="sparkles" />
-    {/if}
-  </section>
-
-  {#if talentGroups.length}
-  <section id="talents" class="detail-section">
-    <div class="mb-2 flex items-center justify-between gap-2">
-      <h2 class="section-title"><RubyText text={t(locale, 'characters.talents')} /></h2>
-    </div>
+  <div id="part-skills" class="part-columns">
+    <section id="skills" class="detail-section">
+      <div class="mb-2 flex items-center justify-between gap-2">
+        <h2 class="section-title">{t(locale, 'characters.skills')}</h2>
+      </div>
+      <div class="space-y-2">
+        {#if character.skillGroups.normal}
+          <SkillPanel skill={character.skillGroups.normal} {locale} title={t(locale, 'characters.normalAttack')} tone="chip" />
+        {/if}
+        {#if character.skillGroups.skill}
+          <SkillPanel skill={character.skillGroups.skill} {locale} title={t(locale, 'characters.skill')} tone="chip-jade" />
+        {/if}
+        {#if character.skillGroups.ultimate}
+          <SkillPanel skill={character.skillGroups.ultimate} {locale} title={t(locale, 'characters.ultimate')} tone="chip-ember" />
+        {/if}
+      </div>
+    </section>
     <div class="space-y-4">
-      {#each talentGroups as group (group.type)}
-        <details class="talent-group" open={group.open}>
-          <summary class="flex cursor-pointer items-center gap-2 py-1 text-sm font-medium text-foam-400 hover:text-foam-200">
-            <Icon name="chevron-down" size={14} className="talent-group-caret transition-transform" />
-            <RubyText text={t(locale, group.label)} />
-          </summary>
-          <ul class="mt-1.5 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
-            {#each group.talents as talent}
-              <TalentPanel {talent} {locale} />
-            {/each}
-          </ul>
-        </details>
-      {/each}
-    </div>
-  </section>
-  {/if}
-
-  {#if character.upgrade?.levels?.length}
-  <section id="planner" class="detail-section">
-    <h2 class="section-title mb-3">{t(locale, 'planner.title')}</h2>
-    {#key character.id}
-      <UpgradePlanner upgrade={character.upgrade} id={character.id} {locale} />
-    {/key}
-  </section>
-  {/if}
-
-  {#if hasStory}
-  <section id="story" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.story')}</h2>
-    {#if affinityLevels.length}
-      {#if !scripts.own.length}<p class="mb-3 text-xs leading-5 text-foam-400">{t(locale, 'characters.noAffinityStory')}</p>{/if}
-      <ol class="space-y-4">
-        {#each affinityLevels as { level, scripts: opened, chapter } (level)}
-          <li>
-            <h3 class="sub-head mb-2">{tf(locale, 'characters.affinityLevel', { level })}</h3>
-            {#if opened.length}<ScriptLinks scripts={opened} {locale} columns />{/if}
-            {#if chapter}
-              <details
-                class="story-chapter panel-flat {opened.length ? 'mt-1.5' : ''}"
-                open={openChapters[level] ?? chapter === chapters[0]}
-                ontoggle={(event) => {
-                  const isOpen = (event.currentTarget as HTMLDetailsElement).open;
-                  openChapters[level] = isOpen;
-                  if (isOpen && !chapter.body) loadChapters();
+      <section id="resonance" class="detail-section">
+        <h2 class="section-title mb-2">{t(locale, 'characters.resonance')}</h2>
+        <p class="mb-2 text-xs leading-5 text-foam-500">{t(locale, 'characters.resonanceDesc')}</p>
+        {#if character.skillGroups.resonance.length}
+          <RangeControl
+            id="resonance-level"
+            label={t(locale, 'characters.resonance')}
+            min={1}
+            max={character.skillGroups.resonance.length}
+            bind:value={resonanceLevel}
+          />
+          {#if selectedResonance?.skillId}
+            <div class="mt-2">
+              <SkillPanel
+                skill={{
+                  ...selectedResonance,
+                  skillId: selectedResonance.skillId,
+                  name: selectedResonance.name,
+                  description: selectedResonance.description,
+                  scaling: selectedResonance.scaling,
+                  category: `resonance-${selectedResonance.level}`
                 }}
-              >
-                <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
-                  <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
-                  <span class="font-medium text-foam-100"><RubyText text={chapter.titleText ?? `#${level}`} /></span>
+                {locale}
+                title={`${t(locale, 'characters.resonance')} ${selectedResonance.level}`}
+                tone="chip-gold"
+              />
+            </div>
+          {/if}
+        {:else}
+          <EmptyState icon="sparkles" />
+        {/if}
+      </section>
+
+      {#if talentGroups.length}
+        <section id="talents" class="detail-section">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h2 class="section-title"><RubyText text={t(locale, 'characters.talents')} /></h2>
+          </div>
+          <div class="space-y-4">
+            {#each talentGroups as group (group.type)}
+              <details class="talent-group" open={group.open}>
+                <summary class="flex cursor-pointer items-center gap-2 py-1 text-sm font-medium text-foam-400 hover:text-foam-200">
+                  <Icon name="chevron-down" size={14} className="talent-group-caret transition-transform" />
+                  <RubyText text={t(locale, group.label)} />
                 </summary>
-                <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
-                  {#if chapter.body}
-                    <div class="story-body"><RubyText text={chapter.body} /></div>
-                  {:else if storyState === 'error'}
-                    <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
-                  {:else}
-                    <p class="animate-pulse text-xs text-foam-500">{t(locale, 'common.loading')}</p>
-                  {/if}
-                </div>
+                <ul class="mt-1.5 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
+                  {#each group.talents as talent}
+                    <TalentPanel {talent} {locale} />
+                  {/each}
+                </ul>
               </details>
+            {/each}
+          </div>
+        </section>
+      {/if}
+    </div>
+  </div>
+
+  {#if character.upgrade?.levels?.length || character.subcards.length}
+    <div id="part-build" class="space-y-4">
+      {#if character.upgrade?.levels?.length}
+        <section id="planner" class="detail-section">
+          <h2 class="section-title mb-3">{t(locale, 'planner.title')}</h2>
+          {#key character.id}
+            <UpgradePlanner upgrade={character.upgrade} id={character.id} {locale} />
+          {/key}
+        </section>
+      {/if}
+
+      {#if character.subcards.length}
+        <section id="tidemarks" class="detail-section">
+          <h2 class="section-title mb-2"><RubyText text={t(locale, 'characters.tidemarkSection')} /></h2>
+          <div class="fit-columns [--col:14rem]">
+            {#each character.subcards as card}
+              <LinkTile
+                href={card.path}
+                title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
+                subtitle={`Lv ${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`}
+                src={card.iconSrc}
+                icon="layers"
+                size={52}
+                rarity={card.rareLevel}
+              />
+            {/each}
+          </div>
+        </section>
+      {/if}
+    </div>
+  {/if}
+
+  <div id="part-story" class="part-columns">
+    {#if hasStory}
+      <section id="story" class="detail-section">
+        <h2 class="section-title mb-2">{t(locale, 'characters.story')}</h2>
+        {#if affinityLevels.length}
+          {#if !scripts.own.length}<p class="mb-3 text-xs leading-5 text-foam-400">{t(locale, 'characters.noAffinityStory')}</p>{/if}
+          <ol class="space-y-4">
+            {#each affinityLevels as { level, scripts: opened, chapter } (level)}
+              <li>
+                <h3 class="sub-head mb-2">{tf(locale, 'characters.affinityLevel', { level })}</h3>
+                {#if opened.length}<ScriptLinks scripts={opened} {locale} columns />{/if}
+                {#if chapter}
+                  <details
+                    class="story-chapter panel-flat {opened.length ? 'mt-1.5' : ''}"
+                    open={openChapters[level] ?? false}
+                    ontoggle={(event) => {
+                      const isOpen = (event.currentTarget as HTMLDetailsElement).open;
+                      openChapters[level] = isOpen;
+                      if (isOpen && !chapter.body) loadChapters();
+                    }}
+                  >
+                    <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
+                      <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
+                      <span class="font-medium text-foam-100"><RubyText text={chapter.titleText ?? `#${level}`} /></span>
+                    </summary>
+                    <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
+                      {#if chapter.body}
+                        <div class="story-body"><RubyText text={chapter.body} /></div>
+                      {:else if storyState === 'error'}
+                        <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
+                      {:else}
+                        <p class="animate-pulse text-xs text-foam-500">{t(locale, 'common.loading')}</p>
+                      {/if}
+                    </div>
+                  </details>
+                {/if}
+              </li>
+            {/each}
+          </ol>
+        {:else if story.text}
+          <div class="story-body panel-flat px-4 py-4 sm:px-6"><RubyText text={story.text} /></div>
+        {/if}
+        {#if scripts.main.length}
+          <details class="story-chapter panel-flat mt-4">
+            <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
+              <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
+              <span class="font-medium text-foam-100">{t(locale, 'story.inMain')}</span>
+              <span class="ml-auto text-2xs tabular-nums text-foam-500">{scripts.main.length}</span>
+            </summary>
+            <div class="border-t border-hull-600/50 p-3">
+              <ScriptLinks scripts={scripts.main} {locale} columns />
+            </div>
+          </details>
+        {/if}
+      </section>
+    {/if}
+    <div class="space-y-4">
+      {#if favorCg}
+        <section id="affinity-cg" class="detail-section">
+          <h2 class="section-title mb-2">{t(locale, 'characters.favorCg')}</h2>
+          <figure class="panel-flat overflow-hidden">
+            <button
+              type="button"
+              class="cg-frame group block w-full"
+              style={favorCg.w && favorCg.h ? `aspect-ratio:${favorCg.w} / ${favorCg.h}` : undefined}
+              aria-label={t(locale, 'characters.favorCgOpen')}
+              onclick={() => cgDialog?.showModal()}
+            >
+              <img src={favorCg.src} alt={`${t(locale, 'characters.favorCg')} · ${name.text ?? ''}`} width={favorCg.w ?? undefined} height={favorCg.h ?? undefined} loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]" />
+              <span class="cg-zoom" aria-hidden="true"><Icon name="maximize" size={14} /></span>
+            </button>
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-hull-600/50 px-4 py-2.5 text-xs text-foam-400">
+              <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-300" /><RubyText text={tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })} /></span>
+              <a href={favorCg.src} target="_blank" rel="noopener" class="text-foam-300 underline-offset-2 hover:text-crimson-300 hover:underline">{t(locale, 'characters.favorCgOriginal')}</a>
+            </figcaption>
+          </figure>
+          <dialog
+            bind:this={cgDialog}
+            class="cg-dialog"
+            aria-label={t(locale, 'characters.favorCg')}
+            onclick={() => cgDialog?.close()}
+          >
+            <img src={favorCg.src} alt="" width={favorCg.w} height={favorCg.h} loading="lazy" class="max-h-[92vh] max-w-[96vw] object-contain" />
+            <button type="button" class="cg-close" aria-label={t(locale, 'common.close')} onclick={() => cgDialog?.close()}>
+              <Icon name="x" className="h-5 w-5" />
+            </button>
+          </dialog>
+        </section>
+      {/if}
+
+      {#if outfits.length || fullBody}
+        <section id="outfits" class="detail-section">
+          <h2 class="section-title mb-2">{t(locale, 'characters.outfits')}</h2>
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-start">
+            {#if fullBody}
+              <figure class="panel-flat flex shrink-0 flex-col items-center p-2 sm:w-44" data-full-body>
+                <img src={fullBody} alt={`${t(locale, 'characters.fullBody')} · ${name.text ?? ''}`} width="512" height="512" loading="lazy" decoding="async" class="aspect-square w-40 object-contain" />
+                <figcaption class="mt-1 text-2xs text-foam-500">{t(locale, 'characters.fullBody')}</figcaption>
+              </figure>
             {/if}
-          </li>
-        {/each}
-      </ol>
-    {:else if story.text}
-      <div class="story-body panel-flat px-4 py-4 sm:px-6"><RubyText text={story.text} /></div>
-    {/if}
-    {#if scripts.main.length}
-      <details class="story-chapter panel-flat mt-4">
-        <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
-          <Icon name="chevron-down" size={14} className="story-caret shrink-0 text-foam-500 transition-transform" />
-          <span class="font-medium text-foam-100">{t(locale, 'story.inMain')}</span>
-          <span class="ml-auto text-2xs tabular-nums text-foam-500">{scripts.main.length}</span>
-        </summary>
-        <div class="border-t border-hull-600/50 p-3">
-          <ScriptLinks scripts={scripts.main} {locale} columns />
-        </div>
-      </details>
-    {/if}
-  </section>
-  {/if}
-
-  {#if favorCg}
-  <section id="affinity-cg" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.favorCg')}</h2>
-    <figure class="panel-flat overflow-hidden">
-      <button
-        type="button"
-        class="cg-frame group block w-full"
-        style={favorCg.w && favorCg.h ? `aspect-ratio:${favorCg.w} / ${favorCg.h}` : undefined}
-        aria-label={t(locale, 'characters.favorCgOpen')}
-        onclick={() => cgDialog?.showModal()}
-      >
-        <img src={favorCg.src} alt={`${t(locale, 'characters.favorCg')} · ${name.text ?? ''}`} width={favorCg.w ?? undefined} height={favorCg.h ?? undefined} loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]" />
-        <span class="cg-zoom" aria-hidden="true"><Icon name="maximize" size={14} /></span>
-      </button>
-      <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-hull-600/50 px-4 py-2.5 text-xs text-foam-400">
-        <span class="flex items-center gap-2"><Icon name="heart" size={13} className="text-crimson-300" /><RubyText text={tf(locale, 'characters.favorCgNote', { name: name.text ?? '' })} /></span>
-        <a href={favorCg.src} target="_blank" rel="noopener" class="text-foam-300 underline-offset-2 hover:text-crimson-300 hover:underline">{t(locale, 'characters.favorCgOriginal')}</a>
-      </figcaption>
-    </figure>
-    <dialog
-      bind:this={cgDialog}
-      class="cg-dialog"
-      aria-label={t(locale, 'characters.favorCg')}
-      onclick={() => cgDialog?.close()}
-    >
-      <img src={favorCg.src} alt="" width={favorCg.w} height={favorCg.h} loading="lazy" class="max-h-[92vh] max-w-[96vw] object-contain" />
-      <button type="button" class="cg-close" aria-label={t(locale, 'common.close')} onclick={() => cgDialog?.close()}>
-        <Icon name="x" className="h-5 w-5" />
-      </button>
-    </dialog>
-  </section>
-  {/if}
-
-  {#if voices.length}
-  <section id="voices" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.voices')}</h2>
-    {#if hasVoiceAudio}<p class="-mt-1 mb-2 text-2xs text-foam-500">{t(locale, 'characters.voiceAudioNote')}</p>{/if}
-    <ul class="fit-columns [--col:17rem] [--most:4]">
-      {#each visibleVoices as voice (voice.id)}
-        <li class="panel-flat min-w-0 p-3">
-          <div class="flex items-center justify-between gap-2">
-            <p class="min-w-0 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><RubyText text={voice.label} /></p>
-            {#if voice.audio}
-              <button
-                type="button"
-                class="voice-play"
-                aria-pressed={playingVoice === voice.id}
-                aria-label={`${playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}: ${voice.label}`}
-                title={playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}
-                onclick={() => toggleVoice(voice)}
-              >
-                <Icon name={playingVoice === voice.id ? 'stop' : 'play'} size={12} strokeWidth={2.2} />
-              </button>
+            {#if outfits.length}
+              <ul class="fit-columns min-w-0 flex-1 [--col:15rem] [--most:4]">
+                {#each outfits as outfit (outfit.id)}
+                  <li class="panel-flat flex min-w-0 gap-3 p-3">
+                    {#if outfit.image}
+                      <img src={outfit.image} alt={outfit.name ?? ''} width="243" height="512" loading="lazy" decoding="async" class="h-36 w-auto shrink-0 rounded-sm object-contain" />
+                    {/if}
+                    <div class="min-w-0">
+                      <p class="text-sm font-medium text-foam-100"><RubyText text={outfit.name} /></p>
+                      {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={outfit.description} /></p>{/if}
+                    </div>
+                  </li>
+                {/each}
+              </ul>
             {/if}
           </div>
-          {#if voice.line}<p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200"><RubyText text={voice.line} /></p>{/if}
-          {#if voice.when}<p class="mt-1.5 flex gap-1.5 text-2xs leading-5 text-foam-500"><span class="shrink-0 font-semibold text-foam-400">{t(locale, 'characters.voiceWhen')}:</span><span><RubyText text={voice.when} /></span></p>{/if}
-        </li>
-      {/each}
-    </ul>
-    {#if voices.length > VOICE_PREVIEW}
-      <div class="mt-2 flex justify-center">
-        <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllVoices} onclick={() => (showAllVoices = !showAllVoices)}>
-          {showAllVoices ? t(locale, 'detail.showLess') : tf(locale, 'characters.voicesShowAll', { count: voices.length })}
-        </button>
-      </div>
-    {/if}
-  </section>
-  {/if}
-
-  {#if posts.length}
-  <section id="posts" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'story.kind.moment')}</h2>
-    <div class="post-feed">
-      {#each showAllPosts ? posts : posts.slice(0, POST_PREVIEW) as post (post.path)}<PostCard {post} {locale} link />{/each}
-    </div>
-    {#if posts.length > POST_PREVIEW}
-      <div class="flex justify-center">
-        <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllPosts} onclick={() => (showAllPosts = !showAllPosts)}>
-          {showAllPosts ? t(locale, 'detail.showLess') : tf(locale, 'story.post.all', { count: posts.length })}
-        </button>
-      </div>
-    {/if}
-  </section>
-  {/if}
-
-  {#if reactions.length}
-  <section id="reactions" class="detail-section">
-    <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>
-    <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="link">{t(locale, 'nav.phone')}</a></p>
-    <ul class="fit-columns [--col:17rem] [--most:4]">
-      {#each reactions as row (row.index)}
-        <li class="panel-flat min-w-0 p-3">
-          <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400"><RubyText text={t(locale, `react.event.${row.event}` as any)} /></p>
-          <p class="mt-1 break-words text-sm leading-6 text-foam-200"><RubyText text={row.line} /></p>
-        </li>
-      {/each}
-    </ul>
-  </section>
-  {/if}
-
-
-  {#if outfits.length || fullBody}
-  <section id="outfits" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'characters.outfits')}</h2>
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-start">
-      {#if fullBody}
-        <figure class="panel-flat flex shrink-0 flex-col items-center p-2 sm:w-44" data-full-body>
-          <img src={fullBody} alt={`${t(locale, 'characters.fullBody')} · ${name.text ?? ''}`} width="512" height="512" loading="lazy" decoding="async" class="aspect-square w-40 object-contain" />
-          <figcaption class="mt-1 text-2xs text-foam-500">{t(locale, 'characters.fullBody')}</figcaption>
-        </figure>
+        </section>
       {/if}
-      {#if outfits.length}
-        <ul class="fit-columns min-w-0 flex-1 [--col:15rem] [--most:4]">
-          {#each outfits as outfit (outfit.id)}
-            <li class="panel-flat flex min-w-0 gap-3 p-3">
-              {#if outfit.image}
-                <img src={outfit.image} alt={outfit.name ?? ''} width="243" height="512" loading="lazy" decoding="async" class="h-36 w-auto shrink-0 rounded-sm object-contain" />
-              {/if}
-              <div class="min-w-0">
-                <p class="text-sm font-medium text-foam-100"><RubyText text={outfit.name} /></p>
-                {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={outfit.description} /></p>{/if}
-              </div>
-            </li>
-          {/each}
-        </ul>
+
+      {#if character.profile.length}
+        <section class="panel-flat p-4">
+          <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.profile')}</h3>
+          <ProfileList rows={character.profile} {locale} />
+        </section>
+      {/if}
+      {#if character.topics.length}
+        <section class="panel-flat p-4">
+          <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.crewTopics')}</h3>
+          <ul class="space-y-1.5">
+            {#each character.topics as topic}
+              {@const topicName = display(topic.title, locale)}
+              <li><a href={`/story/crew-topic-${topic.id}`} class="link text-xs"><RubyText text={topicName.text ?? t(locale, 'story.kind.crew-topic')} /></a></li>
+            {/each}
+          </ul>
+        </section>
       {/if}
     </div>
-  </section>
-  {/if}
+  </div>
 
+  {#if voices.length || posts.length || reactions.length}
+    <div id="part-voices" class="space-y-4">
+      {#if voices.length}
+        <section id="voices" class="detail-section">
+          <h2 class="section-title mb-2">{t(locale, 'characters.voices')}</h2>
+          {#if hasVoiceAudio}<p class="-mt-1 mb-2 text-2xs text-foam-500">{t(locale, 'characters.voiceAudioNote')}</p>{/if}
+          <ul class="fit-columns [--col:17rem] [--most:4]">
+            {#each visibleVoices as voice (voice.id)}
+              <li class="panel-flat min-w-0 p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><RubyText text={voice.label} /></p>
+                  {#if voice.audio}
+                    <button
+                      type="button"
+                      class="voice-play"
+                      aria-pressed={playingVoice === voice.id}
+                      aria-label={`${playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}: ${voice.label}`}
+                      title={playingVoice === voice.id ? t(locale, 'characters.voiceStop') : t(locale, 'characters.voicePlay')}
+                      onclick={() => toggleVoice(voice)}
+                    >
+                      <Icon name={playingVoice === voice.id ? 'stop' : 'play'} size={12} strokeWidth={2.2} />
+                    </button>
+                  {/if}
+                </div>
+                {#if voice.line}<p class="mt-1 whitespace-pre-line break-words text-sm leading-6 text-foam-200"><RubyText text={voice.line} /></p>{/if}
+                {#if voice.when}<p class="mt-1.5 flex gap-1.5 text-2xs leading-5 text-foam-500"><span class="shrink-0 font-semibold text-foam-400">{t(locale, 'characters.voiceWhen')}:</span><span><RubyText text={voice.when} /></span></p>{/if}
+              </li>
+            {/each}
+          </ul>
+          {#if voices.length > VOICE_PREVIEW}
+            <div class="mt-2 flex justify-center">
+              <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllVoices} onclick={() => (showAllVoices = !showAllVoices)}>
+                {showAllVoices ? t(locale, 'detail.showLess') : tf(locale, 'characters.voicesShowAll', { count: voices.length })}
+              </button>
+            </div>
+          {/if}
+        </section>
+      {/if}
 
-  {#if character.subcards.length}
-  <section id="tidemarks" class="detail-section">
-    <h2 class="section-title mb-2"><RubyText text={t(locale, 'characters.tidemarkSection')} /></h2>
-    <div class="fit-columns [--col:14rem]">
-      {#each character.subcards as card}
-        <LinkTile
-          href={card.path}
-          title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
-          subtitle={`Lv ${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`}
-          src={card.iconSrc}
-          icon="layers"
-          size={52}
-          rarity={card.rareLevel}
-        />
-      {/each}
+      {#if posts.length}
+        <section id="posts" class="detail-section">
+          <h2 class="section-title mb-2">{t(locale, 'story.kind.moment')}</h2>
+          <div class="post-feed">
+            {#each showAllPosts ? posts : posts.slice(0, POST_PREVIEW) as post (post.path)}<PostCard {post} {locale} link />{/each}
+          </div>
+          {#if posts.length > POST_PREVIEW}
+            <div class="flex justify-center">
+              <button type="button" class="btn btn-ghost h-8 text-xs" aria-expanded={showAllPosts} onclick={() => (showAllPosts = !showAllPosts)}>
+                {showAllPosts ? t(locale, 'detail.showLess') : tf(locale, 'story.post.all', { count: posts.length })}
+              </button>
+            </div>
+          {/if}
+        </section>
+      {/if}
+
+      {#if reactions.length}
+        <section id="reactions" class="detail-section">
+          <h2 class="section-title mb-1">{t(locale, 'react.title')}</h2>
+          <p class="mb-2 text-xs text-foam-400">{t(locale, 'react.desc')} <a href="/phone#ph-reactions" class="link">{t(locale, 'nav.phone')}</a></p>
+          <ul class="fit-columns [--col:17rem] [--most:4]">
+            {#each reactions as row (row.index)}
+              <li class="panel-flat min-w-0 p-3">
+                <p class="text-2xs font-semibold uppercase tracking-wide text-brass-400"><RubyText text={t(locale, `react.event.${row.event}` as any)} /></p>
+                <p class="mt-1 break-words text-sm leading-6 text-foam-200"><RubyText text={row.line} /></p>
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
     </div>
-  </section>
   {/if}
-
-  {#snippet aside()}
-    {#if character.profile.length}
-      <section class="panel-flat p-4">
-        <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.profile')}</h3>
-        <ProfileList rows={character.profile} {locale} />
-      </section>
-    {/if}
-    {#if character.topics.length}
-      <section class="panel-flat p-4">
-        <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.crewTopics')}</h3>
-        <ul class="space-y-1.5">
-          {#each character.topics as topic}
-            {@const topicName = display(topic.title, locale)}
-            <li><a href={`/story/crew-topic-${topic.id}`} class="link text-xs"><RubyText text={topicName.text ?? t(locale, 'story.kind.crew-topic')} /></a></li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
-  {/snippet}
 </EntityDetailLayout>

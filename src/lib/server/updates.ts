@@ -94,6 +94,43 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'shorter-pages',
+    date: '2026-12-24',
+    title: {
+      vi: 'Trang ngắn hơn, ít phải vuốt hơn',
+      en: 'Shorter pages, less scrolling',
+      ja: 'ページを短く、スクロールを少なく',
+      zh: '页面更短，滑动更少'
+    },
+    points: [
+      {
+        vi: 'Trên điện thoại, trang nhân vật chia thành bốn phần: Kỹ Năng, Nuôi, Cốt truyện, Lời thoại. Bấm phần nào thì xem phần đó.',
+        en: 'On phones, a character page has four parts: Skills, Build, Story and Voice lines. Tap one to see it.',
+        ja: 'スマートフォンでは、キャラクターページが「スキル」「育成」「ストーリー」「ボイス」の四つに分かれ、タップした部分だけが表示されます。',
+        zh: '在手机上，角色页分为技能、养成、剧情、语音四个部分，点哪个就看哪个。'
+      },
+      {
+        vi: 'Các trang dài khác hiện từng mục một. Nút ở đầu trang mở mục lục, hai mũi tên chuyển sang mục trước và mục sau.',
+        en: 'Other long pages show one section at a time. The button at the top opens the list of sections, and the arrows go to the one before or after.',
+        ja: 'ほかの長いページも一項目ずつ表示されます。上のボタンで目次が開き、矢印で前後の項目に移れます。',
+        zh: '其他较长的页面一次只显示一个栏目。顶部的按钮可打开目录，两侧箭头可切换到上一个或下一个栏目。'
+      },
+      {
+        vi: 'Vật phẩm và Đời sống trên tàu xếp thành ô nhỏ như túi đồ trong game; Phó bản tài nguyên có nút chọn tầng.',
+        en: 'Items and Life Aboard are laid out in small tiles like the bag in the game, and Resource Dungeons have a floor picker.',
+        ja: 'アイテムと船上生活はゲームのバッグのような小さなマスで並び、資源ダンジョンでは階層を選べます。',
+        zh: '物品和船上生活改为像游戏背包那样的小格排列，资源副本可以选择层数。'
+      },
+      {
+        vi: 'Trên máy tính, trang nhân vật và Cốt truyện xếp hai cột; phần dài được gập lại.',
+        en: 'On a computer, character pages and Story are in two columns, with the long parts folded.',
+        ja: 'パソコンでは、キャラクターページとストーリーが二列になり、長い部分は折りたたまれています。',
+        zh: '在电脑上，角色页和剧情页改为两栏，较长的部分会收起。'
+      }
+    ],
+    link: { href: '/characters', label: { vi: 'Mở Nhân vật', en: 'Open Characters', ja: 'キャラクターを開く', zh: '打开角色' } }
+  },
+  {
     id: 'new-game-pictures',
     date: '2026-12-24',
     title: {

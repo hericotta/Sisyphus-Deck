@@ -6,10 +6,10 @@
   import RewardList from './RewardList.svelte';
 
   type Giver = { path: string; label: string; title?: string; iconSrc?: string | null };
-  let { rows, locale }: { rows: { from: Giver[]; note?: string; first?: any[]; rewards: any[] }[]; locale: Locale } = $props();
+  let { rows, locale, inset = false }: { rows: { from: Giver[]; note?: string; first?: any[]; rewards: any[] }[]; locale: Locale; /** Inside a box of its own. */ inset?: boolean } = $props();
 </script>
 
-<ul class="panel-flat divide-y divide-hull-600/60">
+<ul class="{inset ? 'border-t border-hull-600/60' : 'panel-flat'} divide-y divide-hull-600/60">
   {#each rows as row, index (index)}
     <li class="grid gap-x-5 gap-y-2 p-3 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:items-center">
       <div class="flex min-w-0 flex-wrap items-center gap-1.5">

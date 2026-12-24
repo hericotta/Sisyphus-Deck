@@ -84,9 +84,10 @@
 
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={pageTitle} description={t(locale, 'deck.subtitle')} />
 
-<SectionNav items={sections} label={t(locale, 'common.onThisPage')} />
+<SectionNav items={sections} label={t(locale, 'common.onThisPage')} paged />
 
-<div class="space-y-6">
+<div class="parts space-y-6">
+  <div id="deck-rules" class="anchor-target space-y-6">
   {#if gameTitle}<p class="font-display text-base text-brass-300"><RubyText text={gameTitle} /></p>{/if}
 
   <!-- Sides -->
@@ -107,7 +108,7 @@
   </section>
 
   <!-- Modes + rules -->
-  <section id="deck-rules" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-rules-h">
+  <section class="panel p-4 sm:p-5" aria-labelledby="deck-rules-h">
     <h2 id="deck-rules-h" class="section-title">{t(locale, 'deck.rules')}</h2>
     <div class="mt-3 flex flex-wrap gap-2" role="tablist" aria-label={t(locale, 'deck.modes')}>
       {#each deck.modes ?? [] as m (m.id)}
@@ -140,6 +141,7 @@
       {/each}
     </div>
   </section>
+  </div>
 
   <!-- Cards -->
   <section id="deck-cards" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-cards-h">
@@ -233,7 +235,7 @@
     </div>
   </section>
 
-  <div class="grid items-start gap-6 lg:grid-cols-2">
+  <div class="grid items-start gap-6 max-sm:contents lg:grid-cols-2">
     <!-- Events -->
     <section id="deck-events" class="panel anchor-target p-4 sm:p-5" aria-labelledby="deck-events-h">
       <h2 id="deck-events-h" class="section-title"><RubyText text={t(locale, 'deck.events')} /></h2>

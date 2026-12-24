@@ -399,6 +399,23 @@ in `src/screens.css`, which is not in a cascade layer and therefore wins over th
 | Slow screens (`update: slow`) | Same as reduced motion |
 | Paper (`print`) | Light colours, no bars or menu |
 
+### Long pages (2026-12-24)
+
+Below 640 px a long page shows one section at a time, and a character page (below 1024 px) one of
+its four parts. Nothing is left out: the sections are in the document at any width, `src/lib/parts.ts`
+only marks those that are not shown, and wide screens and paper get the whole page.
+
+| To | Do |
+| --- | --- |
+| Show one section at a time | `paged` on `SectionNav`, and the class `parts` on the element whose children are the sections (`.anchor-target` with an `id`) |
+| Group the sections of a detail page | `parts` on `EntityDetailLayout`, and a `part` on each tab; the parts are the children with these ids |
+| Link to a section | `/page#id` as before; the section, or the part that holds it, opens |
+| List many small things | `columns="bag"` on `EntityGrid`: picture over the name, four in a row on phones |
+| Fold a long list | `<details class="fold">`, with the entry the reader needs next open |
+
+A bar of more than three sections is a button with the list behind it on phones, not a row to swipe.
+Without JavaScript the first section shows, and the list opens the others.
+
 Running text stops at `--measure` (about 100 characters a line) at any width.
 
 Checked in Chromium with emulated viewports, display features and user agents, not on the devices.

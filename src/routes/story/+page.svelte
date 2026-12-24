@@ -4,7 +4,7 @@
   import { display, formatNumber, storyKindLabel } from '#lib/format';
   import { buildQuery } from '#lib/pagination';
   import { r2Src } from '#lib/assets';
-  import { reading } from '#lib/reading.svelte';
+  import { nextToRead, reading } from '#lib/reading.svelte';
   import ClampText from '#lib/components/ClampText.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import NoMatch from '#lib/components/NoMatch.svelte';
@@ -53,12 +53,27 @@
 
   const readIn = (scripts: { path: string }[]) => scripts.filter((script) => reading.read.has(script.path)).length;
 
+  // The chapter to go on with is open; until something is read, the first.
+  let nextUp = $derived(nextToRead(scripts.map((script: any) => script.path), reading.read, reading.last));
+  let openChapter = $derived((contents?.chapters.find((chapter: any) => chapter.scripts.some((script: any) => script.path === nextUp)) ?? contents?.chapters[0])?.id);
+
   function tabHref(kind: string | null): string {
     return `${page.url.pathname}${buildQuery(page.url, { kind, page: null })}`;
   }
 </script>
 
 <svelte:head><title>{t(locale, 'story.title')} · {t(locale, 'site.title')}</title></svelte:head>
+
+{#snippet scriptFold(scripts: any[], open: boolean)}
+  <details class="fold script-fold" {open}>
+    <summary class="cursor-pointer text-xs tabular-nums text-foam-300">
+      <RubyText text={tf(locale, 'story.readCount', { n: readIn(scripts), total: scripts.length })} />
+      <!-- the ring of "done": a picture of what the count says -->
+      {#if readIn(scripts) === scripts.length}<input type="checkbox" class="check-box check-done pointer-events-none size-3.5 disabled:opacity-100" checked disabled aria-hidden="true" />{/if}
+    </summary>
+    <div class="mt-1.5"><ScriptLinks {scripts} {locale} hideRead={reading.hideRead} columns /></div>
+  </details>
+{/snippet}
 
 {#snippet tabs()}
   <a href="/story" class="tab-link" aria-current={contents ? 'page' : undefined}>{t(locale, 'story.title')}</a>
@@ -110,11 +125,13 @@
 </FilterBar>
 
 {#if contents}
-  <SectionNav items={sections} label={t(locale, 'detail.sections')} />
+  <SectionNav items={sections} label={t(locale, 'detail.sections')} paged />
   <ReadingBar {scripts} {locale} />
 
+  <div class="parts">
   <section id="main" class="anchor-target mt-4 space-y-4">
     <h2 class="section-title">{t(locale, 'story.main')}</h2>
+    <div class="grid items-start gap-4 lg:grid-cols-2">
     {#each contents.chapters as chapter (chapter.id)}
       {@const summary = display(chapter.summary, locale).text}
       <article class="space-y-2">
@@ -124,17 +141,13 @@
           <div class="page-head-copy">
             <p class="tape-label mb-2"><RubyText text={display(chapter.number, locale).text} /></p>
             <h3 class="font-display text-lg leading-tight text-foam-100 sm:text-xl"><a href={chapter.path} class="link-muted"><RubyText text={display(chapter.title, locale).text} /></a></h3>
-            <p class="mt-1 flex items-center gap-1.5 text-2xs tabular-nums text-foam-400">
-              <RubyText text={tf(locale, 'story.readCount', { n: readIn(chapter.scripts), total: chapter.scripts.length })} />
-              <!-- the ring of "done": a picture of what the count says -->
-              {#if readIn(chapter.scripts) === chapter.scripts.length}<input type="checkbox" class="check-box check-done pointer-events-none size-3.5 disabled:opacity-100" checked disabled aria-hidden="true" />{/if}
-            </p>
             {#if summary}<ClampText text={summary} lines={3} {locale} class="mt-1.5 text-sm leading-5 text-foam-300" />{/if}
           </div>
         </div>
-        <ScriptLinks scripts={chapter.scripts} {locale} hideRead={reading.hideRead} columns />
+        {@render scriptFold(chapter.scripts, chapter.id === openChapter)}
       </article>
     {/each}
+    </div>
   </section>
 
   <section id="characters" class="anchor-target mt-8">
@@ -162,9 +175,9 @@
   <section id="arc" class="anchor-target mt-8">
     <h2 class="section-title">{t(locale, 'story.arc')}</h2>
     <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400"><RubyText text={t(locale, 'story.arcNote')} /></p>
-    {#each contents.arcs as group (group.part)}
+    {#each contents.arcs as group, index (group.part)}
       <h3 class="sub-head mb-2 mt-4">{tf(locale, 'story.arcPart', { part: group.part })}</h3>
-      <ScriptLinks scripts={group.scripts} {locale} hideRead={reading.hideRead} columns />
+      {@render scriptFold(group.scripts, index === 0)}
     {/each}
   </section>
 
@@ -182,6 +195,7 @@
     <p class="mb-3 mt-1 max-w-3xl text-sm leading-5 text-foam-400">{t(locale, 'story.unusedNote')}</p>
     <ScriptLinks scripts={contents.unused} {locale} hideRead={reading.hideRead} columns />
   </section>
+  </div>
 {:else if list.items.length}
   <div class={list.items.every((entry: any) => entry.post) ? 'post-feed' : 'grid gap-2 md:grid-cols-2'}>
     {#each list.items as entry (entry.path)}

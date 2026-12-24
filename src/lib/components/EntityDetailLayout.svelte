@@ -14,7 +14,7 @@
   import GhostWord from './GhostWord.svelte';
   import Portrait from './Portrait.svelte';
 
-  type Tab = { id: string; label: string; count?: number | string | null };
+  type Tab = { id: string; label: string; count?: number | string | null; part?: string };
 
   let {
     archetype,
@@ -33,6 +33,7 @@
     art = null,
     actions,
     tabs = [],
+    parts = [],
     near = null,
     place = null,
     ghost = '',
@@ -63,6 +64,8 @@
     art?: string | null;
     actions?: Snippet;
     tabs?: Tab[];
+    /** What small screens show one at a time: children of this layout with these ids, holding the sections. */
+    parts?: { id: string; label: string }[];
     /** The records before and after this one in their list. */
     near?: { previous: Neighbour | null; next: Neighbour | null } | null;
     /** Its number in that list, on the small ticket of the header. */
@@ -186,12 +189,12 @@
 
 {#if tabs.length}
   <div class="detail-tabs-bar pointer-events-none mt-4 flex justify-center lg:sticky lg:top-[calc(var(--topbar-height-lg)+0.5rem)] lg:z-20">
-    <DetailTabs {tabs} label={t(locale, 'detail.sections')} />
+    <DetailTabs {tabs} {parts} label={t(locale, 'detail.sections')} />
   </div>
 {/if}
 
 <div class="mt-4 grid gap-4 {aside ? 'lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,1fr)_19rem]' : ''}">
-  <div class="min-w-0 space-y-4">
+  <div class="min-w-0 space-y-4 {parts.length ? 'parts-wide' : ''}">
     {@render children()}
   </div>
 

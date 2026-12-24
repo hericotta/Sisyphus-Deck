@@ -36,6 +36,8 @@
   // Each list shows its first entries until expanded; a search shows every match.
   const LIMIT = 9;
   let expanded = $state<Record<string, boolean>>({});
+  // Phones: the entry of each list whose details are open; null once the reader closed them.
+  let picked = $state<Record<string, number | null>>({});
   const cut = (id: string, list: any[]) => (expanded[id] || query ? list : list.slice(0, LIMIT));
 
   function stats(entry: any, locale: Locale): [string, string][] {
@@ -69,13 +71,14 @@
     ...(furniture.length ? [{ id: 'life-furniture', label: t(locale, 'life.furniture'), count: furniture.length }] : [])
   ]}
   label={t(locale, 'common.onThisPage')}
+  paged={!query}
 />
 <div class="mb-4">
   <ListFilter bind:value={query} placeholder={t(locale, 'life.filterPlaceholder')} shown={sections.reduce((n, s) => n + s.list.length, 0) + furniture.length} {total} />
 </div>
 {#if !sections.length && !furniture.length}<NoMatch {locale} {query} onreset={() => (query = '')} />{/if}
 
-<div class="space-y-6">
+<div class="{query ? '' : 'parts'} space-y-6">
   {#each sections as section (section.id)}
     <section id={`life-${section.id}`} class="panel anchor-target map-card p-4 sm:p-5">
       <ContourLines />
@@ -88,16 +91,24 @@
           {/each}
         </ul>
       {/if}
-      <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
-        {#each cut(section.id, section.list) as entry (entry.id)}
-          <li class="tile">
-            <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={entry.iconSrc} icon="package" size={48} /><RubyText text={display(entry.name, locale).text} /></p>
+      <ul class="bag-list mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
+        {#each cut(section.id, section.list) as entry, index (entry.id)}
+          {@const open = picked[section.id] === undefined ? index === 0 : picked[section.id] === entry.id}
+          <li class="tile bag-item" data-open={open || undefined}>
+            <!-- Phones: a tile that opens the details under its row. -->
+            <button type="button" class="bag-pick" aria-expanded={open} aria-controls={`life-${section.id}-${entry.id}`} onclick={() => (picked[section.id] = open ? null : entry.id)}>
+              <Portrait src={entry.iconSrc} icon="package" size={48} />
+              <span><RubyText text={display(entry.name, locale).text} /></span>
+            </button>
+            <div id={`life-${section.id}-${entry.id}`} class="bag-body">
+            <p class="flex items-center gap-2.5 font-medium text-foam-100"><span class="max-sm:hidden"><Portrait src={entry.iconSrc} icon="package" size={48} /></span><RubyText text={display(entry.name, locale).text} /></p>
             {#if display(entry.description, locale).text}<ClampText text={display(entry.description, locale).text?.trim() ?? ''} lines={2} {locale} class="mt-1 text-xs leading-5 text-foam-400" />{/if}
             <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-2xs">
               {#each stats(entry, locale) as [label, value] (label)}
                 <dt class="text-foam-500">{label}</dt><dd class="text-right text-foam-200">{value}</dd>
               {/each}
             </dl>
+            </div>
           </li>
         {/each}
       </ul>
