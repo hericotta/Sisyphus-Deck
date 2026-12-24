@@ -62,6 +62,25 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'vietnamese-game-texts',
+    date: '2026-12-24',
+    title: {
+      vi: 'Trau chuốt mô tả và hồ sơ nhân vật tiếng Việt',
+      en: 'Vietnamese descriptions and character profiles polished',
+      ja: 'ベトナム語の説明文とキャラクターの資料を見直し',
+      zh: '润色越南语说明与角色档案'
+    },
+    points: [
+      {
+        vi: 'Hơn 230 câu mô tả vật phẩm, kẻ địch, thành tựu và hồ sơ nhân vật được viết lại cho tự nhiên hơn, ý nghĩa giữ nguyên theo bản gốc.',
+        en: 'More than 230 Vietnamese texts of items, enemies, achievements and character profiles read more naturally; their meaning is unchanged.',
+        ja: 'アイテム・敵・アチーブメントの説明とキャラクターの資料など、ベトナム語の文章230件以上を、意味はそのままに自然な表現へ直しました。',
+        zh: '重写了 230 多条物品、敌人、成就说明和角色档案的越南语文本，读起来更自然，含义不变。'
+      }
+    ],
+    link: { href: '/characters', label: { vi: 'Xem nhân vật', en: 'See the characters', ja: 'キャラクターを見る', zh: '查看角色' } }
+  },
+  {
     id: 'vietnamese-wording',
     date: '2026-12-24',
     title: {
