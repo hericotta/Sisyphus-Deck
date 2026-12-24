@@ -35002,11 +35002,66 @@
           "art": "Zero"
         }
       ]
+    },
+    {
+      "fileName": "TutorialSequenceAvg1",
+      "url": "/zeroera/story/TutorialSequenceAvg1",
+      "id": 10030010,
+      "bg": "",
+      "bgm": "",
+      "lineCount": 4,
+      "lines": [
+        {
+          "label": "奥普雷",
+          "text": "人是捞上来了，看着也没受什么伤。就是醒了以后一句话不说，一直跟在我后面……",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "{Player}",
+          "text": "先让他跟着吧。趁这会儿，把船上也收拾收拾。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "也是，船上好多地方都破破烂烂的，连城镇大厅都没人打理。",
+          "type": "DI",
+          "art": "Opray"
+        },
+        {
+          "label": "奥普雷",
+          "text": "领航者，先把城镇大厅修起来吧，船上的大小事务都得从那儿安排。",
+          "type": "DI",
+          "art": "Opray"
+        }
+      ]
+    },
+    {
+      "fileName": "TutorialSequenceAvg2",
+      "url": "/zeroera/story/TutorialSequenceAvg2",
+      "id": 10030020,
+      "bg": "",
+      "bgm": "",
+      "lineCount": 2,
+      "lines": [
+        {
+          "label": "米可洛洛",
+          "text": "您、您好！如果需要物资补给，随时可以，可以来找我……",
+          "type": "DI",
+          "art": "Mikololo"
+        },
+        {
+          "label": "米可洛洛",
+          "text": "后勤部的米可洛洛，将竭尽全力，为您，为您服务！",
+          "type": "DI",
+          "art": "Mikololo"
+        }
+      ]
     }
   ],
   "totals": {
     "chapters": 90,
     "lines": 5145,
-    "extraChapters": 27
+    "extraChapters": 29
   }
 }

@@ -110,6 +110,17 @@
         </div>
       {/each}
     </div>
+    {#if live.outside?.length}
+      <h3 class="sub-head mb-2 mt-4">{t(locale, 'cl.outside')}</h3>
+      <ul class="grid gap-3 sm:grid-cols-3">
+        {#each live.outside as place (place.id)}
+          <li class="tile">
+            <p class="font-display text-base text-foam-100"><RubyText text={text(place.name)} /></p>
+            <p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(place.description)} /></p>
+          </li>
+        {/each}
+      </ul>
+    {/if}
   </section>
 
   <section id="cl-schedule" class="anchor-target">

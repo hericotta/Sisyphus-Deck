@@ -82,11 +82,11 @@ test('a script is read into speakers, scenes, music and its place in the game', 
 });
 
 test('every script has lines, translated speakers and a scene', () => {
-  assert.equal(scripts.length, 117);
+  assert.equal(scripts.length, 119);
   for (const { path: at, lines, script, bgSrc } of scripts) {
     assert.ok(lines.length, `${at}: no lines`);
-    // The other version's scenes on land have no picture on the bucket.
-    assert.ok(bgSrc || script.arc, `${at}: no scene`);
+    // The other version's scenes on land have no picture on the bucket; the tutorial's play over the town itself.
+    assert.ok(bgSrc || script.arc || ['/story/avg-10030010', '/story/avg-10030020'].includes(at), `${at}: no scene`);
     for (const { name } of script.cast) {
       // Names in Latin letters (AXE, KPW-3) are the same in every language.
       for (const shown of [name.vi ?? name.zh, name.en ?? name.zh]) assert.ok(shown && !HAN.test(shown), `${at}: speaker ${name.zh}`);
@@ -100,7 +100,7 @@ test('the reader reaches every script once, and the main story reads on from sta
   const main = chapters.flatMap((chapter) => chapter.scripts);
   const own = characters.flatMap((group) => group.scripts);
   const other = arcs.flatMap((group) => group.scripts);
-  assert.deepEqual([chapters.length, main.length, own.length, other.length, unused.length], [4, 33, 41, 27, 16]);
+  assert.deepEqual([chapters.length, main.length, own.length, other.length, unused.length], [4, 33, 41, 27, 18]);
   assert.deepEqual([...main, ...own, ...other, ...unused].map((script) => script.path).sort(), [...byPath.keys()].sort());
 
   for (const version of [main, other]) {

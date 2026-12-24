@@ -3340,20 +3340,20 @@
 {"sourceKey":"RelationTier.Call.500104","source":"领航者","target":"Người Dẫn Lối","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"RelationTier.Call.500105","source":"领航者","target":"Người Dẫn Lối","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"RelationTier.Call.500107","source":"领航者","target":"Người Dẫn Lối","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Heart.3","source":"和领航者在一起的时候，好像越来越自在了。","target":"Lúc ở cùng Người Dẫn Lối, hình như càng lúc càng thấy thoải mái.","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Heart.4","source":"有什么事的时候，我第一个想到的就是领航者。","target":"Khi có chuyện gì, người tôi nghĩ đến đầu tiên chính là Người Dẫn Lối.","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Heart.5","source":"以后也想一直和领航者一起出航。","target":"Sau này cũng muốn mãi cùng Người Dẫn Lối ra khơi.","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Heart.7","source":"能遇到领航者，真好。","target":"Có thể gặp được Người Dẫn Lối, thật tốt.","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.1","source":"初识","target":"Mới quen","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.3","source":"熟悉","target":"Quen thuộc","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.4","source":"信赖","target":"Tin cậy","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.5","source":"亲近","target":"Thân cận","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.500101","source":"初识","target":"Mới quen","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.500103","source":"熟悉","target":"Quen thuộc","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.500104","source":"信赖","target":"Tin cậy","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.500105","source":"亲近","target":"Thân cận","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.500107","source":"羁绊","target":"Gắn bó","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"RelationTier.Name.7","source":"羁绊","target":"Gắn bó","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Heart.3","source":"和领航者在一起的时候，好像越来越自在了。","target":"Ở bên Người Dẫn Lối, càng lúc càng thấy thoải mái.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Heart.4","source":"有什么事的时候，我第一个想到的就是领航者。","target":"Mỗi khi có chuyện gì, người đầu tiên tôi nghĩ đến luôn là Người Dẫn Lối.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Heart.5","source":"以后也想一直和领航者一起出航。","target":"Sau này, tôi vẫn muốn mãi cùng Người Dẫn Lối ra khơi.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Heart.7","source":"能遇到领航者，真好。","target":"Gặp được Người Dẫn Lối, thật tốt biết bao.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.1","source":"初识","target":"Mới Quen","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.3","source":"熟悉","target":"Quen Thuộc","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.4","source":"信赖","target":"Tin Cậy","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.5","source":"亲近","target":"Gần Gũi","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.500101","source":"初识","target":"Mới Quen","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.500103","source":"熟悉","target":"Quen Thuộc","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.500104","source":"信赖","target":"Tin Cậy","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.500105","source":"亲近","target":"Gần Gũi","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.500107","source":"羁绊","target":"Gắn Kết","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"RelationTier.Name.7","source":"羁绊","target":"Gắn Kết","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"RemainingAmount","source":"剩余数量 <color=#DE6E37>{0}</color>","target":"Số lượng còn lại <color=#DE6E37>{0}</color>","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"ResDeficiency","source":"赤晶资源不足，是否购买","target":"Không đủ Tinh Thể Đỏ, mua thêm không?","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"ResetAllSettings","source":"将所有设置选项重置为初始状态","target":"Đặt lại mọi tùy chọn cài đặt về trạng thái ban đầu","origin":"repository-textmap-vi","state":"translated"}
@@ -4558,16 +4558,16 @@
 {"sourceKey":"TheaterScene.Desc.9004","source":"船上的娱乐室，有台球桌和飞镖靶，晚上常有人来放松。","target":"Phòng giải trí trên tàu, có bàn bi-a và bia phi tiêu, buổi tối thường có người tới thư giãn.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9005","source":"靠港城市的中央大街，高楼和霓虹招牌，人来人往。","target":"Đại lộ trung tâm của thành phố cảng, cao ốc và biển hiệu neon san sát, người qua kẻ lại tấp nập.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9006","source":"西西弗斯号的甲板海滩，白沙、椰树，远处能望见灯塔。","target":"Bãi biển trên boong tàu Sisyphus với cát trắng, hàng dừa, phía xa thấp thoáng ngọn hải đăng.","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"TheaterScene.Desc.9007","source":"玻璃穹顶下的温室花房，种满了花草，阳光很好。","target":"Nhà kính dưới mái vòm thủy tinh, trồng đầy hoa cỏ, chan hòa ánh nắng.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"TheaterScene.Desc.9007","source":"玻璃穹顶下的温室花房，种满了花草，阳光很好。","target":"Khu vườn dưới mái vòm thủy tinh, trồng đầy hoa cỏ và chan hòa ánh nắng.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Desc.9008","source":"街角一家暖黄灯光的杂货小店，货架上摆满了小玩意。","target":"Tiệm tạp hóa nhỏ nơi góc phố với ánh đèn vàng ấm áp, trên kệ bày đầy những món đồ xinh xinh.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Name.9001","source":"餐厅","target":"Nhà Hàng","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Name.9002","source":"中控室","target":"Phòng điều khiển","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Name.9003","source":"观景休息室","target":"Phòng nghỉ ngắm cảnh","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Name.9004","source":"娱乐室","target":"Phòng giải trí","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"TheaterScene.Name.9005","source":"中央大街","target":"Đại lộ trung tâm","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"TheaterScene.Name.9005","source":"中央大街","target":"Đại Lộ Trung Tâm","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TheaterScene.Name.9006","source":"甲板","target":"Boong tàu","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"TheaterScene.Name.9007","source":"温室花房","target":"Nhà kính hoa","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"TheaterScene.Name.9008","source":"街角小店","target":"Cửa hàng nhỏ góc phố","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"TheaterScene.Name.9007","source":"温室花房","target":"Nhà Kính","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"TheaterScene.Name.9008","source":"街角小店","target":"Tiệm Nhỏ Góc Phố","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Three","source":"·三","target":"·Ba","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TimeLimit.Day","source":"{0}天","target":"{0} ngày","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"TimeLimit.Hour","source":"{0}时","target":"{0} giờ","origin":"repository-textmap-vi","state":"translated"}

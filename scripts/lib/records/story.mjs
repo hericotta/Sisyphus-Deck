@@ -6,7 +6,7 @@ import { fillCharacter } from '../placeholders.mjs';
 import { ROOT, readJson } from '../sources.mjs';
 import { storyScriptReader } from '../story-scripts.mjs';
 import { collapse, genericTranslations, pickTextTranslation, safeText } from '../textmap.mjs';
-import { atlasTitle } from '../atlas-arc.mjs';
+import { extraTitle } from '../atlas-arc.mjs';
 import { readVoiceRows } from '../voices.mjs';
 
 export function buildStory({
@@ -166,11 +166,11 @@ export function buildStory({
       ...readScript(row.FileName)
     });
   });
-  // Scripts that AvgConfig does not list: the other version of the opening.
+  // Scripts that AvgConfig does not list: the other version of the opening and two scenes of a tutorial.
   for (const { id, fileName, arc } of overlay?.extraChapters ?? []) {
     addStory('avg', { ID: id }, null, {
       provenance: { sourceFile: 'data/archive-overlay/story-lines.json', sourceTable: null, originalId: fileName },
-      title: atlasTitle(arc),
+      title: extraTitle({ fileName, arc }),
       subtitle: fileName,
       text: null,
       section: 'Average / summary',

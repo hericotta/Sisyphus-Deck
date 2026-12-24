@@ -196,7 +196,13 @@
                 {#if unit.role}<span class="chip mt-1 text-2xs"><RubyText text={txt(unit.role)} /></span>{/if}
               </div>
             </div>
-            {#if unit.brief}<p class="mt-1.5 text-sm leading-6 text-foam-400"><RubyText text={txt(unit.brief)} /></p>{:else}<p class="mt-1.5 text-xs italic text-foam-500">{t(locale, 'deck.newCards')}</p>{/if}
+            {#if unit.brief}<p class="mt-1.5 text-sm leading-6 text-foam-400"><RubyText text={txt(unit.brief)} /></p>{:else if !unit.rules}<p class="mt-1.5 text-xs italic text-foam-500">{t(locale, 'deck.newCards')}</p>{/if}
+            {#if unit.rules}
+              <details class="fold mt-1.5">
+                <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'common.details')}</summary>
+                <p class="mt-1 text-sm leading-6 text-foam-300"><RubyText text={txt(unit.rules)} /></p>
+              </details>
+            {/if}
             <dl class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-foam-400">
               <div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cost')}</dt><dd class="text-brass-300">{formatNumber(unit.cost, locale)}</dd></div>
               {#if unit.cdSec}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cooldown')}</dt><dd>{tf(locale, 'deck.seconds', { n: formatNumber(unit.cdSec, locale) })}</dd></div>{/if}

@@ -8,7 +8,7 @@
  * where <file> is exactly AvgConfig.FileName. A chapter is used only when that
  * name matches an AvgConfig row exactly - there is no title or content guessing.
  * extraChapters holds the scripts that AvgConfig does not list: the other version
- * of the opening (scripts/lib/atlas-arc.mjs).
+ * of the opening and two scenes of a tutorial (scripts/lib/atlas-arc.mjs).
  * A line keeps the background where it changes (bg) and the sprite of its
  * speaker (art), taken only when exactly one sprite on screen is not dimmed.
  *
@@ -22,7 +22,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { atlasScript } from '../lib/atlas-arc.mjs';
+import { extraScript } from '../lib/atlas-arc.mjs';
 import { loadTables } from '../lib/tables.mjs';
 
 const ROOT = process.cwd();
@@ -92,10 +92,10 @@ for (const row of avgRows) {
   lineCount += lines.length;
 }
 
-const atlas = Object.keys(archive.scripts)
-  .flatMap((fileName) => (atlasScript(fileName) ? [[fileName, atlasScript(fileName)]] : []))
+const extra = Object.keys(archive.scripts)
+  .flatMap((fileName) => (extraScript(fileName) ? [[fileName, extraScript(fileName)]] : []))
   .sort(([, a], [, b]) => a.id - b.id);
-const extraChapters = atlas.map(([fileName, place]) => {
+const extraChapters = extra.map(([fileName, place]) => {
   const script = archive.scripts[fileName];
   if (!script) fail(`the archive has no script ${fileName}`);
   if (avgRows.some((row) => row.FileName === fileName)) fail(`${fileName} is in AvgConfig now: it is not an extra script any more`);

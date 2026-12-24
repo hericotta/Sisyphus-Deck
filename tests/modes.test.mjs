@@ -112,7 +112,8 @@ test('cabin live keeps only the everyday schedule and translated lines', () => {
   assert.equal(live.cabins.length, 7);
   assert.ok(live.states.length > 100);
   assert.ok(live.nightWatch.heroes.length > 0);
-  for (const value of [...live.cabins.map((c) => c.name), ...live.states.map((s) => s.doing), ...live.lines.map((l) => l.text)]) {
+  assert.deepEqual(live.outside.map((place) => place.id), [9005, 9007, 9008]);
+  for (const value of [...live.cabins.map((c) => c.name), ...live.outside.flatMap((place) => [place.name, place.description]), ...live.states.map((s) => s.doing), ...live.lines.map((l) => l.text)]) {
     assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
   }
 });
@@ -122,6 +123,11 @@ test('phone page has gifts with liked characters and translated Tidemark openers
   assert.equal(phone.gifts.length, 10);
   for (const gift of phone.gifts) assert.ok(gift.bond > 0 && gift.likedBy.length > 0);
   assert.deepEqual(phone.letterDays, [7, 30, 100, 365]);
+  assert.deepEqual(phone.tiers.map((tier) => [tier.level, Boolean(tier.heart)]), [[1, false], [3, true], [4, true], [5, true], [7, true]]);
+  assert.deepEqual(phone.birthdayReplies.map((reply) => reply.hero), [null, 5001]);
+  for (const value of [...phone.tiers.flatMap((tier) => [tier.name, tier.heart]), ...phone.birthdayReplies.map((reply) => reply.text)].filter(Boolean)) {
+    for (const locale of ['vi', 'en', 'ja']) assert.ok(value[locale], `${value.zh} lacks ${locale}`);
+  }
   assert.equal(phone.tidemarks.length, 20);
   for (const card of phone.tidemarks) {
     for (const value of [card.open, ...card.topics]) {
@@ -235,6 +241,13 @@ test('the star-upgrade system uses the beta name 重构 / Tái Cấu Trúc / Rec
 
 test('the deck skills show their numbers, not the slots of the table', () => {
   assert.doesNotMatch(JSON.stringify(systems.sdeck), /\{(?:P\d[a-z]?|Dur)\}/);
+  // The rules of a card carry the numbers of its row, so no "{Field}" may be left (deck-card-rules.json).
+  const cards = systems.sdeck.units;
+  assert.equal(cards.length, 41);
+  assert.equal(cards.filter((card) => card.rules).length, 38);
+  for (const { name, rules } of cards.filter((card) => card.rules)) {
+    for (const locale of ['zh', 'vi', 'en', 'ja']) assert.ok(rules[locale] && !/[{}]|NaN|undefined/.test(rules[locale]), `${name.zh}: ${locale} rules`);
+  }
   const text = JSON.stringify(systems.sdeck);
   // 2500 milliseconds and 150 percent, with the decimal mark of the language.
   assert.match(text, /quái hạng nặng chỉ bị 2,5 giây/);

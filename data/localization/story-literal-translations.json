@@ -2871,6 +2871,10 @@
    "vi": "Cũng là quốc gia trên đất liền gần đây nhất.",
    "en": "It is also the nearest nation on land."
   },
+  "也是，船上好多地方都破破烂烂的，连城镇大厅都没人打理。": {
+   "vi": "Cũng phải, trên tàu bao nhiêu chỗ hư hỏng tả tơi, đến Đại Sảnh Thị Trấn cũng chẳng ai trông nom.",
+   "en": "Good point. Half the ship is falling apart, and nobody's even looking after the Town Hall."
+  },
   "也是，齐零科技那边的竞争太激烈了，而且同事不是蝎教授那样的疯子，就是冷冰冰的机器人，以你的性格来看，跟那边也合不来吧。": {
    "vi": "Mà cũng phải, bên Zero-Alignment cạnh tranh khốc liệt quá, lại thêm đồng nghiệp không phải kẻ điên như giáo sư Paracel thì cũng là robot lạnh tanh. Với tính cách của cậu thì chắc chẳng hợp bên đó đâu.",
    "en": "Right. The competition over at Zero-Alignment is fierce, and your colleagues would be either madmen like Professor Paracel or cold robots. With your personality, you probably wouldn't fit in there."
@@ -3018,6 +3022,10 @@
   "人救到了！你帮忙喊人把他们抬医务室去！": {
    "vi": "Cứu được người rồi! Cậu gọi người khiêng họ vào phòng y tế giúp tớ với!",
    "en": "I got them! Get someone to carry them to the infirmary!"
+  },
+  "人是捞上来了，看着也没受什么伤。就是醒了以后一句话不说，一直跟在我后面……": {
+   "vi": "Người thì vớt lên được rồi, trông cũng không bị thương gì. Có điều từ lúc tỉnh lại chẳng nói câu nào, cứ lẽo đẽo theo sau tớ mãi…",
+   "en": "We fished him out, and he doesn't seem to be hurt. But he hasn't said a word since he woke up. He just keeps following me around..."
   },
   "人真多……": {
    "vi": "Đông người thật đấy…",
@@ -5355,6 +5363,10 @@
    "vi": "Kiểm tra trước đã. Trên người cậu có mang Thú Tai Họa không?",
    "en": "Let's check first. Are you carrying a Calamity Beast?"
   },
+  "先让他跟着吧。趁这会儿，把船上也收拾收拾。": {
+   "vi": "Cứ để cậu ấy đi theo đã. Nhân lúc này, mình dọn dẹp lại con tàu luôn.",
+   "en": "Let him tag along for now. Meanwhile, let's tidy up the ship."
+  },
   "光明之主不会顾怜贪婪之人。": {
    "vi": "Chúa Tể Ánh Sáng không rủ lòng thương kẻ tham lam.",
    "en": "The Lord of Light shows no pity to the greedy."
@@ -6870,6 +6882,10 @@
   "同时，一种名为「赤潮因子」的放射性有害物在全球范围扩散，无数人因此丧命……": {
    "vi": "Cùng lúc đó, một chất phóng xạ độc hại mang tên \"Nhân Tố Thủy Triều Đỏ\" lan ra khắp toàn cầu, cướp đi sinh mạng của vô số người…",
    "en": "At the same time, a radioactive harmful substance called the \"Scarlet Tide Factor\" spread worldwide, and countless people lost their lives…"
+  },
+  "后勤部的米可洛洛，将竭尽全力，为您，为您服务！": {
+   "vi": "Mikololo của Bộ phận Hậu Cần sẽ dốc hết sức, phục vụ, phục vụ ngài!",
+   "en": "Mikololo from Logistics will do his very best to, to serve you!"
   },
   "后来……": {
    "vi": "Sau đó…",
@@ -12954,6 +12970,10 @@
   "您、您好……我是后、后勤部的米可……米可洛洛……": {
    "vi": "C-chào ngài ạ… Tôi là Miko… Mikololo của B-Bộ phận Hậu Cần…",
    "en": "H-hello… I'm Miko… Mikololo from the L-Logistics Department…"
+  },
+  "您、您好！如果需要物资补给，随时可以，可以来找我……": {
+   "vi": "X-xin chào ngài! Nếu cần tiếp tế vật tư, lúc nào ngài cũng có thể, có thể đến tìm tôi…",
+   "en": "H-Hello! If you ever need supplies, you can, you can come to me anytime..."
   },
   "您、您说什么？！": {
    "vi": "Ng-ngài nói gì cơ?!",
@@ -23666,6 +23686,10 @@
   "领航者，你醒了？饿坏了吧，赶快吃点东西，不然一会儿可没力气开工了。": {
    "vi": "Người Dẫn Lối, cậu tỉnh rồi à? Đói lả rồi chứ gì, mau ăn chút gì đi, không thì lát nữa chẳng còn sức mà làm việc đâu.",
    "en": "Navigator, you're awake? You must be starving - eat something quickly, or you won't have strength for work later."
+  },
+  "领航者，先把城镇大厅修起来吧，船上的大小事务都得从那儿安排。": {
+   "vi": "Người Dẫn Lối, sửa Đại Sảnh Thị Trấn trước đi. Mọi việc lớn nhỏ trên tàu đều phải sắp xếp từ đó mà.",
+   "en": "Navigator, let's fix up the Town Hall first. Everything on the ship, big or small, gets arranged from there."
   },
   "领航者，别跟他废话了，直接把人扣下！": {
    "vi": "Người Dẫn Lối, đừng phí lời với hắn nữa, cứ bắt giữ luôn đi!",

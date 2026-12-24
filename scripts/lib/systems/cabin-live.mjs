@@ -21,6 +21,11 @@ export function buildCabinLive({ tableData, characters, heroBrief, textOrNull, m
       nightSrc: mediaSrc('scenes', row.BgNight),
       description: theaterById.has(row.Theater) ? textOrNull(theaterById.get(row.Theater).DescKey) : null
     }));
+  // Scenes of the mini-theater that are no cabin of the ship.
+  const outside = (tableData.TheaterScene || [])
+    .filter((row) => !row.Cabin)
+    .map((row) => ({ id: row.ID, name: textOrNull(row.NameKey), description: textOrNull(row.DescKey) }))
+    .filter((place) => place.name);
   // Source 9 is the everyday schedule. Other sources are situational and left
   // out of the timeline: 7 night watch (a rotation, listed separately), 5/8
   // dorm residents, 6 appointments, 3/4 item recovery, 1/2 removed dispatch.
@@ -52,6 +57,7 @@ export function buildCabinLive({ tableData, characters, heroBrief, textOrNull, m
       night: textOrNull('UI.ShipCabin.Period.Evening')
     },
     cabins,
+    outside,
     states: cabinStates,
     nightWatch: nightWatchRows.length
       ? {

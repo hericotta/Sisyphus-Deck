@@ -125,7 +125,8 @@ npm scripts: `archive:crawl`, `archive:config`, `archive:story-overlay`, `archiv
   the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.mjs` gives them
   ids, places (`1-1` … `2-9`) and titles; the titles are this site's own. The builder takes
   out their colour tags and unifies `{{Player}}` and `领航者`. Only the scenes on deck have a
-  picture and none of their music is on the bucket.
+  picture and none of their music is on the bucket. The same list gives `TutorialSequenceAvg1` and `TutorialSequenceAvg2`
+  (6 lines, no scene of their own) an id and a title; they stand among the unused scripts of `/story`.
 - Not used: `3002ab`, `3010ab`, `3015ab` (the same lines as `3004ab`, `3012ab`, `3016ab`),
   the copies and the test scripts.
 - `scripts/lib/story-scripts.mjs` turns them into the lines, cast, scenes, music and place
