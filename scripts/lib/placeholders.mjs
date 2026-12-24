@@ -25,8 +25,15 @@ function fill(value, pattern, words) {
   return filled;
 }
 
-/** Story scripts call the player {Player}: the Navigator. */
-export const fillPlayer = (value) => fill(value, /\{player\}/gi, NAVIGATOR);
+/**
+ * Story scripts call the player {Player}, and the later ones 玩家 in Chinese: the Navigator. Where they
+ * give the title and the name in a row ("领航者{Player}"), the word stands once.
+ */
+export function fillPlayer(value) {
+  if (!value?.zh) return fill(value, /\{player\}/gi, NAVIGATOR);
+  const zh = value.zh.replace(/领航者(?:，(?=\{player\}。))?\{player\}|玩家/gi, NAVIGATOR.zh);
+  return fill({ ...value, zh }, /\{player\}/gi, NAVIGATOR);
+}
 
 /** Phone items name the character the player is chatting with through {0}. */
 export const fillCharacter = (value) => fill(value, /\{0\}/g, CHARACTER);

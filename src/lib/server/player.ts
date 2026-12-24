@@ -34,8 +34,12 @@ export function keepPlayer(cookies: Cookies, url: URL, player: Player): PlayerPr
   return readPlayer(text);
 }
 
-/** Names of the game's own that stay as they are: stage 0-1 is called "Navigator". */
-const FIXED_NAMES = /^StageName\./;
+/**
+ * Texts by their key that keep the game's word throughout: stage 0-1 is called "Navigator", and in the
+ * rules and tips the Navigator is a piece on the board. Piece the cat (TDGame.Guide01) and tips
+ * 5005 do speak to the player.
+ */
+const FIXED_TEXTS = /^(?:StageName\.|UI\.SDeck\.|UI\.TDGame\.(?!Guide01$)|Guide\.Tip\.(?!5005\.))/;
 
 /**
  * Page data as this visitor gets it: their name in the texts, and their name and avatar on the
@@ -50,7 +54,7 @@ export function personalize<T>(value: T, locale: Locale, player: PlayerProfile):
       return copy.some((item, index) => item !== node[index]) ? copy : node;
     }
     const textKey = (node as { key?: unknown }).key;
-    if (typeof textKey === 'string' && FIXED_NAMES.test(textKey)) return node;
+    if (typeof textKey === 'string' && FIXED_TEXTS.test(textKey)) return node;
     let copy: Record<string, unknown> | null = null;
     for (const [key, child] of Object.entries(node)) {
       const next = walk(child);

@@ -94,6 +94,37 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'translation-review',
+    date: '2026-12-24',
+    title: {
+      vi: 'Soát lại bản dịch và cách gọi tên bạn',
+      en: 'Translations and your name, checked again',
+      ja: '翻訳と名前の呼び方を見直し',
+      zh: '重新校对译文与对你的称呼'
+    },
+    points: [
+      {
+        vi: 'Bản tiếng Việt: câu hỏi có đủ dấu hỏi, Opray luôn xưng "tớ" với bạn, nhiều câu đọc tự nhiên hơn.',
+        en: 'The English story talks to you as "you" throughout its narration, and many lines read more naturally.',
+        ja: '日本語版：不自然だった言い回しを直し、「Lv.」などの表記をそろえました。',
+        zh: '越南语、英语和日语译文经过校对，修正了语气、标点与不自然的句子。'
+      },
+      {
+        vi: 'Tên trong hồ sơ chỉ thay vào chỗ gọi chính bạn. Chỗ nói về chức vị Người Dẫn Lối, luật chơi và tên màn giữ nguyên chữ của game.',
+        en: 'The name from your profile appears only where somebody means you. Lines about the title of Navigator, the rules of the modes and the stage names keep the word of the game.',
+        ja: 'プロフィールの名前は、あなた自身を指すところにだけ入ります。役職としての「ナビゲーター」、モードのルール、ステージ名はゲームの表記のままです。',
+        zh: '档案中的名字只出现在称呼你本人的地方。指“领航者”这一职位的句子、玩法规则和关卡名称保留游戏原文。'
+      },
+      {
+        vi: 'Chín câu thoại của Mikololo ở cửa hàng có tên riêng thay vì cùng tên "Giọng nói NPC". Tiêu đề trang của mỗi khoảnh khắc và mỗi công thức cũng khác nhau, dễ tìm lại trong lịch sử trình duyệt.',
+        en: "Mikololo's nine shop lines have names of their own instead of all being called \"NPC voice\". Every post and every recipe has its own page title as well, which makes them easier to find in the browser history.",
+        ja: 'ミコロロのショップでのボイス9件が、すべて「NPCボイス」ではなく、それぞれの名前で並ぶようになりました。モーメントとレシピもページごとにタイトルが分かれ、ブラウザの履歴から探しやすくなりました。',
+        zh: '米可洛洛的九条商店语音不再统称“NPC 语音”，各有名称。每条动态和每个配方的页面标题也各不相同，便于在浏览记录中查找。'
+      }
+    ],
+    link: { href: '/story?kind=npc-voice', label: { vi: 'Nghe Mikololo ở cửa hàng', en: 'Hear Mikololo at the shop', ja: 'ショップのミコロロを聴く', zh: '听米可洛洛的商店语音' } }
+  },
+  {
     id: 'missing-pictures',
     date: '2026-12-24',
     title: {

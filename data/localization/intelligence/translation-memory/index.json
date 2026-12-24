@@ -4,9 +4,9 @@
   "sourceLanguage": "zh-CN",
   "inputs": {
     "data/source/StringCn_zh-Hans.textmap.json": "917b8a021a8de696d8d601b337ca663364df331b4c9f2debca015db96fecd0a2",
-    "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "cc34de328021af5c3b1b60954a00c72f7d54f7a39fa0d331a4b32a8aa12d3f0e",
-    "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json": "ff1bc8c09dfc8da30676385ef2234d617aa233975b233cfe2eadf25ee8e8bded",
-    "data/localization/intelligence/vi-corpus.json": "91b539d3b52981ffe95003931a90613b9af50d53cc18d9eb4fa1537189408ff9"
+    "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "90eba5d4f3005d3583231d96bb692311ff1455927abdc32cf652606b56c2dbad",
+    "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json": "bd0ae4ffc4ccb6c4ca7f43ddee391e279d19738df3c05e0574e78e0dac206f2f",
+    "data/localization/intelligence/vi-corpus.json": "1ab95c8ade8523cf6310eaa9a79d2f2857ae05f5e71f622bd31f748ec55222a9"
   },
   "counts": {
     "en": 10222,

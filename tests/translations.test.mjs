@@ -175,6 +175,13 @@ test('translations use the punctuation of their own language', () => {
     ['(formerly『Lighthouse』)', 'en', '(formerly "Lighthouse")'],
     ['Meo——! ————————^^', 'vi', 'Meo—! ————————^^'],
     ['Ừm…… để xem', 'vi', 'Ừm… để xem'],
+    ['Heh - so "he" - that one - wins', 'en', 'Heh—so "he"—that one—wins'],
+    ['this is KPW-3 - the Legion...', 'en', 'this is KPW-3—the Legion…'],
+    ['Hử - thật sao', 'vi', 'Hử — thật sao'],
+    ['ZE1.07.25 - humanity', 'en', 'ZE1.07.25 - humanity'],
+    ['Settings — Repeat one', 'en', 'Settings—Repeat one'],
+    ['But the Stele Array -', 'en', 'But the Stele Array—'],
+    ['Beep -\nLook at the camera -', 'en', 'Beep—\nLook at the camera—'],
     ['trong 4.5 giây (99.8%), bản 0.7', 'vi', 'trong 4,5 giây (99,8%), bản 0.7'],
     ['for 4.5 seconds (99.8%)', 'en', 'for 4.5 seconds (99.8%)']
   ]) assert.equal(plainText(text, locale), expected);

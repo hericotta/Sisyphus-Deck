@@ -56849,6 +56849,78 @@
         "trail": "[975]"
       }
     ],
+    "story:npc-voice:101": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-101",
+        "trail": "[1647]"
+      }
+    ],
+    "story:npc-voice:102": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-102",
+        "trail": "[1648]"
+      }
+    ],
+    "story:npc-voice:103": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-103",
+        "trail": "[1649]"
+      }
+    ],
+    "story:npc-voice:111": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-111",
+        "trail": "[1650]"
+      }
+    ],
+    "story:npc-voice:112": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-112",
+        "trail": "[1651]"
+      }
+    ],
+    "story:npc-voice:113": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-113",
+        "trail": "[1652]"
+      }
+    ],
+    "story:npc-voice:121": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-121",
+        "trail": "[1653]"
+      }
+    ],
+    "story:npc-voice:122": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-122",
+        "trail": "[1654]"
+      }
+    ],
+    "story:npc-voice:123": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/story/npc-voice-123",
+        "trail": "[1655]"
+      }
+    ],
     "story:touch:500101": [
       {
         "file": "search-index",
@@ -82977,69 +83049,6 @@
         "file": "story",
         "category": "story",
         "trail": "[965].textValue"
-      }
-    ],
-    "VoiceName.101": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[966].titleValue"
-      }
-    ],
-    "VoiceName.102": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[967].titleValue"
-      }
-    ],
-    "VoiceName.103": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[968].titleValue"
-      }
-    ],
-    "VoiceName.111": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[969].titleValue"
-      }
-    ],
-    "VoiceName.112": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[970].titleValue"
-      }
-    ],
-    "VoiceName.113": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[971].titleValue"
-      }
-    ],
-    "VoiceName.121": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[972].titleValue"
-      }
-    ],
-    "VoiceName.122": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[973].titleValue"
-      }
-    ],
-    "VoiceName.123": [
-      {
-        "file": "story",
-        "category": "story",
-        "trail": "[974].titleValue"
       }
     ],
     "VoiceName.300101": [
