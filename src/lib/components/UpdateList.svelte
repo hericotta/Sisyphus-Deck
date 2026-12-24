@@ -20,6 +20,9 @@
   const NEWEST = 3;
   let named = $state('');
   onMount(() => (named = location.hash.slice(1)));
+
+  /** The announcement whose window is open again. */
+  let again = $state.raw<Update | null>(null);
 </script>
 
 <svelte:window onhashchange={() => (named = location.hash.slice(1))} />
@@ -39,6 +42,15 @@
   {/snippet}
 </PageHeader>
 
+{#snippet popup(entry: Update)}
+  {#if kind === 'announcements'}
+    <button type="button" class="btn mt-4" aria-haspopup="dialog" aria-describedby={`${entry.id}-title`} onclick={() => (again = entry)}>
+      <Icon name="notice" size={14} />
+      <RubyText text={t(locale, 'news.popupAgain')} />
+    </button>
+  {/if}
+{/snippet}
+
 <ol class="updates">
   {#each entries as entry, index (entry.id)}
     <li>
@@ -50,6 +62,7 @@
           </p>
           <h2 id={`${entry.id}-title`} class="mt-1 font-display text-lg leading-snug text-foam-100"><RubyText text={textOf(entry.title, locale)} /></h2>
           <UpdateText {entry} {locale} />
+          {@render popup(entry)}
         {:else}
           <details class="fold update-fold" open={entry.id === named}>
             <summary class="cursor-pointer">
@@ -57,12 +70,19 @@
               <h2 id={`${entry.id}-title`} class="min-w-0 flex-1 text-sm font-semibold leading-5 text-foam-100"><RubyText text={textOf(entry.title, locale)} /></h2>
             </summary>
             <UpdateText {entry} {locale} />
+            {@render popup(entry)}
           </details>
         {/if}
       </article>
     </li>
   {/each}
 </ol>
+
+{#if again}
+  {#await import('./NewsPopup.svelte') then { default: NewsPopup }}
+    <NewsPopup entry={again} {locale} again onclose={() => (again = null)} />
+  {/await}
+{/if}
 
 <style>
   /* A line with a node per entry, like the stops of the reward track. */

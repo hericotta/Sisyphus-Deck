@@ -1,5 +1,5 @@
 import { assert, assertEqual } from '../lib/assert.mjs';
-import { newestAnnouncementId } from '../lib/news.mjs';
+import { announcementIds, newestAnnouncementId } from '../lib/news.mjs';
 
 const POPUP = 'dialog[aria-labelledby="news-popup-title"]';
 
@@ -139,6 +139,90 @@ export const newsTests = [
       await asNewVisitor(ctx);
       assert(await staysClosed(ctx, '/announcements'), 'The window covers the announcements page');
       ctx.setActual(`The window is ${short.height} px high, ${full.height} px with the whole text; none on /announcements.`);
+    }
+  },
+  {
+    id: 'NEWS-004',
+    name: 'Every announcement opens its window again from the announcements page',
+    suite: 'presentation',
+    tags: ['regression', 'presentation', 'accessibility'],
+    severity: 'P2',
+    preconditions: 'The visitor has seen the newest announcement.',
+    steps: [
+      'Open /announcements and press the button of each announcement in turn.',
+      'Assert that the window shows that announcement and no other, closes with its button, and gives the focus back.',
+      'Open / after that: no window, and the cookie is as it was.'
+    ],
+    expected: 'Each announcement can be seen in its window as often as the visitor likes; nothing opens by itself because of it.',
+    async run(ctx) {
+      const before = (await seenCookie(ctx))?.value;
+      await ctx.goto('/announcements');
+      await ctx.page.waitForSelector('html[data-ready]', { timeout: 10_000 });
+      const popup = ctx.page.locator(POPUP);
+      assertEqual(await popup.count(), 0, 'A window is there before anyone asked for it');
+      for (const id of announcementIds) {
+        const card = ctx.page.locator(`article#${id}`);
+        const fold = card.locator('details:not([open]) > summary');
+        if (await fold.count()) await fold.click();
+        const button = card.locator('button[aria-haspopup="dialog"]');
+        for (let time = 1; time <= 2; time += 1) {
+          await button.click();
+          await popup.waitFor({ state: 'visible', timeout: 10_000 });
+          assertEqual((await popup.locator('h3').innerText()).trim(), (await card.locator('h2').innerText()).trim(), `${id}: the window shows another announcement`);
+          await popup.locator('.btn').click();
+          await popup.waitFor({ state: 'detached' });
+          assert(await button.evaluate((el) => el === document.activeElement), `${id}: the focus does not come back to the button`);
+        }
+      }
+      assert(await staysClosed(ctx, '/'), 'A window opened by itself after that');
+      assertEqual((await seenCookie(ctx))?.value, before, 'Looking again changed what counts as seen');
+      ctx.setActual(`${announcementIds.length} announcements, each opened twice.`);
+    }
+  },
+  {
+    id: 'NEWS-005',
+    name: 'The Christmas window moves, and stands still where motion is reduced',
+    suite: 'presentation',
+    tags: ['regression', 'presentation', 'accessibility', 'responsive'],
+    severity: 'P3',
+    preconditions: 'The visitor has seen the newest announcement.',
+    steps: [
+      'Open the window of the Christmas announcement from /announcements: snow, lights and the gift are animated.',
+      'Assert that the picture is hidden from assistive technology and takes no presses.',
+      'Do the same with reduced motion: nothing moves, and the gift is open.'
+    ],
+    expected: 'The decoration never covers or replaces the text, and respects the wish for less motion.',
+    async run(ctx) {
+      const look = async () => {
+        await ctx.goto('/announcements');
+        await ctx.page.waitForSelector('html[data-ready]', { timeout: 10_000 });
+        await ctx.page.locator('article#christmas-2026 button[aria-haspopup="dialog"]').click();
+        const popup = ctx.page.locator(POPUP);
+        await popup.waitFor({ state: 'visible', timeout: 10_000 });
+        await ctx.page.waitForTimeout(400);
+        return popup.evaluate((el) => {
+          const box = (selector) => el.querySelector(selector).getBoundingClientRect();
+          const scene = box('.scene');
+          const ticket = box('.present-rise');
+          return {
+            moving: el.getAnimations({ subtree: true }).filter((one) => one.playState === 'running').length,
+            hidden: ['.scene', '.snowfall', '.snow-cap'].every((one) => el.querySelector(one).getAttribute('aria-hidden') === 'true'),
+            through: ['.snowfall', '.snow-cap'].every((one) => getComputedStyle(el.querySelector(one)).pointerEvents === 'none'),
+            open: ticket.width > 60 && ticket.top >= scene.top && ticket.bottom <= scene.bottom,
+            above: scene.bottom <= box('h3').top
+          };
+        });
+      };
+      await ctx.page.emulateMedia({ reducedMotion: 'no-preference' }); // the browser of these tests asks for less
+      const usual = await look();
+      assert(usual.moving >= 10, `Only ${usual.moving} parts of the picture move`);
+      assert(usual.hidden && usual.through, 'The decoration is announced or takes presses');
+      assert(usual.above, 'The picture covers the title');
+      await ctx.page.emulateMedia({ reducedMotion: 'reduce' });
+      const still = await look();
+      assertEqual(still.moving, 0, 'Something moves although less motion is asked for');
+      assert(still.open, 'The gift is not open in the still picture');
+      ctx.setActual(`${usual.moving} moving parts as a rule, none with reduced motion.`);
     }
   }
 ];
