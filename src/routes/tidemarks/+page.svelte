@@ -39,7 +39,7 @@
     <div class="chip-row">
       <label class="chip-option"><input type="radio" name="rare" value="" checked={!data.filters.rare} /><span>{t(locale, 'common.all')}</span></label>
       {#each data.facets.rares as rare}
-        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}>{rarityLabel(rare, locale)}</span></label>
+        <label class="chip-option"><input type="radio" name="rare" value={rare} checked={String(rare) === data.filters.rare} /><span class="chip-rarity-text" style={rarityStyle(rare)}><RubyText text={rarityLabel(rare, locale)} /></span></label>
       {/each}
     </div>
   </fieldset>

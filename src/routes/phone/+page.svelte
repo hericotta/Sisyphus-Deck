@@ -87,7 +87,7 @@
                   {#if gift.path}<a href={gift.path} class="text-foam-100 hover:text-crimson-300"><RubyText text={text(gift.name)} /></a>{:else}<RubyText text={text(gift.name)} />{/if}
                 </span>
               </td>
-              <td class="p-3 text-right max-sm:self-center"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}>{gift.rare ? rarityLabel(gift.rare, locale) : '—'}</span></td>
+              <td class="p-3 text-right max-sm:self-center"><span class="chip-rarity-text" style={rarityStyle(gift.rare)}><RubyText text={gift.rare ? rarityLabel(gift.rare, locale) : '—'} /></span></td>
               <td class="p-3 text-right tabular-nums text-foam-200" data-label={t(locale, 'phone.bondPoints')}>+{gift.bond}<span class="ml-1 text-xs text-foam-500">/ +{gift.bond * 2}</span></td>
               <td class="p-3 max-sm:order-first max-sm:row-start-2" data-label={t(locale, 'phone.likedBy')}>
                 <span class="flex flex-wrap gap-1">

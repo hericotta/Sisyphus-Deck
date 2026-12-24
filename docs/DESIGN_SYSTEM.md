@@ -352,7 +352,7 @@ Added 2026-12-23, in `src/official.css` (components layer):
 | Map contour lines | `ContourLines.svelte`, `.contour-lines` | the same boxes and single cards; inline SVG drawn for this site, because `img-src` allows no `data:` picture. The shape is on the page once (`ContourShape.svelte` in the layout), every copy points to it |
 | Light disc with a rim | `.detail-hero-overlay` | character and Tidemark hero |
 | Fine crossed lines around the name, crimson name | `.crosshair`, `.title-crimson` | character hero |
-| "01/04 Character INFO" ticket | `.info-ticket` in `.hero-place` | every detail page: place of the record in its list (`placeOf`); on a phone over the scene of the header |
+| "01/04 Character INFO" ticket | `.info-ticket` in `.hero-place` | every detail page: place of the record in its list (`placeOf`); on a phone over the scene of the header. Below 1024 px a character or Tidemark shows it above the name, in place of the type label, so that it never covers the art |
 | Red-to-orange info tag | `.tag-pair` | role, formation, damage type |
 | News label, numbered cards, "›››" | `.news-tag`, `.numeral`, `.chevrons` | home page, news, goals of the mini-games |
 | Red ring with the tick running out of it | `.check-box.check-done` | "I have done this" marks; an option (hide, count) keeps the square `.check-box` |
@@ -396,6 +396,11 @@ drawings, `src/drawings/compass.svg` and `chevrons.svg`, are our own and serve a
 | Round red bar | `.progress-bar` | reading, checklists, planner |
 | Black band with a red line, one large corner | `.dialog-band`, `.dialog-corner`, `.settings-head` | level tables, quick search, settings |
 | Red dot in a dark ring | `.range` | sliders |
+| Tilted star with two cuts | `.star` | every ★ in a text shown with `RubyText` |
+
+Never print a text that can hold ★ as `{text}`: use `<RubyText text={…} />`, which draws the star over
+the character and keeps "5★" on one line. The character stays in the text for screen readers, search
+and copying. Page titles, tooltips, `aria-label` and `<option>` hold plain text only and keep ★.
 
 These replace the rail with a node, the red head of the settings window and the crimson chips
 described above.

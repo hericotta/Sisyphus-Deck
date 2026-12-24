@@ -94,7 +94,7 @@
       <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
       <Icon name="chevron-right" size={11} />
     {/if}
-    <span class="truncate text-foam-300" aria-current="page">{title}</span>
+    <span class="truncate text-foam-300" aria-current="page"><RubyText text={title} readings={false} /></span>
   </nav>
   {#if near}
     <nav class="-my-2 flex shrink-0 gap-1" aria-label={t(locale, 'detail.near')}>

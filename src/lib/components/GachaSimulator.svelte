@@ -126,7 +126,7 @@
       <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
         <button type="button" class="btn" onclick={() => pull(1)}>{tf(locale, 'gsim.pull', { n: 1 })}</button>
         <button type="button" class="btn btn-primary" onclick={() => pull(10)}>{tf(locale, 'gsim.pull', { n: 10 })}</button>
-        <button type="button" class="btn btn-ghost" onclick={() => pull(null)}>{t(locale, 'gsim.untilFive')}</button>
+        <button type="button" class="btn btn-ghost" onclick={() => pull(null)}><RubyText text={t(locale, 'gsim.untilFive')} /></button>
       </div>
     </div>
 
@@ -155,15 +155,15 @@
     <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hull-700/50 pt-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.total')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total, locale)}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × {keyName}</dd></div>
-      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.pity')}</dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}</dd></div>
-      <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.average')}</dt><dd class="tabular-nums text-foam-100">{average === null ? '—' : numberFormat(locale, 1, 1).format(average)}</dd></div>
+      <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.pity')} /></dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}</dd></div>
+      <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.average')} /></dt><dd class="tabular-nums text-foam-100">{average === null ? '—' : numberFormat(locale, 1, 1).format(average)}</dd></div>
       <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.rate')} /></dt><dd class="tabular-nums text-foam-100">{run.total ? pct(run.fives.length / run.total) : '—'} <span class="text-xs text-foam-400">{tf(locale, 'gsim.rateOf', { p: pct(current.curve.rate) })}</span></dd></div>
     </dl>
 
     <div class="mt-4">
       <p class="flex flex-wrap items-center gap-2 text-xs font-semibold text-foam-300">
-        {t(locale, 'gsim.history')} ({run.fives.length})
-        {#if run.state.guaranteed}<span class="chip chip-gold">{t(locale, 'gsim.sure')}</span>{/if}
+        <RubyText text={t(locale, 'gsim.history')} /> ({run.fives.length})
+        {#if run.state.guaranteed}<span class="chip chip-gold"><RubyText text={t(locale, 'gsim.sure')} /></span>{/if}
       </p>
       {#if run.fives.length}
         <ul class="mt-2 flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">

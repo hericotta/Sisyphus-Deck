@@ -29,7 +29,7 @@
 >
   {#snippet chips()}
     <span class="chip chip-gold"><RubyText text={display(recipe.group.name, locale).text} /></span>
-    {#if recipe.rareLevel !== null}<span class="chip chip-rarity" style={rarityStyle(recipe.rareLevel)}>{rarityLabel(recipe.rareLevel, locale)}</span>{/if}
+    {#if recipe.rareLevel !== null}<span class="chip chip-rarity" style={rarityStyle(recipe.rareLevel)}><RubyText text={rarityLabel(recipe.rareLevel, locale)} /></span>{/if}
   {/snippet}
 
   <section id="overview" class="detail-section panel p-4 sm:p-5">

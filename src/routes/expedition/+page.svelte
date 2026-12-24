@@ -68,7 +68,7 @@
         <p class="ticket ticket-edge px-4 pb-2.5 pt-3.5 text-2xs font-bold uppercase tracking-wide">{t(locale, 'expedition.stars')}</p>
         <ul class="ticket ticket-edge space-y-1 px-4 pb-4 pt-3 text-sm">
           {#each ex.stars ?? [] as star (star.stars)}
-            <li class="flex items-center gap-2"><span class="w-11 shrink-0">{'★'.repeat(star.stars)}</span><RubyText text={text(star.condition)} /></li>
+            <li class="flex items-center gap-2"><span class="w-12 shrink-0"><RubyText text={'★'.repeat(star.stars)} /></span><RubyText text={text(star.condition)} /></li>
           {/each}
         </ul>
       </div>

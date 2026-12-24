@@ -78,8 +78,8 @@
       </div>
       {#if desc}<ClampText text={desc} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
       <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs sm:gap-2">
-        {#if banner.pity5}<span class="pity-ticket ticket-red">{tf(locale, 'gacha.pity5', { n: banner.pity5 })}</span>{/if}
-        {#if banner.pity4}<span class="pity-ticket pity-ticket-gold">{tf(locale, 'gacha.pity4', { n: banner.pity4 })}</span>{/if}
+        {#if banner.pity5}<span class="pity-ticket ticket-red"><RubyText text={tf(locale, 'gacha.pity5', { n: banner.pity5 })} /></span>{/if}
+        {#if banner.pity4}<span class="pity-ticket pity-ticket-gold"><RubyText text={tf(locale, 'gacha.pity4', { n: banner.pity4 })} /></span>{/if}
         {#if banner.costItem}
           <span class="chip">{t(locale, 'gacha.cost')}: <RubyText text={costText(banner.costItem)} />{#if banner.costCrystal}{' / '}<RubyText text={costText(banner.costCrystal)} />{/if}</span>
         {/if}
@@ -96,7 +96,7 @@
             {@const members = banner.pools[rare] ?? []}
             {@const rate = display(banner.rates[rare], locale).text}
             <div class="tile">
-              <p class="text-xs font-semibold text-brass-300">{tf(locale, 'gacha.pool', { rare })}</p>
+              <p class="text-xs font-semibold text-brass-300"><RubyText text={tf(locale, 'gacha.pool', { rare })} /></p>
               {#if rate}<p class="mt-1 text-2xs leading-4 text-foam-500">{rate}</p>{/if}
               {#if members.length}
                 <ul class="mt-2 flex flex-wrap gap-1.5">
@@ -127,19 +127,19 @@
   {#if data.odds.length}
     <section id="gacha-sim" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gsim.title')}</h2>
-      <p class="mb-3 text-xs text-foam-400">{t(locale, 'gsim.desc')}</p>
+      <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'gsim.desc')} /></p>
       <GachaSimulator banners={data.banners} odds={data.odds} {locale} onuse={calculate} />
     </section>
 
     <section id="gacha-calc" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gcalc.title')}</h2>
-      <p class="mb-3 text-xs text-foam-400">{t(locale, 'gcalc.desc')}</p>
+      <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'gcalc.desc')} /></p>
       <GachaCalculator bind:this={calculator} banners={data.banners} odds={data.odds} {locale} />
     </section>
 
     <section id="gacha-odds" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gacha.odds.title')}</h2>
-      <p class="mb-3 text-xs text-foam-400">{t(locale, 'gacha.odds.desc')}</p>
+      <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'gacha.odds.desc')} /></p>
       <div class="grid gap-4 lg:grid-cols-2">
         {#each data.odds as curve (curve.id)}
           <div class="panel p-4">

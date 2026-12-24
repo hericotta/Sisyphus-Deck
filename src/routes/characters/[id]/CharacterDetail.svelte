@@ -285,7 +285,7 @@
   {/snippet}
 
   {#snippet chips()}
-    <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}>{rarityLabel(character.rareLevel, locale)}</span>
+    <span class="chip chip-rarity" style={rarityStyle(character.rareLevel)}><RubyText text={rarityLabel(character.rareLevel, locale)} /></span>
     {#each [{ id: 'role' as const, entry: character.role, label: 'characters.role' as const }, { id: 'formation' as const, entry: character.formation, label: 'characters.formation' as const }, { id: 'damage' as const, entry: character.damage, label: 'characters.damageType' as const }] as chip (chip.id)}
       {#if chip.entry}
         <button
