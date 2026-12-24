@@ -10,13 +10,24 @@ export function resultLinks(page) {
   return page.locator('main a.transmission[href]');
 }
 
+/** Whether the browser is at this address of the site; the language in it (?lang=) does not count. */
+export function at(href) {
+  return (url) => withoutLang(url).endsWith(href);
+}
+
+function withoutLang(address) {
+  const url = new URL(address);
+  const query = url.search.slice(1).split('&').filter((pair) => pair && !pair.startsWith('lang=')).join('&');
+  return `${url.origin}${url.pathname}${query ? `?${query}` : ''}${url.hash}`;
+}
+
 export async function submitForm(page, form) {
-  const before = page.url();
+  const before = withoutLang(page.url());
   // The visible submit control is often sr-only and covered by a label, so
   // clicking it times out. requestSubmit() fires the same submit/navigation.
   await form.evaluate((element) => element.requestSubmit());
   await page
-    .waitForURL((url) => url.toString() !== before, { timeout: 15000 })
+    .waitForURL((url) => withoutLang(url) !== before, { timeout: 15000 })
     .catch(() => {});
   await page.waitForLoadState('domcontentloaded').catch(() => {});
   await page.waitForSelector('#main-content', { timeout: 15000 });

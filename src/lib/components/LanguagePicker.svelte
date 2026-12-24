@@ -4,6 +4,7 @@
   import { invalidateAll } from '$app/navigation';
   import { t, type Locale } from '#lib/i18n';
   import type { LanguageOption } from '#lib/languages';
+  import { showLang, withLang } from '#lib/link-language';
   import Icon from './Icon.svelte';
 
   // The languages on a wheel: the one in the red window is chosen, and the button beside it
@@ -61,11 +62,12 @@
     switching = true;
     const secure = location.protocol === 'https:' ? '; secure' : '';
     document.cookie = `locale=${encodeURIComponent(option.code)}; path=/; max-age=31536000; samesite=lax${secure}`;
+    showLang(option.code); // a reload from here on asks for the new language
     document.documentElement.lang = option.htmlLang;
     try {
       await invalidateAll();
     } catch {
-      location.href = `/api/locale/${encodeURIComponent(option.code)}?redirect=${encodeURIComponent(page.url.pathname + page.url.search)}`;
+      location.href = `/api/locale/${encodeURIComponent(option.code)}?redirect=${encodeURIComponent(withLang(page.url.pathname + page.url.search, option.code))}`;
     } finally {
       switching = false;
     }

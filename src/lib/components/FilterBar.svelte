@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { page } from '$app/state';
+  import { LANG_PARAM } from '#lib/link-language';
   import { t, type Locale } from '#lib/i18n';
   import Icon from './Icon.svelte';
 
@@ -33,14 +34,14 @@
   } = $props();
 
   // Filters set in the URL (paging and sort order are not filters).
-  const NOT_FILTERS = new Set(['page', 'sort', 'view']);
+  const NOT_FILTERS = new Set(['page', 'sort', 'view', LANG_PARAM]);
   let urlCount = $derived(
     [...page.url.searchParams.entries()].filter(([key, value]) => value && !NOT_FILTERS.has(key)).length
   );
   let count = $derived(activeCount ?? urlCount);
   // Chip groups that hold a non-default choice (sort included), for the mobile toggle badge.
   let groupCount = $derived(
-    [...page.url.searchParams.entries()].filter(([key, value]) => value && key !== 'page' && key !== 'q').length
+    [...page.url.searchParams.entries()].filter(([key, value]) => value && key !== 'page' && key !== 'q' && key !== LANG_PARAM).length
   );
 
   // Below md the search field stays visible and the chip groups sit behind a toggle;
