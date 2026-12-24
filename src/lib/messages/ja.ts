@@ -926,7 +926,7 @@ const ja: typeof vi = {
   "nav.devlog": "開発日誌",
   "nav.profile": "プロフィール",
   "profile.role": "ナビゲーター",
-  "news.announcementsDesc": "サイトをご覧の方へのお知らせです。新機能、変更点、ご案内を掲載しています。",
+  "news.announcementsDesc": "サイトの運営とゲーム素材の著作権についてのお知らせです。",
   "news.devlogDesc": "サイトに追加・変更した内容を、新しい順に掲載しています。",
   "news.latest": "最新ニュース",
   "home.welcome": "おかえりなさい、{name}",
