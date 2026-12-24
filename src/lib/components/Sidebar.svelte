@@ -116,11 +116,11 @@
   ></button>
 {/if}
 
-<aside
+<div
   id="app-sidebar"
   bind:this={aside}
   tabindex="-1"
-  role={mobileOpen ? 'dialog' : undefined}
+  role={mobileOpen ? 'dialog' : 'complementary'}
   aria-modal={mobileOpen ? 'true' : undefined}
   aria-label={t(locale, 'site.title')}
   onkeydown={trapFocus}
@@ -241,4 +241,4 @@
       {#if !collapsed}<span>{t(locale, 'nav.collapse')}</span>{/if}
     </button>
   </div>
-</aside>
+</div>

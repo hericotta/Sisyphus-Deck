@@ -31,8 +31,8 @@
 </script>
 
 <span class="flex shrink-0 gap-1.5">
-  <button type="button" class="text-size text-xs" aria-label={t(locale, 'story.textSmaller')} title={t(locale, 'story.textSmaller')} disabled={at === 0} onclick={() => step(-1)}>A−</button>
-  <button type="button" class="text-size text-base" aria-label={t(locale, 'story.textLarger')} title={t(locale, 'story.textLarger')} disabled={at === SIZES.length - 1} onclick={() => step(1)}>A+</button>
+  <button type="button" class="text-size text-xs" aria-label="A− {t(locale, 'story.textSmaller')}" title={t(locale, 'story.textSmaller')} disabled={at === 0} onclick={() => step(-1)}>A−</button>
+  <button type="button" class="text-size text-base" aria-label="A+ {t(locale, 'story.textLarger')}" title={t(locale, 'story.textLarger')} disabled={at === SIZES.length - 1} onclick={() => step(1)}>A+</button>
 </span>
 
 <style>
