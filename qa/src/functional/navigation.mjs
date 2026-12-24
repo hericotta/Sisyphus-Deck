@@ -259,9 +259,9 @@ export const navigationTests = [
       for (const path of [enemy.path, '/gacha']) {
         await ctx.goto(path);
         const bar = page.locator('main nav:is(.detail-tabs, .section-nav)');
-        const targets = await bar.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+        const targets = await bar.locator('a:visible').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
         assert(targets.length >= 3, `${path} has no bar with several sections`);
-        const marked = () => bar.locator('a[aria-current]').evaluateAll((links) => links.map((link) => link.getAttribute('href')).join(', '));
+        const marked = () => bar.locator('a[aria-current]:visible').evaluateAll((links) => links.map((link) => link.getAttribute('href')).join(', '));
         // Until the page is hydrated no link is marked while it is scrolled.
         await page.waitForFunction(() => document.querySelector('main nav:is(.detail-tabs, .section-nav) a[aria-current]'), null, {
           timeout: 15000
@@ -269,7 +269,7 @@ export const navigationTests = [
         for (const target of targets) {
           await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
           await page.waitForTimeout(250);
-          await bar.locator(`a[href="${target}"]`).click();
+          await bar.locator(`a[href="${target}"]:visible`).click();
           await page.waitForTimeout(900);
           assertEqual(await marked(), target, `Choosing ${target} on ${path} marks ${(await marked()) || 'no section'}`);
         }

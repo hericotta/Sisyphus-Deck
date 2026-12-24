@@ -217,7 +217,8 @@ export async function accessibilitySnapshot(page) {
       // (the 1x1 sr-only keep-Enter-working submit buttons) have no clickable center
       // a sighted user can aim at, so they are not visible controls by definition.
       return (
-        style.display !== 'none' &&
+        // False inside a closed <details>, whose content keeps its boxes.
+        element.checkVisibility() &&
         style.visibility !== 'hidden' &&
         rect.width > 1 &&
         rect.height > 1

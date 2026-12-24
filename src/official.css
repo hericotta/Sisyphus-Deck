@@ -852,8 +852,10 @@ legend.section-title {
 }
 @media screen and (max-width: 39.99rem) and (scripting: enabled) {
   .parts:not([data-at], :has(:target)) > .anchor-target ~ *,
-  .parts:not([data-at]):has(:target) > :not(:target, :has(:target)) {
-    display: none;
+  .parts:not([data-at]):has(:target) > :not(:target, :has(:target)),
+  /* Two sections side by side on wide screens share a wrapper. */
+  .parts:not([data-at]):has(:target) > :not([id]) > :not(:target, :has(:target)) {
+    display: none !important;
   }
 }
 @media screen and (max-width: 63.99rem) and (scripting: enabled) {

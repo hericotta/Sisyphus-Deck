@@ -1653,7 +1653,7 @@
     @apply inline-flex items-center gap-1.5 rounded-md border border-hull-600/70 bg-hull-900/60 px-2.5 py-1 text-xs text-foam-300 transition-colors;
   }
   .section-list {
-    @apply flex gap-1.5 overflow-x-auto py-2 [scrollbar-width:none];
+    @apply flex gap-1.5 py-2 [scrollbar-width:none];
   }
   .section-list > li {
     @apply shrink-0;

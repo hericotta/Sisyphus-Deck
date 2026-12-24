@@ -87,7 +87,7 @@
         {@render step(steps[1])}
       </div>
     {/if}
-    <ul bind:this={bar} id={listId} class="section-list" data-open={open || undefined}>
+    <ul bind:this={bar} id={listId} class="section-list {items.length > 3 ? 'sm:overflow-x-auto' : 'overflow-x-auto'}" data-open={open || undefined}>
       {#each items as item (item.id)}
         <li>
           <a
