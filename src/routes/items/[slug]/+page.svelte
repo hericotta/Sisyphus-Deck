@@ -41,7 +41,7 @@
 >
   {#snippet chips()}
     <a class="chip chip-gold" href={`/items?${item.inGame ? '' : 'tab=names&'}category=${item.category}`}><RubyText text={itemCategoryLabel(locale, item.category)} /></a>
-    {#if item.rareLevel}<span class="chip chip-rarity" style={rarityStyle(item.rareLevel)}>{rarityLabel(item.rareLevel, locale)}</span>{/if}
+    {#if item.rareLevel}<span class="chip chip-rarity" style={rarityStyle(item.rareLevel)}><RubyText text={rarityLabel(item.rareLevel, locale)} /></span>{/if}
     {#if worth}<span class="chip chip-jade"><RubyText text={worth} /></span>{/if}
   {/snippet}
 

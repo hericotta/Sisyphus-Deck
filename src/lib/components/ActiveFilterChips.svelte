@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import Icon from './Icon.svelte';
+  import RubyText from './RubyText.svelte';
 
   let {
     filters = [],
@@ -27,7 +28,7 @@
         >
           <span class="h-1 w-1 shrink-0 rounded-full bg-tide-400 shadow-[0_0_6px_var(--color-tide-400)]" aria-hidden="true"></span>
           <span class="shrink-0 text-foam-500">{filter.label}</span>
-          <span class="truncate">{filter.value}</span>
+          <span class="truncate"><RubyText text={filter.value} readings={false} /></span>
           <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full text-foam-500 group-hover:bg-hull-700 group-hover:text-foam-100">
             <Icon name="x" size={10} />
           </span>
@@ -36,7 +37,7 @@
         <span class="chip chip-jade max-w-full">
           <span class="h-1 w-1 shrink-0 rounded-full bg-tide-400" aria-hidden="true"></span>
           <span class="text-foam-500">{filter.label}</span>
-          <span class="truncate">{filter.value}</span>
+          <span class="truncate"><RubyText text={filter.value} readings={false} /></span>
         </span>
       {/if}
     {/each}

@@ -94,6 +94,31 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'rarity-star',
+    date: '2026-12-24',
+    title: {
+      vi: 'Ngôi sao độ hiếm như trong game, ảnh nhân vật không còn bị che',
+      en: 'The rarity star of the game, and character art no longer covered',
+      ja: 'レアリティの星をゲームと同じ形に、キャラクターの絵も隠れなくなりました',
+      zh: '稀有度星星与游戏一致，角色立绘不再被遮挡'
+    },
+    points: [
+      {
+        vi: 'Các ngôi sao chỉ độ hiếm và đánh giá trên trang được vẽ theo hình ngôi sao nghiêng có vết cắt của game.',
+        en: 'The stars for rarity and ratings are drawn as the tilted star with two cuts from the game.',
+        ja: 'レアリティと評価の星を、ゲームと同じ、切れ込みの入った傾いた星で描くようにしました。',
+        zh: '页面中表示稀有度和评价的星星，改为游戏中带切口的倾斜星形。'
+      },
+      {
+        vi: 'Trên điện thoại và máy tính bảng, thẻ số thứ tự ở trang nhân vật và Vết Triều nằm ngay trên tên, không còn che mặt nhân vật.',
+        en: 'On phones and tablets, the number ticket of a character or Tidemark stands right above the name and no longer covers the face.',
+        ja: 'スマートフォンとタブレットでは、キャラクターと汐痕の番号チケットが名前のすぐ上に移り、顔を隠さなくなりました。',
+        zh: '在手机和平板上，角色与汐痕页面的编号票券移到名字上方，不再遮住脸部。'
+      }
+    ],
+    link: { href: '/characters', label: { vi: 'Mở Nhân vật', en: 'Open Characters', ja: 'キャラクターを開く', zh: '打开角色' } }
+  },
+  {
     id: 'game-style',
     date: '2026-12-24',
     title: {

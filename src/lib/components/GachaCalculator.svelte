@@ -59,7 +59,7 @@
         </select>
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
-        {tf(locale, 'gcalc.pity', { max: hard - 1 })}
+        <RubyText text={tf(locale, 'gcalc.pity', { max: hard - 1 })} />
         <input class="input" type="number" inputmode="numeric" min="0" max={hard - 1} bind:value={pity} />
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
@@ -74,7 +74,7 @@
     {#if upRate}
       <label class="mt-3 flex items-center gap-2 text-sm text-foam-200">
         <input type="checkbox" bind:checked={guaranteed} class="check-box" />
-        {t(locale, 'gcalc.guaranteed')}
+        <RubyText text={t(locale, 'gcalc.guaranteed')} />
       </label>
     {/if}
 

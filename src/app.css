@@ -1900,6 +1900,12 @@ html[data-theme='light'] ::selection {
     padding-top: 0;
   }
 }
+/* With a ticket, it is the ticket that reaches into the picture (official.css). */
+@media (min-width: 300px) and (max-width: 1023px) {
+  [data-archetype='collectible'] > .hero-place + .detail-hero-copy {
+    margin-top: 0;
+  }
+}
 
 /* The one arrow of everything that folds out and draws none of its own. */
 .fold > summary {

@@ -51,7 +51,7 @@
   <EmptyState icon="search" title={t(locale, 'search.noQuery')} message={t(locale, 'search.try')} />
 {:else if data.items.length}
   <p class="mb-2 text-xs text-foam-400" aria-live="polite">
-    {t(locale, 'search.resultsFor')} <span class="text-foam-200">"{data.filters.q}"</span>
+    {t(locale, 'search.resultsFor')} <span class="text-foam-200">"<RubyText text={data.filters.q} readings={false} />"</span>
     {#if data.truncated}<span class="ml-2 text-brass-400"><RubyText text={t(locale, 'search.limitNotice')} /></span>{/if}
   </p>
   <div class="space-y-2">

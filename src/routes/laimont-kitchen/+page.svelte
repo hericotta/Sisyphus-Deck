@@ -61,7 +61,7 @@
           <p class="text-2xs font-bold uppercase tracking-wide">{t(locale, 'lk.grades')}</p>
           <ol class="mt-1.5 space-y-1 text-sm">
             {#each [...(lk.grades ?? [])].reverse() as grade (grade.grade)}
-              <li class="flex items-center gap-2"><span class="w-11 shrink-0">{grade.grade ? '★'.repeat(grade.grade) : '—'}</span><RubyText text={text(grade.name)} /></li>
+              <li class="flex items-center gap-2"><span class="w-12 shrink-0"><RubyText text={grade.grade ? '★'.repeat(grade.grade) : '—'} /></span><RubyText text={text(grade.name)} /></li>
             {/each}
           </ol>
         </div>

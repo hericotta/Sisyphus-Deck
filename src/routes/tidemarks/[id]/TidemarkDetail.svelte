@@ -84,7 +84,7 @@
   {/snippet}
 
   {#snippet chips()}
-    <span class="chip chip-rarity" style={rarityStyle(card.rareLevel)}>{rarityLabel(card.rareLevel, locale)}</span>
+    <span class="chip chip-rarity" style={rarityStyle(card.rareLevel)}><RubyText text={rarityLabel(card.rareLevel, locale)} /></span>
     {#if card.hero}
       <span class="text-xs text-foam-500">{t(locale, 'tidemarks.linkedCharacter')}:</span>
       <a href={card.hero.path} class="chip chip-ember hover:border-crimson-400"><RubyText text={heroName.text ?? t(locale, 'characters.title')} /></a>

@@ -104,7 +104,7 @@
   {locale}
 >
   {#snippet chips()}
-    {#if setLevels.length}<span class="chip chip-gold">{rarityLevelsLabel(setLevels, locale)}</span>{/if}
+    {#if setLevels.length}<span class="chip chip-gold"><RubyText text={rarityLevelsLabel(setLevels, locale)} /></span>{/if}
     <span class="chip">{setPieces.length} {t(locale, 'equipment.pieces')}</span>
   {/snippet}
 
@@ -150,7 +150,7 @@
           <div class="chip-row">
             <label class="chip-option"><input type="radio" name="equip-rare" value="" checked={rareFilter === ''} onchange={() => setFilter('rare', '')} /><span>{t(locale, 'common.all')}</span></label>
             {#each rarities as star (star)}
-              <label class="chip-option"><input type="radio" name="equip-rare" value={String(star)} checked={rareFilter === String(star)} onchange={() => setFilter('rare', String(star))} /><span class="chip-rarity-text" style={rarityStyle(star)}>{rarityLabel(star, locale)}</span></label>
+              <label class="chip-option"><input type="radio" name="equip-rare" value={String(star)} checked={rareFilter === String(star)} onchange={() => setFilter('rare', String(star))} /><span class="chip-rarity-text" style={rarityStyle(star)}><RubyText text={rarityLabel(star, locale)} /></span></label>
             {/each}
           </div>
         </fieldset>
@@ -197,7 +197,7 @@
           <Portrait src={selected.iconSrc} icon="shield" size={64} rarity={selected.star} />
           <div class="flex min-w-0 flex-wrap items-center gap-2">
             <h3 class="min-w-0 break-words text-sm font-medium text-foam-100">{name.text ?? t(locale, 'equipment.title')}</h3>
-            <span class="chip chip-rarity" style={rarityStyle(selected.star)}>{rarityLabel(selected.star, locale)}</span>
+            <span class="chip chip-rarity" style={rarityStyle(selected.star)}><RubyText text={rarityLabel(selected.star, locale)} /></span>
           </div>
         </div>
         <div class="mt-2 flex flex-wrap gap-1.5">

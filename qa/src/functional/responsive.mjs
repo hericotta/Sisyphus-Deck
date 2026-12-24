@@ -278,5 +278,65 @@ export const responsiveTests = [
       }
       ctx.setActual(`${sections.length} sections and ${parts} character parts show one at a time; ${links.length} links opened their section.`);
     }
+  },
+  {
+    id: 'RSP-007',
+    name: 'The number ticket stays off the art on mobile, and stars are drawn as the star of the game',
+    suite: 'responsive',
+    tags: ['regression', 'mobile'],
+    severity: 'P2',
+    viewport: 'mobile',
+    preconditions: 'The mobile viewport is active (390x844).',
+    steps: [
+      'Open a character page and assert the ticket stands in the lower part of the art, right above the name.',
+      'Open a Tidemark page and assert the ticket stands at the foot of the art, right above the name.',
+      'Open pages with stars and assert each visible ★ is inside the drawn star.',
+      'Open /gacha and assert a text with a star can still be found in the page.'
+    ],
+    expected: 'The ticket covers neither a face nor the name, and no plain ★ is visible, and texts with a star stay whole.',
+    async run(ctx) {
+      const { page } = ctx;
+      const checked = [];
+      for (const fixture of [ctx.fixtures.character, ctx.fixtures.tidemark]) {
+        if (!fixture?.path) continue;
+        await ctx.goto(fixture.path);
+        await page.locator('.detail-hero-art img').first().waitFor({ state: 'visible' });
+        const at = await page.evaluate(() => {
+          const box = (selector) => document.querySelector(selector)?.getBoundingClientRect();
+          const [art, ticket, name] = [box('.detail-hero-art'), box('.info-ticket'), box('.detail-hero-copy h1')];
+          return art && ticket && name ? { art: art.top, half: art.top + Math.min(art.height, 352) / 2, top: ticket.top, bottom: ticket.bottom, name: name.top } : null;
+        });
+        assert(at, `${fixture.path} has no art, ticket or name`);
+        assert(at.top >= at.half, `The ticket of ${fixture.path} starts at ${Math.round(at.top)}px, in the upper half of the art`);
+        assert(at.bottom <= at.name + 1, `The ticket of ${fixture.path} covers the name`);
+        checked.push(fixture.path);
+      }
+      assert(checked.length > 0, 'No character or Tidemark to check');
+
+      let drawn = 0;
+      for (const path of [...checked, '/characters', '/gacha', '/laimont-kitchen']) {
+        await ctx.goto(path);
+        const stars = await page.evaluate(() => {
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          const found = { drawn: 0, plain: [] };
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const parent = node.parentElement;
+            if (!node.data.includes('★') || !parent || parent.closest('script, style, option, .sr-only')) continue;
+            if (parent.classList.contains('star')) found.drawn += getComputedStyle(parent, '::before').clipPath.startsWith('polygon') ? 1 : 0;
+            else found.plain.push(node.data.trim().slice(0, 60));
+          }
+          return found;
+        });
+        assertEqual(stars.plain.join(' | '), '', `${path} shows plain ★`);
+        drawn += stars.drawn;
+      }
+      assert(drawn > 0, 'No drawn star was found');
+
+      await ctx.goto('/gacha');
+      const label = await page.locator('.pity-ticket').first().innerText();
+      assert(/\d★/.test(label), `The ticket of the guarantee reads "${label}"`);
+      assert(await page.evaluate((text) => window.find(text), label), `"${label}" cannot be found in the page`);
+      ctx.setActual(`${checked.length} tickets stand clear of the art and the name; ${drawn} stars are drawn.`);
+    }
   }
 ];
