@@ -1518,12 +1518,12 @@
         {
           "sourceKey": "AbyssBuffDes.90002",
           "source": "开场时，己方全体获得护盾，护盾值为自身最大生命的10%，护盾耗尽后消失。",
-          "target": "At battle start, all allies gain a shield equal to 10% of their Max HP; the shie"
+          "target": "At battle start, all allies gain a Shield equal to 10% of their Max HP; the Shie"
         },
         {
           "sourceKey": "AbyssBuffDes.90007",
           "source": "战斗进行30秒时，己方当前生命值最低的伙伴获得自身最大生命10%的护盾，护盾耗尽后消失。",
-          "target": "At 30s into battle, the ally with the lowest current HP gains a shield equal to "
+          "target": "At 30s into battle, the ally with the lowest current HP gains a Shield equal to "
         },
         {
           "sourceKey": "DesAXE_Attack_1",
