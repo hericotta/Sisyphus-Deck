@@ -706,6 +706,9 @@ legend.section-title {
     color: var(--color-foam-200);
   }
   .section-step {
+    border-color: transparent;
+    background: var(--plate-dots), var(--plate);
+    color: #f6ece3;
     width: 2.75rem;
     flex: none;
     justify-content: center;

@@ -108,7 +108,7 @@
           <details class="fold mt-3 rounded-lg border border-crimson-500/30 bg-crimson-500/5 p-3">
             <summary class="cursor-pointer">
               <span class="min-w-0">
-                <span class="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="skull" size={12} />{t(locale, 'expedition.boss')}</span>
+                <span class="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="monster" size={12} />{t(locale, 'expedition.boss')}</span>
                 <span class="block font-medium text-foam-100"><RubyText text={text(challenge.boss?.name)} /></span>
               </span>
               {#if challenge.boss?.phases?.length}<span class="ml-auto text-2xs tabular-nums text-foam-500">{t(locale, 'expedition.phases')} · {challenge.boss.phases.length}</span>{/if}
@@ -138,7 +138,7 @@
   <section id="ex-endless" class="panel anchor-target map-card p-4 sm:p-5">
     <ContourLines />
     <div class="flex flex-wrap items-center gap-2">
-      <Icon name="activity" size={18} className="text-brass-300" />
+      <Icon name="helm" size={18} className="text-brass-300" />
       <h2 class="font-display text-lg text-foam-100"><RubyText text={text(ex.endless?.name) ?? t(locale, 'expedition.endless')} /></h2>
     </div>
     <ul class="mt-2 space-y-1.5 text-sm leading-6 text-foam-300">
@@ -179,7 +179,7 @@
     <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each allEnemies ? (ex.enemies ?? []) : (ex.enemies ?? []).slice(0, ENEMY_LIMIT) as enemy (enemy.id)}
         <li class="panel p-3.5">
-          <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={enemy.iconSrc} size={44} icon="skull" /><RubyText text={text(enemy.name)} /></p>
+          <p class="flex items-center gap-2.5 font-medium text-foam-100"><Portrait src={enemy.iconSrc} size={44} icon="monster" /><RubyText text={text(enemy.name)} /></p>
           {#if text(enemy.quip)}<p class="mt-1 text-sm italic leading-6 text-foam-400"><RubyText text={text(enemy.quip)} /></p>{/if}
           {#if text(enemy.tip)}<p class="mt-1.5 flex items-start gap-1.5 text-xs leading-5 text-brass-300"><Icon name="info" size={12} className="mt-0.5 shrink-0" /><RubyText text={text(enemy.tip)} /></p>{/if}
           {#if enemy.phases?.length}

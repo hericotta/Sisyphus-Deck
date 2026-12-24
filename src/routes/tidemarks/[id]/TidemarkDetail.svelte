@@ -149,7 +149,7 @@
         </div>
       </div>
     {:else}
-      <EmptyState icon="layers" title={t(locale, 'tidemarks.noDesc')} />
+      <EmptyState icon="cards" title={t(locale, 'tidemarks.noDesc')} />
     {/if}
   </section>
 

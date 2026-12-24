@@ -97,7 +97,7 @@
       <div class="versus-side map-card">
         <ContourLines />
         <div class="versus-side-head flex flex-wrap items-center gap-x-2 gap-y-1">
-          <Icon name={side === 'def' ? 'shield' : 'skull'} size={18} />
+          <Icon name={side === 'def' ? 'shield' : 'monster'} size={18} />
           <h2 class="font-display text-lg"><RubyText text={txt(info?.name)} /></h2>
           <span class="chip"><RubyText text={txt(info?.role)} /></span>
         </div>
@@ -174,7 +174,7 @@
         {#each allUnitsShown || cardQuery ? shownUnits : shownUnits.slice(0, UNIT_LIMIT) as unit (unit.id)}
           <li class="tile flex flex-col">
             <div class="flex items-center gap-2.5">
-              <Portrait src={unit.iconSrc} size={48} icon={unit.side === 'def' ? 'shield' : 'skull'} />
+              <Portrait src={unit.iconSrc} size={48} icon={unit.side === 'def' ? 'shield' : 'monster'} />
               <div class="min-w-0">
                 <p class="flex items-center gap-1.5">
                   <span class="size-2 shrink-0 rounded-full {unit.side === 'def' ? 'bg-brass-400' : 'bg-crimson-400'}" title={txt(deck.sides?.[unit.side]?.name)}></span>
@@ -223,7 +223,7 @@
           <ul class="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
             {#each commandersOf(cmdSide, tier.tier) as cmd (cmd.id)}
               <li class="tile flex items-start gap-2.5">
-                <Portrait src={cmd.iconSrc} size={44} icon="zap" />
+                <Portrait src={cmd.iconSrc} size={44} icon="user" />
                 <p class="min-w-0 text-sm leading-5"><span class="block font-medium text-foam-100"><RubyText text={txt(cmd.name)} /></span><span class="text-foam-400"><RubyText text={txt(cmd.description)} /></span></p>
               </li>
             {:else}
@@ -242,7 +242,7 @@
       <ul class="mt-3 space-y-2">
         {#each deck.events ?? [] as event (event.id)}
           <li class="flex items-start gap-2.5 text-sm leading-5">
-            <Portrait src={event.iconSrc} size={44} icon="activity" />
+            <Portrait src={event.iconSrc} size={44} icon="event" />
             <div class="min-w-0">
               <span class="font-medium text-foam-100"><RubyText text={txt(event.name)} /></span>
               {#if event.type >= 1 && event.type <= 3}<span class="chip ml-1 text-2xs {event.type === 2 ? 'chip-ember' : event.type === 1 ? 'chip-gold' : ''}"><RubyText text={t(locale, favorKey(event.type))} /></span>{/if}

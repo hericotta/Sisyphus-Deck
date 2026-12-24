@@ -131,7 +131,7 @@
   </div>
   {/if}
   <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-    <button type="button" class="btn h-9" class:btn-done={saved} disabled={!ready} onclick={keep}><Icon name="list-check" size={14} /><RubyText text={t(locale, planned ? 'planner.updatePlan' : 'planner.addToPlan')} /></button>
+    <button type="button" class="btn h-9" class:btn-done={saved} disabled={!ready} onclick={keep}><Icon name="clipboard-check" size={14} /><RubyText text={t(locale, planned ? 'planner.updatePlan' : 'planner.addToPlan')} /></button>
     <p class="text-xs text-foam-300" role="status">{saved ? t(locale, 'planner.savedToPlan') : ''}</p>
     {#if planned}<a href="/planner" class="link text-xs">{t(locale, 'planner.openPlan')}</a>{/if}
   </div>

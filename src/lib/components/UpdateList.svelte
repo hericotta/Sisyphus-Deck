@@ -10,8 +10,8 @@
   // The announcements or the devlog in full, newest first, each entry with its own address (#id).
   let { kind, entries, locale }: { kind: 'announcements' | 'devlog'; entries: Update[]; locale: Locale } = $props();
   const lists = [
-    { kind: 'announcements', href: '/announcements', label: 'nav.announcements', icon: 'megaphone' },
-    { kind: 'devlog', href: '/devlog', label: 'nav.devlog', icon: 'wrench' }
+    { kind: 'announcements', href: '/announcements', label: 'nav.announcements', icon: 'notice' },
+    { kind: 'devlog', href: '/devlog', label: 'nav.devlog', icon: 'tools' }
   ] as const;
   let title = $derived(t(locale, `nav.${kind}`));
 

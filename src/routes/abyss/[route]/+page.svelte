@@ -34,7 +34,7 @@
   {#if route.tower}
     <section class="panel p-4 sm:p-5"><AbyssTower tower={route.tower} {locale} /></section>
   {:else}
-    <EmptyState icon="skull" title={t(locale, 'abyss.notOpen')} />
+    <EmptyState icon="abyss" title={t(locale, 'abyss.notOpen')} />
   {/if}
 {:else}
   <section aria-labelledby="abyss-seasons">
@@ -48,7 +48,7 @@
       </ul>
       <ShowMore bind:expanded={allSeasons} total={route.seasons.length} limit={LIMIT} {locale} />
     {:else}
-      <EmptyState icon="activity" title={t(locale, 'abyss.notOpen')} message={t(locale, 'abyss.noSeasons')} />
+      <EmptyState icon="abyss" title={t(locale, 'abyss.notOpen')} message={t(locale, 'abyss.noSeasons')} />
     {/if}
   </section>
 {/if}

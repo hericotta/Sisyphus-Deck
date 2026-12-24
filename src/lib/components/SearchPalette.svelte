@@ -90,7 +90,7 @@
         </h2>
         <button
           type="button"
-          class="ml-auto rounded p-1.5 text-current transition-colors hover:text-crimson-300"
+          class="disc disc-close ml-auto"
           aria-label={t(locale, 'search.palette.close')}
           onclick={close}
         >

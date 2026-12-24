@@ -47,7 +47,7 @@
       <div class="crosshair page-head-name">
         {#if domain || micro}
           <p class="tape-label mb-2 max-w-full">
-            {#if domain}<Icon name={domainById(domain).icon} size={12} strokeWidth={2.4} />{/if}
+            {#if domain}<Icon name={domainById(domain).icon} size={12} />{/if}
             <span class="truncate">{micro}</span>
           </p>
         {/if}

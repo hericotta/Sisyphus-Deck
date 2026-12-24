@@ -54,7 +54,7 @@
   eyebrow={t(locale, 'enemies.title')}
   title={name.text ?? t(locale, 'enemies.title')}
   thumb={enemy.iconSrc}
-  thumbIcon="skull"
+  thumbIcon="monster"
   {locale}
   {tabs}
   near={data.near}
@@ -146,7 +146,7 @@
             title={displayName(version, locale).text ?? t(locale, 'enemies.title')}
             subtitle={[enemyTierLabel(locale, version.rating), modeLabel(version.mode)].filter(Boolean).join(' · ')}
             src={version.iconSrc}
-            icon="skull"
+            icon="monster"
           />
         {/each}
       </div>

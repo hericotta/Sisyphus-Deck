@@ -41,18 +41,18 @@ const WAYS: Record<string, TranslationKey> = {
 /** Shown for an entry without a picture. */
 const ICONS: Record<string, string> = {
   repeat: 'clock',
-  dungeon: 'gauge',
-  enemy: 'skull',
-  shop: 'package',
+  dungeon: 'calendar',
+  enemy: 'monster',
+  shop: 'cart',
   recipe: 'flask',
   box: 'gift',
   duplicate: 'users',
   once: 'gift',
-  stage: 'map',
+  stage: 'pin',
   general: 'info',
-  recruit: 'star',
+  recruit: 'ticket',
   character: 'users',
-  tidemark: 'layers',
+  tidemark: 'cards',
   gift: 'users'
 };
 

@@ -104,10 +104,10 @@
           <a
             href={step.item.path}
             rel={step.rel}
-            class="flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-md px-2 text-foam-400 transition-colors hover:bg-hull-800 hover:text-foam-100 {step.rel === 'next' ? 'flex-row-reverse' : ''}"
+            class="flex h-9 min-w-9 items-center justify-center gap-2 px-1 text-foam-400 transition-colors hover:text-foam-100 {step.rel === 'next' ? 'flex-row-reverse' : ''}"
             aria-label={tf(locale, step.key, { name })}
           >
-            <Icon name={step.icon} size={14} />
+            <span class="disc h-7 w-7"><Icon name={step.icon} size={13} /></span>
             <span class="max-w-40 truncate max-sm:hidden"><RubyText text={name} /></span>
           </a>
         {/if}
@@ -133,7 +133,7 @@
 {#snippet identity(large: boolean)}
   {#if eyebrow}
     <p class="tape-label max-w-full {large ? 'mb-2.5' : 'mb-1'}">
-      {#if entry}<Icon name={entry.icon} size={12} strokeWidth={2.4} />{/if}
+      {#if entry}<Icon name={entry.icon} size={12} />{/if}
       <span class="line-clamp-2">{eyebrow}</span>
     </p>
   {/if}

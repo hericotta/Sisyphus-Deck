@@ -66,5 +66,5 @@
   </div>
   <Pagination page={data.page} totalPages={data.totalPages} baseUrl={data.baseUrl} {locale} />
 {:else}
-  <EmptyState icon="sword" title={t(locale, 'common.noMatch')} />
+  <EmptyState icon="shield" title={t(locale, 'common.noMatch')} />
 {/if}

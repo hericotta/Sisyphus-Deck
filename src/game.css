@@ -87,6 +87,74 @@ html[data-theme='light'] .range {
   }
 }
 
+/* ---- Buttons of one icon --------------------------------------------------- */
+/* Round and dark with a thin ring, as in the main menu and beside a page of the game; the square key
+   stands inside a panel. The white disc with a dark cross closes a window. */
+.disc,
+.key {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  background: var(--plate-dots), var(--plate);
+  color: #f6ece3;
+  transition:
+    box-shadow var(--duration-fast),
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+.disc {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px var(--plate),
+    inset 0 0 0 3px rgb(246 236 227 / 0.5);
+}
+.disc:hover,
+.disc:is([aria-expanded='true'], [aria-current='page']) {
+  box-shadow:
+    inset 0 0 0 2px var(--plate),
+    inset 0 0 0 3.5px var(--color-crimson-400);
+}
+.disc[aria-pressed='true'] {
+  background: var(--color-crimson-500);
+  box-shadow:
+    inset 0 0 0 2px var(--color-crimson-500),
+    inset 0 0 0 3px rgb(255 255 255 / 0.6);
+  color: #fff;
+}
+.key {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.25rem;
+  box-shadow: inset 0 0 0 1px var(--plate-line);
+}
+.key:hover {
+  box-shadow: inset 0 0 0 1.5px var(--color-crimson-400);
+}
+.disc-close {
+  width: 2rem;
+  height: 2rem;
+  background: #f7f3ee;
+  box-shadow: none;
+  color: #232326;
+}
+.disc-close:hover {
+  background: var(--color-crimson-500);
+  box-shadow: none;
+  color: #fff;
+}
+.voice-play {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+@media (forced-colors: active) {
+  .disc,
+  .key {
+    border: 1px solid ButtonText;
+  }
+}
+
 /* ---- Tabs ------------------------------------------------------------------ */
 /* The plates of a choice (.chip-option in app.css) for buttons that switch what is shown. */
 .plate {

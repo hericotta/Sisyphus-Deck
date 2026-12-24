@@ -5,7 +5,7 @@
   import Icon from './Icon.svelte';
 
   let {
-    icon = 'database',
+    icon = 'notebook',
     title = '',
     message = '',
     tone = 'neutral',

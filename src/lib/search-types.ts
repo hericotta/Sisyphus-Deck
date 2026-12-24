@@ -1,12 +1,12 @@
 /** Icon of a search result without a picture. */
 export const SEARCH_TYPE_ICON: Record<string, string> = {
   character: 'users',
-  tidemark: 'layers',
+  tidemark: 'cards',
   equipment: 'shield',
   item: 'package',
-  enemy: 'skull',
-  stage: 'map',
-  buff: 'gauge',
+  enemy: 'monster',
+  stage: 'pin',
+  buff: 'level',
   recipe: 'flask',
-  story: 'scroll'
+  story: 'notebook'
 };

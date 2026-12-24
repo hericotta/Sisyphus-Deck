@@ -100,7 +100,7 @@
   <button
     bind:this={trigger}
     type="button"
-    class="relative grid h-9 w-9 shrink-0 place-items-center rounded-md border border-hull-600 bg-hull-900 text-foam-300 transition-colors duration-[var(--duration-fast)] hover:border-hull-500 hover:text-foam-100"
+    class="disc relative"
     title={t(locale, 'settings.title')}
     aria-haspopup="dialog"
     aria-expanded={open}

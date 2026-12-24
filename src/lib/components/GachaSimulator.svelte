@@ -139,7 +139,7 @@
             <li class="sim-card" style="--delay:{index * 45}ms">
               <a href={entry.member.path} title={`${nameOf(entry.member)} · ${rarityLabel(entry.member.rare, locale)}`}>
                 <span class="relative block w-fit">
-                  <Portrait src={entry.member.image} size={64} rarity={entry.member.rare} icon={entry.member.path.startsWith('/tidemarks') ? 'layers' : 'users'} />
+                  <Portrait src={entry.member.image} size={64} rarity={entry.member.rare} icon={entry.member.path.startsWith('/tidemarks') ? 'cards' : 'users'} />
                   {#if entry.up}<span class="sim-up">{t(locale, 'gsim.up')}</span>{/if}
                 </span>
                 <span class="sim-name"><RubyText text={nameOf(entry.member)} /></span>

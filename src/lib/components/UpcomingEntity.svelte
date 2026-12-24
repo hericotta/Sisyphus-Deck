@@ -35,7 +35,7 @@
     backHref={`/${section}`}
     backLabel={sectionTitle}
     thumb={isHero ? entity.assets?.avatarSrc : entity.assets?.subAvatarSrc}
-    thumbIcon={isHero ? 'users' : 'layers'}
+    thumbIcon={isHero ? 'users' : 'cards'}
   >
     {#snippet chips()}
       <span class="chip chip-ember text-2xs">{t(locale, 'upcoming.badge')}</span>

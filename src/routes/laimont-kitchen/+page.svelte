@@ -154,7 +154,7 @@
     <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each allEnemies ? (lk.enemyGuests ?? []) : (lk.enemyGuests ?? []).slice(0, ENEMY_LIMIT) as guest (guest.id)}
         <li class="tile flex items-start gap-3">
-          <Portrait src={guest.iconSrc} size={44} icon="skull" />
+          <Portrait src={guest.iconSrc} size={44} icon="monster" />
           <div class="min-w-0">
             {#if guest.path}<a href={guest.path} class="font-medium text-foam-100 hover:text-crimson-300"><RubyText text={text(guest.name)} /></a>{:else}<p class="font-medium text-foam-100"><RubyText text={text(guest.name)} /></p>{/if}
             {#if text(guest.line)}<p class="mt-1 text-xs italic leading-5 text-foam-400"><RubyText text={text(guest.line)} /></p>{/if}
