@@ -821,6 +821,42 @@
   .ticket-edge {
     --notch: 0px;
   }
+  /* A dark ticket on the dark page: a thin light line follows its holes, notches and sides, or they
+     are lost in the ground. It has the size of the mask, so its rings sit on the holes; the two
+     parts of a window leave their shared tear line out. */
+  html[data-theme='dark'] :is(.settings-head, .settings-body, .filter-console)::after {
+    --rim: rgb(246 236 227 / 0.36);
+    --ring: #0000 calc(var(--perf-r) - 0.25px), var(--rim) calc(var(--perf-r) + 0.25px) calc(var(--perf-r) + 0.75px), #0000 calc(var(--perf-r) + 1.25px);
+    --rim-top:
+      linear-gradient(var(--rim) 0 0) 0 0 / 100% 1px no-repeat,
+      radial-gradient(circle at 50% 0, var(--ring)) 0 0 / var(--perf-gap) calc(var(--perf-r) * 2) round no-repeat;
+    --rim-bottom:
+      linear-gradient(var(--rim) 0 0) 0 100% / 100% 1px no-repeat,
+      radial-gradient(circle at 50% 100%, var(--ring)) 0 100% / var(--perf-gap) calc(var(--perf-r) * 2) round no-repeat;
+    --rim-sides:
+      linear-gradient(var(--rim) 0 0) 0 0 / 1px 100% no-repeat,
+      linear-gradient(var(--rim) 0 0) 100% 0 / 1px 100% no-repeat;
+    --notch-ring: #0000 calc(var(--notch) - 0.25px), var(--rim) calc(var(--notch) + 0.25px) calc(var(--notch) + 0.75px), #0000 calc(var(--notch) + 1.25px);
+    --rim-notches:
+      radial-gradient(circle at 0 var(--notch-y), var(--notch-ring)),
+      radial-gradient(circle at 100% var(--notch-y), var(--notch-ring));
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  html[data-theme='dark'] .settings-head::after {
+    background: var(--rim-top), var(--rim-sides), var(--rim-notches);
+  }
+  html[data-theme='dark'] :is(.settings-body, .filter-console)::after {
+    inset-inline: -1px; /* over the border, which the mask covers as well */
+  }
+  html[data-theme='dark'] .settings-body::after {
+    background: var(--rim-bottom), var(--rim-sides), var(--rim-notches);
+  }
+  html[data-theme='dark'] .filter-console::after {
+    background: var(--rim-top), var(--rim-bottom), var(--rim-sides);
+  }
   /* Red ticket: the official reward / login panel. */
   .ticket-red {
     color: #fff;

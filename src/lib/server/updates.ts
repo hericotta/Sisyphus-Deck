@@ -26,35 +26,35 @@ export const announcements: Update[] = [
     id: 'operation-and-copyright',
     date: '2026-12-24',
     title: {
-      vi: 'Tuyên bố về vận hành trang và bản quyền tài nguyên',
-      en: 'Statement on the operation of this site and asset copyright',
+      vi: 'Tuyên bố về việc vận hành trang và bản quyền tài nguyên',
+      en: 'Statement on site operation and asset copyright',
       ja: 'サイトの運営とゲーム素材の著作権について',
       zh: '关于本站运营与素材版权的声明'
     },
     text: [
       {
-        vi: 'Sisyphus là trang tra cứu không chính thức về ZeroERA, do người hâm mộ lập ra và vận hành. Trang không đại diện cho nhà phát triển hay nhà phát hành của game.',
-        en: 'Sisyphus is an unofficial reference site for ZeroERA, made and run by fans. It does not represent the developer or the publisher of the game.',
-        ja: 'Sisyphusは、ファンが制作・運営しているZeroERAの非公式データベースです。ゲームの開発元や運営元を代表するものではありません。',
-        zh: 'Sisyphus 是由玩家自发制作并运营的 ZeroERA 非官方资料站，不代表游戏的开发商或发行商。'
+        vi: 'Sisyphus là trang thông tin không chính thức về Scarlet Tide: ZeroERA, do người hâm mộ xây dựng và vận hành độc lập. Trang không trực thuộc và không đại diện cho YoMio BeYoung, công ty chủ quản của trò chơi.',
+        en: 'Sisyphus is an unofficial information site for Scarlet Tide: ZeroERA, created and operated independently by fans. It is not part of, and does not represent, YoMio BeYoung, the company behind the game.',
+        ja: 'Sisyphusは、ファンが独自に制作・運営している『赤潮：零紀元』（Scarlet Tide: ZeroERA）の非公式情報サイトです。本作を手がけるYoMio BeYoung（悠喵必映）に属するものではなく、同社を代表するものでもありません。',
+        zh: 'Sisyphus 是由玩家独立制作并运营的《赤潮：零纪元》非官方资料站，不隶属于游戏所属公司北京悠喵必映传媒有限公司（YoMio BeYoung），亦不代表该公司。'
       },
       {
-        vi: 'Trang mở miễn phí cho mọi người: không bán gì, không có quảng cáo và không yêu cầu đăng ký tài khoản. Nội dung dựa trên bản thử nghiệm của game nên có thể khác khi game phát hành.',
-        en: 'The site is free for everyone: it sells nothing, shows no advertising and asks for no account. Its content is based on the test version of the game and may differ at release.',
-        ja: '当サイトはどなたでも無料でご利用いただけます。商品の販売や広告の掲載は行っておらず、アカウント登録も必要ありません。掲載内容はゲームのテスト版に基づいているため、正式サービス開始後の内容とは異なる場合があります。',
-        zh: '本站向所有人免费开放，不出售任何商品，不投放广告，也无需注册账号。内容基于游戏测试版本，正式上线时可能有所不同。'
+        vi: 'Mọi quyền đối với tên gọi, nhân vật, hình ảnh, âm thanh, văn bản và các tài nguyên khác của ZeroERA thuộc về YoMio BeYoung và các chủ sở hữu quyền liên quan. Trang chỉ sử dụng các tài nguyên này để giới thiệu và tra cứu, không vì mục đích thương mại, và không nhận quyền sở hữu đối với bất kỳ tài nguyên nào.',
+        en: 'All rights to the names, characters, artwork, audio, text and other assets of ZeroERA belong to YoMio BeYoung and the respective rights holders. This site uses them solely for introduction and reference, on a non-commercial basis, and claims no ownership of any of them.',
+        ja: 'ゲームの名称、キャラクター、画像、音声、テキスト、その他の素材に関する一切の権利は、YoMio BeYoungおよび各権利者に帰属します。当サイトはこれらを作品の紹介と情報提供のために非営利で使用しており、いかなる素材についても権利を主張するものではありません。',
+        zh: '游戏的名称、角色、图像、音频、文本及其他素材，其一切权利均归 YoMio BeYoung 及相关权利人所有。本站仅将其用于介绍与资料查询，不作商业用途，亦不对任何素材主张所有权。'
       },
       {
-        vi: 'Tên gọi, nhân vật, hình ảnh, âm thanh, lời thoại và các tài nguyên khác của game thuộc bản quyền của nhà phát triển, nhà phát hành ZeroERA và các chủ sở hữu tương ứng. Trang chỉ dùng chúng để giới thiệu và tra cứu, không nhận quyền sở hữu đối với bất kỳ tài nguyên nào.',
-        en: 'The names, characters, pictures, audio, dialogue and other assets of the game are the copyright of the developer and publisher of ZeroERA and their respective owners. The site uses them only for introduction and reference and claims no ownership of any of them.',
-        ja: 'ゲームの名称、キャラクター、画像、音声、台詞、その他の素材の著作権は、ZeroERAの開発元・運営元および各権利者に帰属します。当サイトは紹介と情報提供のためにのみ使用しており、いかなる素材についても権利を主張するものではありません。',
-        zh: '游戏的名称、角色、图片、音频、台词及其他素材，版权均归 ZeroERA 的开发商、发行商及相应权利人所有。本站仅将其用于介绍与资料查询，不对任何素材主张所有权。'
+        vi: 'Trang được cung cấp miễn phí, không bán sản phẩm hay dịch vụ, không đặt quảng cáo và không yêu cầu đăng ký tài khoản. Nội dung được tổng hợp từ bản thử nghiệm của trò chơi, chỉ mang tính tham khảo và có thể khác với bản phát hành chính thức. Nếu có khác biệt, vui lòng căn cứ vào thông tin do YoMio BeYoung công bố.',
+        en: 'The site is provided free of charge. It sells no goods or services, carries no advertising and requires no account. Its content is compiled from test versions of the game, is for reference only and may differ from the official release. Where it differs, please rely on the information published by YoMio BeYoung.',
+        ja: '当サイトは無料でご利用いただけます。商品やサービスの販売、広告の掲載は行っておらず、アカウント登録も必要ありません。掲載内容はゲームのテスト版をもとにまとめた参考情報であり、正式版とは異なる場合があります。相違がある場合は、YoMio BeYoungが公開する情報をご確認ください。',
+        zh: '本站免费开放，不出售任何商品或服务，不投放广告，亦无需注册账号。内容整理自游戏测试版本，仅供参考，可能与正式版本存在差异。如有出入，请以 YoMio BeYoung 公布的信息为准。'
       },
       {
-        vi: 'Nếu bạn là chủ sở hữu quyền và muốn chỉnh sửa hoặc gỡ một nội dung, hãy liên hệ qua Facebook hoặc Discord ở cuối mỗi trang.',
-        en: 'If you hold the rights to something here and would like it corrected or removed, please get in touch through Facebook or Discord at the foot of every page.',
-        ja: '権利者の方で、掲載内容の修正や削除をご希望の場合は、各ページ下部のFacebookまたはDiscordからご連絡ください。',
-        zh: '如果你是相关权利人，希望更正或移除某项内容，请通过每页底部的 Facebook 或 Discord 与我们联系。'
+        vi: 'Nếu bạn là chủ sở hữu quyền và cần chỉnh sửa hoặc gỡ bỏ nội dung, vui lòng liên hệ qua Facebook hoặc Discord ở cuối mỗi trang. Chúng tôi sẽ xem xét và xử lý yêu cầu.',
+        en: 'If you are a rights holder and would like any content corrected or removed, please contact us through Facebook or Discord, linked at the foot of every page. We will review and handle your request.',
+        ja: '権利者の方で、掲載内容の修正または削除をご希望の場合は、各ページ下部のFacebookまたはDiscordよりご連絡ください。内容を確認のうえ、対応いたします。',
+        zh: '如您是相关权利人，需要更正或移除某项内容，请通过每页底部的 Facebook 或 Discord 与我们联系，我们将核实并处理。'
       }
     ]
   }

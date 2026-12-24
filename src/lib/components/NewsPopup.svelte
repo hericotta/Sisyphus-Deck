@@ -190,6 +190,10 @@
       display: block;
       overflow-y: auto;
     }
+    /* The light rim of a dark ticket (app.css) would scroll away with the text. */
+    .news-body::after {
+      content: none !important;
+    }
     .news-scroll {
       overflow: visible;
     }
