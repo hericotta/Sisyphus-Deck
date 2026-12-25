@@ -24,6 +24,7 @@ export const responsiveTests = [
     steps: [
       'Assert the sidebar is hidden and the menu button is visible.',
       'Open the drawer and assert aria-expanded, visibility and body scroll lock.',
+      'Assert that the current entry, a ticket, fills its row of the menu.',
       'Press Escape and assert the drawer closes.',
       'Open again, expand the Crew group, click Characters, assert navigation and that the drawer closes.'
     ],
@@ -44,6 +45,11 @@ export const responsiveTests = [
         'hidden',
         'Body scroll was not locked while the drawer is open'
       );
+      const ticket = await ctx.page.locator('#app-sidebar .rail-link[aria-current="page"]').evaluate((link) => ({
+        link: link.getBoundingClientRect().width,
+        row: link.parentElement.getBoundingClientRect().width
+      }));
+      assert(ticket.link > 0 && Math.abs(ticket.link - ticket.row) < 1, `The current entry is ${ticket.link}px wide in a row of ${ticket.row}px`);
 
       await ctx.page.keyboard.press('Escape');
       await ctx.page.waitForTimeout(400);

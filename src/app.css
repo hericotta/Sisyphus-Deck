@@ -2123,8 +2123,9 @@ html[data-theme='light'] ::selection {
   main button:not([class*='h-']) {
     min-height: 1.75rem;
   }
+  /* Not the menu: its links fill the row, and the current one is a ticket across it. */
   nav[aria-label] ol a,
-  nav[aria-label] ul a {
+  nav[aria-label] ul a:not(.rail-link) {
     display: inline-flex;
     align-items: center;
     min-height: 1.75rem;
