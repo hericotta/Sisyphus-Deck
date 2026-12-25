@@ -32,30 +32,37 @@
   let name = $derived(displayName(character, locale));
   let description = $derived(display(character.description, locale));
   let story = $derived(display(character.story, locale));
-  // Chapter 1 ships with the page; the rest are fetched once, when a chapter is first opened.
-  let loadedBodies = $state<Record<number, any> | null>(null);
+  // Chapter 1 ships with the page; the rest are fetched when a chapter is first opened. They belong to
+  // one character in one language, and this component stays when either changes.
+  let storyOf = $derived(`${character.id}/story?locale=${locale}`);
+  let fetched = $state.raw<{ of: string; bodies?: Record<number, any>; failed?: boolean }>({ of: '' });
+  let current = $derived(fetched.of === storyOf ? fetched : null);
+  let bodies = $derived(current?.bodies ?? null); // on its own: the chapters are drawn again only when it changes
   // Open state lives here so re-rendering after a fetch does not collapse chapters.
   let openChapters = $state<Record<number, boolean>>({});
-  let storyState = $state<'idle' | 'loading' | 'error'>('idle');
   let chapters = $derived(
     (character.storyChapters ?? []).map((chapter: any) => {
-      const text = chapter.text ?? loadedBodies?.[chapter.level] ?? null;
+      const text = chapter.text ?? bodies?.[chapter.level] ?? null;
       return { ...chapter, titleText: display(chapter.title, locale).text, body: text ? display(text, locale).text : null };
     })
   );
   async function loadChapters() {
-    if (loadedBodies || storyState === 'loading') return;
-    storyState = 'loading';
+    const of = storyOf;
+    fetched = { of };
+    let answer: typeof fetched;
     try {
-      const response = await fetch(`/characters/${character.id}/story`);
+      const response = await fetch(`/characters/${of}`);
       if (!response.ok) throw new Error(String(response.status));
       const rows: any[] = await response.json();
-      loadedBodies = Object.fromEntries(rows.map((row) => [row.level, row.text]));
-      storyState = 'idle';
+      answer = { of, bodies: Object.fromEntries(rows.map((row) => [row.level, row.text])) };
     } catch {
-      storyState = 'error';
+      answer = { of, failed: true };
     }
+    if (fetched.of === of) fetched = answer;
   }
+  $effect(() => {
+    if (!current && chapters.some((chapter: any) => openChapters[chapter.level] && !chapter.body)) void loadChapters();
+  });
   let scripts = $derived(data.scripts);
   // What each affinity level opens: messages and a story from level 1, an archive from level 2.
   let affinityLevels = $derived(
@@ -434,9 +441,7 @@
                     class="story-chapter panel-flat {opened.length ? 'mt-1.5' : ''}"
                     open={openChapters[level] ?? false}
                     ontoggle={(event) => {
-                      const isOpen = (event.currentTarget as HTMLDetailsElement).open;
-                      openChapters[level] = isOpen;
-                      if (isOpen && !chapter.body) loadChapters();
+                      openChapters[level] = (event.currentTarget as HTMLDetailsElement).open;
                     }}
                   >
                     <summary class="flex cursor-pointer items-center gap-3 px-4 py-3">
@@ -446,8 +451,8 @@
                     <div class="border-t border-hull-600/50 px-4 py-4 sm:px-6">
                       {#if chapter.body}
                         <div class="story-body"><RubyText text={chapter.body} /></div>
-                      {:else if storyState === 'error'}
-                        <button type="button" class="btn btn-ghost h-8 text-xs" onclick={() => { storyState = 'idle'; loadChapters(); }}>{t(locale, 'common.retry')}</button>
+                      {:else if current?.failed}
+                        <button type="button" class="btn btn-ghost h-8 text-xs" onclick={loadChapters}>{t(locale, 'common.retry')}</button>
                       {:else}
                         <p class="animate-pulse text-xs text-foam-500">{t(locale, 'common.loading')}</p>
                       {/if}
