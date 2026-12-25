@@ -45,7 +45,7 @@
 
 {#snippet popup(entry: Update)}
   {#if entry.contact}
-    <div class="mt-3 flex flex-wrap gap-2"><ContactLinks {locale} linkClass="h-9 border-hull-500 px-3 text-sm font-medium text-foam-100 max-sm:h-11" /></div>
+    <div class="mt-3 flex flex-wrap gap-2"><ContactLinks {locale} linkClass="size-9 border-hull-500 text-foam-100 max-sm:size-11" /></div>
   {/if}
   {#if kind === 'announcements'}
     <button type="button" class="btn mt-4" aria-haspopup="dialog" aria-describedby={`${entry.id}-title`} onclick={() => (again = entry)}>
