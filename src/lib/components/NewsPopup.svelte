@@ -8,6 +8,7 @@
   import { markSeen } from '#lib/news-read';
   import type { Update } from '#lib/server/updates';
   import ChristmasScene from './ChristmasScene.svelte';
+  import ContactLinks from './ContactLinks.svelte';
   import ContourLines from './ContourLines.svelte';
   import Icon from './Icon.svelte';
   import UpdateText from './UpdateText.svelte';
@@ -92,6 +93,10 @@
             {t(locale, whole ? 'detail.showLess' : 'detail.showMore')}
             <Icon name="chevron-down" size={14} className={whole ? 'rotate-180' : ''} />
           </button>
+        {/if}
+        {#if entry.contact}
+          <!-- Below the part that phones cut: the page behind, with the same links at its foot, is out of reach. -->
+          <div class="mt-4 flex flex-wrap gap-2"><ContactLinks {locale} linkClass="h-9 border-hull-500 px-3 text-sm font-medium text-foam-100 max-sm:h-11" /></div>
         {/if}
       </div>
       <div class="news-actions">
