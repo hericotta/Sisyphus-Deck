@@ -1023,7 +1023,8 @@
       radial-gradient(circle 3px at calc(100% - var(--stub)) 0, #0000 95%, #000) 0 0 / 100% 100% no-repeat,
       radial-gradient(circle 3px at calc(100% - var(--stub)) 100%, #0000 95%, #000) 0 0 / 100% 100% no-repeat,
       radial-gradient(circle 1.6px at 100% 50%, #0000 94%, #000) 100% 0 / 3px 5px repeat-y,
-      linear-gradient(#000 0 0) 0 0 / calc(100% - 3px) 100% no-repeat;
+      /* 1px over the teeth: side by side, a seam shows where a pixel is no whole number of dots */
+      linear-gradient(#000 0 0) 0 0 / calc(100% - 2px) 100% no-repeat;
     -webkit-mask: var(--stub-mask);
     -webkit-mask-composite: source-in, source-in, source-over, source-over;
     mask: var(--stub-mask);
@@ -2551,7 +2552,7 @@ dialog::backdrop {
     display: block;
     width: 8.18em;
     /* in the drawer (88vw) beside its close button */
-    font-size: min(1.55rem, (88vw - 5.25rem) / 8.18);
+    font-size: min(1.375rem, (88vw - 5.25rem) / 8.18);
     line-height: 1;
     color: var(--color-foam-50);
   }
