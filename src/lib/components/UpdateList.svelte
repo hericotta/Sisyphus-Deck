@@ -4,6 +4,7 @@
   import { t, type Locale } from '#lib/i18n';
   import { formatDay, textOf } from '#lib/format';
   import type { Update } from '#lib/server/updates';
+  import ContactLinks from './ContactLinks.svelte';
   import PageHeader from './PageHeader.svelte';
   import Icon from './Icon.svelte';
   import UpdateText from './UpdateText.svelte';
@@ -43,6 +44,9 @@
 </PageHeader>
 
 {#snippet popup(entry: Update)}
+  {#if entry.contact}
+    <div class="mt-3 flex flex-wrap gap-2"><ContactLinks {locale} linkClass="h-9 border-hull-500 px-3 text-sm font-medium text-foam-100 max-sm:h-11" /></div>
+  {/if}
   {#if kind === 'announcements'}
     <button type="button" class="btn mt-4" aria-haspopup="dialog" aria-describedby={`${entry.id}-title`} onclick={() => (again = entry)}>
       <Icon name="notice" size={14} />

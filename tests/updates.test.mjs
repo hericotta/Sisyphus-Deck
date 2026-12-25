@@ -12,11 +12,12 @@ for (const [name, entries] of Object.entries({ announcements, devlog })) {
     assert.ok(entries.length);
     assert.equal(new Set(entries.map((entry) => entry.id)).size, entries.length, 'an id is used twice');
     assert.deepEqual(entries.map((entry) => entry.date), entries.map((entry) => entry.date).sort().reverse(), 'not newest first');
-    for (const { id, date, title, text = [], points = [], link, theme } of entries) {
+    for (const { id, date, title, text = [], points = [], link, theme, contact } of entries) {
       assert.match(id, /^[a-z][a-z0-9-]*$/);
       assert.equal(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10), date, `${id}: no such day`);
       assert.ok(text.length + points.length, `${id} says nothing`);
       if (theme) assert.equal(name, 'announcements', `${id}: only an announcement has a window to decorate`);
+      if (contact) assert.equal(name, 'announcements', `${id}: only an announcement asks for messages`);
       if (link) assert.match(link.href, /^\/[\w?=&#/-]*$/, `${id} leads off the site`);
       for (const words of [title, ...text, ...points, ...(link ? [link.label] : [])]) {
         for (const locale of ['vi', 'en', 'zh', 'ja', 'ru']) assert.ok(words[locale]?.trim(), `${id} lacks a text in ${locale}`);

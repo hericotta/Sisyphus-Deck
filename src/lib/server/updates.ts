@@ -19,11 +19,50 @@ export type Update = {
   points?: Text[];
   /** The look of its window (NewsPopup.svelte), where it has one of its own. */
   theme?: 'christmas';
+  /** It asks visitors to write to us: the links to do so stand below it. */
+  contact?: true;
   /** The page it is about. */
   link?: { href: string; label: Text };
 };
 
 export const announcements: Update[] = [
+  {
+    id: 'test-files',
+    date: '2026-12-25',
+    contact: true,
+    title: {
+      vi: 'Tìm người chơi thử nghiệm có thể đóng góp tệp game',
+      en: 'Looking for testers who can share game files',
+      ja: 'ゲームファイルをご提供いただけるテスト参加者の方へ',
+      ru: 'Ищем участников теста, готовых поделиться файлами игры',
+      zh: '征集：可提供游戏文件的测试玩家'
+    },
+    text: [
+      {
+        vi: 'Nếu bạn đang tham gia thử nghiệm ZeroERA, sẵn lòng và được phép chia sẻ tệp client của trò chơi, hãy nhắn riêng cho chúng tôi qua Facebook hoặc Discord. Các tệp này giúp trang bổ sung và đối chiếu dữ liệu.',
+        en: 'If you are taking part in a test of ZeroERA and are both willing and allowed to share files of the game client, please send us a private message on Facebook or Discord. The files help us complete and verify the data on this site.',
+        ja: '『赤潮：零紀元』（Scarlet Tide: ZeroERA）のテストに参加中で、ゲームクライアントのファイルをご提供いただける方（提供が認められている場合に限ります）は、FacebookまたはDiscordのダイレクトメッセージでご連絡ください。いただいたファイルは、当サイトのデータの補完と確認に役立てます。',
+        ru: 'Если вы участвуете в тестировании ZeroERA, готовы поделиться файлами игрового клиента и имеете на это право, напишите нам личное сообщение в Facebook или Discord. Эти файлы помогут дополнить и проверить данные сайта.',
+        zh: '如果您正在参与《赤潮：零纪元》的测试，愿意且获准提供游戏客户端文件，欢迎通过 Facebook 或 Discord 私信联系我们。这些文件将帮助本站补充和核对数据。'
+      }
+    ],
+    points: [
+      {
+        vi: 'Nếu bạn đã đồng ý điều khoản bảo mật, xin đừng gửi các tệp thuộc phạm vi đó.',
+        en: 'If you have agreed to confidentiality terms, please do not send files they cover.',
+        ja: '秘密保持に同意されている場合は、その対象となるファイルを送らないようお願いいたします。',
+        ru: 'Если вы приняли условия о неразглашении, не присылайте файлы, на которые они распространяются.',
+        zh: '如您已同意保密条款，请不要发送受其约束的文件。'
+      },
+      {
+        vi: 'Đừng gửi tài khoản, mật khẩu, mã kích hoạt hay thông tin cá nhân. Trang không bao giờ hỏi những thông tin này.',
+        en: 'Do not send account details, passwords, activation codes or personal information. We will never ask for them.',
+        ja: 'アカウント、パスワード、アクティベーションコード、個人情報は送らないでください。当サイトがお尋ねすることは一切ありません。',
+        ru: 'Не присылайте данные аккаунта, пароли, коды активации и личную информацию: мы никогда их не запрашиваем.',
+        zh: '请勿发送账号、密码、激活码或个人信息，本站绝不会索取这些内容。'
+      }
+    ]
+  },
   {
     id: 'christmas-2026',
     date: '2026-12-25',

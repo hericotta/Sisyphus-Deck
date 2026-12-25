@@ -1,5 +1,5 @@
 import { assert, assertEqual } from '../lib/assert.mjs';
-import { announcementIds, newestAnnouncementId } from '../lib/news.mjs';
+import { announcementIds, contactIds, newestAnnouncementId } from '../lib/news.mjs';
 
 const POPUP = 'dialog[aria-labelledby="news-popup-title"]';
 
@@ -223,6 +223,45 @@ export const newsTests = [
       assertEqual(still.moving, 0, 'Something moves although less motion is asked for');
       assert(still.open, 'The gift is not open in the still picture');
       ctx.setActual(`${usual.moving} moving parts as a rule, none with reduced motion.`);
+    }
+  },
+  {
+    id: 'NEWS-006',
+    name: 'An announcement that asks for messages says where to write, in its window as well',
+    suite: 'presentation',
+    tags: ['regression', 'presentation', 'responsive'],
+    severity: 'P2',
+    viewport: 'mobile',
+    preconditions: 'The visitor has seen the newest announcement.',
+    steps: [
+      'Open /announcements on a phone and compare the links below each announcement with those at the foot of the page.',
+      'Open the window of each and assert that the same links are on the screen while its text is still shortened.',
+      'Assert that they open in a new tab and are at least 44 px high.'
+    ],
+    expected: 'The contacts can be reached from the window, which covers those of the page; other announcements show none.',
+    async run(ctx) {
+      await ctx.goto('/announcements');
+      await ctx.page.waitForSelector('html[data-ready]', { timeout: 10_000 });
+      const hrefs = (root) => root.locator('a[target="_blank"]').evaluateAll((links) => links.map((link) => link.href));
+      const contacts = await hrefs(ctx.page.locator('nav[aria-labelledby="contact-title"]'));
+      assert(contacts.length > 0, 'The foot of the page names no contact');
+      const popup = ctx.page.locator(POPUP);
+      for (const id of announcementIds) {
+        const expected = contactIds.includes(id) ? contacts : [];
+        const card = ctx.page.locator(`article#${id}`);
+        const fold = card.locator('details:not([open]) > summary');
+        if (await fold.count()) await fold.click();
+        assertEqual(JSON.stringify(await hrefs(card)), JSON.stringify(expected), `${id}: wrong contacts on the page`);
+        await card.locator('button[aria-haspopup="dialog"]').click();
+        await popup.waitFor({ state: 'visible', timeout: 10_000 });
+        assertEqual(JSON.stringify(await hrefs(popup)), JSON.stringify(expected), `${id}: wrong contacts in the window`);
+        for (const box of await popup.locator('a[target="_blank"]').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().toJSON()))) {
+          assert(box.top >= 0 && box.bottom <= 844 && box.height >= 44, `${id}: a contact is off the screen or hard to press`);
+        }
+        await popup.locator('.btn').click();
+        await popup.waitFor({ state: 'detached' });
+      }
+      ctx.setActual(`${contactIds.length} of ${announcementIds.length} announcements ask for messages, each with ${contacts.length} contacts.`);
     }
   }
 ];
