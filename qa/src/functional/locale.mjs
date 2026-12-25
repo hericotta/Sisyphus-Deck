@@ -262,6 +262,96 @@ export const localeTests = [
     }
   },
   {
+    id: 'LOC-009',
+    name: 'No Chinese is left behind when the language changes on an open page',
+    suite: 'i18n',
+    tags: ['regression', 'i18n'],
+    severity: 'P1',
+    preconditions: 'The browser context is available.',
+    steps: [
+      'In Vietnamese, open the archives of /characters/5001, which are fetched one step after the page.',
+      'Switch to English in Settings: the open archives are English, without Chinese or Vietnamese.',
+      'Go on to another character: its page shows its own archives.',
+      'Open a link in Chinese in a second tab, come back and go on in the first: its pages stay English.',
+      'Ask for a page while the other language is stored, as with two windows side by side: it is in one language throughout.',
+      'Restore English.'
+    ],
+    expected: 'Every text of a page is in the language of the page, whatever was loaded before and whatever another tab shows.',
+    async run(ctx) {
+      const { page, context, baseUrl } = ctx;
+      const main = page.locator('#main-content');
+      const foreign = async () => (await main.innerText()).match(/[\u3400-\u9fff]{2,}|[^\s]*[ăđơưạảấầẩậắằặẹẻẽếềểễệỉịọỏốồổỗộớờởợụủứừửữự][^\s]*/gi)?.slice(0, 5);
+      const archives = page.locator('#story details.story-chapter:has(.story-body)');
+      const second = page.locator('#story details.story-chapter[open] .story-body').nth(1);
+      const goTo = async (path) => {
+        await main.evaluate((element, href) => {
+          const link = Object.assign(document.createElement('a'), { href, textContent: 'test' });
+          element.append(link);
+          link.click();
+          link.remove();
+        }, path);
+        await page.waitForURL(at(path));
+      };
+      let other;
+      try {
+        await ctx.goto('/characters/5001?lang=vi');
+        await page.waitForSelector('html[data-ready]');
+        for (const summary of await page.locator('#story details.story-chapter > summary').all()) await summary.click();
+        await second.waitFor();
+        const vietnamese = await second.innerText();
+
+        const languages = await openLanguageMenu(page);
+        await languages.locator('[role="option"]').filter({ hasText: 'English' }).click();
+        await languages.locator('[role="option"][aria-selected="true"]').filter({ hasText: 'English' }).waitFor();
+        await page.locator('#settings-panel .lang-confirm').click();
+        await page.waitForURL((url) => url.searchParams.get('lang') === 'en', { timeout: 10000 });
+        await page.waitForFunction((old) => {
+          const text = document.querySelectorAll('#story details.story-chapter[open] .story-body')[1]?.textContent;
+          return text && text !== old;
+        }, vietnamese);
+        assertEqual(JSON.stringify(await foreign()), undefined, 'Another language is left after switching to English');
+        const first = await second.innerText();
+
+        await page.keyboard.press('Escape');
+        await goTo('/characters/5010');
+        await page.waitForFunction((old) => {
+          const text = document.querySelectorAll('#story details.story-chapter[open] .story-body')[1]?.textContent;
+          return text && text !== old;
+        }, first);
+        const fresh = await probe(`${baseUrl}/characters/5010/story?locale=en`);
+        const start = (await second.innerText()).trim().slice(0, 40);
+        assertIncludes(JSON.stringify(JSON.parse(fresh.text)), JSON.stringify(start).slice(1, -1), 'The archives of the character before are still shown');
+
+        other = await context.newPage();
+        await other.goto(`${baseUrl}/items?lang=zh`, { waitUntil: 'domcontentloaded' });
+        await page.bringToFront();
+        await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+        await goTo('/tidemarks');
+        await page.locator('h1', { hasText: 'Tidemarks' }).waitFor();
+        assertEqual(JSON.stringify(await foreign()), undefined, 'Another tab changed the texts of this one');
+        assertEqual(await page.getAttribute('html', 'lang'), 'en', 'Another tab changed the language of this one');
+
+        // The page is asked for while the pointer is over its link, before this window has the focus again.
+        await setLocaleCookie(context, baseUrl, 'zh');
+        const link = page.locator('#app-sidebar a[href="/"]').last();
+        const asked = page.waitForResponse((response) => response.url().includes('__data.json'));
+        await link.hover();
+        await asked;
+        await link.click();
+        await page.waitForURL(at('/'));
+        const code = await page.getAttribute('html', 'lang');
+        assertEqual(new URL(page.url()).searchParams.get('lang'), code === 'zh-Hans' ? 'zh' : code, 'The address names another language than the page');
+        if (code !== 'zh-Hans') assertEqual(JSON.stringify(await foreign()), undefined, 'The page mixes two languages');
+        else assertIncludes(await mainHeading(page), '资料', 'The page mixes two languages');
+
+        ctx.setActual(`Archives followed the language and the character (${await archives.count()} on the page); another tab in Chinese left this one English.`);
+      } finally {
+        await other?.close();
+        await setLocaleCookie(context, baseUrl, 'en');
+      }
+    }
+  },
+  {
     id: 'LOC-004',
     name: 'Invalid locale endpoint returns HTTP 400 without setting a locale',
     suite: 'i18n',

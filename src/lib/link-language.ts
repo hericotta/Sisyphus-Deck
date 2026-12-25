@@ -12,6 +12,27 @@ export function withLang(address: string, locale: string): string {
   return `${path}?${[...rest, `${LANG_PARAM}=${encodeURIComponent(locale)}`].join('&')}${hash}`;
 }
 
+const COOKIE = 'locale';
+
+/** The language the next requests ask for, as the browser has it stored. */
+export function storedLocale(cookies: string): string | undefined {
+  const value = cookies.split('; ').find((pair) => pair.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
+  return value ? decodeURIComponent(value) : undefined;
+}
+
+export function storeLocale(locale: string): void {
+  const secure = location.protocol === 'https:' ? '; secure' : '';
+  document.cookie = `${COOKIE}=${encodeURIComponent(locale)}; path=/; max-age=31536000; samesite=lax${secure}`;
+}
+
+/**
+ * All tabs share the stored language, and the texts come in that language only. The tab in use takes
+ * it back when another one, opened from a link in some other language, has changed it.
+ */
+export function claimLocale(locale: string): void {
+  if (![undefined, locale].includes(storedLocale(document.cookie))) storeLocale(locale);
+}
+
 /** Puts the language into the address bar, without a navigation. */
 export function showLang(locale: string): void {
   const address = location.pathname + location.search + location.hash;

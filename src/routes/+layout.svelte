@@ -5,7 +5,7 @@
   import type { Snippet } from 'svelte';
   import type { LayoutData } from './$types';
   import { page } from '$app/state';
-  import { afterNavigate, onNavigate } from '$app/navigation';
+  import { afterNavigate, beforeNavigate, onNavigate } from '$app/navigation';
   import Sidebar from '#lib/components/Sidebar.svelte';
   import Topbar from '#lib/components/Topbar.svelte';
   import BgmPlayer from '#lib/components/BgmPlayer.svelte';
@@ -16,12 +16,13 @@
   import GhostWord from '#lib/components/GhostWord.svelte';
   import { setRuby } from '#lib/components/RubyText.svelte';
   import { t } from '#lib/i18n';
-  import { showLang, withLang } from '#lib/link-language';
+  import { htmlLangForLocale } from '#lib/languages';
+  import { claimLocale, showLang, withLang } from '#lib/link-language';
   import { rememberVisit } from '#lib/recent';
   import { currentTheme, type Theme } from '#lib/theme';
 
   let { data, children }: { data: LayoutData; children: Snippet } = $props();
-  setRuby(untrack(() => data.locale) === 'ja');
+  setRuby(() => data.locale === 'ja');
   let collapsed = $state(false);
   let mobileOpen = $state(false);
 
@@ -81,8 +82,14 @@
   $effect(() => {
     if (data.locale === shownLocale) return;
     shownLocale = data.locale;
+    document.documentElement.lang = htmlLangForLocale(shownLocale);
     showLang(shownLocale);
+    claim();
   });
+
+  // Coming back to this tab, or moving on in it, goes on in its language.
+  const claim = () => claimLocale(data.locale);
+  beforeNavigate(({ willUnload }) => willUnload || claim());
 
   // Paper gets the light colours; the visitor's theme comes back afterwards.
   let screenTheme: Theme | undefined;
@@ -125,7 +132,8 @@
   <meta name="twitter:image" content={shareImage} />
 </svelte:head>
 
-<svelte:window onbeforeprint={() => setPrintTheme(true)} onafterprint={() => setPrintTheme(false)} />
+<svelte:window onbeforeprint={() => setPrintTheme(true)} onafterprint={() => setPrintTheme(false)} onfocus={claim} onpageshow={claim} />
+<svelte:document onvisibilitychange={() => document.visibilityState === 'visible' && claim()} />
 
 <a
   href="#main-content"

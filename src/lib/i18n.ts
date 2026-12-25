@@ -9,7 +9,7 @@ export type Locale = string;
  *
  * The server registers every catalogue up front (src/lib/server/messages.ts, loaded
  * by hooks.server.ts); the browser loads its single catalogue in +layout.ts before
- * the first render. Switching language reloads the page, so one is enough.
+ * the first render. Switching language runs that load again.
  */
 export type Messages = typeof vi;
 export type TranslationKey = keyof Messages;

@@ -9,8 +9,8 @@
 
   const KEY = Symbol('ruby');
 
-  /** Called by the root layout: whether this visitor reads Japanese. Changing the language reloads the page. */
-  export function setRuby(on: boolean): void {
+  /** Called by the root layout: whether the site is in Japanese. A function, as the language can change in place. */
+  export function setRuby(on: () => boolean): void {
     setContext(KEY, on);
   }
 </script>
@@ -20,8 +20,8 @@
 
   /** `readings={false}` for a single line that has no room above it. */
   let { text, readings = true }: { text: string | number | null | undefined; readings?: boolean } = $props();
-  const on = getContext<boolean>(KEY);
-  let parts = $derived(on && readings && text ? rubyParts(String(text)) : null);
+  const on = getContext<(() => boolean) | undefined>(KEY);
+  let parts = $derived(on?.() && readings && text ? rubyParts(String(text)) : null);
   let starred = $derived(!parts && typeof text === 'string' && text.includes('★'));
   /** Text and groups like "5★" in turn; a group does not break at the end of a line. */
   const pieces = (value: string) => value.split(/([\d–]*★+\d*)/);

@@ -1,8 +1,9 @@
 /**
  * Page payloads only need the visitor's language. A localized value
  * `{ key, zh, vi, en, ja, ru, translations }` is reduced to `{ key, zh, translations: { [locale]: text } }`,
- * keeping zh as the fallback `display()` already uses. Switching language
- * reloads the page (/api/locale redirect), so nothing else is needed client-side.
+ * keeping zh as the fallback `display()` already uses. So a text shown in any other
+ * language than the one it was asked for in turns Chinese: whatever the browser fetches
+ * or keeps has to be asked for again when the language changes, which happens in place.
  *
  * Fields that only describe the source stay on the server: the raw table row,
  * where it came from, and the designers' comments (internal notes that name
