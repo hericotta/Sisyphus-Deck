@@ -101,6 +101,8 @@
   }
 
   const ogLocale: Record<string, string> = { vi: 'vi_VN', en: 'en_US', ja: 'ja_JP', ru: 'ru_RU', zh: 'zh_CN' };
+  // One picture per language, made by scripts/assets/og-image.ts.
+  let shareImage = $derived(`${page.url.origin}/og/${data.locale}.jpg`);
   let shareDesc = $derived(`${t(data.locale, 'site.subtitle')} — ${t(data.locale, 'home.desc')}`);
 </script>
 
@@ -113,14 +115,14 @@
   <meta property="og:url" content={withLang(page.url.origin + page.url.pathname, data.locale)} />
   <meta property="og:description" content={shareDesc} />
   <meta property="og:locale" content={ogLocale[data.locale] ?? 'en_US'} />
-  <meta property="og:image" content={page.url.origin + '/og.jpg'} />
+  <meta property="og:image" content={shareImage} />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={`${t(data.locale, 'site.title')} · ${t(data.locale, 'site.subtitle')}`} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:description" content={shareDesc} />
-  <meta name="twitter:image" content={page.url.origin + '/og.jpg'} />
+  <meta name="twitter:image" content={shareImage} />
 </svelte:head>
 
 <svelte:window onbeforeprint={() => setPrintTheme(true)} onafterprint={() => setPrintTheme(false)} />

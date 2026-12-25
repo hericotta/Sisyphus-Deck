@@ -202,6 +202,7 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.ts`.
   when a page is opened and stores it in the cookie; data requests of the app follow the cookie
   only. The root layout keeps the parameter in the address bar, and `og:url` carries it, so a
   copied or shared link opens in the language of the sender. Links inside the site do without it.
+  Its preview picture (`og:image`) is `static/og/<language>.jpg`, made by `scripts/assets/og-image.ts`.
 - Japanese pages show the readings of difficult kanji: `RubyText.svelte` asks `src/lib/ruby.ts`,
   whose list is loaded in Japanese only. Text between tags goes through `RubyText`.
 - `data/localization/intelligence/*` holds observation-layer artifacts (VI corpus 1,370

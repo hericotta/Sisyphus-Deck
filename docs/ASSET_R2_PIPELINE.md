@@ -32,7 +32,7 @@ The repository ships no game images. `static/` holds only:
 
 - `favicon.svg`;
 - generated card crops under `static/cards/**`;
-- `static/og.jpg`;
+- `static/og/<language>.jpg` (link previews, one per language);
 - `static/audio/bgm-{red-tide,endless-voyage}.m4a` (locally served BGM copies).
 
 `tests/assets.test.mjs` enforces:
@@ -168,7 +168,10 @@ Other asset scripts:
   writes the 3:4 card crops of `static/cards/` (plus `sm/` copies) and, for people of the story
   without a portrait, the 160x160 heads of `static/cards/cast/` (`card-focus.json`, `cast`).
   It never uploads.
-- `scripts/assets/og-image.ts` — local derivative generator.
+- `scripts/assets/og-image.ts` — builds the link-preview images `static/og/<language>.jpg` from the
+  running site (its style sheet, texts and drawings) and the splash art of three characters, read
+  from the public bucket. Run it again when the name, the mark or the look of the site changes, and
+  for a new language. It never uploads.
 
 ## Runtime
 
