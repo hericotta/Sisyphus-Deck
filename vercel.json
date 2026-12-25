@@ -4,7 +4,7 @@
   "buildCommand": "npm run data:build && npm run build",
   "headers": [
     {
-      "source": "/(_app|cards|audio)/(.*)",
+      "source": "/(_app|cards|audio|og)/(.*)",
       "headers": [
         { "key": "x-content-type-options", "value": "nosniff" },
         { "key": "x-frame-options", "value": "DENY" },
@@ -12,7 +12,7 @@
       ]
     },
     {
-      "source": "/(favicon.svg|og.jpg|robots.txt)",
+      "source": "/(favicon.svg|robots.txt)",
       "headers": [
         { "key": "x-content-type-options", "value": "nosniff" },
         { "key": "x-frame-options", "value": "DENY" },

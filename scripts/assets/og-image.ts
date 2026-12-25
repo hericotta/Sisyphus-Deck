@@ -1,65 +1,101 @@
-// Builds static/og.jpg, the 1200x630 link-preview image (Discord, Facebook, X…).
-// Usage: node scripts/assets/og-image.ts   (needs a globally available Playwright + Chromium, and Python Pillow)
+// Builds static/og/<language>.jpg, the 1200x630 link-preview images (Discord, Facebook, X…).
+// They are put together from the running site: its style sheet, its texts and its own drawings
+// (mark, contour lines, ticket), so they look like the pages they stand for. Build them again when
+// one of those changes.
+// Usage: npm run build && npm run preview, then
+//   node scripts/assets/og-image.ts [http://127.0.0.1:4173]
+// (needs a globally available Playwright + Chromium; the figures come from R2)
 import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const FONT = pathToFileURL(path.join(ROOT, 'node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2')).href;
-const CARDS = pathToFileURL(path.join(ROOT, 'static/cards')).href + '/';
+const SITE = process.argv[2] ?? 'http://127.0.0.1:4173';
+const OUT = path.join(ROOT, 'static', 'og');
 
-const html = `<!doctype html><html><head><style>
-@font-face{font-family:N;src:url('${FONT}') format('woff2');font-weight:100 900}
-*{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;font-family:N,sans-serif;background:#0d0f14;color:#f6ece3;position:relative}
-.glow{position:absolute;inset:0;background:radial-gradient(700px 500px at 18% 30%,rgba(196,29,59,.28),transparent 70%),radial-gradient(600px 400px at 90% 100%,rgba(232,188,104,.10),transparent 70%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(246,236,227,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(246,236,227,.04) 1px,transparent 1px);background-size:48px 48px}
-.left{position:absolute;left:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
-.row{display:flex;align-items:center;gap:28px}
-.word{font-size:104px;font-weight:900;font-style:italic;letter-spacing:.04em;line-height:1;text-transform:uppercase}
-.bar{display:flex;align-items:center;gap:7px;margin-top:22px}
-.bar i{display:block;width:9px;height:40px;background:#f6ece3;transform:skewX(-18deg)}
-.bar span{margin-left:4px;background:#f6ece3;color:#0d0f14;transform:skewX(-18deg);padding:4px 20px}
-.bar b{display:inline-block;transform:skewX(18deg);font-size:26px;font-weight:700;font-style:italic;letter-spacing:.16em}
-.tag{margin-top:40px;font-size:27px;color:#c9bfb6;font-weight:500;line-height:1.45}
-.cards{position:absolute;right:-30px;top:50px;width:470px;height:560px}
-.cards img{position:absolute;width:255px;height:340px;object-fit:cover;object-position:top;border-radius:14px;border:2px solid rgba(246,236,227,.18);box-shadow:0 20px 50px rgba(0,0,0,.6);background:linear-gradient(170deg,#3a1d27,#161a23 70%)}
-.fade{position:absolute;right:0;top:0;bottom:0;width:520px;background:linear-gradient(90deg,#0d0f14 0%,transparent 30%)}
-.line{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#c41d3b,#e2334f 40%,transparent)}
-</style></head><body><div class="glow"></div><div class="grid"></div>
-<div class="cards">
-<img src="${CARDS}Severin.webp" style="left:20px;top:90px;transform:rotate(-8deg)">
-<img src="${CARDS}Opray.webp" style="left:210px;top:150px;transform:rotate(6deg)">
-<img src="${CARDS}Sacador.webp" style="left:110px;top:20px;transform:rotate(-1deg);z-index:2">
-</div>
-<div class="left"><div class="row">
-<svg viewBox="0 0 32 32" width="150" height="150" style="color:#f6ece3;flex-shrink:0">
-<path d="M8.5 28.5C14.5 27.6 20.5 24.6 20.5 19.6C20.5 15.6 14.2 14.6 14.2 10.8C14.2 7.4 18 5 23.5 3.8C19.6 6.6 18.6 8.6 18.6 10.9C18.6 14.6 25 15.7 25 20.2C25 25.6 17.5 28.9 8.5 28.5Z" fill="#c41d3b"/>
-<path d="M6 25.2C9.6 24.6 13.4 22.9 13.4 20.1C13.4 18 10.6 17.2 10.6 14.9C10.6 13.1 12 11.8 14 11C12.9 12.3 12.6 13.2 12.6 14.4C12.6 16.6 16 17.6 16 20.3C16 23.6 11.6 25.6 6 25.2Z" fill="#e2334f"/>
-<path d="M26.6 3.2l.95 1.95 2.15.3-1.55 1.5.37 2.12-1.92-1-1.92 1 .37-2.12-1.55-1.5 2.15-.3z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-<path d="M26.6 5.1l.35.7.78.1-.56.55.13.77-.7-.37-.7.37.13-.77-.56-.55.78-.1z" fill="#0d0f14"/>
-<circle cx="5" cy="9" r="1" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="28" cy="25" r=".9" fill="none" stroke="currentColor" stroke-width=".8"/>
-</svg>
-<div><div class="word">Sisyphus</div><div class="bar"><i></i><i></i><span><b>ZeroERA DATABASE</b></span></div></div>
-</div>
-<div class="tag">Characters · Tidemarks · Equipment<br>Game modes · Story</div></div>
-<div class="line"></div></body></html>
+/** The figures, back to front: character id, height, distance from the right and the top edge. */
+const FIGURES = [
+  { id: 5001, height: 960, right: 122, top: 14 },
+  { id: 4002, height: 800, right: 296, top: 150 },
+  { id: 5011, height: 880, right: -34, top: 142 }
+];
+
+type Asset = { id: number; assets: { staticSrc: string } };
+const characters: Asset[] = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'normalized', 'characters.json'), 'utf8'));
+const figures = FIGURES.map(({ id, ...place }) => ({ ...place, src: characters.find((row) => row.id === id)!.assets.staticSrc }));
+
+const locales = fs
+  .readdirSync(path.join(ROOT, 'src', 'lib', 'messages'))
+  .map((file) => path.basename(file, '.ts'))
+  .sort();
+
+const css = `
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; scrollbar-gutter: auto; }
+  .og { position: relative; isolation: isolate; width: 1200px; height: 630px; overflow: hidden; background: #f2f2f2; container-type: inline-size; }
+  .og > .chart-grid { position: absolute; inset: 0; z-index: -3; }
+  .og .contour-lines { inset: 0 0 0 auto; width: 900px; height: 630px; z-index: -2; stroke: rgb(49 49 51 / 0.2); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+  .og .ghost-word { --ghost-size: 190px; top: 452px; left: 48px; z-index: -2; }
+  .og-figure { position: absolute; max-width: none; filter: drop-shadow(0 18px 22px rgb(27 27 29 / 0.28)); }
+  .og-ticket { position: absolute; z-index: -1; right: 92px; top: 36px; rotate: 4deg; filter: drop-shadow(0 18px 26px rgb(196 29 59 / 0.38)); }
+  .og-ticket .ticket { --perf-r: 8px; --perf-gap: 27px; --notch: 20px; --notch-y: 74%; width: 430px; height: 640px; }
+  .og-text { position: absolute; left: 56px; top: 0; bottom: 70px; width: 540px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .og-logo { display: flex; align-items: center; gap: 16px; color: #1b1b1d; }
+  .og-logo svg { width: 108px; height: 108px; }
+  .og-word { font-family: var(--font-display); font-size: 70px; line-height: 1; font-weight: 800; font-style: italic; letter-spacing: 0.05em; text-transform: uppercase; }
+  .og-bar { display: flex; gap: 6px; margin-top: 12px; }
+  .og-bar i { width: 8px; background: #1b1b1d; transform: skewX(-18deg); }
+  .og-bar span { margin-left: 3px; padding: 5px 18px; background: #1b1b1d; color: #fff; transform: skewX(-18deg); }
+  .og-bar b { display: block; transform: skewX(18deg); font-size: 24px; line-height: 1.25; font-weight: 700; font-style: italic; letter-spacing: 0.08em; white-space: nowrap; }
+  .og-tags { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 40px; }
+  .og-tags i { flex-basis: 100%; height: 12px; }
+  .og-tags span { padding: 7px 18px 8px; font-size: 27px; line-height: 1.3; font-weight: 700; color: #fff; background: linear-gradient(100deg, #c41d3b 35%, #cf3d2a 100%); border-radius: 4px; }
+  .og-foot { position: absolute; inset: auto 0 0; height: 12px; background: #c41d3b; }
 `;
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-'));
-const htmlFile = path.join(tmp, 'og.html');
-const pngFile = path.join(tmp, 'og.png');
-fs.writeFileSync(htmlFile, html);
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-await page.goto(pathToFileURL(htmlFile).href);
-await page.waitForTimeout(500);
-await page.screenshot({ path: pngFile });
+// The page is rebuilt from outside, which its security policy rightly forbids to scripts.
+const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', reducedMotion: 'reduce', bypassCSP: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+for (const locale of locales) {
+  const messages: Record<string, string> = (await import(`../../src/lib/messages/${locale}.ts`)).default;
+  const page = await context.newPage();
+  await page.goto(`${SITE}/announcements?lang=${locale}`);
+  await page.waitForSelector('html[data-ready]');
+  await page.addStyleTag({ content: css });
+  await page.evaluate(
+    async ({ figures, title, subtitle, tags }: { figures: { src: string; height: number; right: number; top: number }[]; title: string; subtitle: string; tags: string[] }) => {
+      const mark = document.querySelector('#app-sidebar a[href="/"] svg')!.outerHTML;
+      const contour = document.querySelector('#contour-shape')!;
+      const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+      document.body.innerHTML = `
+        <div class="og">
+          <div class="chart-grid"></div>
+          <svg class="contour-lines" viewBox="0 0 640 320" preserveAspectRatio="xMaxYMax slice">${contour.outerHTML}</svg>
+          <span class="ghost-word" style="--len: 7" data-word="ZEROERA"></span>
+          <div class="og-ticket"><div class="ticket ticket-red"></div></div>
+          ${figures.map((figure) => `<img class="og-figure" src="${figure.src}" style="height:${figure.height}px;right:${figure.right}px;top:${figure.top}px">`).join('')}
+          <div class="og-text">
+            <div class="og-logo">${mark}<div><div class="og-word">${escape(title)}</div><div class="og-bar"><i></i><i></i><span><b>${escape(subtitle)}</b></span></div></div></div>
+            <div class="og-tags">${tags.map((tag, index) => `${index === 2 ? '<i></i>' : ''}<span>${escape(tag)}</span>`).join('')}</div>
+          </div>
+          <div class="og-foot"></div>
+        </div>`;
+      await Promise.all([...document.images].map((image) => image.decode()));
+      await document.fonts.ready;
+    },
+    {
+      figures,
+      title: messages['site.title'],
+      subtitle: messages['site.subtitle'],
+      tags: ['characters.title', 'tidemarks.title', 'equipment.title', 'story.title'].map((key) => messages[key])
+    }
+  );
+  const file = path.join(OUT, `${locale}.jpg`);
+  await page.screenshot({ path: file, type: 'jpeg', quality: 90 });
+  await page.close();
+  console.log(`wrote ${path.relative(ROOT, file)}, ${Math.round(fs.statSync(file).size / 1024)} KB`);
+}
 await browser.close();
-const out = path.join(ROOT, 'static', 'og.jpg');
-execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=88,optimize=True)', pngFile, out]);
-console.log(`wrote ${path.relative(ROOT, out)}`);

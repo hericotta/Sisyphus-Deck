@@ -86,7 +86,7 @@ test('the shell sets the core security headers', () => {
 
 test('static files carry the basic security headers on Vercel', () => {
   const { headers } = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
-  for (const file of ['/_app/immutable/entry/start.js', '/cards/a.webp', '/audio/a.m4a', '/favicon.svg', '/og.jpg', '/robots.txt']) {
+  for (const file of ['/_app/immutable/entry/start.js', '/cards/a.webp', '/audio/a.m4a', '/favicon.svg', '/og/vi.jpg', '/robots.txt']) {
     const rule = headers.find(({ source }) => new RegExp(`^${source}$`).test(file));
     assert.deepEqual(
       rule?.headers.map(({ key, value }) => `${key}: ${value}`),

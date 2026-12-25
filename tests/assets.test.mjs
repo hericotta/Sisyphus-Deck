@@ -12,6 +12,14 @@ const R2 = 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/';
 const readAssetJson = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'assets', name), 'utf8'));
 const readNormalized = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'normalized', name), 'utf8'));
 
+/** Size of a JPEG, from its first frame header (SOF0-SOF2). */
+function jpegSize(buf) {
+  assert.equal(imageInfo(buf).format, 'JPEG');
+  let at = 2;
+  while (!(buf[at + 1] >= 0xc0 && buf[at + 1] <= 0xc2)) at += 2 + buf.readUInt16BE(at + 2);
+  return { width: buf.readUInt16BE(at + 7), height: buf.readUInt16BE(at + 5) };
+}
+
 function walk(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -152,8 +160,15 @@ test('the repository ships no game images except the card crops', () => {
   const files = walk(path.join(ROOT, 'static')).map((file) => path.relative(ROOT, file));
   for (const card of known) assert.ok(files.includes(card), `${card} missing: run scripts/assets/card-thumbs.py`);
   const isCard = (file) => known.has(file);
-  // static/og.jpg is the link-preview image built from card crops by scripts/assets/og-image.ts.
-  const isShare = (file) => file === 'static/og.jpg';
+  // static/og/<language>.jpg are the link-preview images built by scripts/assets/og-image.ts: one for
+  // each language of the site, in the size the page head states.
+  const languages = fs.readdirSync(path.join(ROOT, 'src', 'lib', 'messages')).map((file) => path.basename(file, '.ts'));
+  const shares = new Set(languages.map((language) => `static/og/${language}.jpg`));
+  for (const share of shares) {
+    assert.ok(files.includes(share), `${share} missing: run scripts/assets/og-image.ts`);
+    assert.deepEqual(jpegSize(fs.readFileSync(path.join(ROOT, share))), { width: 1200, height: 630 }, share);
+  }
+  const isShare = (file) => shares.has(file);
   const images = files.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file) && !isCard(file) && !isShare(file));
   assert.deepEqual(images, [], `local images found: ${images.join(', ')}`);
   // static/audio/bgm-*.m4a are the background-music tracks listed in src/lib/bgm.svelte.ts

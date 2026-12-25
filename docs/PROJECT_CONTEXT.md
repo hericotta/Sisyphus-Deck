@@ -88,7 +88,7 @@ dashboard. Vercel dashboard/logs/env/domains remain unreachable from this host
 ## 5. Decisions that must not change without approval
 
 - **R2 is the single asset origin.** No game images are committed under `static/`; the only
-  local images are derived UI crops (`static/cards/**`, `static/og.jpg`, placeholder SVGs)
+  local images are derived UI crops (`static/cards/**`, `static/og/<language>.jpg`, placeholder SVGs)
   enforced by `tests/assets.test.mjs`. Never upload from the website back to R2
   (`scripts/assets/r2-upload.ts` exists but must not be run without explicit approval). Never PUT/DELETE/overwrite objects in `zeroera-assets`.
 - **No fabricated translations.** Crowdin approved/translated targets first, then

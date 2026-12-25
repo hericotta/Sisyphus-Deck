@@ -244,6 +244,15 @@ try {
     assert.equal((await fetch(origin + rows[0][1])).status, 200, rows[0][1]);
   }
   assert.equal((await fetch(`${origin}/api/names/xx`)).status, 400, 'an unknown language gets names');
+  // Link previews: a link in a language shows the picture of that language.
+  for (const locale of ['vi', 'en', 'zh', 'ja', 'ru']) {
+    const html = await (await fetch(`${origin}/characters/5001?lang=${locale}`)).text();
+    const pictures = [...html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"/g)].map((match) => new URL(match[1]).pathname);
+    assert.deepEqual(pictures, [`/og/${locale}.jpg`, `/og/${locale}.jpg`], `link preview in ${locale}`);
+    const picture = await fetch(origin + pictures[0]);
+    assert.deepEqual([picture.status, picture.headers.get('content-type')], [200, 'image/jpeg'], pictures[0]);
+  }
+  checks.push('a shared link shows the preview picture of its language');
   checks.push('/api/names has the names of every language');
 
   // The profile is a cookie: the texts name the visitor, and nobody else's page changes.
