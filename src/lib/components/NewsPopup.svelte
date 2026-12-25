@@ -96,7 +96,7 @@
         {/if}
         {#if entry.contact}
           <!-- Below the part that phones cut: the page behind, with the same links at its foot, is out of reach. -->
-          <div class="mt-4 flex flex-wrap gap-2"><ContactLinks {locale} linkClass="h-9 border-hull-500 px-3 text-sm font-medium text-foam-100 max-sm:h-11" /></div>
+          <div class="mt-4 flex flex-wrap gap-2"><ContactLinks {locale} linkClass="size-9 border-hull-500 text-foam-100 max-sm:size-11" /></div>
         {/if}
       </div>
       <div class="news-actions">

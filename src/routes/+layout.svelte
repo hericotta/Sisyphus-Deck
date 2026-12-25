@@ -168,7 +168,7 @@
       </div>
       <nav class="mx-auto mb-3 flex max-w-[var(--content-max)] flex-wrap items-center gap-x-2 gap-y-1 text-xs" aria-labelledby="contact-title">
         <h2 id="contact-title" class="mr-1 font-bold text-white">{t(data.locale, 'footer.contact')}</h2>
-        <ContactLinks locale={data.locale} linkClass="h-8 border-white/15 px-2.5 hover:text-white" />
+        <ContactLinks locale={data.locale} linkClass="size-8 border-white/15 hover:text-white max-sm:size-10" />
       </nav>
       <div
         class="mx-auto flex max-w-[var(--content-max)] flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"

@@ -236,15 +236,19 @@ export const newsTests = [
     steps: [
       'Open /announcements on a phone and compare the links below each announcement with those at the foot of the page.',
       'Open the window of each and assert that the same links are on the screen while its text is still shortened.',
-      'Assert that they open in a new tab and are at least 44 px high.'
+      'Assert that they open in a new tab, carry the name of the app and are at least 44 px wide and high.'
     ],
     expected: 'The contacts can be reached from the window, which covers those of the page; other announcements show none.',
     async run(ctx) {
       await ctx.goto('/announcements');
       await ctx.page.waitForSelector('html[data-ready]', { timeout: 10_000 });
       const hrefs = (root) => root.locator('a[target="_blank"]').evaluateAll((links) => links.map((link) => link.href));
-      const contacts = await hrefs(ctx.page.locator('nav[aria-labelledby="contact-title"]'));
+      const foot = ctx.page.locator('nav[aria-labelledby="contact-title"]');
+      const contacts = await hrefs(foot);
       assert(contacts.length > 0, 'The foot of the page names no contact');
+      // Only icons are shown, so each needs its name as a tooltip and for screen readers.
+      const unnamed = (root) => root.locator('a[target="_blank"]').evaluateAll((links) => links.filter((link) => !link.title || !link.ariaLabel?.startsWith(link.title)).length);
+      assertEqual(await unnamed(foot), 0, 'A contact at the foot of the page has no name');
       const popup = ctx.page.locator(POPUP);
       for (const id of announcementIds) {
         const expected = contactIds.includes(id) ? contacts : [];
@@ -255,8 +259,9 @@ export const newsTests = [
         await card.locator('button[aria-haspopup="dialog"]').click();
         await popup.waitFor({ state: 'visible', timeout: 10_000 });
         assertEqual(JSON.stringify(await hrefs(popup)), JSON.stringify(expected), `${id}: wrong contacts in the window`);
+        assertEqual(await unnamed(popup), 0, `${id}: a contact in the window has no name`);
         for (const box of await popup.locator('a[target="_blank"]').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().toJSON()))) {
-          assert(box.top >= 0 && box.bottom <= 844 && box.height >= 44, `${id}: a contact is off the screen or hard to press`);
+          assert(box.top >= 0 && box.bottom <= 844 && box.height >= 44 && box.width >= 44, `${id}: a contact is off the screen or hard to press`);
         }
         await popup.locator('.btn').click();
         await popup.waitFor({ state: 'detached' });
