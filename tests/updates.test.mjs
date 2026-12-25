@@ -5,6 +5,7 @@ import { register } from 'node:module';
 register('./ts-extension-hook.mjs', import.meta.url);
 
 const { announcements, devlog, latestUpdates } = await import('../src/lib/server/updates.ts');
+const { CONTACTS } = await import('../src/lib/contact.ts');
 const CJK = /[\u3400-\u9fff\uff00-\uffef\u3000-\u303f]/;
 
 for (const [name, entries] of Object.entries({ announcements, devlog })) {
@@ -36,4 +37,19 @@ test('the home page gets the newest of each', () => {
     ['announcements', announcements[0].id],
     ['devlog', devlog[0].id]
   ]);
+});
+
+test('an announcement that names a contact names all of them, in every language', () => {
+  const names = CONTACTS.map(({ name }) => name);
+  let found = 0;
+  for (const { id, text = [], points = [] } of announcements) {
+    for (const words of [...text, ...points]) {
+      for (const [locale, said] of Object.entries(words)) {
+        const named = names.filter((name) => said.includes(name));
+        if (named.length) assert.deepEqual(named, names, `${id}: a contact is missing in ${locale}`);
+        found += named.length;
+      }
+    }
+  }
+  assert.ok(found > 0, 'no announcement names a contact');
 });

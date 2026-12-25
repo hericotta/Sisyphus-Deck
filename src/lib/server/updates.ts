@@ -39,11 +39,11 @@ export const announcements: Update[] = [
     },
     text: [
       {
-        vi: 'Nếu bạn đang tham gia thử nghiệm ZeroERA, sẵn lòng và được phép chia sẻ tệp client của trò chơi, hãy nhắn riêng cho chúng tôi qua Facebook hoặc Discord. Các tệp này giúp trang bổ sung và đối chiếu dữ liệu.',
-        en: 'If you are taking part in a test of ZeroERA and are both willing and allowed to share files of the game client, please send us a private message on Facebook or Discord. The files help us complete and verify the data on this site.',
-        ja: '『赤潮：零紀元』（Scarlet Tide: ZeroERA）のテストに参加中で、ゲームクライアントのファイルをご提供いただける方（提供が認められている場合に限ります）は、FacebookまたはDiscordのダイレクトメッセージでご連絡ください。いただいたファイルは、当サイトのデータの補完と確認に役立てます。',
-        ru: 'Если вы участвуете в тестировании ZeroERA, готовы поделиться файлами игрового клиента и имеете на это право, напишите нам личное сообщение в Facebook или Discord. Эти файлы помогут дополнить и проверить данные сайта.',
-        zh: '如果您正在参与《赤潮：零纪元》的测试，愿意且获准提供游戏客户端文件，欢迎通过 Facebook 或 Discord 私信联系我们。这些文件将帮助本站补充和核对数据。'
+        vi: 'Nếu bạn đang tham gia thử nghiệm ZeroERA, sẵn lòng và được phép chia sẻ tệp client của trò chơi, hãy nhắn riêng cho chúng tôi qua Facebook, Discord hoặc Telegram. Các tệp này giúp trang bổ sung và đối chiếu dữ liệu.',
+        en: 'If you are taking part in a test of ZeroERA and are both willing and allowed to share files of the game client, please send us a private message on Facebook, Discord or Telegram. The files help us complete and verify the data on this site.',
+        ja: '『赤潮：零紀元』（Scarlet Tide: ZeroERA）のテストに参加中で、ゲームクライアントのファイルをご提供いただける方（提供が認められている場合に限ります）は、Facebook、Discord、またはTelegramのダイレクトメッセージでご連絡ください。いただいたファイルは、当サイトのデータの補完と確認に役立てます。',
+        ru: 'Если вы участвуете в тестировании ZeroERA, готовы поделиться файлами игрового клиента и имеете на это право, напишите нам личное сообщение в Facebook, Discord или Telegram. Эти файлы помогут дополнить и проверить данные сайта.',
+        zh: '如果您正在参与《赤潮：零纪元》的测试，愿意且获准提供游戏客户端文件，欢迎通过 Facebook、Discord 或 Telegram 私信联系我们。这些文件将帮助本站补充和核对数据。'
       }
     ],
     points: [
@@ -131,11 +131,11 @@ export const announcements: Update[] = [
         zh: '本站免费开放，不出售任何商品或服务，不投放广告，亦无需注册账号。内容整理自游戏测试版本，仅供参考，可能与正式版本存在差异。如有出入，请以 YoMio BeYoung 公布的信息为准。'
       },
       {
-        vi: 'Nếu bạn là chủ sở hữu quyền và cần chỉnh sửa hoặc gỡ bỏ nội dung, vui lòng liên hệ qua Facebook hoặc Discord ở cuối mỗi trang. Chúng tôi sẽ xem xét và xử lý yêu cầu.',
-        en: 'If you are a rights holder and would like any content corrected or removed, please contact us through Facebook or Discord, linked at the foot of every page. We will review and handle your request.',
-        ja: '権利者の方で、掲載内容の修正または削除をご希望の場合は、各ページ下部のFacebookまたはDiscordよりご連絡ください。内容を確認のうえ、対応いたします。',
-        ru: 'Если вы правообладатель и хотите исправить или удалить какие-либо материалы, свяжитесь с нами через Facebook или Discord: ссылки есть внизу каждой страницы. Мы рассмотрим ваш запрос и примем меры.',
-        zh: '如您是相关权利人，需要更正或移除某项内容，请通过每页底部的 Facebook 或 Discord 与我们联系，我们将核实并处理。'
+        vi: 'Nếu bạn là chủ sở hữu quyền và cần chỉnh sửa hoặc gỡ bỏ nội dung, vui lòng liên hệ qua Facebook, Discord hoặc Telegram ở cuối mỗi trang. Chúng tôi sẽ xem xét và xử lý yêu cầu.',
+        en: 'If you are a rights holder and would like any content corrected or removed, please contact us through Facebook, Discord or Telegram, linked at the foot of every page. We will review and handle your request.',
+        ja: '権利者の方で、掲載内容の修正または削除をご希望の場合は、各ページ下部のFacebook、Discord、またはTelegramよりご連絡ください。内容を確認のうえ、対応いたします。',
+        ru: 'Если вы правообладатель и хотите исправить или удалить какие-либо материалы, свяжитесь с нами через Facebook, Discord или Telegram: ссылки есть внизу каждой страницы. Мы рассмотрим ваш запрос и примем меры.',
+        zh: '如您是相关权利人，需要更正或移除某项内容，请通过每页底部的 Facebook、Discord 或 Telegram 与我们联系，我们将核实并处理。'
       }
     ]
   }
