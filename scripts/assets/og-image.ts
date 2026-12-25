@@ -1,6 +1,6 @@
 // Builds static/og/<language>.jpg, the 1200x630 link-preview images (Discord, Facebook, X…).
 // They are put together from the running site: its style sheet, its texts and its own drawings
-// (mark, contour lines, ticket), so they look like the pages they stand for. Build them again when
+// (logo, contour lines, ticket), so they look like the pages they stand for. Build them again when
 // one of those changes.
 // Usage: npm run build && npm run preview, then
 //   node scripts/assets/og-image.ts [http://127.0.0.1:4173]
@@ -41,14 +41,8 @@ const css = `
   .og-ticket { position: absolute; z-index: -1; right: 92px; top: 36px; rotate: 4deg; filter: drop-shadow(0 18px 26px rgb(196 29 59 / 0.38)); }
   .og-ticket .ticket { --perf-r: 8px; --perf-gap: 27px; --notch: 20px; --notch-y: 74%; width: 430px; height: 640px; }
   .og-text { position: absolute; left: 56px; top: 0; bottom: 70px; width: 540px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-  .og-logo { display: flex; align-items: center; gap: 16px; color: #1b1b1d; }
-  .og-logo svg { width: 108px; height: 108px; }
-  .og-word { font-family: var(--font-display); font-size: 70px; line-height: 1; font-weight: 800; font-style: italic; letter-spacing: 0.05em; text-transform: uppercase; }
-  .og-bar { display: flex; gap: 6px; margin-top: 12px; }
-  .og-bar i { width: 8px; background: #1b1b1d; transform: skewX(-18deg); }
-  .og-bar span { margin-left: 3px; padding: 5px 18px; background: #1b1b1d; color: #fff; transform: skewX(-18deg); }
-  .og-bar b { display: block; transform: skewX(18deg); font-size: 24px; line-height: 1.25; font-weight: 700; font-style: italic; letter-spacing: 0.08em; white-space: nowrap; }
-  .og-tags { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 40px; }
+  .og .site-logo { font-size: 65px; color: #1b1b1d; }
+  .og-tags { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 44px; }
   .og-tags i { flex-basis: 100%; height: 12px; }
   .og-tags span { padding: 7px 18px 8px; font-size: 27px; line-height: 1.3; font-weight: 700; color: #fff; background: linear-gradient(100deg, #c41d3b 35%, #cf3d2a 100%); border-radius: 4px; }
   .og-foot { position: absolute; inset: auto 0 0; height: 12px; background: #c41d3b; }
@@ -66,8 +60,8 @@ for (const locale of locales) {
   await page.waitForSelector('html[data-ready]');
   await page.addStyleTag({ content: css });
   await page.evaluate(
-    async ({ figures, title, subtitle, tags }: { figures: { src: string; height: number; right: number; top: number }[]; title: string; subtitle: string; tags: string[] }) => {
-      const mark = document.querySelector('#app-sidebar a[href="/"] svg')!.outerHTML;
+    async ({ figures, tags }: { figures: { src: string; height: number; right: number; top: number }[]; tags: string[] }) => {
+      const logo = document.querySelector('#app-sidebar .site-logo')!.outerHTML;
       const contour = document.querySelector('#contour-shape')!;
       const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
       document.body.innerHTML = `
@@ -78,7 +72,7 @@ for (const locale of locales) {
           <div class="og-ticket"><div class="ticket ticket-red"></div></div>
           ${figures.map((figure) => `<img class="og-figure" src="${figure.src}" style="height:${figure.height}px;right:${figure.right}px;top:${figure.top}px">`).join('')}
           <div class="og-text">
-            <div class="og-logo">${mark}<div><div class="og-word">${escape(title)}</div><div class="og-bar"><i></i><i></i><span><b>${escape(subtitle)}</b></span></div></div></div>
+            ${logo}
             <div class="og-tags">${tags.map((tag, index) => `${index === 2 ? '<i></i>' : ''}<span>${escape(tag)}</span>`).join('')}</div>
           </div>
           <div class="og-foot"></div>
@@ -88,8 +82,6 @@ for (const locale of locales) {
     },
     {
       figures,
-      title: messages['site.title'],
-      subtitle: messages['site.subtitle'],
       tags: ['characters.title', 'tidemarks.title', 'equipment.title', 'story.title'].map((key) => messages[key])
     }
   );
