@@ -39,16 +39,17 @@ test('the home page gets the newest of each', () => {
   ]);
 });
 
-test('an announcement that names a contact names all of them, in every language', () => {
+test('the announcements name exactly the contacts of the site, in every language', () => {
   const names = CONTACTS.map(({ name }) => name);
+  // Facebook and Discord were taken off the site by its owner on 2026-12-26.
+  const known = [...new Set([...names, 'Facebook', 'Discord'])];
   let found = 0;
   for (const { id, text = [], points = [] } of announcements) {
     for (const words of [...text, ...points]) {
-      for (const [locale, said] of Object.entries(words)) {
-        const named = names.filter((name) => said.includes(name));
-        if (named.length) assert.deepEqual(named, names, `${id}: a contact is missing in ${locale}`);
-        found += named.length;
-      }
+      const named = Object.entries(words).map(([locale, said]) => [locale, known.filter((name) => said.includes(name))]);
+      if (!named.some(([, contacts]) => contacts.length)) continue;
+      for (const [locale, contacts] of named) assert.deepEqual(contacts, names, `${id}: wrong contacts in ${locale}`);
+      found += 1;
     }
   }
   assert.ok(found > 0, 'no announcement names a contact');
