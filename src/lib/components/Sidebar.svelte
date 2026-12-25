@@ -78,7 +78,6 @@
       first.focus();
     }
   }
-  import SiteLogo from './SiteLogo.svelte';
   import SiteMark from './SiteMark.svelte';
 </script>
 
@@ -130,9 +129,21 @@
     : 'invisible -translate-x-full transition-[width,transform,visibility]'} lg:w-[var(--rail)]"
 >
   <div class="flex h-[var(--topbar-height)] items-center gap-3 border-b border-hull-600/50 px-4 sm:h-[var(--topbar-height-lg)]">
-    <a href="/" class="min-w-0" aria-label="{t(locale, 'site.title')} {t(locale, 'site.subtitle')}">
-      <SiteLogo {locale} className={collapsed ? 'lg:hidden' : ''} />
-      {#if collapsed}<span class="hidden text-foam-50 lg:block"><SiteMark size={42} /></span>{/if}
+    <a href="/" class="flex min-w-0 items-center gap-3" aria-label="{t(locale, 'site.title')} {t(locale, 'site.subtitle')}">
+      <span class="grid h-9 w-9 shrink-0 place-items-center text-foam-100">
+        <SiteMark size={34} />
+      </span>
+      <span class="min-w-0 {collapsed ? 'lg:hidden' : ''}">
+        <span class="font-display block truncate text-lg font-extrabold italic uppercase leading-5 tracking-[0.06em] text-foam-50">{t(locale, 'site.title')}</span>
+        <!-- Slanted caption bar with two lead-in stripes, after the game logo's style. -->
+        <span class="mt-1 flex items-center gap-[3px]">
+          <span class="h-3 w-[3px] -skew-x-[18deg] bg-foam-100"></span>
+          <span class="h-3 w-[3px] -skew-x-[18deg] bg-foam-100"></span>
+          <span class="ml-0.5 -skew-x-[18deg] bg-foam-100 px-1.5 leading-3">
+            <span class="inline-block skew-x-[18deg] truncate text-[0.5625rem] font-semibold italic tracking-[0.14em] text-hull-950">{t(locale, 'site.subtitle')}</span>
+          </span>
+        </span>
+      </span>
     </a>
     <button
       class="disc ml-auto h-8 w-8 lg:hidden"

@@ -379,26 +379,6 @@ crew card of the profile lie flat. Do not hide one of them on phones without a r
 Decorative words are Latin and drawn with `content: … / ''`, so they are not read out or found by a
 search in the page. Print and `forced-colors` leave the decoration out.
 
-## Logo (2026-12-26)
-
-Our own drawing in the manner of the logo of the game, as the owner asked; no part of that logo is
-copied. The outlines are in `src/lib/logo.ts`, the colours and sizes in `src/app.css`
-(`.site-mark`, `.site-logo`), so it stays sharp at every size.
-
-| Form | Component | Where |
-| --- | --- | --- |
-| Horizontal: flame, word, slit caption bar | `SiteLogo.svelte` | top of the menu, link previews |
-| Square: S of two flames, starfish, bubbles | `SiteMark.svelte` | folded menu, home page |
-| Square on a dark tile, without bubbles | `static/favicon.svg` | browser tab |
-
-- What it takes from the game: strokes that lean 18 degrees, feet cut to a point, barbs at the end of
-  the bars, long tails, one red flame beside black strokes, a starfish with a star in it, uneven
-  bubbles, a caption bar with two slits.
-- Flames `#cb2043` and `#ff5a74` in both themes. Everything else takes the colour of the text.
-- The caption is text in the language of the page. After a change of an outline, change the favicon as
-  well (`tests/logo.test.mjs` compares them) and build the link previews again
-  (`scripts/assets/og-image.ts`).
-
 ## Drawn after the game (2026-12-24)
 
 Drawn in CSS after screenshots of the interface of the game; none of its pictures are copied. The two
