@@ -253,6 +253,21 @@ try {
     assert.deepEqual([picture.status, picture.headers.get('content-type')], [200, 'image/jpeg'], pictures[0]);
   }
   checks.push('a shared link shows the preview picture of its language');
+
+  // A browser that names no language is sent to the address with the default one; whoever has chosen one stays.
+  const visit = async (route: string, headers: Record<string, string> = {}) => {
+    const answer = await fetch(origin + route, { redirect: 'manual', headers: { 'sec-fetch-dest': 'document', ...headers } });
+    const location = answer.headers.get('location');
+    return [answer.status, location && location.replace(/^https?:\/\/[^/]+/, '')];
+  };
+  assert.deepEqual(await visit('/'), [307, '/?lang=en']);
+  assert.deepEqual(await visit('/compare?ids=5001,5004&lang=xx'), [307, '/compare?ids=5001,5004&lang=en']);
+  assert.deepEqual(await visit('/items?lang=zh'), [200, null]);
+  assert.deepEqual(await visit('/items', { cookie: 'locale=vi' }), [200, null]);
+  assert.deepEqual(await visit('/', { 'sec-fetch-dest': 'empty' }), [200, null]);
+  assert.deepEqual(await visit('/sitemap.xml'), [200, null]);
+  assert.equal((await visit('/skills'))[0], 404);
+  checks.push('a first visit goes to the address with the default language');
   checks.push('/api/names has the names of every language');
 
   // The profile is a cookie: the texts name the visitor, and nobody else's page changes.
