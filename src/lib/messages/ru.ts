@@ -1055,6 +1055,8 @@ const ru: typeof vi = {
   "changelog.section.raw-apk": "Исходные файлы APK",
   "changelog.section.other": "Прочее",
   "changelog.source": "Проверено",
+  "changelog.filterAll": "Все",
+  "changelog.largest": "Показать крупнейшие файлы",
 };
 
 export default ru;

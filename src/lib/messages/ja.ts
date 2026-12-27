@@ -1053,7 +1053,9 @@ const ja: typeof vi = {
   "changelog.section.deep-recovered": "詳細復元データ",
   "changelog.section.raw-apk": "APK 内の元ファイル",
   "changelog.section.other": "その他",
-  "changelog.source": "検証方法"
+  "changelog.source": "検証方法",
+  "changelog.filterAll": "すべて",
+  "changelog.largest": "最大のファイルを見る"
 };
 
 export default ja;

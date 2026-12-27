@@ -1053,6 +1053,8 @@ const vi = {
   "changelog.section.raw-apk": "Tệp gốc trong APK",
   "changelog.section.other": "Khác",
   "changelog.source": "Kiểm tra bằng",
+  "changelog.filterAll": "Tất cả",
+  "changelog.largest": "Xem các tệp lớn nhất",
 };
 
 export default vi;

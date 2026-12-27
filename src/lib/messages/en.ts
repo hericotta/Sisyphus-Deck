@@ -1054,6 +1054,8 @@ const en: typeof vi = {
   "changelog.section.raw-apk": "Raw APK files",
   "changelog.section.other": "Other",
   "changelog.source": "Checked with",
+  "changelog.filterAll": "All",
+  "changelog.largest": "See the largest files",
 };
 
 export default en;
