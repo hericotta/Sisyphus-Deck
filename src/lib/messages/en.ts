@@ -1044,6 +1044,16 @@ const en: typeof vi = {
   "mplan.copyByHand": "The browser did not allow copying. Select the text below to copy it.",
   "search.recent": "Recently viewed",
   "search.recentClear": "Clear list",
+  "nav.changelog": "Data changelog",
+  "changelog.title": "Data changelog",
+  "changelog.subtitle": "Each update of the game resources: what is new, how large it is, and how it compares with the site's data.",
+  "changelog.section.textmaps": "Text maps",
+  "changelog.section.game-tables": "Game tables",
+  "changelog.section.assets": "Art and audio",
+  "changelog.section.deep-recovered": "Deep recovery",
+  "changelog.section.raw-apk": "Raw APK files",
+  "changelog.section.other": "Other",
+  "changelog.source": "Checked with",
 };
 
 export default en;

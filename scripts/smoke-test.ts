@@ -137,6 +137,7 @@ try {
     '/search?q=Zero',
     '/announcements',
     '/devlog',
+    '/changelog',
     '/profile'
   ];
 
