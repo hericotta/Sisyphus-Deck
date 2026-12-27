@@ -1043,19 +1043,7 @@ const ja: typeof vi = {
   "mplan.copied": "コピーしました。",
   "mplan.copyByHand": "ブラウザが自動コピーを許可していません。下のテキストを選択してコピーしてください。",
   "search.recent": "最近見たページ",
-  "search.recentClear": "一覧を消去",
-  "nav.changelog": "データ更新履歴",
-  "changelog.title": "データ更新履歴",
-  "changelog.subtitle": "ゲームリソースの更新ごとに、新しい内容、容量、サイトのデータとの比較を記録します。",
-  "changelog.section.textmaps": "テキストマップ",
-  "changelog.section.game-tables": "ゲームテーブル",
-  "changelog.section.assets": "画像と音声",
-  "changelog.section.deep-recovered": "詳細復元データ",
-  "changelog.section.raw-apk": "APK 内の元ファイル",
-  "changelog.section.other": "その他",
-  "changelog.source": "検証方法",
-  "changelog.filterAll": "すべて",
-  "changelog.largest": "最大のファイルを見る"
+  "search.recentClear": "一覧を消去"
 };
 
 export default ja;
