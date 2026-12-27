@@ -23,6 +23,25 @@ async function visibleRangeControl(page, selector) {
   return control;
 }
 
+/** Clicks every button of a drawing, last to first: each must become the only one pressed and
+    change the text that explains it. Returns how many there are. */
+async function exerciseChoices(page, buttons, detail, label) {
+  const count = await page.locator(buttons).count();
+  assertAtLeast(count, 2, `${label} has nothing to choose from`);
+  let before = '';
+  for (let index = count - 1; index >= 0; index -= 1) {
+    const button = page.locator(buttons).nth(index);
+    await button.click();
+    assertEqual(await button.getAttribute('aria-pressed'), 'true', `Choice ${index + 1} of ${label} does not open`);
+    assertEqual(await page.locator(`${buttons}[aria-pressed="true"]`).count(), 1, `${label} has more than one open choice`);
+    const text = (await page.locator(detail).innerText()).trim();
+    assert(text.length > 0, `Choice ${index + 1} of ${label} explains nothing`);
+    if (buttons === '.shard') assert(text !== before, `Choice ${index + 1} of ${label} shows the text of the one before`);
+    before = text;
+  }
+  return count;
+}
+
 /** Moves the level slider from 1 to the last level, and asserts the stats follow it. */
 async function exerciseLevels(page, label) {
   const slider = levelSlider(page);
@@ -69,18 +88,18 @@ async function assertNoTechnicalExposure(page, label) {
 export const detailTests = [
   {
     id: 'DET-001',
-    name: 'Character detail exposes skills, resonance and level controls that update in place',
+    name: 'Character detail exposes skills, talents, Reconstruction and level controls that update in place',
     suite: 'details',
     tags: ['regression', 'smoke'],
     severity: 'P1',
-    preconditions: 'A character detail fixture exists and has level/resonance data.',
+    preconditions: 'A character detail fixture exists and has level, talent and Reconstruction data.',
     steps: [
       'Open the first character detail page and assert H1 and the bar of sections.',
-      'Assert the 44px skill icon, and move resonance to max.',
+      'Assert the 44px skill icon, open every shard of the Reconstruction and every node of the talent tree.',
       'Move the level from 1 to max, assert the stats follow, and open the table of every level.',
       'Toggle splash art mode when both asset forms exist.'
     ],
-    expected: 'The page shows both range controls, and what they select updates in place.',
+    expected: 'What the shards, the nodes and the level control select updates in place.',
     async run(ctx) {
       const character = ctx.fixtures.character;
       assert(character, 'No character fixture available');
@@ -95,16 +114,10 @@ export const detailTests = [
       assertEqual(Math.round(iconBox?.width ?? 0), 44, 'Skill icon width is not 44px');
       assertEqual(Math.round(iconBox?.height ?? 0), 44, 'Skill icon height is not 44px');
 
-      await visibleRangeControl(ctx.page, '#resonance-level');
-      const resonanceMax = await rangeMax(ctx.page, '#resonance-level');
-      await setRange(ctx.page, '#resonance-level', resonanceMax);
-      // The panel under the slider is titled "<slider label> <level>".
-      const resonanceLabel = (await ctx.page.locator('label[for="resonance-level"]').textContent())?.trim() ?? '';
-      assertIncludes(
-        await ctx.page.locator('#resonance').textContent(),
-        `${resonanceLabel} ${resonanceMax}`,
-        'The resonance panel does not show the selected level'
-      );
+      const tiers = await exerciseChoices(ctx.page, '.shard', '#shard-detail', 'The Reconstruction');
+      const nodes = await exerciseChoices(ctx.page, '.talent-node', '#talent-detail', 'The talent tree');
+      assertEqual(nodes, 14, 'The tree does not hold 2 skills, 2 major and 10 minor talents');
+      assertEqual(tiers, 6, 'The shards are not the Ultimate and its 5 Reconstruction tiers');
 
       const { max, first, last } = await exerciseLevels(ctx.page, heading);
       const rows = await openLevelTable(ctx.page);
@@ -112,7 +125,7 @@ export const detailTests = [
 
       if (await ctx.page.locator('[data-splash-toggle]').count()) await exerciseSplashToggle(ctx.page);
       ctx.setActual(
-        `Character ${heading} rendered; resonance=${resonanceMax}; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; the level table lists ${rows} levels.`
+        `Character ${heading} rendered; ${tiers} shards and ${nodes} talent nodes opened; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; the level table lists ${rows} levels.`
       );
     }
   },
