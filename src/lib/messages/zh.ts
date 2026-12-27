@@ -1054,6 +1054,8 @@ const zh: typeof vi = {
   "changelog.section.raw-apk": "APK 原始文件",
   "changelog.section.other": "其他",
   "changelog.source": "核对方式",
+  "changelog.filterAll": "全部",
+  "changelog.largest": "查看最大的文件",
 };
 
 export default zh;
