@@ -34,5 +34,10 @@ export const load: PageServerLoad = localizedLoad(({ params, locals }) => {
     storyChapters: chapters,
     levels: (levels ?? []).map((row: any) => Object.fromEntries(LEVEL_FIELDS.map((field) => [field, row[field] ?? null])))
   };
-  return { character, near: neighbours(getCharacters(), full.id, byRarity), place: placeOf(getCharacters(), full.id, byRarity), scripts: getCharacterScripts(full.id), posts: getCharacterPosts(full.id) };
+  // Everyone, for the strip that switches between them.
+  const roster = getCharacters()
+    .slice()
+    .sort(byRarity)
+    .map((entry: any) => ({ id: entry.id, path: entry.path, name: entry.name, base: entry.assets.base, rarity: entry.rareLevel }));
+  return { character, roster, near: neighbours(getCharacters(), full.id, byRarity), place: placeOf(getCharacters(), full.id, byRarity), scripts: getCharacterScripts(full.id), posts: getCharacterPosts(full.id) };
 });

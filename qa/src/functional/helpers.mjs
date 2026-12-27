@@ -316,6 +316,18 @@ export async function accessibilitySnapshot(page) {
     const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
     const duplicateIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))].slice(0, 30);
 
+    // Scrolled out of its own list: not on the screen, so nothing covers it.
+    const clippedAway = (element, x, y) => {
+      for (let child = element; child.parentElement; child = child.parentElement) {
+        if (getComputedStyle(child).position === 'fixed') return false;
+        const box = child.parentElement;
+        if (box === document.body || getComputedStyle(box).overflow === 'visible') continue;
+        const edge = box.getBoundingClientRect();
+        if (x < edge.left || x > edge.right || y < edge.top || y > edge.bottom) return true;
+      }
+      return false;
+    };
+
     const obscured = [];
     for (const element of interactive) {
       if (obscured.length >= 20) break;
@@ -323,7 +335,10 @@ export async function accessibilitySnapshot(page) {
       if (rect.width === 0 || rect.height === 0) continue;
       if (rect.top < 0 || rect.left < 0 || rect.bottom > innerHeight || rect.right > innerWidth) continue;
       if (getComputedStyle(element).pointerEvents === 'none') continue;
-      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      if (clippedAway(element, x, y)) continue;
+      const hit = document.elementFromPoint(x, y);
       if (!hit || hit === element || element.contains(hit)) continue;
       if (hit === document.documentElement || hit === document.body) continue;
       if (hit.closest('[aria-hidden="true"]')) continue;

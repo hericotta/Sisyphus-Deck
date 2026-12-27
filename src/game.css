@@ -347,3 +347,483 @@ html[data-theme='light'] .range {
     outline-offset: -2px;
   }
 }
+
+/* ---- The character screen: talent tree, shards of the Reconstruction, roster ---- */
+
+/* Two columns as wide as their drawings are, so both boards are equally high and what they
+   explain starts on one line. Narrower: board and text side by side. No frames: the drawings
+   stand on the page itself. */
+.game-cards {
+  display: grid;
+  gap: 1.25rem;
+}
+.game-card {
+  display: grid;
+}
+.game-board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+.game-stage {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, var(--stage));
+}
+.talent-tree {
+  --stage: 31.75rem;
+}
+.shards {
+  --stage: 43rem;
+}
+.game-detail {
+  min-width: 0;
+  min-height: 9rem;
+}
+.game-detail > .tile,
+.game-detail > .tile > :has(> .range-box) > * {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  padding: 0 !important;
+}
+.game-detail {
+  padding-top: 0.75rem;
+}
+.game-detail > .tile > :has(> .range-box) {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 1.5rem !important;
+  margin-top: 0.875rem !important;
+}
+/* Its two rates one above the other where they do not fit side by side. */
+.game-detail > .tile > :has(> .range-box) .grid-cols-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)) !important;
+  overflow-wrap: anywhere;
+}
+@container (min-width: 34rem) and (width < 52rem) {
+  .game-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+@container (min-width: 52rem) {
+  .game-cards {
+    grid-template-columns: minmax(0, 935fr) minmax(0, 1265fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 0 2rem;
+  }
+  .game-cards > section,
+  .game-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .game-card {
+    grid-row: span 2;
+  }
+}
+
+.talent-tree-emblem {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.55;
+}
+.talent-tree-emblem img {
+  position: absolute;
+  max-width: none;
+}
+.talent-tree-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.talent-tree-lines path {
+  fill: none;
+  stroke: var(--color-foam-400);
+  stroke-width: 2;
+}
+.talent-node {
+  position: absolute;
+  width: 10.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+/* A finger's width around the small ones. */
+.talent-node::before {
+  content: '';
+  position: absolute;
+  inset: min(0px, (100% - 2.75rem) / 2);
+}
+.talent-node-major {
+  width: 14.4%;
+}
+.talent-node-core {
+  width: 17%;
+}
+.talent-node-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #1b1b1d;
+}
+.talent-node-minor .talent-node-disc {
+  background: #ececec;
+}
+.talent-node-disc > *,
+.roster-head > img,
+.roster-toggle > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+.talent-node-disc > img:first-child {
+  width: 100%;
+  height: 100%;
+}
+.talent-node-icon {
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.talent-node-major .talent-node-icon {
+  width: 66%;
+  height: 66%;
+  border-radius: 0;
+  object-fit: contain;
+}
+.talent-node-ring {
+  width: 146%;
+  height: 146%;
+}
+.talent-node-major .talent-node-ring {
+  width: 122%;
+  height: 122%;
+}
+.talent-node-stat {
+  width: 48%;
+  height: 48%;
+  object-fit: contain;
+  color: #26262b;
+}
+img.talent-node-stat {
+  filter: brightness(0) opacity(0.85);
+}
+.talent-node-picked {
+  width: 116%;
+  height: 116%;
+  opacity: 0;
+}
+.talent-node-core .talent-node-picked {
+  width: 128%;
+  height: 128%;
+}
+.talent-node[aria-pressed='true'] .talent-node-picked {
+  opacity: 1;
+}
+.talent-node-name,
+.talent-node-value {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(0.625rem, 2.7cqw, 0.8125rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.talent-node-value {
+  color: var(--color-foam-200);
+  text-shadow: 0 0 3px var(--color-hull-900), 0 0 3px var(--color-hull-900), 0 0 6px var(--color-hull-900);
+}
+/* The black tape of the site's labels; red on the one that is open. */
+.talent-node-name {
+  margin-top: 0.1875rem;
+  padding: 0.125rem 0.625rem;
+  background: #1b1b1d;
+  color: #fff;
+  clip-path: polygon(0 6%, 3% 0, 100% 4%, 98% 52%, 100% 100%, 2% 94%, 0 60%);
+}
+html:not([data-theme='light']) .talent-node-name {
+  background: #3a3a41;
+}
+html .talent-node[aria-pressed='true'] .talent-node-name,
+html .shard[aria-pressed='true'] .shard-label b {
+  background: linear-gradient(100deg, #c41d3b 35%, #cf3d2a 100%);
+  color: #fff;
+}
+/* White line art turns dark on the light page. */
+html[data-theme='light'] .talent-tree-emblem {
+  filter: brightness(0);
+  opacity: 0.16;
+}
+html[data-theme='light'] .talent-node-ring {
+  filter: brightness(0) opacity(0.75);
+}
+html[data-theme='light'] .talent-node-minor .talent-node-disc {
+  box-shadow: 0 0 0 1px var(--color-hull-500), 0 2px 6px rgb(49 49 51 / 0.18);
+}
+
+/* Glass: only the picture inside its outline takes the pointer. */
+.shard {
+  position: absolute;
+  cursor: pointer;
+  pointer-events: none;
+}
+.shard > img,
+.shard-splinter {
+  position: absolute;
+  max-width: none;
+}
+.shard > .shard-cut {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-hull-700);
+  pointer-events: auto;
+  filter: brightness(0.86);
+}
+.shard-glow {
+  opacity: 0;
+}
+.shard[aria-pressed='true'] {
+  z-index: 1;
+}
+.shard[aria-pressed='true'] > .shard-glow {
+  opacity: 1;
+}
+.shard[aria-pressed='true'] > .shard-cut,
+.shard:focus-visible > .shard-cut {
+  filter: none;
+}
+html[data-theme='light'] .shard {
+  filter: drop-shadow(0 2px 4px rgb(49 49 51 / 0.35));
+}
+html[data-theme='light'] .shard > .shard-cut {
+  filter: none;
+}
+html[data-theme='light'] .shard-splinter {
+  filter: invert(1) opacity(0.45);
+}
+/* The site's two-part tag: number and name. */
+.shard-label {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  background: var(--color-hull-800);
+  color: var(--color-foam-200);
+  white-space: nowrap;
+  pointer-events: auto;
+  font-size: clamp(0.6875rem, 2.3cqw, 0.8125rem);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.shard-label > * {
+  padding-inline: 0.55em;
+}
+.shard-label b {
+  min-width: 2em;
+  background: #3a3a41;
+  color: #fff;
+  text-align: center;
+}
+.shard[aria-pressed='true'] .shard-label {
+  color: var(--color-crimson-300);
+}
+@container (width < 30rem) {
+  .shard-label-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+  }
+}
+@media (hover: hover) {
+  .shard:hover > .shard-cut {
+    filter: brightness(1.08);
+  }
+  .talent-node:hover .talent-node-disc {
+    filter: brightness(1.15);
+  }
+}
+.talent-node:focus-visible,
+.shard:focus-visible {
+  outline: none;
+}
+.talent-node:focus-visible .talent-node-disc,
+.shard:focus-visible .shard-label {
+  outline: 2px solid var(--color-foam-100);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shard > img,
+  .talent-node-picked {
+    transition:
+      opacity var(--duration-base) var(--ease-quart),
+      filter var(--duration-base) var(--ease-quart);
+  }
+}
+@media (forced-colors: active) {
+  .talent-node[aria-pressed='true'],
+  .shard[aria-pressed='true'] .shard-label {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* The roster: down the left side on computers, a round button over the section bar elsewhere. */
+.roster-strip {
+  --head: 3rem;
+}
+.roster-list {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: 0.375rem;
+  scrollbar-width: none;
+}
+.roster-list::-webkit-scrollbar {
+  display: none;
+}
+.roster-list > li {
+  flex: none;
+}
+.roster-head,
+.roster-toggle {
+  position: relative;
+  display: block;
+  width: var(--head);
+  height: var(--head);
+}
+.roster-toggle {
+  border-radius: 50%;
+}
+.roster-head > img,
+.roster-toggle > img {
+  width: var(--head);
+  height: var(--head);
+  border-radius: 50%;
+}
+.roster-head > img:last-child,
+.roster-toggle > img:last-of-type {
+  width: calc(var(--head) * 0.9);
+  height: calc(var(--head) * 0.9);
+  margin-top: -3%;
+}
+.roster-head[aria-current] > img:first-child {
+  box-shadow: 0 0 0 2px var(--color-crimson-500);
+}
+.roster-head:not([aria-current]) > img {
+  opacity: 0.78;
+}
+.roster-head:is(:hover, :focus-visible) > img {
+  opacity: 1;
+}
+.roster-head:focus-visible {
+  outline: 2px solid var(--color-foam-100);
+  outline-offset: -2px;
+}
+@media (min-width: 64rem) {
+  .with-rail {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .roster-toggle {
+    display: none;
+  }
+  .roster-strip {
+    --head: 2.5rem;
+    position: sticky;
+    top: calc(var(--topbar-height-lg) + 0.5rem);
+    align-self: start;
+  }
+  .roster-list {
+    overflow-y: auto;
+    max-height: calc(100dvh - var(--topbar-height-lg) - 4.25rem);
+    flex-direction: column;
+    padding-block: 0.875rem;
+    mask-image: linear-gradient(transparent, #000 0.875rem calc(100% - 0.875rem), transparent);
+  }
+  .roster-head {
+    width: 100%;
+  }
+}
+@media (min-width: 80rem) {
+  .with-rail {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .roster-strip {
+    --head: 3rem;
+  }
+}
+@media (max-width: 63.99rem) {
+  .roster-strip {
+    position: fixed;
+    z-index: 21;
+    inset: auto 0.75rem 4.25rem;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+  .roster-toggle {
+    flex: none;
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.45));
+    pointer-events: auto;
+  }
+  .roster-toggle > span {
+    position: absolute;
+    right: -0.125rem;
+    bottom: -0.125rem;
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-crimson-500);
+    color: #fff;
+  }
+  .roster-list {
+    display: none;
+    overflow-x: auto;
+    min-width: 0;
+    flex: 1;
+    padding: 0.375rem;
+    border-radius: 0.75rem;
+    background: var(--color-hull-900);
+    box-shadow: var(--shadow-nav);
+    pointer-events: auto;
+  }
+  .roster-strip-open .roster-list {
+    display: flex;
+  }
+}
+@media (max-height: 500px) and (max-width: 63.99rem) {
+  .roster-strip {
+    position: static;
+    margin-bottom: 0.5rem;
+  }
+}
+@media print {
+  .roster-strip {
+    display: none;
+  }
+  .with-rail {
+    display: block;
+  }
+}

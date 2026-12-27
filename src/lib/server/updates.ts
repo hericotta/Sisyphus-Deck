@@ -143,6 +143,40 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'character-screen',
+    date: '2026-12-27',
+    title: {
+      vi: 'Trang nhân vật theo giao diện của game',
+      en: 'Character pages styled after the game',
+      ja: 'キャラクターページがゲーム画面のデザインに',
+      ru: 'Страницы персонажей в стиле игры',
+      zh: '角色页面采用游戏界面的风格'
+    },
+    points: [
+      {
+        vi: 'Kỹ Năng và Thiên Phú nay là một cây như trong game: Tấn Công Thường, Kỹ Năng, 2 Thiên Phú Lớn và 10 Thiên Phú Nhỏ. Bấm vào một nút để xem chi tiết.',
+        en: 'Skills and Talents are now one tree, as in the game: Normal Attack, Skill, 2 Major Talents and 10 Minor Talents. Select a node to see its details.',
+        ja: 'スキルと天賦が、ゲームと同じ1つのツリーになりました。通常攻撃、スキル、大天賦2つ、小天賦10個が並び、選ぶと詳細が表示されます。',
+        ru: 'Навыки и таланты теперь собраны в одно древо, как в игре: обычная атака, навык, 2 больших и 10 малых талантов. Нажмите на узел, чтобы увидеть подробности.',
+        zh: '技能与天赋现在合为一棵天赋树，与游戏中一样：普通攻击、技能、2 个大天赋和 10 个小天赋。点击节点即可查看详情。'
+      },
+      {
+        vi: 'Tuyệt Kỹ và 5 bậc Tái Cấu Trúc nay là 6 mảnh kính ghép từ tranh của nhân vật. Bấm vào một mảnh để xem Tuyệt Kỹ ở bậc đó.',
+        en: 'The Ultimate and the 5 tiers of Reconstruction are now 6 shards of glass made from the character\'s art. Select a shard to see the Ultimate at that tier.',
+        ja: '必殺技と再構築の5段階が、キャラクターのイラストを映した6枚のガラス片になりました。選ぶと、その段階の必殺技が表示されます。',
+        ru: 'Сверхспособность и 5 ступеней реконструкции теперь показаны как 6 осколков стекла с изображением персонажа. Нажмите на осколок, чтобы увидеть сверхспособность на этой ступени.',
+        zh: '大招与 5 层重构现在以 6 块映出角色立绘的玻璃碎片呈现。点击碎片即可查看该层的大招。'
+      },
+      {
+        vi: 'Có dải avatar để đổi nhân vật mà vẫn ở đúng mục đang xem: bên trái trang trên máy tính, trong nút tròn ở góc dưới trên điện thoại.',
+        en: 'A strip of portraits switches between characters and keeps you in the section you are reading: on the left on computers, behind the round button at the bottom on phones.',
+        ja: '見ている項目のままキャラクターを切り替えられるアイコンの列を追加しました。パソコンでは左側、スマートフォンでは下の丸いボタンから開けます。',
+        ru: 'Появилась лента портретов: она переключает персонажей и оставляет вас в том же разделе. На компьютере она слева, на телефоне открывается круглой кнопкой внизу.',
+        zh: '新增头像栏，切换角色时会停留在正在查看的部分：电脑上位于左侧，手机上点击下方的圆形按钮打开。'
+      }
+    ]
+  },
+  {
     id: 'link-language',
     date: '2026-12-25',
     title: {

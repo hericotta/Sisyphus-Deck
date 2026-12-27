@@ -4,7 +4,6 @@
   import { display, displayName, formatNumber, levelText, rarityLabel, rarityStyle } from '#lib/format';
   import { breakBonusStats } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import ProfileList from '#lib/components/ProfileList.svelte';
   import PostCard from '#lib/components/PostCard.svelte';
@@ -15,12 +14,11 @@
   import StatTable from '#lib/components/StatTable.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import JsonLd from '#lib/components/JsonLd.svelte';
-  import RangeControl from '#lib/components/RangeControl.svelte';
   import StatList from '#lib/components/StatList.svelte';
-  import SkillPanel from '#lib/components/SkillPanel.svelte';
-  import TalentPanel from '#lib/components/TalentPanel.svelte';
+  import ReconstructionShards from '#lib/components/ReconstructionShards.svelte';
+  import RosterStrip from '#lib/components/RosterStrip.svelte';
+  import TalentTree from '#lib/components/TalentTree.svelte';
   import UpgradePlanner from '#lib/components/UpgradePlanner.svelte';
-  import { attributeForType } from '#lib/attribute-registry';
   import { r2Src } from '#lib/assets';
   import RoleIcon from '#lib/components/RoleIcon.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
@@ -74,6 +72,7 @@
         chapter: chapters.find((chapter: any) => chapter.level === level) ?? null
       }))
   );
+  let roster = $derived(data.roster.map((member: any) => ({ ...member, name: display(member.name, locale).text ?? '' })));
   let hasStory = $derived(chapters.length > 0 || Boolean(story.text) || scripts.own.length > 0 || scripts.main.length > 0);
   // Voice IDs end in the VoiceRule type (e.g. 300121 -> 21, Ultimate); the
   // trigger text comes from VoiceRule, rewritten as voice.trigger.<type>. A second take is "300221-2".
@@ -169,33 +168,10 @@
     ...breakBonusStats(character.breaks, level, locale).map((stat) => ({ ...stat, accent: true }))
   ]);
 
-  let resonanceLevel = $state(1);
-  let selectedResonance = $derived(
-    character.skillGroups.resonance.find((row: any) => row.level === resonanceLevel) ?? character.skillGroups.resonance[0] ?? null
-  );
-
-  const TALENT_GROUPS = [
-    { type: 1, label: 'characters.talentCore', open: true },
-    { type: 3, label: 'characters.talentMajor', open: true },
-    { type: 2, label: 'characters.talentMinor', open: false }
-  ] as const;
-  // Only talents with readable text or stat bonuses; raw skill coefficients and unmapped stat types are not shown.
-  let talentGroups = $derived(
-    TALENT_GROUPS.map((group) => ({
-      ...group,
-      talents: character.talents.filter(
-        (talent: any) =>
-          talent.NodeType === group.type &&
-          (display(talent.name, locale).text || display(talent.description, locale).text || talent.AttrList?.some((attr: any) => attributeForType(attr.Type)))
-      )
-    })).filter((group) => group.talents.length)
-  );
-
   // In the order of the page. Small screens show one part of them at a time.
   let tabs = $derived([
     { id: 'skills', part: 'part-skills', label: t(locale, 'detail.tab.skills') },
     { id: 'resonance', part: 'part-skills', label: t(locale, 'characters.resonance') },
-    ...(talentGroups.length ? [{ id: 'talents', part: 'part-skills', label: t(locale, 'detail.tab.talents') }] : []),
     ...(character.upgrade?.levels?.length ? [{ id: 'planner', part: 'part-build', label: t(locale, 'planner.title') }] : []),
     ...(character.subcards.length ? [{ id: 'tidemarks', part: 'part-build', label: t(locale, 'detail.tab.tidemarks') }] : []),
     ...(hasStory ? [{ id: 'story', part: 'part-story', label: t(locale, 'characters.story') }] : []),
@@ -239,6 +215,10 @@
   ghost={/^[ -~]+$/.test(name.text ?? '') ? (name.text ?? '') : 'ZeroERA'}
   ghostCaption="Character"
 >
+  {#snippet rail(section)}
+    <RosterStrip members={roster} current={character.id} {section} {locale} />
+  {/snippet}
+
   {#snippet media()}
     <SplashArt
       assets={character.assets}
@@ -316,80 +296,16 @@
     {/each}
   {/snippet}
 
-  <div id="part-skills" class="part-columns">
+  <div id="part-skills" class="@container">
+    <div class="game-cards">
     <section id="skills" class="detail-section">
-      <div class="mb-2 flex items-center justify-between gap-2">
-        <h2 class="section-title">{t(locale, 'characters.skills')}</h2>
-      </div>
-      <div class="space-y-2">
-        {#if character.skillGroups.normal}
-          <SkillPanel skill={character.skillGroups.normal} {locale} title={t(locale, 'characters.normalAttack')} tone="chip" />
-        {/if}
-        {#if character.skillGroups.skill}
-          <SkillPanel skill={character.skillGroups.skill} {locale} title={t(locale, 'characters.skill')} tone="chip-jade" />
-        {/if}
-        {#if character.skillGroups.ultimate}
-          <SkillPanel skill={character.skillGroups.ultimate} {locale} title={t(locale, 'characters.ultimate')} tone="chip-ember" />
-        {/if}
-      </div>
+      <h2 class="section-title mb-2"><RubyText text={`${t(locale, 'characters.skills')} · ${t(locale, 'characters.talents')}`} /></h2>
+      <TalentTree {character} {locale} />
     </section>
-    <div class="space-y-4">
-      <section id="resonance" class="detail-section">
-        <h2 class="section-title mb-2">{t(locale, 'characters.resonance')}</h2>
-        <p class="mb-2 text-xs leading-5 text-foam-500">{t(locale, 'characters.resonanceDesc')}</p>
-        {#if character.skillGroups.resonance.length}
-          <RangeControl
-            id="resonance-level"
-            label={t(locale, 'characters.resonance')}
-            min={1}
-            max={character.skillGroups.resonance.length}
-            bind:value={resonanceLevel}
-          />
-          {#if selectedResonance?.skillId}
-            <div class="mt-2">
-              <SkillPanel
-                skill={{
-                  ...selectedResonance,
-                  skillId: selectedResonance.skillId,
-                  name: selectedResonance.name,
-                  description: selectedResonance.description,
-                  scaling: selectedResonance.scaling,
-                  category: `resonance-${selectedResonance.level}`
-                }}
-                {locale}
-                title={`${t(locale, 'characters.resonance')} ${selectedResonance.level}`}
-                tone="chip-gold"
-              />
-            </div>
-          {/if}
-        {:else}
-          <EmptyState icon="sparkles" />
-        {/if}
-      </section>
-
-      {#if talentGroups.length}
-        <section id="talents" class="detail-section talent-ground">
-          {#if r2Src(character.talentArtSrc)}<img class="talent-emblem" src={r2Src(character.talentArtSrc)} alt="" width="240" height="238" loading="lazy" decoding="async" />{/if}
-          <div class="mb-2 flex items-center justify-between gap-2">
-            <h2 class="section-title"><RubyText text={t(locale, 'characters.talents')} /></h2>
-          </div>
-          <div class="space-y-4">
-            {#each talentGroups as group (group.type)}
-              <details class="talent-group" open={group.open}>
-                <summary class="flex cursor-pointer items-center gap-2 py-1 text-sm font-medium text-foam-400 hover:text-foam-200">
-                  <Icon name="chevron-down" size={14} className="talent-group-caret transition-transform" />
-                  <RubyText text={t(locale, group.label)} />
-                </summary>
-                <ul class="mt-1.5 divide-y divide-hull-600/50 rounded-lg border border-hull-600/70 bg-hull-900/40">
-                  {#each group.talents as talent}
-                    <TalentPanel {talent} {locale} />
-                  {/each}
-                </ul>
-              </details>
-            {/each}
-          </div>
-        </section>
-      {/if}
+    <section id="resonance" class="detail-section">
+      <h2 class="section-title mb-2"><RubyText text={`${t(locale, 'characters.ultimate')} · ${t(locale, 'characters.resonance')}`} /></h2>
+      <ReconstructionShards {character} {locale} />
+    </section>
     </div>
   </div>
 
@@ -536,7 +452,7 @@
                     {/if}
                     <div class="min-w-0">
                       <p class="text-sm font-medium text-foam-100"><RubyText text={outfit.name} /></p>
-                      {#if outfit.description}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={outfit.description} /></p>{/if}
+                      {#if outfit.description}<p class="mt-1 text-xs leading-5 wrap-anywhere text-foam-400"><RubyText text={outfit.description} /></p>{/if}
                     </div>
                   </li>
                 {/each}
