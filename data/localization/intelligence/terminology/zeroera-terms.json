@@ -10,606 +10,716 @@
   ],
   "enumTerms": [
     {
-      "sourceTerm": "攻击",
-      "sourceKey": "Enum.AttrTypeAtt",
+      "sourceTerm": "通关时队伍剩余生命不低于{0}%",
+      "sourceKey": "Enum.TowerGoalTypeHpPercent",
       "observed": {
-        "zh-CN": "攻击",
-        "en": "ATK",
-        "vi": "Tấn Công"
+        "zh-CN": "通关时队伍剩余生命不低于{0}%",
+        "en": "Team HP at least {0}% on clear",
+        "vi": "Khi vượt ải, HP còn lại của đội không dưới {0}%"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "格挡",
-      "sourceKey": "Enum.AttrTypeBlockMil",
+      "sourceTerm": "无失序者阵亡",
+      "sourceKey": "Enum.TowerGoalTypeDeadMax.Zero",
       "observed": {
-        "zh-CN": "格挡",
-        "en": "Block",
-        "vi": "Đỡ Đòn"
+        "zh-CN": "无失序者阵亡",
+        "en": "No partners fall",
+        "vi": "Không đồng đội nào gục ngã"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "格挡强度",
-      "sourceKey": "Enum.AttrTypeBlockStrMil",
+      "sourceTerm": "阵亡失序者不超过{0}人",
+      "sourceKey": "Enum.TowerGoalTypeDeadMax",
       "observed": {
-        "zh-CN": "格挡强度",
-        "en": "Block Strength",
-        "vi": "Sức Mạnh Đỡ Đòn"
+        "zh-CN": "阵亡失序者不超过{0}人",
+        "en": "Fallen partners: no more than {0}",
+        "vi": "Không quá {0} đồng đội gục ngã"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "暴击伤害",
-      "sourceKey": "Enum.AttrTypeCriDmgMil",
+      "sourceTerm": "{0}秒内通关",
+      "sourceKey": "Enum.TowerGoalTypeTimeLimit",
       "observed": {
-        "zh-CN": "暴击伤害",
-        "en": "CRIT DMG",
-        "vi": "Sát Thương Bạo Kích"
+        "zh-CN": "{0}秒内通关",
+        "en": "Clear within {0}s",
+        "vi": "Vượt ải trong {0} giây"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "暴击减伤",
-      "sourceKey": "Enum.AttrTypeCriDmgRedMil",
+      "sourceTerm": "通关",
+      "sourceKey": "Enum.TowerGoalTypeClear",
       "observed": {
-        "zh-CN": "暴击减伤",
-        "en": "CRIT DMG Reduction",
-        "vi": "Giảm Sát Thương Bạo Kích"
+        "zh-CN": "通关",
+        "en": "Clear the stage",
+        "vi": "Vượt ải"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "暴击",
-      "sourceKey": "Enum.AttrTypeCriMil",
+      "sourceTerm": "限时挑战",
+      "sourceKey": "Enum.TowerTypeLimited",
       "observed": {
-        "zh-CN": "暴击",
-        "en": "CRIT Rate",
-        "vi": "Bạo Kích"
+        "zh-CN": "限时挑战",
+        "en": "Limited-Time Challenge",
+        "vi": "Thử thách giới hạn thời gian"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "暴击抗性",
-      "sourceKey": "Enum.AttrTypeCriResMil",
+      "sourceTerm": "常驻挑战",
+      "sourceKey": "Enum.TowerTypePermanent",
       "observed": {
-        "zh-CN": "暴击抗性",
-        "en": "CRIT RES",
-        "vi": "Kháng Bạo Kích"
+        "zh-CN": "常驻挑战",
+        "en": "Permanent Challenge",
+        "vi": "Thử thách thường trực"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "活力",
-      "sourceKey": "Enum.AttrTypeCurrentHP",
+      "sourceTerm": "站位",
+      "sourceKey": "Enum.PositionNil",
       "observed": {
-        "zh-CN": "活力",
-        "en": "Vitality",
-        "vi": "Sinh Lực"
+        "zh-CN": "站位",
+        "en": "Position",
+        "vi": "Vị trí"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "饥饿",
-      "sourceKey": "Enum.AttrTypeCurrentStamina",
+      "sourceTerm": "后排",
+      "sourceKey": "Enum.PositionBack",
       "observed": {
-        "zh-CN": "饥饿",
-        "en": "Hunger",
-        "vi": "Độ Đói"
+        "zh-CN": "后排",
+        "en": "Back row",
+        "vi": "Hàng sau"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "防御",
-      "sourceKey": "Enum.AttrTypeDef",
+      "sourceTerm": "中排",
+      "sourceKey": "Enum.PositionMiddle",
       "observed": {
-        "zh-CN": "防御",
-        "en": "DEF",
-        "vi": "Phòng Ngự"
+        "zh-CN": "中排",
+        "en": "Middle row",
+        "vi": "Hàng giữa"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "闪避",
-      "sourceKey": "Enum.AttrTypeEvaMil",
+      "sourceTerm": "前排",
+      "sourceKey": "Enum.PositionFront",
       "observed": {
-        "zh-CN": "闪避",
-        "en": "Evasion",
-        "vi": "Né Tránh"
+        "zh-CN": "前排",
+        "en": "Front row",
+        "vi": "Hàng trước"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "治疗加成",
-      "sourceKey": "Enum.AttrTypeHealMil",
+      "sourceTerm": "资源",
+      "sourceKey": "Enum.RewardTypeRes",
       "observed": {
-        "zh-CN": "治疗加成",
-        "en": "Healing Bonus",
-        "vi": "Tăng Trị Liệu"
+        "zh-CN": "资源",
+        "en": "Resources",
+        "vi": "Tài nguyên"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "命中",
-      "sourceKey": "Enum.AttrTypeHitMil",
+      "sourceTerm": "奖励类型",
+      "sourceKey": "Enum.RewardTypeNil",
       "observed": {
-        "zh-CN": "命中",
-        "en": "Hit",
-        "vi": "Chính Xác"
+        "zh-CN": "奖励类型",
+        "en": "Reward Type",
+        "vi": "Loại phần thưởng"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "最大血量",
-      "sourceKey": "Enum.AttrTypeHp",
+      "sourceTerm": "失序者",
+      "sourceKey": "Enum.RewardTypeHero",
       "observed": {
-        "zh-CN": "最大血量",
-        "en": "Max HP",
-        "vi": "HP"
+        "zh-CN": "失序者",
+        "en": "Partner",
+        "vi": "Đồng đội"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "属性枚举",
-      "sourceKey": "Enum.AttrTypeNil",
+      "sourceTerm": "道具",
+      "sourceKey": "Enum.RewardTypeGoods",
       "observed": {
-        "zh-CN": "属性枚举",
-        "en": "Attribute",
-        "vi": "Thuộc tính"
+        "zh-CN": "道具",
+        "en": "Items",
+        "vi": "Đạo cụ"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "穿透",
-      "sourceKey": "Enum.AttrTypePierceMil",
+      "sourceTerm": "蓝图",
+      "sourceKey": "Enum.RewardTypeBlueprint",
       "observed": {
-        "zh-CN": "穿透",
-        "en": "Penetration",
-        "vi": "Xuyên Thấu"
+        "zh-CN": "蓝图",
+        "en": "Blueprint",
+        "vi": "Bản vẽ"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "穿透强度",
-      "sourceKey": "Enum.AttrTypePierceStrMil",
+      "sourceTerm": "高级木材",
+      "sourceKey": "Enum.RewardResWoodHigh",
       "observed": {
-        "zh-CN": "穿透强度",
-        "en": "Penetration Strength",
-        "vi": "Sức Mạnh Xuyên Thấu"
+        "zh-CN": "高级木材",
+        "en": "Advanced Timber",
+        "vi": "Gỗ cao cấp"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "消耗型蓝图, 每次使用后消耗一个",
-      "sourceKey": "Enum.BlueTypeConsumed",
+      "sourceTerm": "木头",
+      "sourceKey": "Enum.RewardResWood",
       "observed": {
-        "zh-CN": "消耗型蓝图, 每次使用后消耗一个",
-        "en": "Consumable blueprint; one is used up each time",
-        "vi": "Bản vẽ tiêu hao, mỗi lần sử dụng tiêu hao một bản"
+        "zh-CN": "木头",
+        "en": "Wood",
+        "vi": "Gỗ"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "蓝图类型",
-      "sourceKey": "Enum.BlueTypeNil",
+      "sourceTerm": "资源枚举",
+      "sourceKey": "Enum.RewardResNil",
       "observed": {
-        "zh-CN": "蓝图类型",
-        "en": "Blueprint Type",
-        "vi": "Loại bản vẽ"
+        "zh-CN": "资源枚举",
+        "en": "Resource Enum",
+        "vi": "Enum tài nguyên"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "永久型蓝图",
-      "sourceKey": "Enum.BlueTypePermanent",
+      "sourceTerm": "钻石",
+      "sourceKey": "Enum.RewardResDiamond",
       "observed": {
-        "zh-CN": "永久型蓝图",
-        "en": "Permanent Blueprint",
-        "vi": "Bản vẽ vĩnh viễn"
+        "zh-CN": "钻石",
+        "en": "Diamonds",
+        "vi": "Kim cương"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "装配店",
-      "sourceKey": "Enum.BuildTypeArmorStore",
+      "sourceTerm": "贝里",
+      "sourceKey": "Enum.RewardResCoin",
       "observed": {
-        "zh-CN": "装配店",
-        "en": "Assembly Shop",
-        "vi": "Xưởng Lắp Ráp"
+        "zh-CN": "贝里",
+        "en": "Cree",
+        "vi": "Cree"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "料理台",
-      "sourceKey": "Enum.BuildTypeCookbench",
+      "sourceTerm": "高级粮食",
+      "sourceKey": "Enum.RewardResCerealHigh",
       "observed": {
-        "zh-CN": "料理台",
-        "en": "Cooking Station",
-        "vi": "Bàn Nấu Ăn"
+        "zh-CN": "高级粮食",
+        "en": "Advanced Food",
+        "vi": "Lương thực cao cấp"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "制造台",
-      "sourceKey": "Enum.BuildTypeCraftbench",
+      "sourceTerm": "粮食",
+      "sourceKey": "Enum.RewardResCereal",
       "observed": {
-        "zh-CN": "制造台",
-        "en": "Crafting Bench",
-        "vi": "Bàn Chế Tạo"
+        "zh-CN": "粮食",
+        "en": "Food",
+        "vi": "Lương thực"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "强化所",
-      "sourceKey": "Enum.BuildTypeEnhanceHall",
+      "sourceTerm": "消耗型道具",
+      "sourceKey": "Enum.RewardGoodsUsable",
       "observed": {
-        "zh-CN": "强化所",
-        "en": "Enhancement Hall",
-        "vi": "Khu Cường Hóa"
+        "zh-CN": "消耗型道具",
+        "en": "Consumables",
+        "vi": "Đạo cụ tiêu hao"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "农场",
-      "sourceKey": "Enum.BuildTypeFarmland",
+      "sourceTerm": "道具类型枚举",
+      "sourceKey": "Enum.RewardGoodsNil",
       "observed": {
-        "zh-CN": "农场",
-        "en": "Farm",
-        "vi": "Nông Trại"
+        "zh-CN": "道具类型枚举",
+        "en": "Item Type Enum",
+        "vi": "Enum loại đạo cụ"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "城镇大厅",
-      "sourceKey": "Enum.BuildTypeHall",
+      "sourceTerm": "医疗道具",
+      "sourceKey": "Enum.RewardGoodsMedic",
       "observed": {
-        "zh-CN": "城镇大厅",
-        "en": "Town Hall",
-        "vi": "Đại Sảnh Thị Trấn"
+        "zh-CN": "医疗道具",
+        "en": "Medical Items",
+        "vi": "Đạo cụ y tế"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "医疗站",
-      "sourceKey": "Enum.BuildTypeHospital",
+      "sourceTerm": "普通材料道具",
+      "sourceKey": "Enum.RewardGoodsMaterial",
       "observed": {
-        "zh-CN": "医疗站",
-        "en": "Medical Station",
-        "vi": "Trạm Y Tế"
+        "zh-CN": "普通材料道具",
+        "en": "Generic Material Items",
+        "vi": "Đạo cụ vật liệu thường"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "交易所",
-      "sourceKey": "Enum.BuildTypeMarket",
+      "sourceTerm": "人物经验道具",
+      "sourceKey": "Enum.RewardGoodsHeroEXP",
       "observed": {
-        "zh-CN": "交易所",
-        "en": "Exchange",
-        "vi": "Sàn Giao Dịch"
+        "zh-CN": "人物经验道具",
+        "en": "Character EXP Items",
+        "vi": "Đạo cụ kinh nghiệm nhân vật"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "建筑类型",
-      "sourceKey": "Enum.BuildTypeNil",
+      "sourceTerm": "餐饮道具",
+      "sourceKey": "Enum.RewardGoodsFood",
       "observed": {
-        "zh-CN": "建筑类型",
-        "en": "Building Type",
-        "vi": "Loại công trình"
+        "zh-CN": "餐饮道具",
+        "en": "Food Items",
+        "vi": "Đạo cụ ẩm thực"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "饰品店",
-      "sourceKey": "Enum.BuildTypeOrnamentStore",
+      "sourceTerm": "装点经验道具 ",
+      "sourceKey": "Enum.RewardGoodsEquipEXP",
       "observed": {
-        "zh-CN": "饰品店",
-        "en": "Accessory Shop",
-        "vi": "Cửa Hàng Trang Sức"
+        "zh-CN": "装点经验道具 ",
+        "en": "Equipment EXP Items ",
+        "vi": "Đạo cụ kinh nghiệm trang bị"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "餐厅",
-      "sourceKey": "Enum.BuildTypeRestaurant",
+      "sourceTerm": "博物馆道具",
+      "sourceKey": "Enum.RewardGoodsAbitique",
       "observed": {
-        "zh-CN": "餐厅",
-        "en": "Restaurant",
-        "vi": "Nhà Hàng"
+        "zh-CN": "博物馆道具",
+        "en": "Museum Items",
+        "vi": "Đạo cụ bảo tàng"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "伐木场",
-      "sourceKey": "Enum.BuildTypeSawmill",
+      "sourceTerm": "稀有度（星级）",
+      "sourceKey": "Enum.RareNil",
       "observed": {
-        "zh-CN": "伐木场",
-        "en": "Sawmill",
-        "vi": "Xưởng Cưa"
+        "zh-CN": "稀有度（星级）",
+        "en": "Rarity (stars)",
+        "vi": "Độ hiếm (mức sao)"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "仓库",
-      "sourceKey": "Enum.BuildTypeStorage",
+      "sourceTerm": "6星",
+      "sourceKey": "Enum.Rare6",
       "observed": {
-        "zh-CN": "仓库",
-        "en": "Storage",
-        "vi": "Kho Hàng"
+        "zh-CN": "6星",
+        "en": "6 stars",
+        "vi": "6 sao"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "群体输出",
-      "sourceKey": "Enum.CareerAoE",
+      "sourceTerm": "5星",
+      "sourceKey": "Enum.Rare5",
       "observed": {
-        "zh-CN": "群体输出",
-        "en": "AoE Attack",
-        "vi": "Sát Thương Diện Rộng"
+        "zh-CN": "5星",
+        "en": "5 stars",
+        "vi": "5 sao"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "输出",
-      "sourceKey": "Enum.CareerDamage",
+      "sourceTerm": "4星",
+      "sourceKey": "Enum.Rare4",
       "observed": {
-        "zh-CN": "输出",
-        "en": "Attack",
-        "vi": "Sát Thương"
+        "zh-CN": "4星",
+        "en": "4 stars",
+        "vi": "4 sao"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "治疗",
-      "sourceKey": "Enum.CareerHealer",
+      "sourceTerm": "3星",
+      "sourceKey": "Enum.Rare3",
       "observed": {
-        "zh-CN": "治疗",
-        "en": "Healer",
-        "vi": "Trị Liệu"
+        "zh-CN": "3星",
+        "en": "3 stars",
+        "vi": "3 sao"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "职业",
-      "sourceKey": "Enum.CareerNil",
+      "sourceTerm": "2星",
+      "sourceKey": "Enum.Rare2",
       "observed": {
-        "zh-CN": "职业",
-        "en": "Role",
-        "vi": "Vai trò"
+        "zh-CN": "2星",
+        "en": "2 stars",
+        "vi": "2 sao"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "单体输出",
-      "sourceKey": "Enum.CareerSingleTarget",
+      "sourceTerm": "1星",
+      "sourceKey": "Enum.Rare1",
       "observed": {
-        "zh-CN": "单体输出",
-        "en": "Single-target Attack",
-        "vi": "Sát Thương Đơn Mục Tiêu"
+        "zh-CN": "1星",
+        "en": "1 star",
+        "vi": "1 sao"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "召唤输出",
-      "sourceKey": "Enum.CareerSummoner",
+      "sourceTerm": "诺瓦帝国",
+      "sourceKey": "Enum.PowerNova",
       "observed": {
-        "zh-CN": "召唤输出",
-        "en": "Summon Attack",
-        "vi": "Sát Thương Triệu Hồi"
+        "zh-CN": "诺瓦帝国",
+        "en": "Nova Empire",
+        "vi": "Đế Quốc Nova"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "辅助",
-      "sourceKey": "Enum.CareerSupport",
+      "sourceTerm": "西西弗斯",
+      "sourceKey": "Enum.PowerSisyphean",
       "observed": {
-        "zh-CN": "辅助",
-        "en": "Support",
-        "vi": "Hỗ Trợ"
+        "zh-CN": "西西弗斯",
+        "en": "Sisyphus",
+        "vi": "Sisyphus"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "战士",
-      "sourceKey": "Enum.CareerWarrior",
+      "sourceTerm": "齐零科技",
+      "sourceKey": "Enum.PowerQilingTech",
       "observed": {
-        "zh-CN": "战士",
-        "en": "Defense",
-        "vi": "Thủ Hộ"
+        "zh-CN": "齐零科技",
+        "en": "Zero-Alignment Technologies",
+        "vi": "Tập đoàn Công nghệ Zero-Alignment"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "装备强化1点经验对应多少贝里",
-      "sourceKey": "Enum.CommonIdEquipExpToCoin",
+      "sourceTerm": "赤潮",
+      "sourceKey": "Enum.PowerZeroera",
       "observed": {
-        "zh-CN": "装备强化1点经验对应多少贝里",
-        "en": "Cree per 1 point of equipment enhancement EXP",
-        "vi": "1 điểm kinh nghiệm cường hóa trang bị đổi được bao nhiêu Cree"
+        "zh-CN": "赤潮",
+        "en": "Scarlet Tide",
+        "vi": "Thủy Triều Đỏ"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "Common.ID 枚举",
-      "sourceKey": "Enum.CommonIdNil",
+      "sourceTerm": "云梦",
+      "sourceKey": "Enum.PowerYunmeng",
       "observed": {
-        "zh-CN": "Common.ID 枚举",
-        "en": "Common.IDs",
-        "vi": "Enum Common.ID"
+        "zh-CN": "云梦",
+        "en": "Yunmeng",
+        "vi": "Yunmeng"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "爬塔次数",
-      "sourceKey": "Enum.DungeonConsumeTypeLimitNum",
+      "sourceTerm": "维多利亚",
+      "sourceKey": "Enum.PowerVictoria",
       "observed": {
-        "zh-CN": "爬塔次数",
-        "en": "Tower Climb Attempts",
-        "vi": "Số lượt leo tháp"
+        "zh-CN": "维多利亚",
+        "en": "Victoria",
+        "vi": "Victoria"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "副本开启消耗类型(0不消耗)",
-      "sourceKey": "Enum.DungeonConsumeTypeNil",
+      "sourceTerm": "阵营",
+      "sourceKey": "Enum.PowerNil",
       "observed": {
-        "zh-CN": "副本开启消耗类型(0不消耗)",
-        "en": "Dungeon entry cost type (0 = free)",
-        "vi": "Loại tiêu hao mở phó bản (0 = không tiêu hao)"
+        "zh-CN": "阵营",
+        "en": "Faction",
+        "vi": "Phe phái"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "体力",
-      "sourceKey": "Enum.DungeonConsumeTypeVitality",
+      "sourceTerm": "纳维诺",
+      "sourceKey": "Enum.PowerNavino",
       "observed": {
-        "zh-CN": "体力",
-        "en": "Stamina",
-        "vi": "Thể lực"
+        "zh-CN": "纳维诺",
+        "en": "Navino",
+        "vi": "Navino"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "当前活动",
-      "sourceKey": "Enum.DungeonTypeActivity",
+      "sourceTerm": "埃兰",
+      "sourceKey": "Enum.PowerEran",
       "observed": {
-        "zh-CN": "当前活动",
-        "en": "Current Activity",
-        "vi": "Hoạt động hiện tại"
+        "zh-CN": "埃兰",
+        "en": "Elan",
+        "vi": "Elan"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "BOSS挑战",
-      "sourceKey": "Enum.DungeonTypeBoss",
+      "sourceTerm": "阿特拉斯",
+      "sourceKey": "Enum.PowerAtlas",
       "observed": {
-        "zh-CN": "BOSS挑战",
-        "en": "BOSS Challenge",
-        "vi": "Thử thách BOSS"
+        "zh-CN": "阿特拉斯",
+        "en": "Atlas",
+        "vi": "Atlas"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "好感度关卡",
-      "sourceKey": "Enum.DungeonTypeLikability",
+      "sourceTerm": "方舟",
+      "sourceKey": "Enum.PowerArk",
       "observed": {
-        "zh-CN": "好感度关卡",
-        "en": "Affinity Stage",
-        "vi": "Màn Độ Thân Thiết"
+        "zh-CN": "方舟",
+        "en": "Ark",
+        "vi": "Ark"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "主航线",
-      "sourceKey": "Enum.DungeonTypeMain",
+      "sourceTerm": "新手",
+      "sourceKey": "Enum.GachaTypeRookie",
       "observed": {
-        "zh-CN": "主航线",
-        "en": "Main Route",
-        "vi": "Tuyến chính"
+        "zh-CN": "新手",
+        "en": "Beginner",
+        "vi": "Tân thủ"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "副本类型",
-      "sourceKey": "Enum.DungeonTypeNil",
+      "sourceTerm": "常规",
+      "sourceKey": "Enum.GachaTypeNormal",
       "observed": {
-        "zh-CN": "副本类型",
-        "en": "Dungeon Type",
-        "vi": "Loại phó bản"
+        "zh-CN": "常规",
+        "en": "Standard",
+        "vi": "Thường"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "剧情关卡",
-      "sourceKey": "Enum.DungeonTypePlot",
+      "sourceTerm": "抽卡类型",
+      "sourceKey": "Enum.GachaTypeNil",
       "observed": {
-        "zh-CN": "剧情关卡",
-        "en": "Story Stage",
-        "vi": "Màn cốt truyện"
+        "zh-CN": "抽卡类型",
+        "en": "Gacha Type",
+        "vi": "Loại quay thẻ"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "探索线",
-      "sourceKey": "Enum.DungeonTypeSide",
+      "sourceTerm": "限时",
+      "sourceKey": "Enum.GachaTypeActivity",
       "observed": {
-        "zh-CN": "探索线",
-        "en": "Exploration Route",
-        "vi": "Tuyến khám phá"
+        "zh-CN": "限时",
+        "en": "Limited-Time",
+        "vi": "Giới hạn thời gian"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "故事一览",
-      "sourceKey": "Enum.DungeonTypeStory",
+      "sourceTerm": "通关关卡{0}",
+      "sourceKey": "Enum.EventTypePreStage",
       "observed": {
-        "zh-CN": "故事一览",
-        "en": "Story Overview",
-        "vi": "Tổng quan câu chuyện"
+        "zh-CN": "通关关卡{0}",
+        "en": "Clear stage {0}",
+        "vi": "Vượt màn {0}"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "爬塔关卡",
-      "sourceKey": "Enum.DungeonTypeTower",
+      "sourceTerm": "领航者领阶达到{0}",
+      "sourceKey": "Enum.EventTypePlayerLevel",
       "observed": {
-        "zh-CN": "爬塔关卡",
-        "en": "Tower Climb Stage",
-        "vi": "Màn leo tháp"
+        "zh-CN": "领航者领阶达到{0}",
+        "en": "Player level reaches {0}",
+        "vi": "Cấp người chơi đạt {0}"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "失序者{0}的好感度达到{1}级",
+      "sourceKey": "Enum.EventTypeHeroLikability",
+      "observed": {
+        "zh-CN": "失序者{0}的好感度达到{1}级",
+        "en": "Partner {0} reaches Affinity Lv. {1}",
+        "vi": "Độ Thân Thiết của đồng đội {0} đạt cấp {1}"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "建筑{0}等级达到{1}级",
+      "sourceKey": "Enum.EventTypeBuildingLevel",
+      "observed": {
+        "zh-CN": "建筑{0}等级达到{1}级",
+        "en": "{0} reaches Lv. {1}",
+        "vi": "Công trình {0} đạt cấp {1}"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "武器",
+      "sourceKey": "Enum.EquipPositionWeapon",
+      "observed": {
+        "zh-CN": "武器",
+        "en": "Weapon",
+        "vi": "Vũ khí"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "专用戒指2",
+      "sourceKey": "Enum.EquipPositionRing",
+      "observed": {
+        "zh-CN": "专用戒指2",
+        "en": "Exclusive Ring 2",
+        "vi": "Nhẫn chuyên dụng 2"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "装备部位枚举",
+      "sourceKey": "Enum.EquipPositionNil",
+      "observed": {
+        "zh-CN": "装备部位枚举",
+        "en": "Equipment slot",
+        "vi": "Vị trí trang bị"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "腿",
+      "sourceKey": "Enum.EquipPositionLeg",
+      "observed": {
+        "zh-CN": "腿",
+        "en": "Legs",
+        "vi": "Chân"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "头",
+      "sourceKey": "Enum.EquipPositionHead",
+      "observed": {
+        "zh-CN": "头",
+        "en": "Head",
+        "vi": "Đầu"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "胸",
+      "sourceKey": "Enum.EquipPositionChest",
+      "observed": {
+        "zh-CN": "胸",
+        "en": "Chest",
+        "vi": "Thân"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "饰品2",
+      "sourceKey": "Enum.EquipPositionAccessory2",
+      "observed": {
+        "zh-CN": "饰品2",
+        "en": "Accessory 2",
+        "vi": "Trang sức 2"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "饰品",
+      "sourceKey": "Enum.EquipPositionAccessory",
+      "observed": {
+        "zh-CN": "饰品",
+        "en": "Accessory",
+        "vi": "Trang sức"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
@@ -621,50 +731,6 @@
         "zh-CN": "元素",
         "en": "Element",
         "vi": "Nguyên tố"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "电",
-      "sourceKey": "Enum.ElementElectricity",
-      "observed": {
-        "zh-CN": "电",
-        "en": "Electric",
-        "vi": "Điện"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "火",
-      "sourceKey": "Enum.ElementFire",
-      "observed": {
-        "zh-CN": "火",
-        "en": "Fire",
-        "vi": "Lửa"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "水冰",
-      "sourceKey": "Enum.ElementFrost",
-      "observed": {
-        "zh-CN": "水冰",
-        "en": "Ice",
-        "vi": "Băng"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "自然",
-      "sourceKey": "Enum.ElementNature",
-      "observed": {
-        "zh-CN": "自然",
-        "en": "Nature",
-        "vi": "Thiên Nhiên"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
@@ -692,133 +758,639 @@
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "饰品",
-      "sourceKey": "Enum.EquipPositionAccessory",
+      "sourceTerm": "自然",
+      "sourceKey": "Enum.ElementNature",
       "observed": {
-        "zh-CN": "饰品",
-        "en": "Accessory",
-        "vi": "Trang sức"
+        "zh-CN": "自然",
+        "en": "Nature",
+        "vi": "Thiên Nhiên"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "饰品2",
-      "sourceKey": "Enum.EquipPositionAccessory2",
+      "sourceTerm": "水冰",
+      "sourceKey": "Enum.ElementFrost",
       "observed": {
-        "zh-CN": "饰品2",
-        "en": "Accessory 2",
-        "vi": "Trang sức 2"
+        "zh-CN": "水冰",
+        "en": "Ice",
+        "vi": "Băng"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "胸",
-      "sourceKey": "Enum.EquipPositionChest",
+      "sourceTerm": "火",
+      "sourceKey": "Enum.ElementFire",
       "observed": {
-        "zh-CN": "胸",
-        "en": "Chest",
-        "vi": "Thân"
+        "zh-CN": "火",
+        "en": "Fire",
+        "vi": "Lửa"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "头",
-      "sourceKey": "Enum.EquipPositionHead",
+      "sourceTerm": "电",
+      "sourceKey": "Enum.ElementElectricity",
       "observed": {
-        "zh-CN": "头",
-        "en": "Head",
-        "vi": "Đầu"
+        "zh-CN": "电",
+        "en": "Electric",
+        "vi": "Điện"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "腿",
-      "sourceKey": "Enum.EquipPositionLeg",
+      "sourceTerm": "探索线",
+      "sourceKey": "Enum.DungeonTypeSide",
       "observed": {
-        "zh-CN": "腿",
-        "en": "Legs",
-        "vi": "Chân"
+        "zh-CN": "探索线",
+        "en": "Exploration Route",
+        "vi": "Tuyến khám phá"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "装备部位枚举",
-      "sourceKey": "Enum.EquipPositionNil",
+      "sourceTerm": "航程回览",
+      "sourceKey": "Enum.DungeonTypeStory",
       "observed": {
-        "zh-CN": "装备部位枚举",
-        "en": "Equipment slot",
-        "vi": "Vị trí trang bị"
+        "zh-CN": "航程回览",
+        "en": "Story Overview",
+        "vi": "Tổng quan câu chuyện"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "专用戒指2",
-      "sourceKey": "Enum.EquipPositionRing",
+      "sourceTerm": "深渊秘境",
+      "sourceKey": "Enum.DungeonTypeTower",
       "observed": {
-        "zh-CN": "专用戒指2",
-        "en": "Exclusive Ring 2",
-        "vi": "Nhẫn chuyên dụng 2"
+        "zh-CN": "深渊秘境",
+        "en": "Tower Climb Stage",
+        "vi": "Màn leo tháp"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "武器",
-      "sourceKey": "Enum.EquipPositionWeapon",
+      "sourceTerm": "剧情关卡",
+      "sourceKey": "Enum.DungeonTypePlot",
       "observed": {
-        "zh-CN": "武器",
-        "en": "Weapon",
-        "vi": "Vũ khí"
+        "zh-CN": "剧情关卡",
+        "en": "Story Stage",
+        "vi": "Màn cốt truyện"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "建筑{0}等级达到{1}级",
-      "sourceKey": "Enum.EventTypeBuildingLevel",
+      "sourceTerm": "副本类型",
+      "sourceKey": "Enum.DungeonTypeNil",
       "observed": {
-        "zh-CN": "建筑{0}等级达到{1}级",
-        "en": "{0} reaches Lv. {1}",
-        "vi": "Công trình {0} đạt cấp {1}"
+        "zh-CN": "副本类型",
+        "en": "Dungeon Type",
+        "vi": "Loại phó bản"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "伙伴{0}的好感度达到{1}级",
-      "sourceKey": "Enum.EventTypeHeroLikability",
+      "sourceTerm": "主航线",
+      "sourceKey": "Enum.DungeonTypeMain",
       "observed": {
-        "zh-CN": "伙伴{0}的好感度达到{1}级",
-        "en": "Partner {0} reaches Affinity Lv. {1}",
-        "vi": "Độ Thân Thiết của đồng đội {0} đạt cấp {1}"
+        "zh-CN": "主航线",
+        "en": "Main Route",
+        "vi": "Tuyến chính"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "玩家等级达到{0}级",
-      "sourceKey": "Enum.EventTypePlayerLevel",
+      "sourceTerm": "好感度关卡",
+      "sourceKey": "Enum.DungeonTypeLikability",
       "observed": {
-        "zh-CN": "玩家等级达到{0}级",
-        "en": "Player level reaches {0}",
-        "vi": "Cấp người chơi đạt {0}"
+        "zh-CN": "好感度关卡",
+        "en": "Affinity Stage",
+        "vi": "Màn Độ Thân Thiết"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "通关关卡{0}",
-      "sourceKey": "Enum.EventTypePreStage",
+      "sourceTerm": "BOSS挑战",
+      "sourceKey": "Enum.DungeonTypeBoss",
       "observed": {
-        "zh-CN": "通关关卡{0}",
-        "en": "Clear stage {0}",
-        "vi": "Vượt màn {0}"
+        "zh-CN": "BOSS挑战",
+        "en": "BOSS Challenge",
+        "vi": "Thử thách BOSS"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "当前活动",
+      "sourceKey": "Enum.DungeonTypeActivity",
+      "observed": {
+        "zh-CN": "当前活动",
+        "en": "Current Activity",
+        "vi": "Hoạt động hiện tại"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "体力",
+      "sourceKey": "Enum.DungeonConsumeTypeVitality",
+      "observed": {
+        "zh-CN": "体力",
+        "en": "Stamina",
+        "vi": "Thể lực"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "副本开启消耗类型(0不消耗)",
+      "sourceKey": "Enum.DungeonConsumeTypeNil",
+      "observed": {
+        "zh-CN": "副本开启消耗类型(0不消耗)",
+        "en": "Dungeon entry cost type (0 = free)",
+        "vi": "Loại tiêu hao mở phó bản (0 = không tiêu hao)"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "爬塔次数",
+      "sourceKey": "Enum.DungeonConsumeTypeLimitNum",
+      "observed": {
+        "zh-CN": "爬塔次数",
+        "en": "Tower Climb Attempts",
+        "vi": "Số lượt leo tháp"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "Common.ID 枚举",
+      "sourceKey": "Enum.CommonIdNil",
+      "observed": {
+        "zh-CN": "Common.ID 枚举",
+        "en": "Common.IDs",
+        "vi": "Enum Common.ID"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "装备强化1点经验对应多少贝里",
+      "sourceKey": "Enum.CommonIdEquipExpToCoin",
+      "observed": {
+        "zh-CN": "装备强化1点经验对应多少贝里",
+        "en": "Cree per 1 point of equipment enhancement EXP",
+        "vi": "1 điểm kinh nghiệm cường hóa trang bị đổi được bao nhiêu Cree"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "泯灭",
+      "sourceKey": "Enum.CareerDamage",
+      "observed": {
+        "zh-CN": "泯灭",
+        "en": "Attack",
+        "vi": "Sát Thương"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "铁卫",
+      "sourceKey": "Enum.CareerWarrior",
+      "observed": {
+        "zh-CN": "铁卫",
+        "en": "Defense",
+        "vi": "Thủ Hộ"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "谐律",
+      "sourceKey": "Enum.CareerSupport",
+      "observed": {
+        "zh-CN": "谐律",
+        "en": "Support",
+        "vi": "Hỗ Trợ"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "泯灭",
+      "sourceKey": "Enum.CareerSummoner",
+      "observed": {
+        "zh-CN": "泯灭",
+        "en": "Summon Attack",
+        "vi": "Sát Thương Triệu Hồi"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "泯灭",
+      "sourceKey": "Enum.CareerSingleTarget",
+      "observed": {
+        "zh-CN": "泯灭",
+        "en": "Single-target Attack",
+        "vi": "Sát Thương Đơn Mục Tiêu"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "职业",
+      "sourceKey": "Enum.CareerNil",
+      "observed": {
+        "zh-CN": "职业",
+        "en": "Role",
+        "vi": "Vai trò"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "谐律",
+      "sourceKey": "Enum.CareerHealer",
+      "observed": {
+        "zh-CN": "谐律",
+        "en": "Healer",
+        "vi": "Trị Liệu"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "泯灭",
+      "sourceKey": "Enum.CareerAoE",
+      "observed": {
+        "zh-CN": "泯灭",
+        "en": "AoE Attack",
+        "vi": "Sát Thương Diện Rộng"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "制造台",
+      "sourceKey": "Enum.BuildTypeCraftbench",
+      "observed": {
+        "zh-CN": "制造台",
+        "en": "Crafting Bench",
+        "vi": "Bàn Chế Tạo"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "料理台",
+      "sourceKey": "Enum.BuildTypeCookbench",
+      "observed": {
+        "zh-CN": "料理台",
+        "en": "Cooking Station",
+        "vi": "Bàn Nấu Ăn"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "农场",
+      "sourceKey": "Enum.BuildTypeFarmland",
+      "observed": {
+        "zh-CN": "农场",
+        "en": "Farm",
+        "vi": "Nông Trại"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "仓库",
+      "sourceKey": "Enum.BuildTypeStorage",
+      "observed": {
+        "zh-CN": "仓库",
+        "en": "Storage",
+        "vi": "Kho Hàng"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "伐木场",
+      "sourceKey": "Enum.BuildTypeSawmill",
+      "observed": {
+        "zh-CN": "伐木场",
+        "en": "Sawmill",
+        "vi": "Xưởng Cưa"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "餐厅",
+      "sourceKey": "Enum.BuildTypeRestaurant",
+      "observed": {
+        "zh-CN": "餐厅",
+        "en": "Restaurant",
+        "vi": "Nhà Hàng"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "饰品店",
+      "sourceKey": "Enum.BuildTypeOrnamentStore",
+      "observed": {
+        "zh-CN": "饰品店",
+        "en": "Accessory Shop",
+        "vi": "Cửa Hàng Trang Sức"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "建筑类型",
+      "sourceKey": "Enum.BuildTypeNil",
+      "observed": {
+        "zh-CN": "建筑类型",
+        "en": "Building Type",
+        "vi": "Loại công trình"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "交易所",
+      "sourceKey": "Enum.BuildTypeMarket",
+      "observed": {
+        "zh-CN": "交易所",
+        "en": "Exchange",
+        "vi": "Sàn Giao Dịch"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "医疗站",
+      "sourceKey": "Enum.BuildTypeHospital",
+      "observed": {
+        "zh-CN": "医疗站",
+        "en": "Medical Station",
+        "vi": "Trạm Y Tế"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "城镇大厅",
+      "sourceKey": "Enum.BuildTypeHall",
+      "observed": {
+        "zh-CN": "城镇大厅",
+        "en": "Town Hall",
+        "vi": "Đại Sảnh Thị Trấn"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "强化所",
+      "sourceKey": "Enum.BuildTypeEnhanceHall",
+      "observed": {
+        "zh-CN": "强化所",
+        "en": "Enhancement Hall",
+        "vi": "Khu Cường Hóa"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "装配店",
+      "sourceKey": "Enum.BuildTypeArmorStore",
+      "observed": {
+        "zh-CN": "装配店",
+        "en": "Assembly Shop",
+        "vi": "Xưởng Lắp Ráp"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "永久型蓝图",
+      "sourceKey": "Enum.BlueTypePermanent",
+      "observed": {
+        "zh-CN": "永久型蓝图",
+        "en": "Permanent Blueprint",
+        "vi": "Bản vẽ vĩnh viễn"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "蓝图类型",
+      "sourceKey": "Enum.BlueTypeNil",
+      "observed": {
+        "zh-CN": "蓝图类型",
+        "en": "Blueprint Type",
+        "vi": "Loại bản vẽ"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "消耗型蓝图, 每次使用后消耗一个",
+      "sourceKey": "Enum.BlueTypeConsumed",
+      "observed": {
+        "zh-CN": "消耗型蓝图, 每次使用后消耗一个",
+        "en": "Consumable blueprint; one is used up each time",
+        "vi": "Bản vẽ tiêu hao, mỗi lần sử dụng tiêu hao một bản"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "饥饿",
+      "sourceKey": "Enum.AttrTypeCurrentStamina",
+      "observed": {
+        "zh-CN": "饥饿",
+        "en": "Hunger",
+        "vi": "Độ Đói"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "活力",
+      "sourceKey": "Enum.AttrTypeCurrentHP",
+      "observed": {
+        "zh-CN": "活力",
+        "en": "Vitality",
+        "vi": "Sinh Lực"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "穿透强度",
+      "sourceKey": "Enum.AttrTypePierceStrMil",
+      "observed": {
+        "zh-CN": "穿透强度",
+        "en": "Penetration Strength",
+        "vi": "Sức Mạnh Xuyên Thấu"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "穿透率",
+      "sourceKey": "Enum.AttrTypePierceMil",
+      "observed": {
+        "zh-CN": "穿透率",
+        "en": "Penetration",
+        "vi": "Xuyên Thấu"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "属性枚举",
+      "sourceKey": "Enum.AttrTypeNil",
+      "observed": {
+        "zh-CN": "属性枚举",
+        "en": "Attribute",
+        "vi": "Thuộc tính"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "血量",
+      "sourceKey": "Enum.AttrTypeHp",
+      "observed": {
+        "zh-CN": "血量",
+        "en": "Max HP",
+        "vi": "HP"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "命中率",
+      "sourceKey": "Enum.AttrTypeHitMil",
+      "observed": {
+        "zh-CN": "命中率",
+        "en": "Hit",
+        "vi": "Chính Xác"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "闪避率",
+      "sourceKey": "Enum.AttrTypeEvaMil",
+      "observed": {
+        "zh-CN": "闪避率",
+        "en": "Evasion",
+        "vi": "Né Tránh"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "防御",
+      "sourceKey": "Enum.AttrTypeDef",
+      "observed": {
+        "zh-CN": "防御",
+        "en": "DEF",
+        "vi": "Phòng Ngự"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "抗暴击率",
+      "sourceKey": "Enum.AttrTypeCriResMil",
+      "observed": {
+        "zh-CN": "抗暴击率",
+        "en": "CRIT RES",
+        "vi": "Kháng Bạo Kích"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "暴击率",
+      "sourceKey": "Enum.AttrTypeCriMil",
+      "observed": {
+        "zh-CN": "暴击率",
+        "en": "CRIT Rate",
+        "vi": "Bạo Kích"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "韧性",
+      "sourceKey": "Enum.AttrTypeCriDmgRedMil",
+      "observed": {
+        "zh-CN": "韧性",
+        "en": "CRIT DMG Reduction",
+        "vi": "Giảm Sát Thương Bạo Kích"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "暴击伤害",
+      "sourceKey": "Enum.AttrTypeCriDmgMil",
+      "observed": {
+        "zh-CN": "暴击伤害",
+        "en": "CRIT DMG",
+        "vi": "Sát Thương Bạo Kích"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "格挡强度",
+      "sourceKey": "Enum.AttrTypeBlockStrMil",
+      "observed": {
+        "zh-CN": "格挡强度",
+        "en": "Block Strength",
+        "vi": "Sức Mạnh Đỡ Đòn"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "格挡率",
+      "sourceKey": "Enum.AttrTypeBlockMil",
+      "observed": {
+        "zh-CN": "格挡率",
+        "en": "Block",
+        "vi": "Đỡ Đòn"
+      },
+      "origin": "source-enum",
+      "approvalStatus": "source-string-not-glossary-approved"
+    },
+    {
+      "sourceTerm": "攻击",
+      "sourceKey": "Enum.AttrTypeAtt",
+      "observed": {
+        "zh-CN": "攻击",
+        "en": "ATK",
+        "vi": "Tấn Công"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
@@ -835,584 +1407,12 @@
       "approvalStatus": "source-string-not-glossary-approved"
     },
     {
-      "sourceTerm": "限时",
-      "sourceKey": "Enum.GachaTypeActivity",
+      "sourceTerm": "治疗加成",
+      "sourceKey": "Enum.AttrTypeHealMil",
       "observed": {
-        "zh-CN": "限时",
-        "en": "Limited-Time",
-        "vi": "Giới hạn thời gian"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "抽卡类型",
-      "sourceKey": "Enum.GachaTypeNil",
-      "observed": {
-        "zh-CN": "抽卡类型",
-        "en": "Gacha Type",
-        "vi": "Loại quay thẻ"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "常规",
-      "sourceKey": "Enum.GachaTypeNormal",
-      "observed": {
-        "zh-CN": "常规",
-        "en": "Standard",
-        "vi": "Thường"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "新手",
-      "sourceKey": "Enum.GachaTypeRookie",
-      "observed": {
-        "zh-CN": "新手",
-        "en": "Beginner",
-        "vi": "Tân thủ"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "后排",
-      "sourceKey": "Enum.PositionBack",
-      "observed": {
-        "zh-CN": "后排",
-        "en": "Back row",
-        "vi": "Hàng sau"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "前排",
-      "sourceKey": "Enum.PositionFront",
-      "observed": {
-        "zh-CN": "前排",
-        "en": "Front row",
-        "vi": "Hàng trước"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "中排",
-      "sourceKey": "Enum.PositionMiddle",
-      "observed": {
-        "zh-CN": "中排",
-        "en": "Middle row",
-        "vi": "Hàng giữa"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "站位",
-      "sourceKey": "Enum.PositionNil",
-      "observed": {
-        "zh-CN": "站位",
-        "en": "Position",
-        "vi": "Vị trí"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "方舟",
-      "sourceKey": "Enum.PowerArk",
-      "observed": {
-        "zh-CN": "方舟",
-        "en": "Ark",
-        "vi": "Ark"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "阿特拉斯",
-      "sourceKey": "Enum.PowerAtlas",
-      "observed": {
-        "zh-CN": "阿特拉斯",
-        "en": "Atlas",
-        "vi": "Atlas"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "埃兰",
-      "sourceKey": "Enum.PowerEran",
-      "observed": {
-        "zh-CN": "埃兰",
-        "en": "Elan",
-        "vi": "Elan"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "纳维诺",
-      "sourceKey": "Enum.PowerNavino",
-      "observed": {
-        "zh-CN": "纳维诺",
-        "en": "Navino",
-        "vi": "Navino"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "阵营",
-      "sourceKey": "Enum.PowerNil",
-      "observed": {
-        "zh-CN": "阵营",
-        "en": "Faction",
-        "vi": "Phe phái"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "诺瓦帝国",
-      "sourceKey": "Enum.PowerNova",
-      "observed": {
-        "zh-CN": "诺瓦帝国",
-        "en": "Nova Empire",
-        "vi": "Đế Quốc Nova"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "齐零科技",
-      "sourceKey": "Enum.PowerQilingTech",
-      "observed": {
-        "zh-CN": "齐零科技",
-        "en": "Zero-Alignment Technologies",
-        "vi": "Tập đoàn Công nghệ Zero-Alignment"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "西西弗斯",
-      "sourceKey": "Enum.PowerSisyphean",
-      "observed": {
-        "zh-CN": "西西弗斯",
-        "en": "Sisyphus",
-        "vi": "Sisyphus"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "维多利亚",
-      "sourceKey": "Enum.PowerVictoria",
-      "observed": {
-        "zh-CN": "维多利亚",
-        "en": "Victoria",
-        "vi": "Victoria"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "云梦",
-      "sourceKey": "Enum.PowerYunmeng",
-      "observed": {
-        "zh-CN": "云梦",
-        "en": "Yunmeng",
-        "vi": "Yunmeng"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "赤潮",
-      "sourceKey": "Enum.PowerZeroera",
-      "observed": {
-        "zh-CN": "赤潮",
-        "en": "Scarlet Tide",
-        "vi": "Thủy Triều Đỏ"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "1星",
-      "sourceKey": "Enum.Rare1",
-      "observed": {
-        "zh-CN": "1星",
-        "en": "1 star",
-        "vi": "1 sao"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "2星",
-      "sourceKey": "Enum.Rare2",
-      "observed": {
-        "zh-CN": "2星",
-        "en": "2 stars",
-        "vi": "2 sao"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "3星",
-      "sourceKey": "Enum.Rare3",
-      "observed": {
-        "zh-CN": "3星",
-        "en": "3 stars",
-        "vi": "3 sao"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "4星",
-      "sourceKey": "Enum.Rare4",
-      "observed": {
-        "zh-CN": "4星",
-        "en": "4 stars",
-        "vi": "4 sao"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "5星",
-      "sourceKey": "Enum.Rare5",
-      "observed": {
-        "zh-CN": "5星",
-        "en": "5 stars",
-        "vi": "5 sao"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "6星",
-      "sourceKey": "Enum.Rare6",
-      "observed": {
-        "zh-CN": "6星",
-        "en": "6 stars",
-        "vi": "6 sao"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "稀有度（星级）",
-      "sourceKey": "Enum.RareNil",
-      "observed": {
-        "zh-CN": "稀有度（星级）",
-        "en": "Rarity (stars)",
-        "vi": "Độ hiếm (mức sao)"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "博物馆道具",
-      "sourceKey": "Enum.RewardGoodsAbitique",
-      "observed": {
-        "zh-CN": "博物馆道具",
-        "en": "Museum Items",
-        "vi": "Đạo cụ bảo tàng"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "装备经验道具 ",
-      "sourceKey": "Enum.RewardGoodsEquipEXP",
-      "observed": {
-        "zh-CN": "装备经验道具 ",
-        "en": "Equipment EXP Items ",
-        "vi": "Đạo cụ kinh nghiệm trang bị"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "餐饮道具",
-      "sourceKey": "Enum.RewardGoodsFood",
-      "observed": {
-        "zh-CN": "餐饮道具",
-        "en": "Food Items",
-        "vi": "Đạo cụ ẩm thực"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "人物经验道具",
-      "sourceKey": "Enum.RewardGoodsHeroEXP",
-      "observed": {
-        "zh-CN": "人物经验道具",
-        "en": "Character EXP Items",
-        "vi": "Đạo cụ kinh nghiệm nhân vật"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "普通材料道具",
-      "sourceKey": "Enum.RewardGoodsMaterial",
-      "observed": {
-        "zh-CN": "普通材料道具",
-        "en": "Generic Material Items",
-        "vi": "Đạo cụ vật liệu thường"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "医疗道具",
-      "sourceKey": "Enum.RewardGoodsMedic",
-      "observed": {
-        "zh-CN": "医疗道具",
-        "en": "Medical Items",
-        "vi": "Đạo cụ y tế"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "道具类型枚举",
-      "sourceKey": "Enum.RewardGoodsNil",
-      "observed": {
-        "zh-CN": "道具类型枚举",
-        "en": "Item Type Enum",
-        "vi": "Enum loại đạo cụ"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "消耗型道具",
-      "sourceKey": "Enum.RewardGoodsUsable",
-      "observed": {
-        "zh-CN": "消耗型道具",
-        "en": "Consumables",
-        "vi": "Đạo cụ tiêu hao"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "粮食",
-      "sourceKey": "Enum.RewardResCereal",
-      "observed": {
-        "zh-CN": "粮食",
-        "en": "Food",
-        "vi": "Lương thực"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "高级粮食",
-      "sourceKey": "Enum.RewardResCerealHigh",
-      "observed": {
-        "zh-CN": "高级粮食",
-        "en": "Advanced Food",
-        "vi": "Lương thực cao cấp"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "贝里",
-      "sourceKey": "Enum.RewardResCoin",
-      "observed": {
-        "zh-CN": "贝里",
-        "en": "Cree",
-        "vi": "Cree"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "钻石",
-      "sourceKey": "Enum.RewardResDiamond",
-      "observed": {
-        "zh-CN": "钻石",
-        "en": "Diamonds",
-        "vi": "Kim cương"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "资源枚举",
-      "sourceKey": "Enum.RewardResNil",
-      "observed": {
-        "zh-CN": "资源枚举",
-        "en": "Resource Enum",
-        "vi": "Enum tài nguyên"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "木头",
-      "sourceKey": "Enum.RewardResWood",
-      "observed": {
-        "zh-CN": "木头",
-        "en": "Wood",
-        "vi": "Gỗ"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "高级木材",
-      "sourceKey": "Enum.RewardResWoodHigh",
-      "observed": {
-        "zh-CN": "高级木材",
-        "en": "Advanced Timber",
-        "vi": "Gỗ cao cấp"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "蓝图",
-      "sourceKey": "Enum.RewardTypeBlueprint",
-      "observed": {
-        "zh-CN": "蓝图",
-        "en": "Blueprint",
-        "vi": "Bản vẽ"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "道具",
-      "sourceKey": "Enum.RewardTypeGoods",
-      "observed": {
-        "zh-CN": "道具",
-        "en": "Items",
-        "vi": "Đạo cụ"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "伙伴",
-      "sourceKey": "Enum.RewardTypeHero",
-      "observed": {
-        "zh-CN": "伙伴",
-        "en": "Partner",
-        "vi": "Đồng đội"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "奖励类型",
-      "sourceKey": "Enum.RewardTypeNil",
-      "observed": {
-        "zh-CN": "奖励类型",
-        "en": "Reward Type",
-        "vi": "Loại phần thưởng"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "资源",
-      "sourceKey": "Enum.RewardTypeRes",
-      "observed": {
-        "zh-CN": "资源",
-        "en": "Resources",
-        "vi": "Tài nguyên"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "通关",
-      "sourceKey": "Enum.TowerGoalTypeClear",
-      "observed": {
-        "zh-CN": "通关",
-        "en": "Clear the stage",
-        "vi": "Vượt ải"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "阵亡伙伴不超过{0}人",
-      "sourceKey": "Enum.TowerGoalTypeDeadMax",
-      "observed": {
-        "zh-CN": "阵亡伙伴不超过{0}人",
-        "en": "Fallen partners: no more than {0}",
-        "vi": "Không quá {0} đồng đội gục ngã"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "无伙伴阵亡",
-      "sourceKey": "Enum.TowerGoalTypeDeadMax.Zero",
-      "observed": {
-        "zh-CN": "无伙伴阵亡",
-        "en": "No partners fall",
-        "vi": "Không đồng đội nào gục ngã"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "通关时队伍剩余生命不低于{0}%",
-      "sourceKey": "Enum.TowerGoalTypeHpPercent",
-      "observed": {
-        "zh-CN": "通关时队伍剩余生命不低于{0}%",
-        "en": "Team HP at least {0}% on clear",
-        "vi": "Khi vượt ải, HP còn lại của đội không dưới {0}%"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "{0}秒内通关",
-      "sourceKey": "Enum.TowerGoalTypeTimeLimit",
-      "observed": {
-        "zh-CN": "{0}秒内通关",
-        "en": "Clear within {0}s",
-        "vi": "Vượt ải trong {0} giây"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "限时挑战",
-      "sourceKey": "Enum.TowerTypeLimited",
-      "observed": {
-        "zh-CN": "限时挑战",
-        "en": "Limited-Time Challenge",
-        "vi": "Thử thách giới hạn thời gian"
-      },
-      "origin": "source-enum",
-      "approvalStatus": "source-string-not-glossary-approved"
-    },
-    {
-      "sourceTerm": "常驻挑战",
-      "sourceKey": "Enum.TowerTypePermanent",
-      "observed": {
-        "zh-CN": "常驻挑战",
-        "en": "Permanent Challenge",
-        "vi": "Thử thách thường trực"
+        "zh-CN": "治疗加成",
+        "en": "Healing Bonus",
+        "vi": "Tăng Trị Liệu"
       },
       "origin": "source-enum",
       "approvalStatus": "source-string-not-glossary-approved"
@@ -1453,12 +1453,12 @@
         },
         {
           "sourceKey": "DesAXE_Attack_1",
-          "source": "用战斧吉他劈砍5码内最近的敌人，造成最大生命7%的物理伤害；每第3下顺势扫弦，对周围2码内敌人造成最大生命5%的物理伤害",
+          "source": "挥吉他劈砍当前仇恨最高的目标，造成最大生命12.6%的物理伤害，每第3下对周围2码内的敌人再造成最大生命2.5%的物理伤",
           "target": "Swings his battle-axe guitar at the nearest enemy within 5m, dealing Physical DM"
         },
         {
           "sourceKey": "DesAXE_Attack_1",
-          "source": "用战斧吉他劈砍5码内最近的敌人，造成最大生命7%的物理伤害；每第3下顺势扫弦，对周围2码内敌人造成最大生命5%的物理伤害",
+          "source": "挥吉他劈砍当前仇恨最高的目标，造成最大生命12.6%的物理伤害，每第3下对周围2码内的敌人再造成最大生命2.5%的物理伤",
           "target": "Swings his battle-axe guitar at the nearest enemy within 5m, dealing Physical DM"
         }
       ],
@@ -1476,12 +1476,12 @@
         },
         {
           "sourceKey": "DesHeming_Attack_1",
-          "source": "延迟1秒发射一针麻醉制剂（速度30），对击中的敌人造成攻击力75%的法术伤害，冷却2秒",
+          "source": "延迟1秒发射一针麻醉制剂（速度30），对击中的敌人造成75%攻击力的法术伤害。",
           "target": "After a 1s delay, fires a shot of anesthetic (speed 30), dealing Magic DMG equal"
         },
         {
           "sourceKey": "DesIgna_Attack_1",
-          "source": "法杖射出一团黛默的雾气，攻击11码内最近的敌人，造成攻击力50%的法术伤害，并附加1层「腐蚀」：防御降低3%，最多5层，",
+          "source": "法杖射出一团黛默的雾气，攻击11码内最近的敌人，造成50%攻击力的法术伤害，并附加1层「腐蚀」：防御降低3%，最多5层，",
           "target": "His staff shoots a ball of Daimo's mist at the nearest enemy within 11m, dealing"
         }
       ],
@@ -1522,12 +1522,12 @@
         },
         {
           "sourceKey": "AbyssBuffDes.90007",
-          "source": "战斗进行30秒时，己方当前生命值最低的伙伴获得自身最大生命10%的护盾，护盾耗尽后消失。",
+          "source": "战斗进行30秒时，己方当前生命值最低的失序者获得自身最大生命10%的护盾，护盾耗尽后消失。",
           "target": "At 30s into battle, the ally with the lowest current HP gains a Shield equal to "
         },
         {
           "sourceKey": "DesAXE_Attack_1",
-          "source": "用战斧吉他劈砍5码内最近的敌人，造成最大生命7%的物理伤害；每第3下顺势扫弦，对周围2码内敌人造成最大生命5%的物理伤害",
+          "source": "挥吉他劈砍当前仇恨最高的目标，造成最大生命12.6%的物理伤害，每第3下对周围2码内的敌人再造成最大生命2.5%的物理伤",
           "target": "Swings his battle-axe guitar at the nearest enemy within 5m, dealing Physical DM"
         }
       ],
@@ -1536,21 +1536,21 @@
     },
     {
       "term": "Alignment Technologies",
-      "occurrencesInEn": 48,
+      "occurrencesInEn": 46,
       "examples": [
         {
           "sourceKey": "AvgSummary.1001ps",
-          "source": "领航者在齐零科技的实验室里醒来，却想不起自己是谁。在发小奥普雷的劝说和一个陌生又熟悉的声音的指引下，领航者决定瞒下失忆，",
+          "source": "你在齐零科技的实验室里醒来，却想不起自己是谁。在发小奥普雷的劝说，以及一个陌生又熟悉的声音的指引下，你决定瞒下失忆，在蝎",
           "target": "You wake up in a Zero-Alignment Technologies lab with no memory of who you are. "
         },
         {
           "sourceKey": "AvgSummary.1002bb",
-          "source": "领航者趁机向奥普雷「补课」，了解齐零科技和蝎的来历。话音未落，灾祸竟突破赤晶防护袭击了齐零科技大楼，领航者在奥普雷的鼓励",
+          "source": "通过奥普雷的介绍，你大致了解了「齐零科技」以及蝎的身份，不等「补课」结束，灾祸竟突破赤晶防护袭击了齐零科技大楼，在奥普雷",
           "target": "From Opray you learn the basics about Zero-Alignment Technologies and who Parace"
         },
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险，委派西西弗斯号以后卫身份参加「特别临时行动」，前往巨神海。第一次亲眼见到西西弗斯号，领航",
+          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         }
       ],
@@ -1563,17 +1563,17 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1002bb",
-          "source": "领航者趁机向奥普雷「补课」，了解齐零科技和蝎的来历。话音未落，灾祸竟突破赤晶防护袭击了齐零科技大楼，领航者在奥普雷的鼓励",
+          "source": "通过奥普雷的介绍，你大致了解了「齐零科技」以及蝎的身份，不等「补课」结束，灾祸竟突破赤晶防护袭击了齐零科技大楼，在奥普雷",
           "target": "From Opray you learn the basics about Zero-Alignment Technologies and who Parace"
         },
         {
           "sourceKey": "AvgSummary.2004ps",
-          "source": "零悄悄送给领航者一颗赤晶，说想表达感谢，又请领航者再试一次失序能力。这次依旧什么也没看到，零却说，总觉得很久很久以前就见",
+          "source": "零特地制造了一个和你独处的机会，送给你一颗赤晶表示感谢，这是他现在身上仅有的「宝物」。你在他的拜托下再次尝试使用能力，但",
           "target": "Zero arranges some time alone with you and gives you a Scarlet Crystal in thanks"
         },
         {
           "sourceKey": "AvgSummary.2008ps",
-          "source": "领航者发现零在战斗中凭空变出了像是赤晶的武器，和奥普雷商量后，决定让零以普通船员的身份留下，暂时不告诉齐零科技。走廊里，",
+          "source": "零在战斗中凭空变出疑似赤晶的武器，事后却又无法重现这一能力，你和奥普雷商量后，决定先对此事保密，这时门外却突然传来异响，",
           "target": "In battle Zero conjures a weapon that looks like Scarlet Crystal out of thin air"
         }
       ],
@@ -1609,7 +1609,7 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1001ps",
-          "source": "领航者在齐零科技的实验室里醒来，却想不起自己是谁。在发小奥普雷的劝说和一个陌生又熟悉的声音的指引下，领航者决定瞒下失忆，",
+          "source": "你在齐零科技的实验室里醒来，却想不起自己是谁。在发小奥普雷的劝说，以及一个陌生又熟悉的声音的指引下，你决定瞒下失忆，在蝎",
           "target": "You wake up in a Zero-Alignment Technologies lab with no memory of who you are. "
         },
         {
@@ -1673,29 +1673,6 @@
       "approvalStatus": "unapproved-observation"
     },
     {
-      "term": "Nova Empire",
-      "occurrencesInEn": 24,
-      "examples": [
-        {
-          "sourceKey": "Enum.PowerNova",
-          "source": "诺瓦帝国",
-          "target": "Nova Empire"
-        },
-        {
-          "sourceKey": "FoodDes.700001",
-          "source": "香甜酥脆的口感广受孩子们的喜爱，又因方便携带，成了诺瓦帝国随处可见的特色零食之一。",
-          "target": "Children love its sweet, crisp taste, and because it is easy to carry it has bec"
-        },
-        {
-          "sourceKey": "HeroDes.5006",
-          "source": "在各种作品中扮演「英雄」的角色，几乎是诺瓦帝国人民心目中「英雄」的代名词，是正义与希望的化身。而为了成为自己心中真正的英",
-          "target": "Playing the role of a \"hero\" in all kinds of works, almost synonymous with \"hero"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
       "term": "Default Outfit",
       "occurrencesInEn": 24,
       "examples": [
@@ -1713,6 +1690,29 @@
           "sourceKey": "SkinName.300301",
           "source": "常服",
           "target": "Default Outfit"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
+      "term": "Ability Rating",
+      "occurrencesInEn": 23,
+      "examples": [
+        {
+          "sourceKey": "Heroinfo.3001",
+          "source": "【姓名】瑞冬\n【生日】2月20日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 仁心\n【社会身份】大祭司",
+          "target": "【Name】Rydon\n【Birthday】20/2\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】"
+        },
+        {
+          "sourceKey": "Heroinfo.3002",
+          "source": "【姓名】伊格那\n【生日】11月3日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 顽心\n【社会身份】神殿",
+          "target": "【Name】Igna\n【Birthday】3/11\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】K"
+        },
+        {
+          "sourceKey": "Heroinfo.3003",
+          "source": "【姓名】皮皮\n【生日】5月19日\n【出身地】西西弗斯号\n【势力】西西弗斯号\n【能力测评】D级 · 萌物\n【社会身份】荣誉",
+          "target": "【Name】Piece\n【Birthday】19/5\n【Birthplace】Sisyphus\n【Faction】Sisyphus\n【Ability Ratin"
         }
       ],
       "origin": "frequency-observation-en",
@@ -1765,6 +1765,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Nova Empire",
+      "occurrencesInEn": 21,
+      "examples": [
+        {
+          "sourceKey": "Enum.PowerNova",
+          "source": "诺瓦帝国",
+          "target": "Nova Empire"
+        },
+        {
+          "sourceKey": "FoodDes.700001",
+          "source": "香甜酥脆的口感广受孩子们的喜爱，又因方便携带，成了诺瓦帝国随处可见的特色零食之一。",
+          "target": "Children love its sweet, crisp taste, and because it is easy to carry it has bec"
+        },
+        {
+          "sourceKey": "HeroDes.5006",
+          "source": "在各种作品中扮演「英雄」的角色，几乎是诺瓦帝国人民心目中「英雄」的代名词，是正义与希望的化身。而为了成为自己心中真正的英",
+          "target": "Playing the role of a \"hero\" in all kinds of works, almost synonymous with \"hero"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Electric Blue Hero",
       "occurrencesInEn": 21,
       "examples": [
@@ -1798,7 +1821,7 @@
         },
         {
           "sourceKey": "UI.PhoneChat.CommPointTip",
-          "source": "通讯点数所有角色共用 · 每发一条消耗 1 点 · 每小时回复 1 点，最多 20 点",
+          "source": "通讯点数所有失序者共用 · 每发一条消耗 1 点 · 每小时回复 1 点，最多 20 点",
           "target": "Comm Points are shared by all characters · Each message costs 1 point · 1 point "
         },
         {
@@ -1918,7 +1941,7 @@
         },
         {
           "sourceKey": "Cookbench_NoHaveHero",
-          "source": "料理台：烹饪队列未指派伙伴",
+          "source": "料理台：烹饪队列未指派失序者",
           "target": "Cooking Station: no partner assigned to the cooking queue"
         }
       ],
@@ -2000,7 +2023,7 @@
       "examples": [
         {
           "sourceKey": "Enum.EventTypeHeroLikability",
-          "source": "伙伴{0}的好感度达到{1}级",
+          "source": "失序者{0}的好感度达到{1}级",
           "target": "Partner {0} reaches Affinity Lv. {1}"
         },
         {
@@ -2041,6 +2064,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Blood Type",
+      "occurrencesInEn": 17,
+      "examples": [
+        {
+          "sourceKey": "Heroinfo.3001",
+          "source": "【姓名】瑞冬\n【生日】2月20日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 仁心\n【社会身份】大祭司",
+          "target": "【Name】Rydon\n【Birthday】20/2\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】"
+        },
+        {
+          "sourceKey": "Heroinfo.3002",
+          "source": "【姓名】伊格那\n【生日】11月3日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 顽心\n【社会身份】神殿",
+          "target": "【Name】Igna\n【Birthday】3/11\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】K"
+        },
+        {
+          "sourceKey": "Heroinfo.4001",
+          "source": "【姓名】瑟瓦尔\n【生日】3月21日\n【出身地】阿特拉斯\n【势力】放逐者\n【能力测评】A级失序者·夜猎\n【社会身份】猎手\n",
+          "target": "【Name】Serval\n【Birthday】21/3\n【Birthplace】Atlas\n【Faction】Kẻ Lưu Đày\n【Ability Ratin"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Assembly Shop",
       "occurrencesInEn": 16,
       "examples": [
@@ -2069,17 +2115,17 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险，委派西西弗斯号以后卫身份参加「特别临时行动」，前往巨神海。第一次亲眼见到西西弗斯号，领航",
+          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         },
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险，委派西西弗斯号以后卫身份参加「特别临时行动」，前往巨神海。第一次亲眼见到西西弗斯号，领航",
+          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         },
         {
           "sourceKey": "AvgSummary.2009bb",
-          "source": "齐零科技的研究员发来通报：巨神海的0能量已经消失，特别临时行动就此结束，酬金也可以换成其他谢礼。躲着憋气的零刚松了口气，",
+          "source": "齐零科技向西西弗斯号同步消息，巨神海的0能量已经消失，此次行动顺利结束。众人刚准备松一口气，新序军团却又一次找上门来。",
           "target": "Zero-Alignment Technologies informs the Sisyphus that the Zero Energy in the Tit"
         }
       ],
@@ -2092,41 +2138,18 @@
       "examples": [
         {
           "sourceKey": "AvgSummary.1003ps",
-          "source": "蝎讲述了「0能量」的来历与危险，委派西西弗斯号以后卫身份参加「特别临时行动」，前往巨神海。第一次亲眼见到西西弗斯号，领航",
+          "source": "蝎讲述了「0能量」的来历与危险性，并委派西西弗斯号前往巨神海，支援蓝海卫队与齐零科技共同完成「特别临时行动」，调查0能量",
           "target": "Paracel explains the origin and dangers of \"Zero Energy\" and sends the Sisyphus "
         },
         {
           "sourceKey": "HeroStory.4004",
-          "source": "是西西弗斯号最坚固的堡垒，亦是船员中最强悍的战力。不论何种状况都能坦然接受，以积极的心态面对一切境遇，唯有阴雨天会让他稍",
+          "source": "每日计划——\n早晨\n6:00-6:45，起床早训（不得赖床！）\n7:00-7:15，早餐（注意蛋白摄入，切忌过量！）\n7",
           "target": "Daily schedule——\nMorning\n6:00-6:45, wake up and morning training (no lazing in b"
         },
         {
           "sourceKey": "HeroStory.4004",
-          "source": "是西西弗斯号最坚固的堡垒，亦是船员中最强悍的战力。不论何种状况都能坦然接受，以积极的心态面对一切境遇，唯有阴雨天会让他稍",
+          "source": "每日计划——\n早晨\n6:00-6:45，起床早训（不得赖床！）\n7:00-7:15，早餐（注意蛋白摄入，切忌过量！）\n7",
           "target": "Daily schedule——\nMorning\n6:00-6:45, wake up and morning training (no lazing in b"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Velen Paletower",
-      "occurrencesInEn": 16,
-      "examples": [
-        {
-          "sourceKey": "AvgSummary.3005ps",
-          "source": "领航者一行在港关见识了奇特的核验技术，维伦白塔的学者莱蒙前来担任向导，还变出曲奇当见面礼，讲起维多利亚的魔法。街头，有人",
-          "target": "At Victoria's harbor checkpoint you see the curious technology used for identifi"
-        },
-        {
-          "sourceKey": "AvgSummary.3015ab",
-          "source": "西维林没有对落败的恩佐等人赶尽杀绝，还记得送货工人的名字，领航者渐渐觉得他不像传闻中的杀人犯。二人深夜来到维伦白塔，向魔",
-          "target": "Severin spares the defeated Enzo and his men, and he even remembers the delivery"
-        },
-        {
-          "sourceKey": "HeroStory.4005",
-          "source": "6月24日  晴\n\n今天的毕业典礼上，成功完成了优秀学生演讲！\n\n虽然上台之前确实很紧张，不过一站在那个地方，想要说的话",
-          "target": "June 24, sunny\n\nAt today's graduation ceremony, I successfully completed an outs"
         }
       ],
       "origin": "frequency-observation-en",
@@ -2148,7 +2171,7 @@
         },
         {
           "sourceKey": "Craftbench_NoHaveHero",
-          "source": "制造台：制造队列未指派伙伴",
+          "source": "制造台：制造队列未指派失序者",
           "target": "Crafting Bench: no partner assigned to the crafting queue"
         }
       ],
@@ -2202,12 +2225,35 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Velen Paletower",
+      "occurrencesInEn": 15,
+      "examples": [
+        {
+          "sourceKey": "AvgSummary.3005ps",
+          "source": "在维多利亚港关，你们见识到了当地奇特的核验技术，并通过来自「维伦白塔」的向导莱蒙，了解到维多利亚具有相对成熟的魔法体系。",
+          "target": "At Victoria's harbor checkpoint you see the curious technology used for identifi"
+        },
+        {
+          "sourceKey": "AvgSummary.3015ab",
+          "source": "西维林没有对落败的恩佐等人赶尽杀绝，还记得送货工人的名字，你觉得他不像凶手。为追查真凶，你们来到维伦白塔，向魔法师咏昼求",
+          "target": "Severin spares the defeated Enzo and his men, and he even remembers the delivery"
+        },
+        {
+          "sourceKey": "HeroStory.4005",
+          "source": "6月24日  晴\n\n今天的毕业典礼上，成功完成了优秀学生演讲！\n\n虽然上台之前确实很紧张，不过一站在那个地方，想要说的话",
+          "target": "June 24, sunny\n\nAt today's graduation ceremony, I successfully completed an outs"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Deals Physical DMG",
       "occurrencesInEn": 14,
       "examples": [
         {
           "sourceKey": "DesFang_Attack_1",
-          "source": "对目标造成自身防御100%的物理伤害。冷却1.5秒",
+          "source": "对目标造成100%自身防御的物理伤害。",
           "target": "Deals Physical DMG equal to 100% of his DEF to the target."
         },
         {
@@ -2248,29 +2294,6 @@
       "approvalStatus": "unapproved-observation"
     },
     {
-      "term": "Ability Rating",
-      "occurrencesInEn": 13,
-      "examples": [
-        {
-          "sourceKey": "Heroinfo.3003",
-          "source": "【姓名】皮皮\n【出生地】喵星球\n【所属】西西弗斯号\n【身份】荣誉水手\n【种族】布偶猫\n【身高】35cm\n【生日】5月19",
-          "target": "【Name】Piece\n【Birthplace】Planet Meow\n【Affiliation】Sisyphus\n【Role】Honorary Sailor\n"
-        },
-        {
-          "sourceKey": "Heroinfo.3004",
-          "source": "【型号】医疗5号\n【出厂时间】39年\n【产地】诺瓦帝国\n【制造商】西西弗斯号\n【身份】医疗部·船医助理\n【种族】机械\n【",
-          "target": "【Model】RTW-5\n【Manufactured】Year 39\n【Origin】Nova Empire\n【Manufacturer】Sisyphus\n【R"
-        },
-        {
-          "sourceKey": "Heroinfo.3005",
-          "source": "【型号】防卫3号\n【出厂时间】3年\n【产地】诺瓦帝国\n【制造商】西西弗斯号\n【身份】防卫部·战斗机械\n【种族】机械\n【出",
-          "target": "【Model】KPW-3\n【Manufactured】Year 3\n【Origin】Nova Empire\n【Manufacturer】Sisyphus\n【Ro"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
       "term": "Final Phase",
       "occurrencesInEn": 13,
       "examples": [
@@ -2299,41 +2322,18 @@
       "examples": [
         {
           "sourceKey": "AbyssTowerDes.1001",
-          "source": "常驻挑战，逐层检验队伍的养成成果",
+          "source": "赤潮爆发后，全球海平面上升，神秘的海下世界愈发满溢未知。\n西西弗斯号需定期自水下百米深度始，持续向下探索调查。\n湍急的洋",
           "target": "After the Scarlet Tide broke out, sea levels rose around the world, and the myst"
         },
         {
           "sourceKey": "CraftDes.820006",
-          "source": "用精密机械工艺打造的手杖，内置防卫系统，是出行、防身的必备好物。",
+          "source": "储藏室里第一批乘船人留下的唱片。唱针落下，赤潮之前的歌又响了起来。",
           "target": "A record in the storeroom, left by the first people to board. The needle drops, "
         },
         {
           "sourceKey": "Enum.PowerZeroera",
           "source": "赤潮",
           "target": "Scarlet Tide"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Medical Station",
-      "occurrencesInEn": 12,
-      "examples": [
-        {
-          "sourceKey": "Buildings.Hospital",
-          "source": "医疗站",
-          "target": "Medical Station"
-        },
-        {
-          "sourceKey": "Enum.BuildTypeHospital",
-          "source": "医疗站",
-          "target": "Medical Station"
-        },
-        {
-          "sourceKey": "Guide.Tip.3015.1",
-          "source": "下面，我们来制造一个医疗站，西西弗斯号的海边还会有怪物出没，医疗站会帮助在作战中受伤的伙伴回复",
-          "target": "Next, let's build a Medical Station. Monsters still roam the shore by the Sisyph"
         }
       ],
       "origin": "frequency-observation-en",

@@ -9,7 +9,11 @@ const LATER_TABLES = path.join(ROOT, 'data', 'archive-overlay', 'game-tables.jso
 /** What the later build changed in a table: rows by ID, and in `set` null for a field that is gone. */
 export interface TableChange { remove?: number[]; set?: Record<string, Record<string, unknown>>; add?: Row[] }
 
-/** The rows of a table with the changes of the later build (diffTable in scripts/archive/lib.ts) applied. */
+/**
+ * The rows of a table with the changes of the later build (diffTable in scripts/archive/lib.ts) applied.
+ * The overlay fills what the source still lacks: once data/source carries a row itself (the source was
+ * refreshed to a build at least as new as the archive), the overlay must not add it a second time.
+ */
 export function patchTable(rows: Row[], change?: TableChange): Row[] {
   if (!change) return rows;
   const removed = new Set(change.remove ?? []);
@@ -18,7 +22,9 @@ export function patchTable(rows: Row[], change?: TableChange): Row[] {
     if (!changes) return row;
     return Object.fromEntries(Object.entries({ ...row, ...changes }).filter(([, value]) => value !== null)) as unknown as Row;
   });
-  return [...kept, ...(change.add ?? [])].sort((a, b) => a.ID - b.ID);
+  const present = new Set(kept.map((row) => row.ID));
+  const added = (change.add ?? []).filter((row) => !present.has(row.ID));
+  return [...kept, ...added].sort((a, b) => a.ID - b.ID);
 }
 
 /** `later: false` reads the source files alone, as the Rust tools do (scripts/check-rust-parity.ts). */

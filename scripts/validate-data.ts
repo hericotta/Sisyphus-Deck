@@ -167,7 +167,9 @@ assert(
 
 console.log('Validating source table inventory...');
 expectCount('tables', tables.length, 159);
-expectCount('source records', tables.reduce((sum, table) => sum + table.records, 0), 14843);
+// 2026-12-28 data refresh: the newest game export has 15,266 records (was 14,843
+// through the archive overlay on the older source); the overlay no longer adds any.
+expectCount('source records', tables.reduce((sum, table) => sum + table.records, 0), 15266);
 uniqueValues(tables, (table) => table.name, 'tables');
 assert(tables.filter((table) => table.empty).length === 5, `Expected 5 empty source tables, found ${tables.filter((table) => table.empty).length}`);
 assert(tables.every((table) => table.duplicateIds === 0), 'One or more source tables contain duplicate IDs');
@@ -177,7 +179,9 @@ expectCount('characters', characters.length, 22);
 expectCount('tidemarks', tidemarks.length, 20);
 expectCount('skills', skills.length, 279);
 expectCount('equipment', equipment.length, 54);
-expectCount('items', items.length, 360);
+// 2026-12-28 data refresh: the newest export has 7 more items (367), all outside the game's
+// shipped item list (in-game items stay at 165).
+expectCount('items', items.length, 367);
 expectCount('items in the game', items.filter((row) => row.inGame).length, 165);
 expectCount('enemies', enemies.length, 59);
 expectCount('buffs', buffs.length, 9);

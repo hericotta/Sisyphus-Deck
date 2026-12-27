@@ -41,7 +41,8 @@ test('terminology observations never claim approval', () => {
   assert.equal(terms.crowdinGlossaryId, 749823);
   const cri = terms.enumTerms.find((t) => t.sourceKey === 'Enum.AttrTypeCriMil');
   assert.ok(cri, 'expected verified Crit enum evidence');
-  assert.equal(cri.observed['zh-CN'], '暴击');
+  // 2026-12-28 data refresh: the game renamed the stat 暴击 → 暴击率.
+  assert.equal(cri.observed['zh-CN'], '暴击率');
 });
 
 test('quality rules use the API plural categories and exempt ja from the Han rule', () => {

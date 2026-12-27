@@ -21,7 +21,11 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
   // already has, the translations of the new wording are in data/crowdin like any other;
   // a new text brings its own.
   const later = Object.entries(readJson<{ texts: Record<string, { zh: string; vi?: string; en?: string }> }>(path.join(ROOT, 'data', 'archive-overlay', 'game-texts.json')).texts);
-  for (const [key, text] of later) zhMap.set(key, text.zh);
+  // The overlay is the later build of the archive; data/source may meanwhile be at least as new.
+  // Where the source text map has a different text for the same key, the source wins: applying
+  // the overlay there would restore older wording and its translations.
+  const superseded = new Set(later.filter(([key, text]) => zhObject[key] !== undefined && zhObject[key] !== text.zh).map(([key]) => key));
+  for (const [key, text] of later) if (!superseded.has(key)) zhMap.set(key, text.zh);
   // It also calls the star upgrade 重构 instead of 共鸣. These texts it no longer has, so they
   // follow the new name here. Skills and items with 共鸣 in their own name keep it.
   const RECONSTRUCTION = /^(?:MaterialDes\.21[345]|HeroWarehouse\.|UI\.Hero(?:Talent|Warehouse)\.|Heroino\.Star$|Enhance\.Noitem$)/;
@@ -33,7 +37,7 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
   // The item dump carries the old names; rename its rows so they still match their
   // game-table rows (and so their reviewed translations).
   const itemRows = readJson<{ id: number; type: string; name: string; description?: string }[]>(itemFile);
-  const renamed = new Map(later.filter(([key, text]) => zhObject[key] && zhObject[key] !== text.zh).map(([key, text]) => [`${key.split('.').at(-1)}|${zhObject[key]}`, text.zh]));
+  const renamed = new Map(later.filter(([key, text]) => !superseded.has(key) && zhObject[key] && zhObject[key] !== text.zh).map(([key, text]) => [`${key.split('.').at(-1)}|${zhObject[key]}`, text.zh]));
   for (const row of itemRows) {
     row.name = renamed.get(`${row.id}|${row.name}`) ?? row.name;
     if (typeof row.description === 'string') row.description = row.description.replace(/共鸣等级。$/, '重构等级。');
@@ -54,6 +58,7 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
   });
   for (const [language, entry] of downloadedTranslations.byWebsiteLocale) localeSources.set(language, entry);
   for (const [key, text] of later) {
+    if (superseded.has(key)) continue;
     for (const language of ['vi', 'en'] as const) {
       const { byKey } = localeSources.get(language)!;
       const translation = text[language] ?? byKey.get(key);

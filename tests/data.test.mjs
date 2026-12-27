@@ -22,7 +22,8 @@ const search = read('search-index.json');
 
 test('source inventory is complete and valid', () => {
   assert.equal(tables.length, 159);
-  assert.equal(tables.reduce((sum, table) => sum + table.records, 0), 14843);
+  // 2026-12-28 data refresh: the newest game export has 15,266 records (was 14,843).
+  assert.equal(tables.reduce((sum, table) => sum + table.records, 0), 15266);
   assert.equal(new Set(tables.map((table) => table.name)).size, tables.length);
   assert.equal(tables.filter((table) => table.empty).length, 5);
   assert.equal(tables.reduce((sum, table) => sum + table.duplicateIds, 0), 0);
@@ -33,7 +34,8 @@ test('module counts match metadata', () => {
   assert.equal(tidemarks.length, 20);
   assert.equal(skills.length, 279);
   assert.equal(equipment.length, 54);
-  assert.equal(items.length, 360);
+  // 2026-12-28 data refresh: 7 more items (367); the in-game list is unchanged at 165.
+  assert.equal(items.length, 367);
   assert.equal(items.filter((item) => item.inGame).length, 165);
   assert.equal(enemies.length, 59);
   assert.equal(buffs.length, 9);
@@ -41,7 +43,7 @@ test('module counts match metadata', () => {
   assert.equal(stages.length, 108);
   assert.equal(story.length, 977);
   assert.equal(search.length, meta.counts.searchDocs);
-  assert.equal(meta.counts.tableRecords, 14843);
+  assert.equal(meta.counts.tableRecords, 15266);
   assert.equal(meta.counts.tidemarks, tidemarks.length);
   assert.equal(meta.counts.stages, stages.length);
 });
