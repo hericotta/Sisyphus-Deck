@@ -6,7 +6,7 @@ import { register } from 'node:module';
 register('./ts-extension-hook.mjs', import.meta.url);
 
 const { R2_PUBLIC_BASE } = await import('../src/lib/assets.ts');
-const { NODE, ROMAN, SHARDS, SPLINTERS, STAT_ICON, TREE_NODES, roundHead, rosterPlate, shardCut } = await import('../src/lib/hero-screen.ts');
+const { NODE, ROMAN, SHARDS, SPLINTERS, STAT_ICON, TREES, roundHead, rosterPlate, shardCut } = await import('../src/lib/hero-screen.ts');
 
 const read = (file) => JSON.parse(fs.readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8'));
 const characters = Object.values(read('normalized/characters.json')).map((entry) => ({ ...entry, detail: read(`normalized/split/characters/${entry.id}.json`) }));
@@ -23,11 +23,13 @@ test('every picture of the character screen exists on R2', () => {
 
 test('the tree has a place for each talent, and a line for each talent that needs another', () => {
   assert.equal(characters.length, 22);
-  for (const { id, detail } of characters) {
+  assert.deepEqual([...new Set(characters.map((entry) => entry.role.key))].sort(), Object.keys(TREES).sort());
+  for (const { id, role, detail } of characters) {
+    const { nodes } = TREES[role.key];
     const slotOf = new Map(detail.talents.map((talent) => [talent.ID, talent.Slot]));
-    assert.deepEqual([...slotOf.values()].sort((a, b) => a - b), Object.keys(TREE_NODES).map(Number), `character ${id}`);
+    assert.deepEqual([...slotOf.values()].sort((a, b) => a - b), Object.keys(nodes).map(Number), `character ${id}`);
     for (const talent of detail.talents) {
-      for (const before of talent.PreNodes ?? []) assert.equal(TREE_NODES[talent.Slot].from, slotOf.get(before), `character ${id}, talent ${talent.Slot}`);
+      for (const before of talent.PreNodes ?? []) assert.equal(nodes[talent.Slot].from, slotOf.get(before), `character ${id}, talent ${talent.Slot}`);
     }
   }
 });

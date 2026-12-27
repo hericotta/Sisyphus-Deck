@@ -10,7 +10,7 @@
   import { r2Src } from '#lib/assets';
   import { display } from '#lib/format';
   import { attributeForType, formatAttributeType } from '#lib/attribute-registry';
-  import { NODE, STAT_ICON, TREE_BOARD, TREE_NODES } from '#lib/hero-screen';
+  import { NODE, STAT_ICON, TREE_BOARD, TREES } from '#lib/hero-screen';
 
   let { character, locale }: { character: any; locale: Locale } = $props();
 
@@ -19,9 +19,10 @@
   const skillOf = (slot: number) => (slot === 1 ? character.skillGroups.normal : character.skillGroups.skill);
   const skillTitle = (slot: number) => t(locale, slot === 1 ? 'characters.normalAttack' : 'characters.skill');
 
+  let tree = $derived(TREES[character.role?.key as keyof typeof TREES] ?? TREES.attack);
   let nodes = $derived(
     character.talents
-      .filter((talent: any) => TREE_NODES[talent.Slot] && (talent.NodeType !== 1 || skillOf(talent.Slot)))
+      .filter((talent: any) => tree.nodes[talent.Slot] && (talent.NodeType !== 1 || skillOf(talent.Slot)))
       .map((talent: any) => {
         const kind = KIND[talent.NodeType as 1 | 2 | 3];
         // Stat types without a known name are not shown.
@@ -37,7 +38,7 @@
           talent,
           kind,
           slot: talent.Slot as number,
-          place: TREE_NODES[talent.Slot]!,
+          place: tree.nodes[talent.Slot]!,
           stat,
           statKey: attr ? attributeForType(attr.Type)!.key : null,
           icon: kind === 'core' ? r2Src(skillOf(talent.Slot).iconSrc) : r2Src(talent.iconSrc),
@@ -52,17 +53,30 @@
 
   const x = (value: number) => `${(value / TREE_BOARD.width) * 100}%`;
   const y = (value: number) => `${(value / TREE_BOARD.height) * 100}%`;
+  const line = ({ place }: { place: (typeof tree.nodes)[number] }) => {
+    const from = place.from ? tree.nodes[place.from] : null;
+    return from ? `M${from.x} ${from.y}${place.via ? `Q${place.via.join(' ')} ` : 'L'}${place.x} ${place.y}` : '';
+  };
 </script>
 
 <div class="game-card">
 <div class="game-board">
 <div class="game-stage talent-tree" id="talents" role="group" aria-label={t(locale, 'characters.talents')} style:aspect-ratio="{TREE_BOARD.width} / {TREE_BOARD.height}">
-  {#if r2Src(character.talentArtSrc)}<img class="talent-tree-emblem" src={r2Src(character.talentArtSrc)} alt="" width="240" height="238" loading="lazy" decoding="async" />{/if}
+  {#if r2Src(character.talentArtSrc)}
+    <span class="talent-tree-emblem">
+      <img
+        style="left:{x(tree.emblem.x)};top:{y(tree.emblem.y)};width:{x(tree.emblem.w)};height:{y(tree.emblem.h)}"
+        src={r2Src(character.talentArtSrc)}
+        alt=""
+        width={tree.emblem.w}
+        height={tree.emblem.h}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  {/if}
   <svg class="talent-tree-lines" viewBox="0 0 {TREE_BOARD.width} {TREE_BOARD.height}" aria-hidden="true">
-    {#each nodes as node (node.slot)}
-      {@const from = node.place.from ? TREE_NODES[node.place.from] : null}
-      {#if from}<line x1={from.x} y1={from.y} x2={node.place.x} y2={node.place.y} />{/if}
-    {/each}
+    <path d={nodes.map(line).join('')} />
   </svg>
   {#each nodes as node (node.slot)}
     <button
@@ -84,10 +98,14 @@
         {:else if node.statKey && STAT_ICON[node.statKey]}
           <img class="talent-node-stat" src={STAT_ICON[node.statKey]} alt="" width="30" height="30" loading="lazy" decoding="async" />
         {:else}
-          <!-- Accuracy and Block have no icon of their own in the game's files. -->
+          <!-- Accuracy and Block: drawn after the game's screen, its files on R2 hold no icon for them. -->
           <svg class="talent-node-stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-            {#if node.statKey === 'attr.hit'}<circle cx="12" cy="12" r="7" /><path d="M12 1v7M12 16v7M1 12h7M16 12h7" />
-            {:else}<path d="M4 3h16v9c0 5-3.5 7.5-8 9.5C7.5 19.500 4 17 4 12ZM4 10h16" />{/if}
+            {#if node.statKey === 'attr.hit'}
+              <circle cx="12" cy="12" r="9" stroke-dasharray="10.6 3.54" stroke-dashoffset="-1.77" /><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+            {:else}
+              <path d="M12 2.2 20.5 5v7c0 5-3.5 7.8-8.5 9.9C7 19.8 3.5 17 3.5 12V5Z" stroke-width="2.2" />
+              <path d="M7 7.5v4.5c0 1.3.4 2.4 1 3.3L14.5 7 12 6Zm10 1.2-7.4 8.8c.7.6 1.5 1.1 2.4 1.5 3.3-1.6 5-3.7 5-7Z" fill="currentColor" stroke="none" />
+            {/if}
           </svg>
         {/if}
         <img class="talent-node-picked" src={node.kind === 'minor' ? NODE.smallPicked : NODE.picked} alt="" width="121" height="121" loading="lazy" decoding="async" />

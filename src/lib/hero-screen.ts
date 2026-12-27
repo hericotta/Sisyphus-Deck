@@ -39,22 +39,80 @@ export const STAT_ICON: Record<string, string> = {
 
 /** Size of the drawing the places below are given in. */
 export const TREE_BOARD = { width: 500, height: 535 };
-/** Place of each node (HeroTalentNode.Slot) and the one its line comes from, as on the game's screen. */
-export const TREE_NODES: Record<number, { x: number; y: number; from?: number }> = {
-  2: { x: 250, y: 290 },
-  1: { x: 156, y: 182, from: 2 },
-  11: { x: 92, y: 116, from: 1 },
-  16: { x: 126, y: 38, from: 11 },
-  21: { x: 194, y: 84, from: 11 },
-  15: { x: 350, y: 206, from: 2 },
-  12: { x: 432, y: 138, from: 15 },
-  13: { x: 344, y: 96, from: 12 },
-  14: { x: 456, y: 238, from: 12 },
-  25: { x: 150, y: 374, from: 2 },
-  22: { x: 66, y: 436, from: 25 },
-  23: { x: 46, y: 346, from: 22 },
-  24: { x: 156, y: 480, from: 22 },
-  26: { x: 340, y: 392, from: 2 }
+
+type TreeNode = {
+  x: number;
+  y: number;
+  /** The slot its line comes from, and the point that line bends towards. */
+  from?: number;
+  via?: [number, number];
+};
+type Tree = {
+  /** Place of the emblem of the role behind the nodes. */
+  emblem: { x: number; y: number; w: number; h: number };
+  /** Place of each node, by HeroTalentNode.Slot. */
+  nodes: Record<number, TreeNode>;
+};
+
+/** The game draws one tree for each role: along the whirl, the sword and the wings of its emblem. */
+export const TREES: Record<'attack' | 'defense' | 'support', Tree> = {
+  attack: {
+    emblem: { x: -131, y: -81, w: 748, h: 739 },
+    nodes: {
+      2: { x: 250, y: 290 },
+      1: { x: 156, y: 182, from: 2 },
+      11: { x: 92, y: 116, from: 1 },
+      16: { x: 126, y: 38, from: 11 },
+      21: { x: 194, y: 84, from: 11 },
+      15: { x: 350, y: 206, from: 2 },
+      12: { x: 432, y: 138, from: 15 },
+      13: { x: 344, y: 96, from: 12 },
+      14: { x: 456, y: 238, from: 12 },
+      25: { x: 150, y: 374, from: 2 },
+      22: { x: 66, y: 436, from: 25 },
+      23: { x: 46, y: 346, from: 22 },
+      24: { x: 156, y: 480, from: 22 },
+      26: { x: 340, y: 392, from: 2 }
+    }
+  },
+  defense: {
+    emblem: { x: -67, y: -33, w: 634, h: 645 },
+    nodes: {
+      2: { x: 250, y: 284 },
+      1: { x: 250, y: 146, from: 2 },
+      11: { x: 250, y: 38, from: 1 },
+      16: { x: 168, y: 61, from: 11, via: [212, 40] },
+      21: { x: 332, y: 61, from: 11, via: [288, 40] },
+      15: { x: 132, y: 284, from: 2 },
+      12: { x: 31, y: 284, from: 15 },
+      13: { x: 49, y: 202, from: 12, via: [32, 240] },
+      14: { x: 49, y: 369, from: 12, via: [32, 330] },
+      25: { x: 368, y: 284, from: 2 },
+      22: { x: 469, y: 284, from: 25 },
+      23: { x: 451, y: 202, from: 22, via: [468, 240] },
+      24: { x: 451, y: 369, from: 22, via: [468, 330] },
+      26: { x: 250, y: 408, from: 2 }
+    }
+  },
+  support: {
+    emblem: { x: -77, y: -64, w: 654, h: 691 },
+    nodes: {
+      2: { x: 250, y: 340 },
+      1: { x: 250, y: 181, from: 2 },
+      11: { x: 250, y: 38, from: 1 },
+      16: { x: 170, y: 56, from: 11, via: [208, 40] },
+      21: { x: 330, y: 56, from: 11, via: [292, 40] },
+      15: { x: 130, y: 291, from: 2, via: [198, 331] },
+      12: { x: 33, y: 196, from: 15 },
+      13: { x: 61, y: 123, from: 12, via: [42, 157] },
+      14: { x: 45, y: 277, from: 12, via: [33, 238] },
+      25: { x: 370, y: 291, from: 2, via: [302, 331] },
+      22: { x: 467, y: 196, from: 25 },
+      23: { x: 439, y: 123, from: 22, via: [458, 157] },
+      24: { x: 455, y: 277, from: 22, via: [467, 238] },
+      26: { x: 250, y: 475, from: 2 }
+    }
+  }
 };
 
 /* ---- Shards of the Reconstruction ---- */
