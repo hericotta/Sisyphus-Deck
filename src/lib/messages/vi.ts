@@ -1043,6 +1043,16 @@ const vi = {
   "mplan.copyByHand": "Trình duyệt không cho sao chép tự động. Hãy chọn đoạn chữ dưới đây để sao chép.",
   "search.recent": "Xem gần đây",
   "search.recentClear": "Xóa danh sách",
+  "nav.changelog": "Nhật ký dữ liệu",
+  "changelog.title": "Nhật ký dữ liệu",
+  "changelog.subtitle": "Mỗi lần kho tài nguyên game cập nhật: có gì mới, dung lượng bao nhiêu và so với dữ liệu trang ra sao.",
+  "changelog.section.textmaps": "Bản đồ chữ",
+  "changelog.section.game-tables": "Bảng dữ liệu game",
+  "changelog.section.assets": "Hình ảnh và âm thanh",
+  "changelog.section.deep-recovered": "Dữ liệu phục hồi sâu",
+  "changelog.section.raw-apk": "Tệp gốc trong APK",
+  "changelog.section.other": "Khác",
+  "changelog.source": "Kiểm tra bằng",
 };
 
 export default vi;

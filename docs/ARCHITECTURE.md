@@ -132,6 +132,10 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
   button that opens its window again; that does not touch the cookie. An announcement with a
   `theme` gets a window with decorations of its own (`christmas`: `ChristmasScene.svelte`); one with
   `contact` shows the links of `src/lib/contact.ts` below its text (`ContactLinks.svelte`).
+- `src/lib/server/data-changelog.ts`: the data changelog at `/changelog` - what each new game
+  build brought into the resources, with per-part file counts and sizes verified from a SHA-256
+  diff. Entries carry their text in all five languages and name their source; the page renders
+  the numbers, it never types them.
 - `src/lib/server/data.ts`: synchronous cached JSON reads; exports getters for meta, tables
   index, systems, characters, tidemarks, upcoming, equipment, items, redirects, enemies,
   buffs, recipes, stages, story, search index, localization, raw tables (unused
@@ -162,7 +166,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |
 | Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
 | Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/source-items*` and `/items/itemdb-*` → the item's page, `/drops/[id]` → the stage or enemy that uses the pack (`redirects.json`); `/tide-scars*` → `/tidemarks*` (hooks) |
-| Profile and news | `/profile` (form actions `save` and `remove`), `/announcements`, `/devlog` |
+| Profile and news | `/profile` (form actions `save` and `remove`), `/announcements`, `/devlog`, `/changelog` |
 | Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |
 
 Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`,

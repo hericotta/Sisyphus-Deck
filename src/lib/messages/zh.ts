@@ -1044,6 +1044,16 @@ const zh: typeof vi = {
   "mplan.copyByHand": "浏览器不允许自动复制，请选中下方文字手动复制。",
   "search.recent": "最近浏览",
   "search.recentClear": "清空列表",
+  "nav.changelog": "数据更新日志",
+  "changelog.title": "数据更新日志",
+  "changelog.subtitle": "每次游戏资源更新：新增了什么、体积多大、与站点数据如何对应。",
+  "changelog.section.textmaps": "文本表",
+  "changelog.section.game-tables": "游戏数据表",
+  "changelog.section.assets": "美术与音频",
+  "changelog.section.deep-recovered": "深度恢复数据",
+  "changelog.section.raw-apk": "APK 原始文件",
+  "changelog.section.other": "其他",
+  "changelog.source": "核对方式",
 };
 
 export default zh;
