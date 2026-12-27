@@ -39,6 +39,15 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string }[] 
   { folder: 'window-herolist_assets_all', file: /^Bg_(?:Output|Support|Warrior)\.png$/, section: 'ui' },
   // Rows of the formation and the two kinds of damage (RoleIcon.svelte).
   { folder: 'ui-sprite-herolist_assets_all', file: /^icon_(?:qianpai|zhongpai|houpai|wuli_bai|fashu_bai)\.png$/, section: 'icons' },
+  // The game's character screen (src/lib/hero-screen.ts): the shards of the Reconstruction with the
+  // six cuts of each character, the plates of the roster, and the nodes of the talent tree.
+  {
+    folder: 'ui-sprite-herolist_assets_all',
+    file: /^(?:synergy_\d{4}_[1-6]|chongou_img_(?:(?:bolishang|xuanzhong)[1-6]|suipain[13467])|xihen_btn_touxiangdi_(?:hong|huang|lan|lv|zi)|equipment_icon_(?:gongji|fangyu)_bai)\.png$/,
+    section: 'ui'
+  },
+  { folder: 'window-herolist_assets_all', file: /^xihen_img_(?:(?:jineng|tianfu)jiedian_huan|xiaotianfudi1|dayuandi|xuanzhongquan[12])\.png$/, section: 'ui' },
+  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/stagebattle', file: /^combat_icon_(?:gongji|xueliang)\.png$/, section: 'ui' },
   // The four faces of a deck battle. The package holds two sets of the names emote_1 to emote_4;
   // these are the round ones, in the order of UI.SDeck.Emote.1-4.
   {

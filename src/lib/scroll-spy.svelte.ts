@@ -18,6 +18,11 @@ export class ScrollSpy {
     this.#travel();
   }
 
+  /** Another page took this one's place: its address may name a section too. */
+  reopen(): void {
+    this.#opened = false;
+  }
+
   /** Watches the sections, given in page order, in the `band` (root margin) of the screen. */
   watch(ids: string[], band: string): () => void {
     const inBand = new Set<string>();

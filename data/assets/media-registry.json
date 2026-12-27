@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T02:56:46.922Z",
+  "generatedAt": "2026-12-27T07:18:40.038Z",
   "generatedBy": "scripts/assets/r2-index.ts",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
@@ -11238,6 +11238,132 @@
         "width": 1920,
         "height": 1080
       },
+      "chongou_img_bolishang1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_bolishang1.png",
+        "bytes": 167111,
+        "width": 479,
+        "height": 510
+      },
+      "chongou_img_bolishang2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_bolishang2.png",
+        "bytes": 142040,
+        "width": 371,
+        "height": 646
+      },
+      "chongou_img_bolishang3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_bolishang3.png",
+        "bytes": 117762,
+        "width": 621,
+        "height": 291
+      },
+      "chongou_img_bolishang4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_bolishang4.png",
+        "bytes": 110703,
+        "width": 401,
+        "height": 384
+      },
+      "chongou_img_bolishang5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_bolishang5.png",
+        "bytes": 153171,
+        "width": 355,
+        "height": 549
+      },
+      "chongou_img_bolishang6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_bolishang6.png",
+        "bytes": 133849,
+        "width": 680,
+        "height": 327
+      },
+      "chongou_img_suipain1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_suipain1.png",
+        "bytes": 3077,
+        "width": 104,
+        "height": 40
+      },
+      "chongou_img_suipain3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_suipain3.png",
+        "bytes": 11587,
+        "width": 224,
+        "height": 65
+      },
+      "chongou_img_suipain4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_suipain4.png",
+        "bytes": 3238,
+        "width": 92,
+        "height": 69
+      },
+      "chongou_img_suipain6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_suipain6.png",
+        "bytes": 21525,
+        "width": 173,
+        "height": 143
+      },
+      "chongou_img_suipain7": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_suipain7.png",
+        "bytes": 22573,
+        "width": 214,
+        "height": 132
+      },
+      "chongou_img_xuanzhong1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_xuanzhong1.png",
+        "bytes": 61468,
+        "width": 460,
+        "height": 430
+      },
+      "chongou_img_xuanzhong2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_xuanzhong2.png",
+        "bytes": 65930,
+        "width": 326,
+        "height": 563
+      },
+      "chongou_img_xuanzhong3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_xuanzhong3.png",
+        "bytes": 56642,
+        "width": 569,
+        "height": 280
+      },
+      "chongou_img_xuanzhong4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_xuanzhong4.png",
+        "bytes": 42925,
+        "width": 320,
+        "height": 366
+      },
+      "chongou_img_xuanzhong5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_xuanzhong5.png",
+        "bytes": 54784,
+        "width": 346,
+        "height": 461
+      },
+      "chongou_img_xuanzhong6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/chongou_img_xuanzhong6.png",
+        "bytes": 68692,
+        "width": 602,
+        "height": 325
+      },
+      "combat_icon_gongji": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/stagebattle/Sprite/combat_icon_gongji.png",
+        "bytes": 710,
+        "width": 26,
+        "height": 27
+      },
+      "combat_icon_xueliang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/baseline_013/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/stagebattle/Sprite/combat_icon_xueliang.png",
+        "bytes": 410,
+        "width": 27,
+        "height": 24
+      },
+      "equipment_icon_fangyu_bai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/equipment_icon_fangyu_bai.png",
+        "bytes": 853,
+        "width": 24,
+        "height": 27
+      },
+      "equipment_icon_gongji_bai": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/equipment_icon_gongji_bai.png",
+        "bytes": 748,
+        "width": 29,
+        "height": 26
+      },
       "gacha_bg_choukahei1": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/gacha_bg_choukahei1.webp",
         "bytes": 5524,
@@ -11838,6 +11964,798 @@
         "width": 597,
         "height": 944
       },
+      "synergy_3001_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3001_1.png",
+        "bytes": 308443,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_3001_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3001_2.png",
+        "bytes": 218706,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_3001_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3001_3.png",
+        "bytes": 313476,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_3001_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3001_4.png",
+        "bytes": 321817,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_3001_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3001_5.png",
+        "bytes": 412180,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_3001_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3001_6.png",
+        "bytes": 291500,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_3002_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3002_1.png",
+        "bytes": 332922,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_3002_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3002_2.png",
+        "bytes": 235719,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_3002_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3002_3.png",
+        "bytes": 336142,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_3002_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3002_4.png",
+        "bytes": 321352,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_3002_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3002_5.png",
+        "bytes": 440096,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_3002_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3002_6.png",
+        "bytes": 325454,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_3003_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3003_1.png",
+        "bytes": 237479,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_3003_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3003_2.png",
+        "bytes": 203016,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_3003_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3003_3.png",
+        "bytes": 230773,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_3003_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3003_4.png",
+        "bytes": 204447,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_3003_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3003_5.png",
+        "bytes": 165172,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_3003_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3003_6.png",
+        "bytes": 318637,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_3004_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3004_1.png",
+        "bytes": 249944,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_3004_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3004_2.png",
+        "bytes": 212303,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_3004_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3004_3.png",
+        "bytes": 203890,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_3004_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3004_4.png",
+        "bytes": 206596,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_3004_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3004_5.png",
+        "bytes": 243443,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_3004_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3004_6.png",
+        "bytes": 251202,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_3005_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3005_1.png",
+        "bytes": 278606,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_3005_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3005_2.png",
+        "bytes": 162279,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_3005_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3005_3.png",
+        "bytes": 190339,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_3005_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3005_4.png",
+        "bytes": 203488,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_3005_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3005_5.png",
+        "bytes": 298668,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_3005_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3005_6.png",
+        "bytes": 180579,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_3006_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3006_1.png",
+        "bytes": 314878,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_3006_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3006_2.png",
+        "bytes": 200128,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_3006_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3006_3.png",
+        "bytes": 317366,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_3006_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3006_4.png",
+        "bytes": 332472,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_3006_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3006_5.png",
+        "bytes": 364831,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_3006_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3006_6.png",
+        "bytes": 365647,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_3007_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3007_1.png",
+        "bytes": 292678,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_3007_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3007_2.png",
+        "bytes": 202768,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_3007_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3007_3.png",
+        "bytes": 303615,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_3007_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3007_4.png",
+        "bytes": 295643,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_3007_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3007_5.png",
+        "bytes": 304754,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_3007_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_3007_6.png",
+        "bytes": 291451,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_4001_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4001_1.png",
+        "bytes": 309350,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_4001_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4001_2.png",
+        "bytes": 214566,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_4001_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4001_3.png",
+        "bytes": 316631,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_4001_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4001_4.png",
+        "bytes": 337921,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_4001_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4001_5.png",
+        "bytes": 356586,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_4001_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4001_6.png",
+        "bytes": 306543,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_4002_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4002_1.png",
+        "bytes": 368644,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_4002_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4002_2.png",
+        "bytes": 235390,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_4002_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4002_3.png",
+        "bytes": 353198,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_4002_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4002_4.png",
+        "bytes": 334277,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_4002_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4002_5.png",
+        "bytes": 397888,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_4002_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4002_6.png",
+        "bytes": 317007,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_4003_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4003_1.png",
+        "bytes": 334307,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_4003_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4003_2.png",
+        "bytes": 193335,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_4003_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4003_3.png",
+        "bytes": 310105,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_4003_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4003_4.png",
+        "bytes": 316182,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_4003_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4003_5.png",
+        "bytes": 362466,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_4003_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4003_6.png",
+        "bytes": 285131,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_4004_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4004_1.png",
+        "bytes": 345831,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_4004_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4004_2.png",
+        "bytes": 263305,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_4004_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4004_3.png",
+        "bytes": 351254,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_4004_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4004_4.png",
+        "bytes": 344685,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_4004_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4004_5.png",
+        "bytes": 418976,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_4004_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4004_6.png",
+        "bytes": 334435,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_4005_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4005_1.png",
+        "bytes": 310347,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_4005_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4005_2.png",
+        "bytes": 249980,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_4005_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4005_3.png",
+        "bytes": 294669,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_4005_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4005_4.png",
+        "bytes": 312661,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_4005_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4005_5.png",
+        "bytes": 428924,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_4005_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4005_6.png",
+        "bytes": 335509,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_4006_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4006_1.png",
+        "bytes": 239342,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_4006_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4006_2.png",
+        "bytes": 210001,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_4006_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4006_3.png",
+        "bytes": 279624,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_4006_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4006_4.png",
+        "bytes": 292627,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_4006_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4006_5.png",
+        "bytes": 270544,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_4006_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_4006_6.png",
+        "bytes": 224139,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5001_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5001_1.png",
+        "bytes": 275638,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5001_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5001_2.png",
+        "bytes": 242882,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5001_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5001_3.png",
+        "bytes": 321750,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5001_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5001_4.png",
+        "bytes": 302784,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5001_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5001_5.png",
+        "bytes": 331454,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5001_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5001_6.png",
+        "bytes": 365538,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5002_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5002_1.png",
+        "bytes": 253303,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5002_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5002_2.png",
+        "bytes": 185963,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5002_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5002_3.png",
+        "bytes": 241448,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5002_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5002_4.png",
+        "bytes": 241847,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5002_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5002_5.png",
+        "bytes": 330763,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5002_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5002_6.png",
+        "bytes": 270685,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5003_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5003_1.png",
+        "bytes": 363250,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5003_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5003_2.png",
+        "bytes": 250115,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5003_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5003_3.png",
+        "bytes": 408649,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5003_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5003_4.png",
+        "bytes": 401198,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5003_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5003_5.png",
+        "bytes": 421271,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5003_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5003_6.png",
+        "bytes": 295168,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5004_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5004_1.png",
+        "bytes": 346908,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5004_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5004_2.png",
+        "bytes": 277694,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5004_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5004_3.png",
+        "bytes": 335946,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5004_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5004_4.png",
+        "bytes": 311667,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5004_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5004_5.png",
+        "bytes": 398818,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5004_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5004_6.png",
+        "bytes": 316222,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5005_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5005_1.png",
+        "bytes": 277103,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5005_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5005_2.png",
+        "bytes": 200037,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5005_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5005_3.png",
+        "bytes": 250390,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5005_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5005_4.png",
+        "bytes": 243949,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5005_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5005_5.png",
+        "bytes": 350818,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5005_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5005_6.png",
+        "bytes": 291647,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5006_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5006_1.png",
+        "bytes": 397835,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5006_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5006_2.png",
+        "bytes": 240591,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5006_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5006_3.png",
+        "bytes": 429978,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5006_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5006_4.png",
+        "bytes": 379516,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5006_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5006_5.png",
+        "bytes": 412329,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5006_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5006_6.png",
+        "bytes": 398740,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5007_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5007_1.png",
+        "bytes": 333327,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5007_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5007_2.png",
+        "bytes": 210184,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5007_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5007_3.png",
+        "bytes": 336847,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5007_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5007_4.png",
+        "bytes": 329268,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5007_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5007_5.png",
+        "bytes": 336248,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5007_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5007_6.png",
+        "bytes": 294588,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5010_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5010_1.png",
+        "bytes": 326017,
+        "width": 790,
+        "height": 351
+      },
+      "synergy_5010_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5010_2.png",
+        "bytes": 213689,
+        "width": 411,
+        "height": 480
+      },
+      "synergy_5010_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5010_3.png",
+        "bytes": 288628,
+        "width": 448,
+        "height": 621
+      },
+      "synergy_5010_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5010_4.png",
+        "bytes": 292804,
+        "width": 828,
+        "height": 405
+      },
+      "synergy_5010_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5010_5.png",
+        "bytes": 328171,
+        "width": 622,
+        "height": 576
+      },
+      "synergy_5010_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5010_6.png",
+        "bytes": 324855,
+        "width": 418,
+        "height": 780
+      },
+      "synergy_5011_1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5011_1.png",
+        "bytes": 177211,
+        "width": 527,
+        "height": 234
+      },
+      "synergy_5011_2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5011_2.png",
+        "bytes": 96577,
+        "width": 274,
+        "height": 320
+      },
+      "synergy_5011_3": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5011_3.png",
+        "bytes": 157481,
+        "width": 299,
+        "height": 414
+      },
+      "synergy_5011_4": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5011_4.png",
+        "bytes": 157984,
+        "width": 552,
+        "height": 270
+      },
+      "synergy_5011_5": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5011_5.png",
+        "bytes": 209870,
+        "width": 415,
+        "height": 384
+      },
+      "synergy_5011_6": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/synergy_5011_6.png",
+        "bytes": 176244,
+        "width": 279,
+        "height": 520
+      },
       "td_keyart": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/td_keyart.webp",
         "bytes": 53656,
@@ -11904,11 +12822,77 @@
         "width": 2048,
         "height": 864
       },
+      "xihen_btn_touxiangdi_hong": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/xihen_btn_touxiangdi_hong.png",
+        "bytes": 6125,
+        "width": 94,
+        "height": 100
+      },
+      "xihen_btn_touxiangdi_huang": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/xihen_btn_touxiangdi_huang.png",
+        "bytes": 5876,
+        "width": 94,
+        "height": 100
+      },
+      "xihen_btn_touxiangdi_lan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/xihen_btn_touxiangdi_lan.png",
+        "bytes": 6265,
+        "width": 94,
+        "height": 100
+      },
+      "xihen_btn_touxiangdi_lv": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/xihen_btn_touxiangdi_lv.png",
+        "bytes": 5962,
+        "width": 94,
+        "height": 100
+      },
+      "xihen_btn_touxiangdi_zi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/backfill_0.1.2/bundles/ui-sprite-herolist_assets_all/Sprite/xihen_btn_touxiangdi_zi.png",
+        "bytes": 6138,
+        "width": 94,
+        "height": 100
+      },
+      "xihen_img_dayuandi": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/xihen_img_dayuandi.png",
+        "bytes": 11628,
+        "width": 113,
+        "height": 117
+      },
       "xihen_img_guangyun": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/xihen_img_guangyun.webp",
         "bytes": 14390,
         "width": 1545,
         "height": 693
+      },
+      "xihen_img_jinengjiedian_huan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/xihen_img_jinengjiedian_huan.png",
+        "bytes": 17795,
+        "width": 164,
+        "height": 164
+      },
+      "xihen_img_tianfujiedian_huan": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/xihen_img_tianfujiedian_huan.png",
+        "bytes": 8058,
+        "width": 134,
+        "height": 133
+      },
+      "xihen_img_xiaotianfudi1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/xihen_img_xiaotianfudi1.png",
+        "bytes": 3615,
+        "width": 66,
+        "height": 69
+      },
+      "xihen_img_xuanzhongquan1": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/xihen_img_xuanzhongquan1.png",
+        "bytes": 9643,
+        "width": 121,
+        "height": 121
+      },
+      "xihen_img_xuanzhongquan2": {
+        "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/clean_0.1.3/hot_update/increment_20261204/bundles/window-herolist_assets_all/Sprite/xihen_img_xuanzhongquan2.png",
+        "bytes": 4026,
+        "width": 69,
+        "height": 69
       },
       "xihen_mask_zuoce": {
         "path": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/ui/xihen_mask_zuoce.webp",

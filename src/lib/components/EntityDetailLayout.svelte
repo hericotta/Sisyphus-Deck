@@ -39,6 +39,7 @@
     ghost = '',
     ghostCaption = '',
     aside,
+    rail,
     heroBody,
     heroSide,
     children
@@ -74,6 +75,8 @@
     ghost?: string;
     ghostCaption?: string;
     aside?: Snippet;
+    /** Strip beside the whole page on computers; it is told the section in view. */
+    rail?: Snippet<[string]>;
     /** Extra hero content (summary, key stats) shown under the chips. */
     heroBody?: Snippet;
     /** Right-hand hero panel (e.g. level picker + stats). Turns the hero into the
@@ -82,6 +85,7 @@
     children: Snippet;
   } = $props();
 
+  let section = $state('');
   let entry = $derived(domain ? domainById(domain) : null);
   let parentHref = $derived(backHref || entry?.href || '');
   let parentLabel = $derived(backLabel || (entry ? t(locale, entry.labelKey) : ''));
@@ -153,6 +157,9 @@
   {/if}
 {/snippet}
 
+<div class={rail ? 'with-rail' : 'contents'}>
+{#if rail}{@render rail(section)}{/if}
+<div class={rail ? 'min-w-0' : 'contents'}>
 {#if heroSide}
   <div class="hero-split zr-enter grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
     <header class="detail-hero detail-hero-overlay" data-detail-header data-archetype={archetype}>
@@ -189,7 +196,7 @@
 
 {#if tabs.length}
   <div class="detail-tabs-bar pointer-events-none mt-4 flex justify-center lg:sticky lg:top-[calc(var(--topbar-height-lg)+0.5rem)] lg:z-20">
-    <DetailTabs {tabs} {parts} label={t(locale, 'detail.sections')} />
+    <DetailTabs {tabs} {parts} bind:active={section} label={t(locale, 'detail.sections')} />
   </div>
 {/if}
 
@@ -209,3 +216,5 @@
   <!-- room for the floating section bar on phones -->
   <div class="detail-tabs-room h-16 lg:hidden" aria-hidden="true"></div>
 {/if}
+</div>
+</div>

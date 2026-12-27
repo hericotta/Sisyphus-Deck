@@ -12,7 +12,7 @@
   type Tab = { id: string; label: string; count?: number | string | null; part?: string };
   type Part = { id: string; label: string };
 
-  let { tabs, parts = [], label = '' }: { tabs: Tab[]; parts?: Part[]; label?: string } = $props();
+  let { tabs, parts = [], label = '', active = $bindable('') }: { tabs: Tab[]; parts?: Part[]; label?: string; /** The section in view. */ active?: string } = $props();
 
   const spy = new ScrollSpy();
   let part = $derived(tabs.find((tab) => tab.id === spy.active)?.part ?? parts[0]?.id);
@@ -21,12 +21,18 @@
   };
   // Shown before it is watched: an address that names a section finds it open.
   $effect(() => show(part));
+  $effect(() => {
+    active = spy.active;
+  });
 
   // Watch again when another entity of the same kind opens: its sections can differ.
   let watched = $derived(`${page.url.pathname} ${tabs.map((tab) => tab.id).join(' ')}`);
+  let path = '';
   $effect(() => {
-    const ids = watched.split(' ').slice(1);
-    spy.active = ids[0];
+    const [here, ...ids] = watched.split(' ');
+    if (path && path !== here) spy.reopen();
+    path = here!;
+    spy.active = ids[0]!;
     return spy.watch(ids, '-30% 0px -60% 0px');
   });
 

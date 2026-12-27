@@ -1343,25 +1343,6 @@
   html[data-theme='light'] .role-icon {
     filter: brightness(0) opacity(0.8);
   }
-  /* The class's emblem behind its talents, as on the game's talent screen. */
-  .talent-ground {
-    position: relative;
-    isolation: isolate;
-  }
-  .talent-emblem {
-    position: absolute;
-    top: -0.5rem;
-    right: 0;
-    z-index: -1;
-    width: 15rem;
-    height: auto;
-    opacity: 0.7;
-    pointer-events: none;
-  }
-  html[data-theme='light'] .talent-emblem {
-    filter: brightness(0);
-    opacity: 0.28;
-  }
   /* On the plates of the choices: light on the dark one, dark on the cream one. */
   html .chip-option input:not(:checked) + span .role-icon {
     filter: none;
@@ -2028,16 +2009,6 @@ html[data-theme='light'] ::selection {
   }
 }
 
-.talent-group > summary {
-  list-style: none;
-}
-.talent-group > summary::-webkit-details-marker {
-  display: none;
-}
-.talent-group:not([open]) .talent-group-caret {
-  transform: rotate(-90deg);
-}
-
 /* Character story chapters: long-form reading text. */
 .story-chapter > summary {
   list-style: none;
@@ -2238,7 +2209,6 @@ dialog::backdrop {
 :root {
   interpolate-size: allow-keywords;
 }
-.talent-group::details-content,
 .story-chapter::details-content {
   block-size: 0;
   overflow-y: clip;
@@ -2246,7 +2216,6 @@ dialog::backdrop {
     block-size 260ms cubic-bezier(0.2, 0, 0, 1),
     content-visibility 260ms allow-discrete;
 }
-.talent-group[open]::details-content,
 .story-chapter[open]::details-content {
   block-size: auto;
 }
