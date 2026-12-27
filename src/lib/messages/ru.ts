@@ -1045,18 +1045,6 @@ const ru: typeof vi = {
   "mplan.copyByHand": "Браузер не разрешил копирование. Выделите текст ниже, чтобы скопировать его.",
   "search.recent": "Недавно открытые",
   "search.recentClear": "Очистить список",
-  "nav.changelog": "Журнал данных",
-  "changelog.title": "Журнал данных",
-  "changelog.subtitle": "Каждое обновление игровых ресурсов: что нового, сколько весит и как соотносится с данными сайта.",
-  "changelog.section.textmaps": "Текстовые карты",
-  "changelog.section.game-tables": "Игровые таблицы",
-  "changelog.section.assets": "Графика и звук",
-  "changelog.section.deep-recovered": "Глубокое восстановление",
-  "changelog.section.raw-apk": "Исходные файлы APK",
-  "changelog.section.other": "Прочее",
-  "changelog.source": "Проверено",
-  "changelog.filterAll": "Все",
-  "changelog.largest": "Показать крупнейшие файлы",
 };
 
 export default ru;
