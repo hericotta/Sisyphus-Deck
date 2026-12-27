@@ -154,8 +154,7 @@ export const domains: Domain[] = [
     microKey: 'domain.news.micro',
     links: [
       { href: '/announcements', labelKey: 'nav.announcements', icon: 'notice' },
-      { href: '/devlog', labelKey: 'nav.devlog', icon: 'tools' },
-      { href: '/changelog', labelKey: 'nav.changelog', icon: 'clock' }
+      { href: '/devlog', labelKey: 'nav.devlog', icon: 'tools' }
     ]
   },
   // The profile and the search are reached from the top bar; these entries only give
