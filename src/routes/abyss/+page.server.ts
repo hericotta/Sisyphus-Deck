@@ -19,5 +19,6 @@ export const load: PageServerLoad = localizedLoad(() => {
     seasonCount: route.seasons.length,
     featured: featuredSeason(route) ? seasonSummary(featuredSeason(route), route) : null
   }));
-  return { title: (getSystems() as any).abyss?.title ?? null, routes };
+  const abyss = (getSystems() as any).abyss;
+  return { title: abyss?.title ?? null, routes, upgrades: abyss?.upgrades ?? [] };
 });

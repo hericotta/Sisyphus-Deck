@@ -62,6 +62,29 @@ test("Laimont's Kitchen and Piece's block event pages are built from UI strings 
   }
 });
 
+test('the Abyss tells the rules, courses, supplies and upgrades of its newest version', () => {
+  const { routes, upgrades } = systems.abyss;
+  const [permanent, seasonal] = ['permanent', 'seasonal'].map((kind) => routes.find((route) => route.kind === kind));
+  assert.equal(permanent.rules.length, 4);
+  assert.equal(seasonal.rules.length, 4);
+  // The tower the rules talk about is the one the route shows.
+  assert.match(permanent.rules[0].text.zh, new RegExp(`共 ${permanent.tower.stages.length} 关`));
+  assert.match(seasonal.rules[2].text.zh, /500 代币/);
+  // AbyssTowerDetail.1002 tells the numbers of the version before.
+  assert.equal(seasonal.detail, null);
+  assert.equal(permanent.courses.length + permanent.supplies.length, 0);
+  assert.equal(seasonal.courses.length, 11);
+  assert.deepEqual(seasonal.supplies.map((group) => group.options.length), [2, 3, 6]);
+  assert.equal(upgrades.length, 103);
+  assert.equal(new Set(upgrades.map((upgrade) => upgrade.name.zh)).size, upgrades.length);
+  const shown = [...permanent.rules, ...seasonal.rules].flatMap((rule) => [rule.title, rule.text])
+    .concat(seasonal.courses, seasonal.supplies.flatMap((group) => [group.name, ...group.options.flatMap((option) => [option.name, option.effect])]), upgrades.flatMap((upgrade) => [upgrade.name, upgrade.effect]));
+  for (const value of shown) {
+    for (const locale of ['vi', 'en', 'ja', 'ru']) assert.ok(value[locale], `${value.key} lacks ${locale}`);
+    assert.doesNotMatch(value.zh + value.vi + value.en + value.ru, /<\/?(?:color|size)|\{\d\}/, `${value.key} has a tag or an empty slot`);
+  }
+});
+
 test('whole-game resource totals add only fixed one-time rewards', () => {
   const totals = systems.resourceTotals;
   assert.deepEqual(totals.targets.map((t) => t.id), ['crystal', 'keyStandard', 'keyLimited']);

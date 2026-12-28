@@ -84,6 +84,38 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
     { id: 1001, slug: 'shallow-survey', kind: 'permanent', artSrc: mediaSrc('scenes', 'AbyssTower_1001') },
     { id: 1002, slug: 'perilous-rift', kind: 'seasonal', artSrc: mediaSrc('ui', 'abyss_bg_tower_dock') }
   ];
+  // The rules as the newest Abyss screens (UI.Abyss.V3) tell them: A is the permanent tower, B the
+  // limited one. AbyssTowerDetail.1002 still tells the numbers of the version before (300 tokens at
+  // the start, 100 a stage; now 500 and 120), so it is not shown.
+  const v3 = (key: string) => textOrNull(`UI.Abyss.V3.${key}`);
+  const rulesOf = (tower: 'A' | 'B') =>
+    [1, 2, 3, 4]
+      .map((no) => ({ title: v3(`TowerSelectWindow.gsR${tower}${no}`), text: v3(`TowerSelectWindow.gsD${tower}${no}`) }))
+      .filter((rule) => rule.text);
+  // Upgrade cards, in the order of the text map. Their cost, rarity and tower are only in the client code.
+  const upgrades = [...zhMap.keys()]
+    .filter((key) => /^AbyssV3Name\.\d+$/.test(key))
+    .map((key) => {
+      const id = Number(key.split('.')[1]);
+      return { id, name: textOrNull(key), effect: textOrNull(`AbyssV3Effect.${id}`) };
+    })
+    .filter((upgrade) => upgrade.effect);
+  // The schools of upgrades a run of tower B can set its course for.
+  const courses = ['99f600', '6a9263', '4c28c8', '34f21f', '472d4c', 'ee00b9', 'dbc80e', '98e3f1', '008b16', 'd0fe87', '03f929']
+    .map((id) => v3(`V3Cards.${id}`))
+    .filter(Boolean);
+  // What the supply after stages 3, 6 and 9 offers: [heading, [name, effect][]].
+  const SUPPLIES: [string, [string, string][]][] = [
+    ['e5a5bf', [['eee01d', '03a8b2'], ['4a399d', '3e4dd8']]],
+    ['795c1b', [['b95909', '7feb2b'], ['b951e5', '344842'], ['6082d6', '023147']]],
+    ['a2b8c5', [['7bac3f', '4028df'], ['f70c57', '1f3f38'], ['0c16f5', '121e24'], ['8ffc46', '9a2218'], ['f549b8', 'bf98fd'], ['6ce8ec', '320371']]]
+  ];
+  const supplies = SUPPLIES.map(([heading, options]) => ({
+    name: v3(`RogueState.${heading}`),
+    options: options
+      .map(([name, effect]) => ({ name: v3(`RogueState.${name}`), effect: v3(`RogueState.${effect}`) }))
+      .filter((option) => option.name && option.effect)
+  })).filter((group) => group.options.length);
   const abyssRoutes = ABYSS_ROUTES.filter(
     (route) => abyssTowers.some((tower) => tower.id === route.id) || zhMap.has(`AbyssTowerName.${route.id}`)
   ).map((route) => {
@@ -96,7 +128,10 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
       typeLabel: textOrNull(route.kind === 'seasonal' ? 'Enum.TowerTypeLimited' : 'Enum.TowerTypePermanent'),
       name: textOrNull(`AbyssTowerName.${route.id}`),
       description: textOrNull(`AbyssTowerDes.${route.id}`),
-      detail: textOrNull(`AbyssTowerDetail.${route.id}`)
+      detail: route.kind === 'seasonal' ? null : textOrNull(`AbyssTowerDetail.${route.id}`),
+      rules: rulesOf(route.kind === 'seasonal' ? 'B' : 'A'),
+      courses: route.kind === 'seasonal' ? courses : [],
+      supplies: route.kind === 'seasonal' ? supplies : []
     };
     if (route.kind === 'permanent') {
       return { ...base, tower: abyssTowers.find((tower) => tower.id === route.id) ?? null, seasons: [] };
@@ -110,7 +145,8 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
   });
   const abyss = {
     title: textOrNull('UI.Abyss.Title'),
-    routes: abyssRoutes
+    routes: abyssRoutes,
+    upgrades
   };
 
   return abyss;
