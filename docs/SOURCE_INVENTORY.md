@@ -1,6 +1,7 @@
 # ZEROERA Source Inventory
 
 **Generated:** 2026-12-06
+**Updated:** 2026-12-28 — the source snapshot was replaced by the newer 0.1.3 export (PR #385); rows 1–2 and §3.1–3.2 below describe the new files.
 **Status:** Source discovery complete; no source file modified.
 **Authoritative declaration:** User-provided mandatory inputs, 2026-12-06.
 
@@ -12,8 +13,8 @@
 
 | # | Required input | Exact file found | Size | SHA-256 | Verification |
 |---:|---|---|---:|---|---|
-| 1 | 156 original JSON game tables | `ScarletTide-ZeroEra-GameTables.zip` | 471,064 B | `f121e9d0cf046c11df9843fb6e5915e1cd227d58555dbd9c3decc4c4ace9b5f7` | **VERIFIED** — ZIP valid; 156 JSON files; 14,286 records |
-| 2 | Simplified Chinese TextMap | `StringCn_zh-Hans.textmap.json` | 1,032,416 B | `917b8a021a8de696d8d601b337ca663364df331b4c9f2debca015db96fecd0a2` | **VERIFIED** — valid JSON; 10,396 raw keys |
+| 1 | 159 original JSON game tables | `ScarletTide-ZeroEra-GameTables.zip` | 494,873 B | `6c94f387a1f5db0e748518cd97e268a290e58f3e312e4190f2c4975c439651d8` | **VERIFIED** — ZIP valid; 159 JSON files; 15,266 records |
+| 2 | Simplified Chinese TextMap | `StringCn_zh-Hans.textmap.json` | 1,808,377 B | `82a34c3192222fd95f7cb16b63c65e75d0aa2bb2acd32f30cf2c8d5db412d808` | **VERIFIED** — valid JSON; 18,285 raw keys |
 | 3 | Original Chinese item database | `ZeroERA_Items_Original_zh-Hans.json` | 61,618 B | `46904853496071f08cacfdfdd594b713ed1191da271e3a00fb9f114d6fe80a6b` | **VERIFIED** — valid JSON; 382 records, 377 unique IDs |
 | 4 | Vietnamese localization source | `Thủy Triều Đỏ_ ZeroERA_vi.xliff` | 5,722,052 B | `0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef` | **VERIFIED** — valid XLIFF 1.2; 13,229 units |
 | 5 | Existing deployed website reference | `ZEROERA_CLOUDFLARE_PAGES_DIST_v30.zip` | 3,549,016 B | `7748d6ecee49dca8896cd0326d0f956f4fe6ce6fb8e8cc73b8a9fd01f149cfd9` | **VERIFIED** — valid ZIP; 156 tables; static build |
@@ -40,20 +41,20 @@ The two download paths resolve to the same storage.
 
 ### 3.1 `ScarletTide-ZeroEra-GameTables.zip`
 
-- **Contents:** `ScarletTide-ZeroEra-GameTables/` with 156 `.json` files.
+- **Contents:** `ScarletTide-ZeroEra-GameTables/` with 159 `.json` files.
 - **Root shape:** every table is a JSON array.
-- **Records:** 14,286.
+- **Records:** 15,266.
 - **Empty tables:** 5 — `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`.
 - **Tables without a candidate ID field:** the same 5 empty tables.
 - **Duplicate IDs within a table:** 0.
 - **Malformed JSON:** 0.
-- **Matches the legacy `MANIFEST.json` hash:** yes.
+- **Hash recorded in `data/source/SHA256SUMS`:** yes.
 - **Schema inventory:** `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md`.
 
 ### 3.2 `StringCn_zh-Hans.textmap.json`
 
 - **Shape:** flat JSON object, key → Simplified Chinese string.
-- **Raw keys:** 10,396.
+- **Raw keys:** 18,285.
 - **Keys with leading/trailing whitespace:** 5.
 - **Keys that collide after whitespace trimming:** 4.
   - `DesIgna_Attack_1` / `DesIgna_Attack_1 `
@@ -171,4 +172,4 @@ No named dataset was silently substituted. No data was fabricated to fill these 
 
 ## 7. Related documents
 
-- `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md` — human-readable 156-table schema inventory
+- `docs/SOURCE_TABLE_SCHEMA_INVENTORY.md` — human-readable 159-table schema inventory
