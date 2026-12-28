@@ -18,6 +18,13 @@ key the build takes the first translation it finds:
 
 Text that is not in the text map has its own files:
 
+- texts the game rewrote after the Crowdin corpus was finished, and the few translations there that
+  do not fit the text: `data/localization/rewritten-texts.json` (Vietnamese and English, by key,
+  written here from the Chinese; provenance `repository`). An entry comes before every other layer,
+  but only while its `zh` is what the text map has; otherwise the build warns and leaves it out.
+  A rebalanced text usually has a new key with a higher number (`Desc2`, `Desc3`, `Rules8`): the
+  site shows the highest one
+- names and rules of the cards of Deck Defense: `data/localization/deck-card-rules.json`
 - names of the few things the text map leaves unnamed: `WORKING_NAME` in `scripts/lib/items.ts`
   and `devName` in `scripts/lib/records/enemies.ts`
 - lines of the story scripts: `data/localization/story-literal-translations.json`. `entries` holds one

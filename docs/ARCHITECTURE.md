@@ -180,7 +180,7 @@ Skills are shown inline on character and enemy pages only.
    (`data/archive-overlay/game-tables.json`, `game-texts.json`), the item catalog, Crowdin exports, language registry
    (`data/localization/languages.json`), and asset registries (`data/assets/*`).
 3. Resolves VI/EN translations in `scripts/localization/crowdin-translations.ts` with
-   precedence Crowdin → exact-text reuse → legacy-dist-v30 → zh fallback, tracking
+   precedence `rewritten-texts.json` → Crowdin → exact-text reuse → legacy-dist-v30 → zh fallback, tracking
    per-key provenance. Deterministic name corrections are applied and counted.
 4. Builds the records in `scripts/lib/records/` and the modes in `scripts/lib/systems/`
    (items in `scripts/lib/items.ts`, rewards and drops in `scripts/lib/drops.ts`), then
