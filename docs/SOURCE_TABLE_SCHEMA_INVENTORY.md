@@ -1,8 +1,8 @@
 # Source Table Schema Inventory
 
-Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e748518cd97e268a290e58f3e312e4190f2c4975c439651d8`).
+Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `0ec96d447ca64ae6bc89ba1c64204976cdc7e0ea6c36708f9f4a08f1e6c4b74a`).
 
-**Summary:** 159 tables, 15,266 records, 5 empty tables, 0 duplicate IDs within any table, 0 malformed JSON files.
+**Summary:** 160 tables, 15,266 records, 6 empty tables, 0 duplicate IDs within any table, 0 malformed JSON files.
 
 > This inventory is descriptive. It does not assign meaning to numeric enums or infer relationships. Field samples are truncated to 120 characters and are for identification only.
 
@@ -146,29 +146,30 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | 134 | `SubCardTalentLevel` | 310 | 6 | ID | 0 | no |
 | 135 | `SubCardTalentPool` | 22 | 4 | ID | 0 | no |
 | 136 | `TachieAdjust` | 1056 | 12 | ID | 0 | no |
-| 137 | `TachieCalib` | 215 | 25 | ID | 0 | no |
-| 138 | `TachieStage` | 30 | 28 | ID | 0 | no |
-| 139 | `TachieStageBind` | 43 | 17 | ID | 0 | no |
-| 140 | `TaskAchievement` | 70 | 10 | ID | 0 | no |
-| 141 | `TaskDaily` | 6 | 9 | ID | 0 | no |
-| 142 | `TaskMain` | 32 | 12 | ID | 0 | no |
-| 143 | `TaskNovice` | 49 | 10 | ID | 0 | no |
-| 144 | `TaskWeekly` | 6 | 9 | ID | 0 | no |
-| 145 | `TheaterScene` | 8 | 7 | ID | 0 | no |
-| 146 | `TouchLine` | 24 | 11 | ID | 0 | no |
-| 147 | `Tower` | 1 | 15 | ID | 0 | no |
-| 148 | `TowerStage` | 20 | 11 | ID | 0 | no |
-| 149 | `UnionBuildingHome` | 10 | 3 | ID | 0 | no |
-| 150 | `UnionBuildingLv` | 30 | 7 | ID | 0 | no |
-| 151 | `UnionBuildingType` | 3 | 4 | ID | 0 | no |
-| 152 | `UnionDonate` | 5 | 4 | ID | 0 | no |
-| 153 | `UnionGoods` | 3 | 6 | ID | 0 | no |
-| 154 | `UnionIcon` | 9 | 2 | ID | 0 | no |
-| 155 | `UnionJob` | 4 | 8 | ID | 0 | no |
-| 156 | `Unit` | 78 | 17 | ID | 0 | no |
-| 157 | `Voice` | 647 | 8 | ID | 0 | no |
-| 158 | `VoiceFestival` | 0 | 0 | — | 0 | yes |
-| 159 | `VoiceRule` | 53 | 10 | ID | 0 | no |
+| 137 | `TachieAdjustAspect` | 0 | 0 | — | 0 | yes |
+| 138 | `TachieCalib` | 215 | 25 | ID | 0 | no |
+| 139 | `TachieStage` | 30 | 28 | ID | 0 | no |
+| 140 | `TachieStageBind` | 43 | 17 | ID | 0 | no |
+| 141 | `TaskAchievement` | 70 | 10 | ID | 0 | no |
+| 142 | `TaskDaily` | 6 | 9 | ID | 0 | no |
+| 143 | `TaskMain` | 32 | 12 | ID | 0 | no |
+| 144 | `TaskNovice` | 49 | 10 | ID | 0 | no |
+| 145 | `TaskWeekly` | 6 | 9 | ID | 0 | no |
+| 146 | `TheaterScene` | 8 | 7 | ID | 0 | no |
+| 147 | `TouchLine` | 24 | 11 | ID | 0 | no |
+| 148 | `Tower` | 1 | 15 | ID | 0 | no |
+| 149 | `TowerStage` | 20 | 11 | ID | 0 | no |
+| 150 | `UnionBuildingHome` | 10 | 3 | ID | 0 | no |
+| 151 | `UnionBuildingLv` | 30 | 7 | ID | 0 | no |
+| 152 | `UnionBuildingType` | 3 | 4 | ID | 0 | no |
+| 153 | `UnionDonate` | 5 | 4 | ID | 0 | no |
+| 154 | `UnionGoods` | 3 | 6 | ID | 0 | no |
+| 155 | `UnionIcon` | 9 | 2 | ID | 0 | no |
+| 156 | `UnionJob` | 4 | 8 | ID | 0 | no |
+| 157 | `Unit` | 78 | 17 | ID | 0 | no |
+| 158 | `Voice` | 647 | 8 | ID | 0 | no |
+| 159 | `VoiceFestival` | 0 | 0 | — | 0 | yes |
+| 160 | `VoiceRule` | 53 | 10 | ID | 0 | no |
 
 ## Table schemas
 
@@ -2749,7 +2750,15 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `UIKey` | 380 | 0 | string (380) | "HeroPanel.StarResult"; "HeroPanel.BreakResult"; "GachaResult.SubCardFive" |
 | `Comment` | 12 | 0 | string (12) | "AXE·黏糊糊作战"; "安多尼·有求必应"; "咏昼·未停者" |
 
-### 137. `TachieCalib`
+### 137. `TachieAdjustAspect`
+
+- Records: **0**
+- File: `TachieAdjustAspect.json` (2 bytes)
+- SHA-256: `4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945`
+- ID field: `none`; duplicate IDs: **0**
+- **Empty table** — no schema fields can be observed from records.
+
+### 138. `TachieCalib`
 
 - Records: **215**
 - File: `TachieCalib.json` (112,383 bytes)
@@ -2784,7 +2793,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `L2DOrtho` | 215 | 0 | number (215) | 0; 550; 1600 |
 | `Note` | 207 | 0 | string (207) | "人工修正（11-06 AI 看图）：发顶取头发（不含护目镜、呆毛）；中线取两脚中点和脸之间"; "11-07 主会话定（D-c6）：旧版单图立绘带圆形背景，是整张场景图，按插画（Kind 3）处理；全身展示位走旧方案，要按身高摆时人工标脚底 / 发顶｜v4 D19（#5 11-07）：脸人工看图标（人形两眼中点；皮皮取猫两眼中点；蝎侧; "人工修正（11-06 AI 看图）：发顶不含呆毛" |
 
-### 138. `TachieStage`
+### 139. `TachieStage`
 
 - Records: **30**
 - File: `TachieStage.json` (24,136 bytes)
@@ -2822,7 +2831,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `TallShare` | 30 | 0 | number (30) | 0; 10000 |
 | `TopMargin` | 30 | 0 | number (30) | 20; 0 |
 
-### 139. `TachieStageBind`
+### 140. `TachieStageBind`
 
 - Records: **43**
 - File: `TachieStageBind.json` (30,234 bytes)
@@ -2849,7 +2858,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `StageId` | 43 | 0 | number (43) | 2; 1; 9 |
 | `UIKey` | 43 | 0 | string (43) | "Board.Main"; "HeroInfos.Portrait"; "HeroPanel.StarResult" |
 
-### 140. `TaskAchievement`
+### 141. `TaskAchievement`
 
 - Records: **70**
 - File: `TaskAchievement.json` (18,226 bytes)
@@ -2869,7 +2878,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Type` | 70 | 0 | number (70) | 1; 2; 3 |
 | `URL` | 33 | 0 | string (33) | "StageWindow"; "AbyssTowerSelectWindow"; "GachaWindow" |
 
-### 141. `TaskDaily`
+### 142. `TaskDaily`
 
 - Records: **6**
 - File: `TaskDaily.json` (1,294 bytes)
@@ -2888,7 +2897,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Cond` | 1 | 0 | string (1) | "B_Shop==true" |
 | `InvalidKey` | 1 | 0 | string (1) | "ShopLocked" |
 
-### 142. `TaskMain`
+### 143. `TaskMain`
 
 - Records: **32**
 - File: `TaskMain.json` (10,838 bytes)
@@ -2910,7 +2919,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `InvalidKey` | 7 | 0 | string (7) | "ShopLocked"; "ArmorStoreLocked"; "BossLocked" |
 | `PretaskID` | 31 | 0 | number (31) | 1001; 1002; 1003 |
 
-### 143. `TaskNovice`
+### 144. `TaskNovice`
 
 - Records: **49**
 - File: `TaskNovice.json` (15,576 bytes)
@@ -2930,7 +2939,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Cond` | 1 | 0 | string (1) | "B_Shop==true" |
 | `InvalidKey` | 1 | 0 | string (1) | "ShopLocked" |
 
-### 144. `TaskWeekly`
+### 145. `TaskWeekly`
 
 - Records: **6**
 - File: `TaskWeekly.json` (1,343 bytes)
@@ -2949,7 +2958,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Cond` | 1 | 0 | string (1) | "B_Shop==true" |
 | `InvalidKey` | 1 | 0 | string (1) | "ShopLocked" |
 
-### 145. `TheaterScene`
+### 146. `TheaterScene`
 
 - Records: **8**
 - File: `TheaterScene.json` (1,194 bytes)
@@ -2966,7 +2975,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `NightBg` | 1 | 0 | string (1) | "DiningRoomNight" |
 | `NightThumb` | 1 | 0 | string (1) | "DiningRoomNight" |
 
-### 146. `TouchLine`
+### 147. `TouchLine`
 
 - Records: **24**
 - File: `TouchLine.json` (7,965 bytes)
@@ -2987,7 +2996,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Anim` | 8 | 0 | string (8) | "interact"; "interact_2"; "interact_3" |
 | `PropId` | 4 | 0 | string (4) | "chain"; "table_chain"; "table_shock" |
 
-### 147. `Tower`
+### 148. `Tower`
 
 - Records: **1**
 - File: `Tower.json` (553 bytes)
@@ -3012,7 +3021,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `UnlockFtueStep` | 1 | 0 | number (1) | 9999 |
 | `UnlockTower` | 1 | 0 | number (1) | 0 |
 
-### 148. `TowerStage`
+### 149. `TowerStage`
 
 - Records: **20**
 - File: `TowerStage.json` (4,015 bytes)
@@ -3033,7 +3042,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Index` | 20 | 0 | number (20) | 1; 2; 3 |
 | `TowerID` | 20 | 0 | number (20) | 1001; 1002 |
 
-### 149. `UnionBuildingHome`
+### 150. `UnionBuildingHome`
 
 - Records: **10**
 - File: `UnionBuildingHome.json` (612 bytes)
@@ -3046,7 +3055,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `ID` | 10 | 0 | number (10) | 1001; 1002; 1003 |
 | `MaxCount` | 10 | 0 | number (10) | 20; 21; 22 |
 
-### 150. `UnionBuildingLv`
+### 151. `UnionBuildingLv`
 
 - Records: **30**
 - File: `UnionBuildingLv.json` (5,122 bytes)
@@ -3063,7 +3072,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `DeductList` | 27 | 0 | array (27) | [{"ID": 1, "Num": 100, "Type": 5}, {"ID": 2, "Num": 100, "Type": 5}]; [{"ID": 1, "Num": 100, "Type": 5}, {"ID": 3, "Num": 100, "Type": 5}] |
 | `Unlock` | 27 | 0 | number (27) | 1001; 1002; 1003 |
 
-### 151. `UnionBuildingType`
+### 152. `UnionBuildingType`
 
 - Records: **3**
 - File: `UnionBuildingType.json` (322 bytes)
@@ -3077,7 +3086,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `ID` | 3 | 0 | number (3) | 1; 2; 3 |
 | `Name` | 3 | 0 | string (3) | "GuildBuildingName_1001"; "GuildBuildingName_2001"; "GuildBuildingName_3001" |
 
-### 152. `UnionDonate`
+### 153. `UnionDonate`
 
 - Records: **5**
 - File: `UnionDonate.json` (814 bytes)
@@ -3091,7 +3100,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Liveness` | 5 | 0 | number (5) | 100 |
 | `RewardList` | 5 | 0 | array (5) | [{"ID": 10, "Num": 300, "Type": 1}, {"ID": 1, "Num": 100, "Type": 5}, {"ID": 2, "Num": 100, "Type": 5}, {"ID": 3, "Num": |
 
-### 153. `UnionGoods`
+### 154. `UnionGoods`
 
 - Records: **3**
 - File: `UnionGoods.json` (379 bytes)
@@ -3107,7 +3116,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Name` | 3 | 0 | string (3) | "GuildGoodsName_1"; "GuildGoodsName_2"; "GuildGoodsName_3" |
 | `RareLevel` | 3 | 0 | number (3) | 1 |
 
-### 154. `UnionIcon`
+### 155. `UnionIcon`
 
 - Records: **9**
 - File: `UnionIcon.json` (391 bytes)
@@ -3119,7 +3128,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `ID` | 9 | 0 | number (9) | 1; 2; 3 |
 | `Icon` | 9 | 0 | string (9) | "role_class_icon_healer"; "role_class_icon_ranged"; "role_class_icon_supplementary" |
 
-### 155. `UnionJob`
+### 156. `UnionJob`
 
 - Records: **4**
 - File: `UnionJob.json` (448 bytes)
@@ -3137,7 +3146,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `JobChange3` | 4 | 0 | number (4) | 1; 0 |
 | `UpBuilding` | 4 | 0 | number (4) | 1; 0 |
 
-### 156. `Unit`
+### 157. `Unit`
 
 - Records: **78**
 - File: `Unit.json` (19,503 bytes)
@@ -3164,7 +3173,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `Skill2` | 6 | 0 | number (6) | 200029; 200032; 201003 |
 | `UltSkill` | 1 | 0 | number (1) | 204004 |
 
-### 157. `Voice`
+### 158. `Voice`
 
 - Records: **647**
 - File: `Voice.json` (120,678 bytes)
@@ -3182,7 +3191,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 | `FinishEvent` | 193 | 0 | object (193) | {"Cond1": 3001, "EventType": 4, "Num": 2}; {"Cond1": 3001, "EventType": 4, "Num": 3}; {"Cond1": 3001, "EventType": 4, "Num": 4} |
 | `UnlockDes` | 193 | 0 | string (193) | "VoiceUnlockHobbyLevel2"; "VoiceUnlockHobbyLevel3"; "VoiceUnlockHobbyLevel4" |
 
-### 158. `VoiceFestival`
+### 159. `VoiceFestival`
 
 - Records: **0**
 - File: `VoiceFestival.json` (2 bytes)
@@ -3190,7 +3199,7 @@ Generated from `ScarletTide-ZeroEra-GameTables.zip` (SHA-256 `6c94f387a1f5db0e74
 - ID field: `none`; duplicate IDs: **0**
 - **Empty table** — no schema fields can be observed from records.
 
-### 159. `VoiceRule`
+### 160. `VoiceRule`
 
 - Records: **53**
 - File: `VoiceRule.json` (11,005 bytes)
