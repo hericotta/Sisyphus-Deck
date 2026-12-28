@@ -180,7 +180,7 @@ test('stage 0-1 and the rules of the board games keep the title for every visito
     assert.equal(personal.stage.description[locale], stage.description[locale], '"the Navigator who … is that you?" asks about the title');
   }
   const { expedition, sdeck } = read('systems.json');
-  const rules = [...Object.values(expedition), ...sdeck.modes].filter((node) => /^UI\.(?:TDGame|SDeck)\./.test(node?.key ?? node?.rules?.key));
+  const rules = [...Object.values(expedition), ...sdeck.modes].filter((node) => /^UI\.(?:TDGame|SDeck)\./.test(node?.key ?? node?.rules?.[0]?.key));
   assert.ok(rules.length > 2);
   for (const rule of rules) assert.equal(personalize(rule, 'vi', player), rule);
 });

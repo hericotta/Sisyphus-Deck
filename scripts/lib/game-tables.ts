@@ -142,18 +142,19 @@ export interface GameTables {
   ScratchTicket: (Row & { BonusID: number; BonusNum: number; BonusType: number; DailyLimit: number; NameKey: string; Price: number })[];
   SdCommander: (Row & {
     Desc: string; DescKey: string; DurMs: number; Icon: string; Kind: string; Mode: number; Name: string; NameKey: string; P1: number;
-    P2: number; Pool: number; Side: number; Target: number; Tier: number; Type: number;
+    P2: number; Pool: number; Side: number; Target: number; Tier: number; Type: number; CdSec: number; UnlockSec: number;
   })[];
   SdEvent: (Row & {
-    DescKey: string; DurMs: number; Kind: string; Mode: number; NameKey: string; P1: number; P2: number; Type: number; Weight: number;
+    DescKey: string; DurMs: number; Kind: string; Mode: number; NameKey: string; P1: number; P2: number; Type: number; WarnMs: number; Weight: number;
   })[];
+  SdModeRule: (Row & { Key: string; Mode: number; Value: number })[];
   SdModeUnit: (Row & { Field: string; Mode: number; UnitId: number; Value: number })[];
   SdPreset: (Row & { NameKey: string; Side: number; Units: string; Weight: number })[];
   SdReward: (Row & { DescKey: string; Level: number; Need: number; Rewards: Reward[]; Type: number })[];
   SdRule: (Row & { Key: string; Value: number })[];
   SdUnit: (Row & {
     CdMs: number; Cost: number; DescKey: string; HeroId: number; Hp: number; InPool: number; Kind: string; MonsterId: number;
-    Order: number; P1: number; P2: number; Side: number; SkillCdMs: number; Tier: number;
+    Order: number; P1: number; P2: number; P3: number; P8: number; Side: number; SkillCdMs: number; Tier: number;
   })[];
   ShipCabin: (Row & {
     Bg: string; Deck: number; En: string; Key: string; Kind: number; Name: string; NameKey: string; Open: number; Order: number;

@@ -15,3 +15,6 @@ export function table(name) {
 
 /** Text key → { zh, vi, en }; vi and en only for the texts the later build added. */
 export const laterTexts = read('archive-overlay', 'game-texts.json').texts;
+
+/** Text key → { zh, vi, en } of the texts translated in this repository after the game rewrote them. */
+export const rewrittenTexts = read('localization', 'rewritten-texts.json').texts;

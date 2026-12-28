@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { laterTexts, table } from './support/tables.mjs';
+import { laterTexts, rewrittenTexts, table } from './support/tables.mjs';
 import { register } from 'node:module';
 import { plainText } from '../scripts/lib/localized.ts';
 
@@ -29,7 +29,7 @@ test('items use the names of the text map, in every language', () => {
       assert.ok(item.name[locale], `${item.id} has no ${locale} name`);
       assert.doesNotMatch(item.name[locale], /\p{Script=Han}/u, `${item.id} ${locale}`);
       if (!item.name.key) continue;
-      const text = (textmaps[locale][item.name.key] ?? laterTexts[item.name.key][locale]).trim();
+      const text = (rewrittenTexts[item.name.key]?.[locale] ?? textmaps[locale][item.name.key] ?? laterTexts[item.name.key][locale]).trim();
       // The site shows "…" where the map has 「…」.
       assert.equal(item.name[locale], plainText(text, locale), `${item.id} ${locale}`);
     }

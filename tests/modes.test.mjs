@@ -11,14 +11,20 @@ const hasText = (value) => Boolean(value && (value.zh || value.vi || value.en));
 test('tower-defense expedition is built from UI.TDGame strings with vi/en for what the page shows', () => {
   const ex = systems.expedition;
   assert.ok(hasText(ex.name));
-  assert.equal(ex.stages.length, 7);
+  // ActRules: "the main route has 8 stages".
+  assert.equal(ex.stages.length, 8);
+  assert.match(ex.rules.zh, /主线共 8 关/);
   assert.equal(ex.challenges.length, 3);
   for (const challenge of ex.challenges) assert.equal(challenge.boss.phases.length, 4);
-  assert.equal(ex.crew.length, 8);
+  for (const challenge of ex.challenges) assert.ok(hasText(challenge.boss.quip) && hasText(challenge.boss.mechanic));
+  assert.equal(ex.crew.length, 10);
+  assert.equal(ex.mapEvents.length, 5);
+  // What an event costs is only in the client code: the texts name no price rather than a slot.
+  assert.doesNotMatch(JSON.stringify(ex.mapEvents), /\{\d\}/);
   for (const member of ex.crew) assert.match(member.path, /^\/characters\/\d+$/);
   // 2026-12-28 data refresh: the newest export adds 13 breakthroughs (74 → 87).
   assert.equal(ex.breakthroughs.items.length, 87);
-  const shown = [ex.name, ex.rules, ...ex.stages.flatMap((s) => [s.name, s.intro]), ...ex.breakthroughs.items.flatMap((i) => [i.name, i.description])];
+  const shown = [ex.name, ex.rules, ...ex.stages.flatMap((s) => [s.name, s.intro]), ...ex.breakthroughs.items.flatMap((i) => [i.name, i.description]), ...ex.crew.map((c) => c.description), ...ex.enemies.flatMap((e) => [e.name, e.quip ?? e.name]), ...ex.mapEvents.flatMap((e) => [e.name, e.description])];
   for (const value of shown) {
     assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
     assert.doesNotMatch(value.vi + value.en, /[一-鿿]/, `${value.key} has untranslated Chinese`);
@@ -245,7 +251,7 @@ test('the deck skills show their numbers, not the slots of the table', () => {
   // The rules of a card carry the numbers of its row, so no "{Field}" may be left (deck-card-rules.json).
   const cards = systems.sdeck.units;
   assert.equal(cards.length, 41);
-  assert.equal(cards.filter((card) => card.rules).length, 38);
+  assert.equal(cards.filter((card) => card.rules).length, 41);
   for (const { name, rules } of cards.filter((card) => card.rules)) {
     for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) assert.ok(rules[locale] && !/[{}]|NaN|undefined/.test(rules[locale]), `${name.zh}: ${locale} rules`);
   }
@@ -257,11 +263,25 @@ test('the deck skills show their numbers, not the slots of the table', () => {
   assert.match(text, /×3 HP, ×2 attack/);
 });
 
+test('the deck shows the commander skills in use, and every card under a name of the mode', () => {
+  const { sdeck } = systems;
+  const pool = table('SdCommander').filter((row) => row.Pool === 1);
+  const types = sdeck.commanderTypes.map((type) => type.id);
+  assert.deepEqual(types, ['active', 'passive']);
+  assert.equal(sdeck.commanders.length, pool.length);
+  for (const commander of sdeck.commanders) assert.ok(types.includes(commander.type) && hasText(commander.name) && hasText(commander.description), commander.id);
+  // The Chinese name is the one of the mode; two cards are filed there under what they wear.
+  const names = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'localization', 'deck-card-rules.json'), 'utf8')).names;
+  const texts = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'StringCn_zh-Hans.textmap.json'), 'utf8'));
+  const filed = { Flamethrower: 'Helmet', Armorman: 'Shield' };
+  for (const [kind, name] of Object.entries(names)) assert.equal(name.zh, texts[`UI.SDeck.Name.${filed[kind] ?? kind}`], kind);
+});
+
 test('the deck rules give the Ship Energy that the card of Piece makes', () => {
   const { P1: energy } = table('SdUnit').find((row) => row.Kind === 'Piece');
   const { rules } = systems.sdeck.modes.find((mode) => mode.id === 'normal');
   for (const [locale, name] of Object.entries({ zh: '皮皮', vi: 'Piece', en: 'Piece', ja: 'ピース' })) {
-    const line = rules[locale].split('\n').find((text) => text.includes(name) && text.includes('+'));
+    const line = rules[0][locale].split('\n').find((text) => text.includes(name) && text.includes('+'));
     assert.deepEqual(line.slice(line.indexOf(name)).match(/\+\d+/g), [`+${energy}`, `+${energy * 2}`], `${locale}: ${line}`);
   }
 });

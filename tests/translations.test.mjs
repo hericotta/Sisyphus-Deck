@@ -5,6 +5,7 @@ import path from 'node:path';
 
 import { plainQuotes, plainText } from '../scripts/lib/localized.ts';
 import { cvPinyin, localized } from '../scripts/lib/textmap.ts';
+import { rewrittenTexts } from './support/tables.mjs';
 
 const ROOT = process.cwd();
 const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -32,9 +33,9 @@ test('Crowdin remains the primary direct translation source', async () => {
   // checked against the loader on the current files instead of a list of known rewrites.
   const { loadXliff } = await import('../scripts/lib/xliff.ts');
   const xliff = loadXliff(path.join(ROOT, 'data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff'), new Map(Object.entries(shipped)));
-  // Two texts the build rewrites itself (scripts/lib/texts.ts) are the only extra mismatches:
-  // UI.HeroWarehouse.Synergy.SkillChanged (共鸣 → 重构) and UI.SDeck.Rules (Piece's present number).
-  assert.equal(stats.sourceMismatches, xliff.stats.sourceMismatches + 2);
+  // The one text the build rewrites itself (scripts/lib/texts.ts) and the XLIFF has is the only
+  // extra mismatch: UI.HeroWarehouse.Synergy.SkillChanged (共鸣 → 重构).
+  assert.equal(stats.sourceMismatches, xliff.stats.sourceMismatches + 1);
   assert.ok(stats.sourceMismatches > 0);
 });
 
@@ -43,7 +44,7 @@ test('exact-reuse and legacy layers are additive, not overwriting Crowdin', () =
   // export legitimately leaves it at zero, while the additive layers below must
   // still reconcile exactly with the usable keys.
   assert.ok(stats.sourceCounts['legacy-dist-v30'] > 0);
-  const layered = ['crowdin', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']
+  const layered = ['repository', 'crowdin', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']
     .reduce((sum, source) => sum + (stats.sourceCounts[source] ?? 0), 0);
   assert.equal(stats.usableKeys, layered);
   assert.equal(Object.keys(vi).length, stats.usableKeys);
@@ -51,12 +52,31 @@ test('exact-reuse and legacy layers are additive, not overwriting Crowdin', () =
 });
 
 test('every translated key has a known provenance source', () => {
-  const allowed = new Set(['crowdin', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']);
+  const allowed = new Set(['repository', 'crowdin', 'reuse-crowdin', 'legacy-dist-v30', 'reuse-legacy']);
   assert.equal(Object.keys(sources).length, Object.keys(vi).length);
   for (const [key, source] of Object.entries(sources)) {
     assert.ok(allowed.has(source), `unknown translation source ${source} for ${key}`);
     assert.ok(Object.hasOwn(vi, key), `source without translation for ${key}`);
     assert.ok(String(vi[key]).trim().length > 0, `empty translation for ${key}`);
+  }
+});
+
+test('the texts translated in this repository fit the text the game has now', () => {
+  const entries = Object.entries(rewrittenTexts);
+  assert.ok(entries.length > 700, `${entries.length} texts`);
+  assert.equal(stats.sourceCounts.repository, entries.length, 'an entry whose Chinese is out of date is left out of the build');
+  const slots = (text) => [...new Set(text.match(/\{[^{}]+\}/g) ?? [])].sort();
+  // Digits only: "2.5" is "2,5" in Vietnamese, and "10000" may be "10,000".
+  const numbers = (text) => (text.replace(/\{[^{}]+\}/g, ' ').match(/\d+(?:[.,]\d+)*%?/g) ?? []).map((n) => n.replace(/[.,]/g, '')).sort();
+  for (const [key, text] of entries) {
+    for (const locale of ['vi', 'en']) {
+      assert.ok(text[locale]?.trim(), `${key} has no ${locale}`);
+      assert.doesNotMatch(text[locale], /[\p{Script=Han}「」『』]/u, `${key} ${locale}`);
+      assert.deepEqual(slots(text[locale]), slots(text.zh), `${key} ${locale}`);
+      // Each percentage of the Chinese is in the translation.
+      const have = numbers(text[locale]);
+      for (const n of numbers(text.zh).filter((n) => n.endsWith('%'))) assert.ok(have.includes(n), `${key} ${locale}: ${n} of "${text.zh.slice(0, 60)}"`);
+    }
   }
 });
 

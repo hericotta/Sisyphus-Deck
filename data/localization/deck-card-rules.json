@@ -1,6 +1,34 @@
 {
-  "note": "Rules texts of the cards of Deck Defense (UI.SDeck.Desc.*). The texts of the game were written for older balance: here every number is a field of SdUnit, {Field} or {Kind.Field}, with *, / and + where the table counts in thousandths. scripts/lib/systems/deck-battle.ts fills them in. `names`: cards the text map gives no name.",
+  "note": "Rules texts and names of the cards of Deck Defense. `rules` (UI.SDeck.Desc*): the texts of the game were written for several balances; here every number is a field of SdUnit, {Field} or {Kind.Field}, with *, / and + where the table counts in thousandths. scripts/lib/systems/deck-battle.ts fills them in. `names`: the Chinese is the name the mode gives a card (UI.SDeck.Name.*); the other languages keep the name of the enemy the card is based on, which the rules texts use as well.",
   "names": {
+    "Elite": {
+      "zh": "雇佣兵精锐",
+      "vi": "Lính Đánh Thuê Tinh Nhuệ",
+      "en": "Elite Mercenary",
+      "ja": "精鋭傭兵",
+      "ru": "Элитный наёмник"
+    },
+    "Bomber": {
+      "zh": "暴走垃圾桶",
+      "vi": "Khối Tụ Phế Dị",
+      "en": "Waste Anomaly Aggregate",
+      "ja": "廃異集合体",
+      "ru": "Сгусток аномальных отходов"
+    },
+    "Flamethrower": {
+      "zh": "头盔兵",
+      "vi": "Lính Phun Lửa Hạng Nặng",
+      "en": "Heavy Flamethrower Soldier",
+      "ja": "重装火炎放射兵",
+      "ru": "Тяжёлый огнемётчик"
+    },
+    "Reagent": {
+      "zh": "赤红试剂",
+      "vi": "Thuốc Thử Đỏ Thẫm",
+      "en": "Crimson Reagent",
+      "ja": "真紅の試薬",
+      "ru": "Багровый реактив"
+    },
     "Fluff": {
       "zh": "小毛球",
       "vi": "Cục Bông Nhỏ",
@@ -15,12 +43,82 @@
       "ja": "巨大毛玉",
       "ru": "Огромный меховой шар"
     },
-    "Reagent": {
-      "zh": "药水",
-      "vi": "Lọ Thuốc",
-      "en": "Potion",
-      "ja": "薬瓶",
-      "ru": "Зелье"
+    "Scarecrow": {
+      "zh": "稻草人",
+      "vi": "Bù Nhìn",
+      "en": "Scarecrow",
+      "ja": "かかし",
+      "ru": "Пугало"
+    },
+    "Armorman": {
+      "zh": "持盾兵",
+      "vi": "Lính Chống Bạo Động Hạng Nặng",
+      "en": "Heavy Riot Soldier",
+      "ja": "重装盾兵",
+      "ru": "Тяжёлый щитоносец"
+    },
+    "Gunner": {
+      "zh": "特种枪手",
+      "vi": "Xạ Thủ Đặc Chủng",
+      "en": "Special Forces Gunner",
+      "ja": "特殊銃兵",
+      "ru": "Спецназовец-стрелок"
+    },
+    "Rabbit": {
+      "zh": "大兔子玩偶",
+      "vi": "Búp Bê Thỏ Hư",
+      "en": "Naughty Bunny Doll",
+      "ja": "悪だくみうさぎ人形",
+      "ru": "Вредный кролик"
+    },
+    "Dogfish": {
+      "zh": "狗鱼",
+      "vi": "Thú Tai Dị",
+      "en": "Calamity Beast",
+      "ja": "災異獣",
+      "ru": "Зверь бедствия"
+    },
+    "Octopus": {
+      "zh": "章鱼",
+      "vi": "Xúc Tu Bạch Tuộc",
+      "en": "Octopus Tentacle",
+      "ja": "タコの触手",
+      "ru": "Щупальце осьминога"
+    },
+    "Miner": {
+      "zh": "掘地黑刀",
+      "vi": "Côn Đồ Đường Phố",
+      "en": "Street Thug",
+      "ja": "街のチンピラ",
+      "ru": "Уличный хулиган"
+    },
+    "Radish": {
+      "zh": "萝卜",
+      "vi": "Củ Cải Lục Hành",
+      "en": "Walking Turnip",
+      "ja": "歩きカブ",
+      "ru": "Ходячая репа"
+    },
+    "Gangster": {
+      "zh": "黑帮老大",
+      "vi": "Giáo Hành Giả",
+      "en": "Enforcer",
+      "ja": "執行者",
+      "ru": "Каратель"
+    },
+    "Warded": {
+      "zh": "魔盾骑士",
+      "vi": "Kỵ Sĩ U Bí",
+      "en": "Enigmatic Knight",
+      "ja": "幽秘の騎士",
+      "ru": "Загадочный рыцарь"
+    },
+    "Fireman": {
+      "zh": "火焰人",
+      "vi": "Hỏa Diễm Hóa Hình",
+      "en": "Flame Incarnate",
+      "ja": "炎の化身",
+      "ru": "Воплощённое пламя"
     }
   },
   "rules": {
@@ -46,18 +144,18 @@
       "ru": "Каждые {AtkMs/1000} сек. выпускает пулю, которая наносит {Atk} урона (летит со скоростью {P1/1000} клетки/сек. и должна попасть). Зеро на поле можно улучшить отдельно, если нажать на него: до 2 ур. за {P2} (по {P4} пули за выстрел), до 3 ур. за {P3} (по {P5})."
     },
     "Ricochet": {
-      "zh": "每 {AtkMs/1000} 秒砍前方 {Range/1000} 格内的一名敌人，造成 {Atk} 伤害。破反弹：对骇影喵造成 {P1/100} 倍伤害。",
-      "vi": "Cứ {AtkMs/1000} giây chém một kẻ địch trong {Range/1000} ô phía trước, gây {Atk} sát thương. Phá phản đạn: gây gấp {P1/100} lần sát thương lên Mèo Hãi Ảnh.",
-      "en": "Slashes one enemy within {Range/1000} tiles ahead every {AtkMs/1000}s for {Atk} DMG. Reflect breaker: deals {P1/100}× DMG to Terrorshade Cats.",
-      "ja": "{AtkMs/1000}秒ごとに前方{Range/1000}マス以内の敵1体を斬り、{Atk}ダメージを与える。反射破り：シャドウニャンコに与えるダメージが{P1/100}倍になる。",
-      "ru": "Каждые {AtkMs/1000} сек. рубит одного врага не дальше {Range/1000} клеток перед собой: {Atk} урона. Против отражения: урон по кошке ужасной тени ×{P1/100}."
+      "zh": "每 {AtkMs/1000} 秒挥一刀，身前、身后各 {Range/1000} 格内的所有敌人都挨砍（连空中的猎鸦也砍得到，地面近战里只有他能打到飞行单位），每只 {Atk}。破反弹：砍骇影喵 {P1/100} 倍伤害。身后有敌人会转身砍，没有了自动转回朝前。",
+      "vi": "Cứ {AtkMs/1000} giây vung một nhát, chém mọi kẻ địch trong {Range/1000} ô phía trước và phía sau, mỗi con {Atk} sát thương. Quạ săn trên không cũng trúng: trong số cận chiến mặt đất, chỉ anh đánh được đơn vị bay. Phá phản đạn: gây gấp {P1/100} lần sát thương lên Mèo Hãi Ảnh. Có kẻ địch sau lưng thì quay lại chém, hết thì tự quay về phía trước.",
+      "en": "Swings once every {AtkMs/1000}s, hitting every enemy within {Range/1000} tiles in front and behind for {Atk} DMG each. Even hunter crows in the air are hit: among ground melee crew, only he can reach flying units. Reflect breaker: deals {P1/100}× DMG to Terrorshade Cats. Turns around for enemies behind him, then faces forward again once they are gone.",
+      "ja": "{AtkMs/1000}秒ごとに刀を振り、前後それぞれ{Range/1000}マス以内の敵全員に{Atk}ダメージを与える。空を飛ぶ狩りガラスにも届く（地上の近接船員で飛行ユニットに届くのはリコシェだけ）。反射破り：シャドウニャンコに与えるダメージが{P1/100}倍になる。背後に敵がいれば振り返って斬り、いなくなれば自動で前を向く。",
+      "ru": "Каждые {AtkMs/1000} сек. взмахом бьёт всех врагов в пределах {Range/1000} клеток спереди и сзади: по {Atk} урона. Достаёт и охотничьих воронов в воздухе: из наземных бойцов ближнего боя летающих бьёт только он. Против отражения: урон по Кошке ужасной тени ×{P1/100}. Если враг сзади, оборачивается, а когда там никого нет, снова смотрит вперёд."
     },
     "Opray": {
-      "zh": "每 {SkillCdMs/1000} 秒对面前 3×3（前方 {Range/1000} 格 × 本行和上下各一行）内所有敌人造成 {P2} 伤害并减速 {P4}%，持续 {P3/1000} 秒；面前没有敌人就不出手。",
-      "vi": "Cứ {SkillCdMs/1000} giây gây {P2} sát thương lên mọi kẻ địch trong vùng 3×3 trước mặt ({Range/1000} ô phía trước, gồm hàng này và hai hàng kề), đồng thời giảm {P4}% tốc độ của chúng trong {P3/1000} giây. Trước mặt không có kẻ địch thì không ra đòn.",
-      "en": "Every {SkillCdMs/1000}s, deals {P2} DMG to all enemies in the 3×3 ahead ({Range/1000} tiles ahead across his row and the two beside it) and slows them by {P4}% for {P3/1000}s. Doesn't act if no enemy is ahead.",
-      "ja": "{SkillCdMs/1000}秒ごとに、目の前の3×3マス（前方{Range/1000}マス×自分のレーンと上下1レーン）にいる敵全員に{P2}ダメージを与え、{P3/1000}秒間{P4}%減速させる。目の前に敵がいなければ動かない。",
-      "ru": "Каждые {SkillCdMs/1000} сек. наносит {P2} урона всем врагам в области 3×3 перед собой ({Range/1000} клетки вперёд в своём ряду и в двух соседних) и замедляет их на {P4}% на {P3/1000} сек. Если впереди никого нет, не бьёт."
+      "zh": "破盾手：每 {SkillCdMs/1000} 秒对面前 3×3（前方 {Range/1000} 格 × 本行和上下各一行）内所有敌人造成 {P2} 伤害，无视防御屏障和一切减伤：雇佣兵精锐的盾、魔盾骑士的魔法屏障、萝卜的屏障都挡不住，直接打到本体。打中的一瞬间先感电僵直 {P6/1000} 秒（停住不动），之后减速 {P4}%，持续 {P3/1000} 秒。面前没有敌人就不出手。",
+      "vi": "Tay phá khiên: cứ {SkillCdMs/1000} giây gây {P2} sát thương lên mọi kẻ địch trong vùng 3×3 trước mặt ({Range/1000} ô phía trước, gồm hàng này và hai hàng kề), bỏ qua rào chắn và mọi hiệu ứng giảm sát thương: khiên của Lính Đánh Thuê Tinh Nhuệ, rào chắn phép của Kỵ Sĩ U Bí hay tường nước của Củ Cải Lục Hành đều không cản được. Kẻ trúng đòn bị điện giật đứng yên {P6/1000} giây, sau đó giảm {P4}% tốc độ trong {P3/1000} giây. Trước mặt không có kẻ địch thì không ra đòn.",
+      "en": "Shield breaker: every {SkillCdMs/1000}s, deals {P2} DMG to all enemies in the 3×3 ahead ({Range/1000} tiles ahead across his row and the two beside it), ignoring barriers and all damage reduction: the Elite Mercenary's shield, the Enigmatic Knight's magic barrier and the Walking Turnip's wall can't stop it. Enemies hit are first shocked in place for {P6/1000}s, then slowed by {P4}% for {P3/1000}s. Doesn't act if no enemy is ahead.",
+      "ja": "盾破り：{SkillCdMs/1000}秒ごとに、目の前の3×3マス（前方{Range/1000}マス×自分のレーンと上下1レーン）にいる敵全員に{P2}ダメージを与える。障壁やダメージ軽減はすべて無視し、精鋭傭兵の盾、幽秘の騎士の魔法の障壁、歩きカブの水の壁でも防げない。当たった敵はまず感電して{P6/1000}秒間動けなくなり、その後{P3/1000}秒間{P4}%減速する。目の前に敵がいなければ動かない。",
+      "ru": "Ломает щиты: каждые {SkillCdMs/1000} сек. наносит {P2} урона всем врагам в области 3×3 перед собой ({Range/1000} клетки вперёд в своём ряду и в двух соседних), невзирая на барьеры и любое снижение урона. Не спасают ни щит Элитного наёмника, ни магический барьер Загадочного рыцаря, ни водяная стена Ходячей репы. Разряд сперва обездвиживает поражённых на {P6/1000} сек., а затем замедляет на {P4}% на {P3/1000} сек. Если впереди никого нет, не бьёт."
     },
     "Severin": {
       "zh": "樱桃炸弹：放下后吟唱 {P1/1000} 秒（无敌、敌人不会打他），然后以自己为中心 3×3 血爆 {P2} 伤害，随后消失。",
@@ -67,11 +165,11 @@
       "ru": "Вишнёвая бомба: после размещения {P1/1000} сек. читает заклинание (неуязвим, враги его не трогают), затем кровавый взрыв наносит {P2} урона в области 3×3 вокруг него, и он уходит с поля."
     },
     "Laimont": {
-      "zh": "不攻击。每 {SkillCdMs/1000} 秒给自己周围 3×3 的船员各回 {P1} 生命。",
-      "vi": "Không tấn công. Cứ {SkillCdMs/1000} giây hồi {P1} HP cho mỗi thuyền viên trong vùng 3×3 quanh mình.",
-      "en": "Doesn't attack. Restores {P1} HP to each crew member in the 3×3 around him every {SkillCdMs/1000}s.",
-      "ja": "攻撃はしない。{SkillCdMs/1000}秒ごとに、周囲3×3マスの船員のHPをそれぞれ{P1}回復する。",
-      "ru": "Не атакует. Каждые {SkillCdMs/1000} сек. восстанавливает по {P1} HP каждому члену экипажа в области 3×3 вокруг себя."
+      "zh": "不攻击。每 {SkillCdMs/1000} 秒给自己周围 3×3 受伤的船员各回 {P1} 生命。",
+      "vi": "Không tấn công. Cứ {SkillCdMs/1000} giây hồi {P1} HP cho mỗi thuyền viên bị thương trong vùng 3×3 quanh mình.",
+      "en": "Doesn't attack. Restores {P1} HP to each wounded crew member in the 3×3 around him every {SkillCdMs/1000}s.",
+      "ja": "攻撃はしない。{SkillCdMs/1000}秒ごとに、周囲3×3マスにいる傷ついた船員のHPをそれぞれ{P1}回復する。",
+      "ru": "Не атакует. Каждые {SkillCdMs/1000} сек. восстанавливает по {P1} HP каждому раненому члену экипажа в области 3×3 вокруг себя."
     },
     "Scorpion": {
       "zh": "每 {SkillCdMs/1000} 秒朝最近的敌人扔一瓶毒药：目标 {P1} 伤害，周围 {P3/1000} 格内其他敌人各 {P2}。",
@@ -123,11 +221,11 @@
       "ru": "Лечащая аура: каждые {SkillCdMs/1000} сек. восстанавливает по {P1} HP раненым монстрам в области 3×3 вокруг себя. Обычные атаки с шансом {P3}% отравляют члена экипажа: {P4} урона в секунду в течение {P5/1000} сек."
     },
     "BDark": {
-      "zh": "突刺前走得快（{P2/1000} 秒 1 格）；被船员挡住时「突刺」越过他落到后面一格，之后恢复正常速度（{MoveMs/1000} 秒 1 格）。每只最多越过 {P5} 名船员。",
-      "vi": "Trước khi lao thì đi nhanh ({P2/1000} giây một ô). Bị thuyền viên chặn sẽ \"Đâm Xuyên\" vượt qua, đáp xuống ô phía sau, rồi trở về tốc độ thường ({MoveMs/1000} giây một ô). Mỗi Ám Tước vượt qua được tối đa {P5} thuyền viên.",
-      "en": "Moves fast before it lunges ({P2/1000}s per tile). When a crew member blocks it, it \"Lunges\" over them to the tile behind, then returns to normal speed ({MoveMs/1000}s per tile). Each Dark Lord can get past {P5} crew members at most.",
-      "ja": "刺突の前は足が速い（1マス{P2/1000}秒）。船員に足止めされると「刺突」で飛び越えて後ろのマスに降り、その後は通常の速さ（1マス{MoveMs/1000}秒）に戻る。1体が越えられる船員は最大{P5}人まで。",
-      "ru": "До выпада идёт быстро (1 клетка за {P2/1000} сек.). Когда путь преграждает член экипажа, «выпадом» проскакивает на клетку за ним, после чего идёт с обычной скоростью (1 клетка за {MoveMs/1000} сек.). Может проскочить мимо {P5} членов экипажа, не больше."
+      "zh": "第一次被船员挡住时「突刺」飞跃过去，落点有人就接着越过，一直落到空格（最多越过 {P5} 名船员，砸被越过的第一个船员 {Atk}）；一整排都有人时最远落到医疗小车前，会撞上小车（小车用过了才会接着走进扶梯）。只有流烽挡得住。突刺前每 {P2/1000} 秒走 1 格，突刺后每 {MoveMs/1000} 秒走 1 格。",
+      "vi": "Lần đầu bị thuyền viên chặn sẽ \"Đâm Xuyên\" bay vọt qua; chỗ đáp xuống có người thì bay tiếp cho tới ô trống (vượt tối đa {P5} thuyền viên, người đầu tiên bị vượt chịu {Atk} sát thương). Nếu cả hàng đều có người thì xa nhất cũng chỉ đáp trước Xe Y Tế và đâm vào xe (xe đã dùng rồi thì mới đi tiếp vào thang cuốn). Chỉ Liufeng chặn được. Trước khi lao đi {P2/1000} giây một ô, sau khi lao {MoveMs/1000} giây một ô.",
+      "en": "The first time a crew member blocks it, it \"Lunges\" over them; if the landing tile is taken, it keeps going until it finds an empty one (past {P5} crew members at most; the first one takes {Atk} DMG). If the whole row is full, it lands no farther than the Medical Cart and runs into it (only once the cart is used up does it walk on into the escalator). Only Liufeng can stop it. Moves 1 tile per {P2/1000}s before the lunge and 1 per {MoveMs/1000}s after it.",
+      "ja": "初めて船員に足止めされると「刺突」で飛び越え、降りる先にも船員がいれば、空きマスに着くまでさらに越えていく（越えられる船員は最大{P5}人。最初の1人に{Atk}ダメージ）。レーンがすべて埋まっていても、降りられるのは医療カートの前まで。そこでカートにぶつかる（カートが使用済みなら、そのままエスカレーターへ進む）。止められるのは流烽だけ。刺突の前は1マス{P2/1000}秒、刺突の後は1マス{MoveMs/1000}秒で進む。",
+      "ru": "Когда член экипажа впервые преграждает путь, «выпадом» перелетает через него; если место приземления занято, летит дальше до пустой клетки (не больше {P5} членов экипажа; первый получает {Atk} урона). Если занят весь ряд, приземлится не дальше медицинской тележки и налетит на неё (и только если тележка уже использована, пойдёт дальше на эскалатор). Остановить его может только Люфэн. До выпада проходит 1 клетку за {P2/1000} сек., после — за {MoveMs/1000} сек."
     },
     "Crab": {
       "zh": "终结者，生命 {Hp}；普攻每 {AtkMs/1000} 秒 {Atk} 伤害；每 {SkillCdMs/1000} 秒「硫磺天火」烧周围 3×3 的船员（各 {P1}），{P2}% 概率眩晕 {P3/1000} 秒。开局 {InitCdMs/1000} 秒后才能派。",
@@ -207,25 +305,25 @@
       "ru": "Бьёт на {Range/1000} клетки. Каждые {AtkMs/1000} сек. выпускает сгусток чернил: {Atk} магического урона, а член экипажа, в которого попало, {P1/1000} сек. ничего не может делать."
     },
     "Gangster": {
-      "zh": "走到第 {P4} 列才开火：本行有船员就停下，每 {AtkMs/1000} 秒单发抛射越过前排，砸本行最靠扶梯的船员 {Atk}（打萨卡多屏障 {P1}）；本行没人就慢慢往前走。",
-      "vi": "Tới cột {P4} mới khai hỏa: trong hàng có thuyền viên thì dừng lại, cứ {AtkMs/1000} giây bắn một phát đạn vòng cung qua hàng trước, trúng thuyền viên gần thang cuốn nhất và gây {Atk} sát thương ({P1} với rào chắn của Sacador). Trong hàng không có ai thì chậm rãi tiến lên.",
-      "en": "Opens fire only from column {P4}: if there are crew in its row, it stops and lobs a shell over the front line every {AtkMs/1000}s at the one closest to the escalator for {Atk} DMG ({P1} against Sacador's barrier). With no crew in the row, it slowly walks on.",
-      "ja": "第{P4}列まで来ると砲撃を始める。同じレーンに船員がいれば止まり、{AtkMs/1000}秒ごとに前列を越える砲弾を1発撃って、エスカレーターに最も近い船員に{Atk}ダメージを与える（サカドールの障壁には{P1}）。レーンに誰もいなければ、ゆっくり前へ進む。",
-      "ru": "Открывает огонь, только дойдя до столбца {P4}. Если в его ряду есть экипаж, останавливается и каждые {AtkMs/1000} сек. стреляет навесом через передних по тому, кто ближе всех к эскалатору: {Atk} урона ({P1} по барьеру Сакадора). Если в ряду никого нет, медленно идёт вперёд."
+      "zh": "走到缓冲区前排（第 {P4} 列，紧挨警戒线）才开炮，在最右那一列会继续往前走：本行有船员就停下，每 {AtkMs/1000} 秒单发抛射越过前排，砸本行最靠扶梯的船员 {Atk}（打萨卡多屏障 {P1}）；本行没人就慢慢往前走。缓冲区里远程打不到它，站第 8 列的近战（弹痕、AXE、流烽、利齿、约书亚）砍得到它。",
+      "vi": "Tới hàng đầu của vùng đệm (cột {P4}, sát vạch cảnh giới) mới khai pháo, còn ở cột ngoài cùng bên phải thì vẫn đi tiếp. Trong hàng có thuyền viên thì dừng lại, cứ {AtkMs/1000} giây bắn một phát vòng cung qua hàng trước, trúng thuyền viên gần thang cuốn nhất và gây {Atk} sát thương ({P1} với rào chắn của Sacador); trong hàng không có ai thì chậm rãi tiến lên. Đòn tầm xa không đánh tới nó trong vùng đệm, nhưng cận chiến đứng ở cột 8 (Ricochet, AXE, Liufeng, Fang, Joshua) thì chém được.",
+      "en": "Opens fire only at the front of the buffer zone (column {P4}, right at the warning line); in the rightmost column it keeps walking. If there are crew in its row, it stops and lobs a shell over the front line every {AtkMs/1000}s at the one closest to the escalator for {Atk} DMG ({P1} against Sacador's barrier); with no crew in the row, it slowly walks on. Ranged attacks can't reach it in the buffer zone, but melee crew in column 8 (Ricochet, AXE, Liufeng, Fang, Joshua) can.",
+      "ja": "緩衝エリアの前列（第{P4}列、警戒線のすぐ手前）まで来ると砲撃を始める。右端の列では止まらず進む。同じレーンに船員がいれば止まり、{AtkMs/1000}秒ごとに前列を越える砲弾を1発撃って、エスカレーターに最も近い船員に{Atk}ダメージを与える（サカドールの障壁には{P1}）。レーンに誰もいなければ、ゆっくり前へ進む。緩衝エリアにいる間は遠距離攻撃が届かないが、第8列の近接船員（リコシェ、AXE、流烽、ファング、ジョシュア）なら斬れる。",
+      "ru": "Открывает огонь, только дойдя до переднего края буферной зоны (столбец {P4}, у самой линии ограждения), а в крайнем правом столбце идёт дальше. Если в его ряду есть экипаж, останавливается и каждые {AtkMs/1000} сек. стреляет навесом через передних по тому, кто ближе всех к эскалатору: {Atk} урона ({P1} по барьеру Сакадора). Если в ряду никого нет, медленно идёт вперёд. В буферной зоне дальние атаки до него не достают, зато достают бойцы ближнего боя из столбца 8 (Рикошет, AXE, Люфэн, Фанг, Джошуа)."
     },
     "Warded": {
-      "zh": "身上罩着魔法屏障：子弹、毒瓶、爆炸这类远程和范围伤害减少 {P1}%，船员贴身近战照常打。血多时（生命 {P2}% 以上）不会被一下打死，最多打到剩 1 血；利齿也吞不了它。",
-      "vi": "Quanh mình có rào chắn phép: sát thương tầm xa và diện rộng như đạn, bình độc, vụ nổ giảm {P1}%, còn đòn cận chiến vẫn đánh như thường. Khi còn từ {P2}% HP trở lên, không đòn nào hạ gục được nó ngay, nhiều nhất chỉ đưa về 1 HP. Fang cũng không nuốt được nó.",
-      "en": "Wrapped in a magic barrier: ranged and area DMG such as bullets, poison flasks and explosions is reduced by {P1}%, while melee crew hit it as usual. At {P2}% HP or more, no single hit can finish it off; it is always left with 1 HP. Fang can't swallow it either.",
-      "ja": "魔法の障壁をまとっている。弾、毒瓶、爆発といった遠距離・範囲ダメージを{P1}%軽減するが、船員の近接攻撃はそのまま通る。HPが{P2}%以上あるうちは一撃では倒れず、必ずHP1が残る。ファングも飲み込めない。",
-      "ru": "Окружён магическим барьером: урон от дальних атак и атак по области (пули, склянки с ядом, взрывы) снижен на {P1}%, а вблизи экипаж бьёт его как обычно. Пока у него не меньше {P2}% HP, одним ударом его не убить: останется хотя бы 1 HP. Фанг тоже не может его проглотить."
+      "zh": "顶着魔法屏障硬闯弹道防线的重装骑士：子弹、毒瓶、爆炸、音波这类远程和范围伤害减少 {P1}%（奥普雷的破盾音波除外），血多时（生命 {P2}% 以上）不会被一下打死，利齿也吞不了它；每 {AtkMs/1000} 秒重砍一刀 {Atk}，单挑很强。怕贴身的强力近战：约书亚、弹痕、AXE。",
+      "vi": "Kỵ sĩ giáp nặng đội rào chắn phép xông qua làn đạn: sát thương tầm xa và diện rộng như đạn, bình độc, vụ nổ, sóng âm giảm {P1}% (trừ sóng âm phá khiên của Opray). Khi còn từ {P2}% HP trở lên, không đòn nào hạ gục được nó ngay, Fang cũng không nuốt được. Cứ {AtkMs/1000} giây chém một nhát nặng {Atk} sát thương, đấu tay đôi rất mạnh. Khắc tinh là cận chiến mạnh áp sát: Joshua, Ricochet, AXE.",
+      "en": "A heavily armored knight who charges through lines of fire behind a magic barrier: ranged and area DMG such as bullets, poison flasks, explosions and sound waves is reduced by {P1}% (except Opray's shield-breaking wave). At {P2}% HP or more no single hit can finish it off, and Fang can't swallow it. Deals a heavy {Atk} DMG cut every {AtkMs/1000}s and excels one-on-one. Weak to strong melee up close: Joshua, Ricochet, AXE.",
+      "ja": "魔法の障壁をまとい、弾の飛び交う防衛線を強行突破する重装騎士。弾、毒瓶、爆発、音波といった遠距離・範囲ダメージを{P1}%軽減する（オプレイの盾破りの音波を除く）。HPが{P2}%以上あるうちは一撃では倒れず、ファングも飲み込めない。{AtkMs/1000}秒ごとに{Atk}ダメージの重い一撃を放ち、一騎打ちにとても強い。苦手なのは目の前での強力な近接攻撃：ジョシュア、リコシェ、AXE。",
+      "ru": "Рыцарь в тяжёлой броне прорывается сквозь огонь под магическим барьером: урон от дальних атак и атак по области (пули, склянки с ядом, взрывы, звуковые волны) снижен на {P1}%, кроме ломающей щиты волны Опрея. Пока у него не меньше {P2}% HP, одним ударом его не убить, и Фанг не может его проглотить. Каждые {AtkMs/1000} сек. наносит тяжёлый удар на {Atk} урона, очень силён один на один. Боится сильных бойцов вблизи: Джошуа, Рикошета, AXE."
     },
     "Miner": {
-      "zh": "出场后钻进甲板下面，每 {P2/1000} 秒挖 1 格，挖的时候谁也打不到、挡不住；挖到扶梯口冒出来，转身朝传送门走，偷袭后排：第一刀 {Atk*P5/100}，之后每 {AtkMs/1000} 秒 {Atk}。不会叫出医疗小车，也不算入侵。怕：弹痕、AXE、利齿、流烽会回身砍它，伊格那的追踪弹、西维林 / 瑟瓦尔的爆炸也打得到，防卫3号能挡住它往前走；零、蝎、奥普雷只朝前打，打不到身后的它。",
-      "vi": "Vừa ra sân đã chui xuống dưới boong, cứ {P2/1000} giây đào 1 ô, lúc đào thì không ai đánh trúng hay chặn được. Tới chân thang cuốn thì trồi lên, quay ngược về phía cổng dịch chuyển để đánh lén hàng sau: nhát đầu {Atk*P5/100} sát thương, sau đó cứ {AtkMs/1000} giây {Atk}. Không kích hoạt Xe Y Tế, cũng không tính là xâm nhập. Khắc tinh: Ricochet, AXE, Fang và Liufeng quay lại đánh được nó; đạn truy đuổi của Igna, vụ nổ của Severin và Serval cũng trúng; KPW-3 chặn được đường đi. Zero, Paracel và Opray chỉ đánh về phía trước nên không với tới.",
-      "en": "Dives under the deck when deployed and digs 1 tile every {P2/1000}s; while digging it can't be hit or blocked. It surfaces at the escalator, turns back toward the portal and ambushes the back row: {Atk*P5/100} DMG with the first stab, then {Atk} every {AtkMs/1000}s. It doesn't trigger Medical Carts and doesn't count as an intrusion. Weak to Ricochet, AXE, Fang and Liufeng, who turn around to strike it; Igna's homing shots and the explosions of Severin and Serval also reach it, and KPW-3 can block its way. Zero, Paracel and Opray only attack forward and can't reach it.",
-      "ja": "出るとすぐ甲板の下にもぐり、{P2/1000}秒ごとに1マス掘り進む。掘っている間は攻撃が当たらず、足止めもできない。エスカレーターの前で地上に出ると、ポータルのほうへ引き返しながら後列を奇襲する。最初の一撃は{Atk*P5/100}ダメージ、その後は{AtkMs/1000}秒ごとに{Atk}ダメージ。医療カートは出動せず、侵入にも数えない。苦手な相手：リコシェ、AXE、ファング、流烽は振り返って攻撃でき、イグナの追尾弾やセヴェリン、サーバルの爆発も届く。KPW-3なら行く手をふさげる。ゼロ、パラセル、オプレイは前にしか攻撃しないため届かない。",
-      "ru": "Выйдя на поле, уходит под палубу и роет по 1 клетке за {P2/1000} сек.; в это время его не задеть и не остановить. У эскалатора вылезает, разворачивается к порталу и нападает на задний ряд: первый удар {Atk*P5/100}, дальше по {Atk} каждые {AtkMs/1000} сек. Медицинские тележки из-за него не срабатывают, прорывом это не считается. Чего боится: Рикошет, AXE, Фанг и Люфэн оборачиваются и бьют его, самонаводящиеся пули Игны и взрывы Северина и Сервала до него достают, а KPW-3 преграждает ему путь. Зеро, Парасел и Опрей бьют только вперёд, до врага за спиной им не дотянуться."
+      "zh": "出场后钻进甲板下面，每 {P2/1000} 秒挖 1 格，挖的时候谁也打不到、挡不住，地面上一路翻土（双方都看得见）；挖到扶梯口破土而出，自己先眩晕 {P4/1000} 秒，再转身朝传送门走、偷袭后排：第一刀 {Atk*P5/100}，之后每 {AtkMs/1000} 秒 {Atk}。头戴一顶 {P7} 血的帽子：伤害先打帽子，帽子被打飞后才伤到它。不会叫出医疗小车，也不算入侵。怕：弹痕、AXE、利齿、流烽会回身打它，伊格那的追踪弹、西维林 / 瑟瓦尔的爆炸也打得到，防卫3号能挡住它往前走；零、蝎、奥普雷只朝前打，打不到身后的它。",
+      "vi": "Vừa ra sân đã chui xuống dưới boong, cứ {P2/1000} giây đào 1 ô, lúc đào thì không ai đánh trúng hay chặn được, nhưng để lại vệt đất lật mà hai bên đều thấy. Tới chân thang cuốn thì trồi lên, tự choáng {P4/1000} giây, rồi quay ngược về phía cổng dịch chuyển để đánh lén hàng sau: nhát đầu {Atk*P5/100} sát thương, sau đó cứ {AtkMs/1000} giây {Atk}. Đội chiếc mũ {P7} máu: sát thương trừ vào mũ trước, mũ văng rồi mới làm nó bị thương. Không kích hoạt Xe Y Tế, cũng không tính là xâm nhập. Khắc tinh: Ricochet, AXE, Fang và Liufeng quay lại đánh được nó; đạn truy đuổi của Igna, vụ nổ của Severin và Serval cũng trúng; KPW-3 chặn được đường đi. Zero, Paracel và Opray chỉ đánh về phía trước nên không với tới.",
+      "en": "Dives under the deck when deployed and digs 1 tile every {P2/1000}s; while digging it can't be hit or blocked, but it leaves a trail of churned ground that both sides can see. It surfaces at the escalator, is dazed for {P4/1000}s, then turns back toward the portal and ambushes the back row: {Atk*P5/100} DMG with the first stab, then {Atk} every {AtkMs/1000}s. It wears a hat with {P7} HP: damage hits the hat first, and only once it is knocked off can the wearer be hurt. It doesn't trigger Medical Carts and doesn't count as an intrusion. Weak to Ricochet, AXE, Fang and Liufeng, who turn around to strike it; Igna's homing shots and the explosions of Severin and Serval also reach it, and KPW-3 can block its way. Zero, Paracel and Opray only attack forward and can't reach it.",
+      "ja": "出るとすぐ甲板の下にもぐり、{P2/1000}秒ごとに1マス掘り進む。掘っている間は攻撃が当たらず、足止めもできないが、地面には掘った跡が残り、両陣営から見える。エスカレーターの前で地上に出ると、まず{P4/1000}秒間ふらつき、それからポータルのほうへ引き返しながら後列を奇襲する。最初の一撃は{Atk*P5/100}ダメージ、その後は{AtkMs/1000}秒ごとに{Atk}ダメージ。HP{P7}の帽子をかぶっており、ダメージは先に帽子が受ける。帽子が飛ぶまで本体は傷つかない。医療カートは出動せず、侵入にも数えない。苦手な相手：リコシェ、AXE、ファング、流烽は振り返って攻撃でき、イグナの追尾弾やセヴェリン、サーバルの爆発も届く。KPW-3なら行く手をふさげる。ゼロ、パラセル、オプレイは前にしか攻撃しないため届かない。",
+      "ru": "Выйдя на поле, уходит под палубу и роет по 1 клетке за {P2/1000} сек.; в это время его не задеть и не остановить, но за ним тянется взрытый след, который видят обе стороны. У эскалатора вылезает, {P4/1000} сек. приходит в себя, затем разворачивается к порталу и нападает на задний ряд: первый удар {Atk*P5/100}, дальше по {Atk} каждые {AtkMs/1000} сек. На нём шапка с {P7} HP: урон сперва принимает она, и только когда её собьют, можно ранить его самого. Медицинские тележки из-за него не срабатывают, прорывом это не считается. Чего боится: Рикошет, AXE, Фанг и Люфэн оборачиваются и бьют его, самонаводящиеся пули Игны и взрывы Северина и Сервала до него достают, а KPW-3 преграждает ему путь. Зеро, Парасел и Опрей бьют только вперёд, до врага за спиной им не дотянуться."
     },
     "Charm": {
       "zh": "举起小浮尘，净化本行前方 {Range/1000} 格内离他最近的一只怪（赤焰蟹、火焰人除外）：它先定住 {HitMs/1000} 秒，然后倒戈——掉头往传送门走，遇到怪就停下近战（技能全部失效，生命保持原样；魔盾骑士的屏障还在），走进传送门就消失。他用一次就消失，不算阵亡。开局 {InitCdMs/1000} 秒后才能放。",
@@ -235,11 +333,11 @@
       "ru": "Поднимает метёлку для пыли и очищает ближайшего к нему монстра не дальше {Range/1000} клеток впереди в своём ряду (кроме Огненного краба и Воплощённого пламени). Монстр замирает на {HitMs/1000} сек., а затем переходит на вашу сторону: разворачивается к порталу и останавливается, чтобы сразиться вблизи с каждым встречным монстром (все навыки пропадают, HP не меняются, барьер Загадочного рыцаря остаётся). Войдя в портал, он исчезает. Микололо действует один раз и уходит с поля, потерей это не считается. Можно поставить не раньше чем через {InitCdMs/1000} сек. после начала матча."
     },
     "Radish": {
-      "zh": "岩壳：身前撑起一面全息水墙，护住本行和上下各 {P2} 行，跟着它走。从正面打来的子弹、追踪弹都由它自己承受，墙后的怪不掉血；近战、爆炸、音波照常。自己 {Range/1000} 格远程、攻击很低，走进第 {P4} 列以内才开火。",
-      "vi": "Vỏ Đá: dựng một bức tường nước ba chiều ngay trước mình, che hàng này cùng {P2} hàng trên và dưới, di chuyển theo nó. Đạn và đạn truy đuổi bắn từ chính diện đều do nó gánh chịu, quái phía sau không mất HP; cận chiến, vụ nổ và sóng âm vẫn có tác dụng như thường. Bản thân đánh xa {Range/1000} ô, tấn công rất thấp, vào trong cột {P4} mới khai hỏa.",
-      "en": "Rock Shell: raises a holographic wall of water right in front of it that covers its row and {P2} row above and below, moving along with it. It takes the full force of any bullet or homing shot from the front, so monsters behind the wall lose no HP; melee, explosions and sound waves work as usual. It has a range of {Range/1000} tiles and very low attack, and only opens fire within column {P4}.",
-      "ja": "岩の殻：目の前に立体映像の水の壁を張り、自分のレーンと上下{P2}レーンを守りながら一緒に進む。正面から飛んでくる弾や追尾弾は自分がすべて引き受け、壁の後ろのモンスターのHPは減らない。近接攻撃、爆発、音波はそのまま通る。自身は射程{Range/1000}マスで攻撃力はとても低く、第{P4}列より奥に入ると撃ち始める。",
-      "ru": "Каменный панцирь: держит перед собой голографическую водяную стену, которая прикрывает её ряд и ещё по {P2} ряду сверху и снизу и движется вместе с ней. Пули и самонаводящиеся снаряды спереди принимает на себя, монстры за стеной не теряют HP; ближний бой, взрывы и звуковые волны действуют как обычно. Сама бьёт на {Range/1000} клетки, очень слабо, и открывает огонь, только дойдя до столбца {P4}."
+      "zh": "萝卜（生命 {Hp}）：在身前立起一道水墙，横跨本行和上下各 {P2} 行，跟着它走。从正面打来的子弹、追踪弹、毒瓶碰到水墙就消失，墙后的怪一点都不掉血，由萝卜自己扣血；倒下后水墙消失。挡不住近战和从后面飞来的子弹；爆炸、范围技能也不挡；奥普雷的冲击波无视护盾，照常打墙后的怪；空中的猎鸦在墙上方，不受水墙影响。自己 {Range/1000} 格远程、攻击很低，走进第 {P4} 列以内才开火。",
+      "vi": "Củ Cải Lục Hành ({Hp} HP) dựng một bức tường nước ngay trước mình, chắn ngang hàng này cùng {P2} hàng trên và dưới, di chuyển theo nó. Đạn, đạn truy đuổi và bình độc bắn từ chính diện chạm tường nước là biến mất: quái sau tường không mất HP, còn nó tự chịu sát thương. Khi nó gục thì tường cũng tan. Tường không cản được cận chiến, đạn bay từ phía sau, vụ nổ và kỹ năng diện rộng; sóng âm của Opray bỏ qua khiên nên vẫn đánh trúng quái sau tường; quạ săn bay phía trên tường nên không chịu ảnh hưởng. Bản thân đánh xa {Range/1000} ô, tấn công rất thấp, vào trong cột {P4} mới khai hỏa.",
+      "en": "The Walking Turnip ({Hp} HP) raises a water wall right in front of it that spans its row and {P2} row above and below, moving along with it. Bullets, homing shots and poison flasks from the front vanish when they touch the wall: monsters behind it lose no HP, and the turnip takes the damage itself. The wall disappears when it falls. It doesn't stop melee, bullets from behind, explosions or area skills; Opray's wave ignores shields and still hits monsters behind it; hunter crows fly above the wall and aren't affected. It has a range of {Range/1000} tiles and very low attack, and only opens fire within column {P4}.",
+      "ja": "歩きカブ（HP{Hp}）は、目の前に水の壁を立て、自分のレーンと上下{P2}レーンを守りながら一緒に進む。正面から飛んでくる弾、追尾弾、毒瓶は水の壁に触れると消え、壁の後ろのモンスターのHPは減らず、歩きカブ自身がダメージを受ける。倒れると壁も消える。近接攻撃、後ろから飛んでくる弾、爆発、範囲スキルは防げない。オプレイの音波は盾を無視して壁の後ろの敵にも当たる。空を飛ぶ狩りガラスは壁より上にいるため、影響を受けない。自身は射程{Range/1000}マスで攻撃力はとても低く、第{P4}列より奥に入ると撃ち始める。",
+      "ru": "Ходячая репа ({Hp} HP) ставит прямо перед собой водяную стену, которая прикрывает её ряд и ещё по {P2} ряду сверху и снизу и движется вместе с ней. Пули, самонаводящиеся снаряды и склянки с ядом спереди исчезают, коснувшись стены: монстры за ней не теряют HP, урон получает сама репа. Когда она падает, стена пропадает. Стена не спасает от ближнего боя, пуль сзади, взрывов и навыков по области; волна Опрея не замечает щитов и бьёт тех, кто за стеной; охотничьи вороны летят выше, стена на них не влияет. Сама бьёт на {Range/1000} клетки, очень слабо, и открывает огонь, только дойдя до столбца {P4}."
     },
     "Gunner": {
       "zh": "火力点：边走边开枪，本行前方 {Range/1000} 格内有船员就每 {AtkMs/1000} 秒打他 {Atk}，站在缓冲区里也能开枪。卡片可以升级：2 级（{P2}）每次 {P4} 发，3 级（{P3}）每次 {P5} 发；升级后只有之后新放出的枪手生效，场上已有的不变。",
@@ -284,11 +382,32 @@
       "ru": "Тяжёлая магическая пушка для заднего ряда. После размещения {SkillFirstMs/1000} сек. копит энергию и при полном заряде светится фиолетовым: нажмите на него, чтобы прицелиться, а затем на любое место поля. Фиолетовый шар летит по высокой дуге и через {HitMs/1000} сек. взрывается: {P1} урона каждому врагу в круге диаметром {P2*2/1000} клетки (взрыв будет ровно там, куда вы нажали, хоть в центре клетки, хоть на границе). Затем он снова копит энергию {SkillCdMs/1000} сек. Чтобы отменить прицеливание, нажмите на него ещё раз (энергия останется). Считается взрывом: достаёт и в буферной зоне, и в тумане. Сам не атакует, HP всего {Hp}."
     },
     "Scarecrow": {
-      "zh": "一跳一跳往前走，本体攻击很低；生命掉到 {P1} 以下就一直放出会飞的猎鸦（最多 {P8} 只），直到倒下。猎鸦飞得很快，碰到船员就啄。地面近战打不到猎鸦（弹痕除外），远程和爆炸都打得到。",
-      "vi": "Nhảy từng bước tiến lên, bản thân tấn công rất thấp. Khi còn từ {P1} HP trở xuống sẽ liên tục thả quạ săn (tối đa {P8} con) cho đến khi gục. Quạ săn bay rất nhanh, chạm thuyền viên là mổ; cận chiến mặt đất không với tới chúng (trừ Ricochet), đòn tầm xa và vụ nổ thì được.",
-      "en": "Hops forward; its own attack is very low. At {P1} HP or less it keeps releasing hunter crows (up to {P8}) until it falls. The crows are very fast and peck any crew member they touch. Ground melee can't reach them (except Ricochet), but ranged attacks and explosions can.",
-      "ja": "ぴょんぴょん跳ねながら進む。本体の攻撃力はとても低い。HPが{P1}以下になると、倒れるまで狩りガラスを放ち続ける（最大{P8}羽）。カラスは飛ぶのがとても速く、船員に触れるとつつく。地上の近接攻撃はカラスに届かない（リコシェを除く）が、遠距離攻撃と爆発は当たる。",
-      "ru": "Движется вперёд прыжками, само бьёт очень слабо. Когда HP опускаются до {P1}, начинает выпускать охотничьих воронов (до {P8}) и не прекращает, пока не погибнет. Вороны летят очень быстро и клюют каждого члена экипажа, которого коснутся. Наземный ближний бой до них не достаёт (кроме Рикошета), а дальние атаки и взрывы достают."
+      "zh": "一跳一跳往前走（每跳半格，落地站一会儿），本体攻击很低：每 {AtkMs/1000} 秒 {Atk}。身上一共携带 {P8} 只猎鸦：生命掉到 {P1} 以下开始放，本行每秒 {P2} 只、上下相邻两行每秒各 {P3} 只（全场最多 {P7} 只），放完就没了，之后只剩本体往前走。猎鸦会飞：生命 {Crow.Hp}、飞得很快、每 {Crow.AtkMs/1000} 秒啄 {Crow.Atk}；地面近战打不到它们（弹痕除外），远程和爆炸都打得到。",
+      "vi": "Nhảy từng bước tiến lên (mỗi bước nửa ô, đáp xuống rồi đứng một lúc), bản thân tấn công rất thấp: cứ {AtkMs/1000} giây {Atk} sát thương. Mang theo tổng cộng {P8} con quạ săn: còn từ {P1} HP trở xuống thì bắt đầu thả, mỗi giây {P2} con ở hàng này và {P3} con ở mỗi hàng kề (nhiều nhất {P7} con cùng lúc trên sân), thả hết là hết, sau đó chỉ còn bản thân tiến lên. Quạ săn biết bay: {Crow.Hp} HP, bay rất nhanh, cứ {Crow.AtkMs/1000} giây mổ {Crow.Atk} sát thương; cận chiến mặt đất không với tới chúng (trừ Ricochet), đòn tầm xa và vụ nổ thì được.",
+      "en": "Hops forward half a tile at a time, pausing after each landing; its own attack is very low: {Atk} DMG every {AtkMs/1000}s. It carries {P8} hunter crows in all: at {P1} HP or less it starts releasing them, {P2} per second in its own row and {P3} per second in each of the two rows beside it (at most {P7} on the field at once). Once they are gone there are no more, and only the scarecrow itself walks on. Hunter crows fly: {Crow.Hp} HP, very fast, pecking for {Crow.Atk} DMG every {Crow.AtkMs/1000}s; ground melee can't reach them (except Ricochet), but ranged attacks and explosions can.",
+      "ja": "半マスずつ跳ねて進み、着地するたびに少し立ち止まる。本体の攻撃力はとても低く、{AtkMs/1000}秒ごとに{Atk}ダメージ。全部で{P8}羽の狩りガラスを連れており、HPが{P1}以下になると放ち始める。自分のレーンに毎秒{P2}羽、上下のレーンに毎秒{P3}羽ずつ（同時に場にいるのは最大{P7}羽）。放ち終わればそれきりで、あとは本体だけが進む。狩りガラスは空を飛び、HP{Crow.Hp}、とても速く、{Crow.AtkMs/1000}秒ごとにつついて{Crow.Atk}ダメージを与える。地上の近接攻撃は届かない（リコシェを除く）が、遠距離攻撃と爆発は当たる。",
+      "ru": "Движется прыжками по полклетки, после каждого ненадолго замирает; само бьёт очень слабо: {Atk} урона каждые {AtkMs/1000} сек. Несёт всего {P8} охотничьих воронов: когда HP опускаются до {P1}, начинает их выпускать, по {P2} в секунду в своём ряду и по {P3} в двух соседних (на поле не больше {P7} сразу). Когда они кончатся, новых не будет, дальше идёт только само чучело. Вороны летают: {Crow.Hp} HP, очень быстрые, каждые {Crow.AtkMs/1000} сек. клюют на {Crow.Atk} урона. Наземный ближний бой до них не достаёт (кроме Рикошета), а дальние атаки и взрывы достают."
+    },
+    "Juggler": {
+      "zh": "每 {AtkMs/1000} 秒一连扔 {P2} 颗炸球，越过前排砸向前方 {Range/1000} 格内的敌人：人多时分开砸不同的群，人少时都砸同一片。每颗炸开周围一大片（上中下 3 行），每只 {Atk}。算爆炸：缓冲区里的也炸得到，骇影喵弹不回来，魔盾骑士只吃两成。只瞄看得见的敌人。",
+      "vi": "Cứ {AtkMs/1000} giây ném liền {P2} quả bom vượt qua hàng trước, nhắm vào kẻ địch trong {Range/1000} ô phía trước: đông thì chia ra ném các nhóm khác nhau, ít thì cùng ném một chỗ. Mỗi quả nổ lan một vùng lớn (3 hàng: trên, giữa, dưới), mỗi con chịu {Atk} sát thương. Tính là vụ nổ: đánh được cả quái trong vùng đệm, Mèo Hãi Ảnh không phản lại được, Kỵ Sĩ U Bí chỉ chịu hai phần mười. Chỉ nhắm kẻ địch nhìn thấy được.",
+      "en": "Every {AtkMs/1000}s, throws {P2} bombs in a row over the front line at enemies within {Range/1000} tiles ahead: against many he spreads them over different groups, against few they all land on the same spot. Each blast covers a wide area (3 rows: above, middle and below) for {Atk} DMG per enemy. Counts as an explosion: it reaches the buffer zone, Terrorshade Cats can't reflect it, and the Enigmatic Knight takes only a fifth. Targets only enemies that can be seen.",
+      "ja": "{AtkMs/1000}秒ごとに爆弾を{P2}個続けて投げ、前列を越えて前方{Range/1000}マス以内の敵を狙う。敵が多ければ別々の群れに投げ分け、少なければ同じ場所に集中させる。爆発は広い範囲（上中下の3レーン）に及び、敵それぞれに{Atk}ダメージ。爆発として扱われるため、緩衝エリアの敵にも届き、シャドウニャンコにも跳ね返されない。幽秘の騎士には2割しか効かない。狙うのは見えている敵だけ。",
+      "ru": "Каждые {AtkMs/1000} сек. бросает подряд {P2} взрывных шара через передний ряд во врагов в пределах {Range/1000} клеток впереди: если врагов много, в разные группы, если мало — все в одно место. Каждый взрыв накрывает большую область (3 ряда: верхний, средний и нижний) и наносит каждому по {Atk} урона. Считается взрывом: достаёт и в буферной зоне, Кошка ужасной тени его не отразит, а Загадочный рыцарь получит лишь пятую часть. Целится только в тех, кого видно."
+    },
+    "Joshua": {
+      "zh": "强力近战：每 {AtkMs/1000} 秒砍本行前方 {Range/1000} 格内的所有敌人，每只 {Atk}，造成伤害的 {P1}% 回给自己，能一直顶在前面打；身后有敌人就回身砍。算近战：魔盾骑士吃全额，单挑打得过它。",
+      "vi": "Cận chiến mạnh: cứ {AtkMs/1000} giây chém mọi kẻ địch trong {Range/1000} ô phía trước cùng hàng, mỗi con {Atk} sát thương, hồi lại cho mình {P1}% sát thương gây ra nên trụ được lâu ở hàng đầu; có kẻ địch sau lưng thì quay lại chém. Tính là cận chiến: Kỵ Sĩ U Bí chịu trọn sát thương, đấu tay đôi anh thắng được nó.",
+      "en": "A powerful melee fighter: every {AtkMs/1000}s he cuts every enemy within {Range/1000} tiles ahead in his row for {Atk} DMG each and restores {P1}% of the damage dealt as his own HP, so he can keep fighting at the front; turns around for enemies behind him. Counts as melee: the Enigmatic Knight takes full damage, and he can beat it one-on-one.",
+      "ja": "強力な近接船員。{AtkMs/1000}秒ごとに同じレーンの前方{Range/1000}マス以内の敵全員を斬り、それぞれに{Atk}ダメージを与える。与えたダメージの{P1}%を自分のHPとして回復するので、前線で戦い続けられる。背後に敵がいれば振り返って斬る。近接攻撃として扱われるため、幽秘の騎士にも全額通り、一騎打ちなら勝てる。",
+      "ru": "Сильный боец ближнего боя: каждые {AtkMs/1000} сек. рубит всех врагов в пределах {Range/1000} клеток впереди в своём ряду, по {Atk} урона, и возвращает себе {P1}% нанесённого урона в HP, поэтому долго держится впереди. Если враг сзади, оборачивается. Считается ближним боем: Загадочный рыцарь получает весь урон, и один на один Джошуа его одолеет."
+    },
+    "Bomber": {
+      "zh": "不攻击，碰到第一个船员就和他同归于尽，只炸他这一格，造成 {P1} 伤害。生命掉到 {P3}% 就暴走，跑得飞快（{P2/1000} 秒 1 格）。被打死不会爆炸。",
+      "vi": "Không tấn công: chạm vào thuyền viên đầu tiên là nổ cùng người đó, chỉ nổ trong ô ấy, gây {P1} sát thương. Còn {P3}% HP thì nổi điên, chạy rất nhanh ({P2/1000} giây một ô). Bị hạ gục thì không nổ.",
+      "en": "Doesn't attack: it blows itself up with the first crew member it touches, hitting only that tile for {P1} DMG. At {P3}% HP it goes berserk and runs very fast ({P2/1000}s per tile). It doesn't explode when killed.",
+      "ja": "攻撃はしない。最初に触れた船員を道連れに自爆し、そのマスだけに{P1}ダメージを与える。HPが{P3}%になると暴走し、猛スピードで走る（1マス{P2/1000}秒）。倒されたときは爆発しない。",
+      "ru": "Не атакует: взрывается вместе с первым членом экипажа, которого коснётся, и наносит {P1} урона только на его клетке. Когда остаётся {P3}% HP, впадает в бешенство и мчится очень быстро (1 клетка за {P2/1000} сек.). Если его убить, не взрывается."
     }
   }
 }
