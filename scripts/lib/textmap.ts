@@ -57,6 +57,9 @@ export const enSourceByKey = new Map<string, string>();
 
 export const localeSources = new Map<string, LocaleSource>();
 
+/** Keys whose Vietnamese and English are written in this repository (data/localization/rewritten-texts.json). */
+export const rewrittenKeys = new Set<string>();
+
 export function genericTranslations(sourceText: string | null, zhMap: TextMap, key: string | null) {
   const translations: Record<string, string> = {};
   const translationSources: Record<string, string> = {};
@@ -75,7 +78,7 @@ export function genericTranslations(sourceText: string | null, zhMap: TextMap, k
       // The canonical-name corrections apply to every VI projection, not only
       // to the direct vi map.
       translations[locale] = locale === 'vi' ? correctVi(direct) : direct;
-      translationSources[locale] = 'crowdin';
+      translationSources[locale] = key && rewrittenKeys.has(key) ? 'repository' : 'crowdin';
       continue;
     }
     const reused = zhText ? entry.byText.get(collapse(zhText)) : null;
@@ -104,7 +107,7 @@ export function cvPinyin(rawKey: TextKey, zhMap: TextMap) {
 }
 
 /** What the designers wrote where a text is still missing: there is no text to show. */
-const UNFILLED = /^(?:（待策划填写）|待补)$/;
+const UNFILLED = /^(?:（待策划填写）|待补|待文案)$/;
 /** Their note behind a finished text: "深渊浅层的第一道关口。（占位）", "(Tạm thời)", "(Placeholder)". */
 const DESIGN_NOTE = /（(?:占位|待策划)[^）]*）/;
 
