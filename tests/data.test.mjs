@@ -21,11 +21,11 @@ const story = read('story.json');
 const search = read('search-index.json');
 
 test('source inventory is complete and valid', () => {
-  assert.equal(tables.length, 159);
+  assert.equal(tables.length, 160);
   // 2026-12-28 data refresh: the newest game export has 15,266 records (was 14,843).
   assert.equal(tables.reduce((sum, table) => sum + table.records, 0), 15266);
   assert.equal(new Set(tables.map((table) => table.name)).size, tables.length);
-  assert.equal(tables.filter((table) => table.empty).length, 5);
+  assert.equal(tables.filter((table) => table.empty).length, 6);
   assert.equal(tables.reduce((sum, table) => sum + table.duplicateIds, 0), 0);
 });
 

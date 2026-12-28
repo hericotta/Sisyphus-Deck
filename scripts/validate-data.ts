@@ -166,12 +166,12 @@ assert(
 );
 
 console.log('Validating source table inventory...');
-expectCount('tables', tables.length, 159);
+expectCount('tables', tables.length, 160);
 // 2026-12-28 data refresh: the newest game export has 15,266 records (was 14,843
 // through the archive overlay on the older source); the overlay no longer adds any.
 expectCount('source records', tables.reduce((sum, table) => sum + table.records, 0), 15266);
 uniqueValues(tables, (table) => table.name, 'tables');
-assert(tables.filter((table) => table.empty).length === 5, `Expected 5 empty source tables, found ${tables.filter((table) => table.empty).length}`);
+assert(tables.filter((table) => table.empty).length === 6, `Expected 6 empty source tables, found ${tables.filter((table) => table.empty).length}`);
 assert(tables.every((table) => table.duplicateIds === 0), 'One or more source tables contain duplicate IDs');
 
 console.log('Validating normalized entity identities...');

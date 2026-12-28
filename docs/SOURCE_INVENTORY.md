@@ -13,7 +13,7 @@
 
 | # | Required input | Exact file found | Size | SHA-256 | Verification |
 |---:|---|---|---:|---|---|
-| 1 | 159 original JSON game tables | `ScarletTide-ZeroEra-GameTables.zip` | 494,873 B | `6c94f387a1f5db0e748518cd97e268a290e58f3e312e4190f2c4975c439651d8` | **VERIFIED** — ZIP valid; 159 JSON files; 15,266 records |
+| 1 | 160 original JSON game tables | `ScarletTide-ZeroEra-GameTables.zip` | 485,139 B | `0ec96d447ca64ae6bc89ba1c64204976cdc7e0ea6c36708f9f4a08f1e6c4b74a` | **VERIFIED** — ZIP valid; 160 JSON files; 15,266 records |
 | 2 | Simplified Chinese TextMap | `StringCn_zh-Hans.textmap.json` | 1,808,377 B | `82a34c3192222fd95f7cb16b63c65e75d0aa2bb2acd32f30cf2c8d5db412d808` | **VERIFIED** — valid JSON; 18,285 raw keys |
 | 3 | Original Chinese item database | `ZeroERA_Items_Original_zh-Hans.json` | 61,618 B | `46904853496071f08cacfdfdd594b713ed1191da271e3a00fb9f114d6fe80a6b` | **VERIFIED** — valid JSON; 382 records, 377 unique IDs |
 | 4 | Vietnamese localization source | `Thủy Triều Đỏ_ ZeroERA_vi.xliff` | 5,722,052 B | `0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef` | **VERIFIED** — valid XLIFF 1.2; 13,229 units |
@@ -41,11 +41,11 @@ The two download paths resolve to the same storage.
 
 ### 3.1 `ScarletTide-ZeroEra-GameTables.zip`
 
-- **Contents:** `ScarletTide-ZeroEra-GameTables/` with 159 `.json` files.
+- **Contents:** `ScarletTide-ZeroEra-GameTables/` with 160 `.json` files.
 - **Root shape:** every table is a JSON array.
 - **Records:** 15,266.
-- **Empty tables:** 5 — `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`.
-- **Tables without a candidate ID field:** the same 5 empty tables.
+- **Empty tables:** 6 — `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`, `TachieAdjustAspect`.
+- **Tables without a candidate ID field:** the same 6 empty tables.
 - **Duplicate IDs within a table:** 0.
 - **Malformed JSON:** 0.
 - **Hash recorded in `data/source/SHA256SUMS`:** yes.
