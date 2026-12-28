@@ -4,7 +4,7 @@ These files are copied byte-for-byte from `/sdcard/Download` and are read-only.
 
 | File | Role |
 |---|---|
-| `ScarletTide-ZeroEra-GameTables.zip` | Canonical 156 game tables |
+| `ScarletTide-ZeroEra-GameTables.zip` | Canonical 159 game tables |
 | `game-tables/` | Exact extraction of the ZIP, used by the build |
 | `StringCn_zh-Hans.textmap.json` | Canonical Simplified Chinese text |
 | `ZeroERA_Items_Original_zh-Hans.json` | Authoritative Chinese item catalog (separate dataset) |

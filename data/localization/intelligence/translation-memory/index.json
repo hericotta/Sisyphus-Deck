@@ -3,15 +3,15 @@
   "description": "Parallel source→target pairs from the text maps corrected in this repository and the Crowdin XLIFF snapshot. Observation only; no pair is approved terminology.",
   "sourceLanguage": "zh-CN",
   "inputs": {
-    "data/source/StringCn_zh-Hans.textmap.json": "917b8a021a8de696d8d601b337ca663364df331b4c9f2debca015db96fecd0a2",
-    "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "952168057c58b380943c43fa73bece245c0241da696336f18dc46881a4f44f80",
-    "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json": "6a3f5148f556a5ceaa26d6b22bf2fb0dfdc8ce5a6703518aab7d728855a03ce4",
-    "data/localization/intelligence/vi-corpus.json": "56cc34f0ad995911942841a960f1dab17091f0733a069bc340f7bbd8a65e660b"
+    "data/source/StringCn_zh-Hans.textmap.json": "82a34c3192222fd95f7cb16b63c65e75d0aa2bb2acd32f30cf2c8d5db412d808",
+    "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "3c55de775dad522f800d3cd9f1b9491fb15f8c963f5d31b26e7e07fca37f2903",
+    "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json": "95517c8a067e1c73e84b84f7ec0e59563d66a56cfb10610d4ae8010a427a7696",
+    "data/localization/intelligence/vi-corpus.json": "9cb984540e7f83ad8a890656275c1ad7616cca9316ee5a8e3050b3492d1c5705"
   },
   "counts": {
-    "en": 10222,
-    "vi": 11594,
-    "viTextmap": 10224,
+    "en": 10354,
+    "vi": 11724,
+    "viTextmap": 10354,
     "viGameTables": 1370
   }
 }

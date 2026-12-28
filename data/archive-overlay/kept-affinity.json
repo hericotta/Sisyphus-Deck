@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "source": "data/source/game-tables/ScarletTide-ZeroEra-GameTables of the build before the 2026-12-28 refresh (git origin/main at 0817e16)",
+  "note": "Rows of closed affinity stories that the newest game export removed. The site keeps closed stories readable (scripts/lib/records/story.ts), so its HobbyLevel rows and AvgConfig entries are read from here too. Copied unchanged from the earlier build.",
+  "levels": [
+    {
+      "Archive": "HeroStory.3006_2",
+      "ArchiveTitle": "HeroStoryTitle.2",
+      "Comment": "安多尼",
+      "Dialogue": 300604,
+      "HeroID": 3006,
+      "ID": 300602,
+      "Level": 2,
+      "RequireExp": 100,
+      "RewardList": [
+        {
+          "ID": 5,
+          "Num": 400,
+          "Type": 1
+        },
+        {
+          "ID": 7,
+          "Num": 1,
+          "Type": 1
+        }
+      ],
+      "Story": "AndoniHobbyLevel1",
+      "StoryTitle": "HobbyStoryTitle.300604"
+    },
+    {
+      "Archive": "HeroStory.4002_2",
+      "ArchiveTitle": "HeroStoryTitle.2",
+      "AttrTypeAtt": 30,
+      "AttrTypeDef": 12,
+      "AttrTypeHp": 180,
+      "Comment": "奥普雷",
+      "Dialogue": 400204,
+      "HeroID": 4002,
+      "ID": 400202,
+      "Level": 2,
+      "RequireExp": 100,
+      "RewardList": [
+        {
+          "ID": 5,
+          "Num": 400,
+          "Type": 1
+        },
+        {
+          "ID": 7,
+          "Num": 1,
+          "Type": 1
+        }
+      ],
+      "Story": "OprayHobbyLevel1",
+      "StoryTitle": "HobbyStoryTitle.400204"
+    },
+    {
+      "AttrTypeAtt": 30,
+      "AttrTypeDef": 12,
+      "AttrTypeHp": 180,
+      "Comment": "约书亚",
+      "Dialogue": 400604,
+      "HeroID": 4006,
+      "ID": 400602,
+      "Level": 2,
+      "RequireExp": 100,
+      "RewardList": [
+        {
+          "ID": 5,
+          "Num": 400,
+          "Type": 1
+        },
+        {
+          "ID": 7,
+          "Num": 1,
+          "Type": 1
+        }
+      ],
+      "Story": "JoshuaHobbyLevel1",
+      "StoryTitle": "HobbyStoryTitle.400604"
+    },
+    {
+      "Archive": "HeroStory.5002_2",
+      "ArchiveTitle": "HeroStoryTitle.2",
+      "AttrTypeAtt": 30,
+      "AttrTypeDef": 12,
+      "AttrTypeHp": 180,
+      "Comment": "利齿",
+      "Dialogue": 500204,
+      "HeroID": 5002,
+      "ID": 500202,
+      "Level": 2,
+      "RequireExp": 100,
+      "RewardList": [
+        {
+          "ID": 5,
+          "Num": 400,
+          "Type": 1
+        },
+        {
+          "ID": 7,
+          "Num": 1,
+          "Type": 1
+        }
+      ],
+      "Story": "FangHobbyLevel1",
+      "StoryTitle": "HobbyStoryTitle.500204"
+    },
+    {
+      "Archive": "HeroStory.5002_3",
+      "ArchiveTitle": "HeroStoryTitle.3",
+      "AttrTypeAtt": 60,
+      "AttrTypeDef": 24,
+      "AttrTypeHp": 360,
+      "Comment": "利齿",
+      "Dialogue": 500207,
+      "HeroID": 5002,
+      "ID": 500203,
+      "Level": 3,
+      "RequireExp": 100,
+      "RewardList": [
+        {
+          "ID": 5,
+          "Num": 400,
+          "Type": 1
+        },
+        {
+          "ID": 7,
+          "Num": 1,
+          "Type": 1
+        }
+      ],
+      "Story": "FangHobbyLevel2",
+      "StoryTitle": "HobbyStoryTitle.500207"
+    },
+    {
+      "Archive": "HeroStory.5004_2",
+      "ArchiveTitle": "HeroStoryTitle.2",
+      "AttrTypeAtt": 30,
+      "AttrTypeDef": 12,
+      "AttrTypeHp": 180,
+      "Comment": "西维林",
+      "Dialogue": 500404,
+      "HeroID": 5004,
+      "ID": 500402,
+      "Level": 2,
+      "RequireExp": 100,
+      "RewardList": [
+        {
+          "ID": 5,
+          "Num": 400,
+          "Type": 1
+        },
+        {
+          "ID": 7,
+          "Num": 1,
+          "Type": 1
+        }
+      ],
+      "Story": "SeverinHobbyLevel1",
+      "StoryTitle": "HobbyStoryTitle.500404"
+    },
+    {
+      "Archive": "HeroStory.5004_3",
+      "ArchiveTitle": "HeroStoryTitle.3",
+      "AttrTypeAtt": 60,
+      "AttrTypeDef": 24,
+      "AttrTypeHp": 360,
+      "Comment": "西维林",
+      "Dialogue": 500407,
+      "HeroID": 5004,
+      "ID": 500403,
+      "Level": 3,
+      "RequireExp": 100,
+      "RewardList": [
+        {
+          "ID": 5,
+          "Num": 400,
+          "Type": 1
+        },
+        {
+          "ID": 7,
+          "Num": 1,
+          "Type": 1
+        }
+      ],
+      "Story": "SeverinHobbyLevel2",
+      "StoryTitle": "HobbyStoryTitle.500407"
+    }
+  ],
+  "avgConfig": [
+    {
+      "Comment": "好感故事（affection-fix 11-25：标题 / 梗概走 StringCn key）",
+      "FileName": "FangHobbyLevel1",
+      "ID": 21,
+      "SummaryKey": "HobbyStoryDes.500204",
+      "TitleKey": "HobbyStoryTitle.500204"
+    },
+    {
+      "Comment": "好感故事（affection-fix 11-25：标题 / 梗概走 StringCn key）",
+      "FileName": "FangHobbyLevel2",
+      "ID": 22,
+      "SummaryKey": "HobbyStoryDes.500207",
+      "TitleKey": "HobbyStoryTitle.500207"
+    },
+    {
+      "Comment": "好感故事（affection-fix 11-25：标题 / 梗概走 StringCn key）",
+      "FileName": "SeverinHobbyLevel1",
+      "ID": 24,
+      "SummaryKey": "HobbyStoryDes.500404",
+      "TitleKey": "HobbyStoryTitle.500404"
+    },
+    {
+      "Comment": "好感故事（affection-fix 11-25：标题 / 梗概走 StringCn key）",
+      "FileName": "SeverinHobbyLevel2",
+      "ID": 25,
+      "SummaryKey": "HobbyStoryDes.500407",
+      "TitleKey": "HobbyStoryTitle.500407"
+    },
+    {
+      "Comment": "好感故事（affection-fix 11-25：标题 / 梗概走 StringCn key）",
+      "FileName": "AndoniHobbyLevel1",
+      "ID": 34,
+      "SummaryKey": "HobbyStoryDes.300604",
+      "TitleKey": "HobbyStoryTitle.300604"
+    },
+    {
+      "Comment": "好感故事（affection-fix 11-25：标题 / 梗概走 StringCn key）",
+      "FileName": "OprayHobbyLevel1",
+      "ID": 38,
+      "SummaryKey": "HobbyStoryDes.400204",
+      "TitleKey": "HobbyStoryTitle.400204"
+    },
+    {
+      "Comment": "好感故事（affection-fix 11-25：标题 / 梗概走 StringCn key）",
+      "FileName": "JoshuaHobbyLevel1",
+      "ID": 44,
+      "SummaryKey": "HobbyStoryDes.400604",
+      "TitleKey": "HobbyStoryTitle.400604"
+    }
+  ]
+}

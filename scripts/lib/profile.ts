@@ -18,10 +18,13 @@ const ROW_KEYS = new Map([
   ['代号', 'codename'],
   ['型号', 'model'],
   ['出生地', 'birthplace'],
+  ['出身地', 'birthplace'],
   ['产地', 'birthplace'],
   ['所属', 'affiliation'],
+  ['势力', 'affiliation'],
   ['制造商', 'manufacturer'],
   ['身份', 'role'],
+  ['社会身份', 'role'],
   ['种族', 'race'],
   ['出厂时间', 'manufactured'],
   ['年龄', 'age'],
@@ -36,8 +39,13 @@ const ROW_KEYS = new Map([
   ['特长', 'specialty'],
   ['爱好', 'hobby'],
   ['爱物', 'likes'],
+  ['喜好', 'likes'],
+  ['喜欢', 'likes'],
   ['厌恶', 'dislikes'],
-  ['能力评级', 'rating']
+  ['讨厌', 'dislikes'],
+  ['能力评级', 'rating'],
+  ['能力测评', 'rating'],
+  ['失序者能力测评', 'rating']
 ]);
 /** One fact of a card; `archive` marks one the later build added or changed. */
 export interface ProfileRow { key: string; label: Text; value: Text; archive?: boolean }

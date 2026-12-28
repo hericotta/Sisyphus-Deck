@@ -75,11 +75,18 @@ export function buildStory({
   'items' | 'characters' | 'characterById' | 'heroBrief' | 'storyChapterById' | 'stages'
 >) {
   const {
-    HobbyLevel: hobbyLevelRows, AvgConfig: avgRows, CrewTopic: crewTopicRows, CrewLine: crewLineRows,
+    HobbyLevel: hobbyLevelRows, CrewTopic: crewTopicRows, CrewLine: crewLineRows,
     CrewReply: crewReplyRows, HobbyDialogue: hobbyRows, LetterTemplate: letterRows,
     MomentPost: momentRows, TouchLine: touchRows, NPCVoice: npcVoiceRows
   } = tableData;
   const voiceRows = readVoiceRows({ tableData, earlierRows });
+  // The newest export dropped the level rows of some affinity stories and the AvgConfig
+  // entries behind them. Closed stories stay readable on this site (see below), so they are
+  // read from data/archive-overlay/kept-affinity.json, which holds them unchanged.
+  const keptAffinity: { levels: GameTables['HobbyLevel']; avgConfig: GameTables['AvgConfig'] } = readJson(
+    path.join(ROOT, 'data', 'archive-overlay', 'kept-affinity.json')
+  );
+  const avgRows = [...tableData.AvgConfig, ...keptAffinity.avgConfig];
   console.log('Building story archive...');
   // The later build closed the second and third story of some characters and moved the first
   // to a higher level. Theirs stay as they were, so all of them are here and in order.
@@ -87,7 +94,8 @@ export function buildStory({
   const closed = new Set(earlierRows.HobbyLevel!.filter((row) => row.Story && !openStories.has(row.Story)).map((row) => row.HeroID));
   const affinityRows = [
     ...hobbyLevelRows.filter((row) => !closed.has(row.HeroID)),
-    ...earlierRows.HobbyLevel!.filter((row) => closed.has(row.HeroID))
+    ...earlierRows.HobbyLevel!.filter((row) => closed.has(row.HeroID)),
+    ...keptAffinity.levels
   ];
   const storyEntries: StoryEntry[] = [];
   function heroRefs(ids: number[]) {
@@ -274,12 +282,22 @@ export function buildStory({
     300701: 'OdayHobbyLevel0', 300702: 'OdayHobbyLevel1', 500601: 'AXEHobbyLevel0', 500602: 'AXEHobbyLevel1',
     500603: 'AXEHobbyLevel2', 501101: 'MikololoHobbyLevel0', 501102: 'MikololoHobbyLevel1'
   })) storyRedirects[`/story/avg-${id}`] = affinityStoryPath.get(fileName)!;
-  for (const chat of readTextMessages({ rows: hobbyRows, levels: affinityRows, pushes: tableData.HobbyPush || [], ...conversationParts })) {
+  const chats = readTextMessages({ rows: hobbyRows, levels: affinityRows, pushes: tableData.HobbyPush || [], ...conversationParts });
+  // Two talks of one character can land on the same affinity level when a closed
+  // story keeps its old level beside the one the newer build gave the same slot.
+  // They are then named after their own stories instead of the shared level.
+  const levelCount = new Map<string, number>();
+  for (const chat of chats) levelCount.set(`${chat.heroId}:${chat.level}`, (levelCount.get(`${chat.heroId}:${chat.level}`) ?? 0) + 1);
+  const storyTitleOf = new Map(avgRows.map((row) => [row.FileName, row.TitleKey]));
+  for (const chat of chats) {
     const [{ name }] = chat.cast;
+    const ownTitle = levelCount.get(`${chat.heroId}:${chat.level}`)! > 1 && chat.story ? storyLocalized(storyTitleOf.get(chat.story)) : null;
     addStory('hobby', { ID: chat.id }, hobbyRows.indexOf(chat.rows[0]), {
       table: 'HobbyDialogue',
       // Named like the story it leads to: "瑞冬好感度一级".
-      title: { key: null, zh: `${name!.zh}短信${'零一二三四五'[chat.level]}级`, vi: `Tin nhắn với ${name!.vi} - Cấp ${chat.level}`, en: `${name!.en} Messages Lv. ${chat.level}` },
+      title: ownTitle
+        ? { key: null, zh: `${name!.zh}短信：${ownTitle.zh}`, vi: `Tin nhắn với ${name!.vi}: ${ownTitle.vi ?? ownTitle.zh}`, en: `${name!.en} Messages: ${ownTitle.en ?? ownTitle.zh}` }
+        : { key: null, zh: `${name!.zh}短信${'零一二三四五'[chat.level]}级`, vi: `Tin nhắn với ${name!.vi} - Cấp ${chat.level}`, en: `${name!.en} Messages Lv. ${chat.level}` },
       text: null,
       lines: chat.lines,
       cast: chat.cast,

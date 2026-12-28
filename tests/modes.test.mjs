@@ -16,7 +16,8 @@ test('tower-defense expedition is built from UI.TDGame strings with vi/en for wh
   for (const challenge of ex.challenges) assert.equal(challenge.boss.phases.length, 4);
   assert.equal(ex.crew.length, 8);
   for (const member of ex.crew) assert.match(member.path, /^\/characters\/\d+$/);
-  assert.equal(ex.breakthroughs.items.length, 74);
+  // 2026-12-28 data refresh: the newest export adds 13 breakthroughs (74 → 87).
+  assert.equal(ex.breakthroughs.items.length, 87);
   const shown = [ex.name, ex.rules, ...ex.stages.flatMap((s) => [s.name, s.intro]), ...ex.breakthroughs.items.flatMap((i) => [i.name, i.description])];
   for (const value of shown) {
     assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);

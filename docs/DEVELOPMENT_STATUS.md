@@ -26,7 +26,8 @@ ones after `npm run data:build`.
 
 **In this project**
 
-- 127 keys have no Vietnamese text and show Chinese with a badge.
+- 6,465 keys have no Vietnamese text and show Chinese with a badge (after the
+  2026-12-28 data refresh the text map has 18,285 keys, 11,820 with Vietnamese).
 - Many of the 960 in-game phone messages (`UI.PhoneChat.*`) still have a weak English
   translation. No page shows them.
 - 39 more story scripts of the fan archive (about 1,130 lines) wait for a translation

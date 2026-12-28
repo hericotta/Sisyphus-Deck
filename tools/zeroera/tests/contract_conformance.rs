@@ -293,8 +293,10 @@ fn repository_normalize_tables_dry_run_conforms_to_the_published_contract() {
     assert_eq!(envelope["operation"], "normalize.tables");
     assert_eq!(envelope["summary"]["mode"], "dry-run");
     assert_eq!(envelope["summary"]["written"], false);
-    assert_eq!(envelope["summary"]["tables"], 156);
-    assert_eq!(envelope["summary"]["records"], 14_286);
+    // 2026-12-28 data refresh: 154 tables of the newest export plus the 5 empty
+    // tables the site keeps, 15,266 records in all.
+    assert_eq!(envelope["summary"]["tables"], 159);
+    assert_eq!(envelope["summary"]["records"], 15_266);
     assert!(
         envelope["summary"]["normalizedBytes"]
             .as_u64()
@@ -363,10 +365,11 @@ fn repository_version_diff_envelope_conforms_to_the_published_contract() {
     let envelope = run_cli_raw(&["version", "diff", "--base", root_arg, "--target", root_arg]);
     validate_operation(VERSION_DIFF_URN, &envelope);
     assert_eq!(envelope["operation"], "version.diff");
-    assert_eq!(envelope["summary"]["baseTables"], 156);
-    assert_eq!(envelope["summary"]["targetTables"], 156);
+    // Same snapshot on both sides; 159 tables and 15,266 records since the 2026-12-28 refresh.
+    assert_eq!(envelope["summary"]["baseTables"], 159);
+    assert_eq!(envelope["summary"]["targetTables"], 159);
     assert_eq!(envelope["summary"]["recordsChanged"], 0);
-    assert_eq!(envelope["summary"]["recordsUnchanged"], 14_286);
+    assert_eq!(envelope["summary"]["recordsUnchanged"], 15_266);
     assert_eq!(envelope["summary"]["tablesIncomplete"], 0);
 }
 

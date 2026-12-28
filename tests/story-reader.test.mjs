@@ -122,10 +122,14 @@ test('the reader reaches every script once, and the main story reads on from sta
 test('the stories of a character are read with him, titled, and the old addresses lead to them', () => {
   const own = scripts.filter((entry) => entry.script.affinity);
   assert.equal(new Set(own.map((entry) => entry.script.affinity.heroId)).size, 17);
-  // Messages and a story from the first affinity level on.
+  // Messages and a story from the first affinity level on. The newest game files
+  // removed level 1 for some characters and moved their first story to a higher
+  // level, so the first level that still has scripts is the one checked.
   for (const heroId of new Set(own.map((entry) => entry.script.affinity.heroId))) {
-    const first = getCharacterScripts(heroId).own.filter((script) => script.level === 1);
-    assert.deepEqual(first.map((script) => script.part), ['chat', 'story'], `${heroId}: level 1`);
+    const all = getCharacterScripts(heroId).own;
+    const firstLevel = Math.min(...all.map((script) => script.level));
+    const first = all.filter((script) => script.level === firstLevel);
+    assert.deepEqual(first.map((script) => script.part), ['chat', 'story'], `${heroId}: level ${firstLevel}`);
   }
   for (const entry of own) {
     assert.ok(getCharacterScripts(entry.script.affinity.heroId).own.some((script) => script.path === entry.path), entry.path);

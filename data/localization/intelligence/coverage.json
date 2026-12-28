@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:47:03.156Z",
+  "generatedAt": "2026-12-27T23:43:27.324Z",
   "description": "Coverage evidence from the API registry, the committed XLIFF export and the pruned repository locale exports. Exports are not a live API read.",
   "inputs": {
     "languages": "data/localization/languages.json",
@@ -8,7 +8,7 @@
     "xliff": "data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff",
     "xliffSha256": "0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef",
     "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-    "textmapSha256": "917b8a021a8de696d8d601b337ca663364df331b4c9f2debca015db96fecd0a2"
+    "textmapSha256": "82a34c3192222fd95f7cb16b63c65e75d0aa2bb2acd32f30cf2c8d5db412d808"
   },
   "api": {
     "projectId": 950551,
@@ -130,9 +130,9 @@
     {
       "directory": "en-US",
       "textmap": {
-        "keys": 10396,
-        "nonEmpty": 10396,
-        "sha256": "952168057c58b380943c43fa73bece245c0241da696336f18dc46881a4f44f80"
+        "keys": 10524,
+        "nonEmpty": 10524,
+        "sha256": "3c55de775dad522f800d3cd9f1b9491fb15f8c963f5d31b26e7e07fca37f2903"
       },
       "gameTables": {
         "files": [
@@ -170,9 +170,9 @@
     {
       "directory": "vi-VN",
       "textmap": {
-        "keys": 10396,
-        "nonEmpty": 10396,
-        "sha256": "6a3f5148f556a5ceaa26d6b22bf2fb0dfdc8ce5a6703518aab7d728855a03ce4"
+        "keys": 10524,
+        "nonEmpty": 10524,
+        "sha256": "95517c8a067e1c73e84b84f7ec0e59563d66a56cfb10610d4ae8010a427a7696"
       },
       "gameTables": {
         "files": [
@@ -212,7 +212,7 @@
     {
       "check": "XLIFF vi textmap translated segments equal repository vi textmap non-empty values",
       "expected": 1213,
-      "observed": 10396,
+      "observed": 10524,
       "status": "MISMATCH"
     },
     {

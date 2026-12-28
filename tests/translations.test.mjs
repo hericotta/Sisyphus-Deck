@@ -22,16 +22,20 @@ const sources = localization.viSources;
 const stats = meta.localization.vi;
 const HAN = /\p{Script=Han}/u;
 
-test('Crowdin remains the primary direct translation source', () => {
+test('Crowdin remains the primary direct translation source', async () => {
   assert.ok(stats.sourceCounts.crowdin >= 1164, `Crowdin direct keys: ${stats.sourceCounts.crowdin}`);
   assert.ok(stats.crowdinUsableKeys >= 1164, `Crowdin usable keys: ${stats.crowdinUsableKeys}`);
   assert.equal(stats.conflicts, 4);
-  // The texts the later build rewrote (data/archive-overlay/game-texts.json), the 17 it no longer
-  // has where 共鸣 became 重构 and the deck rules with Piece's present number (scripts/lib/texts.ts),
-  // and 2 upstream mismatches it left alone.
-  const rewritten = Object.keys(later).filter((key) => shipped[key] !== undefined && shipped[key] !== later[key]);
-  assert.ok(rewritten.length > 800, `${rewritten.length} rewritten texts`);
-  assert.equal(stats.sourceMismatches, rewritten.length + 17 + 1 + 2);
+  // The XLIFF is a pinned source older than the 2026-12-28 text map, so its source now differs
+  // from the map for every text the refresh changed; the archive overlay no longer rewrites
+  // any of them (the source is newer than the archive). The mismatch count is therefore
+  // checked against the loader on the current files instead of a list of known rewrites.
+  const { loadXliff } = await import('../scripts/lib/xliff.ts');
+  const xliff = loadXliff(path.join(ROOT, 'data/source/Thủy Triều Đỏ_ ZeroERA_vi.xliff'), new Map(Object.entries(shipped)));
+  // Two texts the build rewrites itself (scripts/lib/texts.ts) are the only extra mismatches:
+  // UI.HeroWarehouse.Synergy.SkillChanged (共鸣 → 重构) and UI.SDeck.Rules (Piece's present number).
+  assert.equal(stats.sourceMismatches, xliff.stats.sourceMismatches + 2);
+  assert.ok(stats.sourceMismatches > 0);
 });
 
 test('exact-reuse and legacy layers are additive, not overwriting Crowdin', () => {
