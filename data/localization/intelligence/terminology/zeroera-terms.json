@@ -1536,7 +1536,7 @@
     },
     {
       "term": "Alignment Technologies",
-      "occurrencesInEn": 46,
+      "occurrencesInEn": 48,
       "examples": [
         {
           "sourceKey": "AvgSummary.1001ps",
@@ -1627,6 +1627,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Nova Empire",
+      "occurrencesInEn": 29,
+      "examples": [
+        {
+          "sourceKey": "Enum.PowerNova",
+          "source": "诺瓦帝国",
+          "target": "Nova Empire"
+        },
+        {
+          "sourceKey": "FoodDes.700001",
+          "source": "香甜酥脆的口感广受孩子们的喜爱，又因方便携带，成了诺瓦帝国随处可见的特色零食之一。",
+          "target": "Children love its sweet, crisp taste, and because it is easy to carry it has bec"
+        },
+        {
+          "sourceKey": "HeroDes.5006",
+          "source": "在各种作品中扮演「英雄」的角色，几乎是诺瓦帝国人民心目中「英雄」的代名词，是正义与希望的化身。而为了成为自己心中真正的英",
+          "target": "Playing the role of a \"hero\" in all kinds of works, almost synonymous with \"hero"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Tidemark Talent Name",
       "occurrencesInEn": 29,
       "examples": [
@@ -1702,17 +1725,17 @@
         {
           "sourceKey": "Heroinfo.3001",
           "source": "【姓名】瑞冬\n【生日】2月20日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 仁心\n【社会身份】大祭司",
-          "target": "【Name】Rydon\n【Birthday】20/2\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】"
+          "target": "【Name】Rydon\n【Birthday】February 20\n【Birthplace】Atlas\n【Faction】Temple\n【Ability Rat"
         },
         {
           "sourceKey": "Heroinfo.3002",
           "source": "【姓名】伊格那\n【生日】11月3日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 顽心\n【社会身份】神殿",
-          "target": "【Name】Igna\n【Birthday】3/11\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】K"
+          "target": "【Name】Igna\n【Birthday】November 3\n【Birthplace】Atlas\n【Faction】Temple\n【Ability Ratin"
         },
         {
           "sourceKey": "Heroinfo.3003",
           "source": "【姓名】皮皮\n【生日】5月19日\n【出身地】西西弗斯号\n【势力】西西弗斯号\n【能力测评】D级 · 萌物\n【社会身份】荣誉",
-          "target": "【Name】Piece\n【Birthday】19/5\n【Birthplace】Sisyphus\n【Faction】Sisyphus\n【Ability Ratin"
+          "target": "【Name】Piece\n【Birthday】May 19\n【Birthplace】Sisyphus\n【Faction】Sisyphus\n【Ability Rat"
         }
       ],
       "origin": "frequency-observation-en",
@@ -1759,29 +1782,6 @@
           "sourceKey": "HeroStory.3004",
           "source": "医疗5号每天的工作内容其实并不复杂，只是根据固定的线路，从医疗室出发，对路过的船员做简单身体扫描，顺便一路检测各处卫生情",
           "target": "RTW-5's daily work was actually not complicated: following a fixed route, starti"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Nova Empire",
-      "occurrencesInEn": 21,
-      "examples": [
-        {
-          "sourceKey": "Enum.PowerNova",
-          "source": "诺瓦帝国",
-          "target": "Nova Empire"
-        },
-        {
-          "sourceKey": "FoodDes.700001",
-          "source": "香甜酥脆的口感广受孩子们的喜爱，又因方便携带，成了诺瓦帝国随处可见的特色零食之一。",
-          "target": "Children love its sweet, crisp taste, and because it is easy to carry it has bec"
-        },
-        {
-          "sourceKey": "HeroDes.5006",
-          "source": "在各种作品中扮演「英雄」的角色，几乎是诺瓦帝国人民心目中「英雄」的代名词，是正义与希望的化身。而为了成为自己心中真正的英",
-          "target": "Playing the role of a \"hero\" in all kinds of works, almost synonymous with \"hero"
         }
       ],
       "origin": "frequency-observation-en",
@@ -2041,6 +2041,29 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "House Lancaster",
+      "occurrencesInEn": 18,
+      "examples": [
+        {
+          "sourceKey": "HeroStory.5004_2",
+          "source": "【维多利亚第一家族——兰卡斯特家，必将遗臭万年】\n \n兰卡斯特家，自新历173年始，时任家主卡里尔·兰卡斯特被乌瑟王授予",
+          "target": "[Victoria's First Family: House Lancaster Will Live in Infamy]\n \nEver since New "
+        },
+        {
+          "sourceKey": "HeroStory.5004_3",
+          "source": "「尤里，拿去丢掉。」\n \n抱着盆重瓣野牵牛从书房门口路过的人闻声站住，偏头将视线望进门内。\n \n西维林歪坐在与其相比宽大",
+          "target": "\"Yuri, take this and throw it out.\"\n \nSomeone carrying a pot of double-flowered "
+        },
+        {
+          "sourceKey": "HeroStory.5004_3",
+          "source": "「尤里，拿去丢掉。」\n \n抱着盆重瓣野牵牛从书房门口路过的人闻声站住，偏头将视线望进门内。\n \n西维林歪坐在与其相比宽大",
+          "target": "\"Yuri, take this and throw it out.\"\n \nSomeone carrying a pot of double-flowered "
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Terrorshade Cat",
       "occurrencesInEn": 18,
       "examples": [
@@ -2064,23 +2087,46 @@
       "approvalStatus": "unapproved-observation"
     },
     {
+      "term": "Velen Paletower",
+      "occurrencesInEn": 17,
+      "examples": [
+        {
+          "sourceKey": "AvgSummary.3005ps",
+          "source": "在维多利亚港关，你们见识到了当地奇特的核验技术，并通过来自「维伦白塔」的向导莱蒙，了解到维多利亚具有相对成熟的魔法体系。",
+          "target": "At Victoria's harbor checkpoint you see the curious technology used for identifi"
+        },
+        {
+          "sourceKey": "AvgSummary.3015ab",
+          "source": "西维林没有对落败的恩佐等人赶尽杀绝，还记得送货工人的名字，你觉得他不像凶手。为追查真凶，你们来到维伦白塔，向魔法师咏昼求",
+          "target": "Severin spares the defeated Enzo and his men, and he even remembers the delivery"
+        },
+        {
+          "sourceKey": "HeroStory.4005",
+          "source": "6月24日  晴\n\n今天的毕业典礼上，成功完成了优秀学生演讲！\n\n虽然上台之前确实很紧张，不过一站在那个地方，想要说的话",
+          "target": "June 24, sunny\n\nAt today's graduation ceremony, I successfully completed an outs"
+        }
+      ],
+      "origin": "frequency-observation-en",
+      "approvalStatus": "unapproved-observation"
+    },
+    {
       "term": "Blood Type",
       "occurrencesInEn": 17,
       "examples": [
         {
           "sourceKey": "Heroinfo.3001",
           "source": "【姓名】瑞冬\n【生日】2月20日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 仁心\n【社会身份】大祭司",
-          "target": "【Name】Rydon\n【Birthday】20/2\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】"
+          "target": "【Name】Rydon\n【Birthday】February 20\n【Birthplace】Atlas\n【Faction】Temple\n【Ability Rat"
         },
         {
           "sourceKey": "Heroinfo.3002",
           "source": "【姓名】伊格那\n【生日】11月3日\n【出身地】阿特拉斯\n【势力】神殿\n【能力测评】B级失序者 · 顽心\n【社会身份】神殿",
-          "target": "【Name】Igna\n【Birthday】3/11\n【Birthplace】Atlas\n【Faction】Thần Điện\n【Ability Rating】K"
+          "target": "【Name】Igna\n【Birthday】November 3\n【Birthplace】Atlas\n【Faction】Temple\n【Ability Ratin"
         },
         {
           "sourceKey": "Heroinfo.4001",
           "source": "【姓名】瑟瓦尔\n【生日】3月21日\n【出身地】阿特拉斯\n【势力】放逐者\n【能力测评】A级失序者·夜猎\n【社会身份】猎手\n",
-          "target": "【Name】Serval\n【Birthday】21/3\n【Birthplace】Atlas\n【Faction】Kẻ Lưu Đày\n【Ability Ratin"
+          "target": "【Name】Serval\n【Birthday】March 21\n【Birthplace】Atlas\n【Faction】The Exiles\n【Ability R"
         }
       ],
       "origin": "frequency-observation-en",
@@ -2179,29 +2225,6 @@
       "approvalStatus": "unapproved-observation"
     },
     {
-      "term": "House Lancaster",
-      "occurrencesInEn": 16,
-      "examples": [
-        {
-          "sourceKey": "HeroStory.5004_2",
-          "source": "【维多利亚第一家族——兰卡斯特家，必将遗臭万年】\n \n兰卡斯特家，自新历173年始，时任家主卡里尔·兰卡斯特被乌瑟王授予",
-          "target": "[Victoria's First Family: House Lancaster Will Live in Infamy]\n \nEver since New "
-        },
-        {
-          "sourceKey": "HeroStory.5004_3",
-          "source": "「尤里，拿去丢掉。」\n \n抱着盆重瓣野牵牛从书房门口路过的人闻声站住，偏头将视线望进门内。\n \n西维林歪坐在与其相比宽大",
-          "target": "\"Yuri, take this and throw it out.\"\n \nSomeone carrying a pot of double-flowered "
-        },
-        {
-          "sourceKey": "HeroStory.5004_3",
-          "source": "「尤里，拿去丢掉。」\n \n抱着盆重瓣野牵牛从书房门口路过的人闻声站住，偏头将视线望进门内。\n \n西维林歪坐在与其相比宽大",
-          "target": "\"Yuri, take this and throw it out.\"\n \nSomeone carrying a pot of double-flowered "
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
       "term": "Repair Facilities",
       "occurrencesInEn": 16,
       "examples": [
@@ -2219,29 +2242,6 @@
           "sourceKey": "TaskTitle_1006",
           "source": "修缮建筑",
           "target": "Repair Facilities"
-        }
-      ],
-      "origin": "frequency-observation-en",
-      "approvalStatus": "unapproved-observation"
-    },
-    {
-      "term": "Velen Paletower",
-      "occurrencesInEn": 15,
-      "examples": [
-        {
-          "sourceKey": "AvgSummary.3005ps",
-          "source": "在维多利亚港关，你们见识到了当地奇特的核验技术，并通过来自「维伦白塔」的向导莱蒙，了解到维多利亚具有相对成熟的魔法体系。",
-          "target": "At Victoria's harbor checkpoint you see the curious technology used for identifi"
-        },
-        {
-          "sourceKey": "AvgSummary.3015ab",
-          "source": "西维林没有对落败的恩佐等人赶尽杀绝，还记得送货工人的名字，你觉得他不像凶手。为追查真凶，你们来到维伦白塔，向魔法师咏昼求",
-          "target": "Severin spares the defeated Enzo and his men, and he even remembers the delivery"
-        },
-        {
-          "sourceKey": "HeroStory.4005",
-          "source": "6月24日  晴\n\n今天的毕业典礼上，成功完成了优秀学生演讲！\n\n虽然上台之前确实很紧张，不过一站在那个地方，想要说的话",
-          "target": "June 24, sunny\n\nAt today's graduation ceremony, I successfully completed an outs"
         }
       ],
       "origin": "frequency-observation-en",
