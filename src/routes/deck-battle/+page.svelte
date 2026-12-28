@@ -32,7 +32,7 @@
       if (heading) sections.push({ title: heading[1], items: [] });
       else {
         if (!sections.length) sections.push({ title: '', items: [] });
-        sections[sections.length - 1].items.push(line.replace(/^·\s*/, '').replace(/<\/?b>/g, ''));
+        sections[sections.length - 1].items.push(line.replace(/^[·・]\s*/, '').replace(/<\/?b>/g, ''));
       }
     }
     return sections;
@@ -40,7 +40,7 @@
 
   let activeMode = $state('normal');
   let mode = $derived((deck.modes ?? []).find((m: any) => m.id === activeMode) ?? deck.modes?.[0]);
-  let rules = $derived(parseRules(txt(mode?.rules)));
+  let rules = $derived((mode?.rules ?? []).flatMap((part: any) => parseRules(txt(part))));
 
   // Card list: one filterable, sortable grid so it scales as cards are added.
   let cardQuery = $state('');
@@ -62,8 +62,18 @@
             : a.cost - b.cost || a.id - b.id
       )
   );
+  // What Scarlet Tide Storm changes about a card, with the unit of the number.
+  const STORM: Record<string, [label: TranslationKey, unit?: TranslationKey]> = {
+    cost: ['deck.cost'], hp: ['deck.hp'], atk: ['deck.atk'], cdSec: ['deck.cooldown', 'deck.seconds'], initCdSec: ['deck.initCooldown', 'deck.seconds'],
+    moveSec: ['deck.move', 'deck.secondsPerTile'], chargeSec: ['deck.charge', 'deck.secondsPerTile']
+  };
+  const stormText = (change: { field: string; value: number }) => {
+    const [label, unit] = STORM[change.field];
+    const n = formatNumber(change.value, locale);
+    return `${t(locale, label)} ${unit ? tf(locale, unit, { n }) : n}`;
+  };
   let cmdQuery = $state('');
-  const cmdMatches = (c: any) => matchesQuery([txt(c.name), txt(c.description), c.name?.zh].join(' '), cmdQuery);
+  const cmdMatches = (c: any) => matchesQuery([txt(c.name), txt(c.description), txt(c.tag), c.name?.zh].join(' '), cmdQuery);
 
   let sections = $derived([
     { id: 'deck-rules', label: t(locale, 'deck.rules') },
@@ -75,8 +85,8 @@
   ]);
   // Commander skills: one side at a time.
   let cmdSide = $state<'def' | 'atk'>('def');
-  const commandersOf = (side: string, tier: number) =>
-    (deck.commanders ?? []).filter((c: any) => c.side === side && c.tier === tier && cmdMatches(c));
+  const commandersOf = (side: string, type: string) =>
+    (deck.commanders ?? []).filter((c: any) => c.side === side && c.type === type && cmdMatches(c));
   const favorKey = (type: number) => `deck.eventFavor${type}` as TranslationKey;
 </script>
 
@@ -200,14 +210,18 @@
             {#if unit.rules}
               <details class="fold mt-1.5">
                 <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'common.details')}</summary>
-                <p class="mt-1 text-sm leading-6 text-foam-300"><RubyText text={txt(unit.rules)} /></p>
+                <div class="mt-1 space-y-2 text-sm leading-6 text-foam-300">
+                  <p><RubyText text={txt(unit.rules)} /></p>
+                  {#if unit.tip}<p><RubyText text={txt(unit.tip)} /></p>{/if}
+                  {#if unit.flavor}<p class="border-l-2 border-hull-600 pl-3 text-foam-400"><RubyText text={txt(unit.flavor)} /></p>{/if}
+                </div>
               </details>
             {/if}
             <dl class="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-foam-400">
               <div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cost')}</dt><dd class="text-brass-300">{formatNumber(unit.cost, locale)}</dd></div>
               {#if unit.cdSec}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.cooldown')}</dt><dd>{tf(locale, 'deck.seconds', { n: formatNumber(unit.cdSec, locale) })}</dd></div>{/if}
               {#if unit.hp}<div class="flex gap-1"><dt class="text-foam-500">{t(locale, 'deck.hp')}</dt><dd>{formatNumber(unit.hp, locale)}</dd></div>{/if}
-              {#if unit.stormCost !== null}<div class="flex gap-1"><dt class="text-foam-500"><RubyText text={t(locale, 'deck.stormCost')} /></dt><dd>{formatNumber(unit.stormCost, locale)}</dd></div>{/if}
+              {#if unit.storm.length}<div class="flex w-full flex-wrap gap-x-1"><dt class="font-semibold text-foam-500 after:content-[':']"><RubyText text={t(locale, 'deck.storm')} /></dt><dd><RubyText text={unit.storm.map(stormText).join(' · ')} /></dd></div>{/if}
             </dl>
           </li>
         {/each}
@@ -231,15 +245,18 @@
       {/each}
     </div>
     <div class="mt-4 space-y-5">
-      {#each deck.tiers ?? [] as tier (tier.tier)}
+      {#each deck.commanderTypes ?? [] as type (type.id)}
         <div>
-          <h3 class="text-sm font-semibold text-brass-300"><RubyText text={txt(tier.name)} /></h3>
-          <p class="text-xs text-foam-500"><RubyText text={txt(tier.sub)} /></p>
+          <h3 class="text-sm font-semibold text-brass-300"><RubyText text={txt(type.name)} /></h3>
           <ul class="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
-            {#each commandersOf(cmdSide, tier.tier) as cmd (cmd.id)}
+            {#each commandersOf(cmdSide, type.id) as cmd (cmd.id)}
               <li class="tile flex items-start gap-2.5">
                 <Portrait src={cmd.iconSrc} size={44} icon="user" />
-                <p class="min-w-0 text-sm leading-5"><span class="block font-medium text-foam-100"><RubyText text={txt(cmd.name)} /></span><span class="text-foam-400"><RubyText text={txt(cmd.description)} /></span></p>
+                <div class="min-w-0 text-sm leading-5">
+                  <p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-medium text-foam-100"><RubyText text={txt(cmd.name)} /></span>{#if cmd.tag}<span class="chip text-2xs"><RubyText text={txt(cmd.tag)} /></span>{/if}</p>
+                  <p class="mt-1 text-foam-400"><RubyText text={txt(cmd.description)} /></p>
+                  {#if cmd.cdSec}<p class="mt-1 text-xs text-foam-500"><RubyText text={tf(locale, 'deck.cmdMeta', { cd: cmd.cdSec, at: cmd.unlockSec })} /></p>{/if}
+                </div>
               </li>
             {:else}
               <li class="text-xs text-foam-500">—</li>

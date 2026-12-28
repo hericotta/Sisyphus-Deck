@@ -50,6 +50,7 @@
     { id: 'ex-rewards', label: t(locale, 'mini.title'), count: ex.milestones?.length ?? 0 },
     { id: 'ex-crew', label: t(locale, 'expedition.crew'), count: ex.crew?.length ?? 0 },
     { id: 'ex-enemies', label: t(locale, 'expedition.enemies'), count: ex.enemies?.length ?? 0 },
+    { id: 'ex-map', label: t(locale, 'expedition.map'), count: ex.mapEvents?.length ?? 0 },
     { id: 'ex-breakthroughs', label: t(locale, 'expedition.breakthroughs'), count: breakthroughs.length }
   ]}
 />
@@ -88,6 +89,7 @@
             <span class="numeral" aria-hidden="true">{String(stage.no).padStart(2, '0')}</span>
           </div>
           {#if text(stage.intro)}<ClampText text={text(stage.intro) ?? ''} lines={2} {locale} class="mt-1.5 text-sm leading-6 text-foam-400" />{/if}
+          {#if text(stage.tip)}<p class="mt-1.5 flex items-start gap-1.5 text-xs leading-5 text-brass-300"><Icon name="info" size={12} className="mt-0.5 shrink-0" /><RubyText text={text(stage.tip)} /></p>{/if}
         </li>
       {/each}
     </ol>
@@ -95,6 +97,7 @@
 
   <section id="ex-challenges" class="anchor-target">
     <h2 class="section-title mb-3">{t(locale, 'expedition.challenges')}</h2>
+    {#if text(ex.challengeNote)}<p class="mb-3 text-sm leading-6 text-foam-400"><RubyText text={text(ex.challengeNote)} /></p>{/if}
     <div class="grid gap-4 xl:grid-cols-3">
       {#each ex.challenges ?? [] as challenge (challenge.no)}
         <article class="panel flex flex-col overflow-hidden p-4">
@@ -112,8 +115,10 @@
                 <span class="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wide text-crimson-300"><Icon name="monster" size={12} />{t(locale, 'expedition.boss')}</span>
                 <span class="block font-medium text-foam-100"><RubyText text={text(challenge.boss?.name)} /></span>
               </span>
-              {#if challenge.boss?.phases?.length}<span class="ml-auto text-2xs tabular-nums text-foam-500">{t(locale, 'expedition.phases')} · {challenge.boss.phases.length}</span>{/if}
+              {#if challenge.boss?.phases?.length}<span class="ml-auto shrink-0 whitespace-nowrap text-2xs tabular-nums text-foam-500">{t(locale, 'expedition.phases')} · {challenge.boss.phases.length}</span>{/if}
             </summary>
+            {#if text(challenge.boss?.quip)}<p class="mt-2 text-xs italic leading-5 text-foam-400"><RubyText text={text(challenge.boss.quip)} /></p>{/if}
+            {#if text(challenge.boss?.mechanic)}<p class="mt-1.5 text-xs leading-5 text-brass-300"><RubyText text={text(challenge.boss.mechanic)} /></p>{/if}
             <ol class="mt-2 space-y-2">
               {#each challenge.boss?.phases ?? [] as phase, index (index)}
                 <li class="text-xs leading-5">
@@ -200,6 +205,19 @@
       {/each}
     </ul>
     <ShowMore bind:expanded={allEnemies} total={ex.enemies?.length ?? 0} limit={ENEMY_LIMIT} {locale} />
+  </section>
+
+  <section id="ex-map" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'expedition.map')}</h2>
+    <p class="mb-3 text-sm leading-6 text-foam-400"><RubyText text={t(locale, 'expedition.mapNote')} /></p>
+    <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {#each ex.mapEvents ?? [] as event (event.id)}
+        <li class="panel p-3.5">
+          <h3 class="font-medium text-foam-100"><RubyText text={text(event.name)} /></h3>
+          <p class="mt-1 text-sm leading-6 text-foam-400"><RubyText text={text(event.description)} /></p>
+        </li>
+      {/each}
+    </ul>
   </section>
 
   <section id="ex-breakthroughs" class="anchor-target">

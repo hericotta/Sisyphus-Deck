@@ -1,11 +1,13 @@
 /** Tutorial lines and the explanations the game gives of its own terms. */
 import { literal } from '../textmap.ts';
+import { deckRules } from './deck-battle.ts';
 import type { GameText, Needs } from '../types.ts';
 
 /** One explanation; the tutorial lines have no title. */
 interface GuideLine { title: GameText | null; text: GameText | null }
 
-export function buildGuides({ zhMap, textOrNull }: Needs<'zhMap' | 'textOrNull'>) {
+export function buildGuides({ zhMap, tableData, textOrNull }: Needs<'zhMap' | 'tableData' | 'textOrNull'>) {
+  const deck = deckRules({ tableData, textOrNull });
   // ---- Guides: every tutorial line and in-game explanation of terms/mechanics, grouped ----
   // Sources are TextMap keys only (Guide.Tip.*, Tips_*, Buff*, AbyssBuff*, UI.* hints and
   // mode rules). Group titles are site-written (literal) because the game has none.
@@ -53,7 +55,7 @@ export function buildGuides({ zhMap, textOrNull }: Needs<'zhMap' | 'textOrNull'>
       id: 'modes',
       title: literal('玩法规则', 'Luật chế độ chơi', 'Mode Rules'),
       groups: [
-        group('deck', literal('甲板卡牌塔防', 'Thẻ Bài Boong Tàu', 'Deck Defense'), lines(['UI.SDeck.ActIntro', 'UI.SDeck.Rules', 'UI.SDeck.StormRules'])),
+        group('deck', literal('甲板卡牌塔防', 'Thẻ Bài Boong Tàu', 'Deck Defense'), [...lines(['UI.SDeck.ActIntro']), ...[...deck.normal, ...deck.storm].map((text) => ({ title: null, text }))]),
         group('expedition', literal('环球远征', 'Viễn Chinh Vòng Quanh Thế Giới', 'Round-the-World Expedition'), lines(['ActRules', 'LevelRules', 'Tip', 'EndTip', 'Tut9', 'Tut10'].map(tdKey))),
         group('expeditionGuide', literal('远征新手引导（皮皮）', 'Hướng dẫn Viễn Chinh (Piece)', 'Expedition Tutorial (Piece)'), lines(['Guide01', 'Guide02', 'Guide03', 'Guide04', 'Guide05', 'Guide06', 'Guide07', 'Guide08', 'Guide10', 'Guide11', 'Guide12', 'Guide13'].map(tdKey))),
         group(
@@ -70,12 +72,19 @@ export function buildGuides({ zhMap, textOrNull }: Needs<'zhMap' | 'textOrNull'>
             [literal('幽灵骑士', 'Kỵ Sĩ U Linh', 'Ghost Knight'), 'MechKnight'],
             [literal('医疗兵', 'Lính Quân Y', 'Field Medic'), 'MechMedic2'],
             [literal('红兔子玩偶', 'Búp Bê Thỏ Đỏ', 'Red Rabbit Doll'), 'MechRedRabbit'],
-            [literal('蓝兔子玩偶', 'Búp Bê Thỏ Xanh', 'Blue Rabbit Doll'), 'MechBlueRabbit']
+            [literal('蓝兔子玩偶', 'Búp Bê Thỏ Xanh', 'Blue Rabbit Doll'), 'MechBlueRabbit'],
+            ['MonCoffin', 'MechCoffin'],
+            ['MonGarbage', 'MechGarbage'],
+            ['MonLavaBoss', 'MechLavaBoss'],
+            ['MonJungleBoss', 'MechJungleBoss'],
+            ['MonFinalBoss', 'MechFinalBoss'],
+            ['MonFrostBoss', 'MechFrostBoss'],
+            ['MonFactoryBoss', 'MechFactoryBoss']
           ].map(([title, text]) => [typeof title === 'string' ? tdKey(title) : title, tdKey(text as string)]))
         ),
         group('loan', literal('以贷养贷 · 金币银行', 'Vay Nợ Đảo Nợ · Ngân Hàng Vàng', 'Borrow to Repay · Gold Bank'), lines(['LoanRule', 'LoanRule2', 'LoanOverdueLine', 'LoanOverdueLine2', 'LoanSevereLine', 'LoanSevereLine2'].map(tdKey))),
         group('goose', literal('皮皮的积木计划', 'Kế Hoạch Ghép Khối Của Piece', "Piece's Block Project"), lines(['UI.GooseGame.ActIntro', 'UI.GooseGame.ActRules', 'UI.GooseGame.StartTip'])),
-        group('kitchen', literal('莱蒙的美食店', 'Tiệm Ăn Của Laimont', "Laimont's Kitchen"), lines(['UI.LemonKitchen.ActIntro', 'UI.LemonKitchen.ActRules', 'UI.LemonKitchen.CounterTip2', 'UI.LemonKitchen.BakeHint', 'UI.LemonKitchen.FryHint3', 'UI.LemonKitchen.BuildTip2', 'UI.LemonKitchen.DrinkTip2']))
+        group('kitchen', literal('莱蒙的美食店', 'Tiệm Ăn Của Laimont', "Laimont's Kitchen"), lines(['UI.LemonKitchen.ActIntro', 'UI.LemonKitchen.ActRules', 'UI.LemonKitchen.CounterTip2', 'UI.LemonKitchen.BakeHint', 'UI.LemonKitchen.FryHint4', 'UI.LemonKitchen.BuildTip3', 'UI.LemonKitchen.DrinkTip2']))
       ]
     },
     {

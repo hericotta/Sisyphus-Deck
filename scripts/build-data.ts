@@ -152,7 +152,7 @@ function main() {
   const cabinLive = buildCabinLive({ tableData, characters, heroBrief, textOrNull, mediaSrc });
   const phone = buildPhone({ tableData, zhMap, tidemarks, characterById, heroBrief, rewardRef, textOrNull });
   const customization = buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull });
-  const guides = buildGuides({ zhMap, textOrNull });
+  const guides = buildGuides({ zhMap, tableData, textOrNull });
   const systems = {
     achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, scratchCards,
     resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides

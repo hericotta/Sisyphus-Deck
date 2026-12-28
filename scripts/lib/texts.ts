@@ -4,7 +4,7 @@ import type { GameTables } from './game-tables.ts';
 import { loadCrowdinTranslations } from '../localization/crowdin-translations.ts';
 import type { LanguageRegistry } from '../localization/language-registry.ts';
 import { ROOT, SECONDARY_DIR, SOURCE_DIR, readJson } from './sources.ts';
-import { collapse, collectCrowdinByText, correctVi, correctViTextIndex, enSourceByKey, localeSources, pickTextTranslation, viSourceByKey, type TextMap } from './textmap.ts';
+import { collapse, collectCrowdinByText, correctVi, correctViTextIndex, enSourceByKey, localeSources, pickTextTranslation, rewrittenKeys, viSourceByKey, type TextMap } from './textmap.ts';
 import { loadXliff } from './xliff.ts';
 
 export function loadTexts({ tableData }: { tableData: GameTables }) {
@@ -30,9 +30,17 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
   // follow the new name here. Skills and items with 共鸣 in their own name keep it.
   const RECONSTRUCTION = /^(?:MaterialDes\.21[345]|HeroWarehouse\.|UI\.Hero(?:Talent|Warehouse)\.|Heroino\.Star$|Enhance\.Noitem$)/;
   for (const [key, zh] of zhMap) if (RECONSTRUCTION.test(key)) zhMap.set(key, String(zh).replaceAll('共鸣', '重构'));
-  // Piece's card makes 50 Ship Energy since a balance change (SdUnit); the rules still give the old number.
-  const deckRules = zhMap.get('UI.SDeck.Rules');
-  if (deckRules) zhMap.set('UI.SDeck.Rules', deckRules.replace('额外 +55（终极时刻 +110）', '额外 +50（终极时刻 +100）'));
+  // Numbers of Deck Defense that a balance change left behind in a text: the tables (SdRule, SdUnit) have the current ones.
+  const STALE_NUMBERS: [key: string, from: string, to: string][] = [
+    ['UI.SDeck.Rules8', '领航者 10 张船员', '领航者 9 张船员'], // DefSlots
+    ['UI.SDeck.Rules8', '灾祸 10 张怪物', '灾祸 9 张怪物'], // AtkSlots
+    ['UI.SDeck.Detail.VideoSub.Joshua', '30%高额吸血', '50%高额吸血'], // P1
+    ['UI.SDeck.Detail.VideoSub.WraithKit', '100%反弹', '50%反弹'] // P1
+  ];
+  for (const [key, from, to] of STALE_NUMBERS) {
+    const text = zhMap.get(key);
+    if (text?.includes(from)) zhMap.set(key, text.replace(from, to));
+  }
 
   // The item dump carries the old names; rename its rows so they still match their
   // game-table rows (and so their reviewed translations).
@@ -67,6 +75,22 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
       else if (translation) byKey.set(key, translation);
     }
   }
+  // data/crowdin translates a key as the game had it when the corpus was made. Where the game has
+  // rewritten the text since, that translation says something the game no longer does (a skill with
+  // its old numbers, a task that was replaced), so the repository keeps a current one here.
+  const rewritten = readJson<{ texts: Record<string, { zh: string; vi: string; en: string }> }>(path.join(ROOT, 'data', 'localization', 'rewritten-texts.json')).texts;
+  for (const [key, text] of Object.entries(rewritten)) {
+    if (zhMap.get(key) !== text.zh) {
+      console.warn(`WARN  data/localization/rewritten-texts.json: ${key} was translated from another Chinese text`);
+      continue;
+    }
+    rewrittenKeys.add(key);
+    for (const language of ['vi', 'en'] as const) {
+      const { byKey, byText } = localeSources.get(language)!;
+      byKey.set(key, text[language]);
+      byText.set(collapse(text.zh), text[language]);
+    }
+  }
   for (const warning of downloadedTranslations.warnings) console.warn(`WARN  ${warning}`);
   console.log(
     `Downloaded Crowdin languages: ${[...localeSources.keys()].join(', ') || 'none'}`
@@ -96,7 +120,7 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
   for (const [key, zh] of zhMap) {
     if (crowdinVi.has(key)) {
       viMap.set(key, crowdinVi.get(key)!);
-      viSourceByKey.set(key, 'crowdin');
+      viSourceByKey.set(key, rewrittenKeys.has(key) ? 'repository' : 'crowdin');
       continue;
     }
     const reusedCrowdin = pickTextTranslation(zh, crowdinViText.byText);
@@ -126,7 +150,7 @@ export function loadTexts({ tableData }: { tableData: GameTables }) {
 
   const downloadedEn = localeSources.get('en');
   const enMap = new Map(downloadedEn?.byKey ?? []);
-  for (const key of enMap.keys()) enSourceByKey.set(key, 'crowdin');
+  for (const key of enMap.keys()) enSourceByKey.set(key, rewrittenKeys.has(key) ? 'repository' : 'crowdin');
   for (const hero of tableData.Hero) {
     if (enMap.has(hero.Name)) continue;
     if (hero.Name && hero.NameEng) {

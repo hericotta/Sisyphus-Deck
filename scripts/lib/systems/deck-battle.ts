@@ -14,6 +14,21 @@ type Fields = Record<string, unknown>;
 const FIELD = /\{(?:([A-Z]\w*)\.)?(\w+)((?:[*/+](?:\d+|[A-Z]\w*))*)\}/g;
 /** Vietnamese and Russian write 1,5 where the others write 1.5. */
 const decimal = (value: string, language: string) => (language === 'vi' || language === 'ru' ? value.replace('.', ',') : value);
+/**
+ * The game keeps the older versions of a card's texts beside the current one, under a suffix that
+ * counts up with the balance changes. These cards have a newer text than the plain key.
+ */
+const BRIEF: Record<string, string | null> = {
+  Ricochet: 'Brief9.RicochetAoe', Opray: 'Brief11.Opray', Serval: 'Brief11.Serval', Reagent: 'Brief11.Reagent', Scarecrow: 'Brief11.Scarecrow',
+  Laimont: 'Brief9.Laimont', Charm: 'Brief9.Charm', Gunner: 'Brief9.Gunner', Fireman: 'Brief9.Fireman', BDark: 'Brief.BDark8',
+  Sacador: 'Brief.Sacador8', Gangster: 'Brief.Gangster9', Warded: 'Brief.Warded9', Miner: 'Brief.Miner2',
+  Radish: null // both texts describe the wall it had before
+};
+const ROLE: Record<string, string> = { Opray: 'Role.Opray11', Serval: 'Role.Serval11', Scorpion: 'Role.Scorpion9', Radish: 'Role.RadishWall' };
+/** The number a brief names. */
+const BRIEF_NUMBER: Record<string, 'P3' | 'P8'> = { Reagent: 'P3', Scarecrow: 'P8' };
+/** What Scarlet Tide Storm changes about a card (SdModeUnit), as the page names it. */
+const STORM_FIELDS: Record<string, [name: string, per: number]> = { Cost: ['cost', 1], Hp: ['hp', 1], Atk: ['atk', 1], CdMs: ['cdSec', 1000], InitCdMs: ['initCdSec', 1000], MoveMs: ['moveSec', 1000], P4: ['chargeSec', 1000] };
 const APPLY: Record<string, (a: number, b: number) => number> = { '*': (a, b) => a * b, '/': (a, b) => a / b, '+': (a, b) => a + b };
 
 function fillFields(text: Record<string, string>, row: Unit, rowByKind: Map<string, Unit>) {
@@ -26,12 +41,51 @@ function fillFields(text: Record<string, string>, row: Unit, rowByKind: Map<stri
   return Object.fromEntries(Object.entries(text).map(([language, line]) => [language, line.replace(FIELD, (...match: Parameters<typeof number>) => decimal(number(...match), language))]));
 }
 
+/** Cards whose MonsterId is only the row their numbers come from: the enemy there is another creature. */
+const OTHER_CREATURE = new Set(['Fluff', 'Rollball']);
+
+const ruleOf = (tableData: GameTables) => (key: string) => tableData.SdRule.find((row) => row.Key === key)?.Value ?? 0;
+const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+/** The rules of both modes, with the numbers of the tables. */
+export function deckRules({ tableData, textOrNull }: Needs<'tableData' | 'textOrNull'>) {
+  const rule = ruleOf(tableData);
+  const storm = (key: string) => tableData.SdModeRule.find((row) => row.Mode === 2 && row.Key === key)?.Value ?? 0;
+  const piece = tableData.SdUnit.find((row) => row.Kind === 'Piece')!;
+  const fog = tableData.SdEvent.find((row) => row.Kind === 'RedFog')!;
+  const fill = (key: string, numbers: (number | string)[]) => {
+    if (numbers.some((number) => !number || Number.isNaN(number))) throw new Error(`${key}: a number is missing in the tables of Deck Defense`);
+    return numbers.reduce<GameText | null>((text, number, slot) => fillLocalized(text, number, slot), textOrNull(key));
+  };
+  const double = rule('FinalMulPct') / 100;
+  return {
+    normal: [
+      fill('UI.SDeck.Rules8', [
+        rule('DefIncomeMs') / 1000, rule('DefIncome'), piece.SkillCdMs / 1000, piece.P1, piece.P1 * double,
+        rule('AtkIncomeMs') / 1000, rule('AtkIncome'), rule('AtkIncome2'), rule('AtkIncome3'), 100 - rule('FinalCdPct'),
+        rule('AtkRushIncomeMs') / 1000, rule('AtkRushCdCutMs') / 1000, rule('KillRefund')
+      ]),
+      fill('UI.SDeck.RulesBufferFog11', [rule('ScoutCost'), rule('ScoutDurMs') / 1000, rule('ScoutCdMs') / 1000])
+    ].filter((text) => text !== null),
+    storm: [
+      fill('UI.SDeck.StormRules4', [
+        storm('CommanderPickMs') / 1000, storm('Cmd2Show'), storm('CommanderRevealMs') / 1000, storm('Cmd2RemindSec'),
+        storm('FogFromCol'), rule('Cols'), fog.P1, storm('ScoutCost'), storm('ScoutCdMs') / 1000, storm('ScoutHalfRows') * 2 + 1, storm('ScoutDurMs') / 1000,
+        ...[1, 2, 3].map((n) => clock(storm(`EventAt${n}Sec`))), fog.WarnMs / 1000
+      ]),
+      textOrNull('UI.SDeck.RulesFogRanged2')
+    ].filter((text) => text !== null)
+  };
+}
+
 export function buildDeckBattle({
   tableData, heroById, heroName, mediaSrc, avatarSrc, monsterHeadSrc, monsterById, rewardsOf, textOrNull
 }: Needs<
   'tableData' | 'heroById' | 'heroName' | 'mediaSrc' | 'avatarSrc' | 'monsterHeadSrc' | 'monsterById' | 'rewardsOf' | 'textOrNull'
 >) {
   const { Monster: monsterRows } = tableData;
+  const rules = deckRules({ tableData, textOrNull });
+  const sdRule = ruleOf(tableData);
   // ---- SDeck: "Sisyphus Deck Defense" 1v1 card battle mode
   function fillParams(loc: GameText | null, row: { DurMs: number }) {
     if (!loc) return null;
@@ -63,8 +117,7 @@ export function buildDeckBattle({
   const rowByKind = new Map((tableData.SdUnit || []).map((row) => [row.Kind, row]));
   const sdUnitName = (row: Unit) => {
     if (row.HeroId) return heroName.get(row.HeroId) || textOrNull(`Heroname.${row.HeroId}`);
-    if (row.MonsterId && !cardTexts.names[row.Kind]) return textOrNull(`Monstername.${row.MonsterId}`);
-    return textOrNull(`UI.SDeck.Name.${row.Kind}`) ?? cardTexts.names[row.Kind] ?? null;
+    return cardTexts.names[row.Kind] ?? textOrNull(`Monstername.${row.MonsterId}`) ?? textOrNull(`UI.SDeck.Name.${row.Kind}`);
   };
   // Unit portraits: the mode's own heads (SDeckHead_*) first, then the crew
   // member's avatar or the head of the monster the unit is based on.
@@ -77,7 +130,13 @@ export function buildDeckBattle({
   const sdUnits = (tableData.SdUnit || [])
     .filter((row) => row.InPool === 1)
     .map((row) => {
-      const storm = stormOverrides.get(row.ID) || {};
+      const storm = Object.entries(stormOverrides.get(row.ID) || {})
+        .filter(([field, value]) => value !== (row as object as Fields)[field])
+        .map(([field, value]) => {
+          const [name, per] = STORM_FIELDS[field]; // a field without a name here has none on the page either: stop
+          return { field: name, value: value / per };
+        });
+      const brief = row.Kind in BRIEF ? BRIEF[row.Kind] : `Brief.${row.Kind}`;
       return {
         id: row.ID,
         kind: row.Kind,
@@ -87,40 +146,48 @@ export function buildDeckBattle({
         iconSrc: sdUnitIcon(row),
         path: row.HeroId
           ? entityPath('characters', row.HeroId)
-          : row.MonsterId && sdEnemyIds.has(row.MonsterId)
+          : row.MonsterId && sdEnemyIds.has(row.MonsterId) && !OTHER_CREATURE.has(row.Kind)
             ? entityPath('enemies', row.MonsterId)
             : null,
-        role: textOrNull(`UI.SDeck.Role.${row.Kind}`),
-        brief: textOrNull(`UI.SDeck.Brief.${row.Kind}`),
+        role: textOrNull(`UI.SDeck.${ROLE[row.Kind] ?? `Role.${row.Kind}`}`),
+        brief: brief && fillLocalized(textOrNull(`UI.SDeck.${brief}`), row[BRIEF_NUMBER[row.Kind] ?? 'P1']),
         rules: cardTexts.rules[row.Kind] ? fillFields(cardTexts.rules[row.Kind], row, rowByKind) : null,
+        tip: textOrNull(`UI.SDeck.Detail.VideoSub.${row.Kind}`),
+        flavor: textOrNull(`UI.SDeck.Flavor.${row.Kind}`),
         cost: row.Cost,
         cdSec: row.CdMs ? row.CdMs / 1000 : 0,
         hp: row.Hp,
-        stormCost: storm.Cost !== undefined && storm.Cost !== row.Cost ? storm.Cost : null
+        storm
       };
     })
     .filter((unit) => unit.name)
     .sort((a, b) => a.cost - b.cost || a.id - b.id);
   const sdUnitById = new Map(sdUnits.map((unit) => [unit.id, unit]));
+  // Pool 1: the skills of the current system, one active and one passive per side
+  // (SdModeRule.CommanderMode 2). The others belong to the older one, with three tiers.
   const sdCommanders = (tableData.SdCommander || [])
+    .filter((row) => row.Pool === 1)
     .map((row) => ({
       id: row.ID,
       side: row.Side === 1 ? 'def' : 'atk',
-      tier: row.Tier,
+      type: row.Type === 1 ? 'active' : 'passive',
+      tag: textOrNull(`UI.SDeck.CmdTag.${row.Kind}`),
+      cdSec: row.CdSec || null,
+      unlockSec: row.UnlockSec || null,
       // Commander's Order art, or the unit the order is named after (Zero, Charm, Crab...).
       iconSrc: mediaSrc('activity', `cmd_${row.Icon}`) ?? sdIconByKind.get(row.Icon) ?? null,
       name: textOrNull(row.NameKey),
       description: fillParams(textOrNull(row.DescKey), row)
     }))
     .filter((cmd) => cmd.name && cmd.description)
-    .sort((a, b) => a.tier - b.tier || a.id - b.id);
+    .sort((a, b) => a.id - b.id);
   const sdEvents = (tableData.SdEvent || [])
     .map((row) => ({
       id: row.ID,
       type: row.Type,
       iconSrc: mediaSrc('activity', `evt_${row.Kind}`),
       name: textOrNull(row.NameKey),
-      description: fillParams(textOrNull(row.DescKey), row)
+      description: fillParams(textOrNull(`UI.SDeck.EvtDesc2.${row.Kind}`) ?? textOrNull(row.DescKey), row)
     }))
     .filter((event) => event.name);
   // Every goal has a common row (Level 1) and most a valuable one (Level 2). The game gives
@@ -149,7 +216,6 @@ export function buildDeckBattle({
     }))
     .filter((preset) => preset.name && preset.units.length);
   // The faces both players can send. SdRule counts eight, the texts name four of them.
-  const sdRule = (key: string) => tableData.SdRule.find((row) => row.Key === key)?.Value ?? 0;
   const sdEmotes = {
     cooldownSec: sdRule('EmoteCdMs') / 1000,
     perMatch: sdRule('EmoteMax'),
@@ -162,14 +228,17 @@ export function buildDeckBattle({
   const sdeck = {
     title: textOrNull('UI.SDeck.TitleTwoLine'),
     modes: [
-      { id: 'normal', name: textOrNull('UI.SDeck.ModeNormal'), sub: textOrNull('UI.SDeck.ModeNormalSub'), rules: textOrNull('UI.SDeck.Rules') },
-      { id: 'storm', name: textOrNull('UI.SDeck.ModeStorm'), sub: textOrNull('UI.SDeck.ModeStormSub'), rules: textOrNull('UI.SDeck.StormRules') }
+      { id: 'normal', name: textOrNull('UI.SDeck.ModeNormal'), sub: textOrNull('UI.SDeck.ModeNormalSub'), rules: rules.normal },
+      { id: 'storm', name: textOrNull('UI.SDeck.ModeStorm'), sub: textOrNull('UI.SDeck.ModeStormSub'), rules: rules.storm }
     ],
     sides: {
       def: { name: textOrNull('UI.SDeck.SideDef'), role: textOrNull('UI.SDeck.SideDefRole'), goal: textOrNull('UI.SDeck.GoalDef'), commandTitle: textOrNull('UI.SDeck.CmdSideDef') },
       atk: { name: textOrNull('UI.SDeck.SideAtk'), role: textOrNull('UI.SDeck.SideAtkRole'), goal: textOrNull('UI.SDeck.GoalAtk'), commandTitle: textOrNull('UI.SDeck.CmdSideAtk') }
     },
-    tiers: [1, 2, 3].map((tier) => ({ tier, name: textOrNull(`UI.SDeck.CmdTier${tier}`), sub: textOrNull(`UI.SDeck.CmdTier${tier}Sub`) })),
+    commanderTypes: [
+      { id: 'active', name: textOrNull('UI.SDeck.Cmd2HeadAct') },
+      { id: 'passive', name: textOrNull('UI.SDeck.Cmd2HeadPas') }
+    ],
     units: sdUnits,
     commanders: sdCommanders,
     events: sdEvents,

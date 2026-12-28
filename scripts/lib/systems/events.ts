@@ -45,6 +45,24 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
   };
   const tdPhases = (prefix: string, count = 4) =>
     Array.from({ length: count }, (_, i) => ({ name: td(`${prefix}Phase${i + 1}`), text: td(`${prefix}P${i + 1}`) })).filter((phase) => phase.text);
+  // The first line of a map event. Its price stands only in the client code, except the 100 Gold
+  // of the storm (TipLevel8); the second line counts the uses left in a run.
+  const mapEvent = (key: string, cost?: string) => {
+    const node = td(key);
+    if (!node) return null;
+    const shown = <T>(value: T) => {
+      if (typeof value !== 'string') return value;
+      const line = value.split('\n')[0];
+      return cost ? line.replace('{0}', cost) : line.replace(/([\u4e00-\u9fff]) \{0\} |\{0\} /, '$1');
+    };
+    return {
+      ...node,
+      zh: shown(node.zh),
+      vi: shown(node.vi),
+      en: shown(node.en),
+      translations: Object.fromEntries(Object.entries(node.translations || {}).map(([language, part]) => [language, shown(part)]))
+    };
+  };
   // The mode's monsters are the regular ones under other names; each quip tells which
   // ("拿钱办事的雇佣兵", "骇影喵", "防爆盾", "两罐燃气", "幽灵骑士", "横着走": the crab).
   const tdHead = (name: string) => mediaSrc('head', `Monster_Square_Head_${name}`);
@@ -58,23 +76,30 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
     levelRules: td('LevelRules'),
     stars: [3, 2].map((stars) => ({ stars, condition: td(`StarCond${stars}`) })),
     artSrc: mediaSrc('ui', 'td_keyart'),
-    stages: Array.from({ length: 7 }, (_, i) => ({ no: i + 1, name: td(`Level${i + 1}`), intro: td(`Intro${i + 1}`), mapSrc: mediaSrc('ui', `td_kr_bg_l${i + 1}`) })),
+    // Level8 is a challenge; the eighth stage of the main route has keys of its own (and no picture yet).
+    stages: Array.from({ length: 8 }, (_, i) => {
+      const main = i === 7 ? 'Main' : '';
+      return { no: i + 1, name: td(`Level${main}${i + 1}`), intro: td(`Intro${main}${i + 1}`), tip: i === 7 ? td('TipLevel8') : null, mapSrc: mediaSrc('ui', `td_kr_bg_l${i + 1}`) };
+    }),
+    challengeNote: td('ChallengeMapNote'),
     challenges: [
-      { no: 1, name: td('Level8V2'), intro: td('Intro8'), mapSrc: mediaSrc('activity', 'thumb_c1'), mechanic: td('ChallengeMech1V2'), difficulty: td('ChallengeDiff1'), boss: { name: td('MonFinalBoss'), phases: tdPhases('Boss') }, hints: [td('HexGuide05'), td('HexGuide06')].filter(Boolean) },
-      { no: 2, name: td('Level9'), intro: td('Intro9'), mapSrc: mediaSrc('activity', 'thumb_c2'), mechanic: td('ChallengeMech2'), difficulty: td('ChallengeDiff2'), boss: { name: td('MonFrostBoss'), phases: tdPhases('Frost') }, hints: [] },
-      { no: 3, name: td('Level10'), intro: td('Intro10'), mapSrc: mediaSrc('activity', 'thumb_c3'), mechanic: td('ChallengeMech3'), difficulty: td('ChallengeDiff3'), boss: { name: td('MonFactoryBoss'), phases: tdPhases('Factory') }, hints: [] }
+      { no: 1, name: td('Level8V2'), intro: td('Intro8'), mapSrc: mediaSrc('activity', 'thumb_c1'), mechanic: td('ChallengeMech1V2'), difficulty: td('ChallengeDiff1'), boss: { name: td('MonFinalBoss'), quip: td('QuipFinalBoss'), mechanic: td('MechFinalBoss'), phases: tdPhases('Boss') }, hints: [td('HexGuide05'), td('HexGuide06')].filter(Boolean) },
+      { no: 2, name: td('Level9'), intro: td('Intro9'), mapSrc: mediaSrc('activity', 'thumb_c2'), mechanic: td('ChallengeMech2'), difficulty: td('ChallengeDiff2'), boss: { name: td('MonFrostBoss'), quip: td('QuipFrostBoss'), mechanic: td('MechFrostBoss'), phases: tdPhases('Frost') }, hints: [] },
+      { no: 3, name: td('Level10'), intro: td('Intro10'), mapSrc: mediaSrc('activity', 'thumb_c3'), mechanic: td('ChallengeMech3'), difficulty: td('ChallengeDiff3'), boss: { name: td('MonFactoryBoss'), quip: td('QuipFactoryBoss'), mechanic: td('MechFactoryBoss'), phases: tdPhases('Factory') }, hints: [] }
     ],
     endless: { name: td('LevelEndless'), mapSrc: mediaSrc('activity', 'thumb_endless'), rules: td('EndRules'), unlock: td('EndLocked'), attempts: td('EndStarRule2'), reset: td('EndResetAt') },
     milestones: milestones({ tableData, rewardsOf }, 'td'),
     crew: [
       tdHero(5001, 'DescZero2'),
-      tdHero(5005, 'DescScorpion', 'CrewTitleScorpion'),
+      tdHero(5005, 'CrewDescScorpion2', 'CrewTitleScorpion2'),
       tdHero(4002, 'DescOpray'),
-      tdHero(5007, 'DescRicochet'),
+      tdHero(5007, 'DescRicochet2'),
       tdHero(5004, 'DescSeverin2'),
-      tdHero(5011, 'DescMikololo'),
+      tdHero(5011, 'DescMikololo2'),
       tdHero(3006, 'DescAndoni4', 'CrewTitleAndoni'),
-      tdHero(4005, 'DescLaimont', 'CrewTitleLaimont')
+      tdHero(4005, 'DescLaimont2', 'CrewTitleLaimont2'),
+      tdHero(5010, 'DescCoviello', 'CrewTitleCoviello'),
+      tdHero(4006, 'DescJoshua2', 'CrewTitleJoshua')
     ].filter(Boolean),
     crewUnlock: td('ScorpionLocked'),
     enemies: [
@@ -89,9 +114,20 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
       { id: 'medic', iconSrc: tdHead('Scientist'), name: literal('医疗兵', 'Lính Quân Y', 'Field Medic'), quip: td('QuipMedic'), tip: td('TipMedic2') },
       { id: 'redRabbit', iconSrc: tdHead('Redrabbit'), name: literal('红兔子玩偶', 'Búp Bê Thỏ Đỏ', 'Red Rabbit Doll'), quip: td('QuipRedRabbit'), tip: td('TipRabbit') },
       { id: 'blueRabbit', iconSrc: tdHead('Bluerabbit'), name: literal('蓝兔子', 'Thỏ Xanh', 'Blue Rabbit'), quip: td('QuipBlueRabbit') },
+      { id: 'coffin', iconSrc: tdHead('Coffin_AI'), name: td('MonCoffin'), quip: td('QuipCoffin'), tip: td('MechCoffin') },
+      { id: 'garbage', iconSrc: tdHead('Garbage'), name: td('MonGarbage'), quip: td('QuipGarbage'), tip: td('MechGarbage') },
       { id: 'boss', iconSrc: tdHead('MimirockHermit'), name: td('MonBoss'), quip: td('QuipBoss') },
-      { id: 'lava', name: td('MonLavaBoss'), phases: [1, 2, 3].map((i) => td(`LavaP${i}`)).filter(Boolean) }
+      { id: 'jungle', name: td('MonJungleBoss'), quip: td('QuipJungleBoss'), tip: td('MechJungleBoss'), phases: [1, 2, 3].map((i) => td(`JungleBossP${i}`)).filter(Boolean) },
+      { id: 'lava', name: td('MonLavaBoss'), quip: td('QuipLavaBoss'), tip: td('MechLavaBoss'), phases: [1, 2, 3].map((i) => td(`LavaP${i}`)).filter(Boolean) }
     ].filter((enemy) => enemy.name),
+    // Things on the maps the player can use for Gold.
+    mapEvents: [
+      { id: 'rain', name: td('EggRainTitle'), description: mapEvent('EggRainBody', '100') },
+      { id: 'vane', name: td('EggVaneTitle'), description: mapEvent('EggVaneBody') },
+      { id: 'crane', name: td('EggCraneTitle'), description: mapEvent('EggCraneBody') },
+      { id: 'cart', name: td('CartTitle'), description: mapEvent('CartBody') },
+      { id: 'mushroom', name: td('EggMushTitle'), description: mapEvent('EggMushBody') }
+    ].filter((event) => event.name && event.description),
     breakthroughs: {
       guide: ['HexGuide02V2', 'HexGuide03V2', 'HexGuide04V2'].map(td).filter(Boolean),
       tiers: ['SilverV2', 'GoldV2', 'PrismV2'].map((key) => td(`HexRare.${key}`)).filter(Boolean),
@@ -101,8 +137,8 @@ export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, her
           id,
           iconSrc: mediaSrc('activity', `hex_${id}`),
           name: td(`Hex.${id}`),
-          // Desc2 is the "Potential Breakthrough" (V2) wording; a few have only Desc.
-          description: td(`Hex.${id}.Desc2`) ?? td(`Hex.${id}.Desc`),
+          // Every rebalance adds a text under the next number and leaves the old ones in the map.
+          description: td(`Hex.${id}.Desc4`) ?? td(`Hex.${id}.Desc3`) ?? td(`Hex.${id}.Desc2`) ?? td(`Hex.${id}.Desc`),
           hero: heroBrief(characterById.get(crewHexHero[id]))
         }))
         .filter((item) => item.name && item.description)
@@ -165,8 +201,8 @@ export function buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyB
     stations: [
       ['Counter', 'CounterTip2'],
       ['Bake', 'BakeHint'],
-      ['Fry', 'FryHint3'],
-      ['Build', 'BuildTip2'],
+      ['Fry', 'FryHint4'],
+      ['Build', 'BuildTip3'],
       ['Drink', 'DrinkTip2']
     ].map(([id, tip]) => ({ id, name: lk(`Station.${id}`), tip: lk(tip), sceneSrc: lkArt(`v8_bg${id}`) })).filter((station) => station.name),
     scoring: ['ScoreBake', 'ScoreGrill', 'ScoreSide', 'ScoreCake', 'ScoreDrink', 'ScoreWait'].map(lk).filter(Boolean),
