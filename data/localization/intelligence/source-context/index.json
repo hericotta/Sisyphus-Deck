@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 9259,
+  "keyCount": 9264,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -18396,6 +18396,33 @@
         "trail": "gacha[1].rates.3"
       }
     ],
+    "Gacha.Gacha3StarV3OddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[0].rates.3"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[1].rates.3"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[2].rates.3"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[3].rates.3"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[4].rates.3"
+      }
+    ],
     "Gacha.Gacha4StarHeroDes11": [
       {
         "file": "systems",
@@ -18448,6 +18475,33 @@
         "trail": "gacha[1].rates.4"
       }
     ],
+    "Gacha.Gacha4StarV3OddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[0].rates.4"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[1].rates.4"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[2].rates.4"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[3].rates.4"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[4].rates.4"
+      }
+    ],
     "Gacha.Gacha5StarHeroDes11": [
       {
         "file": "systems",
@@ -18498,6 +18552,33 @@
         "file": "systems",
         "category": "systems",
         "trail": "gacha[1].rates.5"
+      }
+    ],
+    "Gacha.Gacha5StarV3OddDes": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[0].rates.5"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[1].rates.5"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[2].rates.5"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[3].rates.5"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "textBanners[4].rates.5"
       }
     ],
     "Gacha.GachaDescription11": [
@@ -32678,6 +32759,11 @@
         "file": "items",
         "category": "items",
         "trail": "[10].sources[0].entries[3].price.name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "limitedBanners.leftover.reward.name"
       },
       {
         "file": "systems",
@@ -73732,6 +73818,20 @@
         "file": "systems",
         "category": "systems",
         "trail": "textBanners[4].group"
+      }
+    ],
+    "UI.Gacha.Category.4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "limitedBanners.kinds[0]"
+      }
+    ],
+    "UI.Gacha.Category.5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "limitedBanners.kinds[1]"
       }
     ],
     "UI.Gacha.Spark.Subtitle": [

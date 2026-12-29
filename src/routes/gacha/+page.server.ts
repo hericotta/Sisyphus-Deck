@@ -4,5 +4,5 @@ import { localizedLoad } from '#lib/server/locale-projection';
 
 export const load: PageServerLoad = localizedLoad(() => {
   const systems = getSystems();
-  return { banners: systems.gacha, newBanners: systems.textBanners ?? [], limited: systems.limitedBanners ?? null, odds: systems.gachaOdds ?? [] };
+  return { banners: systems.gacha, newBanners: systems.textBanners ?? [], limited: systems.limitedBanners, odds: systems.gachaOdds ?? [] };
 });

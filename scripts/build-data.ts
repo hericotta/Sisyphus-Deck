@@ -27,7 +27,7 @@ import { buildResourceDungeons } from './lib/systems/dungeons.ts';
 import { buildResourceTotals, buildShops, buildTopUp } from './lib/systems/economy.ts';
 import { buildBlockGame, buildExpedition, buildKitchen, buildScratchCards } from './lib/systems/events.ts';
 import { buildMiniGames } from './lib/systems/mini-games.ts';
-import { buildGacha, buildGachaOdds, buildTextBanners } from './lib/systems/gacha.ts';
+import { buildGacha, buildGachaOdds, buildLimitedBanners, buildTextBanners } from './lib/systems/gacha.ts';
 import { buildGuides } from './lib/systems/guides.ts';
 import { buildLife } from './lib/systems/life.ts';
 import { buildPhone } from './lib/systems/phone.ts';
@@ -160,7 +160,7 @@ function main() {
   const guides = buildGuides({ zhMap, tableData, textOrNull });
   const systems = {
     achievements: achievementTypes, tasks, gacha: gachaBanners, textBanners, abyss,
-    limitedBanners: { name: textOrNull('UI.Gacha.Spark.Title'), text: textOrNull('UI.Gacha.Spark.Subtitle') }, life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,
+    limitedBanners: buildLimitedBanners({ zhMap, rewardRef, textOrNull }), life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,
     resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides
   };
 

@@ -56,7 +56,8 @@ export interface GameTables {
     Gacha3StarHeroDes: string; Gacha3StarHeroOddDes: string; Gacha4StarHeroDes: string; Gacha4StarHeroOddDes: string;
     Gacha5StarHeroDes: string; Gacha5StarHeroOddDes: string; GachaBgDes: string; GachaCostDiamond: number; GachaCostItem: number;
     GachaDescription: string; GachaTabDes: string; GachaType: number; GachaUniCost: number; Rare3Pool: number; Rare4Pool: number;
-    Rare5Pool: number; Rare5UpOdds?: number; Rare5UpPoolList?: number[];
+    Rare5Pool: number; Rare5UpOdds?: number; Rare5UpPoolList?: number[]; DiscountNum?: number; Free5StarTime?: number;
+    Free5StarList?: number[];
   })[];
   GachaOddsHero: (Row & { WeightList: { Rare: number; Weight: number }[] })[];
   GachaOddsSubCard: (Row & { WeightList: { Rare: number; Weight: number }[] })[];

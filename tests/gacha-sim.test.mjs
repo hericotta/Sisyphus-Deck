@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import './ts-extension-hook.mjs';
 
-const { freshState, parseRun, pullOnce } = await import('../src/lib/gacha-sim.ts');
+const { freshState, parseRun, pullOnce, rulesOf: simRules } = await import('../src/lib/gacha-sim.ts');
 const systems = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'systems.json'), 'utf8'));
 
 /** The same numbers on every run (mulberry32). */
@@ -20,7 +20,7 @@ function seeded(seed) {
 function rulesOf(id) {
   const banner = [...systems.gacha, ...systems.textBanners].find((entry) => entry.id === id);
   const curve = systems.gachaOdds.find((entry) => entry.banners.some((covered) => covered.id === id));
-  return { ...banner, chances: curve.pulls.map((row) => row.chance) };
+  return { ...banner, ...simRules(banner, curve.pulls.map((row) => row.chance)) };
 }
 function run(rules, count, chosen = null, seed = 7) {
   const random = seeded(seed);
@@ -29,7 +29,7 @@ function run(rules, count, chosen = null, seed = 7) {
 }
 
 test('the simulator keeps every guarantee of the banners', () => {
-  for (const [id, chosen] of [[2, null], [4, null], [11, 5010], [12, 5006], [21, null]]) {
+  for (const [id, chosen] of [[2, null], [4, null], [11, 5010], [12, 5006], [21, null], [22, 5009], [23, 500901], [24, 5011], [25, 501101]]) {
     const rules = rulesOf(id);
     let since4 = 0;
     let missed = false;
@@ -49,11 +49,11 @@ test('the simulator keeps every guarantee of the banners', () => {
 });
 
 test('the simulator gives the consolidated rates the game states', () => {
-  for (const id of [2, 4]) {
+  for (const id of [2, 4, 21, 22, 23]) {
     const rules = rulesOf(id);
-    // "出现概率15%（包含保底综合概率18.09%）"
-    const stated = (rare) => [...rules.rates[rare].zh.matchAll(/([\d.]+)%/g)].map((match) => Number(match[1]) / 100);
-    const [[, five], [base4, four]] = [stated(5), stated(4)];
+    // "出现概率15%（包含保底综合概率18.09%）", "4★基础概率18.5%，每10抽必出1个4★及以上（含保底综合概率20.58%）"
+    const stated = (rare) => [...rules.rates[rare].zh.matchAll(/([\d.]+)%/g)].map((match) => Number((Number(match[1]) / 100).toFixed(4)));
+    const [five, [base4, four]] = [stated(5).at(-1), stated(4)];
     assert.ok(five > 0.02 && four > 0.15, `${id}: ${five} ${four}`);
     assert.equal(rules.rate4, base4);
     const pulls = run(rules, 400_000);
@@ -73,6 +73,26 @@ test('half of the 5★ are the chosen character, and the other choice can still 
   assert.ok(fives.some((pull) => pull.member.id === 5010));
   const missed = fives.filter((pull) => !pull.up);
   assert.ok(Math.abs(missed.filter((pull) => pull.member.path.startsWith('/tidemarks/')).length / missed.length - 0.5 / 1.1) < 0.03);
+});
+
+test('the UP of the new banners come as often as their rules say', () => {
+  for (const [id, up5] of [[22, 5009], [23, 500901]]) {
+    const pulls = run(rulesOf(id), 400_000);
+    const part = (rare) => {
+      const all = pulls.filter((pull) => pull.rare === rare);
+      return all.filter((pull) => pull.up).length / all.length;
+    };
+    // "出5★时50%为当期UP，若歪则下次5★必为当期UP": two of three. "100%必出当期UP汐痕": all.
+    assert.ok(Math.abs(part(5) - (id === 22 ? 2 / 3 : 1)) < 0.015, `${id} 5★ ${part(5)}`);
+    // "占4★产出50%"
+    assert.ok(Math.abs(part(4) - 0.5) < 0.01, `${id} 4★ ${part(4)}`);
+    for (const { member, rare, up } of pulls) {
+      if (rare === 5) assert.equal(member.id === up5, up);
+      else if (rare === 4) assert.equal(member.up, up);
+      // "5★与4★均为纯角色（绝不歪汐痕）", and the other way round.
+      if (rare > 3) assert.equal(member.path.startsWith('/characters/'), id === 22);
+    }
+  }
 });
 
 test('a stored run is taken up again only when it can come from the banner', () => {
