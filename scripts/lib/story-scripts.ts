@@ -18,8 +18,11 @@ const STAND_IN = 'Npcsailor';
 /** "？？？": the script hides who is talking. */
 const UNNAMED = /^[？?]+/;
 
-/** A line as data/archive-overlay/story-lines.json has it: `art` is the sprite lit while it is said. */
-interface ScriptLine { type?: string; label?: string; text: string; art?: string; bg?: string }
+/**
+ * A line as data/archive-overlay/story-lines.json has it: `art` is the sprite lit while it is said,
+ * `branch` the option it belongs to, where the options of a choice lead to different lines.
+ */
+interface ScriptLine { type?: string; label?: string; text: string; art?: string; bg?: string; branch?: number }
 export interface Chapter { fileName: string; id: number; arc?: string; bg?: string; bgm?: string; lines: ScriptLine[] }
 export interface StoryOverlay { chapters?: Chapter[]; extraChapters?: Chapter[] }
 
@@ -86,7 +89,7 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
     if (!line.label) return null;
     if (UNNAMED.test(line.label)) {
       const known = hiddenSpeaker(fileName, index);
-      const name = textOf(line.label);
+      const name = { ...textOf(line.label), zh: line.label.replace(',', ' · ') };
       if (known === PLAYER) return { key: `${line.label}|${PLAYER}`, name, hidden: true, ...player };
       const sprite = known ?? line.art;
       const shown = sprite === STAND_IN || sprite === NOBODY ? null : sprite;
@@ -120,7 +123,8 @@ export function storyScriptReader({ overlay, characters, stages, affinityRows, l
         labelValue: speaker?.name ?? null,
         text: textValue.zh,
         textValue,
-        ...(sceneSrc ? { sceneSrc } : {})
+        ...(sceneSrc ? { sceneSrc } : {}),
+        ...(line.branch ? { branch: line.branch } : {})
       };
     });
     const stage = stageOf.get(fileName);

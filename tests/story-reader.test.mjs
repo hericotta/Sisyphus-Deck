@@ -7,6 +7,7 @@ import { register } from 'node:module';
 import { readCrewTalks, readTextMessages } from '../scripts/lib/conversations.ts';
 import { storyScriptReader } from '../scripts/lib/story-scripts.ts';
 import { correctedLines, renamedLines } from '../scripts/lib/story-speakers.ts';
+import { editLines } from '../scripts/archive/story-edits.ts';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
@@ -229,9 +230,77 @@ test('grouping lines by speaker loses none of them', () => {
     assert.equal(told.length, entry.lines.length, entry.path);
     blocks.forEach((block, at) => {
       const before = blocks[at - 1];
-      if (before && before.type !== 'scene') assert.ok(before.type !== block.type || before.who !== block.who, `${entry.path}: split run`);
+      if (before && before.type !== 'scene') assert.ok(before.type !== block.type || before.who !== block.who || before.branch !== block.branch, `${entry.path}: split run`);
     });
   }
+});
+
+test('the lines of a choice stand under the option they answer, up to where the options meet', () => {
+  const line = (type, who, zh, branch) => ({ type, who, textValue: { zh, vi: zh, en: zh }, ...(branch ? { branch } : {}) });
+  const entry = {
+    lines: [
+      line('speech', 0, 'So?'),
+      line('choice', 1, 'Yes'),
+      line('choice', 1, 'Sure'),
+      line('speech', 0, 'Good.'),
+      line('choice', 1, 'Stay', 1),
+      line('choice', 1, 'Go', 2),
+      line('speech', 0, 'Where to?', 2),
+      { ...line('narration', null, 'Night fell.'), sceneSrc: 'night' },
+      line('choice', 1, 'Tell', 1),
+      line('speech', 1, 'It was me.', 1),
+      line('choice', 1, 'Hide', 2),
+      line('choice', 1, 'Run', 3),
+      line('speech', 0, 'Well.')
+    ]
+  };
+  assert.deepEqual(scriptBlocks(entry, 'en').map(({ type, texts, branch, of }) => [type, texts?.join('|'), branch, of]), [
+    ['speech', 'So?', undefined, undefined],
+    ['choice', 'Yes|Sure', undefined, undefined], // both lead to the next line: one slip
+    ['speech', 'Good.', undefined, undefined],
+    ['choice', 'Stay', 1, 2],
+    ['choice', 'Go', 2, 2],
+    ['speech', 'Where to?', 2, undefined],
+    ['join', undefined, undefined, undefined], // before the scene of the line they meet at
+    ['scene', undefined, undefined, undefined],
+    ['narration', 'Night fell.', undefined, undefined],
+    ['choice', 'Tell', 1, 3],
+    ['speech', 'It was me.', 1, undefined],
+    ['choice', 'Hide', 2, 3],
+    ['choice', 'Run', 3, 3],
+    ['join', undefined, undefined, undefined],
+    ['speech', 'Well.', undefined, undefined]
+  ]);
+});
+
+test('the scripts say what the files of the game say, with every option of a choice', () => {
+  const lines = ['a', 'b', 'c', 'd'].map((text, index) => ({ label: null, text, type: index === 1 ? 'OP' : 'DI' }));
+  const option = { label: null, text: 'B', type: 'OP' };
+  const edits = { lines: [{ at: 3, remove: ['d'], add: [option, { label: '甲', text: 'D', type: 'DI' }] }], branches: { 1: [1, 1] } };
+  assert.deepEqual(editLines('x', lines, edits).map(({ text, branch }) => [text, branch]), [['a', undefined], ['b', 1], ['c', 1], ['B', 2], ['D', 2]]);
+  assert.throws(() => editLines('x', lines, { lines: [{ at: 0, remove: ['z'], add: [] }] }), /line 0 is "a", not "z"/);
+  assert.throws(() => editLines('x', lines, { lines: [], branches: { 0: [1] } }), /line 0 is not an option/);
+
+  const { chapters, extraChapters } = JSON.parse(fs.readFileSync('data/archive-overlay/story-lines.json', 'utf8'));
+  const source = new Map([...chapters, ...extraChapters].map((chapter) => [chapter.fileName, chapter.lines]));
+  const { scripts: edited } = JSON.parse(fs.readFileSync('data/archive-overlay/story-edits.json', 'utf8'));
+  assert.equal(Object.keys(edited).length, 47);
+  for (const [fileName, { lines: changes, branches = {} }] of Object.entries(edited)) {
+    let shift = 0;
+    for (const { at, remove, add } of changes) {
+      assert.deepEqual(source.get(fileName).slice(at + shift, at + shift + add.length).map(({ branch, ...line }) => line), add, `${fileName}: ${at}`);
+      shift += add.length - remove.length;
+    }
+    for (const [first, answers] of Object.entries(branches)) {
+      const at = Number(first);
+      const fork = source.get(fileName).slice(at, at + answers.reduce((sum, count) => sum + count + 1, 0));
+      assert.deepEqual(fork.map(({ branch }) => branch), answers.flatMap((count, option) => Array(count + 1).fill(option + 1)), `${fileName}: ${at}`);
+    }
+  }
+  // Opray answers a pat on the head, thanks and an apology each in his own way.
+  const entry = scripts.find(({ subtitle }) => subtitle === '03before');
+  const blocks = scriptBlocks(entry, 'en').filter(({ branch }) => branch);
+  assert.deepEqual(blocks.filter(({ type }) => type === 'choice').map(({ branch, of }) => [branch, of]), [[1, 3], [2, 3], [3, 3]]);
 });
 
 const plain = (zh) => ({ key: null, zh, vi: `vi ${zh}`, en: `en ${zh}` });

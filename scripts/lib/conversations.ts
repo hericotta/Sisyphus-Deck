@@ -21,6 +21,8 @@ export interface Line {
   label?: string | null;
   labelValue?: Text | null;
   sceneSrc?: string;
+  /** Scripts: the option (1, 2…) this line is or answers, where the options lead to different lines. */
+  branch?: number;
 }
 type Person = Pick<PageRef, 'name' | 'iconSrc' | 'path'>;
 type DialogueRow = GameTables['HobbyDialogue'][number];

@@ -3,7 +3,7 @@
   "source": "https://612346.xyz/zeroera/story/",
   "sourceArchive": "ZEROERA FAN ARCHIVE (612346.xyz). Assets remain copyright of their owners (the site credits Yomio).",
   "generatedAt": "2026-12-17T10:47:56.620Z",
-  "note": "Chinese script lines from the fan archive, matched to AvgConfig.FileName exactly. bg: background from this line on; art: sprite of the speaker. Translated in data/localization/story-literal-translations.json.",
+  "note": "Chinese script lines from the fan archive, matched to AvgConfig.FileName exactly, with the changes of story-edits.json. bg: background from this line on; art: sprite of the speaker; branch: the option a line belongs to, where the options lead to different lines. Translated in data/localization/story-literal-translations.json.",
   "chapters": [
     {
       "fileName": "01before",
@@ -14,7 +14,7 @@
       "bg": "AVG_SCENE_021",
       "bgFile": null,
       "bgm": "(AVG_bgm)Bgm_Avg_Intrigue",
-      "lineCount": 27,
+      "lineCount": 28,
       "lines": [
         {
           "label": "广播",
@@ -123,6 +123,11 @@
           "type": "OP"
         },
         {
+          "label": null,
+          "text": "刚刚……这是哪儿？",
+          "type": "OP"
+        },
+        {
           "label": "冰冷的电子音",
           "text": "意识程度测试。请问您的名字是？",
           "type": "DI"
@@ -163,7 +168,7 @@
       "bg": "AVG_SCENE_006",
       "bgFile": "/zeroera/scenes/AVG_SCENE_006.webp",
       "bgm": "(AVG_bgm)Bgm_Avg_Intrigue",
-      "lineCount": 40,
+      "lineCount": 41,
       "lines": [
         {
           "label": null,
@@ -365,6 +370,11 @@
           "type": "OP"
         },
         {
+          "label": null,
+          "text": "没……刚刚那个人呢？",
+          "type": "OP"
+        },
+        {
           "label": "奥普雷",
           "text": "你在说什么傻话啊，现在可不是胡闹的时候！",
           "type": "DI",
@@ -487,7 +497,7 @@
       "bg": "AVG_SCENE_005",
       "bgFile": "/zeroera/scenes/AVG_SCENE_005.webp",
       "bgm": "(AVG_bgm)Bgm_Avg_Daily_2",
-      "lineCount": 24,
+      "lineCount": 27,
       "lines": [
         {
           "label": "奥普雷",
@@ -499,6 +509,11 @@
         {
           "label": null,
           "text": "……话题是怎么跳到这里来的？",
+          "type": "OP"
+        },
+        {
+          "label": null,
+          "text": "谁？我？",
           "type": "OP"
         },
         {
@@ -528,42 +543,61 @@
         {
           "label": null,
           "text": "摸摸头",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "少来这套，我又不是小孩子了……而且要是因为被你摸头长不高了，这个责任你担得起吗？",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "就算没摸头，也很难再长高了吧……",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "啊？你有说什么吗？",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": null,
           "text": "摇头",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "这不是还有你罩着我呢嘛，谢谢。",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "哼，知道就好。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
+        },
+        {
+          "label": null,
+          "text": "抱歉，让你担心了。",
+          "type": "OP",
+          "branch": 3
         },
         {
           "label": "奥普雷",
           "text": "还、还好吧，我才没有很担心你……",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 3
         },
         {
           "label": "{Player}",
@@ -639,7 +673,7 @@
       "bg": "AVG_SCENE_021",
       "bgFile": null,
       "bgm": "(AVG_bgm)Bgm_Avg_Intrigue",
-      "lineCount": 52,
+      "lineCount": 53,
       "lines": [
         {
           "label": "？？？",
@@ -733,6 +767,11 @@
         {
           "label": null,
           "text": "奥普雷，冷静点……",
+          "type": "OP"
+        },
+        {
+          "label": null,
+          "text": "叫吧，和他们拼了……",
           "type": "OP"
         },
         {
@@ -1465,7 +1504,7 @@
       "bg": "AVG_SCENE_013",
       "bgFile": "/zeroera/scenes/AVG_SCENE_013.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Sentimental_Temp",
-      "lineCount": 54,
+      "lineCount": 55,
       "lines": [
         {
           "label": "机械的电子音",
@@ -1738,6 +1777,11 @@
           "type": "OP"
         },
         {
+          "label": null,
+          "text": "你好像总是话里有话。",
+          "type": "OP"
+        },
+        {
           "label": "奥普雷",
           "text": "哪有！是你想多了……",
           "type": "DI",
@@ -1868,7 +1912,7 @@
       "bg": "AVG_SCENE_012",
       "bgFile": "/zeroera/scenes/AVG_SCENE_012.webp",
       "bgm": "(AVG_bgm)Bgm_Avg_Daily",
-      "lineCount": 111,
+      "lineCount": 114,
       "lines": [
         {
           "label": "奥普雷",
@@ -1902,6 +1946,11 @@
         {
           "label": null,
           "text": "我也不知道。",
+          "type": "OP"
+        },
+        {
+          "label": null,
+          "text": "你不想他留下吗？",
           "type": "OP"
         },
         {
@@ -1989,19 +2038,28 @@
         {
           "label": null,
           "text": "压缩饼干",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "？？？",
           "text": "嗯嗯……唔……不怎么好吃呃。",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "激辣薯片",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "？？？",
           "text": "嗯嗯……哇！好好吃！",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -2272,6 +2330,11 @@
         {
           "label": null,
           "text": "那好办，我来帮你特训吧。",
+          "type": "OP"
+        },
+        {
+          "label": null,
+          "text": "以后随时可以找我聊天。",
           "type": "OP"
         },
         {
@@ -2771,7 +2834,7 @@
       "bg": "AVG_SCENE_012",
       "bgFile": "/zeroera/scenes/AVG_SCENE_012.webp",
       "bgm": "(AVG_bgm)Bgm_Avg_Intrigue",
-      "lineCount": 44,
+      "lineCount": 45,
       "lines": [
         {
           "label": "弹痕",
@@ -2982,6 +3045,11 @@
           "type": "OP"
         },
         {
+          "label": null,
+          "text": "我们可以帮你。",
+          "type": "OP"
+        },
+        {
           "label": "弹痕",
           "text": "对于我们……你说的那种选择，根本就……不存在。",
           "type": "DI",
@@ -3042,7 +3110,7 @@
       "bg": "AVG_SCENE_003",
       "bgFile": "/zeroera/scenes/AVG_SCENE_003.webp",
       "bgm": "(AVG_bgm)Bgm_Avg_Intrigue",
-      "lineCount": 95,
+      "lineCount": 96,
       "lines": [
         {
           "label": "零",
@@ -3532,18 +3600,27 @@
         {
           "label": null,
           "text": "你们怎么知道零的存在？",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": null,
           "text": "对方没有回答我的问题，不过目光似乎转向了我身后的某处……只是速度太快，来不及确认他是在看什么。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "你们认识零？",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "利齿",
           "text": "刚认识。",
           "type": "DI",
-          "art": "Fang"
+          "art": "Fang",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -3801,7 +3878,7 @@
       "bg": "AVG_SCENE_013",
       "bgFile": "/zeroera/scenes/AVG_SCENE_013.webp",
       "bgm": "(AVG_bgm)Bgm_Avg_Intrigue",
-      "lineCount": 88,
+      "lineCount": 91,
       "lines": [
         {
           "label": "利齿",
@@ -3913,51 +3990,65 @@
         {
           "label": null,
           "text": "一起帮忙",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "利齿",
           "text": "…………",
           "type": "DI",
           "bg": "AVG_SCENE_021",
-          "art": "Fang"
+          "art": "Fang",
+          "branch": 1
         },
         {
           "label": "利齿",
           "text": "剂量，可以加大……我没关系……",
           "type": "DI",
-          "art": "Fang"
+          "art": "Fang",
+          "branch": 1
         },
         {
           "label": "利齿",
           "text": "我没意见。只要，保证弹痕的安全。",
           "type": "DI",
-          "art": "Fang"
+          "art": "Fang",
+          "branch": 1
         },
         {
           "label": "利齿",
           "text": "我们已经做得够多了……再等等……",
           "type": "DI",
-          "art": "Fang"
+          "art": "Fang",
+          "branch": 1
         },
         {
           "label": "利齿",
           "text": "很快，就可以开始「计划」了。",
           "type": "DI",
-          "art": "Fang"
+          "art": "Fang",
+          "branch": 1
         },
         {
           "label": "AXE",
           "text": "领航者？你怎么了？",
           "type": "DI",
           "bg": "AVG_SCENE_013",
-          "art": "AXE"
+          "art": "AXE",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "领航者，放手吧，交给流烽他们去做就好。你不能太频繁地使用自己的能力，精神层面会受不了的……",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "留在原地",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -4228,6 +4319,11 @@
           "type": "OP"
         },
         {
+          "label": null,
+          "text": "那时候，西西弗斯号可能还在停摆中呢。",
+          "type": "OP"
+        },
+        {
           "label": "AXE",
           "text": "哈哈，领航者你又逗我开心了。",
           "type": "DI",
@@ -4281,6 +4377,11 @@
           "type": "OP"
         },
         {
+          "label": null,
+          "text": "没有",
+          "type": "OP"
+        },
+        {
           "label": "AXE",
           "text": "其实在船员人数不多的情况下，只用排除法也能猜个大概吧。",
           "type": "DI",
@@ -4331,7 +4432,7 @@
       "bg": "AVG_SCENE_021",
       "bgFile": null,
       "bgm": "(AVG_Bgm)Bgm_Avg_Sentimental_Temp",
-      "lineCount": 117,
+      "lineCount": 119,
       "lines": [
         {
           "label": "利齿",
@@ -4586,6 +4687,11 @@
           "type": "OP"
         },
         {
+          "label": null,
+          "text": "联系齐零科技",
+          "type": "OP"
+        },
+        {
           "label": "利齿",
           "text": "虽然我没有资格向你们提议，但，最好不要轻易向齐零科技摊牌。",
           "type": "DI",
@@ -4717,6 +4823,11 @@
         {
           "label": null,
           "text": "就算如此，他们也不能对你做这种事。",
+          "type": "OP"
+        },
+        {
+          "label": null,
+          "text": "说起来，你的身体怎么样了？",
           "type": "OP"
         },
         {
@@ -6208,7 +6319,7 @@
         },
         {
           "label": null,
-          "text": "他了怔。脸上的表情虽一动未动，却又蒙上了一层淡淡的绯色……",
+          "text": "他怔了怔。脸上的表情虽一动未动，却又蒙上了一层淡淡的绯色……",
           "type": "DI"
         },
         {
@@ -11033,7 +11144,7 @@
         },
         {
           "label": "海冥",
-          "text": "店员说，这个镐锰酸钾稀释液是消毒切面用的，这个是专用土和粗河沙，还搭配了透气的陶盆，这个是养护液……总能用上，就当是防患于未然。",
+          "text": "店员说，这个高锰酸钾稀释液是消毒切面用的，这个是专用土和粗河沙，还搭配了透气的陶盆，这个是养护液……总能用上，就当是防患于未然。",
           "type": "DI",
           "art": "Heming"
         },
@@ -12677,7 +12788,7 @@
       "bg": "Chatroom",
       "bgFile": "/zeroera/scenes/Chatroom.webp",
       "bgm": "",
-      "lineCount": 46,
+      "lineCount": 47,
       "lines": [
         {
           "label": "{Player}",
@@ -12846,6 +12957,11 @@
         {
           "label": null,
           "text": "不……倒也不是这个意思。",
+          "type": "OP"
+        },
+        {
+          "label": null,
+          "text": "只是觉得有点不好意思。",
           "type": "OP"
         },
         {
@@ -15978,7 +16094,7 @@
       "bg": "AVG_SCENE_021",
       "bgFile": "/zeroera/scenes/AVG_SCENE_021.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Sad_Simple",
-      "lineCount": 122,
+      "lineCount": 123,
       "lines": [
         {
           "label": null,
@@ -16385,11 +16501,16 @@
         },
         {
           "label": null,
+          "text": "感觉很不安",
+          "type": "OP"
+        },
+        {
+          "label": null,
           "text": "迷茫、纠结、不安，以及暗藏其中的蠢蠢欲动，在多种复杂情绪的裹挟下，我不觉攥紧了手中的册子，没想到——",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,陌生又熟悉的声音",
           "text": "接受它。",
           "type": "DI"
         },
@@ -16404,13 +16525,13 @@
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,陌生又熟悉的声音",
           "text": "这是你的使命。接受它。",
           "type": "DI",
           "bg": "avg_cg_012"
         },
         {
-          "label": "？？？",
+          "label": "？？？,陌生又熟悉的声音",
           "text": "如果你迷茫、纠结、不安……那就接受它。",
           "type": "DI"
         },
@@ -16420,22 +16541,22 @@
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,陌生又熟悉的声音",
           "text": "即便是错误，也能让你逐渐理解这一切。",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,陌生又熟悉的声音",
           "text": "能够让你得以……触碰到名为「真相」的冰山一角。",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,陌生又熟悉的声音",
           "text": "接受它。我相信你，可以……",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,陌生又熟悉的声音",
           "text": "拯救我们。",
           "type": "DI"
         },
@@ -16668,7 +16789,7 @@
       "bg": "AVG_SCENE_008",
       "bgFile": "/zeroera/scenes/AVG_SCENE_008.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Daily_2",
-      "lineCount": 58,
+      "lineCount": 60,
       "lines": [
         {
           "label": "蝎",
@@ -16713,7 +16834,7 @@
         },
         {
           "label": "奥普雷",
-          "text": "嗯。诺瓦帝国民众对齐零科技特别信任，所以不仅是领航者的考核，之后西西弗斯号的工作，也会在一定程度上受齐零科技监督指引。",
+          "text": "嗯。诺瓦帝国民众对齐零科技特别信任，所以不仅是领航者的考核，之后西西弗斯号的工作，也会在一定程度上受齐零科技监督、指引。",
           "type": "DI",
           "art": "Opray"
         },
@@ -16726,52 +16847,67 @@
         {
           "label": null,
           "text": "我们关系怎么样？",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "应该……也就是普通熟人吧。其实我也不太了解。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "{Player}",
-          "text": "我们不是发小吗？",
-          "type": "DI"
+          "text": "你不是我发小吗？",
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "话是这么说，但之前你突然转学，我们其实已经好多年没联系了。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "这次也是你邀请我来当你的助手，我们才久别重逢的……可谁知道，邀请别人来当助手的人，居然自己都还没通过考核呢。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "原来是这样……怪不得你说是被我骗上「贼船」的。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "他性格怎么样？",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "相当恶劣。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "那齐零科技还选他当发言人？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "不是那方面的恶劣啦。是他太爱捉弄人了，当然，他也不会在大众面前这样。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "蝎",
@@ -16787,7 +16923,7 @@
         },
         {
           "label": "蝎",
-          "text": "哦，对了，我突然想起来，找你们还有另外一件事……",
+          "text": "对了，我突然想起来，找你们还有另外一件事……",
           "type": "DI",
           "art": "Scorpion"
         },
@@ -16962,7 +17098,7 @@
         },
         {
           "label": "奥普雷",
-          "text": "灾祸最怕赤晶了，诺瓦帝国的大楼还有西西弗斯号船体，也都使用了这种赤晶技术。",
+          "text": "灾祸最怕赤晶了，诺瓦帝国的大楼还有西西弗斯号船体，也都使用了这种技术。",
           "type": "DI",
           "art": "Opray"
         },
@@ -16980,17 +17116,26 @@
         {
           "label": null,
           "text": "怕。",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "但恐惧只是一种负面情绪，在转化为行动之前，解决不了任何问题。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "不怕。",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "这不是有你帮我吗。你说过，只要我们好好配合，就绝对没问题。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -17953,13 +18098,13 @@
           "art": "Liufeng"
         },
         {
-          "label": "？？？",
+          "label": "海冥",
           "text": "船员身上都配有生命检测仪，如果伤势严重到一定程度，会向医疗部自动发送求救信号的。",
           "type": "DI",
           "art": "Heming"
         },
         {
-          "label": "？？？",
+          "label": "海冥",
           "text": "因为现在没有收到求救信号，医疗5号才选择了这种比较原始的救援方式。",
           "type": "DI",
           "art": "Heming"
@@ -17983,7 +18128,7 @@
           "art": "RTW-5"
         },
         {
-          "label": "？？？",
+          "label": "海冥",
           "text": "！",
           "type": "DI",
           "art": "Heming"
@@ -18007,19 +18152,19 @@
         },
         {
           "label": "海冥",
-          "text": "……这又不是开学第一天的自我介绍环节……",
+          "text": "……这又不是开学第一天的自我介绍环节……而且我和领航者已经见过面了。",
           "type": "DI",
           "art": "Heming"
         },
         {
           "label": "？？？",
-          "text": "哈哈哈说的也是！",
+          "text": "什么！你小子居然偷跑！好！我也不会输！",
           "type": "DI",
           "art": "Liufeng"
         },
         {
           "label": "流烽",
-          "text": "你好啊，{player}，我叫流烽，姑且是防卫部的部长。",
+          "text": "你好{player}！我叫流烽，姑且是防卫部的部长。",
           "type": "DI",
           "art": "Liufeng"
         },
@@ -18037,7 +18182,7 @@
         },
         {
           "label": "海冥",
-          "text": "领航者，医疗部还有工作，又需要的话可以通过内部通讯联系我，先走了。",
+          "text": "领航者，医疗部还有工作，有需要可以通过内部通讯联系我，先走了。",
           "type": "DI",
           "art": "Heming"
         },
@@ -18295,7 +18440,7 @@
       "bg": "AVG_SCENE_013",
       "bgFile": "/zeroera/scenes/AVG_SCENE_013.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Daily_2",
-      "lineCount": 84,
+      "lineCount": 85,
       "lines": [
         {
           "label": "奥普雷",
@@ -18334,17 +18479,26 @@
         {
           "label": null,
           "text": "收下",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "很可爱的手帕，谢谢。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "拒绝",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "谢谢你的好意，但我没出多少汗，还是不麻烦了。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "？？？",
@@ -18953,7 +19107,7 @@
       "bg": "AVG_SCENE_006",
       "bgFile": "/zeroera/scenes/AVG_SCENE_006.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Intrigue",
-      "lineCount": 109,
+      "lineCount": 114,
       "lines": [
         {
           "label": "防卫3号",
@@ -19109,19 +19263,28 @@
         {
           "label": null,
           "text": "压缩饼干",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "？？？",
           "text": "嗯嗯……唔……不怎么好吃呃。",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "激辣薯片",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "？？？",
           "text": "嗯嗯……哇！好好吃！",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -19190,7 +19353,7 @@
         },
         {
           "label": "奥普雷",
-          "text": "虽然这小子失忆了……但你在状态好的时候，触摸物品也能读取记忆，不妨试试看！",
+          "text": "虽然这小子失忆了……但你在状态好的时候，触摸物品都能读取记忆，不妨试试看！",
           "type": "DI",
           "art": "Opray"
         },
@@ -19348,8 +19511,28 @@
           "art": "Heming"
         },
         {
+          "label": "奥普雷",
+          "text": "不擅长聊天？哈，那可不行！同事间的日常沟通也是很重要的哦！",
+          "type": "DI"
+        },
+        {
           "label": "海冥",
-          "text": "领航者，没什么事的话，我先回库房整理药品了。",
+          "text": "……",
+          "type": "DI"
+        },
+        {
+          "label": "{Player}",
+          "text": "没关系，以后可以多来找我聊天，很快就能变得擅长了。",
+          "type": "DI"
+        },
+        {
+          "label": "海冥",
+          "text": "（脸红）……嗯。",
+          "type": "DI"
+        },
+        {
+          "label": "海冥",
+          "text": "那……没什么事的话，我先回库房整理药品了。",
           "type": "DI",
           "art": "Opray"
         },
@@ -19512,7 +19695,7 @@
         },
         {
           "label": "？？？",
-          "text": "诶！那可不行！嗯——",
+          "text": "诶！那可不行！我想想想想，嗯——",
           "type": "DI",
           "art": "Zero"
         },
@@ -19598,7 +19781,7 @@
       "bg": "AVG_SCENE_002",
       "bgFile": "/zeroera/scenes/AVG_SCENE_002.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Daily_2",
-      "lineCount": 84,
+      "lineCount": 85,
       "lines": [
         {
           "label": "米可洛洛",
@@ -19651,7 +19834,7 @@
         },
         {
           "label": "奥普雷",
-          "text": "生态舱的繁育速度都快赶不上他的吃饭速度了！",
+          "text": "生态舱的繁育速度都快赶不上他吃饭的速度了！",
           "type": "DI",
           "art": "Opray"
         },
@@ -19680,37 +19863,49 @@
         {
           "label": null,
           "text": "不能从零自己的工资里扣吗？",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "他都还不确定能不能算是正式员工呢，你就惦记上人家的工资了？",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "米可洛洛",
           "text": "可、可以申请特别补助的！齐零科技在资金方面，很大方。",
           "type": "DI",
-          "art": "Mikololo"
+          "art": "Mikololo",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "那太好了，申请表马上提交！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "餐食费不是应该公费报销吗？",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "正常来说是这样，但这小子的饭量已经很明显超出正常的人类范围了吧。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "不过这倒也提醒我了，和齐零科技说船上多了个新人，多申请一个人的经费不就行了嘛。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
@@ -20021,7 +20216,7 @@
         },
         {
           "label": "防卫3号",
-          "text": "领航者，KPW-3向您报告，西西弗斯号已到达齐零科技定位点，将在此处停泊，等待下一步任务指令。",
+          "text": "领航者，KPW-3向您报告，西西弗斯号已到达齐零科技定位点，将于此处停泊，等待下一步任务指令。",
           "type": "DI",
           "art": "KPW-3"
         },
@@ -20033,7 +20228,7 @@
         },
         {
           "label": "{Player}",
-          "text": "是内部通讯，我们已经到任务点了，西西弗斯号会暂停航行。",
+          "text": "是内部通讯，我们已经到目的地了，西西弗斯号会暂停航行。",
           "type": "DI"
         },
         {
@@ -20092,11 +20287,11 @@
       "bg": "AVG_SCENE_013",
       "bgFile": "/zeroera/scenes/AVG_SCENE_013.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Intrigue",
-      "lineCount": 95,
+      "lineCount": 96,
       "lines": [
         {
           "label": "奥普雷",
-          "text": "这个新序军团到底要干什么……和赤潮与灾祸的抗争已经够让人应接不暇了，结果现在还要跟自己人内斗吗？",
+          "text": "这个新序军团到底要干什么……对赤潮和灾祸的抗争已经够让人应接不暇了，结果现在还要跟自己人内斗吗？",
           "type": "DI",
           "bg": "AVG_SCENE_013",
           "art": "Opray"
@@ -20203,35 +20398,47 @@
         {
           "label": null,
           "text": "不能让零落入他人手中。",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "不能对外透露零的存在。",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "这……这么大个大活人，你要怎么藏？",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "没必要偷偷摸摸地藏起来，只要让他装作是普通船员就好。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "可是这样……",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "如果被追究责任，由我独自承担。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "凭什么让你自己担责！我……唉我真是这辈子都被你拿捏住了！我们一起瞒！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -20431,7 +20638,7 @@
         },
         {
           "label": null,
-          "text": "咣当——",
+          "text": "当当当——",
           "type": "DI"
         },
         {
@@ -20442,7 +20649,7 @@
         },
         {
           "label": null,
-          "text": "门外猛然传来一声脆响，被空旷的走廊放大音量，格外刺耳。零立马好奇地拉开了门，奥普雷也紧张地在他身后探出头来。",
+          "text": "门外猛然传来三声脆响，被空旷的走廊放大音量，格外刺耳。零立马好奇地拉开了门，奥普雷也紧张地在他身后探出头来。",
           "type": "DI"
         },
         {
@@ -20627,7 +20834,7 @@
         },
         {
           "label": null,
-          "text": "而在欢笑声渐渐远去之后，一道潜伏多时的黑影，也暗自撤离。",
+          "text": "而在欢笑声渐渐远去之后，一道潜伏多时的黑影，才暗自撤离。",
           "type": "DI"
         }
       ]
@@ -21322,7 +21529,7 @@
       "bg": "AVG_SCENE_013",
       "bgFile": "/zeroera/scenes/AVG_SCENE_013.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Prebattle",
-      "lineCount": 46,
+      "lineCount": 47,
       "lines": [
         {
           "label": "流烽",
@@ -21387,37 +21594,50 @@
         {
           "label": null,
           "text": "解开",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "……流烽，看好他们。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": null,
           "text": "无奈，我只好将弹痕手腕上的绳子解开，他果然急切地从上衣内侧口袋掏出一支药剂，将其中的液体送进利齿口中。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "不解",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "你可以告诉我们药放在哪，怎么服用，不用自己动手。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "弹痕",
           "text": "药在我身上，不解开绳子拿不到！",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "……流烽，看好他们。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": null,
           "text": "无奈，我只好将弹痕手腕上的绳子解开，他果然急切地从上衣内侧口袋掏出一支药剂，将其中的液体送进利齿口中。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "弹痕",
@@ -21594,7 +21814,7 @@
       "bg": "AVG_SCENE_001",
       "bgFile": "/zeroera/scenes/AVG_SCENE_001.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Daily_2",
-      "lineCount": 134,
+      "lineCount": 137,
       "lines": [
         {
           "label": "奥普雷",
@@ -21703,27 +21923,38 @@
         {
           "label": null,
           "text": "蝎",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "机械女声",
           "text": "收到，正在为您转接至蝎教授——",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "弹痕",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "机械女声",
           "text": "抱歉，该人员暂未开启外部连线权限，无法为您进行该服务。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "那就连线蝎教授吧。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "机械女声",
           "text": "收到，正在为您转接至蝎教授——",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "蝎",
@@ -21878,65 +22109,82 @@
         {
           "label": null,
           "text": "坦白零的存在",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "……零，出来吧。",
           "type": "DI",
-          "art": "Scorpion"
+          "art": "Scorpion",
+          "branch": 1
         },
         {
           "label": "零",
           "text": "哦……你、你好。",
           "type": "DI",
-          "art": "Scorpion"
+          "art": "Scorpion",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "隐瞒零的存在",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "我只是觉得，这种考验本身就建立在「不信任」的基础上。",
           "type": "DI",
-          "art": "Scorpion"
+          "art": "Scorpion",
+          "branch": 2
         },
         {
           "label": "蝎",
           "text": "当然，毕竟你是新上任的领航者，在考核中还出了点小插曲。如果信任来得如此轻易，也就没什么价值了。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "蝎",
           "text": "你要说的，就只有这些了么？",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "蝎",
           "text": "那个躲在椅子后面的小可爱呢？不向我介绍一下吗？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "！",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "零",
           "text": "唔！果、果然有人能听出呼吸声！",
           "type": "DI",
-          "art": "Scorpion"
+          "art": "Scorpion",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "……零，出来吧。",
           "type": "DI",
-          "art": "Scorpion"
+          "art": "Scorpion",
+          "branch": 2
         },
         {
           "label": "零",
           "text": "哦……你、你好。",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "蝎",
@@ -22093,68 +22341,86 @@
         {
           "label": null,
           "text": "相信",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "至少他承认了派人潜入西西弗斯号的事。出于安全考虑，对零做进一步检测的说法也说得通。",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "最重要的是，无论如何……西西弗斯号都还不能与齐零科技决裂，我们现在，的确密不可分。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "不相信",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "蝎的话乍一听没什么问题，还特别强调了西西弗斯号由我做主……可并没有说明，他是怎么知道零的存在的。",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "零",
           "text": "诶？不是因为听出了我的呼吸声吗？",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "可在那之前，他就已经派人来采集你的基因样本了。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "零",
           "text": "也对诶……他是怎么知道的呢？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "不会是……在西西弗斯号上按了什么监听监控吧？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "齐零科技本就是西西弗斯号的技术支持来源，在船上搞点小动作也不难……",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "所以在我看来，那套说辞只是为了收买人心，让我们毫无保留地将所有情报交给他而已。不过……",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "至少他承认了派人潜入西西弗斯号的事。出于安全考虑，对零做进一步检测的说法也说得通。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "最重要的是，无论如何……西西弗斯号都还不能与齐零科技决裂，我们现在，的确密不可分。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -22351,7 +22617,7 @@
       "bg": "AVG_SCENE_025",
       "bgFile": "/zeroera/scenes/AVG_SCENE_025.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Intrigue",
-      "lineCount": 106,
+      "lineCount": 103,
       "lines": [
         {
           "label": "？？？,神秘青年",
@@ -22429,7 +22695,7 @@
         },
         {
           "label": "？？？,可怕的大叔",
-          "text": "把话说清楚点，那个失踪案……",
+          "text": "把话说清楚点，那个凶杀案……",
           "type": "DI",
           "art": "NPCRogueE"
         },
@@ -22489,57 +22755,36 @@
         },
         {
           "label": "卡特",
-          "text": "人家……咳，我只是想问问案子的具体情况，都怪小时候没好好读书，现在看不懂报纸……",
+          "text": "人家……咳，我只是想问问案子的具体情况，都怪小时候没好好读书，现在看不懂报纸……好在，那上头的照片倒不是约书亚的。",
           "type": "DI",
           "art": "NPCRogueE"
         },
         {
           "label": "卡特",
-          "text": "好在看报纸上的照片，不是约书亚那小子……",
-          "type": "DI",
-          "art": "NPCRogueE"
-        },
-        {
-          "label": "卡特",
-          "text": "唉，约书亚失踪都快三个月了，期间还有多具无名尸被遗弃街头，这么骇人听闻的案子，都过去这么久了，督安厅却什么都没查到！",
+          "text": "不过还是让人担心啊，之前被杀的都是老年人，今天发现的那个，看着却和约书亚差不多年纪……",
           "type": "DI",
           "art": "NPCRogueE"
         },
         {
           "label": "安多尼",
-          "text": "是啊，一点儿蛛丝马迹都没有，真是废物。",
-          "type": "DI",
-          "art": "Andoni"
+          "text": "之前受害者都是老年人，那按理你应该更担心自己才对吧？",
+          "type": "DI"
         },
         {
           "label": "卡特",
-          "text": "其实督安厅废物，对咱们马菲亚反而是好事，但问题是……",
-          "type": "DI",
-          "art": "NPCRogueE"
-        },
-        {
-          "label": "卡特",
-          "text": "之前被杀的是老年人，今天被发现的那个，看着和约书亚差不多年纪，要是约书亚也遭遇不测……",
-          "type": "DI",
-          "art": "NPCRogueE"
-        },
-        {
-          "label": "卡特",
-          "text": "老大脾气越来越臭，我实在不想再这么担惊受怕下去了。",
-          "type": "DI",
-          "art": "NPCRogueE"
+          "text": "怎么能这么说！约书亚都失踪三个月了，我哪里还能只顾自己？咱们马菲亚，可是最重视「家人」的了！",
+          "type": "DI"
         },
         {
           "label": "安多尼",
-          "text": "放心，约书亚那小子虽然够倒霉，但命大着呢，每次都是虚惊一场，你怂什么？",
+          "text": "约书亚虽然够倒霉，但命大着呢，每次都是虚惊一场，放心吧。",
           "type": "DI",
           "art": "Andoni"
         },
         {
           "label": "卡特",
-          "text": "这、这还叫怂？！那那群吃白饭的督安员，还有贵族老爷们，胆子都在夜里被老鼠嗑光了吧！",
-          "type": "DI",
-          "art": "NPCRogueE"
+          "text": "唉，都是那群废物督安员，这么久了一点进展都没有！还有那些贵族，甚至国王！",
+          "type": "DI"
         },
         {
           "label": "卡特",
@@ -22579,19 +22824,12 @@
         },
         {
           "label": "卡特",
-          "text": "啊？不是说，那是个来自诺瓦帝国的政府机构，专程来和咱们谈合作的吗？",
-          "type": "DI",
-          "art": "NPCRogueE"
+          "text": "哼，真是可笑，现在整个维多利亚，居然就只有咱们马菲亚在查案办正事。",
+          "type": "DI"
         },
         {
           "label": "安多尼",
-          "text": "越是政府机构，越容易出强盗，而且……说得好听是合作，说白了就是交易，哪有交易是干净的？",
-          "type": "DI",
-          "art": "Andoni"
-        },
-        {
-          "label": "安多尼",
-          "text": "说来也真是可笑，现在整个维多利亚，就只有咱们马菲亚在查案办正事，比起黑手党，咱们更像是侠客组织呢~",
+          "text": "谁说不是呢，比起黑手党，咱们反倒更像侠客组织了~",
           "type": "DI",
           "art": "Andoni"
         },
@@ -22627,13 +22865,7 @@
         },
         {
           "label": "卡特",
-          "text": "你的意思是，兰卡斯特家真和失踪案有关？",
-          "type": "DI",
-          "art": "NPCRogueE"
-        },
-        {
-          "label": "卡特",
-          "text": "难道说，他们当真和传闻中说的一样……是拐卖人口、滥杀无辜的吸血鬼？",
+          "text": "你的意思是，兰卡斯特家真和凶杀案有关？他们真像传闻说的那样……是拐卖人口、滥杀无辜的吸血鬼？！",
           "type": "DI",
           "art": "NPCRogueE"
         },
@@ -22686,12 +22918,12 @@
           "art": "Andoni"
         },
         {
-          "label": "尤里",
+          "label": "？？？",
           "text": "……",
           "type": "DI"
         },
         {
-          "label": "尤里",
+          "label": "？？？",
           "text": "好黑。",
           "type": "DI"
         },
@@ -22793,7 +23025,7 @@
         },
         {
           "label": "尤里",
-          "text": "很抱歉少爷，我只会做土豆泥。红茶还是昨天泡的。",
+          "text": "抱歉少爷，我只会做土豆泥。红茶还是昨天泡的。",
           "type": "DI",
           "art": "Yuri"
         },
@@ -22829,7 +23061,7 @@
         },
         {
           "label": "尤里",
-          "text": "还有，纺织厂和食品厂也缺了不少人手，本季度的产能大概率也无法达标……",
+          "text": "还有，纺织厂和食品厂都缺了不少人手，本季度的产能大概率也无法达标……",
           "type": "DI",
           "art": "Yuri"
         },
@@ -22853,13 +23085,13 @@
         },
         {
           "label": "尤里",
-          "text": "好听的话……有。",
+          "text": "好听的话……有个好消息。",
           "type": "DI",
           "art": "Yuri"
         },
         {
           "label": "尤里",
-          "text": "一个好消息。督安厅那边也畏惧传闻，所以暂时没有上门调查的打算。",
+          "text": "督安厅那边也畏惧传闻，所以暂时没有上门调查的打算。",
           "type": "DI",
           "art": "Yuri"
         },
@@ -22882,7 +23114,7 @@
           "art": "Yuri"
         },
         {
-          "label": "尤里",
+          "label": "西维林",
           "text": "凶杀案？",
           "type": "DI",
           "art": "Yuri"
@@ -22895,7 +23127,7 @@
         },
         {
           "label": "尤里",
-          "text": "但从尸检结果来看，死者大多是老年人，而且死因无一例外，都是失血过多。",
+          "text": "但从尸检结果来看，死者都是老年人，而且死因无一例外，都是失血过多。",
           "type": "DI",
           "art": "Yuri"
         },
@@ -22907,13 +23139,23 @@
         },
         {
           "label": "尤里",
-          "text": "在维多利亚，没有人的权势能大过兰卡斯特家，所以……",
+          "text": "而在维多利亚，除了王室，便没有人的权势能大过兰卡斯特家，尤其是……",
           "type": "DI",
           "art": "Yuri"
         },
         {
+          "label": "西维林",
+          "text": "尤其什么？",
+          "type": "DI"
+        },
+        {
+          "label": "尤里",
+          "text": "……不，没什么。",
+          "type": "DI"
+        },
+        {
           "label": "西维林,兰卡斯特家家主",
-          "text": "哼，即便如此，北区的事，也不能赖到我头上吧？",
+          "text": "哼，总之不论如何，北区的事，也不能赖到我头上吧？",
           "type": "DI",
           "art": "Severin"
         },
@@ -22988,7 +23230,7 @@
       "bg": "AVG_SCENE_004",
       "bgFile": "/zeroera/scenes/AVG_SCENE_004.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Daily_2",
-      "lineCount": 59,
+      "lineCount": 46,
       "lines": [
         {
           "label": "零",
@@ -23046,13 +23288,12 @@
         },
         {
           "label": "奥普雷",
-          "text": "你还真是无忧无虑……",
-          "type": "DI",
-          "art": "Opray"
+          "text": "你还真是个乐天派，要是我睡觉时被陌生人抽了血，可得几天几夜都睡不着觉……",
+          "type": "DI"
         },
         {
           "label": "奥普雷",
-          "text": "对了，预估还有五十分钟靠港。{player}，要趁现在了解下目的地的相关信息吗？",
+          "text": "对了，{player}，预计还有五十分钟抵达目的地，要趁现在了解下相关资料吗？我正好也通过船内广播介绍给其他船员。",
           "type": "DI",
           "art": "Opray"
         },
@@ -23069,9 +23310,13 @@
         },
         {
           "label": "奥普雷",
-          "text": "所以我们在这里的工作不是「建立合作」，而是「维系合作」，也算是给新上任的领航者，一点适应工作的时间吧。",
-          "type": "DI",
-          "art": "Opray"
+          "text": "据齐零科技推算，0能量并未过多地分散到维多利亚，能量过少收集不易，就不用浪费时间了，我们在这里的工作是「维系合作关系」。",
+          "type": "DI"
+        },
+        {
+          "label": "奥普雷",
+          "text": "先评定维多利亚抵御二次赤潮的能力等级，再看看当地有什么资源是可以和我们互换的。也算是给新上任的领航者，多点适应工作的时间了。",
+          "type": "DI"
         },
         {
           "label": "零",
@@ -23081,7 +23326,7 @@
         },
         {
           "label": "奥普雷",
-          "text": "呃，我看看……好像是说，当年赤潮爆发之后，是一位叫做维多利亚的女士，带领当地幸存者重建了家园……那位女士也就是后来的维多利亚女王。",
+          "text": "呃，稍等我看看……好像是说，当年赤潮爆发后，是位叫维多利亚的女士，带领当地幸存者重建了家园……那位女士也就是后来的维多利亚女王。",
           "type": "DI",
           "art": "Opray"
         },
@@ -23140,7 +23385,7 @@
         },
         {
           "label": "医疗5号",
-          "text": "我可是西西弗斯号上的老机械了，维多利亚是所有领航者上任后的第一站，我已经去过好多次了。",
+          "text": "我可是西西弗斯号上工作经验最丰富的船员，维多利亚又是所有领航者上任后的第一站，自然去过好多次了。",
           "type": "DI",
           "art": "RTW-5"
         },
@@ -23151,120 +23396,35 @@
           "art": "RTW-5"
         },
         {
-          "label": "{Player}",
-          "text": "所有领航者的第一站，也就是说……",
+          "label": "防卫3号",
+          "text": "领航者，经检测，医疗5号话中有大量主观性词汇，具有一定误导性，不如让我为您讲解吧。",
           "type": "DI"
         },
         {
-          "label": null,
-          "text": "维多利亚就相当于「新手村」？",
-          "type": "OP"
-        },
-        {
-          "label": "医疗5号",
-          "text": "嗯？奇怪……",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "医疗5号",
-          "text": "上任领航者相关信息……检索中……",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "零",
-          "text": "5哥？你怎么了？",
-          "type": "DI",
-          "art": "Zero"
-        },
-        {
-          "label": "医疗5号",
-          "text": "运行……系统……故障……",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "医疗5号",
-          "text": "已自动关机。",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "医疗5号",
-          "text": "上任领航者么？当然……",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "医疗5号",
-          "text": "嗯？奇怪……",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "医疗5号",
-          "text": "上任领航者相关信息……检索中……",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "零",
-          "text": "5哥？你怎么了？",
-          "type": "DI",
-          "art": "Zero"
-        },
-        {
-          "label": "医疗5号",
-          "text": "运行……系统……故障……",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
-          "label": "医疗5号",
-          "text": "已自动关机。",
-          "type": "DI",
-          "art": "RTW-5"
-        },
-        {
           "label": "奥普雷",
-          "text": "什么情况？",
+          "text": "你也去过维多利亚？",
           "type": "DI",
           "art": "Opray"
         },
         {
           "label": "防卫3号",
-          "text": "看起来，是刚才的运算量过大，一次性耗尽了他的能源。",
+          "text": "虽然没有亲自到访，但或许是因为，维多利亚向来是西西弗斯号的首站，所以在我的数据库里，也储存了大量有关维多利亚的信息。",
           "type": "DI",
           "art": "KPW-3"
         },
         {
-          "label": "奥普雷",
-          "text": "真拿他没办法，明明早就提醒过，每晚睡前都要记得充电……还好中控室电源够多，先给你应急好了。",
-          "type": "DI",
-          "art": "Opray"
+          "label": "医疗5号",
+          "text": "看来，防卫3号也到了会向领航者「争风吃醋」的年纪了……那就交给你吧。",
+          "type": "DI"
         },
         {
           "label": "防卫3号",
-          "text": "很抱歉，领航者。关于维多利亚的事，或许我可以代替医疗5号，帮一点忙。",
-          "type": "DI",
-          "art": "KPW-3"
-        },
-        {
-          "label": "奥普雷",
-          "text": "你不是最新型号的机械吗？也去过维多利亚？",
-          "type": "DI",
-          "art": "Opray"
+          "text": "……我只是在工作。",
+          "type": "DI"
         },
         {
           "label": "防卫3号",
-          "text": "虽然没有亲自到访过维多利亚，但或许是因为，维多利亚向来是西西弗斯号的首站，所以在我的数据库里，也储存了大量有关维多利亚的信息。",
-          "type": "DI",
-          "art": "KPW-3"
-        },
-        {
-          "label": "防卫3号",
-          "text": "维多利亚分为东西南北四区，领航者将会展开活动的主要区域，是西区与东区。",
+          "text": "资料显示，维多利亚分为东西南北四区，领航者将会展开活动的主要区域，是西区与东区。",
           "type": "DI",
           "art": "KPW-3"
         },
@@ -23281,7 +23441,7 @@
         },
         {
           "label": "奥普雷",
-          "text": "你到人家家里做客，还能不去见人家的主人？",
+          "text": "当然了！你到人家家里做客，还能不去见人家的主人？",
           "type": "DI",
           "art": "Opray"
         },
@@ -23350,7 +23510,7 @@
       "bg": "AVG_SCENE_004",
       "bgFile": "/zeroera/scenes/AVG_SCENE_004.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Daily_2",
-      "lineCount": 11,
+      "lineCount": 12,
       "lines": [
         {
           "label": "流烽",
@@ -23398,19 +23558,28 @@
         {
           "label": null,
           "text": "怎么说的我像小朋友一样。",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "流烽",
           "text": "小朋友……从个头儿上来说，也没错嘛。",
           "type": "DI",
-          "art": "Liufeng"
+          "art": "Liufeng",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "你这家伙，也别光长个儿，多涨涨情商啊。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "那西西弗斯号就交给你们了。",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "流烽",
@@ -23802,7 +23971,7 @@
         },
         {
           "label": "零",
-          "text": "我只是实话实话啊，不然你吃嘛……",
+          "text": "我只是实话实说啊，不然你吃嘛……",
           "type": "DI",
           "art": "Zero"
         },
@@ -24390,7 +24559,7 @@
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "真是好大的排场啊……大到令人有些不适呢。",
           "type": "DI"
         },
@@ -24401,34 +24570,34 @@
           "art": "Zero"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "了不起的人？呵呵呵……",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "非要说的话，也应该是「了不起的家族」吧。那么个小东西，坚持活着就已竭尽全力，还能有什么了不起的呢？",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的男士",
           "text": "侯爵大人说的没错，不过是他的祖先运气好，抢占了维多利亚第一家族的美名，才延续了兰卡斯特家百年的荣光。",
           "type": "DI",
           "art": "NPCNoble"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的男士",
           "text": "可惜呢，这份荣光，在上一任家主时就已经奄奄一息了。",
           "type": "DI",
           "art": "NPCNoble"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "可惜？应该是……可喜可贺吧？",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的男士",
           "text": "呵呵呵，没错，是在下口误了。",
           "type": "DI",
           "art": "NPCNoble"
@@ -24440,7 +24609,7 @@
           "art": "Zero"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的男士",
           "text": "哼，兰卡斯特，在维多利亚就没人不讨厌这个名字。",
           "type": "DI",
           "art": "NPCNoble"
@@ -24458,7 +24627,7 @@
           "art": "Zero"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的男士",
           "text": "…………",
           "type": "DI",
           "art": "NPCNoble"
@@ -24470,7 +24639,7 @@
           "art": "NPCSoldier"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "你这是在对我说话？",
           "type": "DI"
         },
@@ -24481,7 +24650,7 @@
           "art": "NPCSoldier"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的男士",
           "text": "给，邀请函。",
           "type": "DI",
           "art": "NPCNoble"
@@ -24567,12 +24736,12 @@
           "art": "Opray"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "好吵啊，王宫什么时候也这般不讲规矩了？和西区的市集有什么两样？",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的男士",
           "text": "是啊，好好的兴致都一扫而空了呢。",
           "type": "DI",
           "art": "NPCNoble"
@@ -24584,7 +24753,7 @@
           "art": "NPCSoldier"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "有我作证，这位就是我们远道而来的朋友——西西弗斯号船长。可以了么？",
           "type": "DI"
         },
@@ -24594,7 +24763,7 @@
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "呵呵，在您正式就职的当天，就有信函跨海而来……",
           "type": "DI"
         },
@@ -24605,7 +24774,7 @@
           "art": "Zero"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "真是失礼啊，你是想让我和这些守卫兵刃相接么，小可爱？",
           "type": "DI"
         },
@@ -24621,12 +24790,12 @@
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "在这个年代，情报就等同于权力，在遥远的诺瓦帝国，就更需要有情报源了呢。",
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "若您愿光临寒舍，让我们有时间可以悠闲地享受茶歇，也可以就此事，慢慢聊了……",
           "type": "DI"
         },
@@ -24641,7 +24810,7 @@
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,贵族打扮的女士",
           "text": "那我就好好期待了~",
           "type": "DI"
         },
@@ -24757,7 +24926,7 @@
       "bg": "AVG_SCENE_028",
       "bgFile": "/zeroera/scenes/AVG_SCENE_028.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Intrigue",
-      "lineCount": 108,
+      "lineCount": 110,
       "lines": [
         {
           "label": "零",
@@ -24965,75 +25134,94 @@
         {
           "label": null,
           "text": "可能是因为国王……",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "可能是因为国王年纪大了，力不从心。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "好吧，也不是没可能……那就先原谅他了。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "可能是因为领航者……",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "之前安洁莉娜女士说，在我就任当天她就收到了信函，想必维多利亚的统治阶层得到的情报，会比她更细致。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "或许是得知考核时发生的意外，对我这个领航者没那么信任和看重吧。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "要、要真是那样，这个国王目光也太短浅了！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "那只是意外，而且都出了意外，你还是通过了考核，不是更证明你的能力了吗！看你面相就不简单啊！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "是啊，更何况还有个这么靠谱的「副官」在身边呢。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "那、那是~",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "零",
           "text": "还有我，还有我！我也很靠谱的！",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "你啊，知道「靠谱」是什么意思吗？",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "零",
           "text": "嗯……反正领航者说的，一定是好话~！",
           "type": "DI",
-          "art": "Zero"
+          "art": "Zero",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "哼~那看地图的工作就交给你了。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "奥普雷",
@@ -25112,7 +25300,7 @@
           "type": "DI"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘少年",
           "text": "……",
           "type": "DI"
         },
@@ -25123,7 +25311,7 @@
           "art": "Zero"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘少年",
           "text": "……",
           "type": "DI"
         },
@@ -25134,7 +25322,7 @@
           "art": "Zero"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘少年",
           "text": "不。",
           "type": "DI"
         },
@@ -25308,24 +25496,34 @@
         {
           "label": null,
           "text": "我不是！",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "否定得这么快？看来你对这个怀疑毫不意外啊。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "那我总不能承认莫须有的事吧……",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "什么犯罪团伙？",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "西维林",
           "text": "少装傻，大晚上在这种地方游荡本就可疑，这样一来就都说得通了。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 2
         },
         {
           "label": "西维林",
@@ -25485,7 +25683,7 @@
       "bg": "AVG_SCENE_026",
       "bgFile": "/zeroera/scenes/AVG_SCENE_026.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Prebattle",
-      "lineCount": 125,
+      "lineCount": 129,
       "lines": [
         {
           "label": "安多尼",
@@ -25578,75 +25776,94 @@
         {
           "label": null,
           "text": "坦白",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "因为迷路，误打误撞。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "迷路？也未免太过凑巧了。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "如果你不相信我的话，审讯还有意义吗？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "安多尼",
           "text": "当然有！没听过严刑逼供吗？",
           "type": "DI",
-          "art": "Andoni"
+          "art": "Andoni",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "我没有允许你做那种强盗一样的事，只会有辱兰卡斯特家的名声。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "安多尼",
           "text": "兰卡斯特家哪还有什么名声啊……",
           "type": "DI",
-          "art": "Andoni"
+          "art": "Andoni",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "……",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "安多尼",
           "text": "嘿嘿，当我没说，当我没说~",
           "type": "DI",
-          "art": "Andoni"
+          "art": "Andoni",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "反问",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "如果出现在那里就是犯人，那你呢？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "西维林",
           "text": "我当然是在追查犯人！",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "也有可能是贼喊捉贼。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "西维林",
           "text": "……哼，嘴上功夫很厉害嘛。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 2
         },
         {
           "label": "西维林",
@@ -25657,45 +25874,59 @@
         {
           "label": null,
           "text": "坦白",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "我也不知道。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "你觉得我会对这个答案满意么？",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "那也没办法，我没有证据，只有猜想……可能是在宫宴上被人偷偷塞进衣服口袋里的。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "宫宴……你看起来不像贵族。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "我是西西弗斯号的领航者。我记得，之前已经向你介绍过了。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "……西西弗斯号的领航者，警惕性会这么低？",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "一时大意也是有的。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "反问",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
@@ -25841,40 +26072,53 @@
         {
           "label": null,
           "text": "解释",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "我们到维多利亚后，是莱蒙负责接待的，你可以找他求证。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "莱蒙？谁？",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "……你们的国王身体抱恙，连接待西西弗斯的宫宴都没到场，没有安排妥当，来不及通知你也是有可能的。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "挑衅",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "难道维多利亚的大事小情，都要向你一一汇报？你什么官职？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "西维林",
           "text": "官职？我可不需要那种东西来抬高身价。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 2
         },
         {
           "label": "西维林",
           "text": "不过这下我倒是有点相信了，你至少是刚到维多利亚不久，还不知晓兰卡斯特家的名号。",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 2
         },
         {
           "label": "西维林",
@@ -25925,50 +26169,65 @@
         {
           "label": null,
           "text": "顺从",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "（毕竟是在对方的地盘，还是先按兵不动吧……）",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": null,
           "text": "这样想着，我便沉默起来不再争辩，没想到对面却先耐不住了。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "干、干嘛？不至于说了两句重话你就委屈上了吧？",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "（委屈？我？）",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "西维林",
           "text": "好了好了！真是服了你了……",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "反抗",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "那是你的结论，与我无关。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "西维林",
           "text": "想和兰卡斯特家作对，在维多利亚就会寸步难行。你做好准备了么？",
           "type": "DI",
-          "art": "Severin"
+          "art": "Severin",
+          "branch": 2
         },
         {
           "label": "{Player}",
           "text": "……",
-          "type": "DI"
+          "type": "DI",
+          "branch": 2
         },
         {
           "label": "西维林",
@@ -27498,7 +27757,7 @@
       "bg": "AVG_SCENE_032",
       "bgFile": "/zeroera/scenes/AVG_SCENE_032.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Prebattle",
-      "lineCount": 101,
+      "lineCount": 102,
       "lines": [
         {
           "label": "西维林",
@@ -27581,34 +27840,46 @@
         {
           "label": null,
           "text": "维护西维林",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "之前的事我不清楚，但西维林这次来墓园，绝对不是你们说的那样。相反，他是来追查真凶的。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "卡特",
           "text": "你就是西西弗斯号的领航者？",
           "type": "DI",
-          "art": "NPCRogueE"
+          "art": "NPCRogueE",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "是，所以我愿意为西维林担保……",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "卡特",
           "text": "安多尼说的没错，你这个「海盗」，自然是和杀人犯一伙儿的了！",
           "type": "DI",
-          "art": "NPCRogueE"
+          "art": "NPCRogueE",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "？！刚才不还说我是被绑架的么？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "静观其变",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "西维林",
@@ -28548,7 +28819,7 @@
           "art": "Joshua"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘青年",
           "text": "谁在那？",
           "type": "DI",
           "art": "Npcsailor"
@@ -28644,13 +28915,13 @@
           "art": "Severin"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘青年",
           "text": "……像你这种人，是无法理解的。",
           "type": "DI",
           "art": "Npcsailor"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘青年",
           "text": "你们，都是「无法理解我们的人」。",
           "type": "DI",
           "art": "Npcsailor"
@@ -28668,19 +28939,19 @@
           "art": "Laimont"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘青年",
           "text": "你们生来便被赋予了力量……那种天赋，亦是反抗的资本……拥有这些的你们，是无法理解一无所有的人的。",
           "type": "DI",
           "art": "Npcsailor"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘青年",
           "text": "你们本就居高临下，现在还要我将审判的权力，亲自交到你们手上么……呵呵呵……",
           "type": "DI",
           "art": "Npcsailor"
         },
         {
-          "label": "？？？",
+          "label": "？？？,神秘青年",
           "text": "哈哈哈哈哈哈！我绝不让你们如愿！！",
           "type": "DI",
           "art": "Npcsailor"
@@ -28708,7 +28979,7 @@
       "bg": "AVG_SCENE_033",
       "bgFile": "/zeroera/scenes/AVG_SCENE_033.webp",
       "bgm": "(AVG_Bgm)Bgm_Avg_Comedy",
-      "lineCount": 78,
+      "lineCount": 79,
       "lines": [
         {
           "label": null,
@@ -28818,63 +29089,80 @@
         {
           "label": null,
           "text": "怎么会是白担心？",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "我也的确是遭了不少罪呢。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "啊？你怎么了？受伤了吗？！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "被绳子捆、被黑手党追杀、还差点被咬烂脖子……",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "混蛋！那家伙怎么敢……！快让我看看伤口！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "你看，手腕都红……呃，好像已经消掉了。",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "……绝不会有下次。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
         },
         {
           "label": "{Player}",
           "text": "嗯？",
-          "type": "DI"
+          "type": "DI",
+          "branch": 1
         },
         {
           "label": "奥普雷",
           "text": "下次就算逃不掉，我也要和你一起被绑……提心吊胆的，实在太难受了。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 1
+        },
+        {
+          "label": null,
+          "text": "你这是吃醋了？",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "哈？！一个半路冒出来的家伙罢了！我才不会吃那种人的醋！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "我是担心你被别人骗！",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "{Player}",
@@ -29081,12 +29369,12 @@
         },
         {
           "label": null,
-          "text": "退出谒见厅，等在门外的奥普雷和零立马就围了上了，不过也谨慎地没有多问，直到坐上返程的车才开口。",
+          "text": "退出谒见厅，等在门外的奥普雷和零立马就围了上来，不过也谨慎地没有多问，直到坐上返程的车才开口。",
           "type": "DI"
         },
         {
           "label": "奥普雷",
-          "text": "谈的怎么样？我怎么感觉你脸色不太好啊？",
+          "text": "谈得怎么样？我怎么感觉你脸色不太好啊？",
           "type": "DI",
           "bg": "AVG_SCENE_027",
           "art": "Opray"
@@ -30225,7 +30513,7 @@
       "arc": "1-1",
       "bg": "deckbg",
       "bgm": "AtlasDailyLife.mp3",
-      "lineCount": 16,
+      "lineCount": 18,
       "lines": [
         {
           "label": null,
@@ -30272,6 +30560,16 @@
         {
           "label": "{Player}",
           "text": "六分仪、牵星板都显示是这个方向啊！",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "气压仪和风暴瓶也都说今天晴朗无风啊！",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "附近也没什么赤潮反应啊！",
           "type": "OP"
         },
         {
@@ -30528,7 +30826,7 @@
       "arc": "1-2",
       "bg": "deckbg",
       "bgm": "",
-      "lineCount": 23,
+      "lineCount": 25,
       "lines": [
         {
           "label": "奥普雷",
@@ -30554,6 +30852,11 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "我的钱……",
+          "type": "OP"
+        },
+        {
           "label": "奥普雷",
           "text": "别失魂落魄了。待会儿还要见云梦宝船的崇兰船长呢，别丢咱们西西弗斯号的脸。",
           "type": "DI",
@@ -30562,6 +30865,11 @@
         {
           "label": "{Player}",
           "text": "这得花多少钱啊！",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "我的钱啊啊啊啊啊啊！！！",
           "type": "OP"
         },
         {
@@ -30668,7 +30976,7 @@
       "arc": "1-3",
       "bg": "deckbg",
       "bgm": "AtlasDailyLife.mp3",
-      "lineCount": 25,
+      "lineCount": 29,
       "lines": [
         {
           "label": null,
@@ -30687,6 +30995,11 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "睡得还好吗？",
+          "type": "OP"
+        },
+        {
           "label": "？？？",
           "text": "……",
           "type": "DI",
@@ -30698,6 +31011,11 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "你家在哪儿？",
+          "type": "OP"
+        },
+        {
           "label": "？？？",
           "text": "……",
           "type": "DI",
@@ -30706,6 +31024,11 @@
         {
           "label": "{Player}",
           "text": "你要到哪里去？",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "你怎么一个人到海上的？",
           "type": "OP"
         },
         {
@@ -30723,13 +31046,21 @@
         {
           "label": "{Player}",
           "text": "那就麻烦了。",
-          "type": "OP"
+          "type": "OP",
+          "branch": 1
+        },
+        {
+          "label": "{Player}",
+          "text": "啧，本来还想问他家里人要点救援费的。",
+          "type": "OP",
+          "branch": 2
         },
         {
           "label": "奥普雷",
           "text": "我本来以为你是有良心的，没想到有倒是有，但不多。",
           "type": "DI",
-          "art": "Opray"
+          "art": "Opray",
+          "branch": 2
         },
         {
           "label": "？？？",
@@ -30963,7 +31294,7 @@
       "arc": "1-5",
       "bg": "bg_beach",
       "bgm": "AtlasDailyLife.mp3",
-      "lineCount": 36,
+      "lineCount": 37,
       "lines": [
         {
           "label": "瑟瓦尔",
@@ -31037,6 +31368,11 @@
         {
           "label": "{Player}",
           "text": "出什么事了这是？",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "零你怎么样了？",
           "type": "OP"
         },
         {
@@ -31655,7 +31991,7 @@
       "arc": "1-8",
       "bg": "bg_town",
       "bgm": "AtlasDailyLife.mp3",
-      "lineCount": 36,
+      "lineCount": 38,
       "lines": [
         {
           "label": "{Player}",
@@ -31768,6 +32104,11 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "真的有这笔费用吗！",
+          "type": "OP"
+        },
+        {
           "label": "萨卡多",
           "text": "您要是有所疑问，我可以带您去神殿看看。",
           "type": "DI",
@@ -31849,6 +32190,11 @@
         {
           "label": "{Player}",
           "text": "悉听尊便。",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "我有得选吗！",
           "type": "OP"
         }
       ]
@@ -32193,7 +32539,7 @@
       "arc": "1-10",
       "bg": "bg_town",
       "bgm": "AtlasDailyLife.mp3",
-      "lineCount": 59,
+      "lineCount": 61,
       "lines": [
         {
           "label": "提尔",
@@ -32378,6 +32724,16 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "合起伙来欺负个落单的孩子算什么本事？",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "贵岛的“好民风”我今天算是见识到了！",
+          "type": "OP"
+        },
+        {
           "label": "提尔",
           "text": "大家冷静。目前没有任何证据证明岛上的状况和他们有关系。",
           "type": "DI",
@@ -32533,7 +32889,7 @@
       "arc": "1-10",
       "bg": "bg_town",
       "bgm": "Combat.mp3",
-      "lineCount": 32,
+      "lineCount": 34,
       "lines": [
         {
           "label": "瑟瓦尔",
@@ -32615,6 +32971,16 @@
         {
           "label": "{Player}",
           "text": "我教你们搓这玩意儿出来是为了对着人用的吗！",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "很危险啊！",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "操作规范你们真的认真听了吗！",
           "type": "OP"
         },
         {
@@ -33086,7 +33452,7 @@
       "arc": "2-1",
       "bg": "bg_town",
       "bgm": "Conflict.mp3",
-      "lineCount": 16,
+      "lineCount": 17,
       "lines": [
         {
           "label": "萨卡多",
@@ -33173,6 +33539,11 @@
         {
           "label": "{Player}",
           "text": "那就去呗。",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "先说好啊，受伤治疗不给报销。",
           "type": "OP"
         },
         {
@@ -33308,7 +33679,7 @@
       "arc": "2-4",
       "bg": "bg_mountain",
       "bgm": "Conflict.mp3",
-      "lineCount": 51,
+      "lineCount": 52,
       "lines": [
         {
           "label": null,
@@ -33519,6 +33890,11 @@
         {
           "label": "{Player}",
           "text": "豁，效果最好的一次。",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "这不是能好好干嘛！做原型机的时候都干什么去了！",
           "type": "OP"
         },
         {
@@ -33759,13 +34135,18 @@
       "arc": "2-5",
       "bg": "bg_mountain",
       "bgm": "Combat.mp3",
-      "lineCount": 11,
+      "lineCount": 12,
       "lines": [
         {
           "label": "{Player}",
           "text": "这到底是什么东西啊……",
           "type": "OP",
           "bg": "bg_mountain"
+        },
+        {
+          "label": "{Player}",
+          "text": "晶能监测仪读数炸了啊……",
+          "type": "OP"
         },
         {
           "label": null,
@@ -33833,7 +34214,7 @@
       "arc": "2-6",
       "bg": "deckbg",
       "bgm": "Combat.mp3",
-      "lineCount": 37,
+      "lineCount": 40,
       "lines": [
         {
           "label": null,
@@ -33931,6 +34312,16 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "你知道那玩意儿开一次要多少钱么！",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "给我好好听人说话啊！",
+          "type": "OP"
+        },
+        {
           "label": "奥普雷",
           "text": "指令撤回！",
           "type": "DI",
@@ -34014,6 +34405,11 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "我可是“幸运星”，这不是你说的么？",
+          "type": "OP"
+        },
+        {
           "label": null,
           "text": "船舱开启，轰鸣的无人机群随指令奔赴风暴中央。",
           "type": "DI"
@@ -34049,7 +34445,7 @@
       "arc": "2-7",
       "bg": "bg_mountain",
       "bgm": "Suspence.mp3",
-      "lineCount": 30,
+      "lineCount": 31,
       "lines": [
         {
           "label": null,
@@ -34144,6 +34540,11 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "我伤了你能帮我治，它俩坏了你出钱给我修啊！",
+          "type": "OP"
+        },
+        {
           "label": "萨卡多",
           "text": "……",
           "type": "DI",
@@ -34219,7 +34620,7 @@
       "arc": "2-8",
       "bg": "bg_beach",
       "bgm": "Suspence.mp3",
-      "lineCount": 29,
+      "lineCount": 31,
       "lines": [
         {
           "label": null,
@@ -34333,6 +34734,16 @@
         {
           "label": "{Player}",
           "text": "告诉奥普雷，他恐怕要换个领导了……",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "我的私房钱藏在……",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "所以说……不要停下来啊……",
           "type": "OP"
         },
         {
@@ -34525,7 +34936,7 @@
       "arc": "2-9",
       "bg": "deckbg",
       "bgm": "AtlasDailyLife.mp3",
-      "lineCount": 83,
+      "lineCount": 89,
       "lines": [
         {
           "label": null,
@@ -34548,6 +34959,16 @@
         {
           "label": "{Player}",
           "text": "大致是这样。",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "不，不对吧……",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "我把零损坏阿特拉斯建筑的赔偿金加到技术出让费里了，真算起来我们还赚点。",
           "type": "OP"
         },
         {
@@ -34907,6 +35328,16 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "你不早就是西西弗斯号的船员了么？",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "那就交给我吧！",
+          "type": "OP"
+        },
+        {
           "label": "零",
           "text": "……太好了！谢谢你，{Player}！",
           "type": "DI",
@@ -34996,6 +35427,16 @@
           "type": "OP"
         },
         {
+          "label": "{Player}",
+          "text": "怎么又来这套！",
+          "type": "OP"
+        },
+        {
+          "label": "{Player}",
+          "text": "嗯嗯好的，通讯室移动大炮。",
+          "type": "OP"
+        },
+        {
           "label": "零",
           "text": "不要吵架啊啊啊啊啊！！！",
           "type": "DI",
@@ -35061,7 +35502,7 @@
   ],
   "totals": {
     "chapters": 90,
-    "lines": 5145,
+    "lines": 5171,
     "extraChapters": 29
   }
 }

@@ -428,6 +428,7 @@ const ru: typeof vi = {
   "story.choice": "Выбор",
   "story.choiceOf": "Выбор: 1 из {count}",
   "story.choiceOr": "или",
+  "story.choiceJoin": "Здесь варианты снова сходятся",
   "story.previous": "Предыдущая часть",
   "story.next": "Следующая часть",
   "story.music": "Музыка сцены",

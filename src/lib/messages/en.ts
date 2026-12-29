@@ -427,6 +427,7 @@ const en: typeof vi = {
   "story.choice": "Choice",
   "story.choiceOf": "Pick 1 of {count}",
   "story.choiceOr": "or",
+  "story.choiceJoin": "The options meet again here",
   "story.previous": "Previous",
   "story.next": "Next",
   "story.music": "Scene music",

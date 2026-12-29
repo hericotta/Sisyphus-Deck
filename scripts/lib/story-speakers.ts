@@ -13,29 +13,27 @@ export const NOBODY = 'nobody';
 type SpeakerTable = Record<string, Record<string, number[]>>;
 
 const HIDDEN: SpeakerTable = {
-  // The player until the handbook is signed; the lines between them are a voice from elsewhere (74, 77…).
-  // Paracel steps in at 97 and is named at 102.
+  // The player until the handbook is signed; the lines between them are a voice from elsewhere (75, 78…).
+  // Paracel steps in at 98 and is named at 103.
   '1001ps': {
-    [PLAYER]: [5, 8, 12, 14, 15, 16, 24, 27, 30, 32, 34, 37, 38, 40, 50, 62, 64, 66, 75, 79, 85, 87, 89, 91, 94, 95, 108, 116, 118, 121],
-    Scorpion: [97, 99, 100]
+    [PLAYER]: [5, 8, 12, 14, 15, 16, 24, 27, 30, 32, 34, 37, 38, 40, 50, 62, 64, 66, 76, 80, 86, 88, 90, 92, 95, 96, 109, 117, 119, 122],
+    Scorpion: [98, 100, 101]
   },
-  // The boy from the sea, until he is given a name at 102.
-  '2001ps': { Zero: [71, 73, 80, 89, 91, 92, 94, 97, 99] },
+  // The boy from the sea, until he is given a name at 107.
+  '2001ps': { Zero: [76, 78, 85, 94, 96, 97, 99, 102, 104] },
   // The one Paracel talks to never shows himself.
-  '2014ps': { [NOBODY]: [123, 125] },
+  '2014ps': { [NOBODY]: [126, 128] },
   // The blow comes from a far mountain; Ipharos appears later.
   '01002001bb': { [NOBODY]: [38] }
 };
 
 /** Lines that stand under the other speaker's name: the same table for named lines, label by label. */
 const NAMED: SpeakerTable = {
-  // Severin repeats what Yuri has just said; Yuri answers "嗯。" and explains.
-  '3001ps': { '西维林,兰卡斯特家家主': [90] },
-  // The three below read wrong under the name the game gives; the owner chose who says them (2026-12-23).
+  // They read wrong under the name the game gives; the owner chose who says them (2026-12-23).
   // About Opray, who then asks "你有说什么吗？".
-  '03before': { '{Player}': [8] },
+  '03before': { '{Player}': [9] },
   // 2004ps tells that it was the Navigator who asked the boy for his name.
-  '2001ps': { '{Player}': [29] },
+  '2001ps': { '{Player}': [30] },
   // The legend of the island, told by the one from the island.
   '01001007bb': { '瑟瓦尔': [8] }
 };
