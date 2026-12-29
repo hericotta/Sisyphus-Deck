@@ -26,6 +26,7 @@ import { buildDeckBattle } from './lib/systems/deck-battle.ts';
 import { buildResourceDungeons } from './lib/systems/dungeons.ts';
 import { buildResourceTotals, buildShops, buildTopUp } from './lib/systems/economy.ts';
 import { buildBlockGame, buildExpedition, buildKitchen, buildScratchCards } from './lib/systems/events.ts';
+import { buildMiniGames } from './lib/systems/mini-games.ts';
 import { buildGacha, buildGachaOdds } from './lib/systems/gacha.ts';
 import { buildGuides } from './lib/systems/guides.ts';
 import { buildLife } from './lib/systems/life.ts';
@@ -139,6 +140,7 @@ function main() {
   const lemonKitchen = buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyById, rewardsOf, textOrNull });
   const blockGame = buildBlockGame({ tableData, mediaSrc, characterById, enemyById, upcoming, rewardsOf, textOrNull });
   const scratchCards = buildScratchCards({ tableData, mediaSrc, rewardRef, textOrNull });
+  const miniGames = buildMiniGames({ zhMap, characterById, heroBrief, textOrNull });
   const resDungeons = buildResourceDungeons({
     tableData, avatarSrc, mediaSrc, packContents, dropRef, stages, textOrNull
   });
@@ -154,7 +156,7 @@ function main() {
   const customization = buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull });
   const guides = buildGuides({ zhMap, tableData, textOrNull });
   const systems = {
-    achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, scratchCards,
+    achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,
     resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides
   };
 

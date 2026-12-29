@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8739,
+  "keyCount": 9001,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -70599,6 +70599,62 @@
         "trail": "achievements[3].name"
       }
     ],
+    "UI.ActivityPage.pipi.Tag1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.tags[0]"
+      }
+    ],
+    "UI.ActivityPage.spring.Rule1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.rules[0]"
+      }
+    ],
+    "UI.ActivityPage.spring.Rule2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.rules[1]"
+      }
+    ],
+    "UI.ActivityPage.spring.Rule4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.rules[2]"
+      }
+    ],
+    "UI.ActivityPage.spring.Slogan": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.slogan"
+      }
+    ],
+    "UI.ActivityPage.spring.TabName": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.name"
+      }
+    ],
+    "UI.ActivityPage.spring.Time": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.time"
+      }
+    ],
+    "UI.ActivityQihang.Slogan.pipi": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.slogan"
+      }
+    ],
     "UI.BoardBg.BgmName.1": [
       {
         "file": "systems",
@@ -70639,6 +70695,102 @@
         "file": "systems",
         "category": "systems",
         "trail": "customization.backgrounds[1].name"
+      }
+    ],
+    "UI.Claw.CommonPrize": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[8].label"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[9].label"
+      }
+    ],
+    "UI.Claw.OwnerLine.6001": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[0].line"
+      }
+    ],
+    "UI.Claw.OwnerLine.6002": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[1].line"
+      }
+    ],
+    "UI.Claw.OwnerLine.6003": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[2].line"
+      }
+    ],
+    "UI.Claw.OwnerLine.6004": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[3].line"
+      }
+    ],
+    "UI.Claw.OwnerLine.6005": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[4].line"
+      }
+    ],
+    "UI.Claw.OwnerLine.6006": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[5].line"
+      }
+    ],
+    "UI.Claw.OwnerLine.6007": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[6].line"
+      }
+    ],
+    "UI.Claw.OwnerLine.6008": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[7].line"
+      }
+    ],
+    "UI.Claw.Rules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.rules[0]"
+      }
+    ],
+    "UI.Claw.RulesGift": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.rules[2]"
+      }
+    ],
+    "UI.Claw.RulesRound": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.rules[1]"
+      }
+    ],
+    "UI.Claw.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.name"
       }
     ],
     "UI.Dorm.Cat1": [
@@ -70759,6 +70911,146 @@
         "file": "systems",
         "category": "systems",
         "trail": "life.furniture[5].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6001.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[0].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6001.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[0].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6002.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[1].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6002.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[1].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6003.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[2].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6003.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[2].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6004.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[3].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6004.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[3].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6005.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[4].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6005.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[4].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6006.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[5].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6006.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[5].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6007.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[6].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6007.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[6].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6008.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[7].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6008.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[7].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6101.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[8].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6101.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[8].name"
+      }
+    ],
+    "UI.Dorm.Furniture.6102.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[9].description"
+      }
+    ],
+    "UI.Dorm.Furniture.6102.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.claw.prizes[9].name"
       }
     ],
     "UI.Dorm.Theme.4.Name": [
@@ -72078,6 +72370,13 @@
         "file": "items",
         "category": "items",
         "trail": "[34].uses[1].entries[0].group"
+      }
+    ],
+    "UI.LanternRiddle.RulesText": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.riddles.rules[1]"
       }
     ],
     "UI.LemonKitchen.ActIntro": [
@@ -73583,6 +73882,230 @@
         "trail": "lemonKitchen.menu[3].groups[1].items[3].name"
       }
     ],
+    "UI.LionRhythm.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.slogan"
+      }
+    ],
+    "UI.LionRhythm.Lesson2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.rules[2]"
+      }
+    ],
+    "UI.LionRhythm.Lesson6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.rules[3]"
+      }
+    ],
+    "UI.LionRhythm.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.name"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgComedy": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[19]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgDaily": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[2]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgDaily2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[17]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgIntrigue": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[21]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgPrebattle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[20]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgSadFull": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[22]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgSadSimple": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[23]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgSentimentalTemp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[24]"
+      }
+    ],
+    "UI.LionRhythm.Song.AvgWarm": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[18]"
+      }
+    ],
+    "UI.LionRhythm.Song.BattleResultDefeat": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[16]"
+      }
+    ],
+    "UI.LionRhythm.Song.BattleResultVictory": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[15]"
+      }
+    ],
+    "UI.LionRhythm.Song.BattleVictoria01": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[11]"
+      }
+    ],
+    "UI.LionRhythm.Song.Gacha": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[4]"
+      }
+    ],
+    "UI.LionRhythm.Song.GachaResult": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[6]"
+      }
+    ],
+    "UI.LionRhythm.Song.GachaSequence01": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[5]"
+      }
+    ],
+    "UI.LionRhythm.Song.GachaSequence02": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[3]"
+      }
+    ],
+    "UI.LionRhythm.Song.NovaChapterSelect": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[0]"
+      }
+    ],
+    "UI.LionRhythm.Song.NovaFight": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[9]"
+      }
+    ],
+    "UI.LionRhythm.Song.PrologueBossPhase1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[13]"
+      }
+    ],
+    "UI.LionRhythm.Song.PrologueBossPhase2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[14]"
+      }
+    ],
+    "UI.LionRhythm.Song.Purchase": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[8]"
+      }
+    ],
+    "UI.LionRhythm.Song.SisyphusTopHome": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[7]"
+      }
+    ],
+    "UI.LionRhythm.Song.UiAbyss01": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[12]"
+      }
+    ],
+    "UI.LionRhythm.Song.UiLogin01": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[1]"
+      }
+    ],
+    "UI.LionRhythm.Song.VictoriaChapterSelect": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.songs[10]"
+      }
+    ],
+    "UI.LionRhythm.Tag": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.tag"
+      }
+    ],
+    "UI.LionRhythm.ZoneHow": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.rules[0]"
+      }
+    ],
+    "UI.LionRhythm.ZoneSwipe": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.lion.rules[1]"
+      }
+    ],
     "UI.Loading.Tip.Atlas": [
       {
         "file": "systems",
@@ -74185,11 +74708,1054 @@
         "trail": "phone.tidemarks[19].topics[2]"
       }
     ],
+    "UI.PipiHunt.Char.DanhenSkill": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.hunters[0].skill"
+      }
+    ],
+    "UI.PipiHunt.Char.DanhenSkillDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.hunters[0].effect"
+      }
+    ],
+    "UI.PipiHunt.Char.LichiSkill": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.hunters[1].skill"
+      }
+    ],
+    "UI.PipiHunt.Char.LichiSkillDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.hunters[1].effect"
+      }
+    ],
+    "UI.PipiHunt.Intro": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.intro"
+      }
+    ],
+    "UI.PipiHunt.Main.QuickMatch": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[0].name"
+      }
+    ],
+    "UI.PipiHunt.Main.QuickMatchSub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[0].text"
+      }
+    ],
+    "UI.PipiHunt.Main.Room": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[2].name"
+      }
+    ],
+    "UI.PipiHunt.Main.RoomSub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[2].text"
+      }
+    ],
+    "UI.PipiHunt.Main.Solo": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[1].name"
+      }
+    ],
+    "UI.PipiHunt.Main.SoloSub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[1].text"
+      }
+    ],
+    "UI.PipiHunt.Map.Hall": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.maps[0].name"
+      }
+    ],
+    "UI.PipiHunt.Map.HallDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.maps[0].text"
+      }
+    ],
+    "UI.PipiHunt.Map.Manor": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.maps[1].name"
+      }
+    ],
+    "UI.PipiHunt.Map.ManorDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.maps[1].text"
+      }
+    ],
+    "UI.PipiHunt.Map.Town": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.maps[2].name"
+      }
+    ],
+    "UI.PipiHunt.Map.TownDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.maps[2].text"
+      }
+    ],
+    "UI.PipiHunt.Prop.ale_keg": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[0]"
+      }
+    ],
+    "UI.PipiHunt.Prop.armchair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[1]"
+      }
+    ],
+    "UI.PipiHunt.Prop.armillary_sphere": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[2]"
+      }
+    ],
+    "UI.PipiHunt.Prop.attic_crate": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[54]"
+      }
+    ],
+    "UI.PipiHunt.Prop.attic_sheeted_chair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[55]"
+      }
+    ],
+    "UI.PipiHunt.Prop.balcony_lantern": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[56]"
+      }
+    ],
+    "UI.PipiHunt.Prop.balcony_stone_urn": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[57]"
+      }
+    ],
+    "UI.PipiHunt.Prop.banner_stand": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[3]"
+      }
+    ],
+    "UI.PipiHunt.Prop.bistro_chair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[74]"
+      }
+    ],
+    "UI.PipiHunt.Prop.bistro_table": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[75]"
+      }
+    ],
+    "UI.PipiHunt.Prop.book_stack": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[4]"
+      }
+    ],
+    "UI.PipiHunt.Prop.bottle_crate": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[5]"
+      }
+    ],
+    "UI.PipiHunt.Prop.brass_telescope": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[45]"
+      }
+    ],
+    "UI.PipiHunt.Prop.bronze_bell": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[6]"
+      }
+    ],
+    "UI.PipiHunt.Prop.bust": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[7]"
+      }
+    ],
+    "UI.PipiHunt.Prop.candelabra": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[8]"
+      }
+    ],
+    "UI.PipiHunt.Prop.cane_stand": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[9]"
+      }
+    ],
+    "UI.PipiHunt.Prop.cellar_crate": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[76]"
+      }
+    ],
+    "UI.PipiHunt.Prop.cellar-crate": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[10]"
+      }
+    ],
+    "UI.PipiHunt.Prop.chesterfield": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[11]"
+      }
+    ],
+    "UI.PipiHunt.Prop.cheval-mirror": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[12]"
+      }
+    ],
+    "UI.PipiHunt.Prop.clipped_yew": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[13]"
+      }
+    ],
+    "UI.PipiHunt.Prop.clothes_chest": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[77]"
+      }
+    ],
+    "UI.PipiHunt.Prop.coal_scuttle": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[14]"
+      }
+    ],
+    "UI.PipiHunt.Prop.coat_rack": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[78]"
+      }
+    ],
+    "UI.PipiHunt.Prop.console_table": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[79]"
+      }
+    ],
+    "UI.PipiHunt.Prop.copper_pot": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[15]"
+      }
+    ],
+    "UI.PipiHunt.Prop.cravat_chest": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[16]"
+      }
+    ],
+    "UI.PipiHunt.Prop.dining_chair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[17]"
+      }
+    ],
+    "UI.PipiHunt.Prop.document_chest": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[18]"
+      }
+    ],
+    "UI.PipiHunt.Prop.dumbwaiter": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[19]"
+      }
+    ],
+    "UI.PipiHunt.Prop.dustbin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[80]"
+      }
+    ],
+    "UI.PipiHunt.Prop.file-box-stack": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[20]"
+      }
+    ],
+    "UI.PipiHunt.Prop.fish_basket": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[81]"
+      }
+    ],
+    "UI.PipiHunt.Prop.floor_globe": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[23]"
+      }
+    ],
+    "UI.PipiHunt.Prop.floor_lamp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[82]"
+      }
+    ],
+    "UI.PipiHunt.Prop.flour_sack": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[21]"
+      }
+    ],
+    "UI.PipiHunt.Prop.gas_lamp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[83]"
+      }
+    ],
+    "UI.PipiHunt.Prop.gilt_harp": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[22]"
+      }
+    ],
+    "UI.PipiHunt.Prop.grain_sack": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[24]"
+      }
+    ],
+    "UI.PipiHunt.Prop.gramophone": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[25]"
+      }
+    ],
+    "UI.PipiHunt.Prop.grandfather-clock": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[26]"
+      }
+    ],
+    "UI.PipiHunt.Prop.hat_box": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[27]"
+      }
+    ],
+    "UI.PipiHunt.Prop.iron_bench": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[28]"
+      }
+    ],
+    "UI.PipiHunt.Prop.iron-chest": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[62]"
+      }
+    ],
+    "UI.PipiHunt.Prop.knight_armour": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[29]"
+      }
+    ],
+    "UI.PipiHunt.Prop.linen_cloth_bolt": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[58]"
+      }
+    ],
+    "UI.PipiHunt.Prop.linen_dress_form": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[60]"
+      }
+    ],
+    "UI.PipiHunt.Prop.linen_laundry_basket": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[59]"
+      }
+    ],
+    "UI.PipiHunt.Prop.map_scroll_urn": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[30]"
+      }
+    ],
+    "UI.PipiHunt.Prop.music_stand": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[31]"
+      }
+    ],
+    "UI.PipiHunt.Prop.newspaper_stack": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[32]"
+      }
+    ],
+    "UI.PipiHunt.Prop.nightstand": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[84]"
+      }
+    ],
+    "UI.PipiHunt.Prop.noble_baroque_mirror": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[67]"
+      }
+    ],
+    "UI.PipiHunt.Prop.noble_gilded_candelabra": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[68]"
+      }
+    ],
+    "UI.PipiHunt.Prop.noble_mantel_clock": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[69]"
+      }
+    ],
+    "UI.PipiHunt.Prop.noble_marble_plinth_urn": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[70]"
+      }
+    ],
+    "UI.PipiHunt.Prop.noble_porcelain_vase": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[71]"
+      }
+    ],
+    "UI.PipiHunt.Prop.noble_tea_trolley": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[72]"
+      }
+    ],
+    "UI.PipiHunt.Prop.noble_velvet_chaise": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[73]"
+      }
+    ],
+    "UI.PipiHunt.Prop.oak_barrel": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[33]"
+      }
+    ],
+    "UI.PipiHunt.Prop.oil_lantern": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[34]"
+      }
+    ],
+    "UI.PipiHunt.Prop.pew": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[35]"
+      }
+    ],
+    "UI.PipiHunt.Prop.postbox": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[85]"
+      }
+    ],
+    "UI.PipiHunt.Prop.potted_palm": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[86]"
+      }
+    ],
+    "UI.PipiHunt.Prop.preserve_crock": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[36]"
+      }
+    ],
+    "UI.PipiHunt.Prop.reading_lectern": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[37]"
+      }
+    ],
+    "UI.PipiHunt.Prop.record_crate": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[38]"
+      }
+    ],
+    "UI.PipiHunt.Prop.rose_bush": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[39]"
+      }
+    ],
+    "UI.PipiHunt.Prop.rustic_chair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[87]"
+      }
+    ],
+    "UI.PipiHunt.Prop.shoe_vitrine": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[40]"
+      }
+    ],
+    "UI.PipiHunt.Prop.sideboard": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[41]"
+      }
+    ],
+    "UI.PipiHunt.Prop.stone_urn": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[42]"
+      }
+    ],
+    "UI.PipiHunt.Prop.storage_crate": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[43]"
+      }
+    ],
+    "UI.PipiHunt.Prop.strongbox": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[44]"
+      }
+    ],
+    "UI.PipiHunt.Prop.suite_gingerbread_tin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[61]"
+      }
+    ],
+    "UI.PipiHunt.Prop.suite_veiled_mirror": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[63]"
+      }
+    ],
+    "UI.PipiHunt.Prop.tavern_stool": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[88]"
+      }
+    ],
+    "UI.PipiHunt.Prop.tavern_table": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[89]"
+      }
+    ],
+    "UI.PipiHunt.Prop.topiary_ball": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[46]"
+      }
+    ],
+    "UI.PipiHunt.Prop.treasure-chest": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[47]"
+      }
+    ],
+    "UI.PipiHunt.Prop.vinyl": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[48]"
+      }
+    ],
+    "UI.PipiHunt.Prop.votive_stand": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[49]"
+      }
+    ],
+    "UI.PipiHunt.Prop.wash_tub": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[90]"
+      }
+    ],
+    "UI.PipiHunt.Prop.westroom_hatbox": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[64]"
+      }
+    ],
+    "UI.PipiHunt.Prop.westroom_valise": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[65]"
+      }
+    ],
+    "UI.PipiHunt.Prop.westroom_washstand": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[66]"
+      }
+    ],
+    "UI.PipiHunt.Prop.wheelbarrow": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[50]"
+      }
+    ],
+    "UI.PipiHunt.Prop.wine_cask": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[51]"
+      }
+    ],
+    "UI.PipiHunt.Prop.wine_cooler": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[52]"
+      }
+    ],
+    "UI.PipiHunt.Prop.wingback_chair": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[53]"
+      }
+    ],
+    "UI.PipiHunt.Prop.wood_bench": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.furniture[91]"
+      }
+    ],
+    "UI.PipiHunt.Record.Duel": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[3].name"
+      }
+    ],
+    "UI.PipiHunt.Room.CreateDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[2].more"
+      }
+    ],
+    "UI.PipiHunt.Room.DuelRules": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.ways[3].text"
+      }
+    ],
+    "UI.PipiHunt.Rules.P1Body": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.sides[0].text"
+      }
+    ],
+    "UI.PipiHunt.Rules.P1Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.sides[0].name"
+      }
+    ],
+    "UI.PipiHunt.Rules.P2Body": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.sides[1].text"
+      }
+    ],
+    "UI.PipiHunt.Rules.P2Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.sides[1].name"
+      }
+    ],
+    "UI.PipiHunt.Rules.P3Body": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.skills.text"
+      }
+    ],
+    "UI.PipiHunt.Rules.P3Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.skills.name"
+      }
+    ],
+    "UI.PipiHunt.Rules.P3TrapNote": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.skills.note"
+      }
+    ],
+    "UI.PipiHunt.Tag": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.time"
+      }
+    ],
+    "UI.PipiHunt.TagMode": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.tags[1]"
+      }
+    ],
+    "UI.PipiHunt.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.hunt.name"
+      }
+    ],
     "UI.PlayerDetail.Entry.MonthCard": [
       {
         "file": "systems",
         "category": "systems",
         "trail": "topUp.monthCard.names[1]"
+      }
+    ],
+    "UI.RingToss.Apple": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[1]"
+      }
+    ],
+    "UI.RingToss.Crackers": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[2]"
+      }
+    ],
+    "UI.RingToss.GrandDragon": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.grand[4]"
+      }
+    ],
+    "UI.RingToss.GrandKoi": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.grand[1]"
+      }
+    ],
+    "UI.RingToss.GrandLantern": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.grand[0]"
+      }
+    ],
+    "UI.RingToss.GrandLion": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.grand[3]"
+      }
+    ],
+    "UI.RingToss.GrandRabbit": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.grand[2]"
+      }
+    ],
+    "UI.RingToss.Guide.Caught": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.rules[2]"
+      }
+    ],
+    "UI.RingToss.Guide.Outside": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.rules[3]"
+      }
+    ],
+    "UI.RingToss.Guide.Round": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.rules[5]"
+      }
+    ],
+    "UI.RingToss.Guide.Speed": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.rules[4]"
+      }
+    ],
+    "UI.RingToss.HoldHint": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.rules[1]"
+      }
+    ],
+    "UI.RingToss.Peach": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[0]"
+      }
+    ],
+    "UI.RingToss.Pouch": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[3]"
+      }
+    ],
+    "UI.RingToss.Prize.Porcelain11": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[4]"
+      }
+    ],
+    "UI.RingToss.Prize.Porcelain12": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[5]"
+      }
+    ],
+    "UI.RingToss.Prize.Porcelain13": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[6]"
+      }
+    ],
+    "UI.RingToss.Prize.Porcelain14": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[7]"
+      }
+    ],
+    "UI.RingToss.Prize.Porcelain15": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[8]"
+      }
+    ],
+    "UI.RingToss.Prize.Porcelain16": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[9]"
+      }
+    ],
+    "UI.RingToss.Prize.Porcelain17": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.prizes[10]"
+      }
+    ],
+    "UI.RingToss.Tier1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.tiers[4]"
+      }
+    ],
+    "UI.RingToss.Tier2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.tiers[3]"
+      }
+    ],
+    "UI.RingToss.Tier3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.tiers[2]"
+      }
+    ],
+    "UI.RingToss.Tier4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.tiers[1]"
+      }
+    ],
+    "UI.RingToss.Tier5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.tiers[0]"
+      }
+    ],
+    "UI.RingToss.VarietyDesc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.rings.rules[0]"
       }
     ],
     "UI.Scratch.Ticket1": [
@@ -76424,6 +77990,279 @@
         "file": "systems",
         "category": "systems",
         "trail": "shops[2].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[0].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage10": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[9].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[1].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[2].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[3].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[4].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[5].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage7": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[6].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[7].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Stage9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.stages[8].name"
+      }
+    ],
+    "UI.SpringActivity.Guard.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.name"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Effect.Banger": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[3].text"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Effect.Fence": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[0].text"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Effect.Fortune": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[4].text"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Effect.Mine": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[1].text"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Effect.Shield": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[5].text"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Effect.Slow": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[2].text"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Item.Banger": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[3].name"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Item.Fence": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[0].name"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Item.Fortune": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[4].name"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Item.Mine": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[1].name"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Item.Shield": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[5].name"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.Item.Slow": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.items[2].name"
+      }
+    ],
+    "UI.SpringActivity.GuardShop.PurchaseTip": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.guard.rules[3]"
+      }
+    ],
+    "UI.SpringActivity.Night.BattleTag": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.rules[1]"
+      }
+    ],
+    "UI.SpringActivity.Night.BossTeach": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.rules[4]"
+      }
+    ],
+    "UI.SpringActivity.Night.LinkTeach": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.rules[3]"
+      }
+    ],
+    "UI.SpringActivity.Night.Teach": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.rules[2]"
+      }
+    ],
+    "UI.SpringActivity.Night.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.name"
+      }
+    ],
+    "UI.SpringActivity.Trial.Description": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.rules[0]"
+      }
+    ],
+    "UI.SpringActivity.Ward.Broken": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.wards[4]"
+      }
+    ],
+    "UI.SpringActivity.Ward.Dark": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.wards[3]"
+      }
+    ],
+    "UI.SpringActivity.Ward.Intro": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.wards[0]"
+      }
+    ],
+    "UI.SpringActivity.Ward.Omen": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.wards[2]"
+      }
+    ],
+    "UI.SpringActivity.Ward.Twin": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.night.wards[1]"
+      }
+    ],
+    "UI.SpringGallery.Excerpt0": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.intro[0]"
+      }
+    ],
+    "UI.SpringGallery.Excerpt1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.riddles.rules[0]"
+      }
+    ],
+    "UI.SpringMinigames.FreeDaily": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.intro[1]"
+      }
+    ],
+    "UI.SpringMinigames.RiddleInfo": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "miniGames.spring.riddles.rules[2]"
       }
     ],
     "UI.TDGame.ActKicker": [

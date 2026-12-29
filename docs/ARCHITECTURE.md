@@ -160,7 +160,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Search | `/search` |
 | Planning | `/compare` (≤4 ids + level), `/planner` (plans and owned materials in localStorage, `?add=hero:5001,tidemark:300101`) |
 | Abyss | `/abyss`, `/abyss/[route]`, `/abyss/[route]/[season]` |
-| Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
+| Systems pages | `/achievements`, `/tasks`, `/cabin-live`, `/top-up`, `/customization`, `/deck-battle`, `/expedition`, `/gacha`, `/guide`, `/laimont-kitchen`, `/life`, `/mini-games`, `/phone`, `/piece-blocks`, `/player-level`, `/resource-dungeons`, `/resource-totals`, `/shops` |
 | Redirects (301) | `/buffs`, `/buffs/[id]`, `/features` → `/abyss`; `/source-items*` and `/items/itemdb-*` → the item's page, `/drops/[id]` → the stage or enemy that uses the pack (`redirects.json`); `/tide-scars*` → `/tidemarks*` (hooks) |
 | Profile and news | `/profile` (form actions `save` and `remove`), `/announcements`, `/devlog` |
 | Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |

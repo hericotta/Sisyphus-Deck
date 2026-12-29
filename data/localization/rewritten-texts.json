@@ -5430,6 +5430,1521 @@
    "zh": "推翻重建",
    "vi": "Đập Đi Xây Lại",
    "en": "Tear Down and Rebuild"
+  },
+  "UI.PipiHunt.Title": {
+   "zh": "抓捕皮皮",
+   "vi": "Truy Bắt Piece",
+   "en": "Catch Piece"
+  },
+  "UI.PipiHunt.Tag": {
+   "zh": "常驻",
+   "vi": "Thường trực",
+   "en": "Permanent"
+  },
+  "UI.ActivityPage.pipi.Tag1": {
+   "zh": "派对",
+   "vi": "Tiệc",
+   "en": "Party"
+  },
+  "UI.PipiHunt.TagMode": {
+   "zh": "1 抓 5 躲",
+   "vi": "1 bắt 5 trốn",
+   "en": "1 seeker, 5 hiders"
+  },
+  "UI.ActivityQihang.Slogan.pipi": {
+   "zh": "今夜的西维林庄园，椅子不一定只是椅子。",
+   "vi": "Đêm nay ở trang viên của Severin, chiếc ghế chưa chắc đã chỉ là chiếc ghế.",
+   "en": "Tonight at Severin's manor, a chair may not be just a chair."
+  },
+  "UI.PipiHunt.Intro": {
+   "zh": "庄园派对躲猫猫：1 名捕手对 5 只皮皮。皮皮变成家具藏起来，捕手在 7 分钟内把它们全部找出来。",
+   "vi": "Tiệc trốn tìm ở trang viên: 1 Thợ Săn đấu với 5 Piece. Các Piece biến thành đồ nội thất để trốn, Thợ Săn phải tìm ra tất cả trong 7 phút.",
+   "en": "A manor party game of hide-and-seek: 1 Hunter against 5 Pieces. The Pieces turn into furniture and hide, and the Hunter has 7 minutes to find them all."
+  },
+  "UI.PipiHunt.Rules.P1Title": {
+   "zh": "捕手",
+   "vi": "Thợ Săn",
+   "en": "Hunter"
+  },
+  "UI.PipiHunt.Rules.P1Body": {
+   "zh": "7 分钟内找出所有皮皮。普攻扇形 90°、约 2 m，冷却 3 秒（最后两分钟 1 秒）。皮皮 3 格血，被打 3 下出局。小心：皮皮会哈气让你眩晕 3 秒。",
+   "vi": "Tìm ra mọi Piece trong 7 phút. Tấn Công Thường quét hình quạt 90°, xa khoảng 2 m, hồi 3 giây (hai phút cuối còn 1 giây). Piece có 3 ô máu, trúng 3 đòn là bị loại. Cẩn thận: Piece có thể khè khiến bạn Choáng 3 giây.",
+   "en": "Find every Piece within 7 minutes. Your Normal Attack hits a 90° cone about 2 m long, with a 3 s cooldown (1 s in the last two minutes). A Piece has 3 HP and is out after 3 hits. Watch out: a Piece can hiss at you and Stun you for 3 s."
+  },
+  "UI.PipiHunt.Rules.P2Title": {
+   "zh": "皮皮",
+   "vi": "Piece",
+   "en": "Piece"
+  },
+  "UI.PipiHunt.Rules.P2Body": {
+   "zh": "变成房间里的家具混进去（每局 2 次，每 2 分钟全员强制变身一次）。可以转向、锁定站位、哈气眩晕捕手。撑到时间结束，只要还有 1 只皮皮活着就是躲藏方赢。",
+   "vi": "Biến thành đồ nội thất trong phòng để trà trộn (mỗi ván 2 lần, cứ 2 phút cả đội bị buộc biến hình một lần). Có thể xoay hướng, khóa vị trí đứng, khè để làm Thợ Săn Choáng. Trụ đến hết giờ, chỉ cần còn 1 Piece sống sót là phe trốn thắng.",
+   "en": "Turn into a piece of furniture and blend into the room (2 times per match; every 2 minutes everyone is forced to change shape once). You can turn, lock your position, and hiss to Stun the Hunter. Hold out until time runs out: if even 1 Piece is still alive, the hiders win."
+  },
+  "UI.PipiHunt.Rules.P3Title": {
+   "zh": "技能",
+   "vi": "Kỹ Năng",
+   "en": "Skills"
+  },
+  "UI.PipiHunt.Rules.P3Body": {
+   "zh": "猎兽夹：放在地上，皮皮踩进去被夹 10 秒、扣 1 血并给捕手报位；队友可以救援，站满 8 秒能拆夹。寻迹：箭头指向最近皮皮所在的房间。大招：弹痕骑摩托冲撞，利齿蓄力 4 秒、14 米内穿墙命中。",
+   "vi": "Bẫy Thú: đặt xuống đất, Piece giẫm vào bị kẹp 10 giây, mất 1 máu và lộ vị trí cho Thợ Săn; đồng đội có thể cứu, đứng yên đủ 8 giây thì gỡ được bẫy. Truy Vết: mũi tên chỉ về phòng có Piece gần nhất. Tuyệt Kỹ: Ricochet cưỡi mô tô húc, Fang tụ lực 4 giây rồi đánh trúng xuyên tường trong phạm vi 14 m.",
+   "en": "Beast Trap: placed on the floor. A Piece that steps in is held for 10 s, loses 1 HP and gives away its position to the Hunter. Teammates can free it, and standing still for 8 s dismantles a trap. Track: an arrow points to the room of the nearest Piece. Ultimate: Ricochet rams on a motorcycle; Fang charges for 4 s and hits through walls within 14 m."
+  },
+  "UI.PipiHunt.Rules.P3TrapNote": {
+   "zh": "只剩 1 血时踩夹不会出局（猎兽夹不致死）；被夹时连续点屏幕任意空白处可加速挣扎。",
+   "vi": "Khi chỉ còn 1 máu, giẫm bẫy không bị loại (Bẫy Thú không gây chết); lúc bị kẹp, chạm liên tục vào bất kỳ chỗ trống nào trên màn hình để vùng ra nhanh hơn.",
+   "en": "With only 1 HP left, stepping into a trap does not knock you out (Beast Traps never kill). While trapped, keep tapping any empty spot on the screen to struggle free faster."
+  },
+  "UI.PipiHunt.Char.DanhenSkill": {
+   "zh": "大招 · 摩托原形",
+   "vi": "Tuyệt Kỹ · Nguyên Hình Mô Tô",
+   "en": "Ultimate · True Form: Motorcycle"
+  },
+  "UI.PipiHunt.Char.DanhenSkillDesc": {
+   "zh": "骑行 30 秒，冲撞皮皮",
+   "vi": "Chạy xe 30 giây, húc vào Piece",
+   "en": "Rides for 30 s and rams Pieces"
+  },
+  "UI.PipiHunt.Char.LichiSkill": {
+   "zh": "大招 · 利齿突围",
+   "vi": "Tuyệt Kỹ · Fang Đột Kích",
+   "en": "Ultimate · Fang's Breakthrough"
+  },
+  "UI.PipiHunt.Char.LichiSkillDesc": {
+   "zh": "蓄力 4 秒，14 m 内穿墙命中",
+   "vi": "Tụ lực 4 giây, đánh trúng xuyên tường trong phạm vi 14 m",
+   "en": "Charges for 4 s, then hits through walls within 14 m"
+  },
+  "UI.PipiHunt.Map.Hall": {
+   "zh": "会客厅",
+   "vi": "Phòng Khách",
+   "en": "Drawing Room"
+  },
+  "UI.PipiHunt.Map.HallDesc": {
+   "zh": "一间房 · 节奏更快",
+   "vi": "Một căn phòng · Nhịp độ nhanh hơn",
+   "en": "One room · Faster pace"
+  },
+  "UI.PipiHunt.Map.Manor": {
+   "zh": "全屋庄园",
+   "vi": "Toàn Bộ Trang Viên",
+   "en": "The Whole Manor"
+  },
+  "UI.PipiHunt.Map.ManorDesc": {
+   "zh": "三层 41 间 · 走楼梯换层",
+   "vi": "Ba tầng 41 phòng · Đi cầu thang để đổi tầng",
+   "en": "41 rooms on three floors · Take the stairs between floors"
+  },
+  "UI.PipiHunt.Map.Town": {
+   "zh": "维多利亚小镇",
+   "vi": "Thị Trấn Victoria",
+   "en": "Victoria Town"
+  },
+  "UI.PipiHunt.Map.TownDesc": {
+   "zh": "两岸两桥 · 8 间可进",
+   "vi": "Hai bờ hai cầu · 8 căn vào được",
+   "en": "Two banks, two bridges · 8 buildings to enter"
+  },
+  "UI.PipiHunt.Main.QuickMatch": {
+   "zh": "快速匹配",
+   "vi": "Ghép trận nhanh",
+   "en": "Quick Match"
+  },
+  "UI.PipiHunt.Main.QuickMatchSub": {
+   "zh": "按身份排队 · 凑满 1 抓 5 躲即开局",
+   "vi": "Xếp hàng theo vai · Đủ 1 bắt 5 trốn là vào trận",
+   "en": "Queue by role · The match starts once there are 1 seeker and 5 hiders"
+  },
+  "UI.PipiHunt.Main.Solo": {
+   "zh": "人机练习",
+   "vi": "Luyện tập với máy",
+   "en": "Practice with Bots"
+  },
+  "UI.PipiHunt.Main.SoloSub": {
+   "zh": "和 5 个电脑一起玩 · 不计战绩",
+   "vi": "Chơi cùng 5 máy · Không tính vào thành tích",
+   "en": "Play with 5 bots · Does not count towards your record"
+  },
+  "UI.PipiHunt.Main.Room": {
+   "zh": "房间对战",
+   "vi": "Đấu phòng",
+   "en": "Private Room"
+  },
+  "UI.PipiHunt.Main.RoomSub": {
+   "zh": "房间码邀请好友 · 2–6 人",
+   "vi": "Mời bạn bè bằng mã phòng · 2–6 người",
+   "en": "Invite friends with a room code · 2–6 players"
+  },
+  "UI.PipiHunt.Room.CreateDesc": {
+   "zh": "成为房主，把房间码发给好友。2 人即可开局，空位补电脑。",
+   "vi": "Làm chủ phòng và gửi mã phòng cho bạn bè. Đủ 2 người là bắt đầu được, chỗ trống do máy lấp vào.",
+   "en": "Become the host and send the room code to your friends. 2 players are enough to start; bots fill the empty seats."
+  },
+  "UI.PipiHunt.Record.Duel": {
+   "zh": "1v1 换边赛",
+   "vi": "Đấu đổi phe 1v1",
+   "en": "1v1 Side-Swap Match"
+  },
+  "UI.PipiHunt.Room.DuelRules": {
+   "zh": "房主先抓，每轮 3 分钟；中场互换捕手和皮皮。抓到优先；都抓到比用时，都没抓到比命中。",
+   "vi": "Chủ phòng bắt trước, mỗi hiệp 3 phút; giữa trận đổi vai Thợ Săn và Piece. Ai bắt được thì thắng; cả hai cùng bắt được thì so thời gian; cả hai đều không bắt được thì so số lần đánh trúng.",
+   "en": "The host hunts first, 3 minutes per round; at half-time Hunter and Piece swap. A catch beats no catch; if both catch, the faster one wins; if neither does, the number of hits decides."
+  },
+  "UI.Claw.Title": {
+   "zh": "星港游艺厅 · 抓娃娃机",
+   "vi": "Khu Trò Chơi Cảng Sao · Máy Gắp Thú",
+   "en": "Star Harbor Arcade · Claw Machine"
+  },
+  "UI.Claw.Rules": {
+   "zh": "· 每天免费 2 次；用完后每次 40 锚点，每天最多 2 次（一天最多抓 4 次）。05:00 换日。\n· 每一次由服务器决定爪力：强爪概率 30%；连续 3 次弱爪后，第 4 次必定是强爪。强爪没对准，强爪会留到下一次。\n· 新手前 3 次必定强爪，并显示落点光圈。\n· 强爪 + 对准 = 抓到；弱爪 + 对准 = 提起来后滑落；没对准 = 空爪。\n· 每抓 1 次盖 1 章（免费、锚点都算），满 10 章可以自选 1 只。\n· 每款最多拥有 3 个，多出来的换成 2 章。\n· 柜里只有「主人已登船」的东西和通用玩偶；每台机每天可以免费换一柜。\n· 抓到的东西进家具库「玩偶」页签。把它摆进主人的角落，主人第一次看到会特别开心（好感 1.5 倍），还会记住这件事。",
+   "vi": "· Mỗi ngày miễn phí 2 lần; hết lượt thì mỗi lần tốn 40 Điểm Neo, tối đa 2 lần mỗi ngày (một ngày gắp nhiều nhất 4 lần). Ngày mới tính từ 05:00.\n· Lực gắp mỗi lần do máy chủ quyết định: xác suất gắp chặt là 30%; sau 3 lần gắp lỏng liên tiếp, lần thứ 4 chắc chắn gắp chặt. Nếu gắp chặt mà lệch, lượt gắp chặt được giữ cho lần sau.\n· 3 lần đầu của người mới chắc chắn gắp chặt và có vòng sáng báo điểm rơi.\n· Gắp chặt + đúng chỗ = gắp được; gắp lỏng + đúng chỗ = nhấc lên rồi tuột; lệch chỗ = gắp hụt.\n· Mỗi lần gắp được đóng 1 dấu (tính cả lượt miễn phí lẫn lượt dùng Điểm Neo), đủ 10 dấu được tự chọn 1 món.\n· Mỗi loại sở hữu tối đa 3 món, món dư đổi thành 2 dấu.\n· Trong tủ chỉ có đồ của những \"chủ nhân đã lên tàu\" và thú bông chung; mỗi máy mỗi ngày được đổi tủ miễn phí một lần.\n· Đồ gắp được vào thẻ \"Thú bông\" của kho nội thất. Đặt vào góc phòng của chủ nhân, lần đầu nhìn thấy chủ nhân sẽ đặc biệt vui (Độ Thân Thiết ×1,5) và còn nhớ mãi chuyện này.",
+   "en": "· 2 free plays a day; after that each play costs 40 Anchor Points, up to 2 a day (4 plays a day at most). The day resets at 05:00.\n· The server decides the grip of every play: a strong grip has a 30% chance, and after 3 weak grips in a row the 4th is always strong. If a strong grip misses its aim, it is kept for the next play.\n· The first 3 plays of a newcomer always have a strong grip and show a ring of light where the claw will land.\n· Strong grip + on target = caught; weak grip + on target = lifted, then dropped; off target = empty claw.\n· Every play earns 1 stamp (free or paid with Anchor Points). With 10 stamps you can pick 1 prize yourself.\n· You can own up to 3 of each prize; any more turn into 2 stamps.\n· The cabinet only holds things whose \"owner has come aboard\" and general plushies. Each machine can be restocked once a day for free.\n· What you catch goes to the \"Plushies\" tab of your furniture storage. Place it in its owner's corner: the first time they see it they will be especially happy (Affinity ×1.5), and they will remember it."
+  },
+  "UI.Claw.RulesRound": {
+   "zh": "· 一局开始后 90 秒内没有结算（比如断网），按空爪算，次数不退。",
+   "vi": "· Sau khi bắt đầu, nếu trong 90 giây chưa có kết quả (ví dụ bị mất mạng) thì tính là gắp hụt và không hoàn lượt.",
+   "en": "· If a play is not settled within 90 seconds of starting (because the connection dropped, for example), it counts as an empty claw and is not refunded."
+  },
+  "UI.Claw.RulesGift": {
+   "zh": "· 柜里有时会出现礼物，抓到直接进背包，不占玩偶的持有上限。",
+   "vi": "· Đôi khi trong tủ có quà tặng, gắp được thì vào thẳng túi đồ, không tính vào giới hạn thú bông.",
+   "en": "· Sometimes there is a gift in the cabinet. It goes straight to your backpack and does not count towards the limit on plushies."
+  },
+  "UI.Dorm.Furniture.6001.Name": {
+   "zh": "辣椒抱枕",
+   "vi": "Gối Ôm Ớt",
+   "en": "Chili Pepper Cushion"
+  },
+  "UI.Dorm.Furniture.6001.Desc": {
+   "zh": "零最爱吃辣。软乎乎的，捏一下会沙沙响。",
+   "vi": "Zero mê ăn cay nhất. Mềm mềm, bóp vào là kêu sột soạt.",
+   "en": "Zero loves spicy food more than anything. It is soft and rustles when you squeeze it."
+  },
+  "UI.Dorm.Furniture.6002.Name": {
+   "zh": "葡萄串毛绒",
+   "vi": "Chùm Nho Nhồi Bông",
+   "en": "Plush Grapes"
+  },
+  "UI.Dorm.Furniture.6002.Desc": {
+   "zh": "瑞冬喜欢的葡萄，一颗颗圆滚滚的，抱在怀里很踏实。",
+   "vi": "Chùm nho Rydon thích, từng quả tròn lẳn, ôm vào lòng thấy rất yên tâm.",
+   "en": "The grapes Rydon likes, each one plump and round. Hugging them feels reassuring."
+  },
+  "UI.Dorm.Furniture.6003.Name": {
+   "zh": "书本抱枕",
+   "vi": "Gối Ôm Quyển Sách",
+   "en": "Book Cushion"
+  },
+  "UI.Dorm.Furniture.6003.Desc": {
+   "zh": "伊格那喜欢书。这本是布做的，翻不开，枕着正好。",
+   "vi": "Igna thích sách. Quyển này làm bằng vải, không mở ra được, gối đầu thì vừa đẹp.",
+   "en": "Igna likes books. This one is made of cloth and will not open, but it makes a fine pillow."
+  },
+  "UI.Dorm.Furniture.6004.Name": {
+   "zh": "猫窝",
+   "vi": "Ổ Mèo",
+   "en": "Cat Bed"
+  },
+  "UI.Dorm.Furniture.6004.Desc": {
+   "zh": "皮皮喜欢的猫窝，软垫铺得厚厚的，谁看了都想窝进去。",
+   "vi": "Ổ mèo Piece thích, lót đệm dày dặn, ai nhìn cũng muốn chui vào.",
+   "en": "The cat bed Piece likes, so thickly padded that anyone would want to curl up in it."
+  },
+  "UI.Dorm.Furniture.6005.Name": {
+   "zh": "古典黑胶唱片",
+   "vi": "Đĩa Than Cổ Điển",
+   "en": "Classical Vinyl Record"
+  },
+  "UI.Dorm.Furniture.6005.Desc": {
+   "zh": "急救5号喜欢的古典黑胶。小小一张，摆在房里像能听见旋律。",
+   "vi": "Đĩa than nhạc cổ điển RTW-5 thích. Nhỏ xíu thôi, bày trong phòng mà như nghe được giai điệu.",
+   "en": "The classical record RTW-5 likes. It is tiny, yet with it in the room you can almost hear the melody."
+  },
+  "UI.Dorm.Furniture.6006.Name": {
+   "zh": "迷你沙滩椅",
+   "vi": "Ghế Bãi Biển Mini",
+   "en": "Mini Beach Chair"
+  },
+  "UI.Dorm.Furniture.6006.Desc": {
+   "zh": "瑟瓦尔喜欢的沙滩椅，缩成了巴掌大，看着就想晒太阳。",
+   "vi": "Ghế bãi biển Serval thích, thu nhỏ bằng lòng bàn tay, nhìn là muốn phơi nắng.",
+   "en": "The beach chair Serval likes, shrunk to the size of a palm. One look makes you want to lie in the sun."
+  },
+  "UI.Dorm.Furniture.6007.Name": {
+   "zh": "皮皮公仔",
+   "vi": "Thú Bông Piece",
+   "en": "Piece Plushie"
+  },
+  "UI.Dorm.Furniture.6007.Desc": {
+   "zh": "奥普雷喜欢的皮皮公仔，圆圆的，手感很好。",
+   "vi": "Thú bông Piece mà Opray thích, tròn trịa, sờ rất sướng tay.",
+   "en": "The Piece plushie Opray likes. It is round and very nice to touch."
+  },
+  "UI.Dorm.Furniture.6008.Name": {
+   "zh": "果派抱枕",
+   "vi": "Gối Ôm Bánh Trái Cây",
+   "en": "Fruit Pie Cushion"
+  },
+  "UI.Dorm.Furniture.6008.Desc": {
+   "zh": "莱蒙喜欢的果派，做成了抱枕。闻不到香味，看着就饿了。",
+   "vi": "Bánh trái cây Laimont thích, làm thành gối ôm. Không ngửi thấy mùi thơm nhưng nhìn thôi đã đói.",
+   "en": "The fruit pie Laimont likes, made into a cushion. You cannot smell it, but just looking at it makes you hungry."
+  },
+  "UI.Dorm.Furniture.6101.Name": {
+   "zh": "船锚抱枕",
+   "vi": "Gối Ôm Mỏ Neo",
+   "en": "Anchor Cushion"
+  },
+  "UI.Dorm.Furniture.6101.Desc": {
+   "zh": "西西弗斯号的船锚，做成了软乎乎的抱枕。",
+   "vi": "Mỏ neo của Sisyphus, làm thành chiếc gối ôm mềm mại.",
+   "en": "The anchor of the Sisyphus, made into a soft cushion."
+  },
+  "UI.Dorm.Furniture.6102.Name": {
+   "zh": "西西弗斯号小船",
+   "vi": "Tàu Sisyphus Nhỏ",
+   "en": "Little Sisyphus"
+  },
+  "UI.Dorm.Furniture.6102.Desc": {
+   "zh": "缩小版的西西弗斯号，摆在床头，像随时准备启航。",
+   "vi": "Tàu Sisyphus phiên bản thu nhỏ, đặt ở đầu giường, như lúc nào cũng sẵn sàng ra khơi.",
+   "en": "A miniature Sisyphus. On the bedside it looks ready to set sail at any moment."
+  },
+  "UI.Claw.OwnerLine.6001": {
+   "zh": "辣椒！你怎么知道我爱吃辣——等等，这个不能吃吧？",
+   "vi": "Ớt! Sao cậu biết tôi thích ăn c… khoan, cái này đâu có ăn được nhỉ?",
+   "en": "A chili! How did you know I love spi… Wait, this isn't edible, is it?"
+  },
+  "UI.Claw.OwnerLine.6002": {
+   "zh": "是葡萄……谢谢你，领航者。下次我请你吃真的。",
+   "vi": "Là nho… Cảm ơn cậu, Người Dẫn Lối. Lần sau tôi mời cậu ăn nho thật.",
+   "en": "Grapes… Thank you, Navigator. Next time, let me treat you to real ones."
+  },
+  "UI.Claw.OwnerLine.6003": {
+   "zh": "一本打不开的书？嘿嘿，正好拿来垫着偷懒。",
+   "vi": "Một quyển sách không mở ra được? Hê hê, vừa hay lấy kê đầu trốn việc.",
+   "en": "A book that won't open? Hehe, perfect for a pillow while I slack off."
+  },
+  "UI.Claw.OwnerLine.6004": {
+   "zh": "喵——（绕着猫窝转了三圈，钻了进去）",
+   "vi": "Meo — (đi vòng quanh ổ mèo ba vòng rồi chui vào)",
+   "en": "Meow— (walks around the cat bed three times, then crawls in)"
+  },
+  "UI.Claw.OwnerLine.6005": {
+   "zh": "古典乐唱片！扫描结果显示——我的心情指数上升了 37%。",
+   "vi": "Đĩa nhạc cổ điển! Kết quả quét cho thấy: chỉ số tâm trạng của tôi đã tăng 37%.",
+   "en": "A classical record! My scan shows that my mood index has risen by 37%."
+  },
+  "UI.Claw.OwnerLine.6006": {
+   "zh": "沙滩椅……等有太阳的时候，借我躺一会儿。",
+   "vi": "Ghế bãi biển… Đợi hôm nào có nắng, cho tôi mượn nằm một lát nhé.",
+   "en": "A beach chair… When the sun comes out, let me lie on it for a while."
+  },
+  "UI.Claw.OwnerLine.6007": {
+   "zh": "我、我才不喜欢毛茸茸的！……不过放着也行。",
+   "vi": "T-tớ còn lâu mới thích mấy thứ xù bông nhé! …Nhưng để đây cũng được.",
+   "en": "I-I don't like fluffy things, okay?! …But fine, it can stay."
+  },
+  "UI.Claw.OwnerLine.6008": {
+   "zh": "果派！烤得刚刚好的颜色，看着就饿了。",
+   "vi": "Bánh trái cây! Màu nướng vừa tới, nhìn thôi đã thấy đói rồi.",
+   "en": "Fruit pie! Baked to just the right color. It makes me hungry just looking at it."
+  },
+  "UI.Claw.CommonPrize": {
+   "zh": "船上的通用玩偶",
+   "vi": "Thú bông chung trên tàu",
+   "en": "General plushie of the ship"
+  },
+  "UI.ActivityPage.spring.TabName": {
+   "zh": "新春活动",
+   "vi": "Sự Kiện Tân Xuân",
+   "en": "Spring Festival Event"
+  },
+  "UI.ActivityPage.spring.Time": {
+   "zh": "试玩",
+   "vi": "Chơi thử",
+   "en": "Trial"
+  },
+  "UI.ActivityPage.spring.Slogan": {
+   "zh": "和船员一起布阵，守住年货车。",
+   "vi": "Cùng thuyền viên bày trận, giữ vững xe hàng Tết.",
+   "en": "Set up your lines with the crew and hold the festival cart."
+  },
+  "UI.SpringGallery.Excerpt0": {
+   "zh": "猜灯谜、玩套圈，攒福币兑年货",
+   "vi": "Đoán đố đèn, chơi ném vòng, tích Xu Phúc đổi hàng Tết",
+   "en": "Solve lantern riddles, toss rings, and trade the Fortune Coins you earn for festival goods"
+  },
+  "UI.SpringMinigames.FreeDaily": {
+   "zh": "每日首次免费，选个喜欢的小游戏吧！",
+   "vi": "Mỗi ngày miễn phí lần đầu, hãy chọn trò chơi nhỏ bạn thích!",
+   "en": "The first game each day is free. Pick the mini-game you like!"
+  },
+  "UI.SpringGallery.Excerpt1": {
+   "zh": "灯谜写在花灯下，猜对了，便能点亮一盏灯。",
+   "vi": "Câu đố viết dưới hoa đăng, đoán đúng là thắp sáng được một chiếc đèn.",
+   "en": "The riddles are written under the lanterns. Guess right, and you light one up."
+  },
+  "UI.LanternRiddle.RulesText": {
+   "zh": "每轮10题，每题30秒。四选一，答对点亮花灯，连对加分并多得福币。",
+   "vi": "Mỗi lượt 10 câu, mỗi câu 30 giây. Chọn 1 trong 4, trả lời đúng thì thắp sáng hoa đăng, đúng liên tiếp được cộng điểm và nhận thêm Xu Phúc.",
+   "en": "10 riddles per round, 30 seconds each. Pick one of four answers; a right one lights a lantern, and a streak brings bonus points and more Fortune Coins."
+  },
+  "UI.SpringMinigames.RiddleInfo": {
+   "zh": "32 题传统春节谜库 · 30 秒倒计时 · 连对赢福币",
+   "vi": "Kho 32 câu đố Tết truyền thống · Đếm ngược 30 giây · Đúng liên tiếp thắng Xu Phúc",
+   "en": "32 traditional Spring Festival riddles · 30-second countdown · Streaks win Fortune Coins"
+  },
+  "UI.RingToss.VarietyDesc": {
+   "zh": "年货与 QQ 手办 · 挂稳即中 · 每局 20 圈",
+   "vi": "Hàng Tết và tượng QQ · Mắc chắc là trúng · Mỗi ván 20 vòng",
+   "en": "Festival goods and QQ figures · It counts once the ring hangs steady · 20 rings per game"
+  },
+  "UI.RingToss.HoldHint": {
+   "zh": "向下拉，松手抛圈。套住或挂稳不掉就算中！",
+   "vi": "Kéo xuống rồi thả tay để ném vòng. Tròng vào hoặc mắc chắc không rơi là trúng!",
+   "en": "Pull down and let go to toss a ring. If it lands around a prize or hangs on without falling, it counts!"
+  },
+  "UI.RingToss.Guide.Caught": {
+   "zh": "套住底座，或围住主体、挂到肩部并停稳才算中。普通奖中一次就收走。",
+   "vi": "Phải tròng vào đế, hoặc vòng quanh thân, mắc ở vai và nằm yên mới tính trúng. Giải thường trúng một lần là được lấy đi.",
+   "en": "It only counts if the ring lands around the base, or goes around the body or hangs on the shoulders and comes to rest. A regular prize is taken away after one hit."
+  },
+  "UI.RingToss.Guide.Outside": {
+   "zh": "只搭外侧、耳尖或头顶，停稳也不算。擦边滑落不计奖。",
+   "vi": "Chỉ tựa vào mép ngoài, đầu tai hoặc đỉnh đầu thì dù nằm yên cũng không tính. Sượt qua rồi trượt xuống không có giải.",
+   "en": "A ring that only rests against the outside, on the tip of an ear or on top of the head does not count, even if it stays there. Grazing a prize and sliding off wins nothing."
+  },
+  "UI.RingToss.Guide.Speed": {
+   "zh": "正式局特奖还会前后移动。可重复套中。每中一次，速度增加初速的 16%，下局重置。",
+   "vi": "Trong ván chính thức, giải đặc biệt còn di chuyển tới lui và có thể trúng nhiều lần. Mỗi lần trúng, tốc độ tăng thêm 16% tốc độ ban đầu, ván sau đặt lại.",
+   "en": "In a real game the grand prize also moves back and forth, and it can be hit again and again. Each hit raises its speed by 16% of the starting speed; the next game resets it."
+  },
+  "UI.RingToss.Guide.Round": {
+   "zh": "每局 20 圈，前四排每局换位置。结算可返回或再来一局。练习不影响正式局。",
+   "vi": "Mỗi ván 20 vòng, bốn hàng đầu đổi chỗ sau mỗi ván. Khi kết toán có thể quay lại hoặc chơi thêm ván nữa. Luyện tập không ảnh hưởng ván chính thức.",
+   "en": "20 rings per game; the first four rows change places every game. At the end you can go back or play again. Practice does not affect real games."
+  },
+  "UI.RingToss.Tier5": {
+   "zh": "特等奖",
+   "vi": "Giải Đặc Biệt",
+   "en": "Grand Prize"
+  },
+  "UI.RingToss.Tier4": {
+   "zh": "一等奖",
+   "vi": "Giải Nhất",
+   "en": "First Prize"
+  },
+  "UI.RingToss.Tier3": {
+   "zh": "二等奖",
+   "vi": "Giải Nhì",
+   "en": "Second Prize"
+  },
+  "UI.RingToss.Tier2": {
+   "zh": "三等奖",
+   "vi": "Giải Ba",
+   "en": "Third Prize"
+  },
+  "UI.RingToss.Tier1": {
+   "zh": "四等奖",
+   "vi": "Giải Tư",
+   "en": "Fourth Prize"
+  },
+  "UI.RingToss.GrandLantern": {
+   "zh": "金福灯笼",
+   "vi": "Đèn Lồng Phúc Vàng",
+   "en": "Golden Fortune Lantern"
+  },
+  "UI.RingToss.GrandKoi": {
+   "zh": "锦鲤跃浪",
+   "vi": "Cá Koi Vượt Sóng",
+   "en": "Koi Leaping the Waves"
+  },
+  "UI.RingToss.GrandRabbit": {
+   "zh": "月兔捧福",
+   "vi": "Thỏ Ngọc Nâng Phúc",
+   "en": "Moon Rabbit Bearing Fortune"
+  },
+  "UI.RingToss.GrandLion": {
+   "zh": "金狮抱彩球",
+   "vi": "Sư Tử Vàng Ôm Tú Cầu",
+   "en": "Golden Lion with a Silk Ball"
+  },
+  "UI.RingToss.GrandDragon": {
+   "zh": "玉龙衔珠",
+   "vi": "Rồng Ngọc Ngậm Châu",
+   "en": "Jade Dragon Holding a Pearl"
+  },
+  "UI.RingToss.Peach": {
+   "zh": "仙桃",
+   "vi": "Tiên Đào",
+   "en": "Peach of Immortality"
+  },
+  "UI.RingToss.Apple": {
+   "zh": "红苹果",
+   "vi": "Táo Đỏ",
+   "en": "Red Apple"
+  },
+  "UI.RingToss.Crackers": {
+   "zh": "红金鞭炮",
+   "vi": "Pháo Đỏ Vàng",
+   "en": "Red and Gold Firecrackers"
+  },
+  "UI.RingToss.Pouch": {
+   "zh": "锦福袋",
+   "vi": "Túi Gấm Phúc",
+   "en": "Brocade Fortune Pouch"
+  },
+  "UI.RingToss.Prize.Porcelain11": {
+   "zh": "青花玲珑提梁壶",
+   "vi": "Ấm Quai Xách Hoa Lam Chạm Lộng",
+   "en": "Blue-and-White Openwork Handled Teapot"
+  },
+  "UI.RingToss.Prize.Porcelain12": {
+   "zh": "粉彩石榴水盂",
+   "vi": "Thủy Vu Phấn Thái Hình Lựu",
+   "en": "Famille-Rose Pomegranate Water Pot"
+  },
+  "UI.RingToss.Prize.Porcelain13": {
+   "zh": "斗彩莲池游鱼抱月瓶",
+   "vi": "Bình Bão Nguyệt Đấu Thái Cá Bơi Hồ Sen",
+   "en": "Doucai Moon Flask with Fish in a Lotus Pond"
+  },
+  "UI.RingToss.Prize.Porcelain14": {
+   "zh": "影青刻莲盖罐",
+   "vi": "Hũ Có Nắp Ảnh Thanh Khắc Sen",
+   "en": "Yingqing Lidded Jar with Carved Lotus"
+  },
+  "UI.RingToss.Prize.Porcelain15": {
+   "zh": "青花缠枝莲梅瓶",
+   "vi": "Mai Bình Hoa Lam Sen Dây",
+   "en": "Blue-and-White Meiping with Lotus Scrolls"
+  },
+  "UI.RingToss.Prize.Porcelain16": {
+   "zh": "郎窑红釉葫芦瓶",
+   "vi": "Bình Hồ Lô Men Đỏ Lang Diêu",
+   "en": "Langyao Red-Glazed Gourd Vase"
+  },
+  "UI.RingToss.Prize.Porcelain17": {
+   "zh": "粉彩喜上眉梢天球瓶",
+   "vi": "Bình Thiên Cầu Phấn Thái Hỷ Thượng Mi Sao",
+   "en": "Famille-Rose Globular Vase with Magpies on Plum Branches"
+  },
+  "UI.LionRhythm.Name": {
+   "zh": "醒狮采青",
+   "vi": "Múa Lân Hái Lộc",
+   "en": "Lion Dance: Plucking the Greens"
+  },
+  "UI.LionRhythm.Desc": {
+   "zh": "跟着鼓点跃上梅花桩，最后一拍双鼓齐鸣，跃起采青！",
+   "vi": "Theo nhịp trống nhảy lên Mai Hoa Thung, nhịp cuối hai trống cùng vang, tung mình hái lộc!",
+   "en": "Follow the drumbeat up the plum blossom poles. On the last beat both drums sound together: leap and pluck the greens!"
+  },
+  "UI.LionRhythm.Tag": {
+   "zh": "四轨音游 · 52 秒",
+   "vi": "Âm nhạc 4 làn · 52 giây",
+   "en": "Four-lane rhythm game · 52 s"
+  },
+  "UI.LionRhythm.ZoneHow": {
+   "zh": "入鼓区就能敲，正拍绝佳 · 长条按住，金色同敲",
+   "vi": "Nốt vào vùng trống là gõ được, đúng nhịp là Tuyệt Hảo · Nốt dài giữ đến hết, nốt vàng gõ cùng lúc",
+   "en": "Hit a note as soon as it enters the drum zone; right on the beat is Perfect · Hold the long bars to the end, hit golden notes together"
+  },
+  "UI.LionRhythm.ZoneSwipe": {
+   "zh": "顺箭头滑 · 键盘 ← → ↑，挑战另有 ↓",
+   "vi": "Vuốt theo mũi tên · Bàn phím ← → ↑, chế độ thử thách có thêm ↓",
+   "en": "Swipe along the arrows · Keyboard ← → ↑, plus ↓ in challenge mode"
+  },
+  "UI.LionRhythm.Lesson2": {
+   "zh": "双押：两枚金音落下时，同时敲最外侧的两面鼓。",
+   "vi": "Song áp: khi hai nốt vàng rơi xuống, gõ cùng lúc hai mặt trống ngoài cùng.",
+   "en": "Double: when two golden notes come down, hit the two outermost drums together."
+  },
+  "UI.LionRhythm.Lesson6": {
+   "zh": "采青：最后一拍，双手同时敲中间两面鼓！",
+   "vi": "Hái lộc: nhịp cuối cùng, hai tay cùng gõ hai mặt trống ở giữa!",
+   "en": "Plucking the greens: on the last beat, hit the two middle drums with both hands!"
+  },
+  "UI.SpringActivity.Night.Title": {
+   "zh": "百灯巡夜 · 驱年兽",
+   "vi": "Trăm Đèn Tuần Đêm · Đuổi Niên Thú",
+   "en": "Hundred-Lantern Night Watch · Driving Off the Nian"
+  },
+  "UI.SpringActivity.Night.BattleTag": {
+   "zh": "巡灯小队自动攻击 · 点按灯台引燃机关",
+   "vi": "Đội tuần đèn tự động tấn công · Chạm vào đài đèn để kích hoạt cơ quan",
+   "en": "The lantern patrol attacks on its own · Tap a lantern stand to set off its device"
+  },
+  "UI.SpringActivity.Trial.Description": {
+   "zh": "编队出战，通关后点亮当前街区。",
+   "vi": "Lập đội xuất chiến, vượt ải sẽ thắp sáng khu phố hiện tại.",
+   "en": "Send out a team; clearing the stage lights up the current street."
+  },
+  "UI.SpringActivity.Night.Teach": {
+   "zh": "等带盾敌人走进灯台范围，再点亮灯台破盾。放早了可等灯台恢复。",
+   "vi": "Đợi kẻ địch mang khiên bước vào phạm vi đài đèn rồi hãy thắp để phá khiên. Nếu lỡ thắp sớm thì chờ đài đèn hồi phục.",
+   "en": "Wait until a shielded enemy walks into range of a lantern stand, then light it to break the shield. If you were too early, wait for the stand to recover."
+  },
+  "UI.SpringActivity.Night.LinkTeach": {
+   "zh": "西口引燃后依次传到中段、东口；单响更快，但会让后续传火中断。",
+   "vi": "Thắp ở cửa Tây, lửa sẽ truyền lần lượt tới đoạn giữa rồi cửa Đông; thắp lẻ thì nhanh hơn nhưng làm đứt chuỗi truyền lửa phía sau.",
+   "en": "Light the west gate and the fire passes on to the middle and then the east gate. Lighting a single stand is faster but breaks the chain behind it."
+  },
+  "UI.SpringActivity.Night.BossTeach": {
+   "zh": "等年兽吞灯后点西口，三处依次引燃才能复灯；趁破防时小队会输出。",
+   "vi": "Đợi Niên Thú nuốt đèn rồi thắp cửa Tây, ba nơi lần lượt cháy lên thì đèn mới sáng lại; đội sẽ dồn sát thương trong lúc nó vỡ thế thủ.",
+   "en": "Wait for the Nian to swallow the light, then light the west gate. Only when all three catch fire in turn do the lanterns come back on; the team deals its damage while the beast is off guard."
+  },
+  "UI.SpringActivity.Ward.Intro": {
+   "zh": "灯阵护敌 · 用原版技能命中守敌破阵",
+   "vi": "Trận đèn hộ địch · Dùng kỹ năng gốc đánh trúng địch giữ trận để phá trận",
+   "en": "A lantern ward shields the enemies · Hit its guard with a regular skill to break it"
+  },
+  "UI.SpringActivity.Ward.Twin": {
+   "zh": "双灯阵 · 任意先破一阵，另一阵随之暴露",
+   "vi": "Song trận đèn · Phá một trận bất kỳ trước, trận còn lại sẽ lộ ra",
+   "en": "Twin wards · Break either one first and the other is exposed"
+  },
+  "UI.SpringActivity.Ward.Omen": {
+   "zh": "压阵精英即将吞灯 · 留技能准备破阵",
+   "vi": "Quái tinh anh áp trận sắp nuốt đèn · Để dành kỹ năng phá trận",
+   "en": "The elite holding the ward is about to swallow the light · Save a skill to break it"
+  },
+  "UI.SpringActivity.Ward.Dark": {
+   "zh": "灯灭了 · 护阵减伤 65%，用技能命中守敌复灯",
+   "vi": "Đèn đã tắt · Hộ trận giảm 65% sát thương, dùng kỹ năng đánh trúng địch giữ trận để đèn sáng lại",
+   "en": "The light is out · The ward cuts damage by 65%; hit its guard with a skill to light it again"
+  },
+  "UI.SpringActivity.Ward.Broken": {
+   "zh": "灯阵已破 · 守敌承伤提高 50%",
+   "vi": "Trận đèn đã vỡ · Địch giữ trận chịu thêm 50% sát thương",
+   "en": "The ward is broken · Its guard takes 50% more damage"
+  },
+  "UI.SpringActivity.Guard.Title": {
+   "zh": "年货守卫战",
+   "vi": "Bảo Vệ Hàng Tết",
+   "en": "Festival Goods Defense"
+  },
+  "UI.ActivityPage.spring.Rule1": {
+   "zh": "从主线推关选择关卡，通关后解锁下一关。",
+   "vi": "Chọn ải từ mục tuyến chính, vượt ải thì mở khóa ải tiếp theo.",
+   "en": "Pick a stage from the main route; clearing it unlocks the next one."
+  },
+  "UI.ActivityPage.spring.Rule2": {
+   "zh": "备战时拖动船员布阵，用本关红包购买道具。",
+   "vi": "Khi chuẩn bị, kéo thuyền viên để bày trận và dùng Lì Xì của ải này mua đạo cụ.",
+   "en": "While preparing, drag your crew into position and buy items with the Red Envelopes of the stage."
+  },
+  "UI.ActivityPage.spring.Rule4": {
+   "zh": "道具仅在本关使用，不是通关奖励，不会进入背包。",
+   "vi": "Đạo cụ chỉ dùng trong ải này, không phải phần thưởng vượt ải và không vào túi đồ.",
+   "en": "Items can only be used in that stage. They are not clear rewards and do not go to your backpack."
+  },
+  "UI.SpringActivity.GuardShop.PurchaseTip": {
+   "zh": "点击购买 · 最多 4 种，同类 3 件 · 拖动船员布阵",
+   "vi": "Chạm để mua · Tối đa 4 loại, mỗi loại 3 món · Kéo thuyền viên để bày trận",
+   "en": "Tap to buy · Up to 4 kinds, 3 of each · Drag the crew into position"
+  },
+  "UI.SpringActivity.GuardShop.Item.Fence": {
+   "zh": "防护栏",
+   "vi": "Rào Chắn",
+   "en": "Barrier"
+  },
+  "UI.SpringActivity.GuardShop.Item.Mine": {
+   "zh": "响雷地雷",
+   "vi": "Mìn Sấm",
+   "en": "Thunder Mine"
+  },
+  "UI.SpringActivity.GuardShop.Item.Slow": {
+   "zh": "冰绳陷阱",
+   "vi": "Bẫy Dây Băng",
+   "en": "Ice Rope Trap"
+  },
+  "UI.SpringActivity.GuardShop.Item.Banger": {
+   "zh": "连响鞭炮",
+   "vi": "Pháo Liên Hoàn",
+   "en": "Chain Firecrackers"
+  },
+  "UI.SpringActivity.GuardShop.Item.Fortune": {
+   "zh": "福字",
+   "vi": "Chữ Phúc",
+   "en": "Fortune Charm"
+  },
+  "UI.SpringActivity.GuardShop.Item.Shield": {
+   "zh": "护岁灯",
+   "vi": "Đèn Hộ Tuế",
+   "en": "Guardian Lantern"
+  },
+  "UI.SpringActivity.GuardShop.Effect.Fence": {
+   "zh": "拦路承伤",
+   "vi": "Chặn đường và chịu đòn",
+   "en": "Blocks the way and takes hits"
+  },
+  "UI.SpringActivity.GuardShop.Effect.Mine": {
+   "zh": "踩踏引爆",
+   "vi": "Giẫm phải là nổ",
+   "en": "Explodes when stepped on"
+  },
+  "UI.SpringActivity.GuardShop.Effect.Slow": {
+   "zh": "区域减速",
+   "vi": "Giảm tốc trong khu vực",
+   "en": "Slows enemies in an area"
+  },
+  "UI.SpringActivity.GuardShop.Effect.Banger": {
+   "zh": "范围伤害并打断小怪",
+   "vi": "Gây sát thương diện rộng và ngắt đòn quái nhỏ",
+   "en": "Damages an area and interrupts small enemies"
+  },
+  "UI.SpringActivity.GuardShop.Effect.Fortune": {
+   "zh": "抵挡两次受击",
+   "vi": "Đỡ được hai lần trúng đòn",
+   "en": "Absorbs two hits"
+  },
+  "UI.SpringActivity.GuardShop.Effect.Shield": {
+   "zh": "为年货车套盾",
+   "vi": "Tạo khiên cho xe hàng Tết",
+   "en": "Shields the festival cart"
+  },
+  "UI.SpringActivity.Guard.Stage1": {
+   "zh": "初护年货",
+   "vi": "Lần Đầu Giữ Hàng Tết",
+   "en": "First Watch"
+  },
+  "UI.SpringActivity.Guard.Stage2": {
+   "zh": "横栏守街",
+   "vi": "Rào Ngang Giữ Phố",
+   "en": "Street Barricade"
+  },
+  "UI.SpringActivity.Guard.Stage3": {
+   "zh": "夺货快手",
+   "vi": "Kẻ Cướp Hàng Nhanh Tay",
+   "en": "Quick-Fingered Thieves"
+  },
+  "UI.SpringActivity.Guard.Stage4": {
+   "zh": "减速连携",
+   "vi": "Phối Hợp Giảm Tốc",
+   "en": "Slowing in Concert"
+  },
+  "UI.SpringActivity.Guard.Stage5": {
+   "zh": "两路抢货",
+   "vi": "Cướp Hàng Hai Ngả",
+   "en": "Raid from Two Sides"
+  },
+  "UI.SpringActivity.Guard.Stage6": {
+   "zh": "拆栏精英",
+   "vi": "Tinh Anh Phá Rào",
+   "en": "Barrier-Breaking Elite"
+  },
+  "UI.SpringActivity.Guard.Stage7": {
+   "zh": "远程压阵",
+   "vi": "Áp Trận Từ Xa",
+   "en": "Pressure from Afar"
+  },
+  "UI.SpringActivity.Guard.Stage8": {
+   "zh": "双波探路",
+   "vi": "Hai Đợt Dò Đường",
+   "en": "Two Scouting Waves"
+  },
+  "UI.SpringActivity.Guard.Stage9": {
+   "zh": "寸步不让",
+   "vi": "Không Lùi Nửa Bước",
+   "en": "Not One Step Back"
+  },
+  "UI.SpringActivity.Guard.Stage10": {
+   "zh": "压岁守卫",
+   "vi": "Vệ Binh Mừng Tuổi",
+   "en": "New Year's Guardian"
+  },
+  "UI.SpringActivity.GuardShop.ObjectiveTitle": {
+   "zh": "年货车",
+   "vi": "Xe Hàng Tết",
+   "en": "Festival Cart"
+  },
+  "UI.LionRhythm.Song.NovaChapterSelect": {
+   "zh": "诺瓦·章节选择",
+   "vi": "Nova · Chọn Chương",
+   "en": "Nova · Chapter Select"
+  },
+  "UI.LionRhythm.Song.UiLogin01": {
+   "zh": "登录界面",
+   "vi": "Màn Hình Đăng Nhập",
+   "en": "Login Screen"
+  },
+  "UI.LionRhythm.Song.AvgDaily": {
+   "zh": "日常剧情",
+   "vi": "Cốt Truyện Thường Ngày",
+   "en": "Everyday Story"
+  },
+  "UI.LionRhythm.Song.GachaSequence02": {
+   "zh": "联络演出·二",
+   "vi": "Diễn Hoạt Liên Lạc · 2",
+   "en": "Recruitment Scene · 2"
+  },
+  "UI.LionRhythm.Song.Gacha": {
+   "zh": "联络界面",
+   "vi": "Màn Hình Liên Lạc",
+   "en": "Recruitment Screen"
+  },
+  "UI.LionRhythm.Song.GachaSequence01": {
+   "zh": "联络演出·一",
+   "vi": "Diễn Hoạt Liên Lạc · 1",
+   "en": "Recruitment Scene · 1"
+  },
+  "UI.LionRhythm.Song.GachaResult": {
+   "zh": "联络结果",
+   "vi": "Kết Quả Liên Lạc",
+   "en": "Recruitment Result"
+  },
+  "UI.LionRhythm.Song.SisyphusTopHome": {
+   "zh": "西西弗斯号·甲板",
+   "vi": "Sisyphus · Boong Tàu",
+   "en": "The Sisyphus · Deck"
+  },
+  "UI.LionRhythm.Song.Purchase": {
+   "zh": "商店",
+   "vi": "Cửa Hàng",
+   "en": "Shop"
+  },
+  "UI.LionRhythm.Song.NovaFight": {
+   "zh": "诺瓦·战斗",
+   "vi": "Nova · Chiến Đấu",
+   "en": "Nova · Battle"
+  },
+  "UI.LionRhythm.Song.VictoriaChapterSelect": {
+   "zh": "维多利亚·章节选择",
+   "vi": "Victoria · Chọn Chương",
+   "en": "Victoria · Chapter Select"
+  },
+  "UI.LionRhythm.Song.BattleVictoria01": {
+   "zh": "维多利亚·战斗",
+   "vi": "Victoria · Chiến Đấu",
+   "en": "Victoria · Battle"
+  },
+  "UI.LionRhythm.Song.UiAbyss01": {
+   "zh": "深渊秘境",
+   "vi": "Bí Cảnh Vực Thẳm",
+   "en": "Abyssal Secret Realm"
+  },
+  "UI.LionRhythm.Song.PrologueBossPhase1": {
+   "zh": "序章首领·一阶段",
+   "vi": "BOSS Mở Đầu · Giai Đoạn 1",
+   "en": "Prologue Boss · Phase 1"
+  },
+  "UI.LionRhythm.Song.PrologueBossPhase2": {
+   "zh": "序章首领·二阶段",
+   "vi": "BOSS Mở Đầu · Giai Đoạn 2",
+   "en": "Prologue Boss · Phase 2"
+  },
+  "UI.LionRhythm.Song.BattleResultVictory": {
+   "zh": "战斗胜利",
+   "vi": "Chiến Thắng",
+   "en": "Battle Won"
+  },
+  "UI.LionRhythm.Song.BattleResultDefeat": {
+   "zh": "战斗失利",
+   "vi": "Thất Bại",
+   "en": "Battle Lost"
+  },
+  "UI.LionRhythm.Song.AvgDaily2": {
+   "zh": "日常剧情·二",
+   "vi": "Cốt Truyện Thường Ngày · 2",
+   "en": "Everyday Story · 2"
+  },
+  "UI.LionRhythm.Song.AvgWarm": {
+   "zh": "温馨剧情",
+   "vi": "Cốt Truyện Ấm Áp",
+   "en": "Heartwarming Story"
+  },
+  "UI.LionRhythm.Song.AvgComedy": {
+   "zh": "喜剧剧情",
+   "vi": "Cốt Truyện Hài",
+   "en": "Comic Story"
+  },
+  "UI.LionRhythm.Song.AvgPrebattle": {
+   "zh": "战前剧情",
+   "vi": "Cốt Truyện Trước Trận",
+   "en": "Before the Battle"
+  },
+  "UI.LionRhythm.Song.AvgIntrigue": {
+   "zh": "悬疑剧情",
+   "vi": "Cốt Truyện Bí Ẩn",
+   "en": "Mystery Story"
+  },
+  "UI.LionRhythm.Song.AvgSadFull": {
+   "zh": "悲伤剧情·完整版",
+   "vi": "Cốt Truyện Buồn · Bản Đầy Đủ",
+   "en": "Sad Story · Full Version"
+  },
+  "UI.LionRhythm.Song.AvgSadSimple": {
+   "zh": "悲伤剧情·简版",
+   "vi": "Cốt Truyện Buồn · Bản Rút Gọn",
+   "en": "Sad Story · Short Version"
+  },
+  "UI.LionRhythm.Song.AvgSentimentalTemp": {
+   "zh": "感伤剧情",
+   "vi": "Cốt Truyện Cảm Thương",
+   "en": "Sentimental Story"
+  },
+  "UI.PipiHunt.Prop.ale-keg": {
+   "zh": "卧式小酒桶（铜龙头）",
+   "vi": "Thùng Rượu Nhỏ Nằm (Vòi Đồng)",
+   "en": "Small Lying Cask (Brass Tap)"
+  },
+  "UI.PipiHunt.Prop.armchair": {
+   "zh": "高背扶手椅",
+   "vi": "Ghế Bành Lưng Cao",
+   "en": "High-Back Armchair"
+  },
+  "UI.PipiHunt.Prop.armillary": {
+   "zh": "浑天仪",
+   "vi": "Hỗn Thiên Nghi",
+   "en": "Armillary Sphere"
+  },
+  "UI.PipiHunt.Prop.banner-stand": {
+   "zh": "兽首旗杆",
+   "vi": "Cột Cờ Đầu Thú",
+   "en": "Beast-Head Banner Stand"
+  },
+  "UI.PipiHunt.Prop.book-stack": {
+   "zh": "书堆",
+   "vi": "Chồng Sách",
+   "en": "Stack of Books"
+  },
+  "UI.PipiHunt.Prop.bottle-crate": {
+   "zh": "酒瓶木箱",
+   "vi": "Thùng Gỗ Đựng Chai Rượu",
+   "en": "Crate of Bottles"
+  },
+  "UI.PipiHunt.Prop.bronze-bell": {
+   "zh": "铜钟（橡木钟架）",
+   "vi": "Chuông Đồng (Giá Gỗ Sồi)",
+   "en": "Bronze Bell (Oak Frame)"
+  },
+  "UI.PipiHunt.Prop.bust": {
+   "zh": "大理石半身像",
+   "vi": "Tượng Bán Thân Cẩm Thạch",
+   "en": "Marble Bust"
+  },
+  "UI.PipiHunt.Prop.candelabra": {
+   "zh": "三叉银烛台",
+   "vi": "Chân Nến Bạc Ba Nhánh",
+   "en": "Three-Armed Silver Candelabra"
+  },
+  "UI.PipiHunt.Prop.cane-stand": {
+   "zh": "权杖架",
+   "vi": "Giá Gậy Quyền Trượng",
+   "en": "Cane Stand"
+  },
+  "UI.PipiHunt.Prop.cellar-crate": {
+   "zh": "铁箍窖藏木箱（带提灯）",
+   "vi": "Thùng Gỗ Hầm Rượu Đai Sắt (Kèm Đèn Xách)",
+   "en": "Iron-Bound Cellar Crate (with Lantern)"
+  },
+  "UI.PipiHunt.Prop.chesterfield": {
+   "zh": "切斯特菲尔德长沙发",
+   "vi": "Sofa Dài Chesterfield",
+   "en": "Chesterfield Sofa"
+  },
+  "UI.PipiHunt.Prop.cheval-mirror": {
+   "zh": "尖拱落地穿衣镜",
+   "vi": "Gương Đứng Vòm Nhọn",
+   "en": "Pointed-Arch Cheval Mirror"
+  },
+  "UI.PipiHunt.Prop.clipped-yew": {
+   "zh": "修剪紫杉（三层）",
+   "vi": "Cây Thủy Tùng Cắt Tỉa (Ba Tầng)",
+   "en": "Clipped Yew (Three Tiers)"
+  },
+  "UI.PipiHunt.Prop.coal-scuttle": {
+   "zh": "煤斗",
+   "vi": "Xô Đựng Than",
+   "en": "Coal Scuttle"
+  },
+  "UI.PipiHunt.Prop.copper-pot": {
+   "zh": "铜汤锅",
+   "vi": "Nồi Súp Đồng",
+   "en": "Copper Pot"
+  },
+  "UI.PipiHunt.Prop.cravat-chest": {
+   "zh": "领巾抽屉柜",
+   "vi": "Tủ Ngăn Kéo Đựng Khăn Quàng",
+   "en": "Cravat Chest"
+  },
+  "UI.PipiHunt.Prop.dining-chair": {
+   "zh": "尖拱高背餐椅",
+   "vi": "Ghế Ăn Lưng Cao Vòm Nhọn",
+   "en": "Pointed-Arch Dining Chair"
+  },
+  "UI.PipiHunt.Prop.document-chest": {
+   "zh": "铁箍文书匣",
+   "vi": "Hộp Văn Thư Đai Sắt",
+   "en": "Iron-Bound Document Chest"
+  },
+  "UI.PipiHunt.Prop.dumbwaiter": {
+   "zh": "三层旋转餐架",
+   "vi": "Kệ Thức Ăn Xoay Ba Tầng",
+   "en": "Three-Tier Revolving Dumbwaiter"
+  },
+  "UI.PipiHunt.Prop.file-box-stack": {
+   "zh": "卷宗箱堆",
+   "vi": "Chồng Hộp Hồ Sơ",
+   "en": "Stack of File Boxes"
+  },
+  "UI.PipiHunt.Prop.flour-sack": {
+   "zh": "面粉麻袋",
+   "vi": "Bao Tải Bột Mì",
+   "en": "Flour Sack"
+  },
+  "UI.PipiHunt.Prop.gilt-harp": {
+   "zh": "镀金竖琴",
+   "vi": "Đàn Hạc Mạ Vàng",
+   "en": "Gilt Harp"
+  },
+  "UI.PipiHunt.Prop.globe": {
+   "zh": "立式地球仪",
+   "vi": "Quả Địa Cầu Đứng",
+   "en": "Floor Globe"
+  },
+  "UI.PipiHunt.Prop.grain-sack": {
+   "zh": "粮食麻袋",
+   "vi": "Bao Tải Lương Thực",
+   "en": "Grain Sack"
+  },
+  "UI.PipiHunt.Prop.gramophone": {
+   "zh": "金喇叭留声机",
+   "vi": "Máy Hát Loa Vàng",
+   "en": "Gold-Horned Gramophone"
+  },
+  "UI.PipiHunt.Prop.grandfather-clock": {
+   "zh": "落地祖父钟",
+   "vi": "Đồng Hồ Cây",
+   "en": "Grandfather Clock"
+  },
+  "UI.PipiHunt.Prop.hat-box": {
+   "zh": "帽盒（叠放，顶上一顶丝绒高礼帽）",
+   "vi": "Hộp Mũ (Xếp Chồng, Trên Cùng Là Mũ Chóp Cao Nhung)",
+   "en": "Hat Boxes (Stacked, a Velvet Top Hat on Top)"
+  },
+  "UI.PipiHunt.Prop.iron-bench": {
+   "zh": "铁艺长椅",
+   "vi": "Ghế Băng Sắt Uốn",
+   "en": "Wrought-Iron Bench"
+  },
+  "UI.PipiHunt.Prop.knight-armour": {
+   "zh": "整身骑士铁甲",
+   "vi": "Bộ Giáp Kỵ Sĩ Toàn Thân",
+   "en": "Full Suit of Knight's Armor"
+  },
+  "UI.PipiHunt.Prop.map-scroll-urn": {
+   "zh": "地图卷轴桶",
+   "vi": "Ống Đựng Cuộn Bản Đồ",
+   "en": "Map Scroll Urn"
+  },
+  "UI.PipiHunt.Prop.music-stand": {
+   "zh": "黄铜乐谱架",
+   "vi": "Giá Nhạc Đồng Thau",
+   "en": "Brass Music Stand"
+  },
+  "UI.PipiHunt.Prop.newspaper-stack": {
+   "zh": "报纸捆",
+   "vi": "Bó Báo",
+   "en": "Bundle of Newspapers"
+  },
+  "UI.PipiHunt.Prop.oak-barrel": {
+   "zh": "橡木桶",
+   "vi": "Thùng Gỗ Sồi",
+   "en": "Oak Barrel"
+  },
+  "UI.PipiHunt.Prop.oil-lantern": {
+   "zh": "铁皮提灯",
+   "vi": "Đèn Xách Vỏ Sắt",
+   "en": "Tin Lantern"
+  },
+  "UI.PipiHunt.Prop.pew": {
+   "zh": "哥特橡木长椅",
+   "vi": "Ghế Dài Gỗ Sồi Gothic",
+   "en": "Gothic Oak Pew"
+  },
+  "UI.PipiHunt.Prop.preserve-crock": {
+   "zh": "腌渍陶罐",
+   "vi": "Hũ Sành Ngâm Muối",
+   "en": "Preserve Crock"
+  },
+  "UI.PipiHunt.Prop.reading-lectern": {
+   "zh": "哥特读经台",
+   "vi": "Bục Đọc Kinh Gothic",
+   "en": "Gothic Reading Lectern"
+  },
+  "UI.PipiHunt.Prop.record-crate": {
+   "zh": "黑胶唱片木箱",
+   "vi": "Thùng Gỗ Đựng Đĩa Than",
+   "en": "Crate of Vinyl Records"
+  },
+  "UI.PipiHunt.Prop.rose-bush": {
+   "zh": "玫瑰丛",
+   "vi": "Bụi Hoa Hồng",
+   "en": "Rose Bush"
+  },
+  "UI.PipiHunt.Prop.shoe-vitrine": {
+   "zh": "皮鞋展示箱",
+   "vi": "Tủ Trưng Bày Giày Da",
+   "en": "Shoe Vitrine"
+  },
+  "UI.PipiHunt.Prop.sideboard": {
+   "zh": "雕花橡木边柜",
+   "vi": "Tủ Búp Phê Gỗ Sồi Chạm Hoa",
+   "en": "Carved Oak Sideboard"
+  },
+  "UI.PipiHunt.Prop.stone-urn": {
+   "zh": "石瓮（常春藤）",
+   "vi": "Vại Đá (Thường Xuân)",
+   "en": "Stone Urn (Ivy)"
+  },
+  "UI.PipiHunt.Prop.storage-crate": {
+   "zh": "储物木箱",
+   "vi": "Thùng Gỗ Chứa Đồ",
+   "en": "Storage Crate"
+  },
+  "UI.PipiHunt.Prop.strongbox": {
+   "zh": "铁皮钱箱",
+   "vi": "Két Tiền Vỏ Sắt",
+   "en": "Iron Strongbox"
+  },
+  "UI.PipiHunt.Prop.telescope": {
+   "zh": "黄铜望远镜",
+   "vi": "Kính Viễn Vọng Đồng Thau",
+   "en": "Brass Telescope"
+  },
+  "UI.PipiHunt.Prop.topiary-ball": {
+   "zh": "黄杨球石盆",
+   "vi": "Chậu Đá Hoàng Dương Hình Cầu",
+   "en": "Boxwood Ball in a Stone Pot"
+  },
+  "UI.PipiHunt.Prop.treasure-chest": {
+   "zh": "铁箍宝箱",
+   "vi": "Rương Báu Đai Sắt",
+   "en": "Iron-Bound Treasure Chest"
+  },
+  "UI.PipiHunt.Prop.vinyl": {
+   "zh": "黑胶唱片",
+   "vi": "Đĩa Than",
+   "en": "Vinyl Record"
+  },
+  "UI.PipiHunt.Prop.votive-stand": {
+   "zh": "铁艺许愿烛架",
+   "vi": "Giá Nến Cầu Nguyện Sắt Uốn",
+   "en": "Wrought-Iron Votive Stand"
+  },
+  "UI.PipiHunt.Prop.wheelbarrow": {
+   "zh": "独轮推车",
+   "vi": "Xe Cút Kít",
+   "en": "Wheelbarrow"
+  },
+  "UI.PipiHunt.Prop.wine-cask": {
+   "zh": "橡木酒桶",
+   "vi": "Thùng Rượu Gỗ Sồi",
+   "en": "Oak Wine Cask"
+  },
+  "UI.PipiHunt.Prop.wine-cooler": {
+   "zh": "银冰酒桶",
+   "vi": "Xô Ướp Rượu Bạc",
+   "en": "Silver Wine Cooler"
+  },
+  "UI.PipiHunt.Prop.wingback-chair": {
+   "zh": "墨绿丝绒高背翼椅（阅读椅）",
+   "vi": "Ghế Cánh Lưng Cao Nhung Xanh Rêu (Ghế Đọc Sách)",
+   "en": "Dark Green Velvet Wingback (Reading Chair)"
+  },
+  "UI.PipiHunt.Prop.attic_crate": {
+   "zh": "小木箱",
+   "vi": "Thùng Gỗ Nhỏ",
+   "en": "Small Crate"
+  },
+  "UI.PipiHunt.Prop.attic_sheeted_chair": {
+   "zh": "蒙布扶手椅",
+   "vi": "Ghế Bành Phủ Vải",
+   "en": "Sheeted Armchair"
+  },
+  "UI.PipiHunt.Prop.attic_telescope": {
+   "zh": "黄铜望远镜",
+   "vi": "Kính Viễn Vọng Đồng Thau",
+   "en": "Brass Telescope"
+  },
+  "UI.PipiHunt.Prop.balcony_lantern": {
+   "zh": "铸铁柱灯",
+   "vi": "Đèn Trụ Gang",
+   "en": "Cast-Iron Post Lamp"
+  },
+  "UI.PipiHunt.Prop.balcony_stone_urn": {
+   "zh": "石瓮修剪黄杨",
+   "vi": "Hoàng Dương Cắt Tỉa Trong Vại Đá",
+   "en": "Clipped Boxwood in a Stone Urn"
+  },
+  "UI.PipiHunt.Prop.linen_cloth_bolt": {
+   "zh": "卷布匹",
+   "vi": "Cuộn Vải",
+   "en": "Bolt of Cloth"
+  },
+  "UI.PipiHunt.Prop.linen_laundry_basket": {
+   "zh": "藤编布草篮",
+   "vi": "Giỏ Mây Đựng Đồ Vải",
+   "en": "Wicker Laundry Basket"
+  },
+  "UI.PipiHunt.Prop.linen_dress_form": {
+   "zh": "裁缝人台",
+   "vi": "Ma-nơ-canh Thợ May",
+   "en": "Dress Form"
+  },
+  "UI.PipiHunt.Prop.suite_gingerbread_tin": {
+   "zh": "旧姜饼铁盒",
+   "vi": "Hộp Thiếc Bánh Gừng Cũ",
+   "en": "Old Gingerbread Tin"
+  },
+  "UI.PipiHunt.Prop.suite_iron_chest": {
+   "zh": "铁箍旧箱",
+   "vi": "Rương Cũ Đai Sắt",
+   "en": "Old Iron-Bound Chest"
+  },
+  "UI.PipiHunt.Prop.suite_veiled_mirror": {
+   "zh": "蒙布立镜",
+   "vi": "Gương Đứng Phủ Vải",
+   "en": "Veiled Mirror"
+  },
+  "UI.PipiHunt.Prop.westroom_hatbox": {
+   "zh": "丝绒帽盒",
+   "vi": "Hộp Mũ Bọc Nhung",
+   "en": "Velvet Hat Box"
+  },
+  "UI.PipiHunt.Prop.westroom_valise": {
+   "zh": "皮革旅行箱",
+   "vi": "Va-li Da",
+   "en": "Leather Valise"
+  },
+  "UI.PipiHunt.Prop.westroom_washstand": {
+   "zh": "大理石盥洗台",
+   "vi": "Bàn Rửa Mặt Cẩm Thạch",
+   "en": "Marble Washstand"
+  },
+  "UI.PipiHunt.Prop.ale_keg": {
+   "zh": "卧式小酒桶（铜龙头）",
+   "vi": "Thùng Rượu Nhỏ Nằm (Vòi Đồng)",
+   "en": "Small Lying Cask (Brass Tap)"
+  },
+  "UI.PipiHunt.Prop.armillary_sphere": {
+   "zh": "浑天仪",
+   "vi": "Hỗn Thiên Nghi",
+   "en": "Armillary Sphere"
+  },
+  "UI.PipiHunt.Prop.banner_stand": {
+   "zh": "兽首旗杆",
+   "vi": "Cột Cờ Đầu Thú",
+   "en": "Beast-Head Banner Stand"
+  },
+  "UI.PipiHunt.Prop.book_stack": {
+   "zh": "书堆",
+   "vi": "Chồng Sách",
+   "en": "Stack of Books"
+  },
+  "UI.PipiHunt.Prop.bottle_crate": {
+   "zh": "酒瓶木箱",
+   "vi": "Thùng Gỗ Đựng Chai Rượu",
+   "en": "Crate of Bottles"
+  },
+  "UI.PipiHunt.Prop.brass_telescope": {
+   "zh": "黄铜望远镜",
+   "vi": "Kính Viễn Vọng Đồng Thau",
+   "en": "Brass Telescope"
+  },
+  "UI.PipiHunt.Prop.bronze_bell": {
+   "zh": "铜钟（橡木钟架）",
+   "vi": "Chuông Đồng (Giá Gỗ Sồi)",
+   "en": "Bronze Bell (Oak Frame)"
+  },
+  "UI.PipiHunt.Prop.cane_stand": {
+   "zh": "权杖架",
+   "vi": "Giá Gậy Quyền Trượng",
+   "en": "Cane Stand"
+  },
+  "UI.PipiHunt.Prop.clipped_yew": {
+   "zh": "修剪紫杉（三层）",
+   "vi": "Cây Thủy Tùng Cắt Tỉa (Ba Tầng)",
+   "en": "Clipped Yew (Three Tiers)"
+  },
+  "UI.PipiHunt.Prop.coal_scuttle": {
+   "zh": "煤斗",
+   "vi": "Xô Đựng Than",
+   "en": "Coal Scuttle"
+  },
+  "UI.PipiHunt.Prop.copper_pot": {
+   "zh": "铜汤锅",
+   "vi": "Nồi Súp Đồng",
+   "en": "Copper Pot"
+  },
+  "UI.PipiHunt.Prop.cravat_chest": {
+   "zh": "领巾抽屉柜",
+   "vi": "Tủ Ngăn Kéo Đựng Khăn Quàng",
+   "en": "Cravat Chest"
+  },
+  "UI.PipiHunt.Prop.dining_chair": {
+   "zh": "尖拱高背餐椅",
+   "vi": "Ghế Ăn Lưng Cao Vòm Nhọn",
+   "en": "Pointed-Arch Dining Chair"
+  },
+  "UI.PipiHunt.Prop.document_chest": {
+   "zh": "铁箍文书匣",
+   "vi": "Hộp Văn Thư Đai Sắt",
+   "en": "Iron-Bound Document Chest"
+  },
+  "UI.PipiHunt.Prop.floor_globe": {
+   "zh": "立式地球仪",
+   "vi": "Quả Địa Cầu Đứng",
+   "en": "Floor Globe"
+  },
+  "UI.PipiHunt.Prop.flour_sack": {
+   "zh": "面粉麻袋",
+   "vi": "Bao Tải Bột Mì",
+   "en": "Flour Sack"
+  },
+  "UI.PipiHunt.Prop.gilt_harp": {
+   "zh": "镀金竖琴",
+   "vi": "Đàn Hạc Mạ Vàng",
+   "en": "Gilt Harp"
+  },
+  "UI.PipiHunt.Prop.grain_sack": {
+   "zh": "粮食麻袋",
+   "vi": "Bao Tải Lương Thực",
+   "en": "Grain Sack"
+  },
+  "UI.PipiHunt.Prop.hat_box": {
+   "zh": "帽盒（叠放，顶上一顶丝绒高礼帽）",
+   "vi": "Hộp Mũ (Xếp Chồng, Trên Cùng Là Mũ Chóp Cao Nhung)",
+   "en": "Hat Boxes (Stacked, a Velvet Top Hat on Top)"
+  },
+  "UI.PipiHunt.Prop.iron-chest": {
+   "zh": "铁箍旧箱",
+   "vi": "Rương Cũ Đai Sắt",
+   "en": "Old Iron-Bound Chest"
+  },
+  "UI.PipiHunt.Prop.iron_bench": {
+   "zh": "铁艺长椅",
+   "vi": "Ghế Băng Sắt Uốn",
+   "en": "Wrought-Iron Bench"
+  },
+  "UI.PipiHunt.Prop.knight_armour": {
+   "zh": "整身骑士铁甲",
+   "vi": "Bộ Giáp Kỵ Sĩ Toàn Thân",
+   "en": "Full Suit of Knight's Armor"
+  },
+  "UI.PipiHunt.Prop.map_scroll_urn": {
+   "zh": "地图卷轴桶",
+   "vi": "Ống Đựng Cuộn Bản Đồ",
+   "en": "Map Scroll Urn"
+  },
+  "UI.PipiHunt.Prop.music_stand": {
+   "zh": "黄铜乐谱架",
+   "vi": "Giá Nhạc Đồng Thau",
+   "en": "Brass Music Stand"
+  },
+  "UI.PipiHunt.Prop.newspaper_stack": {
+   "zh": "报纸捆",
+   "vi": "Bó Báo",
+   "en": "Bundle of Newspapers"
+  },
+  "UI.PipiHunt.Prop.noble_baroque_mirror": {
+   "zh": "巴洛克鎏金落地立镜",
+   "vi": "Gương Đứng Baroque Thếp Vàng",
+   "en": "Gilded Baroque Standing Mirror"
+  },
+  "UI.PipiHunt.Prop.noble_gilded_candelabra": {
+   "zh": "鎏金立式五头大烛台",
+   "vi": "Chân Nến Đứng Năm Nhánh Thếp Vàng",
+   "en": "Gilded Five-Armed Floor Candelabra"
+  },
+  "UI.PipiHunt.Prop.noble_mantel_clock": {
+   "zh": "巴洛克鎏金壁炉座钟",
+   "vi": "Đồng Hồ Lò Sưởi Baroque Thếp Vàng",
+   "en": "Gilded Baroque Mantel Clock"
+  },
+  "UI.PipiHunt.Prop.noble_marble_plinth_urn": {
+   "zh": "黑大理石罗马柱鎏金瓮",
+   "vi": "Bình Thếp Vàng Trên Trụ La Mã Cẩm Thạch Đen",
+   "en": "Gilded Urn on a Black Marble Column"
+  },
+  "UI.PipiHunt.Prop.noble_porcelain_vase": {
+   "zh": "黑金古董落地大花瓶",
+   "vi": "Bình Hoa Lớn Cổ Màu Đen Vàng",
+   "en": "Black-and-Gold Antique Floor Vase"
+  },
+  "UI.PipiHunt.Prop.noble_tea_trolley": {
+   "zh": "黑檀鎏金银质茶酒车",
+   "vi": "Xe Đẩy Trà Rượu Gỗ Mun Thếp Vàng Đồ Bạc",
+   "en": "Ebony and Gilt Tea Trolley with Silverware"
+  },
+  "UI.PipiHunt.Prop.noble_velvet_chaise": {
+   "zh": "深酒红鎏金贵妃榻",
+   "vi": "Ghế Quý Phi Đỏ Rượu Vang Thếp Vàng",
+   "en": "Burgundy and Gilt Chaise Longue"
+  },
+  "UI.PipiHunt.Prop.oak_barrel": {
+   "zh": "橡木桶",
+   "vi": "Thùng Gỗ Sồi",
+   "en": "Oak Barrel"
+  },
+  "UI.PipiHunt.Prop.oil_lantern": {
+   "zh": "铁皮提灯",
+   "vi": "Đèn Xách Vỏ Sắt",
+   "en": "Tin Lantern"
+  },
+  "UI.PipiHunt.Prop.preserve_crock": {
+   "zh": "腌渍陶罐",
+   "vi": "Hũ Sành Ngâm Muối",
+   "en": "Preserve Crock"
+  },
+  "UI.PipiHunt.Prop.reading_lectern": {
+   "zh": "哥特读经台",
+   "vi": "Bục Đọc Kinh Gothic",
+   "en": "Gothic Reading Lectern"
+  },
+  "UI.PipiHunt.Prop.record_crate": {
+   "zh": "黑胶唱片木箱",
+   "vi": "Thùng Gỗ Đựng Đĩa Than",
+   "en": "Crate of Vinyl Records"
+  },
+  "UI.PipiHunt.Prop.rose_bush": {
+   "zh": "玫瑰丛",
+   "vi": "Bụi Hoa Hồng",
+   "en": "Rose Bush"
+  },
+  "UI.PipiHunt.Prop.shoe_vitrine": {
+   "zh": "皮鞋展示箱",
+   "vi": "Tủ Trưng Bày Giày Da",
+   "en": "Shoe Vitrine"
+  },
+  "UI.PipiHunt.Prop.stone_urn": {
+   "zh": "石瓮（常春藤）",
+   "vi": "Vại Đá (Thường Xuân)",
+   "en": "Stone Urn (Ivy)"
+  },
+  "UI.PipiHunt.Prop.storage_crate": {
+   "zh": "储物木箱",
+   "vi": "Thùng Gỗ Chứa Đồ",
+   "en": "Storage Crate"
+  },
+  "UI.PipiHunt.Prop.topiary_ball": {
+   "zh": "黄杨球石盆",
+   "vi": "Chậu Đá Hoàng Dương Hình Cầu",
+   "en": "Boxwood Ball in a Stone Pot"
+  },
+  "UI.PipiHunt.Prop.votive_stand": {
+   "zh": "铁艺许愿烛架",
+   "vi": "Giá Nến Cầu Nguyện Sắt Uốn",
+   "en": "Wrought-Iron Votive Stand"
+  },
+  "UI.PipiHunt.Prop.wine_cooler": {
+   "zh": "银冰酒桶",
+   "vi": "Xô Ướp Rượu Bạc",
+   "en": "Silver Wine Cooler"
+  },
+  "UI.PipiHunt.Prop.wingback_chair": {
+   "zh": "墨绿丝绒高背翼椅（阅读椅）",
+   "vi": "Ghế Cánh Lưng Cao Nhung Xanh Rêu (Ghế Đọc Sách)",
+   "en": "Dark Green Velvet Wingback (Reading Chair)"
+  },
+  "UI.PipiHunt.Prop.bistro_chair": {
+   "zh": "铁艺椅",
+   "vi": "Ghế Sắt Uốn",
+   "en": "Wrought-Iron Chair"
+  },
+  "UI.PipiHunt.Prop.bistro_table": {
+   "zh": "铁艺圆桌",
+   "vi": "Bàn Tròn Sắt Uốn",
+   "en": "Wrought-Iron Round Table"
+  },
+  "UI.PipiHunt.Prop.cellar_crate": {
+   "zh": "铁箍木箱（带提灯）",
+   "vi": "Thùng Gỗ Đai Sắt (Kèm Đèn Xách)",
+   "en": "Iron-Bound Crate (with Lantern)"
+  },
+  "UI.PipiHunt.Prop.clothes_chest": {
+   "zh": "木衣箱",
+   "vi": "Rương Gỗ Đựng Quần Áo",
+   "en": "Wooden Clothes Chest"
+  },
+  "UI.PipiHunt.Prop.coat_rack": {
+   "zh": "衣帽架",
+   "vi": "Giá Treo Mũ Áo",
+   "en": "Coat Rack"
+  },
+  "UI.PipiHunt.Prop.console_table": {
+   "zh": "鎏金玄关桌",
+   "vi": "Bàn Sảnh Thếp Vàng",
+   "en": "Gilded Console Table"
+  },
+  "UI.PipiHunt.Prop.dustbin": {
+   "zh": "铁皮垃圾桶",
+   "vi": "Thùng Rác Vỏ Sắt",
+   "en": "Metal Dustbin"
+  },
+  "UI.PipiHunt.Prop.fish_basket": {
+   "zh": "鱼篓",
+   "vi": "Giỏ Cá",
+   "en": "Fish Basket"
+  },
+  "UI.PipiHunt.Prop.floor_lamp": {
+   "zh": "落地灯",
+   "vi": "Đèn Cây",
+   "en": "Floor Lamp"
+  },
+  "UI.PipiHunt.Prop.gas_lamp": {
+   "zh": "煤气路灯",
+   "vi": "Đèn Đường Khí Đốt",
+   "en": "Gas Street Lamp"
+  },
+  "UI.PipiHunt.Prop.nightstand": {
+   "zh": "床头柜",
+   "vi": "Tủ Đầu Giường",
+   "en": "Nightstand"
+  },
+  "UI.PipiHunt.Prop.postbox": {
+   "zh": "红色邮筒",
+   "vi": "Thùng Thư Đỏ",
+   "en": "Red Postbox"
+  },
+  "UI.PipiHunt.Prop.potted_palm": {
+   "zh": "盆栽棕榈",
+   "vi": "Chậu Cọ",
+   "en": "Potted Palm"
+  },
+  "UI.PipiHunt.Prop.rustic_chair": {
+   "zh": "旧木椅",
+   "vi": "Ghế Gỗ Cũ",
+   "en": "Old Wooden Chair"
+  },
+  "UI.PipiHunt.Prop.tavern_stool": {
+   "zh": "酒馆圆凳",
+   "vi": "Ghế Đẩu Quán Rượu",
+   "en": "Tavern Stool"
+  },
+  "UI.PipiHunt.Prop.tavern_table": {
+   "zh": "酒馆小圆桌",
+   "vi": "Bàn Tròn Nhỏ Quán Rượu",
+   "en": "Small Tavern Table"
+  },
+  "UI.PipiHunt.Prop.wash_tub": {
+   "zh": "洗衣木盆",
+   "vi": "Chậu Gỗ Giặt Đồ",
+   "en": "Wooden Washtub"
+  },
+  "UI.PipiHunt.Prop.wine_cask": {
+   "zh": "橡木酒桶",
+   "vi": "Thùng Rượu Gỗ Sồi",
+   "en": "Oak Wine Cask"
+  },
+  "UI.PipiHunt.Prop.wood_bench": {
+   "zh": "木长椅",
+   "vi": "Ghế Băng Gỗ",
+   "en": "Wooden Bench"
   }
  }
 }

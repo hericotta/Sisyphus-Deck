@@ -62,6 +62,37 @@ test("Laimont's Kitchen and Piece's block event pages are built from UI strings 
   }
 });
 
+test('the mini-games page tells the rules, odds and prizes the text map holds, in every language', () => {
+  const { hunt, claw, spring } = systems.miniGames;
+  assert.deepEqual(hunt.hunters.map((hero) => hero.id), [5007, 5002]);
+  assert.deepEqual([hunt.sides.length, hunt.maps.length, hunt.ways.length], [2, 3, 4]);
+  // One entry a name, however many keys the text map has for it.
+  assert.equal(new Set(hunt.furniture.map((item) => item.zh)).size, hunt.furniture.length);
+  assert.match(claw.rules[0].en, /30% chance/);
+  // Who likes a prize is told by its description.
+  for (const { id, owner, description, line, label } of claw.prizes) {
+    assert.equal(Boolean(owner), id < 6100, `prize ${id}`);
+    assert.equal(Boolean(line), Boolean(owner), `prize ${id}`);
+    assert.equal(Boolean(label), !owner, `prize ${id}`);
+    // The game calls RTW-5 急救5号 here and 医疗5号 as a hero.
+    if (owner) assert.ok(description.zh.includes(owner.name.zh.replace('医疗', '急救')), `prize ${id} belongs to ${owner.name.zh}`);
+  }
+  assert.deepEqual(spring.guard.stages.map((stage) => stage.no), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(spring.guard.items.length, 6);
+  const shown = [];
+  (function walk(value) {
+    if (Array.isArray(value)) value.forEach(walk);
+    else if (value?.zh) shown.push(value);
+    else if (value && typeof value === 'object') Object.values(value).forEach(walk);
+  })(systems.miniGames);
+  assert.ok(shown.length > 200, `${shown.length} texts`);
+  for (const value of shown) {
+    for (const language of ['vi', 'en', 'ja', 'ru']) assert.ok(value[language], `${value.key ?? value.zh} lacks ${language}`);
+    assert.doesNotMatch(value.zh, /\{\d\}/, `${value.key} has an open slot`);
+    assert.doesNotMatch(value.vi + value.en + value.ru, /[一-鿿]/, `${value.key} has untranslated Chinese`);
+  }
+});
+
 test('the Abyss tells the rules, courses, supplies and upgrades of its newest version', () => {
   const { routes, upgrades } = systems.abyss;
   const [permanent, seasonal] = ['permanent', 'seasonal'].map((kind) => routes.find((route) => route.kind === kind));

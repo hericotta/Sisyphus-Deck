@@ -113,6 +113,7 @@ try {
     '/cabin-live',
     '/phone',
     '/piece-blocks',
+    '/mini-games',
     '/abyss',
     '/abyss/shallow-survey',
     '/abyss/perilous-rift',
