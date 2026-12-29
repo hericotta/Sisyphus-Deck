@@ -428,9 +428,10 @@
     transition: border-color 0.15s;
   }
   .planner-grid {
+    --range-name: 6.5rem;
     display: grid;
-    gap: 0.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.25rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   }
   a.mat-tile:hover {
     border-color: var(--rarity, #9ca3af);
@@ -629,7 +630,7 @@
     --range-track: color-mix(in srgb, var(--color-foam-500) 35%, transparent);
     --range-accent: var(--color-crimson-500);
     --range-ring: rgb(255 255 255 / 0.4);
-    --range-thumb: 1.125rem;
+    --range-thumb: 1rem;
     --range-bar: 0.25rem;
     /* The knob of the game: a red dot in a dark ring. */
     --range-knob: radial-gradient(circle, var(--range-accent) 43%, #262223 48%);
@@ -697,8 +698,8 @@
 
   .range-dual {
     position: relative;
-    height: calc(var(--range-thumb, 1.125rem) + 0.5rem);
-    --range-thumb: 1.125rem;
+    height: calc(var(--range-thumb) + 0.5rem);
+    --range-thumb: 1rem;
   }
   @media (pointer: coarse) {
     .range-dual {
@@ -710,7 +711,7 @@
     position: absolute;
     inset-inline: 0;
     top: 50%;
-    height: 0.375rem;
+    height: 0.25rem;
     translate: 0 -50%;
     border-radius: 999px;
     background: linear-gradient(
@@ -739,12 +740,29 @@
     pointer-events: auto;
   }
 
-  /* Box around a labelled slider: same padding and spacing everywhere. */
-  .range-box {
-    @apply flex flex-col gap-1.5 rounded-lg border border-hull-600/60 bg-hull-850/60 px-3 py-2.5;
+  /* A labelled slider on one line: name, track, chosen value of the highest one. */
+  .range-line {
+    @apply flex max-w-lg items-center gap-3 text-xs;
   }
-  .range-scale {
-    @apply flex justify-between text-2xs tabular-nums text-foam-500;
+  .range-line > :is(.range, .range-dual) {
+    @apply min-w-0 flex-1;
+  }
+  .range-name {
+    width: var(--range-name, auto);
+    @apply shrink-0 font-medium text-foam-300;
+  }
+  .range-value {
+    @apply shrink-0 text-xs font-semibold tabular-nums text-foam-100;
+  }
+  .range-value > span {
+    @apply font-normal text-foam-500;
+  }
+  /* The tracks of several lines keep one length, whatever is chosen. */
+  .range-line > .range-value {
+    min-width: 1.75rem;
+  }
+  .range-line > .range-value-pair {
+    min-width: 3.25rem;
   }
 
   .panel {
@@ -2058,6 +2076,11 @@ html[data-theme='light'] ::selection {
   [data-archetype='collectible'] > .hero-place + .detail-hero-copy {
     margin-top: 0;
   }
+}
+
+/* A detail page has a path of its own, which ends in its name. */
+body:has(main .page-path) .topbar-path {
+  display: none;
 }
 
 /* The one arrow of everything that folds out and draws none of its own. */

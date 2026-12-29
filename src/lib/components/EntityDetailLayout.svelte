@@ -89,11 +89,13 @@
   let entry = $derived(domain ? domainById(domain) : null);
   let parentHref = $derived(backHref || entry?.href || '');
   let parentLabel = $derived(backLabel || (entry ? t(locale, entry.labelKey) : ''));
+  // The ticket with the number names the list, so the label over the title need not.
+  let placeLabel = $derived(archetype === 'document' ? parentLabel : eyebrow);
   let banner = $derived(r2Src(art) ?? pageArt(page.url.pathname));
 </script>
 
 <div class="mb-3 flex items-center justify-between gap-4 text-2xs">
-  <nav class="flex min-w-0 items-center gap-1.5 text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
+  <nav class="page-path flex min-w-0 items-center gap-1.5 text-foam-500" aria-label={t(locale, 'nav.breadcrumb')}>
     {#if parentHref}
       <a href={parentHref} class="-my-1.5 truncate py-1.5 transition-colors hover:text-foam-200">{parentLabel}</a>
       <Icon name="chevron-right" size={11} />
@@ -135,7 +137,7 @@
 {/snippet}
 
 {#snippet identity(large: boolean)}
-  {#if eyebrow}
+  {#if eyebrow && !(place && placeLabel === eyebrow)}
     <p class="tape-label max-w-full {large ? 'mb-2.5' : 'mb-1'}">
       {#if entry}<Icon name={entry.icon} size={12} />{/if}
       <span class="line-clamp-2">{eyebrow}</span>
@@ -170,7 +172,7 @@
       {#if media}
         <div class="detail-hero-art">{@render media()}</div>
       {/if}
-      {@render ticket(eyebrow)}
+      {@render ticket(placeLabel)}
       <div class="detail-hero-copy">
         {@render identity(true)}
       </div>
@@ -186,7 +188,7 @@
   <header class="page-head zr-enter {banner ? 'page-head-scene' : ''}" data-detail-header data-archetype={archetype}>
     {#if banner}<img class="page-head-art" src={banner} alt="" width="1600" height="675" loading="lazy" decoding="async" />{:else}<GhostWord word="ZEROERA" className="page-head-word" />{/if}
     <ContourLines className="page-head-contour" />
-    {@render ticket(archetype === 'document' ? parentLabel : eyebrow)}
+    {@render ticket(placeLabel)}
     <div class="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
       {#if thumb !== undefined}<Portrait src={thumb} icon={thumbIcon} size={72} {rarity} />{/if}
       <div class="page-head-copy">{@render identity(false)}</div>

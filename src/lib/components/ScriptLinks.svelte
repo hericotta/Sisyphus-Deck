@@ -15,14 +15,18 @@
     locale,
     current = '',
     hideRead = false,
-    columns = false
-  }: { scripts: Script[]; locale: Locale; /** Path of the open script. */ current?: string; /** Leaves out what is read. */ hideRead?: boolean; /** Side by side where there is room. */ columns?: boolean } = $props();
+    columns = false,
+    underLevel = false
+  }: { scripts: Script[]; locale: Locale; /** Path of the open script. */ current?: string; /** Leaves out what is read. */ hideRead?: boolean; /** Side by side where there is room. */ columns?: boolean; /** The affinity level stands in the heading above. */ underLevel?: boolean } = $props();
 
   let shown = $derived(hideRead ? scripts.filter((script) => !reading.read.has(script.path)) : scripts);
 
+  // The title of a chat is only who writes and at which level.
+  const title = (script: Script) => (underLevel && script.part === 'chat' ? t(locale, 'story.part.chat') : display(script.title, locale).text);
+
   function detail(script: Script): string {
     return [
-      script.level === null || script.part === 'chat' ? t(locale, `story.part.${script.part}`) : '',
+      script.level === null || (script.part === 'chat' && !underLevel) ? t(locale, `story.part.${script.part}`) : '',
       script.lines ? tf(locale, 'story.lineCount', { count: script.lines }) : ''
     ]
       .filter(Boolean)
@@ -36,10 +40,10 @@
       <li class="min-w-0">
         <a href={script.path} class="script-link" aria-current={script.path === current ? 'page' : undefined}>
           <span class="script-link-mark">
-            {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null}{script.level}{:else}<Icon name="notebook" size={15} />{/if}
+            {#if script.stageIndex}{script.stageIndex}{:else if script.level !== null && !underLevel}{script.level}{:else}<Icon name={script.part === 'chat' ? 'phone' : 'notebook'} size={15} />{/if}
           </span>
           <span class="min-w-0 flex-1">
-            <span class="link-tile-title"><RubyText text={display(script.title, locale).text} /></span>
+            <span class="link-tile-title"><RubyText text={title(script)} /></span>
             <span class="block truncate text-2xs leading-4 text-foam-500"><RubyText text={detail(script)} /></span>
           </span>
           <span class="script-link-read">{#if reading.read.has(script.path)}<Icon name="check" size={14} /><span class="sr-only">{t(locale, 'story.read')}</span>{/if}</span>

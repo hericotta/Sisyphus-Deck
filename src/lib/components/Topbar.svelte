@@ -1,6 +1,5 @@
 <script lang="ts">
   import RubyText from '#lib/components/RubyText.svelte';
-  import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { t, type Locale } from '#lib/i18n';
   import type { LanguageOption } from '#lib/languages';
@@ -26,9 +25,6 @@
   } = $props();
 
   let paletteOpen = $state(false);
-  // The server can't know the keyboard; most visitors have a Ctrl key.
-  let apple = $state(false);
-  onMount(() => (apple = /Mac|iPhone|iPad/.test(navigator.platform)));
 
   let query = $derived(page.url.searchParams.get('q') ?? '');
   let domain = $derived(domainById(activeDomain(page.url.pathname)));
@@ -74,7 +70,7 @@
     </button>
 
     <nav
-      class="hidden min-w-0 shrink-0 items-center gap-1.5 text-xs font-medium lg:flex"
+      class="topbar-path hidden min-w-0 shrink-0 items-center gap-1.5 text-xs font-medium lg:flex"
       aria-label={t(locale, 'nav.location')}
     >
       <a
@@ -90,20 +86,6 @@
     <div class="topbar-search min-w-0 flex-1 lg:max-w-xl">
       <SearchBox id="global-search" {locale} bind:query bind:input={searchInput} />
     </div>
-
-    <button
-      type="button"
-      class="hidden shrink-0 items-center gap-1 rounded-md border border-hull-600 bg-hull-900 px-2 py-1.5 font-mono text-2xs text-foam-400 transition-colors duration-[var(--duration-fast)] hover:border-hull-500 hover:text-foam-100 lg:flex"
-      title={t(locale, 'search.palette.open')}
-      aria-keyshortcuts="Meta+K Control+K"
-      aria-haspopup="dialog"
-      aria-expanded={paletteOpen}
-      onclick={() => (paletteOpen = true)}
-    >
-      <Icon name="search" size={11} />
-      <span class="sr-only">{t(locale, 'search.palette.open')}</span>
-      <span aria-hidden="true">{apple ? '⌘K' : 'Ctrl K'}</span>
-    </button>
 
     <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
       <SettingsMenu {locale} {languages} />
@@ -121,5 +103,5 @@
   </div>
 </header>
 
-<!-- Outside the header: its blurred backdrop would keep the dialog within the bar. -->
+<!-- Opened with Ctrl+K. Outside the header: its blurred backdrop would keep the dialog within the bar. -->
 <SearchPalette {locale} bind:open={paletteOpen} />

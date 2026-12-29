@@ -83,32 +83,13 @@
       <span class="grid h-12 w-12 shrink-0 place-items-center rounded-sm border border-brass-500/40 bg-hull-950/60 text-foam-100">
         <SiteMark size={36} />
       </span>
-      <div class="min-w-0">
-        <p class="kicker truncate">{data.player?.name ? tf(locale, 'home.welcome', { name: data.player.name }) : t(locale, 'home.kicker')}</p>
-        <p class="mt-0.5 truncate text-xs font-medium text-foam-500">
-          {t(locale, 'site.title')} / {t(locale, 'site.subtitle')}
-        </p>
-      </div>
+      <p class="kicker min-w-0 truncate">{data.player?.name ? tf(locale, 'home.welcome', { name: data.player.name }) : t(locale, 'home.kicker')}</p>
     </div>
 
     <h1 class="hero-title crosshair mt-4 w-fit max-w-3xl text-2xl text-foam-100 sm:text-3xl">{t(locale, 'home.title')}</h1>
     <p class="mt-2 max-w-2xl text-sm leading-6 text-foam-300">{t(locale, 'home.desc')}</p>
 
-    <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center">
-      <a href="/characters" class="btn btn-primary h-10 shrink-0 whitespace-nowrap">{t(locale, 'home.setSail')}</a>
-      <form action="/search" method="GET" class="relative w-full sm:max-w-sm" role="search" aria-label={t(locale, 'home.searchLabel')}>
-        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foam-500">
-          <Icon name="search" size={16} />
-        </span>
-        <input
-          class="input h-10 pl-9 pr-3"
-          name="q"
-          placeholder={t(locale, 'search.placeholder')}
-          aria-label={t(locale, 'search.title')}
-          autocomplete="off"
-        />
-      </form>
-    </div>
+    <a href="/characters" class="btn btn-primary mt-5 h-10 whitespace-nowrap max-sm:w-full">{t(locale, 'home.setSail')}</a>
   </div>
 
   <!-- Official red ticket (login panel / reward ticket), recreated in CSS: the database at a glance. -->

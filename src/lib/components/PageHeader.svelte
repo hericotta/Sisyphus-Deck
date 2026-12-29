@@ -2,6 +2,7 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import type { Snippet } from 'svelte';
   import { page } from '$app/state';
+  import { t } from '#lib/i18n';
   import type { DomainId } from '#lib/domain';
   import { domainById } from '#lib/domain';
   import { r2Src } from '#lib/assets';
@@ -37,6 +38,8 @@
   } = $props();
 
   let micro = $derived(microLabel || eyebrow);
+  // Computers have the name of the section in the path of the top bar, right above.
+  let repeated = $derived(Boolean(domain) && micro === t(page.data.locale ?? 'en', domainById(domain!).microKey));
   let banner = $derived(r2Src(art) ?? pageArt(page.url.pathname));
 </script>
 
@@ -47,7 +50,7 @@
     <div class="page-head-copy">
       <div class="crosshair page-head-name">
         {#if domain || micro}
-          <p class="tape-label mb-2 max-w-full">
+          <p class="tape-label mb-2 max-w-full {repeated ? 'lg:hidden' : ''}">
             {#if domain}<Icon name={domainById(domain).icon} size={12} />{/if}
             <span class="truncate">{micro}</span>
           </p>

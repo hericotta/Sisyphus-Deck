@@ -113,9 +113,14 @@ export async function setRange(page, target, value, readValue = rangeOutput) {
   assertEqual(shown, expected, `The page shows ${shown || 'nothing'} after moving the range control to ${expected}`);
 }
 
+/** The chosen value of a text like "3/6" beside a slider. */
+async function chosen(locator) {
+  return ((await locator.first().textContent()) ?? '').trim().split('/')[0];
+}
+
 /** The value a labelled range control shows in its own <output>. */
 async function rangeOutput(control) {
-  return ((await control.locator('xpath=..').locator('output').first().textContent()) ?? '').trim();
+  return chosen(control.locator('xpath=..').locator('output'));
 }
 
 /** The level slider over the stats of a character, an enemy or a Tidemark. */
@@ -126,9 +131,7 @@ export function levelSlider(page) {
 /** Moves the level slider and returns the stats the page lists for that level. */
 export async function setLevel(page, level) {
   const slider = levelSlider(page);
-  await setRange(page, slider, level, async (control) =>
-    ((await control.locator('xpath=preceding-sibling::div[1]').locator('.chip').first().textContent()) ?? '').trim()
-  );
+  await setRange(page, slider, level, (control) => chosen(control.locator('xpath=preceding-sibling::div[1]').locator('.range-value')));
   const rows = await slider
     .locator('xpath=following-sibling::dl[1]/div')
     .evaluateAll((items) =>

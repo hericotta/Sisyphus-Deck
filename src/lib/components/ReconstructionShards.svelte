@@ -69,10 +69,10 @@
         style:left="{((shard.label.x - shard.x) / shard.w) * 100}%"
         style:top="{((shard.label.y - shard.y) / shard.h) * 100}%"
       >
-        {#if entry.tier}<b>{ROMAN[entry.tier - 1]}</b><span class="shard-label-word"><RubyText text={entry.title} readings={false} /></span>
+        {#if entry.tier}<b aria-hidden="true">{ROMAN[entry.tier - 1]}</b>
         {:else}<span><RubyText text={entry.title} readings={false} /></span>{/if}
       </span>
-      <span class="sr-only">: {entry.node ?? display(entry.skill.name, locale).text ?? ''}</span>
+      <span class="sr-only">{entry.tier ? entry.title : ''}: {entry.node ?? display(entry.skill.name, locale).text ?? ''}</span>
     </button>
   {/each}
 </div>
@@ -82,7 +82,7 @@
   {#if current}
     {#key `${character.id}-${current.tier}`}
       {#if current.node}<h3 class="mb-2 flex items-baseline gap-2 font-display text-lg text-foam-100"><span class="text-sm text-brass-300" aria-hidden="true">{ROMAN[current.tier - 1]}</span><RubyText text={current.node} /></h3>{/if}
-      <SkillPanel skill={current.skill} {locale} title={current.title} tone={current.tier ? 'chip-gold' : 'chip-ember'} note={t(locale, 'characters.resonanceDesc')} />
+      <SkillPanel skill={current.skill} {locale} title={current.title} tone={current.tier ? 'chip-gold' : 'chip-ember'} note={current.tier ? '' : t(locale, 'characters.resonanceDesc')} />
     {/key}
   {/if}
 </div>

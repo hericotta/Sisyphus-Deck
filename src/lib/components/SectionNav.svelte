@@ -18,7 +18,7 @@
   import RowSteps from './RowSteps.svelte';
 
   type Item = { id: string; label: string; count?: number | null };
-  let { items, label, paged = false }: { items: Item[]; label: string; paged?: boolean } = $props();
+  let { items, label, paged = false, phoneOnly = false }: { items: Item[]; label: string; paged?: boolean; /** Wider pages name the sections elsewhere. */ phoneOnly?: boolean } = $props();
   let locale: Locale = $derived(page.data.locale ?? 'en');
   const spy = new ScrollSpy();
   let nav: HTMLElement | undefined = $state();
@@ -78,7 +78,7 @@
 {/snippet}
 
 {#if items.length > 1}
-  <nav bind:this={nav} class="section-nav {items.length > 3 ? 'section-nav-index' : ''}" aria-label={label}>
+  <nav bind:this={nav} class="section-nav {items.length > 3 ? 'section-nav-index' : ''} {phoneOnly ? 'md:hidden' : ''}" aria-label={label}>
     {#if items.length > 3}
       <div class="section-steps">
         {@render step(steps[0])}

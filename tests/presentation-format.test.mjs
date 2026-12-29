@@ -4,7 +4,7 @@ import test from 'node:test';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 
-const { formatBirthday, formatNumber, formatPermilleAsPercent, formatTimestamp, formatTypedValue, numberFormat, rarityLabel, rarityLevelsLabel } = await import(
+const { formatBirthday, formatNumber, formatTimestamp, formatTypedValue, numberFormat, rarityLabel, rarityLevelsLabel } = await import(
   '../src/lib/format.ts'
 );
 const { activeBreak, breakBonusStats } = await import('../src/lib/ascension.ts');
@@ -18,12 +18,12 @@ const { t, registerMessages } = await import('../src/lib/i18n.ts');
 for (const code of ['vi', 'en', 'zh', 'ja', 'ru']) registerMessages(code, (await import(`../src/lib/messages/${code}.ts`)).default);
 
 test('permille converts to percent by /10 with trimmed zeros', () => {
-  assert.equal(formatPermilleAsPercent(25, 'en'), '2.5%');
-  assert.equal(formatPermilleAsPercent(100, 'en'), '10%');
-  assert.equal(formatPermilleAsPercent(1250, 'en'), '125%');
-  assert.equal(formatPermilleAsPercent(150, 'en'), '15%');
-  assert.equal(formatPermilleAsPercent(0, 'en'), '0%');
-  assert.equal(formatPermilleAsPercent(null, 'en'), '—');
+  assert.equal(formatTypedValue(25, 'permille', 'en'), '2.5%');
+  assert.equal(formatTypedValue(100, 'permille', 'en'), '10%');
+  assert.equal(formatTypedValue(1250, 'permille', 'en'), '125%');
+  assert.equal(formatTypedValue(150, 'permille', 'en'), '15%');
+  assert.equal(formatTypedValue(0, 'permille', 'en'), '0%');
+  assert.equal(formatTypedValue(null, 'permille', 'en'), '—');
 });
 
 test('typed values convert exactly once per declared unit', () => {

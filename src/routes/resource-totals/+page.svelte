@@ -67,7 +67,7 @@
         <ContourLines />
         <p class="tape-label"><RubyText text={text(target.name)} />{#if received[target.id]} · {t(locale, 'rt.left')}{/if}</p>
         <p class="font-display text-3xl tabular-nums text-foam-100">{fmt(grand[target.id] ?? 0)}</p>
-        <p class="mt-1 text-xs text-foam-500"><RubyText text={t(locale, 'rt.total')} />: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if received[target.id]} · {t(locale, 'rt.received')}: <span class="tabular-nums text-foam-300">{fmt(received[target.id])}</span>{/if}{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>
+        {#if received[target.id] || days > 0}<p class="mt-1 text-xs text-foam-500"><RubyText text={t(locale, 'rt.total')} />: <span class="tabular-nums text-foam-300">{fmt(oneTime[target.id] ?? 0)}</span>{#if received[target.id]} · {t(locale, 'rt.received')}: <span class="tabular-nums text-foam-300">{fmt(received[target.id])}</span>{/if}{#if days > 0} · {t(locale, 'rt.estimate')}: <span class="tabular-nums text-foam-300">{fmt(recurringTotal[target.id] ?? 0)}</span>{/if}</p>{/if}
         {#if !oneTime[target.id] && !recurringTotal[target.id] && !Object.values(excluded).some(Boolean)}<p class="mt-1 text-xs text-crimson-300">{t(locale, 'rt.noneFree')}</p>{/if}
       </div>
     {/each}

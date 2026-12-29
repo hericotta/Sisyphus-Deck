@@ -165,7 +165,7 @@ html[data-theme='light'] {
   }
 }
 /* Below the desktop layout the picture takes the full width, so a ticket at its top would cover a
-   face. It stands over the name instead, in the place of the label that says the same. */
+   face. It stands over the name instead. */
 @media (min-width: 300px) and (max-width: 1023.98px) {
   .detail-hero-overlay > .hero-place {
     position: relative;
@@ -173,8 +173,7 @@ html[data-theme='light'] {
     contain: none;
     padding: 14rem 1.25rem 0.5rem;
   }
-  .detail-hero-overlay > .hero-place .info-ticket-word,
-  .detail-hero-overlay > .hero-place + .detail-hero-copy > .tape-label {
+  .detail-hero-overlay > .hero-place .info-ticket-word {
     display: none;
   }
   .detail-hero-overlay > .hero-place .info-ticket {

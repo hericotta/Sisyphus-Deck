@@ -28,20 +28,19 @@
 <div class="flex items-center justify-between gap-2 border-b border-hull-600/50 pb-2">
   <h2 class="font-display text-lg text-foam-100">{t(locale, 'common.level')}</h2>
   <div class="flex items-center gap-1.5">
-    <span class="chip chip-ember tabular-nums">{level}</span>
+    <span class="range-value">{level}{#if max > 1}<span>/{max}</span>{/if}</span>
     <StatTables {tabs} label={t(locale, 'characters.statTables')} {locale} content={table} />
   </div>
 </div>
 {#if max > 1}
   <input
     type="range"
-    class="range mt-4"
+    class="range my-2"
     min={1}
     {max}
     style:--fill={rangeFill(level, 1, max)}
     bind:value={level}
     aria-label={t(locale, 'characters.levelPicker')}
   />
-  <div class="range-scale mb-3 mt-1"><span>1</span><span>{max}</span></div>
 {/if}
 <StatList {items} className={max > 1 ? '' : 'mt-3'} />

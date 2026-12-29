@@ -292,7 +292,7 @@ export const navigationTests = [
     suite: 'navigation',
     tags: ['regression', 'accessibility'],
     severity: 'P3',
-    preconditions: 'The item list and a character page have more sections than their bar can show at once.',
+    preconditions: 'The Recruitment page and a character page have more sections than their bar can show at once.',
     steps: [
       'Open the page on a narrow computer window and read which sides of the bar hide something.',
       'Press the button at the end of the bar until it is gone and assert the last section is in view.',
@@ -305,7 +305,7 @@ export const navigationTests = [
       const page = ctx.page;
       const checked = [];
       await page.setViewportSize({ width: 1100, height: 800 });
-      for (const path of ['/items', character.path]) {
+      for (const path of ['/gacha', character.path]) {
         await ctx.goto(path);
         const row = page.locator('main .section-nav .scroll-row, main .detail-tabs.scroll-row');
         await page.waitForFunction(() => document.querySelector('main :is(.section-nav, .detail-tabs-bar) .scroll-row[data-more]'), null, { timeout: 15000 });
