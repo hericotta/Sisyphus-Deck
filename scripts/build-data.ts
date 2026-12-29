@@ -154,7 +154,7 @@ function main() {
   });
   const topUp = buildTopUp({ tableData, zhMap, items, characters, textOrNull, keyShopRow, gachaBanners });
   const gachaOdds = buildGachaOdds({ tableData, gachaBanners, textBanners });
-  const shops = buildShops({ tableData, tidemarks, characterById, rewardRef, textOrNull });
+  const shops = buildShops({ tableData, mediaSrc, tidemarks, characterById, rewardRef, textOrNull });
   const playerLevel = buildPlayerLevel({ tableData, stages, textOrNull });
   const cabinLive = buildCabinLive({ tableData, characters, heroBrief, textOrNull, mediaSrc });
   const phone = buildPhone({ tableData, zhMap, tidemarks, characterById, heroBrief, rewardRef, textOrNull });

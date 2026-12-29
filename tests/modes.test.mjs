@@ -225,6 +225,11 @@ test('shops list slotted items with costs and refresh cycles', () => {
   assert.equal(byId[14].cycle, 'month');
   assert.ok(byId[3].items.length > 20);
   for (const shop of systems.shops) for (const item of shop.items) assert.ok(item.cost && item.cost.num > 0, `shop ${shop.id} item ${item.id} has no cost`);
+  // The outfit shop shows the avatar of each outfit and leads to the outfits of its character.
+  for (const { reward } of byId[7].items) {
+    assert.match(reward.iconSrc, /\/roles\/Role_List2_\w+Sub1_1\.webp$/, `outfit ${reward.id} has no picture`);
+    assert.match(reward.path, /^\/characters\/\d+#outfits$/);
+  }
 });
 
 test('player level table covers levels 1-100', () => {
