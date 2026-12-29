@@ -2,9 +2,11 @@
   /**
    * The Reconstruction as the game shows it: the character in six shards of glass. Five are the
    * tiers that upgrade the Ultimate, the one at the bottom is the Ultimate as it is at first.
+   * Without cuts of its own (character.shardArt) the glass lies over the figure of the story, or over nothing.
    */
   import RubyText from '#lib/components/RubyText.svelte';
   import SkillPanel from '#lib/components/SkillPanel.svelte';
+  import { r2Src } from '#lib/assets';
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import { ROMAN, SHARD_BOARD, SHARDS, SPLINTERS, shardCut } from '#lib/hero-screen';
@@ -22,6 +24,18 @@
 
   const box = (part: { x: number; y: number; w: number; h: number }, of: { width: number; height: number }) =>
     `left:${(part.x / of.width) * 100}%;top:${(part.y / of.height) * 100}%;width:${(part.w / of.width) * 100}%;height:${(part.h / of.height) * 100}%`;
+
+  // The figure behind the whole board, its face in the large shard at the top.
+  const ZOOM = 1.9;
+  const FACE = { x: 0.47, y: 0.235 };
+  const FACE_AT = { x: 585, y: 245 };
+  let figure = $derived(!character.shardArt && r2Src(character.assets?.figure?.src) ? character.assets.figure : null);
+  let sheet = $derived.by(() => {
+    if (!figure) return null;
+    const h = SHARD_BOARD.height * ZOOM;
+    const w = (h * figure.w) / figure.h;
+    return { x: FACE_AT.x - w * FACE.x, y: FACE_AT.y - h * FACE.y, w: w / figure.share, h };
+  });
 </script>
 
 <div class="game-card">
@@ -42,7 +56,13 @@
       onclick={() => (picked = entry.tier)}
     >
       <img class="shard-glow" style={box(shard.glow, size)} src={shard.glow.src} alt="" width={shard.glow.w} height={shard.glow.h} loading="lazy" decoding="async" />
-      <img class="shard-cut" style:clip-path="polygon({shard.outline})" src={shardCut(character.id, shard.cut)} alt="" width={shard.w} height={shard.h} loading="lazy" decoding="async" />
+      {#if character.shardArt}
+        <img class="shard-cut" style:clip-path="polygon({shard.outline})" src={shardCut(character.id, shard.cut)} alt="" width={shard.w} height={shard.h} loading="lazy" decoding="async" />
+      {:else}
+        <span class="shard-cut" style:clip-path="polygon({shard.outline})">
+          {#if sheet}<img style={box({ ...sheet, x: sheet.x - shard.x, y: sheet.y - shard.y }, size)} src={figure.src} alt="" loading="lazy" decoding="async" />{/if}
+        </span>
+      {/if}
       <img class="shard-glass" style={box(shard.glass, size)} src={shard.glass.src} alt="" width={shard.glass.w} height={shard.glass.h} loading="lazy" decoding="async" />
       <span
         class="shard-label"

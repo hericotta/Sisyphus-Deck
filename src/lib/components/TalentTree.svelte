@@ -6,6 +6,7 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import SkillPanel from '#lib/components/SkillPanel.svelte';
   import TalentPanel from '#lib/components/TalentPanel.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import { t, type Locale } from '#lib/i18n';
   import { r2Src } from '#lib/assets';
   import { display } from '#lib/format';
@@ -93,7 +94,8 @@
       <span class="talent-node-disc">
         <img src={node.kind === 'minor' ? NODE.small : NODE.disc} alt="" width="113" height="117" loading="lazy" decoding="async" />
         {#if node.kind !== 'minor'}
-          {#if node.icon}<img class="talent-node-icon" src={node.icon} alt="" width="96" height="96" loading="lazy" decoding="async" />{/if}
+          {#if node.icon}<img class="talent-node-icon" src={node.icon} alt="" width="96" height="96" loading="lazy" decoding="async" />
+          {:else}<span class="talent-node-none"><Icon name="sparkles" size={20} /></span>{/if}
           <img class="talent-node-ring" src={node.kind === 'core' ? NODE.coreRing : NODE.majorRing} alt="" width="164" height="164" loading="lazy" decoding="async" />
         {:else if node.statKey && STAT_ICON[node.statKey]}
           <img class="talent-node-stat" src={STAT_ICON[node.statKey]} alt="" width="30" height="30" loading="lazy" decoding="async" />

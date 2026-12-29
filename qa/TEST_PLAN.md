@@ -56,12 +56,12 @@ Data counts are the current local normalized fixtures; they document scale, not 
 
 | Module | Fixture count | Routes | Main suites/cases |
 | --- | ---: | --- | --- |
-| Characters | 22 | `/characters`, `/characters/[id]` | CHAR-001..005, DET-001, DET-009, DET-011 |
+| Characters | 24 | `/characters`, `/characters/[id]` | CHAR-001..005, DET-001, DET-009, DET-011, DET-016 |
 | Equipment | 54 | `/equipment`, `/equipment/[id]` | EQUIP-001..003, DET-002 |
 | Items | 357 (162 used by the game) | `/items`, `/items/[slug]` | ITEM-001/002, DET-003, DET-008 |
 | Enemies | 59 | `/enemies`, `/enemies/[id]` | ENEMY-001, DET-004 |
 | Story | 708 | `/story`, `/story/[id]` | STORY-001, DET-005 |
-| Tidemarks | 20 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006, DET-014 |
+| Tidemarks | 23 | `/tidemarks`, `/tidemarks/[id]` | TIDE-001, DET-006, DET-014 |
 | Stages | 108 | `/stages/[id]` | DET-007 |
 | Buffs | 8 | `/abyss` (`/buffs` redirects there) | BUFF-001, PRES-011 |
 | Drops | — | `/drops` (addresses of the former packs redirect) | DROP-001 |

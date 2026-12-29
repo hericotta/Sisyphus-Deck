@@ -175,8 +175,12 @@ assert(tables.filter((table) => table.empty).length === 6, `Expected 6 empty sou
 assert(tables.every((table) => table.duplicateIds === 0), 'One or more source tables contain duplicate IDs');
 
 console.log('Validating normalized entity identities...');
-expectCount('characters', characters.length, 22);
-expectCount('tidemarks', tidemarks.length, 20);
+// 2026-12-29: two characters (4009, 5009) and three Tidemarks (500901, 501001, 501101) have no table row
+// yet, but the text map has their skills and effects: they are listed with the 22 and 20 of the tables.
+expectCount('characters', characters.length, 24);
+expectCount('characters in the tables', characters.filter((row) => row.raw).length, 22);
+expectCount('tidemarks', tidemarks.length, 23);
+expectCount('Tidemarks in the tables', tidemarks.filter((row) => row.raw).length, 20);
 expectCount('skills', skills.length, 279);
 expectCount('equipment', equipment.length, 54);
 // 2026-12-28 data refresh: the newest export has 7 more items (367), all outside the game's

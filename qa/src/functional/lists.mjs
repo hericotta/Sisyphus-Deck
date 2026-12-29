@@ -24,19 +24,19 @@ export const listTests = [
     suite: 'modules',
     tags: ['regression', 'smoke'],
     severity: 'P1',
-    preconditions: 'The characters dataset contains 22 records and the upcoming dataset a few more.',
+    preconditions: 'The characters dataset contains 24 records and the upcoming dataset a few more.',
     steps: [
       'Open /characters.',
       'Assert H1 and one card for every character of the dataset.',
       'Assert every card links to /characters/<id> and the upcoming characters are listed apart.'
     ],
-    expected: 'The character list renders all 22 records with valid detail links, and the upcoming ones in their own section.',
+    expected: 'The character list renders all 24 records with valid detail links, and the upcoming ones in their own section.',
     async run(ctx) {
       await ctx.goto('/characters');
       const heading = await mainHeading(ctx.page);
       assert(heading.length > 0, 'Character list H1 is empty');
       const count = await rosterCards(ctx.page, '/characters/').count();
-      const expected = ctx.fixtures.meta?.counts?.characters ?? 22;
+      const expected = ctx.fixtures.meta?.counts?.characters ?? 24;
       assertEqual(count, expected, `Expected ${expected} character cards, got ${count}`);
       const hrefs = await cards(ctx.page, '/characters/').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       const invalid = hrefs.filter((href) => !/^\/characters\/\d+$/.test(href ?? ''));
@@ -70,7 +70,7 @@ export const listTests = [
       const links = await cards(ctx.page, '/characters/').evaluateAll((items) => items.map((item) => item.getAttribute('href')));
       assertAtLeast(links.length, 1, 'Character search returned no cards');
       assert(links.includes('/characters/3001'), `Rydon search did not return /characters/3001: ${links.join(', ')}`);
-      assert(links.length < (ctx.fixtures.meta?.counts?.characters ?? 22), 'Character search did not reduce the result set');
+      assert(links.length < (ctx.fixtures.meta?.counts?.characters ?? 24), 'Character search did not reduce the result set');
       ctx.setActual(`q=Rydon returned ${links.length} card(s), including /characters/3001.`);
     }
   },
@@ -92,7 +92,7 @@ export const listTests = [
       const { value: rarity } = await pickFilter(ctx.page, 'rarity');
       const cardCount = await cards(ctx.page, '/characters/').count();
       assertAtLeast(cardCount, 1, `Rarity ${rarity} returned no characters`);
-      assert(cardCount < (ctx.fixtures.meta?.counts?.characters ?? 22), 'Rarity filter did not reduce the result set');
+      assert(cardCount < (ctx.fixtures.meta?.counts?.characters ?? 24), 'Rarity filter did not reduce the result set');
       const levels = await cards(ctx.page, '/characters/').evaluateAll((items) =>
         items.map((item) => item.querySelector('[data-rarity]')?.getAttribute('data-rarity') ?? null)
       );
@@ -118,7 +118,7 @@ export const listTests = [
       await ctx.goto('/characters');
       await pickFilter(ctx.page, 'sort', 'name');
       const names = await rosterCards(ctx.page, '/characters/').evaluateAll((items) => items.map((item) => item.getAttribute('title') ?? ''));
-      const expected = ctx.fixtures.meta?.counts?.characters ?? 22;
+      const expected = ctx.fixtures.meta?.counts?.characters ?? 24;
       assertEqual(names.length, expected, `Sorting changed the number of character cards: ${names.length} vs ${expected}`);
       const sorted = [...names].sort((a, b) => a.localeCompare(b, 'en'));
       assertEqual(names.join('|'), sorted.join('|'), `Characters are not in name order: ${names.join(', ')}`);

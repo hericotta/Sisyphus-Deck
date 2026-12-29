@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 9210,
+  "keyCount": 9215,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -2102,7 +2102,7 @@
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "characters[1].profile[1]"
+        "trail": "characters[0].profile[1]"
       }
     ],
     "attack": [
@@ -5983,7 +5983,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/characters/4007",
-        "trail": "[46]"
+        "trail": "[49]"
       }
     ],
     "character:4008": [
@@ -5991,7 +5991,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/characters/4008",
-        "trail": "[45]"
+        "trail": "[48]"
       }
     ],
     "character:4009": [
@@ -5999,7 +5999,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/characters/4009",
-        "trail": "[44]"
+        "trail": "[23]"
       }
     ],
     "character:5001": [
@@ -6063,7 +6063,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/characters/5008",
-        "trail": "[43]"
+        "trail": "[47]"
       }
     ],
     "character:5009": [
@@ -6071,7 +6071,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/characters/5009",
-        "trail": "[42]"
+        "trail": "[22]"
       }
     ],
     "character:5010": [
@@ -8239,6 +8239,27 @@
         "trail": "[12].cv"
       }
     ],
+    "CV.4007": [
+      {
+        "file": "upcoming",
+        "category": "upcoming",
+        "trail": "characters[2].cv"
+      }
+    ],
+    "CV.4008": [
+      {
+        "file": "upcoming",
+        "category": "upcoming",
+        "trail": "characters[1].cv"
+      }
+    ],
+    "CV.4009": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].cv"
+      }
+    ],
     "CV.5001": [
       {
         "file": "characters",
@@ -8286,6 +8307,20 @@
         "file": "characters",
         "category": "characters",
         "trail": "[19].cv"
+      }
+    ],
+    "CV.5008": [
+      {
+        "file": "upcoming",
+        "category": "upcoming",
+        "trail": "characters[0].cv"
+      }
+    ],
+    "CV.5009": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].cv"
       }
     ],
     "CV.5010": [
@@ -9143,58 +9178,138 @@
     ],
     "DesF_Attack_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[0].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[0].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[0].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.normal.description"
       }
     ],
     "DesF_Attack_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[1].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[1].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[1].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.skill.description"
       }
     ],
     "DesF_Ultimate_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[2].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[2].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[2].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.ultimate.description"
       }
     ],
     "DesF_Ultimate_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[3].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[3].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[3].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[0].description"
       }
     ],
     "DesF_Ultimate_3": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[4].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[4].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[4].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[1].description"
       }
     ],
     "DesF_Ultimate_4": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[5].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[5].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[5].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[2].description"
       }
     ],
     "DesF_Ultimate_5": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[6].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[6].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[6].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[3].description"
       }
     ],
     "DesF_Ultimate_6": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[7].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[7].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[7].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[4].description"
       }
     ],
     "DesFang_Attack_1": [
@@ -13416,58 +13531,138 @@
     ],
     "DesWuyuanLuo_Attack_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[0].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[0].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[0].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.normal.description"
       }
     ],
     "DesWuyuanLuo_Attack_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[1].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[1].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[1].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.skill.description"
       }
     ],
     "DesWuyuanLuo_Ultimate_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[2].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[2].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[2].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.ultimate.description"
       }
     ],
     "DesWuyuanLuo_Ultimate_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[3].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[3].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[3].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[0].description"
       }
     ],
     "DesWuyuanLuo_Ultimate_3": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[4].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[4].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[4].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[1].description"
       }
     ],
     "DesWuyuanLuo_Ultimate_4": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[5].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[5].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[5].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[2].description"
       }
     ],
     "DesWuyuanLuo_Ultimate_5": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[6].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[6].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[6].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[3].description"
       }
     ],
     "DesWuyuanLuo_Ultimate_6": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[7].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[7].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[7].description"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[4].description"
       }
     ],
     "DesYphalos_Attack_1": [
@@ -19178,9 +19373,9 @@
     ],
     "HeroDes.4009": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].description"
       }
     ],
     "HeroDes.5001": [
@@ -19931,21 +20126,31 @@
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "characters[4].name"
+        "trail": "characters[2].name"
       }
     ],
     "Heroname.4008": [
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "characters[3].name"
+        "trail": "characters[1].name"
       }
     ],
     "Heroname.4009": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[167].uses[0].entries[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.heroes[23].name"
       }
     ],
     "Heroname.5001": [
@@ -20321,19 +20526,34 @@
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "characters[1].name"
+        "trail": "characters[0].name"
       }
     ],
     "Heroname.5009": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[169].uses[0].entries[0].name"
+      },
       {
         "file": "systems",
         "category": "systems",
         "trail": "blockGame.collection.figures[21].name"
       },
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].name"
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.heroes[22].name"
+      },
+      {
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].hero.name"
       }
     ],
     "Heroname.5010": [
@@ -23307,14 +23527,14 @@
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "characters[1].story"
+        "trail": "characters[0].story"
       }
     ],
     "HeroStory.5009": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].story"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].story"
       }
     ],
     "HeroStory.5010_2": [
@@ -23831,16 +24051,16 @@
     ],
     "HeroTalentDes.4009115": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].talents[0].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].talents[2].description"
       }
     ],
     "HeroTalentDes.4009125": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].talents[1].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].talents[3].description"
       }
     ],
     "HeroTalentDes.5001115": [
@@ -23943,16 +24163,16 @@
     ],
     "HeroTalentDes.5009115": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].talents[0].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].talents[2].description"
       }
     ],
     "HeroTalentDes.5009125": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].talents[1].description"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].talents[3].description"
       }
     ],
     "HeroTalentDes.5010115": [
@@ -24297,16 +24517,16 @@
     ],
     "HeroTalentName.4009115": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].talents[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].talents[2].name"
       }
     ],
     "HeroTalentName.4009125": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].talents[1].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].talents[3].name"
       }
     ],
     "HeroTalentName.5001115": [
@@ -24479,16 +24699,16 @@
     ],
     "HeroTalentName.5009115": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].talents[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].talents[2].name"
       }
     ],
     "HeroTalentName.5009125": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].talents[1].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].talents[3].name"
       }
     ],
     "HeroTalentName.5010115": [
@@ -42092,58 +42312,138 @@
     ],
     "NameF_Attack_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[0].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[0].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.normal.name"
       }
     ],
     "NameF_Attack_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[1].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[1].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[1].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.skill.name"
       }
     ],
     "NameF_Ultimate_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[2].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[2].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[2].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.ultimate.name"
       }
     ],
     "NameF_Ultimate_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[3].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[3].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[3].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[0].name"
       }
     ],
     "NameF_Ultimate_3": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[4].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[4].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[4].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[1].name"
       }
     ],
     "NameF_Ultimate_4": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[5].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[5].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[5].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[2].name"
       }
     ],
     "NameF_Ultimate_5": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[6].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[3].name"
       }
     ],
     "NameF_Ultimate_6": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[2].skills[7].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillUnlocks[7].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skills[7].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].skillGroups.resonance[4].name"
       }
     ],
     "NameFang_Attack_1": [
@@ -46365,58 +46665,138 @@
     ],
     "NameWuyuanLuo_Attack_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[0].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[0].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.normal.name"
       }
     ],
     "NameWuyuanLuo_Attack_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[1].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[1].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[1].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.skill.name"
       }
     ],
     "NameWuyuanLuo_Ultimate_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[2].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[2].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[2].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.ultimate.name"
       }
     ],
     "NameWuyuanLuo_Ultimate_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[3].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[3].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[3].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[0].name"
       }
     ],
     "NameWuyuanLuo_Ultimate_3": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[4].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[4].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[4].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[1].name"
       }
     ],
     "NameWuyuanLuo_Ultimate_4": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[5].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[5].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[5].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[2].name"
       }
     ],
     "NameWuyuanLuo_Ultimate_5": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[6].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[6].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[3].name"
       }
     ],
     "NameWuyuanLuo_Ultimate_6": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].skills[7].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillUnlocks[7].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skills[7].name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].skillGroups.resonance[4].name"
       }
     ],
     "NameYphalos_Attack_1": [
@@ -47696,14 +48076,14 @@
     ],
     "race": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "characters[0].profile[2]"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].profile[2]"
       },
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "characters[1].profile[0]"
+        "trail": "characters[0].profile[0]"
       }
     ],
     "rating": [
@@ -50040,6 +50420,13 @@
         "trail": "[12].outfits[1].description"
       }
     ],
+    "SkinDes.400901": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].outfits[0].description"
+      }
+    ],
     "SkinDes.500101": [
       {
         "file": "characters",
@@ -50136,6 +50523,13 @@
         "file": "characters",
         "category": "characters",
         "trail": "[19].outfits[1].description"
+      }
+    ],
+    "SkinDes.500901": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].outfits[0].description"
       }
     ],
     "SkinDes.501001": [
@@ -50449,6 +50843,13 @@
         "trail": "customization.avatars[34].skin"
       }
     ],
+    "SkinName.400901": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[23].outfits[0].name"
+      }
+    ],
     "SkinName.500101": [
       {
         "file": "characters",
@@ -50610,6 +51011,13 @@
         "file": "systems",
         "category": "systems",
         "trail": "customization.avatars[41].skin"
+      }
+    ],
+    "SkinName.500901": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].outfits[0].name"
       }
     ],
     "SkinName.501001": [
@@ -65491,28 +65899,14 @@
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "tidemarks[3].description"
+        "trail": "tidemarks[0].description"
       }
     ],
     "SubCardDes.500901": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].description"
-      }
-    ],
-    "SubCardDes.501001": [
-      {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].description"
-      }
-    ],
-    "SubCardDes.501101": [
-      {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].description"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].description"
       }
     ],
     "SubCardEquipDesc.300101_0": [
@@ -66357,128 +66751,128 @@
     ],
     "SubCardEquipDesc.500901_0": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].equipDesc[0].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].equipDesc[0].value"
       }
     ],
     "SubCardEquipDesc.500901_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].equipDesc[1].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].equipDesc[1].value"
       }
     ],
     "SubCardEquipDesc.500901_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].equipDesc[2].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].equipDesc[2].value"
       }
     ],
     "SubCardEquipDesc.500901_3": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].equipDesc[3].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].equipDesc[3].value"
       }
     ],
     "SubCardEquipDesc.500901_4": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].equipDesc[4].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].equipDesc[4].value"
       }
     ],
     "SubCardEquipDesc.500901_5": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].equipDesc[5].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].equipDesc[5].value"
       }
     ],
     "SubCardEquipDesc.501001_0": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].equipDesc[0].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[21].equipDesc[0].value"
       }
     ],
     "SubCardEquipDesc.501001_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].equipDesc[1].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[21].equipDesc[1].value"
       }
     ],
     "SubCardEquipDesc.501001_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].equipDesc[2].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[21].equipDesc[2].value"
       }
     ],
     "SubCardEquipDesc.501001_3": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].equipDesc[3].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[21].equipDesc[3].value"
       }
     ],
     "SubCardEquipDesc.501001_4": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].equipDesc[4].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[21].equipDesc[4].value"
       }
     ],
     "SubCardEquipDesc.501001_5": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].equipDesc[5].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[21].equipDesc[5].value"
       }
     ],
     "SubCardEquipDesc.501101_0": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].equipDesc[0].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[20].equipDesc[0].value"
       }
     ],
     "SubCardEquipDesc.501101_1": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].equipDesc[1].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[20].equipDesc[1].value"
       }
     ],
     "SubCardEquipDesc.501101_2": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].equipDesc[2].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[20].equipDesc[2].value"
       }
     ],
     "SubCardEquipDesc.501101_3": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].equipDesc[3].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[20].equipDesc[3].value"
       }
     ],
     "SubCardEquipDesc.501101_4": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].equipDesc[4].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[20].equipDesc[4].value"
       }
     ],
     "SubCardEquipDesc.501101_5": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].equipDesc[5].value"
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[20].equipDesc[5].value"
       }
     ],
     "SubCardName.300101": [
@@ -66797,7 +67191,7 @@
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "tidemarks[5].name"
+        "trail": "tidemarks[2].name"
       }
     ],
     "SubCardName.400101": [
@@ -67532,35 +67926,65 @@
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "tidemarks[4].name"
+        "trail": "tidemarks[1].name"
       }
     ],
     "SubCardName.500801": [
       {
         "file": "upcoming",
         "category": "upcoming",
-        "trail": "tidemarks[3].name"
+        "trail": "tidemarks[0].name"
       }
     ],
     "SubCardName.500901": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[2].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[22].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[172].uses[0].entries[0].name"
+      },
+      {
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[22].name"
       }
     ],
     "SubCardName.501001": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[173].uses[0].entries[0].name"
+      },
+      {
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[21].name"
       }
     ],
     "SubCardName.501101": [
       {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].name"
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].subcards[0].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[174].uses[0].entries[0].name"
+      },
+      {
+        "file": "tidemarks",
+        "category": "tidemarks",
+        "trail": "[20].name"
       }
     ],
     "SubCardStory.300101": [
@@ -67701,20 +68125,6 @@
         "file": "tidemarks",
         "category": "tidemarks",
         "trail": "[19].story"
-      }
-    ],
-    "SubCardStory.501001": [
-      {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[1].story"
-      }
-    ],
-    "SubCardStory.501101": [
-      {
-        "file": "upcoming",
-        "category": "upcoming",
-        "trail": "tidemarks[0].story"
       }
     ],
     "SubcardTalentDes1": [
@@ -69954,7 +70364,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/300101",
-        "trail": "[22]"
+        "trail": "[24]"
       }
     ],
     "tidemark:300201": [
@@ -69962,7 +70372,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/300201",
-        "trail": "[23]"
+        "trail": "[25]"
       }
     ],
     "tidemark:300301": [
@@ -69970,7 +70380,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/300301",
-        "trail": "[24]"
+        "trail": "[26]"
       }
     ],
     "tidemark:300401": [
@@ -69978,7 +70388,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/300401",
-        "trail": "[25]"
+        "trail": "[27]"
       }
     ],
     "tidemark:300501": [
@@ -69986,7 +70396,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/300501",
-        "trail": "[26]"
+        "trail": "[28]"
       }
     ],
     "tidemark:300601": [
@@ -69994,7 +70404,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/300601",
-        "trail": "[27]"
+        "trail": "[29]"
       }
     ],
     "tidemark:300701": [
@@ -70010,7 +70420,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400101",
-        "trail": "[28]"
+        "trail": "[30]"
       }
     ],
     "tidemark:400201": [
@@ -70018,7 +70428,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400201",
-        "trail": "[29]"
+        "trail": "[31]"
       }
     ],
     "tidemark:400301": [
@@ -70026,7 +70436,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400301",
-        "trail": "[30]"
+        "trail": "[32]"
       }
     ],
     "tidemark:400401": [
@@ -70034,7 +70444,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400401",
-        "trail": "[31]"
+        "trail": "[33]"
       }
     ],
     "tidemark:400501": [
@@ -70042,7 +70452,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400501",
-        "trail": "[32]"
+        "trail": "[34]"
       }
     ],
     "tidemark:400601": [
@@ -70050,7 +70460,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400601",
-        "trail": "[33]"
+        "trail": "[35]"
       }
     ],
     "tidemark:400701": [
@@ -70058,7 +70468,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400701",
-        "trail": "[34]"
+        "trail": "[36]"
       }
     ],
     "tidemark:400801": [
@@ -70066,7 +70476,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/400801",
-        "trail": "[35]"
+        "trail": "[37]"
       }
     ],
     "tidemark:500101": [
@@ -70074,7 +70484,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/500101",
-        "trail": "[36]"
+        "trail": "[38]"
       }
     ],
     "tidemark:500201": [
@@ -70082,7 +70492,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/500201",
-        "trail": "[37]"
+        "trail": "[39]"
       }
     ],
     "tidemark:500301": [
@@ -70090,7 +70500,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/500301",
-        "trail": "[38]"
+        "trail": "[40]"
       }
     ],
     "tidemark:500401": [
@@ -70098,7 +70508,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/500401",
-        "trail": "[39]"
+        "trail": "[41]"
       }
     ],
     "tidemark:500501": [
@@ -70106,7 +70516,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/500501",
-        "trail": "[40]"
+        "trail": "[42]"
       }
     ],
     "tidemark:500601": [
@@ -70114,7 +70524,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/500601",
-        "trail": "[41]"
+        "trail": "[43]"
       }
     ],
     "tidemark:500701": [
@@ -70138,7 +70548,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/500901",
-        "trail": "[49]"
+        "trail": "[46]"
       }
     ],
     "tidemark:501001": [
@@ -70146,7 +70556,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/501001",
-        "trail": "[48]"
+        "trail": "[45]"
       }
     ],
     "tidemark:501101": [
@@ -70154,7 +70564,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/tidemarks/501101",
-        "trail": "[47]"
+        "trail": "[44]"
       }
     ],
     "Tips_Food": [

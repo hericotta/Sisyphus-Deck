@@ -9,7 +9,7 @@
   import { rarityLabel } from '#lib/format';
   import { roundHead, rosterPlate } from '#lib/hero-screen';
 
-  type Member = { id: number; path: string; name: string; base: string; rarity: number };
+  type Member = { id: number; path: string; name: string; /** Name in the picture files; null: the game has no portrait yet. */ base: string | null; rarity: number };
   let { members, current, section = '', locale }: { members: Member[]; current: number; section?: string; locale: Locale } = $props();
 
   let open = $state(false);
@@ -35,13 +35,18 @@
   }
 </script>
 
+{#snippet head(member: Member, lazy: boolean)}
+  <img src={rosterPlate(member.rarity)} alt="" width="94" height="100" loading={lazy ? 'lazy' : undefined} decoding="async" />
+  {#if member.base}<img src={roundHead(member.base)} alt="" width="128" height="128" loading={lazy ? 'lazy' : undefined} decoding="async" />
+  {:else}<span class="roster-nobody"><Icon name="users" size={18} /></span>{/if}
+{/snippet}
+
 <svelte:window onkeydown={(event) => event.key === 'Escape' && (open = false)} />
 
 <nav class="roster-strip" class:roster-strip-open={open} aria-label={t(locale, 'characters.roster')}>
   {#if me}
     <button type="button" class="roster-toggle" aria-expanded={open} aria-controls="roster-list" aria-label={t(locale, 'characters.roster')} onclick={() => (open = !open)}>
-      <img src={rosterPlate(me.rarity)} alt="" width="94" height="100" decoding="async" />
-      <img src={roundHead(me.base)} alt="" width="128" height="128" decoding="async" />
+      {@render head(me, false)}
       <span><Icon name={open ? 'x' : 'swap'} size={11} /></span>
     </button>
   {/if}
@@ -49,8 +54,7 @@
     {#each members as member (member.id)}
       <li>
         <a href={member.path} class="roster-head" aria-current={member.id === current ? 'page' : undefined} aria-label={`${member.name}, ${rarityLabel(member.rarity, locale)}`} title={member.name}>
-          <img src={rosterPlate(member.rarity)} alt="" width="94" height="100" loading="lazy" decoding="async" />
-          <img src={roundHead(member.base)} alt="" width="128" height="128" loading="lazy" decoding="async" />
+          {@render head(member, true)}
         </a>
       </li>
     {/each}

@@ -2,7 +2,8 @@
 """Build the 3:4 list cards of characters and Tidemarks (static/cards).
 
 Sources are public R2 files: the still splash art, else the first frame of the
-animated idle, else the character photo (data/assets/splash-registry.json). A
+animated idle, else the character photo (data/assets/splash-registry.json), else
+the story figure (Tachie_{name}.png; card-focus.json, "figures"). A
 Tidemark without splash art uses the game's own list card
 (roles/Role_List_{Base}Sub1_2, data/assets/media-registry.json).
 
@@ -131,7 +132,7 @@ def face_card(im, focus):
 
 def build(job):
     (subdir, base), urls, focus = job
-    url, im = load(urls)
+    url, im = load(urls) if urls else (f'/Tachie_{base}.png', story_figure(base, focus))
     card = list_card(im) if '/roles/' in url else face_card(im, focus)
     sizes = []
     for size, folder in ((None, CARDS), (SMALL, os.path.join(CARDS, 'sm'))):
@@ -142,14 +143,18 @@ def build(job):
     return f'{os.path.join(subdir, base)}: {url.rsplit("/", 1)[1]} {im.width}x{im.height} -> {sizes[0]} + {sizes[1]} bytes'
 
 
-def cast_head(job):
-    """The head of a story figure. The sheets were squeezed to powers of two: stretch them back first."""
-    name, spec = job
+def story_figure(name, spec):
+    """A figure of the story. The sheets were squeezed to powers of two: stretch them back first."""
     _, im = load([f'{FIGURES}/Tachie_{name}.png'])
     x, y, w, h = spec['box']
     im = im.resize(spec['sheet'], Image.LANCZOS).crop((x, y, x + w, y + h))
-    if spec.get('turned'):
-        im = im.transpose(Image.Transpose.ROTATE_270)
+    return im.transpose(Image.Transpose.ROTATE_270) if spec.get('turned') else im
+
+
+def cast_head(job):
+    """The head of a story figure."""
+    name, spec = job
+    im = story_figure(name, spec)
     left, top, side = (round(part * im.width) for part in spec['head'])
     path = os.path.join(CARDS, 'cast', f'{name}.webp')
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -166,6 +171,10 @@ def main():
         missing = not os.path.exists(os.path.join(CARDS, subdir, f'{base}.webp'))
         if base in names or (not names and (missing or '--all' in argv)):
             jobs.append(((subdir, base), urls, focus['tidemarks' if subdir else 'heroes'].get(base)))
+    for base, spec in focus['figures'].items():
+        missing = not os.path.exists(os.path.join(CARDS, f'{base}.webp'))
+        if base != '_comment' and (base in names or (not names and (missing or '--all' in argv))):
+            jobs.append((('', base), None, spec))
     heads = []
     for name, spec in focus['cast'].items():
         missing = not os.path.exists(os.path.join(CARDS, 'cast', f'{name}.webp'))

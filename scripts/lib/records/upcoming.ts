@@ -1,4 +1,8 @@
-/** Characters and Tidemarks that have a name but no battle data yet. */
+/**
+ * Characters and Tidemarks the text map names and no table holds. One whose skills or effect are
+ * written stands in the lists with the others (`written`); one with a name only is still to come.
+ */
+import { splashBase } from '../art.ts';
 import type { Needs } from '../types.ts';
 
 /**
@@ -13,28 +17,38 @@ const FIGURE: Record<number, { name: string; w: number; h: number; share: number
 
 /** The name of a character in the keys of the battle texts (Name…_Attack_1, Des…_Ultimate_3). */
 const BATTLE_NAME: Record<number, string> = { 4009: 'F', 5009: 'WuyuanLuo' };
+/** The name of a character in the files of the pictures, where one is there. */
+const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan' };
+/**
+ * Whose Tidemark it is: the banner texts say it of 500901 and 501101 (Gacha.Gacha5StarHeroDes23,
+ * …25), the Echoes 265009–265011 of all three, numbered like the Notes of their characters.
+ */
+const TIDEMARK_OWNER: Record<number, number> = { 500901: 5009, 501001: 5010, 501101: 5011 };
+/** The first digit of an ID is the rarity of every character and Tidemark of the tables whose ID starts
+    with 4 or 5 (tests/data.test.mjs); of the IDs with 3, the cat and the two robots are lower. */
+const rarityOf = (id: number) => Number(String(id)[0]);
 /** The Ultimate is written six times, as it is for a released character: as it is learnt, and after each Reconstruction. */
-const SKILLS = [
-  ['normal', null, 'Attack_1'], ['skill', null, 'Attack_2'],
-  ...[0, 1, 2, 3, 4, 5].map((tier): [string, number, string] => ['ultimate', tier, `Ultimate_${tier + 1}`])
-] as const;
-/** The two large nodes of the talent tree end in these digits. */
-const TALENT_NODES = ['115', '125'];
+const SKILLS: ['normal' | 'skill' | 'ultimate', number | null, string][] = [
+  ['normal', null, 'Attack_1'],
+  ['skill', null, 'Attack_2'],
+  ...[0, 1, 2, 3, 4, 5].map((tier): ['ultimate', number, string] => ['ultimate', tier, `Ultimate_${tier + 1}`])
+];
+/** The two large nodes of the talent tree end in these digits; the last two are the place in the tree. */
+const TALENT_NODES = [115, 125];
 const EFFECT_TIERS = [0, 1, 2, 3, 4, 5];
 
 export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase }: Needs<'tableData' | 'zhMap' | 'gameText' | 'mediaSrc' | 'profileOf' | 'splashForBase'>) {
   const { Hero: heroRows, SubCard: subCardRows } = tableData;
-  // Upcoming roster: characters and Tidemarks whose IDs carry textmap entries
-  // (Heroname.{id} / SubCardName.{id}) but have no Hero / SubCard row in this
-  // beta. Only their text is real, for some with skills, talents and the effect
-  // of the Tidemark; every number of the tables is absent, so the site shows a
-  // page of its own for them. Text that is a placeholder in the source ("？？",
-  // "…描述") or a copy of a released entry's text is dropped.
-  console.log('Building upcoming roster...');
-  const upcoming = (() => {
+  // Characters and Tidemarks whose IDs carry textmap entries (Heroname.{id} /
+  // SubCardName.{id}) but have no Hero / SubCard row in this beta. Only their
+  // text is real, for some with skills, talents and the effect of the Tidemark;
+  // every number of the tables is absent. Text that is a placeholder in the source
+  // ("？？", "…描述", "待文案") or a copy of a released entry's text is dropped.
+  console.log('Building the roster of the text map...');
+  const roster = (() => {
     const heroIds = new Set(heroRows.map((row) => row.ID));
     const subIds = new Set(subCardRows.map((row) => row.ID));
-    const placeholderText = (zh: string) => !zh || /^[？?\s]+$/.test(zh) || /描述$/.test(zh.trim());
+    const placeholderText = (zh: string) => !zh || /^[？?\s]+$/.test(zh) || /描述$|^待(?:文案|补)$/.test(zh.trim());
     const field = (key: string, released: Set<string>) => {
       if (!zhMap.has(key)) return null;
       const zh = String(zhMap.get(key));
@@ -57,48 +71,70 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
       zhMap.has(nameKey) && zhMap.has(textKey) ? { name: gameText(nameKey), description: gameText(textKey) } : null;
     const skillsOf = (id: number) => SKILLS.flatMap(([slot, tier, key]) => {
       const text = texts(`Name${BATTLE_NAME[id]}_${key}`, `Des${BATTLE_NAME[id]}_${key}`);
-      return text ? [{ slot, tier, ...text }] : [];
+      return text ? [{ slot, tier, dataName: `${BATTLE_NAME[id]}_${key}`, ...text }] : [];
     });
-    const talentsOf = (id: number) => TALENT_NODES.flatMap((node) => texts(`HeroTalentName.${id}${node}`, `HeroTalentDes.${id}${node}`) ?? []);
+    const talentsOf = (id: number) =>
+      TALENT_NODES.flatMap((node) => {
+        const text = texts(`HeroTalentName.${id}${node}`, `HeroTalentDes.${id}${node}`);
+        return text ? [{ id: Number(`${id}${node}`), slot: node % 100, ...text }] : [];
+      });
     const figureOf = (id: number) => {
       const { name, ...box } = FIGURE[id] ?? {};
       const src = mediaSrc('tachie', name);
       return src ? { src, ...box } : null;
     };
     const heroSeen = { des: releasedText('HeroDes', heroIds), info: releasedText('Heroinfo', heroIds), story: releasedText('HeroStory', heroIds) };
-    const characters = idsFor(/^Heroname\.(\d{4})$/, heroIds).map((id) => ({
-      kind: 'character',
-      id,
-      path: `/characters/${id}`,
-      upcoming: true,
-      name: gameText(`Heroname.${id}`),
-      description: field(`HeroDes.${id}`, heroSeen.des),
-      profile: profileOf(id, ownInfo(id), null).rows,
-      story: field(`HeroStory.${id}`, heroSeen.story),
-      skills: skillsOf(id),
-      talents: talentsOf(id),
-      assets: { ...splashForBase(String(id)), figure: figureOf(id) }
-    }));
+    const pictureName = (id: number) => splashBase(heroRows.find((row) => row.ID === id)?.DataName) ?? PICTURE_NAME[id] ?? BATTLE_NAME[id] ?? String(id);
+    const characters = idsFor(/^Heroname\.(\d{4})$/, heroIds).map((id) => {
+      const { rows: profile, birthday } = profileOf(id, ownInfo(id), null);
+      return {
+        kind: 'character',
+        id,
+        path: `/characters/${id}`,
+        upcoming: true,
+        rareLevel: rarityOf(id),
+        name: gameText(`Heroname.${id}`),
+        description: field(`HeroDes.${id}`, heroSeen.des),
+        profile,
+        birthday,
+        cv: gameText(`CV.${id}`),
+        story: field(`HeroStory.${id}`, heroSeen.story),
+        skills: skillsOf(id),
+        talents: talentsOf(id),
+        assets: { ...splashForBase(pictureName(id)), figure: figureOf(id) }
+      };
+    });
     const subSeen = { des: releasedText('SubCardDes', subIds), info: new Set<string>(), story: releasedText('SubCardStory', subIds) };
     const tidemarks = idsFor(/^SubCardName\.(\d{6})$/, subIds).map((id) => {
       const name = gameText(`SubCardName.${id}`);
       const info = field(`SubCardinfo.${id}`, subSeen.info);
+      const owner = TIDEMARK_OWNER[id] ?? null;
       return {
         kind: 'tidemark',
         id,
         path: `/tidemarks/${id}`,
         upcoming: true,
+        rareLevel: rarityOf(id),
+        heroId: owner,
         name,
         description: field(`SubCardDes.${id}`, subSeen.des),
         // SubCardinfo repeats the name for every upcoming card; keep it only when it says more.
         info: info && info.zh !== name.zh ? info : null,
         story: field(`SubCardStory.${id}`, subSeen.story),
         equipDesc: EFFECT_TIERS.filter((tier) => zhMap.has(`SubCardEquipDesc.${id}_${tier}`)).map((tier) => ({ tier, value: gameText(`SubCardEquipDesc.${id}_${tier}`) })),
-        assets: splashForBase(String(id))
+        assets: splashForBase(owner ? pictureName(owner) : String(id))
       };
     });
     return { characters, tidemarks };
   })();
 
-  return upcoming;
+  const written = {
+    characters: roster.characters.filter((hero) => hero.skills.length),
+    tidemarks: roster.tidemarks.filter((card) => card.equipDesc.length)
+  };
+  const upcoming = {
+    characters: roster.characters.filter((hero) => !hero.skills.length),
+    tidemarks: roster.tidemarks.filter((card) => !card.equipDesc.length)
+  };
+  return { written, upcoming };
 }

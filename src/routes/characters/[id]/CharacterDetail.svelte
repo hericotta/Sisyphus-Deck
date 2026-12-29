@@ -328,7 +328,7 @@
               <LinkTile
                 href={card.path}
                 title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
-                subtitle={levelText(`${card.levelRange?.min ?? '—'}–${card.levelRange?.max ?? '—'}`, locale, 'Lv ')}
+                subtitle={card.levelRange ? levelText(`${card.levelRange.min}–${card.levelRange.max}`, locale, 'Lv ') : undefined}
                 src={card.iconSrc}
                 icon="cards"
                 size={52}

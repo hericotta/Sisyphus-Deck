@@ -143,6 +143,41 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'text-characters',
+    date: '2026-12-29',
+    title: {
+      vi: 'Luo Wuyuan, F. và ba Vết Triều vào danh sách chính',
+      en: 'Luo Wuyuan, F. and three Tidemarks join the main lists',
+      ja: '洛无愿、F.、汐痕3枚を通常の一覧に追加',
+      ru: 'Ло Уюань, F. и три следа прилива теперь в основных списках',
+      zh: '洛无愿、F. 与三张汐痕加入主列表'
+    },
+    points: [
+      {
+        vi: 'Luo Wuyuan và F. nay có trang như mọi nhân vật khác: cây Thiên Phú, các mảnh Tái Cấu Trúc, hồ sơ và giọng lồng. Game chưa có chỉ số theo cấp, vai trò và vị trí của hai nhân vật này nên các mục đó còn trống.',
+        en: 'Luo Wuyuan and F. now have the same page as every other character: talent tree, shards of the Reconstruction, profile and voice actor. The game has no level stats, role or position for the two yet, so those stay empty.',
+        ja: '洛无愿とF.のページが、ほかのキャラクターと同じ形式になりました。天賦ツリー、再構築のガラス片、プロフィール、声優を確認できます。レベル別ステータス、役割、配置はまだゲームのデータにないため、空欄です。',
+        ru: 'Страницы Ло Уюаня и F. теперь такие же, как у остальных персонажей: древо талантов, осколки реконструкции, профиль и актёр озвучки. Параметров по уровням, роли и позиции для них в игре пока нет, поэтому эти поля пусты.',
+        zh: '洛无愿和 F. 的页面现在与其他角色相同：天赋树、重构碎片、档案与配音。游戏中还没有两人的等级属性、定位和站位，因此这些内容暂缺。'
+      },
+      {
+        vi: 'Ba Vết Triều 5★ của Coviello, Mikololo và Luo Wuyuan có trang riêng với hiệu ứng ở từng bậc. Game chưa viết câu chuyện của ba Vết Triều này.',
+        en: 'The three 5★ Tidemarks of Coviello, Mikololo and Luo Wuyuan have their own pages, with the effect at each tier. The game has no story for them yet.',
+        ja: 'コヴィエロ、ミコロロ、洛无愿の★5汐痕3枚に、段階ごとの効果を載せた個別ページができました。ストーリーはまだゲームのデータにありません。',
+        ru: 'У трёх следов прилива 5★ — Ковьелло, Микололо и Ло Уюаня — появились свои страницы с эффектом на каждой ступени. Историй для них в игре пока нет.',
+        zh: '科维耶洛、米可洛洛和洛无愿的三张 5★ 汐痕有了独立页面，可查看各阶效果。游戏中尚无这三张汐痕的故事。'
+      },
+      {
+        vi: 'Đã bổ sung hình cho 13 đột phá của Viễn Chinh Phòng Thủ Tháp và 12 vật phẩm, trong đó có Tinh Thể Đỏ và Chìa Khóa Hằng Quang.',
+        en: 'Pictures were added for 13 breakthroughs of the Tower Defense Expedition and for 12 items, among them Scarlet Crystal and the Everlight Key.',
+        ja: 'タワーディフェンス遠征の突破13種と、赤晶や恒光の鍵などアイテム12種に画像を追加しました。',
+        ru: 'Добавлены изображения 13 прорывов режима «Экспедиция: башенная оборона» и 12 предметов, среди них алый кристалл и ключ неугасимого света.',
+        zh: '补充了塔防远征 13 项突破和 12 种道具的图片，包括赤晶和恒光密钥。'
+      }
+    ],
+    link: { href: '/characters', label: { vi: 'Xem danh sách nhân vật', en: 'See the characters', ja: 'キャラクター一覧を見る', ru: 'Смотреть персонажей', zh: '查看角色' } }
+  },
+  {
     id: 'game-data-december',
     date: '2026-12-29',
     title: {
@@ -173,13 +208,6 @@ export const devlog: Update[] = [
         ja: 'ミニゲームのページを追加しました。甲板防衛戦、タワーディフェンス遠征、深淵秘境は現在のルールに合わせて更新し、深淵秘境には103種類の強化の一覧も加わりました。',
         ru: 'Появилась страница мини-игр. «Оборона палубы», «Экспедиция: башенная оборона» и Бездна приведены к нынешним правилам игры, а для Бездны есть список из 103 усилений.',
         zh: '新增小游戏页面。甲板保卫战、塔防远征和深渊秘境已更新为游戏当前的规则，深渊秘境还列出了 103 项强化。'
-      },
-      {
-        vi: 'Trang của Luo Wuyuan và F. có sẵn Kỹ Năng, Tuyệt Kỹ và Thiên Phú dù hai nhân vật chưa ra mắt.',
-        en: 'The pages of Luo Wuyuan and F. already have their Skills, Ultimates and Talents, although neither has been released yet.',
-        ja: '未実装の洛无愿とF.のページに、スキル、必殺技、天賦を先行して掲載しました。',
-        ru: 'На страницах Ло Уюаня и F. уже есть их навыки, сверхспособности и таланты, хотя оба персонажа ещё не вышли.',
-        zh: '洛无愿和 F. 虽未上线，页面上已有他们的技能、大招和天赋。'
       }
     ],
     link: { href: '/stages', label: { vi: 'Xem màn chơi', en: 'See the stages', ja: 'ステージを見る', ru: 'Смотреть этапы', zh: '查看关卡' } }

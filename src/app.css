@@ -1313,6 +1313,11 @@
   .portrait img {
     @apply h-full w-full object-cover;
   }
+  /* The phone's signs are white lines (PHONE_ICON in scripts/lib/items.ts). */
+  .portrait img[src*='/icon_pc_'] {
+    background: #232328;
+    @apply absolute inset-0 object-contain p-[20%];
+  }
   .portrait-round {
     @apply rounded-full;
   }

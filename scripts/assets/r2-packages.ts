@@ -2,21 +2,27 @@
  * Pictures the site takes from the unpacked game packages on R2.
  *
  * The owner uploads whole game versions as they are: thousands of files under
- * clean_{version}/ and backfill_{version}/, most of them menu parts and textures
- * the site has no use for. Only the files named here are indexed, each
+ * clean_{version}/, backfill_{version}/ and resources_{version}/ (what the installed
+ * app carries itself), most of them menu parts and textures the site has no use for. Only the files named here are indexed, each
  * into a section of data/assets/media-registry.json: cut-out pictures (Sprite/), or
  * whole textures where `kind` says so. They fill names that have
  * no picture yet; a file in the bucket's own folders (icons/, roles/, ...)
  * always comes first, as those are the same pictures in a lighter format.
  */
-const PACKAGE = /^((?:clean|backfill)_[^/]+)\//;
-const PICTURE = /\/bundles\/(.+)\/(Sprite|Texture2D)\/([^/]+)$/;
+const PACKAGE = /^((?:clean|backfill|resources)_[^/]+)\//;
+const PICTURE = /\/(?:bundles|assets_from_serialized)\/(.+)\/(Sprite|Texture2D)\/([^/]+)$/;
 
 const PICKS: { folder: string; file: RegExp; section: string; kind?: string }[] = [
   // Class talents (HeroTalentNode.Icon).
   { folder: 'window-herolist_assets_all', file: /^Trait_Icon_\w+\.png$/, section: 'icons' },
   // Currencies (Res.Icon).
   { folder: 'ui-sprite-common_assets_all', file: /^(?:cree|psyche)\.png$/, section: 'icons' },
+  // Scarlet Crystal (Res.Icon), Everlight Key and first archive (Goods.Icon): the folder has no name.
+  { folder: '3959510e7aaa9e74a8515b15b7e57c45', file: /^(?:coralite|classic_calling_card|archives_tier1)\.png$/, section: 'icons' },
+  // The phone's own signs for the items used on it (PHONE_ICON in items.ts).
+  { folder: 'ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat', file: /^icon_pc_(?:supply|dice|mind|trace|calendar|letter)\.png$/, section: 'icons' },
+  // The two dishes whose file is called what the dish is (DISH_ICON in items.ts).
+  { folder: 'ui-sprite_assets_assets/remote/sprite/avg', file: /^icon_cook_(?:fish_and_fries|seafood_pot)\.png$/, section: 'icons' },
   // Gifts, named by item ID.
   { folder: 'ui-sprite_assets_assets/remote/sprite/avg', file: /^item_82\d{4}\.png$/, section: 'icons' },
   // Abyss supports (Buff.Icon) and the route's picture (Tower.Banner).
@@ -55,13 +61,8 @@ const PICKS: { folder: string; file: RegExp; section: string; kind?: string }[] 
     file: /^emote_(?:1|2_-2231806805259208453|3_4319179630024571621|4_8113103923747910163)\.png$/,
     section: 'icons'
   },
-  // Expedition: icons of the breakthroughs (UI.TDGame.Hex.{name}; thirteen more have no text) and
-  // maps of the challenges.
-  {
-    folder: 'window-activity_assets_all',
-    file: /^hex_(?!(?:ColdWallet|Comeback|CovielloDuo|Dice|JoshuaMemo|Lost|NextBetter|Relay|RicoCannon|Spotlight|SweetBitter|Toll|Whetstone)\.)[A-Z][A-Za-z]+\.png$/,
-    section: 'activity'
-  },
+  // Expedition: icons of the breakthroughs (UI.TDGame.Hex.{name}) and maps of the challenges.
+  { folder: 'window-activity_assets_all', file: /^hex_[A-Z][A-Za-z]+\.png$/, section: 'activity' },
   { folder: 'window-activity_assets_all', file: /^thumb_(?:c[123]|endless)\.png$/, section: 'activity' },
   // Small figures of the crew ("QQ人") and of two monsters.
   {

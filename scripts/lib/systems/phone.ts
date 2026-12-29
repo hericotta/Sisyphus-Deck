@@ -23,10 +23,14 @@ export function buildPhone({ tableData, zhMap, tidemarks, characterById, heroBri
       bond: row.RestoreNum ?? null,
       likedBy: heroRowsForPhone.filter((hero) => (hero.GiftPreference || []).includes(row.ID)).map((hero) => hero.ID)
     })),
-    heroes: heroRowsForPhone.map((row) => {
-      const hero = characterById.get(row.ID)!;
-      return { ...heroBrief(hero), birthday: hero.birthday, liked: row.GiftPreference || [] };
-    }),
+    heroes: [
+      ...heroRowsForPhone.map((row) => {
+        const hero = characterById.get(row.ID)!;
+        return { ...heroBrief(hero), birthday: hero.birthday, liked: row.GiftPreference || [] };
+      }),
+      // Those only the text map has say their birthday in their profile; their gifts are not known.
+      ...[...characterById.values()].filter((hero) => !hero.raw).map((hero) => ({ ...heroBrief(hero), birthday: hero.birthday, liked: [] }))
+    ],
     reactionEvents: (tableData.PlayEvent || []).filter((row) => row.Enabled).map((row) => ({ id: row.ID, param: row.Param ?? null })),
     reactionGeneric: (tableData.PlayEventLine || [])
       .filter((row) => row.Review !== 2 && row.ID < 10000 && zhMap.has(row.TextKey))
