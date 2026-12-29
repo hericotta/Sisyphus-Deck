@@ -201,7 +201,9 @@ export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, ke
   return topUp;
 }
 
-export function buildShops({ tableData, tidemarks, characterById, rewardRef, textOrNull }: Needs<'tableData' | 'tidemarks' | 'characterById' | 'rewardRef' | 'textOrNull'>) {
+export function buildShops({ tableData, mediaSrc, tidemarks, characterById, rewardRef, textOrNull }: Needs<
+  'tableData' | 'mediaSrc' | 'tidemarks' | 'characterById' | 'rewardRef' | 'textOrNull'
+>) {
   // ---- Shops (Shop / ShopSlot / ShopRefreshPool) ----
   // Only pools reachable from a ShopSlot are on sale. RefreshCycle: 1 daily,
   // 2 weekly, 3 monthly, none = lifetime limit (matches the 每周限购 label of the
@@ -209,12 +211,14 @@ export function buildShops({ tableData, tidemarks, characterById, rewardRef, tex
   // The guild shop (no guild in the Function table) and the two hidden mini-game
   // shops (not shown as shop tabs) are left out.
   const skinById = new Map((tableData.Skin || []).map((row) => [row.ID, row]));
+  // The player avatar that comes with an outfit (HeadIcon.EventType 1016) is its small picture.
+  const skinIcon = new Map((tableData.HeadIcon || []).filter((row) => row.EventType === 1016).map((row) => [row.Cond1, mediaSrc('roles', row.Icon)]));
   function shopRewardRef(reward: Reward) {
     if (reward?.Type === 10) {
       const skin = skinById.get(reward.ID);
       const hero = skin ? characterById.get(skin.HeroID) : null;
       const card = skin && !hero ? tidemarks.find((tidemark) => tidemark.id === skin.HeroID) : null;
-      return { num: reward.Num ?? 1, name: skin ? textOrNull(skin.SkinName) : null, path: hero?.path ?? card?.path ?? null, owner: hero?.name ?? card?.name ?? null, skin: true, id: reward.ID };
+      return { num: reward.Num ?? 1, name: skin ? textOrNull(skin.SkinName) : null, path: hero ? `${hero.path}#outfits` : card?.path ?? null, owner: hero?.name ?? card?.name ?? null, iconSrc: skinIcon.get(reward.ID) ?? null, skin: true, id: reward.ID };
     }
     return rewardRef(reward);
   }
