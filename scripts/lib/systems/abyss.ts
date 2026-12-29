@@ -63,7 +63,7 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
             towerGoal(row.Goal2Type, row.Goal2Num),
             towerGoal(row.Goal3Type, row.Goal3Num)
           ].filter(Boolean),
-          enemies: stage ? (stage.monsters || []).filter((monster) => monster.resolved).map((monster) => ({ id: monster.id, path: monster.path, name: monster.name, iconSrc: monster.iconSrc })) : []
+          enemies: stage ? (stage.monsters || []).filter((monster) => monster.resolved).map((monster) => ({ id: monster.id, path: monster.path, name: monster.name, iconSrc: monster.iconSrc, count: monster.count })) : []
         };
       }),
       // ProgressBox (Type 1001 = Abyss) rows for this tower: IDs start with the tower ID (1001xx for tower 1001).

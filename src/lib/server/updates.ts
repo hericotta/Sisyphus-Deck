@@ -143,6 +143,48 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'game-data-december',
+    date: '2026-12-29',
+    title: {
+      vi: 'Dữ liệu mới của game, từ đợt quái đến Mini-Game',
+      en: 'New game data, from enemy waves to mini-games',
+      ja: 'ゲームの新データを反映：敵のウェーブからミニゲームまで',
+      ru: 'Новые данные игры: от волн врагов до мини-игр',
+      zh: '更新游戏数据：从敌人波次到小游戏'
+    },
+    points: [
+      {
+        vi: 'Màn chơi cho biết mỗi đợt có những kẻ địch nào và bao nhiêu, cả ở lộ trình Vực Thẳm thường trực. Phó bản tài nguyên đang mở nay có tên trùm.',
+        en: 'Stages tell which enemies each wave brings and how many, also on the permanent Abyss route. The open resource dungeons now name their bosses.',
+        ja: 'ステージごとに、各ウェーブに登場する敵と数を掲載しました。深淵の常設ルートも対象です。開放中の資源ダンジョンにはボスの名前も載せています。',
+        ru: 'На страницах этапов указано, какие враги и в каком количестве приходят с каждой волной, в том числе на постоянном маршруте Бездны. У открытых ресурсных подземелий теперь названы боссы.',
+        zh: '关卡页面列出每一波出现的敌人及数量，深渊常驻路线也有。已开放的资源副本现在会显示首领。'
+      },
+      {
+        vi: 'Lựa chọn trong cốt truyện nay hiện lời đáp riêng của từng phương án, và chỗ các nhánh gặp lại nhau.',
+        en: 'Choices in the story now show the answers to each option, and where the branches meet again.',
+        ja: 'ストーリーの選択肢ごとに、それぞれの返答と、分岐が合流する場所がわかるようになりました。',
+        ru: 'В сюжете для каждого варианта выбора показаны свои ответы и место, где ветви снова сходятся.',
+        zh: '剧情中的每个选项现在都会显示各自的回应，以及分支重新汇合的位置。'
+      },
+      {
+        vi: 'Có trang Mini-Game mới. Thẻ Bài Boong Tàu, Viễn Chinh Phòng Thủ Tháp và Bí Cảnh Vực Thẳm theo luật hiện tại của game; Vực Thẳm có thêm danh sách 103 cường hóa.',
+        en: 'There is a new page for the mini-games. Deck Defense, the Tower Defense Expedition and the Abyss follow the current rules of the game, and the Abyss lists its 103 upgrades.',
+        ja: 'ミニゲームのページを追加しました。甲板防衛戦、タワーディフェンス遠征、深淵秘境は現在のルールに合わせて更新し、深淵秘境には103種類の強化の一覧も加わりました。',
+        ru: 'Появилась страница мини-игр. «Оборона палубы», «Экспедиция: башенная оборона» и Бездна приведены к нынешним правилам игры, а для Бездны есть список из 103 усилений.',
+        zh: '新增小游戏页面。甲板保卫战、塔防远征和深渊秘境已更新为游戏当前的规则，深渊秘境还列出了 103 项强化。'
+      },
+      {
+        vi: 'Trang của Luo Wuyuan và F. có sẵn Kỹ Năng, Tuyệt Kỹ và Thiên Phú dù hai nhân vật chưa ra mắt.',
+        en: 'The pages of Luo Wuyuan and F. already have their Skills, Ultimates and Talents, although neither has been released yet.',
+        ja: '未実装の洛无愿とF.のページに、スキル、必殺技、天賦を先行して掲載しました。',
+        ru: 'На страницах Ло Уюаня и F. уже есть их навыки, сверхспособности и таланты, хотя оба персонажа ещё не вышли.',
+        zh: '洛无愿和 F. 虽未上线，页面上已有他们的技能、大招和天赋。'
+      }
+    ],
+    link: { href: '/stages', label: { vi: 'Xem màn chơi', en: 'See the stages', ja: 'ステージを見る', ru: 'Смотреть этапы', zh: '查看关卡' } }
+  },
+  {
     id: 'character-screen',
     date: '2026-12-27',
     title: {

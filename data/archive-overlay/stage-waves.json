@@ -1,0 +1,699 @@
+{
+ "schemaVersion": 1,
+ "source": "The game's own spawn settings (MonsterSpawnManager, one per battlefield), read on 2026-12-29.",
+ "note": "Battlefield → its waves → Monster.DataName → how many appear. Built by scripts/archive/import-waves.ts.",
+ "tables": {
+  "MSMAbyss100101": [
+   {
+    "Garbage_data": 3,
+    "Rifer_data": 3
+   },
+   {
+    "Garbage_data": 3,
+    "Rifer_data": 5
+   }
+  ],
+  "MSMAbyss100102": [
+   {
+    "Garbage_data": 3,
+    "Cutterfish_data": 3
+   },
+   {
+    "Garbage_data": 3,
+    "Cutterfish_data": 5
+   },
+   {
+    "Cutterfish_data": 5
+   }
+  ],
+  "MSMAbyss100103": [
+   {
+    "Armorman_data": 3,
+    "Octako_data": 3
+   },
+   {
+    "Armorman_data": 4,
+    "Octako_data": 6
+   }
+  ],
+  "MSMAbyss100104": [
+   {
+    "Garbage_data": 2,
+    "Doggimairay_data": 3
+   },
+   {
+    "Armorman_data": 3,
+    "Mercenary_data": 3
+   },
+   {
+    "Armorman_data": 5,
+    "Doggimairay_data": 5
+   }
+  ],
+  "MSMAbyss100105": [
+   {
+    "MimirockHermit_data": 1,
+    "Cutterfish_data": 4
+   },
+   {
+    "BRabbit_data": 3,
+    "Scientist_data": 3
+   },
+   {
+    "MimirockHermit_data": 2,
+    "Cutterfish_data": 2,
+    "BRabbit_data": 4,
+    "Scientist_data": 3
+   }
+  ],
+  "MSMAbyss100106": [
+   {
+    "WraithKit_data": 1,
+    "Rifer_data": 2
+   },
+   {
+    "WraithKit_data": 2,
+    "Rifer_data": 5
+   }
+  ],
+  "MSMAbyss100107": [
+   {
+    "Garbage_data": 3,
+    "Octako_data": 4,
+    "Runppini_data": 1
+   },
+   {
+    "Garbage_data": 3,
+    "Octako_data": 5,
+    "Runppini_data": 1,
+    "Scientist_data": 1
+   }
+  ],
+  "MSMAbyss100108": [
+   {
+    "Garbage_data": 3,
+    "RRabbit_data": 2,
+    "Octako_data": 4
+   },
+   {
+    "RRabbit_data": 3,
+    "Garbage_data": 2,
+    "Octako_data": 4
+   }
+  ],
+  "MSMAbyss100109": [
+   {
+    "BRabbit_data": 2,
+    "Flamethrower_data": 3
+   },
+   {
+    "RRabbit_data": 3,
+    "BRabbit_data": 2,
+    "GKnight_data": 3,
+    "Flamethrower_data": 2
+   }
+  ],
+  "MSMAbyss100110": [
+   {
+    "BDark_data": 1,
+    "GKnight_data": 2,
+    "WraithKit_data": 2,
+    "Guiyi_data": 1
+   }
+  ],
+  "MSMMain0002": [
+   {
+    "Octako_data": 2
+   },
+   {
+    "Fireman_data": 1,
+    "Octako_data": 5
+   }
+  ],
+  "MSMMain0004": [
+   {
+    "Garbage_data": 2,
+    "Octako_data": 2
+   },
+   {
+    "Garbage_data": 2,
+    "Octako_data": 3
+   },
+   {
+    "Octako_data": 6
+   }
+  ],
+  "MSMMain0006": [
+   {
+    "Fireman_data": 1,
+    "Cutterfish_data": 2,
+    "Octako_data": 2
+   },
+   {
+    "Fireman_data": 1,
+    "Cutterfish_data": 2,
+    "Octako_data": 6
+   }
+  ],
+  "MSMMain0008": [
+   {
+    "Mercenary_data": 1,
+    "Cutterfish_data": 2,
+    "Rifer_data": 2
+   },
+   {
+    "Mercenary_data": 1,
+    "Rifer_data": 5
+   },
+   {
+    "Cutterfish_data": 3,
+    "Rifer_data": 7
+   }
+  ],
+  "MSMMain0009": [
+   {
+    "Mercenary_data": 2,
+    "Rifer_data": 2,
+    "Flamethrower_data": 1
+   },
+   {
+    "Mercenary_data": 3,
+    "Flamethrower_data": 2,
+    "Rifer_data": 4
+   }
+  ],
+  "MSMMain1002": [
+   {
+    "Garbage_data": 3,
+    "Rifer_data": 1
+   },
+   {
+    "Garbage_data": 3,
+    "Rifer_data": 2
+   }
+  ],
+  "MSMMain1003": [
+   {
+    "Fireman_data": 2,
+    "Cutterfish_data": 2
+   },
+   {
+    "Fireman_data": 2,
+    "Cutterfish_data": 2
+   }
+  ],
+  "MSMMain1005": [
+   {
+    "Armorman_data": 1,
+    "Rifer_data": 2
+   },
+   {
+    "Armorman_data": 1,
+    "Mercenary_data": 2,
+    "Rifer_data": 6
+   }
+  ],
+  "MSMMain1006": [
+   {
+    "Armorman_data": 1,
+    "Rifer_data": 1,
+    "Flamethrower_data": 1
+   },
+   {
+    "Flamethrower_data": 3
+   },
+   {
+    "Armorman_data": 1,
+    "Flamethrower_data": 3
+   }
+  ],
+  "MSMMain1007": [
+   {
+    "Mercenary_data": 2,
+    "Rifer_data": 3
+   },
+   {
+    "MimirockHermit_data": 1,
+    "Mercenary_data": 2,
+    "Rifer_data": 7
+   }
+  ],
+  "MSMMain1009": [
+   {
+    "Mercenary_data": 3,
+    "Rifer_data": 6
+   },
+   {
+    "Mercenary_data": 3,
+    "Rifer_data": 1
+   }
+  ],
+  "MSMMain1010": [
+   {
+    "Armorman_data": 3,
+    "Rifer_data": 3
+   },
+   {
+    "Armorman_data": 2,
+    "Rifer_data": 2
+   }
+  ],
+  "MSMMain1011": [
+   {
+    "Armorman_data": 2,
+    "Rifer_data": 3
+   },
+   {
+    "Armorman_data": 3,
+    "Rifer_data": 4
+   }
+  ],
+  "MSMMain1012": [
+   {
+    "Armorman_data": 3,
+    "Rifer_data": 2
+   },
+   {
+    "Armorman_data": 2,
+    "Flamethrower_data": 1,
+    "Rifer_data": 2,
+    "Scientist_data": 1
+   },
+   {
+    "Armorman_data": 2,
+    "Flamethrower_data": 2,
+    "Rifer_data": 1,
+    "Scientist_data": 2
+   }
+  ],
+  "MSMMain1013": [
+   {
+    "Flamethrower_data": 2
+   },
+   {
+    "MimirockHermit_data": 1,
+    "Flamethrower_data": 2,
+    "Runppini_data": 2
+   },
+   {
+    "MimirockHermit_data": 1,
+    "Flamethrower_data": 5,
+    "Runppini_data": 2,
+    "Scientist_data": 2
+   }
+  ],
+  "MSMMain2002": [
+   {
+    "BKnife_data": 2,
+    "IGuns_data": 2
+   },
+   {
+    "BKnife_data": 4,
+    "IGuns_data": 6
+   },
+   {
+    "BKnife_data": 3,
+    "IGuns_data": 12
+   }
+  ],
+  "MSMMain2003": [
+   {
+    "BKnife_data": 1,
+    "IGuns_data": 2
+   },
+   {
+    "BKnife_data": 3,
+    "IGuns_data": 4
+   }
+  ],
+  "MSMMain2004": [
+   {
+    "Armorman_data": 3,
+    "IGuns_data": 2
+   },
+   {
+    "Armorman_data": 3,
+    "IGuns_data": 4
+   }
+  ],
+  "MSMMain2006": [
+   {
+    "Fireman_data": 2,
+    "Flamethrower_data": 1
+   },
+   {
+    "Fireman_data": 2,
+    "Flamethrower_data": 1
+   },
+   {
+    "Fireman_data": 3,
+    "Flamethrower_data": 1
+   }
+  ],
+  "MSMMain2007": [
+   {
+    "BKnife_data": 3,
+    "IGuns_data": 2
+   },
+   {
+    "BKnife_data": 2,
+    "GKnight_data": 1,
+    "IGuns_data": 2
+   },
+   {
+    "BKnife_data": 3,
+    "GKnight_data": 1,
+    "IGuns_data": 2
+   }
+  ],
+  "MSMMain2008": [
+   {
+    "Fireman_data": 3,
+    "IGuns_data": 4
+   },
+   {
+    "Fireman_data": 2,
+    "IGuns_data": 2
+   }
+  ],
+  "MSMMain2010": [
+   {
+    "BKnife_data": 2,
+    "Cutterfish_data": 2
+   },
+   {
+    "BKnife_data": 3,
+    "Cutterfish_data": 2,
+    "IGuns_data": 2
+   }
+  ],
+  "MSMMain2011": [
+   {
+    "BKnife_data": 3,
+    "IGuns_data": 2
+   },
+   {
+    "BKnife_data": 3,
+    "IGuns_data": 5
+   },
+   {
+    "BKnife_data": 2,
+    "IGuns_data": 2
+   }
+  ],
+  "MSMMain2012": [
+   {
+    "Mercenary_data": 1,
+    "IGuns_data": 3
+   },
+   {
+    "IGuns_data": 2,
+    "BRabbit_data": 2,
+    "Mercenary_data": 1
+   },
+   {
+    "BRabbit_data": 2,
+    "Mercenary_data": 1,
+    "IGuns_data": 3
+   }
+  ],
+  "MSMMain2014": [
+   {
+    "BRabbit_data": 3,
+    "IGuns_data": 2
+   },
+   {
+    "IGuns_data": 2,
+    "BRabbit_data": 2,
+    "BKnife_data": 2
+   },
+   {
+    "BRabbit_data": 2,
+    "BKnife_data": 2,
+    "IGuns_data": 3
+   }
+  ],
+  "MSMMain2015": [
+   {
+    "BDark_data": 1,
+    "IGuns_data": 3,
+    "Runppini_data": 2
+   },
+   {
+    "BDark_data": 2,
+    "IGuns_data": 2,
+    "Runppini_data": 1
+   },
+   {
+    "BDark_data": 1,
+    "IGuns_data": 2,
+    "Runppini_data": 1,
+    "Rifer_data": 1
+   }
+  ],
+  "MSMMain2016": [
+   {
+    "BYMerchant_data": 1,
+    "IGuns_data": 3
+   },
+   {
+    "WraithKit_data": 3,
+    "IGuns_data": 1,
+    "Runppini_data": 1
+   },
+   {
+    "WraithKit_data": 1,
+    "BYMerchant_data": 1,
+    "IGuns_data": 3,
+    "Runppini_data": 1
+   }
+  ],
+  "MSMMain3002": [
+   {
+    "Garbage_data": 2,
+    "BKnife_data": 3,
+    "IGuns_data": 3
+   },
+   {
+    "Garbage_data": 3,
+    "BKnife_data": 2,
+    "IGuns_data": 3
+   }
+  ],
+  "MSMMain3003": [
+   {
+    "Armorman_data": 3
+   },
+   {
+    "Armorman_data": 2,
+    "IGuns_data": 4
+   }
+  ],
+  "MSMMain3004": [
+   {
+    "BRabbit_data": 1,
+    "BKnife_data": 2,
+    "IGuns_data": 2
+   },
+   {
+    "BRabbit_data": 3,
+    "BKnife_data": 2
+   }
+  ],
+  "MSMMain3006": [
+   {
+    "BKnife_data": 2,
+    "Mercenary_data": 1,
+    "Octako_data": 2
+   },
+   {
+    "Mercenary_data": 1,
+    "BKnife_data": 2,
+    "Octako_data": 2
+   },
+   {
+    "BKnife_data": 1,
+    "Mercenary_data": 4,
+    "Octako_data": 2
+   }
+  ],
+  "MSMMain3007": [
+   {
+    "BKnife_data": 3,
+    "IGuns_data": 2
+   },
+   {
+    "BKnife_data": 1,
+    "IGuns_data": 2,
+    "Rifer_data": 3
+   },
+   {
+    "BKnife_data": 3,
+    "Rifer_data": 2,
+    "IGuns_data": 1
+   }
+  ],
+  "MSMMain3008": [
+   {
+    "BKnife_data": 3,
+    "Guiyi_data": 1,
+    "Runppini_data": 1
+   },
+   {
+    "BKnife_data": 4,
+    "Guiyi_data": 1,
+    "Runppini_data": 1
+   }
+  ],
+  "MSMMain3010": [
+   {
+    "BRabbit_data": 3,
+    "IGuns_data": 2
+   },
+   {
+    "BRabbit_data": 2,
+    "RRabbit_data": 2,
+    "IGuns_data": 2
+   }
+  ],
+  "MSMMain3011": [
+   {
+    "Garbage_data": 2,
+    "BKnife_data": 2,
+    "IGuns_data": 3
+   },
+   {
+    "Garbage_data": 3,
+    "BKnife_data": 2,
+    "IGuns_data": 2
+   },
+   {
+    "Garbage_data": 3,
+    "IGuns_data": 4
+   }
+  ],
+  "MSMMain3012": [
+   {
+    "Armorman_data": 2,
+    "Cutterfish_data": 2,
+    "Octako_data": 2
+   },
+   {
+    "Armorman_data": 3,
+    "Cutterfish_data": 3,
+    "Octako_data": 2
+   },
+   {
+    "Armorman_data": 5,
+    "Cutterfish_data": 3,
+    "Octako_data": 3
+   }
+  ],
+  "MSMMain3014": [
+   {
+    "Mercenary_data": 3,
+    "BKnife_data": 2,
+    "IGuns_data": 3
+   },
+   {
+    "Mercenary_data": 2,
+    "BKnife_data": 3,
+    "IGuns_data": 2
+   },
+   {
+    "Mercenary_data": 1,
+    "BKnife_data": 2,
+    "IGuns_data": 3
+   }
+  ],
+  "MSMMain3015": [
+   {
+    "Garbage_data": 3,
+    "Octako_data": 5
+   },
+   {
+    "Garbage_data": 5,
+    "Octako_data": 3
+   },
+   {
+    "Garbage_data": 2,
+    "Octako_data": 5
+   }
+  ],
+  "MSMMain3016": [
+   {
+    "BKnife_data": 3,
+    "GKnight_data": 1
+   },
+   {
+    "BKnife_data": 3,
+    "Guiyi_data": 1
+   },
+   {
+    "BKnife_data": 3,
+    "GKnight_data": 2,
+    "Guiyi_data": 1
+   }
+  ],
+  "MSMMain3018": [
+   {
+    "BDark_data": 1,
+    "IGuns_data": 3
+   },
+   {
+    "GKnight_data": 2,
+    "IGuns_data": 5
+   },
+   {
+    "BDark_data": 1,
+    "IGuns_data": 3,
+    "GKnight_data": 1
+   }
+  ],
+  "MSMMain3019": [
+   {
+    "BRabbit_data": 2,
+    "BKnife_data": 1,
+    "IGuns_data": 3
+   },
+   {
+    "BRabbit_data": 2,
+    "BKnife_data": 4,
+    "RRabbit_data": 1
+   }
+  ],
+  "MSMMain3020": [
+   {
+    "BRabbit_data": 2,
+    "RRabbit_data": 1,
+    "IGuns_data": 2
+   },
+   {
+    "BRabbit_data": 2,
+    "RRabbit_data": 1,
+    "IGuns_data": 3
+   },
+   {
+    "RRabbit_data": 2,
+    "BRabbit_data": 1,
+    "IGuns_data": 5
+   }
+  ],
+  "MSMResDungeonGold": [
+   {
+    "RDPollutionBoss_data": 1,
+    "RDGoldFang_data": 1
+   }
+  ],
+  "MSMResDungeonPollution": [
+   {
+    "RDUpgradeBoss_data": 1
+   }
+  ],
+  "MSMResDungeonTalent": [
+   {
+    "RDTalentBoss_data": 1
+   }
+  ]
+ }
+}

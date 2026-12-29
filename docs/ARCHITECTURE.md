@@ -60,7 +60,8 @@ data/
   source/                        immutable primary inputs (hash-pinned)
   secondary/                     immutable secondary translations (hash-pinned)
   crowdin/                       the Vietnamese and English text maps, corrected here
-  archive-overlay/               story scripts and character chapters of the fan archive
+  archive-overlay/               story scripts and character chapters of the fan archive;
+                                 waves of enemies from the game's spawn settings
   localization/                  language registry, intelligence, candidates, story literals,
                                  ja/ and ru/ (the Japanese and Russian of the site,
                                  docs/JAPANESE.md, docs/RUSSIAN.md)

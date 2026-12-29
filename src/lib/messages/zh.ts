@@ -518,6 +518,8 @@ const zh: typeof vi = {
   "stage.level": "推荐等级",
   "stage.consume": "消耗",
   "stage.monsters": "敌人",
+  "stage.wave": "第{n}波",
+  "stage.enemyCount": "敌人数：{n}",
   "footer.built": "构建于",
   "error.notFound": "未找到记录",
   "error.failed": "页面未能加载",

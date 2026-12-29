@@ -9,8 +9,8 @@ import { getStageScripts } from '#lib/server/story';
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const full = getStage(params.id);
   if (!full) throw error(404, 'Stage not found');
-  const { id: stageId, stageIndex, name, description, chapter, commentLevel, limitTime, cost, cree, playerExp, rewards, monsters } = full;
-  const stage = { id: stageId, stageIndex, name, description, chapter, commentLevel, limitTime, cost, cree, playerExp, rewards, monsters };
+  const { id: stageId, stageIndex, name, description, chapter, commentLevel, limitTime, cost, cree, playerExp, rewards, monsters, waves } = full;
+  const stage = { id: stageId, stageIndex, name, description, chapter, commentLevel, limitTime, cost, cree, playerExp, rewards, monsters, waves };
   // Abyss floors and resource dungeons are not part of a chapter.
   const { id } = full.chapter;
   const parentPath =

@@ -58,7 +58,7 @@
         <p class="mt-2 text-2xs font-semibold uppercase tracking-wide text-foam-500">{t(locale, 'abyss.enemies')}</p>
         <ul class="mt-1 flex flex-wrap gap-1.5">
           {#each stage.enemies as enemy (enemy.id)}
-            <li><a href={enemy.path} class="portrait-chip"><Portrait src={enemy.iconSrc} size={28} icon="monster" /><RubyText text={display(enemy.name, locale).text ?? `#${enemy.id}`} /></a></li>
+            <li><a href={enemy.path} class="portrait-chip"><Portrait src={enemy.iconSrc} size={28} icon="monster" /><RubyText text={display(enemy.name, locale).text ?? `#${enemy.id}`} />{#if enemy.count}<span class="font-semibold tabular-nums text-brass-300">×{enemy.count}</span>{/if}</a></li>
           {/each}
         </ul>
       {/if}

@@ -518,6 +518,8 @@ const en: typeof vi = {
   "stage.level": "Recommended level",
   "stage.consume": "Cost",
   "stage.monsters": "Enemies",
+  "stage.wave": "Wave {n}",
+  "stage.enemyCount": "Enemies: {n}",
   "footer.built": "Built with",
   "error.notFound": "Record not found",
   "error.failed": "This page did not load",

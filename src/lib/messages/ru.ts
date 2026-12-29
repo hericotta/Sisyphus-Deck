@@ -519,6 +519,8 @@ const ru: typeof vi = {
   "stage.level": "Рекомендуемый уровень",
   "stage.consume": "Стоимость",
   "stage.monsters": "Враги",
+  "stage.wave": "Волна {n}",
+  "stage.enemyCount": "Врагов: {n}",
   "footer.built": "Создано на",
   "error.notFound": "Запись не найдена",
   "error.failed": "Страница не загрузилась",

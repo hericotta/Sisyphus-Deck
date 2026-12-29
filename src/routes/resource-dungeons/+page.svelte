@@ -7,6 +7,7 @@
   import RewardList from '#lib/components/RewardList.svelte';
   import RewardRows from '#lib/components/RewardRows.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import Portrait from '#lib/components/Portrait.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
 
@@ -49,6 +50,14 @@
       <dl class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-foam-400">
         {#if first.cost}<div class="flex items-center gap-1.5"><dt>{t(locale, 'stage.consume')}</dt><dd><RewardList rewards={[first.cost]} {locale} /></dd></div>{/if}
         {#if first.timeLimit}<div class="flex items-center gap-1.5"><dt>{t(locale, 'res.timeLimit')}</dt><dd class="tabular-nums text-foam-200">{tf(locale, 'res.seconds', { 0: first.timeLimit })}</dd></div>{/if}
+        {#if dungeon.enemies.length}
+          <div class="flex flex-wrap items-center gap-1.5">
+            <dt>{t(locale, 'stage.monsters')}</dt>
+            {#each dungeon.enemies as enemy (enemy.id)}
+              <dd><a href={enemy.path} class="portrait-chip"><Portrait src={enemy.iconSrc} size={28} icon="monster" /><RubyText text={text(enemy.name)} /></a></dd>
+            {/each}
+          </div>
+        {/if}
       </dl>
 
       <div class="floor-picker clear-both mt-3" role="group" aria-label={tf(locale, 'res.floors', { n: `${first.index}–${dungeon.stages.at(-1).index}` })}>
