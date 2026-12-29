@@ -37,6 +37,13 @@ html[data-theme='light'] .range {
   --range-ring: rgb(49 49 51 / 0.3);
 }
 
+/* ---- Numbers of a skill that grow with its level (skill-scaling.ts) ------------- */
+.skill-number {
+  color: var(--color-foam-50);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---- Star of the rarity ------------------------------------------------------ */
 /* The star of the game: tilted, with a cut into its left leg and its right leg cut off. It is drawn
    over the character ★ (RubyText.svelte), which stays in the text to be read out, found and copied.

@@ -16,7 +16,9 @@ const skillOf = (skill: any) =>
     cooldown: skill.cooldown ?? null,
     energy: skill.energy ?? null,
     // Main and secondary multiplier of each skill level, in per mille.
-    rates: (skill.scaling?.levels ?? []).map((row: any) => [row.skillRateMil ?? null, row.skillRate2Mil ?? null])
+    levels: skill.scaling?.levels ?? [],
+    // The numbers of the description that they are for.
+    values: skill.scaling?.values ?? []
   };
 
 // Active breakthrough row at a level: the first whose cap is at or above it,

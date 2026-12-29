@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import type { buildMeta } from './lib/meta.ts';
+import { findValues } from '../src/lib/skill-scaling.ts';
 import type { Build, Character, Enemy, Item, Stage, StoryEntry, Text, Tidemark } from './lib/types.ts';
 
 /** localization.json, as far as it is checked here. */
@@ -179,6 +180,24 @@ console.log('Validating normalized entity identities...');
 // yet, but the text map has their skills and effects: they are listed with the 22 and 20 of the tables.
 expectCount('characters', characters.length, 24);
 expectCount('characters in the tables', characters.filter((row) => row.raw).length, 22);
+// Every skill with levels says which numbers of its text grow (scripts/lib/skill-values.ts), and each
+// language has these numbers as often as the table says.
+for (const { id, skills } of characters) {
+  for (const { dataName, description, scaling } of skills) {
+    if (!scaling?.levels.length) continue;
+    if (!scaling.values?.length) {
+      error(`${id} ${dataName}: no number of the description grows with the level`);
+      continue;
+    }
+    for (const locale of ['zh', 'vi', 'en', 'ja', 'ru'] as const) {
+      const found = findValues(String({ ...description }[locale] ?? ''), scaling.values);
+      for (const entry of scaling.values) {
+        const times = found.filter(({ value }) => value === entry).length;
+        if (times !== entry.rates.length) error(`${id} ${dataName}: ${entry.value}${entry.unit} stands ${times} times in the ${locale} text, not ${entry.rates.length}`);
+      }
+    }
+  }
+}
 expectCount('tidemarks', tidemarks.length, 23);
 expectCount('Tidemarks in the tables', tidemarks.filter((row) => row.raw).length, 20);
 expectCount('skills', skills.length, 279);

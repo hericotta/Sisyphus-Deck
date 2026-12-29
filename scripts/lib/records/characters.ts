@@ -1,6 +1,8 @@
 /** Playable characters (table Hero and the tables around it), and those the text map alone describes (upcoming.ts). */
 import { splashBase, type Splash } from '../art.ts';
 import type { GameTables, Reward } from '../game-tables.ts';
+import type { SkillLevel, SkillValue } from '../../../src/lib/skill-scaling.ts';
+import { SKILL_VALUES } from '../skill-values.ts';
 import { cvPinyin, entityPath } from '../textmap.ts';
 import type { Cost, GameText, Needs, Src, UpgradePlan } from '../types.ts';
 import { OTHER_TAKES, readVoiceRows } from '../voices.ts';
@@ -25,7 +27,9 @@ interface SkillEntry {
 }
 interface Scaling {
   node: { id: number; levelGroup: number; maxLevel: number } | null;
-  levels: { level: number; skillRateMil: number | null; skillRate2Mil: number | null }[];
+  levels: SkillLevel[];
+  /** The numbers of the description that grow with the level. */
+  values?: SkillValue[];
 }
 
 export function buildCharacters({
@@ -247,6 +251,8 @@ export function buildCharacters({
     for (const entry of uniqueSkills.values()) {
       const slot = entry.category === 'normal' ? 1 : entry.category === 'skill' ? 2 : entry.category === 'ultimate' || entry.category === 'resonance' ? 3 : null;
       entry.scaling = slot ? scalingForSlot(slot) : { node: null, levels: [] };
+      const values = SKILL_VALUES[entry.dataName];
+      if (entry.scaling.levels.length && values) entry.scaling.values = values;
     }
 
     const byCategory = (category: SkillEntry['category']) => [...uniqueSkills.values()].filter((entry) => entry.category === category);

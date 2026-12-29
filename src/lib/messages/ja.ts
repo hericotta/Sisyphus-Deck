@@ -1047,7 +1047,7 @@ const ja: typeof vi = {
   "planner.updatePlan": "育成プランを更新",
   "planner.savedToPlan": "プランに保存しました。",
   "planner.openPlan": "プランを開く",
-  "cmp.skillNote": "説明文の数値はスキルLv.1のものです。倍率は選択中のレベルのもので、Lv.1を100%としています。",
+  "cmp.skillNote": "説明文の太字の数値と倍率は、選択中のレベルのものです。倍率はLv.1を100%としています。",
   "check.count": "完了 {n}/{total}",
   "check.hideDone": "完了済みを隠す",
   "check.clear": "チェックをすべて外す",

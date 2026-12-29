@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatPermilleAsPercent, levelText } from '#lib/format';
+  import { skillText } from '#lib/skill-scaling';
   import { ATTRIBUTE_FIELDS, formatAttributeField } from '#lib/attribute-registry';
   import PageHeader from '#lib/components/PageHeader.svelte';
   import Icon from '#lib/components/Icon.svelte';
@@ -34,11 +35,12 @@
     { kind: 'ultimate', label: 'characters.ultimate' }
   ] as const;
   let skillRows = $derived(SKILLS.filter(({ kind }) => data.compared.some((hero: any) => hero.skills[kind])));
-  let skillLevels = $derived(Math.max(0, ...skillRows.flatMap(({ kind }) => data.compared.map((hero: any) => hero.skills[kind]?.rates.length ?? 0))));
+  let skillLevels = $derived(Math.max(0, ...skillRows.flatMap(({ kind }) => data.compared.map((hero: any) => hero.skills[kind]?.levels.length ?? 0))));
   let skillLevel = $state(1);
+  const levelOf = (skill: any) => skill.levels.find((row: any) => row.level === skillLevel);
   const ratesOf = (skill: any) =>
-    (['characters.mainRate', 'characters.secondaryRate'] as const)
-      .map((label, i) => ({ label, value: skill.rates[skillLevel - 1]?.[i] ?? null }))
+    ([['characters.mainRate', 'skillRateMil'], ['characters.secondaryRate', 'skillRate2Mil']] as const)
+      .map(([label, field]) => ({ label, value: levelOf(skill)?.[field] ?? null }))
       .filter((rate) => rate.value !== null);
 
   let navItems = $derived([
@@ -211,7 +213,7 @@
                   {#if ratesOf(skill).length}
                     <p class="mt-1.5 flex flex-wrap gap-1.5 text-2xs">{#each ratesOf(skill) as rate (rate.label)}<span class="chip tabular-nums"><RubyText text={t(locale, rate.label)} /> <strong class="font-semibold text-foam-50">{formatPermilleAsPercent(rate.value, locale)}</strong></span>{/each}</p>
                   {/if}
-                  <p class="mt-1.5 whitespace-pre-line text-[0.8125rem] leading-[1.55] text-foam-300"><RubyText text={text(skill.description) ?? '—'} /></p>
+                  <p class="mt-1.5 whitespace-pre-line text-[0.8125rem] leading-[1.55] text-foam-300">{#each skillText(text(skill.description) ?? '—', skill.values, levelOf(skill), locale) as part}{#if part.scaled}<strong class="skill-number">{part.text}</strong>{:else}<RubyText text={part.text} />{/if}{/each}</p>
                 {:else}<p class="mt-2 text-sm text-foam-500">—</p>{/if}
               </li>
             {/each}

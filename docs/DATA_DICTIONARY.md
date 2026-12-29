@@ -30,7 +30,7 @@ and `enSource` stay in every record.
 | --- | --- | --- |
 | `meta.json` | — | Build metadata, generatedAt, source hashes, counts |
 | `tables-index.json` | 159 | Index of every source table with row count and build disposition |
-| `characters.json` | 24 | The 22 of `Hero`, and `5009` and `4009`, whom only the text map has: description, skills, talents and Reconstruction from their texts (`scripts/lib/records/upcoming.ts`), `raw: null`, no `levels`, no class and no position. Their `rareLevel` is read from the first digit of the ID, which holds for every ID of the tables that starts with 4 or 5 |
+| `characters.json` | 24 | The 22 of `Hero`, and `5009` and `4009`, whom only the text map has: description, skills, talents and Reconstruction from their texts (`scripts/lib/records/upcoming.ts`), `raw: null`, no `levels`, no class and no position. Their `rareLevel` is read from the first digit of the ID, which holds for every ID of the tables that starts with 4 or 5. A skill with levels has `scaling: {node, levels, values}`: the two multipliers of each level, and `values`, the numbers of its description they are for (`scripts/lib/skill-values.ts`; written into the text by `src/lib/skill-scaling.ts`). The description itself has the numbers of level 1 |
 | `tidemarks.json` | 23 | The 20 of `SubCard`, and `501101`, `501001` and `500901` from the text map: name and equipment effect, no `levels`, `talents` or story |
 | `upcoming.json` | 6 | What has a name but no skills or effect yet: 3 characters (`5008`, `4008`, `4007`) and 3 Tidemarks (`500801`, `500701`, `300701`) |
 | `skills.json` | 279 | Hero skills |
