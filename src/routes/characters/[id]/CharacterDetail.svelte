@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { isTranslationKey, t, tf, type Locale, type TranslationKey } from '#lib/i18n';
   import { display, displayName, formatNumber, levelText, rarityLabel, rarityStyle } from '#lib/format';
-  import { breakBonusStats } from '#lib/ascension';
+  import { breakBonus } from '#lib/ascension';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import LinkTile from '#lib/components/LinkTile.svelte';
   import ProfileList from '#lib/components/ProfileList.svelte';
@@ -164,12 +164,9 @@
   let levelRows = $derived(character.levels.filter((row: any) => row.Level <= maxLevel));
   let level = $state(1);
   let selectedLevel = $derived(character.levels.find((row: any) => row.Level === level) ?? character.levels[0] ?? null);
-  // Base stats at the selected level + ascension bonuses of the active break
-  // milestone only (no interpolation, no locked-milestone stats).
-  let levelStats = $derived([
-    ...attributeStats(character.levels, selectedLevel, locale),
-    ...breakBonusStats(character.breaks, level, locale).map((stat) => ({ ...stat, accent: true }))
-  ]);
+  // Stats at the selected level with the bonus of the active break milestone
+  // (no interpolation, no locked-milestone stats), which stands behind the sum.
+  let levelStats = $derived(attributeStats(character.levels, selectedLevel, locale, (field) => breakBonus(character.breaks, level, field)));
 
   let teamBonus = $derived(display(character.teamBonus, locale));
 

@@ -7,7 +7,7 @@ register('./ts-extension-hook.mjs', import.meta.url);
 const { formatBirthday, formatNumber, formatTimestamp, formatTypedValue, numberFormat, rarityLabel, rarityLevelsLabel } = await import(
   '../src/lib/format.ts'
 );
-const { activeBreak, breakBonusStats } = await import('../src/lib/ascension.ts');
+const { activeBreak, breakBonus } = await import('../src/lib/ascension.ts');
 const { attributeForField, attributeForType, formatAttributeField, formatAttributeType } = await import(
   '../src/lib/attribute-registry.ts'
 );
@@ -156,9 +156,10 @@ test('ascension bonuses follow the active break milestone without interpolation'
   assert.equal(activeBreak(breaks, 45)?.BreakLevel, 3);
   assert.equal(activeBreak(breaks, 50)?.BreakLevel, 3);
   assert.equal(activeBreak(breaks, 99)?.BreakLevel, 3);
-  assert.deepEqual(breakBonusStats(breaks, 25, 'en'), []);
-  const at31 = breakBonusStats(breaks, 31, 'en');
-  assert.ok(at31.some((s) => s.label === 'HP' && s.value === '+262'));
-  assert.ok(at31.some((s) => s.label === 'ATK' && s.value === '+17'));
-  assert.deepEqual(breakBonusStats(breaks, 39, 'en'), at31, 'no interpolation between milestones');
+  assert.equal(breakBonus(breaks, 25, 'AttrTypeHp'), 0);
+  assert.equal(breakBonus(breaks, 31, 'AttrTypeHp'), 262);
+  assert.equal(breakBonus(breaks, 31, 'AttrTypeAtt'), 17);
+  assert.equal(breakBonus(breaks, 39, 'AttrTypeHp'), 262, 'no interpolation between milestones');
+  assert.equal(breakBonus(breaks, 31, 'AttrTypeDef'), 0);
+  assert.equal(breakBonus([], 31, 'AttrTypeHp'), 0);
 });

@@ -34,9 +34,13 @@
       }));
   }
 
-  /** The attributes of one row, in the order and wording of the full table. */
-  export function attributeStats(rows: any[], row: any, locale: Locale): StatItem[] {
-    return attributeColumns(rows, locale).map(({ field, label, format }) => ({ label, value: format!(row?.[field], row) }));
+  /** The attributes of one row, in the order and wording of the full table; with `bonusOf`, the sum and what the bonus is of it. */
+  export function attributeStats(rows: any[], row: any, locale: Locale, bonusOf: (field: string) => number = () => 0): StatItem[] {
+    return attributeColumns(rows, locale).map(({ field, label, format }) => {
+      const bonus = bonusOf(field);
+      if (!bonus) return { label, value: format!(row?.[field], row) };
+      return { label, value: format!((row?.[field] ?? 0) + bonus, row), bonus: `(+${format!(bonus, row)})` };
+    });
   }
 </script>
 
