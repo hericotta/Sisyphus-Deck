@@ -3,8 +3,15 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 9649,
+  "keyCount": 9656,
   "keys": {
+    "14114": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[1].text"
+      }
+    ],
     "abyss:1001": [
       {
         "file": "search-index",
@@ -967,7 +974,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[0].text"
+        "trail": "guides[1].groups[3].items[0].text"
       }
     ],
     "AbyssBuffDes.90002": [
@@ -984,7 +991,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[1].text"
+        "trail": "guides[1].groups[3].items[1].text"
       }
     ],
     "AbyssBuffDes.90003": [
@@ -1001,7 +1008,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[2].text"
+        "trail": "guides[1].groups[3].items[2].text"
       }
     ],
     "AbyssBuffDes.90004": [
@@ -1018,7 +1025,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[3].text"
+        "trail": "guides[1].groups[3].items[3].text"
       }
     ],
     "AbyssBuffDes.90005": [
@@ -1035,7 +1042,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[4].text"
+        "trail": "guides[1].groups[3].items[4].text"
       }
     ],
     "AbyssBuffDes.90006": [
@@ -1052,7 +1059,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[5].text"
+        "trail": "guides[1].groups[3].items[5].text"
       }
     ],
     "AbyssBuffDes.90007": [
@@ -1079,7 +1086,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[6].text"
+        "trail": "guides[1].groups[3].items[6].text"
       }
     ],
     "AbyssBuffEffect.Output": [
@@ -1180,7 +1187,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[0].title"
+        "trail": "guides[1].groups[3].items[0].title"
       }
     ],
     "AbyssBuffName.90002": [
@@ -1207,7 +1214,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[1].title"
+        "trail": "guides[1].groups[3].items[1].title"
       }
     ],
     "AbyssBuffName.90003": [
@@ -1234,7 +1241,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[2].title"
+        "trail": "guides[1].groups[3].items[2].title"
       }
     ],
     "AbyssBuffName.90004": [
@@ -1261,7 +1268,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[3].title"
+        "trail": "guides[1].groups[3].items[3].title"
       }
     ],
     "AbyssBuffName.90005": [
@@ -1288,7 +1295,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[4].title"
+        "trail": "guides[1].groups[3].items[4].title"
       }
     ],
     "AbyssBuffName.90006": [
@@ -1315,7 +1322,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[5].title"
+        "trail": "guides[1].groups[3].items[5].title"
       }
     ],
     "AbyssBuffName.90007": [
@@ -1342,7 +1349,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[1].items[6].title"
+        "trail": "guides[1].groups[3].items[6].title"
       }
     ],
     "AbyssTowerDes.1001": [
@@ -6208,7 +6215,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[0].items[0].text"
+        "trail": "guides[1].groups[2].items[0].text"
       }
     ],
     "BuffDes.6012": [
@@ -6220,7 +6227,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[0].items[1].text"
+        "trail": "guides[1].groups[2].items[1].text"
       }
     ],
     "BuffName.3001": [
@@ -6232,7 +6239,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[0].items[0].title"
+        "trail": "guides[1].groups[2].items[0].title"
       }
     ],
     "BuffName.6012": [
@@ -6244,7 +6251,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[0].items[1].title"
+        "trail": "guides[1].groups[2].items[1].title"
       }
     ],
     "Buildings.ArmorStore": [
@@ -21197,7 +21204,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-loading-loading",
-        "trail": "[2070]"
+        "trail": "[2072]"
       }
     ],
     "guide:mechanics-abyss": [
@@ -21205,6 +21212,14 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-mechanics-abyss",
+        "trail": "[2062]"
+      }
+    ],
+    "guide:mechanics-assist": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/guide#topic-mechanics-assist",
         "trail": "[2060]"
       }
     ],
@@ -21213,7 +21228,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-mechanics-equip",
-        "trail": "[2062]"
+        "trail": "[2064]"
       }
     ],
     "guide:mechanics-growth": [
@@ -21221,7 +21236,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-mechanics-growth",
-        "trail": "[2061]"
+        "trail": "[2063]"
       }
     ],
     "guide:mechanics-status": [
@@ -21229,6 +21244,14 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-mechanics-status",
+        "trail": "[2061]"
+      }
+    ],
+    "guide:mechanics-team": [
+      {
+        "file": "search-index",
+        "category": "search-index",
+        "path": "/guide#topic-mechanics-team",
         "trail": "[2059]"
       }
     ],
@@ -21237,7 +21260,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-modes-deck",
-        "trail": "[2063]"
+        "trail": "[2065]"
       }
     ],
     "guide:modes-expedition": [
@@ -21245,7 +21268,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-modes-expedition",
-        "trail": "[2064]"
+        "trail": "[2066]"
       }
     ],
     "guide:modes-expeditionEnemies": [
@@ -21253,7 +21276,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-modes-expeditionEnemies",
-        "trail": "[2066]"
+        "trail": "[2068]"
       }
     ],
     "guide:modes-expeditionGuide": [
@@ -21261,7 +21284,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-modes-expeditionGuide",
-        "trail": "[2065]"
+        "trail": "[2067]"
       }
     ],
     "guide:modes-goose": [
@@ -21269,7 +21292,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-modes-goose",
-        "trail": "[2068]"
+        "trail": "[2070]"
       }
     ],
     "guide:modes-kitchen": [
@@ -21277,7 +21300,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-modes-kitchen",
-        "trail": "[2069]"
+        "trail": "[2071]"
       }
     ],
     "guide:modes-loan": [
@@ -21285,7 +21308,7 @@
         "file": "search-index",
         "category": "search-index",
         "path": "/guide#topic-modes-loan",
-        "trail": "[2067]"
+        "trail": "[2069]"
       }
     ],
     "guide:tutorial-battle": [
@@ -76909,28 +76932,28 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[2].items[2].text"
+        "trail": "guides[1].groups[4].items[2].text"
       }
     ],
     "UI.Equip.EnhanceRule2": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[3].items[0].text"
+        "trail": "guides[1].groups[5].items[0].text"
       }
     ],
     "UI.Equip.HintOverflow": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[3].items[1].text"
+        "trail": "guides[1].groups[5].items[1].text"
       }
     ],
     "UI.Equip.RecRule": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[3].items[2].text"
+        "trail": "guides[1].groups[5].items[2].text"
       }
     ],
     "UI.FirstCharge.BarLocked": [
@@ -76945,6 +76968,69 @@
         "file": "systems",
         "category": "systems",
         "trail": "topUp.firstGift.name"
+      }
+    ],
+    "UI.Formation.Bonus.Att": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].teamBonus"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].teamBonus"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].teamBonus"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].teamBonus"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].teamBonus"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].teamBonus"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].teamBonus"
+      }
+    ],
+    "UI.Formation.Bonus.MaxHp": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].teamBonus"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].teamBonus"
+      }
+    ],
+    "UI.Friend.Assist.EmptyBrief": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].items[0].text"
+      }
+    ],
+    "UI.Friend.Assist.Title": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "guides[1].groups[1].title"
       }
     ],
     "UI.Function.AbyssSecret": [
@@ -77412,28 +77498,28 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[2].items[0].text"
+        "trail": "guides[1].groups[4].items[0].text"
       }
     ],
     "UI.HeroWarehouse.Likability.Hint": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[2].items[1].text"
+        "trail": "guides[1].groups[4].items[1].text"
       }
     ],
     "UI.HeroWarehouse.SubCard.EmptyHint": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[2].items[3].text"
+        "trail": "guides[1].groups[4].items[3].text"
       }
     ],
     "UI.HeroWarehouse.SubCard.StoryHint": [
       {
         "file": "systems",
         "category": "systems",
-        "trail": "guides[1].groups[2].items[4].text"
+        "trail": "guides[1].groups[4].items[4].text"
       }
     ],
     "UI.HeroWarehouse.Synergy.Node.3001.1": [

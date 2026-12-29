@@ -45,6 +45,8 @@ export interface GameTables {
   EquipMaterial: (Row & { Exp: number; Sort: number })[];
   EquipSuit: (Row & { Attr2: Attribute[]; Attr4: Attribute[]; Icon: string; Name: string })[];
   FarmlandLevel: (Row & { LandNum: number })[];
+  /** Unit.Occupation, the rarity, and what the whole team gets: AttrType 1 max HP, 2 base ATK, 3 energy regeneration, in 1/10000. */
+  FormationBonus: (Row & { Occupation: number; RareLevel: number; AttrType?: number; Value?: number })[];
   Function: (Row & { ConstName: string; Name: string; Sort: number; URL?: string; Closed?: number; UnlockList?: Condition[] })[];
   Furniture: (Row & {
     Category: number; Desc: string; Icon: string; Name: string; Place: number; Res: string; SizeX: number; SizeY: number;
@@ -170,7 +172,8 @@ export interface GameTables {
     CD?: string; DataName: string; Description?: string; Icon?: string; Icon2?: string; IsUltimate: number; Name?: string;
     Type?: string; InitCD?: string; Cost?: string;
   })[];
-  Skin: (Row & { HeroID: number; SkinDes: string; SkinName: string; Source: string })[];
+  /** SourceType 5: it comes with the Tidemark whose ID is in Source. */
+  Skin: (Row & { HeroID: number; SkinDes: string; SkinName: string; Source: string; SourceType: number })[];
   Stage: (Row & {
     Avg1?: string; BaseCond?: string; Chapter: number; CommentLevel: number; ConsumeAmount: number; ConsumeType: number;
     DropCoin: number; DropID: number; ItemPreview?: string; LimitTime: number; MobStage: number; MonsterPreview?: string[];

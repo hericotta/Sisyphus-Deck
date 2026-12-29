@@ -3,6 +3,7 @@
   import { display, rarityLabel, rarityStyle } from '#lib/format';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import LinkTile from '#lib/components/LinkTile.svelte';
   import SplashArt from '#lib/components/SplashArt.svelte';
   import RangeControl from '#lib/components/RangeControl.svelte';
   import LevelStats from '#lib/components/LevelStats.svelte';
@@ -137,6 +138,11 @@
       <!-- No stats yet: the effect stands in their place. -->
       {@render equipEffect()}
       <p class="mt-4 border-t border-hull-600/50 pt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
+    {/if}
+    {#if card.outfit}
+      <div class="mt-3">
+        <LinkTile href={card.outfit.path} title={t(locale, 'tidemarks.outfit')} subtitle={t(locale, 'tidemarks.outfitWhen')} src={card.outfit.imageSrc} icon="users" size={52} />
+      </div>
     {/if}
   {/snippet}
 

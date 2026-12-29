@@ -86,7 +86,13 @@ export interface UpgradePlan {
 }
 
 /** An outfit of a character, with its picture. */
-export interface Outfit { id: number; heroId: number; name: GameText | null; description: GameText | null; imageSrc: Src }
+export interface Outfit {
+  id: number; heroId: number; name: GameText | null; description: GameText | null; imageSrc: Src;
+  /** The page of the Tidemark it comes with. The two have the same name. */
+  tidemarkPath: string | null;
+}
+/** The outfit a Tidemark comes with, and where its character shows it. */
+export interface TidemarkOutfit { path: string; imageSrc: Src }
 
 type Art = ReturnType<typeof loadArt>;
 type Characters = ReturnType<typeof buildCharacters>;
@@ -98,8 +104,8 @@ type Stages = ReturnType<typeof buildStages>;
 type Tables = ReturnType<typeof loadTables>;
 type Texts = ReturnType<typeof loadTexts>;
 
-export type Character = Characters['characters'][number] & { outfits?: Outfit[] };
-export type Tidemark = ReturnType<typeof buildTidemarks>['tidemarks'][number] & { upgrade?: UpgradePlan };
+export type Character = Characters['characters'][number] & { outfits?: Outfit[]; teamBonus?: GameText | null };
+export type Tidemark = ReturnType<typeof buildTidemarks>['tidemarks'][number] & { upgrade?: UpgradePlan; outfit?: TidemarkOutfit };
 export type Enemy = Enemies['enemies'][number];
 export type Stage = Stages['stages'][number];
 export type { Item, StoryEntry };
