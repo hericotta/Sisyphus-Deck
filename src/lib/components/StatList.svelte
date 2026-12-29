@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type StatItem = { label: string; value: string | number | null | undefined; accent?: boolean };
+  export type StatItem = { label: string; value: string | number | null | undefined; /** The part of the value that comes from a bonus: "(+33)". */ bonus?: string };
 </script>
 
 <script lang="ts">
@@ -18,8 +18,8 @@
     {#each items as item}
       <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 text-[0.6875rem]">
         <dt class="min-w-0 text-ink-400">{item.label}</dt>
-        <dd class="min-w-0 break-words text-right font-semibold tabular-nums {item.accent ? 'text-ember-300' : 'text-ink-100'}">
-          <RubyText text={item.value ?? '—'} />
+        <dd class="min-w-0 break-words text-right font-semibold tabular-nums text-ink-100">
+          <RubyText text={item.value ?? '—'} />{#if item.bonus}{' '}<span class="text-ember-300">{item.bonus}</span>{/if}
         </dd>
       </div>
     {/each}

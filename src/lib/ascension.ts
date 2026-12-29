@@ -1,6 +1,3 @@
-import type { Locale } from './i18n';
-import { formatAttributeField } from './attribute-registry';
-
 /**
  * Ascension/break milestone logic shared by character and Tidemark detail views.
  *
@@ -26,29 +23,9 @@ export function activeBreak(breaks: any[] | null | undefined, level: number): an
   return sorted[sorted.length - 1];
 }
 
-const NON_STAT_FIELDS = new Set([
-  'ID', 'HeroID', 'SubCardID', 'BreakLevel', 'HeroLevelUpLimit', 'Comment',
-  'DeductList', 'StarDes', 'starDesValue', 'Dialog', 'dialog'
-]);
-
-export type BonusStat = { label: string; value: string };
-
-/** Localized "+value" bonus stats of the active break row (empty when none). */
-export function breakBonusStats(
-  breaks: any[] | null | undefined,
-  level: number,
-  locale: Locale
-): BonusStat[] {
-  const row = activeBreak(breaks, level);
-  if (!row) return [];
-  const stats: BonusStat[] = [];
-  for (const [field, raw] of Object.entries(row)) {
-    if (NON_STAT_FIELDS.has(field) || typeof raw !== 'number' || raw === 0) continue;
-    if (!/^AttrType/.test(field)) continue;
-    const formatted = formatAttributeField(field, raw, locale);
-    stats.push({ label: formatted.label, value: `+${formatted.value}` });
-  }
-  return stats;
+/** What the active break row adds to an attribute at that level; 0 when nothing. */
+export function breakBonus(breaks: any[] | null | undefined, level: number, field: string): number {
+  return Number(activeBreak(breaks, level)?.[field]) || 0;
 }
 
 /**

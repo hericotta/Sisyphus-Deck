@@ -173,6 +173,13 @@ export const devlog: Update[] = [
         ja: 'ガイドに「フレンド支援」を追加しました。フレンドのキャラクターを1人借りるときのルールです。',
         ru: 'В руководствах появилась тема «Помощь друзей»: как взять в бой персонажа друга.',
         zh: '引导页新增“好友助战”：借用一名好友角色的规则。'
+      },
+      {
+        vi: 'Bảng chỉ số của nhân vật nay ghi tổng, phần cộng từ Đột Phá để trong ngoặc, thay vì tách thành hàng riêng.',
+        en: 'Character stats now show the total with the Breakthrough bonus in brackets, instead of listing it in rows of its own.',
+        ja: 'キャラクターのステータスは合計値で表示し、突破による加算分をカッコ内に示すようにしました。',
+        ru: 'Характеристики персонажей теперь показаны общей суммой, а бонус за прорыв указан в скобках, а не отдельными строками.',
+        zh: '角色属性现在直接显示总值，突破加成写在括号内，不再单独占行。'
       }
     ],
     link: { href: '/guide#topic-mechanics-team', label: { vi: 'Xem Thưởng đội hình', en: 'See the formation bonuses', ja: '編成ボーナスを見る', ru: 'Посмотреть бонусы состава', zh: '查看编队加成' } }
