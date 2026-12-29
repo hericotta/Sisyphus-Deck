@@ -511,6 +511,8 @@ const ru: typeof vi = {
   "characters.skillLevel": "Уровень навыка",
   "characters.cooldown": "Перезарядка: {n} сек.",
   "characters.energy": "Энергия: {n}",
+  "characters.energyGain": "Энергия: +{n}",
+  "characters.energyCharge": "В начале боя — {start} ед. энергии, затем +{second} в секунду и +{kill} за каждого побеждённого врага.",
   "characters.levelPicker": "Выбор уровня",
   "characters.profile": "Досье персонажа",
   "characters.tidemarkSection": "Связанные следы прилива",

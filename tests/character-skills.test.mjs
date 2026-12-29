@@ -8,8 +8,8 @@ const hero = (id) => characters.find((entry) => entry.id === id);
 
 test('every skill carries the cooldown of the skill table, and an Ultimate its energy', () => {
   const { ultimate, resonance } = hero(5004).skillGroups;
-  assert.deepEqual([ultimate.cooldown, ultimate.energy], [20, 4]);
-  assert.ok(resonance.every((entry) => entry.cooldown === 20 && entry.energy === 4 && entry.iconSrc));
+  assert.deepEqual([ultimate.cooldown, ultimate.energy], [20, 100]);
+  assert.ok(resonance.every((entry) => entry.cooldown === 20 && entry.energy === 100 && entry.iconSrc));
   // Laimont's cooldown gets shorter with the fourth Reconstruction.
   assert.deepEqual(hero(4005).skillGroups.resonance.map((entry) => entry.cooldown), [20, 20, 20, 15, 15]);
   // Sacador's Ultimate has no cooldown in the table: nothing to show, not "0 seconds".
@@ -23,6 +23,25 @@ test('every skill carries the cooldown of the skill table, and an Ultimate its e
       assert.doesNotMatch(skill.description.zh, /冷却(?:时间)?\s*\d+秒/, skill.dataName);
     }
   }
+});
+
+test('the bar of an Ultimate starts and fills by the role, as the official demo shows', () => {
+  const start = (id) => hero(id).skillGroups.ultimate.charge.start;
+  // Fang, Severin, Heming, Zero, Sacador at the start of the battle in the video of Comicup 33.
+  assert.deepEqual([5002, 5004, 4003, 5001, 5003].map(start), [40, 50, 60, 40, 60]);
+  assert.deepEqual(hero(5001).skillGroups.ultimate.charge, { start: 40, perSecond: 2.5, perKill: 6 });
+  for (const { id, raw, skillGroups: { normal, skill, ultimate, resonance } } of characters) {
+    for (const entry of [ultimate, ...resonance]) {
+      assert.equal(entry.energy, raw ? 100 : null, entry.dataName);
+      assert.equal(Boolean(entry.charge), Boolean(raw), entry.dataName);
+      assert.equal(entry.energyGain, null, entry.dataName);
+    }
+    assert.ok(normal.charge === null && skill.charge === null, `${id}`);
+  }
+  const gain = (id) => [hero(id).skillGroups.normal.energyGain, hero(id).skillGroups.skill.energyGain];
+  assert.deepEqual([gain(5002), gain(5007), gain(5005)], [[6, 20], [6, 30], [3, 18]]);
+  // The bundle has no skill object of Severin, and none is made up.
+  assert.deepEqual(gain(5004), [null, null]);
 });
 
 test('every character has all skills: attack, skill, Ultimate and five Reconstructions', () => {

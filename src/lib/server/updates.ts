@@ -180,6 +180,13 @@ export const devlog: Update[] = [
         ja: 'キャラクターのステータスは合計値で表示し、突破による加算分をカッコ内に示すようにしました。',
         ru: 'Характеристики персонажей теперь показаны общей суммой, а бонус за прорыв указан в скобках, а не отдельными строками.',
         zh: '角色属性现在直接显示总值，突破加成写在括号内，不再单独占行。'
+      },
+      {
+        vi: 'Trang kỹ năng nay ghi đúng năng lượng của Tuyệt Kỹ: cần đầy 100, kèm mức có sẵn đầu trận, tốc độ hồi và lượng nhận được khi dùng Tấn Công Thường và Kỹ Năng. Con số 2–4 trước đây là của bản cũ.',
+        en: 'Skill panels now show the right Energy for Ultimates: a full bar of 100, with the starting amount, how fast it fills, and what Normal Attacks and Skills add. The 2 to 4 shown before came from an older version.',
+        ja: '必殺技のエネルギーを正しい値に直しました。必要量は100で、開始時の量、回復速度、通常攻撃とスキルで得られる量も表示します。これまでの2～4は旧バージョンの値でした。',
+        ru: 'В описании навыков исправлена энергия сверхспособностей: нужна полная шкала в 100 единиц. Указаны также запас в начале боя, скорость накопления и сколько дают обычные атаки и навыки. Прежние числа от 2 до 4 относились к старой версии.',
+        zh: '技能面板现已显示正确的大招能量：需要攒满100点，并写明开场能量、回复速度，以及普通攻击和技能提供的能量。此前显示的2至4是旧版本的数值。'
       }
     ],
     link: { href: '/guide#topic-mechanics-team', label: { vi: 'Xem Thưởng đội hình', en: 'See the formation bonuses', ja: '編成ボーナスを見る', ru: 'Посмотреть бонусы состава', zh: '查看编队加成' } }

@@ -106,6 +106,15 @@ The current counts are in `data/normalized/meta.json` (`counts`); `npm run data:
   it (`FormationDefense4Star`, `…5Star`, `FormationDamage4Star`, `…5Star`: the same four numbers, up
   to 5 stacks, no end), and the official demo at Comicup 33 shows it: Fang, Zero and Severin
   together gave 2% and 0.3%.
+- **Energy** — `energy`, `charge` and `energyGain` of a skill (`scripts/lib/skill-energy.ts`). The
+  tables do not have them; they come from the objects of the game bundle: `UltimateEnergyByRole`
+  (Energy at the start, per second and per kill for six roles) and `energyOnCastComplete` of each
+  skill. A full bar is 100: effects that the texts give in percent add the same number of points
+  (`AbyssV3Effect.90164`: +20%, `90164_Energy`: 20). The roles of the object count from 0 and
+  `Unit.BattleRole` from 1. That is read from the official demo at Comicup 33, where the bars start
+  at about 40% (Fang), 50% (Severin), 60% (Heming), 40% (Zero) and 60% (Sacador). It shows four of
+  the six roles; `BattleRole` 2 follows the same count, and no character has 3. `Skill.Cost` (2 to
+  4, missing for some) counts the cells of an earlier version, so the site does not show it.
 - **Tidemarks (20)** — `SubCard` records, separate static/dynamic splash slots, linked
   to the hero via `HeroID`.
 - **Skills** — normalized from `Skill`; the 178 named ones are listed and searchable.

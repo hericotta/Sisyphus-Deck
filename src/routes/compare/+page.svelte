@@ -203,8 +203,8 @@
                     {#if r2Src(skill.iconSrc)}<img src={r2Src(skill.iconSrc)} alt="" width="32" height="32" loading="lazy" decoding="async" class="h-8 w-8 shrink-0 rounded object-contain" />{/if}
                     <RubyText text={text(skill.name) ?? '—'} />
                   </p>
-                  {#if skill.cooldown || skill.energy}
-                    <p class="mt-1 text-2xs text-foam-400">{[skill.cooldown && tf(locale, 'characters.cooldown', { n: skill.cooldown }), skill.energy && tf(locale, 'characters.energy', { n: skill.energy })].filter(Boolean).join(' · ')}</p>
+                  {#if skill.cooldown || skill.energy || skill.energyGain}
+                    <p class="mt-1 text-2xs text-foam-400">{[skill.cooldown && tf(locale, 'characters.cooldown', { n: skill.cooldown }), skill.energy && tf(locale, 'characters.energy', { n: skill.energy }), skill.energyGain && tf(locale, 'characters.energyGain', { n: skill.energyGain })].filter(Boolean).join(' · ')}</p>
                   {/if}
                   <p class="mt-1.5 whitespace-pre-line text-[0.8125rem] leading-[1.55] text-foam-300">{#each skillText(text(skill.description) ?? '—', skill.values, levelOf(skill), locale) as part}{#if part.scaled}<strong class="skill-number">{part.text}</strong>{:else}<RubyText text={part.text} />{/if}{/each}</p>
                 {:else}<p class="mt-2 text-sm text-foam-500">—</p>{/if}
