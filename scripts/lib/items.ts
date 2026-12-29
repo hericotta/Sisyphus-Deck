@@ -60,6 +60,12 @@ const NAME_ONLY: Record<string, [string, string]> = {
   Blueprintname: ['blueprint', 'BlueprintDes'],
   Box: ['box', 'BoxDes']
 };
+/** Items whose own Icon has no file: the sign the game's phone has for them. */
+const PHONE_ICON: Record<number, string> = {
+  110001: 'icon_pc_supply', 110002: 'icon_pc_dice', 110003: 'icon_pc_mind', 110004: 'icon_pc_trace', 110005: 'icon_pc_calendar', 110006: 'icon_pc_letter'
+};
+/** Dishes have no Icon in any table; two of the kitchen's pictures are called what the dish is. */
+const DISH_ICON: Record<string, string> = { 810001: 'icon_cook_fish_and_fries', 810019: 'icon_cook_seafood_pot' };
 const NAME_ONLY_CATEGORIES = [...new Set(['notes', 'echo', ...Object.values(NAME_ONLY).map(([category]) => category)])];
 
 /** Rewards and costs are {Type, ID, Num}; Type says which table the ID is in. */
@@ -173,7 +179,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }:
         category: TABLE_CATEGORY[table] ?? goodsCategory(id) ?? 'special',
         inGame: true,
         // Gifts have no Icon in the table; their pictures are named by ID.
-        iconSrc: iconSrc(row.Icon) ?? iconSrc(`item_${row.ID}`) ?? portraitSrc(table, row.ID),
+        iconSrc: iconSrc(row.Icon) ?? iconSrc(PHONE_ICON[row.ID]) ?? iconSrc(`item_${row.ID}`) ?? portraitSrc(table, row.ID),
         rareLevel: row.RareLevel ?? null,
         // What one of it is worth: EXP, Affinity for a gift.
         exp: row.ItemType === 3 ? row.RestoreNum ?? null : exp.get(row.ID) ?? null,
@@ -214,7 +220,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }:
       // The Notes and Echoes of characters who are not in the game yet.
       category: category === 'notes' || category === 'echo' ? category : kind,
       inGame: false,
-      iconSrc: null,
+      iconSrc: iconSrc(DISH_ICON[number]) ?? (kind === 'box' ? null : portraitSrc('Goods', Number(number))),
       rareLevel: null,
       exp: null,
       affinity: null,
@@ -406,6 +412,10 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
   for (const card of tidemarks) {
     for (const [key, num] of card.upgrade ? upgradeTotals(card.upgrade) : []) if (num) add(key === 'cree' ? cree : itemById.get(String(key)), 'uses', 'tidemark', { ...portrait(card), num });
   }
+  // Those without a table row: their Notes and Echo say whose they are, not how many it takes.
+  const textItemById = new Map(items.map((item) => [item.id, item]));
+  for (const hero of characters) if (!hero.raw) add(textItemById.get(Number(`21${hero.id}`)), 'uses', 'character', portrait(hero));
+  for (const card of tidemarks) if (!card.raw) add(textItemById.get(Number(`26${String(card.id).slice(0, 4)}`)), 'uses', 'tidemark', portrait(card));
   // Drawing the same character or Tidemark again turns the copy into its Notes or Echo,
   // and once those are no longer needed into an exchange currency.
   for (const [id, copies] of Map.groupBy([...rows('Hero'), ...rows('SubCard')], (row) => row.DisassembleItem)) {
@@ -465,13 +475,13 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
 }
 
 /** Old address → new address, for every item page the site has had. */
-export function itemRedirects({ tables, dump, itemOf, itemNamed, upcomingTidemarks }: {
+export function itemRedirects({ tables, dump, itemOf, itemNamed, tidemarks }: {
   tables: Partial<GameTables>;
   /** The names of the item dump. */
   dump: Build['itemRows'];
   itemOf: Build['itemOf'];
   itemNamed: ReturnType<typeof buildItems>['itemNamed'];
-  upcomingTidemarks: { id: number }[];
+  tidemarks: { id: number }[];
 }) {
   const redirects: Record<string, string> = {};
   const slug = (value: string) => String(value).toLowerCase();
@@ -492,13 +502,13 @@ export function itemRedirects({ tables, dump, itemOf, itemNamed, upcomingTidemar
     ...(tables.SubCard ?? []).map((row) => [row.Name, ownPage.SubCard!(row.ID)!] as const),
     ...(tables.Recipe ?? []).map((row) => [row.StringID, ownPage.Recipe!(row.ID)!] as const)
   ]);
-  const upcoming = new Set(upcomingTidemarks.map((card) => String(card.id)));
+  const cards = new Set(tidemarks.map((card) => String(card.id)));
   for (const { id, type } of dump) {
     const nameKey = `${type}.${id}`;
     const target =
       itemNamed(nameKey)?.path ??
       otherPage.get(nameKey) ??
-      (upcoming.has(String(id)) ? `/tidemarks/${id}` : type === 'Exp' ? '/life' : '/items');
+      (cards.has(String(id)) ? `/tidemarks/${id}` : type === 'Exp' ? '/life' : '/items');
     redirects[`/items/itemdb-${id}-${slug(type)}`] = target;
   }
   return redirects;

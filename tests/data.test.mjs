@@ -31,8 +31,11 @@ test('source inventory is complete and valid', () => {
 });
 
 test('module counts match metadata', () => {
-  assert.equal(characters.length, 22);
-  assert.equal(tidemarks.length, 20);
+  // Two characters and three Tidemarks come from the text map alone since 2026-12-29.
+  assert.equal(characters.length, 24);
+  assert.equal(characters.filter((hero) => hero.raw).length, 22);
+  assert.equal(tidemarks.length, 23);
+  assert.equal(tidemarks.filter((card) => card.raw).length, 20);
   assert.equal(skills.length, 279);
   assert.equal(equipment.length, 54);
   // 2026-12-28 data refresh: 7 more items (367); the in-game list is unchanged at 165.
@@ -56,24 +59,39 @@ test('every box and pack of the text map is listed as a box, with what it holds'
   for (const pack of packs) assert.ok(pack.category === 'box' && pack.description?.vi && pack.description.en, pack.name.zh);
 });
 
-test('upcoming entries show the skills, talents and effects the text map has, and no text of another character', () => {
+test('characters and Tidemarks without a table row are listed with all their skills, talents and effects', () => {
   const LOCALES = ['zh', 'vi', 'en', 'ja', 'ru'];
-  const complete = (text) => LOCALES.every((locale) => text[locale] || (locale !== 'vi' && locale !== 'en' && text.zh));
-  const hero = (id) => upcoming.characters.find((row) => row.id === id);
-  for (const id of [4009, 5009]) {
-    const { skills: own, talents } = hero(id);
-    assert.deepEqual(own.map((skill) => `${skill.slot}${skill.tier ?? ''}`), ['normal', 'skill', 'ultimate0', 'ultimate1', 'ultimate2', 'ultimate3', 'ultimate4', 'ultimate5']);
-    assert.equal(talents.length, 2);
-    for (const entry of [...own, ...talents]) assert.ok(complete(entry.name) && complete(entry.description), entry.name.zh);
+  const complete = (text) => LOCALES.every((locale) => text[locale]);
+  const written = characters.filter((hero) => !hero.raw);
+  assert.deepEqual(written.map((hero) => hero.id).sort(), [4009, 5009]);
+  for (const hero of written) {
+    assert.deepEqual(hero.talents.map((talent) => talent.Slot), [1, 2, 15, 25]);
+    // As with every other character, the two small ones have no name.
+    for (const talent of hero.talents.slice(2)) assert.ok(complete(talent.name) && complete(talent.description), talent.name.zh);
+    // What only the tables say is left open, not guessed.
+    assert.deepEqual([hero.role, hero.formation, hero.levels, hero.breaks], [null, null, [], []]);
+    assert.ok(hero.damage && hero.outfits.length === 1);
   }
-  for (const id of [500901, 501001, 501101]) {
-    const { equipDesc } = upcoming.tidemarks.find((row) => row.id === id);
+  const cards = tidemarks.filter((card) => !card.raw);
+  assert.deepEqual(cards.map((card) => [card.id, card.hero.id]).sort(), [[500901, 5009], [501001, 5010], [501101, 5011]]);
+  for (const { equipDesc } of cards) {
     assert.deepEqual(equipDesc.map((row) => row.tier), [0, 1, 2, 3, 4, 5]);
     assert.ok(equipDesc.every((row) => complete(row.value)));
   }
+});
+
+test('an ID that starts with 4 or 5 belongs to a character or Tidemark of that rarity', () => {
+  // upcoming.ts takes the rarity of an entry without a table row from its ID.
+  const rows = [...characters, ...tidemarks].filter((row) => row.raw && /^[45]/.test(String(row.id)));
+  assert.ok(rows.length > 25);
+  for (const row of rows) assert.equal(row.rareLevel, Number(String(row.id)[0]), row.path);
+});
+
+test('upcoming entries have no skills or effects yet, and no text of another character', () => {
+  const ids = (rows) => rows.map((row) => row.id).sort();
+  assert.deepEqual([ids(upcoming.characters), ids(upcoming.tidemarks)], [[4007, 4008, 5008], [300701, 500701, 500801]]);
   // Heroinfo.4007 is an old profile of Ricochet, not of Kongsu.
-  assert.deepEqual(hero(4007).profile, []);
-  assert.ok(hero(5009).profile.length > 0);
+  assert.deepEqual(upcoming.characters.find((row) => row.id === 4007).profile, []);
 });
 
 test('splash assets are public R2 URLs from the registry, with placeholder fallback data', () => {

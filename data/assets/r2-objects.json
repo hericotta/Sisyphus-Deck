@@ -1,17 +1,22 @@
 {
-  "listedAt": "2026-12-27T07:18:40.038Z",
+  "listedAt": "2026-12-29T01:13:50.398Z",
   "bucket": "zeroera-assets",
   "publicBaseUrl": "https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev",
   "packages": {
     "backfill_0.1.2": {
       "files": 4882,
       "bytes": 1170018266,
-      "used": 180
+      "used": 186
     },
     "clean_0.1.3": {
       "files": 5813,
       "bytes": 1398218556,
-      "used": 239
+      "used": 254
+    },
+    "resources_0.1.3": {
+      "files": 1180,
+      "bytes": 180561268,
+      "used": 3
     }
   },
   "objects": [
@@ -6538,6 +6543,66 @@
       "format": "PNG"
     },
     {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat/Sprite/icon_pc_calendar.png",
+      "size": 1975,
+      "etag": "691ac48d023896dc5ef3aedd6701c819",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:49:30.315Z",
+      "width": 112,
+      "height": 117,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat/Sprite/icon_pc_dice.png",
+      "size": 3448,
+      "etag": "012dbf4e72cb6d5de9b45cc7bd596bfd",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:49:31.349Z",
+      "width": 106,
+      "height": 106,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat/Sprite/icon_pc_letter.png",
+      "size": 2150,
+      "etag": "f4b4744281912c6b810bc7fb61d00ddb",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:49:33.694Z",
+      "width": 124,
+      "height": 86,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat/Sprite/icon_pc_mind.png",
+      "size": 3221,
+      "etag": "bffb6f6f39263fcd9732bbc4ce15c93a",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:49:34.721Z",
+      "width": 122,
+      "height": 70,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat/Sprite/icon_pc_supply.png",
+      "size": 2167,
+      "etag": "cd5d0b44b545c4bb0f6c5a41a6f46966",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:49:37.576Z",
+      "width": 70,
+      "height": 120,
+      "format": "PNG"
+    },
+    {
+      "key": "backfill_0.1.2/bundles/ui-sprite_assets_assets/remote/remaster/sprite/homeland/phonechat/Sprite/icon_pc_trace.png",
+      "size": 4629,
+      "etag": "e0028f6b7b90cecfdfc7181f2a4770c6",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T17:49:39.026Z",
+      "width": 123,
+      "height": 111,
+      "format": "PNG"
+    },
+    {
       "key": "bgm/Bgm_Avg_Comedy.mp3",
       "size": 1929261,
       "etag": "ca928040944895728231d74163ea880f",
@@ -7566,6 +7631,26 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/icon_cook_fish_and_fries.png",
+      "size": 22117,
+      "etag": "7f54fdd4769f35987480c53ecb60d382",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:35.177Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/icon_cook_seafood_pot.png",
+      "size": 32740,
+      "etag": "47bccb5b8829751b918500ae5caefa04",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:01:39.390Z",
+      "width": 320,
+      "height": 135,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/ui-sprite_assets_assets/remote/sprite/avg/Sprite/item_820001.png",
       "size": 27234,
       "etag": "6bb02bbe9d871f38b0a048b1c405b032",
@@ -8116,11 +8201,41 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_ColdWallet.png",
+      "size": 20938,
+      "etag": "d87acda880b1b99e4f653f9965b3cb8f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:13.752Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Comeback.png",
+      "size": 24970,
+      "etag": "f36c5671ac20dc41c7f7bd17ef7ffb85",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:14.378Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Compound.png",
       "size": 26320,
       "etag": "e52b60fabec50058f49d8b77ecbf4486",
       "contentType": "image/png",
       "lastModified": "2026-12-23T19:49:14.375Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_CovielloDuo.png",
+      "size": 19024,
+      "etag": "cfeda10d70dd7cf7ec99e7180fbfb23e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:14.553Z",
       "width": 254,
       "height": 254,
       "format": "PNG"
@@ -8151,6 +8266,16 @@
       "etag": "bc4a0eda6211cb0f10d139bdd94e0c88",
       "contentType": "image/png",
       "lastModified": "2026-12-23T19:49:15.734Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Dice.png",
+      "size": 23438,
+      "etag": "e1eb5a46cbc3897cb3041cbeadd8a593",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:16.197Z",
       "width": 254,
       "height": 254,
       "format": "PNG"
@@ -8376,6 +8501,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_JoshuaMemo.png",
+      "size": 22393,
+      "etag": "cfea58f5b28bf7965a8e82a2f1e9189d",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:24.220Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_LaimontTea.png",
       "size": 20171,
       "etag": "6fae5dbdfaa1fb88bbe0362f8601daef",
@@ -8446,6 +8581,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Lost.png",
+      "size": 25819,
+      "etag": "c158fb1878d979368147665e42883333",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:26.281Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Meteor.png",
       "size": 22261,
       "etag": "bfb7bb4a77f45237ab6e4f99d2a6340d",
@@ -8481,6 +8626,16 @@
       "etag": "6dd2828e5514e208594fa649350ea3ba",
       "contentType": "image/png",
       "lastModified": "2026-12-23T19:49:28.164Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_NextBetter.png",
+      "size": 21363,
+      "etag": "631106f93f1b315f9d4519fdf001d31f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:28.068Z",
       "width": 254,
       "height": 254,
       "format": "PNG"
@@ -8566,11 +8721,31 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Relay.png",
+      "size": 19604,
+      "etag": "369e906ed82d44e0ec15c04683fa0bbc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:31.096Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Rewind.png",
       "size": 27628,
       "etag": "d181fe2e79658118e7cef38c8ce7d007",
       "contentType": "image/png",
       "lastModified": "2026-12-23T19:49:31.921Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_RicoCannon.png",
+      "size": 25137,
+      "etag": "5b119034f535c3c74e3e498cdaa6ff29",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:31.913Z",
       "width": 254,
       "height": 254,
       "format": "PNG"
@@ -8626,6 +8801,16 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Spotlight.png",
+      "size": 24174,
+      "etag": "054d1fcb55e7229c0e3b1011241eccf8",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:33.833Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Supply.png",
       "size": 21522,
       "etag": "cf936f1e9656738caed3cfcd472248bf",
@@ -8636,11 +8821,31 @@
       "format": "PNG"
     },
     {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_SweetBitter.png",
+      "size": 23952,
+      "etag": "668d0fc042b2f5c06cf1e22e253fe19e",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:34.289Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
       "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_TimeRift.png",
       "size": 25884,
       "etag": "27e147582ae4de38c0912921be3ef6d0",
       "contentType": "image/png",
       "lastModified": "2026-12-23T19:49:34.813Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Toll.png",
+      "size": 20756,
+      "etag": "b29853c9a37063021324fd97a621d08f",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:35.093Z",
       "width": 254,
       "height": 254,
       "format": "PNG"
@@ -8661,6 +8866,16 @@
       "etag": "aec228d738d4f565f65af39343677b0a",
       "contentType": "image/png",
       "lastModified": "2026-12-23T19:49:35.684Z",
+      "width": 254,
+      "height": 254,
+      "format": "PNG"
+    },
+    {
+      "key": "clean_0.1.3/hot_update/increment_20261204/bundles/window-activity_assets_all/Sprite/hex_Whetstone.png",
+      "size": 22236,
+      "etag": "32cf7b6c4fff2048a24462a7f6124051",
+      "contentType": "image/png",
+      "lastModified": "2026-12-23T19:49:35.758Z",
       "width": 254,
       "height": 254,
       "format": "PNG"
@@ -15970,6 +16185,36 @@
       "width": 600,
       "height": 600,
       "format": "WebP"
+    },
+    {
+      "key": "resources_0.1.3/RecoveredAssets/assets_from_serialized/3959510e7aaa9e74a8515b15b7e57c45/Sprite/archives_tier1.png",
+      "size": 20749,
+      "etag": "1c26c01e0dda5b13e61a31710481bc12",
+      "contentType": "image/png",
+      "lastModified": "2026-12-27T18:27:34.424Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "resources_0.1.3/RecoveredAssets/assets_from_serialized/3959510e7aaa9e74a8515b15b7e57c45/Sprite/classic_calling_card.png",
+      "size": 16814,
+      "etag": "964c932e823375c63768590b051f2058",
+      "contentType": "image/png",
+      "lastModified": "2026-12-27T18:27:34.338Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
+    },
+    {
+      "key": "resources_0.1.3/RecoveredAssets/assets_from_serialized/3959510e7aaa9e74a8515b15b7e57c45/Sprite/coralite.png",
+      "size": 14655,
+      "etag": "e2803b5de271f57c1fe086b5a72c88cc",
+      "contentType": "image/png",
+      "lastModified": "2026-12-27T18:27:34.997Z",
+      "width": 128,
+      "height": 128,
+      "format": "PNG"
     },
     {
       "key": "role/AXE.webp",

@@ -1,15 +1,16 @@
-/** Tidemarks (table SubCard). */
+/** Tidemarks (table SubCard), and those the text map alone describes (upcoming.ts). */
 import { splashBase } from '../art.ts';
 import type { GameTables } from '../game-tables.ts';
 import { entityPath } from '../textmap.ts';
 import type { Needs } from '../types.ts';
 
-export function buildTidemarks({ tableData, gameText, heroById, heroName, iconSrc, splashForBase }: Needs<'tableData' | 'gameText' | 'heroById' | 'heroName' | 'iconSrc' | 'splashForBase'>) {
+export function buildTidemarks({ tableData, gameText, heroById, heroName, iconSrc, splashForBase, written }: Needs<'tableData' | 'gameText' | 'heroById' | 'heroName' | 'iconSrc' | 'splashForBase' | 'written'>) {
   const {
     SubCardLevel: subCardLevelRows, SubCardBreak: subCardBreakRows,
     SubCardTalentPool: subCardTalentPoolRows, SubCardTalent: subCardTalentRows,
     SubCardTalentLevel: subCardTalentLevelRows, SubCard: subCardRows
   } = tableData;
+  const NO_TEXT = gameText(null);
   console.log('Building Tidemarks (SubCard)...');
   const subCardLevelsByCard = new Map<number, GameTables['SubCardLevel']>();
   for (const row of subCardLevelRows) {
@@ -34,7 +35,7 @@ export function buildTidemarks({ tableData, gameText, heroById, heroName, iconSr
   }
   for (const rows of subCardTalentLevelsByTalent.values()) rows.sort((a, b) => a.Level - b.Level);
 
-  const tidemarks = subCardRows.map((card) => {
+  const fromTable = subCardRows.map((card) => {
     const levels = subCardLevelsByCard.get(card.ID) || [];
     const breaks = (subCardBreaksByCard.get(card.ID) || []).map((row) => ({
       ...row,
@@ -106,12 +107,39 @@ export function buildTidemarks({ tableData, gameText, heroById, heroName, iconSr
       },
       provenance: {
         sourceFile: 'ScarletTide-ZeroEra-GameTables.zip',
-        sourceTable: 'SubCard',
-        originalId: card.ID
+        sourceTable: 'SubCard' as string | null,
+        originalId: card.ID as number | string
       },
-      raw: card
+      raw: card as GameTables['SubCard'][number] | null
     };
   });
+  // No table row: no levels, no breakthroughs, no talents of their own.
+  const fromTexts = written.tidemarks.map((card): (typeof fromTable)[number] => ({
+    kind: 'tidemark',
+    id: card.id,
+    path: card.path,
+    slug: `tidemark-${card.id}`,
+    name: card.name,
+    description: card.description ?? NO_TEXT,
+    story: card.story ?? NO_TEXT,
+    dataName: null,
+    rareLevel: card.rareLevel,
+    heroId: card.heroId,
+    hero: card.heroId ? { id: card.heroId, path: entityPath('characters', card.heroId), name: heroName.get(card.heroId) ?? gameText(`Heroname.${card.heroId}`) } : null,
+    assets: card.assets,
+    equipDesc: card.equipDesc,
+    equipBuff: [],
+    unlockTalentPools: [],
+    talents: [],
+    levels: [],
+    levelRange: null,
+    breaks: [],
+    breakRange: null,
+    counts: { levels: 0, breaks: 0, talents: 0, equipDescTiers: card.equipDesc.length },
+    provenance: { sourceFile: 'StringCn_zh-Hans.textmap.json', sourceTable: null, originalId: `SubCardName.${card.id}` },
+    raw: null
+  }));
+  const tidemarks = [...fromTable, ...fromTexts];
   const tidemarkById = new Map(tidemarks.map((card) => [card.id, card]));
 
   return { tidemarks, tidemarkById };

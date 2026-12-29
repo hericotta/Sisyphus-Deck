@@ -112,11 +112,11 @@ When a slot has both a PNG and a WebP, the PNG is used.
 
 | File | Contents |
 | --- | --- |
-| `r2-objects.json` | Listing snapshot (2,932 objects, 2026-12-24), and under `packages` how many files each unpacked game package has |
+| `r2-objects.json` | Listing snapshot (3,298 objects, 2026-12-29), and under `packages` how many files each unpacked game package has |
 | `splash-registry.json` | schemaVersion 2; 75 assets by role (`character-static`, `character-dynamic`, `character-favor-cg`, `character-photo`, `tidemark-static`, `tidemark-dynamic`) and the 735 objects no naming rule covers (`unmapped`) |
 | `skill-icon-registry.json` | **38 icons** |
-| `media-registry.json` | sections: `icons` 304, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 92, `cg` 19, `skins` 49, `tachie` 16, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 120, `ui` 120 |
-| `card-focus.json` | face boxes the card crops are framed by: heroes 22, tidemarks 16 |
+| `media-registry.json` | sections: `icons` 327, `voice` 545, `bgm` 26, `ambient` 5, `audio` 282, `scenes` 93, `cg` 19, `skins` 49, `tachie` 18, `photos` 22, `head` 222, `roles` 142, `role` 22, `other` 120, `activity` 275, `ui` 287 |
+| `card-focus.json` | face boxes the card crops are framed by: heroes 22, tidemarks 16, story figures 2 |
 
 `scripts/build-data.ts` copies registry URLs into each entity's `assets` (R2 URLs
 only; missing slots fall back to placeholders). No `mediaSrc('cg'|'scenes'…)` exists,
@@ -126,11 +126,13 @@ in `ShipCabin.json` (`Bg`/`BgNight`) and `HeroState.json` (`BgId`) but are dropp
 
 ### Unpacked game packages
 
-`clean_0.1.3/` and `backfill_0.1.2/` (10,695 files, uploaded on 2026-12-23) are whole game
+`clean_0.1.3/` and `backfill_0.1.2/` (10,695 files, uploaded on 2026-12-23) and `resources_0.1.3/`
+(1,180 files, what the installed app carries itself, first listed on 2026-12-29) are whole game
 versions as they came, most of it menu parts and textures. `scripts/assets/r2-packages.ts`
-names the 255 pictures the site takes from them: talent icons, Abyss supports, dungeon and
-route pictures, currencies, gifts, the portraits and outfits that were missing, and the pictures
-of the event pages (breakthroughs, maps, kitchen, scratch cards, figures, emotes, banners). A pick
+names the 443 pictures the site takes from them: talent icons, Abyss supports, dungeon and
+route pictures, currencies, gifts, the portraits and outfits that were missing, the parts of the
+character screen, the signs of the phone, and the pictures of the event pages (breakthroughs, maps,
+kitchen, scratch cards, figures, emotes, banners). A pick
 is a cut-out picture (`Sprite/`) unless its `kind` says `Texture2D`. Picks only fill names the
 bucket's own folders do not have. The rest is counted, not listed.
 
@@ -198,10 +200,15 @@ Other asset scripts:
    their own licences); `textures3d/` and `fx/` have no use on the site.
 2. **`unmapped` 735**: `spine/`, `live2d/`, `textures3d/`, `fx/` and the 22
    `Opray_*.wav` files, which are copies of `voice/`.
-3. **No file in the bucket**: furniture, the art of the upcoming characters 4007, 4008, 5008
-   and 5009, and the icons of 29 recipes and 56 items that are in the game.
-4. **Pictures nothing in the data points to**: the dishes `icon_cook_*` (16) in the 0.1.3
-   package. No table says which dish each belongs to, so they are not shown.
+3. **No file in the bucket** (all 14,733 objects compared with every empty picture slot on
+   2026-12-29): furniture; the splash art of 5009 (a story figure stands in for it) and 5008 (figure
+   only); any picture of 4007, 4008 and 4009; any art of the Tidemarks 300701, 500701, 500801, 500901,
+   501001 and 501101; the skill icons and Reconstruction cuts of 4009 and 5009; the icons of 18 recipes
+   and 280 items, 48 of them in the game (materials, boxes, blueprints, medicine, equipment, most food); the pictures of
+   the enemies 1001, 2014, 3001, 3005 and 3009.
+4. **Pictures nothing in the data points to**: 14 of the 16 dishes `icon_cook_*`. No table says which
+   dish each belongs to; only `fish_and_fries` and `seafood_pot` are called what the dish is. The
+   same goes for `icon_personalskills_*` (the life skills have no names in the table).
 5. **Stale docs**: older layout paths (`characters/static_splashart/…`,
    `tidemarks/static_splashart_tm/…`, `skills/{basic_attack,skill,ultimate}/…`) no
    longer match the bucket; the live bucket is flat-key (see §Live bucket inventory).

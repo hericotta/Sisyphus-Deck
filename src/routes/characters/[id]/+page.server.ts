@@ -38,6 +38,6 @@ export const load: PageServerLoad = localizedLoad(({ params, locals }) => {
   const roster = getCharacters()
     .slice()
     .sort(byRarity)
-    .map((entry: any) => ({ id: entry.id, path: entry.path, name: entry.name, base: entry.assets.base, rarity: entry.rareLevel }));
+    .map((entry: any) => ({ id: entry.id, path: entry.path, name: entry.name, base: entry.assets.avatarSrc ? entry.assets.base : null, rarity: entry.rareLevel }));
   return { character, roster, near: neighbours(getCharacters(), full.id, byRarity), place: placeOf(getCharacters(), full.id, byRarity), scripts: getCharacterScripts(full.id), posts: getCharacterPosts(full.id) };
 });

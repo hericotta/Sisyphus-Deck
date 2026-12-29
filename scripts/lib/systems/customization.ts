@@ -3,7 +3,9 @@ import { splashBase } from '../art.ts';
 import type { Character, GameText, Needs } from '../types.ts';
 
 export function addOutfits({ tableData, mediaSrc, characters, textOrNull }: Needs<'tableData' | 'mediaSrc' | 'characters' | 'textOrNull'>) {
-  const outfits = (tableData.Skin || [])
+  // A character without a table row (upcoming.ts) has the texts of the first outfit.
+  const unlisted = characters.filter((hero) => !hero.raw).map((hero) => ({ ID: hero.id * 100 + 1, HeroID: hero.id, SkinName: `SkinName.${hero.id}01`, SkinDes: `SkinDes.${hero.id}01` }));
+  const outfits = [...(tableData.Skin || []), ...unlisted]
     .map((row) => ({ id: row.ID, heroId: row.HeroID, name: textOrNull(row.SkinName), description: textOrNull(row.SkinDes) }))
     .filter((row) => row.name);
   // Outfit art on R2: the default form is skins/Skin_List_{Base}_{n}.webp

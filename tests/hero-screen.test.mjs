@@ -16,15 +16,25 @@ test('every picture of the character screen exists on R2', () => {
   const wanted = [
     ...Object.values(NODE), ...Object.values(STAT_ICON),
     ...SPLINTERS.map((entry) => entry.src), ...SHARDS.flatMap((shard) => [shard.glass.src, shard.glow.src]),
-    ...characters.flatMap((entry) => [roundHead(entry.assets.base), rosterPlate(entry.rareLevel), ...SHARDS.map((shard) => shardCut(entry.id, shard.cut))])
+    ...characters.flatMap((entry) => [
+      rosterPlate(entry.rareLevel),
+      ...(entry.assets.avatarSrc ? [roundHead(entry.assets.base)] : []),
+      ...(entry.detail.shardArt ? SHARDS.map((shard) => shardCut(entry.id, shard.cut)) : [])
+    ])
   ];
   assert.deepEqual(wanted.filter((url) => !keys.has(url)), []);
+  assert.deepEqual(characters.filter((entry) => entry.detail.shardArt).map((entry) => entry.id), characters.filter((entry) => entry.raw).map((entry) => entry.id));
 });
 
 test('the tree has a place for each talent, and a line for each talent that needs another', () => {
-  assert.equal(characters.length, 22);
-  assert.deepEqual([...new Set(characters.map((entry) => entry.role.key))].sort(), Object.keys(TREES).sort());
-  for (const { id, role, detail } of characters) {
+  const listed = characters.filter((entry) => entry.raw);
+  assert.equal(listed.length, 22);
+  assert.deepEqual([...new Set(listed.map((entry) => entry.role.key))].sort(), Object.keys(TREES).sort());
+  // Without a table row: the four talents whose texts are written, in places every tree has.
+  for (const { detail } of characters.filter((entry) => !entry.raw)) {
+    for (const { Slot } of detail.talents) assert.ok(Object.values(TREES).every(({ nodes }) => nodes[Slot]), `talent ${Slot}`);
+  }
+  for (const { id, role, detail } of listed) {
     const { nodes } = TREES[role.key];
     const slotOf = new Map(detail.talents.map((talent) => [talent.ID, talent.Slot]));
     assert.deepEqual([...slotOf.values()].sort((a, b) => a - b), Object.keys(nodes).map(Number), `character ${id}`);

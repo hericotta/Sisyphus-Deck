@@ -6,6 +6,7 @@
   import { r2Src } from '#lib/assets';
   import Icon from './Icon.svelte';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
+  import StoryFigure from './StoryFigure.svelte';
 
   /** Per-device splash art mode preference (QA contract key; see qa/src/functional/details.mjs DET-001). */
   const STORAGE_KEY = 'st-splash-mode';
@@ -29,6 +30,7 @@
       staticSrc?: string | null;
       subAnimatedSrc?: string | null;
       subStaticSrc?: string | null;
+      figure?: { src: string; w: number; h: number; share: number } | null;
     } | null;
     kind?: 'hero' | 'tidemark';
     title?: string;
@@ -112,6 +114,8 @@
       class="h-full w-full {fit === 'contain' ? 'object-contain object-center' : 'object-cover object-top'}"
       onerror={handleImageError}
     />
+  {:else if kind === 'hero' && r2Src(assets?.figure?.src)}
+    <StoryFigure figure={assets!.figure!} {title} />
   {:else}
     <EntityPlaceholder category={kind === 'tidemark' ? 'tidemark' : 'character'} label={title} />
   {/if}

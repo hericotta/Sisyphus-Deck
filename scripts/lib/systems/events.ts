@@ -1,5 +1,4 @@
 /** Event modes: the expedition, the kitchen, the block puzzle (told by the text map) and the scratch cards. */
-import { splashBase } from '../art.ts';
 import { literal } from '../textmap.ts';
 import type { GameText, Needs } from '../types.ts';
 
@@ -159,8 +158,8 @@ export function buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyB
   // pours them in a colour of its code.
   const LK_ART: Record<string, (id: string) => string | undefined> = {
     Batter: (id) => `a_base${id}_2`,
-    Layer: (id) => `a_layer${id}_b`,
-    Decor: (id) => ({ Blueberry: 'ui_blueberry', Cranberry: 'ui_cranberry', HoneyBall: 'ui_honeyBalls', Strawberry: 'ui_strawberry', Swirl: 'a_swirl' } as Record<string, string>)[id],
+    Layer: (id) => (id === 'BlueberryLayer' ? 'a_layerBlueberry_b' : `a_layer${id}_b`),
+    Decor: (id) => ({ Blueberry: 'ui_blueberry', BlueberryBits: 'ui_blueberry', Cranberry: 'ui_cranberry', HoneyBall: 'ui_honeyBalls', Strawberry: 'ui_strawberry', Swirl: 'a_swirl' } as Record<string, string>)[id],
     Sand: (id) => ({ Beef: 'v7_sandBeef_2', PepperBeef: 'v7_sandPepperBeef_2', Egg: 'a_sandEgg_2', Toast: 'a_sandToast_2' } as Record<string, string>)[id] ?? `a_sand${id}_b`,
     Side: (id) => `v9_plateIcon_${id.toLowerCase()}`,
     Season: (id) => ({ Cinnamon: 'v6_season_cinnamon_0', Fire: 'v6_season_chili_0', Salt: 'v6_season_nori_0', Sugar: 'v6_season_sugar_0' } as Record<string, string>)[id],
@@ -249,13 +248,11 @@ export function buildBlockGame({ tableData, mediaSrc, characterById, enemyById, 
   // ---- Piece's block puzzle event (UI.GooseGame.*): defined only by TextMap strings ----
   const gg = (key: string) => textOrNull(`UI.GooseGame.${key}`);
   // The figures of the collection ("QQ人") have no list in the tables: these are the ones with a
-  // picture that are a crew member or a monster of the site. Files are named by the hero's
-  // DataName, one of them misspelt, the upcoming ones by the pinyin of the name.
+  // picture that are a crew member or a monster of the site. One file is misspelt.
   const FILE: Record<string, string> = { Severin: 'Serverin' };
   const figure = (entity: { id: number; name: GameText; path: string }, file: string | null | undefined) => ({ id: entity.id, name: entity.name, path: entity.path, iconSrc: mediaSrc('activity', file) });
   const figures = [
-    ...[...characterById.values()].map((hero) => [hero, splashBase(hero.dataName)] as const).map(([hero, base]) => figure(hero, FILE[base!] ?? base)),
-    ...upcoming.characters.map((hero) => figure(hero, ({ 5008: 'Cangqi', 5009: 'LuWuyuan' } as Record<number, string>)[hero.id])),
+    ...[...characterById.values(), ...upcoming.characters].map((hero) => figure(hero, FILE[hero.assets.base!] ?? hero.assets.base)),
     figure(enemyById.get('2007')!, 'heibanglaoda'),
     figure(enemyById.get('2014')!, 'Guiyi')
   ].filter((entry) => entry.iconSrc);

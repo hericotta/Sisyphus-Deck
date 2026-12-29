@@ -13,10 +13,6 @@ import type { Src } from './types.ts';
 
 const R2_PREFIX = 'https://pub-c8b63c2a5d9646dbafb27caeb7e4dccc.r2.dev/';
 
-// Heroes with a TextMap name but no table row: their portraits on R2 are filed
-// under the pinyin of that name (Heroname.5008 沧契, Heroname.5009 陆无愿).
-const UPCOMING_PORTRAIT: Record<string, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan' };
-
 /** A file the registries of data/assets list. */
 export interface RegistryEntry { path: string; base: string; scope: string; mode: string; width?: number; height?: number; skillId: number }
 
@@ -36,6 +32,8 @@ export interface Splash {
   /** Added with the outfits (customization.ts). */
   fullBodySrc?: Src;
   photoSrc?: Src;
+  /** Figure of the story where there is no splash art: its true size, and the part of the sheet's width it takes (upcoming.ts). */
+  figure?: { src: string; w?: number; h?: number; share?: number } | null;
 }
 
 const EMPTY_SPLASH: Splash = {
@@ -99,7 +97,7 @@ export function loadArt(root: string) {
   }
 
   /** The game's square portraits, used wherever a small avatar is shown. */
-  const avatarSrc = (base: string | null | undefined) => (base ? mediaSrc('roles', `Role_List2_${UPCOMING_PORTRAIT[base] ?? base}_1`) : null);
+  const avatarSrc = (base: string | null | undefined) => (base ? mediaSrc('roles', `Role_List2_${base}_1`) : null);
   const subAvatarSrc = (base: string | null) => (base ? mediaSrc('roles', `Role_List2_${base}Sub1_1`) ?? mediaSrc('head', `Fight_Role_Head_${base}Sub1_1`) : null);
 
   /** Head cut from a story figure, for the people the game has no portrait of (card-thumbs.py). */

@@ -98,13 +98,16 @@ test('of the unpacked game packages only the named pictures are taken, and only 
     at('ui-sprite-common_assets_all', 'cree.png'),
     'icons/cree.webp',
     at('commonart_assets_assets/remote/spineasset/tachiespine', 'Tachie_Cangqi.png', 'Texture2D'),
-    at('commonart_assets_assets/remote/spineasset/tachiespine', 'Tachie_Cangqi.png')
+    at('commonart_assets_assets/remote/spineasset/tachiespine', 'Tachie_Cangqi.png'),
+    // What the installed app carries itself lies in a folder of another name.
+    'resources_0.1.3/resources_x/assets_from_serialized/3959510e7aaa9e74a8515b15b7e57c45/Sprite/coralite.png'
   ];
   const objects = keys.map((key, i) => ({ key, size: 10, etag: String(i), format: key.endsWith('.webp') ? 'WebP' : 'PNG', width: 2, height: 1 }));
   const snapshot = { listedAt: 'x', bucket: 'b', publicBaseUrl: R2.slice(0, -1), objects };
   const { sections } = buildLibrary(snapshot);
   const found = Object.entries(sections).flatMap(([section, entries]) => Object.entries(entries).map(([name, entry]) => [section, name, entry.path.slice(R2.length)]));
   assert.deepEqual(found, [
+    ['icons', 'coralite', keys[9]],
     ['icons', 'cree', 'icons/cree.webp'],
     ['icons', 'trait_icon_heal', keys[0]],
     ['tachie', 'tachie_cangqi', keys[7]],
@@ -119,7 +122,7 @@ test('of the unpacked game packages only the named pictures are taken, and only 
 
 test('every picture the game tables name for a talent, an Abyss support, a dungeon or a home background is shown', () => {
   const { abyss, resDungeons, customization } = readNormalized('systems.json');
-  const talents = readNormalized('characters.json').flatMap((hero) => hero.talents.filter((talent) => talent.NodeType === 3));
+  const talents = readNormalized('characters.json').filter((hero) => hero.raw).flatMap((hero) => hero.talents.filter((talent) => talent.NodeType === 3));
   assert.ok(talents.length > 0);
   for (const [what, sources] of Object.entries({
     talents: talents.map((talent) => talent.iconSrc),
@@ -149,7 +152,9 @@ test('the repository ships no game images except the card crops', () => {
   const cards = [
     ...readNormalized('characters.json').map((row) => row.assets.cardSrc),
     ...readNormalized('tidemarks.json').map((row) => row.assets.subCardSrc)
-  ];
+  ].filter(Boolean);
+  // The bucket has no picture at all of character 4009 and of the three Tidemarks without a table row.
+  assert.equal(cards.length, 23 + 20);
   const heads = Object.keys(readAssetJson('card-focus.json').cast).filter((name) => name !== '_comment');
   const known = new Set([
     ...cards.flatMap((src) => [`static${src}`, `static${src.replace('/cards/', '/cards/sm/')}`]),
@@ -263,8 +268,9 @@ test('the pictures of the events, the workshops and the crew that the bucket has
     emotes: sdeck.emotes.items.map((emote) => emote.iconSrc),
     buildings: life.buildings.map((building) => building.iconSrc),
     banners: gacha.map((banner) => banner.artSrc),
-    photos: readNormalized('characters.json').map((hero) => hero.assets.photoSrc),
-    talents: readNormalized('characters.json').map((hero) => hero.talentArtSrc),
+    photos: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.assets.photoSrc),
+    talents: readNormalized('characters.json').filter((hero) => hero.raw).map((hero) => hero.talentArtSrc),
+    breakthroughs: expedition.breakthroughs.items.map((item) => item.iconSrc),
     // The quarters (7) are the one cabin whose picture the bucket does not have.
     cabins: cabinLive.cabins.filter((cabin) => cabin.id !== 7).map((cabin) => cabin.artSrc),
     stages: readNormalized('stages.json').map((stage) => stage.chapter.artSrc),
@@ -273,13 +279,7 @@ test('the pictures of the events, the workshops and the crew that the bucket has
     assert.ok(sources.length > 0, what);
     assert.deepEqual(sources.filter((src) => !src?.startsWith(R2)), [], what);
   }
-  // The listing of the bucket is older than the newest export: 13 of the 87
-  // breakthroughs have no picture there yet (the page shows its placeholder).
-  // Every picture the bucket does have must be shown, and none may point elsewhere.
-  const breakthroughIcons = expedition.breakthroughs.items.map((item) => item.iconSrc);
   assert.equal(expedition.breakthroughs.items.length, 87);
-  assert.equal(breakthroughIcons.filter(Boolean).length, 74);
-  assert.deepEqual(breakthroughIcons.filter((src) => src && !src.startsWith(R2)), []);
   const keys = new Set(readAssetJson('r2-objects.json').objects.map((object) => object.key));
   const icons = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'components', 'RoleIcon.svelte'), 'utf8');
   const list = icons.match(/const LIST = '([^']+)'/)[1];

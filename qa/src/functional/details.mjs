@@ -10,6 +10,9 @@ import {
   setRange
 } from './helpers.mjs';
 
+/** What a page says where the game has the texts of an entity but no stats yet (characters.noLevels). */
+const NO_LEVELS = 'The game data has no level stats';
+
 async function rangeMax(page, selector) {
   const max = await page.locator(selector).getAttribute('max');
   assert(max !== null && max !== '', `Range control ${selector} has no max attribute`);
@@ -321,6 +324,7 @@ export const detailTests = [
       'Open /tidemarks and collect every tidemark detail link, upcoming ones apart.',
       'Visit each detail page.',
       'Assert linked-character link, level slider with stats, equipment effect and story sections.',
+      'Assert that a Tidemark only the text map has says that it has no stats, and shows no empty slider or story.',
       'Assert no ascension slider and no level/talent count badges.',
       'Open every upcoming Tidemark and assert it renders its own page.'
     ],
@@ -334,6 +338,9 @@ export const detailTests = [
       assertEqual(hrefs.length, expected, `Expected ${expected} tidemark detail links, found ${hrefs.length}`);
       const expectedUpcoming = (loadData('upcoming')?.tidemarks ?? []).length;
       assertEqual(upcoming.length, expectedUpcoming, `Expected ${expectedUpcoming} upcoming tidemarks, found ${upcoming.length}`);
+      const pathsOf = (keep) => new Set(loadData('tidemarks').filter(keep).map((tidemark) => tidemark.path));
+      const withoutLevels = pathsOf((tidemark) => !tidemark.levels.length);
+      const withoutStory = pathsOf((tidemark) => !tidemark.story.zh);
       for (const href of hrefs) {
         await ctx.goto(href);
         const page = ctx.page;
@@ -341,13 +348,22 @@ export const detailTests = [
         assert(heading.length > 0, `${href} has an empty H1`);
         const header = page.locator('main [data-detail-header]');
         assertEqual(await header.locator('a[href^="/characters/"]').count(), 1, `${href} lost the linked-character link`);
-        assertEqual(await levelSlider(page).count(), 1, `${href} lacks the level slider`);
-        assertAtLeast(await levelSlider(page).locator('xpath=following-sibling::dl[1]/div').count(), 3, `${href} lists too few stats`);
+        if (withoutLevels.has(href)) {
+          assertEqual(await levelSlider(page).count(), 0, `${href} shows a level slider without stats`);
+          assertIncludes(await page.locator('main').innerText(), NO_LEVELS, `${href} does not say that it has no stats`);
+        } else {
+          assertEqual(await levelSlider(page).count(), 1, `${href} lacks the level slider`);
+          assertAtLeast(await levelSlider(page).locator('xpath=following-sibling::dl[1]/div').count(), 3, `${href} lists too few stats`);
+        }
         assertEqual(await page.locator('main #equip-effect #equip-tier').count(), 1, `${href} lacks the equipment effect section`);
         assertEqual(await page.locator('#tide-break').count(), 0, `${href} still renders the ascension slider`);
         const story = page.locator('main #story .story-body');
-        assertEqual(await story.count(), 1, `${href} lacks the story section`);
-        assert((await story.innerText()).trim().length > 0, `${href} has an empty story`);
+        if (withoutStory.has(href)) {
+          assertEqual(await story.count(), 0, `${href} shows a story section without a story`);
+        } else {
+          assertEqual(await story.count(), 1, `${href} lacks the story section`);
+          assert((await story.innerText()).trim().length > 0, `${href} has an empty story`);
+        }
         assert(!/\d+\s+(levels|talents)/i.test(await header.innerText()), `${href} still shows level/talent count badges`);
       }
       for (const href of upcoming) {
@@ -618,6 +634,36 @@ export const detailTests = [
       ctx.setActual(
         `Character switched ${character.initial} -> ${character.toggled}; Tidemark switched ${tidemark.initial} -> ${tidemark.toggled}; still-only page had no toggle.`
       );
+    }
+  },
+  {
+    id: 'DET-016',
+    name: 'A character only the text map has shows the same sections, and says what the game lacks',
+    suite: 'details',
+    tags: ['regression', 'completeness'],
+    severity: 'P2',
+    preconditions: 'The characters dataset has characters without levels.',
+    steps: [
+      'Open every character without levels.',
+      'Open every shard of the Reconstruction and every node of the talent tree.',
+      'Assert that no level slider is shown and that the page says why.'
+    ],
+    expected: 'The page has the shards and the talent tree of every other character, and no empty level control.',
+    async run(ctx) {
+      const characters = loadData('characters').filter((character) => !character.levels.length);
+      assertAtLeast(characters.length, 1, 'No character without levels in the dataset');
+      const seen = [];
+      for (const { path } of characters) {
+        const response = await ctx.goto(path);
+        assertEqual(response?.status(), 200, `${path} returned ${response?.status()}`);
+        const heading = await mainHeading(ctx.page);
+        assertEqual(await exerciseChoices(ctx.page, '.shard', '#shard-detail', `The Reconstruction of ${heading}`), 6, `${heading} lacks shards`);
+        const nodes = await exerciseChoices(ctx.page, '.talent-node', '#talent-detail', `The talent tree of ${heading}`);
+        assertEqual(await levelSlider(ctx.page).count(), 0, `${heading} shows a level slider without stats`);
+        assertIncludes(await ctx.page.locator('main').innerText(), NO_LEVELS, `${heading} does not say that there are no stats`);
+        seen.push(`${heading} (${nodes} nodes)`);
+      }
+      ctx.setActual(`${seen.join(', ')}: 6 shards each, every node opened, no level slider.`);
     }
   }
 ];

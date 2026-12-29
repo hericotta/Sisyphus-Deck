@@ -84,7 +84,8 @@ function main() {
   const profileOf = loadProfiles(ROOT);
   const { splashCount, splashForBase, mediaSrc, iconSrc, avatarSrc, castSrc, skillIconSrc, voiceSrc } = loadArt(ROOT);
 
-  const { tidemarks, tidemarkById } = buildTidemarks({ tableData, gameText, heroById, heroName, iconSrc, splashForBase });
+  const { written, upcoming } = buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase });
+  const { tidemarks, tidemarkById } = buildTidemarks({ tableData, gameText, heroById, heroName, iconSrc, splashForBase, written });
 
   // A character's Notes (Hero.SameItemIDs), a Tidemark's Echo (26RNNN -> Tidemark
   // RNNN01) and the Tidemark itself have no item icon on R2: their portrait stands in.
@@ -93,6 +94,8 @@ function main() {
     if (table === 'SubCard') return tidemarkById.get(id)?.assets.subAvatarSrc ?? null;
     if (table !== 'Goods') return null;
     if (heroByNotes.has(id)) return avatarSrc(splashBase(heroByNotes.get(id)!.DataName));
+    const notes = /^21(\d{4})$/.exec(String(id));
+    if (notes) return written.characters.find((hero) => hero.id === Number(notes[1]))?.assets.avatarSrc ?? null;
     const echo = /^26(\d)(\d{3})$/.exec(String(id));
     return echo ? tidemarkById.get(Number(`${echo[1]}${echo[2]}01`))?.assets.subAvatarSrc ?? null : null;
   };
@@ -105,9 +108,8 @@ function main() {
   });
 
   const { unitById, HERO_ROLE, classEntry, characters, characterById, heroBrief } = buildCharacters({
-    tableData, earlierRows, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc, mediaSrc, splashForBase, tidemarks, itemOf
+    tableData, earlierRows, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc, mediaSrc, splashForBase, tidemarks, itemOf, written
   });
-  const upcoming = buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase });
   const skills = buildSkills({ tableData, gameText, skillByDataName, skillIconSrc, characterById, heroBrief });
   const equipment = buildEquipment({ tableData, gameText, iconSrc });
   const { devName, monsterHeadSrc, monsterById, enemies, enemyById } = buildEnemies({
@@ -187,7 +189,7 @@ function main() {
   write('equipment.json', equipment);
   write('items.json', items);
   write('redirects.json', {
-    ...itemRedirects({ tables: tableData, dump: itemRows, itemOf, itemNamed, upcomingTidemarks: upcoming.tidemarks }),
+    ...itemRedirects({ tables: tableData, dump: itemRows, itemOf, itemNamed, tidemarks: [...tidemarks, ...upcoming.tidemarks] }),
     ...dropRedirects(tableData),
     ...storyRedirects
   });

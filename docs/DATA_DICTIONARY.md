@@ -30,9 +30,9 @@ and `enSource` stay in every record.
 | --- | --- | --- |
 | `meta.json` | — | Build metadata, generatedAt, source hashes, counts |
 | `tables-index.json` | 159 | Index of every source table with row count and build disposition |
-| `characters.json` | 22 | Heroes (incl. unreleased ones) |
-| `tidemarks.json` | 20 | SubCard Tidemark cards |
-| `upcoming.json` | 11 | 5 characters (`5009`, `5008`, `4009`, `4008`, `4007`) + 6 Tidemarks (`501101`, `501001`, `500901`, `500801`, `500701`, `300701`); with `skills` and `talents` (`4009`, `5009`) or `equipDesc` (`500901`, `501001`, `501101`) where the text map has them |
+| `characters.json` | 24 | The 22 of `Hero`, and `5009` and `4009`, whom only the text map has: description, skills, talents and Reconstruction from their texts (`scripts/lib/records/upcoming.ts`), `raw: null`, no `levels`, no class and no position. Their `rareLevel` is read from the first digit of the ID, which holds for every ID of the tables that starts with 4 or 5 |
+| `tidemarks.json` | 23 | The 20 of `SubCard`, and `501101`, `501001` and `500901` from the text map: name and equipment effect, no `levels`, `talents` or story |
+| `upcoming.json` | 6 | What has a name but no skills or effect yet: 3 characters (`5008`, `4008`, `4007`) and 3 Tidemarks (`500801`, `500701`, `300701`) |
 | `skills.json` | 279 | Hero skills |
 | `equipment.json` | 54 | Equipment |
 | `items.json` | 400 | 165 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 235 names of the text map no table uses yet. Built by `scripts/lib/items.ts` |

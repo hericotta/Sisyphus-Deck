@@ -161,7 +161,9 @@ export interface Build {
   characterById: Map<number | undefined, Character>;
   tidemarks: Tidemark[];
   tidemarkById: Map<number, Tidemark>;
-  upcoming: ReturnType<typeof buildUpcoming>;
+  /** Of the text map alone: described like the others, or still to come. */
+  written: ReturnType<typeof buildUpcoming>['written'];
+  upcoming: ReturnType<typeof buildUpcoming>['upcoming'];
   skills: ReturnType<typeof buildSkills>;
   equipment: ReturnType<typeof buildEquipment>;
   items: Item[];

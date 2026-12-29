@@ -1,4 +1,4 @@
-/** Playable characters (table Hero and the tables around it). */
+/** Playable characters (table Hero and the tables around it), and those the text map alone describes (upcoming.ts). */
 import { splashBase, type Splash } from '../art.ts';
 import type { GameTables, Reward } from '../game-tables.ts';
 import { cvPinyin, entityPath } from '../textmap.ts';
@@ -30,10 +30,10 @@ interface Scaling {
 
 export function buildCharacters({
   tableData, earlierRows, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc,
-  mediaSrc, splashForBase, tidemarks, itemOf
+  mediaSrc, splashForBase, tidemarks, itemOf, written
 }: Needs<
   'tableData' | 'earlierRows' | 'zhMap' | 'gameText' | 'profileOf' | 'skillByDataName' | 'iconSrc' | 'skillIconSrc' | 'voiceSrc' |
-  'mediaSrc' | 'splashForBase' | 'tidemarks' | 'itemOf'
+  'mediaSrc' | 'splashForBase' | 'tidemarks' | 'itemOf' | 'written'
 >) {
   const {
     HeroTalentLevel: heroTalentLevelRows, Unit: unitRows, Hero: heroRows, HeroStar: heroStarRows,
@@ -155,7 +155,19 @@ export function buildCharacters({
       materials
     };
   }
-  const characters = heroRows.map((hero) => {
+  const subcardsOf = (heroId: number) =>
+    tidemarks
+      .filter((card) => card.heroId === heroId)
+      .map((card) => ({
+        id: card.id,
+        path: card.path,
+        iconSrc: card.assets?.subAvatarSrc ?? null,
+        name: card.name,
+        rareLevel: card.rareLevel,
+        levelRange: card.levelRange,
+        counts: card.counts
+      }));
+  const fromTable = heroRows.map((hero) => {
     const name = gameText(hero.Name);
     const description = gameText(hero.Description);
     const story = gameText(hero.Cstory);
@@ -212,17 +224,7 @@ export function buildCharacters({
         ...row,
         dialog: gameText(row.Dialog)
       }));
-    const subcards = tidemarks
-      .filter((card) => card.heroId === hero.ID)
-      .map((card) => ({
-        id: card.id,
-        path: card.path,
-        iconSrc: card.assets?.subAvatarSrc ?? null,
-        name: card.name,
-        rareLevel: card.rareLevel,
-        levelRange: card.levelRange,
-        counts: card.counts
-      }));
+    const subcards = subcardsOf(hero.ID);
     const topics = crewTopicRows
       .filter((row) => Array.isArray(row.Heroes) && row.Heroes.includes(hero.ID))
       .map((row) => ({ id: row.ID, title: gameText(row.Title) }));
@@ -268,7 +270,7 @@ export function buildCharacters({
         };
       });
     const baseUltimate = byCategory('ultimate')[0] ?? null;
-    const skillGroups = {
+    const skillGroups: Record<'normal' | 'skill' | 'ultimate', SkillEntry | null> & { resonance: typeof resonance } = {
       normal: byCategory('normal')[0] ?? null,
       skill: byCategory('skill')[0] ?? null,
       ultimate: baseUltimate,
@@ -363,12 +365,14 @@ export function buildCharacters({
       birthday: profile.birthday,
       dataName: hero.DataName || null,
       rareLevel: hero.RareLevel ?? null,
-      power: hero.Power ?? null,
-      unitId: hero.UnitID ?? null,
+      power: (hero.Power ?? null) as number | null,
+      unitId: (hero.UnitID ?? null) as number | null,
       role: heroRole(hero, unitById.get(hero.UnitID)),
       formation: classEntry(HERO_POSITION, unitById.get(hero.UnitID)?.Position),
       damage: classEntry(HERO_DAMAGE, HERO_DAMAGE_FIX[hero.ID] ?? unitById.get(hero.UnitID)?.DamageType),
       assets: splashForBase(splashBase(hero.DataName)),
+      /** The game's six cuts of the character for the Reconstruction are there (synergy_{id}_{1–6}). */
+      shardArt: true,
       talentArtSrc: mediaSrc('ui', (tableData.HeroTalentLayout || []).find((row) => row.ID === unitById.get(hero.UnitID)?.Occupation)?.Bg),
       skillUnlocks: skillEntries,
       skills: [...uniqueSkills.values()],
@@ -390,11 +394,81 @@ export function buildCharacters({
         talents: talentNodes.length,
         resonance: resonance.length
       },
-      provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Hero', originalId: hero.ID },
-      raw: hero
+      provenance: { sourceFile: 'ScarletTide-ZeroEra-GameTables.zip', sourceTable: 'Hero' as string | null, originalId: hero.ID as number | string },
+      raw: hero as GameTables['Hero'][number] | null
     };
     return card;
   });
+
+  // Written in the text map, without a table row: the skills, talents and texts are real, and
+  // there are no numbers of levels, no materials, no class and no row. The kind of damage is
+  // the one the skill texts name.
+  const TEXT_FILE = 'StringCn_zh-Hans.textmap.json';
+  const fromTexts = written.characters.map((hero): (typeof fromTable)[number] => {
+    const skills = hero.skills.map((skill, index): SkillEntry => ({
+      star: skill.tier ?? 0,
+      category: skill.slot === 'ultimate' ? (skill.tier ? 'resonance' : 'ultimate') : skill.slot,
+      resonanceLevel: skill.tier,
+      // A number to tell them apart: the game has none for them yet.
+      skillId: hero.id * 100 + index + 1,
+      iconSrc: null,
+      dataName: skill.dataName,
+      name: skill.name,
+      description: skill.description,
+      cooldown: null,
+      energy: null,
+      scaling: { node: null, levels: [] }
+    }));
+    const groupOf = (category: SkillEntry['category']) => skills.find((skill) => skill.category === category) ?? null;
+    const resonance = skills
+      .filter((skill) => skill.category === 'resonance')
+      .map(({ star, resonanceLevel, category, skillId, ...skill }) => ({ level: star, node: gameText(null), starId: hero.id * 100 + star, skillId, deductList: [], ...skill, scaling: { node: null, levels: [] } }));
+    // The tree has the same fourteen places for everyone; known are the two skills and the two large nodes.
+    const node = (slot: number, type: number) => ({ ID: hero.id * 1000 + 100 + slot, HeroID: hero.id, Slot: slot, NodeType: type, LevelGroup: 0, MaxLevel: 1, name: gameText(null), description: gameText(null), levels: [] });
+    const talents = [node(1, 1), node(2, 1), ...hero.talents.map((talent) => ({ ...node(talent.slot, 3), name: talent.name, description: talent.description }))];
+    const subcards = subcardsOf(hero.id);
+    const texts = skills.map((skill) => skill.description.zh ?? '').join();
+    return {
+      kind: 'character',
+      id: hero.id,
+      path: hero.path,
+      name: hero.name,
+      description: hero.description ?? gameText(null),
+      story: hero.story,
+      storyChapters: [],
+      reactions: [],
+      profile: hero.profile,
+      cv: hero.cv,
+      cvPinyin: cvPinyin(hero.cv.key, zhMap),
+      birthday: hero.birthday,
+      dataName: null,
+      rareLevel: hero.rareLevel,
+      power: null,
+      unitId: null,
+      role: null,
+      formation: null,
+      damage: classEntry(HERO_DAMAGE, texts.includes('法术伤害') ? 2 : texts.includes('物理伤害') ? 1 : undefined),
+      assets: hero.assets,
+      shardArt: false,
+      talentArtSrc: null,
+      skillUnlocks: skills,
+      skills,
+      skillGroups: { normal: groupOf('normal'), skill: groupOf('skill'), ultimate: groupOf('ultimate'), resonance },
+      subcards,
+      topics: [],
+      levels: [],
+      levelRange: null,
+      breaks: [],
+      breakRange: null,
+      talents,
+      upgrade: { maxLevel: 1, levels: [], expItems: [], breaks: [], skills: [], major: [], minor: [], materials: {} },
+      voices: [],
+      counts: { skills: skills.length, subcards: subcards.length, levels: 0, voices: 0, talents: talents.length, resonance: resonance.length },
+      provenance: { sourceFile: TEXT_FILE, sourceTable: null, originalId: `Heroname.${hero.id}` },
+      raw: null
+    };
+  });
+  const characters = [...fromTable, ...fromTexts];
 
   const characterById = new Map(characters.map((hero) => [hero.id, hero]));
   /** What a page needs to link a character: name, page and the game's portrait. */
