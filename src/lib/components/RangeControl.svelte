@@ -1,5 +1,4 @@
 <script lang="ts">
-  import RubyText from '#lib/components/RubyText.svelte';
   import { rangeFill } from '#lib/format';
 
   let {
@@ -8,7 +7,6 @@
     max = 1,
     step = 1,
     value = $bindable(1),
-    hint = '',
     id = 'range-control'
   }: {
     label: string;
@@ -16,16 +14,12 @@
     max?: number;
     step?: number;
     value?: number;
-    hint?: string;
     id?: string;
   } = $props();
 </script>
 
-<div class="range-box">
-  <div class="flex items-center justify-between gap-2">
-    <label class="text-xs font-medium text-foam-300" for={id}>{label}</label>
-    <output for={id} class="chip chip-gold tabular-nums text-2xs">{value}</output>
-  </div>
+<div class="range-line">
+  <label class="range-name" for={id}>{label}</label>
   <input
     {id}
     class="range"
@@ -37,9 +31,5 @@
     aria-valuetext={String(value)}
     bind:value
   />
-  <div class="range-scale">
-    <span>{min}</span>
-    {#if hint}<span class="truncate px-2"><RubyText text={hint} /></span>{/if}
-    <span>{max}</span>
-  </div>
+  <output class="range-value" for={id}>{value}<span>/{max}</span></output>
 </div>

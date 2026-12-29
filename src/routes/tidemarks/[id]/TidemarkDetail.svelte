@@ -138,15 +138,15 @@
     <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
     <p class="mb-2 text-xs text-foam-500"><RubyText text={t(locale, 'tidemarks.equipEffectDesc')} /></p>
     {#if card.equipDesc.length}
-      <div class="grid grid-cols-1 gap-2 sm:grid-cols-[240px_minmax(0,1fr)]">
-        <RangeControl id="equip-tier" label={t(locale, 'tidemarks.equipEffect')} min={0} max={maxTier} bind:value={tier} />
-        <div class="rounded-md border border-hull-600/60 bg-hull-900/50 p-3 text-sm leading-6 text-foam-200">
-          {#if tierValue.text}
-            <RubyText text={tierValue.text} />
-          {:else}
-            <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
-          {/if}
-        </div>
+      <p class="text-sm leading-6 text-foam-200">
+        {#if tierValue.text}
+          <RubyText text={tierValue.text} />
+        {:else}
+          <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
+        {/if}
+      </p>
+      <div class="mt-2 max-w-xs">
+        <RangeControl id="equip-tier" label={t(locale, 'tidemarks.tier')} min={0} max={maxTier} bind:value={tier} />
       </div>
     {:else}
       <EmptyState icon="cards" title={t(locale, 'tidemarks.noDesc')} />

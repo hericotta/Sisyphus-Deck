@@ -415,7 +415,7 @@ drawings, `src/drawings/compass.svg` and `chevrons.svg`, are our own and serve a
 | Ticket with a red edge and the reward on its stub | `.slips` > `.slip` > `.slip-main` + `.slip-stub` | missions, achievements. `.slip-row`: stub always at the right; `.slip-wide`: from 640 px |
 | Round red bar | `.progress-bar` | reading, checklists, planner |
 | Black band with a red line, one large corner | `.dialog-band`, `.dialog-corner`, `.settings-head` | level tables, quick search, settings |
-| Red dot in a dark ring | `.range` | sliders |
+| Red dot in a dark ring | `.range`, `.range-line` | sliders. A labelled one is a single line without a frame: name, track, value |
 | Tilted star with two cuts | `.star` | every ★ in a text shown with `RubyText` |
 | Round dark button with a thin ring | `.disc` | settings, profile, pages, previous and next, voice lines (`aria-pressed`) |
 | White disc with a dark cross | `.disc.disc-close` | closing a window or a picture |

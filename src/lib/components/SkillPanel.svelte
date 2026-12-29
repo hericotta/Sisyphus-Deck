@@ -2,7 +2,7 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display, formatPermilleAsPercent } from '#lib/format';
+  import { display } from '#lib/format';
   import { skillText } from '#lib/skill-scaling';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import RangeControl from './RangeControl.svelte';
@@ -30,14 +30,6 @@
 
   // The numbers of the text are those of the chosen level.
   let parts = $derived(description.text ? skillText(description.text, skill?.scaling?.values, selected, locale) : []);
-
-  // Most skills scale one number only.
-  let hasSecond = $derived(scalingLevels.some((row: any) => row.skillRate2Mil !== null && row.skillRate2Mil !== undefined));
-
-  function rate(value: number | null | undefined): string {
-    if (value === null || value === undefined) return '—';
-    return formatPermilleAsPercent(value, locale);
-  }
 </script>
 
 <div class="tile">
@@ -66,30 +58,8 @@
   {#if note}<p class="mt-1 text-2xs text-foam-500"><RubyText text={note} /></p>{/if}
 
   {#if scalingLevels.length}
-    <div class="mt-2 grid gap-2 sm:grid-cols-[220px_minmax(0,1fr)]">
+    <div class="mt-2 max-w-xs">
       <RangeControl id={`skill-${skill?.skillId}`} label={t(locale, 'characters.skillLevel')} min={1} max={maxLevel} bind:value={level} />
-      <div class="grid items-center rounded border border-hull-600/80 bg-hull-950/40 p-3">
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <p class="text-2xs text-foam-500">{t(locale, 'characters.mainRate')}</p>
-            {#if selected?.skillRateMil === null || selected?.skillRateMil === undefined}
-              <p class="text-base text-foam-500">—</p>
-            {:else}
-              <p class="text-base font-semibold tabular-nums text-ink-200">{rate(selected.skillRateMil)}</p>
-            {/if}
-          </div>
-          {#if hasSecond}
-            <div>
-              <p class="text-2xs text-foam-500">{t(locale, 'characters.secondaryRate')}</p>
-              {#if selected?.skillRate2Mil === null || selected?.skillRate2Mil === undefined}
-                <p class="text-base text-foam-500">—</p>
-              {:else}
-                <p class="text-base font-semibold tabular-nums text-ink-200">{rate(selected.skillRate2Mil)}</p>
-              {/if}
-            </div>
-          {/if}
-        </div>
-      </div>
     </div>
   {/if}
 </div>

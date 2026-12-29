@@ -123,6 +123,9 @@
   const POST_PREVIEW = 3;
   let posts = $derived(data.posts ?? []);
   let showAllPosts = $state(false);
+  // The day stands under the name; the profile card has it only where the game writes no full date.
+  let birthday = $derived(character.birthday === '—' ? null : character.birthday);
+  let profile = $derived(character.profile.filter((row: any) => !(birthday && row.key === 'birthday')));
   let descOpen = $state(false);
   let descLong = $derived((description.text ?? '').length > 240);
   // CV: pinyin for Chinese names (from the original Chinese), Latin names kept.
@@ -234,7 +237,7 @@
 
   {#snippet heroBody()}
     <dl class="flex flex-wrap gap-x-5 gap-y-1 text-xs">
-      <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{character.birthday}</dd></div>
+      {#if birthday}<div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{birthday}</dd></div>{/if}
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
     </dl>
     {#if infoEntry}
@@ -351,7 +354,7 @@
             {#each affinityLevels as { level, scripts: opened, chapter } (level)}
               <li>
                 <h3 class="sub-head mb-2">{tf(locale, 'characters.affinityLevel', { level })}</h3>
-                {#if opened.length}<ScriptLinks scripts={opened} {locale} columns />{/if}
+                {#if opened.length}<ScriptLinks scripts={opened} {locale} columns underLevel />{/if}
                 {#if chapter}
                   <details
                     class="story-chapter panel-flat {opened.length ? 'mt-1.5' : ''}"
@@ -462,10 +465,10 @@
         </section>
       {/if}
 
-      {#if character.profile.length}
+      {#if profile.length}
         <section class="panel-flat p-4">
           <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.profile')}</h3>
-          <ProfileList rows={character.profile} {locale} />
+          <ProfileList rows={profile} {locale} />
         </section>
       {/if}
       {#if character.topics.length}

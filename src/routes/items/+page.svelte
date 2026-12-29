@@ -65,6 +65,7 @@
 {#if data.groups.length}
   <SectionNav
     {paged}
+    phoneOnly
     label={t(locale, 'common.onThisPage')}
     items={data.groups.map((group: any) => ({ id: `items-${group.id}`, label: itemCategoryLabel(locale, group.id), count: group.items.length }))}
   />

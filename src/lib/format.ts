@@ -156,13 +156,6 @@ export function formatTypedValue(
   return formatNumber(numeric, locale);
 }
 
-export function formatPermilleAsPercent(
-  value: number | string | null | undefined,
-  locale: Locale = 'en'
-): string {
-  return formatTypedValue(value, 'permille', locale);
-}
-
 /**
  * Format a month/day birthday (raw "M.D" string preferred; numeric input is
  * split on '.' and is ambiguous for values like 2.10, so callers should pass

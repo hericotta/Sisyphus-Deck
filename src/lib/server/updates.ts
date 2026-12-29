@@ -143,6 +143,40 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'less-repetition',
+    date: '2026-12-29',
+    title: {
+      vi: 'Giao diện gọn hơn, bớt lặp lại',
+      en: 'A tidier site with less repetition',
+      ja: '重複を減らして画面をすっきり整理',
+      ru: 'Меньше повторов, проще интерфейс',
+      zh: '界面更简洁，减少重复内容'
+    },
+    points: [
+      {
+        vi: 'Thanh trượt cấp gọn lại trong một hàng, không còn khung bao quanh. Phần Hệ số chính và Hệ số phụ của kỹ năng đã bỏ, vì con số trong mô tả đã đổi theo cấp.',
+        en: 'Level sliders now take a single line and have no frame. The main and secondary multipliers of skills are gone, as the numbers in the descriptions follow the level.',
+        ja: 'レベルのスライダーを枠のない1行にまとめました。説明文の数値がレベルに合わせて変わるため、スキルの主倍率と副倍率の表示はなくしました。',
+        ru: 'Ползунки уровня теперь занимают одну строку и не заключены в рамку. Основной и дополнительный множители навыков убраны: числа в описаниях сами меняются с уровнем.',
+        zh: '等级滑块精简为一行，并去掉了外框。由于描述中的数值已随等级变化，不再显示技能的主倍率与次倍率。'
+      },
+      {
+        vi: 'Những thông tin bị ghi hai lần nay chỉ còn một: tên mục trên đầu trang, đường dẫn ở trang chi tiết, ô tìm kiếm ở trang chủ, số bậc trên các mảnh Tái Cấu Trúc và cấp Độ Thân Thiết trên từng thẻ truyện.',
+        en: 'What used to be written twice now stands once: the section name at the top of a page, the path on detail pages, the search box on the home page, the tier on the Reconstruction shards and the Affinity level on each story card.',
+        ja: '二重に表示していたものを1か所にまとめました。ページ上部の分類名、詳細ページのパンくず、ホームの検索欄、再構築の破片の段階、ストーリーごとの好感度レベルが対象です。',
+        ru: 'То, что было написано дважды, теперь указано один раз: название раздела вверху страницы, путь на страницах с подробностями, строка поиска на главной, ступень на осколках реконструкции и уровень привязанности на карточках историй.',
+        zh: '原本重复出现的信息现在只保留一处：页面顶部的分区名称、详情页的路径、首页的搜索框、重构碎片上的层数，以及每张剧情卡片上的好感度等级。'
+      },
+      {
+        vi: 'Trang Liên Lạc gấp luật nguyên văn của từng kênh vào mục "Luật đầy đủ", vì tỷ lệ và bảo hiểm đã hiện sẵn bên trên.',
+        en: 'The Recruitment page folds the original rules of each banner into "Full rules", as the rates and pity are already shown.',
+        ja: 'スカウトページでは、確率と天井がすでに表示されているため、各スカウトの原文ルールを「ルールの全文」に折りたたみました。',
+        ru: 'На странице вербовки исходные правила каждого баннера свёрнуты в пункт «Полные правила»: шансы и гарант и так показаны.',
+        zh: '招募页面将各频段的规则原文收进“完整规则”，因为概率与保底已经直接列出。'
+      }
+    ]
+  },
+  {
     id: 'skill-levels',
     date: '2026-12-29',
     title: {

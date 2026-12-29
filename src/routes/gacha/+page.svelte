@@ -6,7 +6,6 @@
   import Portrait from '#lib/components/Portrait.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import SectionNav from '#lib/components/SectionNav.svelte';
-  import ClampText from '#lib/components/ClampText.svelte';
   import ContourLines from '#lib/components/ContourLines.svelte';
   import GachaCalculator from '#lib/components/GachaCalculator.svelte';
   import GachaSimulator from '#lib/components/GachaSimulator.svelte';
@@ -94,6 +93,13 @@
   </div>
 {/snippet}
 
+{#snippet rules(text: string)}
+  <details class="fold clear-left mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
+    <summary class="cursor-pointer text-xs text-foam-300"><RubyText text={t(locale, 'gacha.rules')} /></summary>
+    <p class="mt-2 max-w-3xl whitespace-pre-line text-sm leading-6 text-foam-300"><RubyText {text} /></p>
+  </details>
+{/snippet}
+
 {#snippet tickets(banner: any)}
   <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs sm:gap-2">
     {#if banner.pity5}<span class="pity-ticket ticket-red"><RubyText text={tf(locale, 'gacha.pity5', { n: banner.pity5 })} /></span>{/if}
@@ -129,9 +135,9 @@
         {/if}
       {/each}
       {@render tickets(banner)}
-      {#if desc}<ClampText text={desc} {locale} class="mt-3 text-sm leading-6 text-foam-300" />{/if}
+      {#if desc}{@render rules(desc)}{/if}
       {#if banner.upRate}
-        <details class="fold mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
+        <details class="fold mt-2 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
           <summary class="cursor-pointer text-xs text-foam-300"><RubyText text={t(locale, 'gacha.showPools')} /></summary>
           {@render pools(banner)}
         </details>
@@ -180,8 +186,8 @@
             <h3 class="font-display text-lg text-foam-100"><RubyText text={nameOf(banner)} /></h3>
             <span class="chip">{banner.kind === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</span>
           </div>
-          {#if desc}<ClampText text={desc} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
           {@render tickets(banner)}
+          {#if desc}{@render rules(desc)}{/if}
           {#if banner.featured.length}
             <div class="mt-4 flex flex-wrap items-center gap-2">
               <span class="text-xs font-semibold text-brass-300">{t(locale, 'gacha.featured')}</span>

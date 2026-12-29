@@ -29,11 +29,8 @@
   let fromOnTop = $derived(from >= max);
 </script>
 
-<div class="range-box" role="group" aria-labelledby="{id}-label">
-  <div class="flex items-center justify-between gap-2">
-    <span id="{id}-label" class="text-xs font-medium text-foam-300">{label}</span>
-    <output class="chip chip-gold tabular-nums text-2xs" for="{id}-from {id}-to">{from} → {to}</output>
-  </div>
+<div class="range-line" role="group" aria-labelledby="{id}-label">
+  <span id="{id}-label" class="range-name">{label}</span>
   <div class="range-dual" style:--from={rangeFill(from, min, max)} style:--to={rangeFill(to, min, max)}>
     <input
       id="{id}-from"
@@ -65,5 +62,5 @@
       }}
     />
   </div>
-  <div class="range-scale"><span>{min}</span><span>{max}</span></div>
+  <output class="range-value range-value-pair" for="{id}-from {id}-to">{from} → {to}</output>
 </div>
