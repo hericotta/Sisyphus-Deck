@@ -235,7 +235,7 @@ const vi = {
   "attr.def": "Phòng Ngự",
   "attr.hit": "Chính Xác",
   "attr.eva": "Né Tránh",
-  "attr.cri": "Bạo Kích",
+  "attr.cri": "Tỷ Lệ Bạo Kích",
   "attr.criRes": "Kháng Bạo Kích",
   "attr.block": "Đỡ Đòn",
   "attr.blockStr": "Sức Mạnh Đỡ Đòn",
