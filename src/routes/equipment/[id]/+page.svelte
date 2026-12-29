@@ -8,6 +8,7 @@
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
   import RarityStrip from '#lib/components/RarityStrip.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import { page } from '$app/state';
   import JsonLd from '#lib/components/JsonLd.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
@@ -207,6 +208,7 @@
           <span class="chip">{t(locale, 'equipment.maxLevel')}: +{selected.maxLevel ?? '—'}</span>
           {#if selected.baseExp != null}<span class="chip">{t(locale, 'equipment.baseExp')}: {selected.baseExp}</span>{/if}
         </div>
+        <a class="link mt-3 inline-flex items-center gap-1 text-xs" href="/equipment/system"><Icon name="info" size={12} /><RubyText text={t(locale, 'equipment.systemTitle')} /></a>
         {#if description}<p class="mt-3 text-sm leading-6 text-foam-300" data-equip-description><RubyText text={description} /></p>{/if}
       </div>
       {#if selected.mainStats?.length}

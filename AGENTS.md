@@ -14,7 +14,8 @@ picking up this repository.
 6. Check `git log --oneline -10` and `git status`. Never assume docs are newer than code:
    `data/normalized/meta.json` (after `npm run data:build`) is the numeric source of truth.
 7. Read `CLAUDE.md` for owner-requested removals that must not be restored (Skills,
-   Equipment system, Audio Archive, Image Gallery — removed 2026-12-22).
+   Audio Archive, Image Gallery — removed 2026-12-22), and for the Equipment system page, which
+   is back since 2026-12-29 but has no entry in the sidebar.
 
 ## Project in one paragraph
 

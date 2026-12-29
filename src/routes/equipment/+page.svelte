@@ -3,6 +3,7 @@
   import { display } from '#lib/format';
   import { suitEffects } from '#lib/equipment-display';
   import PageHeader from '#lib/components/PageHeader.svelte';
+  import EquipmentTabs from '#lib/components/EquipmentTabs.svelte';
   import Pagination from '#lib/components/Pagination.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Portrait from '#lib/components/Portrait.svelte';
@@ -18,11 +19,13 @@
 
 <svelte:head><title>{t(locale, 'equipment.title')} · {t(locale, 'site.title')}</title></svelte:head>
 
+{#snippet tabs()}<EquipmentTabs {locale} />{/snippet}
 <PageHeader
   domain="crew"
   microLabel={t(locale, 'domain.crew.micro')}
   title={t(locale, 'equipment.title')}
   description={t(locale, 'equipment.desc')}
+  {tabs}
 />
 
 {#if data.items.length}

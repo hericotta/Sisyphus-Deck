@@ -25,6 +25,7 @@ import { addOutfits, buildCustomization } from './lib/systems/customization.ts';
 import { buildDeckBattle } from './lib/systems/deck-battle.ts';
 import { buildResourceDungeons } from './lib/systems/dungeons.ts';
 import { buildResourceTotals, buildShops, buildTopUp } from './lib/systems/economy.ts';
+import { buildEquipmentSystem } from './lib/systems/equipment.ts';
 import { buildBlockGame, buildExpedition, buildKitchen, buildScratchCards } from './lib/systems/events.ts';
 import { buildMiniGames } from './lib/systems/mini-games.ts';
 import { buildGacha, buildGachaOdds, buildLimitedBanners, buildTextBanners } from './lib/systems/gacha.ts';
@@ -163,7 +164,8 @@ function main() {
   const systems = {
     achievements: achievementTypes, tasks, gacha: gachaBanners, textBanners, abyss,
     limitedBanners: buildLimitedBanners({ zhMap, rewardRef, textOrNull }), life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,
-    resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides
+    resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides,
+    equipment: buildEquipmentSystem({ tableData, equipment, rewardRef, textOrNull })
   };
 
   linkItems({ items, itemFor, itemOf, rewardItem, tables: tableData, stages, characters, tidemarks, enemies, recipes, systems });

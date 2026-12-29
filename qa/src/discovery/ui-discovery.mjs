@@ -2,7 +2,7 @@ import { config } from '../../config/qa.config.mjs';
 import { createContext, closeContext } from '../lib/browser.mjs';
 import { attachMonitor } from '../lib/monitor.mjs';
 import { safeFilename } from '../lib/fs-utils.mjs';
-import { domainPageLinks, domains } from '../../../src/lib/domain.ts';
+import { domainPages, domains } from '../../../src/lib/domain.ts';
 import { auditPage } from './page-audit.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -38,7 +38,7 @@ function canonicalPath(value, baseUrl) {
 }
 
 /** Every page of the site's own navigation, so that a new page is crawled too. */
-export const NAV_PATHS = [...new Set(domains.flatMap((domain) => [domain.href, ...domainPageLinks(domain).map((link) => link.href)]))];
+export const NAV_PATHS = [...new Set(domains.flatMap((domain) => [domain.href, ...domainPages(domain).map((link) => link.href)]))];
 
 function isAllowedRoute(path) {
   const pathname = path.split('?')[0];

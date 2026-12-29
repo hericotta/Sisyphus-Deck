@@ -57,7 +57,7 @@ Data counts are the current local normalized fixtures; they document scale, not 
 | Module | Fixture count | Routes | Main suites/cases |
 | --- | ---: | --- | --- |
 | Characters | 24 | `/characters`, `/characters/[id]` | CHAR-001..005, DET-001, DET-009, DET-011, DET-016 |
-| Equipment | 54 | `/equipment`, `/equipment/[id]` | EQUIP-001..003, DET-002 |
+| Equipment | 54 | `/equipment`, `/equipment/system`, `/equipment/[id]` | EQUIP-001..003, DET-002, smoke test |
 | Items | 357 (162 used by the game) | `/items`, `/items/[slug]` | ITEM-001/002, DET-003, DET-008 |
 | Enemies | 59 | `/enemies`, `/enemies/[id]` | ENEMY-001, DET-004 |
 | Story | 708 | `/story`, `/story/[id]` | STORY-001, DET-005 |

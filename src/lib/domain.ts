@@ -8,12 +8,15 @@ export type DomainId = 'bridge' | 'crew' | 'recruit' | 'voyage' | 'modes' | 'com
  *  - With `href`: a page link; its `children` (optional) are sub-pages shown
  *    indented under it.
  *  - Without `href`: a heading that only groups its `children`.
+ *  - `tabs` are pages reached from a tab of this one. The sidebar does not list them
+ *    (owner decision for the equipment system, 2026-12-29); search and sitemap do.
  */
 export type DomainLink = {
   href?: string;
   labelKey: TranslationKey;
   icon: string;
   children?: DomainLink[];
+  tabs?: (DomainLink & { href: string })[];
 };
 
 export type Domain = {
@@ -36,7 +39,12 @@ export const domains: Domain[] = [
     links: [
       { href: '/characters', labelKey: 'nav.characters', icon: 'users' },
       { href: '/tidemarks', labelKey: 'nav.tidemarks', icon: 'cards' },
-      { href: '/equipment', labelKey: 'nav.equipment', icon: 'shield' },
+      {
+        href: '/equipment',
+        labelKey: 'nav.equipment',
+        icon: 'shield',
+        tabs: [{ href: '/equipment/system', labelKey: 'equipment.systemTitle', icon: 'shield' }]
+      },
       { href: '/planner', labelKey: 'nav.planner', icon: 'clipboard-check' },
       { href: '/compare', labelKey: 'nav.compare', icon: 'swap' }
     ]
@@ -190,6 +198,9 @@ export function domainPageLinks(domain: Domain): (DomainLink & { href: string })
   walk(domain.links);
   return out;
 }
+
+/** The pages of a domain with those behind the tabs of a page, which the sidebar leaves out. */
+export const domainPages = (domain: Domain) => domainPageLinks(domain).flatMap((link) => [link, ...(link.tabs ?? [])]);
 
 /** The words of a page's address: people type "gacha" for a page the menu calls by the game's name. */
 export const addressWords = (href: string) => href.slice(1).replace(/[/-]/g, ' ');

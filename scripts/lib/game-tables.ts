@@ -42,7 +42,16 @@ export interface GameTables {
     Position: number; Rare: number; Star: number; StringID: string; Suit: number;
   })[];
   EquipAttr: (Row & { AttrType: number; MainBase: number; MainGrow: number; MainGrowMil: number; Rare: number })[];
+  /** `RequireExp` leads from `Level` to the next. */
+  EquipExp: (Row & { Level: number; Rare: number; RequireExp: number })[];
   EquipMaterial: (Row & { Exp: number; Sort: number })[];
+  /** By rarity; the numbers of a roll are permille. */
+  EquipQuality: (Row & { MainRandMax: number; MainRandMin: number; SubFloat: string; SubInitWeights: string; SubRatio: number })[];
+  EquipRecommend: (Row & {
+    MainBottom: number[]; MainHeadwear: number[]; MainLegwear: number[]; MainNeck: number[]; MainShoes: number[]; MainTop: number[];
+    SubAttrs: number[]; SuitPieces: number[]; Suits: number[];
+  })[];
+  EquipSubAttr: (Row & { SubMax: number; SubMin: number; Weight: number })[];
   EquipSuit: (Row & { Attr2: Attribute[]; Attr4: Attribute[]; Icon: string; Name: string })[];
   FarmlandLevel: (Row & { LandNum: number })[];
   /** Unit.Occupation, the rarity, and what the whole team gets: AttrType 1 max HP, 2 base ATK, 3 energy regeneration, in 1/10000. */

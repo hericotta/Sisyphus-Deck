@@ -28,6 +28,7 @@ test('the pages of the menu, the banners, cards, Abyss, achievements, missions a
   assert.equal(search('gacha')[0].path, '/gacha', 'by the word of its address');
   assert.equal(search('Nhiệm vụ')[0].path, '/tasks');
   assert.equal(search('アチーブメント')[0].path, '/achievements');
+  assert.equal(search('Hệ thống trang bị')[0].path, '/equipment/system', 'a page the sidebar does not list');
 });
 
 test('an entry that shares its page has an address of its own', () => {
@@ -38,5 +39,5 @@ test('an entry that shares its page has an address of its own', () => {
 });
 
 test('the sections taken off the site stay out of the search', () => {
-  for (const { path } of docs) assert.doesNotMatch(path, /^\/(skills|equipment\/system|audio|gallery)(\/|#|$)/);
+  for (const { path } of docs) assert.doesNotMatch(path, /^\/(skills|audio|gallery)(\/|#|$)/);
 });

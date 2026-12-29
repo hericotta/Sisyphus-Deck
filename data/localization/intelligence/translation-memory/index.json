@@ -6,7 +6,7 @@
     "data/source/StringCn_zh-Hans.textmap.json": "82a34c3192222fd95f7cb16b63c65e75d0aa2bb2acd32f30cf2c8d5db412d808",
     "data/crowdin/en-US/data/source/StringCn_zh-Hans.textmap.json": "4535b5568f5863c17660c6b426c9ebf9a9f72469c0be64ea5d3177a11c0ea959",
     "data/crowdin/vi-VN/data/source/StringCn_zh-Hans.textmap.json": "cb6ad7d2f772be8b16d3b2505f6888f3d1ca912e36b6f44a07058dd64b3db926",
-    "data/localization/intelligence/vi-corpus.json": "590eb5a2424b12f2da8d457e94b38ccc07859dc7f8e1b82b2fb7681742a359eb"
+    "data/localization/intelligence/vi-corpus.json": "6c678fbac67f67dfdfe341d22e6344bfcbdd6008db1a4c88527795340ef9252d"
   },
   "counts": {
     "en": 10354,
