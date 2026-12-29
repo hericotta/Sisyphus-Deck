@@ -7935,6 +7935,131 @@
    "zh": "限定汐痕",
    "vi": "Vết Triều Giới Hạn",
    "en": "Limited Tidemark"
+  },
+  "EquipName.6101": {
+   "zh": "晨日运动帽",
+   "vi": "Mũ Thể Thao Nắng Mai",
+   "en": "Morningsun Sports Cap"
+  },
+  "EquipName.6102": {
+   "zh": "晨日项链",
+   "vi": "Dây Chuyền Nắng Mai",
+   "en": "Morningsun Necklace"
+  },
+  "EquipName.6103": {
+   "zh": "晨日上衣",
+   "vi": "Áo Nắng Mai",
+   "en": "Morningsun Top"
+  },
+  "EquipName.6104": {
+   "zh": "晨日下装",
+   "vi": "Quần Nắng Mai",
+   "en": "Morningsun Bottoms"
+  },
+  "EquipName.6105": {
+   "zh": "晨日筒袜",
+   "vi": "Tất Dài Nắng Mai",
+   "en": "Morningsun Socks"
+  },
+  "EquipName.6106": {
+   "zh": "晨日便鞋",
+   "vi": "Giày Nhẹ Nắng Mai",
+   "en": "Morningsun Slip-Ons"
+  },
+  "EquipSuit.1": {
+   "zh": "晨日新风",
+   "vi": "Nắng Mai Gió Mới",
+   "en": "Morningsun Breeze"
+  },
+  "EquipDes.6101": {
+   "zh": "炭黑红边猫耳运动帽，帽檐下少年额发微扬，靠近时还能嗅到淡淡日光清香。",
+   "vi": "Mũ thể thao tai mèo màu đen than viền đỏ. Dưới vành mũ, tóc mái của cậu thiếu niên khẽ bay lên; lại gần còn ngửi thấy thoang thoảng mùi nắng trong lành.",
+   "en": "A charcoal-black cat-ear sports cap with red trim. Under the brim the boy's fringe lifts a little, and up close there is a faint, clean scent of sunshine."
+  },
+  "EquipDes.6102": {
+   "zh": "黑红皮质颈环紧贴修长颈线，猫首吊坠随呼吸轻晃，叫人视线总忍不住停留。",
+   "vi": "Vòng cổ da đen đỏ ôm sát đường cổ thon dài, mặt dây hình đầu mèo khẽ đung đưa theo nhịp thở, khiến ánh mắt cứ muốn dừng lại mãi.",
+   "en": "A black-and-red leather choker hugs the long line of the neck, its cat-head pendant swaying with every breath. Eyes can't help but linger."
+  },
+  "EquipDes.6103": {
+   "zh": "诺瓦短款水手服，亮红水手结垂落微敞领口，衣摆轻扬间透出青春洋溢的朝气。",
+   "vi": "Áo thủy thủ dáng ngắn kiểu Nova, chiếc nơ thủy thủ đỏ tươi buông xuống cổ áo hơi mở; mỗi khi vạt áo khẽ tung lên lại toát ra sức sống tràn đầy tuổi trẻ.",
+   "en": "A short Nova-style sailor top. A bright red sailor knot hangs at the slightly open collar, and every lift of the hem brims with youthful energy."
+  },
+  "EquipDes.6104": {
+   "zh": "多袋机能运动短裤，白色插扣腰带束住清瘦腰身，黑猫挂饰随步在腿侧轻晃。",
+   "vi": "Quần đùi thể thao nhiều túi kiểu tiện dụng, thắt lưng khóa cài màu trắng ôm gọn vòng eo mảnh khảnh, móc treo hình mèo đen khẽ đung đưa bên đùi theo từng bước chân.",
+   "en": "Multi-pocket techwear sports shorts. A white buckle belt cinches the slender waist, and a black cat charm sways at the side of the leg with each step."
+  },
+  "EquipDes.6105": {
+   "zh": "柔白中筒袜紧贴足底与脚踝轮廓，轻拢小腿线条，步履间萦绕着淡淡少年清香。",
+   "vi": "Tất trắng mềm cổ lửng ôm sát lòng bàn chân và mắt cá, khẽ ôm lấy đường bắp chân; mỗi bước đi lại thoảng mùi hương trong trẻo của cậu thiếu niên.",
+   "en": "Soft white mid-calf socks that follow the sole and the ankle and gently wrap the calves. A faint, fresh boyish scent lingers with every step."
+  },
+  "EquipDes.6106": {
+   "zh": "红黑猫爪高帮运动鞋，半透明粉红厚底妥帖托住足弓，足尖轻点间尽是少年朝气。",
+   "vi": "Giày thể thao cổ cao đỏ đen in hình móng mèo, đế dày màu hồng trong mờ nâng đỡ vòm bàn chân vừa vặn; mỗi lần mũi chân khẽ chạm đất đều tràn đầy sức sống thiếu niên.",
+   "en": "Red-and-black high-top sneakers with cat paws. Translucent pink platform soles hold the arch just right, and every light tap of the toes is full of youthful spirit."
+  },
+  "EquipDes.6201": {
+   "zh": "深蓝丝绒低顶礼帽，蓝金羽饰掠过微垂眼睫，摘帽致意时衣袖间漫开淡雅冷香。",
+   "vi": "Mũ lễ chóp thấp bằng nhung xanh thẫm, chùm lông vũ xanh vàng lướt qua hàng mi khẽ rủ; khi ngả mũ chào, hương thơm mát dịu lan ra từ tay áo.",
+   "en": "A low-crowned top hat of deep blue velvet. Its blue-and-gold plume brushes the lowered lashes, and when it is doffed in greeting a cool, delicate scent drifts from the sleeves."
+  },
+  "EquipDes.6202": {
+   "zh": "蓝白绸带与金链轻缠脖颈，小巧金冠贴着锁骨微凉起伏，克制端庄却暗藏张力。",
+   "vi": "Dải lụa xanh trắng cùng sợi xích vàng khẽ quấn quanh cổ, chiếc vương miện vàng nhỏ xinh mát lạnh áp lên xương quai xanh, nhấp nhô theo nhịp thở; chừng mực, đoan trang mà vẫn ngầm ẩn sức hút.",
+   "en": "Blue-and-white silk ribbons and a gold chain wind lightly around the neck, and a small gold crown rests cool against the collarbone, rising and falling. Restrained and proper, with a hidden tension."
+  },
+  "EquipDes.6203": {
+   "zh": "深钴蓝收腰短礼服，深蓝绸领结衬出象牙白立领，贴身剪裁勾勒出挺拔肩线。",
+   "vi": "Lễ phục ngắn chiết eo màu xanh coban thẫm, chiếc nơ lụa xanh thẫm làm nổi bật cổ đứng màu trắng ngà, đường cắt ôm sát tôn lên bờ vai thẳng.",
+   "en": "A short, waisted dress jacket in deep cobalt blue. A dark blue silk bow sets off the ivory stand-up collar, and the close cut traces a straight line of the shoulders."
+  },
+  "EquipDes.6204": {
+   "zh": "贴身剪裁的钴蓝礼服短裤，白边金冠与细金链衬出修长腿线，落步从容矜贵。",
+   "vi": "Quần lễ phục ngắn màu xanh coban cắt may ôm sát; viền trắng, vương miện vàng và sợi xích vàng mảnh tôn lên đôi chân thon dài, từng bước đi ung dung, sang trọng.",
+   "en": "Close-cut cobalt-blue dress shorts. White trim, a gold crown and a thin gold chain set off the long legs, and every step is unhurried and noble."
+  },
+  "EquipDes.6205": {
+   "zh": "深蓝皮质腿环以金扣轻束腿侧，细链微冠随步贴肤轻颤，矜贵间透出几分惹眼。",
+   "vi": "Vòng đùi bằng da xanh thẫm cài khóa vàng, khẽ siết bên chân; sợi xích mảnh và vương miện nhỏ áp vào da, khẽ rung theo từng bước, sang trọng mà vẫn có phần nổi bật.",
+   "en": "A deep blue leather leg band fastened at the side with a gold buckle. Its thin chain and tiny crown tremble against the skin with each step: noble, and a little eye-catching."
+  },
+  "EquipDes.6206": {
+   "zh": "漆面带跟礼鞋缀格纹蝴蝶结与金冠扣，系带轻缚脚背弧线，落步间自带矜贵气息。",
+   "vi": "Giày lễ có gót bằng da bóng, đính nơ kẻ ô và khóa hình vương miện vàng; dây giày khẽ ôm lấy đường cong mu bàn chân, mỗi bước đi đều toát lên vẻ sang trọng.",
+   "en": "Heeled patent dress shoes with a checked bow and a gold crown buckle. The straps lightly bind the curve of the instep, and each step carries an air of nobility."
+  },
+  "EquipDes.6301": {
+   "zh": "青玉祥云耳坠轻垂耳畔，朱红流苏随风轻拂侧颈，更衬少年几分温润清隽。",
+   "vi": "Khuyên tai ngọc xanh hình mây lành khẽ rủ bên tai, tua đỏ son theo gió lướt qua cổ, càng tôn lên vẻ hiền hòa, thanh tú của cậu thiếu niên.",
+   "en": "Green jade earrings shaped like lucky clouds hang by the ears, and vermilion tassels brush the side of the neck in the wind, bringing out the boy's gentle, refined air."
+  },
+  "EquipDes.6302": {
+   "zh": "鎏金细环轻卧锁骨，青玉长命锁沾着几分少年微温，红缨轻垂叫人挪不开目光。",
+   "vi": "Chiếc vòng mảnh mạ vàng nằm nhẹ trên xương quai xanh, khóa bình an bằng ngọc xanh còn vương chút hơi ấm của cậu thiếu niên, tua đỏ khẽ buông khiến người ta không rời mắt được.",
+   "en": "A thin gilded ring rests on the collarbone. The green jade longevity lock still holds a little of the boy's warmth, and its red tassel makes it hard to look away."
+  },
+  "EquipDes.6303": {
+   "zh": "月白立领盘扣上衣，朱红扣结一路收束襟口，宽袖微拂时散出淡雅松竹清香。",
+   "vi": "Áo cổ đứng màu trắng ánh trăng cài khuy tết, hàng nút thắt đỏ son khép kín vạt áo; khi tay áo rộng khẽ phất lên lại tỏa ra mùi thông, trúc thanh nhã.",
+   "en": "A moon-white top with a stand-up collar and frog buttons, its vermilion knots closing it up to the neck. When the wide sleeves sway, a faint, elegant scent of pine and bamboo spreads."
+  },
+  "EquipDes.6304": {
+   "zh": "黛青丝绸短裤轻垂贴肤，白绸软带收束清瘦腰身，玉佩红穗随步履轻摇生姿。",
+   "vi": "Quần lụa ngắn màu xanh đen buông nhẹ ôm sát da, dải lụa trắng mềm thắt gọn vòng eo mảnh khảnh, miếng ngọc đeo có tua đỏ đung đưa duyên dáng theo từng bước chân.",
+   "en": "Dark blue-green silk shorts that hang lightly against the skin. A soft white silk sash cinches the slender waist, and a jade pendant with a red tassel sways gracefully with each step."
+  },
+  "EquipDes.6305": {
+   "zh": "朱红编绳紧绕清瘦小腿，青玉云纹与金铃贴肤微凉，一步一响便勾住旁人心神。",
+   "vi": "Dây tết đỏ son quấn chặt bắp chân mảnh khảnh, ngọc xanh chạm vân mây cùng chuông vàng mát lạnh áp vào da; mỗi bước một tiếng leng keng, níu lấy tâm trí người xung quanh.",
+   "en": "Vermilion braided cords wrap tightly around the slender calves, and green jade cloud carvings and gold bells rest cool on the skin. Each step rings, and catches the heart of anyone nearby."
+  },
+  "EquipDes.6306": {
+   "zh": "黛青云纹虎头鞋，浅口轻露白皙足面，鞋首小虎俏皮仰首，尽显少年灵动意气。",
+   "vi": "Giày đầu hổ màu xanh đen thêu vân mây, cổ giày thấp để lộ mu bàn chân trắng trẻo, chú hổ nhỏ ở mũi giày tinh nghịch ngẩng đầu, toát lên vẻ lanh lợi, hăng hái của cậu thiếu niên.",
+   "en": "Dark blue-green tiger-head shoes with cloud patterns. The low opening shows a little of the fair instep, and the small tiger on the toe lifts its head playfully, full of the boy's lively spirit."
   }
  }
 }

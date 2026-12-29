@@ -2,7 +2,7 @@
 import { entityPath } from '../textmap.ts';
 import type { Needs } from '../types.ts';
 
-export function buildEquipment({ tableData, gameText, iconSrc }: Needs<'tableData' | 'gameText' | 'iconSrc'>) {
+export function buildEquipment({ tableData, gameText, textOrNull, iconSrc }: Needs<'tableData' | 'gameText' | 'textOrNull' | 'iconSrc'>) {
   const { EquipSuit: equipSuitRows, EquipAttr: equipAttrRows, Equip: equipRows } = tableData;
   console.log('Building equipment...');
   const suitById = new Map(equipSuitRows.map((row) => [row.ID, row]));
@@ -14,7 +14,8 @@ export function buildEquipment({ tableData, gameText, iconSrc }: Needs<'tableDat
       id: equip.ID,
       path: entityPath('equipment', equip.ID),
       name: gameText(equip.StringID),
-      description: { zh: null, vi: null, en: null, key: null },
+      // The text map writes the description of EquipName.N as EquipDes.N.
+      description: textOrNull(String(equip.StringID ?? '').replace(/^EquipName\./, 'EquipDes.')) ?? { zh: null, vi: null, en: null, key: null },
       icon: equip.Icon || null,
       iconSrc: iconSrc(equip.Icon),
       rare: equip.Rare ?? null,

@@ -143,6 +143,33 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'equipment-descriptions',
+    date: '2026-12-29',
+    title: {
+      vi: 'Mô tả của từng món trang bị',
+      en: 'A description for every equipment piece',
+      ja: '装備ごとの説明文',
+      ru: 'Описание каждого предмета снаряжения',
+      zh: '每件装备的描述'
+    },
+    points: [
+      {
+        vi: 'Trang của ba bộ trang bị nay có mô tả của cả 18 món như trong game, bằng năm ngôn ngữ. Kết quả tìm kiếm cũng trích một đoạn của mô tả.',
+        en: 'The pages of the three equipment sets now show the in-game description of all 18 pieces, in five languages. Search results quote it, too.',
+        ja: '3つの装備セットのページに、ゲーム内にある18点すべての説明文を5言語で載せました。検索結果にもその一部が表示されます。',
+        ru: 'На страницах трёх комплектов снаряжения теперь есть игровые описания всех 18 предметов на пяти языках. Их цитируют и результаты поиска.',
+        zh: '三套装备的页面现在列出全部 18 件装备的游戏内描述，共五种语言。搜索结果也会引用其中一段。'
+      },
+      {
+        vi: 'Bộ trang bị "Thần Nhật" nay mang tên dễ hiểu hơn: "Nắng Mai".',
+        en: 'In Vietnamese, the Morningsun set is now called "Nắng Mai" (morning sun) in place of the Sino-Vietnamese "Thần Nhật".',
+        ja: 'ベトナム語では、朝陽セットの名前を漢越語の「Thần Nhật」から分かりやすい「Nắng Mai」（朝の日差し）に改めました。',
+        ru: 'По-вьетнамски комплект «Утреннее солнце» теперь называется «Nắng Mai» вместо китайско-вьетнамского «Thần Nhật».',
+        zh: '越南语中，晨日套装的名称由汉越词“Thần Nhật”改为更易懂的“Nắng Mai”（晨光）。'
+      }
+    ]
+  },
+  {
     id: 'less-repetition',
     date: '2026-12-29',
     title: {

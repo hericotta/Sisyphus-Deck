@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 9264,
+  "keyCount": 9282,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -15268,6 +15268,312 @@
         "file": "items",
         "category": "items",
         "trail": "[327].description"
+      }
+    ],
+    "EquipDes.6101": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[0].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[18].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[19].description"
+      }
+    ],
+    "EquipDes.6102": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[1].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[20].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[21].description"
+      }
+    ],
+    "EquipDes.6103": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[2].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[22].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[23].description"
+      }
+    ],
+    "EquipDes.6104": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[3].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[24].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[25].description"
+      }
+    ],
+    "EquipDes.6105": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[4].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[26].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[27].description"
+      }
+    ],
+    "EquipDes.6106": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[5].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[28].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[29].description"
+      }
+    ],
+    "EquipDes.6201": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[6].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[30].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[31].description"
+      }
+    ],
+    "EquipDes.6202": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[7].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[32].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[33].description"
+      }
+    ],
+    "EquipDes.6203": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[8].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[34].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[35].description"
+      }
+    ],
+    "EquipDes.6204": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[9].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[36].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[37].description"
+      }
+    ],
+    "EquipDes.6205": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[10].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[38].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[39].description"
+      }
+    ],
+    "EquipDes.6206": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[11].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[40].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[41].description"
+      }
+    ],
+    "EquipDes.6301": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[12].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[42].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[43].description"
+      }
+    ],
+    "EquipDes.6302": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[13].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[44].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[45].description"
+      }
+    ],
+    "EquipDes.6303": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[14].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[46].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[47].description"
+      }
+    ],
+    "EquipDes.6304": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[15].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[48].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[49].description"
+      }
+    ],
+    "EquipDes.6305": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[16].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[50].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[51].description"
+      }
+    ],
+    "EquipDes.6306": [
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[17].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[52].description"
+      },
+      {
+        "file": "equipment",
+        "category": "equipment",
+        "trail": "[53].description"
       }
     ],
     "equipment:601012": [

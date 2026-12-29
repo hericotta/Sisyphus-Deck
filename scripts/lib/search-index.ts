@@ -67,7 +67,7 @@ export function buildSearchIndex(data: Needs<'characters' | 'tidemarks' | 'upcom
     add(row.kind, row.id, row.path, { name: row.name, excerptOf: row.description ?? row.story, iconSrc: row.assets?.avatarSrc, words: [row.id, row.story] });
   }
   for (const row of data.equipment) {
-    add('equipment', row.id, row.path, { name: row.name, iconSrc: row.iconSrc, words: [row.id, row.suit?.name] });
+    add('equipment', row.id, row.path, { name: row.name, excerptOf: row.description, iconSrc: row.iconSrc, words: [row.id, row.suit?.name] });
   }
   for (const row of data.items) {
     add('item', row.key, row.path, { name: row.name, excerptOf: row.description, iconSrc: row.iconSrc, words: [row.id] });

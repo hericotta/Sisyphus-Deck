@@ -111,7 +111,7 @@ function main() {
     tableData, earlierRows, zhMap, gameText, profileOf, skillByDataName, iconSrc, skillIconSrc, voiceSrc, mediaSrc, splashForBase, tidemarks, itemOf, written
   });
   const skills = buildSkills({ tableData, gameText, skillByDataName, skillIconSrc, characterById, heroBrief });
-  const equipment = buildEquipment({ tableData, gameText, iconSrc });
+  const equipment = buildEquipment({ tableData, gameText, textOrNull, iconSrc });
   const { devName, monsterHeadSrc, monsterById, enemies, enemyById } = buildEnemies({
     tableData, zhMap, gameText, mediaSrc, unitById, HERO_ROLE, classEntry
   });
