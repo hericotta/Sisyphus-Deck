@@ -184,6 +184,7 @@
             <a href={card.path} class="font-display text-sm text-foam-100 hover:text-crimson-300"><RubyText text={text(card.name)} /></a>
             {#if card.hero}<a href={card.hero.path} class="text-foam-500 hover:text-crimson-300"><RubyText text={heroName(card.hero)} /></a>{/if}
           </p>
+          {#if card.scene}<p class="mt-2 text-sm italic leading-6 text-foam-300"><RubyText text={text(card.scene)} /></p>{/if}
           <!-- The opening message as an incoming bubble, then the replies to choose from. -->
           <div class="mt-3 flex gap-2">
             <Portrait src={card.iconSrc ?? card.hero?.iconSrc} size={36} round className="mt-1" />

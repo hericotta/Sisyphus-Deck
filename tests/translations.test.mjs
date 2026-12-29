@@ -66,13 +66,16 @@ test('the texts translated in this repository fit the text the game has now', ()
   assert.ok(entries.length > 700, `${entries.length} texts`);
   assert.equal(stats.sourceCounts.repository, entries.length, 'an entry whose Chinese is out of date is left out of the build');
   const slots = (text) => [...new Set(text.match(/\{[^{}]+\}/g) ?? [])].sort();
+  // Narration speaks to the player (docs/TRANSLATION_POLICY.md): "bạn" or "you" stands for the name.
+  const spokenTo = { vi: /(?<!\p{L})bạn(?!\p{L})/iu, en: /\byou(?:r|rs)?\b/i };
+  const expected = (text, locale) => slots(text.zh).filter((slot) => slot !== '{领航者}' || !spokenTo[locale].test(text[locale]));
   // Digits only: "2.5" is "2,5" in Vietnamese, and "10000" may be "10,000".
   const numbers = (text) => (text.replace(/\{[^{}]+\}/g, ' ').match(/\d+(?:[.,]\d+)*%?/g) ?? []).map((n) => n.replace(/[.,]/g, '')).sort();
   for (const [key, text] of entries) {
     for (const locale of ['vi', 'en']) {
       assert.ok(text[locale]?.trim(), `${key} has no ${locale}`);
       assert.doesNotMatch(text[locale], /[\p{Script=Han}「」『』]/u, `${key} ${locale}`);
-      assert.deepEqual(slots(text[locale]), slots(text.zh), `${key} ${locale}`);
+      assert.deepEqual(slots(text[locale]), expected(text, locale), `${key} ${locale}`);
       // Each percentage of the Chinese is in the translation.
       const have = numbers(text[locale]);
       for (const n of numbers(text.zh).filter((n) => n.endsWith('%'))) assert.ok(have.includes(n), `${key} ${locale}: ${n} of "${text.zh.slice(0, 60)}"`);
@@ -169,6 +172,7 @@ test('Vietnamese and English texts use straight quotation marks', () => {
     ['một tiếng “tinh” giòn tan', 'một tiếng "tinh" giòn tan'],
     ['about this“trial” - a newcomer', 'about this "trial" - a newcomer'],
     ['Nhấn «Gọi Sớm» để', 'Nhấn "Gọi Sớm" để'],
+    ['「bằng cậu」— Này!', '"bằng cậu" — Này!'],
     ['không có dấu', 'không có dấu'],
     [null, null]
   ]) assert.equal(plainQuotes(text), expected);

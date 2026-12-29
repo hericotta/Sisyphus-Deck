@@ -819,7 +819,7 @@ const en: typeof vi = {
   "phone.birthdayReply": "When you wish them a happy birthday",
   "phone.items": "Chat items",
   "phone.tidemarks": "Tidemark opening messages",
-  "phone.tidemarksDesc": "When you get a Tidemark, its character sends an opening message. Pick one of three suggested replies (or type your own) to continue the chat.",
+  "phone.tidemarksDesc": "When you get a Tidemark, its character sends an opening message; the text in italics tells where he is and what he is doing. Pick one of three suggested replies (or type your own) to continue the chat.",
   "phone.replyChoices": "Choose a reply",
   "voice.trigger.1": "On obtaining the character from Recruitment",
   "voice.trigger.2": "Logging in between 5:00 and 13:00, or switching to this character on the home screen or in the roster",
