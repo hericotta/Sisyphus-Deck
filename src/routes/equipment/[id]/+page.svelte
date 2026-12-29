@@ -1,7 +1,7 @@
 <script lang="ts">
   import { withLang } from '#lib/link-language';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { displayName, rarityLabel, rarityStyle, rarityLevelsLabel } from '#lib/format';
+  import { display, displayName, rarityLabel, rarityStyle, rarityLevelsLabel } from '#lib/format';
   import { formatAttributeType } from '#lib/attribute-registry';
   import { equipmentPositionLabel } from '#lib/enum-display';
   import { rarityLevels, suitEffects, suitName } from '#lib/equipment-display';
@@ -76,6 +76,7 @@
     select(next ?? previous);
   }
   let name = $derived(displayName(selected, locale));
+  let description = $derived(display(selected.description, locale).text?.trim() || null);
   const stat = (type: number, value: number) => formatAttributeType(type, Math.round(value), locale);
 </script>
 
@@ -206,6 +207,7 @@
           <span class="chip">{t(locale, 'equipment.maxLevel')}: +{selected.maxLevel ?? '—'}</span>
           {#if selected.baseExp != null}<span class="chip">{t(locale, 'equipment.baseExp')}: {selected.baseExp}</span>{/if}
         </div>
+        {#if description}<p class="mt-3 text-sm leading-6 text-foam-300" data-equip-description><RubyText text={description} /></p>{/if}
       </div>
       {#if selected.mainStats?.length}
         <div>

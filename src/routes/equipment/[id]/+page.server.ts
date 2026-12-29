@@ -6,7 +6,7 @@ import { localizedLoad } from '#lib/server/locale-projection';
 import { placeOf } from '#lib/server/neighbours';
 
 // Fields the set page renders for each piece; the shared suit is sent once.
-const PIECE_FIELDS = ['id', 'path', 'name', 'iconSrc', 'position', 'rare', 'star', 'maxLevel', 'mainStats', 'baseExp'] as const;
+const PIECE_FIELDS = ['id', 'path', 'name', 'iconSrc', 'position', 'rare', 'star', 'maxLevel', 'mainStats', 'baseExp', 'description'] as const;
 const pick = (piece: any) => Object.fromEntries(PIECE_FIELDS.map((field) => [field, piece[field] ?? null]));
 
 export const load: PageServerLoad = localizedLoad(({ params }) => {
