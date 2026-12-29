@@ -1,5 +1,5 @@
 /** The phone: chat items, gifts, birthdays and letters. */
-import { fillCharacter } from '../placeholders.ts';
+import { fillCharacter, fillNavigator } from '../placeholders.ts';
 import type { Needs } from '../types.ts';
 
 export function buildPhone({ tableData, zhMap, tidemarks, characterById, heroBrief, rewardRef, textOrNull }: Needs<
@@ -49,6 +49,8 @@ export function buildPhone({ tableData, zhMap, tidemarks, characterById, heroBri
           path: card.path,
           iconSrc: card.assets?.subAvatarSrc ?? null,
           hero: heroBrief(characterById.get(card.heroId)),
+          // Where he is and what he is doing as he writes.
+          scene: fillNavigator(textOrNull(`UI.PhoneChat.SubCardScene.${card.id}`)),
           open,
           topics: [1, 2, 3].map((n) => textOrNull(`UI.PhoneChat.SubCardTopic.${card.id}.${n}`)).filter(Boolean)
         };

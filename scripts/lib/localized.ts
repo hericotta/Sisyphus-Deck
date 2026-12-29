@@ -19,7 +19,7 @@ export function plainQuotes(text: any) {
       return (/[\p{L}\p{M}\p{N},.;:!?…)}%」』]/u.test(text[at - 1] ?? '') ? ' ' : '') + (mark === '『' ? inner : '"');
     }
     if (mark === '」') open = Math.max(0, open - 1);
-    return (mark === '』' ? inner : '"') + (/^(?:[\p{L}\p{N}{(]|- )/u.test(text.slice(at + 1, at + 3)) ? ' ' : '');
+    return (mark === '』' ? inner : '"') + (/^(?:[\p{L}\p{N}{(]|[-–—] )/u.test(text.slice(at + 1, at + 3)) ? ' ' : '');
   });
 }
 

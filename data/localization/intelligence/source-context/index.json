@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 9190,
+  "keyCount": 9210,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -75703,6 +75703,146 @@
         "file": "systems",
         "category": "systems",
         "trail": "phone.tidemarks[19].open"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.300101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[0].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.300201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[1].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.300301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[2].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.300401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[3].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.300501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[4].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.300601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[5].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[6].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[7].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[8].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[9].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[10].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[11].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400701": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[12].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.400801": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[13].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.500101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[14].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.500201": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[15].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.500301": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[16].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.500401": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[17].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.500501": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[18].scene"
+      }
+    ],
+    "UI.PhoneChat.SubCardScene.500601": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "phone.tidemarks[19].scene"
       }
     ],
     "UI.PhoneChat.SubCardTopic.300101.1": [

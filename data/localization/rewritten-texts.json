@@ -7565,6 +7565,106 @@
    "zh": "打开后从图书馆旧书、方舟旧唱片、庆功烤肉、分株盆栽中任选 1 件。送给喜欢它的人，好感翻倍。",
    "vi": "Mở ra để chọn 1 món trong: Sách Cũ Thư Viện, Đĩa Nhạc Cũ Tàu Ark, Thịt Nướng Mừng Công, Chậu Cây Chiết. Tặng cho người thích món đó, Độ Thân Thiết nhận được nhân đôi.",
    "en": "Open to choose 1 of these: Old Library Book, Old Ark Record, Victory Barbecue, Potted Cutting. Give it to someone who likes it for double Affinity."
+  },
+  "UI.PhoneChat.SubCardScene.300101": {
+   "zh": "假期的街上，巨屏广告一块接一块地亮着。刚才有辆摩托「咻」地从{领航者}身边擦过去，快得只剩一道影子。下一秒通讯器就响了——发消息的人正在前面的路口单脚撑地，冲{领航者}挤了个鬼脸。",
+   "vi": "Trên con phố ngày nghỉ, những màn hình quảng cáo khổng lồ nối nhau sáng rực. Vừa rồi có chiếc mô tô \"vút\" một cái lướt sát qua bạn, nhanh đến mức chỉ còn lại một cái bóng. Giây tiếp theo, máy liên lạc reo lên: người gửi tin đang chống một chân ở ngã tư phía trước, nháy mắt làm mặt quỷ với bạn.",
+   "en": "On a holiday street, one giant billboard screen after another is glowing. A motorcycle just shot past you with a whoosh, so fast that only a shadow was left. The next second your communicator rings. The sender is at the crossing ahead, one foot on the ground, pulling a face at you."
+  },
+  "UI.PhoneChat.SubCardScene.300201": {
+   "zh": "阿特拉斯的集市正热闹，伊格那手里的瓶子却在冒紫色的烟——黛默刚撬开瓶盖，从一个果摊冲到另一个果摊。他一路追一路喊「不好意思」，好不容易才把它关回去。站在一地果皮中间，他喘着气给{领航者}发来消息。",
+   "vi": "Phiên chợ Atlas đang lúc náo nhiệt, còn cái lọ trong tay Igna thì bốc khói tím: Daimo vừa cạy nắp lọ, lao từ sạp trái cây này sang sạp trái cây khác. Igna vừa đuổi vừa luôn miệng \"xin lỗi\", khó khăn lắm mới nhốt được nó trở lại. Đứng giữa một đống vỏ trái cây, anh thở hổn hển nhắn tin cho bạn.",
+   "en": "The market of Atlas is in full swing, but purple smoke is pouring from the bottle in Igna's hand. Daimo has just pried off the cap and is dashing from one fruit stall to the next. Igna chases it, calling \"Sorry!\" all the way, and only just manages to shut it back in. Standing amid scattered fruit peel, he catches his breath and sends you a message."
+  },
+  "UI.PhoneChat.SubCardScene.300301": {
+   "zh": "维多利亚的街上，一辆老式汽车刚刚开走。安多尼压了压帽檐，口袋里多了一张签好名的支票——那位「乔装」的富商，到底没瞒过他的眼睛。刚做成一笔大生意，他心情好得不得了，转身就来找他「最钟意的客人」{领航者}。",
+   "vi": "Trên đường phố Victoria, một chiếc ô tô kiểu cổ vừa lăn bánh rời đi. Anthony kéo thấp vành mũ, trong túi có thêm tấm séc đã ký tên: vị phú thương \"cải trang\" kia rốt cuộc vẫn không qua được mắt anh. Vừa chốt xong một mối lớn, anh vui ra mặt, quay người đi tìm ngay \"vị khách ưng ý nhất\" của mình là bạn.",
+   "en": "On a street in Victoria, a vintage car has just driven off. Anthony tugs down the brim of his hat, a signed check now in his pocket. The wealthy merchant \"in disguise\" did not fool his eyes after all. Fresh from a big deal and in the best of moods, he turns around to look for his \"favorite customer\": you."
+  },
+  "UI.PhoneChat.SubCardScene.300401": {
+   "zh": "城里的街口，医疗5号「咕噜咕噜」地停在一只小猫面前，一本正经地宣布「即将开启治疗服务」。凉凉的喷雾洒过它的小爪子，小猫「咪」了一声，碰碰5号的前滚轮，摇摇晃晃地走了。5号很满意，转头就给{领航者}发来一份出诊报告。",
+   "vi": "Ở một góc phố trong thành, RTW-5 lăn bánh \"lọc cọc\" rồi dừng trước một chú mèo con, trịnh trọng tuyên bố \"dịch vụ trị liệu sắp bắt đầu\". Làn sương mát lạnh phun qua bàn chân nhỏ, mèo con kêu \"meo\" một tiếng, chạm nhẹ vào bánh trước của RTW-5 rồi lắc lư bỏ đi. RTW-5 rất hài lòng, quay sang gửi ngay cho bạn một bản báo cáo khám bệnh.",
+   "en": "At a street corner in the city, RTW-5 rolls to a stop in front of a kitten and solemnly announces, \"Treatment service is about to begin.\" Cool spray drifts over the tiny paw. The kitten mews, taps RTW-5's front wheel and wobbles away. Thoroughly satisfied, RTW-5 sends you a house-call report at once."
+  },
+  "UI.PhoneChat.SubCardScene.300501": {
+   "zh": "繁忙的街口，车流和人群来来往往。一只易拉罐忽然飞过来，防卫3号「哐」地抬起盾牌挡住——饮料溅了它一身，它却先用探测手掏出一卷干净的小毛巾，把自己擦得锃亮。收拾妥当，它照例给{领航者}发来一份执勤报告。",
+   "vi": "Ngã tư đông đúc, xe cộ và dòng người qua lại không ngớt. Một lon nước bỗng bay tới, KPW-3 giơ khiên chặn lại đánh \"keng\" một tiếng. Nước ngọt bắn tung tóe khắp người, nhưng việc đầu tiên anh làm là dùng cánh tay dò tìm lấy ra một cuộn khăn nhỏ sạch sẽ, lau mình sáng bóng. Đâu vào đấy rồi, anh lại gửi cho bạn bản báo cáo trực ca như thường lệ.",
+   "en": "At a busy crossing, cars and people stream past. A can suddenly comes flying, and KPW-3 raises his shield and blocks it with a clang. The drink splashes all over him, but the first thing he does is take out a clean little rolled-up towel with his probe hand and wipe himself until he shines. Once tidy, he sends you his duty report, as always."
+  },
+  "UI.PhoneChat.SubCardScene.300601": {
+   "zh": "维多利亚的大街正中，约书亚已经站了好一会儿，手指抵在唇边，一动不动。行人绕着他走，有人多看两眼，却没人敢上前问。终于，他像是数完了什么，迈开步子走进人流——顺手给{领航者}发了条消息。",
+   "vi": "Ngay giữa đại lộ Victoria, Joshua đã đứng đó khá lâu, ngón tay đặt lên môi, không nhúc nhích. Người qua đường đi vòng qua anh, có người ngoái nhìn thêm vài lần nhưng không ai dám tới hỏi. Cuối cùng, như thể vừa đếm xong điều gì đó, anh cất bước hòa vào dòng người, tiện tay nhắn cho bạn một tin.",
+   "en": "Joshua has been standing right in the middle of a Victoria avenue for quite a while, a finger to his lips, perfectly still. People walk around him. Some look twice, but no one dares to come up and ask. At last, as if he has finished counting something, he strides off into the crowd, and sends you a message on the way."
+  },
+  "UI.PhoneChat.SubCardScene.400101": {
+   "zh": "晴天午后，瑟瓦尔蹲在一棵大树的最高处，嘴里叼着一截迷迭香，尾巴在枝头一甩一甩。他刚得到一块新的晶矿，对着太阳一转，光点就洒满了树叶。这么舒服的时候，他想分一点给{领航者}，于是用还不太熟练的通讯器敲来一行字。",
+   "vi": "Một buổi chiều nắng đẹp, Serval ngồi xổm trên ngọn cao nhất của một cây cổ thụ, miệng ngậm nhánh hương thảo, cái đuôi đung đưa trên cành. Anh vừa có được một mẩu quặng tinh thể mới, xoay nhẹ về phía mặt trời là đốm sáng rải khắp tán lá. Giây phút dễ chịu thế này, anh muốn chia cho bạn một chút, nên dùng chiếc máy liên lạc còn chưa quen tay gõ một dòng tin.",
+   "en": "On a sunny afternoon, Serval crouches at the very top of a big tree, a sprig of rosemary between his teeth, his tail swinging among the branches. He has just got hold of a new piece of crystal ore, and when he turns it toward the sun, specks of light scatter over the leaves. He wants to share a moment this pleasant with you, so he taps out a line on the communicator he still isn't quite used to."
+  },
+  "UI.PhoneChat.SubCardScene.400201": {
+   "zh": "深夜，{领航者}只是想问蝎一件小事，消息却迟迟没有回音。过了很久，通讯器忽然一震，跳出一张照片：空荡荡的实验室，顶灯一闪一闪，桌上摊着一本写满记号的书。紧接着是他的消息，字里行间都带着笑——像是早就在等谁撞上门来。",
+   "vi": "Đêm khuya, bạn chỉ muốn hỏi Paracel một chuyện nhỏ, vậy mà mãi không thấy hồi âm. Rất lâu sau, máy liên lạc bỗng rung lên, hiện ra một tấm ảnh: phòng thí nghiệm trống trơn, đèn trần chập chờn, trên bàn mở sẵn một cuốn sách chi chít ký hiệu. Ngay sau đó là tin nhắn của anh, từng câu từng chữ đều mang ý cười, như thể đã chờ sẵn xem ai tự dẫn xác tới.",
+   "en": "Late at night, you only wanted to ask Paracel one small thing, but no answer comes. A long time later your communicator suddenly buzzes and a photo pops up: an empty laboratory, a flickering ceiling light, and on the desk an open book covered in symbols. His message follows right after, a smile between every line, as if he had long been waiting for someone to walk into his door."
+  },
+  "UI.PhoneChat.SubCardScene.400301": {
+   "zh": "午夜早就过了，咏昼还没睡——他讨厌睡觉。厚厚的书摊在面前，怀表在一旁滴答作响，书页上的城市一幢幢立起来，又被他飞快地翻过去。他想把一分钟拉长成一小时，可魔法总差那么一点，于是来找{领航者}商量。",
+   "vi": "Đã quá nửa đêm từ lâu mà Oday vẫn chưa ngủ, vì anh ghét ngủ. Cuốn sách dày mở ra trước mặt, đồng hồ quả quýt tích tắc bên cạnh, từng tòa thành phố trên trang giấy dựng lên rồi lại bị anh lật qua thật nhanh. Anh muốn kéo một phút dài thành một giờ, nhưng phép thuật lúc nào cũng thiếu một chút, thế là anh tìm bạn để bàn bạc.",
+   "en": "Midnight is long past, and Oday is still awake. He hates sleeping. A thick book lies open before him and a pocket watch ticks beside it. City after city rises from the pages, only for him to flip quickly past. He wants to stretch one minute into an hour, but the magic always falls a little short, so he comes to talk it over with you."
+  },
+  "UI.PhoneChat.SubCardScene.400401": {
+   "zh": "湖边的浅滩上立着几根残破的白石柱，白鸽一圈圈绕着天空盘旋。听说对着白鸽说出愿望，它们就会把愿望带去远方——瑞冬捧着书站在水里，犹豫了好久，才终于小声说出口。白鸽飞向云边以后，他第一个想告诉的人，是{领航者}。",
+   "vi": "Trên bãi cạn ven hồ dựng mấy cây cột đá trắng đổ nát, bồ câu trắng lượn từng vòng trên bầu trời. Nghe nói chỉ cần nói điều ước với bồ câu trắng, chúng sẽ mang điều ước ấy đến phương xa. Rydon ôm sách đứng dưới nước, do dự rất lâu mới khẽ nói thành lời. Khi đàn bồ câu bay về phía rìa mây, người đầu tiên anh muốn kể chính là bạn.",
+   "en": "A few broken white stone pillars stand in the shallows of a lake, and white doves circle in the sky above. They are said to carry far away any wish that is told to them. Rydon stands in the water, holding a book, and hesitates for a long time before he finally says it in a small voice. When the doves have flown toward the edge of the clouds, the first person he wants to tell is you."
+  },
+  "UI.PhoneChat.SubCardScene.400501": {
+   "zh": "周日早上，阳光刚好照进莱蒙的房间。他还抱着那只三明治抱枕不肯撒手，眼镜歪在一边，迷迷糊糊地和「起床」做斗争。书还没整理，可他忽然想起昨天腌好的牛肉——于是先给{领航者}发了条消息。",
+   "vi": "Sáng Chủ nhật, nắng vừa kịp rọi vào phòng Laimont. Anh vẫn ôm chặt chiếc gối ôm hình sandwich không chịu buông, kính lệch sang một bên, mơ mơ màng màng vật lộn với việc \"thức dậy\". Sách còn chưa sắp xếp, nhưng anh chợt nhớ đến món thịt bò ướp từ hôm qua, thế là nhắn cho bạn một tin trước đã.",
+   "en": "On Sunday morning, the sunlight just reaches Laimont's room. He still won't let go of his sandwich cushion, his glasses are askew, and he is drowsily battling with \"getting up\". The books still need sorting, but he suddenly remembers the beef he marinated yesterday, so he sends you a message first."
+  },
+  "UI.PhoneChat.SubCardScene.400601": {
+   "zh": "船上的训练室刚结束一轮晨练。流烽坐在一摞器材箱上，肩上搭着毛巾，手里的饮料喝了一半——今天被他「强制」训练的名单上，已经勾掉了一大串名字，只剩最后一个：{领航者}。",
+   "vi": "Phòng tập trên tàu vừa kết thúc một lượt tập buổi sáng. Liufeng ngồi trên chồng thùng dụng cụ, vắt khăn trên vai, đồ uống trong tay đã vơi một nửa. Trong danh sách những người hôm nay bị anh \"ép\" tập luyện, hàng loạt cái tên đã được gạch, chỉ còn lại người cuối cùng: bạn.",
+   "en": "A round of morning exercise has just ended in the ship's training room. Liufeng sits on a stack of equipment crates, a towel over his shoulder and a half-finished drink in his hand. On today's list of people he is \"forcing\" to train, a long string of names is already ticked off. Only the last one is left: you."
+  },
+  "UI.PhoneChat.SubCardScene.400701": {
+   "zh": "那是一处很安静的地方，四下只有苍白的石像，和一只石雕的猫头鹰。海冥一个人在石像间慢慢走，心里哼着一首还没写完的曲子。不知走了多久，他停下脚步，给{领航者}发来一句没头没尾的话。",
+   "vi": "Đó là một nơi rất yên tĩnh, xung quanh chỉ có những bức tượng đá nhợt nhạt và một con cú tạc bằng đá. Heming một mình chậm rãi bước giữa những pho tượng, trong lòng ngân nga khúc nhạc còn chưa viết xong. Chẳng biết đã đi bao lâu, anh dừng bước, gửi cho bạn một câu không đầu không cuối.",
+   "en": "It is a very quiet place, with nothing around but pale statues and an owl carved from stone. Heming walks slowly among the statues, alone, humming in his heart a melody he has not finished writing. After who knows how long, he stops and sends you a line without beginning or end."
+  },
+  "UI.PhoneChat.SubCardScene.400801": {
+   "zh": "餐厅里一阵乒乒乓乓。皮皮叼着一把超小号的拖把跳上餐桌，决心帮大家打扫——结果烛台倒了，桌布皱成一团，菜单上多了一串爪印。门外此起彼伏地喊着「皮皮！」，它却蹲在菜单上一脸骄傲，一爪子按亮了落在桌上的通讯器——屏幕那头，正好是{领航者}。",
+   "vi": "Trong nhà ăn vang lên một tràng loảng xoảng. Piece ngậm cây lau nhà siêu nhỏ nhảy lên bàn ăn, quyết tâm giúp mọi người dọn dẹp. Kết quả là chân nến đổ, khăn trải bàn nhăn thành một cục, thực đơn có thêm một chuỗi dấu chân mèo. Ngoài cửa, tiếng gọi \"Piece!\" vang lên hết đợt này đến đợt khác, còn Piece thì ngồi chồm hổm trên thực đơn, mặt đầy kiêu hãnh, giơ vuốt nhấn sáng chiếc máy liên lạc rơi trên bàn. Phía bên kia màn hình đúng lúc lại là bạn.",
+   "en": "There is a great clatter in the dining room. With a tiny mop in his mouth, Piece has jumped onto the table, determined to help everyone clean. The result: the candlestick is down, the tablecloth is a crumpled heap, and the menu has gained a trail of paw prints. Outside, shouts of \"Piece!\" rise from all sides, but he sits proudly on the menu and, with one paw, lights up a communicator left on the table. On the other side of the screen, as it happens, is you."
+  },
+  "UI.PhoneChat.SubCardScene.500101": {
+   "zh": "电玩城最里面那台最大的抓娃娃机，不知怎么把零也「抓」了进去。他被一堆长得很像自己的公仔挤得动弹不得，脸贴着玻璃，一手举着通讯器朝{领航者}拼命晃——怀里还抱着一只长得像{领航者}的小公仔，死活不肯撒手。",
+   "vi": "Chiếc máy gắp thú to nhất nằm tận trong cùng khu trò chơi điện tử, chẳng hiểu sao lại \"gắp\" luôn cả Zero vào trong. Anh bị cả đống thú bông trông giống hệt mình chen đến không nhúc nhích nổi, mặt áp vào kính, một tay giơ máy liên lạc ra sức vẫy về phía bạn, trong lòng còn ôm một con thú bông nhỏ trông giống bạn, nhất quyết không chịu buông.",
+   "en": "The biggest claw machine, right at the back of the arcade, has somehow \"caught\" Zero too. Wedged in by a pile of plushies that look just like him, he can't move an inch. With his face against the glass, he waves his communicator at you for dear life, and in his other arm he holds a little plushie that looks like you, which he won't let go of for anything."
+  },
+  "UI.PhoneChat.SubCardScene.500201": {
+   "zh": "参观齐零科技那天的夜里，{领航者}的通讯器亮了。是利齿——白天那场「例行检查」结束没多久，他大概才被准许回到房间，掌心里还攥着{领航者}塞给他的小玩偶。输入框里的字打了又删，最后只发来半句话。",
+   "vi": "Đêm của ngày đi tham quan Tập đoàn Công nghệ Zero-Alignment, máy liên lạc của bạn sáng lên. Là Fang. Buổi \"Kiểm Tra Định Kỳ\" ban ngày vừa kết thúc chưa lâu, có lẽ anh mới được cho phép về phòng, trong lòng bàn tay vẫn nắm chặt món đồ chơi nhỏ bạn dúi cho. Dòng chữ trong khung nhập gõ rồi lại xóa, cuối cùng chỉ gửi đi nửa câu.",
+   "en": "On the night after the tour of Zero-Alignment Technologies, your communicator lights up. It is Fang. The \"Routine Checkup\" of that day is not long over, and he has probably only just been allowed back to his room, still clutching the little doll you slipped into his hand. He types, deletes and types again, and in the end sends only half a sentence."
+  },
+  "UI.PhoneChat.SubCardScene.500301": {
+   "zh": "阿特拉斯的庆功宴还没散，萨卡多却不见了。下着小雨的夜里，{领航者}的通讯器收到一个定位：广场边那座阁楼。他坐在窗边，膝上摊着一本画满植物的书，一页也没翻；窗台上三只鸽子挤着躲雨，眼巴巴地盯着门口。",
+   "vi": "Tiệc mừng công ở Atlas còn chưa tan mà Sacador đã biến mất. Trong đêm mưa lất phất, máy liên lạc của bạn nhận được một vị trí: căn gác bên quảng trường. Anh ngồi cạnh cửa sổ, trên đầu gối mở một cuốn sách vẽ đầy cây cỏ nhưng chưa lật trang nào. Trên bậu cửa, ba chú bồ câu chen nhau trú mưa, mắt trông mong dán vào phía cửa.",
+   "en": "The victory banquet in Atlas is not over, but Sacador is gone. In the drizzling night, your communicator receives a location: the attic by the square. He sits at the window with a book full of drawn plants open on his knees, and has not turned a single page. On the sill, three pigeons huddle out of the rain and stare longingly at the door."
+  },
+  "UI.PhoneChat.SubCardScene.500401": {
+   "zh": "深夜，西维林的通讯器拨给了{领航者}，接通后却没有画面，只有瓷杯磕在托盘上的一声轻响。他窝在房间里，一杯深红的茶洒了半盘，声音发虚——像是错过了「时间」，连手杖都懒得去够。明明是他先拨的，开口却是一句命令。",
+   "vi": "Đêm khuya, máy liên lạc của Severin gọi cho bạn. Kết nối rồi mà không có hình, chỉ nghe tiếng tách sứ chạm khẽ vào khay. Anh thu mình trong phòng, tách trà đỏ sẫm sánh ra nửa khay, giọng nói yếu ớt, như thể đã lỡ mất \"thời gian\", đến cây gậy cũng lười với lấy. Rõ ràng chính anh gọi trước, vậy mà vừa mở miệng đã là một câu ra lệnh.",
+   "en": "Late at night, Severin's communicator calls yours. The line connects, but there is no picture, only the soft clink of a porcelain cup against a tray. He is curled up in his room, a cup of deep red tea spilled over half the tray, his voice faint, as if he had missed \"the time\" and couldn't even be bothered to reach for his cane. He was the one who called, yet the first thing out of his mouth is an order."
+  },
+  "UI.PhoneChat.SubCardScene.500501": {
+   "zh": "熄灯以后，奥普雷的房间里只亮着一串星星小灯。他刚合上一本旧童话书，正把熊、企鹅、兔子一只只摆好，让它们靠在一起——这是谁都不知道的秘密。犹豫了好久，他还是给{领航者}发来一句晚安。",
+   "vi": "Sau giờ tắt đèn, trong phòng Opray chỉ còn một dây đèn ngôi sao nhỏ sáng lấp lánh. Anh vừa gấp cuốn truyện cổ tích cũ lại, đang xếp gấu, chim cánh cụt và thỏ ngay ngắn từng con một, cho chúng tựa vào nhau. Đây là bí mật không ai biết. Do dự rất lâu, anh vẫn gửi cho bạn một câu chúc ngủ ngon.",
+   "en": "After lights-out, only a string of little star lamps glows in Opray's room. He has just closed an old book of fairy tales and is arranging the bear, the penguin and the rabbit one by one, so that they lean against each other. It is a secret nobody knows. After hesitating for a long time, he sends you a good night all the same."
+  },
+  "UI.PhoneChat.SubCardScene.500601": {
+   "zh": "午夜，城郊一栋废弃的楼里。卸了妆的 AXE 偷偷出来当他的「秘密英雄」，追着一团会动的绿色黏液冲进废墟——然后连人带战斧吉他，一起被黏在了碎石堆上。他好不容易腾出一只手，给{领航者}发来求救。",
+   "vi": "Nửa đêm, trong một tòa nhà bỏ hoang ở ngoại ô. AXE đã tẩy trang, lén ra ngoài làm \"anh hùng bí mật\", đuổi theo một cục chất nhờn màu xanh biết cử động lao vào đống đổ nát, rồi cả người lẫn cây ghi-ta rìu chiến dính chặt luôn trên đống gạch vụn. Khó khăn lắm anh mới rút được một tay ra để gửi tin cầu cứu cho bạn.",
+   "en": "Midnight, in an abandoned building on the edge of the city. His stage makeup off, AXE has sneaked out to be a \"secret hero\" and chased a moving blob of green slime into the ruins, only to end up stuck to the rubble, battle-axe guitar and all. With great effort he frees one hand and sends you a call for help."
   }
  }
 }

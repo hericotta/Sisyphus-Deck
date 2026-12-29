@@ -818,7 +818,7 @@ const vi = {
   "phone.birthdayReply": "Khi bạn chúc mừng sinh nhật",
   "phone.items": "Vật phẩm trò chuyện",
   "phone.tidemarks": "Lời mở đầu của Vết Triều",
-  "phone.tidemarksDesc": "Khi nhận một Vết Triều, nhân vật trong đó nhắn tin mở đầu. Bạn chọn một trong ba câu trả lời gợi ý (hoặc tự gõ) để tiếp tục trò chuyện.",
+  "phone.tidemarksDesc": "Khi nhận một Vết Triều, nhân vật trong đó nhắn tin mở đầu; đoạn chữ nghiêng kể lúc ấy anh đang ở đâu, làm gì. Bạn chọn một trong ba câu trả lời gợi ý (hoặc tự gõ) để tiếp tục trò chuyện.",
   "phone.replyChoices": "Chọn câu trả lời",
   "voice.trigger.1": "Khi nhận được nhân vật từ Liên Lạc",
   "voice.trigger.2": "Đăng nhập trong khung 5:00–13:00, hoặc khi chọn nhân vật này ở sảnh chính / kho nhân vật",

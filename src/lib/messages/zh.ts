@@ -819,7 +819,7 @@ const zh: typeof vi = {
   "phone.birthdayReply": "收到生日祝福时",
   "phone.items": "聊天道具",
   "phone.tidemarks": "汐痕开场消息",
-  "phone.tidemarksDesc": "获得汐痕时，其中的角色会发来开场消息；你可以从三句推荐回复中选一句（或自行输入）继续聊天。",
+  "phone.tidemarksDesc": "获得汐痕时，其中的角色会发来开场消息，斜体部分讲述他当时身在何处、在做什么；你可以从三句推荐回复中选一句（或自行输入）继续聊天。",
   "phone.replyChoices": "选择回复",
   "voice.trigger.1": "抽卡获得后播放",
   "voice.trigger.2": "5:00~13:00 登录，或在主界面 / 角色仓库切换到该角色",

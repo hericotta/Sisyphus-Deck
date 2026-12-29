@@ -191,6 +191,12 @@ test('phone page has gifts with liked characters and translated Tidemark openers
   }
   assert.equal(phone.tidemarks.length, 20);
   for (const card of phone.tidemarks) {
+    // The scene around the message, with the player's name filled in.
+    for (const language of ['zh', 'vi', 'en', 'ja', 'ru']) {
+      assert.ok(card.scene?.[language], `${card.id} scene ${language}`);
+      assert.doesNotMatch(card.scene[language], /[{}]/);
+      if (language === 'vi' || language === 'en' || language === 'ru') assert.doesNotMatch(card.scene[language], /[\u4e00-\u9fff]/);
+    }
     for (const value of [card.open, ...card.topics]) {
       assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
       assert.doesNotMatch(value.vi + value.en, /[一-鿿]/, `${value.key} has untranslated Chinese`);

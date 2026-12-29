@@ -39,6 +39,9 @@ export function fillPlayer<T extends Translated | null | undefined>(value: T): T
   return fill({ ...value, zh }, /\{player\}/gi, NAVIGATOR);
 }
 
+/** The scenes that open a Tidemark's chat call the player {领航者}; their translations say "you". */
+export const fillNavigator = <T extends Translated | null | undefined>(value: T): T => fill(value, /\{领航者\}/g, NAVIGATOR);
+
 /** Phone items name the character the player is chatting with through {0}. */
 export const fillCharacter = <T extends Translated | null | undefined>(value: T): T => fill(value, /\{0\}/g, CHARACTER);
 
