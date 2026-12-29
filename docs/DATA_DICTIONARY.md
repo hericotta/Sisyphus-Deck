@@ -83,6 +83,9 @@ Localized text is resolved from TextMap keys derived from source table fields:
 | `Monster.Name` | `Monstername.<ID>` | — |
 | `Stage.StageName` | `StageName.<ID>` | — |
 | `Buff.Name` | `AbyssBuffName.*` | — |
+| no table: Abyss upgrades | `AbyssV3Name.*`, `AbyssV3Effect.*` | cost, rarity and tower are only in the client code |
+| no table: Abyss rules, courses, supplies | `UI.Abyss.V3.*` | newer than `AbyssTowerDetail.1002`, which is not shown |
+| `HeroStar` level 1–5 | `UI.HeroWarehouse.Synergy.Node.{hero}.{level}` | name of the Reconstruction |
 | `AvgConfig` | `TitleKey`, `SummaryKey`, `FileName` | — |
 
 The current counts are in `data/normalized/meta.json` (`counts`); `npm run data:validate` checks them.

@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 8372,
+  "keyCount": 8739,
   "keys": {
     "AbyssBuffCond.Passive": [
       {
@@ -500,13 +500,6 @@
         "trail": "abyss.routes[0].tower.detail"
       }
     ],
-    "AbyssTowerDetail.1002": [
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[1].detail"
-      }
-    ],
     "AbyssTowerName.1001": [
       {
         "file": "stages",
@@ -609,6 +602,1448 @@
         "file": "stages",
         "category": "stages",
         "trail": "[80].chapter.name"
+      }
+    ],
+    "AbyssV3Effect.90101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[29].effect"
+      }
+    ],
+    "AbyssV3Effect.90102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[31].effect"
+      }
+    ],
+    "AbyssV3Effect.90104": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[35].effect"
+      }
+    ],
+    "AbyssV3Effect.90105": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[36].effect"
+      }
+    ],
+    "AbyssV3Effect.90106": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[37].effect"
+      }
+    ],
+    "AbyssV3Effect.90107": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[38].effect"
+      }
+    ],
+    "AbyssV3Effect.90108": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[41].effect"
+      }
+    ],
+    "AbyssV3Effect.90109": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[32].effect"
+      }
+    ],
+    "AbyssV3Effect.90110": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[30].effect"
+      }
+    ],
+    "AbyssV3Effect.90111": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[76].effect"
+      }
+    ],
+    "AbyssV3Effect.90112": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[20].effect"
+      }
+    ],
+    "AbyssV3Effect.90113": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[11].effect"
+      }
+    ],
+    "AbyssV3Effect.90114": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[16].effect"
+      }
+    ],
+    "AbyssV3Effect.90115": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[74].effect"
+      }
+    ],
+    "AbyssV3Effect.90116": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[72].effect"
+      }
+    ],
+    "AbyssV3Effect.90117": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[13].effect"
+      }
+    ],
+    "AbyssV3Effect.90118": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[69].effect"
+      }
+    ],
+    "AbyssV3Effect.90119": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[63].effect"
+      }
+    ],
+    "AbyssV3Effect.90120": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[68].effect"
+      }
+    ],
+    "AbyssV3Effect.90121": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[56].effect"
+      }
+    ],
+    "AbyssV3Effect.90122": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[58].effect"
+      }
+    ],
+    "AbyssV3Effect.90123": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[60].effect"
+      }
+    ],
+    "AbyssV3Effect.90124": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[25].effect"
+      }
+    ],
+    "AbyssV3Effect.90125": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[27].effect"
+      }
+    ],
+    "AbyssV3Effect.90126": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[0].effect"
+      }
+    ],
+    "AbyssV3Effect.90127": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[8].effect"
+      }
+    ],
+    "AbyssV3Effect.90128": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[79].effect"
+      }
+    ],
+    "AbyssV3Effect.90129": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[48].effect"
+      }
+    ],
+    "AbyssV3Effect.90130": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[39].effect"
+      }
+    ],
+    "AbyssV3Effect.90131": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[87].effect"
+      }
+    ],
+    "AbyssV3Effect.90132": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[23].effect"
+      }
+    ],
+    "AbyssV3Effect.90133": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[24].effect"
+      }
+    ],
+    "AbyssV3Effect.90134": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[51].effect"
+      }
+    ],
+    "AbyssV3Effect.90135": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[53].effect"
+      }
+    ],
+    "AbyssV3Effect.90136": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[26].effect"
+      }
+    ],
+    "AbyssV3Effect.90137": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[90].effect"
+      }
+    ],
+    "AbyssV3Effect.90138": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[71].effect"
+      }
+    ],
+    "AbyssV3Effect.90139": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[47].effect"
+      }
+    ],
+    "AbyssV3Effect.90140": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[50].effect"
+      }
+    ],
+    "AbyssV3Effect.90141": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[5].effect"
+      }
+    ],
+    "AbyssV3Effect.90143": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[91].effect"
+      }
+    ],
+    "AbyssV3Effect.90144": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[43].effect"
+      }
+    ],
+    "AbyssV3Effect.90145": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[64].effect"
+      }
+    ],
+    "AbyssV3Effect.90146": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[45].effect"
+      }
+    ],
+    "AbyssV3Effect.90148": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[3].effect"
+      }
+    ],
+    "AbyssV3Effect.90149": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[6].effect"
+      }
+    ],
+    "AbyssV3Effect.90150": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[7].effect"
+      }
+    ],
+    "AbyssV3Effect.90151": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[9].effect"
+      }
+    ],
+    "AbyssV3Effect.90152": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[10].effect"
+      }
+    ],
+    "AbyssV3Effect.90153": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[12].effect"
+      }
+    ],
+    "AbyssV3Effect.90154": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[15].effect"
+      }
+    ],
+    "AbyssV3Effect.90155": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[17].effect"
+      }
+    ],
+    "AbyssV3Effect.90156": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[22].effect"
+      }
+    ],
+    "AbyssV3Effect.90157": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[21].effect"
+      }
+    ],
+    "AbyssV3Effect.90158": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[28].effect"
+      }
+    ],
+    "AbyssV3Effect.90159": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[34].effect"
+      }
+    ],
+    "AbyssV3Effect.90160": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[33].effect"
+      }
+    ],
+    "AbyssV3Effect.90161": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[49].effect"
+      }
+    ],
+    "AbyssV3Effect.90162": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[52].effect"
+      }
+    ],
+    "AbyssV3Effect.90163": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[54].effect"
+      }
+    ],
+    "AbyssV3Effect.90164": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[55].effect"
+      }
+    ],
+    "AbyssV3Effect.90165": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[57].effect"
+      }
+    ],
+    "AbyssV3Effect.90166": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[59].effect"
+      }
+    ],
+    "AbyssV3Effect.90167": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[61].effect"
+      }
+    ],
+    "AbyssV3Effect.90168": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[62].effect"
+      }
+    ],
+    "AbyssV3Effect.90169": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[65].effect"
+      }
+    ],
+    "AbyssV3Effect.90170": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[66].effect"
+      }
+    ],
+    "AbyssV3Effect.90171": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[70].effect"
+      }
+    ],
+    "AbyssV3Effect.90172": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[73].effect"
+      }
+    ],
+    "AbyssV3Effect.90174": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[75].effect"
+      }
+    ],
+    "AbyssV3Effect.90175": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[82].effect"
+      }
+    ],
+    "AbyssV3Effect.90176": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[77].effect"
+      }
+    ],
+    "AbyssV3Effect.90177": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[78].effect"
+      }
+    ],
+    "AbyssV3Effect.90178": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[88].effect"
+      }
+    ],
+    "AbyssV3Effect.90179": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[89].effect"
+      }
+    ],
+    "AbyssV3Effect.90180": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[83].effect"
+      }
+    ],
+    "AbyssV3Effect.90181": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[85].effect"
+      }
+    ],
+    "AbyssV3Effect.90182": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[81].effect"
+      }
+    ],
+    "AbyssV3Effect.90183": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[80].effect"
+      }
+    ],
+    "AbyssV3Effect.90186": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[86].effect"
+      }
+    ],
+    "AbyssV3Effect.90187": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[40].effect"
+      }
+    ],
+    "AbyssV3Effect.90188": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[1].effect"
+      }
+    ],
+    "AbyssV3Effect.90189": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[2].effect"
+      }
+    ],
+    "AbyssV3Effect.90190": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[14].effect"
+      }
+    ],
+    "AbyssV3Effect.90191": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[18].effect"
+      }
+    ],
+    "AbyssV3Effect.90192": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[19].effect"
+      }
+    ],
+    "AbyssV3Effect.90193": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[84].effect"
+      }
+    ],
+    "AbyssV3Effect.90194": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[42].effect"
+      }
+    ],
+    "AbyssV3Effect.90195": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[4].effect"
+      }
+    ],
+    "AbyssV3Effect.90197": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[44].effect"
+      }
+    ],
+    "AbyssV3Effect.90198": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[67].effect"
+      }
+    ],
+    "AbyssV3Effect.90199": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[46].effect"
+      }
+    ],
+    "AbyssV3Effect.90208": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[92].effect"
+      }
+    ],
+    "AbyssV3Effect.90209": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[93].effect"
+      }
+    ],
+    "AbyssV3Effect.90210": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[94].effect"
+      }
+    ],
+    "AbyssV3Effect.90211": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[95].effect"
+      }
+    ],
+    "AbyssV3Effect.90212": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[96].effect"
+      }
+    ],
+    "AbyssV3Effect.90213": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[97].effect"
+      }
+    ],
+    "AbyssV3Effect.90214": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[98].effect"
+      }
+    ],
+    "AbyssV3Effect.90215": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[99].effect"
+      }
+    ],
+    "AbyssV3Effect.90216": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[100].effect"
+      }
+    ],
+    "AbyssV3Effect.90217": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[101].effect"
+      }
+    ],
+    "AbyssV3Effect.90218": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[102].effect"
+      }
+    ],
+    "AbyssV3Name.90101": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[29].name"
+      }
+    ],
+    "AbyssV3Name.90102": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[31].name"
+      }
+    ],
+    "AbyssV3Name.90104": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[35].name"
+      }
+    ],
+    "AbyssV3Name.90105": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[36].name"
+      }
+    ],
+    "AbyssV3Name.90106": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[37].name"
+      }
+    ],
+    "AbyssV3Name.90107": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[38].name"
+      }
+    ],
+    "AbyssV3Name.90108": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[41].name"
+      }
+    ],
+    "AbyssV3Name.90109": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[32].name"
+      }
+    ],
+    "AbyssV3Name.90110": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[30].name"
+      }
+    ],
+    "AbyssV3Name.90111": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[76].name"
+      }
+    ],
+    "AbyssV3Name.90112": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[20].name"
+      }
+    ],
+    "AbyssV3Name.90113": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[11].name"
+      }
+    ],
+    "AbyssV3Name.90114": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[16].name"
+      }
+    ],
+    "AbyssV3Name.90115": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[74].name"
+      }
+    ],
+    "AbyssV3Name.90116": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[72].name"
+      }
+    ],
+    "AbyssV3Name.90117": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[13].name"
+      }
+    ],
+    "AbyssV3Name.90118": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[69].name"
+      }
+    ],
+    "AbyssV3Name.90119": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[63].name"
+      }
+    ],
+    "AbyssV3Name.90120": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[68].name"
+      }
+    ],
+    "AbyssV3Name.90121": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[56].name"
+      }
+    ],
+    "AbyssV3Name.90122": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[58].name"
+      }
+    ],
+    "AbyssV3Name.90123": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[60].name"
+      }
+    ],
+    "AbyssV3Name.90124": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[25].name"
+      }
+    ],
+    "AbyssV3Name.90125": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[27].name"
+      }
+    ],
+    "AbyssV3Name.90126": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[0].name"
+      }
+    ],
+    "AbyssV3Name.90127": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[8].name"
+      }
+    ],
+    "AbyssV3Name.90128": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[79].name"
+      }
+    ],
+    "AbyssV3Name.90129": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[48].name"
+      }
+    ],
+    "AbyssV3Name.90130": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[39].name"
+      }
+    ],
+    "AbyssV3Name.90131": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[87].name"
+      }
+    ],
+    "AbyssV3Name.90132": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[23].name"
+      }
+    ],
+    "AbyssV3Name.90133": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[24].name"
+      }
+    ],
+    "AbyssV3Name.90134": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[51].name"
+      }
+    ],
+    "AbyssV3Name.90135": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[53].name"
+      }
+    ],
+    "AbyssV3Name.90136": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[26].name"
+      }
+    ],
+    "AbyssV3Name.90137": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[90].name"
+      }
+    ],
+    "AbyssV3Name.90138": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[71].name"
+      }
+    ],
+    "AbyssV3Name.90139": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[47].name"
+      }
+    ],
+    "AbyssV3Name.90140": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[50].name"
+      }
+    ],
+    "AbyssV3Name.90141": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[5].name"
+      }
+    ],
+    "AbyssV3Name.90143": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[91].name"
+      }
+    ],
+    "AbyssV3Name.90144": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[43].name"
+      }
+    ],
+    "AbyssV3Name.90145": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[64].name"
+      }
+    ],
+    "AbyssV3Name.90146": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[45].name"
+      }
+    ],
+    "AbyssV3Name.90148": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[3].name"
+      }
+    ],
+    "AbyssV3Name.90149": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[6].name"
+      }
+    ],
+    "AbyssV3Name.90150": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[7].name"
+      }
+    ],
+    "AbyssV3Name.90151": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[9].name"
+      }
+    ],
+    "AbyssV3Name.90152": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[10].name"
+      }
+    ],
+    "AbyssV3Name.90153": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[12].name"
+      }
+    ],
+    "AbyssV3Name.90154": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[15].name"
+      }
+    ],
+    "AbyssV3Name.90155": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[17].name"
+      }
+    ],
+    "AbyssV3Name.90156": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[22].name"
+      }
+    ],
+    "AbyssV3Name.90157": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[21].name"
+      }
+    ],
+    "AbyssV3Name.90158": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[28].name"
+      }
+    ],
+    "AbyssV3Name.90159": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[34].name"
+      }
+    ],
+    "AbyssV3Name.90160": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[33].name"
+      }
+    ],
+    "AbyssV3Name.90161": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[49].name"
+      }
+    ],
+    "AbyssV3Name.90162": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[52].name"
+      }
+    ],
+    "AbyssV3Name.90163": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[54].name"
+      }
+    ],
+    "AbyssV3Name.90164": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[55].name"
+      }
+    ],
+    "AbyssV3Name.90165": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[57].name"
+      }
+    ],
+    "AbyssV3Name.90166": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[59].name"
+      }
+    ],
+    "AbyssV3Name.90167": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[61].name"
+      }
+    ],
+    "AbyssV3Name.90168": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[62].name"
+      }
+    ],
+    "AbyssV3Name.90169": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[65].name"
+      }
+    ],
+    "AbyssV3Name.90170": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[66].name"
+      }
+    ],
+    "AbyssV3Name.90171": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[70].name"
+      }
+    ],
+    "AbyssV3Name.90172": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[73].name"
+      }
+    ],
+    "AbyssV3Name.90174": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[75].name"
+      }
+    ],
+    "AbyssV3Name.90175": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[82].name"
+      }
+    ],
+    "AbyssV3Name.90176": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[77].name"
+      }
+    ],
+    "AbyssV3Name.90177": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[78].name"
+      }
+    ],
+    "AbyssV3Name.90178": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[88].name"
+      }
+    ],
+    "AbyssV3Name.90179": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[89].name"
+      }
+    ],
+    "AbyssV3Name.90180": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[83].name"
+      }
+    ],
+    "AbyssV3Name.90181": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[85].name"
+      }
+    ],
+    "AbyssV3Name.90182": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[81].name"
+      }
+    ],
+    "AbyssV3Name.90183": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[80].name"
+      }
+    ],
+    "AbyssV3Name.90186": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[86].name"
+      }
+    ],
+    "AbyssV3Name.90187": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[40].name"
+      }
+    ],
+    "AbyssV3Name.90188": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[1].name"
+      }
+    ],
+    "AbyssV3Name.90189": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[2].name"
+      }
+    ],
+    "AbyssV3Name.90190": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[14].name"
+      }
+    ],
+    "AbyssV3Name.90191": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[18].name"
+      }
+    ],
+    "AbyssV3Name.90192": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[19].name"
+      }
+    ],
+    "AbyssV3Name.90193": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[84].name"
+      }
+    ],
+    "AbyssV3Name.90194": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[42].name"
+      }
+    ],
+    "AbyssV3Name.90195": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[4].name"
+      }
+    ],
+    "AbyssV3Name.90197": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[44].name"
+      }
+    ],
+    "AbyssV3Name.90198": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[67].name"
+      }
+    ],
+    "AbyssV3Name.90199": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[46].name"
+      }
+    ],
+    "AbyssV3Name.90208": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[92].name"
+      }
+    ],
+    "AbyssV3Name.90209": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[93].name"
+      }
+    ],
+    "AbyssV3Name.90210": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[94].name"
+      }
+    ],
+    "AbyssV3Name.90211": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[95].name"
+      }
+    ],
+    "AbyssV3Name.90212": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[96].name"
+      }
+    ],
+    "AbyssV3Name.90213": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[97].name"
+      }
+    ],
+    "AbyssV3Name.90214": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[98].name"
+      }
+    ],
+    "AbyssV3Name.90215": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[99].name"
+      }
+    ],
+    "AbyssV3Name.90216": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[100].name"
+      }
+    ],
+    "AbyssV3Name.90217": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[101].name"
+      }
+    ],
+    "AbyssV3Name.90218": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.upgrades[102].name"
       }
     ],
     "affiliation": [
@@ -67461,6 +68896,370 @@
         "trail": "abyss.title"
       }
     ],
+    "UI.Abyss.V3.RogueState.023147": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[1].options[2].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.03a8b2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[0].options[0].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.0c16f5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[2].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.121e24": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[2].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.1f3f38": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[1].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.320371": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[5].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.344842": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[1].options[1].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.3e4dd8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[0].options[1].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.4028df": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[0].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.4a399d": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[0].options[1].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.6082d6": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[1].options[2].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.6ce8ec": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[5].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.795c1b": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[1].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.7bac3f": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[0].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.7feb2b": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[1].options[0].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.8ffc46": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[3].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.9a2218": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[3].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.a2b8c5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.b951e5": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[1].options[1].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.b95909": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[1].options[0].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.bf98fd": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[4].effect"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.e5a5bf": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[0].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.eee01d": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[0].options[0].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.f549b8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[4].name"
+      }
+    ],
+    "UI.Abyss.V3.RogueState.f70c57": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].supplies[2].options[1].name"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDA1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[0].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDA2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[1].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDA3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[2].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDA4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[3].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDB1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[0].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDB2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[1].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDB3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[2].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsDB4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[3].text"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRA1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[0].title"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRA2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[1].title"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRA3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[2].title"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRA4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[0].rules[3].title"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRB1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[0].title"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRB2": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[1].title"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRB3": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[2].title"
+      }
+    ],
+    "UI.Abyss.V3.TowerSelectWindow.gsRB4": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].rules[3].title"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.008b16": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[8]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.03f929": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[10]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.34f21f": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[3]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.472d4c": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[4]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.4c28c8": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[2]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.6a9263": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[1]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.98e3f1": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[7]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.99f600": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[0]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.d0fe87": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[9]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.dbc80e": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[6]"
+      }
+    ],
+    "UI.Abyss.V3.V3Cards.ee00b9": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "abyss.routes[1].courses[5]"
+      }
+    ],
     "UI.Achievement.Des.1001": [
       {
         "file": "systems",
@@ -69457,6 +71256,776 @@
         "file": "systems",
         "category": "systems",
         "trail": "guides[1].groups[2].items[4].text"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3001.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3001.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3001.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3001.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3001.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3002.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3002.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3002.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3002.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3002.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[1].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3003.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3003.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3003.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3003.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3003.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[2].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3004.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3004.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3004.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3004.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3004.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[3].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3005.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3005.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3005.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3005.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3005.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3006.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3006.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3006.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3006.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3006.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[5].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3007.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3007.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3007.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3007.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.3007.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4001.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4001.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4001.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4001.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4001.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4002.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4002.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4002.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4002.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4002.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4003.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4003.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4003.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4003.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4003.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4004.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4004.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4004.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4004.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4004.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[10].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4005.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4005.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4005.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4005.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4005.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4006.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4006.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4006.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4006.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.4006.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5001.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5001.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5001.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5001.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5001.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[13].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5002.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5002.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5002.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5002.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5002.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5003.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5003.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5003.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5003.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5003.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5004.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5004.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5004.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5004.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5004.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[16].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5005.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5005.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5005.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5005.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5005.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[17].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5006.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5006.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5006.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5006.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5006.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5007.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5007.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5007.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5007.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5007.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[19].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5010.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5010.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5010.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5010.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5010.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[20].skillGroups.resonance[4].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5011.1": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].skillGroups.resonance[0].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5011.2": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].skillGroups.resonance[1].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5011.3": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].skillGroups.resonance[2].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5011.4": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].skillGroups.resonance[3].node"
+      }
+    ],
+    "UI.HeroWarehouse.Synergy.Node.5011.5": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[21].skillGroups.resonance[4].node"
       }
     ],
     "UI.ItemCompose.Decompose": [

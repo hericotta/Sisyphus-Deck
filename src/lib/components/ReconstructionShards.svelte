@@ -12,10 +12,10 @@
   let { character, locale }: { character: any; locale: Locale } = $props();
 
   let tiers = $derived([
-    ...(character.skillGroups.ultimate ? [{ tier: 0, skill: character.skillGroups.ultimate, title: t(locale, 'characters.ultimate') }] : []),
+    ...(character.skillGroups.ultimate ? [{ tier: 0, skill: character.skillGroups.ultimate, title: t(locale, 'characters.ultimate'), node: null }] : []),
     ...character.skillGroups.resonance
       .filter((row: any) => row.skillId && row.level <= ROMAN.length)
-      .map((row: any) => ({ tier: row.level, skill: row, title: `${t(locale, 'characters.resonance')} ${row.level}` }))
+      .map((row: any) => ({ tier: row.level, skill: row, title: `${t(locale, 'characters.resonance')} ${row.level}`, node: display(row.node, locale).text ?? null }))
   ]);
   let picked = $state(0);
   let current = $derived(tiers.find((entry) => entry.tier === picked) ?? tiers[0]);
@@ -52,7 +52,7 @@
         {#if entry.tier}<b>{ROMAN[entry.tier - 1]}</b><span class="shard-label-word"><RubyText text={entry.title} readings={false} /></span>
         {:else}<span><RubyText text={entry.title} readings={false} /></span>{/if}
       </span>
-      <span class="sr-only">: {display(entry.skill.name, locale).text ?? ''}</span>
+      <span class="sr-only">: {entry.node ?? display(entry.skill.name, locale).text ?? ''}</span>
     </button>
   {/each}
 </div>
@@ -61,6 +61,7 @@
 <div id="shard-detail" class="game-detail" aria-live="polite">
   {#if current}
     {#key `${character.id}-${current.tier}`}
+      {#if current.node}<h3 class="mb-2 flex items-baseline gap-2 font-display text-lg text-foam-100"><span class="text-sm text-brass-300" aria-hidden="true">{ROMAN[current.tier - 1]}</span><RubyText text={current.node} /></h3>{/if}
       <SkillPanel skill={current.skill} {locale} title={current.title} tone={current.tier ? 'chip-gold' : 'chip-ember'} note={t(locale, 'characters.resonanceDesc')} />
     {/key}
   {/if}

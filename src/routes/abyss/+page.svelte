@@ -7,12 +7,24 @@
   import AbyssSeasonCard from '#lib/components/AbyssSeasonCard.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
+  import ListFilter from '#lib/components/ListFilter.svelte';
+  import NoMatch from '#lib/components/NoMatch.svelte';
+  import ShowMore from '#lib/components/ShowMore.svelte';
   import { seasonStatus } from '#lib/abyss';
+  import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
   let pageTitle = $derived(display(data.title, locale).text ?? t(locale, 'nav.abyss'));
   const text = (value: any) => display(value, locale).text;
+
+  // Long list: first rows only until expanded or filtered.
+  const LIMIT = 12;
+  let query = $state('');
+  let allUpgrades = $state(false);
+  let upgrades: any[] = $derived(data.upgrades ?? []);
+  let matching = $derived(upgrades.filter((item) => matchesQuery(`${text(item.name) ?? ''} ${text(item.effect) ?? ''}`, query)));
+  let visible = $derived(allUpgrades || query ? matching : matching.slice(0, LIMIT));
 </script>
 
 <svelte:head><title>{pageTitle} · {t(locale, 'site.title')}</title></svelte:head>
@@ -57,3 +69,22 @@
     </article>
   {/each}
 </div>
+
+{#if upgrades.length}
+  <section id="abyss-upgrades" class="anchor-target mt-6">
+    <h2 class="section-title mb-2">{t(locale, 'abyss.upgrades')}</h2>
+    <p class="mb-3 max-w-3xl text-sm leading-6 text-foam-400"><RubyText text={t(locale, 'abyss.upgradesNote')} /></p>
+    <div class="mb-3"><ListFilter bind:value={query} placeholder={t(locale, 'abyss.upgradesFilter')} shown={matching.length} total={upgrades.length} /></div>
+    <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
+      {#each visible as item (item.id)}
+        <li class="tile">
+          <h3 class="font-medium text-foam-100"><RubyText text={text(item.name)} /></h3>
+          <p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(item.effect)} /></p>
+        </li>
+      {:else}
+        <li class="col-span-full"><NoMatch {locale} {query} onreset={() => (query = '')} /></li>
+      {/each}
+    </ul>
+    {#if !query}<ShowMore bind:expanded={allUpgrades} total={upgrades.length} limit={LIMIT} {locale} />{/if}
+  </section>
+{/if}

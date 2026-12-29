@@ -255,6 +255,7 @@ export function buildCharacters({
         const skill = dataName ? skillByDataName.get(dataName) : null;
         return {
           level: star.StarLevel,
+          node: gameText(`UI.HeroWarehouse.Synergy.Node.${hero.ID}.${star.StarLevel}`),
           starId: star.ID,
           dataName: dataName || null,
           skillId: skill?.ID ?? null,
