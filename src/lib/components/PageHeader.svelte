@@ -9,6 +9,7 @@
   import ContourLines from './ContourLines.svelte';
   import GhostWord from './GhostWord.svelte';
   import Icon from './Icon.svelte';
+  import { scrollRow } from '#lib/scroll-row';
 
   let {
     eyebrow = '',
@@ -67,8 +68,9 @@
 
   {#if tabs}
     <nav
-      class="mt-3 flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="scroll-row mt-3 flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       aria-label={tabsLabel || title}
+      {@attach scrollRow(title)}
     >
       {@render tabs()}
     </nav>

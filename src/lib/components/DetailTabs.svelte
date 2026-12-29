@@ -7,7 +7,9 @@
    */
   import { page } from '$app/state';
   import { showPart } from '#lib/parts';
+  import { keepInRow, scrollRow } from '#lib/scroll-row';
   import { ScrollSpy } from '#lib/scroll-spy.svelte';
+  import RowSteps from './RowSteps.svelte';
 
   type Tab = { id: string; label: string; count?: number | string | null; part?: string };
   type Part = { id: string; label: string };
@@ -15,6 +17,7 @@
   let { tabs, parts = [], label = '', active = $bindable('') }: { tabs: Tab[]; parts?: Part[]; label?: string; /** The section in view. */ active?: string } = $props();
 
   const spy = new ScrollSpy();
+  let bar: HTMLElement | undefined = $state();
   let part = $derived(tabs.find((tab) => tab.id === spy.active)?.part ?? parts[0]?.id);
   const show = (id: string | undefined) => {
     if (id) showPart(parts.map((entry) => entry.id), id);
@@ -23,6 +26,11 @@
   $effect(() => show(part));
   $effect(() => {
     active = spy.active;
+  });
+  // Keep the section in view on the bar too, when the bar scrolls horizontally.
+  $effect(() => {
+    if (!spy.active || !bar) return;
+    keepInRow(bar, [...bar.querySelectorAll<HTMLElement>('[aria-current]')].find((entry) => entry.offsetParent));
   });
 
   // Watch again when another entity of the same kind opens: its sections can differ.
@@ -43,7 +51,7 @@
   }
 </script>
 
-<nav class="detail-tabs" aria-label={label}>
+<nav bind:this={bar} class="detail-tabs scroll-row" aria-label={label} {@attach scrollRow(tabs.map((tab) => tab.label).join('|'))}>
   {#each parts as entry (entry.id)}
     {@const first = tabs.find((tab) => tab.part === entry.id)?.id}
     {#if first}
@@ -63,3 +71,4 @@
     </a>
   {/each}
 </nav>
+<RowSteps row={bar} />

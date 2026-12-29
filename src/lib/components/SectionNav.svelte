@@ -12,8 +12,10 @@
   import { page } from '$app/state';
   import { tf, type Locale } from '#lib/i18n';
   import { showPart } from '#lib/parts';
+  import { keepInRow, scrollRow } from '#lib/scroll-row';
   import { ScrollSpy } from '#lib/scroll-spy.svelte';
   import Icon from './Icon.svelte';
+  import RowSteps from './RowSteps.svelte';
 
   type Item = { id: string; label: string; count?: number | null };
   let { items, label, paged = false }: { items: Item[]; label: string; paged?: boolean } = $props();
@@ -43,7 +45,7 @@
   // Keep the active chip visible when the bar scrolls horizontally.
   $effect(() => {
     if (!spy.active || !bar) return;
-    bar.querySelector<HTMLElement>(`[data-target="${spy.active}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    keepInRow(bar, bar.querySelector<HTMLElement>(`[data-target="${spy.active}"]`));
   });
 
   /** Opens a section; the page may call it too, before it scrolls there. */
@@ -89,7 +91,7 @@
         {@render step(steps[1])}
       </div>
     {/if}
-    <ul bind:this={bar} id={listId} class="section-list {items.length > 3 ? 'sm:overflow-x-auto' : 'overflow-x-auto'}" data-open={open || undefined}>
+    <ul bind:this={bar} id={listId} class="section-list scroll-row {items.length > 3 ? 'sm:overflow-x-auto' : 'overflow-x-auto'}" data-open={open || undefined} {@attach scrollRow(items.map((item) => item.label).join('|'))}>
       {#each items as item (item.id)}
         <li>
           <a
@@ -105,5 +107,6 @@
         </li>
       {/each}
     </ul>
+    <RowSteps row={bar} />
   </nav>
 {/if}

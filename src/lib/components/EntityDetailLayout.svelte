@@ -194,7 +194,7 @@
   </header>
 {/if}
 
-{#if tabs.length}
+{#if tabs.length > 1}
   <div class="detail-tabs-bar pointer-events-none mt-4 flex justify-center lg:sticky lg:top-[calc(var(--topbar-height-lg)+0.5rem)] lg:z-20">
     <DetailTabs {tabs} {parts} bind:active={section} label={t(locale, 'detail.sections')} />
   </div>
@@ -212,7 +212,7 @@
   {/if}
 </div>
 
-{#if tabs.length}
+{#if tabs.length > 1}
   <!-- room for the floating section bar on phones -->
   <div class="detail-tabs-room h-16 lg:hidden" aria-hidden="true"></div>
 {/if}
