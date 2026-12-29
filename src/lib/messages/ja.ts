@@ -510,6 +510,8 @@ const ja: typeof vi = {
   "characters.skillLevel": "スキルレベル",
   "characters.cooldown": "クールタイム：{n}秒",
   "characters.energy": "エネルギー：{n}",
+  "characters.energyGain": "エネルギー：+{n}",
+  "characters.energyCharge": "戦闘開始時のエネルギーは{start}。毎秒{second}、敵を倒すたびに{kill}回復する。",
   "characters.levelPicker": "レベルを選択",
   "characters.profile": "キャラクタープロフィール",
   "characters.tidemarkSection": "対応する汐痕",

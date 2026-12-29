@@ -510,6 +510,8 @@ const en: typeof vi = {
   "characters.skillLevel": "Skill Level",
   "characters.cooldown": "Cooldown: {n}s",
   "characters.energy": "Energy: {n}",
+  "characters.energyGain": "Energy: +{n}",
+  "characters.energyCharge": "Starts battle with {start} Energy, then gains {second} per second and {kill} per enemy defeated.",
   "characters.levelPicker": "Choose level",
   "characters.profile": "Character profile",
   "characters.tidemarkSection": "Linked Tidemarks",

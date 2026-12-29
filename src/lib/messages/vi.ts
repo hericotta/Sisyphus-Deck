@@ -509,6 +509,8 @@ const vi = {
   "characters.skillLevel": "Cấp Kỹ Năng",
   "characters.cooldown": "Hồi chiêu: {n} giây",
   "characters.energy": "Năng Lượng: {n}",
+  "characters.energyGain": "Năng Lượng: +{n}",
+  "characters.energyCharge": "Đầu trận có {start} Năng Lượng, hồi {second} mỗi giây và {kill} mỗi lần hạ địch.",
   "characters.levelPicker": "Chọn cấp",
   "characters.profile": "Hồ sơ nhân vật",
   "characters.tidemarkSection": "Vết Triều liên kết",

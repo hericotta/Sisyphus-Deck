@@ -1,4 +1,5 @@
 /** Playable characters (table Hero and the tables around it), and those the text map alone describes (upcoming.ts). */
+import { energyCharge, energyGain, FULL_ENERGY, type EnergyCharge } from '../skill-energy.ts';
 import { splashBase, type Splash } from '../art.ts';
 import type { GameTables, Reward } from '../game-tables.ts';
 import type { SkillLevel, SkillValue } from '../../../src/lib/skill-scaling.ts';
@@ -22,7 +23,11 @@ interface SkillEntry {
   name: GameText;
   description: GameText;
   cooldown: number | null;
+  /** An Ultimate: the Energy it needs, and how the bar fills by itself. */
   energy: number | null;
+  charge: EnergyCharge | null;
+  /** A basic attack or a skill: the Energy that using it gives. */
+  energyGain: number | null;
   scaling?: Scaling;
 }
 interface Scaling {
@@ -187,7 +192,15 @@ export function buildCharacters({
     const stars = heroStarRows
       .filter((row) => row.HeroID === hero.ID)
       .sort((a, b) => a.StarLevel - b.StarLevel);
-    const skillCost = (skill: GameTables['Skill'][number] | null | undefined) => ({ cooldown: Number(skill?.CD) || null, energy: Number(skill?.Cost) || null });
+    const skillCost = (skill: GameTables['Skill'][number] | null | undefined) => {
+      const ultimate = Boolean(skill && /_Ultimate/.test(String(skill.DataName)));
+      return {
+        cooldown: Number(skill?.CD) || null,
+        energy: ultimate ? FULL_ENERGY : null,
+        charge: ultimate ? energyCharge(unitById.get(hero.UnitID)?.BattleRole) : null,
+        energyGain: skill ? energyGain(String(skill.DataName).trim()) : null
+      };
+    };
     const skillEntries: SkillEntry[] = [];
     for (const star of stars) {
       for (const field of ['SkillID1', 'SkillID2', 'SkillID3'] as const) {
@@ -423,6 +436,8 @@ export function buildCharacters({
       description: skill.description,
       cooldown: null,
       energy: null,
+      charge: null,
+      energyGain: energyGain(skill.dataName),
       scaling: { node: null, levels: [] }
     }));
     const groupOf = (category: SkillEntry['category']) => skills.find((skill) => skill.category === category) ?? null;

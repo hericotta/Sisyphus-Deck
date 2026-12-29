@@ -2,7 +2,7 @@
   import RubyText from '#lib/components/RubyText.svelte';
   import { r2Src } from '#lib/assets';
   import { t, tf, type Locale } from '#lib/i18n';
-  import { display } from '#lib/format';
+  import { display, formatNumber } from '#lib/format';
   import { skillText } from '#lib/skill-scaling';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import RangeControl from './RangeControl.svelte';
@@ -43,10 +43,11 @@
     </span>
     <span class="chip {tone}">{title}</span>
     <span class="min-w-0 truncate text-sm font-medium text-foam-100"><RubyText text={name.text ?? t(locale, 'common.noData')} /></span>
-    {#if skill?.cooldown || skill?.energy}
+    {#if skill?.cooldown || skill?.energy || skill?.energyGain}
       <span class="flex gap-3 text-2xs text-foam-500 sm:ml-auto">
         {#if skill.cooldown}<span>{tf(locale, 'characters.cooldown', { n: skill.cooldown })}</span>{/if}
         {#if skill.energy}<span>{tf(locale, 'characters.energy', { n: skill.energy })}</span>{/if}
+        {#if skill.energyGain}<span>{tf(locale, 'characters.energyGain', { n: skill.energyGain })}</span>{/if}
       </span>
     {/if}
   </div>
@@ -54,6 +55,9 @@
   <p class="mt-2 whitespace-pre-wrap text-[0.8125rem] leading-[1.55] text-foam-300">
     {#if parts.length}{#each parts as part}{#if part.scaled}<strong class="skill-number">{part.text}</strong>{:else}<RubyText text={part.text} />{/if}{/each}{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
   </p>
+  {#if skill?.charge}
+    <p class="mt-2 text-xs leading-5 text-foam-400">{tf(locale, 'characters.energyCharge', { start: skill.charge.start, second: formatNumber(skill.charge.perSecond, locale), kill: skill.charge.perKill })}</p>
+  {/if}
 
   {#if note}<p class="mt-1 text-2xs text-foam-500"><RubyText text={note} /></p>{/if}
 

@@ -15,6 +15,7 @@ const skillOf = (skill: any) =>
     iconSrc: skill.iconSrc ?? null,
     cooldown: skill.cooldown ?? null,
     energy: skill.energy ?? null,
+    energyGain: skill.energyGain ?? null,
     // Main and secondary multiplier of each skill level, in per mille.
     levels: skill.scaling?.levels ?? [],
     // The numbers of the description that they are for.

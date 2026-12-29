@@ -510,6 +510,8 @@ const zh: typeof vi = {
   "characters.skillLevel": "技能等级",
   "characters.cooldown": "冷却：{n} 秒",
   "characters.energy": "能量：{n}",
+  "characters.energyGain": "能量：+{n}",
+  "characters.energyCharge": "开场拥有{start}点能量，每秒回复{second}点，每击败1名敌人回复{kill}点。",
   "characters.levelPicker": "选择等级",
   "characters.profile": "角色档案",
   "characters.tidemarkSection": "关联汐痕",
