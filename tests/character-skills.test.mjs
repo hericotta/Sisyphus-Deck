@@ -30,6 +30,8 @@ test('the bar of an Ultimate starts and fills by the role, as the official demo 
   // Fang, Severin, Heming, Zero, Sacador at the start of the battle in the video of Comicup 33.
   assert.deepEqual([5002, 5004, 4003, 5001, 5003].map(start), [40, 50, 60, 40, 60]);
   assert.deepEqual(hero(5001).skillGroups.ultimate.charge, { start: 40, perSecond: 2.5, perKill: 6 });
+  // Serval stands for BattleRole 2, which the video does not show; the table of the second test has it.
+  assert.deepEqual(hero(4001).skillGroups.ultimate.charge, { start: 50, perSecond: 2.5, perKill: 8 });
   for (const { id, raw, skillGroups: { normal, skill, ultimate, resonance } } of characters) {
     for (const entry of [ultimate, ...resonance]) {
       assert.equal(entry.energy, raw ? 100 : null, entry.dataName);

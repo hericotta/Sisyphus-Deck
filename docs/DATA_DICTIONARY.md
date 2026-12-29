@@ -113,7 +113,13 @@ The current counts are in `data/normalized/meta.json` (`counts`); `npm run data:
   (`AbyssV3Effect.90164`: +20%, `90164_Energy`: 20). The roles of the object count from 0 and
   `Unit.BattleRole` from 1. That is read from the official demo at Comicup 33, where the bars start
   at about 40% (Fang), 50% (Severin), 60% (Heming), 40% (Zero) and 60% (Sacador). It shows four of
-  the six roles; `BattleRole` 2 follows the same count, and no character has 3. `Skill.Cost` (2 to
+  the six roles; a table of the second test that the owner supplied (2026-12-29) has the same numbers
+  for these and for `BattleRole` 2. No character has 3. That table gives other numbers for using a
+  skill, mostly twice as many (+6 and +30, here +3 and +15). They are the older ones: in the demo the
+  bar of Heming goes from 64 to 79 and that of Sacador from 61 to 77 when they use their Skill. The
+  bundle has no skill objects of Anthony, Oday, Severin, Coviello and Mikololo, so the site shows no
+  gain for them; the test had 6/20, 6/30, 6/30, 0/0 and 6/30. The two versions do not differ by one
+  rule (Fang and Ricochet are unchanged, AXE and Laimont had 0/0), so these are not converted. `Skill.Cost` (2 to
   4, missing for some) counts the cells of an earlier version, so the site does not show it.
 - **Tidemarks (20)** — `SubCard` records, separate static/dynamic splash slots, linked
   to the hero via `HeroID`.
