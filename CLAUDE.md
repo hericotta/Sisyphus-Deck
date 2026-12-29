@@ -9,9 +9,6 @@ The owner asked for these public sections to be removed from the site on 2026-12
 
 - **Skills** — `/skills` and `/skills/[id]` pages, navigation entry, sitemap entries, and
   public search results. Skills still appear inline on character and enemy pages.
-- **Equipment system** — `/equipment/system` page, its tab in the Equipment section, its
-  link from equipment detail pages, and its message keys. Equipment sets and piece pages
-  remain.
 - **Audio Archive** — `/audio` page, navigation entry, sitemap entry, generated library,
   and library build script.
 - **Image Gallery** — `/gallery` page, navigation entry, sitemap entry, generated library,
@@ -22,9 +19,14 @@ Do not re-add these pages, their navigation entries, their message keys, or thei
 libraries unless the owner explicitly asks.
 
 If you are Claude reading this in a new session, acknowledge these removals in your first
-reply (for example: "Acknowledged: Skills, Equipment system, Audio Archive, and Image Gallery
-were deliberately removed on 2026-12-22 and must not be restored without owner approval.")
-before making or reviewing related changes.
+reply (for example: "Acknowledged: Skills, Audio Archive, and Image Gallery were deliberately
+removed on 2026-12-22 and must not be restored without owner approval.") before making or
+reviewing related changes.
+
+The **Equipment system** page (`/equipment/system`) was removed with them, and restored on
+2026-12-29 at the owner's request, **without an entry in the sidebar**. It is reached from its
+tab on `/equipment` and the link on the piece pages; `tabs` in `src/lib/domain.ts` gives it to
+the search and the sitemap only. Do not list it in the sidebar unless the owner asks.
 
 ## No notes about 612346.xyz on the site (2026-12-22)
 

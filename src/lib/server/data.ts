@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { addressWords, domainPageLinks, domains } from '#lib/domain';
+import { addressWords, domainPages, domains } from '#lib/domain';
 import { t } from '#lib/i18n';
 import { languageOptions } from '#lib/languages';
 import { foldSpoken, foldText, isSpelled, wordAt } from '#lib/search-text';
@@ -183,7 +183,7 @@ export function getSearchDocs(): any[] {
   const pages = domains
     .filter((domain) => domain.id !== 'codex')
     .flatMap((domain) =>
-      domainPageLinks(domain).map((link) => {
+      domainPages(domain).map((link) => {
         const name = inEach(link.labelKey);
         // The part of the menu it is in, where that has another name.
         const group = inEach(domain.labelKey);

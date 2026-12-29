@@ -153,7 +153,7 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Home | `/` |
 | Characters | `/characters`, `/characters/[id]`, API `GET /characters/[id]/story` (localized story chapters, `private, no-cache`) |
 | Tidemarks | `/tidemarks`, `/tidemarks/[id]` |
-| Equipment | `/equipment`, `/equipment/[id]` |
+| Equipment | `/equipment`, `/equipment/system` (a tab; not in the sidebar), `/equipment/[id]` |
 | Items | `/items` (the 162 items of the game by group; `?tab=names` lists 195 names it does not use yet), `/items/[slug]` (sources, uses, choices of a box) |
 | Enemies / combat | `/enemies`, `/enemies/[id]` |
 | Drops / recipes | `/drops` (one overview of who gives what), `/recipes` (tabs recipe/compose), `/recipes/[slug]` |
@@ -167,8 +167,8 @@ src/routes/**/+page.svelte  ◄── client helpers (display(), t(), foldText, 
 | Locale API | `GET /api/locale/[locale]` — validates, sets `locale` cookie, sanitized 303 redirect |
 
 Removed on purpose (must stay 404): `/admin*`, `/database*`, `/api/raw/*`, `/api/search`,
-`/skills*`, `/audio`, `/gallery`, `/equipment/system`. The owner removed the Skills,
-Equipment system, Audio Archive and Image Gallery sections on 2026-12-22 (see `CLAUDE.md`).
+`/skills*`, `/audio`, `/gallery`. The owner removed the Skills, Audio Archive and Image
+Gallery sections on 2026-12-22 (see `CLAUDE.md`).
 Skills are shown inline on character and enemy pages only.
 
 ## 5. Data build pipeline (summary)

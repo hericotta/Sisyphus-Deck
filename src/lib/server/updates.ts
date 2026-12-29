@@ -143,6 +143,27 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'equipment-system',
+    date: '2026-12-30',
+    title: {
+      vi: 'Trang Hệ thống trang bị trở lại',
+      en: 'The Equipment system page is back',
+      ja: '「装備システム」のページが復活',
+      ru: 'Страница «Система снаряжения» вернулась',
+      zh: '“装备系统”页面回归'
+    },
+    points: [
+      {
+        vi: 'Mở từ thẻ Hệ thống ở trang Trang bị: quy tắc cường hóa, EXP từng cấp, dòng chính theo vị trí, dòng phụ kèm tỷ lệ, nguyên liệu và bộ gợi ý của game.',
+        en: 'Open it from the System tab of the Equipment page: enhancement rules, EXP per level, main stats by slot, sub-stats with their chances, materials and the sets the game recommends.',
+        ja: '装備ページの「システム」タブから開けます。強化のルール、レベルごとの経験値、部位別のメインステータス、サブステータスと確率、強化素材、ゲームのおすすめセットを載せています。',
+        ru: 'Откройте вкладку «Система» на странице снаряжения: правила усиления, опыт по уровням, основные характеристики по ячейкам, дополнительные — с шансами, материалы и комплекты, которые советует игра.',
+        zh: '可从装备页的“系统”标签打开：强化规则、各级经验、各部位主属性、副属性及概率、强化材料，以及游戏推荐的套装。'
+      }
+    ],
+    link: { href: '/equipment/system', label: { vi: 'Hệ thống trang bị', en: 'Equipment system', ja: '装備システム', ru: 'Система снаряжения', zh: '装备系统' } }
+  },
+  {
     id: 'formation-bonus',
     date: '2026-12-29',
     title: {

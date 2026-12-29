@@ -15,7 +15,7 @@
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
   import { R2_PUBLIC_BASE } from '#lib/assets';
-  import { addressWords, domainPageLinks, domains } from '#lib/domain';
+  import { addressWords, domainPages, domains } from '#lib/domain';
   import { typeLabel } from '#lib/format';
   import { t, tf, type Locale } from '#lib/i18n';
   import { forgetVisits, loadRecent } from '#lib/recent';
@@ -56,7 +56,7 @@
   let pages = $derived<NameIndex>(
     domains
       .filter((domain) => domain.id !== 'codex')
-      .flatMap(domainPageLinks)
+      .flatMap(domainPages)
       .map((link) => ({ entry: { type: 'page', path: link.href, name: t(locale, link.labelKey), icon: link.icon }, names: [foldText(t(locale, link.labelKey)), addressWords(link.href)] }))
   );
   let everything = $derived([...pages, ...index]);

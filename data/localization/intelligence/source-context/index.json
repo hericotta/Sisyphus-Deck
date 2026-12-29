@@ -20111,6 +20111,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "lemonKitchen.goods[12].sale.rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "equipment.materials[1].name"
       }
     ],
     "Expitem.410003": [
@@ -20128,6 +20133,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "tasks.novice[47].rewards[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "equipment.materials[2].name"
       }
     ],
     "Expitem.420001": [
@@ -76940,6 +76950,11 @@
         "file": "systems",
         "category": "systems",
         "trail": "guides[1].groups[5].items[0].text"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "equipment.rules"
       }
     ],
     "UI.Equip.HintOverflow": [

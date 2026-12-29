@@ -501,3 +501,31 @@ test('every feature with a condition says what opens it', () => {
   assert.equal(systems.playerLevel.unlocks.length, rows.length);
   for (const { id, name, stage, level } of systems.playerLevel.unlocks) assert.ok(name?.vi && name?.en && (stage?.index || level), String(id));
 });
+
+test('the equipment system says what the Equip tables say', () => {
+  const { rules, qualities, subAttrs, subRoll, mainSlots, mainValues, materials, recommended } = systems.equipment;
+  const pieces = table('Equip');
+  assert.equal(rules.zh, texts['UI.Equip.EnhanceRule2']);
+  assert.deepEqual(qualities.map((quality) => [quality.star, quality.maxLevel, quality.baseExp]), [[1, 3, 60], [2, 6, 140], [3, 9, 320], [4, 12, 720], [5, 15, 1600]]);
+  for (const quality of qualities) {
+    // Every piece of a rarity is the same in this, so one row stands for all.
+    for (const piece of pieces.filter((row) => row.Rare === quality.rare)) {
+      assert.deepEqual([piece.Star, piece.MaxLevel, piece.BaseExp], [quality.star, quality.maxLevel, quality.baseExp]);
+    }
+    assert.equal(quality.expSteps.length, quality.maxLevel);
+    assert.equal(quality.subStart.reduce((sum, entry) => sum + entry.chance, 0), 1);
+  }
+  // equipment.mainStatsNote says 90–110%, and one roll of a sub-stat has no spread but this.
+  for (const row of table('EquipQuality')) assert.deepEqual([row.MainRandMin, row.MainRandMax], [900, 1100]);
+  for (const row of table('EquipSubAttr')) assert.equal(row.SubMin, row.SubMax);
+  assert.deepEqual(subRoll, [850, 1100]);
+  assert.equal(subAttrs.length, 18);
+  assert.ok(Math.abs(subAttrs.reduce((sum, row) => sum + row.chance, 0) - 1) < 1e-9);
+  assert.deepEqual(mainSlots.map((slot) => slot.position), [8, 9, 10, 11, 12, 13]);
+  for (const { types } of mainSlots) {
+    for (const type of types) for (const { rare } of qualities) assert.ok(mainValues.some((row) => row.type === type && row.rare === rare), `no value for ${type} at ${rare}`);
+  }
+  assert.deepEqual(materials.map((row) => [row.path, row.exp]), [['/items/410001', 100], ['/items/410002', 400], ['/items/410003', 1000]]);
+  assert.deepEqual(recommended.suits.map((suit) => suit.pieces), [4, 2, 4]);
+  for (const suit of recommended.suits) assert.match(suit.path, /^\/equipment\/\d+$/);
+});

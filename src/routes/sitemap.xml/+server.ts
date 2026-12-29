@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { domainPageLinks, domains } from '#lib/domain';
+import { domainPages, domains } from '#lib/domain';
 import { abyssRoutes } from '#lib/server/abyss';
 import {
   getCharacters,
@@ -21,7 +21,7 @@ const ORIGIN = 'https://sisyphus-ze.vercel.app';
 
 function collectPaths(): string[] {
   const upcoming = getUpcoming();
-  const pages = domains.flatMap((domain) => [domain.href, ...domainPageLinks(domain).map((link) => link.href)]);
+  const pages = domains.flatMap((domain) => [domain.href, ...domainPages(domain).map((link) => link.href)]);
   const details = [
     getCharacters(),
     upcoming.characters,

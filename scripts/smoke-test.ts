@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import net from 'node:net';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
-import { domainPageLinks, domains } from '../src/lib/domain.ts';
+import { domainPages, domains } from '../src/lib/domain.ts';
 import type { RegistryEntry } from './lib/art.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -99,6 +99,7 @@ try {
     '/tidemarks/400401',
     '/equipment',
     '/equipment/601016',
+    '/equipment/system',
     '/characters/5008',
     '/tidemarks/500801',
     '/expedition',
@@ -342,8 +343,8 @@ try {
     checks.push(`${route} 404`);
   }
 
-  // The Skills, Equipment system, Audio Archive and Image Gallery sections were removed.
-  for (const route of ['/skills', '/skills/1', '/equipment/system', '/audio', '/gallery']) {
+  // The Skills, Audio Archive and Image Gallery sections were removed.
+  for (const route of ['/skills', '/skills/1', '/audio', '/gallery']) {
     await expectStatus(origin, route, 404);
     checks.push(`${route} 404`);
   }
@@ -406,7 +407,7 @@ try {
   // each page of a section, and the first and last entry of every kind of detail page.
   const sitemap = await (await expectStatus(origin, '/sitemap.xml', 200)).text();
   const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
-  const pages = [...new Set(domains.flatMap((domain) => [domain.href, ...domainPageLinks(domain).map((link) => link.href)]))];
+  const pages = [...new Set(domains.flatMap((domain) => [domain.href, ...domainPages(domain).map((link) => link.href)]))];
   const missing = pages.filter((page) => !listed.includes(page));
   assert.deepEqual(missing, [], `The sitemap lacks ${missing.join(', ')}`);
   const details = Map.groupBy(listed.filter((entry) => !pages.includes(entry)), (entry) => entry.split('/')[1]);
