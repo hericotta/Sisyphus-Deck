@@ -20,7 +20,7 @@ import type { Item, buildItems } from './items.ts';
 import type { buildSearchIndex } from './search-index.ts';
 import type { buildResourceDungeons } from './systems/dungeons.ts';
 import type { buildResourceTotals } from './systems/economy.ts';
-import type { buildGacha } from './systems/gacha.ts';
+import type { buildGacha, buildTextBanners } from './systems/gacha.ts';
 import type { buildTasks } from './systems/progression.ts';
 import type { loadTables } from './tables.ts';
 import type { TextMap } from './textmap.ts';
@@ -181,6 +181,7 @@ export interface Build {
   // ---- Parts of systems.json that others need ----
   achievementTypes: ReturnType<typeof buildTasks>['achievementTypes'];
   gachaBanners: ReturnType<typeof buildGacha>;
+  textBanners: ReturnType<typeof buildTextBanners>;
   resDungeons: ReturnType<typeof buildResourceDungeons>;
   keyShopRow: ReturnType<typeof buildResourceTotals>['keyShopRow'];
 }

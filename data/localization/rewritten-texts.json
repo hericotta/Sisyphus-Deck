@@ -7670,6 +7670,186 @@
    "zh": "胡凯源",
    "vi": "Hu Kaiyuan",
    "en": "Hu Kaiyuan"
+  },
+  "Gacha.GachaTabDes21": {
+   "zh": "常驻招募",
+   "vi": "Liên Lạc Thường Trực",
+   "en": "Standard Recruitment"
+  },
+  "Gacha.GachaTabDes22": {
+   "zh": "桃源之外",
+   "vi": "Ngoài Chốn Đào Nguyên",
+   "en": "Beyond the Peach Blossom Land"
+  },
+  "Gacha.GachaTabDes23": {
+   "zh": "幕上春开",
+   "vi": "Xuân Nở Trên Màn",
+   "en": "Spring Blooms on the Curtain"
+  },
+  "Gacha.GachaTabDes25": {
+   "zh": "甜心喵喵",
+   "vi": "Meo Meo Ngọt Ngào",
+   "en": "Sweetheart Meow"
+  },
+  "UI.Gacha.Category.2": {
+   "zh": "UP角色",
+   "vi": "Nhân Vật UP",
+   "en": "UP Character"
+  },
+  "UI.Gacha.Category.3": {
+   "zh": "UP汐痕",
+   "vi": "Vết Triều UP",
+   "en": "UP Tidemark"
+  },
+  "Gacha.GachaDescription21": {
+   "zh": "【常驻池·保底组1】消耗恒光密钥（160赤晶/抽），5★/4★/3★全混角色与汐痕。5★基础概率2.4%，第61抽起每抽+3.0%，第70抽必出5★（综合3.00%）；4★基础概率18.5%，每10抽必出4★及以上。本池保底独立计算、永久保留，与其他4类卡池互不共享，不设限定共用井。副产物：角色3★/4★/5★未满星15化石/3水晶/15水晶（满星溢出25/6/35）；汐痕固定15化石/3水晶/15水晶（无溢出转化），同名汐痕独立实例持有，皮肤/剧情/图鉴仅首次获得触发1次。",
+   "vi": "[Kênh thường trực · Nhóm bảo hiểm 1] Dùng Chìa Khóa Hằng Quang (160 Tinh Thể Đỏ/lượt); 5★, 4★ và 3★ đều trộn nhân vật với Vết Triều. Tỷ lệ 5★ cơ bản 2,4%, từ lượt 61 mỗi lượt +3,0%, lượt 70 chắc chắn có 5★ (tổng hợp 3,00%). Tỷ lệ 4★ cơ bản 18,5%, mỗi 10 lượt chắc chắn có 4★ trở lên. Bảo hiểm của kênh này tính riêng, giữ vĩnh viễn, không dùng chung với 4 loại kênh còn lại, và kênh không có điểm đổi chung của kênh giới hạn. Vật phẩm kèm theo: nhân vật 3★/4★/5★ chưa đầy sao cho 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải (đã đầy sao: 25/6/35); Vết Triều luôn cho 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải (không quy đổi thêm). Vết Triều trùng tên được giữ thành từng bản riêng; trang phục, cốt truyện và bộ sưu tập chỉ mở khóa 1 lần, khi nhận lần đầu.",
+   "en": "[Standard Banner · Pity Group 1] Uses Everlight Keys (160 Scarlet Crystals per pull). 5★, 4★ and 3★ all mix characters and Tidemarks. Base 5★ rate 2.4%, +3.0% per pull from pull 61, 5★ guaranteed on pull 70 (3.00% overall). Base 4★ rate 18.5%, with a 4★ or higher guaranteed every 10 pulls. The pity of this banner is counted separately and kept permanently. It is not shared with the other 4 kinds of banner, and the banner has no shared limited spark. Byproducts: a 3★/4★/5★ character not yet at full stars gives 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals (at full stars 25/6/35). A Tidemark always gives 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals (no extra conversion). Tidemarks of the same name are kept as separate copies; the outfit, story and collection entry unlock only 1 time, on the first copy."
+  },
+  "Gacha.GachaDescription22": {
+   "zh": "【UP角色池】消耗溯光密钥（160赤晶/抽），5★与4★均为纯角色（绝不歪汐痕），3★为角色+汐痕混池。5★基础2.4%，第61抽起+3.0%/抽，第70抽必出（综合3.00%）；出5★时50%为当期UP「洛无愿」，若歪则下次5★必为当期UP（大保底）。4★当期UP「F.」占4★产出50%。本池与「幸福的滋味」共用保底（70抽保底与大保底合并计算），并跨期永久继承至后续UP角色池（含复刻），与常驻池、UP汐痕池完全独立，不设限定共用井。",
+   "vi": "[Kênh UP nhân vật] Dùng Chìa Khóa Truy Quang (160 Tinh Thể Đỏ/lượt); 5★ và 4★ chỉ có nhân vật (không bao giờ ra Vết Triều), 3★ trộn nhân vật với Vết Triều. Tỷ lệ 5★ cơ bản 2,4%, từ lượt 61 mỗi lượt +3,0%, lượt 70 chắc chắn có 5★ (tổng hợp 3,00%). Khi ra 5★, 50% là UP của kỳ này \"Luo Wuyuan\"; nếu trượt, 5★ tiếp theo chắc chắn là UP của kỳ này (bảo hiểm lớn). UP 4★ của kỳ này, \"F.\", chiếm 50% số 4★. Kênh này dùng chung bảo hiểm với \"Hương Vị Hạnh Phúc\" (gộp cả mốc 70 lượt lẫn bảo hiểm lớn). Bảo hiểm được giữ vĩnh viễn và chuyển sang các kênh UP nhân vật về sau (kể cả khi mở lại), tách biệt hoàn toàn với kênh thường trực và kênh UP Vết Triều. Kênh không có điểm đổi chung của kênh giới hạn.",
+   "en": "[UP Character Banner] Uses Lighttrace Keys (160 Scarlet Crystals per pull). 5★ and 4★ are characters only (never Tidemarks), 3★ mixes characters and Tidemarks. Base 5★ rate 2.4%, +3.0% per pull from pull 61, 5★ guaranteed on pull 70 (3.00% overall). A 5★ has a 50% chance to be the current UP \"Luo Wuyuan\"; if it is not, the next 5★ is the current UP for sure (major pity). The current 4★ UP \"F.\" makes up 50% of all 4★. This banner shares its pity with \"The Taste of Happiness\" (the 70-pull pity and the major pity are counted together). The pity carries over permanently to later UP character banners, reruns included, and is fully separate from the standard banner and the UP Tidemark banners. There is no shared limited spark."
+  },
+  "Gacha.GachaDescription24": {
+   "zh": "【UP角色池】消耗溯光密钥（160赤晶/抽），5★与4★均为纯角色（绝不歪汐痕），3★为角色+汐痕混池。5★基础2.4%，第61抽起+3.0%/抽，第70抽必出（综合3.00%）；出5★时50%为当期UP「米可洛洛」，若歪则下次5★必为当期UP（大保底）。4★当期UP「F.」占4★产出50%。本池与「桃源之外」共用保底（70抽保底与大保底合并计算），并跨期永久继承至后续UP角色池（含复刻），与常驻池、UP汐痕池完全独立，不设限定共用井。",
+   "vi": "[Kênh UP nhân vật] Dùng Chìa Khóa Truy Quang (160 Tinh Thể Đỏ/lượt); 5★ và 4★ chỉ có nhân vật (không bao giờ ra Vết Triều), 3★ trộn nhân vật với Vết Triều. Tỷ lệ 5★ cơ bản 2,4%, từ lượt 61 mỗi lượt +3,0%, lượt 70 chắc chắn có 5★ (tổng hợp 3,00%). Khi ra 5★, 50% là UP của kỳ này \"Mikololo\"; nếu trượt, 5★ tiếp theo chắc chắn là UP của kỳ này (bảo hiểm lớn). UP 4★ của kỳ này, \"F.\", chiếm 50% số 4★. Kênh này dùng chung bảo hiểm với \"Ngoài Chốn Đào Nguyên\" (gộp cả mốc 70 lượt lẫn bảo hiểm lớn). Bảo hiểm được giữ vĩnh viễn và chuyển sang các kênh UP nhân vật về sau (kể cả khi mở lại), tách biệt hoàn toàn với kênh thường trực và kênh UP Vết Triều. Kênh không có điểm đổi chung của kênh giới hạn.",
+   "en": "[UP Character Banner] Uses Lighttrace Keys (160 Scarlet Crystals per pull). 5★ and 4★ are characters only (never Tidemarks), 3★ mixes characters and Tidemarks. Base 5★ rate 2.4%, +3.0% per pull from pull 61, 5★ guaranteed on pull 70 (3.00% overall). A 5★ has a 50% chance to be the current UP \"Mikololo\"; if it is not, the next 5★ is the current UP for sure (major pity). The current 4★ UP \"F.\" makes up 50% of all 4★. This banner shares its pity with \"Beyond the Peach Blossom Land\" (the 70-pull pity and the major pity are counted together). The pity carries over permanently to later UP character banners, reruns included, and is fully separate from the standard banner and the UP Tidemark banners. There is no shared limited spark."
+  },
+  "Gacha.GachaDescription23": {
+   "zh": "【UP汐痕池】消耗溯光密钥（160赤晶/抽），5★与4★均为纯汐痕（绝不歪角色），3★为角色+汐痕混池。5★基础2.4%，第61抽起+3.0%/抽，第70抽必出（综合3.00%）；出5★时100%必出当期UP汐痕「君临」（绝不歪）。当期3位4★汐痕共占4★产出50%。本池与「甜心喵喵」共用保底，并跨期永久继承至后续UP汐痕池（含复刻），与常驻池、UP角色池完全独立，不设限定共用井。副产物固定15化石/3水晶/15水晶，同名汐痕独立实例持有。",
+   "vi": "[Kênh UP Vết Triều] Dùng Chìa Khóa Truy Quang (160 Tinh Thể Đỏ/lượt); 5★ và 4★ chỉ có Vết Triều (không bao giờ ra nhân vật), 3★ trộn nhân vật với Vết Triều. Tỷ lệ 5★ cơ bản 2,4%, từ lượt 61 mỗi lượt +3,0%, lượt 70 chắc chắn có 5★ (tổng hợp 3,00%). Khi ra 5★, 100% là Vết Triều UP của kỳ này \"Quân Lâm\" (không bao giờ trượt). 3 Vết Triều 4★ của kỳ này chiếm tổng cộng 50% số 4★. Kênh này dùng chung bảo hiểm với \"Meo Meo Ngọt Ngào\". Bảo hiểm được giữ vĩnh viễn và chuyển sang các kênh UP Vết Triều về sau (kể cả khi mở lại), tách biệt hoàn toàn với kênh thường trực và kênh UP nhân vật. Kênh không có điểm đổi chung của kênh giới hạn. Vật phẩm kèm theo cố định: 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải; Vết Triều trùng tên được giữ thành từng bản riêng.",
+   "en": "[UP Tidemark Banner] Uses Lighttrace Keys (160 Scarlet Crystals per pull). 5★ and 4★ are Tidemarks only (never characters), 3★ mixes characters and Tidemarks. Base 5★ rate 2.4%, +3.0% per pull from pull 61, 5★ guaranteed on pull 70 (3.00% overall). A 5★ is 100% the current UP Tidemark \"Reign\" (never another one). The 3 current 4★ Tidemarks together make up 50% of all 4★. This banner shares its pity with \"Sweetheart Meow\". The pity carries over permanently to later UP Tidemark banners, reruns included, and is fully separate from the standard banner and the UP character banners. There is no shared limited spark. Byproducts are fixed: 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals. Tidemarks of the same name are kept as separate copies."
+  },
+  "Gacha.GachaDescription25": {
+   "zh": "【UP汐痕池】消耗溯光密钥（160赤晶/抽），5★与4★均为纯汐痕（绝不歪角色），3★为角色+汐痕混池。5★基础2.4%，第61抽起+3.0%/抽，第70抽必出（综合3.00%）；出5★时100%必出当期UP汐痕「最萌后盾」（绝不歪）。当期3位4★汐痕共占4★产出50%。本池与「幕上春开」共用保底，并跨期永久继承至后续UP汐痕池（含复刻），与常驻池、UP角色池完全独立，不设限定共用井。副产物固定15化石/3水晶/15水晶，同名汐痕独立实例持有。",
+   "vi": "[Kênh UP Vết Triều] Dùng Chìa Khóa Truy Quang (160 Tinh Thể Đỏ/lượt); 5★ và 4★ chỉ có Vết Triều (không bao giờ ra nhân vật), 3★ trộn nhân vật với Vết Triều. Tỷ lệ 5★ cơ bản 2,4%, từ lượt 61 mỗi lượt +3,0%, lượt 70 chắc chắn có 5★ (tổng hợp 3,00%). Khi ra 5★, 100% là Vết Triều UP của kỳ này \"Lá Chắn Đáng Yêu Nhất\" (không bao giờ trượt). 3 Vết Triều 4★ của kỳ này chiếm tổng cộng 50% số 4★. Kênh này dùng chung bảo hiểm với \"Xuân Nở Trên Màn\". Bảo hiểm được giữ vĩnh viễn và chuyển sang các kênh UP Vết Triều về sau (kể cả khi mở lại), tách biệt hoàn toàn với kênh thường trực và kênh UP nhân vật. Kênh không có điểm đổi chung của kênh giới hạn. Vật phẩm kèm theo cố định: 15 Cây Lửa Lưu Quang/3 Thủy Tinh Ảo Hải/15 Thủy Tinh Ảo Hải; Vết Triều trùng tên được giữ thành từng bản riêng.",
+   "en": "[UP Tidemark Banner] Uses Lighttrace Keys (160 Scarlet Crystals per pull). 5★ and 4★ are Tidemarks only (never characters), 3★ mixes characters and Tidemarks. Base 5★ rate 2.4%, +3.0% per pull from pull 61, 5★ guaranteed on pull 70 (3.00% overall). A 5★ is 100% the current UP Tidemark \"Cutest Shield\" (never another one). The 3 current 4★ Tidemarks together make up 50% of all 4★. This banner shares its pity with \"Spring Blooms on the Curtain\". The pity carries over permanently to later UP Tidemark banners, reruns included, and is fully separate from the standard banner and the UP character banners. There is no shared limited spark. Byproducts are fixed: 15 Glazelight Fire Trees/3 Phantom-Sea Crystals/15 Phantom-Sea Crystals. Tidemarks of the same name are kept as separate copies."
+  },
+  "UI.MonthCard.Name": {
+   "zh": "潮汐补给令",
+   "vi": "Lệnh Tiếp Tế Triều Tịch",
+   "en": "Tidal Supply Order"
+  },
+  "UI.MonthCard.RuleBody": {
+   "zh": "1. 购买即得绯萃晶核*300。\n2. 每日可领赤晶*90，通讯补给*2，船员礼物自选箱*1。\n3. 通讯点数上限增加至30。\n4. 每日免费重说次数+1。\n5. 每日朋友圈首次评论不消耗通讯点数。\n6. 每张潮汐补给令有效期为30天。\n7. 剩余领取天数≤149天时，可续购并增加有效时长；剩余领取天数≥150天时，无法续购并增加有效时长。\n8. 潮汐补给令最多保存180天（购买当天即领取，游戏内最多显示179天）。",
+   "vi": "1. Mua là nhận ngay Lõi Tinh Thể Phi Tụy ×300.\n2. Mỗi ngày nhận Tinh Thể Đỏ ×90, Tiếp Tế Liên Lạc ×2 và Rương Tự Chọn Quà Thuyền Viên ×1.\n3. Giới hạn điểm liên lạc tăng lên 30.\n4. Thêm 1 lượt \"Nói lại\" miễn phí mỗi ngày.\n5. Bình luận đầu tiên mỗi ngày trong Khoảnh khắc không tốn điểm liên lạc.\n6. Mỗi Lệnh Tiếp Tế Triều Tịch có hiệu lực 30 ngày.\n7. Khi còn ≤149 ngày nhận, bạn có thể mua tiếp để cộng thêm thời hạn; khi còn ≥150 ngày thì không thể mua tiếp để cộng thêm.\n8. Lệnh Tiếp Tế Triều Tịch giữ được tối đa 180 ngày (nhận ngay trong ngày mua, nên trong game hiện tối đa 179 ngày).",
+   "en": "1. Buying it gives Scarlet Crystal Core ×300 at once.\n2. Every day you can claim Scarlet Crystal ×90, Communications Supply ×2 and Crew Gift Selection Box ×1.\n3. The limit of communication points rises to 30.\n4. 1 more free \"Say it again\" each day.\n5. Your first comment on Moments each day costs no communication points.\n6. Each Tidal Supply Order is valid for 30 days.\n7. With ≤149 days left to claim, you can buy another to extend it; with ≥150 days left you cannot.\n8. A Tidal Supply Order holds at most 180 days (you claim on the day of purchase, so the game shows at most 179 days)."
+  },
+  "UI.BattlePass.RuleBody": {
+   "zh": "<color=#474747>【出航里程】</color>\n完成航海日志中的搜获任务获得海里，海里累计满后出航里程 +1，每提升 1 级出航里程可领取对应奖励。\n<size=54%> </size>\n<color=#474747>【提升里程】</color>\n也可以在「提升里程」里直接购买出航里程，购买后立即获得对应奖励。",
+   "vi": "<color=#474747>[Chặng Đường Ra Khơi]</color>\nHoàn thành nhiệm vụ thu thập trong nhật ký hàng hải để nhận hải lý. Khi tích đủ hải lý, Chặng Đường Ra Khơi +1; mỗi khi tăng 1 cấp, bạn nhận được phần thưởng tương ứng.\n<size=54%> </size>\n<color=#474747>[Tăng Chặng Đường]</color>\nBạn cũng có thể mua thẳng cấp Chặng Đường Ra Khơi ở mục \"Tăng Chặng Đường\" và nhận phần thưởng tương ứng ngay sau khi mua.",
+   "en": "<color=#474747>[Voyage Mileage]</color>\nComplete the gathering tasks in the ship's log to earn nautical miles. When the miles are full, the Voyage Mileage rises by 1, and each level gives its own reward.\n<size=54%> </size>\n<color=#474747>[Raise Mileage]</color>\nYou can also buy Voyage Mileage directly under \"Raise Mileage\" and receive the rewards at once."
+  },
+  "UI.FirstCharge.Title": {
+   "zh": "首充谢礼",
+   "vi": "Quà Cảm Ơn Nạp Lần Đầu",
+   "en": "First Top-Up Thank-You Gift"
+  },
+  "UI.FirstCharge.BarLocked": {
+   "zh": "首次充值任意金额，送 5★角色和三天好礼",
+   "vi": "Nạp lần đầu với số tiền bất kỳ, bạn nhận nhân vật 5★ và quà trong ba ngày",
+   "en": "Make a first top-up of any amount for a 5★ character and three days of gifts"
+  },
+  "UI.Recharge.Cumulative.Tab": {
+   "zh": "累充返礼",
+   "vi": "Quà Nạp Tích Lũy",
+   "en": "Cumulative Top-Up Gifts"
+  },
+  "UI.Recharge.Cumulative.Intro": {
+   "zh": "活动期间每充值 1 元可获得 1 张返礼票证，累计票证即可领取溯光密钥、养成材料与皮肤券等返礼！",
+   "vi": "Trong thời gian sự kiện, cứ nạp 1 CNY bạn nhận 1 Phiếu Quà Tặng. Tích lũy phiếu để nhận Chìa Khóa Truy Quang, nguyên liệu bồi dưỡng, Phiếu Trang Phục và nhiều quà khác!",
+   "en": "During the event you receive 1 Gift Ticket for every CNY 1 you top up. Collect tickets to claim Lighttrace Keys, growth materials, Skin Vouchers and other gifts!"
+  },
+  "UI.Recharge.Cumulative.RuleBody": {
+   "zh": "1. 活动时间：{0}。\n2. 活动期间每实际支付 1 元，可获得 1 张返礼票证；票证累计达到档位要求即可领取对应奖励，每档每位领航者限领 1 次。\n3. 点击任意一个可领取的奖励，即可一次领取所有已达成的档位奖励。\n4. 计入：晶核采购、潮汐补给令、西西弗斯航行手记（远洋图志 / 归航图志 / 归航图志补差）、版本礼包。\n5. 不计入：充值返利发放的绯萃晶核与赤晶、首充双倍及额外赠送、绯萃晶核兑换赤晶、活动奖励。\n6. 发生退款的订单，对应票证将被扣回。\n7. 票证最多累计 3000 张。\n8. 活动结束时仍未领取的奖励将通过邮件补发，票证在活动结束后清零。",
+   "vi": "1. Thời gian sự kiện: {0}.\n2. Trong thời gian sự kiện, cứ thực trả 1 CNY bạn nhận 1 Phiếu Quà Tặng; tích đủ phiếu của mốc nào thì nhận được quà của mốc đó, mỗi mốc chỉ nhận 1 lần.\n3. Nhấn vào một phần quà bất kỳ đang nhận được để nhận quà của tất cả các mốc đã đạt cùng lúc.\n4. Được tính: mua Lõi Tinh Thể Phi Tụy, Lệnh Tiếp Tế Triều Tịch, Nhật Ký Hành Trình Sisyphus (Hải Đồ Viễn Dương / Hải Đồ Về Bến / bù chênh lệch lên Hải Đồ Về Bến) và gói quà theo phiên bản.\n5. Không được tính: Lõi Tinh Thể Phi Tụy và Tinh Thể Đỏ từ hoàn tiền nạp, phần nhân đôi nạp lần đầu và quà tặng thêm, đổi Lõi Tinh Thể Phi Tụy lấy Tinh Thể Đỏ, phần thưởng sự kiện.\n6. Nếu đơn hàng được hoàn tiền, số phiếu tương ứng sẽ bị trừ lại.\n7. Tích lũy tối đa 3.000 phiếu.\n8. Quà chưa nhận khi sự kiện kết thúc sẽ được gửi bù qua thư; số phiếu về 0 sau khi sự kiện kết thúc.",
+   "en": "1. Event period: {0}.\n2. During the event you receive 1 Gift Ticket for every CNY 1 actually paid. When your tickets reach a tier you can claim its gift, 1 time per tier.\n3. Tap any gift that can be claimed to claim those of all the tiers you have reached at once.\n4. Counted: purchases of Scarlet Crystal Cores, the Tidal Supply Order, the Sisyphus Voyage Journal (Ocean Atlas / Homeward Atlas / upgrade to the Homeward Atlas) and version gift packs.\n5. Not counted: Scarlet Crystal Cores and Scarlet Crystals from the top-up rebate, the first top-up double and extra gifts, Scarlet Crystal Cores exchanged for Scarlet Crystals, and event rewards.\n6. If an order is refunded, its tickets are taken back.\n7. You can collect at most 3,000 tickets.\n8. Gifts not claimed by the end of the event are sent by mail, and tickets are reset to zero after it ends."
+  },
+  "UI.Recharge.Rebate.Tab": {
+   "zh": "测试充值返利",
+   "vi": "Hoàn Tiền Nạp Bản Thử Nghiệm",
+   "en": "Test Top-Up Rebate"
+  },
+  "UI.Recharge.Rebate.Intro": {
+   "zh": "领航者在领航测试期间的充值金额，将按规则在公测开启后以活动形式返还。",
+   "vi": "Số tiền bạn đã nạp trong đợt thử nghiệm Dẫn Lối sẽ được hoàn lại theo quy định, dưới dạng sự kiện, sau khi open beta bắt đầu.",
+   "en": "The amount you topped up during the Navigator Test is returned by the rules below, as an event, once the open beta starts."
+  },
+  "UI.Recharge.Rebate.PassNormal": {
+   "zh": "远洋图志",
+   "vi": "Hải Đồ Viễn Dương",
+   "en": "Ocean Atlas"
+  },
+  "UI.Recharge.Rebate.PassHigh": {
+   "zh": "归航图志",
+   "vi": "Hải Đồ Về Bến",
+   "en": "Homeward Atlas"
+  },
+  "UI.Recharge.Rebate.RuleBody": {
+   "zh": "1. 返还基准：1 元 = 10 绯萃晶核。\n2. 返利发放到充值所用的同一账号，不跨账号发放；官服与渠道服分开返还。\n3. 返还金额按领航测试期间实际支付总额计算（含晶核采购、月卡、航行手记、礼包）：0～3000 元部分，每 1 元返还 10 绯萃晶核 + 10 赤晶；3000 元以上部分，每 1 元返还 10 绯萃晶核 + 3 赤晶。\n4. 购买潮汐补给令（月卡）的，每购买 1 张额外返还 1 张，最多 2 张。返还的月卡领取后立刻生效，获得 30 天每日领取权益，不重复获得购买立得的晶核；与已有月卡叠加超过上限的天数将丢失。\n5. 购买航行手记的，按最高档位额外返还 1 张远洋图志凭证 / 归航图志凭证，需在背包使用后生效；若本期已另外购买任意航行手记，则无法使用。\n6. 公测开启后 90 天内，使用领航测试相同手机号注册的账号解锁活动功能即可领取，逾期无法领取。绯萃晶核、赤晶与图志凭证通过邮件发放。\n7. 首充双倍、额外赠送、活动与补偿奖励、已退款订单不计入返还；返还的货币不计入首充和累计充值。",
+   "vi": "1. Mức hoàn cơ bản: 1 CNY = 10 Lõi Tinh Thể Phi Tụy.\n2. Phần hoàn được gửi vào đúng tài khoản đã nạp, không chuyển sang tài khoản khác; máy chủ chính thức và máy chủ kênh phân phối hoàn riêng.\n3. Tính theo tổng số tiền thực trả trong đợt thử nghiệm Dẫn Lối (gồm mua Lõi Tinh Thể Phi Tụy, thẻ tháng, Nhật Ký Hành Trình và gói quà): phần từ 0 đến 3.000 CNY, mỗi 1 CNY hoàn 10 Lõi Tinh Thể Phi Tụy + 10 Tinh Thể Đỏ; phần trên 3.000 CNY, mỗi 1 CNY hoàn 10 Lõi Tinh Thể Phi Tụy + 3 Tinh Thể Đỏ.\n4. Mỗi Lệnh Tiếp Tế Triều Tịch (thẻ tháng) đã mua được hoàn thêm 1 thẻ, tối đa 2 thẻ. Thẻ tháng được hoàn có hiệu lực ngay khi nhận, cho 30 ngày nhận quà hằng ngày, không cho lại phần lõi tinh thể nhận khi mua; số ngày vượt giới hạn khi cộng với thẻ tháng đang có sẽ mất.\n5. Nếu đã mua Nhật Ký Hành Trình, bạn được hoàn thêm 1 Phiếu Hải Đồ Viễn Dương / Phiếu Hải Đồ Về Bến theo bậc cao nhất đã mua; cần dùng phiếu trong túi đồ thì mới có hiệu lực. Nếu đã mua riêng bất kỳ Nhật Ký Hành Trình nào trong kỳ này thì không dùng được.\n6. Trong 90 ngày kể từ khi open beta bắt đầu, tài khoản đăng ký bằng đúng số điện thoại đã dùng ở đợt thử nghiệm Dẫn Lối có thể nhận sau khi mở khóa chức năng sự kiện; quá hạn sẽ không nhận được. Lõi Tinh Thể Phi Tụy, Tinh Thể Đỏ và phiếu hải đồ được gửi qua thư.\n7. Phần nhân đôi nạp lần đầu, quà tặng thêm, phần thưởng sự kiện và đền bù, đơn hàng đã hoàn tiền không được tính; tiền tệ được hoàn không tính vào nạp lần đầu và nạp tích lũy.",
+   "en": "1. Base rate: CNY 1 = 10 Scarlet Crystal Cores.\n2. The rebate goes to the account that made the top-up and to no other; official servers and channel servers are handled separately.\n3. It is based on the total actually paid during the Navigator Test (Scarlet Crystal Cores, month card, Voyage Journal and gift packs). From CNY 0 to 3,000, every CNY 1 returns 10 Scarlet Crystal Cores + 10 Scarlet Crystals; above CNY 3,000, every CNY 1 returns 10 Scarlet Crystal Cores + 3 Scarlet Crystals.\n4. For each Tidal Supply Order (month card) you bought, 1 more is returned, at most 2. A returned month card takes effect as soon as you claim it and gives 30 days of daily rewards, without the cores that come with a purchase. Days beyond the limit when added to a month card you already have are lost.\n5. If you bought the Voyage Journal, 1 Ocean Atlas Voucher / Homeward Atlas Voucher of the highest tier you bought is returned as well. It takes effect once used from the backpack, and cannot be used if you have bought any Voyage Journal of the current season.\n6. Within 90 days of the start of the open beta, an account registered with the phone number used in the Navigator Test can claim the rebate once it has unlocked the event feature; after that it can no longer be claimed. Scarlet Crystal Cores, Scarlet Crystals and atlas vouchers are sent by mail.\n7. The first top-up double, extra gifts, event and compensation rewards and refunded orders do not count towards the rebate; returned currency does not count towards the first or the cumulative top-up."
+  },
+  "Useable.390201": {
+   "zh": "返礼票证",
+   "vi": "Phiếu Quà Tặng",
+   "en": "Gift Ticket"
+  },
+  "UseableDes.390201": {
+   "zh": "累充返礼活动期间，每实际支付 1 元获得 1 张。累计达到档位可领取返礼，活动结束后清零。",
+   "vi": "Trong thời gian sự kiện Quà Nạp Tích Lũy, cứ thực trả 1 CNY bạn nhận 1 phiếu. Tích đủ mốc là nhận được quà; số phiếu về 0 sau khi sự kiện kết thúc.",
+   "en": "During the Cumulative Top-Up Gifts event you receive 1 for every CNY 1 actually paid. Reach a tier to claim its gift. Tickets are reset to zero after the event ends."
+  },
+  "Useable.390202": {
+   "zh": "月卡返还凭证",
+   "vi": "Phiếu Hoàn Thẻ Tháng",
+   "en": "Month Card Rebate Voucher"
+  },
+  "UseableDes.390202": {
+   "zh": "领航测试充值返还的潮汐补给令，领取后立即生效，获得 30 天每日领取赤晶 90、通讯补给 2 个、船员礼物自选箱 1 个的权益。",
+   "vi": "Lệnh Tiếp Tế Triều Tịch được hoàn từ tiền nạp trong đợt thử nghiệm Dẫn Lối. Có hiệu lực ngay khi nhận, cho bạn quyền nhận hằng ngày trong 30 ngày: 90 Tinh Thể Đỏ, 2 Tiếp Tế Liên Lạc và 1 Rương Tự Chọn Quà Thuyền Viên.",
+   "en": "A Tidal Supply Order returned for top-ups made in the Navigator Test. It takes effect as soon as you claim it and gives 30 days of daily rewards: 90 Scarlet Crystals, 2 Communications Supplies and 1 Crew Gift Selection Box."
+  },
+  "Useable.390203": {
+   "zh": "远洋图志凭证",
+   "vi": "Phiếu Hải Đồ Viễn Dương",
+   "en": "Ocean Atlas Voucher"
+  },
+  "UseableDes.390203": {
+   "zh": "使用后，本期西西弗斯航行手记升级为远洋图志（进阶）。本期已拥有任意航行手记时无法使用。",
+   "vi": "Sau khi dùng, Nhật Ký Hành Trình Sisyphus của kỳ này được nâng lên Hải Đồ Viễn Dương (Nâng Cao). Không dùng được nếu bạn đã có bất kỳ Nhật Ký Hành Trình nào của kỳ này.",
+   "en": "Upgrades the current Sisyphus Voyage Journal to the Ocean Atlas (Advanced). Cannot be used if you already have any Voyage Journal of the current season."
+  },
+  "Useable.390204": {
+   "zh": "归航图志凭证",
+   "vi": "Phiếu Hải Đồ Về Bến",
+   "en": "Homeward Atlas Voucher"
+  },
+  "UseableDes.390204": {
+   "zh": "使用后，本期西西弗斯航行手记升级为归航图志（典藏）。本期已拥有任意航行手记时无法使用。",
+   "vi": "Sau khi dùng, Nhật Ký Hành Trình Sisyphus của kỳ này được nâng lên Hải Đồ Về Bến (Sưu Tầm). Không dùng được nếu bạn đã có bất kỳ Nhật Ký Hành Trình nào của kỳ này.",
+   "en": "Upgrades the current Sisyphus Voyage Journal to the Homeward Atlas (Collector's). Cannot be used if you already have any Voyage Journal of the current season."
+  },
+  "UI.Pay.Clawback.Title": {
+   "zh": "订单退款",
+   "vi": "Hoàn Tiền Đơn Hàng",
+   "en": "Order Refund"
+  },
+  "UI.Pay.Clawback.DebtNote": {
+   "zh": "欠款会从之后获得的同种资源中优先抵扣，抵扣完之前其他玩法不受影响。",
+   "vi": "Khoản nợ được trừ trước vào loại tài nguyên đó khi bạn nhận về sau. Trong lúc chưa trừ hết, các lối chơi khác không bị ảnh hưởng.",
+   "en": "A debt is paid off first from the same resource you receive later. Until it is cleared, the rest of the game is not affected."
+  },
+  "UI.Gacha.Spark.Title": {
+   "zh": "限定共用井 · 自选兑换",
+   "vi": "Điểm Đổi Chung Kênh Giới Hạn · Tự Chọn Đổi",
+   "en": "Shared Limited Spark · Choose Your Exchange"
+  },
+  "UI.Gacha.Spark.Subtitle": {
+   "zh": "限定角色池 / 限定汐痕池双池合并累计（1抽 = 1点）",
+   "vi": "Kênh Nhân Vật Giới Hạn / Kênh Vết Triều Giới Hạn tính gộp (1 lượt = 1 điểm)",
+   "en": "Limited Character Banner / Limited Tidemark Banner counted together (1 pull = 1 point)"
   }
  }
 }

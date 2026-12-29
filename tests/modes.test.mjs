@@ -6,6 +6,7 @@ import { averageReturn, profitChance, scratch } from '../src/lib/scratch.ts';
 import { table } from './support/tables.mjs';
 
 const systems = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'systems.json'), 'utf8'));
+const texts = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'StringCn_zh-Hans.textmap.json'), 'utf8'));
 const hasText = (value) => Boolean(value && (value.zh || value.vi || value.en));
 
 test('tower-defense expedition is built from UI.TDGame strings with vi/en for what the page shows', () => {
@@ -133,13 +134,50 @@ test('whole-game resource totals add only fixed one-time rewards', () => {
   for (const item of itemsOf('resDungeons').filter((entry) => !entry.sub)) assert.ok(item.level > 0, `${item.id} has no level`);
 });
 
-test('top-up page lists the nine recharge tiers and flags the unbuilt month card', () => {
+test('top-up page lists the nine recharge tiers, the cards, packs and events of the text', () => {
   const topUp = systems.topUp;
   assert.equal(topUp.packs.length, 9);
   assert.deepEqual(topUp.packs.map((p) => p.priceCny), [6, 18, 30, 68, 98, 128, 198, 328, 648]);
   for (const pack of topUp.packs) assert.equal(pack.firstBonus, pack.base);
   assert.deepEqual(topUp.coreToCrystal, { cost: 1, gain: 1 });
-  assert.equal(topUp.monthCard.developed, false);
+  // The shop sells a key for 150; a pull paid in crystal costs 160 and 120.
+  assert.equal(topUp.crystalPerKey, 150);
+  assert.deepEqual(topUp.crystalPerPull, { character: 160, tidemark: 120 });
+  assert.equal(topUp.monthCard.name.zh, '潮汐补给令');
+  assert.equal(topUp.monthCard.rules.zh.split('\n').length, 8);
+  assert.equal(topUp.pass.name.zh, '航行手记');
+  assert.deepEqual(topUp.pass.tiers.map((tier) => tier.path), ['/items/390203', '/items/390204']);
+  // Everything a pack says it holds is an item or a character of the site.
+  assert.equal(topUp.giftPacks.length, 18);
+  assert.equal(topUp.firstGift.days.length, 3);
+  for (const pack of [...topUp.firstGift.days, ...topUp.giftPacks]) {
+    assert.equal(pack.path, `/items/${pack.id}`);
+    assert.equal(pack.contents.length, texts[`BoxDes.${pack.id}`].split('、').length, `pack ${pack.id} misses something`);
+    for (const reward of pack.contents) assert.ok(reward.path, `${reward.name.zh} of pack ${pack.id} has no page`);
+  }
+  // The colours and sizes of the game's rules are not text.
+  assert.doesNotMatch(JSON.stringify(topUp), /<\/?(?:color|size)/);
+});
+
+test('banners the game only describes are read from their rules', () => {
+  const banners = systems.textBanners;
+  assert.deepEqual(banners.map((banner) => banner.id), [21, 22, 23, 24, 25]);
+  assert.ok(!systems.gacha.some((banner) => banners.some((other) => other.id === banner.id)), 'a banner of the table is not repeated');
+  for (const banner of banners) {
+    assert.deepEqual([banner.pity5, banner.base5, banner.softStart, banner.step, banner.total5], [70, 0.024, 61, 0.03, 0.03]);
+    assert.equal(banner.costCrystal.num, 160);
+    // No name of a list is lost: "角色：零/利齿/…；汐痕：…".
+    for (const rare of [5, 4, 3]) {
+      const text = texts[`Gacha.Gacha${rare}StarHeroDes${banner.id}`].replace(/（[^）]*）/g, '');
+      const names = text.split('；').flatMap((part) => part.replace(/^(?:【[^】]*】|[^：]*：)/, '').split('/'));
+      assert.deepEqual(banner.pools[rare].map((member) => member.name.zh), names, `${banner.id}, ${rare}★`);
+    }
+  }
+  const up = (banner, rare) => banner.pools[rare].filter((member) => member.up).map((member) => member.path);
+  assert.deepEqual(banners.map((banner) => up(banner, 5)), [[], ['/characters/5009'], ['/tidemarks/500901'], ['/characters/5011'], ['/tidemarks/501101']]);
+  assert.deepEqual(banners.map((banner) => up(banner, 4).length), [0, 1, 3, 1, 3]);
+  assert.deepEqual(banners.map((banner) => banner.upRate), [null, 0.5, 1, 0.5, 1]);
+  assert.deepEqual(banners.map((banner) => banner.sharedWith?.zh ?? null), [null, '幸福的滋味', '甜心喵喵', '桃源之外', '幕上春开']);
 });
 
 test('gacha odds curves reproduce the in-game consolidated 5★ rates', () => {
@@ -149,6 +187,10 @@ test('gacha odds curves reproduce the in-game consolidated 5★ rates', () => {
   assert.equal(byId.character.rate.toFixed(4), '0.0214');
   assert.equal(byId.tidemark.hard, 50);
   assert.equal(byId.tidemark.rate.toFixed(4), '0.0315');
+  // The new banners state their curve in words, and "综合3.00%" with it.
+  assert.equal(byId.new.hard, 70);
+  assert.equal(byId.new.rate.toFixed(4), '0.0300');
+  assert.equal(byId.new.banners.length, 5);
   for (const curve of systems.gachaOdds) assert.equal(curve.pulls.at(-1).cumulative, 1);
 });
 

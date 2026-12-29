@@ -78,13 +78,71 @@ export function buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterByI
   return gachaBanners;
 }
 
-export function buildGachaOdds({ tableData, gachaBanners }: Needs<'tableData' | 'gachaBanners'>) {
+/**
+ * Banners the game's text describes and no row of the Gacha table names yet. Their rules stand in
+ * the text alone (GachaDescription and the lists of Gacha{5,4,3}StarHeroDes), so every number is
+ * read from there: "5★基础概率2.4%，第61抽起每抽+3.0%，第70抽必出5★（综合3.00%）".
+ */
+export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewardRef, textOrNull }: Needs<
+  'tableData' | 'zhMap' | 'tidemarks' | 'characters' | 'rewardRef' | 'textOrNull'
+>) {
+  const listed = new Set((tableData.Gacha || []).map((row) => row.ID));
+  const byName = new Map([
+    ...characters.map((hero) => [hero.name.zh, { id: hero.id, name: hero.name, path: hero.path, rare: hero.rareLevel ?? null, image: hero.assets?.avatarSrc ?? null }] as const),
+    ...tidemarks.map((card) => [card.name.zh, { id: card.id, name: card.name, path: card.path, rare: card.rareLevel ?? null, image: card.assets?.subAvatarSrc ?? null }] as const)
+  ]);
+  /** "【当期UP·50%】洛无愿；【非UP5★纯角色】零/利齿（5★绝不歪汐痕）": the members, and which of them are UP. */
+  const members = (key: string) => (zhMap.get(key) ?? '').replace(/（[^）]*）/g, '').split('；').flatMap((part) => {
+    const up = /^【当期UP/.test(part);
+    return part.replace(/^(?:【[^】]*】|[^：]*：)/, '').split('/').flatMap((name) => (byName.has(name) ? [{ ...byName.get(name)!, up }] : []));
+  });
+  const ids = [...zhMap.keys()].flatMap((key) => /^Gacha\.GachaDescription(\d+)$/.exec(key)?.[1] ?? []).map(Number).filter((id) => !listed.has(id)).sort((a, b) => a - b);
+  const nameOf = (id: number) => textOrNull(`Gacha.GachaTabDes${id}`);
+  return ids.map((id) => {
+    const rules = zhMap.get(`Gacha.GachaDescription${id}`)!;
+    const number = (pattern: RegExp) => {
+      const found = pattern.exec(rules);
+      return found ? Number(found[1]) : null;
+    };
+    const share = (pattern: RegExp) => {
+      const found = number(pattern);
+      return found === null ? null : Math.round(found * 100) / 10_000;
+    };
+    const kind = rules.startsWith('【UP角色池】') ? 'character' : rules.startsWith('【UP汐痕池】') ? 'tidemark' : 'standard';
+    const sharedWith = /本池与「(.+?)」共用保底/.exec(rules)?.[1];
+    const pools = { 5: members(`Gacha.Gacha5StarHeroDes${id}`), 4: members(`Gacha.Gacha4StarHeroDes${id}`), 3: members(`Gacha.Gacha3StarHeroDes${id}`) };
+    return {
+      id,
+      kind,
+      group: textOrNull(`UI.Gacha.Category.${{ standard: 1, character: 2, tidemark: 3 }[kind]}`),
+      name: nameOf(id),
+      description: textOrNull(`Gacha.GachaDescription${id}`),
+      pity5: number(/第(\d+)抽必出/),
+      // The UP Tidemark banners name no guarantee of a 4★.
+      pity4: number(/每(\d+)抽必出4★/) ?? (Number(/每(\d+)次联络必出4星/.exec(zhMap.get(`Gacha.GachaTitleGuarantee${id}`) ?? '')?.[1]) || null),
+      base5: share(/5★基础(?:概率)?([\d.]+)%/),
+      softStart: number(/第(\d+)抽起/),
+      step: share(/抽起(?:每抽)?\+([\d.]+)%/),
+      total5: share(/综合([\d.]+)%/),
+      base4: share(/4★基础概率([\d.]+)%/),
+      // Chance that a 5★ is the UP one, and the share of the UP ones among the 4★.
+      upRate: share(/出5★时(\d+)%/),
+      upRate4: share(/占4★产出(\d+)%/),
+      sharedWith: sharedWith ? nameOf(ids.find((other) => zhMap.get(`Gacha.GachaTabDes${other}`) === sharedWith)!) : null,
+      costItem: rewardRef({ ID: rules.includes('溯光密钥') ? 250002 : 250001, Type: 2, Num: 1 }),
+      costCrystal: rewardRef({ ID: 7, Type: 1, Num: number(/（(\d+)赤晶\/抽）/) ?? 0 }),
+      pools
+    };
+  });
+}
+
+export function buildGachaOdds({ tableData, gachaBanners, textBanners }: Needs<'tableData' | 'gachaBanners' | 'textBanners'>) {
   // ---- Gacha odds curves (GachaOddsHero / GachaOddsSubCard) ----
   // Each row is one pull since the last 5★: the 5★ weight (‰) for that pull.
   // A banner uses the table whose length equals its 5★ hard pity (70 / 50);
   // the consolidated rates this gives (2.14% / 3.15%) match the in-game text.
-  const oddsCurve = (rows: GameTables['GachaOddsHero']) => {
-    const chances = rows.slice().sort((a, b) => a.ID - b.ID).map((row) => ((row.WeightList || []).find((w) => w.Rare === 5)?.Weight ?? 0) / 1000);
+  const fromTable = (rows: GameTables['GachaOddsHero']) => rows.slice().sort((a, b) => a.ID - b.ID).map((row) => ((row.WeightList || []).find((w) => w.Rare === 5)?.Weight ?? 0) / 1000);
+  const oddsCurve = (chances: number[]) => {
     if (!chances.length) return null;
     let survive = 1;
     let expected = 0;
@@ -108,11 +166,21 @@ export function buildGachaOdds({ tableData, gachaBanners }: Needs<'tableData' | 
     };
   };
   const gachaOdds = [
-    { id: 'character', curve: oddsCurve(tableData.GachaOddsHero || []) },
-    { id: 'tidemark', curve: oddsCurve(tableData.GachaOddsSubCard || []) }
+    { id: 'character', curve: oddsCurve(fromTable(tableData.GachaOddsHero || [])) },
+    { id: 'tidemark', curve: oddsCurve(fromTable(tableData.GachaOddsSubCard || [])) }
   ]
     .filter((entry) => entry.curve)
     .map((entry) => ({ ...entry.curve!, id: entry.id, banners: gachaBanners.filter((banner) => banner.pity5 === entry.curve!.hard).map((banner) => ({ id: banner.id, name: banner.name })) }));
+
+  // The banners of the text alone tell their curve in words; all of them have the same one.
+  // Its consolidated rate comes out as the 3.00% they state (tests/modes.test.mjs).
+  const [first] = textBanners;
+  if (first?.pity5 && first.base5 && first.softStart && first.step) {
+    const { pity5, base5, softStart, step } = first;
+    const chances = Array.from({ length: pity5 }, (_, index) => (index + 1 === pity5 ? 1 : Math.min(1, base5 + Math.max(0, index + 2 - softStart) * step)));
+    const same = textBanners.filter((banner) => banner.pity5 === pity5 && banner.base5 === base5 && banner.softStart === softStart && banner.step === step);
+    gachaOdds.push({ ...oddsCurve(chances)!, id: 'new', banners: same.map((banner) => ({ id: banner.id, name: banner.name })) });
+  }
 
   return gachaOdds;
 }

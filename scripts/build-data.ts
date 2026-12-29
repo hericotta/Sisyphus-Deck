@@ -27,7 +27,7 @@ import { buildResourceDungeons } from './lib/systems/dungeons.ts';
 import { buildResourceTotals, buildShops, buildTopUp } from './lib/systems/economy.ts';
 import { buildBlockGame, buildExpedition, buildKitchen, buildScratchCards } from './lib/systems/events.ts';
 import { buildMiniGames } from './lib/systems/mini-games.ts';
-import { buildGacha, buildGachaOdds } from './lib/systems/gacha.ts';
+import { buildGacha, buildGachaOdds, buildTextBanners } from './lib/systems/gacha.ts';
 import { buildGuides } from './lib/systems/guides.ts';
 import { buildLife } from './lib/systems/life.ts';
 import { buildPhone } from './lib/systems/phone.ts';
@@ -132,6 +132,7 @@ function main() {
 
   const { achievementTypes, tasks } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
   const gachaBanners = buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterById, rewardRef, textOrNull });
+  const textBanners = buildTextBanners({ tableData, zhMap, tidemarks, characters, rewardRef, textOrNull });
   addOutfits({ tableData, mediaSrc, characters, textOrNull });
   const abyss = buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, textOrNull });
   const life = buildLife({ tableData, zhMap, mediaSrc, iconSrc, textOrNull });
@@ -149,8 +150,8 @@ function main() {
   const { keyShopRow, resourceTotals } = buildResourceTotals({
     tableData, characterById, packContents, storyChapterById, stages, textOrNull, resDungeons, achievementTypes
   });
-  const topUp = buildTopUp({ tableData, textOrNull, keyShopRow });
-  const gachaOdds = buildGachaOdds({ tableData, gachaBanners });
+  const topUp = buildTopUp({ tableData, zhMap, items, characters, textOrNull, keyShopRow, gachaBanners });
+  const gachaOdds = buildGachaOdds({ tableData, gachaBanners, textBanners });
   const shops = buildShops({ tableData, tidemarks, characterById, rewardRef, textOrNull });
   const playerLevel = buildPlayerLevel({ tableData, stages, textOrNull });
   const cabinLive = buildCabinLive({ tableData, characters, heroBrief, textOrNull, mediaSrc });
@@ -158,7 +159,8 @@ function main() {
   const customization = buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull });
   const guides = buildGuides({ zhMap, tableData, textOrNull });
   const systems = {
-    achievements: achievementTypes, tasks, gacha: gachaBanners, abyss, life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,
+    achievements: achievementTypes, tasks, gacha: gachaBanners, textBanners, abyss,
+    limitedBanners: { name: textOrNull('UI.Gacha.Spark.Title'), text: textOrNull('UI.Gacha.Spark.Subtitle') }, life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,
     resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides
   };
 

@@ -143,6 +143,34 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'banners-top-up',
+    date: '2026-12-29',
+    title: {
+      vi: 'Năm Kênh Liên Lạc mới, thẻ tháng và gói quà',
+      en: 'Five new banners, the month card and gift packs',
+      ja: '新しいスカウト5種、月間パス、パックの情報を追加',
+      ru: 'Пять новых баннеров, месячная карта и наборы',
+      zh: '新增五个频段、月卡与礼包信息'
+    },
+    points: [
+      {
+        vi: 'Trang Liên Lạc có thêm năm kênh game đã viết luật nhưng chưa rõ ngày mở, trong đó có kênh UP Luo Wuyuan và Mikololo. Mỗi kênh có tỷ lệ, bảo hiểm, UP và danh sách đầy đủ; máy tính xác suất cũng có năm kênh này.',
+        en: 'The Recruitment page has five more banners whose rules are written but whose opening dates are unknown, among them the UP banners of Luo Wuyuan and Mikololo. Each shows its rates, pity, UP and full pool, and the probability calculator covers them too.',
+        ja: 'スカウトのページに、ルールは書かれているものの開始日がわからない5つのスカウトを追加しました。洛无愿とミコロロのピックアップも含まれます。確率、天井、ピックアップ、対象一覧を掲載し、「スカウト確率の計算」でも選べます。',
+        ru: 'На странице «Вербовка» появились ещё пять баннеров: их правила в игре уже написаны, но даты начала неизвестны. Среди них UP-баннеры Ло Уюаня и Микололо. Для каждого указаны шансы, гарант, UP и полный набор, а калькулятор вероятности тоже их учитывает.',
+        zh: '招募页面新增五个规则已写好但开放时间未知的频段，包括洛无愿和米可洛洛的 UP 频段。每个频段都列出概率、保底、UP 与完整名单，“抽卡概率计算”也已支持。'
+      },
+      {
+        vi: 'Trang Nạp nay có quyền lợi của thẻ tháng, luật của Nhật Ký Hành Trình, quà nạp lần đầu, 18 gói quà cùng quy định về nạp tích lũy và hoàn tiền. Game chưa ghi giá của thẻ và gói quà.',
+        en: 'The Top-Up page now has the benefits of the month card, the rules of the Voyage Journal, the first top-up gift, 18 gift packs, and the rules for cumulative top-ups and rebates. The game does not state the prices of the cards and packs yet.',
+        ja: 'チャージのページに、月間パスの特典、航海の手記のルール、初回チャージのお礼、パック18種、累計チャージと還元の規則を掲載しました。パスとパックの価格は、まだゲームのデータにありません。',
+        ru: 'На странице пополнения теперь есть преимущества месячной карты, правила «Записок о плавании», подарок за первое пополнение, 18 наборов, а также правила накопительных пополнений и возврата. Цен карт и наборов в игре пока нет.',
+        zh: '充值页面新增月卡权益、航行手记规则、首充谢礼、18 个礼包，以及累充与返还规则。游戏中尚无月卡和礼包的价格。'
+      }
+    ],
+    link: { href: '/gacha#banner-new', label: { vi: 'Xem các kênh mới', en: 'See the new banners', ja: '新しいスカウトを見る', ru: 'Смотреть новые баннеры', zh: '查看新频段' } }
+  },
+  {
     id: 'text-characters',
     date: '2026-12-29',
     title: {
