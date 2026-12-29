@@ -48,6 +48,14 @@
 
 <svelte:head><title>{title} · {t(locale, 'stage.title')}</title></svelte:head>
 
+{#snippet enemyTiles(enemies: any[])}
+  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
+    {#each enemies as enemy (enemy.id)}
+      <LinkTile href={enemy.path} title={text(enemy.name) ?? t(locale, 'enemies.title')} src={enemy.iconSrc} icon="monster" amount={enemy.count && `×${enemy.count}`} />
+    {/each}
+  </div>
+{/snippet}
+
 <EntityDetailLayout
   archetype="ledger"
   domain="voyage"
@@ -99,11 +107,21 @@
   {#if monsters.length}
   <section id="monsters" class="detail-section">
     <h2 class="section-title mb-2">{t(locale, 'stage.monsters')}</h2>
-    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
-      {#each monsters as preview}
-        <LinkTile href={preview.path} title={display(preview.name, locale).text ?? t(locale, 'enemies.title')} src={preview.iconSrc} icon="monster" />
-      {/each}
-    </div>
+    {#if stage.waves.length > 1}
+      <ol class="space-y-3">
+        {#each stage.waves as wave, index (index)}
+          <li>
+            <h3 class="mb-1.5 text-sm font-medium text-foam-200">
+              <RubyText text={tf(locale, 'stage.wave', { n: index + 1 })} />
+              <span class="ml-2 text-xs font-normal tabular-nums text-foam-400">{tf(locale, 'stage.enemyCount', { n: wave.reduce((sum: number, enemy: any) => sum + enemy.count, 0) })}</span>
+            </h3>
+            {@render enemyTiles(wave)}
+          </li>
+        {/each}
+      </ol>
+    {:else}
+      {@render enemyTiles(monsters)}
+    {/if}
   </section>
   {/if}
 

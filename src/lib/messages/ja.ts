@@ -518,6 +518,8 @@ const ja: typeof vi = {
   "stage.level": "推奨レベル",
   "stage.consume": "消費",
   "stage.monsters": "敵",
+  "stage.wave": "第{n}ウェーブ",
+  "stage.enemyCount": "敵：{n}体",
   "footer.built": "使用技術",
   "error.notFound": "データが見つかりません",
   "error.failed": "ページを読み込めませんでした",

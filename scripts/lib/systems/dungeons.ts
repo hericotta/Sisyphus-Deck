@@ -31,6 +31,8 @@ export function buildResourceDungeons({
       description: textOrNull(row.Des),
       locked: levelOf(row)! >= CLOSED,
       unlockLevel: levelOf(row)! < CLOSED ? levelOf(row) : null,
+      // The same on every floor, at another level (tests/waves.test.mjs).
+      enemies: (resStageById.get(row.StageList![0])?.monsters ?? []).map(({ id, path, name, iconSrc }) => ({ id, path, name, iconSrc })),
       // What all its floors give: the amounts of a run grow from floor to floor.
       rewards: {
         first: dropRanges(packContents, packsOf(row, 'DropID')).map(dropRef),

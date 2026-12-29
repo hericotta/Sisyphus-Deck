@@ -37283,7 +37283,32 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[24].waves[0][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[24].waves[1][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[24].waves[2][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[25].monsters[0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[25].waves[0][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[25].waves[1][0].name"
       },
       {
         "file": "stages",
@@ -37293,32 +37318,7 @@
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[32].monsters[0].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[33].monsters[0].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[36].monsters[2].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[41].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[43].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[45].monsters[0].name"
+        "trail": "[29].waves[0][0].name"
       }
     ],
     "Monstername.1010": [
@@ -37335,7 +37335,32 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[24].waves[0][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[24].waves[1][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[24].waves[2][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[25].monsters[1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[25].waves[0][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[25].waves[1][1].name"
       },
       {
         "file": "stages",
@@ -37345,32 +37370,7 @@
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[29].monsters[2].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[30].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[32].monsters[2].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[33].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[34].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[36].monsters[1].name"
+        "trail": "[26].waves[0][1].name"
       }
     ],
     "Monstername.1011": [
@@ -37387,7 +37387,32 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[34].waves[1][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[34].waves[2][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[36].monsters[0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[36].waves[0][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[36].waves[1][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[36].waves[2][0].name"
       },
       {
         "file": "stages",
@@ -37397,32 +37422,7 @@
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[49].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[58].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[59].monsters[1].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[65].monsters[2].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[69].monsters[2].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[4].enemies[2].name"
+        "trail": "[43].waves[0][0].name"
       }
     ],
     "Monstername.1012": [
@@ -37478,17 +37478,17 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[15].waves[1][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[16].monsters[3].name"
       },
       {
         "file": "stages",
         "category": "stages",
         "trail": "[21].monsters[0].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[65].monsters[0].name"
       }
     ],
     "Monstername.2002": [
@@ -37582,17 +37582,17 @@
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[72].monsters[0].name"
+        "trail": "[64].waves[0][1].name"
       },
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[75].monsters[2].name"
+        "trail": "[64].waves[2][1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[3].enemies[0].name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[72].monsters[0].name"
       }
     ],
     "Monstername.2004": [
@@ -37686,17 +37686,17 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[1].waves[1][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[5].monsters[0].name"
       },
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[11].monsters[0].name"
-      },
-      {
-        "file": "stages",
-        "category": "stages",
-        "trail": "[12].monsters[3].name"
+        "trail": "[5].waves[0][0].name"
       }
     ],
     "Monstername.2006": [
@@ -37777,7 +37777,32 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[37].waves[0][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[37].waves[1][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[37].waves[2][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[57].monsters[0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[57].waves[0][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[57].waves[2][0].name"
       },
       {
         "file": "stages",
@@ -37785,19 +37810,9 @@
         "trail": "[70].monsters[0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[9].enemies[0].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "sdeck.units[28].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "sdeck.presets[7].units[6].name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[70].waves[0][0].name"
       }
     ],
     "Monstername.2009": [
@@ -37814,7 +37829,27 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[29].waves[1][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[29].waves[2][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[55].monsters[0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[55].waves[0][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[55].waves[2][1].name"
       },
       {
         "file": "stages",
@@ -37824,22 +37859,12 @@
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[69].monsters[1].name"
+        "trail": "[57].waves[1][0].name"
       },
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[70].monsters[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[8].enemies[1].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[9].enemies[1].name"
+        "trail": "[57].waves[2][2].name"
       }
     ],
     "Monstername.2010": [
@@ -37856,7 +37881,17 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[49].waves[1][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[58].monsters[0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[58].waves[1][2].name"
       },
       {
         "file": "stages",
@@ -37866,22 +37901,22 @@
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[68].monsters[0].name"
+        "trail": "[59].waves[0][1].name"
       },
       {
         "file": "stages",
         "category": "stages",
-        "trail": "[69].monsters[0].name"
+        "trail": "[59].waves[1][1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[7].enemies[0].name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[59].waves[2][0].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[8].enemies[0].name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[68].monsters[0].name"
       }
     ],
     "Monstername.2011": [
@@ -37905,7 +37940,27 @@
       {
         "file": "stages",
         "category": "stages",
+        "trail": "[47].waves[0][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[47].waves[1][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
         "trail": "[55].monsters[1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[55].waves[1][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[55].waves[2][2].name"
       },
       {
         "file": "stages",
@@ -37913,14 +37968,14 @@
         "trail": "[70].monsters[3].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "abyss.routes[0].tower.stages[9].enemies[3].name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[70].waves[0][3].name"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "blockGame.collection.figures[24].name"
+        "trail": "abyss.routes[0].tower.stages[9].enemies[3].name"
       }
     ],
     "Monstername.2015": [
@@ -37933,6 +37988,16 @@
         "file": "stages",
         "category": "stages",
         "trail": "[38].monsters[0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[38].waves[0][0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[38].waves[2][1].name"
       }
     ],
     "Monstername.3001": [
@@ -37960,6 +38025,31 @@
         "file": "stages",
         "category": "stages",
         "trail": "[9].monsters[0].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[81].monsters[1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[81].waves[0][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[82].monsters[1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[82].waves[0][1].name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[83].monsters[1].name"
       }
     ],
     "Monstername.3002": [
@@ -53766,6 +53856,16 @@
     ],
     "StageName.200101": [
       {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[55].stages[0].name"
+      },
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[56].stages[0].name"
+      },
+      {
         "file": "items",
         "category": "items",
         "trail": "[0].sources[1].entries[0].name"
@@ -53793,6 +53893,16 @@
     ],
     "StageName.200102": [
       {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[55].stages[1].name"
+      },
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[56].stages[1].name"
+      },
+      {
         "file": "stages",
         "category": "stages",
         "trail": "[82].name"
@@ -53804,6 +53914,16 @@
       }
     ],
     "StageName.200103": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[55].stages[2].name"
+      },
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[56].stages[2].name"
+      },
       {
         "file": "stages",
         "category": "stages",
@@ -53817,6 +53937,16 @@
     ],
     "StageName.200104": [
       {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[55].stages[3].name"
+      },
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[56].stages[3].name"
+      },
+      {
         "file": "stages",
         "category": "stages",
         "trail": "[84].name"
@@ -53828,6 +53958,16 @@
       }
     ],
     "StageName.200105": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[55].stages[4].name"
+      },
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[56].stages[4].name"
+      },
       {
         "file": "stages",
         "category": "stages",
@@ -53878,6 +54018,11 @@
     ],
     "StageName.200201": [
       {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[57].stages[0].name"
+      },
+      {
         "file": "items",
         "category": "items",
         "trail": "[2].sources[4].entries[9].name"
@@ -53921,14 +54066,14 @@
         "file": "items",
         "category": "items",
         "trail": "[31].sources[1].entries[0].name"
-      },
-      {
-        "file": "items",
-        "category": "items",
-        "trail": "[32].sources[0].entries[0].name"
       }
     ],
     "StageName.200202": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[57].stages[1].name"
+      },
       {
         "file": "items",
         "category": "items",
@@ -53973,14 +54118,14 @@
         "file": "items",
         "category": "items",
         "trail": "[35].sources[0].entries[0].name"
-      },
-      {
-        "file": "items",
-        "category": "items",
-        "trail": "[36].sources[0].entries[0].name"
       }
     ],
     "StageName.200203": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[57].stages[2].name"
+      },
       {
         "file": "stages",
         "category": "stages",
@@ -53993,6 +54138,11 @@
       }
     ],
     "StageName.200204": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[57].stages[3].name"
+      },
       {
         "file": "items",
         "category": "items",
@@ -54025,6 +54175,11 @@
       }
     ],
     "StageName.200205": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[57].stages[4].name"
+      },
       {
         "file": "stages",
         "category": "stages",
@@ -54229,6 +54384,11 @@
     ],
     "StageName.200401": [
       {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[58].stages[0].name"
+      },
+      {
         "file": "items",
         "category": "items",
         "trail": "[2].sources[4].entries[11].name"
@@ -54276,6 +54436,11 @@
     ],
     "StageName.200402": [
       {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[58].stages[1].name"
+      },
+      {
         "file": "items",
         "category": "items",
         "trail": "[59].sources[0].entries[0].name"
@@ -54318,6 +54483,11 @@
     ],
     "StageName.200403": [
       {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[58].stages[2].name"
+      },
+      {
         "file": "stages",
         "category": "stages",
         "trail": "[99].name"
@@ -54329,6 +54499,11 @@
       }
     ],
     "StageName.200404": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[58].stages[3].name"
+      },
       {
         "file": "items",
         "category": "items",
@@ -54371,6 +54546,11 @@
       }
     ],
     "StageName.200405": [
+      {
+        "file": "enemies",
+        "category": "enemies",
+        "trail": "[58].stages[4].name"
+      },
       {
         "file": "stages",
         "category": "stages",

@@ -517,6 +517,8 @@ const vi = {
   "stage.level": "Cấp đề xuất",
   "stage.consume": "Tiêu hao",
   "stage.monsters": "Kẻ địch",
+  "stage.wave": "Đợt {n}",
+  "stage.enemyCount": "Số kẻ địch: {n}",
   "footer.built": "Xây dựng bằng",
   "error.notFound": "Không tìm thấy trang này",
   "error.failed": "Trang không tải được",
