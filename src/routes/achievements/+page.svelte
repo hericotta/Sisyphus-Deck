@@ -13,6 +13,7 @@
   import { checklist } from '#lib/checklist.svelte';
   import ChecklistBar from '#lib/components/ChecklistBar.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
+  import { openNamedEntry } from '#lib/named-entry';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -32,6 +33,19 @@
   // Each group shows its first entries until expanded; a search shows every match.
   const LIMIT = 8;
   let expanded = $state<Record<string, boolean>>({});
+  let bar: SectionNav | undefined = $state();
+  const entryId = (entry: any) => `achievement-${entry.id}`;
+  openNamedEntry((id) => {
+    for (const group of data.groups) {
+      const entry = group.entries.find((e: any) => entryId(e) === id);
+      if (!entry) continue;
+      query = '';
+      if (checklist.done.has(markOf(entry))) hideDone = false;
+      expanded[group.id] = true;
+      return true;
+    }
+    return false;
+  }, () => bar);
   let navItems = $derived(groups.map((g: any) => ({ id: `ach-${g.id}`, label: display(g.name, locale).text ?? `#${g.id}`, count: g.shown.length })));
 </script>
 
@@ -40,7 +54,7 @@
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'achievements.title')} description={t(locale, 'achievements.subtitle')} />
 
 {#if data.groups.length}
-  <SectionNav items={navItems} label={t(locale, 'common.onThisPage')} paged={!query} />
+  <SectionNav bind:this={bar} items={navItems} label={t(locale, 'common.onThisPage')} paged={!query} />
   <ChecklistBar entries={marked} bind:hideDone {locale} />
   <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'achievements.filterPlaceholder')} shown={shownCount} total={total} /></div>
   {#if !groups.length}{#if hideDone && !query}<EmptyState icon="trophy" title={t(locale, 'check.allDone')} />{:else}<NoMatch {locale} {query} onreset={() => ((query = ''), (hideDone = false))} />{/if}{/if}
@@ -57,7 +71,7 @@
             {@const title = display(entry.title, locale).text}
             {@const desc = display(entry.description, locale).text}
             {@const done = checklist.done.has(markOf(entry))}
-            <li class="slip {entry.rewards.length === 1 ? 'slip-row' : 'slip-wide'}" class:slip-done={done}>
+            <li id={entryId(entry)} class="slip {entry.rewards.length === 1 ? 'slip-row' : 'slip-wide'}" class:slip-done={done}>
               <div class="slip-main">
                 <label class="check-hit"><input type="checkbox" class="check-box check-done mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: title ?? '' })} onchange={(event) => checklist.mark(markOf(entry), event.currentTarget.checked)} /></label>
                 <div class="min-w-0 flex-1">

@@ -117,6 +117,7 @@ const characters = readJson<Character[]>('characters.json');
 const tidemarks = readJson<Tidemark[]>('tidemarks.json');
 // Placeholder pages for entries named in the textmap but not in this beta.
 const upcoming = readJson<Build['upcoming']>('upcoming.json');
+const systems = readJson<{ abyss: { routes: { slug: string }[] } }>('systems.json');
 const skills = readJson<Build['skills']>('skills.json');
 const equipment = readJson<Build['equipment']>('equipment.json');
 const items = readJson<Item[]>('items.json');
@@ -289,6 +290,7 @@ const routeSets: [string, Set<string>][] = [
   ['/items/', new Set(items.map((row) => String(row.slug)))],
   ['/enemies/', new Set(enemies.map((row) => String(row.id)))],
   // Buff rows have no page: /buffs redirects to /abyss.
+  ['/abyss/', new Set(systems.abyss.routes.map((route) => route.slug))],
   ['/recipes/', new Set(recipes.map((row) => String(row.slug)))],
   ['/stages/', new Set(stages.map((row) => String(row.id)))],
   ['/story/', new Set(story.map((row) => String(row.slug)))]

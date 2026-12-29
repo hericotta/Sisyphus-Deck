@@ -170,7 +170,7 @@ function main() {
 
   console.log('Building search index...');
   const searchDocs = buildSearchIndex({
-    characters, tidemarks, upcoming, equipment, items, enemies, stages, buffs, recipes, story: storyEntries
+    characters, tidemarks, upcoming, equipment, items, enemies, stages, recipes, story: storyEntries, systems
   });
 
   const meta = buildMeta({

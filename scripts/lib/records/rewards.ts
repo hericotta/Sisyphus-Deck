@@ -9,7 +9,7 @@ export function buildBuffs({ tableData, gameText }: Needs<'tableData' | 'gameTex
   const buffs = buffRows.map((buff) => ({
     kind: 'buff',
     id: buff.ID,
-    // No buff pages: Abyss support buffs are shown on /abyss, the rest on no page.
+    // No buff pages: the Abyss support buffs are shown on the pages of its routes, the rest on no page.
     path: String(buff.Name ?? '').startsWith('AbyssBuff') ? '/abyss' : null,
     name: gameText(buff.Name),
     description: gameText(buff.Des),

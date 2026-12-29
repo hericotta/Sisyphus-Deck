@@ -143,6 +143,40 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'search-everything',
+    date: '2026-12-29',
+    title: {
+      vi: 'Tìm kiếm ra mọi mục trên trang',
+      en: 'Search finds everything on the site',
+      ja: 'サイト全体を検索できるように',
+      ru: 'Поиск по всему сайту',
+      zh: '搜索覆盖全站内容'
+    },
+    points: [
+      {
+        vi: 'Ô tìm kiếm nay tìm được cả các trang, kênh Liên Lạc, Thẻ Bài Boong Tàu, Bí Cảnh Vực Thẳm, thành tựu, nhiệm vụ và hướng dẫn. Bấm vào kết quả là đến đúng mục đó, kể cả khi mục đang được gấp lại.',
+        en: 'Search now also finds pages, banners, Deck Defense cards, the Abyss, achievements, missions and guides. A result takes you straight to the entry, even if it was folded away.',
+        ja: '各ページ、スカウト、甲板防衛戦のカード、深淵秘境、アチーブメント、任務、ガイドも検索できるようになりました。結果を選ぶと、折りたたまれている項目もその場所が開きます。',
+        ru: 'Теперь поиск находит и страницы, баннеры, карты «Обороны палубы», Бездну, достижения, задания и руководства. Результат ведёт прямо к нужной записи, даже если она была свёрнута.',
+        zh: '现在还能搜到各个页面、频段、甲板保卫战卡牌、深渊秘境、成就、任务和引导。点击结果会直接打开对应条目，即使它原本是折叠的。'
+      },
+      {
+        vi: 'Trang của nhân vật và Vết Triều chưa có chỉ số nay hiện hồ sơ hoặc hiệu ứng ngay cạnh hình.',
+        en: 'Characters and Tidemarks without stats yet now show their profile or effect right beside the picture.',
+        ja: 'ステータスがまだないキャラクターと汐痕のページでは、プロフィールや効果を画像の横に表示します。',
+        ru: 'У персонажей и Следов прилива, для которых ещё нет характеристик, рядом с изображением теперь показан профиль или эффект.',
+        zh: '尚无属性数据的角色与汐痕，现在会在立绘旁显示档案或效果。'
+      },
+      {
+        vi: 'Trên máy tính, chương đang mở ở trang Cốt truyện trải hết chiều ngang. Bảng cấp người chơi chia theo từng 20 cấp. Nhật ký này gom theo ngày.',
+        en: 'On computers, the open chapter of the Story page uses the full width. The player level table goes 20 levels at a time. This devlog is sorted by day.',
+        ja: 'パソコンでは、ストーリーで開いた章の一覧が横幅いっぱいに広がります。プレイヤーレベルの表は20レベルずつ、この開発日誌は日ごとにまとまりました。',
+        ru: 'На компьютере открытая глава на странице сюжета занимает всю ширину. Таблица уровней игрока разбита по 20 уровней, а записи этого дневника — по дням.',
+        zh: '在电脑上，剧情页打开的章节会占满整行。玩家等级表按每 20 级分段，本日志则按日期归组。'
+      }
+    ]
+  },
+  {
     id: 'equipment-descriptions',
     date: '2026-12-29',
     title: {

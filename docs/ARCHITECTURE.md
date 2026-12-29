@@ -288,8 +288,8 @@ provenance, source hashes) and `scripts/validate-skill-descriptions.ts`.
   (outdated counts/routes).
 - Orphaned admin-era strings in messages (`admin.*`, `database.*`, `nav.dock*`) and
   `.env.example` (`ADMIN_*`, `npm run admin:hash`); no code uses them.
-- Skill records and `search-index.json` still carry `/skills/...` paths even though the
-  public section was removed; skills are filtered out of public search at runtime.
+- Skill records still carry `/skills/...` paths even though the public section was removed;
+  `search-index.json` holds no skills.
 - `validate-data.ts` hard-codes counts; `systems.json` and `upcoming.json` are not validated.
 - Duplicated `activeBreak()` logic in `routes/compare/+page.server.ts`; unreachable code in
   `routes/tidemarks/+page.server.ts`; unused exports in `src/lib/server/data.ts`.

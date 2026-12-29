@@ -2120,6 +2120,12 @@ body:has(main .page-path) .topbar-path {
   }
 }
 
+/* The entry that the address names, opened by named-entry.ts. */
+[data-named] {
+  outline: 2px solid var(--color-crimson-500);
+  outline-offset: 3px;
+}
+
 /* Character story chapters: long-form reading text. */
 .story-chapter > summary {
   list-style: none;

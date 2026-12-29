@@ -191,6 +191,9 @@ export function domainPageLinks(domain: Domain): (DomainLink & { href: string })
   return out;
 }
 
+/** The words of a page's address: people type "gacha" for a page the menu calls by the game's name. */
+export const addressWords = (href: string) => href.slice(1).replace(/[/-]/g, ' ');
+
 /** Domains listed in the sidebar and on the home page. */
 export const navDomains = domains.filter((domain) => domain.id !== 'codex' && domain.id !== 'profile');
 

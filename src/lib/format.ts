@@ -266,7 +266,7 @@ export function typeTone(type: string): string {
       return 'chip';
     case 'enemy':
       return 'chip-ember';
-    case 'buff':
+    case 'banner':
       return 'chip-gold';
     case 'recipe':
       return 'chip-jade';
@@ -285,9 +285,15 @@ export function typeLabel(locale: Locale, type: string): string {
     item: { vi: 'Vật phẩm', en: 'Item', ja: 'アイテム', ru: 'Предмет', zh: '物品' },
     enemy: { vi: 'Kẻ địch', en: 'Enemy', ja: '敵', ru: 'Враг', zh: '敌人' },
     stage: { vi: 'Màn chơi', en: 'Stage', ja: 'ステージ', ru: 'Этап', zh: '关卡' },
-    buff: { vi: 'Hiệu ứng', en: 'Buff', ja: 'バフ', ru: 'Эффект', zh: '增益' },
     recipe: { vi: 'Công thức', en: 'Recipe', ja: 'レシピ', ru: 'Рецепт', zh: '配方' },
-    story: { vi: 'Cốt truyện', en: 'Story', ja: 'ストーリー', ru: 'Сюжет', zh: '剧情' }
+    story: { vi: 'Cốt truyện', en: 'Story', ja: 'ストーリー', ru: 'Сюжет', zh: '剧情' },
+    page: { vi: 'Trang', en: 'Page', ja: 'ページ', ru: 'Страница', zh: '页面' },
+    banner: { vi: 'Kênh', en: 'Banner', ja: 'スカウト', ru: 'Баннер', zh: '频段' },
+    card: { vi: 'Thẻ Bài Boong Tàu', en: 'Deck Defense', ja: '甲板防衛戦', ru: 'Оборона палубы', zh: '甲板保卫战' },
+    abyss: { vi: 'Bí Cảnh Vực Thẳm', en: 'Abyss', ja: '深淵秘境', ru: 'Бездна', zh: '深渊秘境' },
+    achievement: { vi: 'Thành tựu', en: 'Achievement', ja: 'アチーブメント', ru: 'Достижение', zh: '成就' },
+    task: { vi: 'Nhiệm vụ', en: 'Mission', ja: '任務', ru: 'Задание', zh: '任务' },
+    guide: { vi: 'Hướng dẫn', en: 'Guide', ja: 'ガイド', ru: 'Руководство', zh: '引导' }
   };
   return labels[type]?.[locale] ?? type;
 }

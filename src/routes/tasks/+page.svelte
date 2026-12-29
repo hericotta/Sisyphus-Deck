@@ -11,6 +11,7 @@
   import { checklist } from '#lib/checklist.svelte';
   import ChecklistBar from '#lib/components/ChecklistBar.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
+  import { openNamedEntry } from '#lib/named-entry';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -41,6 +42,22 @@
   const LIMIT = 10;
   let expanded = $state<Record<string, boolean>>({});
   const cut = (id: string, list: any[]) => (expanded[id] || query ? list : list.slice(0, LIMIT));
+  let bar: SectionNav | undefined = $state();
+  const taskId = (kind: string, task: any) => `task-${kind}-${task.id}`;
+  /** Day of the beginner task that the address names. */
+  let namedDay = $state<unknown>();
+  openNamedEntry((id) => {
+    for (const kind of KINDS) {
+      const task = (data.tasks[kind.id] ?? []).find((entry: any) => taskId(kind.id, entry) === id);
+      if (!task) continue;
+      query = '';
+      if (ONCE.includes(kind.id) && checklist.done.has(markOf(task))) hideDone = false;
+      expanded[kind.id] = true;
+      namedDay = task.day;
+      return true;
+    }
+    return false;
+  }, () => bar);
   let navItems = $derived(kinds.map((kind) => ({ id: `tasks-${kind.id}`, label: t(locale, kind.label), count: filtered[kind.id].length })));
 </script>
 
@@ -48,18 +65,19 @@
 
 <PageHeader domain="systems" microLabel={t(locale, 'domain.systems.micro')} title={t(locale, 'tasks.title')} description={t(locale, 'tasks.subtitle')} />
 
-<SectionNav items={navItems} label={t(locale, 'common.onThisPage')} paged={!query} />
+<SectionNav bind:this={bar} items={navItems} label={t(locale, 'common.onThisPage')} paged={!query} />
 <ChecklistBar entries={marked} bind:hideDone note={t(locale, 'tasks.checkNote')} {locale} />
 <div class="mb-4"><ListFilter bind:value={query} placeholder={t(locale, 'tasks.filterPlaceholder')} shown={shownCount} total={total} /></div>
 {#if !kinds.length}<NoMatch {locale} {query} onreset={() => ((query = ''), (hideDone = false))} />{/if}
 
-{#snippet taskList(list: any[], once: boolean)}
+{#snippet taskList(list: any[], kind: string)}
+  {@const once = ONCE.includes(kind)}
   <ul class="slips row-pairs">
     {#each list as task (task.id)}
       {@const title = display(task.title, locale).text}
       {@const desc = display(task.description, locale).text}
       {@const done = once && checklist.done.has(markOf(task))}
-      <li class="slip slip-wide" class:slip-done={done}>
+      <li id={taskId(kind, task)} class="slip slip-wide" class:slip-done={done}>
         <div class="slip-main">
           {#if once}<label class="check-hit"><input type="checkbox" class="check-box check-done mt-0.5" checked={done} disabled={!checklist.ready} aria-label={tf(locale, 'check.mark', { name: [title, desc !== title && desc].filter(Boolean).join(' - ') })} onchange={(event) => checklist.mark(markOf(task), event.currentTarget.checked)} /></label>{/if}
           <div class="min-w-0 flex-1">
@@ -80,14 +98,14 @@
       {#if kind.id === 'novice'}
         <div class="space-y-3">
           {#each noviceDays as day (day)}
-            <details class="fold" open={day === noviceDays[0] || Boolean(query)}>
+            <details class="fold" open={day === noviceDays[0] || day === namedDay || Boolean(query)}>
               <summary class="cursor-pointer py-1 text-sm font-medium text-foam-300 hover:text-foam-100">{tf(locale, 'tasks.day', { day: String(day ?? '—') })}</summary>
-              <div class="mt-1.5">{@render taskList(filtered.novice.filter((task: any) => task.day === day), true)}</div>
+              <div class="mt-1.5">{@render taskList(filtered.novice.filter((task: any) => task.day === day), kind.id)}</div>
             </details>
           {/each}
         </div>
       {:else}
-        {@render taskList(cut(kind.id, filtered[kind.id]), kind.id === 'main')}
+        {@render taskList(cut(kind.id, filtered[kind.id]), kind.id)}
         {#if !query}<ShowMore bind:expanded={() => expanded[kind.id] ?? false, (v) => (expanded[kind.id] = v)} total={filtered[kind.id].length} limit={LIMIT} {locale} />{/if}
       {/if}
     </section>

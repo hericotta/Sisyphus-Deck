@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getSearchIndex, search } from '#lib/server/data';
+import { getSearchDocs, search } from '#lib/server/data';
 import { paginate } from '#lib/pagination';
 import { localizedLoad } from '#lib/server/locale-projection';
 import { bestLine, cutAround, writtenAs } from '#lib/search-text';
@@ -24,7 +24,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
   const type = (url.searchParams.get('type') ?? '').trim();
   // With a query, the types that have a match and how many; without one, every type in the index.
   const all = q ? search(q) : [];
-  const typeCounts = new Map<string, number>(getSearchIndex().map((doc) => [doc.type, 0]));
+  const typeCounts = new Map<string, number>(getSearchDocs().map((doc) => [doc.type, 0]));
   for (const doc of all) typeCounts.set(doc.type, typeCounts.get(doc.type)! + 1);
   const results = (type ? all.filter((doc) => doc.type === type) : all).slice(0, LIMIT);
   const page = paginate(results, url.searchParams.get('page'), 30);
@@ -32,7 +32,7 @@ export const load: PageServerLoad = localizedLoad(({ url, locals }) => {
     ...page,
     items: page.items.map((doc) => {
       const marks = wanted(doc, q, locals.locale);
-      return { type: doc.type, path: doc.path, name: doc.name, snippet: excerpt(doc, marks, locals.locale), iconSrc: doc.iconSrc, marks };
+      return { type: doc.type, path: doc.path, name: doc.name, snippet: excerpt(doc, marks, locals.locale), icon: doc.icon, iconSrc: doc.iconSrc, marks };
     }),
     baseUrl: `${url.pathname}${url.search}`,
     filters: { q, type },
