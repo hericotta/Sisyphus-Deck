@@ -1800,6 +1800,48 @@
   .section-list > li {
     @apply shrink-0;
   }
+
+  /* A row that scrolls sideways (scroll-row.ts): it fades on the sides that hide something. */
+  .scroll-row {
+    --row-fade: 3.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-row {
+      scroll-behavior: smooth;
+    }
+  }
+  .scroll-row[data-more='start'] {
+    mask-image: linear-gradient(to right, transparent, #000 var(--row-fade));
+  }
+  .scroll-row[data-more='end'] {
+    mask-image: linear-gradient(to left, transparent, #000 var(--row-fade));
+  }
+  .scroll-row[data-more='both'] {
+    mask-image: linear-gradient(to right, transparent, #000 var(--row-fade) calc(100% - var(--row-fade)), transparent);
+  }
+  /* Its buttons (RowSteps), for a mouse. */
+  .row-step {
+    @apply pointer-events-auto absolute top-1/2 z-30 h-7 w-7 -translate-y-1/2;
+    display: none;
+  }
+  .row-step[data-side='start'] {
+    left: 0;
+  }
+  .row-step[data-side='end'] {
+    right: 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .scroll-row:is([data-more='start'], [data-more='both']) ~ .row-step[data-side='start'],
+    .scroll-row:is([data-more='end'], [data-more='both']) ~ .row-step[data-side='end'] {
+      display: var(--row-step, inline-grid);
+    }
+  }
+  /* Below the computer layout the bar of a detail page floats at the bottom, away from its buttons. */
+  @media (width < 64rem) {
+    .detail-tabs-bar {
+      --row-step: none;
+    }
+  }
   .section-nav-link:hover {
     border-color: #c9b79f;
   }
@@ -1961,6 +2003,37 @@ html[data-theme='light'] ::selection {
 @media (min-width: 640px) and (max-width: 1023px) {
   .detail-hero-art img {
     height: 26rem;
+  }
+}
+/* A figure from the story in the place of the splash art (StoryFigure). Its sheet is wider than the
+   box: the figure keeps its height and shape and stands in the middle. */
+.detail-hero-art > figure:has([data-story-figure]) {
+  mask-image: linear-gradient(#000 11rem, rgb(0 0 0 / 0.3) 19rem);
+}
+.detail-hero-art [data-story-figure] {
+  left: 50%;
+  position: relative;
+  width: max-content;
+  max-width: none;
+  height: 22rem;
+  margin: 0;
+  translate: -50%;
+}
+.detail-hero-art [data-story-figure] > img {
+  height: 100%;
+  mask-image: none;
+}
+@media (min-width: 640px) {
+  .detail-hero-art [data-story-figure] {
+    height: 26rem;
+  }
+}
+@media (min-width: 1024px) {
+  .detail-hero-art > figure:has([data-story-figure]) {
+    mask-image: linear-gradient(90deg, transparent, #000 34%);
+  }
+  .detail-hero-art [data-story-figure] {
+    height: 33rem;
   }
 }
 /* Tidemark art is wide or square: the text follows right below it. */

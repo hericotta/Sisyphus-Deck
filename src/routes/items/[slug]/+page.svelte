@@ -37,7 +37,7 @@
   thumbIcon="package"
   rarity={item.rareLevel}
   place={data.place}
-  tabs={tabs.length > 1 ? tabs : []}
+  {tabs}
 >
   {#snippet chips()}
     <a class="chip chip-gold" href={`/items?${item.inGame ? '' : 'tab=names&'}category=${item.category}`}><RubyText text={itemCategoryLabel(locale, item.category)} /></a>

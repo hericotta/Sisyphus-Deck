@@ -285,5 +285,49 @@ export const navigationTests = [
       }
       ctx.setActual(`Every section link kept its mark, and the mark followed the reader back up, on ${checked.join(' and ')}.`);
     }
+  },
+  {
+    id: 'NAV-010',
+    name: 'A section bar wider than the page shows that it goes on',
+    suite: 'navigation',
+    tags: ['regression', 'accessibility'],
+    severity: 'P3',
+    preconditions: 'The item list and a character page have more sections than their bar can show at once.',
+    steps: [
+      'Open the page on a narrow computer window and read which sides of the bar hide something.',
+      'Press the button at the end of the bar until it is gone and assert the last section is in view.',
+      'Scroll the page down and assert the marked section is in view on the bar.'
+    ],
+    expected: 'The bar can be moved with a mouse, moves with the reader, and never moves the page.',
+    async run(ctx) {
+      const character = ctx.fixtures.character;
+      assert(character, 'No character fixture available');
+      const page = ctx.page;
+      const checked = [];
+      await page.setViewportSize({ width: 1100, height: 800 });
+      for (const path of ['/items', character.path]) {
+        await ctx.goto(path);
+        const row = page.locator('main .section-nav .scroll-row, main .detail-tabs.scroll-row');
+        await page.waitForFunction(() => document.querySelector('main :is(.section-nav, .detail-tabs-bar) .scroll-row[data-more]'), null, { timeout: 15000 });
+        assertEqual(await row.getAttribute('data-more'), 'end', `The bar of ${path} does not say that it goes on`);
+        const end = page.locator('main .row-step[data-side="end"]:visible');
+        for (let press = 0; press < 10 && (await end.count()); press += 1) {
+          await end.click({ timeout: 5000 });
+          await page.waitForTimeout(600);
+        }
+        assertEqual(await row.getAttribute('data-more'), 'start', `The button of ${path} does not reach the end of the bar`);
+        assertEqual(await page.evaluate(() => window.scrollY), 0, `The button of the bar moved the page ${path}`);
+        await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight / 2, behavior: 'instant' }));
+        await page.waitForTimeout(900);
+        const seen = await row.evaluate((bar) => {
+          const mark = [...bar.querySelectorAll('[aria-current]')].find((link) => link.offsetParent)?.getBoundingClientRect();
+          const box = bar.getBoundingClientRect();
+          return Boolean(mark && mark.left >= box.left - 1 && mark.right <= box.right + 1);
+        });
+        assert(seen, `The marked section is out of view on the bar of ${path}`);
+        checked.push(path);
+      }
+      ctx.setActual(`The bars of ${checked.join(' and ')} show that they go on, move by button, and keep the marked section in view.`);
+    }
   }
 ];
