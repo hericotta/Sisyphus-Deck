@@ -123,7 +123,7 @@ export function buildResourceTotals({
 }
 
 /** "<color=#474747>【出航里程】</color>": the game's colours and sizes are not the site's. */
-const plain = (text: string) => text.replace(/<[^>]+>/g, '').replace(/^ +$/gm, '');
+const plain = (text: string) => text.replace(/<\/?(?:color|size)(?:=[^<>]*)?>/g, '').replace(/^ +$/gm, '');
 const withoutTags = (text: GameText | null): GameText | null => text && {
   ...text,
   zh: text.zh && plain(text.zh),
