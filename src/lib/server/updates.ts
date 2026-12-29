@@ -143,6 +143,41 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'formation-bonus',
+    date: '2026-12-29',
+    title: {
+      vi: 'Thưởng đội hình và nguồn của trang phục',
+      en: 'Formation bonuses, and where outfits come from',
+      ja: '編成ボーナスと衣装の入手方法',
+      ru: 'Бонусы состава и откуда берутся наряды',
+      zh: '编队加成与时装来源'
+    },
+    points: [
+      {
+        vi: 'Trang nhân vật Thủ Hộ và Sát Thương 4★, 5★ nay ghi phần thưởng mà nhân vật mang lại cho cả đội. Trang Hướng dẫn có đủ các mức và cách cộng dồn.',
+        en: 'The pages of 4★ and 5★ Defense and Attack characters now say what they add for the whole team. The Guides page lists every bonus and explains how they add up.',
+        ja: '4★・5★のディフェンスとアタックのキャラクターのページに、チーム全体に与えるボーナスを載せました。すべての数値と計算のしかたはガイドのページにあります。',
+        ru: 'На страницах персонажей 4★ и 5★ классов «Защита» и «Атака» теперь указано, что они дают всему отряду. Все бонусы и то, как они складываются, описаны в руководствах.',
+        zh: '4★和5★铁卫、泯灭角色的页面现在会写明其为全队提供的加成。引导页列出全部数值以及计算方式。'
+      },
+      {
+        vi: 'Trang phục được tặng kèm Vết Triều nay có liên kết đến Vết Triều đó, và ngược lại.',
+        en: 'Outfits that come with a Tidemark now link to it, and the Tidemark links back.',
+        ja: '汐痕に付属する衣装から、その汐痕のページへ移動できるようになりました。汐痕のページからも衣装を見られます。',
+        ru: 'Наряды, которые выдаются вместе со Следом прилива, теперь ссылаются на него, а он — на них.',
+        zh: '随汐痕附赠的时装现在可以直接跳转到对应汐痕，反之亦然。'
+      },
+      {
+        vi: 'Trang Hướng dẫn có thêm mục Bạn bè trợ chiến: cách mượn một nhân vật của bạn bè.',
+        en: 'The Guides page has a new topic, Friend Assist: how borrowing a character from a friend works.',
+        ja: 'ガイドに「フレンド支援」を追加しました。フレンドのキャラクターを1人借りるときのルールです。',
+        ru: 'В руководствах появилась тема «Помощь друзей»: как взять в бой персонажа друга.',
+        zh: '引导页新增“好友助战”：借用一名好友角色的规则。'
+      }
+    ],
+    link: { href: '/guide#topic-mechanics-team', label: { vi: 'Xem Thưởng đội hình', en: 'See the formation bonuses', ja: '編成ボーナスを見る', ru: 'Посмотреть бонусы состава', zh: '查看编队加成' } }
+  },
+  {
     id: 'search-everything',
     date: '2026-12-29',
     title: {

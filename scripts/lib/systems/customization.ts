@@ -2,7 +2,9 @@
 import { splashBase } from '../art.ts';
 import type { Character, GameText, Needs } from '../types.ts';
 
-export function addOutfits({ tableData, mediaSrc, characters, textOrNull }: Needs<'tableData' | 'mediaSrc' | 'characters' | 'textOrNull'>) {
+export function addOutfits({ tableData, mediaSrc, characters, tidemarkById, textOrNull }: Needs<'tableData' | 'mediaSrc' | 'characters' | 'tidemarkById' | 'textOrNull'>) {
+  // Skin.SourceType 5: the first copy of a Tidemark brings the outfit (UI.BoxChoose.NewSubCardSkin).
+  const tidemarkOf = new Map((tableData.Skin || []).filter((row) => row.SourceType === 5).map((row) => [row.ID, tidemarkById.get(Number(row.Source))]));
   // A character without a table row (upcoming.ts) has the texts of the first outfit.
   const unlisted = characters.filter((hero) => !hero.raw).map((hero) => ({ ID: hero.id * 100 + 1, HeroID: hero.id, SkinName: `SkinName.${hero.id}01`, SkinDes: `SkinDes.${hero.id}01` }));
   const outfits = [...(tableData.Skin || []), ...unlisted]
@@ -25,7 +27,12 @@ export function addOutfits({ tableData, mediaSrc, characters, textOrNull }: Need
     const base = hero.assets?.base;
     hero.outfits = outfits
       .filter((outfit) => outfit.heroId === hero.id)
-      .map((outfit, index) => ({ ...outfit, imageSrc: outfitArt(base, outfit.id, index) }));
+      .map((outfit, index) => {
+        const imageSrc = outfitArt(base, outfit.id, index);
+        const tidemark = tidemarkOf.get(outfit.id);
+        if (tidemark) tidemark.outfit = { path: `${hero.path}#outfits`, imageSrc };
+        return { ...outfit, imageSrc, tidemarkPath: tidemark?.path ?? null };
+      });
     if (hero.assets) {
       hero.assets.fullBodySrc = base ? mediaSrc('tachie', base) : null;
       hero.assets.photoSrc = base ? mediaSrc('photos', `farewell_photo_${base}`) : null;

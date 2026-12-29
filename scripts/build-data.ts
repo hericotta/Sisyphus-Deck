@@ -29,6 +29,7 @@ import { buildBlockGame, buildExpedition, buildKitchen, buildScratchCards } from
 import { buildMiniGames } from './lib/systems/mini-games.ts';
 import { buildGacha, buildGachaOdds, buildLimitedBanners, buildTextBanners } from './lib/systems/gacha.ts';
 import { buildGuides } from './lib/systems/guides.ts';
+import { addTeamBonus } from './lib/systems/team-bonus.ts';
 import { buildLife } from './lib/systems/life.ts';
 import { buildPhone } from './lib/systems/phone.ts';
 import { buildPlayerLevel, buildTasks } from './lib/systems/progression.ts';
@@ -133,7 +134,8 @@ function main() {
   const { achievementTypes, tasks } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
   const gachaBanners = buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterById, rewardRef, textOrNull });
   const textBanners = buildTextBanners({ tableData, zhMap, tidemarks, characters, rewardRef, textOrNull });
-  addOutfits({ tableData, mediaSrc, characters, textOrNull });
+  addOutfits({ tableData, mediaSrc, characters, tidemarkById, textOrNull });
+  addTeamBonus({ tableData, textOrNull, characters });
   const abyss = buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, textOrNull });
   const life = buildLife({ tableData, zhMap, mediaSrc, iconSrc, textOrNull });
   const sdeck = buildDeckBattle({

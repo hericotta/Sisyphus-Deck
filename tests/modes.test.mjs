@@ -337,6 +337,42 @@ test('hero class follows Unit.Occupation (FormationBonus: 1 guard, 2 damage, 3 s
   assert.equal(heroes.get(3004).damage?.key, 'physical');
 });
 
+test('the formation bonus follows FormationBonus and adds up as on the Comicup 33 screen', () => {
+  const characters = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', 'characters.json'), 'utf8'));
+  const rows = table('FormationBonus');
+  for (const hero of characters) {
+    const row = rows.find((entry) => entry.Occupation === hero.role?.id && entry.RareLevel === hero.rareLevel && entry.Value);
+    if (!row) assert.equal(hero.teamBonus ?? null, null, `${hero.id} has a bonus the table does not give`);
+    else assert.ok(hero.teamBonus.zh.endsWith(`${row.Value / 100}%`), `${hero.id}: ${hero.teamBonus.zh}`);
+  }
+  const bonus = (id) => characters.find((hero) => hero.id === id).teamBonus;
+  assert.equal(bonus(5002).zh, '全队血量上限提升2%');
+  assert.equal(bonus(5001).vi, 'Tấn Công cơ bản toàn đội tăng 0,15%');
+  // The game leaves the number of supports open: neither a page nor the guide may name one.
+  assert.equal(bonus(5003), null);
+  const group = systems.guides.find((category) => category.id === 'mechanics').groups.find((entry) => entry.id === 'team');
+  assert.deepEqual(group.items.map((item) => item.title.en), ['Defense', 'Attack', 'Support', 'How It Adds Up']);
+  assert.doesNotMatch(group.items[2].text.zh, /\d/);
+  // Fang, Heming, Severin, Zero and Sacador: the screen showed 2% and 0.3%.
+  assert.match(group.items[3].text.zh, /血量上限提升2%，全队基础攻击提升0\.3%/);
+});
+
+test('an outfit and the Tidemark it comes with name each other', () => {
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'normalized', name), 'utf8'));
+  const characters = read('characters.json');
+  const tidemarks = read('tidemarks.json');
+  const outfits = characters.flatMap((hero) => hero.outfits.filter((outfit) => outfit.tidemarkPath).map((outfit) => ({ hero, outfit })));
+  assert.equal(outfits.length, 20);
+  for (const { hero, outfit } of outfits) {
+    const card = tidemarks.find((entry) => entry.path === outfit.tidemarkPath);
+    assert.equal(card.heroId, hero.id, `${outfit.id} belongs to another character`);
+    // The link says "the Tidemark of the same name".
+    for (const language of ['zh', 'vi', 'en', 'ja', 'ru']) assert.equal(card.name[language], outfit.name[language], `${outfit.id} ${language}`);
+    assert.deepEqual(card.outfit, { path: `${hero.path}#outfits`, imageSrc: outfit.imageSrc });
+  }
+  assert.equal(tidemarks.filter((card) => card.outfit).length, 20);
+});
+
 test('shops and achievements match the beta screens', () => {
   const shops = new Map(systems.shops.map((shop) => [shop.id, shop]));
   const daily = new Map(shops.get(3).items.map((item) => [item.id, item]));

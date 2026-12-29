@@ -94,7 +94,7 @@
       .filter((voice: any) => voice.line || voice.audio)
   );
   let outfits = $derived(
-    (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text, image: r2Src(outfit.imageSrc) }))
+    (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text, image: r2Src(outfit.imageSrc), tidemark: outfit.tidemarkPath }))
   );
   // One clip at a time; the background music is lowered while a clip plays.
   let voiceAudio: HTMLAudioElement | null = null;
@@ -170,6 +170,8 @@
     ...attributeStats(character.levels, selectedLevel, locale),
     ...breakBonusStats(character.breaks, level, locale).map((stat) => ({ ...stat, accent: true }))
   ]);
+
+  let teamBonus = $derived(display(character.teamBonus, locale));
 
   // In the order of the page. Small screens show one part of them at a time.
   let hasStats = $derived(character.levels.length > 0);
@@ -286,6 +288,9 @@
           {/if}
         {/snippet}
       </LevelStats>
+      {#if teamBonus.text}
+        <p class="mt-3 text-xs leading-5 text-foam-300"><a class="link" href="/guide#topic-mechanics-team">{t(locale, 'characters.teamBonus')}</a> · <RubyText text={teamBonus.text} /></p>
+      {/if}
       <a href="/compare?ids={character.id}&level={level}" class="btn btn-ghost mt-3 h-9 w-full"><Icon name="table" size={14} />{t(locale, 'characters.compare')}</a>
     {:else}
       <!-- No stats yet: the profile and the Tidemark stand in their place. -->
@@ -468,6 +473,7 @@
                     <div class="min-w-0">
                       <p class="text-sm font-medium text-foam-100"><RubyText text={outfit.name} /></p>
                       {#if outfit.description}<p class="mt-1 text-xs leading-5 wrap-anywhere text-foam-400"><RubyText text={outfit.description} /></p>{/if}
+                      {#if outfit.tidemark}<a href={outfit.tidemark} class="link mt-1.5 inline-block text-xs"><RubyText text={t(locale, 'characters.outfitTidemark')} /></a>{/if}
                     </div>
                   </li>
                 {/each}

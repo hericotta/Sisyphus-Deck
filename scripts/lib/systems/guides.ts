@@ -1,6 +1,7 @@
 /** Tutorial lines and the explanations the game gives of its own terms. */
 import { literal } from '../textmap.ts';
 import { deckRules } from './deck-battle.ts';
+import { teamBonusGuide } from './team-bonus.ts';
 import type { GameText, Needs } from '../types.ts';
 
 /** One explanation; the tutorial lines have no title. */
@@ -45,6 +46,12 @@ export function buildGuides({ zhMap, tableData, textOrNull }: Needs<'zhMap' | 't
       id: 'mechanics',
       title: literal('术语与机制', 'Thuật ngữ & cơ chế', 'Terms & Mechanics'),
       groups: [
+        group('team', literal('编队加成', 'Thưởng đội hình', 'Formation Bonus'), teamBonusGuide({ tableData, textOrNull })),
+        group('assist', textOrNull('UI.Friend.Assist.Title')!, [
+          ...lines(['UI.Friend.Assist.EmptyBrief', '14114']),
+          // From the messages the game answers with: 14115 and 14117.
+          { title: null, text: literal('部分关卡不支持好友助战；冷却中的好友助战暂时无法选择', 'Một số ải không cho dùng trợ chiến; nhân vật trợ chiến đang hồi thì tạm thời chưa chọn được', 'Some stages do not allow friend assists, and an assist on cooldown cannot be picked for the moment') }
+        ]),
         group('status', literal('状态效果', 'Hiệu ứng trạng thái', 'Status Effects'), named([['BuffName.3001', 'BuffDes.3001'], ['BuffName.6012', 'BuffDes.6012']])),
         group('abyss', literal('深渊支援效果', 'Hỗ trợ Vực Thẳm', 'Abyss Support Effects'), named([90001, 90002, 90003, 90004, 90005, 90006, 90007].map((id) => [`AbyssBuffName.${id}`, `AbyssBuffDes.${id}`]))),
         group('growth', literal('角色成长', 'Phát triển nhân vật', 'Character Growth'), lines(['UI.HeroWarehouse.Growth.CapHint', 'UI.HeroWarehouse.Likability.Hint', 'UI.DoubleFavorabilityTip', 'UI.HeroWarehouse.SubCard.EmptyHint', 'UI.HeroWarehouse.SubCard.StoryHint'])),

@@ -8060,6 +8060,26 @@
    "zh": "黛青云纹虎头鞋，浅口轻露白皙足面，鞋首小虎俏皮仰首，尽显少年灵动意气。",
    "vi": "Giày đầu hổ màu xanh đen thêu vân mây, cổ giày thấp để lộ mu bàn chân trắng trẻo, chú hổ nhỏ ở mũi giày tinh nghịch ngẩng đầu, toát lên vẻ lanh lợi, hăng hái của cậu thiếu niên.",
    "en": "Dark blue-green tiger-head shoes with cloud patterns. The low opening shows a little of the fair instep, and the small tiger on the toe lifts its head playfully, full of the boy's lively spirit."
+  },
+  "UI.Formation.Bonus.MaxHp": {
+   "zh": "全队血量上限提升{0}",
+   "vi": "HP Tối Đa toàn đội tăng {0}",
+   "en": "Team Max HP +{0}"
+  },
+  "UI.Friend.Assist.Title": {
+   "zh": "好友助战",
+   "vi": "Bạn bè trợ chiến",
+   "en": "Friend Assist"
+  },
+  "UI.Friend.Assist.EmptyBrief": {
+   "zh": "可借用 1 名好友角色助战",
+   "vi": "Có thể mượn 1 nhân vật của bạn bè để trợ chiến",
+   "en": "You can borrow 1 character from a friend to assist you"
+  },
+  "14114": {
+   "zh": "不能携带与己方编队相同的助战角色",
+   "vi": "Không thể mang nhân vật trợ chiến trùng với nhân vật trong đội hình của bạn",
+   "en": "An assist character cannot be the same as one in your own team"
   }
  }
 }

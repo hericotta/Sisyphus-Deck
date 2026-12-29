@@ -695,5 +695,39 @@ export const detailTests = [
       }
       ctx.setActual(`${seen.join(', ')}: 6 shards each, every node opened, no level slider.`);
     }
+  },
+  {
+    id: 'DET-017',
+    name: 'The formation bonus leads to its topic of the guide, and an outfit and its Tidemark to each other',
+    suite: 'details',
+    tags: ['regression', 'navigation'],
+    severity: 'P2',
+    preconditions: 'Fang (5002, Defense 5★) has a formation bonus and an outfit that comes with Tidemark 500201; Sacador (5003, Support) has no bonus.',
+    steps: [
+      'Open /characters/5002, read the formation bonus and follow it.',
+      'Assert that the topic of the guide is open and names the same bonus.',
+      'Open /characters/5003 and assert that no bonus is shown.',
+      'Open /tidemarks/500201, follow the outfit, then follow the Tidemark link of that outfit.'
+    ],
+    expected: 'The bonus is explained in the guide, a Support shows none, and the links between outfit and Tidemark lead both ways.',
+    async run(ctx) {
+      const { page } = ctx;
+      const bonusLink = page.locator('main a[href="/guide#topic-mechanics-team"]');
+      await ctx.goto('/characters/5002');
+      assertIncludes(await bonusLink.locator('..').innerText(), '2%', 'Fang does not show the formation bonus');
+      await bonusLink.click();
+      const topic = page.locator('#topic-mechanics-team');
+      await topic.locator('dl').waitFor({ state: 'visible' });
+      assertIncludes(await topic.innerText(), '5★', 'The topic does not list the bonus of 5★ characters');
+      await ctx.goto('/characters/5003');
+      assertEqual(await bonusLink.count(), 0, 'A Support shows a bonus the game does not give');
+      await ctx.goto('/tidemarks/500201');
+      await page.locator('main a[href="/characters/5002#outfits"]').click();
+      const outfit = page.locator('#outfits a[href="/tidemarks/500201"]');
+      await outfit.waitFor({ state: 'visible' });
+      await outfit.click();
+      await page.waitForURL('**/tidemarks/500201');
+      ctx.setActual('The bonus opened its topic, Sacador showed none, and outfit and Tidemark led to each other.');
+    }
   }
 ];
