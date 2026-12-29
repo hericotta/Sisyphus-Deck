@@ -118,10 +118,19 @@ npm scripts: `archive:crawl`, `archive:config`, `archive:story-overlay`, `archiv
   `sprites` are the figures on screen, `dim` marks those who are not talking.
 - `scripts/archive/build-story-overlay.ts` keeps only exact `FileName` matches against
   `AvgConfig` (with the rows of the later build) and writes `data/archive-overlay/story-lines.json`
-  (committed; **90 chapters, 5,145 lines**, plus `bg`/`bgFile`/`bgm` references). A line
+  (committed; **90 chapters, 5,171 lines**, plus `bg`/`bgFile`/`bgm` references). A line
   carries `bg` only where the background changes (150) and `art`, the sprite of the one
-  figure who is lit (3,166).
-- `extraChapters` in the same file holds the 27 scripts `01001001bb` … `01002009ps` (797 lines): another version of
+  figure who is lit (3,140).
+- `data/archive-overlay/story-edits.json` holds what the game's own script files (CSV, read on
+  2026-12-28) say differently from the archive's copy: 47 scripts, 168 lines in, 112 lines out.
+  The archive keeps only the first option of a choice and runs the answers to all options
+  together; the game's files have every option and where each one leads. They also correct slips
+  of the pen and tell parts of `3001ps` and `3002bb` anew. The builder applies them
+  (`scripts/archive/story-edits.ts`) and throws when a line it should take out is not there.
+  Where the options of a choice lead to different lines, `branch` (1, 2…) stands on the option and
+  on its answers (24 choices in 17 scripts); options that all lead to the next line have none.
+  All 107 scripts that exist on both sides then read exactly like the game's files.
+- `extraChapters` in the same file holds the 27 scripts `01001001bb` … `01002009ps` (827 lines): another version of
   the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.ts` gives them
   ids, places (`1-1` … `2-9`) and titles; the titles are this site's own. The builder takes
   out their colour tags and unifies `{{Player}}` and `领航者`. Only the scenes on deck have a

@@ -427,6 +427,7 @@ const ja: typeof vi = {
   "story.choice": "選択肢",
   "story.choiceOf": "{count}択",
   "story.choiceOr": "または",
+  "story.choiceJoin": "ここで選択肢が合流",
   "story.previous": "前へ",
   "story.next": "次へ",
   "story.music": "この場面の音楽",

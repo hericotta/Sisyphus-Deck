@@ -8,7 +8,8 @@
 
   // The lines of a script: a turn per run of the same speaker with a bubble for
   // each line, as the game shows one at a time, the player's own lines on the right, what the player may choose to say in the middle, and
-  // the scene picture where the background changes.
+  // the scene picture where the background changes. Where the options lead to different lines,
+  // each one is followed by its own, along a rail that ends where the options meet again.
   type Person = { name: string; iconSrc: string | null; path: string | null; player: boolean };
   let {
     blocks,
@@ -26,15 +27,25 @@
       {#if src}
         <li class="script-scene"><img {src} alt="" width="1600" height="675" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" /></li>
       {/if}
+    {:else if block.type === 'join'}
+      <li class="script-join"><span>{t(locale, 'story.choiceJoin')}</span></li>
+    {:else if block.type === 'choice'}
+      <li class="script-choice" class:script-branch={block.branch} class:script-fork={block.branch === 1}>
+        <ChoiceList
+          options={block.texts}
+          {locale}
+          label={block.branch ? `${t(locale, 'story.choice')} ${block.branch}/${block.of}` : t(locale, 'story.choice')}
+          who={block.who === null ? null : cast[block.who]}
+          number={block.branch ?? (alternatives ? numberOf(index) : 0)}
+        />
+      </li>
     {:else if block.who === null}
-      <li class="script-narration">
+      <li class="script-narration" class:script-branch={block.branch}>
         {#each block.texts as text, line (line)}<p><RubyText text={text} /></p>{/each}
       </li>
-    {:else if block.type === 'choice'}
-      <li class="script-choice"><ChoiceList options={block.texts} {locale} label={t(locale, 'story.choice')} who={cast[block.who]} number={alternatives ? numberOf(index) : 0} /></li>
     {:else}
       {@const person = cast[block.who]}
-      <li class="script-speech" class:script-player={person.player}>
+      <li class="script-speech" class:script-player={person.player} class:script-branch={block.branch}>
         <Portrait src={person.iconSrc} size={44} />
         <div class="min-w-0">
           <p class="script-name">
@@ -157,7 +168,57 @@
     border-radius: 0.625rem 0 0.625rem 0.625rem;
     background: color-mix(in oklab, var(--color-crimson-500) 10%, var(--color-hull-900));
   }
-  .script > li.script-choice {
+  .script > li.script-choice:not(.script-branch) {
     width: min(100%, 34rem);
+  }
+
+  /* The rail runs through the gap above each block of a branch, from the first option on. */
+  .script > .script-branch {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .script > .script-branch::before,
+  .script-join::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1rem;
+    bottom: 0;
+    border-left: 2px dashed color-mix(in oklab, var(--color-crimson-500) 55%, transparent);
+  }
+  .script > .script-fork::before {
+    top: 0;
+  }
+  .script > .script-narration.script-branch {
+    border-left: 0;
+    padding-left: 2.25rem;
+  }
+  .script > .script-player.script-branch {
+    padding-left: 2.25rem;
+  }
+  .script-join {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--color-foam-400);
+  }
+  .script-join::before {
+    bottom: 50%;
+  }
+  .script-join > span {
+    display: contents;
+  }
+  .script-join > span::before,
+  .script-join > span::after {
+    content: '';
+    width: 1.25rem;
+    border-top: 2px dashed color-mix(in oklab, var(--color-crimson-500) 55%, transparent);
+  }
+  .script-join > span::after {
+    flex: 1;
+    border-top: 1px solid color-mix(in oklab, var(--color-hull-500) 45%, transparent);
   }
 </style>

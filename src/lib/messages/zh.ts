@@ -427,6 +427,7 @@ const zh: typeof vi = {
   "story.choice": "选项",
   "story.choiceOf": "{count}选1",
   "story.choiceOr": "或",
+  "story.choiceJoin": "各选项在此汇合",
   "story.previous": "上一段",
   "story.next": "下一段",
   "story.music": "本段音乐",

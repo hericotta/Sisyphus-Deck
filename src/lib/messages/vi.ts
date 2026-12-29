@@ -426,6 +426,7 @@ const vi = {
   "story.choice": "Lựa chọn",
   "story.choiceOf": "Chọn 1 trong {count}",
   "story.choiceOr": "hoặc",
+  "story.choiceJoin": "Các lựa chọn nối lại tại đây",
   "story.previous": "Đoạn trước",
   "story.next": "Đoạn tiếp theo",
   "story.music": "Nhạc của đoạn này",

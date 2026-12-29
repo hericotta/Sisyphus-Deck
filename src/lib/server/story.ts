@@ -5,7 +5,17 @@ import { getCharacterRow, getStages, getStory } from './data';
 
 export type ScriptBlock =
   | { type: 'scene'; src: string }
-  | { type: 'narration' | 'speech' | 'choice'; who: number | null; texts: string[] };
+  | {
+      type: 'narration' | 'speech' | 'choice';
+      who: number | null;
+      texts: string[];
+      /** Where the options of a choice lead to different lines: the option (1, 2…) this block is or answers. */
+      branch?: number;
+      /** On such an option: how many there are. */
+      of?: number;
+    }
+  /** The options lead to the same line again. */
+  | { type: 'join' };
 
 const PART_ORDER: Record<string, number> = { before: 0, story: 1, after: 2 };
 
@@ -128,15 +138,30 @@ export function getScriptGroup(entry: any) {
  */
 export function scriptBlocks(entry: any, locale: Locale, aside = false): ScriptBlock[] {
   const blocks: ScriptBlock[] = [];
+  let forked = false;
   for (const line of entry.lines ?? []) {
     if (Boolean(line.aside) !== aside) continue;
     const text = display(line.textValue, locale).text;
+    const { who, type } = line;
+    const branch: number | undefined = line.branch;
+    if (text) {
+      if (forked && (!branch || (type === 'choice' && branch === 1))) blocks.push({ type: 'join' });
+      forked = Boolean(branch);
+    }
     if (line.sceneSrc) blocks.push({ type: 'scene', src: line.sceneSrc });
     if (!text) continue;
-    const { who, type } = line;
     const last = blocks.at(-1);
-    if (last && last.type !== 'scene' && last.type === type && last.who === who) last.texts.push(text);
-    else blocks.push({ type, who, texts: [text] });
+    if (last && 'texts' in last && last.type === type && last.who === who && last.branch === branch) last.texts.push(text);
+    else blocks.push({ type, who, texts: [text], ...(branch ? { branch } : {}) });
+  }
+  // Every option says how many there are; the last one of a choice is the one with the highest number.
+  let of = 0;
+  for (const block of [...blocks].reverse()) {
+    if (block.type !== 'choice' || !block.branch) continue;
+    of = Math.max(of, block.branch);
+    block.of = of;
+    if (block.branch === 1) of = 0;
   }
   return blocks;
 }
+
