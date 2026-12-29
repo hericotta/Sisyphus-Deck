@@ -8,6 +8,7 @@
   import NoMatch from '#lib/components/NoMatch.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
+  import { openNamedEntry } from '#lib/named-entry';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -15,6 +16,15 @@
   let query = $state('');
   // Topics start closed, as an index of the page. A search opens what it finds.
   let openAll = $state(false);
+  // The topic that the address names.
+  let named = $state('');
+  const topicId = (category: any, group: any) => `topic-${category.id}-${group.id}`;
+  openNamedEntry((id) => {
+    if (!categories.some((category) => category.groups.some((group: any) => topicId(category, group) === id))) return false;
+    query = '';
+    named = id;
+    return true;
+  });
 
   // Game strings carry Unity rich-text tags and an undefined {0} in a few rules: show plain text.
   const clean = (value: any) =>
@@ -66,7 +76,7 @@
         <!-- Groups of very different length, read down each column. -->
         <div class="gap-4 lg:columns-2">
           {#each category.groups as group (group.id)}
-            <details class="fold topic panel mb-3 break-inside-avoid" open={openAll || Boolean(query.trim())}>
+            <details id={topicId(category, group)} class="fold topic panel anchor-target mb-3 break-inside-avoid" open={openAll || Boolean(query.trim()) || named === topicId(category, group)}>
               <summary class="cursor-pointer p-4">
                 <h3 class="min-w-0 flex-1 font-display text-base text-foam-100"><RubyText text={titleOf(group.title)} /></h3>
                 <span class="count justify-end">{group.items.length}</span>

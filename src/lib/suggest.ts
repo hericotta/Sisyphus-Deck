@@ -6,7 +6,7 @@
 import { foldSpoken, foldText, isSpelled } from './search-text';
 
 /** Between equal matches: a character comes before the items and story lines that mention them. */
-const TYPE_WEIGHT: Record<string, number> = { page: 10, character: 9, tidemark: 8, enemy: 7, equipment: 6, stage: 5, item: 4, recipe: 3 };
+const TYPE_WEIGHT: Record<string, number> = { page: 10, character: 9, tidemark: 8, enemy: 7, equipment: 6, stage: 5, item: 4, recipe: 3, banner: 3, abyss: 2, guide: 2, card: 1, achievement: 1, task: 1 };
 
 /** How well folded `names` answer a folded query; the words are assumed to occur somewhere. */
 export function nameScore(type: string, names: string[], phrase: string, words: string[]): number {

@@ -172,11 +172,12 @@
   ]);
 
   // In the order of the page. Small screens show one part of them at a time.
+  let hasStats = $derived(character.levels.length > 0);
   let tabs = $derived([
     { id: 'skills', part: 'part-skills', label: t(locale, 'detail.tab.skills') },
     { id: 'resonance', part: 'part-skills', label: t(locale, 'characters.resonance') },
     ...(character.upgrade?.levels?.length ? [{ id: 'planner', part: 'part-build', label: t(locale, 'planner.title') }] : []),
-    ...(character.subcards.length ? [{ id: 'tidemarks', part: 'part-build', label: t(locale, 'detail.tab.tidemarks') }] : []),
+    ...(hasStats && character.subcards.length ? [{ id: 'tidemarks', part: 'part-build', label: t(locale, 'detail.tab.tidemarks') }] : []),
     ...(hasStory ? [{ id: 'story', part: 'part-story', label: t(locale, 'characters.story') }] : []),
     ...(favorCg ? [{ id: 'affinity-cg', part: 'part-story', label: t(locale, 'characters.favorCg') }] : []),
     ...(outfits.length || figures.length ? [{ id: 'outfits', part: 'part-story', label: t(locale, 'characters.outfits') }] : []),
@@ -204,6 +205,20 @@
     url: page.url.origin + page.url.pathname
   }}
 />
+
+{#snippet tidemarkTiles()}
+  {#each character.subcards as card}
+    <LinkTile
+      href={card.path}
+      title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
+      subtitle={card.levelRange ? levelText(`${card.levelRange.min}–${card.levelRange.max}`, locale, 'Lv ') : undefined}
+      src={card.iconSrc}
+      icon="cards"
+      size={52}
+      rarity={card.rareLevel}
+    />
+  {/each}
+{/snippet}
 
 <EntityDetailLayout
   archetype="dossier"
@@ -261,7 +276,7 @@
   {/snippet}
 
   {#snippet heroSide()}
-    {#if character.levels.length}
+    {#if hasStats}
       <LevelStats bind:level max={maxLevel} items={[...levelStats, { label: t(locale, 'characters.power'), value: character.power }]} tabs={tableTabs} {locale}>
         {#snippet table(tab)}
           {#if tab === 'levels'}
@@ -273,7 +288,14 @@
       </LevelStats>
       <a href="/compare?ids={character.id}&level={level}" class="btn btn-ghost mt-3 h-9 w-full"><Icon name="table" size={14} />{t(locale, 'characters.compare')}</a>
     {:else}
-      <p class="text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
+      <!-- No stats yet: the profile and the Tidemark stand in their place. -->
+      <h2 class="mb-2 font-display text-lg text-foam-100">{t(locale, 'characters.profile')}</h2>
+      <ProfileList rows={profile} {locale} />
+      {#if character.subcards.length}
+        <h2 class="mb-2 mt-5 font-display text-lg text-foam-100"><RubyText text={t(locale, 'characters.tidemarkSection')} /></h2>
+        <div class="grid gap-2">{@render tidemarkTiles()}</div>
+      {/if}
+      <p class="mt-4 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
     {/if}
   {/snippet}
 
@@ -312,7 +334,7 @@
     </div>
   </div>
 
-  {#if character.upgrade?.levels?.length || character.subcards.length}
+  {#if character.upgrade?.levels?.length || (hasStats && character.subcards.length)}
     <div id="part-build" class="space-y-4">
       {#if character.upgrade?.levels?.length}
         <section id="planner" class="detail-section">
@@ -323,21 +345,11 @@
         </section>
       {/if}
 
-      {#if character.subcards.length}
+      {#if hasStats && character.subcards.length}
         <section id="tidemarks" class="detail-section">
           <h2 class="section-title mb-2"><RubyText text={t(locale, 'characters.tidemarkSection')} /></h2>
           <div class="fit-columns [--col:14rem]">
-            {#each character.subcards as card}
-              <LinkTile
-                href={card.path}
-                title={display(card.name, locale).text ?? t(locale, 'tidemarks.title')}
-                subtitle={card.levelRange ? levelText(`${card.levelRange.min}–${card.levelRange.max}`, locale, 'Lv ') : undefined}
-                src={card.iconSrc}
-                icon="cards"
-                size={52}
-                rarity={card.rareLevel}
-              />
-            {/each}
+            {@render tidemarkTiles()}
           </div>
         </section>
       {/if}
@@ -465,7 +477,7 @@
         </section>
       {/if}
 
-      {#if profile.length}
+      {#if hasStats && profile.length}
         <section class="panel-flat p-4">
           <h3 class="mb-2 text-sm font-semibold text-foam-100">{t(locale, 'characters.profile')}</h3>
           <ProfileList rows={profile} {locale} />

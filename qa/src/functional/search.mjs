@@ -1,5 +1,46 @@
 import { assert, assertAtLeast, assertEqual, assertIncludes } from '../lib/assert.mjs';
+import { loadData } from '../lib/fixtures.mjs';
 import { at, resultLinks, submitForm } from './helpers.mjs';
+
+/** Follows a result of every kind that shares its page with others: the entry itself has to be on the screen. */
+function opensNamedEntry(id, where, viewport) {
+  return {
+    id,
+    name: `A search result opens the entry it names (${where})`,
+    suite: 'search',
+    ...(viewport ? { viewport } : {}),
+    tags: ['regression'],
+    severity: 'P2',
+    preconditions: 'The search index has banners, cards, Abyss effects, achievements, missions and guides.',
+    steps: [
+      'Take the last search document of every page and kind whose address names an entry of the page.',
+      'Open the address.',
+      'Assert the entry is marked and inside the window.'
+    ],
+    expected: 'Entries behind "show all", in a closed fold or on another tab are opened and scrolled to.',
+    async run(ctx) {
+      const last = new Map();
+      for (const { path } of loadData('search-index') ?? []) {
+        if (path.includes('#') && !path.startsWith('/gacha')) last.set(path.replace(/[\d-]+$/, ''), path);
+      }
+      const paths = [...last.values()];
+      assertAtLeast(paths.length, 8, 'Too few kinds of entries in the search index');
+      for (const path of paths) {
+        await ctx.goto(path);
+        const entry = ctx.page.locator('[data-named]');
+        await entry.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+        assertEqual(await entry.getAttribute('id').catch(() => null), path.split('#')[1], `${path} did not open its entry`);
+        await ctx.page
+          .waitForFunction(() => {
+            const box = document.querySelector('[data-named]')?.getBoundingClientRect();
+            return box && box.top >= 0 && box.top < innerHeight - 40;
+          }, null, { timeout: 5000 })
+          .catch(() => assert(false, `${path} left its entry outside the window`));
+      }
+      ctx.setActual(`${paths.length} addresses opened the entry they name.`);
+    }
+  };
+}
 
 export const searchTests = [
   {
@@ -146,6 +187,8 @@ export const searchTests = [
       ctx.setActual('Form submitted q=Rydon with results; Reset returned to a query-free empty search page.');
     }
   },
+  opensNamedEntry('SRCH-006', 'desktop'),
+  opensNamedEntry('SRCH-007', 'phone', 'mobile-360'),
   {
     id: 'GS-001',
     name: 'The "/" shortcut focuses the inline global search and submitting navigates to results',

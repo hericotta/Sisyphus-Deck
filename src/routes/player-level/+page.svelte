@@ -19,7 +19,7 @@
   let vigor = $derived(pl.levels.filter((row: any) => row.level >= from && row.level < to).reduce((sum: number, row: any) => sum + (row.staminaReward ?? 0), 0));
   // The page of a feature, by its row in the game's feature table.
   const FEATURE_PAGE: Record<number, string> = { 1: '/cabin-live', 3: '/tasks', 5: '/shops', 7: '/phone', 10: '/expedition', 13: '/achievements', 21: '/resource-dungeons', 22: '/abyss' };
-  // Phones show 20 levels of the table at a time.
+  // The table shows 20 levels at a time; without scripts and on paper it is whole.
   const STEP = 20;
   let shownFrom = $state(1);
   let ranges = $derived(Array.from({ length: Math.ceil(maxLevel / STEP) }, (_, i) => ({ from: i * STEP + 1, to: Math.min((i + 1) * STEP, maxLevel) })));
@@ -60,7 +60,7 @@
 
   <section>
     <h2 class="section-title mb-3">{t(locale, 'pl.table')}</h2>
-    <div class="floor-picker sm:hidden" role="group" aria-label={t(locale, 'pl.table')}>
+    <div class="floor-picker max-w-5xl" role="group" aria-label={t(locale, 'pl.table')}>
       {#each ranges as range (range.from)}
         <button type="button" aria-pressed={range.from === shownFrom} aria-label={`${t(locale, 'pl.level')} ${range.from}–${range.to}`} onclick={() => (shownFrom = range.from)}>{range.from}–{range.to}</button>
       {/each}
@@ -92,14 +92,19 @@
 </div>
 
 <style>
-  @media screen and (max-width: 39.99rem) and (scripting: enabled) {
+  @media screen and (scripting: enabled) {
     .other {
       display: none;
     }
   }
   .floor-picker > button {
-    max-width: none;
-    font-size: 0.6875rem;
+    max-width: 8rem;
+  }
+  @media (width < 40rem) {
+    .floor-picker > button {
+      max-width: none;
+      font-size: 0.6875rem;
+    }
   }
   /* A label over its value, in line with the two fields. The value has a box of fixed size, for
      the late font of the numerals. */

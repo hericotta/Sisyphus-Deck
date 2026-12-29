@@ -49,13 +49,34 @@
 
   let tabs = $derived([
     ...(card.exclusiveTalents?.length ? [{ id: 'talent', label: t(locale, 'tidemarks.talent') }] : []),
-    { id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') },
+    ...(card.levels.length ? [{ id: 'equip-effect', label: t(locale, 'tidemarks.equipEffect') }] : []),
     ...(card.upgrade?.levels?.length ? [{ id: 'planner', label: t(locale, 'planner.title') }] : []),
     ...(story.text ? [{ id: 'story', label: t(locale, 'tidemarks.story') }] : [])
   ]);
 </script>
 
 <svelte:head><title>{name.text ?? t(locale, 'tidemarks.title')} · {t(locale, 'tidemarks.title')}</title></svelte:head>
+
+{#snippet equipEffect()}
+  <section id="equip-effect" class="detail-section">
+    <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
+    <p class="mb-2 text-xs text-foam-500"><RubyText text={t(locale, 'tidemarks.equipEffectDesc')} /></p>
+    {#if card.equipDesc.length}
+      <p class="text-sm leading-6 text-foam-200">
+        {#if tierValue.text}
+          <RubyText text={tierValue.text} />
+        {:else}
+          <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
+        {/if}
+      </p>
+      <div class="mt-2 max-w-xs">
+        <RangeControl id="equip-tier" label={t(locale, 'tidemarks.tier')} min={0} max={maxTier} bind:value={tier} />
+      </div>
+    {:else}
+      <EmptyState icon="cards" title={t(locale, 'tidemarks.noDesc')} />
+    {/if}
+  </section>
+{/snippet}
 
 <EntityDetailLayout
   archetype="collectible"
@@ -113,7 +134,9 @@
         {/snippet}
       </LevelStats>
     {:else}
-      <p class="text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
+      <!-- No stats yet: the effect stands in their place. -->
+      {@render equipEffect()}
+      <p class="mt-4 border-t border-hull-600/50 pt-3 text-xs text-foam-500">{t(locale, 'characters.noLevels')}</p>
     {/if}
   {/snippet}
 
@@ -134,24 +157,7 @@
     </section>
   {/if}
 
-  <section id="equip-effect" class="detail-section">
-    <h2 class="section-title mb-2">{t(locale, 'tidemarks.equipEffect')}</h2>
-    <p class="mb-2 text-xs text-foam-500"><RubyText text={t(locale, 'tidemarks.equipEffectDesc')} /></p>
-    {#if card.equipDesc.length}
-      <p class="text-sm leading-6 text-foam-200">
-        {#if tierValue.text}
-          <RubyText text={tierValue.text} />
-        {:else}
-          <span class="text-foam-500">{t(locale, 'tidemarks.noDesc')}</span>
-        {/if}
-      </p>
-      <div class="mt-2 max-w-xs">
-        <RangeControl id="equip-tier" label={t(locale, 'tidemarks.tier')} min={0} max={maxTier} bind:value={tier} />
-      </div>
-    {:else}
-      <EmptyState icon="cards" title={t(locale, 'tidemarks.noDesc')} />
-    {/if}
-  </section>
+  {#if card.levels.length}{@render equipEffect()}{/if}
 
   {#if card.upgrade?.levels?.length}
     <section id="planner" class="detail-section">

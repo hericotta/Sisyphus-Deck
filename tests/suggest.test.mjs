@@ -5,6 +5,7 @@ import test from 'node:test';
 
 register('./ts-extension-hook.mjs', import.meta.url);
 const { nameIndex, suggest } = await import('../src/lib/suggest.ts');
+await import('../src/lib/server/messages.ts');
 const { getSearchIndex, search } = await import('../src/lib/server/data.ts');
 
 const index = nameIndex(
@@ -57,7 +58,7 @@ test('words count from their beginning, and side by side before apart', () => {
   assert.deepEqual(asTyped, [...asTyped].sort((a, b) => Number(b) - Number(a)), 'the phrase as typed comes first');
   assert.ok(asTyped[0]);
   // "ot" alone is not found inside "một" or "lượt".
-  for (const doc of search('ot')) assert.match(JSON.stringify([doc.name, doc.text]).normalize('NFD').replace(/\p{M}/gu, ''), /(^|[^\p{L}\p{N}])ot|"[^"]*ot[^"]*"/iu);
+  for (const doc of search('ot')) assert.match(JSON.stringify([doc.name, doc.alias, doc.text]).normalize('NFD').replace(/\p{M}/gu, ''), /(^|[^\p{L}\p{N}])ot|"[^"]*ot[^"]*"/iu);
 });
 
 test('a story is found by any of its lines, in each language', () => {

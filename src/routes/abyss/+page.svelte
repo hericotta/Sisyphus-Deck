@@ -11,6 +11,7 @@
   import NoMatch from '#lib/components/NoMatch.svelte';
   import ShowMore from '#lib/components/ShowMore.svelte';
   import { seasonStatus } from '#lib/abyss';
+  import { openNamedEntry } from '#lib/named-entry';
   import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
@@ -24,6 +25,11 @@
   let allUpgrades = $state(false);
   let upgrades: any[] = $derived(data.upgrades ?? []);
   let matching = $derived(upgrades.filter((item) => matchesQuery(`${text(item.name) ?? ''} ${text(item.effect) ?? ''}`, query)));
+  openNamedEntry((id) => {
+    if (!upgrades.some((item) => id === `upgrade-${item.id}`)) return false;
+    query = '';
+    return (allUpgrades = true);
+  });
   let visible = $derived(allUpgrades || query ? matching : matching.slice(0, LIMIT));
 </script>
 
@@ -77,7 +83,7 @@
     <div class="mb-3"><ListFilter bind:value={query} placeholder={t(locale, 'abyss.upgradesFilter')} shown={matching.length} total={upgrades.length} /></div>
     <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
       {#each visible as item (item.id)}
-        <li class="tile">
+        <li id="upgrade-{item.id}" class="tile">
           <h3 class="font-medium text-foam-100"><RubyText text={text(item.name)} /></h3>
           <p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(item.effect)} /></p>
         </li>

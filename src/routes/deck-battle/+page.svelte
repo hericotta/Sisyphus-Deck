@@ -11,6 +11,7 @@
   import ShowMore from '#lib/components/ShowMore.svelte';
   import NoMatch from '#lib/components/NoMatch.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
+  import { openNamedEntry } from '#lib/named-entry';
   import { matchesQuery } from '#lib/search-text';
 
   let { data }: { data: any } = $props();
@@ -87,6 +88,23 @@
   let cmdSide = $state<'def' | 'atk'>('def');
   const commandersOf = (side: string, type: string) =>
     (deck.commanders ?? []).filter((c: any) => c.side === side && c.type === type && cmdMatches(c));
+  let bar: SectionNav | undefined = $state();
+  openNamedEntry((id) => {
+    const [kind, number] = id.split('-');
+    const has = (list: any[] | undefined) => (list ?? []).find((entry) => String(entry.id) === number);
+    if (kind === 'card' && has(deck.units)) {
+      cardQuery = '';
+      cardSide = 'all';
+      allUnitsShown = true;
+      return true;
+    }
+    if (kind === 'command' && has(deck.commanders)) {
+      cmdQuery = '';
+      cmdSide = has(deck.commanders).side;
+      return true;
+    }
+    return kind === 'event' && Boolean(has(deck.events));
+  }, () => bar);
   const favorKey = (type: number) => `deck.eventFavor${type}` as TranslationKey;
 </script>
 
@@ -94,7 +112,7 @@
 
 <PageHeader domain="modes" microLabel={t(locale, 'domain.modes.micro')} title={pageTitle} description={t(locale, 'deck.subtitle')} />
 
-<SectionNav items={sections} label={t(locale, 'common.onThisPage')} paged />
+<SectionNav bind:this={bar} items={sections} label={t(locale, 'common.onThisPage')} paged />
 
 <div class="parts space-y-6">
   <div id="deck-rules" class="anchor-target space-y-6">
@@ -191,7 +209,7 @@
     {#if shownUnits.length}
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
         {#each allUnitsShown || cardQuery ? shownUnits : shownUnits.slice(0, UNIT_LIMIT) as unit (unit.id)}
-          <li class="tile flex flex-col">
+          <li id="card-{unit.id}" class="tile flex flex-col">
             <div class="flex items-center gap-2.5">
               <Portrait src={unit.iconSrc} size={48} icon={unit.side === 'def' ? 'shield' : 'monster'} />
               <div class="min-w-0">
@@ -250,7 +268,7 @@
           <h3 class="text-sm font-semibold text-brass-300"><RubyText text={txt(type.name)} /></h3>
           <ul class="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-5">
             {#each commandersOf(cmdSide, type.id) as cmd (cmd.id)}
-              <li class="tile flex items-start gap-2.5">
+              <li id="command-{cmd.id}" class="tile flex items-start gap-2.5">
                 <Portrait src={cmd.iconSrc} size={44} icon="user" />
                 <div class="min-w-0 text-sm leading-5">
                   <p class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-medium text-foam-100"><RubyText text={txt(cmd.name)} /></span>{#if cmd.tag}<span class="chip text-2xs"><RubyText text={txt(cmd.tag)} /></span>{/if}</p>
@@ -273,7 +291,7 @@
       <h2 id="deck-events-h" class="section-title"><RubyText text={t(locale, 'deck.events')} /></h2>
       <ul class="mt-3 space-y-2">
         {#each deck.events ?? [] as event (event.id)}
-          <li class="flex items-start gap-2.5 text-sm leading-5">
+          <li id="event-{event.id}" class="flex items-start gap-2.5 text-sm leading-5">
             <Portrait src={event.iconSrc} size={44} icon="event" />
             <div class="min-w-0">
               <span class="font-medium text-foam-100"><RubyText text={txt(event.name)} /></span>

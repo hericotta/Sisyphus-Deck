@@ -478,7 +478,8 @@ only marks those that are not shown, and wide screens and paper get the whole pa
 | Group the sections of a detail page | `parts` on `EntityDetailLayout`, and a `part` on each tab; the parts are the children with these ids |
 | Link to a section | `/page#id` as before; the section, or the part that holds it, opens |
 | List many small things | `columns="bag"` on `EntityGrid`: square picture over the name, four in a row on phones |
-| Show a long table of numbers | Rows in steps with `.floor-picker` on phones (`/player-level`) |
+| Show a long table of numbers | Rows in steps with `.floor-picker`, on every width (`/player-level`) |
+| Link to one entry of a page (`/tasks#task-main-1030`) | An `id` on the entry and `openNamedEntry()` (`src/lib/named-entry.ts`), which opens whatever keeps the entry back, scrolls to it and marks it with `data-named` |
 | Open a section from a button | `go(id)` of the `SectionNav`, then scroll to the section (`/gacha`) |
 | Fold a long list | `<details class="fold">`, with the entry the reader needs next open |
 

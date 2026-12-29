@@ -1,5 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { addressWords, domainPageLinks, domains } from '#lib/domain';
+import { t } from '#lib/i18n';
+import { languageOptions } from '#lib/languages';
 import { foldSpoken, foldText, isSpelled, wordAt } from '#lib/search-text';
 import { nameScore } from '#lib/suggest';
 
@@ -171,9 +174,29 @@ export function getSearchIndex(): any[] {
   return normalized('search-index.json');
 }
 
+let searchDocs: any[] | null = null;
+
+/** Everything /search looks through: the pages of the site by their name in the menu, then the index. */
+export function getSearchDocs(): any[] {
+  if (searchDocs) return searchDocs;
+  const inEach = (key: Parameters<typeof t>[1]) => Object.fromEntries(languageOptions.map(({ code }) => [code, t(code, key)]));
+  const pages = domains
+    .filter((domain) => domain.id !== 'codex')
+    .flatMap((domain) =>
+      domainPageLinks(domain).map((link) => {
+        const name = inEach(link.labelKey);
+        // The part of the menu it is in, where that has another name.
+        const group = inEach(domain.labelKey);
+        const snippet = Object.fromEntries(Object.entries(group).map(([code, label]) => [code, label === name[code] ? null : label]));
+        return { key: `page:${link.href}`, type: 'page', path: link.href, name, snippet, icon: link.icon, iconSrc: null, text: name, alias: addressWords(link.href) };
+      })
+    );
+  return (searchDocs = [...pages, ...getSearchIndex()]);
+}
+
 type SearchableDoc = {
   doc: any;
-  /** Folded names in each language. */
+  /** Folded names in each language, and the words of a page's address. */
   names: string[];
   /** Folded names and full texts. */
   text: string;
@@ -184,9 +207,9 @@ type SearchableDoc = {
 let searchableIndex: SearchableDoc[] | null = null;
 
 function getSearchableIndex(): SearchableDoc[] {
-  searchableIndex ??= getSearchIndex().map((doc) => ({
+  searchableIndex ??= getSearchDocs().map((doc) => ({
     doc,
-    names: Object.values(doc.name as Record<string, string | null>).filter(Boolean).map((name) => foldText(name as string)),
+    names: [...Object.values(doc.name as Record<string, string | null>), doc.alias].filter(Boolean).map((name) => foldText(name as string)),
     text: foldText(Object.values(doc.text).join('\n'))
   }));
   return searchableIndex;

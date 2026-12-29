@@ -61,7 +61,7 @@
       <!-- A line of dialogue is its own title. -->
       {@const excerpt = snippet && name.startsWith(snippet.slice(0, 80)) ? null : snippet}
       <a href={doc.path} class="transmission group flex gap-3">
-        <Portrait src={doc.iconSrc} size={48} icon={SEARCH_TYPE_ICON[doc.type]} />
+        <Portrait src={doc.iconSrc} size={48} icon={doc.icon ?? SEARCH_TYPE_ICON[doc.type]} />
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap items-center gap-2">
             <span class="chip {typeTone(doc.type)}"><RubyText text={typeLabel(locale, doc.type)} /></span>

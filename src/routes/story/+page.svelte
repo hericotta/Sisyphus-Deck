@@ -131,10 +131,10 @@
   <div class="parts">
   <section id="main" class="anchor-target mt-4 space-y-4">
     <h2 class="section-title">{t(locale, 'story.main')}</h2>
-    <div class="grid items-start gap-4 lg:grid-cols-2">
+    <div class="chapters">
     {#each contents.chapters as chapter (chapter.id)}
       {@const summary = display(chapter.summary, locale).text}
-      <article class="space-y-2">
+      <article>
         <div class="page-head">
           {#if r2Src(chapter.artSrc)}<img class="page-head-art" src={r2Src(chapter.artSrc)} alt="" width="1600" height="675" loading="lazy" decoding="async" />{/if}
           <ContourLines className="page-head-contour" />
@@ -221,3 +221,48 @@
 {:else}
   <NoMatch {locale} icon="notebook" query={data.filters.q} resetHref="/story" />
 {/if}
+
+<style>
+  .chapters {
+    display: grid;
+    gap: 0.5rem 1rem;
+  }
+  .chapters > article {
+    display: grid;
+    min-width: 0;
+    gap: inherit;
+    align-content: start;
+  }
+  .chapters > article + article {
+    margin-top: 0.5rem;
+  }
+  /* Two chapters side by side, their heads equally high. The scripts of an open one go across
+     both columns, unless its neighbour is open too. */
+  @media (width >= 64rem) {
+    .chapters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .chapters > article {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+    .chapters > article:nth-child(2) {
+      margin-top: 0;
+    }
+    .chapters .page-head {
+      align-items: flex-start;
+    }
+    /* Above the empty box of the neighbour, which would take the clicks. */
+    .chapters > article > .script-fold > div {
+      position: relative;
+      z-index: 1;
+    }
+    .chapters > article:nth-child(odd):not(:has(+ article > .script-fold[open])) > .script-fold > div {
+      width: calc(200% + 1rem);
+    }
+    .chapters > article:not(:has(> .script-fold[open])) + article:nth-child(even) > .script-fold > div {
+      width: calc(200% + 1rem);
+      margin-left: calc(-100% - 1rem);
+    }
+  }
+</style>

@@ -15,7 +15,7 @@
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
   import { R2_PUBLIC_BASE } from '#lib/assets';
-  import { domainPageLinks, domains } from '#lib/domain';
+  import { addressWords, domainPageLinks, domains } from '#lib/domain';
   import { typeLabel } from '#lib/format';
   import { t, tf, type Locale } from '#lib/i18n';
   import { forgetVisits, loadRecent } from '#lib/recent';
@@ -57,7 +57,7 @@
     domains
       .filter((domain) => domain.id !== 'codex')
       .flatMap(domainPageLinks)
-      .map((link) => ({ entry: { type: 'page', path: link.href, name: t(locale, link.labelKey), icon: link.icon }, names: [foldText(t(locale, link.labelKey))] }))
+      .map((link) => ({ entry: { type: 'page', path: link.href, name: t(locale, link.labelKey), icon: link.icon }, names: [foldText(t(locale, link.labelKey)), addressWords(link.href)] }))
   );
   let everything = $derived([...pages, ...index]);
   let words = $derived(query.trim());
@@ -215,7 +215,7 @@
             <Portrait src={result.icon} size={32} icon={SEARCH_TYPE_ICON[result.type]} />
           {/if}
           <span class="min-w-0 flex-1 truncate" translate="no"><RubyText text={result.name} /></span>
-          <span class="shrink-0 text-2xs text-foam-400">{result.type === 'page' ? t(locale, 'search.page') : typeLabel(locale, result.type)}</span>
+          <span class="shrink-0 text-2xs text-foam-400">{typeLabel(locale, result.type)}</span>
         </a>
       {/each}
       {#if words}

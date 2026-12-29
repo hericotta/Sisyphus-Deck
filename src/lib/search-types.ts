@@ -6,7 +6,12 @@ export const SEARCH_TYPE_ICON: Record<string, string> = {
   item: 'package',
   enemy: 'monster',
   stage: 'pin',
-  buff: 'level',
   recipe: 'flask',
-  story: 'notebook'
+  story: 'notebook',
+  banner: 'ticket',
+  card: 'shield',
+  abyss: 'abyss',
+  achievement: 'trophy',
+  task: 'clipboard',
+  guide: 'info'
 };
