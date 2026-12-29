@@ -143,6 +143,41 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'skill-levels',
+    date: '2026-12-29',
+    title: {
+      vi: 'Mô tả kỹ năng hiện đúng con số của từng cấp',
+      en: 'Skill descriptions now show the numbers of each level',
+      ja: 'スキルの説明文がレベルごとの数値に対応',
+      ru: 'Описания навыков показывают числа каждого уровня',
+      zh: '技能描述现可显示各等级的数值'
+    },
+    points: [
+      {
+        vi: 'Kéo thanh Cấp Kỹ Năng ở trang nhân vật, các con số trong mô tả Tấn Công Thường và Kỹ Năng sẽ đổi theo cấp 1–6. Số in đậm là số tăng theo cấp; số còn lại giữ nguyên ở mọi cấp.',
+        en: 'Move the Skill Level slider on a character page and the numbers in the descriptions of the Normal Attack and the Skill follow, from level 1 to 6. Bold numbers grow with the level; the others are the same at every level.',
+        ja: 'キャラクターページの「スキルレベル」のスライダーを動かすと、通常攻撃とスキルの説明文の数値がLv.1～6に合わせて変わります。太字の数値はレベルで上がるもの、それ以外はどのレベルでも同じです。',
+        ru: 'Передвиньте ползунок «Уровень навыка» на странице персонажа, и числа в описаниях обычной атаки и навыка изменятся: от 1 до 6 уровня. Жирным выделены числа, которые растут с уровнем, остальные одинаковы на всех уровнях.',
+        zh: '在角色页面拖动“技能等级”滑块，普通攻击与技能描述中的数值会随 1–6 级变化。加粗的数值会随等级提升，其余数值在各等级均相同。'
+      },
+      {
+        vi: 'Trang So sánh nhân vật cũng vậy: chọn cấp kỹ năng, mô tả của mọi nhân vật đổi theo.',
+        en: 'The character comparison does the same: choose a skill level and the descriptions of all characters follow.',
+        ja: 'キャラクター比較のページも同様です。スキルレベルを選ぶと、すべてのキャラクターの説明文に反映されます。',
+        ru: 'Так же работает сравнение персонажей: выберите уровень навыка, и описания всех персонажей изменятся.',
+        zh: '角色对比页面同样如此：选择技能等级后，所有角色的描述会一并更新。'
+      },
+      {
+        vi: 'Thanh mục dài hơn màn hình nay mờ dần ở mép còn mục và có nút để cuộn bằng chuột.',
+        en: 'A bar of sections that is wider than the screen now fades where it goes on, with a button to move it by mouse.',
+        ja: '画面に収まらない項目バーは、続きのある側が薄くなり、マウスで動かせるボタンが付きました。',
+        ru: 'Панель разделов, которая не помещается на экране, теперь плавно исчезает у края, за которым есть продолжение, и прокручивается кнопкой с помощью мыши.',
+        zh: '超出屏幕宽度的分区栏，现在会在仍有内容的一侧渐隐，并可用鼠标点击按钮滚动。'
+      }
+    ],
+    link: { href: '/characters/5001', label: { vi: 'Xem kỹ năng của Zero', en: 'See the skills of Zero', ja: 'ゼロのスキルを見る', ru: 'Смотреть навыки Зеро', zh: '查看零的技能' } }
+  },
+  {
     id: 'new-banners-first',
     date: '2026-12-29',
     title: {

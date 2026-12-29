@@ -1046,7 +1046,7 @@ const vi = {
   "planner.updatePlan": "Cập nhật Kế hoạch bồi dưỡng",
   "planner.savedToPlan": "Đã lưu vào kế hoạch.",
   "planner.openPlan": "Mở kế hoạch",
-  "cmp.skillNote": "Số liệu trong mô tả là của Kỹ Năng cấp 1. Hệ số là của cấp đang chọn, lấy cấp 1 làm mốc 100%.",
+  "cmp.skillNote": "Các số in đậm trong mô tả và hệ số là của cấp đang chọn. Hệ số lấy cấp 1 làm mốc 100%.",
   "check.count": "Đã xong {n}/{total}",
   "check.hideDone": "Ẩn mục đã xong",
   "check.clear": "Bỏ mọi đánh dấu",

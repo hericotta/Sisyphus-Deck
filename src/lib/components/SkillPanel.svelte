@@ -3,6 +3,7 @@
   import { r2Src } from '#lib/assets';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatPermilleAsPercent } from '#lib/format';
+  import { skillText } from '#lib/skill-scaling';
   import EntityPlaceholder from './EntityPlaceholder.svelte';
   import RangeControl from './RangeControl.svelte';
 
@@ -26,6 +27,9 @@
   let maxLevel = $derived(Math.max(1, scalingLevels.length));
   let level = $state(1);
   let selected = $derived(scalingLevels.find((row: any) => row.level === level) ?? scalingLevels[0] ?? null);
+
+  // The numbers of the text are those of the chosen level.
+  let parts = $derived(description.text ? skillText(description.text, skill?.scaling?.values, selected, locale) : []);
 
   // Most skills scale one number only.
   let hasSecond = $derived(scalingLevels.some((row: any) => row.skillRate2Mil !== null && row.skillRate2Mil !== undefined));
@@ -56,7 +60,7 @@
   </div>
 
   <p class="mt-2 whitespace-pre-wrap text-[0.8125rem] leading-[1.55] text-foam-300">
-    {#if description.text}<RubyText text={description.text} />{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
+    {#if parts.length}{#each parts as part}{#if part.scaled}<strong class="skill-number">{part.text}</strong>{:else}<RubyText text={part.text} />{/if}{/each}{:else}<span class="text-foam-500">{t(locale, 'common.noData')}</span>{/if}
   </p>
 
   {#if note}<p class="mt-1 text-2xs text-foam-500"><RubyText text={note} /></p>{/if}

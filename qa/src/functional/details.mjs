@@ -63,6 +63,32 @@ async function exerciseLevels(page, label) {
   return { max, first, last, changed };
 }
 
+/** Moves the skill level of both skills from 1 to max; the numbers of the text have to follow, and nothing else. */
+async function exerciseSkillLevels(page) {
+  const seen = [];
+  for (const node of await page.locator('.talent-node-core').all()) {
+    await node.click();
+    const slider = page.locator('#talent-detail input[type="range"]');
+    const text = page.locator('#talent-detail p.whitespace-pre-wrap');
+    const max = Number(await slider.getAttribute('max'));
+    assertAtLeast(max, 2, 'A skill has no levels to choose from');
+    const read = async (level) => {
+      await slider.fill(String(level));
+      return { text: await text.innerText(), numbers: await text.locator('.skill-number').allInnerTexts() };
+    };
+    const first = await read(1);
+    const last = await read(max);
+    assertAtLeast(first.numbers.length, 1, 'No number of the skill grows with its level');
+    first.numbers.forEach((number, i) => {
+      assert(parseFloat(last.numbers[i]) > parseFloat(number), `A number of the skill is ${number} at level 1 and ${last.numbers[i]} at level ${max}`);
+    });
+    const words = (entry) => entry.text.replace(/[\d.]+/g, '#');
+    assertEqual(words(last), words(first), 'The words of the skill change with its level');
+    seen.push(`${first.numbers.join(', ')} -> ${last.numbers.join(', ')}`);
+  }
+  return seen;
+}
+
 /** Paths of the links in a section of a detail page, in page order. */
 async function sectionLinks(page, section) {
   return page.locator(`main ${section} a[href]`).evaluateAll((links) => links.map((link) => link.getAttribute('href')));
@@ -99,6 +125,7 @@ export const detailTests = [
     steps: [
       'Open the first character detail page and assert H1 and the bar of sections.',
       'Assert the 44px skill icon, open every shard of the Reconstruction and every node of the talent tree.',
+      'Move the level of the Normal Attack and the Skill from 1 to max and assert the numbers of their texts follow.',
       'Move the level from 1 to max, assert the stats follow, and open the table of every level.',
       'Toggle splash art mode when both asset forms exist.'
     ],
@@ -122,13 +149,16 @@ export const detailTests = [
       assertEqual(nodes, 14, 'The tree does not hold 2 skills, 2 major and 10 minor talents');
       assertEqual(tiers, 6, 'The shards are not the Ultimate and its 5 Reconstruction tiers');
 
+      const skills = await exerciseSkillLevels(ctx.page);
+      assertEqual(skills.length, 2, 'The tree does not hold the Normal Attack and the Skill');
+
       const { max, first, last } = await exerciseLevels(ctx.page, heading);
       const rows = await openLevelTable(ctx.page);
       assertEqual(rows, max, `The level table lists ${rows} of ${max} levels`);
 
       if (await ctx.page.locator('[data-splash-toggle]').count()) await exerciseSplashToggle(ctx.page);
       ctx.setActual(
-        `Character ${heading} rendered; ${tiers} shards and ${nodes} talent nodes opened; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; the level table lists ${rows} levels.`
+        `Character ${heading} rendered; ${tiers} shards and ${nodes} talent nodes opened; skills ${skills.join(' and ')}; HP ${first.HP} at level 1 -> ${last.HP} at level ${max}; the level table lists ${rows} levels.`
       );
     }
   },
