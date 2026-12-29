@@ -1178,13 +1178,13 @@
   },
   "MaterialDes.263007": {
    "zh": "用于提升皮皮汐痕的叠忆等级。",
-   "vi": "Dùng để nâng cấp Ký Ức cho Vết Triều của Piece.",
-   "en": "Used to raise the Memory level of Piece's Tidemark."
+   "vi": "Dùng để nâng cấp Đột Phá cho Vết Triều của Piece.",
+   "en": "Used to raise the Breakthrough level of Piece's Tidemark."
   },
   "MaterialDes.265007": {
    "zh": "用于提升科维耶洛汐痕的叠忆等级。",
-   "vi": "Dùng để nâng cấp Ký Ức cho Vết Triều của Coviello.",
-   "en": "Used to raise the Memory level of Coviello's Tidemark."
+   "vi": "Dùng để nâng cấp Đột Phá cho Vết Triều của Coviello.",
+   "en": "Used to raise the Breakthrough level of Coviello's Tidemark."
   },
   "MaterialDes.265009": {
    "zh": "用于提升洛无愿汐痕的叠忆等级。",
@@ -6224,7 +6224,7 @@
   "UI.LionRhythm.Song.UiAbyss01": {
    "zh": "深渊秘境",
    "vi": "Bí Cảnh Vực Thẳm",
-   "en": "Abyssal Secret Realm"
+   "en": "Abyss"
   },
   "UI.LionRhythm.Song.PrologueBossPhase1": {
    "zh": "序章首领·一阶段",
@@ -7423,7 +7423,7 @@
   },
   "BoxDes.231": {
    "zh": "打开后从贩卖机零食、生态舱鲜果、烘焙坊果派、皮皮公仔中任选 1 件。送给喜欢它的人，好感翻倍。",
-   "vi": "Mở ra để chọn 1 món trong: Đồ Ăn Vặt Máy Bán Hàng, Trái Cây Tươi Khoang Sinh Thái, Bánh Nướng Trái Cây, Gấu Bông Piece. Tặng cho người thích món đó, Độ Thân Thiết nhận được nhân đôi.",
+   "vi": "Mở ra để chọn 1 món trong: Đồ Ăn Vặt Máy Bán Hàng, Trái Cây Tươi Khoang Sinh Thái, Bánh Nướng Trái Cây, Thú Bông Piece. Tặng cho người thích món đó, Độ Thân Thiết nhận được nhân đôi.",
    "en": "Open to choose 1 of these: Vending Machine Snacks, Eco-Cabin Fresh Fruit, Bakery Fruit Pie, Piece Plushie. Give it to someone who likes it for double Affinity."
   },
   "BoxDes.233": {
@@ -7850,6 +7850,66 @@
    "zh": "限定角色池 / 限定汐痕池双池合并累计（1抽 = 1点）",
    "vi": "Kênh Nhân Vật Giới Hạn / Kênh Vết Triều Giới Hạn tính gộp (1 lượt = 1 điểm)",
    "en": "Limited Character Banner / Limited Tidemark Banner counted together (1 pull = 1 point)"
+  },
+  "MaterialDes.310041": {
+   "zh": "能力升级材料。",
+   "vi": "Nguyên liệu nâng cấp năng lực.",
+   "en": "Ability upgrade material."
+  },
+  "MaterialDes.310042": {
+   "zh": "能力升级材料。",
+   "vi": "Nguyên liệu nâng cấp năng lực.",
+   "en": "Ability upgrade material."
+  },
+  "MaterialDes.310043": {
+   "zh": "能力升级材料。",
+   "vi": "Nguyên liệu nâng cấp năng lực.",
+   "en": "Ability upgrade material."
+  },
+  "MaterialDes.310101": {
+   "zh": "能力升级材料。",
+   "vi": "Nguyên liệu nâng cấp năng lực.",
+   "en": "Ability upgrade material."
+  },
+  "SubCardDes.300601": {
+   "zh": "……活、不活、活……好吧，那就这样做",
+   "vi": "…Sống, không sống, sống… Được rồi, vậy làm thế đi.",
+   "en": "…Live, not live, live… Fine, that's settled."
+  },
+  "NewGetScript300601": {
+   "zh": "……活、不活、活……好吧，那就这样做",
+   "vi": "…Sống, không sống, sống… Được rồi, vậy làm thế đi.",
+   "en": "…Live, not live, live… Fine, that's settled."
+  },
+  "AbyssBuffDes.90007": {
+   "zh": "战斗进行30秒时，己方当前生命值最低的失序者获得自身最大生命10%的护盾，护盾耗尽后消失。",
+   "vi": "30 giây kể từ lúc bắt đầu trận, Kẻ Dị Biệt phe ta có HP hiện tại thấp nhất nhận được Khiên bằng 10% HP Tối Đa của bản thân; Khiên biến mất khi bị tiêu hao hết.",
+   "en": "At 30s into battle, the allied Outlier with the lowest current HP gains a Shield equal to 10% of their Max HP; the Shield disappears when depleted."
+  },
+  "SubcardTalentDes5007": {
+   "zh": "不要害怕，请用心听。\n治疗效果提升8%，治疗时有30%几率驱散失序者身上的负面效果",
+   "vi": "Đừng sợ, hãy lắng nghe bằng cả trái tim.\nHiệu Quả Trị Liệu tăng 8%; khi trị liệu có 30% xác suất xóa bỏ hiệu ứng bất lợi trên Kẻ Dị Biệt.",
+   "en": "Don't be afraid. Listen with your heart.\nHealing effectiveness increased by 8%; when healing, has a 30% chance to dispel debuffs on the Outlier."
+  },
+  "MaterialDes.265006": {
+   "zh": "用于提升AXE汐痕的叠忆等级。",
+   "vi": "Dùng để nâng cấp Đột Phá cho Vết Triều của AXE.",
+   "en": "Used to raise the Breakthrough level of AXE's Tidemark."
+  },
+  "Craft.820004": {
+   "zh": "皮皮公仔",
+   "vi": "Thú Bông Piece",
+   "en": "Piece Plushie"
+  },
+  "CraftDes.820004": {
+   "zh": "后勤部柜台新上架的皮皮毛绒公仔。比本猫好抱，也不会挠人。",
+   "vi": "Thú bông Piece mới lên kệ ở quầy hậu cần. Dễ ôm hơn bổn miêu, lại không cào người.",
+   "en": "The new Piece plushie at the Logistics counter. Easier to hug than this cat here, and it doesn't scratch."
+  },
+  "UI.TDGame.Hex.Sharpen.Desc2": {
+   "zh": "物理伤害 +20%",
+   "vi": "Sát thương vật lý +20%.",
+   "en": "Physical DMG +20%."
   }
  }
 }

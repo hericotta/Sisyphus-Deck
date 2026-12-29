@@ -18,7 +18,7 @@ function seeded(seed) {
   };
 }
 function rulesOf(id) {
-  const banner = systems.gacha.find((entry) => entry.id === id);
+  const banner = [...systems.gacha, ...systems.textBanners].find((entry) => entry.id === id);
   const curve = systems.gachaOdds.find((entry) => entry.banners.some((covered) => covered.id === id));
   return { ...banner, chances: curve.pulls.map((row) => row.chance) };
 }
@@ -29,7 +29,7 @@ function run(rules, count, chosen = null, seed = 7) {
 }
 
 test('the simulator keeps every guarantee of the banners', () => {
-  for (const [id, chosen] of [[2, null], [4, null], [11, 5010], [12, 5006]]) {
+  for (const [id, chosen] of [[2, null], [4, null], [11, 5010], [12, 5006], [21, null]]) {
     const rules = rulesOf(id);
     let since4 = 0;
     let missed = false;

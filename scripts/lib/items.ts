@@ -247,6 +247,7 @@ interface LinkedSystems {
   resDungeons: Dungeon[];
   shops: ReturnType<typeof buildShops>;
   gacha: Build['gachaBanners'];
+  textBanners: Build['textBanners'];
   phone: ReturnType<typeof buildPhone>;
   expedition: { name: GameText | null };
   blockGame: { name: GameText | null };
@@ -375,7 +376,7 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
     const box = itemById.get(String(row.ID));
     for (const reward of row.RewardList ?? []) add(itemFor(reward), 'sources', 'box', { ...page(box!), num: reward.Num });
   }
-  for (const banner of systems.gacha) {
+  for (const banner of [...systems.textBanners, ...systems.gacha]) {
     const entry = { name: banner.name, path: `/gacha#banner-${banner.id}`, iconSrc: null, rareLevel: null };
     if (banner.costItem) add(itemById.get(String(banner.costItem.id)), 'uses', 'recruit', { ...entry, num: banner.costItem.num });
     if (banner.costCrystal) add(crystal, 'uses', 'recruit', { ...entry, num: banner.costCrystal.num });

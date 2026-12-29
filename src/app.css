@@ -536,6 +536,16 @@
       margin: -0.625rem;
       padding: 0.625rem;
     }
+    /* A short link or label that stands alone in its row: room for a finger around it, none of it
+       in the layout. */
+    .tap-room {
+      position: relative;
+    }
+    .tap-room::after {
+      content: '';
+      position: absolute;
+      inset: -0.5rem -0.25rem;
+    }
   }
 
   /* On a phone a wide table becomes a list: each row a small grid the page lays out with

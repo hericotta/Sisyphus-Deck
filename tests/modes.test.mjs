@@ -177,6 +177,8 @@ test('banners the game only describes are read from their rules', () => {
   assert.deepEqual(banners.map((banner) => up(banner, 5)), [[], ['/characters/5009'], ['/tidemarks/500901'], ['/characters/5011'], ['/tidemarks/501101']]);
   assert.deepEqual(banners.map((banner) => up(banner, 4).length), [0, 1, 3, 1, 3]);
   assert.deepEqual(banners.map((banner) => banner.upRate), [null, 0.5, 1, 0.5, 1]);
+  // Only the standard one states its 4★ chance, so only that one can be simulated.
+  assert.deepEqual(banners.map((banner) => banner.rate4), [0.185, null, null, null, null]);
   assert.deepEqual(banners.map((banner) => banner.sharedWith?.zh ?? null), [null, '幸福的滋味', '甜心喵喵', '桃源之外', '幕上春开']);
 });
 

@@ -3,16 +3,17 @@
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, numberFormat } from '#lib/format';
   import { chanceWithin, pullsFor } from '#lib/gacha-calc';
+  import GachaBannerSelect from './GachaBannerSelect.svelte';
 
-  let { banners, odds, locale }: { banners: any[]; odds: any[]; locale: Locale } = $props();
+  let { banners, test2, odds, locale }: { banners: any[]; test2: any[]; odds: any[]; locale: Locale } = $props();
 
   // Banners that have a pity curve (each curve lists the banners it covers).
   let options = $derived(
-    banners
+    [...banners, ...test2]
       .map((banner: any) => ({ banner, curve: odds.find((curve: any) => curve.banners.some((b: any) => b.id === banner.id)) }))
       .filter((option: any) => option.curve)
   );
-  // Start on the first limited banner (the usual question), else the first one.
+  // Start on the first banner with an UP one to miss (the usual question), else the first one.
   const initial = (() => (banners.find((b: any) => b.upRate) ?? banners[0])?.id ?? null)();
   let bannerId = $state<number | null>(initial);
   let current = $derived(options.find((option: any) => option.banner.id === bannerId) ?? options[0] ?? null);
@@ -53,11 +54,7 @@
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <label class="flex flex-col gap-1 text-xs text-foam-400 lg:col-span-2">
         {t(locale, 'gcalc.banner')}
-        <select class="select w-full" bind:value={bannerId}>
-          {#each options as option (option.banner.id)}
-            <option value={option.banner.id}>{display(option.banner.name, locale).text}</option>
-          {/each}
-        </select>
+        <GachaBannerSelect {options} {test2} {locale} bind:value={bannerId} />
       </label>
       <label class="flex flex-col gap-1 text-xs text-foam-400">
         <RubyText text={tf(locale, 'gcalc.pity', { max: hard - 1 })} />

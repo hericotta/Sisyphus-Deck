@@ -18567,29 +18567,7 @@
       {
         "file": "items",
         "category": "items",
-        "trail": "[2].uses[0].entries[2].name"
-      },
-      {
-        "file": "items",
-        "category": "items",
-        "trail": "[10].uses[0].entries[2].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "gacha[2].name"
-      },
-      {
-        "file": "systems",
-        "category": "systems",
-        "trail": "gachaOdds[0].banners[1].name"
-      }
-    ],
-    "Gacha.GachaTabDes12": [
-      {
-        "file": "items",
-        "category": "items",
-        "trail": "[2].uses[0].entries[3].name"
+        "trail": "[2].uses[0].entries[7].name"
       },
       {
         "file": "items",
@@ -18599,15 +18577,59 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "gacha[2].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gachaOdds[1].banners[1].name"
+      }
+    ],
+    "Gacha.GachaTabDes12": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[2].uses[0].entries[8].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[10].uses[0].entries[4].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "gacha[3].name"
       },
       {
         "file": "systems",
         "category": "systems",
-        "trail": "gachaOdds[0].banners[2].name"
+        "trail": "gachaOdds[1].banners[2].name"
       }
     ],
     "Gacha.GachaTabDes2": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[2].uses[0].entries[5].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[10].uses[0].entries[1].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gacha[0].name"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "gachaOdds[1].banners[0].name"
+      }
+    ],
+    "Gacha.GachaTabDes21": [
       {
         "file": "items",
         "category": "items",
@@ -18621,7 +18643,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "gacha[0].name"
+        "trail": "textBanners[0].name"
       },
       {
         "file": "systems",
@@ -18629,19 +18651,17 @@
         "trail": "gachaOdds[0].banners[0].name"
       }
     ],
-    "Gacha.GachaTabDes21": [
+    "Gacha.GachaTabDes22": [
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "textBanners[0].name"
+        "file": "items",
+        "category": "items",
+        "trail": "[2].uses[0].entries[1].name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "gachaOdds[2].banners[0].name"
-      }
-    ],
-    "Gacha.GachaTabDes22": [
+        "file": "items",
+        "category": "items",
+        "trail": "[11].uses[0].entries[0].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -18655,10 +18675,20 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "gachaOdds[2].banners[1].name"
+        "trail": "gachaOdds[0].banners[1].name"
       }
     ],
     "Gacha.GachaTabDes23": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[2].uses[0].entries[2].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[11].uses[0].entries[1].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -18672,10 +18702,20 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "gachaOdds[2].banners[2].name"
+        "trail": "gachaOdds[0].banners[2].name"
       }
     ],
     "Gacha.GachaTabDes24": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[2].uses[0].entries[3].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[11].uses[0].entries[2].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -18689,10 +18729,20 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "gachaOdds[2].banners[3].name"
+        "trail": "gachaOdds[0].banners[3].name"
       }
     ],
     "Gacha.GachaTabDes25": [
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[2].uses[0].entries[4].name"
+      },
+      {
+        "file": "items",
+        "category": "items",
+        "trail": "[11].uses[0].entries[3].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -18706,19 +18756,19 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "gachaOdds[2].banners[4].name"
+        "trail": "gachaOdds[0].banners[4].name"
       }
     ],
     "Gacha.GachaTabDes4": [
       {
         "file": "items",
         "category": "items",
-        "trail": "[2].uses[0].entries[1].name"
+        "trail": "[2].uses[0].entries[6].name"
       },
       {
         "file": "items",
         "category": "items",
-        "trail": "[10].uses[0].entries[1].name"
+        "trail": "[10].uses[0].entries[2].name"
       },
       {
         "file": "systems",
@@ -18728,7 +18778,7 @@
       {
         "file": "systems",
         "category": "systems",
-        "trail": "gachaOdds[1].banners[0].name"
+        "trail": "gachaOdds[2].banners[0].name"
       }
     ],
     "Guide.Tip.2001.1": [
