@@ -252,6 +252,11 @@
     .chapters .page-head {
       align-items: flex-start;
     }
+    /* Above the empty box of the neighbour, which would take the clicks. */
+    .chapters > article > .script-fold > div {
+      position: relative;
+      z-index: 1;
+    }
     .chapters > article:nth-child(odd):not(:has(+ article > .script-fold[open])) > .script-fold > div {
       width: calc(200% + 1rem);
     }
