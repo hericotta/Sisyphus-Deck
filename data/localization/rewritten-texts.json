@@ -7910,6 +7910,31 @@
    "zh": "物理伤害 +20%",
    "vi": "Sát thương vật lý +20%.",
    "en": "Physical DMG +20%."
+  },
+  "Gacha.Gacha5StarV3OddDes": {
+   "zh": "5★基础概率2.4%，第61抽起每抽+3.0%，第70抽必出（含保底综合概率3.00%）",
+   "vi": "Tỷ lệ 5★ cơ bản 2,4%, từ lượt 61 mỗi lượt +3,0%, lượt 70 chắc chắn có (tỷ lệ tổng hợp tính cả bảo hiểm: 3,00%)",
+   "en": "Base 5★ rate 2.4%, +3.0% per pull from pull 61, guaranteed on pull 70 (consolidated rate incl. pity: 3.00%)"
+  },
+  "Gacha.Gacha4StarV3OddDes": {
+   "zh": "4★基础概率18.5%，每10抽必出1个4★及以上（含保底综合概率20.58%）",
+   "vi": "Tỷ lệ 4★ cơ bản 18,5%, mỗi 10 lượt chắc chắn có ít nhất 1 lần ra 4★ trở lên (tỷ lệ tổng hợp tính cả bảo hiểm: 20,58%)",
+   "en": "Base 4★ rate 18.5%, with at least 1 result of 4★ or higher guaranteed every 10 pulls (consolidated rate incl. pity: 20.58%)"
+  },
+  "Gacha.Gacha3StarV3OddDes": {
+   "zh": "3★基础概率79.1%（软保底区间随5★概率上升扣减，综合概率76.42%，角色与汐痕混池）",
+   "vi": "Tỷ lệ 3★ cơ bản 79,1% (giảm dần trong giai đoạn bảo hiểm mềm, khi tỷ lệ 5★ tăng; tỷ lệ tổng hợp 76,42%; nhân vật và Vết Triều trộn chung)",
+   "en": "Base 3★ rate 79.1% (drops during soft pity as the 5★ rate rises; consolidated rate 76.42%; characters and Tidemarks mixed)"
+  },
+  "UI.Gacha.Category.4": {
+   "zh": "限定角色",
+   "vi": "Nhân Vật Giới Hạn",
+   "en": "Limited Character"
+  },
+  "UI.Gacha.Category.5": {
+   "zh": "限定汐痕",
+   "vi": "Vết Triều Giới Hạn",
+   "en": "Limited Tidemark"
   }
  }
 }

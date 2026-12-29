@@ -70,6 +70,10 @@ export function buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterByI
       // Whether a 5★ also starts the count to the guaranteed 4★ anew. Only so do the stated
       // 15% become the stated 18.09% (characters), and only without it 10% become 15.35% (Tidemarks).
       fiveRestarts4: row.GachaType !== 2,
+      // Beginners' extras: a 5★ of one's choice after so many pulls, and the ten-pulls sold at a
+      // lower price. How much lower is not told: DiscountRate stands in rows without any, too.
+      freePick: row.Free5StarTime && row.Free5StarList?.length ? { after: row.Free5StarTime, members: row.Free5StarList.map(poolMember).filter(Boolean) } : null,
+      discountedTens: row.DiscountNum || null,
       costItem: row.GachaCostItem ? rewardRef({ ID: row.GachaCostItem, Type: 2, Num: row.GachaUniCost ?? 1 }) : null,
       pools
     };
@@ -98,18 +102,37 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
   });
   const ids = [...zhMap.keys()].flatMap((key) => /^Gacha\.GachaDescription(\d+)$/.exec(key)?.[1] ?? []).map(Number).filter((id) => !listed.has(id)).sort((a, b) => a - b);
   const nameOf = (id: number) => textOrNull(`Gacha.GachaTabDes${id}`);
+  /** Reads a number, or a percentage as a share, from a text. */
+  const numberIn = (text: string, pattern: RegExp) => {
+    const found = pattern.exec(text);
+    return found ? Number(found[1]) : null;
+  };
+  const shareIn = (text: string, pattern: RegExp) => {
+    const found = numberIn(text, pattern);
+    return found === null ? null : Math.round(found * 100) / 10_000;
+  };
+  /** The way to a 5★: its chance, where the soft pity starts and the last pull. */
+  const wayTo5 = (text: string) => ({
+    pity5: numberIn(text, /第(\d+)抽必出/),
+    base5: shareIn(text, /5★基础(?:概率)?([\d.]+)%/),
+    softStart: numberIn(text, /第(\d+)抽起/),
+    step: shareIn(text, /抽起(?:每抽)?\+([\d.]+)%/),
+    total5: shareIn(text, /综合(?:概率)?([\d.]+)%/)
+  });
+  // The game has one set of odds texts for its new banners and names no banner in it. It is
+  // taken for a banner whose own rules give the same way to a 5★, number for number.
+  const oddsKey = (rare: number) => `Gacha.Gacha${rare}StarV3OddDes`;
+  const oddsText = (rare: number) => zhMap.get(oddsKey(rare)) ?? '';
+  const commonWay = JSON.stringify(wayTo5(oddsText(5)));
   return ids.map((id) => {
     const rules = zhMap.get(`Gacha.GachaDescription${id}`)!;
-    const number = (pattern: RegExp) => {
-      const found = pattern.exec(rules);
-      return found ? Number(found[1]) : null;
-    };
-    const share = (pattern: RegExp) => {
-      const found = number(pattern);
-      return found === null ? null : Math.round(found * 100) / 10_000;
-    };
+    const number = (pattern: RegExp) => numberIn(rules, pattern);
+    const share = (pattern: RegExp) => shareIn(rules, pattern);
+    const way = wayTo5(rules);
+    const common = JSON.stringify(way) === commonWay;
     const kind = rules.startsWith('【UP角色池】') ? 'character' : rules.startsWith('【UP汐痕池】') ? 'tidemark' : 'standard';
     const sharedWith = /本池与「(.+?)」共用保底/.exec(rules)?.[1];
+    const partner = sharedWith ? ids.find((other) => zhMap.get(`Gacha.GachaTabDes${other}`) === sharedWith)! : null;
     const pools = { 5: members(`Gacha.Gacha5StarHeroDes${id}`), 4: members(`Gacha.Gacha4StarHeroDes${id}`), 3: members(`Gacha.Gacha3StarHeroDes${id}`) };
     return {
       id,
@@ -117,28 +140,45 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
       group: textOrNull(`UI.Gacha.Category.${{ standard: 1, character: 2, tidemark: 3 }[kind]}`),
       name: nameOf(id),
       description: textOrNull(`Gacha.GachaDescription${id}`),
-      pity5: number(/第(\d+)抽必出/),
-      // The UP Tidemark banners name no guarantee of a 4★.
-      pity4: number(/每(\d+)抽必出4★/) ?? (Number(/每(\d+)次联络必出4星/.exec(zhMap.get(`Gacha.GachaTitleGuarantee${id}`) ?? '')?.[1]) || null),
-      base5: share(/5★基础(?:概率)?([\d.]+)%/),
-      softStart: number(/第(\d+)抽起/),
-      step: share(/抽起(?:每抽)?\+([\d.]+)%/),
-      total5: share(/综合([\d.]+)%/),
-      // Only the standard one states its 4★ chance; without it a banner cannot be simulated.
-      rate4: share(/4★基础概率([\d.]+)%/),
-      // "每10抽必出4★及以上": a 5★ meets that guarantee too.
+      ...way,
+      rates: common ? { 5: textOrNull(oddsKey(5)), 4: textOrNull(oddsKey(4)), 3: textOrNull(oddsKey(3)) } : null,
+      // Only the standard one names its 4★ chance itself; the UP Tidemark ones no guarantee of a 4★ either.
+      rate4: share(/4★基础概率([\d.]+)%/) ?? (common ? shareIn(oddsText(4), /4★基础概率([\d.]+)%/) : null),
+      pity4: number(/每(\d+)抽必出4★/) ?? numberIn(zhMap.get(`Gacha.GachaTitleGuarantee${id}`) ?? '', /每(\d+)次联络必出4星/) ?? (common ? numberIn(oddsText(4), /每(\d+)抽必出1个4★/) : null),
+      // Only if a 5★ starts the count to the guaranteed 4★ anew do the stated 18.5% become the
+      // stated 20.58% (tests/gacha-sim.test.mjs).
       fiveRestarts4: true,
       // Chance that a 5★ is the UP one, and the share of the UP ones among the 4★.
       upRate: share(/出5★时(\d+)%/),
       upRate4: share(/占4★产出(\d+)%/),
       // Nothing to choose from: each has its UP members set.
       featured: [],
-      sharedWith: sharedWith ? nameOf(ids.find((other) => zhMap.get(`Gacha.GachaTabDes${other}`) === sharedWith)!) : null,
+      sharedWith: partner ? nameOf(partner) : null,
+      // Banners of one group count their pulls to the 5★ together.
+      pityGroup: partner ? Math.min(id, partner) : null,
       costItem: rewardRef({ ID: rules.includes('溯光密钥') ? 250002 : 250001, Type: 2, Num: 1 }),
       costCrystal: rewardRef({ ID: 7, Type: 1, Num: number(/（(\d+)赤晶\/抽）/) ?? 0 }),
       pools
     };
   });
+}
+
+/**
+ * The two limited kinds of banner. The game has their rules, but no banner of either kind: the
+ * points gathered on them (screen texts), and what becomes of points left over (the mail sent then).
+ */
+export function buildLimitedBanners({ zhMap, rewardRef, textOrNull }: Needs<'zhMap' | 'rewardRef' | 'textOrNull'>) {
+  const mail = zhMap.get('GachaSparkMail.ExpireContent') ?? '';
+  // "已按 1 点 = 5 深海化石（250003）自动转化发放"
+  const [, points, num, item] = /(\d+) 点 = (\d+) [^（]+（(\d+)）/.exec(mail) ?? [];
+  return {
+    kinds: [textOrNull('UI.Gacha.Category.4'), textOrNull('UI.Gacha.Category.5')],
+    name: textOrNull('UI.Gacha.Spark.Title'),
+    text: textOrNull('UI.Gacha.Spark.Subtitle'),
+    leftover: item ? { points: Number(points), reward: rewardRef({ ID: Number(item), Type: 2, Num: Number(num) }) } : null,
+    // "70 抽保底计数已完整继承至下一期同类限定卡池"
+    keptPity: Number(/(\d+) 抽保底计数已完整继承/.exec(mail)?.[1]) || null
+  };
 }
 
 export function buildGachaOdds({ tableData, gachaBanners, textBanners }: Needs<'tableData' | 'gachaBanners' | 'textBanners'>) {

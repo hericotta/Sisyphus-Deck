@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import { t, tf, type Locale } from '#lib/i18n';
   import { display, formatNumber, numberFormat, rarityLabel } from '#lib/format';
-  import { freshState, parseRun, pullOnce, type SimPull, type SimState } from '#lib/gacha-sim';
+  import { freshState, parseRun, pullOnce, rulesOf, type SimPull, type SimState } from '#lib/gacha-sim';
   import Icon from './Icon.svelte';
   import GachaBannerSelect from './GachaBannerSelect.svelte';
   import Portrait from './Portrait.svelte';
@@ -31,20 +31,22 @@
     [...banners, ...test2]
       .map((banner: any) => ({ banner, curve: odds.find((curve: any) => curve.banners.some((b: any) => b.id === banner.id)) }))
       .filter((option: any) => option.curve && option.banner.rate4)
+      .map(({ banner, curve }: any) => ({ banner, curve, rules: rulesOf<any>(banner, curve.pulls.map((row: any) => row.chance)) }))
   );
   let bannerId = $state<number | null>((() => options[0]?.banner.id ?? null)());
   let current = $derived(options.find((option: any) => option.banner.id === bannerId) ?? options[0] ?? null);
 
-  // Every banner counts for itself, as in the game; changing the chosen character keeps the count.
+  // Every banner counts for itself, except those the game lets share their pity (shareCount);
+  // changing the chosen character keeps the count.
   let runs = $state<Record<number, Run>>({});
   let chosen = $state<Record<number, number>>({});
   let run = $derived(current ? (runs[current.banner.id] ?? newRun()) : newRun());
-  let chosenId = $derived(current ? (chosen[current.banner.id] ?? current.banner.featured[0]?.id ?? null) : null);
+  let chosenId = $derived(current ? (chosen[current.banner.id] ?? current.rules.featured[0]?.id ?? null) : null);
 
   const nameOf = (member: any) => display(member.name, locale).text ?? `#${member.id}`;
   let keyName = $derived(display(current?.banner.costItem?.name, locale).text ?? '');
   let perPull = $derived(current?.banner.costItem?.num ?? 1);
-  const pct = (value: number) => `${numberFormat(locale, 2, 2).format(value * 100)}%`;
+  const pct = (value: number, digits = 2) => `${numberFormat(locale, digits, digits).format(value * 100)}%`;
   let average = $derived(run.fives.length ? run.fives.reduce((sum, pull) => sum + pull.at, 0) / run.fives.length : null);
 
   // Kept in this browser, so a reload does not lose a long run.
@@ -53,8 +55,8 @@
   onMount(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
-      for (const { banner, curve } of options) {
-        const members = new Map<number, any>([...banner.featured, ...banner.pools[5]].map((member: any) => [member.id, member]));
+      for (const { banner, curve, rules } of options) {
+        const members = new Map<number, any>([...rules.featured, ...rules.pools[5]].map((member: any) => [member.id, member]));
         const found = parseRun(saved?.runs?.[banner.id], curve.hard, banner.pity4 ?? 10);
         if (found?.fives.every((five) => members.has(five.id))) {
           runs[banner.id] = { ...found, latest: [], fives: found.fives.map(({ id, up, at, key }) => ({ member: members.get(id), rare: 5, up, at, key })) };
@@ -71,7 +73,7 @@
   $effect(() => {
     if (!loaded) return;
     const kept = Object.fromEntries(
-      Object.entries(runs).filter(([, { total }]) => total).map(([id, { state, total, four, fives }]) => [id, { state, total, four, fives: fives.map(({ member, up, at, key }) => ({ id: member.id, up, at, key })) }])
+      Object.entries(runs).filter(([, { state, total }]) => total || state.since5 || state.guaranteed).map(([id, { state, total, four, fives }]) => [id, { state, total, four, fives: fives.map(({ member, up, at, key }) => ({ id: member.id, up, at, key })) }])
     );
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ banner: bannerId, chosen, runs: kept }));
@@ -80,12 +82,20 @@
     }
   });
 
+  /** Hands the count to the next 5★ on to the banners that share it: the pulls and the sure UP. */
+  function shareCount(banner: any, { since5, guaranteed }: SimState) {
+    for (const { banner: other } of options) {
+      if (!banner.pityGroup || other.pityGroup !== banner.pityGroup || other.id === banner.id) continue;
+      const theirs = runs[other.id] ?? newRun();
+      runs[other.id] = { ...theirs, state: { ...theirs.state, since5, guaranteed } };
+    }
+  }
+
   const SHOWN = 10;
   /** Makes `times` pulls, or with null as many as it takes to get a 5★. */
   function pull(times: number | null) {
     if (!current) return;
-    const { banner, curve } = current;
-    const rules = { chances: curve.pulls.map((row: any) => row.chance), rate4: banner.rate4, pity4: banner.pity4 ?? 10, fiveRestarts4: banner.fiveRestarts4, upRate: banner.upRate, featured: banner.featured, pools: banner.pools };
+    const { banner, rules } = current;
     const state = { ...run.state };
     const made: Run['latest'] = [];
     do made.push({ ...pullOnce<any>(rules, state, chosenId), key: run.total + made.length + 1 });
@@ -97,9 +107,12 @@
       latest: made.slice(-SHOWN),
       fives: [...made.filter((entry) => entry.rare === 5).reverse(), ...run.fives]
     };
+    shareCount(banner, state);
   }
   function reset() {
-    if (current) runs[current.banner.id] = newRun();
+    if (!current) return;
+    runs[current.banner.id] = newRun();
+    shareCount(current.banner, freshState());
   }
 </script>
 
@@ -122,6 +135,15 @@
             {/each}
           </div>
         </fieldset>
+      {:else if current.banner.upRate}
+        {@const up = current.rules.featured[0]}
+        <p class="m-0 text-xs text-foam-400">
+          <span class="mb-1 block"><RubyText text={tf(locale, 'gacha.upShare', { rare: 5, rate: pct(current.banner.upRate, 0) })} /></span>
+          <a href={up.path} class="reward-chip py-1 pl-1 hover:border-crimson-500/50 hover:text-crimson-300">
+            <Portrait src={up.image} size={26} rarity={5} icon={up.path.startsWith('/tidemarks') ? 'cards' : 'users'} />
+            <RubyText text={nameOf(up)} />
+          </a>
+        </p>
       {/if}
       <div class="flex flex-wrap items-center gap-2 sm:ml-auto">
         <button type="button" class="btn" onclick={() => pull(1)}>{tf(locale, 'gsim.pull', { n: 1 })}</button>
@@ -155,7 +177,7 @@
     <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-hull-700/50 pt-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.total')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total, locale)}</dd></div>
       <div><dt class="text-2xs text-foam-500">{t(locale, 'gsim.spent')}</dt><dd class="tabular-nums text-foam-100">{formatNumber(run.total * perPull, locale)} × {keyName}</dd></div>
-      <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.pity')} /></dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}</dd></div>
+      <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.pity')} /></dt><dd class="tabular-nums text-foam-100">{run.state.since5} / {current.curve.hard}{#if current.banner.sharedWith}<span class="block text-xs text-foam-400"><RubyText text={tf(locale, 'gacha.sharedPity', { name: display(current.banner.sharedWith, locale).text ?? '' })} /></span>{/if}</dd></div>
       <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.average')} /></dt><dd class="tabular-nums text-foam-100">{average === null ? '—' : numberFormat(locale, 1, 1).format(average)}</dd></div>
       <div><dt class="text-2xs text-foam-500"><RubyText text={t(locale, 'gsim.rate')} /></dt><dd class="tabular-nums text-foam-100">{run.total ? pct(run.fives.length / run.total) : '—'} <span class="text-xs text-foam-400">{tf(locale, 'gsim.rateOf', { p: pct(current.curve.rate) })}</span></dd></div>
     </dl>
@@ -186,8 +208,8 @@
     <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
       <p class="max-w-3xl flex-1 basis-64 text-2xs leading-4 text-foam-500"><RubyText text={t(locale, 'gsim.note')} /></p>
       <div class="flex flex-wrap gap-2">
-        <button type="button" class="btn" disabled={!run.total} onclick={() => onuse({ bannerId: current.banner.id, pity: run.state.since5, guaranteed: run.state.guaranteed })}>{t(locale, 'gsim.use')}</button>
-        <button type="button" class="btn btn-ghost" disabled={!run.total} onclick={reset}>{t(locale, 'gsim.reset')}</button>
+        <button type="button" class="btn" disabled={!run.total && !run.state.since5 && !run.state.guaranteed} onclick={() => onuse({ bannerId: current.banner.id, pity: run.state.since5, guaranteed: run.state.guaranteed })}>{t(locale, 'gsim.use')}</button>
+        <button type="button" class="btn btn-ghost" disabled={!run.total && !run.state.since5 && !run.state.guaranteed} onclick={reset}>{t(locale, 'gsim.reset')}</button>
       </div>
     </div>
   </div>

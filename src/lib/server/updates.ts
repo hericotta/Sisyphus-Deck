@@ -161,11 +161,18 @@ export const devlog: Update[] = [
         zh: '五个新频段取代了旧频段的位置；原来的四个频段合并为紧随其后的“二测频段”部分。'
       },
       {
-        vi: 'Phần Quay thử có thêm Liên Lạc Thường Trực. Bốn kênh UP mới chưa quay thử được vì game chưa ghi tỷ lệ 4★ của các kênh này, nhưng Máy tính xác suất vẫn tính được khả năng ra 5★.',
-        en: 'The pull simulator now has Standard Recruitment. The four new UP banners cannot be simulated yet, because the game does not state their 4★ rate, but the probability calculator covers their 5★ chances.',
-        ja: 'スカウトシミュレーターに常設スカウトを追加しました。新しいピックアップスカウト4つは、★4の確率がゲームに書かれていないためシミュレーションできませんが、★5の確率は「スカウト確率の計算」で調べられます。',
-        ru: 'В симуляторе вербовки появилась «Постоянная вербовка». Четыре новых UP-баннера пока нельзя смоделировать: их шанс 4★ в игре не указан. Шансы 5★ для них считает калькулятор вероятности.',
-        zh: '“模拟招募”新增常驻招募。四个新 UP 频段的 4★ 概率在游戏中尚未标注，暂不能模拟；其 5★ 概率可用“抽卡概率计算”查询。'
+        vi: 'Phần Quay thử có thêm cả năm kênh mới. Các kênh dùng chung bảo hiểm cũng đếm chung số lượt như trong luật.',
+        en: 'The pull simulator now has all five new banners. Banners that share their pity count their pulls together, as the rules say.',
+        ja: 'スカウトシミュレーターに新しい5つのスカウトを追加しました。天井を共有するスカウトは、ルールどおり回数もまとめて数えます。',
+        ru: 'В симуляторе вербовки появились все пять новых баннеров. Баннеры с общим гарантом считают попытки вместе, как и сказано в правилах.',
+        zh: '“模拟招募”新增全部五个新频段；共用保底的频段会按规则合并计算抽数。'
+      },
+      {
+        vi: 'Phần "Kênh giới hạn" giải thích điểm đổi chung: cách tích, cách dùng và điểm thừa sẽ ra sao. Game mới có luật, chưa có kênh nào thuộc loại này.',
+        en: 'The "Limited banners" section explains the shared exchange points: how to earn them, how to spend them and what happens to those left over. So far the game has only the rules, and no such banner.',
+        ja: '「限定スカウト」の項目で、共通交換ポイントのため方、使い道、余ったポイントの扱いを説明しています。今のところゲームにあるのはルールだけで、該当するスカウトはまだありません。',
+        ru: 'Раздел «Лимитированные баннеры» объясняет общие очки обмена: как их копить, на что тратить и что станет с остатком. Пока в игре есть только правила, а самих баннеров нет.',
+        zh: '“限定频段”部分说明了共用的兑换点数：如何累计、如何使用，以及剩余点数的处理方式。目前游戏中只有规则，尚无此类频段。'
       },
       {
         vi: 'Rà lại bản dịch cả năm ngôn ngữ và sửa những chỗ sai, như câu nói trên Vết Triều Suy Tư Sâu Sắc của Joshua.',

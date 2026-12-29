@@ -177,9 +177,31 @@ test('banners the game only describes are read from their rules', () => {
   assert.deepEqual(banners.map((banner) => up(banner, 5)), [[], ['/characters/5009'], ['/tidemarks/500901'], ['/characters/5011'], ['/tidemarks/501101']]);
   assert.deepEqual(banners.map((banner) => up(banner, 4).length), [0, 1, 3, 1, 3]);
   assert.deepEqual(banners.map((banner) => banner.upRate), [null, 0.5, 1, 0.5, 1]);
-  // Only the standard one states its 4★ chance, so only that one can be simulated.
-  assert.deepEqual(banners.map((banner) => banner.rate4), [0.185, null, null, null, null]);
+  // Only the standard one states its 4★ chance itself. For the others it comes from the odds
+  // texts of the new banners, whose way to a 5★ is the one of these banners.
+  assert.deepEqual(banners.map((banner) => /4★基础概率/.test(texts[`Gacha.GachaDescription${banner.id}`])), [true, false, false, false, false]);
+  for (const banner of banners) {
+    assert.deepEqual([banner.rate4, banner.pity4], [0.185, 10]);
+    for (const rare of [5, 4, 3]) assert.equal(banner.rates[rare].key, `Gacha.Gacha${rare}StarV3OddDes`);
+  }
+  assert.deepEqual(banners.map((banner) => banner.pityGroup), [null, 22, 23, 22, 23]);
   assert.deepEqual(banners.map((banner) => banner.sharedWith?.zh ?? null), [null, '幸福的滋味', '甜心喵喵', '桃源之外', '幕上春开']);
+});
+
+test('the limited kinds of banner have the rules of the texts, and no banner', () => {
+  const { kinds, name, text, leftover, keptPity } = systems.limitedBanners;
+  assert.deepEqual(kinds.map((kind) => kind.zh), ['限定角色', '限定汐痕']);
+  for (const value of [...kinds, name, text]) for (const locale of ['vi', 'en', 'ja', 'ru']) assert.ok(value[locale], `${value.zh} lacks ${locale}`);
+  // "1 点 = 5 深海化石（250003）", "70 抽保底计数已完整继承".
+  assert.deepEqual([leftover.points, leftover.reward.num, leftover.reward.path, keptPity], [1, 5, '/items/250003', 70]);
+  for (const banner of systems.textBanners) assert.match(banner.description.zh, /不设限定共用井/, `${banner.id} has exchange points`);
+});
+
+test('the first banner of the second test gives a 5★ of choice after 50 pulls', () => {
+  const [first, ...others] = systems.gacha;
+  assert.deepEqual([first.id, first.freePick.after, first.discountedTens], [2, 50, 5]);
+  assert.deepEqual(first.freePick.members.map((member) => member.path), [5001, 5002, 5003, 5005, 5007].map((id) => `/characters/${id}`));
+  assert.ok(others.every((banner) => !banner.freePick && !banner.discountedTens));
 });
 
 test('gacha odds curves reproduce the in-game consolidated 5★ rates', () => {
