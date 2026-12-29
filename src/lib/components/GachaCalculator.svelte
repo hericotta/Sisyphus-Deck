@@ -17,7 +17,8 @@
   let bannerId = $state<number | null>(initial);
   let current = $derived(options.find((option: any) => option.banner.id === bannerId) ?? options[0] ?? null);
   let hard = $derived(current?.curve.hard ?? 1);
-  let upRate = $derived<number | null>(current?.banner.upRate ?? null);
+  // Where every 5★ is the UP one there is nothing to miss: any 5★ counts.
+  let upRate = $derived<number | null>(current?.banner.upRate < 1 ? current.banner.upRate : null);
 
   let pity = $state(0);
   let guaranteed = $state(false);

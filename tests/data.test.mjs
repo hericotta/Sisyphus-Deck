@@ -40,7 +40,8 @@ test('module counts match metadata', () => {
   assert.equal(equipment.length, 54);
   // 2026-12-28 data refresh: 7 more items (367); the in-game list is unchanged at 165.
   // The 33 boxes and packs only the text map names are listed since 2026-12-29: 400.
-  assert.equal(items.length, 400);
+  // The 4 rebate vouchers (Useable.390201–390204) of the top-up texts are listed with them: 404.
+  assert.equal(items.length, 404);
   assert.equal(items.filter((item) => item.inGame).length, 165);
   assert.equal(enemies.length, 59);
   assert.equal(buffs.length, 9);

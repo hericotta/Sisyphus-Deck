@@ -58,7 +58,8 @@ const NAME_ONLY: Record<string, [string, string]> = {
   Craft: ['food', 'CraftDes'],
   EquipName: ['equipment', 'EquipDes'],
   Blueprintname: ['blueprint', 'BlueprintDes'],
-  Box: ['box', 'BoxDes']
+  Box: ['box', 'BoxDes'],
+  Useable: ['usable', 'UseableDes']
 };
 /** Items whose own Icon has no file: the sign the game's phone has for them. */
 const PHONE_ICON: Record<number, string> = {

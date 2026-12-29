@@ -1,7 +1,7 @@
 /** Currencies: what the whole game gives, paid top-ups and shops. */
 import type { GameTables, Reward } from '../game-tables.ts';
 import { literal } from '../textmap.ts';
-import type { GameText, Needs, Text } from '../types.ts';
+import type { GameText, Needs, PageRef, Text } from '../types.ts';
 
 /** How much of each currency something gives, by the ID of the currency. */
 type Amounts = Record<string, number>;
@@ -122,11 +122,43 @@ export function buildResourceTotals({
   return { keyShopRow, resourceTotals };
 }
 
-export function buildTopUp({ tableData, textOrNull, keyShopRow }: Needs<'tableData' | 'textOrNull' | 'keyShopRow'>) {
-  // ---- Paid top-ups (Recharge / RechargeDiamond / RechargeLimit) and the unbuilt month card / pass ----
+/** "<color=#474747>【出航里程】</color>": the game's colours and sizes are not the site's. */
+const plain = (text: string) => text.replace(/<[^>]+>/g, '').replace(/^ +$/gm, '');
+const withoutTags = (text: GameText | null): GameText | null => text && {
+  ...text,
+  zh: text.zh && plain(text.zh),
+  vi: text.vi && plain(text.vi),
+  en: text.en && plain(text.en),
+  ...(text.translations && { translations: Object.fromEntries(Object.entries(text.translations).map(([lang, words]) => [lang, plain(words)])) })
+};
+
+export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, keyShopRow, gachaBanners }: Needs<
+  'tableData' | 'zhMap' | 'items' | 'characters' | 'textOrNull' | 'keyShopRow' | 'gachaBanners'
+>) {
+  // ---- Paid top-ups (Recharge / RechargeDiamond / RechargeLimit) ----
   const rechargeById = new Map((tableData.Recharge || []).map((row) => [row.ID, row]));
   const coreToCrystal = (tableData.ShopRefreshPool || []).find((row) => row.Deduct?.Type === 1 && row.Deduct?.ID === 6 && row.Reward?.Type === 1 && row.Reward?.ID === 7);
-  const monthCardFunction = (tableData.Function || []).find((row) => row.ConstName === 'FunctionIdMonthCard');
+  // ---- Month card, pass, gift packs and events: no table has them, only the text ----
+  // A pack says what is in it: "打开获得溯光密钥×1、精神力恢复试剂×3。". One pack holds a character.
+  const byName = new Map<string | null, PageRef>([
+    ...items.map(({ name, path, iconSrc, rareLevel }) => [name?.zh ?? null, { name, path, iconSrc, rareLevel }] as const),
+    ...characters.map(({ name, path, assets, rareLevel }) => [name.zh, { name, path, iconSrc: assets?.avatarSrc ?? null, rareLevel }] as const)
+  ]);
+  const itemPath = (id: number) => items.find((item) => item.id === id)?.path ?? null;
+  const packs = (first: number, last: number) => Array.from({ length: last - first + 1 }, (_, index) => first + index).flatMap((id) => {
+    const contents = /^打开获得(.+)。$/.exec(zhMap.get(`BoxDes.${id}`) ?? '')?.[1];
+    if (!contents) return [];
+    return {
+      id,
+      name: textOrNull(`Box.${id}`),
+      path: itemPath(id),
+      contents: contents.split('、').flatMap((part) => {
+        const [, name, num] = /^(.+?)(?:×(\d+))?$/.exec(part)!;
+        const found = byName.get(name);
+        return found ? { ...found, num: num ? Number(num) : null } : [];
+      })
+    };
+  });
   const topUp = {
     currency: textOrNull('Resource.1006'),
     currencyDescription: textOrNull('ResourceDes.1006'),
@@ -134,6 +166,7 @@ export function buildTopUp({ tableData, textOrNull, keyShopRow }: Needs<'tableDa
     // Shop rate for turning the paid currency into Scarlet Crystal (1 : 1 in the current data).
     coreToCrystal: coreToCrystal ? { cost: coreToCrystal.Deduct.Num, gain: coreToCrystal.Reward.Num } : null,
     crystalPerKey: keyShopRow?.Deduct?.Num ?? null,
+    key: keyShopRow ? textOrNull('Material.250001') : null,
     packs: (tableData.RechargeDiamond || [])
       .filter((row) => row.Online !== 0)
       .sort((a, b) => (a.Order ?? a.ID) - (b.Order ?? b.ID))
@@ -146,11 +179,23 @@ export function buildTopUp({ tableData, textOrNull, keyShopRow }: Needs<'tableDa
         bonus: row.OtherExtraNum ?? 0
       })),
     limits: (tableData.RechargeLimit || []).filter((row) => row.AgeMax !== undefined).map((row) => ({ id: row.ID, ageMin: row.AgeMin, ageMax: row.AgeMax, single: row.SingleMax ?? 0, monthly: row.MonthMax ?? 0 })),
-    monthCard: {
-      names: [textOrNull('UI.Function.MonthCard'), textOrNull('UI.PlayerDetail.Entry.MonthCard')].filter(Boolean),
-      developed: monthCardFunction ? !/未开发/.test(monthCardFunction.Comment || '') : false
+    // What one pull costs when it is paid in Scarlet Crystal instead of a key.
+    crystalPerPull: Object.fromEntries(['character', 'tidemark'].map((kind) => [kind, gachaBanners.find((banner) => banner.kind === kind)?.costCrystal?.num ?? null])),
+    monthCard: { name: textOrNull('UI.MonthCard.Name'), rules: textOrNull('UI.MonthCard.RuleBody') },
+    pass: {
+      // The Crowdin translation of UI.Main.Pass says "Contract", which is not this name.
+      name: textOrNull('UI.Recharge.Rebate.Pass'),
+      rules: withoutTags(textOrNull('UI.BattlePass.RuleBody')),
+      tiers: [
+        { name: textOrNull('UI.Recharge.Rebate.PassNormal'), path: itemPath(390203) },
+        { name: textOrNull('UI.Recharge.Rebate.PassHigh'), path: itemPath(390204) }
+      ]
     },
-    pass: { name: textOrNull('UI.Main.Passport') }
+    firstGift: { name: textOrNull('UI.FirstCharge.Title'), text: textOrNull('UI.FirstCharge.BarLocked'), days: packs(279, 281) },
+    giftPacks: packs(261, 278),
+    cumulative: { name: textOrNull('UI.Recharge.Cumulative.Tab'), text: textOrNull('UI.Recharge.Cumulative.Intro'), rules: textOrNull('UI.Recharge.Cumulative.RuleBody') },
+    rebate: { name: textOrNull('UI.Recharge.Rebate.Tab'), text: textOrNull('UI.Recharge.Rebate.Intro'), rules: textOrNull('UI.Recharge.Rebate.RuleBody') },
+    refund: { name: textOrNull('UI.Pay.Clawback.Title'), text: textOrNull('UI.Pay.Clawback.DebtNote') }
   };
 
   return topUp;
