@@ -19,6 +19,7 @@ const recipes = read('recipes.json');
 const stages = read('stages.json');
 const story = read('story.json');
 const search = read('search-index.json');
+const upcoming = read('upcoming.json');
 
 test('source inventory is complete and valid', () => {
   assert.equal(tables.length, 160);
@@ -35,7 +36,8 @@ test('module counts match metadata', () => {
   assert.equal(skills.length, 279);
   assert.equal(equipment.length, 54);
   // 2026-12-28 data refresh: 7 more items (367); the in-game list is unchanged at 165.
-  assert.equal(items.length, 367);
+  // The 33 boxes and packs only the text map names are listed since 2026-12-29: 400.
+  assert.equal(items.length, 400);
   assert.equal(items.filter((item) => item.inGame).length, 165);
   assert.equal(enemies.length, 59);
   assert.equal(buffs.length, 9);
@@ -46,6 +48,32 @@ test('module counts match metadata', () => {
   assert.equal(meta.counts.tableRecords, 15266);
   assert.equal(meta.counts.tidemarks, tidemarks.length);
   assert.equal(meta.counts.stages, stages.length);
+});
+
+test('every box and pack of the text map is listed as a box, with what it holds', () => {
+  const packs = items.filter((item) => !item.inGame && /^Box\./.test(item.name.key));
+  assert.equal(packs.length, 33);
+  for (const pack of packs) assert.ok(pack.category === 'box' && pack.description?.vi && pack.description.en, pack.name.zh);
+});
+
+test('upcoming entries show the skills, talents and effects the text map has, and no text of another character', () => {
+  const LOCALES = ['zh', 'vi', 'en', 'ja', 'ru'];
+  const complete = (text) => LOCALES.every((locale) => text[locale] || (locale !== 'vi' && locale !== 'en' && text.zh));
+  const hero = (id) => upcoming.characters.find((row) => row.id === id);
+  for (const id of [4009, 5009]) {
+    const { skills: own, talents } = hero(id);
+    assert.deepEqual(own.map((skill) => `${skill.slot}${skill.tier ?? ''}`), ['normal', 'skill', 'ultimate0', 'ultimate1', 'ultimate2', 'ultimate3', 'ultimate4', 'ultimate5']);
+    assert.equal(talents.length, 2);
+    for (const entry of [...own, ...talents]) assert.ok(complete(entry.name) && complete(entry.description), entry.name.zh);
+  }
+  for (const id of [500901, 501001, 501101]) {
+    const { equipDesc } = upcoming.tidemarks.find((row) => row.id === id);
+    assert.deepEqual(equipDesc.map((row) => row.tier), [0, 1, 2, 3, 4, 5]);
+    assert.ok(equipDesc.every((row) => complete(row.value)));
+  }
+  // Heroinfo.4007 is an old profile of Ricochet, not of Kongsu.
+  assert.deepEqual(hero(4007).profile, []);
+  assert.ok(hero(5009).profile.length > 0);
 });
 
 test('splash assets are public R2 URLs from the registry, with placeholder fallback data', () => {

@@ -6945,6 +6945,626 @@
    "zh": "木长椅",
    "vi": "Ghế Băng Gỗ",
    "en": "Wooden Bench"
+  },
+  "NameWuyuanLuo_Attack_1": {
+   "zh": "剑鸣",
+   "vi": "Kiếm Minh",
+   "en": "Sword Song"
+  },
+  "DesWuyuanLuo_Attack_1": {
+   "zh": "拔剑挥出剑气，对当前仇恨最高的目标造成自身攻击力70%的法术伤害",
+   "vi": "Rút kiếm vung ra kiếm khí, gây Sát Thương Phép bằng 70% Tấn Công của bản thân lên mục tiêu có thù hận cao nhất hiện tại.",
+   "en": "Draws his sword and unleashes sword energy, dealing Magic DMG equal to 70% of his ATK to the target with the highest aggro."
+  },
+  "NameWuyuanLuo_Attack_2": {
+   "zh": "剑随君意",
+   "vi": "Kiếm Tùy Quân Ý",
+   "en": "By the Sovereign's Will"
+  },
+  "DesWuyuanLuo_Attack_2": {
+   "zh": "给以仇恨目标为中心，给仇恨目标造成自身攻击力285%的法术伤害，自身获得一层【剑意】，最多可获得3层【剑意】\n剑意：标记类buff，可叠加，可驱散，不可夺取，消耗可以获得伤害加成",
+   "vi": "Lấy mục tiêu có thù hận làm trung tâm, gây Sát Thương Phép bằng 285% Tấn Công của bản thân lên mục tiêu đó; bản thân nhận 1 tầng \"Kiếm Ý\", tối đa 3 tầng \"Kiếm Ý\".\nKiếm Ý: hiệu ứng có lợi dạng ấn ký, cộng dồn được, có thể bị xóa bỏ, không thể bị cướp; tiêu hao để tăng sát thương gây ra.",
+   "en": "Centers on the target with aggro, dealing Magic DMG equal to 285% of his ATK to it, and gains 1 stack of \"Sword Intent\", up to 3 stacks.\nSword Intent: a mark-type buff that stacks, can be dispelled and cannot be stolen. Consuming it grants a damage bonus."
+  },
+  "NameWuyuanLuo_Ultimate_1": {
+   "zh": "诏刃万钧",
+   "vi": "Chiếu Kiếm Vạn Quân",
+   "en": "Crushing Edict Blades"
+  },
+  "NameWuyuanLuo_Ultimate_2": {
+   "zh": "诏刃万钧·漫",
+   "vi": "Chiếu Kiếm Vạn Quân · Tràn",
+   "en": "Crushing Edict Blades: Overflow"
+  },
+  "NameWuyuanLuo_Ultimate_3": {
+   "zh": "诏刃万钧·赐",
+   "vi": "Chiếu Kiếm Vạn Quân · Ban",
+   "en": "Crushing Edict Blades: Bestowal"
+  },
+  "NameWuyuanLuo_Ultimate_4": {
+   "zh": "诏刃万钧·泽",
+   "vi": "Chiếu Kiếm Vạn Quân · Trạch",
+   "en": "Crushing Edict Blades: Grace"
+  },
+  "NameWuyuanLuo_Ultimate_5": {
+   "zh": "诏刃万钧·盛",
+   "vi": "Chiếu Kiếm Vạn Quân · Thịnh",
+   "en": "Crushing Edict Blades: Glory"
+  },
+  "NameWuyuanLuo_Ultimate_6": {
+   "zh": "诏刃万钧·极",
+   "vi": "Chiếu Kiếm Vạn Quân · Cực",
+   "en": "Crushing Edict Blades: Zenith"
+  },
+  "DesWuyuanLuo_Ultimate_1": {
+   "zh": "召出3把飞剑攻击技能范围内的随机敌人，每剑造成自身攻击力450%的法术伤害；每消耗1层剑意，伤害提高42%",
+   "vi": "Triệu hồi 3 phi kiếm tấn công ngẫu nhiên kẻ địch trong phạm vi kỹ năng, mỗi thanh gây Sát Thương Phép bằng 450% Tấn Công của bản thân; mỗi 1 tầng Kiếm Ý tiêu hao tăng 42% sát thương.",
+   "en": "Summons 3 flying swords that attack random enemies within the skill's range, each dealing Magic DMG equal to 450% of his ATK. Every 1 stack of Sword Intent consumed increases the damage by 42%."
+  },
+  "DesWuyuanLuo_Ultimate_2": {
+   "zh": "召出5把飞剑攻击技能范围内的随机敌人，每剑造成自身攻击力460%的法术伤害；每消耗1层剑意，伤害提高42%",
+   "vi": "Triệu hồi 5 phi kiếm tấn công ngẫu nhiên kẻ địch trong phạm vi kỹ năng, mỗi thanh gây Sát Thương Phép bằng 460% Tấn Công của bản thân; mỗi 1 tầng Kiếm Ý tiêu hao tăng 42% sát thương.",
+   "en": "Summons 5 flying swords that attack random enemies within the skill's range, each dealing Magic DMG equal to 460% of his ATK. Every 1 stack of Sword Intent consumed increases the damage by 42%."
+  },
+  "DesWuyuanLuo_Ultimate_3": {
+   "zh": "召出5把飞剑攻击技能范围内的随机敌人，每剑造成自身攻击力600%的法术伤害；每消耗1层剑意，伤害提高42%，并给随机1名友方添加国君的祝福：洛无愿分担其下一次受到伤害的20%，并获得1层剑意",
+   "vi": "Triệu hồi 5 phi kiếm tấn công ngẫu nhiên kẻ địch trong phạm vi kỹ năng, mỗi thanh gây Sát Thương Phép bằng 600% Tấn Công của bản thân; mỗi 1 tầng Kiếm Ý tiêu hao tăng 42% sát thương; đồng thời ban Phước Lành Của Quân Vương cho 1 đồng minh ngẫu nhiên: Luo Wuyuan gánh thay 20% sát thương mà đồng minh đó phải chịu ở lần kế tiếp và nhận 1 tầng Kiếm Ý.",
+   "en": "Summons 5 flying swords that attack random enemies within the skill's range, each dealing Magic DMG equal to 600% of his ATK. Every 1 stack of Sword Intent consumed increases the damage by 42%. Also grants the Sovereign's Blessing to 1 random ally: Luo Wuyuan takes 20% of the next damage dealt to that ally and gains 1 stack of Sword Intent."
+  },
+  "DesWuyuanLuo_Ultimate_4": {
+   "zh": "召出5把飞剑攻击技能范围内的随机敌人，每剑造成自身攻击力790%的法术伤害；每消耗1层剑意，伤害提高42%，并给随机1名友方添加国君的祝福：洛无愿分担其下一次受到伤害的20%，并获得1层剑意",
+   "vi": "Triệu hồi 5 phi kiếm tấn công ngẫu nhiên kẻ địch trong phạm vi kỹ năng, mỗi thanh gây Sát Thương Phép bằng 790% Tấn Công của bản thân; mỗi 1 tầng Kiếm Ý tiêu hao tăng 42% sát thương; đồng thời ban Phước Lành Của Quân Vương cho 1 đồng minh ngẫu nhiên: Luo Wuyuan gánh thay 20% sát thương mà đồng minh đó phải chịu ở lần kế tiếp và nhận 1 tầng Kiếm Ý.",
+   "en": "Summons 5 flying swords that attack random enemies within the skill's range, each dealing Magic DMG equal to 790% of his ATK. Every 1 stack of Sword Intent consumed increases the damage by 42%. Also grants the Sovereign's Blessing to 1 random ally: Luo Wuyuan takes 20% of the next damage dealt to that ally and gains 1 stack of Sword Intent."
+  },
+  "DesWuyuanLuo_Ultimate_5": {
+   "zh": "召出7把飞剑攻击技能范围内的随机敌人，每剑造成自身攻击力790%的法术伤害；每消耗1层剑意，伤害提高42%，并给随机1名友方添加国君的祝福：洛无愿分担其下一次受到伤害的20%，并获得1层剑意",
+   "vi": "Triệu hồi 7 phi kiếm tấn công ngẫu nhiên kẻ địch trong phạm vi kỹ năng, mỗi thanh gây Sát Thương Phép bằng 790% Tấn Công của bản thân; mỗi 1 tầng Kiếm Ý tiêu hao tăng 42% sát thương; đồng thời ban Phước Lành Của Quân Vương cho 1 đồng minh ngẫu nhiên: Luo Wuyuan gánh thay 20% sát thương mà đồng minh đó phải chịu ở lần kế tiếp và nhận 1 tầng Kiếm Ý.",
+   "en": "Summons 7 flying swords that attack random enemies within the skill's range, each dealing Magic DMG equal to 790% of his ATK. Every 1 stack of Sword Intent consumed increases the damage by 42%. Also grants the Sovereign's Blessing to 1 random ally: Luo Wuyuan takes 20% of the next damage dealt to that ally and gains 1 stack of Sword Intent."
+  },
+  "DesWuyuanLuo_Ultimate_6": {
+   "zh": "召出7把飞剑攻击技能范围内的随机敌人，每剑造成自身攻击力890%的法术伤害；每消耗1层剑意，伤害提高52%，并给随机1名友方添加国君的祝福：洛无愿分担其下一次受到伤害的20%，并获得1层剑意",
+   "vi": "Triệu hồi 7 phi kiếm tấn công ngẫu nhiên kẻ địch trong phạm vi kỹ năng, mỗi thanh gây Sát Thương Phép bằng 890% Tấn Công của bản thân; mỗi 1 tầng Kiếm Ý tiêu hao tăng 52% sát thương; đồng thời ban Phước Lành Của Quân Vương cho 1 đồng minh ngẫu nhiên: Luo Wuyuan gánh thay 20% sát thương mà đồng minh đó phải chịu ở lần kế tiếp và nhận 1 tầng Kiếm Ý.",
+   "en": "Summons 7 flying swords that attack random enemies within the skill's range, each dealing Magic DMG equal to 890% of his ATK. Every 1 stack of Sword Intent consumed increases the damage by 52%. Also grants the Sovereign's Blessing to 1 random ally: Luo Wuyuan takes 20% of the next damage dealt to that ally and gains 1 stack of Sword Intent."
+  },
+  "HeroTalentName.5009115": {
+   "zh": "剑意领悟",
+   "vi": "Lĩnh Ngộ Kiếm Ý",
+   "en": "Sword Intent Insight"
+  },
+  "HeroTalentDes.5009115": {
+   "zh": "【剑意】层数上限增加为6层",
+   "vi": "Giới hạn tầng \"Kiếm Ý\" tăng lên 6 tầng.",
+   "en": "The maximum number of \"Sword Intent\" stacks is raised to 6."
+  },
+  "HeroTalentName.5009125": {
+   "zh": "剑意加深",
+   "vi": "Kiếm Ý Thâm Sâu",
+   "en": "Deepened Sword Intent"
+  },
+  "HeroTalentDes.5009125": {
+   "zh": "技能释放时溢出的剑气给以仇恨目标为中心2码范围内的所有仇恨目标造成自身攻击力375%的法术伤害，自身获得3层【剑意】，最多可获得7层【剑意】",
+   "vi": "Kiếm khí tràn ra khi thi triển kỹ năng gây Sát Thương Phép bằng 375% Tấn Công của bản thân lên mọi mục tiêu có thù hận trong phạm vi 2m quanh mục tiêu trung tâm; bản thân nhận 3 tầng \"Kiếm Ý\", tối đa 7 tầng \"Kiếm Ý\".",
+   "en": "The sword energy that spills over when the skill is cast deals Magic DMG equal to 375% of his ATK to all targets with aggro within 2m of the central target. He gains 3 stacks of \"Sword Intent\", up to 7 stacks."
+  },
+  "NameF_Attack_1": {
+   "zh": "傲然",
+   "vi": "Ngạo Nghễ",
+   "en": "Unbowed"
+  },
+  "DesF_Attack_1": {
+   "zh": "拔剑撩击当前仇恨最高的目标，造成自身攻击力50%的物理伤害，并获得1层以攻代守（物理、法术抗性各提高3%，最多10层，持续6秒）",
+   "vi": "Rút kiếm hất chém mục tiêu có thù hận cao nhất hiện tại, gây Sát Thương Vật Lý bằng 50% Tấn Công của bản thân và nhận 1 tầng Lấy Công Thay Thủ (Kháng Vật Lý và Kháng Phép đều tăng 3%, tối đa 10 tầng, kéo dài 6 giây).",
+   "en": "Draws his sword and slashes upward at the target with the highest aggro, dealing Physical DMG equal to 50% of his ATK, and gains 1 stack of Attack as Defense (Physical RES and Magic RES each +3%, up to 10 stacks, for 6s)."
+  },
+  "NameF_Attack_2": {
+   "zh": "自由之道",
+   "vi": "Con Đường Tự Do",
+   "en": "The Way of Freedom"
+  },
+  "DesF_Attack_2": {
+   "zh": "横剑防御，获得1层以攻代守，期间受到攻击时反击，对攻击者造成自身攻击力80%的物理伤害，并获得2层骑士礼仪（攻击、暴击各提高2%，最多5层，持续10秒），最多反击2次",
+   "vi": "Đưa ngang kiếm phòng thủ, nhận 1 tầng Lấy Công Thay Thủ. Trong thời gian này, khi bị tấn công sẽ phản kích, gây Sát Thương Vật Lý bằng 80% Tấn Công của bản thân lên kẻ tấn công và nhận 2 tầng Lễ Nghi Kỵ Sĩ (Tấn Công và Tỷ Lệ Bạo Kích đều tăng 2%, tối đa 5 tầng, kéo dài 10 giây). Phản kích tối đa 2 lần.",
+   "en": "Holds his sword crosswise to guard and gains 1 stack of Attack as Defense. When attacked during this time, he counterattacks, dealing Physical DMG equal to 80% of his ATK to the attacker, and gains 2 stacks of Knightly Etiquette (ATK and CRIT Rate each +2%, up to 5 stacks, for 10s). He counterattacks up to 2 times."
+  },
+  "NameF_Ultimate_1": {
+   "zh": "决意礼赞",
+   "vi": "Tụng Ca Quyết Ý",
+   "en": "Hymn to Resolve"
+  },
+  "NameF_Ultimate_2": {
+   "zh": "决意礼赞",
+   "vi": "Tụng Ca Quyết Ý",
+   "en": "Hymn to Resolve"
+  },
+  "NameF_Ultimate_3": {
+   "zh": "决意礼赞",
+   "vi": "Tụng Ca Quyết Ý",
+   "en": "Hymn to Resolve"
+  },
+  "NameF_Ultimate_4": {
+   "zh": "决意礼赞",
+   "vi": "Tụng Ca Quyết Ý",
+   "en": "Hymn to Resolve"
+  },
+  "NameF_Ultimate_5": {
+   "zh": "决意礼赞",
+   "vi": "Tụng Ca Quyết Ý",
+   "en": "Hymn to Resolve"
+  },
+  "NameF_Ultimate_6": {
+   "zh": "决意礼赞",
+   "vi": "Tụng Ca Quyết Ý",
+   "en": "Hymn to Resolve"
+  },
+  "DesF_Ultimate_1": {
+   "zh": "向当前仇恨最高的目标发起决斗，使其优先攻击自己，并造成3次，每次自身攻击力200%的物理伤害；决斗期间F.无视嘲讽",
+   "vi": "Thách đấu mục tiêu có thù hận cao nhất hiện tại, khiến mục tiêu ưu tiên tấn công mình, đồng thời tung 3 đòn, mỗi đòn gây Sát Thương Vật Lý bằng 200% Tấn Công của bản thân; trong lúc quyết đấu, F. không bị Khiêu Khích.",
+   "en": "Challenges the target with the highest aggro to a duel, making it attack him first, and strikes 3 times, each dealing Physical DMG equal to 200% of his ATK. During the duel, F. ignores Taunt."
+  },
+  "DesF_Ultimate_2": {
+   "zh": "向当前仇恨最高的目标发起决斗，使其优先攻击自己，并造成3次，每次自身攻击力240%的物理伤害；决斗期间F.无视嘲讽",
+   "vi": "Thách đấu mục tiêu có thù hận cao nhất hiện tại, khiến mục tiêu ưu tiên tấn công mình, đồng thời tung 3 đòn, mỗi đòn gây Sát Thương Vật Lý bằng 240% Tấn Công của bản thân; trong lúc quyết đấu, F. không bị Khiêu Khích.",
+   "en": "Challenges the target with the highest aggro to a duel, making it attack him first, and strikes 3 times, each dealing Physical DMG equal to 240% of his ATK. During the duel, F. ignores Taunt."
+  },
+  "DesF_Ultimate_3": {
+   "zh": "向当前仇恨最高的目标发起决斗，使其优先攻击自己，并造成4次，每次自身攻击力250%的物理伤害；决斗期间F.无视嘲讽",
+   "vi": "Thách đấu mục tiêu có thù hận cao nhất hiện tại, khiến mục tiêu ưu tiên tấn công mình, đồng thời tung 4 đòn, mỗi đòn gây Sát Thương Vật Lý bằng 250% Tấn Công của bản thân; trong lúc quyết đấu, F. không bị Khiêu Khích.",
+   "en": "Challenges the target with the highest aggro to a duel, making it attack him first, and strikes 4 times, each dealing Physical DMG equal to 250% of his ATK. During the duel, F. ignores Taunt."
+  },
+  "DesF_Ultimate_4": {
+   "zh": "向当前仇恨最高的目标发起决斗，使其优先攻击自己，并造成4次，每次自身攻击力300%的物理伤害；决斗期间F.无视嘲讽",
+   "vi": "Thách đấu mục tiêu có thù hận cao nhất hiện tại, khiến mục tiêu ưu tiên tấn công mình, đồng thời tung 4 đòn, mỗi đòn gây Sát Thương Vật Lý bằng 300% Tấn Công của bản thân; trong lúc quyết đấu, F. không bị Khiêu Khích.",
+   "en": "Challenges the target with the highest aggro to a duel, making it attack him first, and strikes 4 times, each dealing Physical DMG equal to 300% of his ATK. During the duel, F. ignores Taunt."
+  },
+  "DesF_Ultimate_5": {
+   "zh": "向当前仇恨最高的目标发起决斗，使其优先攻击自己，并造成4次，每次自身攻击力310%的物理伤害；决斗期间F.无视嘲讽，结束时给目标加1层凝视（决斗期间攻击其他友方时攻击力降低3%）",
+   "vi": "Thách đấu mục tiêu có thù hận cao nhất hiện tại, khiến mục tiêu ưu tiên tấn công mình, đồng thời tung 4 đòn, mỗi đòn gây Sát Thương Vật Lý bằng 310% Tấn Công của bản thân; trong lúc quyết đấu, F. không bị Khiêu Khích; khi kết thúc, gắn 1 tầng Ánh Nhìn lên mục tiêu (trong lúc quyết đấu, khi tấn công đồng minh khác, Tấn Công của mục tiêu giảm 3%).",
+   "en": "Challenges the target with the highest aggro to a duel, making it attack him first, and strikes 4 times, each dealing Physical DMG equal to 310% of his ATK. During the duel, F. ignores Taunt. When it ends, applies 1 stack of Stare to the target (during the duel, the target's ATK is reduced by 3% when it attacks other allies)."
+  },
+  "DesF_Ultimate_6": {
+   "zh": "向当前仇恨最高的目标发起决斗，使其优先攻击自己，并造成4次，每次自身攻击力360%的物理伤害；决斗期间F.无视嘲讽，结束时给目标加1层凝视（决斗期间攻击其他友方时攻击力降低3%）",
+   "vi": "Thách đấu mục tiêu có thù hận cao nhất hiện tại, khiến mục tiêu ưu tiên tấn công mình, đồng thời tung 4 đòn, mỗi đòn gây Sát Thương Vật Lý bằng 360% Tấn Công của bản thân; trong lúc quyết đấu, F. không bị Khiêu Khích; khi kết thúc, gắn 1 tầng Ánh Nhìn lên mục tiêu (trong lúc quyết đấu, khi tấn công đồng minh khác, Tấn Công của mục tiêu giảm 3%).",
+   "en": "Challenges the target with the highest aggro to a duel, making it attack him first, and strikes 4 times, each dealing Physical DMG equal to 360% of his ATK. During the duel, F. ignores Taunt. When it ends, applies 1 stack of Stare to the target (during the duel, the target's ATK is reduced by 3% when it attacks other allies)."
+  },
+  "HeroTalentName.4009115": {
+   "zh": "仪式感",
+   "vi": "Chú Trọng Nghi Thức",
+   "en": "A Sense of Ceremony"
+  },
+  "HeroTalentDes.4009115": {
+   "zh": "骑士礼仪层数上限增加10层，持续时间增加6秒",
+   "vi": "Giới hạn tầng Lễ Nghi Kỵ Sĩ tăng thêm 10 tầng, thời gian duy trì tăng thêm 6 giây.",
+   "en": "The maximum number of Knightly Etiquette stacks is raised by 10, and it lasts 6s longer."
+  },
+  "HeroTalentName.4009125": {
+   "zh": "先礼后兵",
+   "vi": "Tiên Lễ Hậu Binh",
+   "en": "Courtesy Before Steel"
+  },
+  "HeroTalentDes.4009125": {
+   "zh": "反击造成暴击时，额外触发1次反击，不占次数，最多2次",
+   "vi": "Khi phản kích gây bạo kích, kích hoạt thêm 1 lần phản kích, không tính vào số lần, tối đa 2 lần.",
+   "en": "When a counterattack lands a critical hit, he counterattacks 1 more time. This does not count toward the limit and happens up to 2 times."
+  },
+  "SubCardEquipDesc.500901_0": {
+   "zh": "穿戴汐痕之后，每消耗一层【剑意】，伤害提升6%，暴击率提高3%，暴击伤害提高6%，持续8秒；同时全体友方攻击力提高5%，持续8秒",
+   "vi": "Khi trang bị Vết Triều này, mỗi tầng \"Kiếm Ý\" tiêu hao tăng 6% sát thương gây ra, 3% Tỷ Lệ Bạo Kích và 6% Sát Thương Bạo Kích trong 8 giây; đồng thời toàn bộ đồng minh tăng 5% Tấn Công trong 8 giây.",
+   "en": "While this Tidemark is equipped, each stack of \"Sword Intent\" consumed increases damage dealt by 6%, CRIT Rate by 3% and CRIT DMG by 6% for 8s. All allies' ATK also increases by 5% for 8s."
+  },
+  "SubCardEquipDesc.501101_0": {
+   "zh": "装备者每次放大招，全体友方技能冷却减少4秒，所有友方召唤物续时3秒",
+   "vi": "Mỗi khi người trang bị tung Tuyệt Kỹ, hồi chiêu Kỹ Năng của toàn bộ đồng minh giảm 4 giây, thời gian tồn tại của mọi vật triệu hồi phe ta kéo dài thêm 3 giây.",
+   "en": "Each time the wearer uses the Ultimate, all allies' Skill cooldowns are shortened by 4s and all allied summons last 3s longer."
+  },
+  "SubCardEquipDesc.501001_0": {
+   "zh": "场上每有1名友方单位（角色和召唤物都算），装备者造成的伤害提高5%，最多25%；叠满时暴击率再提高10%",
+   "vi": "Cứ mỗi 1 đồng minh trên sân (tính cả nhân vật lẫn vật triệu hồi), sát thương người trang bị gây ra tăng 5%, tối đa 25%; khi đạt tối đa, Tỷ Lệ Bạo Kích tăng thêm 10%.",
+   "en": "For each 1 allied unit on the field (characters and summons both count), damage dealt by the wearer increases by 5%, up to 25%. At the maximum, CRIT Rate also increases by 10%."
+  },
+  "SubCardEquipDesc.500901_1": {
+   "zh": "穿戴汐痕之后，每消耗一层【剑意】，伤害提升7.2%，暴击率提高3.6%，暴击伤害提高7.2%，持续8秒；同时全体友方攻击力提高6%，持续8秒",
+   "vi": "Khi trang bị Vết Triều này, mỗi tầng \"Kiếm Ý\" tiêu hao tăng 7,2% sát thương gây ra, 3,6% Tỷ Lệ Bạo Kích và 7,2% Sát Thương Bạo Kích trong 8 giây; đồng thời toàn bộ đồng minh tăng 6% Tấn Công trong 8 giây.",
+   "en": "While this Tidemark is equipped, each stack of \"Sword Intent\" consumed increases damage dealt by 7.2%, CRIT Rate by 3.6% and CRIT DMG by 7.2% for 8s. All allies' ATK also increases by 6% for 8s."
+  },
+  "SubCardEquipDesc.501101_1": {
+   "zh": "装备者每次放大招，全体友方技能冷却减少4.8秒，所有友方召唤物续时3.6秒",
+   "vi": "Mỗi khi người trang bị tung Tuyệt Kỹ, hồi chiêu Kỹ Năng của toàn bộ đồng minh giảm 4,8 giây, thời gian tồn tại của mọi vật triệu hồi phe ta kéo dài thêm 3,6 giây.",
+   "en": "Each time the wearer uses the Ultimate, all allies' Skill cooldowns are shortened by 4.8s and all allied summons last 3.6s longer."
+  },
+  "SubCardEquipDesc.501001_1": {
+   "zh": "场上每有1名友方单位（角色和召唤物都算），装备者造成的伤害提高6%，最多30%；叠满时暴击率再提高12%",
+   "vi": "Cứ mỗi 1 đồng minh trên sân (tính cả nhân vật lẫn vật triệu hồi), sát thương người trang bị gây ra tăng 6%, tối đa 30%; khi đạt tối đa, Tỷ Lệ Bạo Kích tăng thêm 12%.",
+   "en": "For each 1 allied unit on the field (characters and summons both count), damage dealt by the wearer increases by 6%, up to 30%. At the maximum, CRIT Rate also increases by 12%."
+  },
+  "SubCardEquipDesc.500901_2": {
+   "zh": "穿戴汐痕之后，每消耗一层【剑意】，伤害提升8.4%，暴击率提高4.2%，暴击伤害提高8.4%，持续8秒；同时全体友方攻击力提高7%，持续8秒",
+   "vi": "Khi trang bị Vết Triều này, mỗi tầng \"Kiếm Ý\" tiêu hao tăng 8,4% sát thương gây ra, 4,2% Tỷ Lệ Bạo Kích và 8,4% Sát Thương Bạo Kích trong 8 giây; đồng thời toàn bộ đồng minh tăng 7% Tấn Công trong 8 giây.",
+   "en": "While this Tidemark is equipped, each stack of \"Sword Intent\" consumed increases damage dealt by 8.4%, CRIT Rate by 4.2% and CRIT DMG by 8.4% for 8s. All allies' ATK also increases by 7% for 8s."
+  },
+  "SubCardEquipDesc.501101_2": {
+   "zh": "装备者每次放大招，全体友方技能冷却减少5.6秒，所有友方召唤物续时4.2秒",
+   "vi": "Mỗi khi người trang bị tung Tuyệt Kỹ, hồi chiêu Kỹ Năng của toàn bộ đồng minh giảm 5,6 giây, thời gian tồn tại của mọi vật triệu hồi phe ta kéo dài thêm 4,2 giây.",
+   "en": "Each time the wearer uses the Ultimate, all allies' Skill cooldowns are shortened by 5.6s and all allied summons last 4.2s longer."
+  },
+  "SubCardEquipDesc.501001_2": {
+   "zh": "场上每有1名友方单位（角色和召唤物都算），装备者造成的伤害提高7%，最多35%；叠满时暴击率再提高14%",
+   "vi": "Cứ mỗi 1 đồng minh trên sân (tính cả nhân vật lẫn vật triệu hồi), sát thương người trang bị gây ra tăng 7%, tối đa 35%; khi đạt tối đa, Tỷ Lệ Bạo Kích tăng thêm 14%.",
+   "en": "For each 1 allied unit on the field (characters and summons both count), damage dealt by the wearer increases by 7%, up to 35%. At the maximum, CRIT Rate also increases by 14%."
+  },
+  "SubCardEquipDesc.500901_3": {
+   "zh": "穿戴汐痕之后，每消耗一层【剑意】，伤害提升9.6%，暴击率提高4.8%，暴击伤害提高9.6%，持续8秒；同时全体友方攻击力提高8%，持续8秒",
+   "vi": "Khi trang bị Vết Triều này, mỗi tầng \"Kiếm Ý\" tiêu hao tăng 9,6% sát thương gây ra, 4,8% Tỷ Lệ Bạo Kích và 9,6% Sát Thương Bạo Kích trong 8 giây; đồng thời toàn bộ đồng minh tăng 8% Tấn Công trong 8 giây.",
+   "en": "While this Tidemark is equipped, each stack of \"Sword Intent\" consumed increases damage dealt by 9.6%, CRIT Rate by 4.8% and CRIT DMG by 9.6% for 8s. All allies' ATK also increases by 8% for 8s."
+  },
+  "SubCardEquipDesc.501101_3": {
+   "zh": "装备者每次放大招，全体友方技能冷却减少6.4秒，所有友方召唤物续时4.8秒",
+   "vi": "Mỗi khi người trang bị tung Tuyệt Kỹ, hồi chiêu Kỹ Năng của toàn bộ đồng minh giảm 6,4 giây, thời gian tồn tại của mọi vật triệu hồi phe ta kéo dài thêm 4,8 giây.",
+   "en": "Each time the wearer uses the Ultimate, all allies' Skill cooldowns are shortened by 6.4s and all allied summons last 4.8s longer."
+  },
+  "SubCardEquipDesc.501001_3": {
+   "zh": "场上每有1名友方单位（角色和召唤物都算），装备者造成的伤害提高8%，最多40%；叠满时暴击率再提高16%",
+   "vi": "Cứ mỗi 1 đồng minh trên sân (tính cả nhân vật lẫn vật triệu hồi), sát thương người trang bị gây ra tăng 8%, tối đa 40%; khi đạt tối đa, Tỷ Lệ Bạo Kích tăng thêm 16%.",
+   "en": "For each 1 allied unit on the field (characters and summons both count), damage dealt by the wearer increases by 8%, up to 40%. At the maximum, CRIT Rate also increases by 16%."
+  },
+  "SubCardEquipDesc.500901_4": {
+   "zh": "穿戴汐痕之后，每消耗一层【剑意】，伤害提升10.8%，暴击率提高5.4%，暴击伤害提高10.8%，持续8秒；同时全体友方攻击力提高9%，持续8秒",
+   "vi": "Khi trang bị Vết Triều này, mỗi tầng \"Kiếm Ý\" tiêu hao tăng 10,8% sát thương gây ra, 5,4% Tỷ Lệ Bạo Kích và 10,8% Sát Thương Bạo Kích trong 8 giây; đồng thời toàn bộ đồng minh tăng 9% Tấn Công trong 8 giây.",
+   "en": "While this Tidemark is equipped, each stack of \"Sword Intent\" consumed increases damage dealt by 10.8%, CRIT Rate by 5.4% and CRIT DMG by 10.8% for 8s. All allies' ATK also increases by 9% for 8s."
+  },
+  "SubCardEquipDesc.501101_4": {
+   "zh": "装备者每次放大招，全体友方技能冷却减少7.2秒，所有友方召唤物续时5.4秒",
+   "vi": "Mỗi khi người trang bị tung Tuyệt Kỹ, hồi chiêu Kỹ Năng của toàn bộ đồng minh giảm 7,2 giây, thời gian tồn tại của mọi vật triệu hồi phe ta kéo dài thêm 5,4 giây.",
+   "en": "Each time the wearer uses the Ultimate, all allies' Skill cooldowns are shortened by 7.2s and all allied summons last 5.4s longer."
+  },
+  "SubCardEquipDesc.501001_4": {
+   "zh": "场上每有1名友方单位（角色和召唤物都算），装备者造成的伤害提高9%，最多45%；叠满时暴击率再提高18%",
+   "vi": "Cứ mỗi 1 đồng minh trên sân (tính cả nhân vật lẫn vật triệu hồi), sát thương người trang bị gây ra tăng 9%, tối đa 45%; khi đạt tối đa, Tỷ Lệ Bạo Kích tăng thêm 18%.",
+   "en": "For each 1 allied unit on the field (characters and summons both count), damage dealt by the wearer increases by 9%, up to 45%. At the maximum, CRIT Rate also increases by 18%."
+  },
+  "SubCardEquipDesc.500901_5": {
+   "zh": "穿戴汐痕之后，每消耗一层【剑意】，伤害提升12%，暴击率提高6%，暴击伤害提高12%，持续8秒；同时全体友方攻击力提高10%，持续8秒",
+   "vi": "Khi trang bị Vết Triều này, mỗi tầng \"Kiếm Ý\" tiêu hao tăng 12% sát thương gây ra, 6% Tỷ Lệ Bạo Kích và 12% Sát Thương Bạo Kích trong 8 giây; đồng thời toàn bộ đồng minh tăng 10% Tấn Công trong 8 giây.",
+   "en": "While this Tidemark is equipped, each stack of \"Sword Intent\" consumed increases damage dealt by 12%, CRIT Rate by 6% and CRIT DMG by 12% for 8s. All allies' ATK also increases by 10% for 8s."
+  },
+  "SubCardEquipDesc.501101_5": {
+   "zh": "装备者每次放大招，全体友方技能冷却减少8秒，所有友方召唤物续时6秒",
+   "vi": "Mỗi khi người trang bị tung Tuyệt Kỹ, hồi chiêu Kỹ Năng của toàn bộ đồng minh giảm 8 giây, thời gian tồn tại của mọi vật triệu hồi phe ta kéo dài thêm 6 giây.",
+   "en": "Each time the wearer uses the Ultimate, all allies' Skill cooldowns are shortened by 8s and all allied summons last 6s longer."
+  },
+  "SubCardEquipDesc.501001_5": {
+   "zh": "场上每有1名友方单位（角色和召唤物都算），装备者造成的伤害提高10%，最多50%；叠满时暴击率再提高20%",
+   "vi": "Cứ mỗi 1 đồng minh trên sân (tính cả nhân vật lẫn vật triệu hồi), sát thương người trang bị gây ra tăng 10%, tối đa 50%; khi đạt tối đa, Tỷ Lệ Bạo Kích tăng thêm 20%.",
+   "en": "For each 1 allied unit on the field (characters and summons both count), damage dealt by the wearer increases by 10%, up to 50%. At the maximum, CRIT Rate also increases by 20%."
+  },
+  "Box.234": {
+   "zh": "初级万能试体",
+   "vi": "Mẫu Thử Vạn Năng Sơ Cấp",
+   "en": "Basic Universal Sample"
+  },
+  "Box.232": {
+   "zh": "中级万能试体",
+   "vi": "Mẫu Thử Vạn Năng Trung Cấp",
+   "en": "Intermediate Universal Sample"
+  },
+  "Box.233": {
+   "zh": "高级万能试体",
+   "vi": "Mẫu Thử Vạn Năng Cao Cấp",
+   "en": "Advanced Universal Sample"
+  },
+  "Box.241": {
+   "zh": "初级万能证章",
+   "vi": "Huy Chương Vạn Năng Sơ Cấp",
+   "en": "Basic Universal Sigil"
+  },
+  "Box.242": {
+   "zh": "中级万能证章",
+   "vi": "Huy Chương Vạn Năng Trung Cấp",
+   "en": "Intermediate Universal Sigil"
+  },
+  "Box.243": {
+   "zh": "高级万能证章",
+   "vi": "Huy Chương Vạn Năng Cao Cấp",
+   "en": "Advanced Universal Sigil"
+  },
+  "Box.251": {
+   "zh": "初级万能素材",
+   "vi": "Nguyên Liệu Vạn Năng Sơ Cấp",
+   "en": "Basic Universal Material"
+  },
+  "BoxDes.251": {
+   "zh": "打开后从坚壁、利刃、协助的初级突破素材中任选一个。",
+   "vi": "Mở ra để chọn một nguyên liệu Đột Phá sơ cấp thuộc nhóm Thành Lũy, Lưỡi Sắc hoặc Hỗ Trợ.",
+   "en": "Open to choose one basic Breakthrough material of the Bulwark, Blade or Support kind."
+  },
+  "Box.252": {
+   "zh": "中级万能素材",
+   "vi": "Nguyên Liệu Vạn Năng Trung Cấp",
+   "en": "Intermediate Universal Material"
+  },
+  "BoxDes.252": {
+   "zh": "打开后从坚壁、利刃、协助的中级突破素材中任选一个。",
+   "vi": "Mở ra để chọn một nguyên liệu Đột Phá trung cấp thuộc nhóm Thành Lũy, Lưỡi Sắc hoặc Hỗ Trợ.",
+   "en": "Open to choose one intermediate Breakthrough material of the Bulwark, Blade or Support kind."
+  },
+  "Box.253": {
+   "zh": "高级万能素材",
+   "vi": "Nguyên Liệu Vạn Năng Cao Cấp",
+   "en": "Advanced Universal Material"
+  },
+  "BoxDes.253": {
+   "zh": "打开后从坚壁、利刃、协助的高级突破素材中任选一个。",
+   "vi": "Mở ra để chọn một nguyên liệu Đột Phá cao cấp thuộc nhóm Thành Lũy, Lưỡi Sắc hoặc Hỗ Trợ.",
+   "en": "Open to choose one advanced Breakthrough material of the Bulwark, Blade or Support kind."
+  },
+  "Box.215": {
+   "zh": "五星常驻自选箱",
+   "vi": "Rương Tự Chọn 5★ Thường Trực",
+   "en": "Permanent 5★ Selection Box"
+  },
+  "Box.231": {
+   "zh": "船员礼物自选箱",
+   "vi": "Rương Tự Chọn Quà Thuyền Viên",
+   "en": "Crew Gift Selection Box"
+  },
+  "Box.290": {
+   "zh": "精致礼物自选箱",
+   "vi": "Rương Tự Chọn Quà Tinh Xảo",
+   "en": "Exquisite Gift Selection Box"
+  },
+  "Box.261": {
+   "zh": "每日·元气补给",
+   "vi": "Hằng Ngày · Tiếp Tế Sinh Lực",
+   "en": "Daily · Vitality Supply"
+  },
+  "Box.262": {
+   "zh": "每日·心意补给",
+   "vi": "Hằng Ngày · Tiếp Tế Tâm Ý",
+   "en": "Daily · Heartfelt Supply"
+  },
+  "Box.263": {
+   "zh": "每周·经验补给",
+   "vi": "Hằng Tuần · Tiếp Tế Kinh Nghiệm",
+   "en": "Weekly · EXP Supply"
+  },
+  "Box.264": {
+   "zh": "每周·天赋补给",
+   "vi": "Hằng Tuần · Tiếp Tế Thiên Phú",
+   "en": "Weekly · Talent Supply"
+  },
+  "Box.265": {
+   "zh": "每周·心意补给",
+   "vi": "Hằng Tuần · Tiếp Tế Tâm Ý",
+   "en": "Weekly · Heartfelt Supply"
+  },
+  "Box.266": {
+   "zh": "每月·养成礼包",
+   "vi": "Hằng Tháng · Gói Bồi Dưỡng",
+   "en": "Monthly · Growth Pack"
+  },
+  "Box.267": {
+   "zh": "新手礼包·启航补给",
+   "vi": "Gói Tân Thủ · Tiếp Tế Khởi Hành",
+   "en": "Beginner Pack · Departure Supply"
+  },
+  "Box.268": {
+   "zh": "新手礼包·领航成长",
+   "vi": "Gói Tân Thủ · Người Dẫn Lối Trưởng Thành",
+   "en": "Beginner Pack · Navigator's Growth"
+  },
+  "Box.269": {
+   "zh": "新手礼包·远航启程",
+   "vi": "Gói Tân Thủ · Khởi Hành Viễn Dương",
+   "en": "Beginner Pack · Setting Out on the Long Voyage"
+  },
+  "Box.276": {
+   "zh": "限时角色养成礼包",
+   "vi": "Gói Bồi Dưỡng Nhân Vật Giới Hạn",
+   "en": "Limited-Time Character Growth Pack"
+  },
+  "Box.277": {
+   "zh": "版本限时抽卡礼包（小）",
+   "vi": "Gói Liên Lạc Giới Hạn Theo Phiên Bản (Nhỏ)",
+   "en": "Version-Limited Recruitment Pack (Small)"
+  },
+  "Box.278": {
+   "zh": "版本限时抽卡礼包（大）",
+   "vi": "Gói Liên Lạc Giới Hạn Theo Phiên Bản (Lớn)",
+   "en": "Version-Limited Recruitment Pack (Large)"
+  },
+  "Box.270": {
+   "zh": "成长礼包·20 级",
+   "vi": "Gói Trưởng Thành · Cấp 20",
+   "en": "Growth Pack · Lv. 20"
+  },
+  "Box.271": {
+   "zh": "成长礼包·25 级",
+   "vi": "Gói Trưởng Thành · Cấp 25",
+   "en": "Growth Pack · Lv. 25"
+  },
+  "Box.272": {
+   "zh": "成长礼包·30 级",
+   "vi": "Gói Trưởng Thành · Cấp 30",
+   "en": "Growth Pack · Lv. 30"
+  },
+  "Box.273": {
+   "zh": "成长礼包·35 级",
+   "vi": "Gói Trưởng Thành · Cấp 35",
+   "en": "Growth Pack · Lv. 35"
+  },
+  "Box.274": {
+   "zh": "成长礼包·40 级",
+   "vi": "Gói Trưởng Thành · Cấp 40",
+   "en": "Growth Pack · Lv. 40"
+  },
+  "Box.275": {
+   "zh": "成长礼包·45 级",
+   "vi": "Gói Trưởng Thành · Cấp 45",
+   "en": "Growth Pack · Lv. 45"
+  },
+  "Box.279": {
+   "zh": "首充奖励·第 1 天",
+   "vi": "Thưởng Nạp Lần Đầu · Ngày 1",
+   "en": "First Top-Up Reward · Day 1"
+  },
+  "Box.280": {
+   "zh": "首充奖励·第 2 天",
+   "vi": "Thưởng Nạp Lần Đầu · Ngày 2",
+   "en": "First Top-Up Reward · Day 2"
+  },
+  "Box.281": {
+   "zh": "首充奖励·第 3 天",
+   "vi": "Thưởng Nạp Lần Đầu · Ngày 3",
+   "en": "First Top-Up Reward · Day 3"
+  },
+  "BoxDes.215": {
+   "zh": "打开后从常驻五星失序者和常驻五星汐痕中任选一项。已拥有的按重复获得处理。",
+   "vi": "Mở ra để chọn một Kẻ Dị Biệt 5★ hoặc một Vết Triều 5★ trong nhóm thường trực. Nếu đã sở hữu thì tính là nhận trùng.",
+   "en": "Open to choose one permanent 5★ Outlier or one permanent 5★ Tidemark. One you already own counts as a duplicate."
+  },
+  "BoxDes.231": {
+   "zh": "打开后从贩卖机零食、生态舱鲜果、烘焙坊果派、皮皮公仔中任选 1 件。送给喜欢它的人，好感翻倍。",
+   "vi": "Mở ra để chọn 1 món trong: Đồ Ăn Vặt Máy Bán Hàng, Trái Cây Tươi Khoang Sinh Thái, Bánh Nướng Trái Cây, Gấu Bông Piece. Tặng cho người thích món đó, Độ Thân Thiết nhận được nhân đôi.",
+   "en": "Open to choose 1 of these: Vending Machine Snacks, Eco-Cabin Fresh Fruit, Bakery Fruit Pie, Piece Plushie. Give it to someone who likes it for double Affinity."
+  },
+  "BoxDes.233": {
+   "zh": "打开后从高级塑炼试体、高级利攻试体、高级辅益试体中任选一个。",
+   "vi": "Mở ra để chọn một trong: Mẫu Thử Tôi Luyện Cao Cấp, Mẫu Thử Tấn Công Cao Cấp, Mẫu Thử Phụ Trợ Cao Cấp.",
+   "en": "Open to choose one: Advanced Tempering Sample, Advanced Assault Sample or Advanced Aid Sample."
+  },
+  "BoxDes.279": {
+   "zh": "打开获得零、馆藏档案·一级×20、贝里×100000。",
+   "vi": "Mở ra để nhận: Zero, Hồ Sơ Lưu Trữ · Cấp 1 ×20, Cree ×100.000.",
+   "en": "Open to receive: Zero, Archived Records · Lv. 1 ×20, Cree ×100,000."
+  },
+  "BoxDes.280": {
+   "zh": "打开获得精神力恢复试剂×2、高级希望之种×20、初级利刃证章×15。",
+   "vi": "Mở ra để nhận: Thuốc Hồi Phục Tinh Thần Lực ×2, Hạt Giống Hy Vọng Cao Cấp ×20, Huy Chương Lưỡi Sắc Sơ Cấp ×15.",
+   "en": "Open to receive: Psyche Recovery Reagent ×2, Advanced Seed of Hope ×20, Basic Blade Sigil ×15."
+  },
+  "BoxDes.281": {
+   "zh": "打开获得精神力恢复试剂×2、中级心意礼盒×1、中级利攻试体×9。",
+   "vi": "Mở ra để nhận: Thuốc Hồi Phục Tinh Thần Lực ×2, Hộp Quà Tâm Ý Trung Cấp ×1, Mẫu Thử Tấn Công Trung Cấp ×9.",
+   "en": "Open to receive: Psyche Recovery Reagent ×2, Intermediate Heartfelt Gift Box ×1, Intermediate Assault Sample ×9."
+  },
+  "BoxDes.232": {
+   "zh": "打开后从中级塑炼试体、中级利攻试体、中级辅益试体中任选一个。",
+   "vi": "Mở ra để chọn một trong: Mẫu Thử Tôi Luyện Trung Cấp, Mẫu Thử Tấn Công Trung Cấp, Mẫu Thử Phụ Trợ Trung Cấp.",
+   "en": "Open to choose one: Intermediate Tempering Sample, Intermediate Assault Sample or Intermediate Aid Sample."
+  },
+  "BoxDes.234": {
+   "zh": "打开后从初级塑炼试体、初级利攻试体、初级辅益试体中任选一个。",
+   "vi": "Mở ra để chọn một trong: Mẫu Thử Tôi Luyện Sơ Cấp, Mẫu Thử Tấn Công Sơ Cấp, Mẫu Thử Phụ Trợ Sơ Cấp.",
+   "en": "Open to choose one: Basic Tempering Sample, Basic Assault Sample or Basic Aid Sample."
+  },
+  "BoxDes.241": {
+   "zh": "打开后从初级坚壁证章、初级利刃证章、初级协助证章中任选一个。",
+   "vi": "Mở ra để chọn một trong: Huy Chương Thành Lũy Sơ Cấp, Huy Chương Lưỡi Sắc Sơ Cấp, Huy Chương Hỗ Trợ Sơ Cấp.",
+   "en": "Open to choose one: Basic Bulwark Sigil, Basic Blade Sigil or Basic Support Sigil."
+  },
+  "BoxDes.242": {
+   "zh": "打开后从中级坚壁证章、中级利刃证章、中级协助证章中任选一个。",
+   "vi": "Mở ra để chọn một trong: Huy Chương Thành Lũy Trung Cấp, Huy Chương Lưỡi Sắc Trung Cấp, Huy Chương Hỗ Trợ Trung Cấp.",
+   "en": "Open to choose one: Intermediate Bulwark Sigil, Intermediate Blade Sigil or Intermediate Support Sigil."
+  },
+  "BoxDes.243": {
+   "zh": "打开后从高级坚壁证章、高级利刃证章、高级协助证章中任选一个。",
+   "vi": "Mở ra để chọn một trong: Huy Chương Thành Lũy Cao Cấp, Huy Chương Lưỡi Sắc Cao Cấp, Huy Chương Hỗ Trợ Cao Cấp.",
+   "en": "Open to choose one: Advanced Bulwark Sigil, Advanced Blade Sigil or Advanced Support Sigil."
+  },
+  "BoxDes.261": {
+   "zh": "打开获得精神力恢复试剂×2、贝里×120000。",
+   "vi": "Mở ra để nhận: Thuốc Hồi Phục Tinh Thần Lực ×2, Cree ×120.000.",
+   "en": "Open to receive: Psyche Recovery Reagent ×2, Cree ×120,000."
+  },
+  "BoxDes.262": {
+   "zh": "打开获得船员礼物自选箱×1、贝里×60000。",
+   "vi": "Mở ra để nhận: Rương Tự Chọn Quà Thuyền Viên ×1, Cree ×60.000.",
+   "en": "Open to receive: Crew Gift Selection Box ×1, Cree ×60,000."
+  },
+  "BoxDes.263": {
+   "zh": "打开获得馆藏档案·一级×80、高级希望之种×107、贝里×40000。",
+   "vi": "Mở ra để nhận: Hồ Sơ Lưu Trữ · Cấp 1 ×80, Hạt Giống Hy Vọng Cao Cấp ×107, Cree ×40.000.",
+   "en": "Open to receive: Archived Records · Lv. 1 ×80, Advanced Seed of Hope ×107, Cree ×40,000."
+  },
+  "BoxDes.264": {
+   "zh": "打开获得高级万能试体×27、贝里×740000。",
+   "vi": "Mở ra để nhận: Mẫu Thử Vạn Năng Cao Cấp ×27, Cree ×740.000.",
+   "en": "Open to receive: Advanced Universal Sample ×27, Cree ×740,000."
+  },
+  "BoxDes.265": {
+   "zh": "打开获得精致礼物自选箱×2、贝里×240000。",
+   "vi": "Mở ra để nhận: Rương Tự Chọn Quà Tinh Xảo ×2, Cree ×240.000.",
+   "en": "Open to receive: Exquisite Gift Selection Box ×2, Cree ×240,000."
+  },
+  "BoxDes.266": {
+   "zh": "打开获得馆藏档案·一级×220、高级希望之种×293、高级万能试体×53、中级万能证章×60、贝里×4400000。",
+   "vi": "Mở ra để nhận: Hồ Sơ Lưu Trữ · Cấp 1 ×220, Hạt Giống Hy Vọng Cao Cấp ×293, Mẫu Thử Vạn Năng Cao Cấp ×53, Huy Chương Vạn Năng Trung Cấp ×60, Cree ×4.400.000.",
+   "en": "Open to receive: Archived Records · Lv. 1 ×220, Advanced Seed of Hope ×293, Advanced Universal Sample ×53, Intermediate Universal Sigil ×60, Cree ×4,400,000."
+  },
+  "BoxDes.267": {
+   "zh": "打开获得溯光密钥×1、精神力恢复试剂×3、馆藏档案·一级×20、高级希望之种×20、贝里×200000。",
+   "vi": "Mở ra để nhận: Chìa Khóa Truy Quang ×1, Thuốc Hồi Phục Tinh Thần Lực ×3, Hồ Sơ Lưu Trữ · Cấp 1 ×20, Hạt Giống Hy Vọng Cao Cấp ×20, Cree ×200.000.",
+   "en": "Open to receive: Lighttrace Key ×1, Psyche Recovery Reagent ×3, Archived Records · Lv. 1 ×20, Advanced Seed of Hope ×20, Cree ×200,000."
+  },
+  "BoxDes.268": {
+   "zh": "打开获得溯光密钥×3、精神力恢复试剂×6、高级万能试体×40、馆藏档案·一级×60、高级希望之种×60、贝里×160000。",
+   "vi": "Mở ra để nhận: Chìa Khóa Truy Quang ×3, Thuốc Hồi Phục Tinh Thần Lực ×6, Mẫu Thử Vạn Năng Cao Cấp ×40, Hồ Sơ Lưu Trữ · Cấp 1 ×60, Hạt Giống Hy Vọng Cao Cấp ×60, Cree ×160.000.",
+   "en": "Open to receive: Lighttrace Key ×3, Psyche Recovery Reagent ×6, Advanced Universal Sample ×40, Archived Records · Lv. 1 ×60, Advanced Seed of Hope ×60, Cree ×160,000."
+  },
+  "BoxDes.269": {
+   "zh": "打开获得溯光密钥×8、精神力恢复试剂×6、高级万能试体×30、馆藏档案·一级×50、高级希望之种×50、贝里×30000。",
+   "vi": "Mở ra để nhận: Chìa Khóa Truy Quang ×8, Thuốc Hồi Phục Tinh Thần Lực ×6, Mẫu Thử Vạn Năng Cao Cấp ×30, Hồ Sơ Lưu Trữ · Cấp 1 ×50, Hạt Giống Hy Vọng Cao Cấp ×50, Cree ×30.000.",
+   "en": "Open to receive: Lighttrace Key ×8, Psyche Recovery Reagent ×6, Advanced Universal Sample ×30, Archived Records · Lv. 1 ×50, Advanced Seed of Hope ×50, Cree ×30,000."
+  },
+  "BoxDes.270": {
+   "zh": "打开获得赤晶×60、馆藏档案·一级×16、高级希望之种×16、高级万能试体×3、贝里×70000。",
+   "vi": "Mở ra để nhận: Tinh Thể Đỏ ×60, Hồ Sơ Lưu Trữ · Cấp 1 ×16, Hạt Giống Hy Vọng Cao Cấp ×16, Mẫu Thử Vạn Năng Cao Cấp ×3, Cree ×70.000.",
+   "en": "Open to receive: Scarlet Crystal ×60, Archived Records · Lv. 1 ×16, Advanced Seed of Hope ×16, Advanced Universal Sample ×3, Cree ×70,000."
+  },
+  "BoxDes.271": {
+   "zh": "打开获得赤晶×120、馆藏档案·一级×33、高级希望之种×31、高级万能试体×7、贝里×140000。",
+   "vi": "Mở ra để nhận: Tinh Thể Đỏ ×120, Hồ Sơ Lưu Trữ · Cấp 1 ×33, Hạt Giống Hy Vọng Cao Cấp ×31, Mẫu Thử Vạn Năng Cao Cấp ×7, Cree ×140.000.",
+   "en": "Open to receive: Scarlet Crystal ×120, Archived Records · Lv. 1 ×33, Advanced Seed of Hope ×31, Advanced Universal Sample ×7, Cree ×140,000."
+  },
+  "BoxDes.272": {
+   "zh": "打开获得赤晶×180、馆藏档案·一级×49、高级希望之种×47、高级万能试体×10、贝里×220000。",
+   "vi": "Mở ra để nhận: Tinh Thể Đỏ ×180, Hồ Sơ Lưu Trữ · Cấp 1 ×49, Hạt Giống Hy Vọng Cao Cấp ×47, Mẫu Thử Vạn Năng Cao Cấp ×10, Cree ×220.000.",
+   "en": "Open to receive: Scarlet Crystal ×180, Archived Records · Lv. 1 ×49, Advanced Seed of Hope ×47, Advanced Universal Sample ×10, Cree ×220,000."
+  },
+  "BoxDes.273": {
+   "zh": "打开获得赤晶×300、馆藏档案·一级×82、高级希望之种×78、高级万能试体×17、贝里×360000。",
+   "vi": "Mở ra để nhận: Tinh Thể Đỏ ×300, Hồ Sơ Lưu Trữ · Cấp 1 ×82, Hạt Giống Hy Vọng Cao Cấp ×78, Mẫu Thử Vạn Năng Cao Cấp ×17, Cree ×360.000.",
+   "en": "Open to receive: Scarlet Crystal ×300, Archived Records · Lv. 1 ×82, Advanced Seed of Hope ×78, Advanced Universal Sample ×17, Cree ×360,000."
+  },
+  "BoxDes.274": {
+   "zh": "打开获得赤晶×480、馆藏档案·一级×131、高级希望之种×125、高级万能试体×27、贝里×580000。",
+   "vi": "Mở ra để nhận: Tinh Thể Đỏ ×480, Hồ Sơ Lưu Trữ · Cấp 1 ×131, Hạt Giống Hy Vọng Cao Cấp ×125, Mẫu Thử Vạn Năng Cao Cấp ×27, Cree ×580.000.",
+   "en": "Open to receive: Scarlet Crystal ×480, Archived Records · Lv. 1 ×131, Advanced Seed of Hope ×125, Advanced Universal Sample ×27, Cree ×580,000."
+  },
+  "BoxDes.275": {
+   "zh": "打开获得赤晶×680、馆藏档案·一级×186、高级希望之种×177、高级万能试体×39、贝里×820000。",
+   "vi": "Mở ra để nhận: Tinh Thể Đỏ ×680, Hồ Sơ Lưu Trữ · Cấp 1 ×186, Hạt Giống Hy Vọng Cao Cấp ×177, Mẫu Thử Vạn Năng Cao Cấp ×39, Cree ×820.000.",
+   "en": "Open to receive: Scarlet Crystal ×680, Archived Records · Lv. 1 ×186, Advanced Seed of Hope ×177, Advanced Universal Sample ×39, Cree ×820,000."
+  },
+  "BoxDes.276": {
+   "zh": "打开获得馆藏档案·一级×300、高级万能试体×80、高级希望之种×300、贝里×1330000。",
+   "vi": "Mở ra để nhận: Hồ Sơ Lưu Trữ · Cấp 1 ×300, Mẫu Thử Vạn Năng Cao Cấp ×80, Hạt Giống Hy Vọng Cao Cấp ×300, Cree ×1.330.000.",
+   "en": "Open to receive: Archived Records · Lv. 1 ×300, Advanced Universal Sample ×80, Advanced Seed of Hope ×300, Cree ×1,330,000."
+  },
+  "BoxDes.277": {
+   "zh": "打开获得溯光密钥×12。",
+   "vi": "Mở ra để nhận: Chìa Khóa Truy Quang ×12.",
+   "en": "Open to receive: Lighttrace Key ×12."
+  },
+  "BoxDes.278": {
+   "zh": "打开获得溯光密钥×30。",
+   "vi": "Mở ra để nhận: Chìa Khóa Truy Quang ×30.",
+   "en": "Open to receive: Lighttrace Key ×30."
+  },
+  "BoxDes.290": {
+   "zh": "打开后从图书馆旧书、方舟旧唱片、庆功烤肉、分株盆栽中任选 1 件。送给喜欢它的人，好感翻倍。",
+   "vi": "Mở ra để chọn 1 món trong: Sách Cũ Thư Viện, Đĩa Nhạc Cũ Tàu Ark, Thịt Nướng Mừng Công, Chậu Cây Chiết. Tặng cho người thích món đó, Độ Thân Thiết nhận được nhân đôi.",
+   "en": "Open to choose 1 of these: Old Library Book, Old Ark Record, Victory Barbecue, Potted Cutting. Give it to someone who likes it for double Affinity."
   }
  }
 }

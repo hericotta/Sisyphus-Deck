@@ -32,10 +32,10 @@ and `enSource` stay in every record.
 | `tables-index.json` | 159 | Index of every source table with row count and build disposition |
 | `characters.json` | 22 | Heroes (incl. unreleased ones) |
 | `tidemarks.json` | 20 | SubCard Tidemark cards |
-| `upcoming.json` | 11 | 5 characters (`5009`, `5008`, `4009`, `4008`, `4007`) + 6 Tidemarks (`501101`, `501001`, `500901`, `500801`, `500701`, `300701`) |
+| `upcoming.json` | 11 | 5 characters (`5009`, `5008`, `4009`, `4008`, `4007`) + 6 Tidemarks (`501101`, `501001`, `500901`, `500801`, `500701`, `300701`); with `skills` and `talents` (`4009`, `5009`) or `equipDesc` (`500901`, `501001`, `501101`) where the text map has them |
 | `skills.json` | 279 | Hero skills |
 | `equipment.json` | 54 | Equipment |
-| `items.json` | 367 | 165 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 202 names of the text map no table uses yet. Built by `scripts/lib/items.ts` |
+| `items.json` | 400 | 165 items of the game (`inGame`) from `Goods`, `Res`, `Box`, `UnionGoods` and `GatherObjects`, with `sources`, `uses` and, for a box, `choices`; plus 235 names of the text map no table uses yet. Built by `scripts/lib/items.ts` |
 | `redirects.json` | 1,497 | Addresses of the two older item lists and of the former drop packs (`/drops/[id]`) → page that shows the thing now |
 | `enemies.json` | 59 | 28 enemies and 31 event or stage versions of them (`copyOf`, `mode`, `versions`). `drops` is filled for the 13 enemies of field battles only: every other `MonsterLevel` row names pack 1, whose pools do not exist |
 | `buffs.json` | 9 | Abyss buffs |
