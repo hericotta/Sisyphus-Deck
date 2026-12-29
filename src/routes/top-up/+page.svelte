@@ -48,7 +48,7 @@
   <section id="tiers" class="anchor-target">
     <div class="mb-3 flex flex-wrap items-center gap-3">
       <h2 class="section-title grow">{t(locale, 'tu.packs')} · <RubyText text={text(tu.currency)} /></h2>
-      <label class="ml-auto flex items-center gap-2 text-sm text-foam-200"><input type="checkbox" class="check-box" bind:checked={first} />{t(locale, 'tu.firstToggle')}</label>
+      <label class="tap-room ml-auto flex items-center gap-2 text-sm text-foam-200"><input type="checkbox" class="check-box" bind:checked={first} />{t(locale, 'tu.firstToggle')}</label>
     </div>
     {#if text(tu.currencyDescription)}<p class="mb-2 text-xs italic text-foam-500"><RubyText text={text(tu.currencyDescription)} /></p>{/if}
     <div class="panel overflow-x-auto p-0">

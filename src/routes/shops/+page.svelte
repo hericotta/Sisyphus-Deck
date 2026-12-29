@@ -82,7 +82,7 @@
                     <span class="flex items-center gap-2.5">
                     <Portrait src={item.reward?.iconSrc} size={36} rarity={item.reward?.rareLevel} icon={item.reward?.skin ? 'image' : 'package'} />
                     <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      {#if item.reward?.path}<a href={item.reward.path} class="text-foam-100 hover:text-crimson-300"><RubyText text={name} /></a>{:else}<span class="text-foam-100"><RubyText text={name} /></span>{/if}
+                      {#if item.reward?.path}<a href={item.reward.path} class="tap-room text-foam-100 hover:text-crimson-300"><RubyText text={name} /></a>{:else}<span class="text-foam-100"><RubyText text={name} /></span>{/if}
                       {#if item.reward?.num > 1}<span class="text-foam-400">×{formatNumber(item.reward.num, locale)}</span>{/if}
                       {#if item.reward?.skin && text(item.reward.owner)}<span class="text-xs text-foam-500">· <RubyText text={text(item.reward.owner)} /></span>{/if}
                       {#if item.test}<span class="chip chip-ember text-2xs">{t(locale, 'shop.test')}</span>{/if}

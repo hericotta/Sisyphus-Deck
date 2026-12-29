@@ -16,13 +16,14 @@
   let locale: Locale = $derived(data.locale);
   const RARES = ['5', '4', '3'] as const;
   const UP_RARES = ['5', '4'] as const;
+  const nameOf = (entry: any) => display(entry.name, locale).text ?? `#${entry.id}`;
   const CURVE_TITLE = { character: 'nav.characters', tidemark: 'nav.tidemarks', new: 'gacha.new' } as const;
   const costText = (cost: any) => `${display(cost.name, locale).text} ×${formatNumber(cost.num, locale)}`;
   const pct = (value: number, digits = 1) => `${numberFormat(locale, digits, digits).format(value * 100)}%`;
   /** The rates a new banner states: those of a 5★, and of a 4★ where it names one. */
   const statedRate = (banner: any, rare: string) =>
     rare === '5' ? `${t(locale, 'gacha.odds.base')} ${pct(banner.base5)} · ${t(locale, 'gacha.odds.rate')} ${pct(banner.total5, 2)}`
-    : rare === '4' && banner.base4 ? `${t(locale, 'gacha.odds.base')} ${pct(banner.base4)}` : null;
+    : rare === '4' && banner.rate4 ? `${t(locale, 'gacha.odds.base')} ${pct(banner.rate4)}` : null;
   // Pull number by which the chance of having hit a 5★ first reaches each mark.
   const MARKS = [0.25, 0.5, 0.75, 0.9];
   const reachBy = (curve: any, mark: number) => curve.pulls.find((row: any) => row.cumulative >= mark)?.pull ?? curve.hard;
@@ -64,13 +65,13 @@
 <SectionNav
   bind:this={bar}
   paged
-  items={[...data.banners.map((banner: any) => ({ id: `banner-${banner.id}`, label: display(banner.name, locale).text ?? `#${banner.id}` })), ...(data.newBanners.length ? [{ id: 'banner-new', label: t(locale, 'gacha.new') }] : []), ...(data.odds.length ? [{ id: 'gacha-sim', label: t(locale, 'gsim.title') }, { id: 'gacha-calc', label: t(locale, 'gcalc.title') }, { id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
+  items={[...data.newBanners.map((banner: any) => ({ id: `banner-${banner.id}`, label: nameOf(banner) })), { id: 'banner-test2', label: t(locale, 'gacha.test2') }, ...(data.odds.length ? [{ id: 'gacha-sim', label: t(locale, 'gsim.title') }, { id: 'gacha-calc', label: t(locale, 'gcalc.title') }, { id: 'gacha-odds', label: t(locale, 'gacha.odds.title') }] : [])]}
   label={t(locale, 'common.onThisPage')}
 />
 
-{#snippet memberLink(member: any)}
+{#snippet memberLink(member: any, size = 26)}
   <a href={member.path} class="reward-chip py-1 pl-1 hover:border-crimson-500/50 hover:text-crimson-300">
-    <Portrait src={member.image} size={26} rarity={member.rare} />
+    <Portrait src={member.image} {size} rarity={member.rare} icon={member.path.startsWith('/tidemarks') ? 'cards' : 'users'} />
     <RubyText text={display(member.name, locale).text ?? `#${member.id}`} />
   </a>
 {/snippet}
@@ -109,31 +110,32 @@
 {/snippet}
 
 <div class="parts grid grid-cols-1 content-start gap-5 3xl:grid-cols-2">
-  {#each data.banners as banner, index (banner.id)}
-    {@const name = display(banner.name, locale).text ?? `#${banner.id}`}
+  {#each data.newBanners as banner, index (banner.id)}
     {@const desc = display(banner.description, locale).text}
-    <section id={`banner-${banner.id}`} class="panel map-card anchor-target p-4 sm:p-5">
+    <!-- An odd one out takes the whole width, so no gap is left beside it. -->
+    <section id={`banner-${banner.id}`} class="panel map-card anchor-target p-4 sm:p-5 {!index && data.newBanners.length % 2 ? '3xl:col-span-2' : ''}">
       <ContourLines />
       <span class="map-card-number numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-      {#if r2Src(banner.artSrc)}<img src={banner.artSrc} alt="" width="310" height="123" loading={index ? 'lazy' : 'eager'} decoding="async" class="mb-3 h-24 w-auto rounded-md sm:float-left sm:mb-2 sm:mr-4" />{/if}
       <div class="flex flex-wrap items-center gap-2 pr-10 sm:pr-16">
         <Icon name="ticket" size={18} className="text-brass-300" />
-        <h2 class="font-display text-lg text-foam-100"><RubyText text={name} /></h2>
-        <span class="chip">{banner.kind === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</span>
+        <h2 class="font-display text-lg text-foam-100"><RubyText text={nameOf(banner)} /></h2>
+        <span class="chip"><RubyText text={display(banner.group, locale).text ?? ''} /></span>
+        <span class="chip"><RubyText text={t(locale, 'gacha.noDate')} /></span>
       </div>
-      {#if desc}<ClampText text={desc} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
+      {#each UP_RARES as rare (rare)}
+        {@const members = banner.pools[rare].filter((member: any) => member.up)}
+        {#if members.length}
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-brass-300"><RubyText text={tf(locale, 'gacha.upShare', { rare, rate: pct(rare === '5' ? banner.upRate : banner.upRate4, 0) })} /></span>
+            {#each members as member (member.path)}{@render memberLink(member, rare === '5' ? 44 : 26)}{/each}
+          </div>
+        {/if}
+      {/each}
       {@render tickets(banner)}
-      {#if banner.featured.length}
-        <div class="mt-4 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-brass-300">{t(locale, 'gacha.featured')}</span>
-          {#each banner.featured as member (member.id)}{@render memberLink(member)}{/each}
-        </div>
-      {/if}
-      {#if coveredBy[banner.id]}
-        <details class="fold clear-left mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
-          <summary class="cursor-pointer text-xs text-foam-300">
-            <RubyText text={tf(locale, 'gacha.samePool', { names: coveredBy[banner.id].map((other) => display(other.name, locale).text ?? `#${other.id}`).join(' + ') })} />
-          </summary>
+      {#if desc}<ClampText text={desc} {locale} class="mt-3 text-sm leading-6 text-foam-300" />{/if}
+      {#if banner.upRate}
+        <details class="fold mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
+          <summary class="cursor-pointer text-xs text-foam-300"><RubyText text={t(locale, 'gacha.showPools')} /></summary>
           {@render pools(banner)}
         </details>
       {:else}
@@ -142,58 +144,53 @@
     </section>
   {/each}
 
-  {#if data.newBanners.length}
-    <section id="banner-new" class="anchor-target 3xl:col-span-2">
-      <h2 class="section-title mb-1">{t(locale, 'gacha.new')}</h2>
-      <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'gacha.newDesc')} /></p>
-      <div class="grid grid-cols-1 gap-4 3xl:grid-cols-2">
-        {#each data.newBanners as banner (banner.id)}
-          {@const desc = display(banner.description, locale).text}
-          <article id={`banner-${banner.id}`} class="panel anchor-target p-4 sm:p-5">
-            <div class="flex flex-wrap items-center gap-2">
-              <Icon name="ticket" size={18} className="text-brass-300" />
-              <h3 class="font-display text-lg text-foam-100"><RubyText text={display(banner.name, locale).text ?? `#${banner.id}`} /></h3>
-              <span class="chip"><RubyText text={display(banner.group, locale).text ?? ''} /></span>
+  <section id="banner-test2" class="anchor-target 3xl:col-span-2">
+    <h2 class="section-title mb-1">{t(locale, 'gacha.test2')}</h2>
+    <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'gacha.test2Desc')} /></p>
+    <div class="grid grid-cols-1 content-start gap-4 3xl:grid-cols-2">
+      {#each data.banners as banner (banner.id)}
+        {@const desc = display(banner.description, locale).text}
+        <article id={`banner-${banner.id}`} class="panel anchor-target p-4 sm:p-5">
+          {#if r2Src(banner.artSrc)}<img src={banner.artSrc} alt="" width="310" height="123" loading="lazy" decoding="async" class="mb-3 h-24 w-auto rounded-md sm:float-left sm:mb-2 sm:mr-4" />{/if}
+          <div class="flex flex-wrap items-center gap-2">
+            <Icon name="ticket" size={18} className="text-brass-300" />
+            <h3 class="font-display text-lg text-foam-100"><RubyText text={nameOf(banner)} /></h3>
+            <span class="chip">{banner.kind === 'tidemark' ? t(locale, 'nav.tidemarks') : t(locale, 'nav.characters')}</span>
+          </div>
+          {#if desc}<ClampText text={desc} {locale} class="mt-2 text-sm leading-6 text-foam-300" />{/if}
+          {@render tickets(banner)}
+          {#if banner.featured.length}
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-brass-300">{t(locale, 'gacha.featured')}</span>
+              {#each banner.featured as member (member.id)}{@render memberLink(member)}{/each}
             </div>
-            {#each UP_RARES as rare (rare)}
-              {@const members = banner.pools[rare].filter((member: any) => member.up)}
-              {#if members.length}
-                <div class="mt-3 flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-semibold text-brass-300"><RubyText text={tf(locale, 'gacha.upShare', { rare, rate: pct(rare === '5' ? banner.upRate : banner.upRate4, 0) })} /></span>
-                  {#each members as member (member.path)}{@render memberLink(member)}{/each}
-                </div>
-              {/if}
-            {/each}
-            {@render tickets(banner)}
-            {#if desc}<ClampText text={desc} {locale} class="mt-3 text-sm leading-6 text-foam-300" />{/if}
-            <details class="fold mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
-              <summary class="cursor-pointer text-xs text-foam-300"><RubyText text={t(locale, 'gacha.showPools')} /></summary>
+          {/if}
+          {#if coveredBy[banner.id]}
+            <details class="fold clear-left mt-4 rounded-lg border border-hull-600/60 bg-hull-900/30 px-3 py-2">
+              <summary class="cursor-pointer text-xs text-foam-300">
+                <RubyText text={tf(locale, 'gacha.samePool', { names: coveredBy[banner.id].map(nameOf).join(' + ') })} />
+              </summary>
               {@render pools(banner)}
             </details>
-          </article>
-        {/each}
-      </div>
-      {#if data.limited}
-        <p class="mt-3 text-xs leading-5 text-foam-400">
-          <RubyText text={t(locale, 'gacha.limitedNote')} />
-          <span class="text-foam-200"><RubyText text={display(data.limited.name, locale).text ?? ''} /></span> —
-          <RubyText text={display(data.limited.text, locale).text ?? ''} />
-        </p>
-      {/if}
-    </section>
-  {/if}
+          {:else}
+            {@render pools(banner)}
+          {/if}
+        </article>
+      {/each}
+    </div>
+  </section>
 
   {#if data.odds.length}
     <section id="gacha-sim" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gsim.title')}</h2>
       <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'gsim.desc')} /></p>
-      <GachaSimulator banners={data.banners} odds={data.odds} {locale} onuse={calculate} />
+      <GachaSimulator banners={data.newBanners} test2={data.banners} odds={data.odds} {locale} onuse={calculate} />
     </section>
 
     <section id="gacha-calc" class="anchor-target">
       <h2 class="section-title mb-1">{t(locale, 'gcalc.title')}</h2>
       <p class="mb-3 text-xs text-foam-400"><RubyText text={t(locale, 'gcalc.desc')} /></p>
-      <GachaCalculator bind:this={calculator} banners={[...data.banners, ...data.newBanners]} odds={data.odds} {locale} />
+      <GachaCalculator bind:this={calculator} banners={data.newBanners} test2={data.banners} odds={data.odds} {locale} />
     </section>
 
     <section id="gacha-odds" class="anchor-target">
@@ -202,7 +199,10 @@
       <div class="grid gap-4 lg:grid-cols-2">
         {#each data.odds as curve (curve.id)}
           <div class="panel p-4">
-            <h3 id="odds-{curve.id}" class="font-display text-base text-foam-100"><RubyText text={t(locale, CURVE_TITLE[curve.id as keyof typeof CURVE_TITLE])} /></h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 id="odds-{curve.id}" class="font-display text-base text-foam-100"><RubyText text={t(locale, CURVE_TITLE[curve.id as keyof typeof CURVE_TITLE])} /></h3>
+              {#if curve.id !== 'new'}<span class="chip">{t(locale, 'gacha.test2')}</span>{/if}
+            </div>
             <p class="mt-0.5 text-2xs text-foam-500"><RubyText text={curve.banners.map((banner: any) => display(banner.name, locale).text).filter(Boolean).join(' · ')} /></p>
             <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-3">
               <div><dt class="text-foam-500"><RubyText text={t(locale, 'gacha.odds.base')} /></dt><dd class="text-foam-100 tabular-nums">{pct(curve.base)}</dd></div>
@@ -238,6 +238,13 @@
           </div>
         {/each}
       </div>
+      {#if data.limited}
+        <p class="mt-3 text-xs leading-5 text-foam-400">
+          <RubyText text={t(locale, 'gacha.limitedNote')} />
+          <span class="text-foam-200"><RubyText text={display(data.limited.name, locale).text ?? ''} /></span> —
+          <RubyText text={display(data.limited.text, locale).text ?? ''} />
+        </p>
+      {/if}
     </section>
   {/if}
 </div>

@@ -48,7 +48,7 @@
         <Portrait src={avatar.iconSrc} size={56} round />
         <div class="min-w-0">
           {#if avatar.hero}
-            <a href={avatar.hero.path} class="block break-words text-xs font-semibold leading-4 text-foam-100 hover:text-crimson-300 sm:text-sm sm:leading-5"><RubyText text={avatarName(avatar, locale)} /></a>
+            <a href={avatar.hero.path} class="tap-room block break-words text-xs font-semibold leading-4 text-foam-100 hover:text-crimson-300 sm:text-sm sm:leading-5"><RubyText text={avatarName(avatar, locale)} /></a>
           {:else}
             <p class="break-words text-xs font-semibold leading-4 text-foam-100 sm:text-sm sm:leading-5"><RubyText text={avatarName(avatar, locale)} /></p>
           {/if}

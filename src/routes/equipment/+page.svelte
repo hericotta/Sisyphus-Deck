@@ -35,7 +35,7 @@
           <Portrait src={set.suit?.iconSrc} icon="shield" size={48} />
           <div class="min-w-0 flex-1 basis-24">
             <h2 class="flex min-w-0 flex-wrap items-center gap-2 text-[0.9375rem] font-semibold text-foam-100">
-              <a href={set.path} class="min-w-0 break-words hover:text-crimson-300"><RubyText text={display(set.name, locale).text ?? t(locale, 'equipment.suit')} /></a>
+              <a href={set.path} class="tap-room min-w-0 break-words hover:text-crimson-300"><RubyText text={display(set.name, locale).text ?? t(locale, 'equipment.suit')} /></a>
             </h2>
             <p class="mt-0.5 text-[0.6875rem] text-foam-500">{set.allPieceCount} {t(locale, 'equipment.pieces')}</p>
           </div>

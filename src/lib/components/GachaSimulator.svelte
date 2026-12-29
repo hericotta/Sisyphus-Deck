@@ -5,15 +5,18 @@
   import { display, formatNumber, numberFormat, rarityLabel } from '#lib/format';
   import { freshState, parseRun, pullOnce, type SimPull, type SimState } from '#lib/gacha-sim';
   import Icon from './Icon.svelte';
+  import GachaBannerSelect from './GachaBannerSelect.svelte';
   import Portrait from './Portrait.svelte';
 
   let {
     banners,
+    test2,
     odds,
     locale,
     onuse
   }: {
     banners: any[];
+    test2: any[];
     odds: any[];
     locale: Locale;
     /** Takes the count of a banner over into the calculator. */
@@ -23,12 +26,13 @@
   type Run = { state: SimState; total: number; four: number; latest: (SimPull<any> & { key: number })[]; fives: (SimPull<any> & { key: number })[] };
   const newRun = (): Run => ({ state: freshState(), total: 0, four: 0, latest: [], fives: [] });
 
+  // Only banners whose 4★ chance the game states.
   let options = $derived(
-    banners
+    [...banners, ...test2]
       .map((banner: any) => ({ banner, curve: odds.find((curve: any) => curve.banners.some((b: any) => b.id === banner.id)) }))
       .filter((option: any) => option.curve && option.banner.rate4)
   );
-  let bannerId = $state<number | null>((() => (banners.find((banner: any) => banner.upRate) ?? banners[0])?.id ?? null)());
+  let bannerId = $state<number | null>((() => options[0]?.banner.id ?? null)());
   let current = $derived(options.find((option: any) => option.banner.id === bannerId) ?? options[0] ?? null);
 
   // Every banner counts for itself, as in the game; changing the chosen character keeps the count.
@@ -104,11 +108,7 @@
     <div class="flex flex-wrap items-end gap-3">
       <label class="flex min-w-[min(12rem,100%)] flex-1 flex-col gap-1 text-xs text-foam-400 sm:max-w-72">
         {t(locale, 'gcalc.banner')}
-        <select class="select w-full" bind:value={bannerId}>
-          {#each options as option (option.banner.id)}
-            <option value={option.banner.id}>{nameOf(option.banner)}</option>
-          {/each}
-        </select>
+        <GachaBannerSelect {options} {test2} {locale} bind:value={bannerId} />
       </label>
       {#if current.banner.featured.length}
         <fieldset class="m-0 min-w-0 border-0 p-0">

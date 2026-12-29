@@ -216,7 +216,7 @@
     "Scientist": {
       "zh": "治疗光环：每 {SkillCdMs/1000} 秒给自己周围 3×3 受伤的怪各回 {P1} 血；普攻有 {P3}% 概率让船员中毒（每秒 {P4}，持续 {P5/1000} 秒）。",
       "vi": "Hào quang trị liệu: cứ {SkillCdMs/1000} giây hồi {P1} HP cho mỗi quái bị thương trong vùng 3×3 quanh mình. Đòn đánh thường có {P3}% khả năng khiến thuyền viên trúng độc, mất {P4} HP mỗi giây trong {P5/1000} giây.",
-      "en": "Healing aura: restores {P1} HP to each wounded monster in the surrounding 3×3 every {SkillCdMs/1000}s. Its basic attacks have a {P3}% chance to poison crew for {P4} DMG per second over {P5/1000}s.",
+      "en": "Healing aura: restores {P1} HP to each wounded monster in the surrounding 3×3 every {SkillCdMs/1000}s. Its normal attacks have a {P3}% chance to poison crew for {P4} DMG per second over {P5/1000}s.",
       "ja": "治癒のオーラ：{SkillCdMs/1000}秒ごとに、周囲3×3マスにいる負傷したモンスターのHPをそれぞれ{P1}回復する。通常攻撃は{P3}%の確率で船員を毒にする（毎秒{P4}ダメージ、{P5/1000}秒間）。",
       "ru": "Лечащая аура: каждые {SkillCdMs/1000} сек. восстанавливает по {P1} HP раненым монстрам в области 3×3 вокруг себя. Обычные атаки с шансом {P3}% отравляют члена экипажа: {P4} урона в секунду в течение {P5/1000} сек."
     },
@@ -230,7 +230,7 @@
     "Crab": {
       "zh": "终结者，生命 {Hp}；普攻每 {AtkMs/1000} 秒 {Atk} 伤害；每 {SkillCdMs/1000} 秒「硫磺天火」烧周围 3×3 的船员（各 {P1}），{P2}% 概率眩晕 {P3/1000} 秒。开局 {InitCdMs/1000} 秒后才能派。",
       "vi": "Kẻ kết liễu, {Hp} HP. Đòn đánh thường gây {Atk} sát thương mỗi {AtkMs/1000} giây. Cứ {SkillCdMs/1000} giây, \"Lửa Trời Lưu Huỳnh\" thiêu các thuyền viên trong vùng 3×3 xung quanh, gây {P1} sát thương và có {P2}% khả năng làm choáng {P3/1000} giây. Chỉ phái ra được sau khi trận bắt đầu {InitCdMs/1000} giây.",
-      "en": "A finisher with {Hp} HP. Basic attacks deal {Atk} DMG every {AtkMs/1000}s. Every {SkillCdMs/1000}s, \"Sulfur Skyfire\" burns crew in the surrounding 3×3 for {P1} DMG each, with a {P2}% chance to stun for {P3/1000}s. Can only be deployed {InitCdMs/1000}s into the match.",
+      "en": "A finisher with {Hp} HP. Normal attacks deal {Atk} DMG every {AtkMs/1000}s. Every {SkillCdMs/1000}s, \"Sulfur Skyfire\" burns crew in the surrounding 3×3 for {P1} DMG each, with a {P2}% chance to stun for {P3/1000}s. Can only be deployed {InitCdMs/1000}s into the match.",
       "ja": "とどめ役。HP{Hp}。通常攻撃は{AtkMs/1000}秒ごとに{Atk}ダメージ。{SkillCdMs/1000}秒ごとに「硫黄の天火」で周囲3×3マスの船員を焼いて{P1}ダメージを与え、{P2}%の確率で{P3/1000}秒間スタンさせる。出せるのは対局開始から{InitCdMs/1000}秒後。",
       "ru": "Финишёр, HP: {Hp}. Обычная атака каждые {AtkMs/1000} сек. наносит {Atk} урона. Каждые {SkillCdMs/1000} сек. «Серный небесный огонь» обжигает экипаж в области 3×3 вокруг (по {P1} урона) и с шансом {P2}% оглушает на {P3/1000} сек. Можно выпустить не раньше чем через {InitCdMs/1000} сек. после начала матча."
     },

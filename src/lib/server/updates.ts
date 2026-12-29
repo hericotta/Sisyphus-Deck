@@ -143,6 +143,41 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'new-banners-first',
+    date: '2026-12-29',
+    title: {
+      vi: 'Banner mới lên đầu trang Liên Lạc',
+      en: 'The new banners now lead the Recruitment page',
+      ja: '新しいスカウトをスカウトページの先頭に配置',
+      ru: 'Новые баннеры теперь в начале страницы вербовки',
+      zh: '新频段移至招募页面最前'
+    },
+    points: [
+      {
+        vi: 'Năm kênh mới thay chỗ các kênh cũ. Bốn kênh cũ gộp vào một phần riêng tên là "Banner đợt test 2", ngay bên dưới.',
+        en: 'The five new banners take the place of the old ones. The four old banners now share a section of their own, "Test 2 banners", right below.',
+        ja: '新しい5つのスカウトが、これまでのスカウトに代わって先頭に並びます。以前の4つは、すぐ下の「第2回テストのスカウト」にまとめました。',
+        ru: 'Пять новых баннеров заняли место старых. Четыре прежних собраны в отдельный раздел «Баннеры второго теста» сразу под ними.',
+        zh: '五个新频段取代了旧频段的位置；原来的四个频段合并为紧随其后的“二测频段”部分。'
+      },
+      {
+        vi: 'Phần Quay thử có thêm Liên Lạc Thường Trực. Bốn kênh UP mới chưa quay thử được vì game chưa ghi tỷ lệ 4★ của các kênh này, nhưng Máy tính xác suất vẫn tính được khả năng ra 5★.',
+        en: 'The pull simulator now has Standard Recruitment. The four new UP banners cannot be simulated yet, because the game does not state their 4★ rate, but the probability calculator covers their 5★ chances.',
+        ja: 'スカウトシミュレーターに常設スカウトを追加しました。新しいピックアップスカウト4つは、★4の確率がゲームに書かれていないためシミュレーションできませんが、★5の確率は「スカウト確率の計算」で調べられます。',
+        ru: 'В симуляторе вербовки появилась «Постоянная вербовка». Четыре новых UP-баннера пока нельзя смоделировать: их шанс 4★ в игре не указан. Шансы 5★ для них считает калькулятор вероятности.',
+        zh: '“模拟招募”新增常驻招募。四个新 UP 频段的 4★ 概率在游戏中尚未标注，暂不能模拟；其 5★ 概率可用“抽卡概率计算”查询。'
+      },
+      {
+        vi: 'Rà lại bản dịch cả năm ngôn ngữ và sửa những chỗ sai, như câu nói trên Vết Triều Suy Tư Sâu Sắc của Joshua.',
+        en: 'The translations in all five languages were checked again and mistakes corrected, such as the line on Joshua\'s Tidemark Deep in Thought.',
+        ja: '5言語すべての翻訳を見直し、ジョシュアの汐痕「深い思考」のセリフなど、誤りを修正しました。',
+        ru: 'Мы заново проверили переводы на всех пяти языках и исправили ошибки, например в реплике на следе прилива Джошуа «Глубокие раздумья».',
+        zh: '重新检查了五种语言的译文并修正错误，例如约书亚的汐痕“深度思考”上的台词。'
+      }
+    ],
+    link: { href: '/gacha', label: { vi: 'Mở trang Liên Lạc', en: 'Open Recruitment', ja: 'スカウトページを開く', ru: 'Открыть вербовку', zh: '打开招募页面' } }
+  },
+  {
     id: 'banners-top-up',
     date: '2026-12-29',
     title: {
@@ -168,7 +203,7 @@ export const devlog: Update[] = [
         zh: '充值页面新增月卡权益、航行手记规则、首充谢礼、18 个礼包，以及累充与返还规则。游戏中尚无月卡和礼包的价格。'
       }
     ],
-    link: { href: '/gacha#banner-new', label: { vi: 'Xem các kênh mới', en: 'See the new banners', ja: '新しいスカウトを見る', ru: 'Смотреть новые баннеры', zh: '查看新频段' } }
+    link: { href: '/gacha', label: { vi: 'Xem các kênh mới', en: 'See the new banners', ja: '新しいスカウトを見る', ru: 'Смотреть новые баннеры', zh: '查看新频段' } }
   },
   {
     id: 'text-characters',

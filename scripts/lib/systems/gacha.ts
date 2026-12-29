@@ -124,10 +124,15 @@ export function buildTextBanners({ tableData, zhMap, tidemarks, characters, rewa
       softStart: number(/第(\d+)抽起/),
       step: share(/抽起(?:每抽)?\+([\d.]+)%/),
       total5: share(/综合([\d.]+)%/),
-      base4: share(/4★基础概率([\d.]+)%/),
+      // Only the standard one states its 4★ chance; without it a banner cannot be simulated.
+      rate4: share(/4★基础概率([\d.]+)%/),
+      // "每10抽必出4★及以上": a 5★ meets that guarantee too.
+      fiveRestarts4: true,
       // Chance that a 5★ is the UP one, and the share of the UP ones among the 4★.
       upRate: share(/出5★时(\d+)%/),
       upRate4: share(/占4★产出(\d+)%/),
+      // Nothing to choose from: each has its UP members set.
+      featured: [],
       sharedWith: sharedWith ? nameOf(ids.find((other) => zhMap.get(`Gacha.GachaTabDes${other}`) === sharedWith)!) : null,
       costItem: rewardRef({ ID: rules.includes('溯光密钥') ? 250002 : 250001, Type: 2, Num: 1 }),
       costCrystal: rewardRef({ ID: 7, Type: 1, Num: number(/（(\d+)赤晶\/抽）/) ?? 0 }),
@@ -179,7 +184,7 @@ export function buildGachaOdds({ tableData, gachaBanners, textBanners }: Needs<'
     const { pity5, base5, softStart, step } = first;
     const chances = Array.from({ length: pity5 }, (_, index) => (index + 1 === pity5 ? 1 : Math.min(1, base5 + Math.max(0, index + 2 - softStart) * step)));
     const same = textBanners.filter((banner) => banner.pity5 === pity5 && banner.base5 === base5 && banner.softStart === softStart && banner.step === step);
-    gachaOdds.push({ ...oddsCurve(chances)!, id: 'new', banners: same.map((banner) => ({ id: banner.id, name: banner.name })) });
+    gachaOdds.unshift({ ...oddsCurve(chances)!, id: 'new', banners: same.map((banner) => ({ id: banner.id, name: banner.name })) });
   }
 
   return gachaOdds;

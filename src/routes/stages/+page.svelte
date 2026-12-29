@@ -67,7 +67,7 @@
 
 {#if data.items.length}
   <ChecklistBar entries={data.ids.map((id: number) => ({ mark: markOf(id), rewards: [] }))} hideable={false} note={t(locale, 'stage.checkNote')} {locale}>
-    {#if nextOpen}<a href="/stages/{nextOpen}" class="link text-xs">{t(locale, 'stage.nextOpen')}</a>{/if}
+    {#if nextOpen}<a href="/stages/{nextOpen}" class="link tap-room text-xs">{t(locale, 'stage.nextOpen')}</a>{/if}
   </ChecklistBar>
   <EntityGrid>
     {#each data.items as stage (stage.id)}

@@ -120,7 +120,7 @@
         {#if index}<span class="ticket-perf" aria-hidden="true"></span>{/if}
         <a href={stat.href} class="hero-ticket-row">
           <span class="font-num text-[2rem] leading-none">{formatNumber(stat.value, locale)}</span>
-          <span class="text-xs font-semibold uppercase tracking-wide text-white/85"><RubyText text={stat.label} /></span>
+          <span class="text-xs font-semibold uppercase tracking-wide text-white"><RubyText text={stat.label} /></span>
         </a>
       {/each}
     </nav>
