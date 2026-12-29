@@ -181,7 +181,8 @@ expectCount('skills', skills.length, 279);
 expectCount('equipment', equipment.length, 54);
 // 2026-12-28 data refresh: the newest export has 7 more items (367), all outside the game's
 // shipped item list (in-game items stay at 165).
-expectCount('items', items.length, 367);
+// The 33 boxes and packs the text map names (Box.215, 231–290) are listed since 2026-12-29: 400.
+expectCount('items', items.length, 400);
 expectCount('items in the game', items.filter((row) => row.inGame).length, 165);
 expectCount('enemies', enemies.length, 59);
 expectCount('buffs', buffs.length, 9);

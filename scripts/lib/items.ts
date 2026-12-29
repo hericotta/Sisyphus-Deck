@@ -57,7 +57,8 @@ const NAME_ONLY: Record<string, [string, string]> = {
   Food: ['food', 'FoodDes'],
   Craft: ['food', 'CraftDes'],
   EquipName: ['equipment', 'EquipDes'],
-  Blueprintname: ['blueprint', 'BlueprintDes']
+  Blueprintname: ['blueprint', 'BlueprintDes'],
+  Box: ['box', 'BoxDes']
 };
 const NAME_ONLY_CATEGORIES = [...new Set(['notes', 'echo', ...Object.values(NAME_ONLY).map(([category]) => category)])];
 
@@ -201,7 +202,8 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }:
     const [kind, textPrefix] = NAME_ONLY[prefix];
     const textKey = `${textPrefix}.${number}`;
     const text = textKeys.has(textKey) ? localize(textKey) : null;
-    const category = goodsCategory(number);
+    // Boxes have numbers of their own: 266 is a pack, not an Echo.
+    const category = kind === 'box' ? null : goodsCategory(number);
     const item: Item = {
       key: `name:${number}`,
       id: Number(number),
