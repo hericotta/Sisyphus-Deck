@@ -32,6 +32,8 @@
   const heroName = (hero: any) => text(hero?.name) ?? `#${hero?.id}`;
   // Item descriptions name the character as {0}.
   const BOND_WAYS = ['chat', 'gift', 'letter', 'date', 'theater', 'touch'] as const;
+  // UI.PhoneChat and UI.PhoneUgc: what costs communication points, and how dates, posts and the Story Plaza work.
+  const RULES = ['points', 'dates', 'moments', 'plaza'] as const;
 </script>
 
 <svelte:head><title>{title} · {t(locale, 'site.title')}</title></svelte:head>
@@ -41,6 +43,7 @@
 <SectionNav
   items={[
     { id: 'ph-bond', label: t(locale, 'phone.bond') },
+    { id: 'ph-rules', label: t(locale, 'phone.rules') },
     { id: 'ph-gifts', label: t(locale, 'phone.gifts') },
     { id: 'ph-heroes', label: t(locale, 'phone.heroes') },
     { id: 'ph-items', label: t(locale, 'phone.items') },
@@ -77,6 +80,21 @@
       {/if}
       <p class="mt-3 text-sm text-foam-300">{tf(locale, 'phone.letters', { days: phone.letterDays.join(', ') })} <a href="/story" class="link">{t(locale, 'phone.lettersLink')}</a></p>
       <p class="mt-2 text-xs text-foam-500"><RubyText text={t(locale, 'phone.aiNote')} /></p>
+    </div>
+  </section>
+
+  <section id="ph-rules" class="anchor-target">
+    <h2 class="section-title mb-3">{t(locale, 'phone.rules')}</h2>
+    <div class="grid gap-3 md:grid-cols-2">
+      {#each RULES as group (group)}
+        <div class="panel p-4">
+          <h3 class="sub-head"><RubyText text={t(locale, `phone.${group}`)} /></h3>
+          <ul class="point-list mt-2 space-y-1.5 text-sm leading-6 text-foam-200">
+            {#each [1, 2, 3] as n (n)}<li><RubyText text={t(locale, `phone.${group}.${n}` as any)} /></li>{/each}
+          </ul>
+          {#if group === 'plaza'}<p class="mt-2 text-xs leading-5 text-foam-500"><RubyText text={t(locale, 'phone.plazaNote')} /></p>{/if}
+        </div>
+      {/each}
     </div>
   </section>
 

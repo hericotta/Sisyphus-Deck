@@ -48,7 +48,8 @@ export function addRepositoryLanguages(records: { story: StoryEntry[] } & Record
     if (!value || typeof value !== 'object' || seen.has(value)) return;
     seen.add(value);
     if (needsTranslation(value.zh)) {
-      for (const { language, texts } of sources) if (texts[value.zh]) value[language] = texts[value.zh];
+      // A record that brings its own (the cards of data/localization/deck-card-rules.json) keeps it.
+      for (const { language, texts } of sources) if (texts[value.zh]) value[language] ??= texts[value.zh];
     } else if (typeof value.zh === 'string' && ('vi' in value || 'en' in value)) {
       const written = withRussianMarks(value.zh);
       if (written !== value.zh) value.ru = written;

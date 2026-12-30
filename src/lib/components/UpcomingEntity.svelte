@@ -3,18 +3,25 @@
   import { t, type Locale } from '#lib/i18n';
   import { display } from '#lib/format';
   import { r2Src } from '#lib/assets';
+  import type { DomainId } from '#lib/domain';
+  import EnemySkills from './EnemySkills.svelte';
   import EntityDetailLayout from './EntityDetailLayout.svelte';
   import ProfileList from './ProfileList.svelte';
   import StoryFigure from './StoryFigure.svelte';
   import Icon from './Icon.svelte';
 
-  // Page of a character or Tidemark that the textmap names but this beta does
-  // not ship, and whose skills or effect are not written yet: the texts and
-  // pictures the source has.
+  // Page of a character, Tidemark or enemy that the textmap names but this beta
+  // does not ship: the texts and pictures the source has. A character or Tidemark
+  // whose skills or effect are written stands with the released ones instead.
   let { entity, locale }: { entity: any; locale: Locale } = $props();
+  const KINDS = {
+    character: { section: 'characters', domain: 'crew', note: 'upcoming.noteHero', icon: 'users' },
+    tidemark: { section: 'tidemarks', domain: 'crew', note: 'upcoming.noteTidemark', icon: 'cards' },
+    enemy: { section: 'enemies', domain: 'voyage', note: 'upcoming.noteEnemy', icon: 'monster' }
+  } as const satisfies Record<string, { section: string; domain: DomainId; note: string; icon: string }>;
+  let kind = $derived(KINDS[entity.kind as keyof typeof KINDS]);
   let isHero = $derived(entity.kind === 'character');
-  let section = $derived(isHero ? 'characters' : 'tidemarks');
-  let sectionTitle = $derived(t(locale, isHero ? 'characters.title' : 'tidemarks.title'));
+  let sectionTitle = $derived(t(locale, `${kind.section}.title`));
   let figure = $derived(r2Src(entity.assets?.figure?.src) ? entity.assets.figure : null);
   let name = $derived(display(entity.name, locale).text ?? `#${entity.id}`);
   let blocks = $derived(
@@ -31,14 +38,14 @@
 <div data-upcoming={entity.id}>
   <EntityDetailLayout
     archetype="dossier"
-    domain="crew"
+    domain={kind.domain}
     eyebrow={sectionTitle}
     title={name}
     {locale}
-    backHref={`/${section}`}
+    backHref={`/${kind.section}`}
     backLabel={sectionTitle}
     thumb={isHero ? entity.assets?.avatarSrc : entity.assets?.subAvatarSrc}
-    thumbIcon={isHero ? 'users' : 'cards'}
+    thumbIcon={kind.icon}
   >
     {#snippet chips()}
       <span class="chip chip-ember text-2xs">{t(locale, 'upcoming.badge')}</span>
@@ -47,7 +54,7 @@
     {#snippet heroBody()}
       <p class="flex items-start gap-1.5 rounded-lg border border-hull-600/50 bg-hull-900/60 px-3 py-2 text-xs leading-5 text-foam-300">
         <Icon name="info" size={14} className="mt-0.5 shrink-0 text-brass-400" />
-        <RubyText text={t(locale, isHero ? 'upcoming.noteHero' : 'upcoming.noteTidemark')} />
+        <RubyText text={t(locale, kind.note)} />
       </p>
     {/snippet}
 
@@ -71,6 +78,12 @@
           </section>
         {/each}
       </div>
+    {/if}
+    {#if entity.kind === 'enemy' && entity.skills.length}
+      <section class="mt-4">
+        <h2 class="section-title mb-2">{t(locale, 'enemies.skills')}</h2>
+        <EnemySkills skills={entity.skills} {locale} />
+      </section>
     {/if}
   </EntityDetailLayout>
 </div>

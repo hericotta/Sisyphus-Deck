@@ -8080,6 +8080,701 @@
    "zh": "不能携带与己方编队相同的助战角色",
    "vi": "Không thể mang nhân vật trợ chiến trùng với nhân vật trong đội hình của bạn",
    "en": "An assist character cannot be the same as one in your own team"
+  },
+  "Monstername.1015": {
+   "zh": "南瓜怪",
+   "vi": "Quái Bí Ngô",
+   "en": "Pumpkin Fiend"
+  },
+  "Monstername.1016": {
+   "zh": "石头人",
+   "vi": "Người Đá",
+   "en": "Stone Golem"
+  },
+  "Monstername.1017": {
+   "zh": "金蟾",
+   "vi": "Cóc Vàng",
+   "en": "Golden Toad"
+  },
+  "Monstername.1018": {
+   "zh": "灯笼怪",
+   "vi": "Quái Đèn Lồng",
+   "en": "Lantern Fiend"
+  },
+  "Monstername.1019": {
+   "zh": "火锅怪",
+   "vi": "Quái Lẩu",
+   "en": "Hotpot Fiend"
+  },
+  "Monstername.1020": {
+   "zh": "黑心摊贩",
+   "vi": "Gian Thương Vỉa Hè",
+   "en": "Crooked Vendor"
+  },
+  "Monstername.3101": {
+   "zh": "贵绅",
+   "vi": "Quý Ông",
+   "en": "The Gentleman"
+  },
+  "Monstername.3102": {
+   "zh": "新序军官",
+   "vi": "Sĩ Quan Trật Tự Mới",
+   "en": "New Order Officer"
+  },
+  "Monstername.3111": {
+   "zh": "地头蛇",
+   "vi": "Đại Ca Rắn",
+   "en": "Snake Boss"
+  },
+  "Monstername.3112": {
+   "zh": "蛇",
+   "vi": "Rắn",
+   "en": "Snake"
+  },
+  "Monstername.3113": {
+   "zh": "黑帮大叔",
+   "vi": "Ông Chú Băng Đảng",
+   "en": "Mob Uncle"
+  },
+  "Monstername.3121": {
+   "zh": "裂隙",
+   "vi": "Khe Nứt",
+   "en": "Rift"
+  },
+  "Monstername.3122": {
+   "zh": "傲慢",
+   "vi": "Kiêu Ngạo",
+   "en": "Pride"
+  },
+  "Monstername.3123": {
+   "zh": "星球意志",
+   "vi": "Ý Chí Hành Tinh",
+   "en": "Will of the Planet"
+  },
+  "Monstername.3125": {
+   "zh": "懒惰",
+   "vi": "Lười Biếng",
+   "en": "Sloth"
+  },
+  "Monstername.3128": {
+   "zh": "晶体蜘蛛",
+   "vi": "Nhện Tinh Thể",
+   "en": "Crystal Spider"
+  },
+  "MonsterCription.1020": {
+   "zh": "拨着算盘做生意的摊贩，算盘珠子打在谁身上都要记一笔账。",
+   "vi": "Gã bán rong vừa buôn bán vừa gảy bàn tính; hạt bàn tính bắn trúng ai cũng phải ghi nợ một khoản.",
+   "en": "A street vendor who does business with an abacus. Whoever its beads hit gets it added to the bill."
+  },
+  "MonsterCription.3101": {
+   "zh": "维多利亚的老派贵族，烟斗里吐出的烟雾能缚住敌人，也能把他自己藏进雾里。",
+   "vi": "Quý tộc kiểu cũ của Victoria. Khói phả ra từ tẩu thuốc có thể trói chặt kẻ địch, cũng có thể giấu chính ông ta vào màn sương.",
+   "en": "An old-school Victorian noble. The smoke from his pipe can bind enemies, and hide him in the mist as well."
+  },
+  "MonsterCription.3102": {
+   "zh": "诺瓦帝国新序军的前线指挥官，端着加特林压制目标，部下越多越难打。",
+   "vi": "Chỉ huy tiền tuyến của Quân đoàn Trật Tự Mới, Đế Quốc Nova. Hắn cầm súng Gatling áp chế mục tiêu; càng đông thuộc hạ thì càng khó hạ.",
+   "en": "A frontline commander of the Nova Empire's New Order Legion. He pins targets down with a Gatling gun, and the more subordinates he has, the harder he is to beat."
+  },
+  "MonsterCription.3121": {
+   "zh": "操纵钢筋与工字钢的异变者。",
+   "vi": "Kẻ dị biến điều khiển cốt thép và thép chữ I.",
+   "en": "A mutant who controls rebar and I-beams."
+  },
+  "MonsterCription.3122": {
+   "zh": "挥金如土、视一切为商品的富豪。",
+   "vi": "Phú hào vung tiền như rác, coi mọi thứ đều là hàng hóa.",
+   "en": "A tycoon who throws money around like dirt and sees everything as merchandise."
+  },
+  "MonsterCription.3123": {
+   "zh": "赤晶深渊中苏醒的意志，受到重创后会改变形态。",
+   "vi": "Ý chí thức tỉnh trong vực thẳm Tinh Thể Đỏ, sẽ thay đổi hình dạng sau khi bị trọng thương.",
+   "en": "A will that awakened in the Scarlet Crystal abyss. It changes form when badly wounded."
+  },
+  "MonsterCription.3125": {
+   "zh": "整天赖在椅子上的酒鬼地痞，打累了就回旅馆歇一歇。",
+   "vi": "Tên lưu manh nát rượu suốt ngày nằm ườn trên ghế, đánh mệt thì về lữ quán nghỉ một lát.",
+   "en": "A drunken thug who lounges in his chair all day and goes back to the inn for a rest when the fight tires him out."
+  },
+  "MonsterCription.3128": {
+   "zh": "从虚空裂缝中坠落的晶体小兽，行动极快。",
+   "vi": "Thú tinh thể nhỏ rơi ra từ khe nứt hư không, hành động cực nhanh.",
+   "en": "A small crystal beast that fell from a rift in the void. It moves extremely fast."
+  },
+  "MonsterSkillName.101202": {
+   "zh": "绷带",
+   "vi": "Băng Gạc",
+   "en": "Bandages"
+  },
+  "MonsterSkillName.101401": {
+   "zh": "砸地",
+   "vi": "Nện Đất",
+   "en": "Ground Slam"
+  },
+  "MonsterSkillName.101501": {
+   "zh": "红球",
+   "vi": "Cầu Đỏ",
+   "en": "Red Orb"
+  },
+  "MonsterSkillName.101502": {
+   "zh": "加盾",
+   "vi": "Thêm Khiên",
+   "en": "Shield Up"
+  },
+  "MonsterSkillName.101601": {
+   "zh": "荆棘拍击",
+   "vi": "Đập Gai",
+   "en": "Thorn Slam"
+  },
+  "MonsterSkillName.101602": {
+   "zh": "亡语",
+   "vi": "Hiệu Ứng Khi Chết",
+   "en": "On Death"
+  },
+  "MonsterSkillName.101701": {
+   "zh": "毒钱",
+   "vi": "Tiền Độc",
+   "en": "Poison Coin"
+  },
+  "MonsterSkillName.101801": {
+   "zh": "顶撞",
+   "vi": "Húc",
+   "en": "Headbutt"
+  },
+  "MonsterSkillName.101901": {
+   "zh": "红汤",
+   "vi": "Nước Lẩu Đỏ",
+   "en": "Red Broth"
+  },
+  "MonsterSkillName.102001": {
+   "zh": "算盘珠子",
+   "vi": "Hạt Bàn Tính",
+   "en": "Abacus Beads"
+  },
+  "MonsterSkillName.201102": {
+   "zh": "复活",
+   "vi": "Hồi Sinh",
+   "en": "Revival"
+  },
+  "MonsterSkillName.310101": {
+   "zh": "烟缚",
+   "vi": "Khói Trói",
+   "en": "Smoke Bind"
+  },
+  "MonsterSkillName.310102": {
+   "zh": "烟圈三连",
+   "vi": "Ba Vòng Khói",
+   "en": "Triple Smoke Rings"
+  },
+  "MonsterSkillName.310103": {
+   "zh": "烟锁旋风",
+   "vi": "Lốc Khói Giam Hãm",
+   "en": "Smokelock Cyclone"
+  },
+  "MonsterSkillName.310104": {
+   "zh": "雾散",
+   "vi": "Tan Vào Sương",
+   "en": "Fade into Mist"
+  },
+  "MonsterSkillName.310202": {
+   "zh": "扫射",
+   "vi": "Quét Đạn",
+   "en": "Sweeping Fire"
+  },
+  "MonsterSkillName.310203": {
+   "zh": "榴弹覆盖",
+   "vi": "Mưa Lựu Đạn",
+   "en": "Grenade Barrage"
+  },
+  "MonsterSkillName.310204": {
+   "zh": "战地指挥",
+   "vi": "Chỉ Huy Chiến Trường",
+   "en": "Field Command"
+  },
+  "MonsterSkillName.311101": {
+   "zh": "蛇哥出击",
+   "vi": "Đại Ca Rắn Ra Tay",
+   "en": "Snake Boss Strikes"
+  },
+  "MonsterSkillName.311102": {
+   "zh": "群蛇出洞",
+   "vi": "Bầy Rắn Rời Hang",
+   "en": "Snakes from the Den"
+  },
+  "MonsterSkillName.311103": {
+   "zh": "蛇哥缠咬",
+   "vi": "Đại Ca Rắn Quấn Cắn",
+   "en": "Snake Boss's Coil"
+  },
+  "MonsterSkillName.311104": {
+   "zh": "蛇群之主",
+   "vi": "Chúa Tể Bầy Rắn",
+   "en": "Lord of the Snakes"
+  },
+  "MonsterSkillName.311201": {
+   "zh": "毒牙",
+   "vi": "Răng Độc",
+   "en": "Venom Fang"
+  },
+  "MonsterSkillName.311301": {
+   "zh": "赤晶独头弹",
+   "vi": "Đạn Đơn Tinh Thể Đỏ",
+   "en": "Scarlet Crystal Slug"
+  },
+  "MonsterSkillName.311302": {
+   "zh": "贯穿霰弹",
+   "vi": "Đạn Hoa Cải Xuyên Phá",
+   "en": "Piercing Buckshot"
+  },
+  "MonsterSkillName.311303": {
+   "zh": "四连赤晶弹",
+   "vi": "Bốn Phát Tinh Thể Đỏ",
+   "en": "Quadruple Scarlet Crystal Shot"
+  },
+  "MonsterSkillName.311304": {
+   "zh": "规矩就是规矩",
+   "vi": "Luật Là Luật",
+   "en": "Rules Are Rules"
+  },
+  "MonsterSkillName.312101": {
+   "zh": "钢筋投射",
+   "vi": "Phóng Cốt Thép",
+   "en": "Rebar Throw"
+  },
+  "MonsterSkillName.312102": {
+   "zh": "工字钢横扫",
+   "vi": "Thép Chữ I Quét Ngang",
+   "en": "I-Beam Sweep"
+  },
+  "MonsterSkillName.312103": {
+   "zh": "钢筋雨",
+   "vi": "Mưa Cốt Thép",
+   "en": "Rebar Rain"
+  },
+  "MonsterSkillName.312104": {
+   "zh": "钢铁召唤",
+   "vi": "Triệu Hồi Sắt Thép",
+   "en": "Steel Summons"
+  },
+  "MonsterSkillName.312201": {
+   "zh": "点钞",
+   "vi": "Đếm Tiền",
+   "en": "Counting Cash"
+  },
+  "MonsterSkillName.312202": {
+   "zh": "强买强卖",
+   "vi": "Ép Mua Ép Bán",
+   "en": "Forced Deal"
+  },
+  "MonsterSkillName.312203": {
+   "zh": "撒币",
+   "vi": "Rải Tiền",
+   "en": "Money Shower"
+  },
+  "MonsterSkillName.312204": {
+   "zh": "居高临下",
+   "vi": "Trên Cao Nhìn Xuống",
+   "en": "From on High"
+  },
+  "MonsterSkillName.312301": {
+   "zh": "晶体意识",
+   "vi": "Ý Thức Tinh Thể",
+   "en": "Crystal Consciousness"
+  },
+  "MonsterSkillName.312302": {
+   "zh": "晶体触手化",
+   "vi": "Xúc Tu Tinh Thể",
+   "en": "Crystal Tentacles"
+  },
+  "MonsterSkillName.312303": {
+   "zh": "晶体化怪",
+   "vi": "Quái Từ Tinh Thể",
+   "en": "Crystal Spawn"
+  },
+  "MonsterSkillName.312304": {
+   "zh": "晶体化飞盘",
+   "vi": "Đĩa Bay Tinh Thể",
+   "en": "Crystal Disc"
+  },
+  "MonsterSkillName.312305": {
+   "zh": "飞盘化晶体雨",
+   "vi": "Mưa Tinh Thể Từ Đĩa Bay",
+   "en": "Disc Shard Rain"
+  },
+  "MonsterSkillName.312306": {
+   "zh": "飞盘头斩杀",
+   "vi": "Đĩa Bay Kết Liễu",
+   "en": "Disc Execution"
+  },
+  "MonsterSkillName.312307": {
+   "zh": "晶体撕咬",
+   "vi": "Tinh Thể Cắn Xé",
+   "en": "Crystal Bite"
+  },
+  "MonsterSkillName.312501": {
+   "zh": "砸酒瓶",
+   "vi": "Đập Chai Rượu",
+   "en": "Bottle Smash"
+  },
+  "MonsterSkillName.312502": {
+   "zh": "猛踢",
+   "vi": "Đá Mạnh",
+   "en": "Fierce Kick"
+  },
+  "MonsterSkillName.312503": {
+   "zh": "抡椅子",
+   "vi": "Vung Ghế",
+   "en": "Chair Swing"
+  },
+  "MonsterSkillName.312504": {
+   "zh": "疲惫",
+   "vi": "Kiệt Sức",
+   "en": "Exhaustion"
+  },
+  "MonsterSkillDes.101202": {
+   "zh": "单体治疗，为范围内血量最低的友方回复自身攻击力230%的生命",
+   "vi": "Hồi máu đơn mục tiêu: hồi cho đồng minh có HP thấp nhất trong phạm vi lượng HP bằng 230% Tấn Công của bản thân.",
+   "en": "Single-target healing. Restores HP equal to 230% of its ATK to the ally with the lowest HP in range."
+  },
+  "MonsterSkillDes.101502": {
+   "zh": "群体防御，自己和血量最低的队友添加自身最大生命值3%的护盾，持续6秒",
+   "vi": "Phòng thủ diện rộng, tạo Khiên bằng 3% HP Tối Đa của bản thân cho bản thân và đồng đội có HP thấp nhất, kéo dài 6 giây.",
+   "en": "AoE defense. Grants itself and the teammate with the lowest HP a Shield equal to 3% of its Max HP for 6s."
+  },
+  "MonsterSkillDes.101602": {
+   "zh": "亡语：死亡时在身后生成草坪，草坪上的所有友方回复石头人生命上限2%的生命，持续3S",
+   "vi": "Khi chết: tạo một bãi cỏ phía sau, mọi đồng minh đứng trên bãi cỏ được hồi lượng HP bằng 2% HP Tối Đa của Người Đá, kéo dài 3 giây.",
+   "en": "On death: a patch of grass grows behind it. All allies on the grass restore HP equal to 2% of the Stone Golem's Max HP. Lasts 3s."
+  },
+  "MonsterSkillDes.101701": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力100%的法术伤害，并上1层【铜臭】（每秒受到金蟾攻击力2%的伤害、每层防御降低2%，持续6S，上限5层）",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên mục tiêu hiện tại và cộng 1 tầng \"Mùi Tiền\" (mỗi giây chịu sát thương bằng 2% Tấn Công của Cóc Vàng, mỗi tầng giảm 2% Phòng Ngự, kéo dài 6 giây, tối đa 5 tầng).",
+   "en": "Single-target attack. Deals Magic DMG equal to 100% of its ATK to the aggro target and applies 1 stack of \"Stench of Money\" (takes damage equal to 2% of the Golden Toad's ATK every second, each stack lowers DEF by 2%, lasts 6s, max 5 stacks)."
+  },
+  "MonsterSkillDes.101802": {
+   "zh": "亡语：死亡时给周围3码内的所有敌人添加灼烧（每秒受到灯笼怪攻击4%的伤害，持续4S）",
+   "vi": "Khi chết: gây Thiêu Đốt cho mọi kẻ địch trong phạm vi 3m xung quanh (mỗi giây chịu sát thương bằng 4% Tấn Công của Quái Đèn Lồng, kéo dài 4 giây).",
+   "en": "On death: inflicts Burn on all enemies within 3m (they take damage equal to 4% of the Lantern Fiend's ATK every second for 4s)."
+  },
+  "MonsterSkillDes.101901": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力100%的法术伤害，并上1层【麻辣】（每秒受到自身攻击力10%的伤害，持续5S，上限5层）",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên mục tiêu hiện tại và cộng 1 tầng \"Cay Tê\" (mỗi giây chịu sát thương bằng 10% Tấn Công của bản thân, kéo dài 5 giây, tối đa 5 tầng).",
+   "en": "Single-target attack. Deals Magic DMG equal to 100% of its ATK to the aggro target and applies 1 stack of \"Numbing Spice\" (the target takes damage equal to 10% of its ATK every second, lasts 5s, max 5 stacks)."
+  },
+  "MonsterSkillDes.102001": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力100%的物理伤害，并为自己添加目标所受伤害10%的护盾",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Vật Lý bằng 100% Tấn Công của bản thân lên mục tiêu hiện tại, đồng thời tự nhận Khiên bằng 10% sát thương mục tiêu phải nhận.",
+   "en": "Single-target attack. Deals Physical DMG equal to 100% of its ATK to the aggro target and grants itself a Shield equal to 10% of the damage dealt."
+  },
+  "MonsterSkillDes.201102": {
+   "zh": "单体复活，随机复活1名阵亡的队友，复活后队友的当前生命为最大生命的50%",
+   "vi": "Hồi sinh đơn mục tiêu: hồi sinh ngẫu nhiên 1 đồng đội đã gục; HP của đồng đội đó sau khi hồi sinh bằng 50% HP Tối Đa.",
+   "en": "Single-target revival. Revives 1 random fallen teammate with 50% of their Max HP."
+  },
+  "MonsterSkillDes.310101": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力100%的法术伤害并定身1秒，命中时自身获得1层【雾散】",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên mục tiêu hiện tại và Trói Chân 1 giây; khi trúng đòn, bản thân nhận 1 tầng \"Tan Vào Sương\".",
+   "en": "Single-target attack. Deals Magic DMG equal to 100% of his ATK to the aggro target and Roots it for 1s. On hit, he gains 1 stack of \"Fade into Mist\"."
+  },
+  "MonsterSkillDes.310102": {
+   "zh": "群体攻击，三道烟雾对路径上的所有敌人造成3次、每次自身攻击力40%的法术伤害，命中时自身获得1层【雾散】",
+   "vi": "Tấn công diện rộng, ba luồng khói gây 3 đòn Sát Thương Phép lên mọi kẻ địch trên đường đi, mỗi đòn bằng 40% Tấn Công của bản thân; khi trúng đòn, bản thân nhận 1 tầng \"Tan Vào Sương\".",
+   "en": "AoE attack. Three plumes of smoke hit all enemies in their path 3 times, each hit dealing Magic DMG equal to 40% of his ATK. On hit, he gains 1 stack of \"Fade into Mist\"."
+  },
+  "MonsterSkillDes.310103": {
+   "zh": "范围攻击，以仇恨目标为中心半径3码内的所有敌人受到自身攻击力150%的法术伤害，30%概率眩晕2秒，并给自己上1层【雾散】",
+   "vi": "Tấn công phạm vi, mọi kẻ địch trong bán kính 3m quanh mục tiêu hiện tại chịu Sát Thương Phép bằng 150% Tấn Công của bản thân, có 30% xác suất bị Choáng 2 giây; bản thân nhận 1 tầng \"Tan Vào Sương\".",
+   "en": "Area attack. Deals Magic DMG equal to 150% of his ATK to all enemies within 3m of the aggro target, with a 30% chance to Stun them for 2s, and grants himself 1 stack of \"Fade into Mist\"."
+  },
+  "MonsterSkillDes.310104": {
+   "zh": "【雾散】满6层时隐身5秒，现身时对所有敌人造成自身攻击力120%的法术伤害，并回复这次伤害30%的生命，每名存活随从再回复3%最大生命；触发后清空【雾散】",
+   "vi": "Khi \"Tan Vào Sương\" đủ 6 tầng, tàng hình 5 giây; lúc hiện thân gây Sát Thương Phép bằng 120% Tấn Công của bản thân lên mọi kẻ địch và hồi lượng HP bằng 30% sát thương lần này, mỗi tùy tùng còn sống hồi thêm 3% HP Tối Đa; sau khi kích hoạt, xóa hết \"Tan Vào Sương\".",
+   "en": "At 6 stacks of \"Fade into Mist\", he turns invisible for 5s. When he reappears, he deals Magic DMG equal to 120% of his ATK to all enemies and restores HP equal to 30% of that damage, plus 3% of his Max HP for each surviving follower. All stacks are then cleared."
+  },
+  "MonsterSkillDes.310201": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力100%的物理伤害，并上1层【火力压制】",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Vật Lý bằng 100% Tấn Công của bản thân lên mục tiêu hiện tại và cộng 1 tầng \"Áp Chế Hỏa Lực\".",
+   "en": "Single-target attack. Deals Physical DMG equal to 100% of his ATK to the aggro target and applies 1 stack of \"Suppressing Fire\"."
+  },
+  "MonsterSkillDes.310202": {
+   "zh": "扇形攻击，对前方60°扇形内的所有敌人造成自身攻击力120%的物理伤害，并上1层【火力压制】；每命中1名已带【火力压制】的敌人，大招当前冷却-10%",
+   "vi": "Tấn công hình quạt, gây Sát Thương Vật Lý bằng 120% Tấn Công của bản thân lên mọi kẻ địch trong vùng hình quạt 60° phía trước và cộng 1 tầng \"Áp Chế Hỏa Lực\"; mỗi khi trúng 1 kẻ địch đã có \"Áp Chế Hỏa Lực\", hồi chiêu hiện tại của Tuyệt Kỹ giảm 10%.",
+   "en": "Cone attack. Deals Physical DMG equal to 120% of his ATK to all enemies in a 60° cone in front and applies 1 stack of \"Suppressing Fire\". Each enemy hit that already has \"Suppressing Fire\" cuts the current cooldown of his Ultimate by 10%."
+  },
+  "MonsterSkillDes.310203": {
+   "zh": "范围攻击，沿通往【火力压制】层数最高敌人的直线依次落下3枚榴弹，每次分别造成自身攻击力40%/50%/60%的物理伤害；引爆被命中目标的【火力压制】，每层额外造成军官攻击力5%的物理伤害",
+   "vi": "Tấn công phạm vi, lần lượt thả 3 quả lựu đạn dọc đường thẳng tới kẻ địch có nhiều tầng \"Áp Chế Hỏa Lực\" nhất, mỗi quả gây Sát Thương Vật Lý bằng 40%/50%/60% Tấn Công của bản thân; kích nổ \"Áp Chế Hỏa Lực\" trên mục tiêu trúng đòn, mỗi tầng gây thêm Sát Thương Vật Lý bằng 5% Tấn Công của sĩ quan.",
+   "en": "Area attack. Drops 3 grenades one after another along the line to the enemy with the most stacks of \"Suppressing Fire\", dealing Physical DMG equal to 40%/50%/60% of his ATK. Detonates \"Suppressing Fire\" on targets hit, each stack dealing extra Physical DMG equal to 5% of the officer's ATK."
+  },
+  "MonsterSkillDes.310204": {
+   "zh": "生命首次降到70%、40%时各召唤2名特种枪手；军官在场时，特种枪手优先射击【火力压制】层数最高的敌人，命中叠1层；每名存活的部下给军官1层【掩护】",
+   "vi": "Lần đầu HP giảm xuống 70% và 40%, mỗi mốc triệu hồi 2 Xạ Thủ Đặc Chủng. Khi sĩ quan còn trên sân, Xạ Thủ Đặc Chủng ưu tiên bắn kẻ địch có nhiều tầng \"Áp Chế Hỏa Lực\" nhất, bắn trúng thì cộng 1 tầng; mỗi thuộc hạ còn sống cho sĩ quan 1 tầng \"Yểm Hộ\".",
+   "en": "Summons 2 Special Forces Gunners each the first time his HP drops to 70% and 40%. While the officer is on the field, the gunners shoot the enemy with the most stacks of \"Suppressing Fire\" first and add 1 stack on hit. Each surviving subordinate gives the officer 1 stack of \"Cover\"."
+  },
+  "MonsterSkillDes.311101": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力100%的法术伤害，30%概率上1层【蛇毒】",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên mục tiêu hiện tại, có 30% xác suất cộng 1 tầng \"Nọc Rắn\".",
+   "en": "Single-target attack. Deals Magic DMG equal to 100% of his ATK to the aggro target, with a 30% chance to apply 1 stack of \"Snake Venom\"."
+  },
+  "MonsterSkillDes.311102": {
+   "zh": "对仇恨目标造成自身攻击力120%的法术伤害，并召唤2只小蛇攻击仇恨目标，15秒后小蛇死亡，50%概率上1层【蛇毒】",
+   "vi": "Gây Sát Thương Phép bằng 120% Tấn Công của bản thân lên mục tiêu hiện tại và triệu hồi 2 con rắn nhỏ tấn công mục tiêu đó, rắn nhỏ chết sau 15 giây; có 50% xác suất cộng 1 tầng \"Nọc Rắn\".",
+   "en": "Deals Magic DMG equal to 120% of his ATK to the aggro target and summons 2 small snakes that attack it and die after 15s. 50% chance to apply 1 stack of \"Snake Venom\"."
+  },
+  "MonsterSkillDes.311103": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力150%的法术伤害，引爆其身上的【蛇毒】对目标造成伤害，目标身上每有一层蛇毒引爆后被定身1.5秒",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 150% Tấn Công của bản thân lên mục tiêu hiện tại, kích nổ \"Nọc Rắn\" trên người mục tiêu để gây sát thương; mỗi tầng \"Nọc Rắn\" bị kích nổ khiến mục tiêu bị Trói Chân 1,5 giây.",
+   "en": "Single-target attack. Deals Magic DMG equal to 150% of his ATK to the aggro target and detonates its \"Snake Venom\" for damage. Each stack detonated Roots the target for 1.5s."
+  },
+  "MonsterSkillDes.311104": {
+   "zh": "场上每有1条蛇，地头蛇的伤害提升8%；蛇全部被打死时立刻召唤2只蛇",
+   "vi": "Cứ mỗi con rắn trên sân, sát thương của Đại Ca Rắn tăng 8%; khi toàn bộ rắn bị tiêu diệt, lập tức triệu hồi 2 con rắn.",
+   "en": "For each snake on the field, the Snake Boss deals 8% more damage. When all snakes have been killed, he immediately summons 2 more."
+  },
+  "MonsterSkillDes.311201": {
+   "zh": "单体攻击，对仇恨目标造成地头蛇攻击力20%的法术伤害，30%概率上1层【蛇毒】",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 20% Tấn Công của Đại Ca Rắn lên mục tiêu hiện tại, có 30% xác suất cộng 1 tầng \"Nọc Rắn\".",
+   "en": "Single-target attack. Deals Magic DMG equal to 20% of the Snake Boss's ATK to the aggro target, with a 30% chance to apply 1 stack of \"Snake Venom\"."
+  },
+  "MonsterSkillDes.311302": {
+   "zh": "群体攻击，对直线路径上的所有敌人造成自身攻击力120%的物理伤害，并击退半码",
+   "vi": "Tấn công diện rộng, gây Sát Thương Vật Lý bằng 120% Tấn Công của bản thân lên mọi kẻ địch trên đường thẳng và đẩy lùi nửa mét.",
+   "en": "AoE attack. Deals Physical DMG equal to 120% of his ATK to all enemies in a straight line and knocks them back half a meter."
+  },
+  "MonsterSkillDes.311303": {
+   "zh": "范围攻击，依次落下4枚赤晶弹丸，对目标分别造成自身攻击力60%/80%/100%/120%的物理伤害，并给命中目标上1层【点名】",
+   "vi": "Tấn công phạm vi, lần lượt thả 4 viên đạn Tinh Thể Đỏ, gây Sát Thương Vật Lý lên mục tiêu lần lượt bằng 60%/80%/100%/120% Tấn Công của bản thân và cộng cho mục tiêu trúng đòn 1 tầng \"Điểm Mặt\".",
+   "en": "Area attack. Drops 4 Scarlet Crystal shells one after another, dealing Physical DMG equal to 60%/80%/100%/120% of his ATK, and applies 1 stack of \"Called Out\" to targets hit."
+  },
+  "MonsterSkillDes.311304": {
+   "zh": "敌人【点名】满5层时，黑帮大叔8码内的小弟6秒内强制攻击该目标，伤害提升20%，之后【点名】清空；我方击杀小弟时，击杀者的【点名】提升1层",
+   "vi": "Khi kẻ địch đủ 5 tầng \"Điểm Mặt\", đàn em trong phạm vi 8m quanh Ông Chú Băng Đảng buộc phải tấn công mục tiêu đó trong 6 giây, sát thương tăng 20%, sau đó xóa hết \"Điểm Mặt\"; khi phe ta hạ một đàn em, \"Điểm Mặt\" của người hạ tăng 1 tầng.",
+   "en": "When an enemy reaches 5 stacks of \"Called Out\", the goons within 8m of the Mob Uncle are forced to attack it for 6s and deal 20% more damage, after which \"Called Out\" is cleared. When one of your characters kills a goon, they gain 1 stack of \"Called Out\"."
+  },
+  "MonsterSkillDes.312102": {
+   "zh": "群体攻击，对工字钢移动路径上的所有敌人造成自身攻击力120%的物理伤害",
+   "vi": "Tấn công diện rộng, gây Sát Thương Vật Lý bằng 120% Tấn Công của bản thân lên mọi kẻ địch trên đường thanh thép chữ I di chuyển.",
+   "en": "AoE attack. Deals Physical DMG equal to 120% of its ATK to all enemies in the path of the I-beam."
+  },
+  "MonsterSkillDes.312103": {
+   "zh": "范围攻击，对以仇恨目标为中心半径3码内的所有敌人造成自身攻击力150%的物理伤害",
+   "vi": "Tấn công phạm vi, gây Sát Thương Vật Lý bằng 150% Tấn Công của bản thân lên mọi kẻ địch trong bán kính 3m quanh mục tiêu hiện tại.",
+   "en": "Area attack. Deals Physical DMG equal to 150% of its ATK to all enemies within 3m of the aggro target."
+  },
+  "MonsterSkillDes.312104": {
+   "zh": "召唤工字钢和场景中的钢筋飞向仇恨目标，造成3次伤害，分别是自身攻击力80%/100%/120%的物理伤害",
+   "vi": "Triệu hồi thanh thép chữ I và cốt thép trong bối cảnh bay về phía mục tiêu hiện tại, gây 3 đòn Sát Thương Vật Lý lần lượt bằng 80%/100%/120% Tấn Công của bản thân.",
+   "en": "Summons I-beams and the rebar lying around the scene to fly at the aggro target, dealing 3 hits of Physical DMG equal to 80%/100%/120% of its ATK."
+  },
+  "MonsterSkillDes.312202": {
+   "zh": "单体攻击，对仇恨目标造成自身攻击力150%的法术伤害，夺取1个增益buff，并上1层【贪得无厌】",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 150% Tấn Công của bản thân lên mục tiêu hiện tại, cướp 1 hiệu ứng có lợi và cộng 1 tầng \"Tham Không Đáy\".",
+   "en": "Single-target attack. Deals Magic DMG equal to 150% of its ATK to the aggro target, steals 1 buff and applies 1 stack of \"Insatiable Greed\"."
+  },
+  "MonsterSkillDes.312203": {
+   "zh": "群体攻击，对敌方全体造成自身攻击力150%的法术伤害，并上1层【贪得无厌】",
+   "vi": "Tấn công diện rộng, gây Sát Thương Phép bằng 150% Tấn Công của bản thân lên toàn bộ kẻ địch và cộng 1 tầng \"Tham Không Đáy\".",
+   "en": "AoE attack. Deals Magic DMG equal to 150% of its ATK to all enemies and applies 1 stack of \"Insatiable Greed\"."
+  },
+  "MonsterSkillDes.312204": {
+   "zh": "生命降到50%时进入二层平台攻击所有敌人；敌人每有1层【贪得无厌】，受到的伤害提升5%",
+   "vi": "Khi HP giảm xuống 50%, lên bục tầng hai tấn công mọi kẻ địch; kẻ địch cứ có 1 tầng \"Tham Không Đáy\" thì sát thương phải chịu tăng 5%.",
+   "en": "When its HP drops to 50%, it moves up to the second-floor platform and attacks all enemies. For each stack of \"Insatiable Greed\", an enemy takes 5% more damage."
+  },
+  "MonsterSkillDes.312301": {
+   "zh": "单体攻击，对任意1名敌人造成自身攻击力100%的法术伤害",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên 1 kẻ địch bất kỳ.",
+   "en": "Single-target attack. Deals Magic DMG equal to 100% of its ATK to any 1 enemy."
+  },
+  "MonsterSkillDes.312302": {
+   "zh": "单体攻击，对任意1名敌人造成自身攻击力100%的法术伤害，并使其晶蚀（每秒受到自身攻击力5%的伤害，持续5秒）",
+   "vi": "Tấn công đơn mục tiêu, gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên 1 kẻ địch bất kỳ và khiến mục tiêu bị Tinh Thể Ăn Mòn (mỗi giây chịu sát thương bằng 5% Tấn Công của bản thân, kéo dài 5 giây).",
+   "en": "Single-target attack. Deals Magic DMG equal to 100% of its ATK to any 1 enemy and inflicts Crystal Corrosion (the target takes damage equal to 5% of its ATK every second for 5s)."
+  },
+  "MonsterSkillDes.312303": {
+   "zh": "召唤3只晶体蜘蛛，快速冲向敌人撕咬，每次造成自身攻击力100%的法术伤害，8秒后消失",
+   "vi": "Triệu hồi 3 Nhện Tinh Thể lao nhanh tới cắn xé kẻ địch, mỗi lần gây Sát Thương Phép bằng 100% Tấn Công của bản thân, biến mất sau 8 giây.",
+   "en": "Summons 3 Crystal Spiders that rush at enemies and bite them, each bite dealing Magic DMG equal to 100% of its ATK. They vanish after 8s."
+  },
+  "MonsterSkillDes.312304": {
+   "zh": "群体攻击，飞盘对直线上的所有敌人造成自身攻击力100%的法术伤害，之后回到身后悬浮",
+   "vi": "Tấn công diện rộng, đĩa bay gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên mọi kẻ địch trên đường thẳng, sau đó quay về lơ lửng phía sau.",
+   "en": "AoE attack. A disc deals Magic DMG equal to 100% of its ATK to all enemies in a straight line, then returns to hover behind it."
+  },
+  "MonsterSkillDes.312305": {
+   "zh": "身后飞盘达到4个时碎成8块晶体，各随机攻击1名敌人，造成自身攻击力100%的法术伤害",
+   "vi": "Khi phía sau có đủ 4 đĩa bay, chúng vỡ thành 8 mảnh tinh thể, mỗi mảnh tấn công ngẫu nhiên 1 kẻ địch, gây Sát Thương Phép bằng 100% Tấn Công của bản thân.",
+   "en": "When 4 discs hover behind it, they shatter into 8 crystals. Each attacks 1 random enemy, dealing Magic DMG equal to 100% of its ATK."
+  },
+  "MonsterSkillDes.312306": {
+   "zh": "群体攻击，所有飞盘发射激光，对敌方全体造成自身攻击力100%的法术伤害",
+   "vi": "Tấn công diện rộng, mọi đĩa bay bắn tia laser, gây Sát Thương Phép bằng 100% Tấn Công của bản thân lên toàn bộ kẻ địch.",
+   "en": "AoE attack. All discs fire lasers, dealing Magic DMG equal to 100% of its ATK to all enemies."
+  },
+  "MonsterSkillDes.312307": {
+   "zh": "冲到敌人身边撕咬，造成自身攻击力100%的法术伤害",
+   "vi": "Lao đến bên kẻ địch và cắn xé, gây Sát Thương Phép bằng 100% Tấn Công của bản thân.",
+   "en": "Rushes up to an enemy and bites it, dealing Magic DMG equal to 100% of its ATK."
+  },
+  "MonsterSkillDes.312502": {
+   "zh": "范围攻击，对身前60°范围内的所有敌人造成自身攻击力120%的物理伤害，50%概率致盲",
+   "vi": "Tấn công phạm vi, gây Sát Thương Vật Lý bằng 120% Tấn Công của bản thân lên mọi kẻ địch trong vùng 60° trước mặt, có 50% xác suất làm Mù.",
+   "en": "Area attack. Deals Physical DMG equal to 120% of its ATK to all enemies within 60° in front, with a 50% chance to Blind them."
+  },
+  "MonsterSkillDes.312503": {
+   "zh": "群体攻击，对周围360°的所有敌人造成自身攻击力120%的物理伤害，再倒向仇恨目标造成自身攻击力100%的物理伤害",
+   "vi": "Tấn công diện rộng, gây Sát Thương Vật Lý bằng 120% Tấn Công của bản thân lên mọi kẻ địch trong vòng 360° xung quanh, sau đó ngã về phía mục tiêu hiện tại, gây Sát Thương Vật Lý bằng 100% Tấn Công của bản thân.",
+   "en": "AoE attack. Deals Physical DMG equal to 120% of its ATK to all enemies in a full 360° around it, then falls onto the aggro target, dealing Physical DMG equal to 100% of its ATK."
+  },
+  "MonsterSkillDes.312504": {
+   "zh": "战斗一段时间后进入【疲惫】，无视控制回旅馆休息，召唤出小弟替他战斗；休息10秒后回复自身最大生命10%并回到战场",
+   "vi": "Sau một thời gian chiến đấu sẽ rơi vào trạng thái \"Kiệt Sức\", phớt lờ mọi khống chế để về lữ quán nghỉ và triệu hồi đàn em đánh thay; nghỉ 10 giây sẽ hồi 10% HP Tối Đa rồi trở lại chiến trường.",
+   "en": "After fighting for a while it enters \"Exhaustion\", ignores all control effects, goes back to the inn to rest and summons goons to fight in its place. After resting for 10s it restores 10% of its Max HP and returns to the battlefield."
+  },
+  "MonsterSkillName.101802": {
+   "zh": "亡语",
+   "vi": "Hiệu Ứng Khi Chết",
+   "en": "On Death"
+  },
+  "UI.Scratch.Ticket1.Rules": {
+   "zh": "刮开 9 个格子，\n出现 3 个相同的 QQ 人，\n即中得对应的奖金；\n3 个皮皮 = 1等奖！",
+   "vi": "Cào 9 ô. Có 3 hình QQ giống nhau là trúng số tiền tương ứng; 3 Piece = Giải 1!",
+   "en": "Scratch 9 squares. Find 3 matching QQ Figures to win the matching amount; 3 Pieces = Prize 1!"
+  },
+  "UI.Scratch.Ticket2.Rules": {
+   "zh": "刮开覆盖膜，\n如果出现「皮皮」，\n即中得皮皮下方所示的奖金。",
+   "vi": "Cào lớp phủ. Nếu thấy \"Piece\" thì trúng số tiền ghi bên dưới Piece.",
+   "en": "Scratch off the coating. If \"Piece\" appears, you win the amount shown below it."
+  },
+  "UI.Scratch.Ticket3.Rules": {
+   "zh": "先刮开「中奖号码」，\n再刮开「我的号码」，\n我的号码和任一中奖号码相同，\n即中得该号码下方所示的奖金。",
+   "vi": "Cào \"Số trúng thưởng\" trước, rồi cào \"Số của tôi\". Số của tôi trùng với bất kỳ số trúng thưởng nào thì trúng số tiền ghi bên dưới số đó.",
+   "en": "Scratch the \"Winning Numbers\" first, then \"My Numbers\". If any of My Numbers matches a Winning Number, you win the amount shown below it."
+  },
+  "UI.Scratch.Ticket4.Rules": {
+   "zh": "先刮开顶部的「金库密码」，\n再刮开 6 个保险箱，\n保险箱密码和金库密码完全一样，\n即中得该保险箱里的奖金。",
+   "vi": "Cào \"Mật mã kho vàng\" ở trên cùng trước, rồi cào 6 két sắt. Két nào có mật mã giống hệt mật mã kho vàng thì trúng số tiền trong két đó.",
+   "en": "Scratch the \"Vault Code\" at the top first, then the 6 safes. If a safe's code is exactly the same as the vault code, you win the money inside it."
+  },
+  "UI.Scratch.Ticket5.Rules2": {
+   "zh": "刮开 10 枚黄金筹码，\n每枚都是真金额；\n刮出 3 个相同的金额，\n即赢得该金额！\n3 个 200 万 = 1等奖！",
+   "vi": "Cào 10 thẻ cược vàng, thẻ nào cũng ghi số tiền thật. Ra 3 số tiền giống nhau là thắng số tiền đó! 3 thẻ 2.000.000 = Giải 1!",
+   "en": "Scratch 10 golden chips, each showing a real amount. Reveal 3 identical amounts to win that amount! 3 chips of 2,000,000 = Prize 1!"
+  },
+  "UI.ShipHomeland.Npc.4002": {
+   "zh": "Captain！通讯频道一切正常，今天也是风平浪静的一天。",
+   "vi": "Captain! Kênh liên lạc mọi thứ bình thường, hôm nay cũng là một ngày sóng yên biển lặng.",
+   "en": "Captain! All comms channels are normal. Another day of calm seas."
+  },
+  "UI.ShipHomeland.Npc.4002.2": {
+   "zh": "从塔顶看下去，整艘船像个大花园，对吧？",
+   "vi": "Nhìn từ đỉnh tháp xuống, cả con tàu như một khu vườn lớn, đúng không?",
+   "en": "Looking down from the top of the tower, the whole ship's like one big garden, right?"
+  },
+  "UI.ShipHomeland.Npc.4003": {
+   "zh": "……走路看路。受伤了来医务室找我。",
+   "vi": "…Đi đứng nhớ nhìn đường. Bị thương thì đến phòng y tế tìm tôi.",
+   "en": "…Watch where you're going. If you get hurt, come find me in the infirmary."
+  },
+  "UI.ShipHomeland.Npc.4003.2": {
+   "zh": "……今天没人来医务室。很好。",
+   "vi": "…Hôm nay không ai đến phòng y tế. Rất tốt.",
+   "en": "…Nobody came to the infirmary today. Very good."
+  },
+  "UI.ShipHomeland.Npc.4004": {
+   "zh": "巡逻完一圈了！塔顶的风最舒服，有空一起上去？",
+   "vi": "Tuần tra xong một vòng rồi! Gió trên đỉnh tháp là dễ chịu nhất, lúc nào rảnh cùng lên nhé?",
+   "en": "One patrol round done! The breeze at the top of the tower is the best. Want to go up together sometime?"
+  },
+  "UI.ShipHomeland.Npc.4004.2": {
+   "zh": "广场这么大，跑两圈正好热身！",
+   "vi": "Quảng trường rộng thế này, chạy hai vòng là vừa đủ khởi động!",
+   "en": "With a plaza this big, two laps make a perfect warm-up!"
+  },
+  "UI.ShipHomeland.Npc.5004": {
+   "zh": "这条街吵是吵了点，不过……灯串挂得还算有品位。",
+   "vi": "Con phố này ồn thì có ồn một chút, nhưng… dây đèn treo cũng coi như có gu.",
+   "en": "This street is a little noisy, but… the string lights are hung with passable taste."
+  },
+  "UI.ShipHomeland.Npc.5004.2": {
+   "zh": "别误会，我只是路过，才不是来逛摊位的。",
+   "vi": "Đừng hiểu lầm, tôi chỉ đi ngang qua thôi, không phải đến dạo sạp hàng đâu.",
+   "en": "Don't get the wrong idea. I'm only passing by. I did not come to browse the stalls."
+  },
+  "UI.ShipHomeland.Npc.5010": {
+   "zh": "巡演间隙来船上歇个脚。领航者，要不要看个小戏法？",
+   "vi": "Tranh thủ giữa các chặng lưu diễn lên tàu nghỉ chân. Người Dẫn Lối, có muốn xem một trò ảo thuật nhỏ không?",
+   "en": "I'm resting aboard between tour stops. Navigator, care to see a little trick?"
+  },
+  "UI.ShipHomeland.Npc.5010.2": {
+   "zh": "这条街要是再热闹一点，就能搭个帐篷开场了。",
+   "vi": "Con phố này mà náo nhiệt thêm chút nữa là dựng lều mở màn được rồi.",
+   "en": "If this street were just a little livelier, I could pitch a tent and open the show."
+  },
+  "UI.ShipHomeland.Npc.5011": {
+   "zh": "领、领航者！今天的补给清单我核对过三遍了……您要看看吗？",
+   "vi": "Ng-Người Dẫn Lối! Danh sách tiếp tế hôm nay tôi đã kiểm tra ba lượt rồi… Ngài có muốn xem không ạ?",
+   "en": "N-Navigator! I've checked today's supply list three times… Would you like to see it?"
+  },
+  "UI.ShipHomeland.Npc.5011.2": {
+   "zh": "商业街的灯串是我挂的……歪、歪了吗？",
+   "vi": "Dây đèn ở phố mua sắm là tôi treo… C-có bị lệch không ạ?",
+   "en": "I hung the string lights on the shopping street… A-are they crooked?"
+  },
+  "UI.ShipHomeland.Zone.Plaza": {
+   "zh": "中庭广场",
+   "vi": "Quảng Trường Đại Sảnh",
+   "en": "Atrium Plaza"
+  },
+  "UI.ShipHomeland.Zone.Street": {
+   "zh": "嘉年华商业街",
+   "vi": "Phố Mua Sắm Lễ Hội",
+   "en": "Carnival Shopping Street"
+  },
+  "UI.ShipHomeland.Zone.TowerTop": {
+   "zh": "塔顶观景台",
+   "vi": "Đài Ngắm Cảnh Đỉnh Tháp",
+   "en": "Tower-Top Observation Deck"
+  },
+  "UI.ShipHomeland.Zone.Dorm": {
+   "zh": "宿舍 101",
+   "vi": "Ký Túc Xá 101",
+   "en": "Dormitory 101"
+  },
+  "UI.ShipHomeland.ZoneDesc.Plaza": {
+   "zh": "船舱中庭，环绕中央塔的枢纽广场。",
+   "vi": "Đại sảnh giữa thân tàu, quảng trường đầu mối bao quanh tháp trung tâm.",
+   "en": "The atrium of the ship: a hub plaza around the central tower."
+  },
+  "UI.ShipHomeland.ZoneDesc.Street": {
+   "zh": "西侧的嘉年华街区，摊位和灯串一路排开。",
+   "vi": "Khu phố lễ hội ở phía tây, sạp hàng và dây đèn trải dài suốt con phố.",
+   "en": "The carnival district on the west side, lined with stalls and string lights."
+  },
+  "UI.ShipHomeland.ZoneDesc.TowerTop": {
+   "zh": "中央塔顶的观景台，能俯瞰整座船舱。",
+   "vi": "Đài ngắm cảnh trên đỉnh tháp trung tâm, nhìn được toàn bộ con tàu.",
+   "en": "The observation deck at the top of the central tower, overlooking the whole ship."
+  },
+  "UI.ShipHomeland.ZoneDesc.Dorm": {
+   "zh": "外环居住楼里的宿舍，可以摆家具、安排入住。",
+   "vi": "Phòng ký túc trong tòa nhà ở vành ngoài, có thể bày nội thất và sắp xếp người vào ở.",
+   "en": "A dormitory in the residential building on the outer ring. You can place furniture and assign residents."
+  },
+  "UI.ShipHomeland.Tower.Aquarium": {
+   "zh": "中央塔二层 · 深海环幕水族馆",
+   "vi": "Tháp trung tâm tầng 2 · Thủy Cung Toàn Cảnh Biển Sâu",
+   "en": "Central Tower 2F · Deep-Sea Panorama Aquarium"
+  },
+  "UI.ShipHomeland.Tower.Library": {
+   "zh": "中央塔三层 · 生态图书馆",
+   "vi": "Tháp trung tâm tầng 3 · Thư Viện Sinh Thái",
+   "en": "Central Tower 3F · Ecology Library"
+  },
+  "UI.ShipHomeland.Tower.Reception": {
+   "zh": "中央塔四层 · 中央接待大厅",
+   "vi": "Tháp trung tâm tầng 4 · Đại Sảnh Tiếp Đón",
+   "en": "Central Tower 4F · Central Reception Hall"
   }
  }
 }

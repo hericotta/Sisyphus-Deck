@@ -69,7 +69,9 @@ export function buildEnemies({ tableData, zhMap, gameText, mediaSrc, unitById, H
     const original = originalOf(monster);
     const versions = monsterRows.filter((row) => row !== monster && originalOf(row) === original);
     const skillIds = Array.isArray(monster.Skills) ? monster.Skills : [];
-    const monsterSkills = skillIds.map((id) => {
+    // A skill the text map numbers like the others of this enemy and Monster.Skills does not list (yet).
+    const unlisted = [2, 3, 4].map((slot) => monster.ID * 100 + slot).filter((id) => !skillIds.includes(id) && zhMap.has(`MonsterSkillName.${id}`));
+    const monsterSkills = [...skillIds, ...unlisted].map((id) => {
       const row = monsterSkillById.get(id);
       return row
         ? {
@@ -77,9 +79,10 @@ export function buildEnemies({ tableData, zhMap, gameText, mediaSrc, unitById, H
             name: gameText(row.Name),
             description: gameText(row.Des),
             icon: row.Icon || null,
+            upcoming: false,
             raw: row
           }
-        : { id, name: { zh: null, vi: null, en: null, key: null }, description: null, icon: null, raw: null };
+        : { id, name: gameText(`MonsterSkillName.${id}`), description: gameText(`MonsterSkillDes.${id}`), icon: null, upcoming: unlisted.includes(id), raw: null };
     });
     const unit = unitById.get(monster.UnitID) || null;
     // The skill rows behind these slots have a cooldown but no name; `skills` has the texts.

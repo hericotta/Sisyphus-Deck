@@ -117,6 +117,20 @@ test('upcoming entries have no skills or effects yet, and no text of another cha
   assert.deepEqual(upcoming.characters.find((row) => row.id === 4007).profile, []);
 });
 
+test('enemies that only the text map has are listed apart from those a beta ships', () => {
+  assert.deepEqual(
+    upcoming.enemies.map((row) => row.id).sort((a, b) => a - b),
+    [1014, 1015, 1016, 1017, 1018, 1019, 1020, 3101, 3102, 3111, 3112, 3113, 3121, 3122, 3123, 3125, 3128]
+  );
+  const shipped = new Set(enemies.map((row) => row.id));
+  for (const row of upcoming.enemies) {
+    assert.ok(!shipped.has(row.id) && (row.description || row.skills.length), row.path);
+    for (const skill of row.skills) assert.ok(skill.name && skill.description, `${row.path}: ${skill.id}`);
+  }
+  // Skills the texts describe and the row of the enemy does not list.
+  assert.deepEqual(enemies.flatMap((row) => row.skills.filter((skill) => skill.upcoming).map((skill) => skill.id)), [101202, 201102]);
+});
+
 test('splash assets are public R2 URLs from the registry, with placeholder fallback data', () => {
   const registry = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'assets', 'splash-registry.json'), 'utf8'));
   assert.equal(meta.counts.splashFiles, registry.assets.length);

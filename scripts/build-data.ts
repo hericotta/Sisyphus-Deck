@@ -145,7 +145,7 @@ function main() {
   const expedition = buildExpedition({ tableData, zhMap, mediaSrc, characterById, heroBrief, rewardsOf, textOrNull });
   const lemonKitchen = buildKitchen({ tableData, zhMap, mediaSrc, characterById, enemyById, rewardsOf, textOrNull });
   const blockGame = buildBlockGame({ tableData, mediaSrc, characterById, enemyById, upcoming, rewardsOf, textOrNull });
-  const scratchCards = buildScratchCards({ tableData, mediaSrc, rewardRef, textOrNull });
+  const scratchCards = buildScratchCards({ tableData, zhMap, mediaSrc, rewardRef, textOrNull });
   const miniGames = buildMiniGames({ zhMap, characterById, heroBrief, textOrNull });
   const resDungeons = buildResourceDungeons({
     tableData, avatarSrc, mediaSrc, packContents, dropRef, stages, textOrNull

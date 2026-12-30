@@ -288,7 +288,7 @@ const routeSets: [string, Set<string>][] = [
   ['/tidemarks/', new Set([...tidemarks, ...upcoming.tidemarks].map((row) => String(row.id)))],
   ['/equipment/', new Set(equipment.map((row) => String(row.id)))],
   ['/items/', new Set(items.map((row) => String(row.slug)))],
-  ['/enemies/', new Set(enemies.map((row) => String(row.id)))],
+  ['/enemies/', new Set([...enemies, ...upcoming.enemies].map((row) => String(row.id)))],
   // Buff rows have no page: /buffs redirects to /abyss.
   ['/abyss/', new Set(systems.abyss.routes.map((route) => route.slug))],
   ['/recipes/', new Set(recipes.map((row) => String(row.slug)))],

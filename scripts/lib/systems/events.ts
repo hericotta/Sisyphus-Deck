@@ -14,13 +14,19 @@ function milestones({ tableData, rewardsOf }: Needs<'tableData' | 'rewardsOf'>, 
 }
 
 /** Lucky scratch cards: price, prizes and what a card gives back on average. */
-export function buildScratchCards({ tableData, mediaSrc, rewardRef, textOrNull }: Needs<'tableData' | 'mediaSrc' | 'rewardRef' | 'textOrNull'>) {
+export function buildScratchCards({ tableData, zhMap, mediaSrc, rewardRef, textOrNull }: Needs<'tableData' | 'zhMap' | 'mediaSrc' | 'rewardRef' | 'textOrNull'>) {
+  // How a card is won. A later text replaces the first one under a numbered key ("Rules2").
+  const howTo = (id: number) => {
+    const key = `UI.Scratch.Ticket${id}.Rules`;
+    return textOrNull(zhMap.has(`${key}2`) ? `${key}2` : key);
+  };
   const tickets = tableData.ScratchTicket.map((row) => {
     const prizes = tableData.ScratchPrize.filter((prize) => prize.Tier === row.ID);
     const weight = prizes.reduce((sum, prize) => sum + prize.Weight, 0);
     return {
       id: row.ID,
       name: textOrNull(row.NameKey),
+      howTo: howTo(row.ID),
       imageSrc: mediaSrc('activity', `card_${row.ID}`),
       price: row.Price,
       dailyLimit: row.DailyLimit,
@@ -30,7 +36,11 @@ export function buildScratchCards({ tableData, mediaSrc, rewardRef, textOrNull }
         .sort((a, b) => b.amount - a.amount)
     };
   });
-  return { name: textOrNull('UI.Function.Scratch'), currency: rewardRef({ Type: 1, ID: 5, Num: 1 }), tickets };
+  return {
+    name: textOrNull('UI.Function.Scratch'),
+    currency: rewardRef({ Type: 1, ID: 5, Num: 1 }),
+    tickets
+  };
 }
 
 export function buildExpedition({ tableData, zhMap, mediaSrc, characterById, heroBrief, rewardsOf, textOrNull }: Needs<

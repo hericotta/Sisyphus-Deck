@@ -1,5 +1,5 @@
 /**
- * Characters and Tidemarks the text map names and no table holds. One whose skills or effect are
+ * Characters, Tidemarks and enemies the text map names and no table holds. One whose skills or effect are
  * written stands in the lists with the others (`written`); one with a name only is still to come.
  */
 import { splashBase } from '../art.ts';
@@ -38,7 +38,7 @@ const TALENT_NODES = [115, 125];
 const EFFECT_TIERS = [0, 1, 2, 3, 4, 5];
 
 export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase }: Needs<'tableData' | 'zhMap' | 'gameText' | 'mediaSrc' | 'profileOf' | 'splashForBase'>) {
-  const { Hero: heroRows, SubCard: subCardRows } = tableData;
+  const { Hero: heroRows, SubCard: subCardRows, Monster: monsterRows } = tableData;
   // Characters and Tidemarks whose IDs carry textmap entries (Heroname.{id} /
   // SubCardName.{id}) but have no Hero / SubCard row in this beta. Only their
   // text is real, for some with skills, talents and the effect of the Tidemark;
@@ -125,7 +125,25 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         assets: splashForBase(owner ? pictureName(owner) : String(id))
       };
     });
-    return { characters, tidemarks };
+    // Enemies: Monstername.{id}, a description and skills numbered {id}01, {id}02… No row of Monster,
+    // so no stats, tier, portrait or stage.
+    const skillKeys = [...zhMap.keys()].map(String).filter((key) => key.startsWith('MonsterSkillName.')).sort();
+    const enemies = idsFor(/^Monstername\.(\d{4})$/, new Set(monsterRows.map((row) => row.ID))).reverse().map((id) => {
+      const name = gameText(`Monstername.${id}`);
+      const description = gameText(`MonsterCription.${id}`);
+      return {
+        kind: 'enemy',
+        id,
+        path: `/enemies/${id}`,
+        upcoming: true,
+        name,
+        description: description.zh && description.zh !== name.zh ? description : null,
+        skills: skillKeys
+          .filter((key) => key.startsWith(`MonsterSkillName.${id}`))
+          .map((key) => ({ id: Number(key.split('.')[1]), name: gameText(key), description: gameText(key.replace('Name', 'Des')) }))
+      };
+    });
+    return { characters, tidemarks, enemies };
   })();
 
   const written = {
@@ -134,7 +152,8 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
   };
   const upcoming = {
     characters: roster.characters.filter((hero) => !hero.skills.length),
-    tidemarks: roster.tidemarks.filter((card) => !card.equipDesc.length)
+    tidemarks: roster.tidemarks.filter((card) => !card.equipDesc.length),
+    enemies: roster.enemies
   };
   return { written, upcoming };
 }
