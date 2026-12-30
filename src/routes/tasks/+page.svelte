@@ -12,6 +12,7 @@
   import ChecklistBar from '#lib/components/ChecklistBar.svelte';
   import RubyText from '#lib/components/RubyText.svelte';
   import { openNamedEntry } from '#lib/named-entry';
+  import CheckIn from './CheckIn.svelte';
 
   let { data }: { data: any } = $props();
   let locale: Locale = $derived(data.locale);
@@ -58,7 +59,11 @@
     }
     return false;
   }, () => bar);
-  let navItems = $derived(kinds.map((kind) => ({ id: `tasks-${kind.id}`, label: t(locale, kind.label), count: filtered[kind.id].length })));
+  // The calendars are no tasks: a search leaves them out.
+  let navItems = $derived([
+    ...kinds.map((kind) => ({ id: `tasks-${kind.id}`, label: t(locale, kind.label), count: filtered[kind.id].length })),
+    ...(query ? [] : [{ id: 'tasks-checkin', label: t(locale, 'tasks.checkIn') }])
+  ]);
 </script>
 
 <svelte:head><title>{t(locale, 'tasks.title')} · {t(locale, 'site.title')}</title></svelte:head>
@@ -110,4 +115,10 @@
       {/if}
     </section>
   {/each}
+  {#if !query}
+    <section id="tasks-checkin" class="anchor-target min-w-0">
+      <h2 class="section-title mb-2">{t(locale, 'tasks.checkIn')}</h2>
+      <CheckIn calendars={data.checkIn} {locale} />
+    </section>
+  {/if}
 </div>

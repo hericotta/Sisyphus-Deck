@@ -72,6 +72,8 @@ export function buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterByI
       fiveRestarts4: row.GachaType !== 2,
       // Beginners' extras: a 5★ of one's choice after so many pulls, and the ten-pulls sold at a
       // lower price. How much lower is not told: DiscountRate stands in rows without any, too.
+      /** The character the first pull is fixed to. */
+      firstFixed: row.FirstTimeFixedHero ? poolMember(row.FirstTimeFixedHero) : null,
       freePick: row.Free5StarTime && row.Free5StarList?.length ? { after: row.Free5StarTime, members: row.Free5StarList.map(poolMember).filter(Boolean) } : null,
       discountedTens: row.DiscountNum || null,
       costItem: row.GachaCostItem ? rewardRef({ ID: row.GachaCostItem, Type: 2, Num: row.GachaUniCost ?? 1 }) : null,

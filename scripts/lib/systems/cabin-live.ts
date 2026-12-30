@@ -47,7 +47,7 @@ export function buildCabinLive({ tableData, characters, heroBrief, textOrNull, m
     .filter((row) => row.doing);
   const cabinLines = (tableData.CabinLine || [])
     .filter((row) => row.Review !== 2 && (row.Weight ?? 1) > 0)
-    .map((row) => ({ id: row.ID, hero: row.HeroId || 0, cabin: row.Cabin || 0, period: row.Period || 0, text: textOrNull(row.TextKey) }))
+    .map((row) => ({ id: row.ID, hero: row.HeroId || 0, cabin: row.Cabin || 0, period: row.Period || 0, level: row.MinLevel || null, text: textOrNull(row.TextKey) }))
     .filter((row) => row.text);
   const statedHeroes = new Set(cabinStates.map((row) => row.hero).filter(Boolean));
   const cabinLive = {

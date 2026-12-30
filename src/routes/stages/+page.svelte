@@ -35,6 +35,12 @@
   actions={r2Src(chapter?.iconSrc) ? emblem : undefined}
 />
 
+{#if chapter?.after}
+  <p class="mb-4 text-sm text-foam-300">
+    {t(locale, 'stage.chapterOpens')}: <a class="link" href={chapter.after.path}><RubyText text={[tf(locale, 'pl.afterStage', { stage: chapter.after.stageIndex ?? '' }), display(chapter.after.name, locale).text].filter(Boolean).join(' · ')} /></a>
+  </p>
+{/if}
+
 <FilterBar
   {locale}
   submitLabel={t(locale, 'common.apply')}

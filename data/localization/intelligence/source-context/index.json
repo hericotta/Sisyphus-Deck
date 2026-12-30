@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 9656,
+  "keyCount": 9657,
   "keys": {
     "14114": [
       {
@@ -54114,6 +54114,48 @@
         "trail": "[21].outfits[0].name"
       }
     ],
+    "SkinSeries.PajamaParty": [
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[0].outfits[1].series"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[6].outfits[1].series"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[7].outfits[1].series"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[11].outfits[1].series"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[12].outfits[1].series"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[14].outfits[1].series"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[15].outfits[1].series"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[18].outfits[1].series"
+      }
+    ],
     "SourceText.Compose": [
       {
         "file": "items",
@@ -56948,6 +56990,21 @@
     ],
     "StageName.1003": [
       {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[4].freeFrom.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[8].freeFrom.name"
+      },
+      {
+        "file": "characters",
+        "category": "characters",
+        "trail": "[9].freeFrom.name"
+      },
+      {
         "file": "enemies",
         "category": "enemies",
         "trail": "[1].stages[1].name"
@@ -57240,14 +57297,14 @@
         "trail": "[8].name"
       },
       {
-        "file": "story",
-        "category": "story",
-        "trail": "[56].titleValue"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[9].chapter.after.name"
       },
       {
-        "file": "story",
-        "category": "story",
-        "trail": "[56].script.stage.name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[10].chapter.after.name"
       }
     ],
     "StageName.14": [
@@ -58547,19 +58604,44 @@
         "trail": "[22].name"
       },
       {
-        "file": "story",
-        "category": "story",
-        "trail": "[64].titleValue"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[23].chapter.after.name"
       },
       {
-        "file": "story",
-        "category": "story",
-        "trail": "[64].script.stage.name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[24].chapter.after.name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "playerLevel.unlocks[8].stage.name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[25].chapter.after.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[26].chapter.after.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[27].chapter.after.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[28].chapter.after.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[29].chapter.after.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[30].chapter.after.name"
       }
     ],
     "StageName.3": [
@@ -59243,19 +59325,29 @@
         "trail": "[39].name"
       },
       {
-        "file": "story",
-        "category": "story",
-        "trail": "[75].titleValue"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[40].chapter.after.name"
       },
       {
-        "file": "story",
-        "category": "story",
-        "trail": "[75].script.stage.name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[41].chapter.after.name"
       },
       {
-        "file": "systems",
-        "category": "systems",
-        "trail": "resourceTotals.categories[1].items[1].name"
+        "file": "stages",
+        "category": "stages",
+        "trail": "[42].chapter.after.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[43].chapter.after.name"
+      },
+      {
+        "file": "stages",
+        "category": "stages",
+        "trail": "[44].chapter.after.name"
       }
     ],
     "StageName.4": [

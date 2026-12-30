@@ -69,9 +69,10 @@ export const itemGroupLabel = (locale: Locale, side: ItemSide, kind: string) =>
   t(locale, `items.${side === 'sources' ? 'from' : 'for'}.${kind}` as TranslationKey);
 
 /** What one of it gives when used up: EXP, or Affinity for a gift. */
-export function itemWorth(locale: Locale, item: { exp?: number | null; affinity?: number | null }): string {
+export function itemWorth(locale: Locale, item: { exp?: number | null; affinity?: number | null; vigor?: number | null }): string {
   if (item.exp) return tf(locale, 'items.exp', { n: formatNumber(item.exp, locale) });
   if (item.affinity) return tf(locale, 'items.affinity', { n: formatNumber(item.affinity, locale) });
+  if (item.vigor) return tf(locale, 'items.vigor', { n: formatNumber(item.vigor, locale) });
   return '';
 }
 

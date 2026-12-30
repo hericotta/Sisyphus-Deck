@@ -143,6 +143,47 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'stage-characters-check-in',
+    date: '2026-12-30',
+    title: {
+      vi: 'Nhân vật tặng ở màn 0-3, lịch điểm danh và thưởng Độ Thân Thiết',
+      en: 'Free characters from stage 0-3, check-in calendars and the Affinity bonus',
+      ja: 'ステージ0-3でもらえるキャラクター、ログインボーナス、好感度ボーナスを追加',
+      ru: 'Персонажи за этап 0-3, календари отметок и бонус привязанности',
+      zh: '新增 0-3 赠送角色、签到日历与好感加成'
+    },
+    points: [
+      {
+        vi: 'Trang màn 0-3 ghi ba nhân vật nhận được khi vượt lần đầu: Opray, KPW-3 và Heming. Trang của từng nhân vật cũng ghi điều này.',
+        en: 'The page of stage 0-3 lists the three characters given for the first clear: Opray, KPW-3 and Heming. Their own pages say so too.',
+        ja: 'ステージ0-3のページに、初回クリアで仲間になる3人（オプレイ、KPW-3、ヘミング）を載せました。各キャラクターのページにも記載しています。',
+        ru: 'На странице этапа 0-3 указаны три персонажа за первое прохождение: Опрей, KPW-3 и Хеминг. Это отмечено и на их страницах.',
+        zh: '0-3 关卡页列出首次通关赠送的三名角色：奥普雷、防卫3号与海冥，角色页也有标注。'
+      },
+      {
+        vi: 'Trang Nhiệm vụ có thêm mục Điểm danh: 7 ngày tân thủ, 31 ngày trong tháng và giá điểm danh bù.',
+        en: 'Missions has a new Check-in part: the 7 newcomer days, the 31 days of the month and the price of making up a missed day.',
+        ja: '任務ページに「ログインボーナス」を追加しました。初心者の7日間、月間の31日分、受け取り損ねた日の補填に必要な数がわかります。',
+        ru: 'На странице заданий появился раздел «Отметки о входе»: 7 дней новичка, 31 день месяца и цена пропущенного дня.',
+        zh: '任务页新增签到部分：新手七日、每月三十一日的奖励与补签价格。'
+      },
+      {
+        vi: 'Bảng chỉ số của nhân vật có thêm phần cộng theo cấp Độ Thân Thiết. Trang chương ghi màn cần vượt để mở chương.',
+        en: 'The stat tables of a character include the bonus of each Affinity level. A chapter shows the stage that opens it.',
+        ja: 'キャラクターのステータス表に、好感度レベルごとのボーナスを追加しました。各章には、開放に必要なステージを表示しています。',
+        ru: 'В таблицах характеристик персонажа появился бонус каждого уровня привязанности. У глав указан этап, который их открывает.',
+        zh: '角色属性表新增各级好感加成；章节页标明开启所需关卡。'
+      },
+      {
+        vi: 'Ngoài ra: nhân vật cố định ở lần quay đầu của hai banner đợt test 2, bộ trang phục "Tiệc Pijama", cấp thân thiết cần có của lời thoại trên tàu và lượng Nguyên Khí mà thuốc hồi phục.',
+        en: 'Also new: the fixed character of the first pull on two banners of the second test, the "Pajama Party" outfits, the Affinity level some visit lines need, and how much Vigor the reagent restores.',
+        ja: 'このほか、第2回テストの2つのスカウトで初回に必ず登場するキャラクター、「パジャマパーティー」シリーズの衣装、訪問時のセリフに必要な好感度、試薬で回復する元気の量も載せました。',
+        ru: 'Также добавлены: гарантированный персонаж первой попытки в двух баннерах второго теста, серия нарядов «Пижамная вечеринка», уровень привязанности для реплик на корабле и сколько бодрости восстанавливает реагент.',
+        zh: '另外补充：二测两个频段首次抽取的固定角色、“睡衣派对”系列服装、部分探访台词所需的好感等级，以及恢复试剂恢复的元气值。'
+      }
+    ]
+  },
+  {
     id: 'coviello-tidemark-name',
     date: '2026-12-30',
     title: {

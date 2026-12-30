@@ -106,6 +106,17 @@ The current counts are in `data/normalized/meta.json` (`counts`); `npm run data:
   it (`FormationDefense4Star`, `…5Star`, `FormationDamage4Star`, `…5Star`: the same four numbers, up
   to 5 stacks, no end), and the official demo at Comicup 33 shows it: Fang, Zero and Severin
   together gave 2% and 0.3%.
+- **Characters given by a stage** — `Stage.FirstClearHeroes` (only 1003, stage 0-3) becomes
+  `rewards.characters` of the stage and `freeFrom` of the character.
+- **Affinity bonus** — `affinityStats` of a character: `AttrTypeAtt/Hp/Def` of `HobbyLevel`, the sum
+  at that level like the rows of the breakthroughs. Anthony has rows without numbers.
+- **Chapters** — `chapter.after` is the stage that opens the chapter (`StageChapter.UnlockStage`).
+- **Check-in** — `checkIn` in `systems.json`, from `LoginReward`: `Type` 1 is the month (31 days),
+  `Type` 2 the first 7 days. `extra` is `ExtraRewardList`; `makeUp` (`DeductList`) is a price, never income.
+- **First pull** — `firstFixed` of a banner (`Gacha.FirstTimeFixedHero`). The files do not say whether
+  it is one pull or the first ten, so the page only says "the first pull always includes".
+- **Expiring reagents** — `Goods` 100002 and 100003 are versions of 100001 with an end date
+  (`Validity`). No table gives them, so the site has the plain one only.
 - **Energy** — `energy`, `charge` and `energyGain` of a skill (`scripts/lib/skill-energy.ts`). The
   tables do not have them; they come from the objects of the game bundle: `UltimateEnergyByRole`
   (Energy at the start, per second and per kill for six roles) and `energyOnCastComplete` of each

@@ -134,6 +134,22 @@ test('whole-game resource totals add only fixed one-time rewards', () => {
   for (const item of itemsOf('resDungeons').filter((entry) => !entry.sub)) assert.ok(item.level > 0, `${item.id} has no level`);
 });
 
+test('the sign-in calendars have every day, and making up a missed one costs more by the same step', () => {
+  const { novice, monthly } = systems.checkIn;
+  assert.deepEqual([novice.length, monthly.length], [7, 31]);
+  assert.deepEqual(monthly.filter((entry) => entry.extra.length).map((entry) => entry.day), [7, 15, 22, 29]);
+  for (const entry of [...novice, ...monthly]) for (const reward of entry.rewards) assert.ok(reward.path && reward.name?.vi, `day ${entry.day} gives something unnamed`);
+  // The text over the calendar gives the first price, the step and the last price.
+  const step = monthly[1].makeUp.num - monthly[0].makeUp.num;
+  monthly.forEach((entry, index) => assert.equal(entry.makeUp.num, monthly[0].makeUp.num + index * step));
+  assert.equal(new Set(monthly.map((entry) => entry.makeUp.path)).size, 1);
+});
+
+test('two banners of the second test fix the first pull', () => {
+  const fixed = systems.gacha.filter((banner) => banner.firstFixed).map((banner) => [banner.id, banner.firstFixed.path]);
+  assert.deepEqual(fixed, [[2, '/characters/4003'], [12, '/characters/4004']]);
+});
+
 test('top-up page lists the nine recharge tiers, the cards, packs and events of the text', () => {
   const topUp = systems.topUp;
   assert.equal(topUp.packs.length, 9);

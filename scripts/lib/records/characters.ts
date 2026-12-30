@@ -355,6 +355,11 @@ export function buildCharacters({
       title: gameText(row.ArchiveTitle),
       text: gameText(row.Archive)
     }));
+    // What an affinity level adds to the stats: the sum at that level, like the rows of the breakthroughs.
+    const affinityStats = hobbyLevelRows
+      .filter((row) => row.HeroID === hero.ID && row.AttrTypeHp)
+      .sort((a, b) => a.Level - b.Level)
+      .map((row) => ({ Level: row.Level, AttrTypeAtt: row.AttrTypeAtt, AttrTypeHp: row.AttrTypeHp, AttrTypeDef: row.AttrTypeDef }));
     // Phone reaction messages (PlayEventLine, Review 2 = retired). Hero lines
     // carry the hero in their ID (300111 -> 3001); {0} is the stage or level.
     const reactions = (tableData.PlayEventLine || [])
@@ -401,6 +406,7 @@ export function buildCharacters({
       levels,
       levelRange: levels.length ? { min: levels[0].Level, max: levels[levels.length - 1].Level } : null,
       breaks,
+      affinityStats,
       breakRange: breaks.length ? { min: breaks[0].BreakLevel, max: breaks[breaks.length - 1].BreakLevel } : null,
       talents: talentNodes,
       upgrade,
@@ -480,6 +486,7 @@ export function buildCharacters({
       levels: [],
       levelRange: null,
       breaks: [],
+      affinityStats: [],
       breakRange: null,
       talents,
       upgrade: { maxLevel: 1, levels: [], expItems: [], breaks: [], skills: [], major: [], minor: [], materials: {} },

@@ -173,7 +173,7 @@
       <ul class="divide-y divide-hull-700/40">
         {#each lines as line (line.id)}
           <li class="grid gap-1 p-3 sm:grid-cols-[11rem_1fr]">
-            <p class="text-2xs text-foam-500"><RubyText text={lineWhere(line)} /> · <RubyText text={periodLabel(line.period)} /></p>
+            <p class="text-2xs text-foam-500"><RubyText text={lineWhere(line)} /> · <RubyText text={periodLabel(line.period)} />{#if line.level}{' · '}{tf(locale, 'characters.affinityLevel', { level: line.level })}{/if}</p>
             <p class="text-sm leading-6 text-foam-200"><RubyText text={text(line.text)} /></p>
           </li>
         {/each}
