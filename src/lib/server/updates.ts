@@ -154,7 +154,7 @@ export const devlog: Update[] = [
     },
     points: [
       {
-        vi: 'Vết Triều này nay mang tên theo hình công bố của game: "Thanh Âm Mê Hoặc Đột Kích Đêm". Tên cũ "Bán Theo Gói" chỉ là tên tạm trong dữ liệu.',
+        vi: 'Vết Triều này nay mang tên theo hình công bố của game: "Thanh Âm Mê Hoặc Đêm Đột Kích". Tên cũ "Bán Theo Gói" chỉ là tên tạm trong dữ liệu.',
         en: 'It now has the name shown on the game\'s own artwork: "Night Raid of Bewitching Sound". The old name, "Bundle Deal", was a working title in the data.',
         ja: 'ゲーム公式のイラストにある名前に合わせ、「惑わす声の夜襲」としました。これまでの「抱き合わせ販売」は、データ上の仮の名前でした。',
         ru: 'Теперь он называется так, как на официальной иллюстрации игры: «Ночной налёт чарующих звуков». Прежнее «Продажа набором» было рабочим названием в данных.',

@@ -1018,7 +1018,7 @@
   },
   "Material.265010": {
    "zh": "迷声夜袭的回念",
-   "vi": "Hồi Niệm: Thanh Âm Mê Hoặc Đột Kích Đêm",
+   "vi": "Hồi Niệm: Thanh Âm Mê Hoặc Đêm Đột Kích",
    "en": "Remembrance: Night Raid of Bewitching Sound"
   },
   "Material.265011": {
@@ -1193,7 +1193,7 @@
   },
   "MaterialDes.265010": {
    "zh": "用于提升迷声夜袭的叠忆等级。",
-   "vi": "Dùng để nâng cấp Đột Phá cho Thanh Âm Mê Hoặc Đột Kích Đêm.",
+   "vi": "Dùng để nâng cấp Đột Phá cho Thanh Âm Mê Hoặc Đêm Đột Kích.",
    "en": "Used to raise the Breakthrough level of Night Raid of Bewitching Sound."
   },
   "MaterialDes.265011": {
@@ -1938,7 +1938,7 @@
   },
   "SubCardName.501001": {
    "zh": "迷声夜袭",
-   "vi": "Thanh Âm Mê Hoặc Đột Kích Đêm",
+   "vi": "Thanh Âm Mê Hoặc Đêm Đột Kích",
    "en": "Night Raid of Bewitching Sound"
   },
   "TaskDes_1002": {
