@@ -168,7 +168,8 @@ test('banners the game only describes are read from their rules', () => {
     assert.equal(banner.costCrystal.num, 160);
     // No name of a list is lost: "角色：零/利齿/…；汐痕：…".
     for (const rare of [5, 4, 3]) {
-      const text = texts[`Gacha.Gacha${rare}StarHeroDes${banner.id}`].replace(/（[^）]*）/g, '');
+      // The text map still has the working title of Coviello's Tidemark (scripts/lib/texts.ts).
+      const text = texts[`Gacha.Gacha${rare}StarHeroDes${banner.id}`].replace(/（[^）]*）/g, '').replace('捆绑销售', '迷声夜袭');
       const names = text.split('；').flatMap((part) => part.replace(/^(?:【[^】]*】|[^：]*：)/, '').split('/'));
       assert.deepEqual(banner.pools[rare].map((member) => member.name.zh), names, `${banner.id}, ${rare}★`);
     }

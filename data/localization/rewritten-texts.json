@@ -1017,9 +1017,9 @@
    "en": "Remembrance: Luo Wuyuan's Tidemark"
   },
   "Material.265010": {
-   "zh": "捆绑销售的回念",
-   "vi": "Hồi Niệm: Bán Theo Gói",
-   "en": "Remembrance: Bundle Deal"
+   "zh": "迷声夜袭的回念",
+   "vi": "Hồi Niệm: Thanh Âm Mê Hoặc Đêm Đột Kích",
+   "en": "Remembrance: Night Raid of Bewitching Sound"
   },
   "Material.265011": {
    "zh": "最萌后盾的回念",
@@ -1192,9 +1192,9 @@
    "en": "Used to raise the Breakthrough level of Luo Wuyuan's Tidemark."
   },
   "MaterialDes.265010": {
-   "zh": "用于提升捆绑销售的叠忆等级。",
-   "vi": "Dùng để nâng cấp Đột Phá cho Bán Theo Gói.",
-   "en": "Used to raise the Breakthrough level of Bundle Deal."
+   "zh": "用于提升迷声夜袭的叠忆等级。",
+   "vi": "Dùng để nâng cấp Đột Phá cho Thanh Âm Mê Hoặc Đêm Đột Kích.",
+   "en": "Used to raise the Breakthrough level of Night Raid of Bewitching Sound."
   },
   "MaterialDes.265011": {
    "zh": "用于提升最萌后盾的叠忆等级。",
@@ -1937,9 +1937,9 @@
    "en": "Reign"
   },
   "SubCardName.501001": {
-   "zh": "捆绑销售",
-   "vi": "Bán Theo Gói",
-   "en": "Bundle Deal"
+   "zh": "迷声夜袭",
+   "vi": "Thanh Âm Mê Hoặc Đêm Đột Kích",
+   "en": "Night Raid of Bewitching Sound"
   },
   "TaskDes_1002": {
    "zh": "在商店购买一次物品",
