@@ -94,7 +94,7 @@
       .filter((voice: any) => voice.line || voice.audio)
   );
   let outfits = $derived(
-    (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, description: display(outfit.description, locale).text, image: r2Src(outfit.imageSrc), tidemark: outfit.tidemarkPath }))
+    (character.outfits ?? []).map((outfit: any) => ({ id: outfit.id, name: display(outfit.name, locale).text, series: display(outfit.series, locale).text, description: display(outfit.description, locale).text, image: r2Src(outfit.imageSrc), tidemark: outfit.tidemarkPath }))
   );
   // One clip at a time; the background music is lowered while a clip plays.
   let voiceAudio: HTMLAudioElement | null = null;
@@ -146,7 +146,8 @@
   let cgDialog = $state<HTMLDialogElement | null>(null);
   let tableTabs = $derived([
     ...(character.levels.length ? [{ id: 'levels', label: t(locale, 'characters.levelTable') }] : []),
-    ...(character.breaks.length ? [{ id: 'breaks', label: t(locale, 'characters.breakSection') }] : [])
+    ...(character.breaks.length ? [{ id: 'breaks', label: t(locale, 'characters.breakSection') }] : []),
+    ...(character.affinityStats.length ? [{ id: 'affinity', label: t(locale, 'characters.affinityStats') }] : [])
   ]);
   let levelColumns = $derived([{ field: 'Level', label: t(locale, 'common.level') }, ...attributeColumns(character.levels, locale)]);
   let breakRows = $derived(character.breaks.map((row: any) => ({ ...row, text: display(row.dialog, locale).text ?? '—' })));
@@ -158,6 +159,8 @@
     { field: 'AttrTypeDef', label: t(locale, 'attr.def') },
     { field: 'text', label: t(locale, 'characters.breakDialog') }
   ]);
+
+  let affinityColumns = $derived([{ field: 'Level', label: t(locale, 'common.level') }, ...attributeColumns(character.affinityStats, locale)]);
 
   // The game's table goes on past the last breakthrough, to levels nobody can reach yet.
   let maxLevel = $derived(Math.max(1, character.upgrade?.maxLevel ?? character.levels.length));
@@ -253,6 +256,7 @@
     <dl class="flex flex-wrap gap-x-5 gap-y-1 text-xs">
       {#if birthday}<div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.birthday')}:</dt><dd class="text-foam-200">{birthday}</dd></div>{/if}
       <div class="flex gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.cv')}:</dt><dd class="text-foam-200">{cvText}</dd></div>
+      {#if character.freeFrom}<div class="flex basis-full gap-1.5"><dt class="text-foam-400">{t(locale, 'characters.free')}:</dt><dd><a class="link" href={character.freeFrom.path}>{tf(locale, 'characters.freeStage', { stage: character.freeFrom.stageIndex ?? '' })}</a></dd></div>{/if}
     </dl>
     {#if infoEntry}
       <div id="hero-class-info" class="mt-3 rounded-lg border border-hull-600/50 bg-hull-900/70 px-3 py-2 backdrop-blur-sm" role="region" aria-label={t(locale, infoLabel[openInfo ?? 'role'])}>
@@ -280,8 +284,11 @@
         {#snippet table(tab)}
           {#if tab === 'levels'}
             <StatTable rows={levelRows} columns={levelColumns} caption={t(locale, 'characters.levelTable')} {locale} highlight={(row) => row.Level === level} />
-          {:else}
+          {:else if tab === 'breaks'}
             <StatTable rows={breakRows} columns={breakColumns} caption={t(locale, 'characters.breakSection')} {locale} />
+          {:else}
+            <p class="mb-2 text-xs leading-5 text-foam-400">{t(locale, 'characters.affinityStatsNote')}</p>
+            <StatTable rows={character.affinityStats} columns={affinityColumns} caption={t(locale, 'characters.affinityStats')} {locale} />
           {/if}
         {/snippet}
       </LevelStats>
@@ -469,6 +476,7 @@
                     {/if}
                     <div class="min-w-0">
                       <p class="text-sm font-medium text-foam-100"><RubyText text={outfit.name} /></p>
+                      {#if outfit.series}<p class="mt-0.5 text-2xs text-brass-300"><RubyText text={tf(locale, 'characters.outfitSeries', { name: outfit.series })} /></p>{/if}
                       {#if outfit.description}<p class="mt-1 text-xs leading-5 wrap-anywhere text-foam-400"><RubyText text={outfit.description} /></p>{/if}
                       {#if outfit.tidemark}<a href={outfit.tidemark} class="link mt-1.5 inline-block text-xs"><RubyText text={t(locale, 'characters.outfitTidemark')} /></a>{/if}
                     </div>

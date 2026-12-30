@@ -194,6 +194,12 @@
               {#each banner.featured as member (member.id)}{@render memberLink(member)}{/each}
             </div>
           {/if}
+          {#if banner.firstFixed}
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-brass-300"><RubyText text={t(locale, 'gacha.firstFixed')} /></span>
+              {@render memberLink(banner.firstFixed)}
+            </div>
+          {/if}
           {#if banner.freePick}
             <div class="mt-4 flex flex-wrap items-center gap-2">
               <span class="text-xs font-semibold text-brass-300"><RubyText text={tf(locale, 'gacha.freePick', { n: banner.freePick.after })} /></span>

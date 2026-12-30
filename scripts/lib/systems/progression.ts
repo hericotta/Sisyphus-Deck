@@ -44,7 +44,15 @@ export function buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull }: Needs
       .filter(Boolean)
   };
 
-  return { achievementTypes, tasks };
+  // The sign-in calendars: every day of the month, and the first days of a new player. A missed day
+  // of the month can be made up for the price in DeductList.
+  const signIn = (type: number) =>
+    tableData.LoginReward.filter((row) => row.Type === type)
+      .sort((a, b) => a.ID - b.ID)
+      .map((row, index) => ({ day: index + 1, rewards: rewardsOf(row.RegularRewardList), extra: rewardsOf(row.ExtraRewardList), makeUp: rewardsOf(row.DeductList)[0] ?? null }));
+  const checkIn = { monthly: signIn(1), novice: signIn(2) };
+
+  return { achievementTypes, tasks, checkIn };
 }
 
 export function buildPlayerLevel({ tableData, stages, textOrNull }: Needs<'tableData' | 'stages' | 'textOrNull'>) {

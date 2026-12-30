@@ -3,12 +3,16 @@ import type { GameText, Needs, Src } from '../types.ts';
 import { readWaves, spawnTable } from '../waves.ts';
 
 /** The chapter of a stage: of the story, or the route or dungeon it belongs to. */
-interface Chapter { id: number; number: GameText | null; name: GameText | null; description: GameText | null; artSrc: Src; iconSrc: Src }
+interface Chapter {
+  id: number; number: GameText | null; name: GameText | null; description: GameText | null; artSrc: Src; iconSrc: Src;
+  /** The stage that opens it. */
+  after?: { path: string; stageIndex: string | null; name: GameText | null } | null;
+}
 
 export function buildStages({
   tableData, zhMap, gameText, textOrNull, mediaSrc, enemyById, rewardRef, packContents,
-  dropRef
-}: Needs<'tableData' | 'zhMap' | 'gameText' | 'textOrNull' | 'mediaSrc' | 'enemyById' | 'rewardRef' | 'packContents' | 'dropRef'>) {
+  dropRef, characterById, heroBrief
+}: Needs<'tableData' | 'zhMap' | 'gameText' | 'textOrNull' | 'mediaSrc' | 'enemyById' | 'rewardRef' | 'packContents' | 'dropRef' | 'characterById' | 'heroBrief'>) {
   const { Stage: stageRows, Monster: monsterRows } = tableData;
   console.log('Building stages...');
   const resDungeonName = (id: number) => textOrNull((tableData.ResDungeon || []).find((entry) => entry.ID === id)?.Name);
@@ -17,6 +21,9 @@ export function buildStages({
   // are numbered in chapter order.
   const COUNTRY_SCENE: Record<string, string> = { country_nova: 'bg_chapter_nova', country_ship: 'bg_chapter_sisyphus', country_victoria: 'bg_chapter_victoria' };
   const storyChapterById = new Map<number, Chapter>();
+  const stageRowById = new Map(stageRows.map((row) => [row.ID, row]));
+  const stageBrief = (row: (typeof stageRows)[number] | undefined) =>
+    row ? { path: `/stages/${row.ID}`, stageIndex: row.StageIndex || null, name: textOrNull(row.StageName) } : null;
   for (const rows of Map.groupBy(tableData.StageChapter || [], (row) => row.ChaperIcon).values()) {
     rows.forEach((row, index) =>
       storyChapterById.set(row.ID, {
@@ -25,7 +32,8 @@ export function buildStages({
         name: gameText(row.StageChapterName),
         description: gameText(row.StageChapterDes),
         artSrc: mediaSrc('scenes', `${COUNTRY_SCENE[row.ChaperIcon]}_${index + 1}`),
-        iconSrc: mediaSrc('icons', row.ChaperIcon)
+        iconSrc: mediaSrc('icons', row.ChaperIcon),
+        after: stageBrief(stageRowById.get(row.UnlockStage!))
       })
     );
   }
@@ -95,7 +103,12 @@ export function buildStages({
       waves,
       rewards: {
         first: packContents(stage.DropID).map(dropRef),
-        repeat: packContents(stage.RepeatDropID).map(dropRef)
+        repeat: packContents(stage.RepeatDropID).map(dropRef),
+        // Characters who join with the first clear.
+        characters: (stage.FirstClearHeroes ?? []).flatMap((id) => {
+          const hero = characterById.get(id);
+          return hero ? [{ ...heroBrief(hero)!, rareLevel: hero.rareLevel }] : [];
+        })
       },
       unlock: stage.UnlockList || [],
       counts: {
@@ -109,6 +122,8 @@ export function buildStages({
       raw: stage
     };
   });
+
+  for (const row of stageRows) for (const id of row.FirstClearHeroes ?? []) characterById.get(id)!.freeFrom = stageBrief(row);
 
   // The table lists the enemies of the other stages itself (records/enemies.ts).
   for (const stage of stages) {

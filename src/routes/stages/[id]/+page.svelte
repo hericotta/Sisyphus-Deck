@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t, tf, type Locale } from '#lib/i18n';
   import { onMount } from 'svelte';
-  import { display, formatNumber } from '#lib/format';
+  import { display, formatNumber, rarityLabel } from '#lib/format';
   import { checklist } from '#lib/checklist.svelte';
   import EntityDetailLayout from '#lib/components/EntityDetailLayout.svelte';
   import ItemTiles from '#lib/components/ItemTiles.svelte';
@@ -34,9 +34,9 @@
   let monsters = $derived(stage.monsters.filter((preview: any) => preview.resolved));
   let rewards = $derived(
     [
-      { label: t(locale, 'drops.first'), items: stage.rewards.first },
-      { label: t(locale, 'drops.run'), items: stage.rewards.repeat }
-    ].filter((group) => group.items.length)
+      { label: t(locale, 'drops.first'), items: stage.rewards.first, characters: stage.rewards.characters },
+      { label: t(locale, 'drops.run'), items: stage.rewards.repeat, characters: [] }
+    ].filter((group) => group.items.length || group.characters.length)
   );
   let tabs = $derived([
     { id: 'overview', label: t(locale, 'detail.tab.overview') },
@@ -98,6 +98,13 @@
     {#each rewards as group (group.label)}
       <div>
         <h3 class="mb-1.5 text-sm font-medium text-foam-200"><RubyText text={group.label} /></h3>
+        {#if group.characters.length}
+          <div class="fit-columns mb-2 [--col:15rem]">
+            {#each group.characters as hero (hero.id)}
+              <LinkTile href={hero.path} title={text(hero.name) ?? t(locale, 'characters.title')} subtitle={rarityLabel(hero.rareLevel, locale)} src={hero.iconSrc} rarity={hero.rareLevel} icon="users" />
+            {/each}
+          </div>
+        {/if}
         <ItemTiles items={group.items} {locale} />
       </div>
     {/each}

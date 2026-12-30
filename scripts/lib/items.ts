@@ -115,6 +115,8 @@ export interface Item {
   rareLevel: number | null;
   exp: number | null;
   affinity: number | null;
+  /** Player stamina that using one restores. */
+  vigor: number | null;
   provenance: { sourceFile: string; sourceTable?: string; originalId: number | string };
   /** Filled by linkItems(). */
   sources?: { kind: string; entries: Entry[] }[];
@@ -185,6 +187,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }:
         // What one of it is worth: EXP, Affinity for a gift.
         exp: row.ItemType === 3 ? row.RestoreNum ?? null : exp.get(row.ID) ?? null,
         affinity: row.ItemType === 11 ? row.RestoreNum ?? null : null,
+        vigor: row.ItemType === 1 ? row.RestoreNum ?? null : null,
         provenance: { sourceFile: SOURCE_FILE, sourceTable: table, originalId: row.ID }
       };
       items.push(item);
@@ -225,6 +228,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }:
       rareLevel: null,
       exp: null,
       affinity: null,
+      vigor: null,
       provenance: { sourceFile: 'StringCn_zh-Hans.textmap.json', originalId: nameKey }
     };
     items.push(item);
@@ -292,7 +296,7 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
   addTotals('sources', 'repeat', 'weekly', '/tasks#tasks-weekly', rewards(rows('TaskWeekly')));
   addTotals('sources', 'repeat', 'weeklyActivity', '/tasks#tasks-weekly', boxes((type) => type === 3));
   const signIn = (type: number) => rows('LoginReward', (row) => row.Type === type).map((row) => [...(row.RegularRewardList ?? []), ...(row.ExtraRewardList ?? [])]);
-  addTotals('sources', 'repeat', 'monthlyLogin', null, signIn(1));
+  addTotals('sources', 'repeat', 'monthlyLogin', '/tasks#tasks-checkin', signIn(1));
   addTotals('sources', 'repeat', 'deckDaily', '/deck-battle#deck-rewards', rows('SdReward', (row) => row.Type <= 3).map((row) => row.Rewards));
   addTotals('sources', 'repeat', 'guildDonate', null, rewards(rows('UnionDonate', (row) => !row.Cost)));
 
@@ -303,7 +307,7 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
   addTotals('sources', 'once', 'chapterProgress', '/stages', boxes((type) => type > 300 && type < 400));
   addTotals('sources', 'once', 'abyss', '/abyss', boxes((type) => type === 1001));
   addTotals('sources', 'once', 'affinity', '/characters', rewards(rows('HobbyLevel')));
-  addTotals('sources', 'once', 'noviceLogin', null, signIn(2));
+  addTotals('sources', 'once', 'noviceLogin', '/tasks#tasks-checkin', signIn(2));
   addTotals('sources', 'once', 'deckTutorial', '/deck-battle#deck-rewards', rows('SdReward', (row) => row.Type >= 10).map((row) => row.Rewards));
   addTotals('sources', 'once', 'starting', null, rows('PlayerInit').map((row) => [row.Reward]));
 

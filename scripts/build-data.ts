@@ -125,14 +125,14 @@ function main() {
     tableData, zhMap, gameText, mediaSrc, iconSrc, itemOf, rewardItem, rewardsOf
   });
   const { storyChapterById, stages } = buildStages({
-    tableData, zhMap, gameText, textOrNull, mediaSrc, enemyById, rewardRef, packContents, dropRef
+    tableData, zhMap, gameText, textOrNull, mediaSrc, enemyById, rewardRef, packContents, dropRef, characterById, heroBrief
   });
   const { storyEntries, storyRedirects } = buildStory({
     tableData, earlierRows, zhMap, crowdinViText, enMap, gameText, mediaSrc, avatarSrc, castSrc, voiceSrc, items, characters, characterById,
     heroBrief, storyChapterById, stages
   });
 
-  const { achievementTypes, tasks } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
+  const { achievementTypes, tasks, checkIn } = buildTasks({ tableData, mediaSrc, rewardsOf, textOrNull });
   const gachaBanners = buildGacha({ tableData, zhMap, mediaSrc, tidemarks, characterById, rewardRef, textOrNull });
   const textBanners = buildTextBanners({ tableData, zhMap, tidemarks, characters, rewardRef, textOrNull });
   addOutfits({ tableData, mediaSrc, characters, tidemarkById, textOrNull });
@@ -162,7 +162,7 @@ function main() {
   const customization = buildCustomization({ tableData, mediaSrc, characters, characterById, heroBrief, textOrNull });
   const guides = buildGuides({ zhMap, tableData, textOrNull });
   const systems = {
-    achievements: achievementTypes, tasks, gacha: gachaBanners, textBanners, abyss,
+    achievements: achievementTypes, tasks, checkIn, gacha: gachaBanners, textBanners, abyss,
     limitedBanners: buildLimitedBanners({ zhMap, rewardRef, textOrNull }), life, sdeck, expedition, lemonKitchen, blockGame, scratchCards, miniGames,
     resDungeons, resourceTotals, topUp, gachaOdds, shops, playerLevel, cabinLive, phone, customization, guides,
     equipment: buildEquipmentSystem({ tableData, equipment, rewardRef, textOrNull })

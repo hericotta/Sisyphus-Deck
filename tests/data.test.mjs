@@ -88,6 +88,28 @@ test('an ID that starts with 4 or 5 belongs to a character or Tidemark of that r
   for (const row of rows) assert.equal(row.rareLevel, Number(String(row.id)[0]), row.path);
 });
 
+test('the first clear of stage 0-3 gives three characters, and their pages say so', () => {
+  const giving = stages.filter((stage) => stage.rewards.characters.length);
+  assert.deepEqual(giving.map((stage) => [stage.stageIndex, stage.rewards.characters.map((hero) => hero.id)]), [['0-3', [4002, 3005, 4003]]]);
+  const free = characters.filter((hero) => hero.freeFrom);
+  assert.deepEqual(free.map((hero) => hero.id).sort(), [3005, 4002, 4003]);
+  for (const hero of free) assert.equal(hero.freeFrom.path, '/stages/1003');
+});
+
+test('each chapter after the first names the stage that opens it', () => {
+  const opens = new Map(stages.filter((stage) => stage.chapter.number).map((stage) => [stage.chapter.id, stage.chapter.after?.stageIndex ?? null]));
+  assert.deepEqual([...opens], [[1, null], [2, '0-9'], [3, '1-14'], [4, '2-17']]);
+});
+
+test('the Affinity bonus of a character grows with every level', () => {
+  const rows = characters.map((hero) => hero.affinityStats).filter((list) => list.length);
+  assert.equal(rows.length, 21);
+  for (const list of rows) {
+    assert.deepEqual(list.map((row) => row.Level), [2, 3, 4, 5, 6, 7]);
+    for (const field of ['AttrTypeAtt', 'AttrTypeHp', 'AttrTypeDef']) assert.ok(list.every((row, index) => !index || row[field] > list[index - 1][field]));
+  }
+});
+
 test('upcoming entries have no skills or effects yet, and no text of another character', () => {
   const ids = (rows) => rows.map((row) => row.id).sort();
   assert.deepEqual([ids(upcoming.characters), ids(upcoming.tidemarks)], [[4007, 4008, 5008], [300701, 500701, 500801]]);

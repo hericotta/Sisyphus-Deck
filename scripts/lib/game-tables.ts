@@ -31,7 +31,8 @@ export interface GameTables {
   Box: (Row & { Icon: string; RareLevel: number; RewardList: Reward[]; StringDesID: string; StringID: string; Type: number })[];
   Buff: (Row & { Cond?: string; DataName: string; Des: string; Effect?: string; Icon?: string; Name: string; RereLevel?: number })[];
   Building: (Row & { BuildingIconBg?: string; ConstName: string; DesStOrnamentStoreID?: string; StOrnamentStoreID?: string })[];
-  CabinLine: (Row & { Cabin: number; HeroId: number; Period: number; Review: number; Text: string; TextKey: string; Weight: number })[];
+  /** MinLevel: the affinity level the line needs, 0 for none. */
+  CabinLine: (Row & { Cabin: number; HeroId: number; MinLevel: number; Period: number; Review: number; Text: string; TextKey: string; Weight: number })[];
   CrewLine: (Row & { HeroId: number; Text: string; TopicId: number })[];
   CrewReply: (Row & { Hero1: number; Hero2?: number; Reply1: string; Reply2?: string; Text: string; TopicId: number })[];
   CrewTopic: (Row & { Heroes: number[]; Kind: number; Review: number; Slot: number; Title: string })[];
@@ -68,7 +69,7 @@ export interface GameTables {
     Gacha5StarHeroDes: string; Gacha5StarHeroOddDes: string; GachaBgDes: string; GachaCostDiamond: number; GachaCostItem: number;
     GachaDescription: string; GachaTabDes: string; GachaType: number; GachaUniCost: number; Rare3Pool: number; Rare4Pool: number;
     Rare5Pool: number; Rare5UpOdds?: number; Rare5UpPoolList?: number[]; DiscountNum?: number; Free5StarTime?: number;
-    Free5StarList?: number[];
+    Free5StarList?: number[]; FirstTimeFixedHero?: number;
   })[];
   GachaOddsHero: (Row & { WeightList: { Rare: number; Weight: number }[] })[];
   GachaOddsSubCard: (Row & { WeightList: { Rare: number; Weight: number }[] })[];
@@ -181,16 +182,18 @@ export interface GameTables {
     CD?: string; DataName: string; Description?: string; Icon?: string; Icon2?: string; IsUltimate: number; Name?: string;
     Type?: string; InitCD?: string; Cost?: string;
   })[];
-  /** SourceType 5: it comes with the Tidemark whose ID is in Source. */
-  Skin: (Row & { HeroID: number; SkinDes: string; SkinName: string; Source: string; SourceType: number })[];
+  /** SourceType 5: it comes with the Tidemark whose ID is in Source. Series is a key of the text map. */
+  Skin: (Row & { HeroID: number; Series?: string; SkinDes: string; SkinName: string; Source: string; SourceType: number })[];
   Stage: (Row & {
     Avg1?: string; BaseCond?: string; Chapter: number; CommentLevel: number; ConsumeAmount: number; ConsumeType: number;
     DropCoin: number; DropID: number; ItemPreview?: string; LimitTime: number; MobStage: number; MonsterPreview?: string[];
     PlayerEXP: number; StageDescription: string; StageHard: number; StageIcon: string; StageIndex: string; StageName: string;
     StagePrefab: string; StageType: number; Avg2?: string; UnlockList?: Condition[]; RepeatDropID?: number;
+    FirstClearHeroes?: number[];
   })[];
   StageChapter: (Row & {
     ChaperIcon: string; StageChapterDes: string; StageChapterName: string; StageChapterNumber: string; StagePrefab: string;
+    UnlockStage?: number;
   })[];
   SubCard: (Row & {
     Baseinfo: string; Cexprience: string; DataName: string; Description: string; DisassembleItem: number; DisassembleItemNum: number;
