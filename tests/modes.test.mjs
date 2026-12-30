@@ -256,12 +256,23 @@ test('player level table covers levels 1-100', () => {
   assert.ok(pl.totalExp > 0);
 });
 
+test('every scratch card says how it is won', () => {
+  for (const { howTo: value } of systems.scratchCards.tickets) {
+    for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) assert.ok(value?.[locale], `${value?.zh}: ${locale}`);
+  }
+});
+
 test('cabin live keeps only the everyday schedule and translated lines', () => {
   const live = systems.cabinLive;
   assert.equal(live.cabins.length, 7);
   assert.ok(live.states.length > 100);
   assert.ok(live.nightWatch.heroes.length > 0);
   assert.deepEqual(live.outside.map((place) => place.id), [9005, 9007, 9008]);
+  assert.deepEqual(live.encounters.map((row) => [row.hero, row.lines.length]).sort(), [[4002, 2], [4003, 2], [4004, 2], [5004, 2], [5010, 2], [5011, 2]]);
+  assert.equal(live.areas.length, 7);
+  for (const value of [...live.areas.flatMap((area) => [area.name, area.description]), ...live.encounters.flatMap((row) => row.lines)].filter(Boolean)) {
+    for (const locale of ['vi', 'en', 'ja', 'ru']) assert.ok(value[locale], `${value.zh} lacks ${locale}`);
+  }
   for (const value of [...live.cabins.map((c) => c.name), ...live.outside.flatMap((place) => [place.name, place.description]), ...live.states.map((s) => s.doing), ...live.lines.map((l) => l.text)]) {
     assert.ok(value.vi && value.en, `${value.key} lacks vi/en`);
   }
@@ -438,6 +449,14 @@ test('the deck skills show their numbers, not the slots of the table', () => {
   assert.equal(cards.filter((card) => card.rules).length, 41);
   for (const { name, rules } of cards.filter((card) => card.rules)) {
     for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) assert.ok(rules[locale] && !/[{}]|NaN|undefined/.test(rules[locale]), `${name.zh}: ${locale} rules`);
+  }
+  // Whom it is good against and whom it fears; Piece, the energy card, is good against nobody.
+  assert.deepEqual(cards.filter((card) => !card.beats).map((card) => card.name.zh), ['皮皮']);
+  assert.ok(cards.every((card) => card.fears));
+  for (const { name, beats, fears } of cards) {
+    for (const node of [beats, fears].filter(Boolean)) {
+      for (const locale of ['zh', 'vi', 'en', 'ja', 'ru']) assert.ok(node[locale] && !/[{}]|NaN|undefined/.test(node[locale]), `${name.zh}: ${locale} matchups`);
+    }
   }
   const text = JSON.stringify(systems.sdeck);
   // 2500 milliseconds and 150 percent, with the decimal mark of the language.

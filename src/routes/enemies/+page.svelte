@@ -76,3 +76,15 @@
 {:else}
   <NoMatch {locale} icon="monster" query={data.filters.q} resetHref="/enemies" />
 {/if}
+
+{#if data.upcoming.length}
+  <section class="mt-8" aria-labelledby="upcoming-title" data-upcoming-list>
+    <h2 id="upcoming-title" class="section-title mb-1">{t(locale, 'upcoming.title')}</h2>
+    <p class="mb-3 text-xs text-foam-500"><RubyText text={t(locale, 'upcoming.descEnemy')} /></p>
+    <EntityGrid columns="pairs">
+      {#each data.upcoming as enemy (enemy.id)}
+        <LinkTile href={enemy.path} title={displayName(enemy, locale).text ?? `#${enemy.id}`} summary={display(enemy.description, locale).text ?? ''} icon="monster" size={52} />
+      {/each}
+    </EntityGrid>
+  </section>
+{/if}

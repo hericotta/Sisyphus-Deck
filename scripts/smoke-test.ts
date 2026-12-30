@@ -136,6 +136,7 @@ try {
     '/stages/1001',
     '/stages/200301',
     '/enemies/6011',
+    '/enemies/3101',
     '/search?q=Zero',
     '/announcements',
     '/devlog',

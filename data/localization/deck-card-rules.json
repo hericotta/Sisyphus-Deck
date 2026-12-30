@@ -1,5 +1,5 @@
 {
-  "note": "Rules texts and names of the cards of Deck Defense. `rules` (UI.SDeck.Desc*): the texts of the game were written for several balances; here every number is a field of SdUnit, {Field} or {Kind.Field}, with *, / and + where the table counts in thousandths. scripts/lib/systems/deck-battle.ts fills them in. `names`: the Chinese is the name the mode gives a card (UI.SDeck.Name.*); the other languages keep the name of the enemy the card is based on, which the rules texts use as well.",
+  "note": "Rules texts and names of the cards of Deck Defense. `rules` (UI.SDeck.Desc*): the texts of the game were written for several balances; here every number is a field of SdUnit, {Field} or {Kind.Field}, with *, / and + where the table counts in thousandths. scripts/lib/systems/deck-battle.ts fills them in. `names`: the Chinese is the name the mode gives a card (UI.SDeck.Name.*); the other languages keep the name of the enemy the card is based on, which the rules texts use as well. `beats` and `fears` (UI.SDeck.Beats.*, UI.SDeck.Fears.*): what a card is strong against and what it is weak to, from the newest text the game has for it; the texts of the turnip still named the barrier it had before its water wall.",
   "names": {
     "Elite": {
       "zh": "雇佣兵精锐",
@@ -408,6 +408,577 @@
       "en": "Doesn't attack: it blows itself up with the first crew member it touches, hitting only that tile for {P1} DMG. At {P3}% HP it goes berserk and runs very fast ({P2/1000}s per tile). It doesn't explode when killed.",
       "ja": "攻撃はしない。最初に触れた船員を道連れに自爆し、そのマスだけに{P1}ダメージを与える。HPが{P3}%になると暴走し、猛スピードで走る（1マス{P2/1000}秒）。倒されたときは爆発しない。",
       "ru": "Не атакует: взрывается вместе с первым членом экипажа, которого коснётся, и наносит {P1} урона только на его клетке. Когда остаётся {P3}% HP, впадает в бешенство и мчится очень быстро (1 клетка за {P2/1000} сек.). Если его убить, не взрывается."
+    }
+  },
+  "beats": {
+    "KPW3": {
+      "zh": "雇佣兵、持盾兵等近战",
+      "vi": "Lính Đánh Thuê, Lính Chống Bạo Động Hạng Nặng và các quái cận chiến khác",
+      "en": "Mercenary, Heavy Riot Soldier and other melee monsters",
+      "ja": "傭兵、重装盾兵などの近接モンスター",
+      "ru": "Наёмник, Тяжёлый щитоносец и другие бойцы ближнего боя"
+    },
+    "Zero": {
+      "zh": "雇佣兵、凶爪水母、大部分怪",
+      "vi": "Lính Đánh Thuê, Sứa Vuốt Dữ và phần lớn quái",
+      "en": "Mercenary, Fierce-Claw Jellyfish and most monsters",
+      "ja": "傭兵、凶爪クラゲ、ほとんどのモンスター",
+      "ru": "Наёмник, Когтистая медуза и большинство монстров"
+    },
+    "Serval": {
+      "zh": "持盾兵、暗男爵、成群小兵（走进来一起吃 {P2}）",
+      "vi": "Lính Chống Bạo Động Hạng Nặng, Ám Tước, đám lính nhỏ kéo đến thành bầy (bước vào là cùng chịu {P2} sát thương)",
+      "en": "Heavy Riot Soldier, Dark Lord, swarms of grunts (they walk in and all take {P2} DMG)",
+      "ja": "重装盾兵、闇爵、群れで来るザコ（踏み込んだ全員が{P2}ダメージ）",
+      "ru": "Тяжёлый щитоносец, Тёмный граф, толпы мелочи (кто зайдёт, все получат {P2} урона)"
+    },
+    "Mercenary": {
+      "zh": "空着的行、潜伏的瑟瓦尔（先去踩）",
+      "vi": "Hàng đang trống, Serval đang ẩn nấp (đi trước để giẫm bẫy)",
+      "en": "Empty rows, a hiding Serval (walks in first to spring the trap)",
+      "ja": "空いているレーン、潜伏中のサーバル（先に踏みに行く）",
+      "ru": "Пустые ряды, Сервал в засаде (первым наступает на ловушку)"
+    },
+    "Bomber": {
+      "zh": "零、奥普雷、弹痕这些前排输出（一撞就倒或重伤）",
+      "vi": "Các thuyền viên gây sát thương ở hàng trước như Zero, Opray, Ricochet (đâm một phát là gục hoặc trọng thương)",
+      "en": "Front-line damage dealers like Zero, Opray, Ricochet (one hit takes them down or leaves them badly hurt)",
+      "ja": "ゼロ、オプレイ、リコシェなど前列の攻撃役（一度ぶつかれば倒れるか重傷）",
+      "ru": "Бойцы переднего ряда, наносящие урон: Зеро, Опрей, Рикошет (от одного столкновения падают или тяжело ранены)"
+    },
+    "Flamethrower": {
+      "zh": "利齿、弹痕、成排的船员（穿透）",
+      "vi": "Fang, Ricochet, thuyền viên xếp thành hàng (lửa xuyên thấu)",
+      "en": "Fang, Ricochet, crew lined up in a row (the flames pierce)",
+      "ja": "ファング、リコシェ、一列に並んだ船員（炎は貫通する）",
+      "ru": "Фанг, Рикошет, экипаж, стоящий в ряд (огонь бьёт насквозь)"
+    },
+    "Reagent": {
+      "zh": "弹痕、AXE、利齿这些近战阵地（攻速快了对砍更赢），零、伊格那慢慢磨的防线（怪更快冲过火力区）",
+      "vi": "Trận địa cận chiến như Ricochet, AXE, Fang (tốc độ đánh nhanh hơn nên đấu tay đôi dễ thắng), tuyến phòng thủ bào mòn từ từ của Zero, Igna (quái lao qua vùng hỏa lực nhanh hơn)",
+      "en": "Melee positions like Ricochet, AXE, Fang (faster attacks win the trade), defenses that wear monsters down slowly like Zero, Igna (they rush through the line of fire faster)",
+      "ja": "リコシェ、AXE、ファングなどの近接陣地（攻撃速度が上がり打ち合いに勝ちやすい）、ゼロやイグナでじわじわ削る防衛線（モンスターが火力地帯をより速く駆け抜ける）",
+      "ru": "Позиции ближнего боя: Рикошет, AXE, Фанг (в размене ударами побеждает тот, кто бьёт быстрее); оборона, что точит понемногу: Зеро, Игна (монстры быстрее проскакивают зону обстрела)"
+    },
+    "Laimont": {
+      "zh": "持续消耗（头盔兵、医疗兵中毒）",
+      "vi": "Trận tiêu hao kéo dài (Lính Phun Lửa Hạng Nặng, độc của Lính Quân Y)",
+      "en": "Wars of attrition (Heavy Flamethrower Soldier, poison from Field Medic)",
+      "ja": "長い消耗戦（重装火炎放射兵、衛生兵の毒）",
+      "ru": "Затяжные бои (Тяжёлый огнемётчик, яд, который накладывает Полевой медик)"
+    },
+    "Fluff": {
+      "zh": "零、伊格那这类一次只打一只的单体弹道（打倒一只冒出好几只，还散到隔壁行）",
+      "vi": "Đạn đơn mục tiêu mỗi lần chỉ đánh một con như Zero, Igna (hạ một con lại lòi ra mấy con, còn tản sang hàng kề)",
+      "en": "Shooters who hit one target at a time like Zero, Igna (take one down and several pop out, spreading to the rows beside it)",
+      "ja": "ゼロやイグナのように1体ずつ撃つ単体射撃（1体倒すと何体も飛び出し、隣のレーンにも散る）",
+      "ru": "Стрелки по одной цели: Зеро, Игна (собьёшь одного, выскочит несколько, да ещё и в соседние ряды)"
+    },
+    "Scarecrow": {
+      "zh": "零、伊格那这类一次打一只的单体输出；AXE、流烽、利齿、约书亚等近战（打不到空中的猎鸦）",
+      "vi": "Đòn đơn mục tiêu mỗi lần đánh một con như Zero, Igna; cận chiến như AXE, Liufeng, Fang, Joshua (không với tới quạ săn trên không)",
+      "en": "Single-target damage like Zero, Igna; melee like AXE, Liufeng, Fang, Joshua (they can't reach the hunter crows in the air)",
+      "ja": "ゼロやイグナのように1体ずつ攻撃する単体火力。AXE、流烽、ファング、ジョシュアなどの近接（空の狩りガラスに届かない）",
+      "ru": "Бойцы, бьющие по одной цели: Зеро, Игна; ближний бой: AXE, Люфэн, Фанг, Джошуа (до охотничьих воронов в воздухе не достают)"
+    },
+    "Liufeng": {
+      "zh": "狗鱼、暗男爵、贴脸小兵",
+      "vi": "Thú Tai Dị, Ám Tước, lính nhỏ áp sát",
+      "en": "Calamity Beast, Dark Lord, grunts right in his face",
+      "ja": "災異獣、闇爵、目の前まで来たザコ",
+      "ru": "Зверь бедствия, Тёмный граф, мелочь вплотную"
+    },
+    "Sacador": {
+      "zh": "黑帮老大（缓冲区里打不到它，就挡住它的炮）、头盔兵、凶爪水母、骇影喵反弹（远程全挡）",
+      "vi": "Giáo Hành Giả (trong vùng đệm không đánh tới thì đỡ đạn pháo của nó), Lính Phun Lửa Hạng Nặng, Sứa Vuốt Dữ, đạn phản của Mèo Hãi Ảnh (chặn toàn bộ đòn tầm xa)",
+      "en": "Enforcer (can't be reached in the buffer zone, so block its shells instead), Heavy Flamethrower Soldier, Fierce-Claw Jellyfish, shots reflected by Terrorshade Cat (all ranged attacks are blocked)",
+      "ja": "執行者（緩衝エリアにいて届かない相手の砲撃を防ぐ）、重装火炎放射兵、凶爪クラゲ、シャドウニャンコの反射弾（遠距離攻撃をすべて防ぐ）",
+      "ru": "Каратель (в буферной зоне его не достать, зато можно закрыться от его снарядов), Тяжёлый огнемётчик, Когтистая медуза, пули, которые отражает Кошка ужасной тени (барьер держит любой дальний урон)"
+    },
+    "Scientist": {
+      "zh": "持久战（给周围怪回血）",
+      "vi": "Trận đánh kéo dài (hồi máu cho quái xung quanh)",
+      "en": "Drawn-out fights (heals the monsters around it)",
+      "ja": "長期戦（周囲のモンスターを回復する）",
+      "ru": "Долгие бои (лечит монстров вокруг)"
+    },
+    "Armorman": {
+      "zh": "利齿（一口吞不下）",
+      "vi": "Fang (không nuốt nổi trong một miếng)",
+      "en": "Fang (too big to swallow in one bite)",
+      "ja": "ファング（ひと口では飲み込めない）",
+      "ru": "Фанг (за один укус не проглотит)"
+    },
+    "Gunner": {
+      "zh": "弹痕、AXE、利齿、流烽（边走边从 {Range/1000} 格外打，近战够不着）",
+      "vi": "Ricochet, AXE, Fang, Liufeng (vừa đi vừa bắn từ cách {Range/1000} ô, cận chiến không với tới)",
+      "en": "Ricochet, AXE, Fang, Liufeng (shoots on the move from {Range/1000} tiles away, out of melee reach)",
+      "ja": "リコシェ、AXE、ファング、流烽（{Range/1000}マス先から歩きながら撃つので、近接は届かない）",
+      "ru": "Рикошет, AXE, Фанг, Люфэн (стреляет на ходу с {Range/1000} клеток, ближний бой не дотягивается)"
+    },
+    "Rabbit": {
+      "zh": "单体输出的防线",
+      "vi": "Tuyến phòng thủ chỉ có sát thương đơn mục tiêu",
+      "en": "Defenses that only deal single-target damage",
+      "ja": "単体火力だけの防衛線",
+      "ru": "Оборона, где бьют только по одной цели"
+    },
+    "Dogfish": {
+      "zh": "防卫3号、一整排长防线",
+      "vi": "KPW-3, cả một hàng phòng thủ dài",
+      "en": "KPW-3, a whole long line of defenders",
+      "ja": "KPW-3、一列に長く並べた防衛線",
+      "ru": "KPW-3, длинная линия обороны во весь ряд"
+    },
+    "Octopus": {
+      "zh": "前排的弹痕、利齿、流烽（{P1/1000} 秒什么都做不了）",
+      "vi": "Ricochet, Fang, Liufeng ở hàng trước ({P1/1000} giây không làm được gì)",
+      "en": "Ricochet, Fang, Liufeng in the front line (helpless for {P1/1000}s)",
+      "ja": "前列のリコシェ、ファング、流烽（{P1/1000}秒間何もできない）",
+      "ru": "Рикошет, Фанг, Люфэн в переднем ряду ({P1/1000} сек. ничего не могут)"
+    },
+    "Miner": {
+      "zh": "后排的皮皮、零、莱蒙（从身后冒出来，零打不到它）",
+      "vi": "Piece, Zero, Laimont ở hàng sau (trồi lên từ phía sau, Zero không đánh tới)",
+      "en": "Piece, Zero, Laimont in the back row (pops up behind them, where Zero can't hit it)",
+      "ja": "後列のピース、ゼロ、ライモント（背後から現れるので、ゼロの攻撃が届かない）",
+      "ru": "Пис, Зеро, Лаймонт в заднем ряду (вылезает у них за спиной, куда Зеро не стреляет)"
+    },
+    "Severin": {
+      "zh": "扎堆的怪、大兔子 + 伴舞",
+      "vi": "Quái tụ thành cụm, Búp Bê Thỏ Hư cùng đám thỏ phụ họa",
+      "en": "Clumped-up monsters, Naughty Bunny Doll with its backup dancers",
+      "ja": "密集したモンスター、悪だくみうさぎ人形とバックダンサー",
+      "ru": "Монстры, сбившиеся в кучу, Вредный кролик вместе с подтанцовкой"
+    },
+    "Axe": {
+      "zh": "骇影喵（重拍一刀倒下）、凶爪水母、章鱼；放第 8 列能砍到缓冲区里的黑帮老大",
+      "vi": "Mèo Hãi Ảnh (một Đòn Nện là gục), Sứa Vuốt Dữ, Xúc Tu Bạch Tuộc; đặt ở cột 8 thì chém tới Giáo Hành Giả trong vùng đệm",
+      "en": "Terrorshade Cat (one heavy smash drops it), Fierce-Claw Jellyfish, Octopus Tentacle; placed in column 8, he can hit an Enforcer in the buffer zone",
+      "ja": "シャドウニャンコ（強打一発で倒れる）、凶爪クラゲ、タコの触手。第8列に置けば、緩衝エリアの執行者にも届く",
+      "ru": "Кошка ужасной тени (падает от одного мощного удара), Когтистая медуза, Щупальце осьминога; со столбца 8 достаёт и тех, кто в буферной зоне: Каратель"
+    },
+    "Charm": {
+      "zh": "魔盾骑士、持盾兵、黑帮老大、暗男爵这些值钱的怪（倒戈后反过来挡住、打后面的怪）",
+      "vi": "Những con quái giá trị như Kỵ Sĩ U Bí, Lính Chống Bạo Động Hạng Nặng, Giáo Hành Giả, Ám Tước (đổi phe rồi quay lại chặn và đánh lũ quái phía sau)",
+      "en": "Valuable monsters like Enigmatic Knight, Heavy Riot Soldier, Enforcer, Dark Lord (once they switch sides, they block and fight the monsters behind them)",
+      "ja": "幽秘の騎士、重装盾兵、執行者、闇爵など価値の高いモンスター（寝返ると、後ろのモンスターを逆に食い止めて攻撃する）",
+      "ru": "Ценные монстры: Загадочный рыцарь, Тяжёлый щитоносец, Каратель, Тёмный граф (перейдя на вашу сторону, задерживают и бьют тех, кто идёт следом)"
+    },
+    "Cutterfish": {
+      "zh": "利齿、弹痕（站 {Range/1000} 格外打）",
+      "vi": "Fang, Ricochet (đứng cách {Range/1000} ô mà đánh)",
+      "en": "Fang, Ricochet (attacks from {Range/1000} tiles away)",
+      "ja": "ファング、リコシェ（{Range/1000}マス先から攻撃する）",
+      "ru": "Фанг, Рикошет (бьёт с {Range/1000} клеток)"
+    },
+    "WraithKit": {
+      "zh": "零、蝎、伊格那（飞行道具弹回）",
+      "vi": "Zero, Paracel, Igna (đòn bay bị bật ngược lại)",
+      "en": "Zero, Paracel, Igna (their projectiles bounce back)",
+      "ja": "ゼロ、パラセル、イグナ（飛び道具を跳ね返す）",
+      "ru": "Зеро, Парасел, Игна (снаряды отскакивают назад)"
+    },
+    "Radish": {
+      "zh": "零、伊格那、蝎（子弹、追踪弹、毒瓶碰到水墙就消失）",
+      "vi": "Zero, Igna, Paracel (đạn, đạn truy đuổi và bình độc chạm tường nước là biến mất)",
+      "en": "Zero, Igna, Paracel (bullets, homing shots and poison flasks vanish when they touch the water wall)",
+      "ja": "ゼロ、イグナ、パラセル（弾、追尾弾、毒瓶は水の壁に触れると消える）",
+      "ru": "Зеро, Игна, Парасел (пули, самонаводящиеся снаряды и склянки с ядом исчезают, коснувшись водяной стены)"
+    },
+    "Ricochet": {
+      "zh": "猎鸦（前后 {Range/1000} 格一刀全砍，空中的也砍得到）、骇影喵（{P1/100} 倍伤害）、扎堆的小怪；放第 8 列能砍到缓冲区里的黑帮老大",
+      "vi": "Quạ săn (một nhát chém sạch {Range/1000} ô phía trước và phía sau, trên không cũng trúng), Mèo Hãi Ảnh (gấp {P1/100} lần sát thương), quái nhỏ tụ đông; đặt ở cột 8 thì chém tới Giáo Hành Giả trong vùng đệm",
+      "en": "Hunter crows (one swing cuts everything within {Range/1000} tiles in front and behind, even in the air), Terrorshade Cat ({P1/100}× DMG), crowds of small monsters; placed in column 8, he can hit an Enforcer in the buffer zone",
+      "ja": "狩りガラス（前後{Range/1000}マスを一太刀で斬り、空中にも届く）、シャドウニャンコ（ダメージ{P1/100}倍）、群がる小型モンスター。第8列に置けば、緩衝エリアの執行者にも届く",
+      "ru": "Охотничьи вороны (один взмах рубит всех на {Range/1000} клетки спереди и сзади, даже в воздухе), Кошка ужасной тени (урон ×{P1/100}), скопления мелочи; со столбца 8 достаёт и тех, кто в буферной зоне: Каратель"
+    },
+    "Fang": {
+      "zh": "骇影喵、狗鱼、大兔子、医疗兵（{P1} 血以下一口吞）",
+      "vi": "Mèo Hãi Ảnh, Thú Tai Dị, Búp Bê Thỏ Hư, Lính Quân Y (từ {P1} HP trở xuống là nuốt chửng)",
+      "en": "Terrorshade Cat, Calamity Beast, Naughty Bunny Doll, Field Medic (swallows anything at {P1} HP or less in one bite)",
+      "ja": "シャドウニャンコ、災異獣、悪だくみうさぎ人形、衛生兵（HP{P1}以下はひと飲み）",
+      "ru": "Кошка ужасной тени, Зверь бедствия, Вредный кролик, Полевой медик (глотает целиком всех, у кого не больше {P1} HP)"
+    },
+    "BDark": {
+      "zh": "防卫3号、零等任何挡路的船员（飞跃越过，后面紧挨着的一起越过）",
+      "vi": "KPW-3, Zero hay bất kỳ thuyền viên nào chắn đường (bay vọt qua, người đứng sát phía sau cũng bị vượt luôn)",
+      "en": "KPW-3, Zero or any crew member in its way (leaps over them, along with those right behind)",
+      "ja": "KPW-3、ゼロなど行く手をふさぐ船員全員（飛び越え、すぐ後ろに続く船員もまとめて越える）",
+      "ru": "KPW-3, Зеро и любой, кто стоит на пути (перелетает через него, а заодно и через тех, кто вплотную сзади)"
+    },
+    "Crab": {
+      "zh": "任何单个船员",
+      "vi": "Bất kỳ thuyền viên nào đứng một mình",
+      "en": "Any lone crew member",
+      "ja": "単独の船員なら誰でも",
+      "ru": "Любой одиночный член экипажа"
+    },
+    "Gangster": {
+      "zh": "皮皮、莱蒙等后排；站在缓冲区里零、伊格那打不到它",
+      "vi": "Hàng sau như Piece, Laimont; đứng trong vùng đệm thì Zero, Igna không đánh tới",
+      "en": "Back-row crew like Piece, Laimont; in the buffer zone, Zero and Igna can't reach it",
+      "ja": "ピース、ライモントなどの後列。緩衝エリアにいる間はゼロとイグナの攻撃が届かない",
+      "ru": "Задний ряд: Пис, Лаймонт; в буферной зоне его не достанут ни Зеро, ни Игна"
+    },
+    "Opray": {
+      "zh": "被挡在前排的成群小兵、骇影喵（音波不是子弹）",
+      "vi": "Đám lính nhỏ bị chặn ở hàng trước, Mèo Hãi Ảnh (sóng âm không phải là đạn)",
+      "en": "Swarms of grunts held up at the front line, Terrorshade Cat (sound waves aren't bullets)",
+      "ja": "前列で足止めされたザコの群れ、シャドウニャンコ（音波は弾ではない）",
+      "ru": "Толпы мелочи, застрявшие у переднего ряда, Кошка ужасной тени (звуковая волна не пуля)"
+    },
+    "Juggler": {
+      "zh": "成群的小怪、大兔子 + 伴舞、分裂的毛球（{P2} 颗砸同一片能清掉微毛球）；缓冲区里站着的怪、骇影喵（炸球弹不回来）",
+      "vi": "Bầy quái nhỏ, Búp Bê Thỏ Hư cùng đám thỏ phụ họa, cục bông đã tách ({P2} quả ném cùng một chỗ là dọn sạch cục bông siêu nhỏ); quái đứng trong vùng đệm, Mèo Hãi Ảnh (bom không bị bật ngược)",
+      "en": "Swarms of small monsters, Naughty Bunny Doll with its backup dancers, split furballs ({P2} bombs on one spot clear the micro furballs); monsters standing in the buffer zone, Terrorshade Cat (bombs can't be reflected)",
+      "ja": "小型モンスターの群れ、悪だくみうさぎ人形とバックダンサー、分裂した毛玉（{P2}個を同じ場所に投げれば極小の毛玉を一掃できる）。緩衝エリアに立つモンスター、シャドウニャンコ（爆弾は反射されない）",
+      "ru": "Толпы мелочи, Вредный кролик с подтанцовкой, распавшиеся меховые шары ({P2} бомбы в одну точку сметают самые мелкие); монстры в буферной зоне, Кошка ужасной тени (бомбы не отразить)"
+    },
+    "Joshua": {
+      "zh": "魔盾骑士（近战吃全额，单挑打得过）、骇影喵（弹不回来）、排成一列的怪（砍穿前方 {Range/1000} 格）",
+      "vi": "Kỵ Sĩ U Bí (cận chiến gây trọn sát thương, đấu tay đôi thắng được), Mèo Hãi Ảnh (không bật ngược được), quái xếp thành hàng (chém xuyên {Range/1000} ô phía trước)",
+      "en": "Enigmatic Knight (melee deals full damage, and he wins one-on-one), Terrorshade Cat (can't reflect him), monsters lined up in a row (cuts through {Range/1000} tiles ahead)",
+      "ja": "幽秘の騎士（近接は減らされず、一騎打ちで勝てる）、シャドウニャンコ（反射されない）、一列に並んだモンスター（前方{Range/1000}マスを斬り抜く）",
+      "ru": "Загадочный рыцарь (ближний бой наносит полный урон, один на один он побеждает), Кошка ужасной тени (отражать нечего), монстры друг за другом (прорубает {Range/1000} клетки впереди)"
+    },
+    "Igna": {
+      "zh": "成群的怪、任意一行的漏网之鱼",
+      "vi": "Quái kéo đến thành bầy, quái lọt lưới ở bất kỳ hàng nào",
+      "en": "Swarms of monsters, stragglers that slip through in any row",
+      "ja": "群れで来るモンスター、どのレーンでも討ち漏らした敵",
+      "ru": "Толпы монстров, одиночки, прорвавшиеся в любом ряду"
+    },
+    "Elite": {
+      "zh": "弹痕、AXE、利齿、约书亚等近战（盾挡近战），防卫3号、流烽等墙（剑刺加成），一刀很重的单体",
+      "vi": "Cận chiến như Ricochet, AXE, Fang, Joshua (khiên đỡ cận chiến), tường như KPW-3, Liufeng (kiếm đâm mạnh hơn), đòn đơn mục tiêu nặng từng nhát",
+      "en": "Melee like Ricochet, AXE, Fang, Joshua (the shield blocks melee), walls like KPW-3, Liufeng (the sword hits them harder), heavy single hits",
+      "ja": "リコシェ、AXE、ファング、ジョシュアなどの近接（盾が近接を防ぐ）、KPW-3や流烽などの壁（剣のダメージが増える）、一撃の重い単体攻撃",
+      "ru": "Ближний бой: Рикошет, AXE, Фанг, Джошуа (щит держит такие удары); стены: KPW-3, Люфэн (меч бьёт по ним сильнее); тяжёлые одиночные удары"
+    },
+    "Scorpion": {
+      "zh": "成群的小怪、分裂的毛球（大溅射 + 毒雾一窝端）、持盾兵（爆炸破盾）",
+      "vi": "Bầy quái nhỏ, cục bông đã tách (độc bắn rộng, quét một lượt là sạch cả ổ), Lính Chống Bạo Động Hạng Nặng (vụ nổ phá khiên)",
+      "en": "Swarms of small monsters, split furballs (the big splash and poison clear the whole nest), Heavy Riot Soldier (explosions break shields)",
+      "ja": "小型モンスターの群れ、分裂した毛玉（広い飛沫と毒でまとめて一掃）、重装盾兵（爆発が盾を破る）",
+      "ru": "Толпы мелочи, распавшиеся меховые шары (брызги и яд накрывают всё гнездо), Тяжёлый щитоносец (взрыв ломает щит)"
+    },
+    "Warded": {
+      "zh": "零、伊格那、蝎、科维耶洛这类弹道 / 爆炸阵地（只吃两成，顶着火力砍穿后排）",
+      "vi": "Trận địa đạn bay và vụ nổ của Zero, Igna, Paracel, Coviello (chỉ chịu hai phần mười sát thương, đội hỏa lực chém xuyên tới hàng sau)",
+      "en": "Projectile and explosion setups like Zero, Igna, Paracel, Coviello (takes only a fifth of the damage and cuts its way through to the back row)",
+      "ja": "ゼロ、イグナ、パラセル、コヴィエロなど弾や爆発が主体の陣地（ダメージは2割だけ。火力を受けながら後列まで斬り進む）",
+      "ru": "Оборона на снарядах и взрывах: Зеро, Игна, Парасел, Ковьелло (получает лишь пятую часть урона и прорубается сквозь огонь до заднего ряда)"
+    },
+    "Yongzhou": {
+      "zh": "扎堆的怪、分裂的毛球、缓冲区 / 雾里站着打人的怪（黑帮老大、远程怪）、骇影喵（炸弹弹不回来）",
+      "vi": "Quái tụ thành cụm, cục bông đã tách, quái đứng đánh trong vùng đệm hoặc trong sương (Giáo Hành Giả, quái tầm xa), Mèo Hãi Ảnh (quả nổ không bị bật ngược)",
+      "en": "Clumped-up monsters, split furballs, monsters that attack from the buffer zone or the fog (Enforcer, ranged monsters), Terrorshade Cat (explosions can't be reflected)",
+      "ja": "密集したモンスター、分裂した毛玉、緩衝エリアや霧の中から攻撃するモンスター（執行者、遠距離型）、シャドウニャンコ（爆発は反射されない）",
+      "ru": "Монстры в куче, распавшиеся меховые шары, те, кто бьёт из буферной зоны или из тумана (Каратель, монстры дальнего боя), Кошка ужасной тени (взрыв не отразить)"
+    },
+    "Fireman": {
+      "zh": "任何单个船员、防卫3号",
+      "vi": "Bất kỳ thuyền viên nào đứng một mình, KPW-3",
+      "en": "Any lone crew member, KPW-3",
+      "ja": "単独の船員なら誰でも、KPW-3",
+      "ru": "Любой одиночный член экипажа, KPW-3"
+    },
+    "Rollball": {
+      "zh": "一整行的防线：墙、皮皮、零全都压倒",
+      "vi": "Tuyến phòng thủ của cả một hàng: tường, Piece, Zero đều bị đè bẹp",
+      "en": "A whole row of defenses: walls, Piece, Zero, all crushed",
+      "ja": "1レーンの防衛線まるごと：壁もピースもゼロもすべて押しつぶす",
+      "ru": "Оборона целого ряда: стены, Пис, Зеро, давит всех"
+    }
+  },
+  "fears": {
+    "Piece": {
+      "zh": "黑帮老大（越过前排打后排）、凶爪水母",
+      "vi": "Giáo Hành Giả (bắn vượt hàng trước vào hàng sau), Sứa Vuốt Dữ",
+      "en": "Enforcer (fires over the front line at the back row), Fierce-Claw Jellyfish",
+      "ja": "執行者（前列を越えて後列を撃つ）、凶爪クラゲ",
+      "ru": "Каратель (бьёт через передний ряд по заднему), Когтистая медуза"
+    },
+    "KPW3": {
+      "zh": "狗鱼（跳过去）、暗男爵（突刺越过）、黑帮老大",
+      "vi": "Thú Tai Dị (nhảy qua), Ám Tước (lao vượt qua), Giáo Hành Giả",
+      "en": "Calamity Beast (leaps over him), Dark Lord (lunges past him), Enforcer",
+      "ja": "災異獣（飛び越える）、闇爵（突進で越える）、執行者",
+      "ru": "Зверь бедствия (перепрыгивает), Тёмный граф (пролетает выпадом), Каратель"
+    },
+    "Zero": {
+      "zh": "骇影喵（子弹弹回）、章鱼墨汁、缓冲区里的怪（打不到）",
+      "vi": "Mèo Hãi Ảnh (bật ngược đạn), mực của Xúc Tu Bạch Tuộc, quái trong vùng đệm (không đánh tới)",
+      "en": "Terrorshade Cat (reflects bullets), ink from Octopus Tentacle, monsters in the buffer zone (out of reach)",
+      "ja": "シャドウニャンコ（弾を反射する）、タコの触手の墨、緩衝エリアのモンスター（届かない）",
+      "ru": "Кошка ужасной тени (отражает пули), чернила, которыми плюётся Щупальце осьминога, монстры в буферной зоне (не достаёт)"
+    },
+    "Serval": {
+      "zh": "狗鱼（跳过去不触发）、远程怪",
+      "vi": "Thú Tai Dị (nhảy qua nên không kích hoạt), quái tầm xa",
+      "en": "Calamity Beast (leaps over without triggering him), ranged monsters",
+      "ja": "災異獣（飛び越えるので発動しない）、遠距離型のモンスター",
+      "ru": "Зверь бедствия (перепрыгивает, и засада не срабатывает), монстры дальнего боя"
+    },
+    "Mercenary": {
+      "zh": "零、奥普雷",
+      "vi": "Zero, Opray",
+      "en": "Zero, Opray",
+      "ja": "ゼロ、オプレイ",
+      "ru": "Зеро, Опрей"
+    },
+    "Bomber": {
+      "zh": "防卫3号、流烽（顶住只掉 {P1}）；零、伊格那在它冲到之前打死它（被打死不会爆）",
+      "vi": "KPW-3, Liufeng (đỡ được, chỉ mất {P1} HP); Zero, Igna hạ nó trước khi nó lao tới (bị hạ thì không nổ)",
+      "en": "KPW-3, Liufeng (hold out and lose only {P1} HP); Zero, Igna killing it before it gets there (it doesn't explode when killed)",
+      "ja": "KPW-3、流烽（受け止めてもHPは{P1}減るだけ）。届く前に倒すゼロ、イグナ（倒されると爆発しない）",
+      "ru": "KPW-3, Люфэн (выстоят и потеряют лишь {P1} HP); Зеро, Игна, если убьют его на подходе (убитый не взрывается)"
+    },
+    "Flamethrower": {
+      "zh": "萨卡多屏障、零",
+      "vi": "Rào chắn của Sacador, Zero",
+      "en": "Sacador's barrier, Zero",
+      "ja": "サカドールの障壁、ゼロ",
+      "ru": "Сакадор с его барьером, Зеро"
+    },
+    "Reagent": {
+      "zh": "西维林、奥普雷、科维耶洛（怪挤成一团时一锅端）；防卫3号、流烽挡住时只剩攻速有用",
+      "vi": "Severin, Opray, Coviello (quái chen thành một đống là bị quét sạch); khi KPW-3, Liufeng chặn đường thì chỉ còn phần tốc độ đánh là có ích",
+      "en": "Severin, Opray, Coviello (they wipe out monsters bunched together); when KPW-3 or Liufeng blocks the way, only the attack speed still helps",
+      "ja": "セヴェリン、オプレイ、コヴィエロ（固まったモンスターを一網打尽にする）。KPW-3や流烽に止められると、役立つのは攻撃速度だけ",
+      "ru": "Северин, Опрей, Ковьелло (накрывают сбившихся в кучу монстров разом); если путь закрывают KPW-3 или Люфэн, пользу приносит только скорость атаки"
+    },
+    "Laimont": {
+      "zh": "一下打很多的赤焰蟹、火焰人",
+      "vi": "Cua Xích Diễm, Hỏa Diễm Hóa Hình (mỗi đòn đánh rất đau)",
+      "en": "Crimson Flame Crab, Flame Incarnate (huge single hits)",
+      "ja": "赤炎ガニ、炎の化身（一撃がとても重い）",
+      "ru": "Огненный краб, Воплощённое пламя (очень тяжёлые удары)"
+    },
+    "Fluff": {
+      "zh": "蝎、奥普雷、西维林等群伤（子体挤在一起一炸一窝）；利齿整只吞下不分裂",
+      "vi": "Sát thương diện rộng như Paracel, Opray, Severin (các cục con chen vào nhau, một phát nổ là sạch cả ổ); Fang nuốt trọn thì không tách",
+      "en": "Area damage like Paracel, Opray, Severin (the small ones huddle together, so one blast clears the nest); Fang, who swallows it whole so it can't split",
+      "ja": "パラセル、オプレイ、セヴェリンなどの範囲攻撃（分裂した毛玉が固まるので、一発でまとめて吹き飛ぶ）。丸ごと飲み込んで分裂させないファング",
+      "ru": "Урон по области: Парасел, Опрей, Северин (мелкие жмутся друг к другу, и один взрыв сметает всех); Фанг глотает целиком, и он не делится"
+    },
+    "Scarecrow": {
+      "zh": "奥普雷、弹痕、科维耶洛、蝎、西维林等群伤和爆炸（一下清一片猎鸦）；趁它没掉到放鸦血线前集火打掉",
+      "vi": "Sát thương diện rộng và vụ nổ như Opray, Ricochet, Coviello, Paracel, Severin (một lượt quét sạch cả đàn quạ săn); dồn hỏa lực hạ nó trước khi nó tụt tới mức HP thả quạ",
+      "en": "Area damage and explosions like Opray, Ricochet, Coviello, Paracel, Severin (they clear a flock of hunter crows at once); focus fire before its HP drops low enough to release the crows",
+      "ja": "オプレイ、リコシェ、コヴィエロ、パラセル、セヴェリンなどの範囲攻撃と爆発（狩りガラスの群れを一掃できる）。カラスを放つHPまで減る前の集中攻撃",
+      "ru": "Урон по области и взрывы: Опрей, Рикошет, Ковьелло, Парасел, Северин (разом сметают стаю охотничьих воронов); сосредоточенный огонь, пока HP не упали до уровня, когда оно выпускает воронов"
+    },
+    "Liufeng": {
+      "zh": "头盔兵、黑帮老大、章鱼",
+      "vi": "Lính Phun Lửa Hạng Nặng, Giáo Hành Giả, Xúc Tu Bạch Tuộc",
+      "en": "Heavy Flamethrower Soldier, Enforcer, Octopus Tentacle",
+      "ja": "重装火炎放射兵、執行者、タコの触手",
+      "ru": "Тяжёлый огнемётчик, Каратель, Щупальце осьминога"
+    },
+    "Sacador": {
+      "zh": "雇佣兵、持盾兵等近战（屏障不挡近战）",
+      "vi": "Lính Đánh Thuê, Lính Chống Bạo Động Hạng Nặng và các quái cận chiến khác (rào chắn không cản cận chiến)",
+      "en": "Mercenary, Heavy Riot Soldier and other melee monsters (the barrier doesn't stop melee)",
+      "ja": "傭兵、重装盾兵などの近接モンスター（障壁は近接攻撃を防げない）",
+      "ru": "Наёмник, Тяжёлый щитоносец и другие бойцы ближнего боя (барьер их не держит)"
+    },
+    "Scientist": {
+      "zh": "西维林、萨卡多屏障",
+      "vi": "Severin, rào chắn của Sacador",
+      "en": "Severin, Sacador's barrier",
+      "ja": "セヴェリン、サカドールの障壁",
+      "ru": "Северин, Сакадор с его барьером"
+    },
+    "Armorman": {
+      "zh": "西维林、奥普雷、瑟瓦尔",
+      "vi": "Severin, Opray, Serval",
+      "en": "Severin, Opray, Serval",
+      "ja": "セヴェリン、オプレイ、サーバル",
+      "ru": "Северин, Опрей, Сервал"
+    },
+    "Gunner": {
+      "zh": "零、伊格那（射得一样远）、蝎、萨卡多屏障；被大件挡在前面时零打不到它",
+      "vi": "Zero, Igna (tầm bắn xa ngang nhau), Paracel, rào chắn của Sacador; khi có con to đi trước chắn thì Zero không bắn tới nó",
+      "en": "Zero, Igna (shoot just as far), Paracel, Sacador's barrier; Zero can't hit it while something big walks in front",
+      "ja": "ゼロ、イグナ（射程が同じくらい長い）、パラセル、サカドールの障壁。大型の敵が前にいると、ゼロの弾は届かない",
+      "ru": "Зеро, Игна (стреляют не ближе), Парасел, Сакадор с его барьером; если впереди идёт кто-то крупный, Зеро по нему не попадёт"
+    },
+    "Rabbit": {
+      "zh": "西维林、伊格那、利齿（伴舞一口一个）",
+      "vi": "Severin, Igna, Fang (mỗi miếng nuốt một thỏ phụ họa)",
+      "en": "Severin, Igna, Fang (one backup dancer per bite)",
+      "ja": "セヴェリン、イグナ、ファング（バックダンサーをひと口に1匹）",
+      "ru": "Северин, Игна, Фанг (глотает подтанцовку по одному за укус)"
+    },
+    "Dogfish": {
+      "zh": "流烽（挡住）、利齿（空中咬住）、瑟瓦尔",
+      "vi": "Liufeng (chặn lại), Fang (đớp giữa không trung), Serval",
+      "en": "Liufeng (stops it), Fang (snaps it out of the air), Serval",
+      "ja": "流烽（食い止める）、ファング（空中で噛みつく）、サーバル",
+      "ru": "Люфэн (останавливает), Фанг (хватает на лету), Сервал"
+    },
+    "Octopus": {
+      "zh": "零、伊格那（射程够）、萨卡多屏障",
+      "vi": "Zero, Igna (đủ tầm bắn), rào chắn của Sacador",
+      "en": "Zero, Igna (enough range), Sacador's barrier",
+      "ja": "ゼロ、イグナ（射程が足りる）、サカドールの障壁",
+      "ru": "Зеро, Игна (хватает дальности), Сакадор с его барьером"
+    },
+    "Miner": {
+      "zh": "弹痕、AXE、利齿、流烽（回身砍）、伊格那、西维林、防卫3号（挡住它）",
+      "vi": "Ricochet, AXE, Fang, Liufeng (quay lại chém), Igna, Severin, KPW-3 (chặn đường nó)",
+      "en": "Ricochet, AXE, Fang, Liufeng (turn around to strike), Igna, Severin, KPW-3 (blocks its way)",
+      "ja": "リコシェ、AXE、ファング、流烽（振り返って攻撃する）、イグナ、セヴェリン、KPW-3（行く手をふさぐ）",
+      "ru": "Рикошет, AXE, Фанг, Люфэн (оборачиваются и бьют), Игна, Северин, KPW-3 (преграждает путь)"
+    },
+    "Severin": {
+      "zh": "单只血厚的怪",
+      "vi": "Một con quái máu dày đi lẻ",
+      "en": "A single high-HP monster",
+      "ja": "HPの高い単独のモンスター",
+      "ru": "Одиночный монстр с большим запасом HP"
+    },
+    "Axe": {
+      "zh": "成串的小兵（骗掉重拍）、头盔兵、持盾兵 / 赤焰蟹（血厚）",
+      "vi": "Lính nhỏ nối đuôi nhau (dụ mất Đòn Nện), Lính Phun Lửa Hạng Nặng, Lính Chống Bạo Động Hạng Nặng và Cua Xích Diễm (máu dày)",
+      "en": "Strings of grunts (they bait out the heavy smash), Heavy Flamethrower Soldier, Heavy Riot Soldier and Crimson Flame Crab (high HP)",
+      "ja": "続けて来るザコ（強打を無駄撃ちさせられる）、重装火炎放射兵、重装盾兵と赤炎ガニ（HPが高い）",
+      "ru": "Вереница мелочи (вытягивает на себя мощный удар), Тяжёлый огнемётчик, Тяжёлый щитоносец и Огненный краб (много HP)"
+    },
+    "Charm": {
+      "zh": "便宜的雇佣兵、暴走垃圾桶先来骗掉他；赤焰蟹、火焰人魅惑不了",
+      "vi": "Lính Đánh Thuê giá rẻ hoặc Khối Tụ Phế Dị đi trước dụ anh ra tay; Cua Xích Diễm, Hỏa Diễm Hóa Hình không thể bị thanh tẩy",
+      "en": "A cheap Mercenary or Waste Anomaly Aggregate sent ahead to use him up; Crimson Flame Crab, Flame Incarnate (can't be purified)",
+      "ja": "先に来て能力を使わせる安い傭兵や廃異集合体。赤炎ガニ、炎の化身には浄化が効かない",
+      "ru": "Дешёвый Наёмник или Сгусток аномальных отходов, пущенный вперёд, чтобы он потратился; Огненный краб, Воплощённое пламя (очищение на них не действует)"
+    },
+    "Cutterfish": {
+      "zh": "零、萨卡多屏障",
+      "vi": "Zero, rào chắn của Sacador",
+      "en": "Zero, Sacador's barrier",
+      "ja": "ゼロ、サカドールの障壁",
+      "ru": "Зеро, Сакадор с его барьером"
+    },
+    "WraithKit": {
+      "zh": "弹痕（{Ricochet.P1/100} 倍伤害）、AXE（重拍一刀倒下）、利齿、奥普雷",
+      "vi": "Ricochet (gấp {Ricochet.P1/100} lần sát thương), AXE (một Đòn Nện là gục), Fang, Opray",
+      "en": "Ricochet ({Ricochet.P1/100}× DMG), AXE (one heavy smash drops it), Fang, Opray",
+      "ja": "リコシェ（ダメージ{Ricochet.P1/100}倍）、AXE（強打一発で倒される）、ファング、オプレイ",
+      "ru": "Рикошет (урон ×{Ricochet.P1/100}), AXE (валит одним мощным ударом), Фанг, Опрей"
+    },
+    "Radish": {
+      "zh": "弹痕、AXE、利齿等近战，西维林、奥普雷（水墙不挡近战、爆炸和音波）",
+      "vi": "Cận chiến như Ricochet, AXE, Fang; Severin, Opray (tường nước không cản được cận chiến, vụ nổ và sóng âm)",
+      "en": "Melee like Ricochet, AXE, Fang; Severin, Opray (the water wall doesn't stop melee, explosions or sound waves)",
+      "ja": "リコシェ、AXE、ファングなどの近接、セヴェリン、オプレイ（水の壁は近接、爆発、音波を防げない）",
+      "ru": "Ближний бой: Рикошет, AXE, Фанг; Северин, Опрей (водяная стена не держит ближний бой, взрывы и звук)"
+    },
+    "Ricochet": {
+      "zh": "头盔兵、凶爪水母（站远了打）",
+      "vi": "Lính Phun Lửa Hạng Nặng, Sứa Vuốt Dữ (đứng xa mà đánh)",
+      "en": "Heavy Flamethrower Soldier, Fierce-Claw Jellyfish (attack from a distance)",
+      "ja": "重装火炎放射兵、凶爪クラゲ（離れたところから攻撃する）",
+      "ru": "Тяжёлый огнемётчик, Когтистая медуза (бьют издалека)"
+    },
+    "Fang": {
+      "zh": "头盔兵、凶爪水母、章鱼（站远了打）",
+      "vi": "Lính Phun Lửa Hạng Nặng, Sứa Vuốt Dữ, Xúc Tu Bạch Tuộc (đứng xa mà đánh)",
+      "en": "Heavy Flamethrower Soldier, Fierce-Claw Jellyfish, Octopus Tentacle (attack from a distance)",
+      "ja": "重装火炎放射兵、凶爪クラゲ、タコの触手（離れたところから攻撃する）",
+      "ru": "Тяжёлый огнемётчик, Когтистая медуза, Щупальце осьминога (бьют издалека)"
+    },
+    "BDark": {
+      "zh": "流烽（挡得住）、利齿",
+      "vi": "Liufeng (chặn được), Fang",
+      "en": "Liufeng (can stop it), Fang",
+      "ja": "流烽（食い止められる）、ファング",
+      "ru": "Люфэн (может остановить), Фанг"
+    },
+    "Crab": {
+      "zh": "西维林、利齿咬 + 集火",
+      "vi": "Severin, Fang cắn kèm dồn hỏa lực",
+      "en": "Severin, Fang's bites plus focus fire",
+      "ja": "セヴェリン、ファングの噛みつき＋集中攻撃",
+      "ru": "Северин, Фанг с укусами плюс сосредоточенный огонь"
+    },
+    "Gangster": {
+      "zh": "萨卡多屏障（挡炮）、弹痕 / AXE / 流烽 / 利齿 / 约书亚（放第 8 列砍得到它）、西维林（炸第 9 列）",
+      "vi": "Rào chắn của Sacador (đỡ đạn pháo), Ricochet / AXE / Liufeng / Fang / Joshua (đặt ở cột 8 là chém tới), Severin (nổ trúng cột 9)",
+      "en": "Sacador's barrier (blocks its shells), Ricochet / AXE / Liufeng / Fang / Joshua (can reach it from column 8), Severin (his blast covers column 9)",
+      "ja": "サカドールの障壁（砲撃を防ぐ）、リコシェ／AXE／流烽／ファング／ジョシュア（第8列に置けば届く）、セヴェリン（第9列まで爆発が届く）",
+      "ru": "Сакадор с его барьером (держит снаряды), Рикошет / AXE / Люфэн / Фанг / Джошуа (достают со столбца 8), Северин (взрыв накрывает столбец 9)"
+    },
+    "Opray": {
+      "zh": "远程怪（站在他面前 {Range/1000} 格外打）、赤焰蟹这类血厚的",
+      "vi": "Quái tầm xa (đứng cách hơn {Range/1000} ô trước mặt mà đánh), quái máu dày như Cua Xích Diễm",
+      "en": "Ranged monsters (they attack from more than {Range/1000} tiles ahead), high-HP monsters like Crimson Flame Crab",
+      "ja": "遠距離型のモンスター（目の前{Range/1000}マスより外から攻撃する）、赤炎ガニのようにHPの高い敵",
+      "ru": "Монстры дальнего боя (бьют дальше чем с {Range/1000} клеток перед ним), толстокожие вроде Огненный краб"
+    },
+    "Juggler": {
+      "zh": "魔盾骑士、持盾兵这类单个血厚的（每颗伤害低）；跑得快的怪（炸球有飞行时间）",
+      "vi": "Quái đơn lẻ máu dày như Kỵ Sĩ U Bí, Lính Chống Bạo Động Hạng Nặng (mỗi quả bom gây ít sát thương); quái chạy nhanh (bom cần thời gian bay)",
+      "en": "Single high-HP monsters like Enigmatic Knight, Heavy Riot Soldier (each bomb deals little damage); fast monsters (the bombs take time to land)",
+      "ja": "幽秘の騎士や重装盾兵など単独でHPの高い敵（爆弾1個のダメージは低い）。足の速いモンスター（爆弾が届くまで時間がかかる）",
+      "ru": "Одиночки с большим запасом HP: Загадочный рыцарь, Тяжёлый щитоносец (урон одной бомбы мал); быстрые монстры (бомбе нужно время, чтобы долететь)"
+    },
+    "Joshua": {
+      "zh": "头盔兵、凶爪水母、章鱼、黑帮老大（站在外面打他）；暗男爵、狗鱼（飞过去不贴脸）",
+      "vi": "Lính Phun Lửa Hạng Nặng, Sứa Vuốt Dữ, Xúc Tu Bạch Tuộc, Giáo Hành Giả (đứng ngoài tầm mà đánh anh); Ám Tước, Thú Tai Dị (bay qua, không áp sát)",
+      "en": "Heavy Flamethrower Soldier, Fierce-Claw Jellyfish, Octopus Tentacle, Enforcer (hit him from out of reach); Dark Lord, Calamity Beast (leap past without coming close)",
+      "ja": "重装火炎放射兵、凶爪クラゲ、タコの触手、執行者（届かない所から攻撃する）。闇爵、災異獣（飛び越えて接近しない）",
+      "ru": "Тяжёлый огнемётчик, Когтистая медуза, Щупальце осьминога, Каратель (бьют его оттуда, куда он не достаёт); Тёмный граф, Зверь бедствия (перелетают, не подходя вплотную)"
+    },
+    "Igna": {
+      "zh": "骇影喵（子弹弹回）",
+      "vi": "Mèo Hãi Ảnh (bật ngược đạn)",
+      "en": "Terrorshade Cat (reflects bullets)",
+      "ja": "シャドウニャンコ（弾を反射する）",
+      "ru": "Кошка ужасной тени (отражает пули)"
+    },
+    "Elite": {
+      "zh": "西维林、科维耶洛、蝎等爆炸（打盾加倍、炸碎还晕），盾碎后零的子弹",
+      "vi": "Vụ nổ của Severin, Coviello, Paracel (gây thêm sát thương lên khiên, nổ vỡ khiên còn làm choáng); khi khiên vỡ là đạn của Zero",
+      "en": "Explosions from Severin, Coviello, Paracel (extra damage to the shield, and blowing it apart stuns); once the shield is gone, Zero's bullets",
+      "ja": "セヴェリン、コヴィエロ、パラセルなどの爆発（盾へのダメージが増え、壊されるとスタンする）。盾が壊れた後のゼロの弾",
+      "ru": "Взрывы: Северин, Ковьелло, Парасел (щит получает больше урона, а разбитый взрывом щит ещё и оглушает); когда щита нет, Зеро с его пулями"
+    },
+    "Scorpion": {
+      "zh": "骇影喵（毒瓶弹回）",
+      "vi": "Mèo Hãi Ảnh (bật ngược bình độc)",
+      "en": "Terrorshade Cat (reflects the poison flasks)",
+      "ja": "シャドウニャンコ（毒瓶を反射する）",
+      "ru": "Кошка ужасной тени (отражает склянки с ядом)"
+    },
+    "Warded": {
+      "zh": "约书亚（单挑打不过）、弹痕、AXE（贴身近战照常打）",
+      "vi": "Joshua (đấu tay đôi không thắng nổi), Ricochet, AXE (cận chiến áp sát vẫn gây sát thương như thường)",
+      "en": "Joshua (it loses one-on-one), Ricochet, AXE (melee up close hits as usual)",
+      "ja": "ジョシュア（一騎打ちで勝てない）、リコシェ、AXE（密着した近接攻撃は通常どおり効く）",
+      "ru": "Джошуа (один на один не победить), Рикошет, AXE (ближний бой вплотную бьёт как обычно)"
+    },
+    "Yongzhou": {
+      "zh": "摸到后排的怪（掘地黑刀、黑帮老大，他只有 {Hp} 血）、魔盾骑士（爆炸只吃两成）、跑得快的怪（法球要飞 {HitMs/1000} 秒）",
+      "vi": "Quái mò tới hàng sau (Côn Đồ Đường Phố, Giáo Hành Giả; anh chỉ có {Hp} HP), Kỵ Sĩ U Bí (vụ nổ chỉ gây hai phần mười), quái chạy nhanh (quả cầu phép bay mất {HitMs/1000} giây)",
+      "en": "Monsters that reach the back row (Street Thug, Enforcer; he has only {Hp} HP), Enigmatic Knight (takes only a fifth from explosions), fast monsters (the orb takes {HitMs/1000}s to land)",
+      "ja": "後列に届くモンスター（街のチンピラ、執行者。本人のHPは{Hp}しかない）、幽秘の騎士（爆発ダメージは2割だけ）、足の速いモンスター（魔法球が落ちるまで{HitMs/1000}秒かかる）",
+      "ru": "Монстры, что добираются до заднего ряда (Уличный хулиган, Каратель; у него всего {Hp} HP), Загадочный рыцарь (от взрывов получает лишь пятую часть), быстрые монстры (сфера летит {HitMs/1000} сек.)"
+    },
+    "Fireman": {
+      "zh": "西维林、瑟瓦尔、集火",
+      "vi": "Severin, Serval, dồn hỏa lực",
+      "en": "Severin, Serval, focus fire",
+      "ja": "セヴェリン、サーバル、集中攻撃",
+      "ru": "Северин, Сервал, сосредоточенный огонь"
+    },
+    "Rollball": {
+      "zh": "集火：伊格那、零、隔壁行的西维林 / 奥普雷，趁它慢慢滚过来时打掉；再用群伤清掉它裂出的小毛球",
+      "vi": "Dồn hỏa lực khi nó còn chậm rãi lăn tới: Igna, Zero, Severin hoặc Opray ở hàng kề; sau đó dùng sát thương diện rộng dọn các cục bông nhỏ tách ra",
+      "en": "Focus fire while it slowly rolls in: Igna, Zero, Severin or Opray in the row beside it; then area damage to clear the small furballs it splits into",
+      "ja": "ゆっくり転がってくる間の集中攻撃：イグナ、ゼロ、隣のレーンのセヴェリンかオプレイ。その後は範囲攻撃で分裂した小毛玉を片づける",
+      "ru": "Сосредоточенный огонь, пока он медленно катится: Игна, Зеро, Северин или Опрей в соседнем ряду; потом урон по области, чтобы убрать мелкие шары"
     }
   }
 }

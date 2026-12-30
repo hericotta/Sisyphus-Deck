@@ -31,6 +31,9 @@ const BRIEF_NUMBER: Record<string, 'P3' | 'P8'> = { Reagent: 'P3', Scarecrow: 'P
 const STORM_FIELDS: Record<string, [name: string, per: number]> = { Cost: ['cost', 1], Hp: ['hp', 1], Atk: ['atk', 1], CdMs: ['cdSec', 1000], InitCdMs: ['initCdSec', 1000], MoveMs: ['moveSec', 1000], P4: ['chargeSec', 1000] };
 const APPLY: Record<string, (a: number, b: number) => number> = { '*': (a, b) => a * b, '/': (a, b) => a / b, '+': (a, b) => a + b };
 
+/** Texts of deck-card-rules.json, by the kind of the card. */
+type CardTexts = Record<string, Record<string, string>>;
+
 function fillFields(text: Record<string, string>, row: Unit, rowByKind: Map<string, Unit>) {
   const number = (_: string, kind: string | undefined, field: string, steps: string) => {
     const source = (kind ? rowByKind.get(kind) : row) as Fields | undefined;
@@ -113,8 +116,9 @@ export function buildDeckBattle({
     if (!stormOverrides.has(row.UnitId)) stormOverrides.set(row.UnitId, {});
     stormOverrides.get(row.UnitId)![row.Field] = row.Value;
   }
-  const cardTexts = readJson<{ names: Record<string, Text>; rules: Record<string, Record<string, string>> }>(path.join(ROOT, 'data', 'localization', 'deck-card-rules.json'));
+  const cardTexts = readJson<{ names: Record<string, Text>; rules: CardTexts; beats: CardTexts; fears: CardTexts }>(path.join(ROOT, 'data', 'localization', 'deck-card-rules.json'));
   const rowByKind = new Map((tableData.SdUnit || []).map((row) => [row.Kind, row]));
+  const cardText = (texts: CardTexts, row: Unit) => (texts[row.Kind] ? fillFields(texts[row.Kind], row, rowByKind) : null);
   const sdUnitName = (row: Unit) => {
     if (row.HeroId) return heroName.get(row.HeroId) || textOrNull(`Heroname.${row.HeroId}`);
     return cardTexts.names[row.Kind] ?? textOrNull(`Monstername.${row.MonsterId}`) ?? textOrNull(`UI.SDeck.Name.${row.Kind}`);
@@ -151,7 +155,9 @@ export function buildDeckBattle({
             : null,
         role: textOrNull(`UI.SDeck.${ROLE[row.Kind] ?? `Role.${row.Kind}`}`),
         brief: brief && fillLocalized(textOrNull(`UI.SDeck.${brief}`), row[BRIEF_NUMBER[row.Kind] ?? 'P1']),
-        rules: cardTexts.rules[row.Kind] ? fillFields(cardTexts.rules[row.Kind], row, rowByKind) : null,
+        rules: cardText(cardTexts.rules, row),
+        beats: cardText(cardTexts.beats, row),
+        fears: cardText(cardTexts.fears, row),
         tip: textOrNull(`UI.SDeck.Detail.VideoSub.${row.Kind}`),
         flavor: textOrNull(`UI.SDeck.Flavor.${row.Kind}`),
         cost: row.Cost,

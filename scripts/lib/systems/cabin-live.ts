@@ -49,6 +49,16 @@ export function buildCabinLive({ tableData, characters, heroBrief, textOrNull, m
     .filter((row) => row.Review !== 2 && (row.Weight ?? 1) > 0)
     .map((row) => ({ id: row.ID, hero: row.HeroId || 0, cabin: row.Cabin || 0, period: row.Period || 0, level: row.MinLevel || null, text: textOrNull(row.TextKey) }))
     .filter((row) => row.text);
+  // The ship as a place to walk through: its areas, the floors of the central tower, and what
+  // the crew one meets there say.
+  const homeland = (key: string) => textOrNull(`UI.ShipHomeland.${key}`);
+  const areas = [
+    ...['Plaza', 'Street', 'TowerTop', 'Dorm'].map((zone) => ({ id: zone, name: homeland(`Zone.${zone}`), description: homeland(`ZoneDesc.${zone}`) })),
+    ...['Aquarium', 'Library', 'Reception'].map((floor) => ({ id: floor, name: homeland(`Tower.${floor}`), description: null }))
+  ].filter((area) => area.name);
+  const encounters = characters
+    .map((hero) => ({ hero: hero.id, lines: [homeland(`Npc.${hero.id}`), homeland(`Npc.${hero.id}.2`)].filter(Boolean) }))
+    .filter((row) => row.lines.length);
   const statedHeroes = new Set(cabinStates.map((row) => row.hero).filter(Boolean));
   const cabinLive = {
     title: textOrNull('UI.ShipCabin.Title'),
@@ -70,6 +80,8 @@ export function buildCabinLive({ tableData, characters, heroBrief, textOrNull, m
         }
       : null,
     lines: cabinLines,
+    areas,
+    encounters,
     heroes: characters
       .filter((hero) => hero.name && (statedHeroes.has(hero.id) || cabinLines.some((line) => line.hero === hero.id) || hero.unitId))
       .map((hero) => ({ ...heroBrief(hero), own: statedHeroes.has(hero.id) }))

@@ -230,6 +230,13 @@
                 <summary class="cursor-pointer text-xs font-semibold text-brass-300">{t(locale, 'common.details')}</summary>
                 <div class="mt-1 space-y-2 text-sm leading-6 text-foam-300">
                   <p><RubyText text={txt(unit.rules)} /></p>
+                  {#if unit.beats || unit.fears}
+                    <dl class="space-y-1">
+                      {#each [[t(locale, 'deck.beats'), unit.beats], [t(locale, 'deck.fears'), unit.fears]] as [label, value] (label)}
+                        {#if value}<div><dt class="text-xs font-semibold text-foam-500"><RubyText text={label} /></dt><dd><RubyText text={txt(value)} /></dd></div>{/if}
+                      {/each}
+                    </dl>
+                  {/if}
                   {#if unit.tip}<p><RubyText text={txt(unit.tip)} /></p>{/if}
                   {#if unit.flavor}<p class="border-l-2 border-hull-600 pl-3 text-foam-400"><RubyText text={txt(unit.flavor)} /></p>{/if}
                 </div>

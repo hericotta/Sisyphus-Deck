@@ -37,6 +37,16 @@
   </div>
 </fieldset>
 
+{#if ticket.howTo}
+  <section class="panel mb-4 p-4">
+    <h2 class="section-title mb-2">{t(locale, 'scratch.how')}</h2>
+    <!-- The Chinese text is broken into lines to fit the card. -->
+    <p class="text-sm leading-6 text-foam-100"><RubyText text={text(ticket.howTo).replaceAll('\n', '')} /></p>
+    <!-- After UI.Scratch.ActRules, whose last sentence names another free item than the table: the table is shown. -->
+    <p class="mt-2 text-xs leading-5 text-foam-400"><RubyText text={t(locale, 'scratch.howNote')} /></p>
+  </section>
+{/if}
+
 <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
   <section class="panel self-start overflow-x-auto p-0">
     <table class="w-full text-sm tabular-nums">

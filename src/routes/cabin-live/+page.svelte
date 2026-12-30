@@ -56,6 +56,7 @@
   });
 
   let ownLines = $derived(live.lines.filter((line: any) => line.hero === heroId));
+  let met = $derived(live.encounters?.find((row: any) => row.hero === heroId) ?? null);
   let sharedLines = $derived(live.lines.filter((line: any) => line.hero === 0));
   const periodLabel = (period: number) => (period === 1 ? t(locale, 'cl.period.day') : period === 2 ? t(locale, 'cl.period.night') : t(locale, 'cl.period.any'));
   const lineWhere = (line: any) => (line.cabin ? text((cabinById.get(line.cabin) as any)?.name) : t(locale, 'cl.anyCabin'));
@@ -110,6 +111,19 @@
         </div>
       {/each}
     </div>
+    {#if live.areas?.length}
+      <h3 class="sub-head mb-2 mt-4">{t(locale, 'cl.areas')}</h3>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {#each live.areas as area (area.id)}
+          {@const [floor, place] = (text(area.name) ?? '').split(/ · |・/)}
+          <li class="tile">
+            {#if place}<p class="text-2xs text-foam-500"><RubyText text={floor} /></p>{/if}
+            <p class="font-display text-base text-foam-100"><RubyText text={place ?? floor} /></p>
+            {#if text(area.description)}<p class="mt-1 text-xs leading-5 text-foam-400"><RubyText text={text(area.description)} /></p>{/if}
+          </li>
+        {/each}
+      </ul>
+    {/if}
     {#if live.outside?.length}
       <h3 class="sub-head mb-2 mt-4">{t(locale, 'cl.outside')}</h3>
       <ul class="grid gap-3 sm:grid-cols-3">
@@ -179,8 +193,20 @@
         {/each}
       </ul>
     {/snippet}
-    {#if ownLines.length}
-      <div class="panel p-0">{@render lineList(ownLines)}</div>
+    {#if met || ownLines.length}
+      <div class="panel p-0">
+        {#if met}
+          <ul class="divide-y divide-hull-700/40 {ownLines.length ? 'border-b border-hull-700/40' : ''}">
+            {#each met.lines as line, index (index)}
+              <li class="grid gap-1 p-3 sm:grid-cols-[11rem_1fr]">
+                <p class="text-2xs text-foam-500">{t(locale, 'cl.meet')}</p>
+                <p class="text-sm leading-6 text-foam-200"><RubyText text={text(line)} /></p>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+        {#if ownLines.length}{@render lineList(ownLines)}{/if}
+      </div>
     {:else}
       <p class="panel p-4 text-sm text-foam-400">{t(locale, 'cl.noOwnLines')}</p>
     {/if}

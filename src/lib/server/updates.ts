@@ -143,6 +143,47 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'matchups-rules-enemies',
+    date: '2026-12-30',
+    title: {
+      vi: 'Khắc chế thẻ bài, luật vé cào và điện thoại, 17 kẻ địch chưa ra mắt',
+      en: 'Card matchups, scratch card and phone rules, 17 enemies still to come',
+      ja: 'カードの相性、スクラッチと通信のルール、未登場の敵17種を追加',
+      ru: 'Сильные и слабые стороны карт, правила скретч-карт и телефона, 17 будущих врагов',
+      zh: '新增卡牌克制、刮刮乐与通讯规则，以及17种尚未登场的敌人'
+    },
+    points: [
+      {
+        vi: 'Mỗi thẻ trong Thẻ Bài Boong Tàu ghi rõ khắc chế ai và bị ai khắc chế.',
+        en: 'Every card of Deck Defense now says what it is strong against and what it is weak to.',
+        ja: '甲板防衛戦の各カードに、有利な相手と苦手な相手を載せました。',
+        ru: 'У каждой карты «Обороны палубы» указано, против кого она сильна и кого ей стоит опасаться.',
+        zh: '甲板保卫战的每张卡牌都注明克制谁、怕谁。'
+      },
+      {
+        vi: 'Trang Kẻ địch có thêm 17 quái và trùm đã có tên, mô tả hoặc kỹ năng trong game nhưng chưa xuất hiện. Hai kẻ địch cũ có thêm một kỹ năng sắp ra.',
+        en: 'Enemies lists 17 more monsters and bosses that have a name, a description or skills in the game but do not appear yet. Two known enemies show one skill still to come.',
+        ja: '敵のページに、名前や説明、スキルはあるもののまだ登場していないモンスターとボス17種を追加しました。既存の敵2種には、今後登場するスキルも載せています。',
+        ru: 'В разделе врагов ещё 17 монстров и боссов, у которых уже есть имя, описание или навыки, но которых в игре пока не встретить. У двух известных врагов показано по одному будущему навыку.',
+        zh: '敌人页新增17种已有名字、描述或技能但尚未登场的怪物与首领；另有两种已知敌人补充了一个即将登场的技能。'
+      },
+      {
+        vi: 'Trang Vé Cào có cách chơi của từng loại vé. Trang Điện thoại có luật về điểm liên lạc, buổi hẹn, tiểu kịch trường, bảng tin và Quảng Trường Chuyện Kể.',
+        en: 'Scratch Cards explains how to win each card. Phone has the rules for communication points, dates, the mini-theater, Moments and the Story Plaza.',
+        ja: 'スクラッチカードのページに各カードの遊び方を、通信機のページに通信ポイント、お出かけ、ミニシアター、モーメント、ストーリー広場のルールを載せました。',
+        ru: 'На странице скретч-карт описано, как выиграть в каждой из них. На странице телефона есть правила единиц связи, свиданий, мини-театра, «Моментов» и Площади историй.',
+        zh: '刮刮乐页说明了每种票的玩法；通讯器页补充了通讯点数、赴约、小剧场、朋友圈与故事广场的规则。'
+      },
+      {
+        vi: 'Trang Trực Tiếp Khoang Tàu có thêm các khu vực để dạo chơi và câu thoại khi gặp sáu nhân vật, gồm Liufeng, Coviello và Mikololo trước đây chưa có câu nào.',
+        en: 'Cabin Live adds the areas you can walk around and what six characters say when you meet them, among them Liufeng, Coviello and Mikololo, who had no lines before.',
+        ja: '船室ライブのページに、散歩できるエリアと、船内で出会った6人のセリフを追加しました。これまでセリフがなかった流烽、コヴィエロ、ミコロロも含まれます。',
+        ru: 'На странице «Прямой эфир из кают» появились места для прогулок и реплики шести персонажей при встрече, в том числе Люфэна, Ковьелло и Микололо, у которых реплик раньше не было.',
+        zh: '舱内实况页新增可散步的区域，以及六名角色在船上相遇时的台词，其中流烽、科维耶洛、米可洛洛此前没有台词。'
+      }
+    ]
+  },
+  {
     id: 'stage-characters-check-in',
     date: '2026-12-30',
     title: {
