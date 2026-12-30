@@ -143,6 +143,27 @@ export const announcements: Update[] = [
 
 export const devlog: Update[] = [
   {
+    id: 'coviello-tidemark-name',
+    date: '2026-12-30',
+    title: {
+      vi: 'Tên chính thức cho Vết Triều của Coviello',
+      en: 'The official name of Coviello\'s Tidemark',
+      ja: 'コヴィエロの汐痕が正式名称に',
+      ru: 'Официальное название Следа прилива Ковьелло',
+      zh: '科维耶洛的汐痕改用正式名称'
+    },
+    points: [
+      {
+        vi: 'Vết Triều này nay mang tên theo hình công bố của game: "Thanh Âm Mê Hoặc Đột Kích Đêm". Tên cũ "Bán Theo Gói" chỉ là tên tạm trong dữ liệu.',
+        en: 'It now has the name shown on the game\'s own artwork: "Night Raid of Bewitching Sound". The old name, "Bundle Deal", was a working title in the data.',
+        ja: 'ゲーム公式のイラストにある名前に合わせ、「惑わす声の夜襲」としました。これまでの「抱き合わせ販売」は、データ上の仮の名前でした。',
+        ru: 'Теперь он называется так, как на официальной иллюстрации игры: «Ночной налёт чарующих звуков». Прежнее «Продажа набором» было рабочим названием в данных.',
+        zh: '现按游戏官方图中的名称显示为“迷声夜袭”。此前的“捆绑销售”只是数据中的暂定名。'
+      }
+    ],
+    link: { href: '/tidemarks/501001', label: { vi: 'Xem Vết Triều', en: 'Open the Tidemark', ja: '汐痕を見る', ru: 'Открыть След прилива', zh: '查看汐痕' } }
+  },
+  {
     id: 'equipment-system',
     date: '2026-12-30',
     title: {
