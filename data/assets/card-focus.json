@@ -1,6 +1,24 @@
 {
   "_comment": "Face box per art, as fractions of the source image: centre (cx of width, cy of height) and box width s (of width). Measured with an anime face detector (lbpcascade_animeface) and checked by eye; entries marked \"manual\" were measured by hand. scripts/assets/card-thumbs.py scales every card so the face box is the same width and sits at the same spot.",
   "heroes": {
+    "3008": {
+      "cx": 0.544,
+      "cy": 0.155,
+      "s": 0.275,
+      "manual": true
+    },
+    "4009": {
+      "cx": 0.413,
+      "cy": 0.223,
+      "s": 0.215,
+      "manual": true
+    },
+    "5009": {
+      "cx": 0.334,
+      "cy": 0.181,
+      "s": 0.112,
+      "manual": true
+    },
     "5012": {
       "cx": 0.468,
       "cy": 0.297,
@@ -116,12 +134,6 @@
       "cy": 0.1968,
       "s": 0.1458
     },
-    "Yuri": {
-      "cx": 0.52,
-      "cy": 0.36,
-      "s": 0.3,
-      "manual": true
-    },
     "Zero": {
       "cx": 0.5284,
       "cy": 0.1618,
@@ -215,8 +227,7 @@
     }
   },
   "figures": {
-    "_comment": "Characters without splash art: their story figure Tachie_{name}.png (sheet and box as under \"cast\") and the face box as fractions of the figure, set by eye.",
-    "LuWuyuan": {"sheet": [11392, 6858], "box": [0, 0, 9849, 6858], "cx": 0.472, "cy": 0.235, "s": 0.078}
+    "_comment": "Characters without splash art: their story figure Tachie_{name}.png (sheet and box as under \"cast\") and the face box as fractions of the figure, set by eye."
   },
   "cast": {
     "_comment": "People of the story without a portrait of their own: their figure Tachie_{name}.png, from its .atlas (sheet size and box in the pixels of the original, box turned a quarter to the left where marked; the one the .skel draws, if the sheet holds two) and the square around the head (left, top, side), as fractions of the figure's width, set by eye.",

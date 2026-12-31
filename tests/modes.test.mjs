@@ -197,10 +197,10 @@ test('banners the game only describes are read from their rules', () => {
   const [first, ...banners] = systems.textBanners;
   assert.deepEqual([first, ...banners].map((banner) => banner.id), [20, 21, 22, 23, 24, 25]);
   assert.ok(!systems.gacha.some((banner) => systems.textBanners.some((other) => other.id === banner.id)), 'a banner of the table is not repeated');
-  // The first one is pulled by tens only, 50 times, and then gives a 5★ of choice. Its texts have no list
+  // The first one is pulled 50 times, the first ten at a lower price, and then gives a 5★ of choice. Its texts have no list
   // of what it holds and no 70th pull, and neither is taken from the standard banner.
-  assert.deepEqual([first.kind, first.tenCost, first.lasts, first.freePick.after, first.base5, first.rate4], ['beginner', 7, 50, 50, 0.024, 0.185]);
-  assert.deepEqual([first.pity5, first.total5, first.costCrystal, first.costItem.num, first.costItem.path], [null, null, null, 7, '/items/250001']);
+  assert.deepEqual([first.kind, first.firstTen.num, first.lasts, first.freePick.after, first.base5, first.rate4], ['beginner', 7, 50, 50, 0.024, 0.185]);
+  assert.deepEqual([first.pity5, first.total5, first.costCrystal, first.costItem.num, first.costItem.path], [null, null, null, 1, '/items/250001']);
   assert.ok(Object.values(first.pools).every((pool) => pool.length === 0));
   // The standard one gives a choice of the same eight after 300.
   assert.deepEqual(banners.map((banner) => banner.freePick?.after ?? null), [300, null, null, null, null]);
@@ -447,7 +447,7 @@ test('shops and achievements match the beta screens', () => {
   assert.equal(shops.get(14).name.zh, '源晶兑换');
   assert.equal(daily.get(305).reward.name.zh, '初级希望之种');
   assert.equal(daily.get(310).reward.name.zh, '中级希望之种');
-  assert.equal(daily.get(312).reward.name.zh, '初级塑炼试体');
+  assert.equal(daily.get(312).reward.name.zh, '初级铁卫试体');
   // Beta achievement screen: 21 / 7 / 23 / 18, 69 in all, each worth 50 赤晶.
   assert.deepEqual(systems.achievements.map((type) => type.entries.length), [21, 7, 23, 18]);
   for (const type of systems.achievements) {

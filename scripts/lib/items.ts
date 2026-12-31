@@ -61,12 +61,49 @@ const NAME_ONLY: Record<string, [string, string]> = {
   Box: ['box', 'BoxDes'],
   Useable: ['usable', 'UseableDes']
 };
-/** Items whose own Icon has no file: the sign the game's phone has for them. */
-const PHONE_ICON: Record<number, string> = {
-  110001: 'icon_pc_supply', 110002: 'icon_pc_dice', 110003: 'icon_pc_mind', 110004: 'icon_pc_trace', 110005: 'icon_pc_calendar', 110006: 'icon_pc_letter'
+/** Tables name three icons otherwise than the file is called. */
+const ICON_FILE: Record<string, string> = {
+  propitiators_teardrop: 'tear_of_gratitude', sentinels_eye: 'the_sentinels_eye', sacadors_personal_letter: 'Sacador_personal_letter'
 };
-/** Dishes have no Icon in any table; two of the kitchen's pictures are called what the dish is. */
-const DISH_ICON: Record<string, string> = { 810001: 'icon_cook_fish_and_fries', 810019: 'icon_cook_seafood_pot' };
+/** `from`, `from + 1`, … each with the next of the icons ("cook_" + …). */
+const run = (from: number, prefix: string, names: string) => names.split(' ').map((name, index): [number, string] => [from + index, `${prefix}${name}`]);
+/**
+ * Icons of the items the texts alone name. The order is that of the game's own list of icons
+ * (ItemIconTable of the client), which runs along with the IDs; an item it does not settle has none.
+ */
+const ITEM_ICON = new Map<number, string>([
+  ...run(200001, '', 'basic_copper rust_proof_gear cold_flame_magnet calamity_core sturdy_iron suede striped_sash obsidian_screw obsidian_crow_feather moonstone damaged_movement super_conducting_silver composite_bone beast_sabertooth curse_forged_dragonheart golden_mane sunstone scarlet_agate plague_core chaos_stone magic_black_crystal'),
+  ...run(201001, 'craft_', 'glassstone regmetal beastess'),
+  [230025, 'honey'], [230028, 'fresh_fish'], [230029, 'beef'], [230030, 'flax_fiber'],
+  [251001, 'ie_spring_coin'], [252001, 'dorm_wallpaper_victoria'], [252002, 'dorm_wallpaper_nova'],
+  // Notes and Echoes of the characters to come.
+  [213008, 'yuris_personal_letter'], [214009, 'fs_personal_letter'], [215008, 'Cangqi_personal_letter'], [215009, 'wuyuanluos_personal_letter'], [215012, 'farrar_personal_letter'],
+  [265009, 'wuyuanluos_subcard_letter'], [265010, 'coverios_subcard_letter'], [265011, 'mikololos_subcard_letter'], [265012, 'farrars_subcard_letter'],
+  // Weapons and the stones for them.
+  ...run(500001, '', 'rydons_standard_wand ignas_standard_wand robot_vacuum_cleaner_throne medi-gun_type53 quick-deploy_shield_type47 double-edged_moonblade echoing_trumpet melody_of_cure'),
+  [500010, 'historia_agrorum'], [500014, 'miraculous_power'], [500015, 'wasteland_bones'], [500018, 'truncheon_of_time'], [500019, 'vicious_scorpion_tail'], [500021, 'swift_flame'],
+  ...run(400001, '', 'rydons_standard_wand_enhancement_stone ignas_standard_wand_enhancement_stone robot_vacuum_cleaner_throne_enhancement_stone medi-gun_type53_enhancement_stone'),
+  // Equipment: slot, set, tier (2 to 4), 1. The three tiers of a piece share one icon.
+  ...Object.entries({
+    5111: 'nautical_cap', 5121: 'nautical_jacket', 5131: 'nautical_shoes',
+    5112: 'fog_hat', 5122: 'fog_cloak', 5132: 'fog_shoes', 5142: 'fog_mask', 5152: 'fog_chain',
+    5213: 'spade_hat', 5223: 'spade_dress', 5233: 'spade_boots', 5243: 'spade_emblem', 5253: 'spade_watch'
+  }).flatMap(([piece, icon]) => [2, 3, 4].map((tier): [number, string] => [Number(`${piece}${tier}1`), icon])),
+  // Food, dishes and first aid.
+  ...run(800024, 'shop_', 'meat egg milk'),
+  [600002, 'nursing_bandage'], [600003, 'pain_relief_spray'], [700005, 'baked_sausage_pudding'],
+  ...run(610001, 'craft_', 'basic_first_aid_kit standard_first_aid_kit advanced_first_aid_kit'),
+  ...run(710001, 'cook_', 'compressed_cereal_ration canned_ration synthetic_ration'),
+  ...run(810001, 'cook_', 'fish_and_fries bread corn_pancake boiled_seafood fruitpie ratatouille seafood_risotto wheat_juice juice corn_chowder steamed_egg_with_seafood cake stargazy_pie fish_in_cream_sauce pot_roast cream_of_mushroom_soup sandwich vegetarians_salad seafood_pot fruit_panna_cotta salmon_roe sashimi tea milk_tea coffee cafe_latte refined_wheat_juice refined_juice steak_with_vegetables grilled_fish_with_mashed_potatoes panfried_mushrooms escargot caviar spiced_wheat_juice spiced_juice'),
+  // Boxes and packs.
+  [231, 'box_choose_gift_crew'], [290, 'box_choose_gift_fine'],
+  ...run(232, '', 'intermediate_universal_talent advanced_universal_talent basic_universal_talent'),
+  ...run(241, '', 'basic_universal_badge intermediate_universal_badge advanced_universal_badge'),
+  ...run(251, '', 'basic_universal_material intermediate_universal_material advanced_universal_material'),
+  ...run(261, 'pack_', 'daily_psyche daily_gift weekly_exp weekly_talent weekly_gift monthly_growth newbie_1 newbie_2 newbie_3 growth_lv20 growth_lv25 growth_lv30 growth_lv35 growth_lv40 growth_lv45 limited_hero_growth limited_gacha_small limited_gacha_large'),
+  ...run(820101, '', 'basic_heart_gift_box intermediate_heart_gift_box advanced_heart_gift_box'),
+  [390201, 'ie_rebate_ticket'], [390202, 'ie_rebate_monthcard']
+]);
 const NAME_ONLY_CATEGORIES = [...new Set(['notes', 'echo', ...Object.values(NAME_ONLY).map(([category]) => category)])];
 
 /** Rewards and costs are {Type, ID, Num}; Type says which table the ID is in. */
@@ -181,8 +218,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }:
         description: isStub(text) ? null : text,
         category: TABLE_CATEGORY[table] ?? goodsCategory(id) ?? 'special',
         inGame: true,
-        // Gifts have no Icon in the table; their pictures are named by ID.
-        iconSrc: iconSrc(row.Icon) ?? iconSrc(PHONE_ICON[row.ID]) ?? iconSrc(`item_${row.ID}`) ?? portraitSrc(table, row.ID),
+        iconSrc: iconSrc(row.Icon) ?? iconSrc(ICON_FILE[row.Icon!]) ?? portraitSrc(table, row.ID),
         rareLevel: row.RareLevel ?? null,
         // What one of it is worth: EXP, Affinity for a gift.
         exp: row.ItemType === 3 ? row.RestoreNum ?? null : exp.get(row.ID) ?? null,
@@ -224,7 +260,7 @@ export function buildItems({ tables, textKeys, localize, iconSrc, portraitSrc }:
       // The Notes and Echoes of characters who are not in the game yet.
       category: category === 'notes' || category === 'echo' ? category : kind,
       inGame: false,
-      iconSrc: iconSrc(DISH_ICON[number]) ?? (kind === 'box' ? null : portraitSrc('Goods', Number(number))),
+      iconSrc: iconSrc(ITEM_ICON.get(Number(number))) ?? (kind === 'box' ? null : portraitSrc('Goods', Number(number))),
       rareLevel: null,
       exp: null,
       affinity: null,
@@ -382,8 +418,7 @@ export function linkItems({ items, itemFor, itemOf, rewardItem, tables, stages, 
   }
   for (const banner of [...systems.textBanners, ...systems.gacha]) {
     const entry = { name: banner.name, path: `/gacha#banner-${banner.id}`, iconSrc: null, rareLevel: null };
-    // The seven keys of a banner for tens only are not the price of one pull, which this number is.
-    if (banner.costItem) add(itemById.get(String(banner.costItem.id)), 'uses', 'recruit', { ...entry, num: 'tenCost' in banner && banner.tenCost ? undefined : banner.costItem.num });
+    if (banner.costItem) add(itemById.get(String(banner.costItem.id)), 'uses', 'recruit', { ...entry, num: banner.costItem.num });
     if (banner.costCrystal) add(crystal, 'uses', 'recruit', { ...entry, num: banner.costCrystal.num });
   }
   // Two shops exist only inside a mini-game, which sells through them.

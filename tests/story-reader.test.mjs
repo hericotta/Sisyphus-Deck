@@ -84,23 +84,15 @@ test('a script is read into speakers, scenes, music and its place in the game', 
   assert.deepEqual(readScript('JiaHobbyLevel1').lines, [], 'a script without an overlay has no lines');
 });
 
-/** Scripts whose first scene is not among the pictures of the game that the bucket has. */
-const SCENE_WITHOUT_PICTURE = new Set([
-  '1002ab', 'LuWuyuanHobbyLevel0', 'LuWuyuanHobbyLevel1',
-  'A1N03ps', 'A1N04ps', 'A1N06ps', 'A1N07ps', 'A1N09ps', 'A1N10ps', 'A1N13ps', 'A1N15ps'
-]);
-
 test('every script has lines, translated speakers and a scene', () => {
   // 18 are new in the package of 2026-12-31: 9 of the spring event, 9 of characters.
   assert.equal(scripts.length, 137);
-  for (const { path: at, subtitle, lines, script, bgSrc } of scripts) {
+  for (const { path: at, lines, script, bgSrc } of scripts) {
     assert.ok(lines.length, `${at}: no lines`);
-    // The other version's scenes on land have no picture on the bucket, and neither have the new ones of
-    // 2026-12-31 (SCENE_WITHOUT_PICTURE); the tutorial's play over the town itself, and avg-1 on a black screen.
-    const noPicture = SCENE_WITHOUT_PICTURE.has(subtitle);
-    assert.ok(bgSrc || script.arc || noPicture || ['/story/avg-1', '/story/avg-10030010', '/story/avg-10030020'].includes(at), `${at}: no scene`);
+    // The other version's scenes on land have no picture on the bucket; the tutorial's play over the
+    // town itself, and avg-1 on a black screen.
+    assert.ok(bgSrc || script.arc || ['/story/avg-1', '/story/avg-10030010', '/story/avg-10030020'].includes(at), `${at}: no scene`);
     assert.ok(!lines.some((line) => /AVG_SCENE_021/.test(line.sceneSrc ?? '')), `${at}: the plain black screen is no picture`);
-    assert.ok(!(bgSrc && noPicture), `${at}: its picture is there now, drop it from the list`);
     for (const { name } of script.cast) {
       // Names in Latin letters (AXE, KPW-3) are the same in every language.
       for (const shown of [name.vi ?? name.zh, name.en ?? name.zh]) assert.ok(shown && !HAN.test(shown), `${at}: speaker ${name.zh}`);

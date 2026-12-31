@@ -1475,7 +1475,7 @@
 {"sourceKey":"Guide.Tip.5001.4","source":"点击消耗材料，可以给失序者晋升，也可以拖动下方的等级栏快速晋升","target":"Nhấn vào nguyên liệu để nâng cấp đồng đội, hoặc kéo thanh cấp bên dưới để nâng nhanh","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Guide.Tip.5002.1","source":"请拖动一名失序者到黑炽的身后吸引火力，防止他面向人群发动攻击","target":"Hãy kéo một đồng đội ra sau lưng Hắc Xí để thu hút hỏa lực, không cho hắn quay về phía mọi người mà tấn công","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Guide.Tip.5005.0","source":"领航者，随着我们变得强大，我们也能感受到深海的威胁","target":"Người Dẫn Lối, khi chúng ta mạnh lên, chúng ta cũng cảm nhận được mối đe dọa từ biển sâu","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Guide.Tip.5005.1","source":"我们可以主动出击击败深海里的BOSS，这需要一个装置和领航者的体力","target":"Chúng ta có thể chủ động xuất kích đánh bại BOSS dưới biển sâu, muốn vậy cần có một thiết bị và thể lực của Người Dẫn Lối","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Guide.Tip.5005.1","source":"我们可以主动出击击败深海里的BOSS，这需要一个装置和领航者的精神力","target":"Chúng ta có thể chủ động xuất kích đánh bại BOSS dưới biển sâu, muốn vậy cần có một thiết bị và thể lực của Người Dẫn Lối","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Guide.Tip.5005.3","source":"请注意保持派遣失序者在战斗状态，当我们召唤后，深海里的BOSS会从深海里出现，在限时内击败BOSS获取更好的奖励吧","target":"Hãy giữ các đồng đội được phái đi ở trạng thái chiến đấu. Sau khi triệu hồi, BOSS sẽ trồi lên từ biển sâu; hạ nó trong thời gian giới hạn để nhận thưởng tốt hơn","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"HallLocked","source":"请先修复城镇大厅","target":"Vui lòng sửa chữa Đại Sảnh Thị Trấn trước","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Head","source":"头部","target":"Đầu","origin":"repository-textmap-vi","state":"translated"}
@@ -2488,22 +2488,22 @@
 {"sourceKey":"Material.215009","source":"洛无愿的手札","target":"Ghi Chép của Lu Wuyuan","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.215010","source":"科维耶洛的手札","target":"Ghi Chép của Coviello","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.215011","source":"米可洛洛的手札","target":"Ghi Chép của Mikololo","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220001","source":"初级坚壁证章","target":"Huy Chương Thành Lũy Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220001","source":"初级铁卫证章","target":"Huy Chương Thành Lũy Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220002","source":"盔甲抛光剂","target":"Chất Đánh Bóng Giáp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220003","source":"精炼圣铁锭","target":"Thỏi Sắt Thánh Luyện Tinh","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220004","source":"高级坚壁证章","target":"Huy Chương Thành Lũy Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220004","source":"高级铁卫证章","target":"Huy Chương Thành Lũy Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220005","source":"稀有青铜甲片","target":"Mảnh Giáp Đồng Thanh Hiếm","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220006","source":"永恒壁垒的残片","target":"Mảnh Vụn Của Thành Lũy Vĩnh Hằng","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220007","source":"初级利刃证章","target":"Huy Chương Lưỡi Sắc Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220007","source":"初级泯灭证章","target":"Huy Chương Lưỡi Sắc Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220008","source":"锋刃碎片","target":"Mảnh Vụn Lưỡi Sắc","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220009","source":"纯净元素余烬","target":"Tàn Tro Nguyên Tố Thuần Tịnh","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220010","source":"高级利刃证章","target":"Huy Chương Lưỡi Sắc Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220010","source":"高级泯灭证章","target":"Huy Chương Lưỡi Sắc Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220011","source":"重弹引芯","target":"Lõi Dẫn Đạn Nặng","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220012","source":"无序震颤的残影","target":"Tàn Ảnh Rung Động Vô Trật Tự","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220013","source":"初级协助证章","target":"Huy Chương Hỗ Trợ Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220013","source":"初级谐律证章","target":"Huy Chương Hỗ Trợ Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220014","source":"琉璃骨片","target":"Mảnh Xương Lưu Ly","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220015","source":"赎罪者泪滴","target":"Giọt Lệ Kẻ Chuộc Tội","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220016","source":"高级协助证章","target":"Huy Chương Hỗ Trợ Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220016","source":"高级谐律证章","target":"Huy Chương Hỗ Trợ Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220017","source":"守望者之眼","target":"Mắt Kẻ Gác Đêm","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220018","source":"失传魔法的残迹","target":"Dấu Vết Của Ma Pháp Thất Truyền","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220019","source":"初级治愈证章","target":"Huy Chương Trị Liệu Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
@@ -2512,13 +2512,13 @@
 {"sourceKey":"Material.220022","source":"高级治愈证章","target":"Huy Chương Trị Liệu Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220023","source":"潮汐母贝壳","target":"Vỏ Sò Mẹ Triều","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220024","source":"济世净水的残滴","target":"Giọt Nước Tịnh Cứu Thế Còn Sót","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220025","source":"中级坚壁证章","target":"Huy Chương Thành Lũy Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220025","source":"中级铁卫证章","target":"Huy Chương Thành Lũy Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220026","source":"镀层护甲板","target":"Tấm Giáp Phủ Lớp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220027","source":"磐石之心的碎晶","target":"Mảnh Tinh Thể Của Trái Tim Bàn Thạch","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220028","source":"中级利刃证章","target":"Huy Chương Lưỡi Sắc Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220028","source":"中级泯灭证章","target":"Huy Chương Lưỡi Sắc Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220029","source":"淬火刃坯","target":"Phôi Lưỡi Tôi Luyện","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220030","source":"炽热元素结晶","target":"Tinh Thể Nguyên Tố Bốc Cháy","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.220031","source":"中级协助证章","target":"Huy Chương Hỗ Trợ Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.220031","source":"中级谐律证章","target":"Huy Chương Hỗ Trợ Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220032","source":"共鸣音叉","target":"Âm Thoa Cộng Hưởng","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.220033","source":"祈愿者的羽笺","target":"Thư Lông Vũ Của Người Cầu Nguyện","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.230025","source":"蜂蜜","target":"Mật Ong","origin":"repository-textmap-vi","state":"translated"}
@@ -2565,15 +2565,15 @@
 {"sourceKey":"Material.265008","source":"汐痕同卡道具的回念","target":"Hồi Niệm: Đạo Cụ Trùng Thẻ Vết Triều","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.265009","source":"幕上春开的回念","target":"Hồi Niệm: Đạo Cụ Trùng Thẻ Vết Triều","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.265010","source":"惊魂玩具屋的回念","target":"Hồi Niệm: Đạo Cụ Trùng Thẻ Vết Triều","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310011","source":"初级塑炼试体","target":"Mẫu Thử Tôi Luyện Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310012","source":"中级塑炼试体","target":"Mẫu Thử Tôi Luyện Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310013","source":"高级塑炼试体","target":"Mẫu Thử Tôi Luyện Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310021","source":"初级利攻试体","target":"Mẫu Thử Tấn Công Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310022","source":"中级利攻试体","target":"Mẫu Thử Tấn Công Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310023","source":"高级利攻试体","target":"Mẫu Thử Tấn Công Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310031","source":"初级辅益试体","target":"Mẫu Thử Phụ Trợ Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310032","source":"中级辅益试体","target":"Mẫu Thử Phụ Trợ Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"Material.310033","source":"高级辅益试体","target":"Mẫu Thử Phụ Trợ Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310011","source":"初级铁卫试体","target":"Mẫu Thử Tôi Luyện Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310012","source":"中级铁卫试体","target":"Mẫu Thử Tôi Luyện Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310013","source":"高级铁卫试体","target":"Mẫu Thử Tôi Luyện Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310021","source":"初级泯灭试体","target":"Mẫu Thử Tấn Công Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310022","source":"中级泯灭试体","target":"Mẫu Thử Tấn Công Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310023","source":"高级泯灭试体","target":"Mẫu Thử Tấn Công Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310031","source":"初级谐律试体","target":"Mẫu Thử Phụ Trợ Sơ Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310032","source":"中级谐律试体","target":"Mẫu Thử Phụ Trợ Trung Cấp","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"Material.310033","source":"高级谐律试体","target":"Mẫu Thử Phụ Trợ Cao Cấp","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.310041","source":"治愈手记·三级","target":"Sổ Tay Trị Liệu · Cấp 3","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.310042","source":"治愈手记·二级","target":"Sổ Tay Trị Liệu · Cấp 2","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"Material.310043","source":"治愈手记·一级","target":"Sổ Tay Trị Liệu · Cấp 1","origin":"repository-textmap-vi","state":"translated"}
@@ -4942,7 +4942,7 @@
 {"sourceKey":"UI.BoardViewer.Date","source":"{0}月{1}日 {2}","target":"{2} {1}/{0}","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Info","source":"信息","target":"Thông tin","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Next","source":"换下一位","target":"Đổi người tiếp theo","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"UI.BoardViewer.Remind.Energy","source":"体力已满 {0}/{1}","target":"Thể lực đã đầy {0}/{1}","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"UI.BoardViewer.Remind.Energy","source":"精神力已满 {0}/{1}","target":"Thể lực đã đầy {0}/{1}","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Remind.Mail","source":"{0} 封未读信件","target":"{0} thư chưa đọc","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Remind.MailReward","source":"{0} 封信件附件待领取","target":"{0} thư có tệp đính kèm chờ nhận","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Remind.Phone","source":"通讯器 {0} 条新消息","target":"Máy liên lạc: {0} tin nhắn mới","origin":"repository-textmap-vi","state":"translated"}
@@ -5038,7 +5038,7 @@
 {"sourceKey":"UI.Dorm.Confirm","source":"确认","target":"Xác nhận","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Dorm.Discard","source":"放弃","target":"Hủy bỏ","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Dorm.Done","source":"完成","target":"Hoàn tất","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"UI.Dorm.EditMode","source":"编辑模式","target":"Chế độ chỉnh sửa","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"UI.Dorm.EditMode","source":"摆放家具","target":"Chế độ chỉnh sửa","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Dorm.EditTitle","source":"布置宿舍","target":"Bố trí ký túc xá","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Dorm.EmptySlot","source":"空位","target":"Chỗ trống","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Dorm.FilterAll","source":"全部","target":"Tất cả","origin":"repository-textmap-vi","state":"translated"}
@@ -5830,7 +5830,7 @@
 {"sourceKey":"UI.Integrity.ErrorCode","source":"错误码：{0}","target":"Mã lỗi: {0}","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Integrity.Quit","source":"退出游戏","target":"Thoát trò chơi","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Item.GenericFurniture","source":"家具","target":"Nội thất","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"UI.Item.GenericFurnitureDesc","source":"可在宿舍的编辑模式中摆放。","target":"Có thể bày trong chế độ chỉnh sửa ký túc xá.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"UI.Item.GenericFurnitureDesc","source":"可在「布置宿舍」中摆放。","target":"Có thể bày trong chế độ chỉnh sửa ký túc xá.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Item.GenericGoods","source":"道具","target":"Đạo cụ","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Item.GenericHero","source":"失序者","target":"Đồng đội","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.Item.GenericRes","source":"货币","target":"Tiền tệ","origin":"repository-textmap-vi","state":"translated"}
@@ -6017,7 +6017,7 @@
 {"sourceKey":"UI.LemonKitchen.Goods.Poster","source":"莱蒙的招牌海报","target":"Áp Phích Đặc Trưng Của Laimont","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Poster.Desc","source":"大家都认识莱蒙的小店啦：小费 +10%。","target":"Mọi người đều biết tiệm của Laimont rồi: Tiền bo +10%.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Psyche","source":"精神力恢复试剂 ×1","target":"Thuốc Hồi Phục Tinh Thần Lực ×1","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.Goods.Psyche.Desc","source":"回复精神力。","target":"Hồi phục Tinh Thần Lực.","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.Goods.Psyche.Desc","source":"恢复精神力。","target":"Hồi phục Tinh Thần Lực.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Showcase","source":"甜点玻璃柜","target":"Tủ Kính Bánh Ngọt","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Showcase.Desc","source":"客人看着甜点更有耐心：等待宽限 +15%。","target":"Khách nhìn món tráng miệng sẽ kiên nhẫn hơn: Thời gian chờ được nới +15%.","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Slots","source":"多一个烤位和炸篮","target":"Thêm một chỗ nướng và giỏ chiên","origin":"repository-textmap-vi","state":"translated"}
@@ -7891,7 +7891,7 @@
 {"sourceKey":"UI.SDeck.RetreatTool","source":"撤退","target":"Rút lui","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.FirstWin","source":"每日首胜：赤晶×100、贝里×20000、馆藏档案·一级×3","target":"Thắng trận đầu mỗi ngày: Tinh Thể Đỏ ×100, Cree ×20000, Hồ Sơ Lưu Trữ · Cấp 1 ×3","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Play1","source":"每日对局 1 局：贝里×5000、馆藏档案·二级×3","target":"Chơi 1 trận mỗi ngày: Cree ×5000, Hồ Sơ Lưu Trữ · Cấp 2 ×3","origin":"repository-textmap-vi","state":"translated"}
-{"sourceKey":"UI.SDeck.Reward.Play3","source":"每日对局 3 局：赤晶×50、基础提升匣×2、精神力回复试剂×1","target":"Chơi 3 trận mỗi ngày: Tinh Thể Đỏ ×50, Hộp Cường Hóa Cơ Bản ×2, Thuốc Hồi Phục Tinh Thần Lực ×1","origin":"repository-textmap-vi","state":"translated"}
+{"sourceKey":"UI.SDeck.Reward.Play3","source":"每日对局 3 局：赤晶×50、基础提升匣×2、精神力恢复试剂×1","target":"Chơi 3 trận mỗi ngày: Tinh Thể Đỏ ×50, Hộp Cường Hóa Cơ Bản ×2, Thuốc Hồi Phục Tinh Thần Lực ×1","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Play5","source":"每日对局 5 局：普通副卡招募道具×1、副卡升级道具（小）×5","target":"Chơi 5 trận mỗi ngày: Vật phẩm chiêu mộ thẻ phụ thường ×1, Vật phẩm nâng cấp thẻ phụ (nhỏ) ×5","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Win3","source":"每日 3 胜：赤晶×100、进阶锻造箱×1","target":"Thắng 3 trận mỗi ngày: Tinh Thể Đỏ ×100, Rương Rèn Nâng Cao ×1","origin":"repository-textmap-vi","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Win5","source":"每日 5 胜：经典名柬×1、赤晶×150","target":"Thắng 5 trận mỗi ngày: Danh Thiếp Kinh Điển ×1, Tinh Thể Đỏ ×150","origin":"repository-textmap-vi","state":"translated"}

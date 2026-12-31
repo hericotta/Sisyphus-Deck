@@ -1493,7 +1493,7 @@
 {"sourceKey":"Guide.Tip.5001.4","source":"点击消耗材料，可以给失序者晋升，也可以拖动下方的等级栏快速晋升","target":"Tap materials to level up your partner, or drag the level bar below to level up quickly","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Guide.Tip.5002.1","source":"请拖动一名失序者到黑炽的身后吸引火力，防止他面向人群发动攻击","target":"Drag a partner behind Blackblaze to draw his fire, so he doesn't turn and attack the group","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Guide.Tip.5005.0","source":"领航者，随着我们变得强大，我们也能感受到深海的威胁","target":"Navigator, as we grow stronger, we can also sense the threat from the deep sea","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Guide.Tip.5005.1","source":"我们可以主动出击击败深海里的BOSS，这需要一个装置和领航者的体力","target":"We can strike first and defeat the BOSS of the deep — it takes a device and some of the Navigator's stamina","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Guide.Tip.5005.1","source":"我们可以主动出击击败深海里的BOSS，这需要一个装置和领航者的精神力","target":"We can strike first and defeat the BOSS of the deep — it takes a device and some of the Navigator's stamina","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Guide.Tip.5005.3","source":"请注意保持派遣失序者在战斗状态，当我们召唤后，深海里的BOSS会从深海里出现，在限时内击败BOSS获取更好的奖励吧","target":"Keep your assigned partners ready for combat. Once summoned, the BOSS rises from the deep — defeat it within the time limit for better rewards","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"HallLocked","source":"请先修复城镇大厅","target":"Repair the Town Hall first","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"HandWritingHeroName.Serval","source":"Serval","target":"Server","origin":"repository-textmap-en","state":"translated"}
@@ -2507,22 +2507,22 @@
 {"sourceKey":"Material.215009","source":"洛无愿的手札","target":"Lu Wuyuan's Notes","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.215010","source":"科维耶洛的手札","target":"Coviello's Notes","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.215011","source":"米可洛洛的手札","target":"Mikololo's Notes","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220001","source":"初级坚壁证章","target":"Basic Bulwark Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220001","source":"初级铁卫证章","target":"Basic Bulwark Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220002","source":"盔甲抛光剂","target":"Armor Polish","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220003","source":"精炼圣铁锭","target":"Refined Holy Iron Ingot","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220004","source":"高级坚壁证章","target":"Advanced Bulwark Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220004","source":"高级铁卫证章","target":"Advanced Bulwark Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220005","source":"稀有青铜甲片","target":"Rare Bronze Armor Plate","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220006","source":"永恒壁垒的残片","target":"Fragment of the Eternal Bulwark","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220007","source":"初级利刃证章","target":"Basic Blade Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220007","source":"初级泯灭证章","target":"Basic Blade Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220008","source":"锋刃碎片","target":"Sharp Edge Fragment","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220009","source":"纯净元素余烬","target":"Pure Element Ember","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220010","source":"高级利刃证章","target":"Advanced Blade Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220010","source":"高级泯灭证章","target":"Advanced Blade Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220011","source":"重弹引芯","target":"Heavy Shell Ignition Core","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220012","source":"无序震颤的残影","target":"Afterimage of Chaotic Tremors","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220013","source":"初级协助证章","target":"Basic Support Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220013","source":"初级谐律证章","target":"Basic Support Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220014","source":"琉璃骨片","target":"Glazed Bone Fragment","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220015","source":"赎罪者泪滴","target":"Atoner's Teardrop","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220016","source":"高级协助证章","target":"Advanced Support Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220016","source":"高级谐律证章","target":"Advanced Support Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220017","source":"守望者之眼","target":"Eye of the Watcher","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220018","source":"失传魔法的残迹","target":"Traces of Lost Magic","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220019","source":"初级治愈证章","target":"Basic Healing Sigil","origin":"repository-textmap-en","state":"translated"}
@@ -2531,13 +2531,13 @@
 {"sourceKey":"Material.220022","source":"高级治愈证章","target":"Advanced Healing Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220023","source":"潮汐母贝壳","target":"Tidal Mother Shell","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220024","source":"济世净水的残滴","target":"Last Drop of Life-Saving Pure Water","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220025","source":"中级坚壁证章","target":"Intermediate Bulwark Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220025","source":"中级铁卫证章","target":"Intermediate Bulwark Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220026","source":"镀层护甲板","target":"Plated Armor Plate","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220027","source":"磐石之心的碎晶","target":"Shard of the Bedrock Heart","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220028","source":"中级利刃证章","target":"Intermediate Blade Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220028","source":"中级泯灭证章","target":"Intermediate Blade Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220029","source":"淬火刃坯","target":"Quenched Blade Blank","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220030","source":"炽热元素结晶","target":"Blazing Element Crystal","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.220031","source":"中级协助证章","target":"Intermediate Support Sigil","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.220031","source":"中级谐律证章","target":"Intermediate Support Sigil","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220032","source":"共鸣音叉","target":"Resonance Tuning Fork","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.220033","source":"祈愿者的羽笺","target":"Wisher's Feather Letter","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.230025","source":"蜂蜜","target":"Honey","origin":"repository-textmap-en","state":"translated"}
@@ -2584,15 +2584,15 @@
 {"sourceKey":"Material.265008","source":"汐痕同卡道具的回念","target":"Remembrance: Duplicate Tidemark Item","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.265009","source":"幕上春开的回念","target":"Remembrance: Duplicate Tidemark Item","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.265010","source":"惊魂玩具屋的回念","target":"Remembrance: Duplicate Tidemark Item","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310011","source":"初级塑炼试体","target":"Basic Tempering Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310012","source":"中级塑炼试体","target":"Intermediate Tempering Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310013","source":"高级塑炼试体","target":"Advanced Tempering Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310021","source":"初级利攻试体","target":"Basic Assault Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310022","source":"中级利攻试体","target":"Intermediate Assault Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310023","source":"高级利攻试体","target":"Advanced Assault Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310031","source":"初级辅益试体","target":"Basic Aid Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310032","source":"中级辅益试体","target":"Intermediate Aid Sample","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"Material.310033","source":"高级辅益试体","target":"Advanced Aid Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310011","source":"初级铁卫试体","target":"Basic Tempering Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310012","source":"中级铁卫试体","target":"Intermediate Tempering Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310013","source":"高级铁卫试体","target":"Advanced Tempering Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310021","source":"初级泯灭试体","target":"Basic Assault Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310022","source":"中级泯灭试体","target":"Intermediate Assault Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310023","source":"高级泯灭试体","target":"Advanced Assault Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310031","source":"初级谐律试体","target":"Basic Aid Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310032","source":"中级谐律试体","target":"Intermediate Aid Sample","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"Material.310033","source":"高级谐律试体","target":"Advanced Aid Sample","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.310041","source":"治愈手记·三级","target":"Healing Handbook · Lv. 3","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.310042","source":"治愈手记·二级","target":"Healing Handbook · Lv. 2","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"Material.310043","source":"治愈手记·一级","target":"Healing Handbook · Lv. 1","origin":"repository-textmap-en","state":"translated"}
@@ -4956,7 +4956,7 @@
 {"sourceKey":"UI.BoardViewer.Date","source":"{0}月{1}日 {2}","target":"{0}/{1} {2}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Info","source":"信息","target":"Information","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Next","source":"换下一位","target":"Next","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.BoardViewer.Remind.Energy","source":"体力已满 {0}/{1}","target":"Stamina full {0}/{1}","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.BoardViewer.Remind.Energy","source":"精神力已满 {0}/{1}","target":"Stamina full {0}/{1}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Remind.Mail","source":"{0} 封未读信件","target":"{0} unread mail","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Remind.MailReward","source":"{0} 封信件附件待领取","target":"{0} mail attachments to claim","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.BoardViewer.Remind.Phone","source":"通讯器 {0} 条新消息","target":"Communicator: {0} new messages","origin":"repository-textmap-en","state":"translated"}
@@ -5053,7 +5053,7 @@
 {"sourceKey":"UI.Dorm.Confirm","source":"确认","target":"Confirm","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Discard","source":"放弃","target":"Discard","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.Done","source":"完成","target":"Done","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Dorm.EditMode","source":"编辑模式","target":"Edit Mode","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Dorm.EditMode","source":"摆放家具","target":"Edit Mode","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.EditTitle","source":"布置宿舍","target":"Decorate Dorm","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.EmptySlot","source":"空位","target":"Empty Slot","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Dorm.FilterAll","source":"全部","target":"All","origin":"repository-textmap-en","state":"translated"}
@@ -5841,7 +5841,7 @@
 {"sourceKey":"UI.Integrity.Quit","source":"退出游戏","target":"Exit Game","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Item.Count","source":"×{0}","target":"X{0}","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Item.GenericFurniture","source":"家具","target":"Furniture","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.Item.GenericFurnitureDesc","source":"可在宿舍的编辑模式中摆放。","target":"Can be placed in dorm edit mode.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.Item.GenericFurnitureDesc","source":"可在「布置宿舍」中摆放。","target":"Can be placed in dorm edit mode.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Item.GenericGoods","source":"道具","target":"Items","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Item.GenericHero","source":"失序者","target":"Partner","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.Item.GenericRes","source":"货币","target":"Currency","origin":"repository-textmap-en","state":"translated"}
@@ -6028,7 +6028,7 @@
 {"sourceKey":"UI.LemonKitchen.Goods.Poster","source":"莱蒙的招牌海报","target":"Laimont's Signature Poster","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Poster.Desc","source":"大家都认识莱蒙的小店啦：小费 +10%。","target":"Everyone knows Laimont's little shop now: Tips +10%.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Psyche","source":"精神力恢复试剂 ×1","target":"Psyche Recovery Reagent ×1","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.LemonKitchen.Goods.Psyche.Desc","source":"回复精神力。","target":"Restores Psyche.","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.LemonKitchen.Goods.Psyche.Desc","source":"恢复精神力。","target":"Restores Psyche.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Showcase","source":"甜点玻璃柜","target":"Dessert Display Case","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Showcase.Desc","source":"客人看着甜点更有耐心：等待宽限 +15%。","target":"Guests are more patient with desserts to look at: waiting time +15%.","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.LemonKitchen.Goods.Slots","source":"多一个烤位和炸篮","target":"One More Oven Slot & Fryer Basket","origin":"repository-textmap-en","state":"translated"}
@@ -7887,7 +7887,7 @@
 {"sourceKey":"UI.SDeck.RetreatTool","source":"撤退","target":"Retreat","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.FirstWin","source":"每日首胜：赤晶×100、贝里×20000、馆藏档案·一级×3","target":"Daily first win: Scarlet Crystal ×100, Cree ×20000, Archived Records · Lv. 1 ×3","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Play1","source":"每日对局 1 局：贝里×5000、馆藏档案·二级×3","target":"Play 1 match daily: Cree ×5000, Archived Records · Lv. 2 ×3","origin":"repository-textmap-en","state":"translated"}
-{"sourceKey":"UI.SDeck.Reward.Play3","source":"每日对局 3 局：赤晶×50、基础提升匣×2、精神力回复试剂×1","target":"Play 3 matches daily: Scarlet Crystal ×50, Basic Enhancement Case ×2, Psyche Recovery Reagent ×1","origin":"repository-textmap-en","state":"translated"}
+{"sourceKey":"UI.SDeck.Reward.Play3","source":"每日对局 3 局：赤晶×50、基础提升匣×2、精神力恢复试剂×1","target":"Play 3 matches daily: Scarlet Crystal ×50, Basic Enhancement Case ×2, Psyche Recovery Reagent ×1","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Play5","source":"每日对局 5 局：普通副卡招募道具×1、副卡升级道具（小）×5","target":"Play 5 matches daily: Standard Sub-card Recruit Item ×1, Sub-card Upgrade Item (S) ×5","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Win3","source":"每日 3 胜：赤晶×100、进阶锻造箱×1","target":"Win 3 matches daily: Scarlet Crystal ×100, Advanced Forging Kit ×1","origin":"repository-textmap-en","state":"translated"}
 {"sourceKey":"UI.SDeck.Reward.Win5","source":"每日 5 胜：经典名柬×1、赤晶×150","target":"Win 5 matches daily: Classic Calling Card ×1, Scarlet Crystal ×150","origin":"repository-textmap-en","state":"translated"}

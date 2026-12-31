@@ -23,7 +23,8 @@ test('every picture of the character screen exists on R2', () => {
     ])
   ];
   assert.deepEqual(wanted.filter((url) => !keys.has(url)), []);
-  assert.deepEqual(characters.filter((entry) => entry.detail.shardArt).map((entry) => entry.id), characters.filter((entry) => entry.raw).map((entry) => entry.id));
+  // Everyone with a table row, and three of the characters who are in the texts alone.
+  assert.deepEqual(characters.filter((entry) => entry.detail.shardArt).map((entry) => entry.id), characters.filter((entry) => entry.raw || [3008, 4009, 5009].includes(entry.id)).map((entry) => entry.id));
 });
 
 test('the tree has a place for each talent, and a line for each talent that needs another', () => {

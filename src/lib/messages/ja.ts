@@ -47,7 +47,7 @@ const ja: typeof vi = {
   "gacha.freePick": "{n}回スカウトすると、★5キャラクターを1人選べる",
   "gacha.firstFixed": "初回スカウトで必ず登場",
   "gacha.tenDiscount": "10回スカウトの割引：{n}回",
-  "gacha.tenOnly": "10回スカウトのみ、1回の消費",
+  "gacha.firstTen": "初回の10回スカウト",
   "gacha.lasts": "{n}回で終了",
   "characters.role": "ロール",
   "characters.formation": "推奨ポジション",

@@ -99,8 +99,11 @@ test('of the unpacked game packages only the named pictures are taken, and only 
     'icons/cree.webp',
     at('commonart_assets_assets/remote/spineasset/tachiespine', 'Tachie_Cangqi.png', 'Texture2D'),
     at('commonart_assets_assets/remote/spineasset/tachiespine', 'Tachie_Cangqi.png'),
-    // What the installed app carries itself lies in a folder of another name.
-    'resources_0.1.3/resources_x/assets_from_serialized/3959510e7aaa9e74a8515b15b7e57c45/Sprite/coralite.png'
+    // Of a name that several packages hold, the latest file is the one; not where a later package has
+    // something else under it (`until`).
+    'clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/sprite/itemicon/Sprite/coralite.png',
+    'clean_0.1.3/hot_update/increment_20261204/bundles/commonart_assets_assets/remote/sprite/itemicon/Sprite/coralite.png',
+    'clean_0.1.3/hot_update/full_20261231/bundles/commonart_assets_assets/remote/spineasset/tachiespine/Texture2D/Tachie_Cangqi.png'
   ];
   const objects = keys.map((key, i) => ({ key, size: 10, etag: String(i), format: key.endsWith('.webp') ? 'WebP' : 'PNG', width: 2, height: 1 }));
   const snapshot = { listedAt: 'x', bucket: 'b', publicBaseUrl: R2.slice(0, -1), objects };
@@ -153,8 +156,8 @@ test('the repository ships no game images except the card crops', () => {
     ...readNormalized('characters.json').map((row) => row.assets.cardSrc),
     ...readNormalized('tidemarks.json').map((row) => row.assets.subCardSrc)
   ].filter(Boolean);
-  // The bucket has no picture at all of the character 4009 and of the four Tidemarks without a table row.
-  assert.equal(cards.length, 25 + 20);
+  // The four Tidemarks without a table row have no art on the site.
+  assert.equal(cards.length, 26 + 20);
   const heads = Object.keys(readAssetJson('card-focus.json').cast).filter((name) => name !== '_comment');
   const known = new Set([
     ...cards.flatMap((src) => [`static${src}`, `static${src.replace('/cards/', '/cards/sm/')}`]),

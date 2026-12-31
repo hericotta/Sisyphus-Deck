@@ -48,7 +48,7 @@ const ru: typeof vi = {
   "gacha.freePick": "После {n} {n|попытки|попыток|попыток} можно выбрать персонажа 5★",
   "gacha.firstFixed": "При первой попытке всегда выпадает",
   "gacha.tenDiscount": "Скидка на 10 попыток: {n} {n|раз|раза|раз}",
-  "gacha.tenOnly": "Только по 10 попыток, цена",
+  "gacha.firstTen": "Первые 10 попыток сразу",
   "gacha.lasts": "Закрывается после {n} {n|попытки|попыток|попыток}",
   "characters.role": "Роль",
   "characters.formation": "Рекомендуемая позиция",

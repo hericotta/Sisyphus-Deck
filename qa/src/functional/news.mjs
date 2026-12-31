@@ -15,6 +15,17 @@ async function openPopup(ctx, path) {
   return popup;
 }
 
+/** The button on /announcements that opens the window of an announcement again; its card may be folded. */
+async function windowButton(ctx, id) {
+  const card = ctx.page.locator(`article#${id}`);
+  const fold = card.locator('details:not([open]) > summary');
+  if (await fold.count()) await fold.click();
+  return card.locator('button[aria-haspopup="dialog"]');
+}
+
+/** An announcement of several paragraphs: longer than what a phone shows at first. */
+const LONG_ANNOUNCEMENT = 'operation-and-copyright';
+
 /** Whether the pop-up stays away: it opens as soon as the page runs, so wait for that and a little longer. */
 async function staysClosed(ctx, path) {
   await ctx.goto(path);
@@ -102,16 +113,16 @@ export const newsTests = [
     viewport: 'mobile',
     preconditions: 'The browser has no news cookie.',
     steps: [
-      'Open / on a phone: the text is cut, "show more" is there, the window and its buttons are on the screen.',
-      'Press "show more": the whole text can be read; press it again: the text is cut again.',
-      'Open /announcements as a new visitor: no window over the page that says the same.'
+      'Open / on a phone: the window of the newest announcement and its buttons are on the screen, with "show more" exactly if its text is cut.',
+      'Open /announcements as a new visitor: no window over the page that says the same.',
+      'Open the window of a long announcement there: the text is cut, "show more" is there, the window and its buttons are on the screen.',
+      'Press "show more": the whole text can be read; press it again: the text is cut again.'
     ],
     expected: 'A long announcement starts shortened, opens in full in the window, and /announcements shows no window.',
     async run(ctx) {
       await asNewVisitor(ctx);
       const popup = await openPopup(ctx, '/');
       const more = popup.locator('button[aria-expanded]');
-      await more.waitFor({ state: 'visible', timeout: 5_000 });
       const measure = () =>
         popup.evaluate((el) => {
           const box = el.getBoundingClientRect();
@@ -123,6 +134,16 @@ export const newsTests = [
             low: [...el.querySelectorAll('.btn, button[aria-expanded]')].filter((b) => b.getBoundingClientRect().height < 44).length
           };
         });
+      await ctx.page.waitForTimeout(400);
+      const newest = await measure();
+      assert(newest.inside, 'The window of the newest announcement runs off the screen');
+      assertEqual(newest.low, 0, 'A button of the newest announcement is less than 44 px high');
+      assertEqual(await more.isVisible(), newest.hidden > 1, '"Show more" does not go with a text that is cut');
+      await asNewVisitor(ctx);
+      assert(await staysClosed(ctx, '/announcements'), 'The window covers the announcements page');
+      await (await windowButton(ctx, LONG_ANNOUNCEMENT)).click();
+      await popup.waitFor({ state: 'visible', timeout: 10_000 });
+      await more.waitFor({ state: 'visible', timeout: 5_000 });
       await ctx.page.waitForTimeout(400);
       const short = await measure();
       assert(short.hidden > 1, 'The text is not shortened');
@@ -136,9 +157,7 @@ export const newsTests = [
       assertEqual(await more.getAttribute('aria-expanded'), 'true', 'The button does not say that the text is open');
       await more.click();
       assert((await measure()).hidden > 1, 'The text is not shortened again');
-      await asNewVisitor(ctx);
-      assert(await staysClosed(ctx, '/announcements'), 'The window covers the announcements page');
-      ctx.setActual(`The window is ${short.height} px high, ${full.height} px with the whole text; none on /announcements.`);
+      ctx.setActual(`The window of a long announcement is ${short.height} px high, ${full.height} px with the whole text; none opens by itself on /announcements.`);
     }
   },
   {
@@ -162,9 +181,7 @@ export const newsTests = [
       assertEqual(await popup.count(), 0, 'A window is there before anyone asked for it');
       for (const id of announcementIds) {
         const card = ctx.page.locator(`article#${id}`);
-        const fold = card.locator('details:not([open]) > summary');
-        if (await fold.count()) await fold.click();
-        const button = card.locator('button[aria-haspopup="dialog"]');
+        const button = await windowButton(ctx, id);
         for (let time = 1; time <= 2; time += 1) {
           await button.click();
           await popup.waitFor({ state: 'visible', timeout: 10_000 });

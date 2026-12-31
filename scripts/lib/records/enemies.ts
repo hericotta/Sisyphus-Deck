@@ -7,6 +7,14 @@ import { readWaves } from '../waves.ts';
 type Monster = GameTables['Monster'][number];
 interface EnemyStage { id: number; stageIndex: string | null; chapter: number; name: GameText; path: string }
 
+/** Heads of the enemies no row of Monster names, where the file does not go by their data name (Monster_Square_Head_{…}). */
+const HEAD_NAME: Record<string, string> = {
+  Candle: 'lazhuguai', StoneMan: 'StoneMan_placeholder', GoldToad: 'GoldToad_placeholder', Lantern: 'Lantern_placeholder',
+  HotPot: 'HotPot_placeholder', HeixinTanfan: 'HeixinTanfan_placeholder', Tideng: 'Tideng_AI', Pianzi: 'Pianzi_AI', Guishen: 'Guishen_AI',
+  NovaOfficer: 'NovaOfficer_AI', Yanjiuyuan: 'Yanjiuyuan_AI', Wuran: 'Wuran_AI', Ditoushe: 'Ditoushe_placeholder',
+  BossLiexi: 'Liexi_placeholder', BossAoman: 'Aoman_placeholder', BossXqyz: 'Xqyz', BossFennu: 'Fennu', Landuo: 'Landuo_placeholder'
+};
+
 const numbersOf = ({ searchRadius, moveSpeed, physResist, magicResist }: Record<'searchRadius' | 'moveSpeed' | 'physResist' | 'magicResist', number>) =>
   ({ searchRadius, moveSpeed, physResist, magicResist });
 
@@ -144,7 +152,7 @@ export function buildEnemies({ tableData, zhMap, gameText, mediaSrc, unitById, H
     };
   });
   // Monstername.{id}, a description and skills numbered {id}01, {id}02…: no row of Monster, so no
-  // level table, tier, role or portrait. The settings of the client give the other numbers.
+  // level table, tier or role. The settings of the client give the other numbers.
   const known = new Set(monsterRows.map((row) => row.ID));
   const settingsById = new Map(Object.entries(settings).reverse().map(([dataName, own]) => [own.id, { dataName, own }]));
   const skillKeys = [...zhMap.keys()].map(String).filter((key) => key.startsWith('MonsterSkillName.')).sort();
@@ -156,6 +164,7 @@ export function buildEnemies({ tableData, zhMap, gameText, mediaSrc, unitById, H
       const name = gameText(`Monstername.${id}`);
       const description = gameText(`MonsterCription.${id}`);
       const { dataName = null, own } = settingsById.get(id) ?? {};
+      const headName = dataName?.replace(/_data$/i, '');
       const skills = skillKeys
         .filter((key) => key.startsWith(`MonsterSkillName.${id}`))
         .map((key) => ({ id: Number(key.split('.')[1]), name: gameText(key), description: gameText(key.replace('Name', 'Des')), icon: null, upcoming: false, raw: null }));
@@ -173,7 +182,7 @@ export function buildEnemies({ tableData, zhMap, gameText, mediaSrc, unitById, H
         role: null,
         unitId: null,
         unit: own ? numbersOf(own) : null,
-        iconSrc: null,
+        iconSrc: headName ? mediaSrc('head', `Monster_Square_Head_${HEAD_NAME[headName] ?? headName}`) : null,
         skills,
         cooldowns: own?.cooldowns ?? [],
         levels: [],

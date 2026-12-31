@@ -47,7 +47,7 @@ const en: typeof vi = {
   "gacha.freePick": "After {n} pulls, choose a 5★ character",
   "gacha.firstFixed": "The first pull always includes",
   "gacha.tenDiscount": "Discounted 10-pulls: {n}",
-  "gacha.tenOnly": "10-pulls only, each for",
+  "gacha.firstTen": "First 10-pull",
   "gacha.lasts": "Closes after {n} pulls",
   "characters.role": "Role",
   "characters.formation": "Recommended position",

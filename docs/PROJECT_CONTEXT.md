@@ -109,7 +109,7 @@ dashboard. Vercel dashboard/logs/env/domains remain unreachable from this host
 
 ## 6. Data and asset sources in the workspace
 
-- `data/source/StringCn_zh-Hans.textmap.json` — 19,468 Chinese localization keys (flat map).
+- `data/source/StringCn_zh-Hans.textmap.json` — 19,487 Chinese localization keys (flat map).
 - `data/source/ScarletTide-ZeroEra-GameTables.zip` — extracted to 159 JSON tables (15,266 rows) in
   `data/source/game-tables/ScarletTide-ZeroEra-GameTables/`.
 - `data/source/ZeroERA_Items_Original_zh-Hans.json` — 382-row item catalog.
