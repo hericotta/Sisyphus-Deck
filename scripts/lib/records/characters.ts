@@ -7,7 +7,6 @@ import { SKILL_VALUES } from '../skill-values.ts';
 import { cvPinyin, entityPath } from '../textmap.ts';
 import type { Cost, GameText, Needs, Src, UpgradePlan } from '../types.ts';
 import { OTHER_TAKES, readVoiceRows } from '../voices.ts';
-import { WITHHELD } from '../withheld.ts';
 
 type TalentLevels = GameTables['HeroTalentLevel'];
 type TalentNode = GameTables['HeroTalentNode'][number];
@@ -367,7 +366,7 @@ export function buildCharacters({
       .filter((row) => row.Review !== 2 && (row.HeroId ?? Math.floor(row.ID / 100)) === hero.ID && zhMap.has(row.TextKey))
       .map((row) => ({ event: row.Event, text: gameText(row.TextKey) }));
     const voices = voiceRows
-      .filter((row) => row.HeroID === hero.ID && !WITHHELD.has(row.VoiceDes))
+      .filter((row) => row.HeroID === hero.ID)
       .flatMap((row) => {
         // Chinese voice clip on R2 (voice/{File}.mp3; FileName is "(HeroVoices_X)File").
         const line = { ...row, name: gameText(row.VoiceName), description: gameText(row.VoiceDes), audioSrc: voiceSrc(row.FileName) };
