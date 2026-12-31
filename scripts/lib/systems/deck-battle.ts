@@ -50,7 +50,7 @@ const OTHER_CREATURE = new Set(['Fluff', 'Rollball']);
 const ruleOf = (tableData: GameTables) => (key: string) => tableData.SdRule.find((row) => row.Key === key)?.Value ?? 0;
 const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
-/** The rules of both modes, with the numbers of the tables. */
+/** The rules of the modes, with the numbers of the tables. */
 export function deckRules({ tableData, textOrNull }: Needs<'tableData' | 'textOrNull'>) {
   const rule = ruleOf(tableData);
   const storm = (key: string) => tableData.SdModeRule.find((row) => row.Mode === 2 && row.Key === key)?.Value ?? 0;
@@ -77,7 +77,8 @@ export function deckRules({ tableData, textOrNull }: Needs<'tableData' | 'textOr
         ...[1, 2, 3].map((n) => clock(storm(`EventAt${n}Sec`))), fog.WarnMs / 1000
       ]),
       textOrNull('UI.SDeck.RulesFogRanged2')
-    ].filter((text) => text !== null)
+    ].filter((text) => text !== null),
+    conveyor: [textOrNull('UI.SDeck.ConveyorRules')].filter((text) => text !== null)
   };
 }
 
@@ -235,7 +236,8 @@ export function buildDeckBattle({
     title: textOrNull('UI.SDeck.TitleTwoLine'),
     modes: [
       { id: 'normal', name: textOrNull('UI.SDeck.ModeNormal'), sub: textOrNull('UI.SDeck.ModeNormalSub'), rules: rules.normal },
-      { id: 'storm', name: textOrNull('UI.SDeck.ModeStorm'), sub: textOrNull('UI.SDeck.ModeStormSub'), rules: rules.storm }
+      { id: 'storm', name: textOrNull('UI.SDeck.ModeStorm'), sub: textOrNull('UI.SDeck.ModeStormSub'), rules: rules.storm },
+      { id: 'conveyor', name: textOrNull('UI.SDeck.ModeConveyor'), sub: textOrNull('UI.SDeck.ConveyorSub'), rules: rules.conveyor }
     ],
     sides: {
       def: { name: textOrNull('UI.SDeck.SideDef'), role: textOrNull('UI.SDeck.SideDefRole'), goal: textOrNull('UI.SDeck.GoalDef'), commandTitle: textOrNull('UI.SDeck.CmdSideDef') },

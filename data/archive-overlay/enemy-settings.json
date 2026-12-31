@@ -1,0 +1,1149 @@
+{
+ "schemaVersion": 1,
+ "source": "The game's own enemy settings (MonsterData and the SkillData behind their slots), read on 2026-12-31.",
+ "note": "Monster.DataName → id and numbers, counted as in the table Unit; cooldowns in seconds. Built by scripts/archive/import-waves.ts.",
+ "enemies": {
+  "01Monster_Garbage": {
+   "id": 1005,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    }
+   ]
+  },
+  "1monTest": {
+   "id": 0,
+   "searchRadius": 40000,
+   "moveSpeed": 5000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 11,
+     "first": 5
+    }
+   ]
+  },
+  "1muzhuang": {
+   "id": 0,
+   "searchRadius": 40000,
+   "moveSpeed": 0,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 11,
+     "first": 5
+    }
+   ]
+  },
+  "Armorman_data": {
+   "id": 2006,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.36,
+     "first": 0
+    }
+   ]
+  },
+  "BDark_data": {
+   "id": 2008,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 6,
+     "first": 6
+    }
+   ]
+  },
+  "BKnife_data": {
+   "id": 1009,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    }
+   ]
+  },
+  "BossAoman_data": {
+   "id": 3122,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "BossFang_data": {
+   "id": 3001,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 8,
+     "first": 2
+    },
+    {
+     "slot": "skill",
+     "seconds": 25,
+     "first": 10
+    }
+   ]
+  },
+  "BossFennu_data": {
+   "id": 3124,
+   "searchRadius": 40000,
+   "moveSpeed": 2000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "BossLiexi_data": {
+   "id": 3121,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "BossRicochet_data": {
+   "id": 3002,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 6,
+     "first": 2
+    },
+    {
+     "slot": "skill",
+     "seconds": 30,
+     "first": 10
+    }
+   ]
+  },
+  "BossXqyz_data": {
+   "id": 3123,
+   "searchRadius": 40000,
+   "moveSpeed": 500,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "BossXqyz02_data": {
+   "id": 3123,
+   "searchRadius": 40000,
+   "moveSpeed": 500,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "BossXqyzP1_data": {
+   "id": 3123,
+   "searchRadius": 40000,
+   "moveSpeed": 500,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "BRabbit_data": {
+   "id": 1011,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "BYMerchant_data": {
+   "id": 2015,
+   "searchRadius": 5000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 8,
+     "first": 6
+    }
+   ]
+  },
+  "Candle_data": {
+   "id": 1014,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    }
+   ]
+  },
+  "Coffin_data": {
+   "id": 1012,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    }
+   ]
+  },
+  "Cutterfish_data": {
+   "id": 1003,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.27,
+     "first": 0
+    }
+   ]
+  },
+  "Cutterfishsummon_data": {
+   "id": 2001,
+   "searchRadius": 40000,
+   "moveSpeed": 5000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 8,
+     "first": 7
+    }
+   ]
+  },
+  "Ditoushe_data": {
+   "id": 3111,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 8,
+     "first": 2
+    },
+    {
+     "slot": "skill",
+     "seconds": 25,
+     "first": 10
+    }
+   ]
+  },
+  "Doggimairay_data": {
+   "id": 2003,
+   "searchRadius": 40000,
+   "moveSpeed": 5000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 11.8,
+     "first": 0
+    }
+   ]
+  },
+  "Doggimairaysummon_data": {
+   "id": 3002,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    }
+   ]
+  },
+  "Fireman_data": {
+   "id": 2005,
+   "searchRadius": 40000,
+   "moveSpeed": 5000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 5.5,
+     "first": 0
+    }
+   ]
+  },
+  "FiremanBoss_data": {
+   "id": 6012,
+   "searchRadius": 40000,
+   "moveSpeed": 5000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 5.5,
+     "first": 0
+    }
+   ]
+  },
+  "Flamethrower_data": {
+   "id": 2002,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 7.5,
+     "first": 0
+    }
+   ]
+  },
+  "Flamethrowerhomeland_data": {
+   "id": 2002,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 5,
+     "first": 0
+    }
+   ]
+  },
+  "Flamethrowernew_data": {
+   "id": 4001,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 7.5,
+     "first": 0
+    }
+   ]
+  },
+  "Fluffybead_data": {
+   "id": 1003,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 10,
+     "first": 20
+    }
+   ]
+  },
+  "Fuzzyorb_data": {
+   "id": 1004,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 10,
+     "first": 20
+    }
+   ]
+  },
+  "Garbage_data": {
+   "id": 1001,
+   "searchRadius": 5000,
+   "moveSpeed": 5000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.83,
+     "first": 0
+    }
+   ]
+  },
+  "GBoss_data": {
+   "id": 2007,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 8,
+     "first": 8
+    }
+   ]
+  },
+  "GhostFire_data": {
+   "id": 1021,
+   "searchRadius": 40000,
+   "moveSpeed": 6000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "GiantFluffyball_data": {
+   "id": 2003,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    }
+   ]
+  },
+  "GiantFuzzysphere_data": {
+   "id": 2004,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    }
+   ]
+  },
+  "GKnight_data": {
+   "id": 2009,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": []
+  },
+  "GoldToad_data": {
+   "id": 1017,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 5,
+     "first": 0
+    }
+   ]
+  },
+  "Guishen_data": {
+   "id": 3101,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "Guishen215_data": {
+   "id": 3101,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "Guiyi_data": {
+   "id": 2014,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 12,
+     "first": 6
+    }
+   ]
+  },
+  "Heibangdashu_data": {
+   "id": 3113,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 8,
+     "first": 2
+    },
+    {
+     "slot": "skill",
+     "seconds": 25,
+     "first": 10
+    }
+   ]
+  },
+  "HeixinTanfan_data": {
+   "id": 1020,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 2.5,
+     "first": 0
+    }
+   ]
+  },
+  "HotPot_data": {
+   "id": 1019,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 5,
+     "first": 0
+    }
+   ]
+  },
+  "HunterDuck_data": {
+   "id": 1013,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 9,
+     "first": 6
+    }
+   ]
+  },
+  "IGuns_data": {
+   "id": 1010,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 2.5,
+     "first": 0
+    }
+   ]
+  },
+  "Landuo_data": {
+   "id": 3125,
+   "searchRadius": 40000,
+   "moveSpeed": 2000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "Lantern_data": {
+   "id": 1018,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    }
+   ]
+  },
+  "Main112Fang_data": {
+   "id": 3192,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 12,
+     "first": 5
+    },
+    {
+     "slot": "skill",
+     "seconds": 25,
+     "first": 10
+    }
+   ]
+  },
+  "Main112Ricochet_data": {
+   "id": 3193,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 12,
+     "first": 5
+    },
+    {
+     "slot": "skill",
+     "seconds": 30,
+     "first": 12
+    }
+   ]
+  },
+  "Mercenary_data": {
+   "id": 1008,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.8,
+     "first": 0
+    }
+   ]
+  },
+  "Mercenarynew_data": {
+   "id": 4002,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.8,
+     "first": 0
+    }
+   ]
+  },
+  "MimirockHermit_data": {
+   "id": 2001,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 5.17,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 13.6,
+     "first": 0
+    }
+   ]
+  },
+  "MimirockHermitBoss_data": {
+   "id": 6011,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    }
+   ]
+  },
+  "Moltentoise_data": {
+   "id": 2005,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 11,
+     "first": 0
+    }
+   ]
+  },
+  "NovaOfficer_data": {
+   "id": 3102,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "Octako_data": {
+   "id": 1002,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.5,
+     "first": 0
+    }
+   ]
+  },
+  "Pianzi_data": {
+   "id": 2017,
+   "searchRadius": 40000,
+   "moveSpeed": 2500,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "Pumpkin_data": {
+   "id": 1015,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 12,
+     "first": 0
+    }
+   ]
+  },
+  "RDGoldFang_data": {
+   "id": 3001,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "RDPollutionBoss_data": {
+   "id": 3002,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 6,
+     "first": 2
+    },
+    {
+     "slot": "skill",
+     "seconds": 30,
+     "first": 20
+    }
+   ]
+  },
+  "RDTalentBoss_data": {
+   "id": 2008,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 8,
+     "first": 6
+    },
+    {
+     "slot": "skill",
+     "seconds": 8,
+     "first": 6
+    },
+    {
+     "slot": "skill",
+     "seconds": 20,
+     "first": 20
+    }
+   ]
+  },
+  "RDUpgradeBoss_data": {
+   "id": 2004,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 5,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 10,
+     "first": 5
+    },
+    {
+     "slot": "skill",
+     "seconds": 30,
+     "first": 20
+    }
+   ]
+  },
+  "Rifer_data": {
+   "id": 1007,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3.5,
+     "first": 0
+    }
+   ]
+  },
+  "Rifernew_data": {
+   "id": 4003,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3.5,
+     "first": 0
+    }
+   ]
+  },
+  "RRabbit_data": {
+   "id": 2010,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "Runppini_data": {
+   "id": 1005,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 11.6,
+     "first": 0
+    }
+   ]
+  },
+  "Scarecrow_data": {
+   "id": 2011,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 10,
+     "first": 0
+    }
+   ]
+  },
+  "Scientist_data": {
+   "id": 1004,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 2000,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.16,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 11.33,
+     "first": 0
+    }
+   ]
+  },
+  "ScorpionElite_data": {
+   "id": 2004,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 3,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 10,
+     "first": 5
+    }
+   ]
+  },
+  "Seamosque_data": {
+   "id": 1006,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 1.5,
+     "first": 0
+    }
+   ]
+  },
+  "Snake_data": {
+   "id": 3112,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 2.5,
+     "first": 0
+    }
+   ]
+  },
+  "StoneMan_data": {
+   "id": 1016,
+   "searchRadius": 20000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4,
+     "first": 0
+    }
+   ]
+  },
+  "Tenpusnail_data": {
+   "id": 1001,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 1.5,
+     "first": 0
+    }
+   ]
+  },
+  "Tideng_data": {
+   "id": 2016,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "WraithKit_data": {
+   "id": 1006,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 2000,
+   "cooldowns": [
+    {
+     "slot": "attack",
+     "seconds": 4.67,
+     "first": 0
+    },
+    {
+     "slot": "skill",
+     "seconds": 14,
+     "first": 10
+    }
+   ]
+  },
+  "Wuran_data": {
+   "id": 3104,
+   "searchRadius": 40000,
+   "moveSpeed": 3000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "XqyzSpider_data": {
+   "id": 3128,
+   "searchRadius": 40000,
+   "moveSpeed": 11000,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  },
+  "Yanjiuyuan_data": {
+   "id": 3103,
+   "searchRadius": 40000,
+   "moveSpeed": 4500,
+   "physResist": 0,
+   "magicResist": 0,
+   "cooldowns": []
+  }
+ }
+}

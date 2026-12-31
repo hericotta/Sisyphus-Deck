@@ -144,6 +144,54 @@
       <span class="news-tag"><RubyText text={text(spring.time)} /></span>
       <p class="min-w-0"><RubyText text={lines(spring.intro).join(' · ')} /></p>
     </div>
+    <div class="mb-3 grid items-start gap-3 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <article class="panel p-4 sm:p-5">
+        <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.main?.name)} /></h3>
+        <p class="mt-1 text-sm leading-6 text-foam-300"><RubyText text={text(spring.main?.note)} /></p>
+        <div class="mt-3 overflow-x-auto">
+          <table class="table-stack w-full text-sm">
+            <thead class="tear-head text-2xs uppercase tracking-wide text-foam-500">
+              <tr>
+                <th class="p-2 text-left">{t(locale, 'mg.stages')}</th>
+                {#each ['normal', 'hard'] as mode (mode)}<th class="p-2 text-left"><RubyText text={text(spring.main?.modes[mode])} /></th>{/each}
+              </tr>
+            </thead>
+            <tbody>
+              {#each spring.main?.stages ?? [] as stage (stage.no)}
+                <tr class="grid-cols-1 border-b border-hull-700/40 last:border-0">
+                  <td class="p-2 font-medium text-foam-100"><span class="flex gap-2"><span class="w-5 shrink-0 text-right tabular-nums text-brass-300">{stage.no}</span><span><RubyText text={text(stage.name)} /></span></span></td>
+                  {#each ['normal', 'hard'] as mode (mode)}
+                    <td class="p-2 text-foam-300" data-label={text(spring.main?.modes[mode])}>
+                      {#each stage[mode] as enemy, index (enemy.id)}{#if index}<span class="text-foam-500">{' · '}</span>{/if}<a href={enemy.path} class="hover:text-crimson-300"><RubyText text={text(enemy.name)} /></a>{/each}
+                    </td>
+                  {/each}
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+        {@render chips(t(locale, 'mg.places'), spring.main?.places ?? [])}
+      </article>
+
+      <div class="grid gap-3">
+        <article class="panel p-4 sm:p-5">
+          <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.tasks?.name)} /></h3>
+          {@render rules(lines(spring.rules))}
+          {#each [{ id: 'daily', label: t(locale, 'tasks.daily') }, { id: 'challenge', label: t(locale, 'mg.challenge') }] as part (part.id)}
+            <h4 class="mt-4 text-2xs font-semibold uppercase tracking-wide text-foam-500">{part.label}</h4>
+            <dl class="mt-1.5 grid gap-x-4 gap-y-1.5 text-sm">
+              {#each spring.tasks?.[part.id] ?? [] as task (task.id)}
+                <div><dt class="font-medium text-foam-100"><RubyText text={text(task.name)} /></dt><dd class="text-xs leading-5 text-foam-400"><RubyText text={text(task.text)} /></dd></div>
+              {/each}
+            </dl>
+          {/each}
+        </article>
+        <article class="panel p-4 sm:p-5">
+          <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.world?.name)} /></h3>
+          {@render chips(text(spring.world?.region), spring.world?.views ?? [])}
+        </article>
+      </div>
+    </div>
     <div class="grid items-start gap-3 lg:grid-cols-2">
       <article class="panel p-4 sm:p-5">
         <h3 class="font-display text-lg text-foam-100"><RubyText text={text(spring.guard?.name)} /></h3>

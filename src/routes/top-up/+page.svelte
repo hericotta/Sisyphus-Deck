@@ -67,7 +67,7 @@
         <tbody class="tabular-nums">
           {#each tu.packs ?? [] as pack (pack.id)}
             <tr class="grid-cols-12 border-b border-hull-700/40 last:border-0">
-              <td class="p-3 font-medium text-foam-100 max-sm:col-span-4" data-label={t(locale, 'tu.priceCny')}>¥{pack.priceCny}</td>
+              <td class="p-3 font-medium text-foam-100 max-sm:col-span-4" data-label={t(locale, 'tu.priceCny')}>¥{pack.priceCny}{#if pack.name}<span class="block text-2xs font-normal text-foam-500"><RubyText text={text(pack.name)} /></span>{/if}</td>
               <td class="p-3 text-foam-400 max-sm:col-span-4" data-label="{t(locale, 'tu.priceOther')}*">{pack.priceOther != null ? `$${fmt(pack.priceOther / 100, 2)}` : '—'}</td>
               <td class="p-3 text-right text-foam-300 max-sm:order-2 max-sm:col-span-3 max-sm:text-left" data-label={t(locale, 'tu.base')}>{fmt(pack.base)}</td>
               <td class="p-3 text-right text-brass-300 max-sm:order-2 max-sm:col-span-3 max-sm:text-left" data-label={t(locale, first ? 'tu.first' : 'tu.later')}>+{fmt(first ? pack.firstBonus : pack.bonus)}</td>
@@ -105,6 +105,7 @@
             </p>
           {/if}
           <p class="mt-3 whitespace-pre-line text-sm leading-6 text-foam-300"><RubyText text={text(card.rules) ?? ''} /></p>
+          {#if card.note}<p class="mt-3 text-xs text-foam-500"><RubyText text={text(card.note)} /></p>{/if}
           {#if card.tiers}<p class="mt-3 text-xs text-foam-500"><RubyText text={t(locale, 'tu.passNote')} /></p>{/if}
         </div>
       {/each}
@@ -118,6 +119,7 @@
       <h3 class="font-display text-base text-foam-100"><RubyText text={text(tu.firstGift?.name) ?? ''} /></h3>
       <p class="mt-1 text-sm text-foam-300"><RubyText text={text(tu.firstGift?.text) ?? ''} /></p>
       <div class="mt-3 grid gap-3 lg:grid-cols-3">{#each tu.firstGift?.days ?? [] as pack (pack.id)}{@render gift(pack)}{/each}</div>
+      <p class="mt-4 whitespace-pre-line text-xs leading-5 text-foam-400"><RubyText text={text(tu.firstGift?.rules)} /></p>
     </div>
     <div class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{#each tu.giftPacks ?? [] as pack (pack.id)}{@render gift(pack)}{/each}</div>
   </section>

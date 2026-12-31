@@ -4,10 +4,10 @@ import { deckRules } from './deck-battle.ts';
 import { teamBonusGuide } from './team-bonus.ts';
 import type { GameText, Needs } from '../types.ts';
 
-/** One explanation; the tutorial lines have no title. */
-interface GuideLine { title: GameText | null; text: GameText | null }
+/** One explanation; the tutorial lines have no title, and the effects of a character name them. */
+interface GuideLine { title: GameText | null; owner?: GameText | null; text: GameText | null; more?: GameText | null }
 
-export function buildGuides({ zhMap, tableData, textOrNull }: Needs<'zhMap' | 'tableData' | 'textOrNull'>) {
+export function buildGuides({ zhMap, tableData, characterById, textOrNull }: Needs<'zhMap' | 'tableData' | 'characterById' | 'textOrNull'>) {
   const deck = deckRules({ tableData, textOrNull });
   // ---- Guides: every tutorial line and in-game explanation of terms/mechanics, grouped ----
   // Sources are TextMap keys only (Guide.Tip.*, Tips_*, Buff*, AbyssBuff*, UI.* hints and
@@ -25,18 +25,27 @@ export function buildGuides({ zhMap, tableData, textOrNull }: Needs<'zhMap' | 't
   const lines = (keys: string[]): GuideLine[] => keys.map((key) => ({ title: null, text: textOrNull(key) })).filter((line) => line.text);
   const named = (pairs: (string | GameText)[][]): GuideLine[] => pairs.map(([titleKey, textKey]) => ({ title: typeof titleKey === 'string' ? textOrNull(titleKey) : titleKey, text: textOrNull(textKey as string) })).filter((line) => line.text);
   const group = (id: string, title: GameText, items: GuideLine[]) => ({ id, title, items });
+  // BuffName / BuffDes.{character}{01…}; the other numbers are of enemies, the Abyss and shared effects.
+  // One effect has a row for each of its strengths: the first is shown, and the last under it.
+  const buffIds = [...zhMap.keys()].flatMap((key) => Number(/^BuffName\.(\d+)$/.exec(key)?.[1]) || []).sort((a, b) => a - b);
+  const ownerOf = (id: number) => characterById.get(Math.floor(id / 100)) ?? null;
+  const effects = (ids: number[]): GuideLine[] =>
+    [...Map.groupBy(ids, (id) => `${ownerOf(id)?.id} ${zhMap.get(`BuffName.${id}`)}`).values()].map((same) => {
+      const texts = [...new Map(same.map((id) => [zhMap.get(`BuffDes.${id}`), textOrNull(`BuffDes.${id}`)])).values()];
+      return { title: textOrNull(`BuffName.${same[0]}`), owner: ownerOf(same[0])?.name ?? null, text: texts[0], more: texts.length > 1 ? texts.at(-1)! : null };
+    });
   const tdKey = (key: string) => `UI.TDGame.${key}`;
   const guides = [
     {
       id: 'tutorial',
       title: literal('新手引导', 'Hướng dẫn tân thủ', 'Beginner Tutorial'),
       groups: [
-        group('battle', literal('战斗基础', 'Chiến đấu cơ bản', 'Battle Basics'), lines([...tipsFor([2001, 2005]), 'UltimateHitAllTip', ...tipsFor([5002])])),
+        group('battle', literal('战斗基础', 'Chiến đấu cơ bản', 'Battle Basics'), lines([...tipsFor([2001, 2005]), 'Guide.Tip.Prologue.P02_Energy', 'Guide.Tip.Prologue.P02_Ult', 'UltimateHitAllTip', ...tipsFor([5002])])),
         group('build', literal('建造与派遣', 'Xây dựng & phân công', 'Building & Assignments'), lines([...tipsFor([3011, 3015, 3020, 3025]), 'Tips_Mechant', 'Tips_MechantFood', 'Tips_MechanMedic'])),
         group('craft', literal('制造与收取资源', 'Chế tạo & thu tài nguyên', 'Crafting & Collecting'), lines([...tipsFor([3050, 3055, 3065]), 'Tips_Food', 'Tips_Medic'])),
         group('comms', literal('通讯器', 'Máy Liên Lạc', 'Communicator'), lines(tipsFor([3070]))),
         group('recruit', literal('招募与编队', 'Liên Lạc & đội hình', 'Recruitment & Team'), lines(tipsFor([4001, 4010]))),
-        group('shop', literal('商店与商人', 'Cửa hàng & thương nhân', 'Shop & Merchant'), lines(tipsFor([4004]))),
+        group('shop', literal('商店与商人', 'Cửa hàng & thương nhân', 'Shop & Merchant'), lines([...tipsFor([4004]), ...['Recommend', 'Coral', 'Crystal', 'Skin1', 'Skin2', 'Furniture', 'Gift'].map((key) => `UI.Shop.FirstGuide.${key}`)])),
         group('tidemark', literal('汐痕', 'Vết Triều', 'Tidemarks'), lines(tipsFor([4005]))),
         group('farm', literal('农场', 'Nông trại', 'Farm'), lines(tipsFor([4020, 4021, 4022]))),
         group('growth', literal('升级与深海 BOSS', 'Nâng cấp & BOSS biển sâu', 'Leveling & Deep-Sea BOSS'), lines(tipsFor([5001, 5005])))
@@ -48,11 +57,12 @@ export function buildGuides({ zhMap, tableData, textOrNull }: Needs<'zhMap' | 't
       groups: [
         group('team', literal('编队加成', 'Thưởng đội hình', 'Formation Bonus'), teamBonusGuide({ tableData, textOrNull })),
         group('assist', textOrNull('UI.Friend.Assist.Title')!, [
-          ...lines(['UI.Friend.Assist.EmptyBrief', '14114']),
-          // From the messages the game answers with: 14115 and 14117.
-          { title: null, text: literal('部分关卡不支持好友助战；冷却中的好友助战暂时无法选择', 'Một số ải không cho dùng trợ chiến; nhân vật trợ chiến đang hồi thì tạm thời chưa chọn được', 'Some stages do not allow friend assists, and an assist on cooldown cannot be picked for the moment') }
+          ...lines(['UI.Friend.Assist.EmptyBrief', '14114', '20003']),
+          // From the messages the game answers with: 14115, 14117 and 20000.
+          { title: null, text: literal('每日可用协战次数有限；部分关卡不可使用协战，冷却中的协战失序者暂时无法选择', 'Mỗi ngày chỉ dùng trợ chiến được một số lượt; một số ải không cho dùng, và Kẻ Dị Biệt trợ chiến đang hồi thì tạm thời chưa chọn được', 'Battle Assist has a limited number of uses each day; some stages do not allow it, and an assisting Outlier on cooldown cannot be picked for the moment') }
         ]),
-        group('status', literal('状态效果', 'Hiệu ứng trạng thái', 'Status Effects'), named([['BuffName.3001', 'BuffDes.3001'], ['BuffName.6012', 'BuffDes.6012']])),
+        group('status', literal('角色的状态效果', 'Hiệu ứng trạng thái của nhân vật', 'Status Effects of Characters'), effects(buffIds.filter(ownerOf))),
+        group('statusOther', literal('其他状态效果', 'Hiệu ứng trạng thái khác', 'Other Status Effects'), effects(buffIds.filter((id) => !ownerOf(id)))),
         group('abyss', literal('深渊支援效果', 'Hỗ trợ Vực Thẳm', 'Abyss Support Effects'), named([90001, 90002, 90003, 90004, 90005, 90006, 90007].map((id) => [`AbyssBuffName.${id}`, `AbyssBuffDes.${id}`]))),
         group('growth', literal('角色成长', 'Phát triển nhân vật', 'Character Growth'), lines(['UI.HeroWarehouse.Growth.CapHint', 'UI.HeroWarehouse.Likability.Hint', 'UI.DoubleFavorabilityTip', 'UI.HeroWarehouse.SubCard.EmptyHint', 'UI.HeroWarehouse.SubCard.StoryHint'])),
         group('equip', literal('装备强化', 'Cường hóa trang bị', 'Equipment Enhancement'), lines(['UI.Equip.EnhanceRule2', 'UI.Equip.HintOverflow', 'UI.Equip.RecRule']))
@@ -62,7 +72,7 @@ export function buildGuides({ zhMap, tableData, textOrNull }: Needs<'zhMap' | 't
       id: 'modes',
       title: literal('玩法规则', 'Luật chế độ chơi', 'Mode Rules'),
       groups: [
-        group('deck', literal('甲板卡牌塔防', 'Thẻ Bài Boong Tàu', 'Deck Defense'), [...lines(['UI.SDeck.ActIntro']), ...[...deck.normal, ...deck.storm].map((text) => ({ title: null, text }))]),
+        group('deck', literal('甲板卡牌塔防', 'Thẻ Bài Boong Tàu', 'Deck Defense'), [...lines(['UI.SDeck.ActIntro']), ...[...deck.normal, ...deck.storm, ...deck.conveyor].map((text) => ({ title: null, text }))]),
         group('expedition', literal('环球远征', 'Viễn Chinh Vòng Quanh Thế Giới', 'Round-the-World Expedition'), lines(['ActRules', 'LevelRules', 'Tip', 'EndTip', 'Tut9', 'Tut10'].map(tdKey))),
         group('expeditionGuide', literal('远征新手引导（皮皮）', 'Hướng dẫn Viễn Chinh (Piece)', 'Expedition Tutorial (Piece)'), lines(['Guide01', 'Guide02', 'Guide03', 'Guide04', 'Guide05', 'Guide06', 'Guide07', 'Guide08', 'Guide10', 'Guide11', 'Guide12', 'Guide13'].map(tdKey))),
         group(

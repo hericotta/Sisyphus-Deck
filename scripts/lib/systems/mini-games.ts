@@ -1,8 +1,10 @@
 /** The mini-games that only the text map tells of: hide-and-seek, the claw machine, the Spring Festival event. */
 import { literal } from '../textmap.ts';
+import { readWaves } from '../waves.ts';
 import type { Needs } from '../types.ts';
 
-export function buildMiniGames({ zhMap, characterById, heroBrief, textOrNull }: Needs<'zhMap' | 'characterById' | 'heroBrief' | 'textOrNull'>) {
+export function buildMiniGames({ tableData, zhMap, characterById, enemyById, heroBrief, textOrNull }: Needs<'tableData' | 'zhMap' | 'characterById' | 'enemyById' | 'heroBrief' | 'textOrNull'>) {
+  const { wavesOf } = readWaves(tableData);
   const textsOf = (prefix: string, keys: string[]) => keys.map((key) => textOrNull(`${prefix}.${key}`)).filter(Boolean);
   const numbersOf = (prefix: string) =>
     [...zhMap.keys()].filter((key) => key.startsWith(prefix)).map((key) => Number(key.slice(prefix.length))).filter(Number.isInteger).sort((a, b) => a - b);
@@ -19,6 +21,19 @@ export function buildMiniGames({ zhMap, characterById, heroBrief, textOrNull }: 
 
   const spring = (key: string) => textOrNull(`UI.SpringActivity.${key}`);
   const page = (key: string) => textOrNull(`UI.ActivityPage.${key}`);
+  // Fifteen stages, each with a hard version of the same name (StageName.100001xx and 100002xx).
+  const enemiesOf = (stage: number) =>
+    [...new Set(wavesOf(stage).flatMap((wave) => [...wave.keys()]))].map((id) => {
+      const { path, name, iconSrc } = enemyById.get(String(id))!;
+      return { id, path, name, iconSrc };
+    });
+  const eventStages = Array.from({ length: 15 }, (_, at) => ({ no: at + 1, name: textOrNull(`StageName.${10000101 + at}`), normal: enemiesOf(10000101 + at), hard: enemiesOf(10000201 + at) }));
+  const tasks = (first: number, last: number) =>
+    [...zhMap.keys()]
+      .flatMap((key) => Number(/^TaskTitle_Spring_(\d+)$/.exec(key)?.[1]) || [])
+      .filter((id) => id >= first && id <= last)
+      .sort((a, b) => a - b)
+      .map((id) => ({ id, name: textOrNull(`TaskTitle_Spring_${id}`), text: textOrNull(`TaskDes_Spring_${id}`) }));
 
   return {
     hunt: {
@@ -53,8 +68,18 @@ export function buildMiniGames({ zhMap, characterById, heroBrief, textOrNull }: 
     },
     spring: {
       name: page('spring.TabName'),
-      time: page('spring.Time'),
-      intro: [textOrNull('UI.SpringGallery.Excerpt0'), textOrNull('UI.SpringMinigames.FreeDaily')].filter(Boolean),
+      time: page('spring.SoonRule1'),
+      intro: [page('spring.SloganFair'), textOrNull('UI.SpringGallery.Excerpt0')].filter(Boolean),
+      rules: [page('spring.SoonRule2'), page('spring.SoonRule3'), page('spring.SoonRule4'), textOrNull('UI.SpringMinigames.FreeDaily')].filter(Boolean),
+      main: {
+        name: spring('Hub.Stages'),
+        note: spring('StageMap.DropNote'),
+        modes: { normal: spring('StageMap.Normal'), hard: spring('StageMap.Hard') },
+        places: ['Place0', 'Place1', 'Place2'].map((key) => spring(`StageMap.${key}`)),
+        stages: eventStages
+      },
+      tasks: { name: textOrNull('UI.SpringTask.Title'), daily: tasks(101, 110), challenge: tasks(111, 199) },
+      world: { name: spring('WorldExplore'), region: spring('World.Region'), views: numbersOf('UI.SpringActivity.WorldView').map((no) => spring(`WorldView${String(no).padStart(2, '0')}`)) },
       guard: {
         name: spring('Guard.Title'),
         slogan: page('spring.Slogan'),

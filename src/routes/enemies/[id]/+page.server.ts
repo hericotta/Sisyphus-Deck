@@ -1,16 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
-import { getEnemies, getEnemy, getStage, getUpcomingEntry } from '#lib/server/data';
+import { getEnemies, getEnemy, getStage } from '#lib/server/data';
 import { localizedLoad } from '#lib/server/locale-projection';
 import { byId, neighbours, placeOf } from '#lib/server/neighbours';
 
 export const load: PageServerLoad = localizedLoad(({ params }) => {
   const full = getEnemy(params.id);
-  if (!full) {
-    const upcoming = getUpcomingEntry('enemies', params.id);
-    if (upcoming) return { upcoming };
-    throw error(404, 'Enemy not found');
-  }
+  if (!full) throw error(404, 'Enemy not found');
   const { name, description, iconSrc, rating, role, mode, unit, cooldowns, levels, skills, stages, drops, versions } = full;
   // The index of a dungeon or abyss floor ("1") says nothing without its dungeon.
   const chapters = [...Map.groupBy(stages, (stage: any) => stage.chapter)].map(([id, list]) => {

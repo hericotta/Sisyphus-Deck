@@ -136,8 +136,8 @@ npm scripts: `archive:crawl`, `archive:config`, `archive:story-overlay`, `archiv
   No table names the new ones yet, so each says itself where it belongs: `event` (nine chapters of the
   spring event, `A1N01ps` … `A1N15ps`), `affinity` (character and level, from the file name) or `arc`
   (`01002008bb`), with the TextMap keys of its title and summary. Eleven scripts begin in a scene whose
-  picture is in no source, and the music of eight chapters of the event is missing too. One script is left
-  out (`scripts/lib/withheld.ts`).
+  picture is in no source, and the music of eight chapters of the event is missing too. One script
+  (`LuWuyuanHobbyLevel2`) has not been added.
 - `extraChapters` in `story-lines.json` holds the 26 scripts `01001001bb` … `01002009ps` that are not in `story-game.json`: another version of
   the opening, set in Atlas, that no table names. `scripts/lib/atlas-arc.ts` gives them
   ids, places (`1-1` … `2-9`) and titles; the titles are this site's own. The builder takes

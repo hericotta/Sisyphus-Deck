@@ -1,5 +1,5 @@
 /**
- * Characters, Tidemarks and enemies the text map names and no table holds. One whose skills or effect are
+ * Characters and Tidemarks the text map names and no table holds. One whose skills or effect are
  * written stands in the lists with the others (`written`); one with a name only is still to come.
  */
 import { splashBase } from '../art.ts';
@@ -17,8 +17,9 @@ const FIGURE: Record<number, { name: string; w: number; h: number; share: number
 
 /** The name of a character in the keys of the battle texts (Name…_Attack_1, Des…_Ultimate_3). */
 const BATTLE_NAME: Record<number, string> = { 3008: 'Yuri', 4009: 'F', 5009: 'WuyuanLuo', 5012: 'Farrar' };
-/** The name of a character in the files of the pictures, where one is there. */
-const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan' };
+/** The name of a character in the files of the pictures, where one is there; art uploaded before the
+    character has a table row goes by the ID (r2-index.ts). */
+const PICTURE_NAME: Record<number, string> = { 5008: 'Cangqi', 5009: 'LuWuyuan', 5012: '5012' };
 /**
  * Whose Tidemark it is: the banner texts say it of 500901 and 501101 (Gacha.Gacha5StarHeroDes23,
  * …25), the Echoes 265009–265012 of all four, numbered like the Notes of their characters.
@@ -38,7 +39,7 @@ const TALENT_NODES = [115, 125];
 const EFFECT_TIERS = [0, 1, 2, 3, 4, 5];
 
 export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf, splashForBase }: Needs<'tableData' | 'zhMap' | 'gameText' | 'mediaSrc' | 'profileOf' | 'splashForBase'>) {
-  const { Hero: heroRows, SubCard: subCardRows, Monster: monsterRows } = tableData;
+  const { Hero: heroRows, SubCard: subCardRows } = tableData;
   // Characters and Tidemarks whose IDs carry textmap entries (Heroname.{id} /
   // SubCardName.{id}) but have no Hero / SubCard row in this beta. Only their
   // text is real, for some with skills, talents and the effect of the Tidemark;
@@ -78,6 +79,19 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         const text = texts(`HeroTalentName.${id}${node}`, `HeroTalentDes.${id}${node}`);
         return text ? [{ id: Number(`${id}${node}`), slot: node % 100, ...text }] : [];
       });
+    // Lines and records are numbered as for a released character: HeroStory.{id}_{level}, read at that
+    // level of affinity, and VoiceName / VoiceDes.{id}{01…}. The clips are not there yet. The lines of
+    // F. and Yuri are shown; those of Luo Wuyuan (5009) and Farrar (5012) have not been added.
+    const chaptersOf = (id: number) =>
+      [2, 3, 4, 5, 6].flatMap((level) => {
+        const text = texts(`HeroStoryTitle.${level}`, `HeroStory.${id}_${level}`);
+        return text ? [{ level, title: text.name, text: text.description }] : [];
+      });
+    const voicesOf = (id: number) =>
+      Array.from({ length: [4009, 3008].includes(id) ? 99 : 0 }, (_, at) => id * 100 + at + 1).flatMap((line) => {
+        const text = texts(`VoiceName.${line}`, `VoiceDes.${line}`);
+        return text ? [{ ID: line, HeroID: id, VoiceName: `VoiceName.${line}`, VoiceDes: `VoiceDes.${line}`, ...text, audioSrc: null }] : [];
+      });
     const figureOf = (id: number) => {
       const { name, ...box } = FIGURE[id] ?? {};
       const src = mediaSrc('tachie', name);
@@ -99,6 +113,8 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         birthday,
         cv: gameText(`CV.${id}`),
         story: field(`HeroStory.${id}`, heroSeen.story),
+        storyChapters: chaptersOf(id),
+        voices: voicesOf(id),
         skills: skillsOf(id),
         talents: talentsOf(id),
         assets: { ...splashForBase(pictureName(id)), figure: figureOf(id) }
@@ -125,25 +141,7 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
         assets: splashForBase(owner ? pictureName(owner) : String(id))
       };
     });
-    // Enemies: Monstername.{id}, a description and skills numbered {id}01, {id}02… No row of Monster,
-    // so no stats, tier, portrait or stage.
-    const skillKeys = [...zhMap.keys()].map(String).filter((key) => key.startsWith('MonsterSkillName.')).sort();
-    const enemies = idsFor(/^Monstername\.(\d{4})$/, new Set(monsterRows.map((row) => row.ID))).reverse().map((id) => {
-      const name = gameText(`Monstername.${id}`);
-      const description = gameText(`MonsterCription.${id}`);
-      return {
-        kind: 'enemy',
-        id,
-        path: `/enemies/${id}`,
-        upcoming: true,
-        name,
-        description: description.zh && description.zh !== name.zh ? description : null,
-        skills: skillKeys
-          .filter((key) => key.startsWith(`MonsterSkillName.${id}`))
-          .map((key) => ({ id: Number(key.split('.')[1]), name: gameText(key), description: gameText(key.replace('Name', 'Des')) }))
-      };
-    });
-    return { characters, tidemarks, enemies };
+    return { characters, tidemarks };
   })();
 
   const written = {
@@ -152,8 +150,7 @@ export function buildUpcoming({ tableData, zhMap, gameText, mediaSrc, profileOf,
   };
   const upcoming = {
     characters: roster.characters.filter((hero) => !hero.skills.length),
-    tidemarks: roster.tidemarks.filter((card) => !card.equipDesc.length),
-    enemies: roster.enemies
+    tidemarks: roster.tidemarks.filter((card) => !card.equipDesc.length)
   };
   return { written, upcoming };
 }

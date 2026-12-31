@@ -461,8 +461,8 @@ export function buildCharacters({
       path: hero.path,
       name: hero.name,
       description: hero.description ?? gameText(null),
-      story: hero.story,
-      storyChapters: [],
+      story: hero.storyChapters.length ? null : hero.story,
+      storyChapters: hero.storyChapters,
       reactions: [],
       profile: hero.profile,
       cv: hero.cv,
@@ -490,8 +490,8 @@ export function buildCharacters({
       breakRange: null,
       talents,
       upgrade: { maxLevel: 1, levels: [], expItems: [], breaks: [], skills: [], major: [], minor: [], materials: {} },
-      voices: [],
-      counts: { skills: skills.length, subcards: subcards.length, levels: 0, voices: 0, talents: talents.length, resonance: resonance.length },
+      voices: hero.voices,
+      counts: { skills: skills.length, subcards: subcards.length, levels: 0, voices: hero.voices.length, talents: talents.length, resonance: resonance.length },
       provenance: { sourceFile: TEXT_FILE, sourceTable: null, originalId: `Heroname.${hero.id}` },
       raw: null
     };

@@ -1,8 +1,10 @@
 /** Abyss floors, goals and support buffs. */
-import { fillLocalized } from '../textmap.ts';
-import type { Needs } from '../types.ts';
+import { changeText, fillLocalized } from '../textmap.ts';
+import type { GameText, Needs } from '../types.ts';
+import { readWaves } from '../waves.ts';
 
-export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, textOrNull }: Needs<'tableData' | 'zhMap' | 'mediaSrc' | 'iconSrc' | 'rewardsOf' | 'stages' | 'textOrNull'>) {
+export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, stages, enemyById, textOrNull }: Needs<'tableData' | 'zhMap' | 'mediaSrc' | 'iconSrc' | 'rewardsOf' | 'stages' | 'enemyById' | 'textOrNull'>) {
+  const { wavesOf, stageIds } = readWaves(tableData);
   // ---- Abyss (深渊秘境): Tower + TowerStage + ProgressBox + Buff ----
   // Goal types (TowerGoalType): 1 clear, 2 time limit (s), 3 max fallen partners, 4 team HP % left
   function towerGoal(type: number, num: number) {
@@ -32,6 +34,30 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
       effectKey: String(row.Effect || '').split('.').pop() || null
     };
   };
+  // Floors that the newest settings have and the tables do not: their name and their enemies are known.
+  const newFloors = (towerId: number, known: Set<number>) =>
+    stageIds
+      .filter((id) => Math.floor(id / 100) === towerId && !known.has(id))
+      .sort((a, b) => a - b)
+      .map((id) => {
+        const counts = new Map<number, number>();
+        for (const [enemy, count] of wavesOf(id).flatMap((wave) => [...wave])) counts.set(enemy, (counts.get(enemy) ?? 0) + count);
+        return {
+          id,
+          index: id % 100,
+          path: null,
+          name: textOrNull(`StageName.${id}`),
+          recommendedLevel: null,
+          enemyLevel: null,
+          timeLimit: null,
+          buffSlots: null,
+          goals: [],
+          enemies: [...counts].map(([enemyId, count]) => {
+            const { path, name, iconSrc: src } = enemyById.get(String(enemyId))!;
+            return { id: enemyId, path, name, iconSrc: src, count };
+          })
+        };
+      });
   const abyssTowers = (tableData.Tower || []).map((tower) => {
     const stageRowsOfTower = (tableData.TowerStage || [])
       .filter((row) => row.TowerID === tower.ID)
@@ -47,7 +73,7 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
       startTime: tower.StartTime || null,
       endTime: tower.EndTime || null,
       buffs: (tower.BuffPool || []).map(abyssBuff).filter(Boolean),
-      stages: stageRowsOfTower.map((row) => {
+      stages: [...stageRowsOfTower.map((row) => {
         const stage = abyssStageById.get(row.ID) || null;
         return {
           id: row.ID,
@@ -65,7 +91,7 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
           ].filter(Boolean),
           enemies: stage ? (stage.monsters || []).filter((monster) => monster.resolved).map((monster) => ({ id: monster.id, path: monster.path, name: monster.name, iconSrc: monster.iconSrc, count: monster.count })) : []
         };
-      }),
+      }), ...newFloors(tower.ID, new Set(stageRowsOfTower.map((row) => row.ID)))],
       // ProgressBox (Type 1001 = Abyss) rows for this tower: IDs start with the tower ID (1001xx for tower 1001).
       progress: (tableData.ProgressBox || [])
         .filter((row) => row.Type === 1001 && String(row.ID).startsWith(String(tower.ID)))
@@ -74,24 +100,29 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
     };
   });
   // Abyss routes each get their own page. Shallow Survey (1001) is permanent;
-  // Perilous Rift (1002) refreshes stages and rewards every season, so it is a
+  // Perilous Abyss (1002) refreshes stages and rewards every season, so it is a
   // list of seasons that will keep growing.
   // Assumption until the game ships a season table: every limited Tower row
-  // (Type 2, with StartTime/EndTime) is one Rift season. The 1002 stage rows in
+  // (Type 2, with StartTime/EndTime) is one season of it. The 1002 stage rows in
   // TowerStage are placeholders (占位) and are not shown.
   // Pictures: Tower.Banner. The one of 1002 (AbyssTower_1002) is on R2 as ui/abyss_bg_tower_dock.
   const ABYSS_ROUTES = [
     { id: 1001, slug: 'shallow-survey', kind: 'permanent', artSrc: mediaSrc('scenes', 'AbyssTower_1001') },
     { id: 1002, slug: 'perilous-rift', kind: 'seasonal', artSrc: mediaSrc('ui', 'abyss_bg_tower_dock') }
   ];
-  // The rules as the newest Abyss screens (UI.Abyss.V3) tell them: A is the permanent tower, B the
-  // limited one. AbyssTowerDetail.1002 still tells the numbers of the version before (300 tokens at
-  // the start, 100 a stage; now 500 and 120), so it is not shown.
+  // The rules as the help of the newest Abyss screens tells them: those of the route, then the common
+  // ones. The older texts disagree with it: AbyssTowerDetail.1002 (300 tokens at the start, now 500),
+  // UI.Abyss.V3.TowerSelectWindow.gs… (10 stages, now 12). The first line, "01 关卡挑战", is the title.
   const v3 = (key: string) => textOrNull(`UI.Abyss.V3.${key}`);
-  const rulesOf = (tower: 'A' | 'B') =>
-    [1, 2, 3, 4]
-      .map((no) => ({ title: v3(`TowerSelectWindow.gsR${tower}${no}`), text: v3(`TowerSelectWindow.gsD${tower}${no}`) }))
-      .filter((rule) => rule.text);
+  const headed = (text: GameText | null) =>
+    text && {
+      title: changeText(text, (value) => value.split('\n', 1)[0].replace(/^\d+ /, '')),
+      text: changeText(text, (value) => value.slice(value.indexOf('\n') + 1))
+    };
+  const rulesOf = (route: 'Shallow' | 'Deep') =>
+    [route, 'Common'].flatMap((part) =>
+      [1, 2, 3, 4, 5, 6, 7].map((no) => headed(textOrNull(`UI.Abyss.ActivityHelp.${part}.Section${no}`))).filter((rule) => rule !== null)
+    );
   // Upgrade cards, in the order of the text map. Their cost, rarity and tower are only in the client code.
   const upgrades = [...zhMap.keys()]
     .filter((key) => /^AbyssV3Name\.\d+$/.test(key))
@@ -126,10 +157,11 @@ export function buildAbyss({ tableData, zhMap, mediaSrc, iconSrc, rewardsOf, sta
       kind: route.kind,
       artSrc: route.artSrc,
       typeLabel: textOrNull(route.kind === 'seasonal' ? 'Enum.TowerTypeLimited' : 'Enum.TowerTypePermanent'),
-      name: textOrNull(`AbyssTowerName.${route.id}`),
-      description: textOrNull(`AbyssTowerDes.${route.id}`),
+      // The table still calls the limited route 极危裂脉; every newer text says 深渊极危.
+      name: route.kind === 'seasonal' ? v3('V3Cards.81b144') : textOrNull(`AbyssTowerName.${route.id}`),
+      description: textOrNull(route.kind === 'seasonal' ? 'UI.Abyss.ActivityHelp.Deep.Summary' : `AbyssTowerDes.${route.id}`),
       detail: route.kind === 'seasonal' ? null : textOrNull(`AbyssTowerDetail.${route.id}`),
-      rules: rulesOf(route.kind === 'seasonal' ? 'B' : 'A'),
+      rules: rulesOf(route.kind === 'seasonal' ? 'Deep' : 'Shallow'),
       courses: route.kind === 'seasonal' ? courses : [],
       supplies: route.kind === 'seasonal' ? supplies : []
     };

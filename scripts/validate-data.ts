@@ -212,7 +212,9 @@ expectCount('equipment', equipment.length, 54);
 // 2026-12-31 data refresh: 6 materials (213008, 215012, 251001, 252001, 252002, 265012) and boxes 292 and 293: 412.
 expectCount('items', items.length, 412);
 expectCount('items in the game', items.filter((row) => row.inGame).length, 165);
-expectCount('enemies', enemies.length, 59);
+// 59 have a row in Monster. The 23 that only the text map names have pages of their own since 2026-12-31.
+expectCount('enemies in the tables', enemies.filter((row) => row.provenance.sourceTable === 'Monster').length, 59);
+expectCount('enemies', enemies.length, 82);
 expectCount('buffs', buffs.length, 9);
 expectCount('recipes', recipes.length, 72);
 expectCount('stages', stages.length, 108);
@@ -292,7 +294,7 @@ const routeSets: [string, Set<string>][] = [
   ['/tidemarks/', new Set([...tidemarks, ...upcoming.tidemarks].map((row) => String(row.id)))],
   ['/equipment/', new Set(equipment.map((row) => String(row.id)))],
   ['/items/', new Set(items.map((row) => String(row.slug)))],
-  ['/enemies/', new Set([...enemies, ...upcoming.enemies].map((row) => String(row.id)))],
+  ['/enemies/', new Set(enemies.map((row) => String(row.id)))],
   // Buff rows have no page: /buffs redirects to /abyss.
   ['/abyss/', new Set(systems.abyss.routes.map((route) => route.slug))],
   ['/recipes/', new Set(recipes.map((row) => String(row.slug)))],

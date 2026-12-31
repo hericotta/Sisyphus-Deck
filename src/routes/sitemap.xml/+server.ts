@@ -31,7 +31,6 @@ function collectPaths(): string[] {
     // Names the game does not use yet say too little for a search result.
     getItems().filter((item) => item.inGame),
     getEnemies(),
-    upcoming.enemies,
     getStages(),
     getRecipes(),
     getStory(),

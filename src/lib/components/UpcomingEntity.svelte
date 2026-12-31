@@ -4,20 +4,18 @@
   import { display } from '#lib/format';
   import { r2Src } from '#lib/assets';
   import type { DomainId } from '#lib/domain';
-  import EnemySkills from './EnemySkills.svelte';
   import EntityDetailLayout from './EntityDetailLayout.svelte';
   import ProfileList from './ProfileList.svelte';
   import StoryFigure from './StoryFigure.svelte';
   import Icon from './Icon.svelte';
 
-  // Page of a character, Tidemark or enemy that the textmap names but this beta
+  // Page of a character or Tidemark that the textmap names but this beta
   // does not ship: the texts and pictures the source has. A character or Tidemark
   // whose skills or effect are written stands with the released ones instead.
   let { entity, locale }: { entity: any; locale: Locale } = $props();
   const KINDS = {
     character: { section: 'characters', domain: 'crew', note: 'upcoming.noteHero', icon: 'users' },
-    tidemark: { section: 'tidemarks', domain: 'crew', note: 'upcoming.noteTidemark', icon: 'cards' },
-    enemy: { section: 'enemies', domain: 'voyage', note: 'upcoming.noteEnemy', icon: 'monster' }
+    tidemark: { section: 'tidemarks', domain: 'crew', note: 'upcoming.noteTidemark', icon: 'cards' }
   } as const satisfies Record<string, { section: string; domain: DomainId; note: string; icon: string }>;
   let kind = $derived(KINDS[entity.kind as keyof typeof KINDS]);
   let isHero = $derived(entity.kind === 'character');
@@ -78,12 +76,6 @@
           </section>
         {/each}
       </div>
-    {/if}
-    {#if entity.kind === 'enemy' && entity.skills.length}
-      <section class="mt-4">
-        <h2 class="section-title mb-2">{t(locale, 'enemies.skills')}</h2>
-        <EnemySkills skills={entity.skills} {locale} />
-      </section>
     {/if}
   </EntityDetailLayout>
 </div>

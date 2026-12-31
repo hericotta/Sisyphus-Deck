@@ -173,6 +173,7 @@ export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, ke
       .sort((a, b) => (a.Order ?? a.ID) - (b.Order ?? b.ID))
       .map((row) => ({
         id: row.ID,
+        name: textOrNull(`UI.Pay.Product.${row.ID}`),
         priceCny: rechargeById.get(row.PayID)?.China ?? row.PayID,
         priceOther: rechargeById.get(row.PayID)?.Other ?? null,
         base: row.Num ?? 0,
@@ -182,7 +183,7 @@ export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, ke
     limits: (tableData.RechargeLimit || []).filter((row) => row.AgeMax !== undefined).map((row) => ({ id: row.ID, ageMin: row.AgeMin, ageMax: row.AgeMax, single: row.SingleMax ?? 0, monthly: row.MonthMax ?? 0 })),
     // What one pull costs when it is paid in Scarlet Crystal instead of a key.
     crystalPerPull: Object.fromEntries(['character', 'tidemark'].map((kind) => [kind, gachaBanners.find((banner) => banner.kind === kind)?.costCrystal?.num ?? null])),
-    monthCard: { name: textOrNull('UI.MonthCard.Name'), rules: textOrNull('UI.MonthCard.RuleBody') },
+    monthCard: { name: textOrNull('UI.MonthCard.Name'), rules: textOrNull('UI.MonthCard.RuleBody'), note: textOrNull('UI.MonthCard.AdultNotice') },
     pass: {
       // The Crowdin translation of UI.Main.Pass says "Contract", which is not this name.
       name: textOrNull('UI.Recharge.Rebate.Pass'),
@@ -192,7 +193,7 @@ export function buildTopUp({ tableData, zhMap, items, characters, textOrNull, ke
         { name: textOrNull('UI.Recharge.Rebate.PassHigh'), path: itemPath(390204) }
       ]
     },
-    firstGift: { name: textOrNull('UI.FirstCharge.Title'), text: textOrNull('UI.FirstCharge.BarLocked'), days: packs(279, 281) },
+    firstGift: { name: textOrNull('UI.FirstCharge.Title'), text: textOrNull('UI.FirstCharge.BarLocked'), rules: textOrNull('UI.FirstCharge.RuleBody'), days: packs(279, 281) },
     giftPacks: packs(261, 278),
     cumulative: { name: textOrNull('UI.Recharge.Cumulative.Tab'), text: textOrNull('UI.Recharge.Cumulative.Intro'), rules: textOrNull('UI.Recharge.Cumulative.RuleBody') },
     rebate: { name: textOrNull('UI.Recharge.Rebate.Tab'), text: textOrNull('UI.Recharge.Rebate.Intro'), rules: textOrNull('UI.Recharge.Rebate.RuleBody') },
