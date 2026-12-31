@@ -3,6 +3,7 @@
 **Generated:** 2026-12-06
 **Updated:** 2026-12-28 — the source snapshot was replaced by the newer 0.1.3 export (PR #385); rows 1–2 and §3.1–3.2 below describe the new files.
 **Updated:** 2026-12-31 — the TextMap (row 2, §3.2) was replaced by the one in the text bundle of the game package of that day, which the owner supplied. It has no tables, so row 1 is unchanged and older than the texts.
+**Updated:** 2026-12-31, second time — the TextMap again, from the full package (0.1.3) the owner supplied later that day: 19 keys more. That package has no tables either.
 **Status:** Source discovery complete; no source file modified.
 **Authoritative declaration:** User-provided mandatory inputs, 2026-12-06.
 
@@ -15,7 +16,7 @@
 | # | Required input | Exact file found | Size | SHA-256 | Verification |
 |---:|---|---|---:|---|---|
 | 1 | 160 original JSON game tables | `ScarletTide-ZeroEra-GameTables.zip` | 485,139 B | `0ec96d447ca64ae6bc89ba1c64204976cdc7e0ea6c36708f9f4a08f1e6c4b74a` | **VERIFIED** — ZIP valid; 160 JSON files; 15,266 records |
-| 2 | Simplified Chinese TextMap | `StringCn_zh-Hans.textmap.json` | 1,917,662 B | `d79587d7cd1291012d721679ab133d841f5eda573f2934ae9b5cd16faf74e7c1` | **VERIFIED** — valid JSON; 19,468 raw keys |
+| 2 | Simplified Chinese TextMap | `StringCn_zh-Hans.textmap.json` | 1,919,153 B | `7f4885ea751ffe8128239ffad395f7155d8df43ad70850553c84929c903394c4` | **VERIFIED** — valid JSON; 19,487 raw keys |
 | 3 | Original Chinese item database | `ZeroERA_Items_Original_zh-Hans.json` | 61,618 B | `46904853496071f08cacfdfdd594b713ed1191da271e3a00fb9f114d6fe80a6b` | **VERIFIED** — valid JSON; 382 records, 377 unique IDs |
 | 4 | Vietnamese localization source | `Thủy Triều Đỏ_ ZeroERA_vi.xliff` | 5,722,052 B | `0c8d9e0258869423e3d026616f33a20d6e6feb92a320319bb47e773c496a3aef` | **VERIFIED** — valid XLIFF 1.2; 13,229 units |
 | 5 | Existing deployed website reference | `ZEROERA_CLOUDFLARE_PAGES_DIST_v30.zip` | 3,549,016 B | `7748d6ecee49dca8896cd0326d0f956f4fe6ce6fb8e8cc73b8a9fd01f149cfd9` | **VERIFIED** — valid ZIP; 156 tables; static build |
@@ -55,7 +56,7 @@ The two download paths resolve to the same storage.
 ### 3.2 `StringCn_zh-Hans.textmap.json`
 
 - **Shape:** flat JSON object, key → Simplified Chinese string.
-- **Raw keys:** 19,468.
+- **Raw keys:** 19,487.
 - **Keys with leading/trailing whitespace:** 5.
 - **Keys that collide after whitespace trimming:** 4.
   - `DesIgna_Attack_1` / `DesIgna_Attack_1 `

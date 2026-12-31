@@ -12,7 +12,7 @@ Raw inputs live under `data/source/` (immutable; never edited by scripts) and
 
 | Source | Identity / checksum | Contents |
 | --- | --- | --- |
-| `StringCn_zh-Hans.textmap.json` | sha256 `d79587d7…` | Simplified Chinese TextMap, **19,468 keys** — the canonical text store. Since 2026-12-31 it is newer than the tables, which are of 2026-12-28: where the two disagree, a page shows the text |
+| `StringCn_zh-Hans.textmap.json` | sha256 `7f4885ea…` | Simplified Chinese TextMap, **19,487 keys** — the canonical text store. Since 2026-12-31 it is newer than the tables, which are of 2026-12-28: where the two disagree, a page shows the text |
 | `ScarletTide-ZeroEra-GameTables.zip` | sha `0ec96d44…` | Game tables ZIP → **160 tables, 15,266 rows**; 6 tables are empty: `Activity`, `Blueprint`, `EquipLevelUP`, `SkinVoice`, `VoiceFestival`, `TachieAdjustAspect` |
 | `ZeroERA_Items_Original_zh-Hans.json` | — | **382 rows** (source items). IDs 1001–1005 are duplicated with different types; 26 rows have empty descriptions |
 | Crowdin XLIFF export | — | **13,229 units**: 1,353 translated, 17 final, 11,859 needs-translation (not all used at runtime) |

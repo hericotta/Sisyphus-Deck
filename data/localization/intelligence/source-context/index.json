@@ -3,7 +3,7 @@
   "description": "Reverse index from localization keys found in normalized game data to the entities that reference them.",
   "sourceLanguage": "zh-CN",
   "textmap": "data/source/StringCn_zh-Hans.textmap.json",
-  "keyCount": 10397,
+  "keyCount": 10413,
   "keys": {
     "14114": [
       {
@@ -81853,6 +81853,118 @@
         "trail": "life.furniture[5].category"
       }
     ],
+    "UI.Dorm.Furniture.18001.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[42].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18001.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[42].name"
+      }
+    ],
+    "UI.Dorm.Furniture.18004.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[43].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18004.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[43].name"
+      }
+    ],
+    "UI.Dorm.Furniture.18005.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[44].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18005.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[44].name"
+      }
+    ],
+    "UI.Dorm.Furniture.18006.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[45].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18006.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[45].name"
+      }
+    ],
+    "UI.Dorm.Furniture.18007.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[46].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18007.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[46].name"
+      }
+    ],
+    "UI.Dorm.Furniture.18008.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[47].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18008.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[47].name"
+      }
+    ],
+    "UI.Dorm.Furniture.18101.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[48].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18101.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[48].name"
+      }
+    ],
+    "UI.Dorm.Furniture.18102.Desc": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[49].description"
+      }
+    ],
+    "UI.Dorm.Furniture.18102.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[49].name"
+      }
+    ],
     "UI.Dorm.Furniture.3001.Desc": [
       {
         "file": "systems",
@@ -82305,10 +82417,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[32].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[0].description"
       }
     ],
     "UI.Dorm.Furniture.6001.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[32].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82319,10 +82441,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[33].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[1].description"
       }
     ],
     "UI.Dorm.Furniture.6002.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[33].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82333,10 +82465,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[34].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[2].description"
       }
     ],
     "UI.Dorm.Furniture.6003.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[34].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82347,10 +82489,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[35].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[3].description"
       }
     ],
     "UI.Dorm.Furniture.6004.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[35].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82361,10 +82513,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[36].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[4].description"
       }
     ],
     "UI.Dorm.Furniture.6005.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[36].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82375,10 +82537,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[37].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[5].description"
       }
     ],
     "UI.Dorm.Furniture.6006.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[37].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82389,10 +82561,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[38].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[6].description"
       }
     ],
     "UI.Dorm.Furniture.6007.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[38].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82403,10 +82585,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[39].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[7].description"
       }
     ],
     "UI.Dorm.Furniture.6008.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[39].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82417,10 +82609,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[40].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[8].description"
       }
     ],
     "UI.Dorm.Furniture.6101.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[40].name"
+      },
       {
         "file": "systems",
         "category": "systems",
@@ -82431,10 +82633,20 @@
       {
         "file": "systems",
         "category": "systems",
+        "trail": "life.furniture[41].description"
+      },
+      {
+        "file": "systems",
+        "category": "systems",
         "trail": "miniGames.claw.prizes[9].description"
       }
     ],
     "UI.Dorm.Furniture.6102.Name": [
+      {
+        "file": "systems",
+        "category": "systems",
+        "trail": "life.furniture[41].name"
+      },
       {
         "file": "systems",
         "category": "systems",

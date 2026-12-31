@@ -12890,6 +12890,86 @@
       "zh": "每日对局 3 局：赤晶×50、基础提升匣×2、精神力恢复试剂×1",
       "vi": "Chơi 3 trận mỗi ngày: Tinh Thể Đỏ ×50, Hộp Cường Hóa Cơ Bản ×2, Thuốc Hồi Phục Tinh Thần Lực ×1",
       "en": "Play 3 matches daily: Scarlet Crystal ×50, Basic Enhancement Case ×2, Psyche Recovery Reagent ×1"
+    },
+    "UI.Dorm.Furniture.18001.Name": {
+      "zh": "舷窗折叠凳",
+      "vi": "Ghế Gấp Bên Cửa Sổ Mạn",
+      "en": "Porthole Folding Stool"
+    },
+    "UI.Dorm.Furniture.18001.Desc": {
+      "zh": "收起来只有一掌厚，舷窗边看星星刚好。",
+      "vi": "Gấp lại chỉ dày bằng một bàn tay, ngồi ngắm sao bên cửa sổ mạn là vừa đẹp.",
+      "en": "Folds down to the thickness of a palm. Just right for stargazing by the porthole."
+    },
+    "UI.Dorm.Furniture.18004.Name": {
+      "zh": "水培薄荷盆",
+      "vi": "Chậu Bạc Hà Thủy Canh",
+      "en": "Hydroponic Mint Pot"
+    },
+    "UI.Dorm.Furniture.18004.Desc": {
+      "zh": "生态舱分出来的一小株，闻着提神。",
+      "vi": "Một cây nhỏ tách từ khoang sinh thái, ngửi vào là tỉnh táo.",
+      "en": "A small sprig split off from the Eco-Cabin. One sniff wakes you right up."
+    },
+    "UI.Dorm.Furniture.18005.Name": {
+      "zh": "金属收纳格",
+      "vi": "Ngăn Chứa Đồ Kim Loại",
+      "en": "Metal Storage Cubby"
+    },
+    "UI.Dorm.Furniture.18005.Desc": {
+      "zh": "舰用标准件，螺丝刀就能装。",
+      "vi": "Linh kiện tiêu chuẩn trên tàu, có tua vít là lắp được.",
+      "en": "A standard ship part. All you need to put it up is a screwdriver."
+    },
+    "UI.Dorm.Furniture.18006.Name": {
+      "zh": "软垫坐墩",
+      "vi": "Ghế Đôn Bọc Đệm",
+      "en": "Cushioned Pouf"
+    },
+    "UI.Dorm.Furniture.18006.Desc": {
+      "zh": "随手一拖就能围坐聊天。",
+      "vi": "Tiện tay kéo lại là có chỗ ngồi quây quần trò chuyện.",
+      "en": "Drag a few over and you have a circle to sit and chat in."
+    },
+    "UI.Dorm.Furniture.18007.Name": {
+      "zh": "暖光小夜灯",
+      "vi": "Đèn Ngủ Ánh Vàng Ấm",
+      "en": "Warm Night Light"
+    },
+    "UI.Dorm.Furniture.18007.Desc": {
+      "zh": "夜航时的一点安心。",
+      "vi": "Chút an lòng giữa những chuyến đi đêm.",
+      "en": "A little peace of mind on a night voyage."
+    },
+    "UI.Dorm.Furniture.18008.Name": {
+      "zh": "船员合影相框",
+      "vi": "Khung Ảnh Chụp Chung Thủy Thủ Đoàn",
+      "en": "Crew Photo Frame"
+    },
+    "UI.Dorm.Furniture.18008.Desc": {
+      "zh": "留给下一张合影的位置。",
+      "vi": "Chỗ để dành cho tấm ảnh chụp chung tiếp theo.",
+      "en": "A place saved for the next group photo."
+    },
+    "UI.Dorm.Furniture.18101.Name": {
+      "zh": "胡桃木书桌",
+      "vi": "Bàn Viết Gỗ Óc Chó",
+      "en": "Walnut Desk"
+    },
+    "UI.Dorm.Furniture.18101.Desc": {
+      "zh": "硬木桌面配冷银桌脚，写航海日志的地方。",
+      "vi": "Mặt bàn gỗ cứng đi cùng chân bàn bạc lạnh, là nơi viết nhật ký hàng hải.",
+      "en": "A hardwood top on cool silver legs. This is where the ship's log gets written."
+    },
+    "UI.Dorm.Furniture.18102.Name": {
+      "zh": "星云落地灯",
+      "vi": "Đèn Sàn Tinh Vân",
+      "en": "Nebula Floor Lamp"
+    },
+    "UI.Dorm.Furniture.18102.Desc": {
+      "zh": "灯罩里缓缓转着一团小星云。",
+      "vi": "Trong chụp đèn, một cụm tinh vân nhỏ chầm chậm xoay.",
+      "en": "A tiny nebula turns slowly inside the lampshade."
     }
   }
 }

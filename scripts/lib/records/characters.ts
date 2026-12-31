@@ -49,7 +49,7 @@ export function buildCharacters({
     HeroLevel: heroLevelRows, HeroBreak: heroBreakRows, CrewTopic: crewTopicRows,
     HeroTalentNode: heroTalentRows, HobbyLevel: hobbyLevelRows
   } = tableData;
-  const voiceRows = readVoiceRows({ tableData, earlierRows });
+  const voiceRows = readVoiceRows({ tableData, earlierRows, voiceSrc });
   console.log('Building characters...');
   const talentLevelsByGroup = new Map<number, TalentLevels>();
   for (const row of heroTalentLevelRows) {
@@ -436,7 +436,7 @@ export function buildCharacters({
       resonanceLevel: skill.tier,
       // A number to tell them apart: the game has none for them yet.
       skillId: hero.id * 100 + index + 1,
-      iconSrc: null,
+      iconSrc: skill.iconSrc,
       dataName: skill.dataName,
       name: skill.name,
       description: skill.description,
@@ -476,7 +476,7 @@ export function buildCharacters({
       formation: null,
       damage: classEntry(HERO_DAMAGE, texts.includes('法术伤害') ? 2 : texts.includes('物理伤害') ? 1 : undefined),
       assets: hero.assets,
-      shardArt: false,
+      shardArt: Boolean(mediaSrc('ui', `synergy_${hero.id}_1`)),
       talentArtSrc: null,
       skillUnlocks: skills,
       skills,
